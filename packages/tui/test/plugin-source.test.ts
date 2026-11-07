@@ -9,6 +9,7 @@ import { createSourceWatcher } from "../src/plugin/watch"
 import { createSignal } from "solid-js"
 import { Plugin } from "@opencode/plugin/tui"
 import { tmpdir } from "./fixture/fixture"
+import { captureNode } from "./fixture/node-capture"
 
 test("a fresh local plugin generation observes edited helper exports", async () => {
   await using sources = await fixture()
@@ -266,16 +267,8 @@ test.each(["", "?mode=plugin", "?mode=plugin#section"])(
       naming: "probe.mjs",
     })
     expect(build.success).toBe(true)
-    const child = Bun.spawn(["node", "--no-warnings", path.join(dir.path, "probe.mjs")], {
-      stdout: "pipe",
-      stderr: "pipe",
-    })
-    const [stdout, stderr, exit] = await Promise.all([
-      new Response(child.stdout).text(),
-      new Response(child.stderr).text(),
-      child.exited,
-    ])
-    expect({ stdout, stderr, exit }).toEqual({ stdout: "node graph reload passed\n", stderr: "", exit: 0 })
+    const result = await captureNode(["--no-warnings", path.join(dir.path, "probe.mjs")])
+    expect(result).toEqual({ stdout: "node graph reload passed\n", stderr: "", exit: 0 })
   },
 )
 
