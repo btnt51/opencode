@@ -222,8 +222,9 @@ fn history(db: &Connection, id: &str) -> Result<Value> {
         .optional()
         .map_err(|_| "STORAGE_FAILED")?
         .ok_or("NOT_FOUND")?;
+    // Rows are never deleted, so rowid retains admission order across restarts.
     let mut stmt = db
-        .prepare("SELECT id,text FROM items WHERE session=? AND pending=1")
+        .prepare("SELECT id,text FROM items WHERE session=? AND pending=1 ORDER BY rowid")
         .map_err(|_| "STORAGE_FAILED")?;
     let inbox = stmt
         .query_map([id], |r| {
@@ -249,6 +250,18 @@ fn append(db: &Connection, id: &str, mut messages: Vec<Value>) -> Result<()> {
     }
     db.execute("UPDATE sessions SET history=? WHERE id=?", params![raw, id])
         .map_err(|_| "STORAGE_FAILED")?;
+    Ok(())
+}
+fn preflight_user(h: &Value, item: &Value, text: &Value) -> Result<()> {
+    let mut messages = h["messages"].as_array().ok_or("STORAGE_FAILED")?.clone();
+    messages.push(json!({"seq":messages.len()+1,"role":"user","content":text,"itemID":item}));
+    if serde_json::to_vec(&messages)
+        .map_err(|_| "STORAGE_FAILED")?
+        .len()
+        > 512 * 1024
+    {
+        return Err("LIMIT_EXCEEDED");
+    }
     Ok(())
 }
 struct Bridge {
@@ -543,6 +556,8 @@ async fn run_ready(
                 "close",
                 "session.create",
                 "session.prompt",
+                "session.enqueue",
+                "session.inbox.cancel",
                 "session.history",
                 "session.resume",
                 "session.interrupt",
@@ -566,7 +581,9 @@ async fn run_ready(
             reply(id, Err("INVALID_REQUEST"));
             continue;
         }
-        if op == "session.prompt" && !identifier(&r["itemID"]) {
+        if ["session.prompt", "session.enqueue", "session.inbox.cancel"].contains(&op)
+            && !identifier(&r["itemID"])
+        {
             reply(id, Err("INVALID_REQUEST"));
             continue;
         }
@@ -605,7 +622,30 @@ async fn run_ready(
                     .map_err(|_| "STORAGE_FAILED")?;
                 return Ok(json!({"sessionID":s}));
             }
-            if op == "session.prompt" {
+            if op == "session.inbox.cancel" {
+                history(&db, &s)?;
+                let item = r["itemID"].as_str().unwrap();
+                let old = db
+                    .query_row(
+                        "SELECT session,pending FROM items WHERE id=?",
+                        [item],
+                        |row| Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?)),
+                    )
+                    .optional()
+                    .map_err(|_| "STORAGE_FAILED")?
+                    .ok_or("NOT_FOUND")?;
+                if old.0 != s || old.1 == 0 {
+                    return Err("CONFLICT");
+                }
+                // Cancelled rows retain their global identity permanently.
+                db.execute(
+                    "UPDATE items SET pending=-1 WHERE id=? AND pending=1",
+                    [item],
+                )
+                .map_err(|_| "STORAGE_FAILED")?;
+                return Ok(Value::Null);
+            }
+            if ["session.prompt", "session.enqueue"].contains(&op) {
                 let item = r["itemID"].as_str().unwrap();
                 let old: Option<String> = db
                     .query_row("SELECT session FROM items WHERE id=?", [item], |r| r.get(0))
@@ -628,6 +668,7 @@ async fn run_ready(
                 }
                 start = !h["inbox"].as_array().unwrap().is_empty();
                 if start {
+                    preflight_user(&h, &h["inbox"][0]["itemID"], &h["inbox"][0]["text"])?;
                     admitted_item = h["inbox"][0]["itemID"]
                         .as_str()
                         .ok_or("STORAGE_FAILED")?
@@ -637,24 +678,28 @@ async fn run_ready(
             }
             let item = r["itemID"].as_str().ok_or("INVALID_REQUEST")?;
             if r["text"].as_str().is_none_or(|value| value.is_empty())
-                || r.get("resume").is_some_and(|value| !value.is_boolean())
+                || r.get("resume")
+                    .is_some_and(|value| op == "session.enqueue" || !value.is_boolean())
             {
                 return Err("INVALID_REQUEST");
             }
             if r["text"].as_str().is_some_and(|value| value.len() > 65536) {
                 return Err("LIMIT_EXCEEDED");
             }
-            if active.is_some() || !h["inbox"].as_array().unwrap().is_empty() {
-                return Err("BUSY");
+            if op == "session.prompt" {
+                if active.is_some() || !h["inbox"].as_array().unwrap().is_empty() {
+                    return Err("BUSY");
+                }
+                preflight_user(&h, &r["itemID"], &r["text"])?;
             }
-            let mut messages = h["messages"].as_array().ok_or("STORAGE_FAILED")?.clone();
-            messages.push(json!({
-                "seq": messages.len() + 1, "role": "user", "content": r["text"], "itemID": item
-            }));
-            if serde_json::to_vec(&messages)
-                .map_err(|_| "STORAGE_FAILED")?
-                .len()
-                > 512 * 1024
+            let pending = h["inbox"].as_array().ok_or("STORAGE_FAILED")?;
+            if pending.len() >= 32
+                || pending
+                    .iter()
+                    .map(|item| item["text"].as_str().unwrap().len())
+                    .sum::<usize>()
+                    + r["text"].as_str().unwrap().len()
+                    > 262144
             {
                 return Err("LIMIT_EXCEEDED");
             }
@@ -672,7 +717,7 @@ async fn run_ready(
             }
             committed?;
             admitted_item = item.to_owned();
-            start = r["resume"].as_bool().unwrap_or(true);
+            start = op == "session.prompt" && r["resume"].as_bool().unwrap_or(true);
             Ok(json!({"sessionID":s,"itemID":item}))
         })();
         let ok = result.is_ok();

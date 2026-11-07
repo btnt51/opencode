@@ -530,3 +530,15 @@ baseline and probes route authorization, info, unknown routes and event SSE.
 The unknown-route control distinguishes route authorization from a global auth
 guard. The report does not qualify domain semantics, websocket upgrades, consumers
 or Rust parity; full M0 remains open.
+
+### Durable inbox admission (M2E)
+
+The native JSONL agent and experimental HTTP command endpoint additionally accept
+`session.enqueue` with sessionID/itemID/text to durably admit work without running
+it, even while execution is active. `session.inbox.cancel` with sessionID/itemID
+cancels pending work. Cancelled item IDs remain idempotent; delivered/active items
+cannot be cancelled. History inbox order survives restart. Explicit resume delivers
+one oldest item; automatic draining, steers and parallel execution remain open.
+Pending capacity is 32 items and 262144 UTF-8 text bytes per session. Resume
+checks the existing 512KiB history limit before delivery; rejection preserves the
+queue. Existing prompt behavior and isolated v1 databases remain compatible.
