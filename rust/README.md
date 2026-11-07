@@ -1,0 +1,510 @@
+# Rust migration foundation, bridge and experimental agent
+
+Current status, 2026-11-07: **M1 bridge feasibility/readiness accepted**. See
+`specs/rust-m1-closure.md` for evidence and the explicit sequencing refinement.
+The accepted M0 declaration foundation supports this proof; full M0 behavioral/
+performance baseline remains open and mandatory before M2 acceptance. No full
+plugin parity, native/Workerd Rust runtime or complete V2 Rust Session Core is claimed.
+
+This Rust 1.85 workspace embeds an inventory of baseline commit
+`3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a` (V2 2.0.16, Bun 1.4.2).
+The experimental M2A agent adds a small Rust-owned execution path; it does not
+implement the complete V2 Session Core or claim full migration parity.
+
+## Experimental M2A agent
+
+M2A provides a JSONL service with Rust HTTP/SSE orchestration, isolated SQLite and
+a bundled JS `echo` tool using the existing legacy plugin bridge. The slice passed
+33 public tests and 129 retained bridge/bootstrap tests; see [status](../specs/rust-m2a-status.md),
+[public contract](../specs/rust-m2a-public-contract.md) and its
+[v1.2 clarification](../specs/rust-m2a-public-addendum.md).
+
+```sh
+./target/release/opencode-rust agent \
+  --db /absolute/path/to/new-agent.sqlite \
+  --directory /absolute/path/to/project \
+  --base-url http://127.0.0.1:8080/v1 \
+  --model fixture \
+  --bun /absolute/path/to/bun \
+  --host /absolute/path/to/opencode/rust/bridge-host/main.ts
+```
+
+After `ready`, send JSONL requests, for example:
+
+```json
+{"id":1,"op":"session.create","sessionID":"demo"}
+{"id":2,"op":"session.prompt","sessionID":"demo","itemID":"hello","text":"hello","resume":false}
+{"id":3,"op":"session.history","sessionID":"demo"}
+{"id":4,"op":"session.resume","sessionID":"demo"}
+{"id":5,"op":"close"}
+```
+
+The URL must expose an OpenAI-compatible streaming chat endpoint. Provider
+credentials are read only with `--allow-provider-env OPENROUTER_API_KEY`; this
+binary does not load `.env`. Use a new isolated database, not V2 application
+storage. One execution is supported at a time. Arbitrary tools/plugins and an
+HTTP-facing server adapter are later migration work.
+
+## Experimental M2B HTTP adapter
+
+`serve` exposes the same agent commands through authenticated HTTP and live SSE.
+M2B passed 23 public HTTP tests and 162 retained bridge/JSONL tests.
+Set `OPENCODE_RUST_HTTP_TOKEN` to 32–128 ASCII letters, digits, `_` or `-`, then
+use the same required arguments as `agent`, with optional `--port 0` (the default).
+The server binds only `127.0.0.1` and prints a single ready record with its URL.
+It ignores stdin and does not read `.env`. Keep provider credentials separate;
+their existing explicit opt-in flag still applies.
+
+Routes:
+
+- `POST /experimental/m2/command`: an existing JSONL command object, one JSON reply.
+- `GET /experimental/m2/events`: live SSE; consume `connected` before submitting work.
+
+Both require `Authorization: Bearer <token>`. POST additionally requires
+`Content-Type: application/json`. For example, replace `PORT` with the ready URL's
+port and use the token already present in your shell environment:
+
+```sh
+curl -H "Authorization: Bearer $OPENCODE_RUST_HTTP_TOKEN" \
+  -H "Content-Type: application/json" \
+  --data '{"id":1,"op":"session.create","sessionID":"demo"}' \
+  http://127.0.0.1:PORT/experimental/m2/command
+
+curl -N -H "Authorization: Bearer $OPENCODE_RUST_HTTP_TOKEN" \
+  http://127.0.0.1:PORT/experimental/m2/events
+```
+
+Disconnecting clients does not cancel admitted work; use `session.interrupt`.
+`close` shuts down the server and its owned processes. SSE is live-only with no
+replay; query history to reconcile missed events. Existing V2 `/api` clients are
+not yet supported by this namespace. See [M2B status](../specs/rust-m2b-status.md)
+and [contract](../specs/rust-m2b-public-contract.md) with its
+[v1.1 addendum](../specs/rust-m2b-public-addendum.md) for limits and semantics.
+
+## Foundation
+
+M0 started without external Rust dependencies. M1c pins `serde_json =1.0.145`
+for the Rust-owned callback/state protocol. On a fresh machine run
+`cargo fetch --locked` from `rust/` before the offline Cargo commands below;
+the lockfile fixes the dependency versions. The inventory/baseline commands
+remain self-contained at runtime.
+
+From the repository root, regenerate with `bun rust/tools/generate-inventory.ts`.
+Use `bun rust/tools/generate-inventory.ts --check` to verify committed bytes.
+The generator reads immutable Git blobs through argument-array subprocesses;
+checkout edits do not affect its inputs. It needs Bun and the pinned Git tree,
+not installed application dependencies, network access or application services.
+It validates required input, writes a sibling temporary file, and atomically
+renames it over the artifact; failed writes leave the previous artifact intact.
+
+The inventory includes workspace manifests and exports, HTTP declarations (not
+assembled OpenAPI), flat literal CLI command names, release targets, and Git blob
+references for session, storage, plugin, security and check evidence. Dynamic HTTP
+paths are explicitly unresolved. Dynamic CLI root naming is excluded from the
+literal command list; its source location is retained. Shared location query
+annotations are inspected from their pinned declaration. Evidence references are
+navigation aids, not behavioral verification.
+
+From `rust/`:
+
+```sh
+cargo check --workspace --all-targets --locked --offline
+cargo build --release --workspace --locked --offline
+./target/release/opencode-rust inventory
+./target/release/opencode-rust baseline
+```
+
+The `inventory` and `baseline` commands need neither Git nor Bun at runtime.
+`--help` lists commands; `--version` reports the foundation binary version.
+Invalid invocation exits 2.
+
+Historical M0 validation: generator output matches the independently constructed
+public fixture byte for byte; offline Cargo check and release build succeeded.
+After installing the Rust 1.85.1 formatting and Clippy components, the coordinator
+reported passing `cargo fmt`, Clippy with `-D warnings`, and offline locked Cargo
+test (zero unit tests). The independent tester reported six passing Python
+black-box tests. The canonical root `bun run check` passes all 35 tasks.
+The affected Core tests pass with 204 passed, 42 existing skips and zero failures.
+Logs are `logs/bun-check-final.log` and `logs/bun-check-focused-final.log`.
+Full M0 behavioral scenarios and benchmarks remain open. The artifact's pending
+M1 list is the historical foundation checkpoint; current proof results are in
+the closure report above. No product API or generated client changed here.
+
+## Experimental SDK plugin host
+
+M1a adds a Rust process supervisor and a JSONL Bun host using the real
+V2 Promise/Effect SDK. Session execution still uses the existing SDK/Core; this
+does not establish a Rust Session engine or full plugin compatibility.
+
+From `rust/`, after building the release binary:
+
+```sh
+./target/release/opencode-rust bridge \
+  --bun "$HOME/.bun/bin/bun" \
+  --host "$PWD/bridge-host/main.ts"
+```
+
+Both paths must be absolute. Send one JSON request per line, using an existing
+temporary workspace and optional absolute plugin module paths:
+
+```json
+{"id":1,"op":"open","mode":"promise","directory":"/absolute/temporary/workspace","plugins":[]}
+{"id":2,"op":"agents.list"}
+{"id":3,"op":"close"}
+```
+
+The host acknowledges open after the supplied plugins have successfully
+activated. It provides `agents.list` and `rpc.call`, routes console output to
+stderr, and awaits successful SDK cleanup on close or EOF. An empty SDK need not
+have default agents. See the [public contract](../specs/rust-m1a-public-contract.md)
+and [fixture/dependency clarification](../specs/rust-m1a-clarifications.md).
+
+The host uses a memory database, temporary HOME/XDG and empty SDK configuration;
+model fetching, filesystem watchers and FFF are disabled. This is a trusted plugin
+process, not an OS sandbox. Normal close/EOF handling does not qualify crash
+recovery, forced parent termination or all child-process lifetime semantics.
+
+Fixtures use real public plugin APIs. Test setup makes the pinned installed
+Effect dependency available in the fixture's local `node_modules`; there is no
+host-wide dependency override. From `rust/`:
+
+```sh
+OPENCODE_RUST_BIN="$PWD/target/release/opencode-rust" \
+OPENCODE_BUN="$HOME/.bun/bin/bun" \
+OPENCODE_BRIDGE_HOST="$PWD/bridge-host/main.ts" \
+python3 -m unittest discover -s e2e -p 'test_*.py'
+```
+
+Host typechecking runs separately because this directory is outside the Bun
+workspace: run `bun typecheck` from `rust/bridge-host`. Rust fmt, check, clippy,
+test and build run from `rust/`, with `--locked --offline` where applicable.
+
+At the M1a checkpoint, remaining gates included broader AI resource/domain and Session-selected
+instance qualification, host failure qualification, legacy plugin adapters and
+embedded/Workerd qualification. Full M0 behavior inventory and benchmarks also
+remain open. The new host does not call a provider or admit Session work during
+the M1a qualification scenarios.
+
+M1a validation: the independent full Python suite passed 16 tests, including the
+M0 inventory cases, both plugin modes, public RPC, transform ordering,
+reload/disposal, asynchronous cleanup, setup failures and JSONL validation.
+Both API modes also verify console output on stderr. Scoped host typecheck
+and Rust fmt/clippy/offline build passed. The activation fix was validated with
+the same fixtures, without changing their expectations. Final M1a review passed;
+the canonical Bun check also passes after correcting the Core test fixtures.
+
+## Opt in live checks on free Zen models
+
+Use `bun rust/e2e/zen-live-smoke.ts --rotate` from the repository root, or
+`--model big-pickle` to select exactly one model without fallback.
+The test environment must resolve the workspace's public `@opencode/ai` package;
+this checkout uses an ignored package link under `rust/e2e/node_modules`.
+
+Before inference, the runner fetches the current Zen catalog and requires zero
+input/output prices and zero advertised cache prices. It uses synthetic prompts,
+disables caching, and selects up to six distinct free models in lexical order.
+Model-specific or unknown-scope quota failures advance to the next candidate;
+shared quota, authentication, free-tier access restrictions, and unknown-scope
+rate limits stop the run. The budget is eight sequential SDK calls and six
+minutes overall, with at most 45 seconds per call. A model qualifies only when
+its own streaming, tool-call and cancellation checks all pass. The runner never
+executes a requested tool or selects a paid fallback. Live checks are opt in and
+are not part of the ordinary test suite.
+
+The first live run on 2026-11-05 used `big-pickle`: one request was rejected as
+`QuotaExceeded`. Tool calling, cancellation and the secondary model were not run.
+The result is blocked, not passed: see `logs/zen-live-report.json`. This is native
+SDK baseline qualification, not proof of Rust generation handles or M1b completion.
+
+The rotation run on 2026-11-05 made three SDK calls: `beam-free` and `big-pickle`
+each returned `QuotaExceeded` (HTTP 429, unknown quota scope), so the runner
+advanced. `crouton-alpha-free` returned `Authentication` (HTTP 403), stopping the
+run. No model qualified; tool calling and cancellation remained untested.
+See `logs/zen-live-rotation-report.json`; stderr was empty.
+
+## Native Rust OpenRouter profile (M2C)
+
+This profile exercises model HTTP/SSE execution in Rust and the real bundled JS
+echo tool through the compatibility bridge. Supply absolute runtime paths in
+`OPENCODE_RUST_BIN`, `OPENCODE_BUN` and `OPENCODE_BRIDGE_HOST`. From the repository
+root, preview selection without loading credentials:
+
+```sh
+bun --no-env-file rust/tools/m2c-live.ts --plan
+```
+
+With the already configured key available, run the bounded native profile.
+Env-file loading is an operator Bun option; neither Rust nor the harness
+discovers dotenv files:
+
+```sh
+bun --env-file=.env rust/tools/m2c-live.ts --run
+```
+
+Fresh paid text/tool model selection uses the same catalog policy as the SDK
+baseline below. The profile enables capped price routing, parameter support and
+no provider fallback. It makes at most four native requests: stream 1, tool 2,
+cancel 1, with 256 output tokens/request; it stops after any unsuccessful check.
+Tool success requires actual `JS:M2C_TOOL_OK` output and persisted continuation.
+
+Optional native `agent`/`serve` flags include `--max-steps 1..4` (default 4),
+`--openrouter-price-cap PROMPT,COMPLETION` in USD/million tokens, and
+`--tool-policy auto|none|echo-once` (default auto). The full profile disables
+tools for text/cancellation, forces one echo for the tool check, then disables
+further tools for its continuation. Defaults of ordinary native commands remain
+unchanged.
+
+`--run --stream-only` is a one-request diagnostic that deliberately retains the
+autonomous tool policy. It reports an allowlisted native error code and a count
+of completed tools, never text or arguments; it cannot establish qualification.
+
+The report qualifies only successful default-endpoint runs as native OpenRouter
+checks. Fixture runs never qualify; unknown final request counts are null rather
+than guessed. `sdk_used:false` refers to model inference, while the existing JS
+compatibility host still uses its SDK. Full M0 and full M2 gates remain open.
+The 2026-11-08 real profile passed all three checks on `mistralai/mistral-nemo`
+using four native requests.
+See [M2C status](../specs/rust-m2c-status.md) and its linked contracts for evidence,
+deadlines and limitations.
+
+## OpenRouter SDK baseline checks
+
+Set `OPENROUTER_API_KEY` in the process environment. The runner does not save the
+key or change application configuration. Preview model selection without a key:
+
+```sh
+bun rust/e2e/openrouter-live-smoke.ts --plan
+```
+
+Run streaming, a synthetic tool call, and cancellation with the key available:
+
+```sh
+bun rust/e2e/openrouter-live-smoke.ts --run
+```
+
+Each invocation uses the [current OpenRouter catalog](https://openrouter.ai/api/v1/models).
+It chooses the cheapest paid text model advertising `tools` and `tool_choice`,
+ranking the sum of input and output token prices with equal weights. Ties use
+output price, input price, then model ID. Free variants are excluded from this
+profile. The preview reports prices per token and per million tokens.
+
+Provider routing sorts by price, requires parameter support, disables fallback,
+and caps token prices at the selected catalog rates and request fees at zero.
+OpenRouter defines these [routing price caps](https://openrouter.ai/docs/guides/routing/provider-selection#max-price)
+in dollars per million tokens. If no endpoint meets the caps, the check stops.
+The profile has no application retries and makes at most three SDK calls with
+512 output tokens each, a 45-second call deadline and a 180-second total deadline.
+It never executes the synthetic tool. Missing keys block before network access;
+live success still does not qualify Rust model handles or complete M1b.
+
+The credentialed native-SDK run passed all three checks on
+`mistralai/mistral-nemo` with three calls; see `logs/openrouter-live-report.json`.
+This baseline is separate from the Rust-mediated handle/stream qualification.
+
+## Experimental model handles and streaming
+
+M1b adds Rust-mediated child pipes and Bun-owned model/stream handles. It uses
+the public AI SDK directly, without admitting Session work or introducing a
+Rust Session engine. Both Promise and Effect open modes expose the new protocol.
+See the [public model bridge contract](../specs/rust-m1b-public-contract.md).
+
+After open, use `model.create`, `stream.start`, `stream.cancel`, and
+`model.release`. A stream acknowledges its ID before emitting numbered text,
+tool-call, finish, and terminal records. Cancellation and close remain available
+while generation runs. The bridge reports tool calls without executing them.
+There are at most 64 model handles and one active stream per host.
+
+Frames are limited to 1 MiB; projected streams to 8 MiB including LF and the
+terminal event. Writes apply pipe backpressure. Request limits are 512 output
+tokens and 45 seconds; cooperative cancellation/cleanup has a five-second bound.
+Model settings cannot override the selected model, prompt, streaming mode, token
+cap, or tool controls through reserved raw body fields.
+
+Ordinary deterministic tests use a real loopback SSE provider and a synthetic
+`fixture-key`, retaining the M0/M1a tests. Run the Python discovery command above.
+For OpenRouter, explicitly pass `--allow-provider-env OPENROUTER_API_KEY` to the
+Rust bridge. The default host continues to scrub provider credentials. The key
+stays in the process environment, outside JSON protocol messages.
+
+This is a single-host experimental bridge. It does not establish legacy-plugin,
+embedded/Workerd, callback-reentry, Session execution, or crash-recovery parity.
+
+Rust-mediated live qualification passed on `mistralai/mistral-nemo`: streaming,
+tool calling and cancellation all passed with three SDK calls. The model handle
+was released, SDK resources closed, and the child exited 0. Captured output did
+not contain the credential; wrapper stderr was empty. The selected catalog rates
+were $0.029 input and $0.03 output per million tokens. See
+`logs/m1b-openrouter-live-report.json`; the coordinator recipe is retained at
+`logs/m1b-openrouter-live.ts`. This qualifies the scoped M1b model path, not full
+M1 compatibility or Rust Session execution.
+
+Final independent Python discovery passed all 39 M0/M1a/M1b tests with no
+failures; see `logs/m1b-e2e-final.log`. This includes loopback SSE text/tools,
+cancellation/reuse/EOF, Promise/Effect mode, settings validation, frame/output
+limits, slow readers, and actual synthetic-credential scrub/opt-in checks.
+Host typecheck, Rust fmt/clippy/locked offline build and Cargo test passed; the
+canonical root `bun run check` passed all 35 tasks. The focused near-boundary and
+credential checks also passed independently (`logs/m1b-e2e-focused.log`).
+
+## Experimental instances and Rust-owned callbacks
+
+M1c adds explicit SDK-host instances and a Rust-owned ephemeral key/value service.
+An unchanged public Promise or Effect plugin can await SDK operations and call
+`ctx.rpc(state).put/get` while its outer RPC is pending. The transport reader
+continues processing reverse replies during setup, RPC, cleanup and shutdown.
+The [public instance contract](../specs/rust-m1c-public-contract.md) and
+[fixture examples](../specs/rust-m1c-public-fixtures.md) describe the interface.
+
+`instance.open` accepts the existing mode/directory/plugins fields and returns an
+opaque instance handle. Instance-selected `rpc.call` and `agents.list` route to
+that SDK context. `instance.reload` awaits cleanup, returns a fresh handle, and
+retains Rust state/revisions; `instance.dispose` deletes state. Contexts and
+registrations are isolated, while ordinary JavaScript module globals are shared.
+The built-in service stays available while user cleanup and Effect finalizers run.
+
+The service `opencode.bridge.state` supports get/put with an instance-wide write
+revision and per-key read revision. Limits are four instances, 64 keys per
+instance, 128 UTF-8 bytes per key, and 1 MiB of serialized values per instance.
+It is not durable PluginStorage or Session state.
+
+Legacy default-host envelopes retain FIFO order, including pipelined open/RPC/
+close and EOF. Explicit ordinary requests use busy-on-contention; reload/dispose
+cancel only their targeted RPC. Close/EOF drains prior legacy work and awaits
+in-flight lifecycle operations. Pending legacy input is bounded to 32 frames and
+8 MiB; overflow terminates nonzero. RPC timeout is configurable up to 45 seconds
+(default 5); construction is limited to 60 seconds plus a separate five-second
+cleanup bound. Late completions cannot emit duplicate replies.
+
+Model/stream operations remain on the default host and reject instance selection.
+The M1b frame, stream and credential rules remain. This increment does not claim
+Rust Session Core, durable storage, Session-metadata placement, legacy adapters,
+embedded/Workerd or complete M1 compatibility.
+
+M1c qualification passed all 60 tests on the final frozen binary: 39 retained
+M0/M1a/M1b tests and 21 new callback/lifecycle tests, executed in separate
+processes. The new tests include actual 60-second construction timeout cleanup,
+continued usability of another instance, absence of late activation,
+uncooperative RPC/finalizer termination, concurrent shutdown, FIFO/EOF and both
+queue-overflow occupancy modes. See `logs/m1c-e2e-report.json` and the suite logs
+it references. Host typecheck, locked offline Rust checks/build, formatting,
+Clippy and Cargo test passed; root `bun run check` passed 35/35 tasks.
+
+The OpenRouter model-path regression also passed stream/tool/cancel with three
+calls to `mistralai/mistral-nemo`, child exit0 and no detected credential exposure
+(`logs/m1c-openrouter-live-report.json`). This live run preceded only the final
+blank-line compatibility fix; final offline suites cover the corrected binary.
+M1c qualifies this scoped instance/callback bridge, not the remaining M1 gates.
+
+### M1d: legacy custom-tool bridge
+
+Explicit `mode: "legacy"` on `open` or `instance.open` loads absolute-path
+legacy factories through the local `@opencode-ai/plugin` compatibility package.
+This increment supports `tool`, Zod argument parsing, tool context metadata,
+cooperative cancellation, and awaited `dispose`. The public RPC service
+`opencode.bridge.legacyTools` lists and executes registered tools through the
+real V2 tool registry. Public tool names retain punctuation and length.
+
+The prototype requires normal package resolution for `rust/legacy-plugin` and
+its pinned Zod 4.1.8 dependency. The qualification fixtures use local package
+links; published installation is a later deliverable. See
+`specs/rust-m1d-tester-brief.md` for the supported public contract and
+`specs/rust-m1d-public-fixtures.md` for representative unchanged plugin source.
+
+Legacy client/auth/shell APIs, before/after hooks, attachments, permission asks,
+and full legacy plugin compatibility remain outside this increment. No provider
+calls are needed for its tool/lifecycle qualification.
+
+M1d qualification passed 86 tests: 60 retained and 26 legacy cases, with actual
+suite logs in `logs/m1d-e2e-report.json`. After strengthening the successful-close
+ordering assertion, that affected case passed again (1 test, 8.767 seconds).
+The frozen representative plugin also typechecks unchanged through normal
+package resolution. Host/package typechecks, locked offline Rust checks and
+release build, and root `bun run check` (35/35 tasks) passed. Final affected
+read-only review passed. This increment made no provider calls.
+
+### M1e: legacy tool execution hooks
+
+The adapter accepts `tool.execute.before` and `tool.execute.after`, including
+hook-only plugins. Hooks run in factory-list order around an owned legacy tool's
+registered executor. Before hooks share an output container, but replacing its
+`args` field affects subsequent hooks only: execution keeps the original object,
+matching the old caller. Zod parses that original object after before hooks;
+after hooks receive the original fields rather than the parsed copy.
+
+After hooks can change output, title and metadata. Invalid output fails at the
+hook that produces it. Cancellation during a pending hook prevents subsequent
+execution stages. See `specs/rust-m1e-tester-brief.md` for exact semantics.
+These hooks cover owned legacy tools; built-in/V2 tool hooks, Session/global
+hook dispatch and the old server-bound client API remain separate work.
+
+Final M1e qualification passed 110 tests: all 86 retained tests and 24 new hook
+tests, in separate processes against the corrected host. See
+`logs/m1e-e2e-report.json` and its actual suite logs. Cancellation now reaches
+pending legacy hooks rather than merely cancelling the RPC response; the tests
+verify that later stages stay unstarted and a fresh invocation remains usable.
+Host/package and frozen public-fixture typechecks, formatting/lint, offline Rust
+checks/build and root `bun run check` (35/35 cached tasks) passed. Final affected
+read-only review passed. No provider calls or new dependencies were used.
+
+### M1f: supervisor failure and lifetime
+
+Unexpected child loss produces a sanitized HOST_FAILED and a nonzero supervisor
+exit, without replay or restart. Malformed child output is rejected with
+HOST_PROTOCOL_ERROR; valid reply/event shapes allow extra fields. Existing frame
+limits remain. Pipe writers cannot strand direct-child cleanup.
+
+On Linux, SIGINT/SIGTERM terminate and reap the owned host; SIGKILL of only the
+supervisor leaves that direct host nonrunning through pre-exec parent-death
+configuration. Forced parent death cannot promise reaping or plugin finalizers.
+Protocol close/EOF retain graceful constructor/drain/dispose ordering, including
+constructors longer than five seconds. Arbitrary plugin descendants remain
+outside supervisor ownership; no non-Linux forced-death behavior is qualified.
+
+Final qualification passed 124 tests (110 retained + 14 new), with actual logs in
+`logs/m1f-e2e-report.json`. Affected review passed. Rust locked offline checks,
+release build and host typecheck passed; no new dependencies/provider calls.
+
+### Reproducible readiness setup
+
+After the repository's frozen Bun install, run from the repository root:
+
+```sh
+bun --no-env-file rust/tools/bootstrap.ts
+bun --no-env-file rust/tools/bootstrap.ts --check
+```
+
+Bootstrap creates only the five declared development dependency links, using
+relative targets for new links. It preflights conflicts/prerequisites before
+changes; check mode is read-only. Rust is pinned to 1.85.1 with rustfmt/Clippy.
+`.github/workflows/rust.yml` wires locked/offline Rust checks, host/tool checks,
+the complete bridge/bootstrap/baseline suites and real TUI/capture proofs. The
+workflow has been locally checked; no remote CI execution is claimed.
+
+The unchanged valid TUI fixture renders through the production application at
+widths 44 and 100, exercises F6 and palette selection, and awaits cleanup exactly
+once. The old invalid named-export fixture is archived with its original bytes
+and is not counted as compatibility proof. See `logs/m1g-report.json`.
+Node graph probes preserve their original scripts and assertions; regular-file
+capture fixes the Bun/Node test transport. All 69 retained tests and six capture
+cases pass under Bun 1.4.2/Node 24.21.0 (`logs/m1h-report.json`).
+
+### Behavioral traceability and measurements
+
+```sh
+bun --no-env-file rust/tools/generate-behavior.ts --check
+bun --no-env-file rust/tools/generate-behavior.ts --stdout
+```
+
+`baseline.behavior.json` enumerates pinned public Context methods, data types,
+editors and registration lifecycles alongside declaration inventory. It records
+owners, evidence and unresolved semantics. It does not automatically qualify a
+feature because a declaration or a test reference exists. M1 proof reports are
+separate evidence; zero qualified rows in this registry is not a statement that
+no bridge tests have run. Full M0 behavioral acceptance remains open.
+
+`benchmark-baseline.ts` measures fresh TS/Rust CLI version processes and public
+SDK/bridge create-list-close operations with isolated state and no models or
+Sessions. Absolute Bun, Rust binary and host paths are required. Actual three-
+sample output is `logs/m0b-measured-final.json`; concurrency and scope limitations
+are recorded there. These are basic startup measurements, not a speedup claim
+or Rust Session Core qualification.

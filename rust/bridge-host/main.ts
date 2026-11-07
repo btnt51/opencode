@@ -1,0 +1,488 @@
+import { mkdtemp, rm } from "node:fs/promises"
+import { statSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { isAbsolute, join } from "node:path"
+import { generation } from "./generation"
+import { Console } from "node:console"
+
+// Capture the protocol writer before routing plugin and application logging.
+const output = process.stdout.write.bind(process.stdout)
+Object.assign(console, new Console(process.stderr, process.stderr))
+const temporary = await mkdtemp(join(tmpdir(), "opencode-rust-bridge-"))
+// Configuration and credentials from the invoking shell are not bridge inputs.
+const inherited = new Set([
+  "PATH",
+  "TMPDIR",
+  "TMP",
+  "TEMP",
+  "LANG",
+  "LC_ALL",
+  "TERM",
+  "NO_COLOR",
+  "SYSTEMROOT",
+  "WINDIR",
+  ...(process.argv.slice(2).join(" ") === "--allow-provider-env OPENROUTER_API_KEY" ? ["OPENROUTER_API_KEY"] : []),
+])
+for (const key of Object.keys(process.env)) {
+  if (!inherited.has(key.toUpperCase())) delete process.env[key]
+}
+process.env.HOME = temporary
+process.env.XDG_CONFIG_HOME = join(temporary, "config")
+process.env.XDG_DATA_HOME = join(temporary, "data")
+process.env.XDG_CACHE_HOME = join(temporary, "cache")
+process.env.XDG_STATE_HOME = join(temporary, "state")
+
+import { createSDK, type Active } from "./sdk"
+let active: Active | undefined
+const instances = new Map<
+  string,
+  { active: Active; mode: "promise" | "effect" | "legacy"; directory: string; plugins: string[] }
+>()
+let sequence = 0
+const pending = new Map<
+  string,
+  { resolve: (value: unknown) => void; reject: (error: unknown) => void; timer: ReturnType<typeof setTimeout> }
+>()
+class BridgeError extends Error {
+  constructor(readonly code: string) {
+    super(code)
+  }
+}
+async function reverse(method: string, instance?: string, input: unknown = null) {
+  const callID = `host-${++sequence}`
+  const result = new Promise<unknown>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      pending.delete(callID)
+      reject(new BridgeError("TIMEOUT"))
+    }, 1000)
+    pending.set(callID, { resolve, reject, timer })
+  })
+  await respond({ bridge: "m1c", kind: "call", callID, method, instance, input })
+  return result
+}
+async function handle(method: string, instance?: string) {
+  return ((await reverse(method, instance)) as { instance: string }).instance
+}
+let status = 0
+const message = (error: unknown) =>
+  error instanceof Error ? error.message || error.name : String(error) || "Unknown error"
+let writing = Promise.resolve()
+const respond = (value: unknown) => {
+  const frame = JSON.stringify(value)
+  if (Buffer.byteLength(frame) > 1048576) {
+    output('{"id":null,"ok":false,"error":{"code":"FRAME_TOO_LARGE","message":"Frame exceeds limit"}}\n', () =>
+      process.exit(1),
+    )
+    return new Promise<void>(() => {})
+  }
+  writing = writing.then(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        output(frame + "\n", (error) => (error ? reject(error) : resolve()))
+      }),
+  )
+  return writing
+}
+const failure = (id: unknown, code: string, error: unknown) =>
+  respond({ id, ok: false, error: { code, message: message(error) } })
+
+const streams = generation(respond, failure)
+async function bounded<T>(work: Promise<T>, ms = 5000): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  try {
+    return await Promise.race([
+      work,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new BridgeError("TIMEOUT")), ms)
+      }),
+    ])
+  } finally {
+    clearTimeout(timer)
+  }
+}
+const controls = new Set<Promise<void>>()
+const constructions = new Set<AbortController>()
+async function construct(
+  mode: "promise" | "effect" | "legacy",
+  directory: string,
+  plugins: string[],
+  instance?: string,
+) {
+  const abort = new AbortController()
+  constructions.add(abort)
+  let dispose: (() => Promise<void>) | undefined
+  const work = createSDK(mode, directory, plugins, temporary, instance, reverse, abort.signal, (close) => {
+    dispose = close
+  })
+  try {
+    return await bounded(work, 60000)
+  } catch (error) {
+    abort.abort()
+    const deadline = setTimeout(() => process.exit(1), 4500)
+    try {
+      await Promise.allSettled([work, dispose?.()])
+    } finally {
+      clearTimeout(deadline)
+    }
+    throw error
+  } finally {
+    constructions.delete(abort)
+  }
+}
+async function cleanup() {
+  await bounded(
+    (async () => {
+      for (const abort of constructions) abort.abort()
+      const controlled = await Promise.allSettled(controls)
+      const closing = [streams.close(), ...(active ? [active.close()] : [])]
+      active = undefined
+      for (const [instance, entry] of instances) {
+        closing.push(entry.active.close().finally(() => reverse("instance.release", instance).then(() => {})))
+        instances.delete(instance)
+      }
+      const results = await Promise.allSettled(closing)
+      if ([...controlled, ...results].some((result) => result.status === "rejected"))
+        throw new Error("Bridge cleanup failed")
+    })(),
+  )
+}
+
+async function* lines() {
+  let pending = Buffer.alloc(0)
+  for await (const chunk of process.stdin) {
+    pending = Buffer.concat([pending, Buffer.from(chunk)])
+    while (true) {
+      const end = pending.indexOf(10)
+      if (end < 0) break
+      if (end > 1048576) throw new Error("Frame exceeds limit")
+      yield pending.subarray(0, end).toString("utf8")
+      pending = pending.subarray(end + 1)
+    }
+    if (pending.length > 1048576) throw new Error("Frame exceeds limit")
+  }
+  if (pending.length) yield pending.toString("utf8")
+}
+
+type Envelope = Record<string, unknown> & { id: string | number; op: string }
+type Job = { request: Envelope; cancelled: boolean; responded: boolean; abort: AbortController; done: Promise<void> }
+let ordinary: Job | undefined
+const success = (id: unknown, result: unknown) => respond({ id, ok: true, result })
+function validOpen(request: Envelope) {
+  if (
+    !(request.mode === "promise" || request.mode === "effect" || request.mode === "legacy") ||
+    typeof request.directory !== "string" ||
+    !isAbsolute(request.directory) ||
+    !Array.isArray(request.plugins) ||
+    !request.plugins.every((path) => typeof path === "string" && isAbsolute(path))
+  )
+    return false
+  try {
+    return statSync(request.directory).isDirectory()
+  } catch {
+    return false
+  }
+}
+async function dispatch(request: Envelope, job: Job) {
+  const reply = (result: unknown) => {
+    if (job.cancelled || job.responded) return Promise.resolve()
+    job.responded = true
+    return success(request.id, result)
+  }
+  try {
+    if (request.op === "open" || request.op === "instance.open") {
+      if (!validOpen(request)) throw new BridgeError("INVALID_REQUEST")
+      if (request.op === "open" && active) throw new BridgeError("INVALID_STATE")
+      if (request.op === "instance.open" && instances.size >= 4) throw new BridgeError("LIMIT_EXCEEDED")
+      const mode = request.mode as "promise" | "effect" | "legacy"
+      const directory = request.directory as string
+      const plugins = request.plugins as string[]
+      const instance = request.op === "instance.open" ? await handle("instance.create") : undefined
+      try {
+        const sdk = await construct(mode, directory, plugins, instance)
+        if (instance) instances.set(instance, { active: sdk, mode, directory, plugins })
+        else active = sdk
+        await reply(instance ? { instance } : { mode })
+      } catch {
+        if (instance) await reverse("instance.release", instance)
+        throw new BridgeError(instance ? "INSTANCE_FAILED" : "OPEN_FAILED")
+      }
+      return
+    }
+    const selected = request.instance === undefined ? active : instances.get(request.instance as string)?.active
+    if (!selected) throw new BridgeError(request.instance === undefined ? "INVALID_STATE" : "INVALID_HANDLE")
+    const result =
+      request.op === "agents.list"
+        ? await selected.list()
+        : await bounded(
+            selected.call(request.rpcID as string, request.method as string, request.input, job.abort.signal),
+            Number(request.timeoutMs ?? 5000),
+          )
+    await reply(result)
+  } catch (error) {
+    if (!job.cancelled && !job.responded) {
+      job.responded = true
+      await failure(
+        request.id,
+        error instanceof BridgeError ? error.code : "CALL_FAILED",
+        error instanceof BridgeError ? error.code : "RPC call failed",
+      )
+    }
+    if (error instanceof BridgeError && error.code === "OPEN_FAILED") {
+      await writing
+      await rm(temporary, { recursive: true, force: true })
+      process.exit(1)
+    }
+    if (error instanceof BridgeError && error.code === "TIMEOUT") job.abort.abort()
+  }
+}
+async function control(request: Envelope, eof = false) {
+  const deadline = setTimeout(() => process.exit(1), 4500)
+  const cancelled =
+    ordinary &&
+    ordinary.request.op === "rpc.call" &&
+    typeof ordinary.request.instance === "string" &&
+    (request.op === "close" || ordinary.request.instance === request.instance)
+      ? ordinary
+      : undefined
+  if (cancelled && !cancelled.cancelled && !cancelled.responded) {
+    cancelled.cancelled = true
+    cancelled.abort.abort()
+    await failure(cancelled.request.id, "CALL_CANCELLED", "Call cancelled")
+    // SDK closure must interrupt pending handlers; otherwise terminate within the cleanup bound.
+  }
+  try {
+    if (request.op === "close") {
+      await bounded(Promise.all([cleanup(), cancelled?.done]))
+      await rm(temporary, { recursive: true, force: true })
+      if (!eof) await success(request.id, null)
+      await writing
+      process.exit(status)
+    }
+    const instance = request.instance as string
+    const entry = instances.get(instance)!
+    instances.delete(instance)
+    try {
+      await bounded(Promise.all([entry.active.close(), cancelled?.done]))
+      clearTimeout(deadline)
+      if (request.op === "instance.dispose") {
+        await reverse("instance.release", instance)
+        await success(request.id, null)
+        return
+      }
+      const replacement = await handle("instance.replace", instance)
+      try {
+        const sdk = await construct(entry.mode, entry.directory, entry.plugins, replacement)
+        instances.set(replacement, { ...entry, active: sdk })
+        await success(request.id, { instance: replacement })
+      } catch {
+        await reverse("instance.release", replacement)
+        throw new BridgeError("INSTANCE_FAILED")
+      }
+    } catch (error) {
+      await reverse("instance.release", instance).catch(() => {})
+      if (error instanceof BridgeError && error.code === "TIMEOUT") {
+        await failure(request.id, "INSTANCE_FAILED", "Instance cleanup failed")
+        await respond({ bridge: "m1c", kind: "terminal" })
+        process.exit(1)
+      }
+      throw error
+    }
+  } catch {
+    await failure(request.id, request.op === "close" ? "CLOSE_FAILED" : "INSTANCE_FAILED", "Instance operation failed")
+    if (request.op === "close") process.exit(1)
+  } finally {
+    clearTimeout(deadline)
+  }
+}
+
+const queue: { bytes: number; barrier: boolean; run: () => Promise<void> }[] = []
+let queuedBytes = 0
+let draining = false
+let admissionClosed = false
+let streamAcknowledged = false
+function enqueue(bytes: number, run: () => Promise<void>, barrier = false) {
+  if (queue.length >= 32 || queuedBytes + bytes > 8 * 1024 * 1024) {
+    admissionClosed = true
+    setTimeout(() => process.exit(1), 4500)
+    void failure(null, "LIMIT_EXCEEDED", "Pending request limit exceeded").then(() => process.exit(1))
+    return
+  }
+  queue.push({ bytes, run, barrier })
+  queuedBytes += bytes
+  void drain()
+}
+async function drain() {
+  if (draining) return
+  draining = true
+  try {
+    while (queue.length) {
+      const entry = queue[0]
+      if (!entry.barrier || ordinary?.request.op !== "rpc.call" || ordinary.request.instance === undefined)
+        await ordinary?.done
+      queue.shift()
+      queuedBytes -= entry.bytes
+      await entry.run()
+    }
+  } finally {
+    draining = false
+  }
+}
+async function execute(request: Envelope, explicit: boolean) {
+  const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
+  if (
+    !["open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "rpc.call", "close"].includes(
+      request.op,
+    ) &&
+    !model
+  ) {
+    await failure(request.id, "UNKNOWN_OP", "Unknown operation")
+    return
+  }
+  if (
+    (model && Object.hasOwn(request, "instance")) ||
+    (Object.hasOwn(request, "instance") && (typeof request.instance !== "string" || !request.instance.length)) ||
+    (request.op === "rpc.call" &&
+      (typeof request.rpcID !== "string" ||
+        !request.rpcID.length ||
+        typeof request.method !== "string" ||
+        !request.method.length ||
+        !Object.hasOwn(request, "input") ||
+        (request.timeoutMs !== undefined &&
+          (!Number.isInteger(request.timeoutMs) ||
+            Number(request.timeoutMs) < 1 ||
+            Number(request.timeoutMs) > 45000)))) ||
+    (["instance.reload", "instance.dispose"].includes(request.op) && request.instance === undefined)
+  ) {
+    await failure(request.id, "INVALID_REQUEST", "Invalid fields")
+    return
+  }
+  if ((request.op === "open" || request.op === "instance.open") && !validOpen(request)) {
+    await failure(request.id, "INVALID_REQUEST", "Invalid open fields")
+    return
+  }
+  if (request.instance !== undefined && !instances.has(request.instance as string)) {
+    await failure(request.id, "INVALID_HANDLE", "Unknown instance")
+    return
+  }
+  if (["instance.reload", "instance.dispose"].includes(request.op)) {
+    await control(request)
+    return
+  }
+  if (request.op === "close") {
+    await control(request)
+    return
+  }
+  if (model) {
+    // generation validates the operation's public fields before its state check.
+    await streams.request(request, !!active)
+    if (request.op === "stream.start") streamAcknowledged = true
+    return
+  }
+  if ((request.op === "agents.list" || request.op === "rpc.call") && request.instance === undefined && !active) {
+    await failure(request.id, "INVALID_STATE", "SDK is not open")
+    return
+  }
+  if (request.op === "open" && active) {
+    await failure(request.id, "INVALID_STATE", "SDK already open")
+    return
+  }
+  if (explicit && (ordinary || draining || queue.length)) {
+    await failure(request.id, "RESOURCE_BUSY", "Bridge is busy")
+    return
+  }
+  const job: Job = {
+    request,
+    cancelled: false,
+    responded: false,
+    abort: new AbortController(),
+    done: Promise.resolve(),
+  }
+  ordinary = job
+  job.done = dispatch(request, job).finally(() => {
+    if (ordinary === job) ordinary = undefined
+  })
+  await job.done
+}
+async function receive(line: string) {
+  if (!line.trim()) return
+  const bytes = Buffer.byteLength(line)
+  let value: unknown
+  try {
+    value = JSON.parse(line)
+  } catch {
+    if (!admissionClosed) enqueue(bytes, () => failure(null, "INVALID_REQUEST", "Expected JSON object"))
+    return
+  }
+  if (value && typeof value === "object" && "bridge" in value) {
+    const record = value as Record<string, unknown>
+    if (record.bridge === "m1c" && record.kind === "reply" && typeof record.callID === "string") {
+      const waiter = pending.get(record.callID)
+      if (!waiter) return
+      pending.delete(record.callID)
+      clearTimeout(waiter.timer)
+      if (record.ok === true) waiter.resolve(record.result)
+      else waiter.reject(new BridgeError((record.error as { code?: string })?.code ?? "INVALID_REQUEST"))
+      return
+    }
+    if (admissionClosed) return
+    if (record.bridge === "m1c" && record.kind === "eof") {
+      admissionClosed = true
+      enqueue(0, () => control({ id: "", op: "close" }, true), true)
+      return
+    }
+    enqueue(record.bridge === "invalid" && typeof record.bytes === "number" ? record.bytes : bytes, () =>
+      failure(null, "INVALID_REQUEST", "Private envelope rejected"),
+    )
+    return
+  }
+  if (admissionClosed) return
+  if (
+    !value ||
+    typeof value !== "object" ||
+    Array.isArray(value) ||
+    !("id" in value) ||
+    !(typeof value.id === "string" || Number.isSafeInteger(value.id)) ||
+    !("op" in value) ||
+    typeof value.op !== "string" ||
+    !value.op.length
+  ) {
+    enqueue(bytes, () => failure(null, "INVALID_REQUEST", "Expected id and operation"))
+    return
+  }
+  const request = value as Envelope
+  const controlOp = ["instance.reload", "instance.dispose"].includes(request.op)
+  const explicit =
+    request.op === "instance.open" ||
+    (["rpc.call", "agents.list"].includes(request.op) && Object.hasOwn(request, "instance"))
+  if (controlOp) {
+    const work = execute(request, false)
+    controls.add(work)
+    void work.finally(() => controls.delete(work))
+    return
+  }
+  if (explicit) {
+    void execute(request, true)
+    return
+  }
+  if (request.op === "stream.cancel" && !queue.length && !draining && streamAcknowledged) {
+    void execute(request, false)
+    return
+  }
+  if (request.op === "close") admissionClosed = true
+  enqueue(bytes, () => execute(request, false), request.op === "close")
+}
+try {
+  for await (const line of lines()) await receive(line)
+  if (!admissionClosed) {
+    admissionClosed = true
+    enqueue(0, () => control({ id: "", op: "close" }, true), true)
+  }
+  while (draining || ordinary) await Bun.sleep(10)
+} catch {
+  await failure(null, "FRAME_TOO_LARGE", "Frame exceeds limit")
+  status = 1
+} finally {
+  await rm(temporary, { recursive: true, force: true })
+}
+await writing
+process.exit(status)

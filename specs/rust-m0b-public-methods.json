@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "basis": "Independent public declaration/type-graph enumeration; not output of behavior generator; no runtime qualification implied",
+  "public_sources": ["@opencode/plugin:Plugin.Context", "@opencode/plugin/effect:Plugin.Context", "@opencode/plugin/tui:Plugin.Context", "@opencode/client:OpenCodeClient", "@opencode/client/promise/api", "@opencode/client/effect/api"],
+  "expansion": "Append dot plus member to group prefix; $call means prefix itself. Flatten and sort. Server groups apply independently to promise and effect.",
+  "top_level": {
+    "promise": ["app","location","options","agent","aisdk","command","event","experimental","integration","mcp","model","generate","permission","plugin","provider","reference","rpc","session","shell","skill","storage","tool","vcs","websearch","worktree"],
+    "effect": ["app","location","options","agent","aisdk","command","event","experimental","integration","mcp","model","generate","permission","plugin","provider","reference","rpc","session","shell","skill","storage","tool","vcs","websearch","worktree"],
+    "tui": ["options","location","app","renderer","client","data","attention","theme","themeMode","markdown","keymap","storage","ui"]
+  },
+  "opaque_top_level": {
+    "promise": ["app","location","options"], "effect": ["app","location","options"],
+    "tui": ["options","location","app","renderer","theme","themeMode"]
+  },
+  "server_callable_groups": {
+    "agent": ["get","list","reload","transform"], "aisdk": ["hook"],
+    "command": ["list","reload","transform"], "event": ["subscribe"],
+    "experimental.terminal": ["read"], "generate": ["text"],
+    "integration": ["command.cancel","command.connect","command.status","connect.key","connection.active","connection.resolve","get","list","oauth.cancel","oauth.complete","oauth.connect","oauth.status","reload","transform"],
+    "mcp": ["list","reload","transform"], "model": ["default","list","reload","transform"],
+    "permission": ["get","hook","list","reply"], "plugin": ["list"],
+    "provider": ["get","list","reload","transform"], "reference": ["list","reload","transform"],
+    "rpc": ["$call","register"],
+    "session": ["command","context","create","generate","get","hook","interrupt","move","prompt","switchAgent","switchModel","synthetic","update","wait"],
+    "shell": ["hook"], "skill": ["list","reload","transform"],
+    "storage": ["get","remove","scan","set"], "tool": ["hook","list","reload","transform"],
+    "vcs": ["base","branch.list","diff","get","reload","status","transform"],
+    "websearch": ["providers","query","reload","transform"],
+    "worktree": ["create","list","refresh","reload","remove","transform"]
+  },
+  "tui_callable_groups": {
+    "attention": ["notify"], "client.agent": ["get","list"], "client.command": ["list"],
+    "client.config": ["get","shells","update"], "client.credential": ["activate","remove","update"],
+    "client.debug.location": ["evict","list"], "client.event": ["subscribe"],
+    "client.experimental.persistentPty": ["connectToken","create","get","handoff","list","read","remove","shutdown","snapshot","update"],
+    "client.file": ["find","list","read","write"], "client.form": ["list"], "client.generate": ["text"],
+    "client.integration": ["command.cancel","command.connect","command.status","connect.key","get","list","oauth.cancel","oauth.complete","oauth.connect","oauth.status","wellknown.add"],
+    "client.location": ["get","reload"], "client.mcp": ["add","connect","disconnect","list","remove","resource.catalog"],
+    "client.message": ["list"], "client.migration.v1": ["status"], "client.model": ["default","list"],
+    "client.permission": ["create","get","list","reply","request.list","saved.list","saved.remove"],
+    "client.plugin": ["check","list","update"], "client.project": ["list","update"],
+    "client.provider": ["get","list"], "client.pty": ["connect.token","create","get","list","remove","update"],
+    "client.reference": ["list"], "client.rpc": ["$call","call"], "client.server": ["info"],
+    "client.session": ["active","background","command","compact","context","create","diff","environment","export","fork","form.cancel","form.create","form.get","form.list","form.reply","generate","get","import","inbox.cancel","inbox.list","inbox.update","instructions.entry.list","instructions.entry.put","instructions.entry.remove","interrupt","list","log","message.get","move","prompt","remove","revert.clear","revert.commit","revert.stage","shell","skill","stats","switchAgent","switchModel","synthetic","update","view","wait"],
+    "client.shell": ["create","get","list","output","remove"], "client.skill": ["list"],
+    "client.vcs": ["base","branch.list","diff","get","status"], "client.websearch": ["providers","query"],
+    "client.worktree": ["create","list","refresh","remove"], "data": ["listen","on"],
+    "data.location": ["default","invalidate","sync"],
+    "data.location.agent": ["invalidate","list","sync"], "data.location.command": ["invalidate","list","sync"],
+    "data.location.integration": ["invalidate","list","sync"], "data.location.mcp.resource": ["invalidate","list","sync"],
+    "data.location.mcp.server": ["invalidate","list","sync"], "data.location.model": ["invalidate","list","sync"],
+    "data.location.provider": ["invalidate","list","sync"], "data.location.reference": ["invalidate","list","sync"],
+    "data.location.skill": ["invalidate","list","sync"], "data.location.vcs": ["info","invalidate","sync"],
+    "data.project": ["get","invalidate","list","sync"], "data.project.permission": ["invalidate","list","sync"],
+    "data.session": ["cost","family","get","invalidate","list","root","status","sync"],
+    "data.session.form": ["cancel","invalidate","list","reply","sync"],
+    "data.session.message": ["get","invalidate","list","sync"], "data.session.pending": ["invalidate","list","sync"],
+    "data.session.permission": ["invalidate","list","sync"], "data.shell": ["get","invalidate","list","sync"],
+    "keymap": ["active","commands","dispatch","layer","mode.current","mode.push","pending","shortcuts"],
+    "markdown": ["registerCodeBlockRenderer"], "storage": ["memory","store"],
+    "ui.dialog": ["alert","clear","confirm","prompt","select","set","show"], "ui.format": ["path"],
+    "ui.panel": ["close","current","open"], "ui.router": ["current","navigate","register"], "ui": ["slot"],
+    "ui.tabs": ["close","enabled","focus","list","move","open"], "ui.toast": ["show"]
+  },
+  "editor_callable_groups_both_server_families": {
+    "AgentEditor": ["default","get","list","remove","update"], "CommandEditor": ["add"],
+    "IntegrationEditor": ["get","list","remove","update"], "MCPEditor": ["get","list","remove","set","update"],
+    "ModelEditor": ["default.get","default.set","get","list","provider.get","provider.list","remove","update"],
+    "ProviderEditor": ["add","get","list","models.remove","models.set","models.update","remove","update"],
+    "ReferenceEditor": ["add","get","list","remove"], "SkillEditor": ["add","get","list","remove","update"],
+    "ToolEditor": ["add","get","list","namespace","remove","update"],
+    "VcsEditor": ["add","default.get","default.set"], "WebSearchEditor": ["add","default.get","default.set"],
+    "WorktreeEditor": ["add"]
+  },
+  "registration_operations": {
+    "promise": {"Registration.dispose": "callable returning Promise<void>", "RpcRegistration.events.emit": "callable returning Promise<void>"},
+    "effect": {"Registration.dispose": "Effect value, NOT callable", "RpcRegistration.events.emit": "callable returning Effect<void,unknown>"}
+  },
+  "unresolved_boundaries": [
+    "Concrete returned RPC-port method/event names are definition-parameterized and cannot be a fixed baseline-name list.",
+    "Opaque DTO values and external renderer/theme/native-runtime capabilities are represented by public types; language/library prototypes are outside Context-owned callable list.",
+    "This manifest contains no runtime qualification, semantic error/order guarantees, or test-coverage claims."
+  ]
+}

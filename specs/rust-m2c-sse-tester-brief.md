@@ -1,0 +1,9 @@
+# Public tester brief RUST-M2C v1.3 — SSE accounting
+
+Read [public amendment M2C-08](rust-m2c-sse-public-contract.md), prior public M2C contracts/operations guide. Return focused plan first. Own only rust/e2e/test_m2c_live.py and rust/e2e/fixtures/m2c/**. No production source/search/introspection, real credentials/dotenv/external calls. Use compiled native CLI/public HTTP/SSE, temporary data, synthetic credentials and loopback provider. No runtime execution until coordinator; syntax checks allowed.
+
+Positive stop+accounting+DONE+EOF must pass. Tool_calls+accounting must execute real fixed JS echo, persist linked pair and continue. Complete successful profile should use documented accounting on stream/tool/continuation; held cancellation retains strict success,1/2/1=4 calls. Accounting must not add text delta, message, tool call or request; verify through direct native public events/history where needed. Existing empty-choice usage remains valid.
+
+Negative new text/tool fields, changed finish, missing/empty/nonobject usage, duplicate accounting, error payload, malformed frame and post-DONE data must produce PROVIDER_PROTOCOL/no later check. Valid accounting+DONE with body held open remains deadline-bound without premature completion. Construct expectations solely from the public amendment, preserving nullable accounting, exact budgets, redaction, fixture qualification=false and existing tests. No relaxing negative cases to obtain live success.
+
+Run from rust: PYTHONPATH=e2e python3 -m unittest test_m2c_live; existing absolute runtime env applies. Coordinator runs affected M2A/M2B and one credentialed qualification only after validation/review. Retain earlier failed live report; deterministic success does not establish native live qualification. Cleanup-unconfirmed static-review limitation remains.

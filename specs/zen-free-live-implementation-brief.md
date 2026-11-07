@@ -1,0 +1,14 @@
+# Implementation brief v4 Zen free rotation
+
+Supersedes v2–v3. Test-only native SDK qualification, not Rust model handles/M1b. User explicitly authorizes trying another free model after QuotaExceeded of unknown scope.
+
+- ZFL-1: CLI accepts exactly --model ID or --rotate. Fetch fresh https://opencode.ai/zen/v1/models. Eligible: chat, numeric zero input/output, absent cache or object of numeric zero prices, native api[chat-completions].base_url exactly https://opencode.ai/zen/v1 or https://opencode.ai/inference/openai/v1 (one trailing slash allowed). Rotation deduplicates/sorts eligible IDs lexically and takes six; explicit mode never falls back. No paid/historical fallback/endpoint override.
+- ZFL-2: Public native SDK, apiKey public, synthetic prompts, cache none, no tool execution/credential/config/DB/project reads, identity/account/key/IP changes or CLI workaround.
+- ZFL-3: Maximum six models/eight sequential consumed SDK inference calls/360 seconds including catalog/setup/cleanup. Each at most45s/remaining globaltime/512tokens. No retries/revisiting quota-blocked model; abort globaldeadline, never ninth call.
+- ZFL-4: Each attempted model has ordered stream/tool/cancel checks. Stream needs text+normalfinish; tool zen_probe exact {marker:ZEN_TOOL_OK}; cancellation starts firsttext/settles5s, early completion blocked and deadlineabort never passes. Close unfinishediterators beforefurthercalls, alwaysdispose.
+- ZFL-5: Classify public AIError reason tag/message/body/http.status BEFORE flattening. Exact finite classification is in public tester brief. Clear global/auth/free-tier stops; model OR unknown quota may rotate; model rate-limit may rotate, unknown rate-limit stops.
+- ZFL-6: Departed model's remaining checks block. Next model restarts from stream. Ordinary failures/other blockers stop. One model must pass all three, never combine models.
+
+One JSON object schema_version2: mode, candidate_order, budget {max_models:6,max_sdk_inference_attempts:8,max_elapsed_seconds:360}, requests_attempted, results, status, stop_reason, qualified_model, rust_model_handle_support_qualified:false. Each model result has model/endpoint/count/status and three {name,status,reason,error} checks. Error null or sanitized {tag,http_status,scope:model|global|unknown,category}. Pass reason null, other reasons nonempty. Exit0 only a same-model full pass; invalid/preflight/ordinary failures fail, restrictions/budgets block unless later fully qualified. Never raw evidence/headers/stacks.
+
+Production writes NONE. Tester owns rust/e2e/zen-live-smoke.ts, rust/e2e/zen-live-policy.ts, rust/e2e/tests/zen-live-*. Coordinator briefs/reports/livecalls. Preserve unrelatedwork. Offline policy tests, argument checks, focused validation and independent pre-live/final review. Prior report cannot establish scope retroactively; new output records classified evidence. Public SDK APIs from addendum remain applicable; its old blanket quota stop is superseded.

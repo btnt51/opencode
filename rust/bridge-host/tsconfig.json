@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["../../packages/sdk/node_modules/@types/bun"],
+    "noUncheckedIndexedAccess": false,
+    "paths": {
+      "@opencode/sdk": ["../../packages/sdk/src/index.ts"],
+      "@opencode/sdk/effect": ["../../packages/sdk/src/effect/index.ts"],
+      "effect": ["../../packages/sdk/node_modules/effect/dist/index"],
+      "@opencode/ai/*": ["../../packages/ai/src/*.ts"]
+    }
+  },
+  "include": ["*.ts"]
+}

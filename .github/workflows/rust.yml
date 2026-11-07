@@ -1,0 +1,119 @@
+name: rust
+
+on:
+  push:
+    branches: [v2]
+  pull_request:
+    branches: [v2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      OPENCODE_RUST_BIN: ${{ github.workspace }}/rust/target/release/opencode-rust
+      OPENCODE_BRIDGE_HOST: ${{ github.workspace }}/rust/bridge-host/main.ts
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+      - name: Setup Bun
+        uses: ./.github/actions/setup-bun
+        with:
+          bun-version: "1.4.2"
+      - name: Resolve Bun executable
+        run: echo "OPENCODE_BUN=$(realpath "$(command -v bun)")" >> "$GITHUB_ENV"
+      - name: Bootstrap fixture dependencies
+        run: |
+          mkdir -p rust/logs
+          set -o pipefail
+          bun run rust/tools/bootstrap.ts 2>&1 | tee rust/logs/bootstrap.log
+          bun run rust/tools/bootstrap.ts --check 2>&1 | tee -a rust/logs/bootstrap.log
+      - name: Fetch locked Rust dependencies and pinned toolchain
+        working-directory: rust
+        run: |
+          set -o pipefail
+          rustup show active-toolchain 2>&1 | tee logs/toolchain.log
+          cargo fetch --locked 2>&1 | tee logs/fetch.log
+      - name: Offline Rust checks and release build
+        working-directory: rust
+        run: |
+          set -o pipefail
+          cargo fmt --all -- --check 2>&1 | tee logs/fmt.log
+          cargo check --locked --offline --workspace --all-targets 2>&1 | tee logs/check.log
+          cargo clippy --locked --offline --workspace --all-targets -- -D warnings 2>&1 | tee logs/clippy.log
+          cargo test --locked --offline --workspace 2>&1 | tee logs/test.log
+          cargo build --locked --offline --release 2>&1 | tee logs/release.log
+      - name: Typecheck Rust host and legacy package
+        run: |
+          set -o pipefail
+          bun run --cwd rust/bridge-host typecheck 2>&1 | tee rust/logs/host-typecheck.log
+          bun run --cwd rust/legacy-plugin typecheck 2>&1 | tee rust/logs/legacy-typecheck.log
+          bun node_modules/@typescript/native-preview/bin/tsgo.js --noEmit --skipLibCheck --ignoreConfig --strict --target ESNext --module Preserve --moduleResolution Bundler --types bun --typeRoots "$GITHUB_WORKSPACE/packages/sdk/node_modules/@types" rust/tools/bootstrap.ts 2>&1 | tee rust/logs/bootstrap-typecheck.log
+      - name: Typecheck M0B tools and Node capture helper
+        run: |
+          set -o pipefail
+          bun node_modules/@typescript/native-preview/bin/tsgo.js --noEmit --skipLibCheck --ignoreConfig --strict --target ESNext --module Preserve --moduleResolution Bundler --allowImportingTsExtensions --types bun --typeRoots "$GITHUB_WORKSPACE/packages/sdk/node_modules/@types" rust/tools/generate-behavior.ts rust/tools/benchmark-baseline.ts rust/tools/benchmark-cli-worker.ts rust/tools/benchmark-sdk-worker.ts 2>&1 | tee rust/logs/m0b-typecheck.log
+          bun node_modules/@typescript/native-preview/bin/tsgo.js --noEmit --skipLibCheck --ignoreConfig --strict --target ESNext --module Preserve --moduleResolution Bundler --lib ESNext --types bun --typeRoots "$GITHUB_WORKSPACE/packages/sdk/node_modules/@types" packages/tui/test/fixture/node-capture.ts 2>&1 | tee rust/logs/node-capture-typecheck.log
+      - name: Check baseline inventory
+        run: |
+          set -o pipefail
+          bun run rust/tools/generate-inventory.ts --check 2>&1 | tee rust/logs/inventory.log
+          bun run rust/tools/generate-behavior.ts --check 2>&1 | tee rust/logs/behavior.log
+      - name: Canonical repository checks
+        run: |
+          set -o pipefail
+          bun run check 2>&1 | tee rust/logs/bun-check.log
+      - name: Bridge and bootstrap suites
+        working-directory: rust
+        env:
+          PYTHONPATH: e2e
+        run: |
+          set -o pipefail
+          python3 -m unittest test_m0b_baseline test_cli_inventory test_bridge_m1a test_m1b_bridge test_m1c_bridge test_m1d_legacy test_m1e_legacy_hooks test_m1f_supervisor test_m1g_bootstrap 2>&1 | tee logs/bridge.log
+      - name: Experimental Rust agent suite
+        working-directory: rust
+        env:
+          PYTHONPATH: e2e
+        run: |
+          set -o pipefail
+          python3 -m unittest test_m2a_agent 2>&1 | tee logs/m2a-agent.log
+      - name: Experimental Rust HTTP adapter suite
+        working-directory: rust
+        env:
+          PYTHONPATH: e2e
+        run: |
+          set -o pipefail
+          python3 -m unittest test_m2b_http 2>&1 | tee logs/m2b-http.log
+      - name: Typecheck native OpenRouter harness
+        run: |
+          set -o pipefail
+          bun node_modules/@typescript/native-preview/bin/tsgo.js --noEmit --skipLibCheck --ignoreConfig --strict --target ESNext --module Preserve --moduleResolution Bundler --allowImportingTsExtensions --types bun --typeRoots "$GITHUB_WORKSPACE/packages/sdk/node_modules/@types" rust/tools/m2c-live.ts 2>&1 | tee rust/logs/m2c-typecheck.log
+      - name: Native OpenRouter harness fixtures
+        working-directory: rust
+        env:
+          PYTHONPATH: e2e
+        run: |
+          set -o pipefail
+          python3 -m unittest test_m2c_live 2>&1 | tee logs/m2c-fixtures.log
+      - name: Production TUI plugin proof
+        working-directory: packages/tui
+        run: |
+          set -o pipefail
+          bun test --timeout 60000 test/rust-m1g-plugin.test.tsx test/rust-m1h-node-capture.test.ts 2>&1 | tee ../../rust/logs/tui.log
+      - name: Retain readiness logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: rust-readiness-${{ github.run_attempt }}
+          path: rust/logs
+          if-no-files-found: ignore
+          retention-days: 7
