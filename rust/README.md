@@ -508,3 +508,15 @@ Sessions. Absolute Bun, Rust binary and host paths are required. Actual three-
 sample output is `logs/m0b-measured-final.json`; concurrency and scope limitations
 are recorded there. These are basic startup measurements, not a speedup claim
 or Rust Session Core qualification.
+
+### HTTP declaration reconciliation (M0C)
+
+`bun --no-env-file rust/tools/reconcile-http.ts --check` verifies
+`baseline.http.json` against immutable baseline OpenAPI and audit blobs.
+`--stdout` prints the deterministic report; `--output /absolute/path` selects a
+write/check destination. The audit header's 139 is historical: its 140 table rows
+contain 136 routes and four removed placeholders. OpenAPI has 136 operations on
+113 paths, but only 134 exact method/path/operation-ID tuples match. OpenAPI-only
+entries are fs write and location reload; audit-only entries are GET/PATCH config
+preferences. Equal counts do not establish parity. This does not qualify assembled
+server routes, live behavior, consumers or Rust implementation; full M0 stays open.

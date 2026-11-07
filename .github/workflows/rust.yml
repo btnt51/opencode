@@ -61,13 +61,14 @@ jobs:
       - name: Typecheck M0B tools and Node capture helper
         run: |
           set -o pipefail
-          bun node_modules/@typescript/native-preview/bin/tsgo.js --noEmit --skipLibCheck --ignoreConfig --strict --target ESNext --module Preserve --moduleResolution Bundler --allowImportingTsExtensions --types bun --typeRoots "$GITHUB_WORKSPACE/packages/sdk/node_modules/@types" rust/tools/generate-behavior.ts rust/tools/benchmark-baseline.ts rust/tools/benchmark-cli-worker.ts rust/tools/benchmark-sdk-worker.ts 2>&1 | tee rust/logs/m0b-typecheck.log
+          bun node_modules/@typescript/native-preview/bin/tsgo.js --noEmit --skipLibCheck --ignoreConfig --strict --target ESNext --module Preserve --moduleResolution Bundler --allowImportingTsExtensions --types bun --typeRoots "$GITHUB_WORKSPACE/packages/sdk/node_modules/@types" rust/tools/generate-behavior.ts rust/tools/benchmark-baseline.ts rust/tools/benchmark-cli-worker.ts rust/tools/benchmark-sdk-worker.ts rust/tools/reconcile-http.ts 2>&1 | tee rust/logs/m0b-typecheck.log
           bun node_modules/@typescript/native-preview/bin/tsgo.js --noEmit --skipLibCheck --ignoreConfig --strict --target ESNext --module Preserve --moduleResolution Bundler --lib ESNext --types bun --typeRoots "$GITHUB_WORKSPACE/packages/sdk/node_modules/@types" packages/tui/test/fixture/node-capture.ts 2>&1 | tee rust/logs/node-capture-typecheck.log
       - name: Check baseline inventory
         run: |
           set -o pipefail
           bun run rust/tools/generate-inventory.ts --check 2>&1 | tee rust/logs/inventory.log
           bun run rust/tools/generate-behavior.ts --check 2>&1 | tee rust/logs/behavior.log
+          bun --no-env-file rust/tools/reconcile-http.ts --check 2>&1 | tee rust/logs/http-reconciliation.log
       - name: Canonical repository checks
         run: |
           set -o pipefail
@@ -78,7 +79,7 @@ jobs:
           PYTHONPATH: e2e
         run: |
           set -o pipefail
-          python3 -m unittest test_m0b_baseline test_cli_inventory test_bridge_m1a test_m1b_bridge test_m1c_bridge test_m1d_legacy test_m1e_legacy_hooks test_m1f_supervisor test_m1g_bootstrap 2>&1 | tee logs/bridge.log
+          python3 -m unittest test_m0c_http test_m0b_baseline test_cli_inventory test_bridge_m1a test_m1b_bridge test_m1c_bridge test_m1d_legacy test_m1e_legacy_hooks test_m1f_supervisor test_m1g_bootstrap 2>&1 | tee logs/bridge.log
       - name: Experimental Rust agent suite
         working-directory: rust
         env:
