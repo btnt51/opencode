@@ -77,7 +77,7 @@ Bun compatibility host — предлагаемая граница исполн�
 
 `packages/opencode`, старый `CONTEXT.md` и старая System Context registry не описывают текущую архитектуру. Их сведения допускаются только в явно обозначенном разделе совместимости со старой версией.
 
-В committed `packages/protocol/openapi.json` подсчитано 136 HTTP operations на 113 paths. `V2_HTTP_API_AUDIT.md` сообщает 139 endpoints: M0 должен согласовать этот снимок, текущий assembled HttpApi, custom transports и реальных потребителей. Число в audit-документе не используется как доказательство полноты. M0C добавляет воспроизводимое сопоставление этих двух закреплённых деклараций: `rust/baseline.http.json`, команда `bun --no-env-file rust/tools/reconcile-http.ts --check`. Отчёт сохраняет расхождения по точным method/path/operation ID; проверка assembled runtime, custom transports и потребителей остаётся открытой.
+В committed `packages/protocol/openapi.json` подсчитано 136 HTTP operations на 113 paths. `V2_HTTP_API_AUDIT.md` сообщает 139 endpoints: M0 должен согласовать этот снимок, текущий assembled HttpApi, custom transports и реальных потребителей. Число в audit-документе не используется как доказательство полноты. M0C добавляет воспроизводимое сопоставление этих двух закреплённых деклараций: `rust/baseline.http.json`, команда `bun --no-env-file rust/tools/reconcile-http.ts --check`. Отчёт сохраняет расхождения по точным method/path/operation ID; M0D добавляет безопасную проверку реальной сборки fetch-приложения: `bun --no-env-file rust/tools/probe-http-runtime.ts --run`. Проверяются runtime OpenAPI, граница route/auth с unknown-контролем, info и начало event SSE; доменная семантика, websocket upgrades и потребители остаются открытыми.
 
 ## Целевая схема
 

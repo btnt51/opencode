@@ -520,3 +520,13 @@ contain 136 routes and four removed placeholders. OpenAPI has 136 operations on
 entries are fs write and location reload; audit-only entries are GET/PATCH config
 preferences. Equal counts do not establish parity. This does not qualify assembled
 server routes, live behavior, consumers or Rust implementation; full M0 stays open.
+
+### Assembled HTTP baseline probe (M0D)
+
+`bun --no-env-file rust/tools/probe-http-runtime.ts --run` builds the actual
+TypeScript fetch application in isolated temporary state without a TCP listener
+or provider requests. It compares runtime-served OpenAPI tuples with the pinned
+baseline and probes route authorization, info, unknown routes and event SSE.
+The unknown-route control distinguishes route authorization from a global auth
+guard. The report does not qualify domain semantics, websocket upgrades, consumers
+or Rust parity; full M0 remains open.

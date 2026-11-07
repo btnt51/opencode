@@ -63,6 +63,8 @@ jobs:
           set -o pipefail
           bun node_modules/@typescript/native-preview/bin/tsgo.js --noEmit --skipLibCheck --ignoreConfig --strict --target ESNext --module Preserve --moduleResolution Bundler --allowImportingTsExtensions --types bun --typeRoots "$GITHUB_WORKSPACE/packages/sdk/node_modules/@types" rust/tools/generate-behavior.ts rust/tools/benchmark-baseline.ts rust/tools/benchmark-cli-worker.ts rust/tools/benchmark-sdk-worker.ts rust/tools/reconcile-http.ts 2>&1 | tee rust/logs/m0b-typecheck.log
           bun node_modules/@typescript/native-preview/bin/tsgo.js --noEmit --skipLibCheck --ignoreConfig --strict --target ESNext --module Preserve --moduleResolution Bundler --lib ESNext --types bun --typeRoots "$GITHUB_WORKSPACE/packages/sdk/node_modules/@types" packages/tui/test/fixture/node-capture.ts 2>&1 | tee rust/logs/node-capture-typecheck.log
+      - name: Typecheck assembled HTTP probe
+        run: bun node_modules/@typescript/native-preview/bin/tsgo.js -p rust/tools/tsconfig.http-runtime.json
       - name: Check baseline inventory
         run: |
           set -o pipefail
@@ -79,7 +81,7 @@ jobs:
           PYTHONPATH: e2e
         run: |
           set -o pipefail
-          python3 -m unittest test_m0c_http test_m0b_baseline test_cli_inventory test_bridge_m1a test_m1b_bridge test_m1c_bridge test_m1d_legacy test_m1e_legacy_hooks test_m1f_supervisor test_m1g_bootstrap 2>&1 | tee logs/bridge.log
+          python3 -m unittest test_m0d_runtime test_m0c_http test_m0b_baseline test_cli_inventory test_bridge_m1a test_m1b_bridge test_m1c_bridge test_m1d_legacy test_m1e_legacy_hooks test_m1f_supervisor test_m1g_bootstrap 2>&1 | tee logs/bridge.log
       - name: Experimental Rust agent suite
         working-directory: rust
         env:
