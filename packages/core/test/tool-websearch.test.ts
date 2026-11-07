@@ -4,6 +4,8 @@ import type { HttpClientError } from "effect/unstable/http"
 import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
 import { LayerNode } from "@opencode/util/effect/layer-node"
 import { Permission } from "@opencode/core/permission"
+import { Location } from "@opencode/core/location"
+import { Sandbox } from "@opencode/core/sandbox"
 import { KV } from "@opencode/core/kv"
 import { Form } from "@opencode/core/form"
 import { WebSearch } from "@opencode/core/websearch"
@@ -19,6 +21,7 @@ import { permissionLayer } from "./lib/permission"
 import { toolIdentity, executeTool, registerToolPlugin, toolDefinitions } from "./lib/tool"
 import { webSearchHost } from "./plugin/host"
 import { TestWebSearch } from "./lib/websearch"
+import { tempLocationLayer } from "./fixture/location"
 
 const webSearchToolNode = makeLocationNode({
   name: "test/websearch-tool-plugin",
@@ -28,7 +31,7 @@ const webSearchToolNode = makeLocationNode({
       yield* registerToolPlugin(WebSearchTool.Plugin, { websearch: webSearchHost(websearch) })
     }),
   ),
-  deps: [Tool.node, Permission.node, WebSearch.node, Form.node],
+  deps: [Tool.node, Permission.node, WebSearch.node, Form.node, Sandbox.node],
 })
 
 const sessionID = Session.ID.make("ses_websearch_test")
@@ -91,6 +94,7 @@ const setup = Effect.gen(function* () {
         }),
       ),
       Image.node.replace(imagePassthrough),
+      Location.node.replace(tempLocationLayer),
     ]),
   )
   return Object.assign(fixture, { websearch, kv, registry: Context.get(context, Tool.Service) })

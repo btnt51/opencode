@@ -10,7 +10,9 @@ import { FileSystem } from "@opencode/core/filesystem"
 import { Location } from "@opencode/core/location"
 import { FileAccess } from "@opencode/core/file-access"
 import { Permission } from "@opencode/core/permission"
+import { Sandbox } from "@opencode/core/sandbox"
 import { Ripgrep } from "@opencode/core/ripgrep"
+import { RipgrepBinary } from "@opencode/core/ripgrep/binary"
 import { AbsolutePath } from "@opencode/core/schema"
 import { Session } from "@opencode/core/session"
 import { GlobTool } from "@opencode/core/tool/plugin/glob"
@@ -25,14 +27,16 @@ import { executeTool, registerToolPlugin, toolIdentity } from "./lib/tool"
 const globToolNode = makeLocationNode({
   name: "test/glob-tool-plugin",
   layer: Layer.effectDiscard(registerToolPlugin(GlobTool.Plugin)),
-  deps: [Tool.node, Environment.node, Ripgrep.node, Location.node, FileAccess.node, Permission.node],
+  deps: [Tool.node, Environment.node, Ripgrep.node, Location.node, FileAccess.node, Permission.node, Sandbox.node],
 })
 const grepToolNode = makeLocationNode({
   name: "test/grep-tool-plugin",
   layer: Layer.effectDiscard(registerToolPlugin(GrepTool.Plugin)),
-  deps: [Tool.node, Environment.node, Ripgrep.node, Location.node, FileAccess.node, Permission.node],
+  deps: [Tool.node, Environment.node, Ripgrep.node, Location.node, FileAccess.node, Permission.node, Sandbox.node],
 })
 const sessionID = Session.ID.make("ses_search_tool_test")
+const executable = Bun.which("rg")
+if (!executable) throw new Error("Search tests require an installed rg executable")
 
 const withTools = <A, E, R>(
   directory: string,
@@ -55,6 +59,9 @@ const withTools = <A, E, R>(
                 assertions?.push(input)
               }),
           }),
+        ),
+        RipgrepBinary.node.replace(
+          Layer.succeed(RipgrepBinary.Service, RipgrepBinary.Service.of({ filepath: Effect.succeed(executable) })),
         ),
       ]),
     ),

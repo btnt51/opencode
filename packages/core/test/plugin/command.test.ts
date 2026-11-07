@@ -10,6 +10,7 @@ import { AbsolutePath } from "@opencode/core/schema"
 import { Session } from "@opencode/schema/session"
 import { SessionInbox } from "@opencode/schema/session-inbox"
 import { SessionMessage } from "@opencode/schema/session-message"
+import { Skill } from "@opencode/schema/skill"
 import { LayerNode } from "@opencode/util/effect/layer-node"
 import { DateTime } from "effect"
 import { emptyMcpLayer } from "../fixture/mcp"
@@ -101,7 +102,7 @@ describe("CommandPlugin.Plugin", () => {
             text: 'ship "quoted"\n$& $1 $ARGUMENTS',
             files: [{ uri: "file:///tmp/requirements.md" }],
             agents: [{ name: "reviewer" }],
-            skills: [{ id: "testing" }],
+            skills: [{ id: Skill.ID.make("testing") }],
           },
           delivery: "queue",
         },

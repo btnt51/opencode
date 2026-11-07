@@ -5,6 +5,7 @@ import { ConfigNotification } from "@opencode/schema/config/notification"
 import { Location } from "@opencode/schema/location"
 import { Project } from "@opencode/schema/project"
 import { Session } from "@opencode/schema/session"
+import { AbsolutePath } from "@opencode/core/schema"
 import { Schema } from "effect"
 import { Effect, Ref } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/unstable/http"
@@ -198,7 +199,7 @@ function message(kind: Notification.Kind): Notification.Message {
       id: Session.ID.make("ses_test"),
       title: "Test",
       projectID: Project.ID.make("prj_test"),
-      location: Location.Ref.make({ directory: "/tmp/project" }),
+      location: Location.Ref.make({ directory: AbsolutePath.make("/tmp/project") }),
     },
   }
 }

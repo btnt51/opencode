@@ -5,7 +5,7 @@ import { Effect } from "effect"
 import { SandboxNetwork } from "@opencode/core/sandbox/network"
 
 describe("restricted network endpoint policy", () => {
-  const policy = {
+  const policy: SandboxNetwork.Policy = {
     allow: [
       { host: "github.com.", ports: [443] },
       { host: "bücher.example", ports: [443], includeSubdomains: true },
@@ -63,7 +63,7 @@ describe("restricted network broker", () => {
               return new Promise((resolve, reject) =>
                 net
                   .connect(port, "127.0.0.1")
-                  .once("connect", function () {
+                  .once("connect", function (this: net.Socket) {
                     resolve(this)
                   })
                   .once("error", reject),
@@ -76,7 +76,7 @@ describe("restricted network broker", () => {
             const chunks: Buffer[] = []
             net
               .connect(broker.socket)
-              .once("connect", function () {
+              .once("connect", function (this: net.Socket) {
                 this.write(value)
               })
               .on("data", (chunk) => chunks.push(chunk))
