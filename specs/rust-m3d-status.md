@@ -1,36 +1,62 @@
 # M3D shared logical-Step recovery
 
-2026-11-08: isolated production candidate and independent test drafts under
-construction. No M3D formatting, compilation, typechecks or behavioral tests have
-run. No implementation acceptance is claimed.
+2026-11-08: implementation candidate passes component and focused cancellation
+checks. Full native/retained qualification and final review remain pending.
+This does not complete M3D or the Rust migration.
 
-Contracts: [implementation brief v1.4](rust-m3d-implementation-brief.md),
-[public tester brief v1.4](rust-m3d-tester-brief.md),
-[public interface schedule v1.2](rust-m3d-public-contract.md). Independent planning
-review approved cancellation/error precedence, durable retry-decision admission
-and invalid-delay fallback encoding. This is contract approval only.
+Contracts: [implementation brief v1.5](rust-m3d-implementation-brief.md),
+[public tester brief v1.5](rust-m3d-tester-brief.md),
+[public schedule v1.3](rust-m3d-public-contract.md),
+[fixture authoring](rust-m3d-public-fixtures.md) and
+[public testcase corrections](rust-m3d-public-test-corrections.md).
 
-Worktree `/tmp/opencode-rust-continuation`, branch `rust-continuation`, based on
-`65fc91ef94`; source edits are isolated from the frozen M3C candidate. The original
-worktree and its binary/tests/runtime/dependencies remain unchanged. Builds,
-checks, runtime execution and dependency operations remain prohibited until root
-confirms both frozen qualification jobs terminal. Integration/acceptance still
-requires successful M3C qualification.
+## Candidate and boundaries
 
-Rust owner has written exported `session_step`, actual native logical-runner
-integration and persisted per-Session plugin-selection plumbing. Pre-hook durable
-decision checkpoints have been corrected under the amended contract. Separate TS
-owner has drafted SDK-backed scoped retry dispatch and transformed echo execution
-using real V2 hooks. Both remain uncompiled/unreviewed production candidates.
+Worktree /tmp/opencode-rust-continuation, branch rust-continuation. Initial
+source checkpoint e2d3b1e49b was explicitly unvalidated. Subsequent corrections
+preserve terminal attempt deadlines, settle incomplete echo arguments with linked
+TOOL_FAILED results, and cancel retry requests without disposing SDK instances.
+Native logical execution uses shared run_step; physical/legacy behavior remains
+a required regression gate.
 
-Fresh-context public tester supplied a plan and initial dedicated Rust/Python test
-drafts. Coverage is incomplete; approved public launch documentation and opaque
-fixture references have been supplied. No production source/private reports were
-sent to tester. All test results are pending, not passing by assumption.
+Experimental M3C was independently accepted in a54721f885 after all364 Python
+regressions,16 Rust callback tests and8 TUI/Node proofs plus Rust/Bun checks.
+Both original frozen jobs are terminal and their build/runtime restriction is
+lifted. Original qualified release remains untouched at SHA256
+92f847ab5ec23bb2488d2e2e60bf4f7cec791f590e0da26fb0c939ec6b913701.
 
-Next gates: finish source and public test coverage, provision isolated dependencies
-after the freeze, run new and retained checks, correct public failures through
-owners and independently review the final diff. Preserve physical/legacy behavior,
-shared Session coordination and old-profile recovery. Continuation/retry work does
-not close Instructions, actual compaction, Responses/WebSocket adapters, controls,
-jobs or broad plugin-domain parity, nor the full Rust migration.
+## Actual M3D checks
+
+- Production-only locked/offline Cargo check passed after D1/D2/D3 corrections.
+- Workspace cargo fmt --all -- --check passed after owner-scoped formatting.
+- Public Rust driver suite:20 passed,0 failed,0 ignored,0.02s execution
+  (52.60s compilation), exit0; /tmp/m3d-public-driver-r3.log. Subsequent test
+  changes were formatting only. Earlier invalid overflow fixture used delay0;
+  that run passed18 cases then hung and was intentionally terminated. Corrected
+  input uses delay2 at u64::MAX-1, with bounded waits and separate zero-delay case.
+- Host typecheck passed, including owner's post-cancellation check. Initial
+  focused checks exposed missing filtered-install module/type links; corrected
+  environment resolves SDK/plugin imports to their own worktree packages.
+- Isolated release build passed in1m46s; /tmp/m3d-release-r1.log. Release SHA256:
+  e2bc0dbe5393811754e73656d65fbeec3b814a035c4c77b144af003a7fb634b3.
+- Direct host and native Effect cancellation:2 passed in19.785s, exit0;
+  /tmp/m3d-retry-cancellation-native-r2.log. First attempt failed during plugin
+  opening because copied temporary fixtures lacked public package resolution;
+  tester added per-fixture dependency links and explicit setup assertions.
+
+Fresh public test owners received only public contracts/observations, never
+production reports/diffs. All four legacy SQLite artifacts were copied opaquely;
+no SQLite inspection or editing. Full-suite results remain unproven.
+
+## Remaining gates
+
+Run full new native/HTTP/restart/plugin corpus, retained suites, all-target
+Clippy with warnings denied, workspace tests, affected SDK/tool typechecks,
+canonical full Bun check and final independent review. Fix failures through their
+owners; no assertion weakening. Benchmark provenance still requires a genuine
+pinned baseline separate from edited target SDK sources; do not waive its guard.
+
+Instructions, actual compaction strategies, Responses/WebSocket transports,
+controls, jobs, broad plugin-domain parity, full M0/M2/M3, data migration and
+release readiness remain open. All current provider tests are synthetic loopback;
+no paid/external provider calls or user profiles.

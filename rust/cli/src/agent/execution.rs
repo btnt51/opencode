@@ -333,7 +333,16 @@ impl Adapter {
                     .unwrap_or(0),
             ));
             let result = if self.c.logical {
-                execute(self.c.clone(),self.db.clone(),self.bridge.clone(),self.client.clone(),s,&root,(count.clone(),request.cancel.clone())).await
+                execute(
+                    self.c.clone(),
+                    self.db.clone(),
+                    self.bridge.clone(),
+                    self.client.clone(),
+                    s,
+                    &root,
+                    (count.clone(), request.cancel.clone()),
+                )
+                .await
             } else {
                 tokio::select! {
                     result=execute(self.c.clone(),self.db.clone(),self.bridge.clone(),self.client.clone(),s,&root,(count.clone(),request.cancel.clone()))=>result,
@@ -607,18 +616,45 @@ impl Engine {
         }
         let s = r["sessionID"].as_str().unwrap();
         if op == "session.create" {
-            let selected = match r.get("plugins") { Some(value) => validate_selection(value)?, None => self.adapter.c.plugins.clone() };
-            let exists = self.adapter.db.lock().unwrap().query_row("SELECT id FROM sessions WHERE id=?", [s], |row| row.get::<_,String>(0)).optional().map_err(|_| "STORAGE_FAILED")?.is_some();
+            let selected = match r.get("plugins") {
+                Some(value) => validate_selection(value)?,
+                None => self.adapter.c.plugins.clone(),
+            };
+            let exists = self
+                .adapter
+                .db
+                .lock()
+                .unwrap()
+                .query_row("SELECT id FROM sessions WHERE id=?", [s], |row| {
+                    row.get::<_, String>(0)
+                })
+                .optional()
+                .map_err(|_| "STORAGE_FAILED")?
+                .is_some();
             if !exists {
-                self.adapter.bridge.lock().await.instance(&self.adapter.c, &selected).await?;
+                self.adapter
+                    .bridge
+                    .lock()
+                    .await
+                    .instance(&self.adapter.c, &selected)
+                    .await?;
                 let db = self.adapter.db.lock().unwrap();
-                db.execute_batch("SAVEPOINT create_session;").map_err(|_| "STORAGE_FAILED")?;
+                db.execute_batch("SAVEPOINT create_session;")
+                    .map_err(|_| "STORAGE_FAILED")?;
                 let saved = (|| {
-                    db.execute("INSERT INTO sessions(id) VALUES (?)", [s]).map_err(|_| "STORAGE_FAILED")?;
-                    db.execute("INSERT INTO plugin_selections VALUES (?,?)", params![s,selected.to_string()]).map_err(|_| "STORAGE_FAILED")?;
-                    db.execute_batch("RELEASE create_session;").map_err(|_| "STORAGE_FAILED")
+                    db.execute("INSERT INTO sessions(id) VALUES (?)", [s])
+                        .map_err(|_| "STORAGE_FAILED")?;
+                    db.execute(
+                        "INSERT INTO plugin_selections VALUES (?,?)",
+                        params![s, selected.to_string()],
+                    )
+                    .map_err(|_| "STORAGE_FAILED")?;
+                    db.execute_batch("RELEASE create_session;")
+                        .map_err(|_| "STORAGE_FAILED")
                 })();
-                if saved.is_err() { let _ = db.execute_batch("ROLLBACK TO create_session; RELEASE create_session;"); }
+                if saved.is_err() {
+                    let _ = db.execute_batch("ROLLBACK TO create_session; RELEASE create_session;");
+                }
                 saved?;
             }
             return Ok(Some(json!({"sessionID":s})));

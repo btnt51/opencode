@@ -166,7 +166,15 @@ async function* lines() {
 }
 
 type Envelope = Record<string, unknown> & { id: string | number; op: string }
-type Job = { request: Envelope; cancelled: boolean; responded: boolean; abort: AbortController; done: Promise<void> }
+type Job = {
+  request: Envelope
+  cancelled: boolean
+  responded: boolean
+  abort: AbortController
+  settled: Promise<void>
+  acknowledgements: Promise<void>
+  done: Promise<void>
+}
 let ordinary: Job | undefined
 const success = (id: unknown, result: unknown) => respond({ id, ok: true, result })
 function validOpen(request: Envelope) {
@@ -249,6 +257,45 @@ async function dispatch(request: Envelope, job: Job) {
     }
     if (error instanceof BridgeError && error.code === "TIMEOUT") job.abort.abort()
   }
+}
+async function cancelRetry(request: Envelope) {
+  if (
+    !(typeof request.requestID === "string" || Number.isSafeInteger(request.requestID)) ||
+    request.id === request.requestID
+  ) {
+    await failure(request.id, "INVALID_REQUEST", "Invalid fields")
+    return
+  }
+  const job = ordinary
+  if (
+    !job ||
+    job.request.op !== "session.retry" ||
+    job.request.id !== request.requestID ||
+    (job.responded && !job.cancelled)
+  ) {
+    await success(request.id, { cancelled: false })
+    return
+  }
+  const accepting = !job.cancelled
+  if (accepting) {
+    job.cancelled = true
+    job.abort.abort()
+  }
+  // Keep the ordinary slot through cleanup, the original reply and ordered acknowledgements.
+  job.acknowledgements = job.acknowledgements.then(async () => {
+    const deadline = setTimeout(() => process.exit(1), 4500)
+    try {
+      await job.settled
+      if (accepting) {
+        job.responded = true
+        await failure(job.request.id, "CALL_FAILED", "RPC call failed")
+      }
+      await success(request.id, { cancelled: accepting })
+    } finally {
+      clearTimeout(deadline)
+    }
+  })
+  await job.acknowledgements
 }
 async function control(request: Envelope, eof = false) {
   const deadline = setTimeout(() => process.exit(1), 4500)
@@ -414,12 +461,24 @@ async function execute(request: Envelope, explicit: boolean) {
     cancelled: false,
     responded: false,
     abort: new AbortController(),
+    settled: Promise.resolve(),
+    acknowledgements: Promise.resolve(),
     done: Promise.resolve(),
   }
   ordinary = job
-  job.done = dispatch(request, job).finally(() => {
-    if (ordinary === job) ordinary = undefined
-  })
+  job.settled = dispatch(request, job)
+  job.done = (async () => {
+    try {
+      await job.settled
+      while (true) {
+        const acknowledgements = job.acknowledgements
+        await acknowledgements
+        if (acknowledgements === job.acknowledgements) break
+      }
+    } finally {
+      if (ordinary === job) ordinary = undefined
+    }
+  })()
   await job.done
 }
 async function receive(line: string) {
@@ -469,6 +528,12 @@ async function receive(line: string) {
     return
   }
   const request = value as Envelope
+  if (request.op === "session.retry.cancel") {
+    const work = cancelRetry(request)
+    controls.add(work)
+    void work.finally(() => controls.delete(work))
+    return
+  }
   const controlOp = ["instance.reload", "instance.dispose"].includes(request.op)
   const explicit =
     request.op === "instance.open" || request.op === "session.retry" ||

@@ -15,6 +15,7 @@ pub(super) enum Class {
     Internal,
     Unknown,
     Transport,
+    Timeout,
 }
 pub(super) struct Failure {
     pub code: &'static str,

@@ -632,7 +632,7 @@ plugin retry decisions, SDK-only error shapes and full migration parity remain
 open.
 
 
-### Shared Session execution coordinator (M3C, qualification in progress)
+### Shared Session execution coordinator (M3C, experimental contract accepted)
 
 The current candidate uses one shared Rust coordinator for native Session periods
 and the exported `opencode_rust::session_execution` callback API. Runs join the
@@ -658,7 +658,37 @@ cargo test --locked --offline -p opencode-rust --test m3c_coordinator
 PYTHONPATH=e2e python3 -m unittest -v test_m3c_execution
 ```
 
-The generic coordinator and its 16 public tests passed independent review.
-Native and retained-suite qualification remains in progress; consult
+The generic coordinator, native adapters and retained suites passed independent
+review and frozen qualification: 364 Python tests, 16 Rust callback tests and
+8 TUI/Node proofs, plus required Rust/Bun checks. Consult
 [M3C status](../specs/rust-m3c-status.md). This does not complete the Rust migration
 or establish full plugin, provider, client or V2 behavior parity.
+
+### Logical-Step continuation and retry plugins (M3D candidate)
+
+This branch contains an unqualified M3D candidate. In logical accounting, a
+recoverable interrupted response can preserve its failed assistant span and
+settled tool results, then continue in a new assistant span within the same
+logical Step. Scheduled retries share their allowance with continuation;
+pending retry decisions and their selected fallback delay survive restart.
+
+To select V2 retry plugins, supply repeated `--plugin /absolute/plugin.ts` with
+`--plugin-mode promise` or `--plugin-mode effect`. A Session may override those
+defaults through the optional `plugins` field of `session.create`. Without these
+flags the legacy selection remains. This is scoped `session.retry` compatibility,
+not full V2 plugin-domain parity.
+
+The JSONL/HTTP versions remain `m2a/2` and `m2b/2`. See the
+[public contract](../specs/rust-m3d-public-contract.md) for history additions,
+decision replay, hook cancellation and exact retry-budget rules. Native Chat
+does not gain Responses/WebSocket metadata or a compaction strategy from this
+candidate. [M3D status](../specs/rust-m3d-status.md) records the outstanding
+compilation, tests and independent review.
+
+After provisioning this worktree and lifting the M3C qualification freeze, run
+from `rust/`:
+
+```sh
+cargo test --locked --offline -p opencode-rust --test m3d_step
+PYTHONPATH=e2e python3 -m unittest -v test_m3d_recovery
+```

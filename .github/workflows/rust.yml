@@ -117,6 +117,13 @@ jobs:
         run: |
           set -o pipefail
           python3 -m unittest test_m3c_execution 2>&1 | tee logs/m3c-execution.log
+      - name: Logical step recovery and V2 retry plugin suite
+        working-directory: rust
+        env:
+          PYTHONPATH: e2e
+        run: |
+          set -o pipefail
+          python3 -m unittest test_m3d_recovery 2>&1 | tee logs/m3d-recovery.log
       - name: Typecheck native OpenRouter harness
         run: |
           set -o pipefail

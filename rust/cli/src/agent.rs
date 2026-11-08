@@ -31,17 +31,35 @@ struct Config {
     plugins: Value,
 }
 fn validate_selection(value: &Value) -> Result<Value> {
-    if !value.is_object() || !["promise", "effect"].iter().any(|mode| value["mode"] == *mode) {
+    if !value.is_object()
+        || !["promise", "effect"]
+            .iter()
+            .any(|mode| value["mode"] == *mode)
+    {
         return Err("INVALID_REQUEST");
     }
     let paths = value["paths"].as_array().ok_or("INVALID_REQUEST")?;
-    if paths.is_empty() || paths.iter().any(|value| value.as_str().is_none_or(|path| !Path::new(path).is_absolute() || !Path::new(path).is_file())) {
+    if paths.is_empty()
+        || paths.iter().any(|value| {
+            value
+                .as_str()
+                .is_none_or(|path| !Path::new(path).is_absolute() || !Path::new(path).is_file())
+        })
+    {
         return Err("INVALID_REQUEST");
     }
     Ok(json!({"mode":value["mode"],"paths":paths}))
 }
 fn selection(db: &Connection, session: &str) -> Result<Value> {
-    db.query_row("SELECT selection FROM plugin_selections WHERE session=?", [session], |row| row.get::<_,String>(0)).optional().map_err(|_| "STORAGE_FAILED")?.map(|raw| serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")).unwrap_or(Ok(Value::Null))
+    db.query_row(
+        "SELECT selection FROM plugin_selections WHERE session=?",
+        [session],
+        |row| row.get::<_, String>(0),
+    )
+    .optional()
+    .map_err(|_| "STORAGE_FAILED")?
+    .map(|raw| serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED"))
+    .unwrap_or(Ok(Value::Null))
 }
 fn config(args: &[OsString]) -> Result<Config> {
     if args.len() % 2 != 0 {
@@ -178,7 +196,10 @@ fn config(args: &[OsString]) -> Result<Config> {
     };
     let plugins = match values.get("--plugin-mode") {
         None if plugins.is_empty() => Value::Null,
-        Some(mode) if ["promise", "effect"].contains(mode) && !plugins.is_empty() => validate_selection(&json!({"mode":mode,"paths":plugins})).map_err(|_| "INVALID_ARGUMENTS")?,
+        Some(mode) if ["promise", "effect"].contains(mode) && !plugins.is_empty() => {
+            validate_selection(&json!({"mode":mode,"paths":plugins}))
+                .map_err(|_| "INVALID_ARGUMENTS")?
+        }
         _ => return Err("INVALID_ARGUMENTS"),
     };
     Ok(Config {
@@ -545,13 +566,20 @@ impl Bridge {
         })
     }
     async fn instance(&mut self, c: &Config, selection: &Value) -> Result<Option<String>> {
-        if selection.is_null() { return Ok(None); }
+        if selection.is_null() {
+            return Ok(None);
+        }
         if let Some((_, handle)) = self.instances.iter().find(|(saved, _)| saved == selection) {
             return Ok(Some(handle.clone()));
         }
-        if self.instances.len() >= 4 { return Err("LIMIT_EXCEEDED"); }
+        if self.instances.len() >= 4 {
+            return Err("LIMIT_EXCEEDED");
+        }
         let result = self.call(json!({"op":"instance.open","mode":selection["mode"],"directory":c.directory,"plugins":selection["paths"]})).await.map_err(|_| "BRIDGE_FAILED")?;
-        let handle = result["instance"].as_str().ok_or("BRIDGE_FAILED")?.to_owned();
+        let handle = result["instance"]
+            .as_str()
+            .ok_or("BRIDGE_FAILED")?
+            .to_owned();
         self.instances.push((selection.clone(), handle.clone()));
         Ok(Some(handle))
     }
@@ -559,6 +587,62 @@ impl Bridge {
         writeln!(self.input, "{v}")
             .and_then(|()| self.input.flush())
             .map_err(|_| "TOOL_FAILED")
+    }
+    async fn retry_call(
+        &mut self,
+        mut request: Value,
+        cancel: opencode_rust::session_execution::CancelSignal,
+    ) -> Result<Value> {
+        self.seq += 1;
+        let id = json!(format!("agent-{}", self.seq));
+        request["id"] = id.clone();
+        self.send(&request)?;
+        let mut control = None;
+        let mut result = None;
+        let mut acknowledged = false;
+        let mut valid_ack = true;
+        loop {
+            // Keep the bridge reserved until both replies have been consumed. Dropping
+            // the hook future or releasing on CALL_FAILED would skip host cleanup.
+            let frame = tokio::select! {
+                frame = self.receive.recv() => frame.ok_or("TOOL_FAILED")?,
+                _ = cancel.cancelled(), if control.is_none() => {
+                    self.seq += 1;
+                    let control_id = json!(format!("agent-{}", self.seq));
+                    self.send(&json!({"id":control_id,"op":"session.retry.cancel","requestID":id}))?;
+                    control = Some(control_id);
+                    continue;
+                }
+            };
+            if frame["bridge"] == "m1c" && frame["kind"] == "call" {
+                let reply = self.state.call(&frame);
+                self.send(&reply)?;
+                continue;
+            }
+            if frame.get("id") == Some(&id) {
+                result = Some(if frame["ok"] == true {
+                    Ok(frame["result"].clone())
+                } else {
+                    Err("TOOL_FAILED")
+                });
+            } else if control
+                .as_ref()
+                .is_some_and(|id| frame.get("id") == Some(id))
+            {
+                acknowledged = true;
+                if frame["ok"] != true || !frame["result"]["cancelled"].is_boolean() {
+                    // Drain the original terminal reply even for a malformed ack.
+                    valid_ack = false;
+                }
+            }
+            if result.is_some() && (control.is_none() || acknowledged) {
+                return if valid_ack {
+                    result.unwrap()
+                } else {
+                    Err("TOOL_FAILED")
+                };
+            }
+        }
     }
     async fn call(&mut self, mut v: Value) -> Result<Value> {
         self.seq += 1;
@@ -733,8 +817,8 @@ async fn run(
     // Release the pinned startup borrow before sharing the owned host.
     run_ready(c, db, bridge, input, early, transport).await
 }
-mod logical;
 mod execution;
+mod logical;
 use execution::run_ready;
 
 fn tool() -> Value {
@@ -747,9 +831,14 @@ async fn execute(
     client: Client,
     s: &str,
     item: &Value,
-    progress: (Arc<AtomicU64>, opencode_rust::session_execution::CancelSignal),
+    progress: (
+        Arc<AtomicU64>,
+        opencode_rust::session_execution::CancelSignal,
+    ),
 ) -> Result<()> {
-    if c.logical { return logical::execute(c, db, bridge, client, s, item, progress).await; }
+    if c.logical {
+        return logical::execute(c, db, bridge, client, s, item, progress).await;
+    }
     let state = claim(&db.lock().unwrap(), s)?.ok_or("STORAGE_FAILED")?;
     let mut bytes = state["bytes"].as_u64().unwrap_or(0) as usize;
     let mut promotions = state["promotions"].as_u64().unwrap_or(0) as usize;
@@ -760,39 +849,69 @@ async fn execute(
     let selected = selection(&db.lock().unwrap(), s)?;
     let instance = bridge.lock().await.instance(&c, &selected).await?;
     for step in state["steps"].as_u64().unwrap_or(0) + 1..=128 {
-        if epoch_steps >= c.max_steps { return Err("LIMIT_EXCEEDED"); }
+        if epoch_steps >= c.max_steps {
+            return Err("LIMIT_EXCEEDED");
+        }
         epoch_steps += 1;
         let h = history(&db.lock().unwrap(), s)?;
-        let messages = h["messages"].as_array().ok_or("STORAGE_FAILED")?.iter().map(|message| {
-            let mut message = message.clone();
-            if let Some(fields) = message.as_object_mut() { fields.remove("seq"); fields.remove("itemID"); }
-            message
-        }).collect::<Vec<_>>();
+        let messages = h["messages"]
+            .as_array()
+            .ok_or("STORAGE_FAILED")?
+            .iter()
+            .map(|message| {
+                let mut message = message.clone();
+                if let Some(fields) = message.as_object_mut() {
+                    fields.remove("seq");
+                    fields.remove("itemID");
+                }
+                message
+            })
+            .collect::<Vec<_>>();
         let mut body = json!({"model":c.model,"stream":true,"max_tokens":256,"messages":messages,"tools":[tool()],"tool_choice":"auto"});
         body["tool_choice"] = match c.tool_policy.as_str() {
             "echo-once" if step == 1 => json!({"type":"function","function":{"name":"echo"}}),
             "none" | "echo-once" => json!("none"),
             _ => json!("auto"),
         };
-        if let Some((prompt, completion)) = c.price_cap { body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}}); }
+        if let Some((prompt, completion)) = c.price_cap {
+            body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
+        }
         let mut request = client.post(c.url.clone()).json(&body);
-        if let Some(key) = &c.key { request = request.bearer_auth(key); }
+        if let Some(key) = &c.key {
+            request = request.bearer_auth(key);
+        }
         {
             let db = db.lock().unwrap();
-            db.execute_batch("SAVEPOINT attempt;").map_err(|_| "STORAGE_FAILED")?;
+            db.execute_batch("SAVEPOINT attempt;")
+                .map_err(|_| "STORAGE_FAILED")?;
             let saved = (|| {
-                save_execution(&db,s,&json!({"itemID":item,"status":"running","reason":null,"steps":step}))?;
-                let mut saved = claim(&db,s)?.ok_or("STORAGE_FAILED")?;
-                saved["steps"] = json!(step); saved["epoch"] = json!(epoch_steps);
-                save_claim(&db,s,&saved)?;
-                db.execute_batch("RELEASE attempt;").map_err(|_| "STORAGE_FAILED")
+                save_execution(
+                    &db,
+                    s,
+                    &json!({"itemID":item,"status":"running","reason":null,"steps":step}),
+                )?;
+                let mut saved = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
+                saved["steps"] = json!(step);
+                saved["epoch"] = json!(epoch_steps);
+                save_claim(&db, s, &saved)?;
+                db.execute_batch("RELEASE attempt;")
+                    .map_err(|_| "STORAGE_FAILED")
             })();
-            if saved.is_err() { let _ = db.execute_batch("ROLLBACK TO attempt; RELEASE attempt;"); }
+            if saved.is_err() {
+                let _ = db.execute_batch("ROLLBACK TO attempt; RELEASE attempt;");
+            }
             saved?;
         }
-        progress.0.store(step,Ordering::SeqCst);
-        let (content,calls) = tokio::time::timeout(Duration::from_millis(c.timeout),provider(request,s,item,step,(&mut bytes,None),&db,false)).await.map_err(|_| "PROVIDER_FAILED")?.map_err(|failure| failure.code)?;
-        if (c.tool_policy == "none" || c.tool_policy == "echo-once" && step > 1) && !calls.is_empty()
+        progress.0.store(step, Ordering::SeqCst);
+        let (content, calls) = tokio::time::timeout(
+            Duration::from_millis(c.timeout),
+            provider(request, s, item, step, (&mut bytes, None), &db, false),
+        )
+        .await
+        .map_err(|_| "PROVIDER_FAILED")?
+        .map_err(|failure| failure.code)?;
+        if (c.tool_policy == "none" || c.tool_policy == "echo-once" && step > 1)
+            && !calls.is_empty()
             || c.tool_policy == "echo-once" && step == 1 && calls.len() != 1
         {
             return Err("PROVIDER_PROTOCOL");
@@ -829,8 +948,12 @@ async fn execute(
         }
         let mut bridge = bridge.lock().await;
         let mut request = json!({"op":"rpc.call","rpcID":"opencode.bridge.legacyTools","method":"execute","input":{"name":"echo","args":args,"context":{"sessionID":s,"messageID":item,"agent":"m2a","callID":call["id"]}}});
-        if let Some(instance) = &instance { request["instance"] = json!(instance); }
-        let output = tokio::time::timeout(Duration::from_secs(5),bridge.call(request)).await.map_err(|_| "TOOL_FAILED")??;
+        if let Some(instance) = &instance {
+            request["instance"] = json!(instance);
+        }
+        let output = tokio::time::timeout(Duration::from_secs(5), bridge.call(request))
+            .await
+            .map_err(|_| "TOOL_FAILED")??;
         drop(bridge);
         let output = output["content"].as_str().ok_or("TOOL_FAILED")?;
         let promoted = commit_span(
@@ -943,7 +1066,12 @@ async fn provider(
             })
             .map(str::to_owned)
             .unwrap_or_else(|| format!("Provider request failed with HTTP {status}"));
-        let mut failure = Failure::new("PROVIDER_FAILED", retry::classify(Some(status), &message, &raw, decoded.as_ref()), headers, true);
+        let mut failure = Failure::new(
+            "PROVIDER_FAILED",
+            retry::classify(Some(status), &message, &raw, decoded.as_ref()),
+            headers,
+            true,
+        );
         failure.status = Some(status);
         return Err(failure);
     }
@@ -1013,7 +1141,12 @@ async fn provider(
                     .and_then(Value::as_str)
                     .ok_or("PROVIDER_PROTOCOL")?;
                 let status = error["code"].as_f64().map(|s| s as u16);
-                let mut failure = Failure::new("PROVIDER_PROTOCOL", retry::classify(status, message, &event, Some(&v)), Default::default(), content.is_empty() && !tool_started(&calls));
+                let mut failure = Failure::new(
+                    "PROVIDER_PROTOCOL",
+                    retry::classify(status, message, &event, Some(&v)),
+                    Default::default(),
+                    content.is_empty() && !tool_started(&calls),
+                );
                 failure.status = status;
                 return Err(failure);
             }
@@ -1106,7 +1239,9 @@ async fn provider(
                     return Err(Failure::terminal("LIMIT_EXCEEDED"));
                 }
                 content.push_str(text);
-                if let Some(span) = partial.as_deref_mut() { span.0 = content.clone(); }
+                if let Some(span) = partial.as_deref_mut() {
+                    span.0 = content.clone();
+                }
                 emit(
                     json!({"event":"text.delta","sessionID":s,"itemID":item,"step":step,"content":text}),
                 );
@@ -1161,7 +1296,9 @@ async fn provider(
                     }
                 }
             }
-            if let Some(span) = partial.as_deref_mut() { span.1 = calls.clone(); }
+            if let Some(span) = partial.as_deref_mut() {
+                span.1 = calls.clone();
+            }
             if let Some(reason) = choice["finish_reason"].as_str() {
                 if !["stop", "tool_calls"].contains(&reason) {
                     return Err(Failure::terminal("PROVIDER_PROTOCOL"));
