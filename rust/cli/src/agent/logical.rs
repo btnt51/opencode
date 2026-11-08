@@ -442,7 +442,11 @@ impl Driver for Native {
                     }
                     let output_started = !partial.0.is_empty() || tool_started(&partial.1);
                     let typed = failure(&error, output_started);
-                    let settled = self.settle(partial, &input, Some(error.code)).await;
+                    let settled = if output_started {
+                        self.settle(partial, &input, Some(error.code)).await
+                    } else {
+                        Ok(false)
+                    };
                     let tools_interrupted = settled.is_err();
                     Ok(AttemptResult::Failed {
                         failure: if let Err(error) = settled {
