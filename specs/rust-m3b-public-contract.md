@@ -1,4 +1,4 @@
-# M3B public normative contract v1.3
+# M3B public normative contract v1.4
 
 This contract defines observable classifier, scheduling, final-allowance and old-profile behavior. Classifications determine retry eligibility; they do not introduce new public error codes. Physical accounting retains the inherited public contracts. These rules apply to logical accounting unless stated otherwise.
 
@@ -124,7 +124,7 @@ An additional fallback matches combined text beginning `400` or `413`, optional 
 
 Context overflow never enters generic retry, even with `x-should-retry:true`.
 
-Otherwise exact header value `true` makes a pre-output failure retryable; exact `false` forbids retry. Header names are case-insensitive; other values do not override. Output, cancellation, caller deadline and storage/tool/limit or malformed/unsupported protocol failures remain terminal regardless of headers.
+Otherwise exact header value `true` makes a pre-output failure retryable; exact `false` forbids retry. Header names are case-insensitive; other values do not override. Output closes pre-output retry eligibility. Eligible post-output continuation follows M3D public schedule v1.3 and COMPAT02; it is distinct from generic pre-output retry. Cancellation, caller deadline and storage/tool/limit or malformed/unsupported protocol failures remain terminal regardless of headers.
 
 Without override, RateLimit, ProviderInternal, UnknownProvider, native Transport and incomplete-stream retry before output. Authentication, QuotaExceeded, ContentPolicy and InvalidRequest do not.
 
@@ -153,7 +153,7 @@ Never expose raw provider error bodies or credentials in events, history or diag
 
 ## 5. Schedule
 
-Ten retries follow the initial attempt, so maximum11 Physical Attempts/Step, including abandoned requests. For retry gap k1–10, jitter the base `min(2000×2^(k−1),10000)` milliseconds by a random factor0.8–1.2, then round upward.
+COMPAT01 supersession: ten ordinary retry decisions follow the initial attempt, allowing eleven ordinary Physical Attempts including abandoned requests. This is not an unconditional Step-wide physical cap: M3D immediate full-context and overflow rebuild allowances remain separate. For retry gap k1–10, jitter the base `min(2000×2^(k−1),10000)` milliseconds by a random factor0.8–1.2, then round upward.
 
 Only final classification RateLimit or ProviderInternal adopts retry-after hints. Header override changes decision, not classification.
 
@@ -223,6 +223,10 @@ HTTP300–399 never enters generic provider-error classification. Fail PROVIDER_
 | --- | --- |
 |Abandoned in-flight request; no retry deadline|Resume unfinished Step at next attempt after recovery admission; no new backoff/retry.scheduled|
 |Saved retry deadline|Wait max(0, deadline minus current UTC), retaining selected delay and budget|
-|Abandoned attempt11 or exhausted physical128 cap|LIMIT_EXCEEDED without another provider request|
+|Abandoned ordinary attempt11 after ten ordinary decisions, or exhausted root physical128 cap|LIMIT_EXCEEDED without another provider request; separate M3D immediate rebuild allowances remain valid|
 
 Crash recovery itself does not classify an abandoned request as transient failure. Immediately permits ordinary startup/scheduling work and means no manufactured backoff. Recovery notices/attempt accounting stay independent of generic retry accounting. Partial uncommitted output is discarded under inherited M3A semantics; committed spans remain preserved.
+
+## RETAINED-COMPAT amendment v1.4
+
+[COMPAT01/02](rust-retained-compat-tester-brief.md) supersede conflicting historical M3B terminal-after-output and unconditional11 wording. Completed failure exhaustion keeps its underlying provider code. M3D durably settled spans and pending decisions follow M3D continuation/replay rules; uncommitted legacy physical crash output remains discarded. Historical v1.3 qualification results are not rewritten.

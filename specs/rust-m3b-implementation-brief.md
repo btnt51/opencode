@@ -1,6 +1,6 @@
-# M3B logical Steps and pre-output retries — implementation v1.3
+# M3B logical Steps and pre-output retries — implementation v1.4
 
-Task: durable logical Step/Physical Attempt accounting and native generic pre-output retries. Classifier, schedule, final constraint and fixture details are normative in [public contract v1.3](rust-m3b-public-contract.md).
+Task: durable logical Step/Physical Attempt accounting and native generic pre-output retries. Classifier, schedule, final constraint and fixture details are normative in [public contract v1.4](rust-m3b-public-contract.md).
 
 M3B01 — Agent/serve add `--step-accounting physical|logical`, default physical. Invalid/missing/duplicate values exit2 before READY/provider. Physical behavior/shapes and139 retained cases remain unchanged. Old M3A claims lacking this policy mean physical. Managed mismatch fails startup1 RECOVERY_CONFIG_MISMATCH without changing claims; off can abandon either policy. Historical records retain their interpretation.
 
@@ -10,7 +10,7 @@ A final allowance Step retains echo definitions but uses effective tool_choice n
 
 M3B03 — Implement the FULL native-representable ordered classifier: HTTP errors, SSE errors, error/network_error/unknown finish reasons, send/read failures and incomplete EOF, with all normative code/type/message families, selectors, precedence and header/hint rules. Bodies remain bounded1MiB; no diagnostics/credentials leak. Unsupported protocol/channels, tool, limit and storage failures remain terminal. Nonempty text or recognized tool-input/call closes eligibility; valid accumulated call ID/name starts tool input, argument-only fragments do not. Empty text/role/usage/comments do not start output. No post-output generic retry. Each HTTP attempt has its own caller deadline including reading, excluding backoff; expiration is PROVIDER_FAILED without retry regardless of headers. Earlier I/O Transport follows classification; read errors retain headers.
 
-M3B04 — Maximum11 attempts/Step, including abandoned requests. Follow exact public jitter and final-class hint eligibility. Persist deadline before retry.scheduled {sessionID,itemID,step,attempt:NEXT,delay,at,code}. Exhaustion retains underlying failure code; beyond physical128 or recovery of abandoned attempt11 fails LIMIT_EXCEEDED.
+M3B04 — At most eleven ordinary attempts after ten ordinary retry decisions, including abandoned requests; M3D immediate rebuild allowances remain separate (COMPAT01). Follow exact public jitter and final-class hint eligibility. Persist deadline before retry.scheduled {sessionID,itemID,step,attempt:NEXT,delay,at,code}. Exhaustion retains underlying failure code; beyond physical128 or recovery of abandoned attempt11 fails LIMIT_EXCEEDED.
 
 M3B05 — Persist unfinished Step/attempt, deadline and cumulative counters. Managed startup preserves budget and remaining scheduled delay, with inherited notices/recovery accounting. Discard partial crash output; never repeat committed spans. Backoff retains ownership/capacity and supports interruption, responsive controls, other sessions, drain IDs/budgets. Recovery-attempt budget remains independent.
 
@@ -23,3 +23,7 @@ Technical evidence: packages/ai/src/provider-error.ts has10 ordered rules,27 con
 ## Analyst v1.3 clarification
 
 M3B03: HTTP300–399 is terminal PROVIDER_FAILED, never followed/classified/retried even with override/hints. M3B05: abandoned in-flight requests without a saved deadline resume the unfinished Step immediately at next attempt after recovery admission, with no manufactured failure/backoff/retry.scheduled. Saved deadlines retain remaining duration. Enforce attempt11/physical128 before another request; recovery notice/accounting and partial discard remain independent. M3B06 explicitly permits necessary exactly pinned new dependencies in rust/cli/Cargo.toml and rust/Cargo.lock, preserving Rust1.85.1 and final locked/offline checks. Do not reduce classification to avoid dependencies.
+
+## RETAINED-COMPAT v1.0 supersession
+
+COMPAT01/02 and M3D public schedule v1.3 govern ordinary allowance exhaustion, abandoned recovery and post-output continuation. No unconditional eleven-Physical-Attempt cap applies across separate immediate rebuilds. No post-output generic retry remains correct; eligible M3D continuation preserves its settled span and does not replay completed tools. This targets the current continuation candidate, without changing historical accepted v1.3 results. See [implementation](rust-retained-compat-implementation-brief.md) and [public contract](rust-retained-compat-tester-brief.md).

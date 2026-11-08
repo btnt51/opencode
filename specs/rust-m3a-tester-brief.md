@@ -1,4 +1,4 @@
-# M3A durable claims and managed restart recovery — public tester v1.3
+# M3A durable claims and managed restart recovery — public tester v1.4
 
 Public interfaces: specs/rust-m2h-tester-brief.md v1.2 and listed public contracts, except changes below. Test CLI/JSONL/HTTP only.
 
@@ -42,8 +42,12 @@ Runtime contract unchanged. Updated PLAN before edits. Add deterministic public 
 
 M3A04 epoch: max-steps1/tool-policy none, hold request1, kill/wait. Managed restart fails root LIMIT_EXCEEDED with steps1, no provider2. Verify terminal history; another managed reopen remains inert.
 
-M3A04 promotions: max-steps4/tool-policy none, hold rootrequest1, admit31 steers. Finish1, observe promotion, hold2, kill/wait. Managed request3 held: admit one additionalsteer, finish3. Expect LIMIT_EXCEEDED, cumulative steps3, no request4; extra item pending/notvisible; original32 promoted inputs present exactlyonce. This isolates promotion cap below128requests.
+M3A04 promotions: max-steps4/tool-policy none, hold rootrequest1, admit31 steers. Finish1, observe promotion, hold2, kill/wait. Managed request3 held: admit one additionalsteer, finish3. Expect original-root LIMIT_EXCEEDED, cumulative steps3 and no original-root request4 or extra-item promotion. The retained wake starts a distinct successor: extra item promotes once afterStep0, fresh steps1, successful request4; total4 requests. Settled history preserves original32 inputs plus the successor input once each. This isolates promotion cap below128requests.
 
 M3A05 drain: JSONL numericcommandID, multiplequeueditems, maxItems2or3, recovery-max-attempts1. Hold firstrootrequest, kill/wait. Recoveryattempt1 issuesrequest, hold/kill/wait. Next managed startup emits recovery.failed attempt2/codeRECOVERY_EXHAUSTED, fails active root, drain.stopped originalnumericID/delivered1/reasonfailed/samecode. No furtherprovider; laterqueueditems pending. Another managed reopen inert provesrelease. JSONL gives startupobservations; no crossadapter case required.
 
 M3A07 cleanup: affected M2B proxy upstream connection closes in finally on everyoutcome. Preserve admission/lostresponse assertions. Await realterminals/history. Run newaffected/proxychecks then expanded fullM3A, report completedexit/count/duration. No hiddenpause/faultAPI ornewsemantics.
+
+## RETAINED-COMPAT promotion amendment v1.4
+
+COMPAT03 supersedes the earlier pending33/no-request4 promotion example, consistently with the existing M3C recovery public subbrief. Explicitly hold request1 through all31 acknowledgements, then request2, crash and recover held request3. User33 cannot enter the exhausted original root; its retained wake runs a distinct successor with initial promotion afterStep0, fresh steps1 and exactly one successful request4. Release gates explicitly; caller deadlines must cover deliberate holds. Other original-root budgets remain unchanged.
