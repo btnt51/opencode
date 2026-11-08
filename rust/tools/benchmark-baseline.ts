@@ -36,11 +36,6 @@ try {
     throw new Usage("invalid sample counts")
   if (options.has("--baseline-root") && !isAbsolute(options.get("--baseline-root")!)) throw new Usage("baseline root must be absolute")
   const baselineRoot = await realpath(options.get("--baseline-root") ?? root)
-  const git = (...args: string[]) => {
-    const result = Bun.spawnSync(["git", ...args], { cwd: baselineRoot })
-    if (result.exitCode) throw new Error("source identity unavailable")
-    return result.stdout.toString().trimEnd()
-  }
   const verified = await identify(baselineRoot)
   const manifest = verified.manifest
   await mkdir(join(root, "rust/target/benchmark-runs"), { recursive: true })
@@ -53,6 +48,9 @@ try {
     )
     Object.assign(env, {
       OPENCODE_TEST_HOME: directory,
+      TMPDIR: directory,
+      TMP: directory,
+      TEMP: directory,
       M0E_BASELINE_ROOT: baselineRoot,
       M0E_EVIDENCE: join(directory, "imports.json"),
       XDG_CONFIG_HOME: join(directory, "config"),
@@ -89,13 +87,17 @@ try {
     await Bun.write(shim, "#!/bin/sh\nexec '" + bun.replaceAll("'", "'\\''") + '\' --no-env-file "$@"\n')
     await chmod(shim, 0o700)
     const workspaceImports = new Map<string, { path: string; realpath: string; sha256: string }>()
-    async function run(command: string[], bridge = false) {
+    async function run(lane: string, command: string[], bridge = false) {
+      // Bun initializes its cache before the host isolates its application env.
+      // Keep each lane's module cache independent while retaining warmup reuse.
+      const cache = join(directory, "cache", lane)
+      await mkdir(cache, { recursive: true })
       const typescript = command.some((value) => /benchmark-(sdk|cli)-worker\.ts$/.test(value))
       if (typescript) await rm(env.M0E_EVIDENCE, { force: true })
       const start = performance.now()
       const child = spawn(command[0], command.slice(1), {
         cwd: directory,
-        env,
+        env: { ...env, XDG_CACHE_HOME: cache },
         stdio: ["pipe", "pipe", "pipe"],
         detached: process.platform !== "win32",
       })
@@ -131,6 +133,14 @@ try {
           if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error
         }
       }
+      const stderr = collect(child.stderr)
+      const diagnostic = (message: string) => message
+        .split(/\r?\n/)[0]
+        .replace(/https?:\/\/[^\s]+/gi, "[url]")
+        .replace(/(?:[A-Za-z]:[\\/]|\/)[^\s]*/g, "[path]")
+        .replace(/((?:password|token|secret|authorization|api[_-]?key)\s*[:=]\s*)\S+/gi, "$1[redacted]")
+        .replace(/[\x00-\x1f\x7f]/g, " ")
+        .slice(0, 512)
       child.stdin?.on("error", () => {})
       const timer = setTimeout(kill, 75000)
       const exchange = async () => {
@@ -152,7 +162,7 @@ try {
             if (line.done) throw new Error("bridge closed before operation completed")
             const reply = JSON.parse(line.value)
             if (reply.id !== request.id || !reply.ok)
-              throw new Error("bridge operation failed: " + String(reply.error?.code ?? "INVALID_REPLY"))
+              throw new Error("bridge operation failed: " + diagnostic(String(reply.error?.code ?? "INVALID_REPLY")) + ": " + diagnostic(String(reply.error?.message ?? "no public error message")))
             durations.push(performance.now() - phaseStart)
             replies.push(line.value)
           }
@@ -170,14 +180,14 @@ try {
         }
       }
       try {
-        const [exit, output] = await Promise.all([
+        const [exit, output, errors] = await Promise.all([
           exited,
           bridge ? exchange() : collect(child.stdout),
-          collect(child.stderr),
+          stderr,
         ])
         if (exit !== 0)
           throw new Error(
-            `benchmark lane failed: ${command.includes("--version") ? "CLI version" : bridge ? "Rust bridge" : "TypeScript SDK"} (exit ${exit})`,
+            `subprocess failed (exit ${exit}; stderr ${errors.length ? "present" : "empty"})`,
           )
         if (typescript) {
           const imports = await Bun.file(env.M0E_EVIDENCE).json() as { path: string; realpath: string; sha256: string }[]
@@ -201,6 +211,12 @@ try {
           exit_code: 0 as const,
           ...(details ?? { version_output: output.trim() }),
         }
+      } catch (error) {
+        kill()
+        const exit = await exited.catch(() => null)
+        const errors = await stderr.catch(() => "")
+        const categories = [...new Set(errors.match(/\b(?:[A-Z][A-Z0-9_]*_(?:FAILED|ERROR|ESCAPE|DIRTY|IDENTITY)|E[A-Z]{3,})\b/g) ?? [])].slice(0, 8)
+        throw new Error(`benchmark lane ${lane}: ${diagnostic(error instanceof Error ? error.message : "operation failed")} (exit ${exit ?? "unavailable"}; stderr_bytes ${Buffer.byteLength(errors)}; stderr_categories ${categories.join(",") || "none"})`)
       } finally {
         clearTimeout(timer)
         kill()
@@ -233,9 +249,9 @@ try {
     ]
     const results = []
     for (const lane of lanes) {
-      for (let i = 0; i < warmups; i++) await run(lane.command, lane.bridge)
+      for (let i = 0; i < warmups; i++) await run(lane.name, lane.command, lane.bridge)
       const raw = []
-      for (let i = 0; i < samples; i++) raw.push({ index: i, ...(await run(lane.command, lane.bridge)) })
+      for (let i = 0; i < samples; i++) raw.push({ index: i, ...(await run(lane.name, lane.command, lane.bridge)) })
       const sorted = raw.map((value) => value.total_ms).sort((a, b) => a - b)
       results.push({
         id: lane.name,

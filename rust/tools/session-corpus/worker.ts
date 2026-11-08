@@ -71,6 +71,7 @@ const options = {
   config: { directory, project: false, content: "{}" },
   models: { fetch: false },
   fs: { filewatcher: false, fff: false },
+  ...(process.env.M0E_RETAIN_EVENTS === "true" ? { events: { persist: true } } : {}),
 }
 const sdk = await OpenCode.create({ ...options, database: { path: ":memory:" } })
 const scope = await Effect.runPromise(Scope.make())
@@ -87,7 +88,7 @@ const write = (value: unknown) => new Promise<void>((resolve, reject) => {
 })
 const reader = createInterface({ input: process.stdin, crlfDelay: Infinity })
 mark("ready")
-await write({ ready: true })
+await write({ ready: true, options })
 for await (const line of reader) {
   mark("stdin.data")
   const request = JSON.parse(line)

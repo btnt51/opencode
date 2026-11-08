@@ -56,11 +56,26 @@ async function main() {
     const cliEvidence = join(cliDirectory, "imports.json")
     const cli = Bun.spawn([bun.path, "--no-env-file", fileURLToPath(new URL("benchmark-cli-worker.ts", import.meta.url)), "--version"], {
       cwd: cliDirectory, stdin: "ignore", stdout: "pipe", stderr: "pipe",
-      env: { PATH: "/usr/bin:/bin", HOME: cliDirectory, OPENCODE_TEST_HOME: cliDirectory, XDG_CONFIG_HOME: join(cliDirectory, "config"), XDG_DATA_HOME: join(cliDirectory, "data"), XDG_CACHE_HOME: join(cliDirectory, "cache"), XDG_STATE_HOME: join(cliDirectory, "state"), M0E_BASELINE_ROOT: baseline.root, M0E_EVIDENCE: cliEvidence },
+      detached: process.platform !== "win32",
+      env: { PATH: "/usr/bin:/bin", HOME: cliDirectory, OPENCODE_TEST_HOME: cliDirectory, TMPDIR: cliDirectory, TMP: cliDirectory, TEMP: cliDirectory, XDG_CONFIG_HOME: join(cliDirectory, "config"), XDG_DATA_HOME: join(cliDirectory, "data"), XDG_CACHE_HOME: join(cliDirectory, "cache"), XDG_STATE_HOME: join(cliDirectory, "state"), M0E_BASELINE_ROOT: baseline.root, M0E_EVIDENCE: cliEvidence },
     })
-    const cliTimer = setTimeout(() => cli.kill("SIGKILL"), 75000)
-    const [cliExit, cliOutput, cliErrors] = await Promise.all([cli.exited, new Response(cli.stdout).text(), new Response(cli.stderr).text()]).finally(() => clearTimeout(cliTimer))
-    if (cliExit !== 0 || !cliOutput.trim()) throw new CorpusError(cliErrors.match(/BASELINE_(IMPORT_ESCAPE|DIRTY|IDENTITY)/)?.[0] ?? "BOOTSTRAP_FAILED", "CLI initialization failed")
+    const stopCLI = () => {
+      if (process.platform === "win32") { cli.kill("SIGKILL"); return }
+      try { process.kill(-cli.pid, "SIGKILL") }
+      catch (error) { if ((error as NodeJS.ErrnoException).code !== "ESRCH") cleanup.workers_stopped = false }
+    }
+    const cliStreams = [new Response(cli.stdout).text(), new Response(cli.stderr).text()] as const
+    const cliDrained = Promise.all([cli.exited, ...cliStreams])
+    let cliTimedOut = false
+    const cliTimer = setTimeout(() => { cliTimedOut = true; stopCLI() }, 75000)
+    const [cliExit, cliOutput, cliErrors] = await cliDrained.finally(async () => {
+      clearTimeout(cliTimer)
+      stopCLI()
+      const drained = await Promise.allSettled([cli.exited, ...cliStreams])
+      if (drained[0].status === "rejected") cleanup.workers_stopped = false
+      if (drained.slice(1).some((entry) => entry.status === "rejected")) cleanup.streams_closed = false
+    })
+    if (cliTimedOut || cliExit !== 0 || !cliOutput.trim()) throw new CorpusError(cliErrors.match(/BASELINE_(IMPORT_ESCAPE|DIRTY|IDENTITY)/)?.[0] ?? "BOOTSTRAP_FAILED", "CLI initialization failed")
     const cliImports = await Bun.file(cliEvidence).json() as typeof imports
     if (!cliImports.length) throw new CorpusError("BASELINE_IDENTITY", "CLI imports unavailable")
     const allImports = new Map([...imports, ...cliImports].map((entry) => [entry.path, entry]))
@@ -122,7 +137,8 @@ async function main() {
     throw error
   } finally {
     for (const worker of workers) await worker.dispose().catch(() => { cleanup.workers_stopped = false; cleanup.streams_closed = false })
-    await rm(directory, { recursive: true, force: true }).catch(() => { cleanup.temp_removed = false })
+    if (cleanup.workers_stopped && cleanup.streams_closed) await rm(directory, { recursive: true, force: true }).catch(() => { cleanup.temp_removed = false })
+    else cleanup.temp_removed = false
   }
   const completed = report as { status: Status; errors: string[] }
   if (cleanupFailed || Object.values(cleanup).some((value) => !value)) { completed.status = "fail"; completed.errors.push("CLEANUP_FAILED") }

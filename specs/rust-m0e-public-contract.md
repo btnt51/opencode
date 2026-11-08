@@ -1,4 +1,4 @@
-# M0E public contract v1.1
+# M0E public contract v1.2
 
 Normative companion to paired M0E01–07 briefs. This is partial R3 admission
 baseline qualification, not full M0/M2, runtime equivalence or performance closure.
@@ -36,6 +36,27 @@ transitive workspace alias/symlink outside root; BASELINE_IDENTITY pin/tree/evid
 unverifiable; BOOTSTRAP_FAILED executable/runtime readiness failure. No private
 excerpts/traces/credentials. Prepared variants isolate one category; multiple
 coexisting defects permit any applicable category.
+
+## Execution profiles (v1.2 clarification)
+
+C01–C09 use the pinned local default retention profile: events.persist is omitted.
+C10 uses the public server option events:{persist:true} BEFORE Session creation
+and admission, and the same retention-enabled profile on every reopen of its
+isolated durable state. Use the actual assembled HTTP server, without source
+changes or replacement business logic.
+
+Each baseline lifecycle start/reopen operation records sanitized actual constructor
+options in request.options. C10 records request.options.events.persist:true;
+default-profile operations omit events.persist. Redact credentials only. This
+specifies the existing arbitrary request object, without new top-level report
+fields or CLI flags.
+
+Default local retention can advance the watermark without retaining replayable
+payloads. Marker-only default reads are not retained-replay qualification. C10
+qualifies only its declared retention-enabled profile, preserving all enqueue,
+ordering, sync, exclusive-cursor and reopen requirements. Initial/reopen cursors
+must match; explicit after=0 is allowed. All five Rust C10 clauses remain blocked
+UNSUPPORTED_SESSION_LOG. The ten-case/34-clause scope and all other rules remain.
 
 ## Actual execution and mapping
 

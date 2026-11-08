@@ -50,19 +50,23 @@ export async function scenario(id: string, runtime: Runtime, prefix: string, rec
       await runtime.create(source)
       if (destination !== source) await runtime.create(destination)
       const admitted = await runtime.admit(source, item, "first", { synthetic: variant.startsWith("synthetic"), delivery: "queue" })
+      const before = await runtime.list(source)
       const retry = await runtime.admit(destination, item, "replacement", { synthetic: variant === "synthetic" || variant === "user-synthetic", delivery: "queue" })
       const original = await runtime.list(source), other = destination === source ? original : await runtime.list(destination)
-      observe(variant, { conflict: retry.conflict, original, other }, !admitted.conflict && retry.conflict && equal(ids(original), [item]) && equal(texts(original), ["first"]) && (destination === source || other.length === 0))
+      const expected = [{ id: item, sessionID: source, type: variant.startsWith("synthetic") ? "synthetic" : "user", payload: { text: "first" }, delivery: "queue" }]
+      observe(variant, { conflict: retry.conflict, before, original, other }, !admitted.conflict && admitted.id === item && retry.conflict && equal(before, expected) && equal(original, before) && (destination === source || other.length === 0))
     }
     return
   }
   if (id === "C06-cancel-batch") {
     for (const [item, text] of [[A, "a"], [B, "b"], [C, "c"]]) await runtime.admit(session, item, text, { delivery: "queue" })
     const initial = await runtime.list(session)
-    observe("order", initial, equal(ids(initial), [A, B, C]) && equal(texts(initial), ["a", "b", "c"]))
+    const expected = [[A, "a"], [B, "b"], [C, "c"]].map(([item, text]) => ({ id: item, sessionID: session, type: "user", payload: { text }, delivery: "queue" }))
+    observe("order", initial, equal(initial, expected))
+    const survivors = expected.filter((item) => item.id !== B)
     for (const [suffix, item] of [["middle", B], ["repeat", B], ["missing", D]]) {
       const success = await runtime.cancel(session, item), items = await runtime.list(session)
-      observe(suffix, { success, items }, success && equal(ids(items), [A, C]) && equal(texts(items), ["a", "c"]))
+      observe(suffix, { success, items }, success && equal(items, survivors))
     }
     return
   }
@@ -91,10 +95,10 @@ export async function scenario(id: string, runtime: Runtime, prefix: string, rec
       if (killed) await runtime.fresh()
       const current = `${session}_${suffix}`, item = `${A}_${suffix}`
       await runtime.create(current)
-      await runtime.admit(current, item, "first", { delivery: "queue" })
+      const acknowledged = await runtime.admit(current, item, "first", { delivery: "queue" })
       await runtime.reopen(killed && process.platform !== "win32")
       const items = await runtime.list(current)
-      if (!killed || process.platform !== "win32") observe(suffix, items, equal(ids(items), [item]) && equal(texts(items), ["first"]) && items[0]?.delivery === "queue")
+      if (!killed || process.platform !== "win32") observe(suffix, { acknowledged, items }, !acknowledged.conflict && acknowledged.id === item && equal(items, [{ id: acknowledged.id, sessionID: current, type: "user", payload: { text: "first" }, delivery: "queue" }]))
       invisible.push(await runtime.invisible(current))
     }
     observe("invisible", invisible, invisible.every(Boolean))
@@ -102,27 +106,37 @@ export async function scenario(id: string, runtime: Runtime, prefix: string, rec
   }
   if (id === "C10-log-replay" && runtime.target === "baseline") {
     await runtime.admit(session, A, "first", { delivery: "queue" })
-    const original = await runtime.log(session)
+    const original = await runtime.log(session, 0)
     const durable = original.frames.filter((frame) => frame.data.type !== "log.synced")
     const sequence = (frame: Log["frames"][number]) => (frame.data.durable as { seq: number }).seq
     const sequences = durable.map(sequence)
-    const marker = original.frames.filter((frame) => frame.data.type === "log.synced")
     observe("enqueued", durable, durable.some((frame) => {
       const data = frame.data.data as { sessionID?: string; inboxID?: string; item?: { type?: string; payload?: { text?: string }; delivery?: string } }
       return frame.data.type === "session.inbox.enqueued" && data.sessionID === session && data.inboxID === A && data.item?.type === "user" && data.item.payload?.text === "first" && data.item.delivery === "queue"
     }))
-    observe("ordered", sequences, sequences.every((seq, index) => Number.isInteger(seq) && seq >= 0 && (index === 0 || seq > sequences[index - 1])))
-    const synced = (log: Log) => {
-      const marks = log.frames.filter((frame) => frame.data.type === "log.synced")
-      const last = log.frames.filter((frame) => frame.data.type !== "log.synced").map(sequence).at(-1) ?? -1
-      return marks.length === 1 && marks[0].data.aggregateID === session && Number.isInteger(marks[0].data.seq) && (marks[0].data.seq as number) >= last
+    const reads = [original]
+    const audit = () => {
+      const ordered = reads.map((log) => log.frames.filter((frame) => frame.data.type !== "log.synced").map(sequence))
+      const markers = reads.map((log) => log.frames.filter((frame) => frame.data.type === "log.synced"))
+      const inOrder = ordered.every((values) => values.every((seq, index) => Number.isInteger(seq) && seq >= 0 && (index === 0 || seq > values[index - 1])))
+      const synchronized = markers.every((marks, index) => marks.length === 1 && marks[0].data.aggregateID === session && Number.isInteger(marks[0].data.seq) && (marks[0].data.seq as number) >= (ordered[index].at(-1) ?? -1))
+      observe("ordered", ordered, inOrder)
+      observe("synced", markers, synchronized)
+      return inOrder && synchronized
     }
-    observe("synced", marker, synced(original))
+    audit()
     const after = sequences[0]
-    const exclusive = await runtime.log(session, after)
-    observe("exclusive", exclusive.frames, equal(exclusive.frames.filter((frame) => frame.data.type !== "log.synced"), durable.filter((frame) => sequence(frame) > after)) && synced(exclusive))
+    if (after === undefined) observe("exclusive", { after: null }, false)
+    if (after !== undefined) {
+      const exclusive = await runtime.log(session, after)
+      reads.push(exclusive)
+      const valid = audit()
+      observe("exclusive", { after, frames: exclusive.frames }, valid && equal(exclusive.frames.filter((frame) => frame.data.type !== "log.synced"), durable.filter((frame) => sequence(frame) > after)))
+    }
     await runtime.reopen()
-    const reopened = await runtime.log(session)
-    observe("reopen", reopened.frames, equal(original.frames, reopened.frames) && synced(reopened))
+    const reopened = await runtime.log(session, 0)
+    reads.push(reopened)
+    const valid = audit()
+    observe("reopen", reopened.frames, valid && equal(original.frames, reopened.frames))
   }
 }

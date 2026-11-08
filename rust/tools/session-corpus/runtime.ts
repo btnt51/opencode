@@ -7,15 +7,17 @@ import type { Item, Log, Runtime } from "./scenarios"
 
 export type Operation = { index: number; case_id: string; target: "baseline" | "rust"; kind: "http" | "jsonl" | "lifecycle"; request: object; response: object | null }
 export type Settings = { bun: string; root: string; rust?: string; host?: string; directory: string; operations: Operation[] }
-type Reply = { ready?: boolean; event?: string; protocol?: string; id?: string; ok?: boolean; result?: unknown; error?: { code: string; message: string }; status?: number; body?: unknown }
+type Reply = { options?: object; ready?: boolean; event?: string; protocol?: string; id?: string; ok?: boolean; result?: unknown; error?: { code: string; message: string }; status?: number; body?: unknown }
 export async function runtime(target: "baseline" | "rust", settings: Settings, caseID: string) {
   const indexes: number[] = []
   let directory = settings.directory
   await mkdir(directory, { recursive: true })
   const env = () => ({
     PATH: "/usr/bin:/bin", HOME: directory, OPENCODE_TEST_HOME: directory,
+    TMPDIR: directory, TMP: directory, TEMP: directory,
     XDG_CONFIG_HOME: join(directory, "config"), XDG_DATA_HOME: join(directory, "data"),
     XDG_CACHE_HOME: join(directory, "cache"), XDG_STATE_HOME: join(directory, "state"),
+    ...(target === "baseline" && caseID === "C10-log-replay" ? { M0E_RETAIN_EVENTS: "true" } : {}),
     M0E_BASELINE_ROOT: settings.root, M0E_EVIDENCE: join(directory, "imports.json"), M0E_DIAGNOSTIC: join(directory, "milestones.jsonl"),
   })
   const shim = join(directory, "bun-no-env")
@@ -37,6 +39,10 @@ export async function runtime(target: "baseline" | "rust", settings: Settings, c
     try {
       const ready = await process.next() as Reply
       if (target === "baseline" ? ready.ready !== true : ready.event !== "ready" || ready.protocol !== "m2a/2") throw new Error("invalid readiness")
+      if (target === "baseline") {
+        if (!ready.options) throw new Error("constructor options unavailable")
+        entry.request = { ...entry.request, options: ready.options }
+      }
       entry.response = ready
       return process
     } catch {
