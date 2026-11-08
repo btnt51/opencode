@@ -1,4 +1,4 @@
-# RETAINED-COMPAT — public tester brief v1.0
+# RETAINED-COMPAT — public tester brief v1.1
 
 Stable COMPAT01–07; plan before edits. Use public JSONL m2a/2, HTTP m2b/2 and
 host operations with synthetic loopback providers and temporary profiles. Existing
@@ -19,20 +19,27 @@ and unconditional11 Physical Attempt expectations are explicitly superseded.
   Recognized complete valid echo settles once with linked result and never replays.
   Pre-output incomplete streams retry. Preserve terminal malformed/unsupported
   protocol, caller deadline, forbidden/interrupted tools, veto and exhaustion cases.
+  Correct both retained post-output SSE and partial-EOF cases. Each uses one
+  interrupted request plus one preset success: completed/settled, steps1,
+  physicalAttempts2, one schedule with code PROVIDER_PROTOCOL. A separate pre-output
+  EOF/success plus post-output EOF/success totals four requests. Exact synthetic:
+  "The previous response was interrupted. Continue from where you left off without repeating completed content."
 - COMPAT03: physical mode max-steps4/tool-policy none. Hold request1 until31 steer
   acknowledgements, release/verify ordered promotion, hold2, crash, recover held3.
   Admit user33, release3. Original root fails LIMIT_EXCEEDED, held snapshot steps3,
   no original-root request4/user33 promotion. Distinct successor promotes user33
   once, itemIDs:["user-33"], afterStep0, fresh steps1, successful request4. Settled
   history root+31 inputs+user33 each once; total4 requests. Do not require logical-
-  only attempt fields in physical mode.
+  only attempt fields in physical mode. Explicitly configure the case's caller
+  deadline above the complete deliberate hold window; default5s is insufficient.
 - COMPAT04: preset responses before interrupt/resume. Result {interrupted:true},
   original settled period interrupted/user, distinct completed steer successor,
   queued input still pending, exactly two requests.
-- COMPAT05: SIGKILL actual agent while stdin remains open, await death, physical/off
-  reopen: interrupted/restart, retained counters, no request. Separate graceful
-  close/EOF: interrupted/shutdown. Later managed reopen inert in both cases; never
-  accept either reason interchangeably.
+- COMPAT05: preserve direct graceful close/EOF→managed recovery: shutdown retains
+  the claim and managed reopening recovers. Separately SIGKILL actual agent with
+  stdin open, await death→physical/off: interrupted/restart, no request→managed
+  inert. Separately graceful close/EOF→physical/off: interrupted/shutdown→managed
+  inert. Intermediate off relinquishes the claim. Never interchange reasons.
 - COMPAT06: bound instance.open setup above60s with documented cleanup/transport
   margin. Retain reload replacement behavior and exact stale-handle rejection.
 - COMPAT07: preserve argument-fragment and every other retained assertion. Await
