@@ -1,4 +1,4 @@
-# M3C Public Contract — v1.1
+# M3C Public Contract — v1.2
 
 This contract defines **M3C01–07**. M3A v1.3, M3B v1.3 and referenced public contracts govern unrelated behavior. Changes below supersede earlier experimental command semantics.
 
@@ -69,7 +69,7 @@ async cancelled(&self)
 is_cancelled(&self) -> bool
 ```
 
-It is a read-only, monotonic cancellation signal supplied to a drain. Dropping its waiting future has no effect on the signal.
+CancelSignal is a read-only, monotonic cancellation signal associated with its originating period. Its guarantees continue for every retained clone after period settlement and after coordinator handles are dropped. Normal success or ordinary failure leaves an uncancelled signal false; completion and object lifetime changes do not imply cancellation. `cancelled()` completes only when that same signal's `is_cancelled()` is true. Once true, it remains true and subsequent `cancelled()` calls complete. A later period for the same key has an independent signal. Dropping a `cancelled()` waiting future has no effect on the signal.
 
 A period invokes `started` once, serialized drains, then `settled` once. Startup and settlement are not cancelled. Drain callbacks cooperate with cancellation and finish cleanup before returning. Accepted interruption selects `Interrupted(reason)`; otherwise a drain error selects `Failed(E)`. Typed errors are cloned unchanged to joiners and settlement. Operational errors belong in `E`; callback panics are outside the supported contract.
 

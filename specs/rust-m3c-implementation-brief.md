@@ -1,25 +1,25 @@
-# M3C execution joining and coalesced wakes — implementation v1.1
+# M3C execution joining and coalesced wakes — implementation v1.2
 
-**Task:** Full process-local same-Session execution joining and coalesced wakes. Requirements **M3C01–07**. The accompanying [M3C Public Contract v1.1](rust-m3c-public-contract.md) is normative and must accompany this brief.
+**Task:** Full process-local same-Session execution joining and coalesced wakes; stable requirements **M3C01–07**. Accompany this brief with [M3C Public Contract v1.2](rust-m3c-public-contract.md).
 
-**Gate:** No writers before M3B acceptance and commit, followed by coordinator consistency review and approval of both M3C briefs.
+**Revision gate:** Coordinator approval precedes dependent edits. Existing baseline, ownership and qualification gates remain.
 
-**M3C01 — Coordinator.** Export the generic, typed-error callback API specified in the public contract. One Session owner spans startup, drains, cancellation cleanup and terminal settlement. Runs join outcomes; stopping owners refuse joiners until cleanup completes. Different Sessions remain independent. Coordinator handles are Send+Sync; operation futures are Send and register nothing until polled.
+**M3C01 — Shared production coordinator.** Export the documented generic typed-error API. Native selected execution must compose through this production coordinator; do not maintain an independent selected-period coordination engine beside the callback-tested implementation. Centralize selected ownership, joining, wake coalescing, stopping, cancellation and settlement. Native adapters may retain queued capacity reservations, transport correlation, durable checkpoints and observer metadata. Preserve native ownership reporting for queued reservations.
 
-**M3C02 — Wakes.** Implement input/steer scope coalescing, the final eligibility recheck, and successor scheduling for late/failure-cleanup wakes. Joining alone never manufactures a wake. Preserve safe-boundary delivery and per-root budgets.
+One owner spans startup, drains, cleanup and settlement. Runs join outcomes; accepted-interruption stopping periods refuse joiners until settlement. Ordinary failure settlement remains joinable. Different Sessions remain independent. Preserve Send/Sync, Tokio and lazy-future guarantees.
 
-**M3C03 — Interrupt/waits.** Implement prompt interruption acknowledgment, captured-period settlement waiting, successor-following idle waiting, terminal-settlement interruption, and steer-only interrupt-with-resume. Cancellation must not abort cleanup or settlement. Dropping an accepted waiter never cancels ownership.
+**M3C02 — Wakes.** Preserve input/steer coalescing, final eligibility checks and late/failure-cleanup successors. Joining creates no wake. Preserve safe-boundary delivery and root budgets.
 
-**M3C04 — Native interfaces/transport.** Evolve experimental readiness versions and existing resume/prompt/interrupt behavior. Add wake, awaitIdle, active/isActive and period lifecycle events. Support nullable history-only roots, including forced empty-history execution. Implement eight outstanding wait-class commands with control/admission capacity preserved. HTTP disconnect relinquishes its wait slot when observed while retaining intent; JSONL EOF/signals retain bounded shutdown.
+**M3C03 — Cancellation/waits.** Preserve prompt acknowledgment, captured-period settlement waiting, successor-following idle waiting and steer-only interrupt-with-resume. Retained CancelSignal clones remain truthful after completion and handle destruction: normal success/failure never becomes cancellation; `cancelled()` completes only when cancellation is true. Dropped waiters do not cancel ownership.
 
-**M3C05 — Bounded observer.** Retain `session.drain` as the specified correlated observer that may attach while owned/pending. Count future eligible inbox-root starts only. Its limit cannot extinguish independent run/wake intent. Persist selected observer progress and original correlation; overlapping observers return CONFLICT.
+**M3C04 — Native interfaces/transport.** Preserve approved versions, commands, events, nullable forced roots, eight wait slots and reserved control/admission capacity. HTTP disconnect relinquishes its observed wait slot without cancelling intent; JSONL EOF/signals retain bounded shutdown.
 
-**M3C06 — Scheduler/recovery.** Queue recorded starts at capacity, with recovery priority. Native ownership includes queued reservations; selected periods alone consume execution slots through cleanup/settlement. Preserve old physical/logical profiles, recovery policy checks, attempt budgets, deadlines, root counters and observer progress. Claims cover selected busy periods, not individual successful roots.
+**M3C05 — Observers.** Preserve attachment while owned/pending, future inbox-root attribution, exclusion of existing/nullable roots and mid-root promotions, overlapping-observer CONFLICT, independent intent continuation and durable correlation/progress.
 
-**M3C07 — Delivery/checks.** Production ownership: `rust/cli/src/**`, including `lib.rs` and a suitable coordinator module; necessary pinned manifest/lock updates only. Tester owns only paths explicitly listed in its brief. Coordinator owns contracts/docs/CI. Preserve others' edits.
+**M3C06 — Capacity/recovery.** Queue recorded intents with recovery priority. Selected periods retain capacity through cleanup/settlement. Preserve old physical/logical claims, bounded frontiers, counters, deadlines and qualified recovery behavior. Claims span selected busy periods.
 
-Technical authority: Core `run-coordinator.ts`, `execution.ts`, and runner/inbox behavior. Native immediate replies, owned-session BUSY checks, task-abort interruption and root-level claim release require substantive changes. HTTP currently retains dispatch slots until replies. V2 force=true reaches a normal model span even with empty history.
+**M3C07 — Delivery/checks.** Production owns `rust/cli/src/**` and necessary pinned manifest/lock changes. Tester owns its specified test/fixture paths; coordinator owns contracts/docs/CI. Preserve others' edits.
 
-Acceptance: independent callback race tests, JSONL/HTTP tests, retained qualification with explicitly revised obsolete assertions, Rust1.85.1 fmt/locked-offline check/Clippy-Dwarnings/tests/release, root `bun run check`, independent review and commit. Opaque compatibility fixtures require an approved producer plan and the preserved qualified M3B binary; routine CI uses committed bytes only. No paid calls/user data.
+Require public callback and native JSONL/HTTP qualification, retained suites with explicitly superseded assertions, Rust1.85.1 fmt/locked-offline check/Clippy-Dwarnings/tests/release, root Bun check and independent review. Review must establish that native execution uses the callback-tested production coordinator. No paid calls/user data.
 
-Continuation/compaction, jobs, Location/plugin compatibility, complete V2 wire parity, full M0/M2/M3 and migration completion remain obligations beyond this deliverable.
+Continuation/compaction, jobs, Location/plugin compatibility, full V2 wire parity and remaining migration obligations stay open.
