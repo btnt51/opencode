@@ -12,7 +12,7 @@ notes or other coordinator status documents. No SQL inspection/editing.
 ## Artifacts and safe operations
 
 - Current shared-coordinator public CLI artifact: `/home/btnt51/ai/opencode/rust/target/release/opencode-rust`,
-  SHA-256 `ac18552c302a5b25a662bf0c8e7e8ae86e505bf7a9eab6b0b2ca872da971ddd6`.
+  SHA-256 `735c6aeb1c8ce28c9f2d5eee3b6194d3c960977243c3de19ee1a515f210512b3`.
 - Preserved qualified legacy producer: `/tmp/opencode-m3b-qualified`,
   SHA-256 `9daa52a1492d5c689ac9635a73c5de0cb131eb5fbbd0d3bcb73291ebe8203599`.
 - Bun `/home/btnt51/.bun/bin/bun`; bridge host
@@ -67,3 +67,20 @@ not regenerate them unnecessarily. New-artifact compatibility tests remain neede
 
 Keep exact public terminal, history, request counts, original drain ID and
 bounded continuation/exhaustion predicates from the approved producer plan.
+
+## Startup recovery observations (v1.2 clarification)
+
+HTTP SSE is live-only and has no replay; serve stdout is readiness-only. Recovery
+may emit startup events before an HTTP client subscribes. Preserve startup event
+assertions through the public JSONL agent on fresh opaque fixture copies: keep
+stdin open, direct stdout from process creation into a unique regular file, and
+collect complete records from byte zero including post-ready records. Retain
+partial trailing lines. Require m2a/2 readiness and separate event/reply queues.
+Regular-file capture avoids backpressure from the large observer identifier.
+
+Retain HTTP legacy checks on separate fresh fixture copies. Hold provider responses
+until SSE connected, then assert subsequent terminal/observer events, requests,
+accounting and durable history. Exhaustion must retain completed-root history and
+pending queue, issue zero provider requests and remain inert on reopen; its startup
+recovery.failed and drain.stopped predicates are checked through JSONL. No startup
+assertion is removed, no SQL inspection or additional stdout API is introduced.

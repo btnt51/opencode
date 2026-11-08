@@ -23,10 +23,35 @@ tests and review remain gates.
   This component is an independently committable partial delivery, not native
   acceptance. Test SHA-256:
   `e5e5c807ce931d25e7db761bae5fe395af542b9175a2816af5f1e62d86b200f7`.
-- Shared-coordinator native candidate: 9 tests completed in177.490s, 4 passed,
-  5 failed; `/tmp/m3c-shared-native-root-r1.log`. Failures concern interrupt/resume
-  provider scripting, wait-slot counting and three legacy-profile event observations.
-  Fixture/product attribution and corrections are pending. This is not acceptance.
+- Shared-coordinator native candidate: initial9 tests completed in177.490s,
+  4 passed and5 failed; `/tmp/m3c-shared-native-root-r1.log`. Correcting the
+  interrupt/resume provider response timing and wait-slot fixture count produced
+  2 passing affected tests in20.172s, exit0,
+  `/tmp/m3c-native-focused-r2.log`. Startup legacy event checks are being moved
+  to JSONL capture while preserving separate HTTP durable/terminal checks;
+  SSE has no replay, so startup events cannot be assumed after subscription.
+- Observer/capacity retained group: 28 tests completed in335.222s, 17 passed,
+  10 failed and1 errored, exit1; `/tmp/m3c-retained-observer-capacity-r2.log`.
+  Analyst is separating obsolete assertions from defects: observer reply/event
+  ordering, root delivery counts, history rejection, lifecycle event correlation,
+  queued capacity, promotion correlation and shutdown staging. No full acceptance.
+- Root independently ran workspace/all-targets locked/offline Clippy with warnings
+  denied and release build; both passed (release unchanged SHA below).
+- Correction round: analyst confirmed preserved drain reply ordering and idle
+  first-batch history preflight defects. Production owner corrected both;
+  FIFO ordering and close-all-sessions regressions passed (2 tests,24.430s,
+  `/tmp/m3c-drain-order-fix-r1.log`). Root then passed workspace formatting,
+  locked/offline check, all-targets Clippy-Dwarnings and workspace tests
+  (16 integration tests,0.08s), `/tmp/m3c-corrected-workspace-tests.log`.
+- New JSONL/HTTP legacy split run: 9 tests,131.076s,7 passed,1 failure,1 error,
+  `/tmp/m3c-native-legacy-jsonl-r2.log`. Analyst reconfirmed two expectation
+  errors: next frontier recovery attempt2 (capture already consumed attempt1),
+  and physicalAttempts required only in logical mode. Both fixtures corrected;
+  affected2 rerun passed in119.405s, exit0,
+  `/tmp/m3c-legacy-affected-r3.log`. This covers held-root and bounded-frontier
+  continuation in both accounting modes through both JSONL and HTTP. Retained28
+  rerun and final review remain in progress; review has found additional
+  contradictory observer/reservation fixture expectations requiring correction.
 - The native adapter now uses the shared Coordinator, replacing the first-pass
   independent execution engine. Review must verify this integration explicitly;
   passing callback tests alone does not qualify native behavior.
@@ -80,7 +105,7 @@ fixtures cannot substitute for it. No SQL inspection/editing.
 - Release: `9bd7733d686487ef9a2f8492973eaf1bbeba426bb251ae0a7400328d07384d0b`
 
 Current shared-native release SHA-256:
-`ac18552c302a5b25a662bf0c8e7e8ae86e505bf7a9eab6b0b2ca872da971ddd6`.
+`735c6aeb1c8ce28c9f2d5eee3b6194d3c960977243c3de19ee1a515f210512b3`.
 
 Required: full native tests and opaque legacy qualification, intentional
 retained-assertion updates, full Rust/Bun checks and independent review. No M3C
