@@ -1,4 +1,4 @@
-# M3D shared logical-Step recovery — public tester brief v1.4
+# M3D shared logical-Step recovery — public tester brief v1.5
 
 Planning only; do not begin until coordinator acceptance and frozen M3C
 qualification complete. Requirements **M3D01–08**; use the
@@ -102,3 +102,20 @@ plugin hook after observing input, kill/reopen, assert same hook ordinal,
 unchanged Physical Attempt count and unduplicated committed history. Hook side
 effects may repeat; never assert exactly-once execution. No production access
 is added; existing isolated ownership/execution restrictions remain.
+
+## Retry cancellation and public testcase amendment — v1.5
+
+M3D04/06/07: qualify exact session.retry.cancel from public schedule v1.3. Hold
+Effect hook, observe public entry, cancel, require finalizer marker before original
+failure and acknowledgement. Reuse same handle/registrations. Independently
+interrupt native retry; await matching settlement before no-next-request checks.
+Cover typed string/integer/empty IDs, malformedfields, equalcontrol/targetIDs,
+unknown/completed/nonretry/repeated targets, control responsiveness while busy,
+original-before-ack and one original reply. Promise held work must be released
+cooperatively; no invented cancellation parameter or automatic interruption.
+Use bounded waits and retained supervision expectations.
+
+Use [public testcase corrections](rust-m3d-public-test-corrections.md) for SSE
+frames, recovery counts, terminal barriers and remaining acceptance cases.
+Ownership, no-production-inspection and commands unchanged. Qualified M3C lifts
+obsolete execution freeze; coordinate actual runs with root.

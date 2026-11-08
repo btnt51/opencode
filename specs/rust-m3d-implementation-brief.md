@@ -1,4 +1,4 @@
-# M3D shared logical-Step recovery — implementation brief v1.4
+# M3D shared logical-Step recovery — implementation brief v1.5
 
 Planning only. Implementation starts after coordinator acceptance and completion
 of frozen M3C qualification. Requirements **M3D01–08**; the accompanying
@@ -95,3 +95,24 @@ Require callback/native crash qualification before/during hook, committed failed
 span recovery without duplicate history or allowance reset, and unchanged V2
 plugins enabling false proposals with invalid delay. All prior ownership,
 execution restrictions, behavioral obligations and exclusions remain.
+
+## Nondestructive retry cancellation amendment — v1.5
+
+M3D04/06/07: implement exact session.retry.cancel in public schedule v1.3. Abort
+only correlated active retry and await invocation cleanup; preserve instance,
+registrations, generation/handle and unrelated calls. Never close/dispose/reload
+as cancellation. Recognize control before ordinary queue and busy checks.
+
+Native retry observes CancelSignal while waiting. Send distinct control ID for
+original request; consume original terminal reply AND acknowledgement before
+releasing bridge mutex/admitting another ordinary call. Correlate exact JSON ID
+type/value, not next-frame assumptions. Observed cancellation after cleanup
+selects Interrupted even when original CALL_FAILED; commit-error precedence stays.
+Effect cancellation awaits finalizers. Promise signature/cooperative behavior and
+retained timeout/bounded supervision remain unchanged.
+
+Existing production ownership only; no tests/brief/agent-setting edits. Require
+direct host/native interruption, cleanup-before-reply/ack, reusable same handle,
+wrong/completed/repeated IDs, unrelated-call preservation and no next attempt.
+M3C is qualified: obsolete execution freeze is lifted; validation/review gates
+remain required.

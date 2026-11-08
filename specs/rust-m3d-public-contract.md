@@ -1,6 +1,6 @@
-# M3D public interface schedule v1.2
+# M3D public interface schedule v1.3
 
-Planning contract for M3D01–08, accompanying paired v1.4 briefs. Their
+Planning contract for M3D01–08, accompanying paired v1.5 briefs. Their
 execution-only amendment permits isolated source/test writing after contract and
 plan acceptance; runtime execution, integration and acceptance remain gated on
 frozen M3C qualification.
@@ -361,3 +361,49 @@ decision completion and saves absolute deadline. Crash during hook resumes the
 same attempt2 with fallback2100, not attempt3/new provider request. Post-output
 RetryOffered commits failed partial once; only accepted decision plus completed
 waiting admits synthetic user/new assistant. Independent restart limits remain.
+
+## Nondestructive retry cancellation — v1.3
+
+Host operation:
+
+```json
+{"id":"cancel-18","op":"session.retry.cancel","requestID":17}
+```
+
+Both IDs are strings (including empty) or JSON safe integers. requestID is
+required and identifies original HOST request, not Session/hook/durable decision.
+Control id must differ by JSON type/value; numeric17 differs from string"17".
+Equal IDs: INVALID_REQUEST. No instance selector required; extra fields ignored.
+Invalid envelope: retained null-ID INVALID_REQUEST. Valid envelope/invalid fields:
+INVALID_REQUEST correlated to control ID.
+
+Controls bypass ordinary queue/RESOURCE_BUSY, require no open default SDK/handle.
+New cancellation of active session.retry aborts its signal, waits hook cleanup,
+prevents successful decision reply, and emits exactly one sanitized original:
+
+```json
+{"id":17,"ok":false,"error":{"code":"CALL_FAILED","message":"RPC call failed"}}
+{"id":"cancel-18","ok":true,"result":{"cancelled":true}}
+```
+
+Original reply MUST be written before accepting acknowledgement. No plugin text,
+stack or hook error enters failure. Valid unknown/completed/nonretry/already
+cancelled target returns success {cancelled:false}. Repeated cancellation during
+cleanup also waits cleanup/original reply. Same-target acknowledgements retain
+control arrival order; never duplicate original reply. Terminal reply already
+queued for writing counts completed and cannot be replaced.
+
+Preserve instance identity/registrations/other invocations. Target retains busy
+reservation through cleanup, original reply and accepting acknowledgement. Other
+ordinary operations retain queue/busy rules; unmatched controls neither cancel
+nor unblock them. Other ordinary reply-ordering rules remain unchanged.
+
+Effect cancellation interrupts hook and awaits finalizers. Promise work remains
+cooperative without new signal parameter. No successful acknowledgement before
+cleanup. Existing deadlines/bounded cleanup supervision apply; if cleanup cannot
+finish, existing nonzero termination may omit pending reply/ack.
+
+Native bridge consumes both correlated replies before reuse. NativeSession.interrupt
+and session.interrupt signatures/results/settlement unchanged. Both companion
+briefs v1.5; coordinator accepted this exact amendment. M3C execution freeze is
+lifted; M3D acceptance remains pending checks and independent review.

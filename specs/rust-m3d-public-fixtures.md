@@ -1,7 +1,7 @@
 # Public M3D retry-plugin fixture guide
 
-Existing public V2 authoring APIs; no behavioral change. Paired briefs remain
-v1.4, public schedule v1.2. Fixtures belong under rust/e2e/fixtures/m3d and use
+Existing public V2 authoring APIs; no behavioral change. Companion briefs are
+v1.5, public schedule v1.3; authoring APIs are unchanged. Fixtures belong under rust/e2e/fixtures/m3d and use
 per-test synthetic temporary directories. Substitute absolute paths directly;
 do not assume environment variables survive host startup.
 
