@@ -553,3 +553,18 @@ Enqueue and pending cancellation remain available during execution. Drain intent
 is local to the process and is never resumed automatically after restart.
 Existing one-item `session.resume` behavior is preserved. Steering, concurrent
 sessions, V2 wire parity and full M0/M2 qualification remain open.
+
+### Native steering (M2G)
+
+`session.steer` admits text and wakes an idle target or joins the same active
+execution. `session.inbox.update` changes pending `delivery` between `queue` and
+`steer`; `session.inbox.list` exposes pending modes in admission order. At safe
+model-step boundaries, the entire pending steer batch is promoted atomically
+after the complete assistant/tool result span. Queues remain parked mid-execution.
+A promoted batch resets the step allowance once; physical request counts keep
+increasing and echo-once remains first-request-only. Each execution admits at
+most 32 user promotions including its initial delivery, hence at most 128
+physical requests at max-steps4. History/output/tool limits remain in force.
+Drain budgets still count execution starts. Failure/interruption/restart never
+automatically wake retained steers. This does not qualify full V2 control
+semantics, parallel sessions or full M0/M2 acceptance.

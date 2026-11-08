@@ -250,7 +250,11 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
             event.starts_with("execution.")
                 || matches!(
                     *event,
-                    "text.delta" | "tool.completed" | "drain.started" | "drain.stopped"
+                    "text.delta"
+                        | "tool.completed"
+                        | "drain.started"
+                        | "drain.stopped"
+                        | "inbox.promoted"
                 )
         }) {
             let frame = format!("event: {event}\ndata: {value}\n\n").into_bytes();
@@ -478,7 +482,7 @@ async fn handle(
     // One-byte private IDs and omitted unknown fields never enlarge a command.
     // Invalid replacement types remain invalid without retaining large objects;
     // the agent still decides durable retry precedence before inspecting them.
-    for key in ["op", "sessionID", "itemID", "text"] {
+    for key in ["op", "sessionID", "itemID", "text", "delivery"] {
         if value.get(key).is_some_and(|field| !field.is_string()) {
             value[key] = json!(0);
         }
@@ -501,7 +505,7 @@ async fn handle(
         .retain(|key, _| {
             matches!(
                 key.as_str(),
-                "id" | "op" | "sessionID" | "itemID" | "text" | "resume" | "maxItems"
+                "id" | "op" | "sessionID" | "itemID" | "text" | "resume" | "maxItems" | "delivery"
             )
         });
     let mut frame = value.to_string().into_bytes();

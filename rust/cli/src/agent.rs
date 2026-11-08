@@ -224,7 +224,7 @@ fn history(db: &Connection, id: &str) -> Result<Value> {
         .ok_or("NOT_FOUND")?;
     // Rows are never deleted, so rowid retains admission order across restarts.
     let mut stmt = db
-        .prepare("SELECT id,text FROM items WHERE session=? AND pending=1 ORDER BY rowid")
+        .prepare("SELECT id,text FROM items WHERE session=? AND pending IN (1,2) ORDER BY rowid")
         .map_err(|_| "STORAGE_FAILED")?;
     let inbox = stmt
         .query_map([id], |r| {
@@ -236,6 +236,73 @@ fn history(db: &Connection, id: &str) -> Result<Value> {
     Ok(
         json!({"sessionID":id,"messages":serde_json::from_str::<Vec<Value>>(&row.0).map_err(|_|"STORAGE_FAILED")?,"inbox":inbox,"lastExecution":row.1.map(|s|serde_json::from_str::<Value>(&s)).transpose().map_err(|_|"STORAGE_FAILED")?}),
     )
+}
+fn inbox(db: &Connection, id: &str) -> Result<Vec<Value>> {
+    let mut stmt = db
+        .prepare(
+            "SELECT id,text,pending FROM items WHERE session=? AND pending IN (1,2) ORDER BY rowid",
+        )
+        .map_err(|_| "STORAGE_FAILED")?;
+    let rows = stmt.query_map([id], |r| Ok(json!({"itemID":r.get::<_,String>(0)?,"text":r.get::<_,String>(1)?,"delivery":if r.get::<_,i64>(2)? == 2 {"steer"} else {"queue"}})))
+        .map_err(|_| "STORAGE_FAILED")?.collect::<std::result::Result<Vec<_>, _>>().map_err(|_| "STORAGE_FAILED")?;
+    Ok(rows)
+}
+fn initial_batch(items: &[Value]) -> Vec<Value> {
+    let steers = items
+        .iter()
+        .filter(|v| v["delivery"] == "steer")
+        .cloned()
+        .collect::<Vec<_>>();
+    if !steers.is_empty() {
+        return steers;
+    }
+    items.iter().take(1).cloned().collect()
+}
+fn preflight_batch(h: &Value, batch: &[Value]) -> Result<()> {
+    let mut h = h.clone();
+    for item in batch {
+        preflight_user(&h, &item["itemID"], &item["text"])?;
+        let messages = h["messages"].as_array_mut().ok_or("STORAGE_FAILED")?;
+        messages.push(json!({"seq":messages.len()+1,"role":"user","content":item["text"],"itemID":item["itemID"]}));
+    }
+    Ok(())
+}
+fn promote(db: &Connection, s: &str, batch: &[Value], initial_root: Option<&str>) -> Result<()> {
+    db.execute_batch("BEGIN;").map_err(|_| "STORAGE_FAILED")?;
+    let result = append(
+        db,
+        s,
+        batch
+            .iter()
+            .map(|v| json!({"role":"user","content":v["text"],"itemID":v["itemID"]}))
+            .collect(),
+    )
+    .and_then(|()| {
+        for item in batch {
+            db.execute(
+                "UPDATE items SET pending=0 WHERE id=?",
+                [item["itemID"].as_str().ok_or("STORAGE_FAILED")?],
+            )
+            .map_err(|_| "STORAGE_FAILED")?;
+        }
+        if let Some(root) = initial_root {
+            save_execution(
+                db,
+                s,
+                &json!({"itemID":root,"status":"running","reason":null,"steps":0}),
+            )?;
+        }
+        db.execute_batch("COMMIT;").map_err(|_| "STORAGE_FAILED")
+    });
+    if result.is_err() {
+        let _ = db.execute_batch("ROLLBACK;");
+    }
+    result
+}
+fn promoted(s: &str, root: &str, batch: &[Value], step: u64) {
+    emit(
+        json!({"event":"inbox.promoted","sessionID":s,"itemID":root,"itemIDs":batch.iter().map(|v| &v["itemID"]).collect::<Vec<_>>(),"afterStep":step}),
+    );
 }
 fn append(db: &Connection, id: &str, mut messages: Vec<Value>) -> Result<()> {
     let h = history(db, id)?;
@@ -541,9 +608,10 @@ async fn run_ready(
                     if h["inbox"].as_array().ok_or("STORAGE_FAILED")?.is_empty() {
                         return Ok(None);
                     }
-                    preflight_user(&h, &h["inbox"][0]["itemID"], &h["inbox"][0]["text"])?;
+                    let batch = initial_batch(&inbox(&db, &intent.session)?);
+                    preflight_batch(&h, &batch)?;
                     Ok(Some(
-                        h["inbox"][0]["itemID"]
+                        batch[0]["itemID"]
                             .as_str()
                             .ok_or("STORAGE_FAILED")?
                             .to_owned(),
@@ -627,6 +695,9 @@ async fn run_ready(
                 "session.prompt",
                 "session.enqueue",
                 "session.inbox.cancel",
+                "session.inbox.update",
+                "session.inbox.list",
+                "session.steer",
                 "session.history",
                 "session.resume",
                 "session.drain",
@@ -652,7 +723,14 @@ async fn run_ready(
             reply(id, Err("INVALID_REQUEST"));
             continue;
         }
-        if ["session.prompt", "session.enqueue", "session.inbox.cancel"].contains(&op)
+        if [
+            "session.prompt",
+            "session.enqueue",
+            "session.steer",
+            "session.inbox.cancel",
+            "session.inbox.update",
+        ]
+        .contains(&op)
             && !identifier(&r["itemID"])
         {
             reply(id, Err("INVALID_REQUEST"));
@@ -690,121 +768,193 @@ async fn run_ready(
         }
         let mut start = false;
         let mut admitted_item = String::new();
-        let result = (|| -> Result<Value> {
-            let db = db.lock().map_err(|_| "STORAGE_FAILED")?;
-            if op == "session.create" {
-                db.execute("INSERT OR IGNORE INTO sessions(id) VALUES (?)", [&s])
-                    .map_err(|_| "STORAGE_FAILED")?;
-                return Ok(json!({"sessionID":s}));
-            }
-            if op == "session.inbox.cancel" {
-                history(&db, &s)?;
-                let item = r["itemID"].as_str().unwrap();
-                let old = db
-                    .query_row(
-                        "SELECT session,pending FROM items WHERE id=?",
-                        [item],
-                        |row| Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?)),
-                    )
-                    .optional()
-                    .map_err(|_| "STORAGE_FAILED")?
-                    .ok_or("NOT_FOUND")?;
-                if old.0 != s || old.1 == 0 {
-                    return Err("CONFLICT");
+        let (ok, fatal) = {
+            let command_db = db.lock().unwrap();
+            let result = (|| -> Result<Value> {
+                let db = &*command_db;
+                if op == "session.create" {
+                    db.execute("INSERT OR IGNORE INTO sessions(id) VALUES (?)", [&s])
+                        .map_err(|_| "STORAGE_FAILED")?;
+                    return Ok(json!({"sessionID":s}));
                 }
-                // Cancelled rows retain their global identity permanently.
-                db.execute(
-                    "UPDATE items SET pending=-1 WHERE id=? AND pending=1",
-                    [item],
-                )
-                .map_err(|_| "STORAGE_FAILED")?;
-                return Ok(Value::Null);
-            }
-            if ["session.prompt", "session.enqueue"].contains(&op) {
-                let item = r["itemID"].as_str().unwrap();
-                let old: Option<String> = db
-                    .query_row("SELECT session FROM items WHERE id=?", [item], |r| r.get(0))
-                    .optional()
-                    .map_err(|_| "STORAGE_FAILED")?;
-                if let Some(old) = old {
-                    if old != s {
+                if op == "session.inbox.cancel" {
+                    history(db, &s)?;
+                    let item = r["itemID"].as_str().unwrap();
+                    let old = db
+                        .query_row(
+                            "SELECT session,pending FROM items WHERE id=?",
+                            [item],
+                            |row| Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?)),
+                        )
+                        .optional()
+                        .map_err(|_| "STORAGE_FAILED")?
+                        .ok_or("NOT_FOUND")?;
+                    if old.0 != s || old.1 == 0 {
                         return Err("CONFLICT");
                     }
-                    return Ok(json!({"sessionID":s,"itemID":item}));
+                    // Cancelled rows retain their global identity permanently.
+                    db.execute(
+                        "UPDATE items SET pending=-1 WHERE id=? AND pending IN (1,2)",
+                        [item],
+                    )
+                    .map_err(|_| "STORAGE_FAILED")?;
+                    return Ok(Value::Null);
                 }
-            }
-            let h = history(&db, &s)?;
-            if op == "session.history" {
-                return Ok(h);
-            }
-            if op == "session.resume" || op == "session.drain" {
-                if op == "session.drain"
-                    && r.get("maxItems")
-                        .is_some_and(|v| v.as_u64().is_none_or(|n| !(1..=32).contains(&n)))
+                if ["session.prompt", "session.enqueue", "session.steer"].contains(&op) {
+                    let item = r["itemID"].as_str().unwrap();
+                    let old: Option<String> = db
+                        .query_row("SELECT session FROM items WHERE id=?", [item], |r| r.get(0))
+                        .optional()
+                        .map_err(|_| "STORAGE_FAILED")?;
+                    if let Some(old) = old {
+                        if old != s {
+                            return Err("CONFLICT");
+                        }
+                        return Ok(json!({"sessionID":s,"itemID":item}));
+                    }
+                }
+                let h = history(db, &s)?;
+                if op == "session.history" {
+                    return Ok(h);
+                }
+                if op == "session.inbox.list" {
+                    return Ok(json!(inbox(db, &s)?));
+                }
+                if op == "session.inbox.update" {
+                    let mode = match r["delivery"].as_str() {
+                        Some("queue") => 1,
+                        Some("steer") => 2,
+                        _ => return Err("INVALID_REQUEST"),
+                    };
+                    let old = db
+                        .query_row(
+                            "SELECT session,pending FROM items WHERE id=?",
+                            [r["itemID"].as_str().unwrap()],
+                            |row| Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?)),
+                        )
+                        .optional()
+                        .map_err(|_| "STORAGE_FAILED")?
+                        .ok_or("NOT_FOUND")?;
+                    if old.0 != s || old.1 <= 0 {
+                        return Err("CONFLICT");
+                    }
+                    if mode == 2 {
+                        if active.as_ref().is_some_and(|a| a.session != s)
+                            || drain.as_ref().is_some_and(|d| d.session != s)
+                        {
+                            return Err("BUSY");
+                        }
+                        if active.is_none() && drain.is_none() {
+                            let mut items = inbox(db, &s)?;
+                            for v in &mut items {
+                                if v["itemID"] == r["itemID"] {
+                                    v["delivery"] = json!("steer");
+                                }
+                            }
+                            let batch = initial_batch(&items);
+                            preflight_batch(&h, &batch)?;
+                            admitted_item = batch[0]["itemID"].as_str().unwrap().to_owned();
+                            start = true;
+                        }
+                    }
+                    db.execute(
+                        "UPDATE items SET pending=? WHERE id=?",
+                        params![mode, r["itemID"].as_str()],
+                    )
+                    .map_err(|_| "STORAGE_FAILED")?;
+                    return Ok(Value::Null);
+                }
+                if op == "session.resume" || op == "session.drain" {
+                    if op == "session.drain"
+                        && r.get("maxItems")
+                            .is_some_and(|v| v.as_u64().is_none_or(|n| !(1..=32).contains(&n)))
+                    {
+                        return Err("INVALID_REQUEST");
+                    }
+                    if active.is_some() || drain.is_some() {
+                        return Err("BUSY");
+                    }
+                    start = !h["inbox"].as_array().unwrap().is_empty();
+                    if start {
+                        let batch = initial_batch(&inbox(db, &s)?);
+                        preflight_batch(&h, &batch)?;
+                        admitted_item = batch[0]["itemID"]
+                            .as_str()
+                            .ok_or("STORAGE_FAILED")?
+                            .to_owned();
+                    }
+                    return Ok(Value::Null);
+                }
+                let item = r["itemID"].as_str().ok_or("INVALID_REQUEST")?;
+                if r["text"].as_str().is_none_or(|value| value.is_empty())
+                    || r.get("resume")
+                        .is_some_and(|value| op != "session.prompt" || !value.is_boolean())
                 {
                     return Err("INVALID_REQUEST");
                 }
-                if active.is_some() || drain.is_some() {
-                    return Err("BUSY");
+                if r["text"].as_str().is_some_and(|value| value.len() > 65536) {
+                    return Err("LIMIT_EXCEEDED");
                 }
-                start = !h["inbox"].as_array().unwrap().is_empty();
-                if start {
-                    preflight_user(&h, &h["inbox"][0]["itemID"], &h["inbox"][0]["text"])?;
-                    admitted_item = h["inbox"][0]["itemID"]
-                        .as_str()
-                        .ok_or("STORAGE_FAILED")?
-                        .to_owned();
+                if op == "session.prompt" {
+                    if active.is_some()
+                        || drain.is_some()
+                        || !h["inbox"].as_array().unwrap().is_empty()
+                    {
+                        return Err("BUSY");
+                    }
+                    preflight_user(&h, &r["itemID"], &r["text"])?;
                 }
-                return Ok(Value::Null);
-            }
-            let item = r["itemID"].as_str().ok_or("INVALID_REQUEST")?;
-            if r["text"].as_str().is_none_or(|value| value.is_empty())
-                || r.get("resume")
-                    .is_some_and(|value| op == "session.enqueue" || !value.is_boolean())
-            {
-                return Err("INVALID_REQUEST");
-            }
-            if r["text"].as_str().is_some_and(|value| value.len() > 65536) {
-                return Err("LIMIT_EXCEEDED");
-            }
-            if op == "session.prompt" {
-                if active.is_some() || drain.is_some() || !h["inbox"].as_array().unwrap().is_empty()
+                if op == "session.steer" {
+                    if active.as_ref().is_some_and(|a| a.session != s)
+                        || drain.as_ref().is_some_and(|d| d.session != s)
+                    {
+                        return Err("BUSY");
+                    }
+                    if active.is_none() && drain.is_none() {
+                        let mut items = inbox(db, &s)?;
+                        items.push(json!({"itemID":item,"text":r["text"],"delivery":"steer"}));
+                        preflight_batch(&h, &initial_batch(&items))?;
+                    }
+                }
+                let pending = h["inbox"].as_array().ok_or("STORAGE_FAILED")?;
+                if pending.len() >= 32
+                    || pending
+                        .iter()
+                        .map(|item| item["text"].as_str().unwrap().len())
+                        .sum::<usize>()
+                        + r["text"].as_str().unwrap().len()
+                        > 262144
                 {
-                    return Err("BUSY");
+                    return Err("LIMIT_EXCEEDED");
                 }
-                preflight_user(&h, &r["itemID"], &r["text"])?;
-            }
-            let pending = h["inbox"].as_array().ok_or("STORAGE_FAILED")?;
-            if pending.len() >= 32
-                || pending
-                    .iter()
-                    .map(|item| item["text"].as_str().unwrap().len())
-                    .sum::<usize>()
-                    + r["text"].as_str().unwrap().len()
-                    > 262144
-            {
-                return Err("LIMIT_EXCEEDED");
-            }
-            db.execute_batch("BEGIN;").map_err(|_| "STORAGE_FAILED")?;
-            let inserted = db
-                .execute(
-                    "INSERT INTO items VALUES (?,?,?,1)",
-                    params![item, s, r["text"].as_str()],
-                )
-                .map_err(|_| "STORAGE_FAILED");
-            let committed =
-                inserted.and_then(|_| db.execute_batch("COMMIT;").map_err(|_| "STORAGE_FAILED"));
-            if committed.is_err() {
-                let _ = db.execute_batch("ROLLBACK;");
-            }
-            committed?;
-            admitted_item = item.to_owned();
-            start = op == "session.prompt" && r["resume"].as_bool().unwrap_or(true);
-            Ok(json!({"sessionID":s,"itemID":item}))
-        })();
-        let ok = result.is_ok();
-        let fatal = result == Err("STORAGE_FAILED");
-        reply(id.clone(), result);
+                db.execute_batch("BEGIN;").map_err(|_| "STORAGE_FAILED")?;
+                let inserted = db
+                    .execute(
+                        "INSERT INTO items VALUES (?,?,?,?)",
+                        params![
+                            item,
+                            s,
+                            r["text"].as_str(),
+                            if op == "session.steer" { 2 } else { 1 }
+                        ],
+                    )
+                    .map_err(|_| "STORAGE_FAILED");
+                let committed = inserted
+                    .and_then(|_| db.execute_batch("COMMIT;").map_err(|_| "STORAGE_FAILED"));
+                if committed.is_err() {
+                    let _ = db.execute_batch("ROLLBACK;");
+                }
+                committed?;
+                admitted_item = item.to_owned();
+                start = op == "session.prompt" && r["resume"].as_bool().unwrap_or(true)
+                    || op == "session.steer" && active.is_none() && drain.is_none();
+                Ok(json!({"sessionID":s,"itemID":item}))
+            })();
+            let ok = result.is_ok();
+            let fatal = result == Err("STORAGE_FAILED");
+            reply(id.clone(), result);
+            (ok, fatal)
+        };
         if fatal {
             fail_storage(&db, &mut active).await;
             stop_drain(&mut drain, "failed", Some("STORAGE_FAILED"));
@@ -847,38 +997,21 @@ fn start_execution(
     s: &str,
     admitted_item: &str,
 ) -> Result<Active> {
-    let delivery = (|| -> Result<String> {
+    let delivery = (|| -> Result<(String, usize)> {
         let db = db.lock().unwrap();
-        let h = history(&db, s)?;
-        let item = h["inbox"][0]["itemID"]
+        let batch = initial_batch(&inbox(&db, s)?);
+        let item = batch[0]["itemID"]
             .as_str()
             .ok_or("STORAGE_FAILED")?
             .to_owned();
-        db.execute_batch("BEGIN;").map_err(|_| "STORAGE_FAILED")?;
-        let result = append(
-            &db,
-            s,
-            vec![json!({"role":"user","content":h["inbox"][0]["text"],"itemID":item})],
-        )
-        .and_then(|()| {
-            db.execute("UPDATE items SET pending=0 WHERE id=?", [&item])
-                .map_err(|_| "STORAGE_FAILED")?;
-            save_execution(
-                &db,
-                s,
-                &json!({"itemID":item,"status":"running","reason":null,"steps":0}),
-            )
-        });
-        let result =
-            result.and_then(|()| db.execute_batch("COMMIT;").map_err(|_| "STORAGE_FAILED"));
-        if result.is_err() {
-            let _ = db.execute_batch("ROLLBACK;");
+        promote(&db, s, &batch, Some(&item))?;
+        if batch[0]["delivery"] == "steer" {
+            promoted(s, &item, &batch, 0);
         }
-        result?;
-        Ok(item)
+        Ok((item, batch.len()))
     })();
-    let item = match delivery {
-        Ok(item) => item,
+    let (item, initial_count) = match delivery {
+        Ok(value) => value,
         Err(_) => {
             emit(
                 json!({"event":"execution.failed","sessionID":s,"itemID":admitted_item,"code":"STORAGE_FAILED"}),
@@ -897,7 +1030,16 @@ fn start_execution(
         let steps = Arc::new(AtomicU64::new(0));
         let count = steps.clone();
         let task = tokio::spawn(async move {
-            let result = execute(c, db.clone(), bridge, client, &session, &i, count.clone()).await;
+            let result = execute(
+                c,
+                db.clone(),
+                bridge,
+                client,
+                &session,
+                &i,
+                (count.clone(), initial_count),
+            )
+            .await;
             let mut code = result.as_ref().err().copied();
             let steps = count.load(Ordering::SeqCst);
             let saved = db.lock().map_err(|_| "STORAGE_FAILED").and_then(|db| save_execution(
@@ -976,10 +1118,13 @@ async fn execute(
     client: Client,
     s: &str,
     item: &str,
-    steps: Arc<AtomicU64>,
+    progress: (Arc<AtomicU64>, usize),
 ) -> Result<()> {
     let mut bytes = 0;
-    for step in 1..=c.max_steps {
+    let mut promotions = progress.1;
+    let mut epoch_steps = 0;
+    for step in 1..=128 {
+        epoch_steps += 1;
         let h = history(&db.lock().unwrap(), s)?;
         let messages = h["messages"]
             .as_array()
@@ -1011,7 +1156,7 @@ async fn execute(
             s,
             &json!({"itemID":item,"status":"running","reason":null,"steps":step}),
         )?;
-        steps.store(step, Ordering::SeqCst);
+        progress.0.store(step, Ordering::SeqCst);
         let (content, calls) = tokio::time::timeout(
             Duration::from_millis(c.timeout),
             provider(request, s, item, step, &mut bytes),
@@ -1030,6 +1175,10 @@ async fn execute(
                 s,
                 vec![json!({"role":"assistant","content":content,"tool_calls":[]})],
             )?;
+            if boundary(&db, s, item, step, &mut promotions)? {
+                epoch_steps = 0;
+                continue;
+            }
             return Ok(());
         }
         let call = &calls[0];
@@ -1073,8 +1222,37 @@ async fn execute(
         emit(
             json!({"event":"tool.completed","sessionID":s,"itemID":item,"step":step,"callID":call["id"],"name":"echo","content":output}),
         );
+        if boundary(&db, s, item, step, &mut promotions)? {
+            epoch_steps = 0;
+        }
+        if epoch_steps >= c.max_steps {
+            return Err("LIMIT_EXCEEDED");
+        }
     }
     Err("LIMIT_EXCEEDED")
+}
+fn boundary(
+    db: &Arc<Mutex<Connection>>,
+    s: &str,
+    root: &str,
+    step: u64,
+    count: &mut usize,
+) -> Result<bool> {
+    let db = db.lock().map_err(|_| "STORAGE_FAILED")?;
+    let batch = inbox(&db, s)?
+        .into_iter()
+        .filter(|v| v["delivery"] == "steer")
+        .collect::<Vec<_>>();
+    if batch.is_empty() {
+        return Ok(false);
+    }
+    if *count + batch.len() > 32 {
+        return Err("LIMIT_EXCEEDED");
+    }
+    promote(&db, s, &batch, None)?;
+    *count += batch.len();
+    promoted(s, root, &batch, step);
+    Ok(true)
 }
 async fn provider(
     request: reqwest::RequestBuilder,
