@@ -28,7 +28,8 @@ try {
   const exit = await worker.closed
   await writeFile(join(directory, "result.json"), JSON.stringify({ ready, reply, exit }) + "\n")
   if (exit !== 0) process.exitCode = 1
-} catch {
+} catch (error) {
+  await writeFile(join(directory, "exception.json"), JSON.stringify(error instanceof Error ? { name: error.name, message: error.message, stack: error.stack } : { error: String(error) }, null, 2) + "\n")
   process.exitCode = 1
 } finally {
   await worker.dispose()

@@ -1,5 +1,5 @@
 import { createInterface } from "node:readline"
-import { appendFileSync, realpathSync } from "node:fs"
+import { appendFileSync, realpathSync, readFileSync } from "node:fs"
 import { dirname, isAbsolute, join, relative } from "node:path"
 import { fileURLToPath } from "node:url"
 import { createRequire } from "node:module"
@@ -10,16 +10,26 @@ const diagnostic = process.env.M0E_DIAGNOSTIC!
 const mark = (event: string) => appendFileSync(diagnostic, JSON.stringify({ event, at: performance.now() }) + "\n")
 const loaded = new Map<string, { path: string; realpath: string; sha256: string }>()
 const commit = "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+const objectFormat = Bun.spawnSync(["git", "rev-parse", "--show-object-format"], { cwd: root })
+if (objectFormat.exitCode || objectFormat.stdout.toString().trim() !== "sha1") throw new Error("BASELINE_IDENTITY")
+const listing = Bun.spawnSync(["git", "ls-tree", "-rz", commit], { cwd: root })
+if (listing.exitCode) throw new Error("BASELINE_IDENTITY")
+const blobs = new Map(listing.stdout.toString().split("\0").filter(Boolean).map((entry) => {
+  const tab = entry.indexOf("\t")
+  const header = entry.slice(0, tab).split(" ")
+  return [entry.slice(tab + 1), header[1] === "blob" ? header[2] : ""]
+}))
 const verify = (path: string) => {
   const canonical = realpathSync(path)
   if (!canonical.startsWith(root + "/")) throw new Error("BASELINE_IMPORT_ESCAPE")
   if (canonical.includes("/node_modules/")) return canonical
-  const name = relative(root, canonical)
-  const pinned = Bun.spawnSync(["git", "show", `${commit}:${name}`], { cwd: root })
-  if (pinned.exitCode) throw new Error("BASELINE_IDENTITY")
-  const bytes = Bun.file(canonical)
-  const sha256 = new Bun.CryptoHasher("sha256").update(require("node:fs").readFileSync(canonical)).digest("hex")
-  if (sha256 !== new Bun.CryptoHasher("sha256").update(pinned.stdout).digest("hex")) throw new Error("BASELINE_DIRTY")
+  if (loaded.has(canonical)) return canonical
+  const bytes = readFileSync(canonical)
+  const expected = blobs.get(relative(root, canonical))
+  if (!expected) throw new Error("BASELINE_IDENTITY")
+  const actual = new Bun.CryptoHasher("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex")
+  if (actual !== expected) throw new Error("BASELINE_DIRTY")
+  const sha256 = new Bun.CryptoHasher("sha256").update(bytes).digest("hex")
   loaded.set(canonical, { path: canonical, realpath: canonical, sha256 })
   return canonical
 }
@@ -45,6 +55,7 @@ Bun.plugin({
     })
   },
 })
+mark("provenance.ready")
 process.on("beforeExit", () => mark("beforeExit"))
 process.on("exit", () => mark("exit"))
 process.stdin.on("end", () => mark("stdin.end"))
@@ -65,7 +76,7 @@ const sdk = await OpenCode.create({ ...options, database: { path: ":memory:" } }
 const scope = await Effect.runPromise(Scope.make())
 const password = crypto.randomUUID()
 const handler = await Effect.runPromise(ServerFetch.make({ ...options, password }).pipe(Scope.provide(scope)))
-await Bun.write(evidence, JSON.stringify([...loaded.values()].sort((a, b) => a.path.localeCompare(b.path))))
+await Bun.write(evidence, JSON.stringify([...loaded.values()].sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)))
 const write = (value: unknown) => new Promise<void>((resolve, reject) => {
   mark("ack.write")
   process.stdout.write(JSON.stringify(value) + "\n", (error) => {

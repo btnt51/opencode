@@ -1,9 +1,9 @@
 import { createInterface } from "node:readline"
 import { spawn } from "node:child_process"
-import { mkdtemp, rm, rename, chmod, realpath } from "node:fs/promises"
-import { tmpdir } from "node:os"
+import { mkdtemp, rm, rename, chmod, realpath, mkdir } from "node:fs/promises"
 import { isAbsolute, join } from "node:path"
 import { fileURLToPath } from "node:url"
+import { identify, artifact } from "./session-corpus/identity"
 const root = fileURLToPath(new URL("../../", import.meta.url))
 const commit = "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
 class Usage extends Error {}
@@ -41,49 +41,10 @@ try {
     if (result.exitCode) throw new Error("source identity unavailable")
     return result.stdout.toString().trimEnd()
   }
-  const pinnedPaths = git("ls-tree", "-r", "--name-only", commit).split("\n")
-  const manifest = JSON.parse(git("show", `${commit}:package.json`))
-  const workspaceGlobs: string[] = Array.isArray(manifest.workspaces)
-    ? manifest.workspaces
-    : manifest.workspaces.packages
-  const patterns = workspaceGlobs.map(
-    (glob) =>
-      new RegExp(
-        "^" +
-          glob
-            .split("/")
-            .map((part) => (part === "*" ? "[^/]+" : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
-            .join("/") +
-          "/package\\.json$",
-      ),
-  )
-  const workspaceRoots = pinnedPaths
-    .filter((path) => patterns.some((pattern) => pattern.test(path)))
-    .map((path) => path.slice(0, -"/package.json".length))
-  if (!workspaceRoots.length) throw new Error("pinned runtime workspace manifests unavailable")
-  const rootInput = (path: string) =>
-    /^(package\.json|bun\.lockb?|bunfig\.toml|tsconfig(?:\.[^/]+)?\.json|package-lock\.json|pnpm-lock\.yaml|yarn\.lock|\.npmrc)$/.test(
-      path,
-    )
-  const production = (path: string) =>
-    path && !/(^|\/)(test|tests|e2e|__tests__|__snapshots__)(\/|$)/.test(path) && !/\.(test|spec)\./.test(path)
-  const currentPaths = git("ls-files").split("\n")
-  const sourcePaths = [...new Set([...pinnedPaths, ...currentPaths])]
-    .filter(
-      (path) =>
-        production(path) && (rootInput(path) || workspaceRoots.some((directory) => path.startsWith(directory + "/"))),
-    )
-    .sort()
-  const changed = git("diff", "--name-only", commit, "--", ...sourcePaths)
-  const extra = git("ls-files", "--others", "--exclude-standard")
-    .split("\n")
-    .filter(
-      (path) =>
-        production(path) && (rootInput(path) || workspaceRoots.some((directory) => path.startsWith(directory + "/"))),
-    )
-  if (changed || extra.length)
-    throw new Error("production source or runtime configuration differs from pinned baseline")
-  const directory = await mkdtemp(join(tmpdir(), "opencode-benchmark-"))
+  const verified = await identify(baselineRoot)
+  const manifest = verified.manifest
+  await mkdir(join(root, "rust/target/benchmark-runs"), { recursive: true })
+  const directory = await mkdtemp(join(root, "rust/target/benchmark-runs/run-"))
   try {
     const env: Record<string, string> = Object.fromEntries(
       ["PATH", "LANG", "LC_ALL", "SYSTEMROOT", "WINDIR"].flatMap((key) =>
@@ -93,6 +54,7 @@ try {
     Object.assign(env, {
       OPENCODE_TEST_HOME: directory,
       M0E_BASELINE_ROOT: baselineRoot,
+      M0E_EVIDENCE: join(directory, "imports.json"),
       XDG_CONFIG_HOME: join(directory, "config"),
       XDG_DATA_HOME: join(directory, "data"),
       XDG_CACHE_HOME: join(directory, "cache"),
@@ -126,7 +88,10 @@ try {
     const shim = join(directory, "bun-no-env")
     await Bun.write(shim, "#!/bin/sh\nexec '" + bun.replaceAll("'", "'\\''") + '\' --no-env-file "$@"\n')
     await chmod(shim, 0o700)
+    const workspaceImports = new Map<string, { path: string; realpath: string; sha256: string }>()
     async function run(command: string[], bridge = false) {
+      const typescript = command.some((value) => /benchmark-(sdk|cli)-worker\.ts$/.test(value))
+      if (typescript) await rm(env.M0E_EVIDENCE, { force: true })
       const start = performance.now()
       const child = spawn(command[0], command.slice(1), {
         cwd: directory,
@@ -214,6 +179,11 @@ try {
           throw new Error(
             `benchmark lane failed: ${command.includes("--version") ? "CLI version" : bridge ? "Rust bridge" : "TypeScript SDK"} (exit ${exit})`,
           )
+        if (typescript) {
+          const imports = await Bun.file(env.M0E_EVIDENCE).json() as { path: string; realpath: string; sha256: string }[]
+          if (!imports.length) throw new Error("actual baseline imports unavailable")
+          for (const entry of imports) workspaceImports.set(entry.path, entry)
+        }
         const frames = output.trim().split("\n").filter(Boolean)
         const details: { agent_count: number; open_ms: number; list_ms: number; close_ms: number } | null =
           bridge || command.includes(fileURLToPath(new URL("benchmark-sdk-worker.ts", import.meta.url)))
@@ -298,7 +268,10 @@ try {
           schema_version: 1,
           baseline: { commit, version: manifest.version, package_manager: manifest.packageManager },
           environment: {
-            baseline_tree_sha: git("rev-parse", `${commit}^{tree}`),
+            baseline_tree_sha: verified.tree,
+            workspace_imports: [...workspaceImports.values()].sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0),
+            rust_binary: await artifact(options.get("--rust-bin")!),
+            host: await artifact(options.get("--host")!),
             baseline_root_explicit: options.has("--baseline-root"),
             platform: process.platform,
             arch: process.arch,

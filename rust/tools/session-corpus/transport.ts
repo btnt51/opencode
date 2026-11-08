@@ -1,5 +1,5 @@
 export function launch(command: string[], cwd: string, env: Record<string, string>, diagnostic?: (event: string) => void) {
-  const child = Bun.spawn(command, { cwd, env, stdin: "pipe", stdout: "pipe", stderr: "pipe" })
+  const child = Bun.spawn(command, { cwd, env, stdin: "pipe", stdout: "pipe", stderr: "pipe", detached: process.platform !== "win32" })
   const reader = child.stdout.getReader()
   const decoder = new TextDecoder()
   let buffered = ""
@@ -24,7 +24,11 @@ export function launch(command: string[], cwd: string, env: Record<string, strin
     buffered = buffered.slice(index + 1)
     return JSON.parse(line) as unknown
   }
-  const kill = () => { if (!ended) child.kill("SIGKILL") }
+  const kill = () => {
+    if (process.platform === "win32") { if (!ended) child.kill("SIGKILL"); return }
+    try { process.kill(-child.pid, "SIGKILL") }
+    catch (error) { if ((error as NodeJS.ErrnoException).code !== "ESRCH") throw error }
+  }
   const deadline = async <T>(operation: Promise<T>) => {
     const timer = setTimeout(kill, 75000)
     try { return await operation } finally { clearTimeout(timer) }
@@ -33,18 +37,21 @@ export function launch(command: string[], cwd: string, env: Record<string, strin
     child, closed, kill,
     stderr: () => stderr,
     next: () => deadline(next()),
-    async send(request: object) {
-      diagnostic?.("write.submitted")
-      child.stdin.write(JSON.stringify(request) + "\n")
-      await child.stdin.flush()
-      diagnostic?.("write.completed")
-      return deadline(next())
+    wait: () => deadline(closed),
+    send(request: object) {
+      return deadline((async () => {
+        diagnostic?.("write.submitted")
+        child.stdin.write(JSON.stringify(request) + "\n")
+        await child.stdin.flush()
+        diagnostic?.("write.completed")
+        return next()
+      })())
     },
     async dispose() {
       kill()
       child.stdin.end()
       await reader.cancel()
-      await closed
+      await deadline(closed)
     },
   }
 }

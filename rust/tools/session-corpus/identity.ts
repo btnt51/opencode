@@ -1,5 +1,5 @@
-import { realpath, access } from "node:fs/promises"
-import { join } from "node:path"
+import { constants } from "node:fs"
+import { realpath, access, stat } from "node:fs/promises"
 
 export const commit = "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
 export class CorpusError extends Error {
@@ -7,6 +7,8 @@ export class CorpusError extends Error {
 }
 export async function identify(input: string) {
   const root = await realpath(input).catch(() => { throw new CorpusError("INPUT_UNAVAILABLE", "baseline unavailable") })
+  if (!(await stat(root)).isDirectory()) throw new CorpusError("INPUT_UNAVAILABLE", "baseline directory unavailable")
+  await access(root, constants.R_OK | constants.X_OK).catch(() => { throw new CorpusError("INPUT_UNAVAILABLE", "baseline directory unavailable") })
   const git = (...args: string[]) => {
     const result = Bun.spawnSync(["git", ...args], { cwd: root })
     if (result.exitCode) throw new CorpusError("BASELINE_IDENTITY", "pinned source unavailable")
@@ -28,8 +30,10 @@ export async function identify(input: string) {
   if (extra.length || ignored.length) throw new CorpusError("BASELINE_EXTRA_RUNTIME", "additional runtime inputs")
   return { root, tree, manifest }
 }
-export async function artifact(path: string) {
+export async function artifact(path: string, executable = false) {
   const canonical = await realpath(path).catch(() => { throw new CorpusError("INPUT_UNAVAILABLE", "input unavailable") })
-  await access(canonical).catch(() => { throw new CorpusError("INPUT_UNAVAILABLE", "input unavailable") })
-  return { path: canonical, sha256: new Bun.CryptoHasher("sha256").update(await Bun.file(canonical).arrayBuffer()).digest("hex") }
+  if (!(await stat(canonical)).isFile()) throw new CorpusError("INPUT_UNAVAILABLE", "input file unavailable")
+  await access(canonical, constants.R_OK | (executable ? constants.X_OK : 0)).catch(() => { throw new CorpusError("INPUT_UNAVAILABLE", "input unavailable") })
+  const bytes = await Bun.file(canonical).arrayBuffer().catch(() => { throw new CorpusError("INPUT_UNAVAILABLE", "input unreadable") })
+  return { path: canonical, sha256: new Bun.CryptoHasher("sha256").update(bytes).digest("hex") }
 }
