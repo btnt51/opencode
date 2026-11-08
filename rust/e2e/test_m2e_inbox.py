@@ -165,7 +165,7 @@ class M2EInbox(unittest.TestCase):
         self.assertEqual(self.history("a")["inbox"], [])
         self.error(self.agent.call("session.inbox.cancel", sessionID="missing", itemID="same"), "NOT_FOUND")
         self.error(self.agent.call("session.inbox.cancel", sessionID="b", itemID="same"), "CONFLICT")
-        self.error(self.agent.call("session.inbox.cancel", sessionID="a", itemID="unknown"), "NOT_FOUND")
+        self.ok(self.agent.call("session.inbox.cancel", sessionID="a", itemID="unknown"))
 
     def test_pending_item_count_capacity_and_cancel_release(self):
         self.create("a")

@@ -921,6 +921,9 @@ impl Engine {
             }
             return Ok(Some(json!({"sessionID":s,"itemID":item})));
         }
+        if op == "session.inbox.cancel" && old.is_none() {
+            return Ok(Some(Value::Null));
+        }
         let old = old.ok_or("NOT_FOUND")?;
         if old.0 != s {
             return Err("CONFLICT");
