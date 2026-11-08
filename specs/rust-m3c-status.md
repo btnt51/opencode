@@ -14,11 +14,15 @@ tests and review remain gates.
 
 ## Current independent evidence
 
-- Latest public callback target: 16 tests passed in0.08s after compilation14.36s;
-  `/tmp/m3c-coordinator-root-v12-r2.log`. Covers joining, startup/cleanup/settlement,
-  typed failure, coalescing, waiter cancellation, captured settlement, lazy operations
-  and retained cancellation signals. One unused-Result warning remains with the
-  test owner; affected review and warning-free validation are pending.
+- Generic coordinator component independently qualified: 16 tests passed in0.08s,
+  no warnings, `/tmp/m3c-component-final-tests.log`; targeted locked/offline Clippy
+  with warnings denied, library check and workspace formatting check passed.
+  Canonical root `bun run check` passed (35/35 cached typecheck tasks, lint clean),
+  `/tmp/m3c-component-bun-check.log`. Affected independent review approved the
+  component and its final warning fix; no remaining component defects reported.
+  This component is an independently committable partial delivery, not native
+  acceptance. Test SHA-256:
+  `e5e5c807ce931d25e7db761bae5fe395af542b9175a2816af5f1e62d86b200f7`.
 - Shared-coordinator native candidate: 9 tests completed in177.490s, 4 passed,
   5 failed; `/tmp/m3c-shared-native-root-r1.log`. Failures concern interrupt/resume
   provider scripting, wait-slot counting and three legacy-profile event observations.
@@ -78,7 +82,7 @@ fixtures cannot substitute for it. No SQL inspection/editing.
 Current shared-native release SHA-256:
 `ac18552c302a5b25a662bf0c8e7e8ae86e505bf7a9eab6b0b2ca872da971ddd6`.
 
-Required: warning-free callback checks, full native tests and opaque legacy qualification, intentional
+Required: full native tests and opaque legacy qualification, intentional
 retained-assertion updates, full Rust/Bun checks and independent review. No M3C
 acceptance claimed. Full M0/M2/M3, continuation/compaction, instructions/jobs,
 broad tools/providers/plugins, wire/client parity, real-data migration and release
