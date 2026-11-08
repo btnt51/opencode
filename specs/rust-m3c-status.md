@@ -66,6 +66,16 @@ They are retained evidence, not a single full green run on the latest release:
 
 ## Remaining qualification and migration
 
+Full frozen qualification started on commit `1fec5306dd` using the current
+release above. All 21 Python test modules are included in two independent jobs:
+foundation/bridge/bootstrap/live-harness/native M3C, and
+agent/HTTP/inbox/drain/steering/parallelism/recovery/retry. Logs:
+`/tmp/m3c-frozen-1fec-foundation-live-native.log` and
+`/tmp/m3c-frozen-1fec-agent-recovery.log`. Both jobs were observed running;
+no final result is claimed here. A local hash manifest covers production Rust
+sources, public tests and the executable. Do not rebuild or edit their inputs
+until both jobs terminate. Read-only planning may proceed.
+
 Run the full required native and retained suites against one frozen current
 release and frozen tests. No whole-M3C acceptance is claimed by this checkpoint.
 Opaque legacy producer/profile identities and capture rules remain in the
