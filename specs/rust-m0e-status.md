@@ -29,14 +29,36 @@ Reports: m0e-all-baseline-r2.json and m0e-all-compare-fixed-cancel-r2.json under
 rust/target/qualification.
 
 Independent suite r2 remains failed: nine tests, four passed/five failed,
-1177.012s. Metadata/readiness assertion corrections are being verified under
-paired v1.9 briefs. Benchmark genuinely fails opening the Rust bridge after
-the baseline SDK lane; standalone bridge opening passes. Its cause is unresolved,
-and successful per-case reports do not replace independent acceptance. Owned
-temporary-directory containment has been added and awaits runtime verification.
+1177.012s. Subsequent affected run r4 passed the cleanup fixture but rejected
+valid C04 synthetic evidence (two tests, 286.160s, one failure). Analyst audited
+all34 clause parsers against the genuine report: five evidence-selection defects
+use earlier entities/phases or expect one item instead of the specified A/B inbox.
+Consolidated paired v1.10 briefs preserve the public contract and assign these
+corrections together; no application change follows from those five cases.
 
-Remaining: independent report/error/atomicity/cleanup verification, all four
-benchmark lanes, retained M0B checks, focused tool typechecks and final review.
+Benchmark failure was isolated to shared Bun cache after the baseline SDK lane.
+Removing only the owned cache/bun resolved the controlled reproduction. Per-lane
+cache isolation preserves warmup/sample reuse; the actual four-lane benchmark now
+passes (m0e-benchmark-fixed-cache-r1.json). No speedup claim follows from this run.
+Owned TMP containment and CLI process-group cleanup passed a genuine C01 run:
+2/2 clauses, atomic stdout/file equality, cleanup flags true and recorded state
+directories actually removed (m0e-cli-cleanup-c01-r1.json). Negative cleanup and
+full independent acceptance still require the consolidated verification.
+
+The affected negative run r5 passed cleanup but rejected missing exit ledger rows
+after intentional SIGKILL. An OS audit confirmed all28 recorded identities absent.
+Paired v1.11 clarifies that actual termination, rather than impossible post-kill
+logging, is authoritative. Every identity remains checked, including recorded
+exits; cleanup-fixture normal-exit/nonzero-code checks remain strict. Corrected
+retained ledger checks passed, focused review was clear, and the actual operational
+rerun passed1/1 in319.536s (m0e-operational-affected-r6.log).
+
+Retained M0B passed all seven tests in577.356s, including genuine benchmark
+execution, registry schema, drift/error handling and deterministic generation
+(m0e-retained-m0b-r1.log). Focused changed-tool typechecks passed.
+
+Remaining: independent report/error/atomicity/cleanup verification, full nine-test
+suite and affected final review.
 Canonical root check passed 35/35 tasks, but does not itself qualify these runtime
 tools. Test semantics must come from raw public operations; normalized remains
 arbitrary JSON.
