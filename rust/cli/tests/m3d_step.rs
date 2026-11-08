@@ -55,22 +55,22 @@ impl Driver for Script {
         id
     }
 
-    fn prepare<'a>(
-        &'a mut self,
+    fn prepare(
+        &mut self,
         _scope: Scope,
         _mode: PrepareMode,
         _cancel: opencode_rust::session_execution::CancelSignal,
-    ) -> opencode_rust::session_step::CallbackFuture<'a, Result<(), Self::Error>> {
+    ) -> opencode_rust::session_step::CallbackFuture<'_, Result<(), Self::Error>> {
         self.record("prepare");
         let error = self.prepare_error.clone();
         Box::pin(async move { error.map_or(Ok(()), Err) })
     }
 
-    fn attempt<'a>(
-        &'a mut self,
+    fn attempt(
+        &mut self,
         input: AttemptInput,
         cancel: opencode_rust::session_execution::CancelSignal,
-    ) -> opencode_rust::session_step::CallbackFuture<'a, Result<AttemptResult, Self::Error>> {
+    ) -> opencode_rust::session_step::CallbackFuture<'_, Result<AttemptResult, Self::Error>> {
         self.record("attempt");
         self.starts.push(input);
         let response = self.responses.pop_front().expect("scripted response");
@@ -93,11 +93,11 @@ impl Driver for Script {
         })
     }
 
-    fn retry<'a>(
-        &'a mut self,
+    fn retry(
+        &mut self,
         input: RetryInput,
         cancel: opencode_rust::session_execution::CancelSignal,
-    ) -> opencode_rust::session_step::CallbackFuture<'a, Result<Decision, Self::Error>> {
+    ) -> opencode_rust::session_step::CallbackFuture<'_, Result<Decision, Self::Error>> {
         self.record("retry");
         self.retries.push(input);
         let error = self.retry_error.clone();
@@ -117,22 +117,22 @@ impl Driver for Script {
         })
     }
 
-    fn compact<'a>(
-        &'a mut self,
+    fn compact(
+        &mut self,
         _scope: Scope,
         _cancel: opencode_rust::session_execution::CancelSignal,
-    ) -> opencode_rust::session_step::CallbackFuture<'a, Result<bool, Self::Error>> {
+    ) -> opencode_rust::session_step::CallbackFuture<'_, Result<bool, Self::Error>> {
         self.record("compact");
         let result = self.compact_result;
         let error = self.compact_error.clone();
         Box::pin(async move { error.map_or(Ok(result), Err) })
     }
 
-    fn commit<'a>(
-        &'a mut self,
+    fn commit(
+        &mut self,
         state: State,
         action: Action,
-    ) -> opencode_rust::session_step::CallbackFuture<'a, Result<(), Self::Error>> {
+    ) -> opencode_rust::session_step::CallbackFuture<'_, Result<(), Self::Error>> {
         self.events.push(format!("commit:{action:?}"));
         self.commits.push((state, action));
         let error = self.commit_error.clone();
@@ -149,11 +149,11 @@ impl Driver for Script {
         Box::pin(async move { error.map_or(Ok(()), Err) })
     }
 
-    fn wait_until<'a>(
-        &'a mut self,
+    fn wait_until(
+        &mut self,
         at_ms: u64,
         _cancel: opencode_rust::session_execution::CancelSignal,
-    ) -> opencode_rust::session_step::CallbackFuture<'a, Result<(), Self::Error>> {
+    ) -> opencode_rust::session_step::CallbackFuture<'_, Result<(), Self::Error>> {
         self.now = self.now.max(at_ms);
         self.waits.push(at_ms);
         self.record("wait");

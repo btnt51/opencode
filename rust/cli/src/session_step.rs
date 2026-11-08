@@ -174,37 +174,37 @@ pub trait Driver: Send {
     type Error: Send + 'static;
     fn now_ms(&self) -> u64;
     fn new_assistant_id(&mut self) -> String;
-    fn prepare<'a>(
-        &'a mut self,
+    fn prepare(
+        &mut self,
         scope: Scope,
         mode: PrepareMode,
         cancel: CancelSignal,
-    ) -> CallbackFuture<'a, Result<(), Self::Error>>;
-    fn attempt<'a>(
-        &'a mut self,
+    ) -> CallbackFuture<'_, Result<(), Self::Error>>;
+    fn attempt(
+        &mut self,
         input: AttemptInput,
         cancel: CancelSignal,
-    ) -> CallbackFuture<'a, Result<AttemptResult, Self::Error>>;
-    fn retry<'a>(
-        &'a mut self,
+    ) -> CallbackFuture<'_, Result<AttemptResult, Self::Error>>;
+    fn retry(
+        &mut self,
         input: RetryInput,
         cancel: CancelSignal,
-    ) -> CallbackFuture<'a, Result<Decision, Self::Error>>;
-    fn compact<'a>(
-        &'a mut self,
+    ) -> CallbackFuture<'_, Result<Decision, Self::Error>>;
+    fn compact(
+        &mut self,
         scope: Scope,
         cancel: CancelSignal,
-    ) -> CallbackFuture<'a, Result<bool, Self::Error>>;
-    fn commit<'a>(
-        &'a mut self,
+    ) -> CallbackFuture<'_, Result<bool, Self::Error>>;
+    fn commit(
+        &mut self,
         state: State,
         action: Action,
-    ) -> CallbackFuture<'a, Result<(), Self::Error>>;
-    fn wait_until<'a>(
-        &'a mut self,
+    ) -> CallbackFuture<'_, Result<(), Self::Error>>;
+    fn wait_until(
+        &mut self,
         at_ms: u64,
         cancel: CancelSignal,
-    ) -> CallbackFuture<'a, Result<(), Self::Error>>;
+    ) -> CallbackFuture<'_, Result<(), Self::Error>>;
 }
 const CONTINUATION: &str = "The previous response was interrupted. Continue from where you left off without repeating completed content.";
 

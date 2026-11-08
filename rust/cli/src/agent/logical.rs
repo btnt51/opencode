@@ -340,12 +340,12 @@ impl Driver for Native {
     fn new_assistant_id(&mut self) -> String {
         identity()
     }
-    fn prepare<'a>(
-        &'a mut self,
+    fn prepare(
+        &mut self,
         _: session_step::Scope,
         _: PrepareMode,
         cancel: CancelSignal,
-    ) -> CallbackFuture<'a, Result<()>> {
+    ) -> CallbackFuture<'_, Result<()>> {
         Box::pin(async move {
             self.messages.clear();
             self.tool_completions.clear();
@@ -397,11 +397,11 @@ impl Driver for Native {
             Ok(())
         })
     }
-    fn attempt<'a>(
-        &'a mut self,
+    fn attempt(
+        &mut self,
         input: AttemptInput,
         cancel: CancelSignal,
-    ) -> CallbackFuture<'a, Result<AttemptResult>> {
+    ) -> CallbackFuture<'_, Result<AttemptResult>> {
         Box::pin(async move {
             let mut partial = (String::new(), Vec::new());
             let request = self.request.take().ok_or("PROVIDER_PROTOCOL")?;
@@ -457,11 +457,11 @@ impl Driver for Native {
             }
         })
     }
-    fn retry<'a>(
-        &'a mut self,
+    fn retry(
+        &mut self,
         input: RetryInput,
         cancel: CancelSignal,
-    ) -> CallbackFuture<'a, Result<Decision>> {
+    ) -> CallbackFuture<'_, Result<Decision>> {
         Box::pin(async move {
             let selected = selection(&self.db.lock().unwrap(), &self.session)?;
             self.instance = self
@@ -498,14 +498,14 @@ impl Driver for Native {
             }
         })
     }
-    fn compact<'a>(
-        &'a mut self,
+    fn compact(
+        &mut self,
         _: session_step::Scope,
         _: CancelSignal,
-    ) -> CallbackFuture<'a, Result<bool>> {
+    ) -> CallbackFuture<'_, Result<bool>> {
         Box::pin(async { Ok(false) })
     }
-    fn commit<'a>(&'a mut self, state: State, action: Action) -> CallbackFuture<'a, Result<()>> {
+    fn commit(&mut self, state: State, action: Action) -> CallbackFuture<'_, Result<()>> {
         Box::pin(async move {
             let db = self.db.lock().unwrap();
             db.execute_batch("SAVEPOINT logical_step;")
@@ -584,11 +584,7 @@ impl Driver for Native {
             Ok(())
         })
     }
-    fn wait_until<'a>(
-        &'a mut self,
-        at_ms: u64,
-        cancel: CancelSignal,
-    ) -> CallbackFuture<'a, Result<()>> {
+    fn wait_until(&mut self, at_ms: u64, cancel: CancelSignal) -> CallbackFuture<'_, Result<()>> {
         Box::pin(async move {
             loop {
                 let remaining = at_ms.saturating_sub(retry::now());

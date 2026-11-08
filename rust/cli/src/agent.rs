@@ -635,12 +635,14 @@ impl Bridge {
                     valid_ack = false;
                 }
             }
-            if result.is_some() && (control.is_none() || acknowledged) {
-                return if valid_ack {
-                    result.unwrap()
-                } else {
-                    Err("TOOL_FAILED")
-                };
+            if control.is_none() || acknowledged {
+                if let Some(result) = result {
+                    return if valid_ack {
+                        result
+                    } else {
+                        Err("TOOL_FAILED")
+                    };
+                }
             }
         }
     }
