@@ -56,11 +56,30 @@ Remaining failures include a stale retry-event expectation, a terminal-event
 assertion using an unmatched backlog, and a confirmed production defect:
 synthetic TOOL_FAILED results incorrectly emit tool.completed despite no tool
 execution. Analyst runtime briefs v1.1 specify separate owner-scoped fixes.
-These failed runs do not qualify M3D; affected and full runs must follow fixes.
+The corrected release (SHA256
+ ef8ccb51a768a2713023403ddda8b9e619b34038d49d19e72224d35baf12154d)
+built successfully in1m40s. Five affected public scenarios passed in54.656s,
+exit0 (/tmp/m3d-runtime-affected-r3.log), including valid tool completion and
+physical recovery. Focused review found no production defect. Its requested explicit
+settled-period outcome assertions were added in two tests and re-reviewed: P2
+resolved. An executed tool returning the literal TOOL_FAILED remains an explicit
+coverage risk; the valid-completion regression uses JS:hello. All-target Clippy exit101 found
+six needless-lifetime warnings in the shared driver trait; corrections pending.
+The corrected full native corpus passed:30 tests in360.538s, exit0
+(/tmp/m3d-native-full-r2.log), on the same ef8ccb release and test SHA256
+b7c51380fd962c88c4c88ff578dbc71de55d244ec6cb86d0c160aafa467fb01e.
+No runtime inputs changed during this run. Driver-trait Clippy correction is now
+completed and re-reviewed without defects. All-target Clippy with -D warnings
+passed in15.20s; workspace tests passed36 (16 coordinator +20 driver), compilation
+47.73s; workspace formatting passed. Final release built in1m27s, SHA256
+a24c976628813520b16b1392c7352460f04f59fd757b953d39e6c7d1259d8fda.
+A combined frozen runtime regression (M2A/B/E/F/G/H + M3A/B/C/D) is running;
+no result claimed yet. These passes do not qualify M3D; retained suites, remaining
+checks and final full review remain required.
 
 ## Remaining gates
 
-Run full new native/HTTP/restart/plugin corpus, retained suites, all-target
+Run retained suites, all-target
 Clippy with warnings denied, workspace tests, affected SDK/tool typechecks,
 canonical full Bun check and final independent review. Fix failures through their
 owners; no assertion weakening. Benchmark provenance still requires a genuine
