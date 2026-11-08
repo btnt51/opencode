@@ -1,4 +1,4 @@
-# M3D shared logical-Step recovery — public tester brief v1.2
+# M3D shared logical-Step recovery — public tester brief v1.4
 
 Planning only; do not begin until coordinator acceptance and frozen M3C
 qualification complete. Requirements **M3D01–08**; use the
@@ -64,3 +64,41 @@ PYTHONPATH=e2e python3 -m unittest -v test_m3d_recovery
 
 Root owns full/background runs. No execution during frozen qualification.
 Report command, executable identity, completed log, exit, count and duration.
+
+## Execution-only amendment — v1.3
+
+After coordinator acceptance of the contract and public test plan, test writing
+may begin exclusively in `/tmp/opencode-rust-continuation`, created from
+`65fc91ef94`. This supersedes the blanket qualification-only writing start gate.
+Exclusive write ownership remains the three paths above; no production, brief or agent-setting edits. Preserve other agents' work.
+
+Until frozen root jobs56190 and18950 are terminal, allow source/test-file edits
+and authorized read-only inspection only. No builds, tests, fixture production,
+host/runtime execution or dependency installation. Do not modify original
+worktree inputs, runtime or dependencies. Integration and acceptance still
+require full M3C qualification and all M3D validation/review.
+
+Tester may read the supplied retained public fixture producer plan and copy/hash
+approved opaque old fixtures. Do not inspect/edit their database contents. This
+grants no access to production, private reports or unrelated test helpers.
+
+## Durable retry admission and invalid-delay amendment — v1.4
+
+M3D02/07: qualify exact Deciding/RetryOffered public checkpoints from schedule
+v1.2. Admission consumes one opportunity before hook. Resuming repeats same
+ordinal/proposal/fallback without another provider attempt, counter increment or
+new fallback selection. Repeated dispatch is allowed, duplicated committed
+assistant/tool history is not. RecoveryScheduled resumes saved deadline without
+hook replay. Cancellation observed after successful admission prevents dispatch;
+failed commit remains DriverFailed even with cancellation.
+
+M3D04: unchanged plugins enabling a false proposal with NaN, either infinity,
+negative or missing delay produce public host {decision:{retry:true,delay:null}}.
+Native uses saved fallback; null is not zero. Cover valid zero/fractional values
+and veto. Direct Rust drivers with invalid delay use same fallback.
+
+Use controlled public drivers for exact transitions. Native crash case: hold
+plugin hook after observing input, kill/reopen, assert same hook ordinal,
+unchanged Physical Attempt count and unduplicated committed history. Hook side
+effects may repeat; never assert exactly-once execution. No production access
+is added; existing isolated ownership/execution restrictions remain.

@@ -304,6 +304,7 @@ impl Adapter {
                         if self.c.logical {
                             state["physicalAttempts"] = json!(0);
                         }
+                        state["logicalStep"] = Value::Null;
                         state["retryAt"] = Value::Null;
                         state["promotions"] = json!(batch.len());
                         state["phase"] = json!("request");
@@ -331,9 +332,13 @@ impl Adapter {
                     .as_u64()
                     .unwrap_or(0),
             ));
-            let result = tokio::select! {
-                result=execute(self.c.clone(),self.db.clone(),self.bridge.clone(),self.client.clone(),s,&root,(count.clone(),0))=>result,
-                _=request.cancel.cancelled()=>Err("INTERRUPTED"),
+            let result = if self.c.logical {
+                execute(self.c.clone(),self.db.clone(),self.bridge.clone(),self.client.clone(),s,&root,(count.clone(),request.cancel.clone())).await
+            } else {
+                tokio::select! {
+                    result=execute(self.c.clone(),self.db.clone(),self.bridge.clone(),self.client.clone(),s,&root,(count.clone(),request.cancel.clone()))=>result,
+                    _=request.cancel.cancelled()=>Err("INTERRUPTED"),
+                }
             };
             let result = if request.cancel.is_cancelled() {
                 Err("INTERRUPTED")
@@ -602,12 +607,20 @@ impl Engine {
         }
         let s = r["sessionID"].as_str().unwrap();
         if op == "session.create" {
-            self.adapter
-                .db
-                .lock()
-                .unwrap()
-                .execute("INSERT OR IGNORE INTO sessions(id) VALUES (?)", [s])
-                .map_err(|_| "STORAGE_FAILED")?;
+            let selected = match r.get("plugins") { Some(value) => validate_selection(value)?, None => self.adapter.c.plugins.clone() };
+            let exists = self.adapter.db.lock().unwrap().query_row("SELECT id FROM sessions WHERE id=?", [s], |row| row.get::<_,String>(0)).optional().map_err(|_| "STORAGE_FAILED")?.is_some();
+            if !exists {
+                self.adapter.bridge.lock().await.instance(&self.adapter.c, &selected).await?;
+                let db = self.adapter.db.lock().unwrap();
+                db.execute_batch("SAVEPOINT create_session;").map_err(|_| "STORAGE_FAILED")?;
+                let saved = (|| {
+                    db.execute("INSERT INTO sessions(id) VALUES (?)", [s]).map_err(|_| "STORAGE_FAILED")?;
+                    db.execute("INSERT INTO plugin_selections VALUES (?,?)", params![s,selected.to_string()]).map_err(|_| "STORAGE_FAILED")?;
+                    db.execute_batch("RELEASE create_session;").map_err(|_| "STORAGE_FAILED")
+                })();
+                if saved.is_err() { let _ = db.execute_batch("ROLLBACK TO create_session; RELEASE create_session;"); }
+                saved?;
+            }
             return Ok(Some(json!({"sessionID":s})));
         }
         let h = history(&self.adapter.db.lock().unwrap(), s)?;

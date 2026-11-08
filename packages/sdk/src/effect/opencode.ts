@@ -30,6 +30,7 @@ export type Interface = Omit<OpenCodeClient, "plugin" | "workspace"> & {
     }) => ReturnType<Workspace.Interface["provision"]>
     readonly destroy: (options: { readonly workspaceID: Workspace.ID }) => ReturnType<Workspace.Interface["destroy"]>
   }
+  readonly bridge: EmbeddedHost.Interface["bridge"]
   readonly plugin: EmbeddedHost.Interface["plugins"]["register"] & OpenCodeClient["plugin"]
 }
 
@@ -58,6 +59,7 @@ export const create: <R = never>(
       move: host.sessions.move,
     },
     events: client.event,
+    bridge: host.bridge,
     workspace: {
       create: host.workspace.create,
       provision: ({ workspaceID }: { readonly workspaceID: Workspace.ID }) => host.workspace.provision(workspaceID),

@@ -1,4 +1,12 @@
+import { retryResult } from "./retry"
+import type { Location } from "@opencode/schema/location"
+import type { Session } from "@opencode/schema/session"
+import type { SessionMessage } from "@opencode/schema/session-message"
+import type { Agent } from "@opencode/schema/agent"
+import type { Tool } from "@opencode/schema/tool"
+import type { ToolCallID } from "@opencode/ai/schema/ids"
 import { legacy } from "./legacy"
+import type { SessionRetry } from "@opencode/plugin/effect/session"
 import type { Plugin } from "@opencode/plugin/promise/plugin"
 import type { Context } from "@opencode/plugin/effect/plugin"
 import type { Effect, Scope } from "effect"
@@ -10,6 +18,7 @@ type EffectPlugin = {
 export type Active = {
   close: () => Promise<void>
   list: () => Promise<unknown>
+  retry: (event: SessionRetry, signal: AbortSignal) => Promise<unknown>
   call: (rpcID: string, method: string, input: unknown, signal: AbortSignal) => Promise<unknown>
 }
 type Reverse = (method: string, instance?: string, input?: unknown) => Promise<unknown>
@@ -44,16 +53,27 @@ export async function createSDK(
     models: { fetch: false },
     fs: { filewatcher: false, fff: false },
   }
-  const location = { directory }
+  const location = { directory } as Location.Ref
+  const { effectEcho, promiseEcho } = await import("./echo")
   const { pathToFileURL } = await import("node:url")
-  const plugins: unknown[] = []
+  const plugins: unknown[] = mode === "legacy" ? [] : [mode === "promise" ? promiseEcho : effectEcho]
   const invocations = new Map<string, AbortSignal>()
+  const operations = new Set<Promise<unknown>>()
+  const track = async <T>(work: Promise<T>) => {
+    operations.add(work)
+    try {
+      return await work
+    } finally {
+      operations.delete(work)
+    }
+  }
   for (const path of paths) {
     signal.throwIfAborted()
     plugins.push((await import(pathToFileURL(path).href)).default)
   }
   signal.throwIfAborted()
-  if (instance && plugins.some((plugin) => (plugin as { id: string }).id === reserved))
+  if (instance && plugins.some((plugin, index) => (plugin as { id: string }).id === reserved ||
+    (index > 0 && (plugin as { id: string }).id === promiseEcho.id)))
     throw new Error("Reserved plugin")
   if (mode === "legacy") plugins.splice(0, plugins.length, legacy([...plugins], directory, invocations))
   if (mode === "promise" || mode === "legacy") {
@@ -61,11 +81,14 @@ export async function createSDK(
     const sdk = await OpenCode.create(options)
     const cleanups: (() => Promise<void>)[] = []
     const running = new Set<Promise<unknown>>()
+    const retrying = new Set<Promise<unknown>>()
     const setups = new Set<Promise<unknown>>()
     let closing: Promise<void> | undefined
     const close = () =>
       (closing ??= (async () => {
         await Promise.allSettled(setups)
+        await Promise.allSettled(operations)
+        await Promise.allSettled(retrying)
         const results = await Promise.allSettled(cleanups.toReversed().map((cleanup) => cleanup()))
         await Promise.allSettled(running)
         const teardown = await Promise.allSettled([sdk.close()])
@@ -138,7 +161,20 @@ export async function createSDK(
                     },
                   )
                   signal.throwIfAborted()
-                  const setup = Promise.resolve(plugin.setup({ ...ctx, rpc }))
+                  const session: typeof ctx.session = {
+                    ...ctx.session,
+                    hook: ((name, callback, options) => ctx.session.hook(name, async (event) => {
+                      if (name !== "retry") return callback(event)
+                      const work = Promise.resolve().then(() => callback(event))
+                      retrying.add(work)
+                      try {
+                        return await work
+                      } finally {
+                        retrying.delete(work)
+                      }
+                    }, options)) as typeof ctx.session.hook,
+                  }
+                  const setup = Promise.resolve(plugin.setup({ ...ctx, rpc, session }))
                   setups.add(setup)
                   const cleanup = await setup
                   setups.delete(setup)
@@ -162,7 +198,20 @@ export async function createSDK(
       return {
         close,
         list: () => sdk.agent.list({ location }),
+        async retry(event, signal) {
+          try {
+            return retryResult(await track(sdk.bridge.retry(event, { location, signal })))
+          } finally {
+            // Promise hooks have no signal argument. Interruption must still await their completion.
+            await Promise.allSettled(retrying)
+          }
+        },
         async call(rpcID, method, input, signal) {
+          if (mode !== "legacy" && rpcID === "opencode.bridge.legacyTools") {
+            const execution = echoExecution(method, input)
+            if (!execution) return [{ name: "echo", description: "Echo transformed text" }]
+            return echoResult(await track(sdk.bridge.executeTool(execution, { location, signal })))
+          }
           const invocation = crypto.randomUUID()
           if (mode === "legacy") invocations.set(invocation, signal)
           try {
@@ -188,6 +237,7 @@ export async function createSDK(
   let closing: Promise<void> | undefined
   const close = () =>
     (closing ??= (async () => {
+      await Promise.allSettled(operations)
       for (const pluginScope of pluginScopes.toReversed()) await Effect.runPromise(Scope.close(pluginScope, Exit.void))
       await Effect.runPromise(Scope.close(scope, Exit.void))
     })())
@@ -274,16 +324,48 @@ export async function createSDK(
     return {
       close,
       list: () => Effect.runPromise(sdk.agent.list({ location })),
-      call: (rpcID, method, input, signal) =>
-        Effect.runPromise(
+      async retry(event, signal) {
+        return retryResult(await track(Effect.runPromise(sdk.bridge.retry(event, { location }), { signal })))
+      },
+      async call(rpcID, method, input, signal) {
+        if (rpcID === "opencode.bridge.legacyTools") {
+          const execution = echoExecution(method, input)
+          if (!execution) return [{ name: "echo", description: "Echo transformed text" }]
+          return echoResult(await track(Effect.runPromise(sdk.bridge.executeTool(execution, { location }), { signal })))
+        }
+        return Effect.runPromise(
           sdk
             .rpc({ id: rpcID, methods: { [method]: { input: Schema.Unknown, output: Schema.Unknown } }, events: {} })
             [method](input, { location }),
           { signal },
-        ),
+        )
+      },
     }
   } catch (error) {
     await close()
     throw error
   }
+}
+
+const object = (value: unknown): value is Record<string, unknown> =>
+  value !== null && typeof value === "object" && !Array.isArray(value)
+
+function echoExecution(method: string, input: unknown) {
+  if (method === "list" && object(input) && !Object.keys(input).length) return undefined
+  if (method !== "execute" || !object(input) || input.name !== "echo" || !object(input.args) || !object(input.context))
+    throw new Error("Invalid echo invocation")
+  const context = input.context
+  if (!["sessionID", "messageID", "agent", "callID"].every((key) => typeof context[key] === "string" && context[key].length))
+    throw new Error("Invalid echo context")
+  return {
+    sessionID: context.sessionID as Session.ID,
+    messageID: context.messageID as SessionMessage.ID,
+    agent: context.agent as Agent.ID,
+    call: { type: "tool-call" as const, id: context.callID as ToolCallID, name: "echo", input: input.args },
+  }
+}
+
+function echoResult(result: { readonly content: readonly Tool.Content[]; readonly metadata?: Tool.Metadata }) {
+  if (result.content.some((part) => part.type !== "text")) throw new Error("Unsupported echo content")
+  return { content: result.content.flatMap((part) => part.type === "text" ? [part.text] : []).join(""), metadata: result.metadata ?? {} }
 }

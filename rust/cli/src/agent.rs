@@ -28,15 +28,34 @@ struct Config {
     managed: bool,
     recovery_max: u64,
     logical: bool,
+    plugins: Value,
+}
+fn validate_selection(value: &Value) -> Result<Value> {
+    if !value.is_object() || !["promise", "effect"].iter().any(|mode| value["mode"] == *mode) {
+        return Err("INVALID_REQUEST");
+    }
+    let paths = value["paths"].as_array().ok_or("INVALID_REQUEST")?;
+    if paths.is_empty() || paths.iter().any(|value| value.as_str().is_none_or(|path| !Path::new(path).is_absolute() || !Path::new(path).is_file())) {
+        return Err("INVALID_REQUEST");
+    }
+    Ok(json!({"mode":value["mode"],"paths":paths}))
+}
+fn selection(db: &Connection, session: &str) -> Result<Value> {
+    db.query_row("SELECT selection FROM plugin_selections WHERE session=?", [session], |row| row.get::<_,String>(0)).optional().map_err(|_| "STORAGE_FAILED")?.map(|raw| serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")).unwrap_or(Ok(Value::Null))
 }
 fn config(args: &[OsString]) -> Result<Config> {
     if args.len() % 2 != 0 {
         return Err("INVALID_ARGUMENTS");
     }
+    let mut plugins = Vec::new();
     let mut values = std::collections::HashMap::new();
     for pair in args.chunks_exact(2) {
         let key = pair[0].to_str().ok_or("INVALID_ARGUMENTS")?;
         let value = pair[1].to_str().ok_or("INVALID_ARGUMENTS")?;
+        if key == "--plugin" {
+            plugins.push(value.to_owned());
+            continue;
+        }
         if ![
             "--db",
             "--directory",
@@ -53,6 +72,7 @@ fn config(args: &[OsString]) -> Result<Config> {
             "--restart-recovery",
             "--recovery-max-attempts",
             "--step-accounting",
+            "--plugin-mode",
         ]
         .contains(&key)
             || values.insert(key, value).is_some()
@@ -156,6 +176,11 @@ fn config(args: &[OsString]) -> Result<Config> {
         Some(&"OPENROUTER_API_KEY") => std::env::var("OPENROUTER_API_KEY").ok(),
         _ => return Err("INVALID_ARGUMENTS"),
     };
+    let plugins = match values.get("--plugin-mode") {
+        None if plugins.is_empty() => Value::Null,
+        Some(mode) if ["promise", "effect"].contains(mode) && !plugins.is_empty() => validate_selection(&json!({"mode":mode,"paths":plugins})).map_err(|_| "INVALID_ARGUMENTS")?,
+        _ => return Err("INVALID_ARGUMENTS"),
+    };
     Ok(Config {
         db: required("--db")?.into(),
         directory,
@@ -172,6 +197,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         managed,
         recovery_max,
         logical,
+        plugins,
     })
 }
 pub(super) fn validate(args: &[OsString]) -> bool {
@@ -231,7 +257,7 @@ fn database(c: &Config) -> Result<Connection> {
     }
     db.execute_batch("PRAGMA locking_mode=EXCLUSIVE; BEGIN EXCLUSIVE;")
         .map_err(|_| "DB_BUSY")?;
-    db.execute_batch("CREATE TABLE IF NOT EXISTS claims(session TEXT PRIMARY KEY, state TEXT NOT NULL); CREATE TABLE IF NOT EXISTS identity(directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, history TEXT NOT NULL DEFAULT '[]', execution TEXT); CREATE TABLE IF NOT EXISTS items(id TEXT PRIMARY KEY, session TEXT NOT NULL, text TEXT NOT NULL, pending INTEGER NOT NULL); PRAGMA application_id=1295139121; PRAGMA user_version=1;").map_err(|_|"STORAGE_FAILED")?;
+    db.execute_batch("CREATE TABLE IF NOT EXISTS plugin_selections(session TEXT PRIMARY KEY, selection TEXT NOT NULL); CREATE TABLE IF NOT EXISTS claims(session TEXT PRIMARY KEY, state TEXT NOT NULL); CREATE TABLE IF NOT EXISTS identity(directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, history TEXT NOT NULL DEFAULT '[]', execution TEXT); CREATE TABLE IF NOT EXISTS items(id TEXT PRIMARY KEY, session TEXT NOT NULL, text TEXT NOT NULL, pending INTEGER NOT NULL); PRAGMA application_id=1295139121; PRAGMA user_version=1;").map_err(|_|"STORAGE_FAILED")?;
     let identity: Option<String> = db
         .query_row("SELECT directory FROM identity", [], |r| r.get(0))
         .optional()
@@ -383,7 +409,7 @@ fn history(db: &Connection, id: &str) -> Result<Value> {
         .collect::<std::result::Result<Vec<_>, _>>()
         .map_err(|_| "STORAGE_FAILED")?;
     Ok(
-        json!({"sessionID":id,"messages":serde_json::from_str::<Vec<Value>>(&row.0).map_err(|_|"STORAGE_FAILED")?,"inbox":inbox,"lastExecution":row.1.map(|s|serde_json::from_str::<Value>(&s)).transpose().map_err(|_|"STORAGE_FAILED")?}),
+        json!({"sessionID":id,"messages":serde_json::from_str::<Vec<Value>>(&row.0).map_err(|_|"STORAGE_FAILED")?,"inbox":inbox,"pluginSelection":selection(db,id)?,"lastExecution":row.1.map(|s|serde_json::from_str::<Value>(&s)).transpose().map_err(|_|"STORAGE_FAILED")?}),
     )
 }
 fn inbox(db: &Connection, id: &str) -> Result<Vec<Value>> {
@@ -488,6 +514,7 @@ struct Bridge {
     receive: mpsc::UnboundedReceiver<Value>,
     state: super::State,
     seq: u64,
+    instances: Vec<(Value, String)>,
 }
 impl Bridge {
     fn spawn(c: &Config) -> Result<Self> {
@@ -514,7 +541,19 @@ impl Bridge {
             receive,
             state: super::State::default(),
             seq: 0,
+            instances: Vec::new(),
         })
+    }
+    async fn instance(&mut self, c: &Config, selection: &Value) -> Result<Option<String>> {
+        if selection.is_null() { return Ok(None); }
+        if let Some((_, handle)) = self.instances.iter().find(|(saved, _)| saved == selection) {
+            return Ok(Some(handle.clone()));
+        }
+        if self.instances.len() >= 4 { return Err("LIMIT_EXCEEDED"); }
+        let result = self.call(json!({"op":"instance.open","mode":selection["mode"],"directory":c.directory,"plugins":selection["paths"]})).await.map_err(|_| "BRIDGE_FAILED")?;
+        let handle = result["instance"].as_str().ok_or("BRIDGE_FAILED")?.to_owned();
+        self.instances.push((selection.clone(), handle.clone()));
+        Ok(Some(handle))
     }
     fn send(&mut self, v: &Value) -> Result<()> {
         writeln!(self.input, "{v}")
@@ -694,6 +733,7 @@ async fn run(
     // Release the pinned startup borrow before sharing the owned host.
     run_ready(c, db, bridge, input, early, transport).await
 }
+mod logical;
 mod execution;
 use execution::run_ready;
 
@@ -707,8 +747,9 @@ async fn execute(
     client: Client,
     s: &str,
     item: &Value,
-    progress: (Arc<AtomicU64>, usize),
+    progress: (Arc<AtomicU64>, opencode_rust::session_execution::CancelSignal),
 ) -> Result<()> {
+    if c.logical { return logical::execute(c, db, bridge, client, s, item, progress).await; }
     let state = claim(&db.lock().unwrap(), s)?.ok_or("STORAGE_FAILED")?;
     let mut bytes = state["bytes"].as_u64().unwrap_or(0) as usize;
     let mut promotions = state["promotions"].as_u64().unwrap_or(0) as usize;
@@ -716,139 +757,43 @@ async fn execute(
     if state["phase"] == "done" {
         return Ok(());
     }
-    let mut physical = state["physicalAttempts"].as_u64().unwrap_or(0);
-    let mut unfinished = c.logical && state["phase"] == "attempt";
-    let first_step = state["steps"].as_u64().unwrap_or(0) + u64::from(!unfinished);
-    for step in first_step..=128 {
-        if !unfinished && epoch_steps >= c.max_steps {
-            return Err("LIMIT_EXCEEDED");
+    let selected = selection(&db.lock().unwrap(), s)?;
+    let instance = bridge.lock().await.instance(&c, &selected).await?;
+    for step in state["steps"].as_u64().unwrap_or(0) + 1..=128 {
+        if epoch_steps >= c.max_steps { return Err("LIMIT_EXCEEDED"); }
+        epoch_steps += 1;
+        let h = history(&db.lock().unwrap(), s)?;
+        let messages = h["messages"].as_array().ok_or("STORAGE_FAILED")?.iter().map(|message| {
+            let mut message = message.clone();
+            if let Some(fields) = message.as_object_mut() { fields.remove("seq"); fields.remove("itemID"); }
+            message
+        }).collect::<Vec<_>>();
+        let mut body = json!({"model":c.model,"stream":true,"max_tokens":256,"messages":messages,"tools":[tool()],"tool_choice":"auto"});
+        body["tool_choice"] = match c.tool_policy.as_str() {
+            "echo-once" if step == 1 => json!({"type":"function","function":{"name":"echo"}}),
+            "none" | "echo-once" => json!("none"),
+            _ => json!("auto"),
+        };
+        if let Some((prompt, completion)) = c.price_cap { body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}}); }
+        let mut request = client.post(c.url.clone()).json(&body);
+        if let Some(key) = &c.key { request = request.bearer_auth(key); }
+        {
+            let db = db.lock().unwrap();
+            db.execute_batch("SAVEPOINT attempt;").map_err(|_| "STORAGE_FAILED")?;
+            let saved = (|| {
+                save_execution(&db,s,&json!({"itemID":item,"status":"running","reason":null,"steps":step}))?;
+                let mut saved = claim(&db,s)?.ok_or("STORAGE_FAILED")?;
+                saved["steps"] = json!(step); saved["epoch"] = json!(epoch_steps);
+                save_claim(&db,s,&saved)?;
+                db.execute_batch("RELEASE attempt;").map_err(|_| "STORAGE_FAILED")
+            })();
+            if saved.is_err() { let _ = db.execute_batch("ROLLBACK TO attempt; RELEASE attempt;"); }
+            saved?;
         }
-        if !unfinished {
-            epoch_steps += 1;
-        }
-        let mut attempt = if unfinished {
-            state["withinStep"].as_u64().unwrap_or(0)
-        } else {
-            0
-        };
-        let mut retry_at = if unfinished {
-            state["retryAt"].as_u64().unwrap_or(0)
-        } else {
-            0
-        };
-        unfinished = false;
-        let (content, calls) = loop {
-            if c.logical && (attempt >= 11 || physical >= 128) {
-                return Err("LIMIT_EXCEEDED");
-            }
-            let remaining = retry_at.saturating_sub(retry::now());
-            if remaining > 0 {
-                tokio::time::sleep(Duration::from_millis(remaining)).await;
-            }
-            attempt += 1;
-            physical += 1;
-            let h = history(&db.lock().unwrap(), s)?;
-            let messages = h["messages"]
-                .as_array()
-                .unwrap()
-                .iter()
-                .map(|m| {
-                    let mut m = m.clone();
-                    let o = m.as_object_mut().unwrap();
-                    o.remove("seq");
-                    o.remove("itemID");
-                    m
-                })
-                .collect::<Vec<_>>();
-            let final_allowance = c.logical && epoch_steps == c.max_steps;
-            let mut messages = messages;
-            if final_allowance {
-                messages.push(json!({"role":"assistant","content":MAXIMUM_STEPS}));
-            }
-            let mut body = json!({"model":c.model,"stream":true,"max_tokens":256,"messages":messages,"tools":[tool()],"tool_choice":"auto"});
-            body["tool_choice"] = match c.tool_policy.as_str() {
-                _ if final_allowance => json!("none"),
-                "echo-once" if step == 1 => json!({"type":"function","function":{"name":"echo"}}),
-                "none" | "echo-once" => json!("none"),
-                _ => json!("auto"),
-            };
-            if let Some((prompt, completion)) = c.price_cap {
-                body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
-            }
-            let mut request = client.post(c.url.clone()).json(&body);
-            if let Some(key) = &c.key {
-                request = request.bearer_auth(key);
-            }
-            {
-                let db = db.lock().unwrap();
-                db.execute_batch("SAVEPOINT attempt;")
-                    .map_err(|_| "STORAGE_FAILED")?;
-                let saved = (|| {
-                    let mut execution =
-                        json!({"itemID":item,"status":"running","reason":null,"steps":step});
-                    if c.logical {
-                        execution["physicalAttempts"] = json!(physical);
-                    }
-                    save_execution(&db, s, &execution)?;
-                    let mut state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
-                    state["steps"] = json!(step);
-                    state["epoch"] = json!(epoch_steps);
-                    if c.logical {
-                        state["physicalAttempts"] = json!(physical);
-                        state["withinStep"] = json!(attempt);
-                        state["retryAt"] = Value::Null;
-                        state["phase"] = json!("attempt");
-                    }
-                    save_claim(&db, s, &state)?;
-                    db.execute_batch("RELEASE attempt;")
-                        .map_err(|_| "STORAGE_FAILED")
-                })();
-                if saved.is_err() {
-                    let _ = db.execute_batch("ROLLBACK TO attempt; RELEASE attempt;");
-                }
-                saved?;
-            }
-            progress.0.store(step, Ordering::SeqCst);
-            if c.logical {
-                emit(
-                    json!({"event":"attempt.started","sessionID":s,"itemID":item,"step":step,"attempt":attempt,"physicalAttempt":physical}),
-                );
-            }
-            let outcome = tokio::time::timeout(
-                Duration::from_millis(c.timeout),
-                provider(request, s, item, step, &mut bytes, &db, c.logical),
-            )
-            .await
-            .map_err(|_| "PROVIDER_FAILED")?;
-            match outcome {
-                Ok(span) => break span,
-                Err(failure) => {
-                    if !c.logical || !failure.retryable() || attempt >= 11 {
-                        return Err(failure.code);
-                    }
-                    if physical >= 128 {
-                        return Err("LIMIT_EXCEEDED");
-                    }
-                    let delay = retry::delay(&failure, attempt);
-                    retry_at = retry::now().saturating_add(delay);
-                    {
-                        let db = db.lock().unwrap();
-                        let mut state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
-                        state["retryAt"] = json!(retry_at);
-                        save_claim(&db, s, &state)?;
-                    }
-                    emit(
-                        json!({"event":"retry.scheduled","sessionID":s,"itemID":item,"step":step,"attempt":attempt+1,"delay":delay,"at":retry_at,"code":failure.code}),
-                    );
-                }
-            }
-        };
-        let final_allowance = c.logical && epoch_steps == c.max_steps;
-        if (final_allowance
-            || c.tool_policy == "none"
-            || (c.tool_policy == "echo-once" && step > 1))
-            && !calls.is_empty()
-            || !final_allowance && c.tool_policy == "echo-once" && step == 1 && calls.len() != 1
+        progress.0.store(step,Ordering::SeqCst);
+        let (content,calls) = tokio::time::timeout(Duration::from_millis(c.timeout),provider(request,s,item,step,(&mut bytes,None),&db,false)).await.map_err(|_| "PROVIDER_FAILED")?.map_err(|failure| failure.code)?;
+        if (c.tool_policy == "none" || c.tool_policy == "echo-once" && step > 1) && !calls.is_empty()
+            || c.tool_policy == "echo-once" && step == 1 && calls.len() != 1
         {
             return Err("PROVIDER_PROTOCOL");
         }
@@ -883,18 +828,9 @@ async fn execute(
             return Err("TOOL_FAILED");
         }
         let mut bridge = bridge.lock().await;
-        let output = tokio::time::timeout(
-            Duration::from_secs(5),
-            bridge.call(json!({
-                "op": "rpc.call",
-                "rpcID": "opencode.bridge.legacyTools",
-                "method": "execute",
-                "input": {
-                    "name": "echo", "args": args,
-                    "context": {"sessionID": s, "messageID": item, "agent": "m2a", "callID": call["id"]}
-                }
-            })),
-        ).await.map_err(|_| "TOOL_FAILED")??;
+        let mut request = json!({"op":"rpc.call","rpcID":"opencode.bridge.legacyTools","method":"execute","input":{"name":"echo","args":args,"context":{"sessionID":s,"messageID":item,"agent":"m2a","callID":call["id"]}}});
+        if let Some(instance) = &instance { request["instance"] = json!(instance); }
+        let output = tokio::time::timeout(Duration::from_secs(5),bridge.call(request)).await.map_err(|_| "TOOL_FAILED")??;
         drop(bridge);
         let output = output["content"].as_str().ok_or("TOOL_FAILED")?;
         let promoted = commit_span(
@@ -966,10 +902,11 @@ async fn provider(
     s: &str,
     item: &Value,
     step: u64,
-    bytes: &mut usize,
+    progress: (&mut usize, Option<&mut (String, Vec<Value>)>),
     db: &Arc<Mutex<Connection>>,
     logical: bool,
 ) -> std::result::Result<(String, Vec<Value>), Failure> {
+    let (bytes, mut partial) = progress;
     let mut response = request.send().await.map_err(|_| {
         Failure::new(
             "PROVIDER_FAILED",
@@ -1006,12 +943,9 @@ async fn provider(
             })
             .map(str::to_owned)
             .unwrap_or_else(|| format!("Provider request failed with HTTP {status}"));
-        return Err(Failure::new(
-            "PROVIDER_FAILED",
-            retry::classify(Some(status), &message, &raw, decoded.as_ref()),
-            headers,
-            true,
-        ));
+        let mut failure = Failure::new("PROVIDER_FAILED", retry::classify(Some(status), &message, &raw, decoded.as_ref()), headers, true);
+        failure.status = Some(status);
+        return Err(failure);
     }
     let mut buffer = Vec::new();
     let mut total = 0;
@@ -1079,12 +1013,9 @@ async fn provider(
                     .and_then(Value::as_str)
                     .ok_or("PROVIDER_PROTOCOL")?;
                 let status = error["code"].as_f64().map(|s| s as u16);
-                return Err(Failure::new(
-                    "PROVIDER_PROTOCOL",
-                    retry::classify(status, message, &event, Some(&v)),
-                    Default::default(),
-                    content.is_empty() && !tool_started(&calls),
-                ));
+                let mut failure = Failure::new("PROVIDER_PROTOCOL", retry::classify(status, message, &event, Some(&v)), Default::default(), content.is_empty() && !tool_started(&calls));
+                failure.status = status;
+                return Err(failure);
             }
             let choices = v["choices"].as_array().ok_or("PROVIDER_PROTOCOL")?;
             if choices.is_empty() {
@@ -1175,6 +1106,7 @@ async fn provider(
                     return Err(Failure::terminal("LIMIT_EXCEEDED"));
                 }
                 content.push_str(text);
+                if let Some(span) = partial.as_deref_mut() { span.0 = content.clone(); }
                 emit(
                     json!({"event":"text.delta","sessionID":s,"itemID":item,"step":step,"content":text}),
                 );
@@ -1229,6 +1161,7 @@ async fn provider(
                     }
                 }
             }
+            if let Some(span) = partial.as_deref_mut() { span.1 = calls.clone(); }
             if let Some(reason) = choice["finish_reason"].as_str() {
                 if !["stop", "tool_calls"].contains(&reason) {
                     return Err(Failure::terminal("PROVIDER_PROTOCOL"));

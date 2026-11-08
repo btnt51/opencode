@@ -1,5 +1,10 @@
 export * as EmbeddedHost from "./host"
 
+import { LocationServiceMap } from "@opencode/core/location-service-map"
+import { Plugin } from "@opencode/core/plugin"
+import { PluginHooks } from "@opencode/core/plugin/hooks"
+import { Tool } from "@opencode/core/tool"
+import type { Location } from "@opencode/schema/location"
 import { SdkPlugins } from "@opencode/core/plugin/sdk"
 import { SessionRestart } from "@opencode/core/session/execution/restart"
 import { Session } from "@opencode/core/session"
@@ -61,6 +66,27 @@ export const create = Effect.fn("EmbeddedHost.create")(function* <R = never>(
       plugins: Context.get(services, SdkPlugins.Service),
       sessions: Context.get(services, Session.Service),
       workspace: Context.get(services, Workspace.Service),
+      bridge: {
+        retry: (event: PluginHooks.Domains["session"]["retry"], input: { readonly location: Location.Ref }) =>
+          Effect.gen(function* () {
+            const plugins = yield* Plugin.Service
+            yield* plugins.awaitActivation
+            const hooks = yield* PluginHooks.Service
+            return yield* hooks.trigger("session", "retry", event)
+          }).pipe(Effect.provide(LocationServiceMap.Service.get(input.location)), Effect.provide(services)),
+        executeTool: (input: Parameters<Tool.Snapshot["execute"]>[0], options: { readonly location: Location.Ref }) =>
+          Effect.gen(function* () {
+            const plugins = yield* Plugin.Service
+            yield* plugins.awaitActivation
+            if (input.call.name !== "echo") return yield* Effect.die(new Error("Unsupported bridge tool"))
+            const tools = yield* Tool.Service
+            const snapshot = yield* tools.snapshot()
+            return yield* snapshot.execute({
+              ...input,
+              definitions: new Map(snapshot.definitions.filter((tool) => tool.name === "echo").map((tool) => [tool.name, tool])),
+            })
+          }).pipe(Effect.provide(LocationServiceMap.Service.get(options.location)), Effect.provide(services)),
+      },
       close: transport.close,
     }
   }).pipe(Effect.onError(() => runtime.disposeEffect))

@@ -2,6 +2,8 @@ import { mkdtemp, rm } from "node:fs/promises"
 import { statSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { isAbsolute, join } from "node:path"
+import type { SessionRetry } from "@opencode/plugin/effect/session"
+import { validRetry } from "./retry"
 import { generation } from "./generation"
 import { Console } from "node:console"
 
@@ -177,7 +179,7 @@ function validOpen(request: Envelope) {
   )
     return false
   try {
-    return statSync(request.directory).isDirectory()
+    return statSync(request.directory).isDirectory() && request.plugins.every((path) => statSync(path).isFile())
   } catch {
     return false
   }
@@ -210,13 +212,26 @@ async function dispatch(request: Envelope, job: Job) {
     }
     const selected = request.instance === undefined ? active : instances.get(request.instance as string)?.active
     if (!selected) throw new BridgeError(request.instance === undefined ? "INVALID_STATE" : "INVALID_HANDLE")
+    const invoke = async (work: Promise<unknown>) => {
+      try {
+        return await bounded(work, Number(request.timeoutMs ?? 5000))
+      } catch (error) {
+        job.abort.abort()
+        const deadline = setTimeout(() => process.exit(1), 4500)
+        try {
+          await Promise.allSettled([work])
+        } finally {
+          clearTimeout(deadline)
+        }
+        throw error
+      }
+    }
     const result =
       request.op === "agents.list"
         ? await selected.list()
-        : await bounded(
-            selected.call(request.rpcID as string, request.method as string, request.input, job.abort.signal),
-            Number(request.timeoutMs ?? 5000),
-          )
+        : request.op === "session.retry"
+          ? await invoke(selected.retry(request.event as SessionRetry, job.abort.signal))
+          : await invoke(selected.call(request.rpcID as string, request.method as string, request.input, job.abort.signal))
     await reply(result)
   } catch (error) {
     if (!job.cancelled && !job.responded) {
@@ -239,8 +254,8 @@ async function control(request: Envelope, eof = false) {
   const deadline = setTimeout(() => process.exit(1), 4500)
   const cancelled =
     ordinary &&
-    ordinary.request.op === "rpc.call" &&
-    typeof ordinary.request.instance === "string" &&
+    ["rpc.call", "session.retry"].includes(ordinary.request.op) &&
+    (typeof ordinary.request.instance === "string" || ordinary.request.op === "session.retry") &&
     (request.op === "close" || ordinary.request.instance === request.instance)
       ? ordinary
       : undefined
@@ -317,7 +332,8 @@ async function drain() {
   try {
     while (queue.length) {
       const entry = queue[0]
-      if (!entry.barrier || ordinary?.request.op !== "rpc.call" || ordinary.request.instance === undefined)
+      if (!entry.barrier || !ordinary || !["rpc.call", "session.retry"].includes(ordinary.request.op) ||
+        (ordinary.request.instance === undefined && ordinary.request.op !== "session.retry"))
         await ordinary?.done
       queue.shift()
       queuedBytes -= entry.bytes
@@ -330,7 +346,7 @@ async function drain() {
 async function execute(request: Envelope, explicit: boolean) {
   const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
   if (
-    !["open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "rpc.call", "close"].includes(
+    !["open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "rpc.call", "session.retry", "close"].includes(
       request.op,
     ) &&
     !model
@@ -341,6 +357,9 @@ async function execute(request: Envelope, explicit: boolean) {
   if (
     (model && Object.hasOwn(request, "instance")) ||
     (Object.hasOwn(request, "instance") && (typeof request.instance !== "string" || !request.instance.length)) ||
+    (request.op === "session.retry" && (!validRetry(request.event) ||
+      (request.timeoutMs !== undefined && (!Number.isInteger(request.timeoutMs) ||
+        Number(request.timeoutMs) < 1 || Number(request.timeoutMs) > 45000)))) ||
     (request.op === "rpc.call" &&
       (typeof request.rpcID !== "string" ||
         !request.rpcID.length ||
@@ -378,7 +397,7 @@ async function execute(request: Envelope, explicit: boolean) {
     if (request.op === "stream.start") streamAcknowledged = true
     return
   }
-  if ((request.op === "agents.list" || request.op === "rpc.call") && request.instance === undefined && !active) {
+  if ((["agents.list", "rpc.call", "session.retry"].includes(request.op)) && request.instance === undefined && !active) {
     await failure(request.id, "INVALID_STATE", "SDK is not open")
     return
   }
@@ -452,7 +471,7 @@ async function receive(line: string) {
   const request = value as Envelope
   const controlOp = ["instance.reload", "instance.dispose"].includes(request.op)
   const explicit =
-    request.op === "instance.open" ||
+    request.op === "instance.open" || request.op === "session.retry" ||
     (["rpc.call", "agents.list"].includes(request.op) && Object.hasOwn(request, "instance"))
   if (controlOp) {
     const work = execute(request, false)

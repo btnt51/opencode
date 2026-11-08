@@ -1,0 +1,237 @@
+use super::{append, claim, commit_span, emit, history, promoted_event, provider, save_claim, save_execution, selection, tool, tool_started, Bridge, Config, Result, MAXIMUM_STEPS};
+use crate::retry::{self, Class, Failure};
+use reqwest::Client;
+use rusqlite::Connection;
+use serde_json::{json, Value};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
+use std::time::Duration;
+use opencode_rust::session_execution::CancelSignal;
+use opencode_rust::session_step::{self, Action, AttemptInput, AttemptResult, CallbackFuture, Decision, Driver, FailureKind, ModelRef, Next, PrepareMode, Rebuild, RetryInput, SessionError, Stage, State};
+
+struct Native {
+    c: Arc<Config>, db: Arc<Mutex<Connection>>, bridge: Arc<tokio::sync::Mutex<Bridge>>, client: Client,
+    session: String, item: Value, epoch: u64, step: u64, bytes: usize, progress: Arc<AtomicU64>,
+    request: Option<reqwest::RequestBuilder>, messages: Vec<Value>, instance: Option<String>,
+}
+fn identity() -> String {
+    static IDS: AtomicU64 = AtomicU64::new(0);
+    format!("assistant-{}-{}-{}", std::process::id(), retry::now(), IDS.fetch_add(1, Ordering::SeqCst))
+}
+fn code(value: &str) -> &'static str {
+    match value { "STORAGE_FAILED" => "STORAGE_FAILED", "BRIDGE_FAILED" => "BRIDGE_FAILED", "INTERRUPTED" => "INTERRUPTED", "LIMIT_EXCEEDED" => "LIMIT_EXCEEDED", "TOOL_FAILED" => "TOOL_FAILED", "PROVIDER_PROTOCOL" => "PROVIDER_PROTOCOL", _ => "PROVIDER_FAILED" }
+}
+fn failure(value: &Failure, output: bool) -> session_step::Failure {
+    let kind = if value.class == Class::Context { FailureKind::ContextOverflow }
+        else if matches!(value.code, "STORAGE_FAILED" | "BRIDGE_FAILED" | "TOOL_FAILED" | "LIMIT_EXCEEDED") || !value.eligible && value.class == Class::Invalid { FailureKind::Terminal }
+        else { FailureKind::Provider { retryable: value.retryable(), interrupted_stream: output && matches!(value.class, Class::Transport | Class::Unknown | Class::Internal), rejection: None } };
+    session_step::Failure { code: value.code.into(), error: SessionError { r#type: match value.class { Class::Context => "provider.context-overflow", Class::Transport => "provider.transport", Class::Auth => "provider.auth", Class::Rate => "provider.rate-limit", Class::Policy => "provider.content-filter", Class::Quota => "provider.quota", Class::Invalid | Class::Unknown if value.code == "PROVIDER_PROTOCOL" => "provider.invalid-output", Class::Invalid => "provider.invalid-request", Class::Internal => "provider.internal", _ => "provider.unknown" }.into(), message: value.code.into(), status: value.status }, kind, retry_after_ms: Some(retry::hint(value).ceil() as u64) }
+}
+fn encode_failure(failure: &session_step::Failure) -> Value {
+    let kind = match &failure.kind {
+        FailureKind::Terminal => json!({"type":"terminal"}),
+        FailureKind::ContextOverflow => json!({"type":"overflow"}),
+        FailureKind::Provider { retryable, interrupted_stream, rejection } => json!({"type":"provider","retryable":retryable,"interruptedStream":interrupted_stream,"rejection":match rejection { None => Value::Null, Some(Rebuild::Full) => json!("full"), Some(Rebuild::RotateAndFull) => json!("rotate") }}),
+    };
+    json!({"code":failure.code,"error":{"type":failure.error.r#type,"message":failure.error.message,"status":failure.error.status},"kind":kind,"retryAfterMs":failure.retry_after_ms})
+}
+fn decode_failure(value: &Value) -> session_step::Failure {
+    session_step::Failure {
+        code:value["code"].as_str().unwrap_or("PROVIDER_FAILED").into(),
+        error:SessionError { r#type:value["error"]["type"].as_str().unwrap_or("provider.unknown").into(), message:value["error"]["message"].as_str().unwrap_or("PROVIDER_FAILED").into(), status:value["error"]["status"].as_u64().and_then(|status| u16::try_from(status).ok()) },
+        kind:match value["kind"]["type"].as_str() { Some("provider") => FailureKind::Provider { retryable:value["kind"]["retryable"] == true, interrupted_stream:value["kind"]["interruptedStream"] == true, rejection:match value["kind"]["rejection"].as_str() { Some("full") => Some(Rebuild::Full), Some("rotate") => Some(Rebuild::RotateAndFull), _ => None } }, Some("overflow") => FailureKind::ContextOverflow, _ => FailureKind::Terminal },
+        retry_after_ms:value["retryAfterMs"].as_u64(),
+    }
+}
+fn encode(state: &State) -> Value {
+    let stage = match &state.stage {
+        Stage::Ready { mode } => json!({"kind":"ready","mode":match mode { PrepareMode::Normal => "normal", PrepareMode::Full => "full", PrepareMode::RotateAndFull => "rotate" }}),
+        Stage::InFlight => json!({"kind":"inflight"}),
+        Stage::Deciding { failure, output_started, retry_attempt, proposed, fallback_delay_ms } => json!({"kind":"deciding","failure":encode_failure(failure),"outputStarted":output_started,"retryAttempt":retry_attempt,"proposed":match proposed { Decision::Stop => json!({"retry":false}), Decision::Retry { delay_ms } => json!({"retry":true,"delay":delay_ms}) },"fallbackDelayMs":fallback_delay_ms}),
+        Stage::Waiting { at_ms, delay_ms, next } => json!({"kind":"waiting","at":at_ms,"delay":delay_ms,"next":if *next == Next::Continue {"continue"} else {"retry"}}),
+        Stage::Finished { needs_continuation } => json!({"kind":"finished","continue":needs_continuation}),
+        Stage::Failed { failure } => json!({"kind":"failed","failure":encode_failure(failure)}),
+    };
+    json!({"assistantID":state.assistant_id,"attempts":state.attempts,"scheduledRetries":state.scheduled_retries,"fullRebuildUsed":state.full_rebuild_used,"overflowRebuildUsed":state.overflow_rebuild_used,"stage":stage})
+}
+fn restore(saved: &Value, c: &Config, s: &str, step: u64, physical: u64, resume: bool) -> State {
+    let value = &saved["logicalStep"];
+    let stage = match value["stage"]["kind"].as_str() {
+        Some("waiting") => Stage::Waiting { at_ms:value["stage"]["at"].as_u64().unwrap_or(0), delay_ms:value["stage"]["delay"].as_u64().unwrap_or(0), next:if value["stage"]["next"] == "continue" { Next::Continue } else { Next::Retry } },
+        Some("finished") => Stage::Finished { needs_continuation:value["stage"]["continue"] == true },
+        Some("failed") => Stage::Failed { failure:decode_failure(&value["stage"]["failure"]) },
+        Some("deciding") => Stage::Deciding { failure:decode_failure(&value["stage"]["failure"]), output_started:value["stage"]["outputStarted"] == true, retry_attempt:value["stage"]["retryAttempt"].as_u64().unwrap_or(2) as u32, proposed:if value["stage"]["proposed"]["retry"] == true { Decision::Retry { delay_ms:value["stage"]["proposed"]["delay"].as_f64().unwrap_or(0.0) } } else { Decision::Stop }, fallback_delay_ms:value["stage"]["fallbackDelayMs"].as_u64().unwrap_or(0) },
+        Some("ready") => Stage::Ready { mode:match value["stage"]["mode"].as_str() { Some("full") => PrepareMode::Full, Some("rotate") => PrepareMode::RotateAndFull, _ => PrepareMode::Normal } },
+        _ if resume && saved["retryAt"].as_u64().unwrap_or(0) > 0 => Stage::Waiting { at_ms:saved["retryAt"].as_u64().unwrap(), delay_ms:0, next:Next::Retry },
+        _ => Stage::Ready { mode:PrepareMode::Normal },
+    };
+    let attempts = if resume { value["attempts"].as_u64().unwrap_or_else(|| saved["withinStep"].as_u64().unwrap_or(0)) as u32 } else { 0 };
+    State { scope:session_step::Scope { session_id:s.into(), agent:"m2a".into(), model:ModelRef { id:c.model.clone(), provider_id:"native".into(), variant:None } }, step, assistant_id:if resume { value["assistantID"].as_str().map(str::to_owned).unwrap_or_else(identity) } else { identity() }, attempts, physical_attempts:physical, physical_limit:128, scheduled_retries:if resume { value["scheduledRetries"].as_u64().unwrap_or(0) as u32 } else { 0 }, full_rebuild_used:resume && value["fullRebuildUsed"] == true, overflow_rebuild_used:resume && value["overflowRebuildUsed"] == true, stage:if resume { stage } else { Stage::Ready { mode:PrepareMode::Normal } } }
+}
+impl Native {
+    async fn settle(&mut self, span: (String, Vec<Value>), input: &AttemptInput, failed: Option<&str>) -> Result<bool> {
+        let (content, calls) = span;
+        let final_allowance = self.epoch == self.c.max_steps;
+        if !calls.is_empty() && (final_allowance || self.c.tool_policy == "none" || self.c.tool_policy == "echo-once" && input.step > 1) { return Err("PROVIDER_PROTOCOL"); }
+        if failed.is_none() && !final_allowance && self.c.tool_policy == "echo-once" && input.step == 1 && calls.len() != 1 { return Err("PROVIDER_PROTOCOL"); }
+        if failed.is_some() && content.is_empty() && calls.is_empty() { return Ok(false); }
+        let mut assistant = json!({"id":input.assistant_id,"role":"assistant","content":content,"tool_calls":calls});
+        if let Some(code) = failed { assistant["finish"] = json!("error"); assistant["error"] = json!({"code":code}); }
+        self.messages.push(assistant);
+        for call in &calls {
+            if call["function"]["name"] != "echo" || call["id"].as_str().is_none_or(str::is_empty) { return Err("PROVIDER_PROTOCOL"); }
+            let args = call["function"]["arguments"].as_str().and_then(|raw| serde_json::from_str::<Value>(raw).ok()).filter(|args| args.as_object().is_some_and(|o| o.len() == 1) && args["text"].as_str().is_some_and(|text| text.len() <= 4096));
+            let output = if let Some(args) = args {
+                let mut request = json!({"op":"rpc.call","rpcID":"opencode.bridge.legacyTools","method":"execute","input":{"name":"echo","args":args,"context":{"sessionID":self.session,"messageID":input.assistant_id,"agent":"m2a","callID":call["id"]}}});
+                if let Some(instance) = &self.instance { request["instance"] = json!(instance); }
+                // Await host cleanup even if cancellation arrives during tool execution.
+                let result = self.bridge.lock().await.call(request).await?;
+                result["content"].as_str().ok_or("TOOL_FAILED")?.to_owned()
+            } else if failed.is_some() { "TOOL_FAILED".into() } else { return Err("TOOL_FAILED"); };
+            self.messages.push(json!({"role":"tool","content":output,"tool_call_id":call["id"],"name":"echo"}));
+        }
+        Ok(!calls.is_empty())
+    }
+}
+impl Driver for Native {
+    type Error = &'static str;
+    fn now_ms(&self) -> u64 { retry::now() }
+    fn new_assistant_id(&mut self) -> String { identity() }
+    fn prepare<'a>(&'a mut self, _: session_step::Scope, _: PrepareMode, cancel: CancelSignal) -> CallbackFuture<'a, Result<()>> {
+        Box::pin(async move {
+            self.messages.clear();
+            let selected = selection(&self.db.lock().unwrap(), &self.session)?;
+            self.instance = self.bridge.lock().await.instance(&self.c, &selected).await?;
+            if cancel.is_cancelled() { return Ok(()); }
+            let h = history(&self.db.lock().unwrap(), &self.session)?;
+            let mut messages = h["messages"].as_array().ok_or("STORAGE_FAILED")?.iter().map(|message| {
+                let mut message = message.clone();
+                if let Some(fields) = message.as_object_mut() { for key in ["seq", "itemID", "id", "finish", "error", "type"] { fields.remove(key); } }
+                message
+            }).collect::<Vec<_>>();
+            let final_allowance = self.epoch == self.c.max_steps;
+            if final_allowance { messages.push(json!({"role":"assistant","content":MAXIMUM_STEPS})); }
+            let step = self.step;
+            let choice = match self.c.tool_policy.as_str() { _ if final_allowance => json!("none"), "echo-once" if step == 1 => json!({"type":"function","function":{"name":"echo"}}), "none" | "echo-once" => json!("none"), _ => json!("auto") };
+            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":messages,"tools":[tool()],"tool_choice":choice});
+            if let Some((prompt, completion)) = self.c.price_cap { body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}}); }
+            let mut request = self.client.post(self.c.url.clone()).json(&body);
+            if let Some(key) = &self.c.key { request = request.bearer_auth(key); }
+            self.request = Some(request);
+            Ok(())
+        })
+    }
+    fn attempt<'a>(&'a mut self, input: AttemptInput, cancel: CancelSignal) -> CallbackFuture<'a, Result<AttemptResult>> {
+        Box::pin(async move {
+            let mut partial = (String::new(), Vec::new());
+            let request = self.request.take().ok_or("PROVIDER_PROTOCOL")?;
+            let result = {
+                let work = provider(request, &self.session, &self.item, input.step, (&mut self.bytes, Some(&mut partial)), &self.db, true);
+                tokio::pin!(work);
+                tokio::select! {
+                    result = tokio::time::timeout(Duration::from_millis(self.c.timeout), &mut work) => result.unwrap_or_else(|_| Err(Failure::new("PROVIDER_FAILED",Class::Transport,Default::default(),true))),
+                    _ = cancel.cancelled() => return Ok(AttemptResult::Completed { needs_continuation:false }),
+                }
+            };
+            match result {
+                Ok(span) => {
+                    match self.settle(span, &input, None).await {
+                        Ok(needs_continuation) => Ok(AttemptResult::Completed { needs_continuation }),
+                        Err(error) => {
+                            if let Some(assistant) = self.messages.first_mut() { assistant["finish"] = json!("error"); assistant["error"] = json!({"code":error}); }
+                            Ok(AttemptResult::Failed { failure:failure(&Failure::terminal(error), !self.messages.is_empty()), output_started:!self.messages.is_empty(), tools_interrupted:true })
+                        },
+                    }
+                }
+                Err(error) => {
+                    if error.code == "STORAGE_FAILED" { return Err("STORAGE_FAILED"); }
+                    let output_started = !partial.0.is_empty() || tool_started(&partial.1);
+                    let typed = failure(&error, output_started);
+                    let settled = self.settle(partial, &input, Some(error.code)).await;
+                    let tools_interrupted = settled.is_err();
+                    Ok(AttemptResult::Failed { failure:if let Err(error) = settled { failure(&Failure::terminal(error),output_started) } else { typed }, output_started, tools_interrupted })
+                }
+            }
+        })
+    }
+    fn retry<'a>(&'a mut self, input: RetryInput, _: CancelSignal) -> CallbackFuture<'a, Result<Decision>> {
+        Box::pin(async move {
+            let selected = selection(&self.db.lock().unwrap(), &self.session)?;
+            self.instance = self.bridge.lock().await.instance(&self.c, &selected).await?;
+            let decision = match input.proposed { Decision::Stop => json!({"retry":false}), Decision::Retry { delay_ms } => json!({"retry":true,"delay":delay_ms}) };
+            let mut request = json!({"op":"session.retry","event":{"sessionID":input.scope.session_id,"agent":input.scope.agent,"model":{"id":input.scope.model.id,"providerID":input.scope.model.provider_id},"error":{"type":input.error.r#type,"message":input.error.message},"attempt":input.attempt,"decision":decision}});
+            if let Some(status) = input.error.status { request["event"]["error"]["status"] = json!(status); }
+            if let Some(instance) = &self.instance { request["instance"] = json!(instance); }
+            let result = self.bridge.lock().await.call(request).await.map_err(|_| "BRIDGE_FAILED")?;
+            match result["decision"]["retry"].as_bool() { Some(false) => Ok(Decision::Stop), Some(true) => Ok(Decision::Retry { delay_ms:result["decision"]["delay"].as_f64().unwrap_or(f64::NAN) }), None => Err("BRIDGE_FAILED") }
+        })
+    }
+    fn compact<'a>(&'a mut self, _: session_step::Scope, _: CancelSignal) -> CallbackFuture<'a, Result<bool>> { Box::pin(async { Ok(false) }) }
+    fn commit<'a>(&'a mut self, state: State, action: Action) -> CallbackFuture<'a, Result<()>> {
+        Box::pin(async move {
+            let db = self.db.lock().unwrap();
+            db.execute_batch("SAVEPOINT logical_step;").map_err(|_| "STORAGE_FAILED")?;
+            let saved = (|| {
+                if matches!(action, Action::Completed {..} | Action::Failed {..} | Action::RetryOffered {..} | Action::RecoveryScheduled {..}) { append(&db, &self.session, self.messages.clone())?; }
+                if let Action::AppendContinuation { text, .. } = &action { append(&db,&self.session,vec![json!({"role":"user","content":text,"type":"synthetic"})])?; }
+                let mut saved = claim(&db, &self.session)?.ok_or("STORAGE_FAILED")?;
+                saved["logicalStep"] = encode(&state); saved["steps"] = json!(state.step); saved["epoch"] = json!(self.epoch); saved["phase"] = json!("attempt"); saved["withinStep"] = json!(state.attempts); saved["physicalAttempts"] = json!(state.physical_attempts);
+                save_claim(&db,&self.session,&saved)?;
+                save_execution(&db,&self.session,&json!({"itemID":self.item,"status":"running","reason":null,"steps":state.step,"physicalAttempts":state.physical_attempts}))?;
+                db.execute_batch("RELEASE logical_step;").map_err(|_| "STORAGE_FAILED")
+            })();
+            if saved.is_err() { let _ = db.execute_batch("ROLLBACK TO logical_step; RELEASE logical_step;"); }
+            saved?;
+            self.progress.store(state.step,Ordering::SeqCst);
+            match action {
+                Action::AttemptStarted { input } => emit(json!({"event":"attempt.started","sessionID":self.session,"itemID":self.item,"step":input.step,"attempt":input.attempt,"physicalAttempt":input.physical_attempt})),
+                Action::RecoveryScheduled { failure, attempt, retry_attempt, delay_ms, at_ms, next, .. } => emit(json!({"event":"retry.scheduled","sessionID":self.session,"itemID":self.item,"step":state.step,"attempt":attempt,"retryAttempt":retry_attempt,"delay":delay_ms,"at":at_ms,"code":failure.code,"mode":if next == Next::Continue {"continue"} else {"retry"}})),
+                _ => {}
+            }
+            if matches!(state.stage, Stage::Deciding {..} | Stage::Waiting {..} | Stage::Finished {..} | Stage::Failed {..}) {
+                for message in &self.messages { if message["role"] == "tool" { emit(json!({"event":"tool.completed","sessionID":self.session,"itemID":self.item,"step":state.step,"callID":message["tool_call_id"],"name":"echo","content":message["content"]})); } }
+                self.messages.clear();
+            }
+            Ok(())
+        })
+    }
+    fn wait_until<'a>(&'a mut self, at_ms: u64, cancel: CancelSignal) -> CallbackFuture<'a, Result<()>> {
+        Box::pin(async move { loop { let remaining = at_ms.saturating_sub(retry::now()); if remaining == 0 { return Ok(()); } tokio::select! { _ = tokio::time::sleep(Duration::from_millis(remaining.min(60000))) => {}, _ = cancel.cancelled() => return Ok(()) } } })
+    }
+}
+pub(super) async fn execute(c: Arc<Config>, db: Arc<Mutex<Connection>>, bridge: Arc<tokio::sync::Mutex<Bridge>>, client: Client, s: &str, item: &Value, progress: (Arc<AtomicU64>,CancelSignal)) -> Result<()> {
+    let cancel = progress.1;
+    let saved = claim(&db.lock().unwrap(),s)?.ok_or("STORAGE_FAILED")?;
+    if saved["phase"] == "done" { return Ok(()); }
+    let mut resume = saved["phase"] == "attempt";
+    let first = saved["steps"].as_u64().unwrap_or(0) + u64::from(!resume);
+    let mut epoch = saved["epoch"].as_u64().unwrap_or(0);
+    let mut physical = saved["physicalAttempts"].as_u64().unwrap_or(0);
+    let mut promotions = saved["promotions"].as_u64().unwrap_or(0) as usize;
+    let mut native = Native { c:c.clone(), db:db.clone(), bridge, client, session:s.into(), item:item.clone(), epoch, step:first, bytes:saved["bytes"].as_u64().unwrap_or(0) as usize, progress:progress.0, request:None, messages:Vec::new(), instance:None };
+    for step in first..=128 {
+        if !resume && epoch >= c.max_steps { return Err("LIMIT_EXCEEDED"); }
+        if !resume { epoch += 1; }
+        native.epoch = epoch;
+        native.step = step;
+        // Preparation uses the upcoming logical number even before admission.
+        let current = claim(&db.lock().unwrap(),s)?.ok_or("STORAGE_FAILED")?;
+        let mut state = restore(&current,&c,s,step,physical,resume);
+        if !resume { state.stage = Stage::Ready { mode:PrepareMode::Normal }; }
+        let result = session_step::run_step(state,&mut native,cancel.clone()).await;
+        let current = claim(&db.lock().unwrap(),s)?.ok_or("STORAGE_FAILED")?;
+        physical = current["physicalAttempts"].as_u64().unwrap_or(physical);
+        let needs_continuation = match result {
+            session_step::Outcome::Completed { needs_continuation } => needs_continuation,
+            session_step::Outcome::Failed(failure) => return Err(code(&failure.code)),
+            session_step::Outcome::DriverFailed(error) => return Err(error),
+            session_step::Outcome::Interrupted => return Err("INTERRUPTED"),
+            session_step::Outcome::LimitExceeded => return Err("LIMIT_EXCEEDED"),
+        };
+        let promoted = commit_span(&db,s,&mut promotions,Vec::new(),!needs_continuation)?;
+        if !promoted.is_empty() { promoted_event(s,item,&promoted,step); epoch = 0; }
+        if !needs_continuation && promoted.is_empty() { return Ok(()); }
+        resume = false;
+    }
+    Err("LIMIT_EXCEEDED")
+}

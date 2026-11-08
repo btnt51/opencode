@@ -21,6 +21,7 @@ pub(super) struct Failure {
     pub class: Class,
     pub headers: HeaderMap,
     pub eligible: bool,
+    pub status: Option<u16>,
 }
 impl Failure {
     pub fn terminal(code: &'static str) -> Self {
@@ -29,6 +30,7 @@ impl Failure {
             class: Class::Invalid,
             headers: HeaderMap::new(),
             eligible: false,
+            status: None,
         }
     }
     pub fn new(code: &'static str, class: Class, headers: HeaderMap, eligible: bool) -> Self {
@@ -37,6 +39,7 @@ impl Failure {
             class,
             headers,
             eligible,
+            status: None,
         }
     }
     pub fn retryable(&self) -> bool {
@@ -242,19 +245,8 @@ fn numeric(s: &str) -> Option<f64> {
     }
     s.parse::<f64>().ok().filter(|v| v.is_finite())
 }
-pub(super) fn delay(f: &Failure, attempt: u64) -> u64 {
-    let random = std::fs::File::open("/dev/urandom")
-        .ok()
-        .and_then(|mut file| {
-            let mut bytes = [0; 8];
-            std::io::Read::read_exact(&mut file, &mut bytes)
-                .ok()
-                .map(|()| u64::from_ne_bytes(bytes))
-        })
-        .unwrap_or_else(now);
-    let base = (2000u64.saturating_mul(1u64 << (attempt - 1).min(10))).min(10000) as f64
-        * (0.8 + 0.4 * random as f64 / u64::MAX as f64);
-    let hint = if matches!(f.class, Class::Rate | Class::Internal) {
+pub(super) fn hint(f: &Failure) -> f64 {
+    if matches!(f.class, Class::Rate | Class::Internal) {
         f.headers
             .get("retry-after-ms")
             .and_then(|v| v.to_str().ok())
@@ -276,6 +268,5 @@ pub(super) fn delay(f: &Failure, attempt: u64) -> u64 {
             .clamp(0.0, 900000.0)
     } else {
         0.0
-    };
-    base.max(hint).ceil() as u64
+    }
 }
