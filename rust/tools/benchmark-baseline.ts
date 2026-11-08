@@ -13,7 +13,7 @@ try {
   for (let i = 0; i < args.length; i++) {
     const key = args[i]
     if (
-      !["--bun", "--rust-bin", "--host", "--samples", "--warmups", "--output"].includes(key) ||
+      !["--bun", "--rust-bin", "--host", "--samples", "--warmups", "--output", "--baseline-root"].includes(key) ||
       options.has(key) ||
       !args[i + 1]
     )
@@ -34,8 +34,10 @@ try {
     warmups > 3
   )
     throw new Usage("invalid sample counts")
+  if (options.has("--baseline-root") && !isAbsolute(options.get("--baseline-root")!)) throw new Usage("baseline root must be absolute")
+  const baselineRoot = await realpath(options.get("--baseline-root") ?? root)
   const git = (...args: string[]) => {
-    const result = Bun.spawnSync(["git", ...args], { cwd: root })
+    const result = Bun.spawnSync(["git", ...args], { cwd: baselineRoot })
     if (result.exitCode) throw new Error("source identity unavailable")
     return result.stdout.toString().trimEnd()
   }
@@ -90,6 +92,7 @@ try {
     )
     Object.assign(env, {
       OPENCODE_TEST_HOME: directory,
+      M0E_BASELINE_ROOT: baselineRoot,
       XDG_CONFIG_HOME: join(directory, "config"),
       XDG_DATA_HOME: join(directory, "data"),
       XDG_CACHE_HOME: join(directory, "cache"),
@@ -283,7 +286,7 @@ try {
       await Promise.all(
         ["bun.lock", "rust/Cargo.lock"].map(async (path) => [
           path,
-          new Bun.CryptoHasher("sha256").update(await Bun.file(join(root, path)).arrayBuffer()).digest("hex"),
+          new Bun.CryptoHasher("sha256").update(await Bun.file(join(path === "bun.lock" ? baselineRoot : root, path)).arrayBuffer()).digest("hex"),
         ]),
       ),
     )
@@ -295,6 +298,8 @@ try {
           schema_version: 1,
           baseline: { commit, version: manifest.version, package_manager: manifest.packageManager },
           environment: {
+            baseline_tree_sha: git("rev-parse", `${commit}^{tree}`),
+            baseline_root_explicit: options.has("--baseline-root"),
             platform: process.platform,
             arch: process.arch,
             bun_version: runtime.stdout.toString().trim(),

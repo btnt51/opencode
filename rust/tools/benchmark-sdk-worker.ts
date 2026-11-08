@@ -1,4 +1,7 @@
-import { OpenCode } from "../../packages/sdk/src/index"
+import { join } from "node:path"
+import { fileURLToPath } from "node:url"
+const root = process.env.M0E_BASELINE_ROOT ?? fileURLToPath(new URL("../../", import.meta.url))
+const { OpenCode } = await import(join(root, "packages/sdk/src/index.ts"))
 const directory = process.env.OPENCODE_TEST_HOME!
 const start = performance.now()
 const sdk = await OpenCode.create({

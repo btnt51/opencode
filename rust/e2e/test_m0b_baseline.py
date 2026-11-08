@@ -167,7 +167,7 @@ class M0BBaseline(unittest.TestCase):
 
     def test_benchmark_real_single_sample_public_report(self):
         output = self.tmpdir / "benchmark.json"
-        args = [BENCHMARK, "--bun", BUN, "--rust-bin", RUST, "--host", HOST, "--samples", "1", "--warmups", "0", "--output", output]
+        args = [BENCHMARK, "--baseline-root", Path(os.environ["OPENCODE_BASELINE_ROOT"]), "--bun", BUN, "--rust-bin", RUST, "--host", HOST, "--samples", "1", "--warmups", "0", "--output", output]
         result = invoke(args, timeout=360)
         self.assertEqual(result.returncode, 0)
         self.assertFalse(result.stderr)

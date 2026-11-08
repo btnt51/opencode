@@ -1,0 +1,22 @@
+{
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "cases": [
+    ["C01-user-first", ["text", "identity"]],
+    ["C02-user-options", ["metadata", "delivery", "text"]],
+    ["C03-synthetic-first", ["text", "description", "metadata", "delivery", "identity"]],
+    ["C04-cross-session", ["user", "synthetic"]],
+    ["C05-cross-type", ["user-synthetic", "synthetic-user"]],
+    ["C06-cancel-batch", ["order", "middle", "repeat", "missing"]],
+    ["C07-delivery-default", ["default", "queue", "pending", "invisible"]],
+    ["C08-requeue", ["delivery", "identity", "payload", "order"]],
+    ["C09-reopen", ["graceful", "sigkill", "invisible"]],
+    ["C10-log-replay", ["enqueued", "ordered", "synced", "exclusive", "reopen"]]
+  ],
+  "rust_blocked": {
+    "C02-user-options.metadata": "UNSUPPORTED_USER_METADATA",
+    "C03-synthetic-first.*": "UNSUPPORTED_SYNTHETIC",
+    "C04-cross-session.synthetic": "UNSUPPORTED_SYNTHETIC",
+    "C05-cross-type.*": "UNSUPPORTED_SYNTHETIC",
+    "C10-log-replay.*": "UNSUPPORTED_SESSION_LOG"
+  }
+}
