@@ -23,6 +23,7 @@ struct Pending {
     id: Value,
     reply: oneshot::Sender<Value>,
     close: bool,
+    drain: bool,
     _permit: tokio::sync::OwnedSemaphorePermit,
     _dispatch: tokio::sync::OwnedSemaphorePermit,
 }
@@ -210,6 +211,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
 }
 
 async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
+    let mut drain: Option<(u64, Value)> = None;
     while let Some(frame) = frames.recv().await {
         let Ok(mut value) = serde_json::from_slice::<Value>(&frame) else {
             break;
@@ -217,6 +219,9 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
         if let Some(id) = value["id"].as_u64() {
             let pending = state.pending.lock().unwrap().remove(&id);
             if let Some(pending) = pending {
+                if pending.drain && value["ok"] == true {
+                    drain = Some((id, pending.id.clone()));
+                }
                 value["id"] = pending.id;
                 let closed = pending.close && value["ok"] == true;
                 let _ = pending.reply.send(value);
@@ -226,8 +231,27 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
             }
             continue;
         }
+        if matches!(
+            value["event"].as_str(),
+            Some("drain.started" | "drain.stopped")
+        ) {
+            let Some((private, public)) = drain.as_ref() else {
+                continue;
+            };
+            if value["drainID"].as_u64() != Some(*private) {
+                continue;
+            }
+            value["drainID"] = public.clone();
+            if value["event"] == "drain.stopped" {
+                drain = None;
+            }
+        }
         if let Some(event) = value["event"].as_str().filter(|event| {
-            event.starts_with("execution.") || matches!(*event, "text.delta" | "tool.completed")
+            event.starts_with("execution.")
+                || matches!(
+                    *event,
+                    "text.delta" | "tool.completed" | "drain.started" | "drain.stopped"
+                )
         }) {
             let frame = format!("event: {event}\ndata: {value}\n\n").into_bytes();
             state.subscribers.lock().unwrap().retain(|subscriber| {
@@ -465,13 +489,19 @@ async fn handle(
     {
         value["resume"] = json!(0);
     }
+    if value
+        .get("maxItems")
+        .is_some_and(|limit| limit.as_u64().is_none())
+    {
+        value["maxItems"] = json!(0);
+    }
     value
         .as_object_mut()
         .expect("command object")
         .retain(|key, _| {
             matches!(
                 key.as_str(),
-                "id" | "op" | "sessionID" | "itemID" | "text" | "resume"
+                "id" | "op" | "sessionID" | "itemID" | "text" | "resume" | "maxItems"
             )
         });
     let mut frame = value.to_string().into_bytes();
@@ -483,6 +513,7 @@ async fn handle(
             id,
             reply: send,
             close,
+            drain: value["op"] == "session.drain",
             _permit: permit,
             _dispatch: dispatch,
         },

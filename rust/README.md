@@ -542,3 +542,14 @@ one oldest item; automatic draining, steers and parallel execution remain open.
 Pending capacity is 32 items and 262144 UTF-8 text bytes per session. Resume
 checks the existing 512KiB history limit before delivery; rejection preserves the
 queue. Existing prompt behavior and isolated v1 databases remain compatible.
+
+### Automatic FIFO drain (M2F)
+
+`session.drain` with `sessionID` and optional `maxItems` (integer 1–32, default
+32) executes FIFO inbox work without another command between items. It stops
+on the first execution failure, interrupt, history limit, shutdown, empty queue
+or delivery budget. It emits correlated `drain.started`/`drain.stopped` events.
+Enqueue and pending cancellation remain available during execution. Drain intent
+is local to the process and is never resumed automatically after restart.
+Existing one-item `session.resume` behavior is preserved. Steering, concurrent
+sessions, V2 wire parity and full M0/M2 qualification remain open.

@@ -1,0 +1,13 @@
+# M2F automatic FIFO drain
+
+2026-11-08. Contracts: [implementation](rust-m2f-implementation-brief.md), [public tests](rust-m2f-tester-brief.md).
+
+Native `session.drain` explicitly executes FIFO inbox items without further commands between deliveries, with maxItems 1–32/default 32. It stops on empty queue, budget, execution failure, interrupt, history limit or shutdown. Lifecycle events include original request ID, delivered count, reason and error code. Intent is process-local; restart does not schedule provider work. Existing one-item resume and admission defaults remain.
+
+Final agent SHA256 `835733e78c044438a9babc1942ea25d394ee22bc8ad450086081d723988a536d`; final HTTP source SHA256 `6d93588c6759c7f5827b29ba02205d829856214ee4a691db900b269abb60d03c`; release SHA256 `033ddcf91b704e792477c405e189f775e1e763f42c0c3af6742cdbc232e9cdb3`.
+
+Rust fmt/check/Clippy with warnings denied/release passed. Coordinator cargo test passed with zero built-in tests; public e2e owns behavior verification. Root Bun check passed 35/35 cached tasks. Initial 69-case M2A/M2B/M2E regression passed in 703.889s on unchanged final agent. HTTP-only correction then added maxItems forwarding, lifecycle SSE and original-ID correlation; all 23 affected HTTP regressions passed in 319.099s on the final release. The final independent drain suite passed 14 tests in 169.916s, including string/numeric HTTP correlation, HTTP validation/budgets, ordinary resume, duplicate inertness and EOF/SIGTERM. Test-only harness buffering/argument/history construction issues were corrected before the final full run. Static review found no production defects. Required test strengthening is complete: raw JSONL transcript verifies reply-before-events, bounded post-stop observation checks duplicate terminal events, and another idle session is interrupted during held active drain without stopping it. Final affected review passed with no remaining findings; duplicate-event observation is bounded to 150ms. Existing nonfatal fixture ResourceWarnings remain. Loopback sockets required authorized sandbox escalation; no external/provider/paid requests.
+
+This remains the experimental isolated runtime/HTTP interface, not existing V2 wire parity. Full M0/M2, steering, parallel sessions, broad tools/plugins and migration/release obligations remain open. No DB schema migration. Previous bridge qualification retained: no bridge changes. Remote CI not run.
+
+Coordinator repeated final Rust fmt/check/all-target Clippy/test successfully. CI YAML parsing passed and includes the new suite. Existing Python subprocess-stream ResourceWarnings do not fail the suites. Logs: logs/m2f-retained-initial.log, logs/m2f-http-final.log, logs/m2f-bun-check.log.

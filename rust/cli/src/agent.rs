@@ -353,6 +353,19 @@ struct Active {
     steps: Arc<AtomicU64>,
     task: tokio::task::JoinHandle<Result<()>>,
 }
+struct Drain {
+    session: String,
+    id: Value,
+    max: u64,
+    delivered: u64,
+}
+fn stop_drain(drain: &mut Option<Drain>, reason: &str, code: Option<&str>) {
+    if let Some(drain) = drain.take() {
+        emit(
+            json!({"event":"drain.stopped","sessionID":drain.session,"drainID":drain.id,"reason":reason,"delivered":drain.delivered,"code":code}),
+        );
+    }
+}
 pub fn main(args: &[OsString]) -> ExitCode {
     let c = match config(args) {
         Ok(c) => Arc::new(c),
@@ -491,19 +504,73 @@ async fn run_ready(
     };
     emit(json!({"event":"ready","protocol":"m2a/1"}));
     let mut active: Option<Active> = None;
+    let mut drain: Option<Drain> = None;
     let mut early = std::collections::VecDeque::from(early);
     loop {
         if active.as_ref().is_some_and(|a| a.task.is_finished()) {
-            let a = active.take().unwrap();
+            let result = active.take().unwrap().task.await;
+            if let Ok(Err(code)) = result {
+                stop_drain(&mut drain, "failed", Some(code));
+            }
             if !matches!(
-                a.task.await,
+                result,
                 Ok(Ok(())
                     | Err("PROVIDER_FAILED"
                         | "PROVIDER_PROTOCOL"
                         | "TOOL_FAILED"
                         | "LIMIT_EXCEEDED"))
             ) {
+                stop_drain(&mut drain, "failed", Some("STORAGE_FAILED"));
                 return ExitCode::FAILURE;
+            }
+        }
+        if active.is_none()
+            && drain.is_some()
+            && early.is_empty()
+            && input.is_empty()
+            && !input.is_closed()
+            && !super::interrupted()
+        {
+            let intent = drain.as_ref().unwrap();
+            if intent.delivered >= intent.max {
+                stop_drain(&mut drain, "limit", None);
+            } else {
+                let next = (|| -> Result<Option<String>> {
+                    let db = db.lock().map_err(|_| "STORAGE_FAILED")?;
+                    let h = history(&db, &intent.session)?;
+                    if h["inbox"].as_array().ok_or("STORAGE_FAILED")?.is_empty() {
+                        return Ok(None);
+                    }
+                    preflight_user(&h, &h["inbox"][0]["itemID"], &h["inbox"][0]["text"])?;
+                    Ok(Some(
+                        h["inbox"][0]["itemID"]
+                            .as_str()
+                            .ok_or("STORAGE_FAILED")?
+                            .to_owned(),
+                    ))
+                })();
+                match next {
+                    Ok(None) => stop_drain(&mut drain, "empty", None),
+                    Err("LIMIT_EXCEEDED") => {
+                        stop_drain(&mut drain, "history_limit", Some("LIMIT_EXCEEDED"))
+                    }
+                    Err(code) => {
+                        stop_drain(&mut drain, "failed", Some(code));
+                        return ExitCode::FAILURE;
+                    }
+                    Ok(Some(item)) => {
+                        match start_execution(&c, &db, &bridge, &client, &intent.session, &item) {
+                            Ok(execution) => {
+                                active = Some(execution);
+                                drain.as_mut().unwrap().delivered += 1;
+                            }
+                            Err(code) => {
+                                stop_drain(&mut drain, "failed", Some(code));
+                                return ExitCode::FAILURE;
+                            }
+                        }
+                    }
+                }
             }
         }
         let frame = if let Some(f) = early.pop_front() {
@@ -516,24 +583,26 @@ async fn run_ready(
                 }
             }
         };
-        if active
-            .as_ref()
-            .is_some_and(|execution| execution.task.is_finished())
-        {
-            let execution = active.take().unwrap();
+        if active.as_ref().is_some_and(|a| a.task.is_finished()) {
+            let result = active.take().unwrap().task.await;
+            if let Ok(Err(code)) = result {
+                stop_drain(&mut drain, "failed", Some(code));
+            }
             if !matches!(
-                execution.task.await,
+                result,
                 Ok(Ok(())
                     | Err("PROVIDER_FAILED"
                         | "PROVIDER_PROTOCOL"
                         | "TOOL_FAILED"
                         | "LIMIT_EXCEEDED"))
             ) {
+                stop_drain(&mut drain, "failed", Some("STORAGE_FAILED"));
                 return ExitCode::FAILURE;
             }
         }
         let Some(Some(frame)) = frame else {
             let failed = interrupt(&db, &mut active, "shutdown").await.is_err();
+            stop_drain(&mut drain, "shutdown", None);
             return if failed || super::interrupted() {
                 ExitCode::FAILURE
             } else {
@@ -560,6 +629,7 @@ async fn run_ready(
                 "session.inbox.cancel",
                 "session.history",
                 "session.resume",
+                "session.drain",
                 "session.interrupt",
             ]
             .contains(&op)
@@ -569,6 +639,7 @@ async fn run_ready(
         }
         if op == "close" {
             let result = interrupt(&db, &mut active, "shutdown").await;
+            stop_drain(&mut drain, "shutdown", None);
             let failed = result.is_err();
             reply(id, result.map(|()| Value::Null));
             return if failed {
@@ -594,6 +665,7 @@ async fn run_ready(
                 reply(id, Err(code));
                 if code == "STORAGE_FAILED" {
                     fail_storage(&db, &mut active).await;
+                    stop_drain(&mut drain, "failed", Some("STORAGE_FAILED"));
                     return ExitCode::FAILURE;
                 }
                 continue;
@@ -606,6 +678,9 @@ async fn run_ready(
             } else {
                 Ok(())
             };
+            if drain.as_ref().is_some_and(|d| d.session == s) {
+                stop_drain(&mut drain, "interrupted", None);
+            }
             let failed = result.is_err();
             reply(id, result.map(|()| Value::Null));
             if failed {
@@ -662,8 +737,14 @@ async fn run_ready(
             if op == "session.history" {
                 return Ok(h);
             }
-            if op == "session.resume" {
-                if active.is_some() {
+            if op == "session.resume" || op == "session.drain" {
+                if op == "session.drain"
+                    && r.get("maxItems")
+                        .is_some_and(|v| v.as_u64().is_none_or(|n| !(1..=32).contains(&n)))
+                {
+                    return Err("INVALID_REQUEST");
+                }
+                if active.is_some() || drain.is_some() {
                     return Err("BUSY");
                 }
                 start = !h["inbox"].as_array().unwrap().is_empty();
@@ -687,7 +768,8 @@ async fn run_ready(
                 return Err("LIMIT_EXCEEDED");
             }
             if op == "session.prompt" {
-                if active.is_some() || !h["inbox"].as_array().unwrap().is_empty() {
+                if active.is_some() || drain.is_some() || !h["inbox"].as_array().unwrap().is_empty()
+                {
                     return Err("BUSY");
                 }
                 preflight_user(&h, &r["itemID"], &r["text"])?;
@@ -722,91 +804,125 @@ async fn run_ready(
         })();
         let ok = result.is_ok();
         let fatal = result == Err("STORAGE_FAILED");
-        reply(id, result);
+        reply(id.clone(), result);
         if fatal {
             fail_storage(&db, &mut active).await;
+            stop_drain(&mut drain, "failed", Some("STORAGE_FAILED"));
             return ExitCode::FAILURE;
+        }
+        if ok && op == "session.drain" {
+            drain = Some(Drain {
+                session: s.clone(),
+                id: id.clone(),
+                max: r["maxItems"].as_u64().unwrap_or(32),
+                delivered: 0,
+            });
+            emit(json!({"event":"drain.started","sessionID":s,"drainID":id}));
+            if !start {
+                stop_drain(&mut drain, "empty", None);
+            }
         }
         if !start || !ok {
             continue;
         }
-        let delivery = (|| -> Result<String> {
-            let db = db.lock().unwrap();
-            let h = history(&db, &s)?;
-            let item = h["inbox"][0]["itemID"]
-                .as_str()
-                .ok_or("STORAGE_FAILED")?
-                .to_owned();
-            db.execute_batch("BEGIN;").map_err(|_| "STORAGE_FAILED")?;
-            let result = append(
-                &db,
-                &s,
-                vec![json!({"role":"user","content":h["inbox"][0]["text"],"itemID":item})],
-            )
-            .and_then(|()| {
-                db.execute("UPDATE items SET pending=0 WHERE id=?", [&item])
-                    .map_err(|_| "STORAGE_FAILED")?;
-                save_execution(
-                    &db,
-                    &s,
-                    &json!({"itemID":item,"status":"running","reason":null,"steps":0}),
-                )
-            });
-            let result =
-                result.and_then(|()| db.execute_batch("COMMIT;").map_err(|_| "STORAGE_FAILED"));
-            if result.is_err() {
-                let _ = db.execute_batch("ROLLBACK;");
+        match start_execution(&c, &db, &bridge, &client, &s, &admitted_item) {
+            Ok(execution) => {
+                active = Some(execution);
+                if let Some(drain) = drain.as_mut() {
+                    drain.delivered += 1;
+                }
             }
-            result?;
-            Ok(item)
-        })();
-        let item = match delivery {
-            Ok(item) => item,
-            Err(_) => {
-                emit(
-                    json!({"event":"execution.failed","sessionID":s,"itemID":admitted_item,"code":"STORAGE_FAILED"}),
-                );
+            Err(code) => {
+                stop_drain(&mut drain, "failed", Some(code));
                 return ExitCode::FAILURE;
             }
-        };
-        {
-            emit(json!({"event":"execution.started","sessionID":s,"itemID":item}));
-            let c = c.clone();
-            let db = db.clone();
-            let bridge = bridge.clone();
-            let client = client.clone();
-            let session = s.clone();
-            let i = item.clone();
-            let steps = Arc::new(AtomicU64::new(0));
-            let count = steps.clone();
-            let task = tokio::spawn(async move {
-                let result =
-                    execute(c, db.clone(), bridge, client, &session, &i, count.clone()).await;
-                let mut code = result.as_ref().err().copied();
-                let steps = count.load(Ordering::SeqCst);
-                let saved = db.lock().map_err(|_| "STORAGE_FAILED").and_then(|db| save_execution(
-                    &db, &session,
-                    &json!({"itemID":i,"status":if code.is_some(){"failed"}else{"completed"},"reason":code,"steps":steps}),
-                ));
-                if saved.is_err() {
-                    code = Some("STORAGE_FAILED");
-                }
-                emit(if let Some(code) = code {
-                    json!({"event":"execution.failed","sessionID":session,"itemID":i,"code":code})
-                } else {
-                    json!({"event":"execution.completed","sessionID":session,"itemID":i,"steps":steps})
-                });
-                code.map_or(Ok(()), Err)
-            });
-            active = Some(Active {
-                session: s,
-                item,
-                steps,
-                task,
-            });
         }
     }
 }
+fn start_execution(
+    c: &Arc<Config>,
+    db: &Arc<Mutex<Connection>>,
+    bridge: &Arc<tokio::sync::Mutex<Bridge>>,
+    client: &Client,
+    s: &str,
+    admitted_item: &str,
+) -> Result<Active> {
+    let delivery = (|| -> Result<String> {
+        let db = db.lock().unwrap();
+        let h = history(&db, s)?;
+        let item = h["inbox"][0]["itemID"]
+            .as_str()
+            .ok_or("STORAGE_FAILED")?
+            .to_owned();
+        db.execute_batch("BEGIN;").map_err(|_| "STORAGE_FAILED")?;
+        let result = append(
+            &db,
+            s,
+            vec![json!({"role":"user","content":h["inbox"][0]["text"],"itemID":item})],
+        )
+        .and_then(|()| {
+            db.execute("UPDATE items SET pending=0 WHERE id=?", [&item])
+                .map_err(|_| "STORAGE_FAILED")?;
+            save_execution(
+                &db,
+                s,
+                &json!({"itemID":item,"status":"running","reason":null,"steps":0}),
+            )
+        });
+        let result =
+            result.and_then(|()| db.execute_batch("COMMIT;").map_err(|_| "STORAGE_FAILED"));
+        if result.is_err() {
+            let _ = db.execute_batch("ROLLBACK;");
+        }
+        result?;
+        Ok(item)
+    })();
+    let item = match delivery {
+        Ok(item) => item,
+        Err(_) => {
+            emit(
+                json!({"event":"execution.failed","sessionID":s,"itemID":admitted_item,"code":"STORAGE_FAILED"}),
+            );
+            return Err("STORAGE_FAILED");
+        }
+    };
+    {
+        emit(json!({"event":"execution.started","sessionID":s,"itemID":item}));
+        let c = c.clone();
+        let db = db.clone();
+        let bridge = bridge.clone();
+        let client = client.clone();
+        let session = s.to_owned();
+        let i = item.clone();
+        let steps = Arc::new(AtomicU64::new(0));
+        let count = steps.clone();
+        let task = tokio::spawn(async move {
+            let result = execute(c, db.clone(), bridge, client, &session, &i, count.clone()).await;
+            let mut code = result.as_ref().err().copied();
+            let steps = count.load(Ordering::SeqCst);
+            let saved = db.lock().map_err(|_| "STORAGE_FAILED").and_then(|db| save_execution(
+                    &db, &session,
+                    &json!({"itemID":i,"status":if code.is_some(){"failed"}else{"completed"},"reason":code,"steps":steps}),
+                ));
+            if saved.is_err() {
+                code = Some("STORAGE_FAILED");
+            }
+            emit(if let Some(code) = code {
+                json!({"event":"execution.failed","sessionID":session,"itemID":i,"code":code})
+            } else {
+                json!({"event":"execution.completed","sessionID":session,"itemID":i,"steps":steps})
+            });
+            code.map_or(Ok(()), Err)
+        });
+        Ok(Active {
+            session: s.to_owned(),
+            item,
+            steps,
+            task,
+        })
+    }
+}
+
 async fn fail_storage(db: &Arc<Mutex<Connection>>, active: &mut Option<Active>) {
     if let Some(execution) = active.take() {
         execution.task.abort();
