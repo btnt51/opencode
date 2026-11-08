@@ -1,3 +1,4 @@
+use super::retry::{self, Class, Failure};
 use reqwest::{Client, Url};
 use rusqlite::{params, Connection};
 use serde_json::{json, Value};
@@ -27,6 +28,7 @@ struct Config {
     tool_policy: String,
     managed: bool,
     recovery_max: u64,
+    logical: bool,
 }
 fn config(args: &[OsString]) -> Result<Config> {
     if args.len() % 2 != 0 {
@@ -51,6 +53,7 @@ fn config(args: &[OsString]) -> Result<Config> {
             "--tool-policy",
             "--restart-recovery",
             "--recovery-max-attempts",
+            "--step-accounting",
         ]
         .contains(&key)
             || values.insert(key, value).is_some()
@@ -140,6 +143,15 @@ fn config(args: &[OsString]) -> Result<Config> {
     if !(1..=10).contains(&recovery_max) {
         return Err("INVALID_ARGUMENTS");
     }
+    let logical = match values
+        .get("--step-accounting")
+        .copied()
+        .unwrap_or("physical")
+    {
+        "physical" => false,
+        "logical" => true,
+        _ => return Err("INVALID_ARGUMENTS"),
+    };
     let key = match values.get("--allow-provider-env") {
         None => None,
         Some(&"OPENROUTER_API_KEY") => std::env::var("OPENROUTER_API_KEY").ok(),
@@ -160,6 +172,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         tool_policy: tool_policy.to_owned(),
         managed,
         recovery_max,
+        logical,
     })
 }
 pub(super) fn validate(args: &[OsString]) -> bool {
@@ -228,7 +241,11 @@ fn database(c: &Config) -> Result<Connection> {
     drop(stmt);
     if c.managed {
         for (_, claim) in claims(&db)? {
-            if claim["policy"] != policy(c) {
+            let mut saved = claim["policy"].clone();
+            if saved.get("stepAccounting").is_none() {
+                saved["stepAccounting"] = json!("physical");
+            }
+            if saved != policy(c) {
                 return Err("RECOVERY_CONFIG_MISMATCH");
             }
         }
@@ -248,6 +265,13 @@ fn database(c: &Config) -> Result<Connection> {
 }
 use rusqlite::OptionalExtension;
 fn save_execution(db: &Connection, id: &str, value: &Value) -> Result<()> {
+    let mut value = value.clone();
+    if let Some(state) = claim(db, id)? {
+        if state["policy"]["stepAccounting"] == "logical" && value.get("physicalAttempts").is_none()
+        {
+            value["physicalAttempts"] = state["physicalAttempts"].clone();
+        }
+    }
     let terminal = value["status"] != "running" && value["reason"] != "shutdown";
     if terminal {
         db.execute_batch("SAVEPOINT terminal;")
@@ -273,7 +297,7 @@ fn save_execution(db: &Connection, id: &str, value: &Value) -> Result<()> {
     Ok(())
 }
 fn policy(c: &Config) -> Value {
-    json!({"model":c.model,"url":c.url.as_str(),"maxSteps":c.max_steps,"toolPolicy":c.tool_policy})
+    json!({"model":c.model,"url":c.url.as_str(),"maxSteps":c.max_steps,"toolPolicy":c.tool_policy,"stepAccounting":if c.logical {"logical"} else {"physical"}})
 }
 fn claims(db: &Connection) -> Result<Vec<(String, Value)>> {
     let mut stmt = db
@@ -1260,6 +1284,11 @@ fn start_execution(
                 promote(&db, s, &batch, Some(&item))?;
                 state["root"] = json!(item);
                 state["steps"] = json!(0);
+                if c.logical {
+                    state["physicalAttempts"] = json!(0);
+                }
+                state["withinStep"] = json!(0);
+                state["retryAt"] = Value::Null;
                 state["epoch"] = json!(0);
                 state["promotions"] = json!(batch.len());
                 state["bytes"] = json!(0);
@@ -1308,6 +1337,10 @@ fn start_execution(
             )
             .await;
             let mut code = result.as_ref().err().copied();
+            let physical = claim(&db.lock().unwrap(), &session)
+                .ok()
+                .flatten()
+                .and_then(|state| state["physicalAttempts"].as_u64());
             let steps = count.load(Ordering::SeqCst);
             let saved = db.lock().map_err(|_| "STORAGE_FAILED").and_then(|db| save_execution(
                     &db, &session,
@@ -1319,7 +1352,13 @@ fn start_execution(
             emit(if let Some(code) = code {
                 json!({"event":"execution.failed","sessionID":session,"itemID":i,"code":code})
             } else {
-                json!({"event":"execution.completed","sessionID":session,"itemID":i,"steps":steps})
+                {
+                    let mut event = json!({"event":"execution.completed","sessionID":session,"itemID":i,"steps":steps});
+                    if let Some(physical) = physical {
+                        event["physicalAttempts"] = json!(physical);
+                    }
+                    event
+                }
             });
             code.map_or(Ok(()), Err)
         });
@@ -1450,59 +1489,139 @@ async fn execute(
     if state["phase"] == "done" {
         return Ok(());
     }
-    for step in state["steps"].as_u64().unwrap_or(0) + 1..=128 {
-        if epoch_steps >= c.max_steps {
+    let mut physical = state["physicalAttempts"].as_u64().unwrap_or(0);
+    let mut unfinished = c.logical && state["phase"] == "attempt";
+    let first_step = state["steps"].as_u64().unwrap_or(0) + u64::from(!unfinished);
+    for step in first_step..=128 {
+        if !unfinished && epoch_steps >= c.max_steps {
             return Err("LIMIT_EXCEEDED");
         }
-        epoch_steps += 1;
-        let h = history(&db.lock().unwrap(), s)?;
-        let messages = h["messages"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .map(|m| {
-                let mut m = m.clone();
-                let o = m.as_object_mut().unwrap();
-                o.remove("seq");
-                o.remove("itemID");
-                m
-            })
-            .collect::<Vec<_>>();
-        let mut body = json!({"model":c.model,"stream":true,"max_tokens":256,"messages":messages,"tools":[tool()],"tool_choice":"auto"});
-        body["tool_choice"] = match c.tool_policy.as_str() {
-            "echo-once" if step == 1 => json!({"type":"function","function":{"name":"echo"}}),
-            "none" | "echo-once" => json!("none"),
-            _ => json!("auto"),
+        if !unfinished {
+            epoch_steps += 1;
+        }
+        let mut attempt = if unfinished {
+            state["withinStep"].as_u64().unwrap_or(0)
+        } else {
+            0
         };
-        if let Some((prompt, completion)) = c.price_cap {
-            body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
-        }
-        let mut request = client.post(c.url.clone()).json(&body);
-        if let Some(key) = &c.key {
-            request = request.bearer_auth(key);
-        }
-        save_execution(
-            &db.lock().unwrap(),
-            s,
-            &json!({"itemID":item,"status":"running","reason":null,"steps":step}),
-        )?;
-        {
-            let db = db.lock().unwrap();
-            let mut state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
-            state["steps"] = json!(step);
-            state["epoch"] = json!(epoch_steps);
-            save_claim(&db, s, &state)?;
-        }
-        progress.0.store(step, Ordering::SeqCst);
-        let (content, calls) = tokio::time::timeout(
-            Duration::from_millis(c.timeout),
-            provider(request, s, item, step, &mut bytes, &db),
-        )
-        .await
-        .map_err(|_| "PROVIDER_FAILED")??;
-        if (c.tool_policy == "none" || (c.tool_policy == "echo-once" && step > 1))
+        let mut retry_at = if unfinished {
+            state["retryAt"].as_u64().unwrap_or(0)
+        } else {
+            0
+        };
+        unfinished = false;
+        let (content, calls) = loop {
+            if c.logical && (attempt >= 11 || physical >= 128) {
+                return Err("LIMIT_EXCEEDED");
+            }
+            let remaining = retry_at.saturating_sub(retry::now());
+            if remaining > 0 {
+                tokio::time::sleep(Duration::from_millis(remaining)).await;
+            }
+            attempt += 1;
+            physical += 1;
+            let h = history(&db.lock().unwrap(), s)?;
+            let messages = h["messages"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|m| {
+                    let mut m = m.clone();
+                    let o = m.as_object_mut().unwrap();
+                    o.remove("seq");
+                    o.remove("itemID");
+                    m
+                })
+                .collect::<Vec<_>>();
+            let final_allowance = c.logical && epoch_steps == c.max_steps;
+            let mut messages = messages;
+            if final_allowance {
+                messages.push(json!({"role":"assistant","content":MAXIMUM_STEPS}));
+            }
+            let mut body = json!({"model":c.model,"stream":true,"max_tokens":256,"messages":messages,"tools":[tool()],"tool_choice":"auto"});
+            body["tool_choice"] = match c.tool_policy.as_str() {
+                _ if final_allowance => json!("none"),
+                "echo-once" if step == 1 => json!({"type":"function","function":{"name":"echo"}}),
+                "none" | "echo-once" => json!("none"),
+                _ => json!("auto"),
+            };
+            if let Some((prompt, completion)) = c.price_cap {
+                body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
+            }
+            let mut request = client.post(c.url.clone()).json(&body);
+            if let Some(key) = &c.key {
+                request = request.bearer_auth(key);
+            }
+            {
+                let db = db.lock().unwrap();
+                db.execute_batch("SAVEPOINT attempt;")
+                    .map_err(|_| "STORAGE_FAILED")?;
+                let saved = (|| {
+                    let mut execution =
+                        json!({"itemID":item,"status":"running","reason":null,"steps":step});
+                    if c.logical {
+                        execution["physicalAttempts"] = json!(physical);
+                    }
+                    save_execution(&db, s, &execution)?;
+                    let mut state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
+                    state["steps"] = json!(step);
+                    state["epoch"] = json!(epoch_steps);
+                    if c.logical {
+                        state["physicalAttempts"] = json!(physical);
+                        state["withinStep"] = json!(attempt);
+                        state["retryAt"] = Value::Null;
+                        state["phase"] = json!("attempt");
+                    }
+                    save_claim(&db, s, &state)?;
+                    db.execute_batch("RELEASE attempt;")
+                        .map_err(|_| "STORAGE_FAILED")
+                })();
+                if saved.is_err() {
+                    let _ = db.execute_batch("ROLLBACK TO attempt; RELEASE attempt;");
+                }
+                saved?;
+            }
+            progress.0.store(step, Ordering::SeqCst);
+            if c.logical {
+                emit(
+                    json!({"event":"attempt.started","sessionID":s,"itemID":item,"step":step,"attempt":attempt,"physicalAttempt":physical}),
+                );
+            }
+            let outcome = tokio::time::timeout(
+                Duration::from_millis(c.timeout),
+                provider(request, s, item, step, &mut bytes, &db, c.logical),
+            )
+            .await
+            .map_err(|_| "PROVIDER_FAILED")?;
+            match outcome {
+                Ok(span) => break span,
+                Err(failure) => {
+                    if !c.logical || !failure.retryable() || attempt >= 11 {
+                        return Err(failure.code);
+                    }
+                    if physical >= 128 {
+                        return Err("LIMIT_EXCEEDED");
+                    }
+                    let delay = retry::delay(&failure, attempt);
+                    retry_at = retry::now().saturating_add(delay);
+                    {
+                        let db = db.lock().unwrap();
+                        let mut state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
+                        state["retryAt"] = json!(retry_at);
+                        save_claim(&db, s, &state)?;
+                    }
+                    emit(
+                        json!({"event":"retry.scheduled","sessionID":s,"itemID":item,"step":step,"attempt":attempt+1,"delay":delay,"at":retry_at,"code":failure.code}),
+                    );
+                }
+            }
+        };
+        let final_allowance = c.logical && epoch_steps == c.max_steps;
+        if (final_allowance
+            || c.tool_policy == "none"
+            || (c.tool_policy == "echo-once" && step > 1))
             && !calls.is_empty()
-            || c.tool_policy == "echo-once" && step == 1 && calls.len() != 1
+            || !final_allowance && c.tool_policy == "echo-once" && step == 1 && calls.len() != 1
         {
             return Err("PROVIDER_PROTOCOL");
         }
@@ -1622,10 +1741,50 @@ async fn provider(
     step: u64,
     bytes: &mut usize,
     db: &Arc<Mutex<Connection>>,
-) -> Result<(String, Vec<Value>)> {
-    let mut response = request.send().await.map_err(|_| "PROVIDER_FAILED")?;
+    logical: bool,
+) -> std::result::Result<(String, Vec<Value>), Failure> {
+    let mut response = request.send().await.map_err(|_| {
+        Failure::new(
+            "PROVIDER_FAILED",
+            Class::Transport,
+            Default::default(),
+            logical,
+        )
+    })?;
+    let headers = response.headers().clone();
     if !response.status().is_success() {
-        return Err("PROVIDER_FAILED");
+        let status = response.status().as_u16();
+        if !logical || !(400..600).contains(&status) {
+            return Err(Failure::terminal("PROVIDER_FAILED"));
+        }
+        let mut raw = Vec::new();
+        while let Some(chunk) = response.chunk().await.map_err(|_| {
+            Failure::new("PROVIDER_PROTOCOL", Class::Transport, headers.clone(), true)
+        })? {
+            if raw.len() + chunk.len() > 1048576 {
+                return Err(Failure::terminal("LIMIT_EXCEEDED"));
+            }
+            raw.extend_from_slice(&chunk);
+        }
+        let raw = String::from_utf8_lossy(&raw);
+        let decoded = serde_json::from_str::<Value>(&raw).ok();
+        let message = decoded
+            .as_ref()
+            .and_then(|v| {
+                [v.pointer("/error/message"), v.get("message")]
+                    .into_iter()
+                    .flatten()
+                    .filter_map(Value::as_str)
+                    .find(|s| !s.trim().is_empty())
+            })
+            .map(str::to_owned)
+            .unwrap_or_else(|| format!("Provider request failed with HTTP {status}"));
+        return Err(Failure::new(
+            "PROVIDER_FAILED",
+            retry::classify(Some(status), &message, &raw, decoded.as_ref()),
+            headers,
+            true,
+        ));
     }
     let mut buffer = Vec::new();
     let mut total = 0;
@@ -1636,10 +1795,17 @@ async fn provider(
     let mut done = false;
     let mut data = Vec::<String>::new();
     let mut event_bytes = 0;
-    while let Some(chunk) = response.chunk().await.map_err(|_| "PROVIDER_PROTOCOL")? {
+    while let Some(chunk) = response.chunk().await.map_err(|_| {
+        Failure::new(
+            "PROVIDER_PROTOCOL",
+            Class::Transport,
+            headers.clone(),
+            logical && content.is_empty() && !tool_started(&calls),
+        )
+    })? {
         total += chunk.len();
         if total > 1048576 {
-            return Err("LIMIT_EXCEEDED");
+            return Err(Failure::terminal("LIMIT_EXCEEDED"));
         }
         buffer.extend_from_slice(&chunk);
         while let Some(end) = buffer.iter().position(|b| *b == b'\n') {
@@ -1649,14 +1815,14 @@ async fn provider(
                 .trim_end_matches('\r');
             event_bytes += raw.len();
             if event_bytes > 65536 {
-                return Err("LIMIT_EXCEEDED");
+                return Err(Failure::terminal("LIMIT_EXCEEDED"));
             }
             if !line.is_empty() {
                 if let Some(v) = line.strip_prefix("data:") {
                     data.push(v.strip_prefix(' ').unwrap_or(v).into());
                 }
                 if data.iter().map(String::len).sum::<usize>() > 65536 {
-                    return Err("LIMIT_EXCEEDED");
+                    return Err(Failure::terminal("LIMIT_EXCEEDED"));
                 }
                 continue;
             }
@@ -1668,26 +1834,64 @@ async fn provider(
             data.clear();
             if event == "[DONE]" {
                 if finish.is_none() || done {
-                    return Err("PROVIDER_PROTOCOL");
+                    return Err(Failure::terminal("PROVIDER_PROTOCOL"));
                 }
                 done = true;
                 continue;
             }
             if done {
-                return Err("PROVIDER_PROTOCOL");
+                return Err(Failure::terminal("PROVIDER_PROTOCOL"));
             }
             let v: Value = serde_json::from_str(&event).map_err(|_| "PROVIDER_PROTOCOL")?;
-            if v.get("error").is_some() {
-                return Err("PROVIDER_PROTOCOL");
+            if let Some(error) = v.get("error") {
+                if !logical {
+                    return Err(Failure::terminal("PROVIDER_PROTOCOL"));
+                }
+                let message = error
+                    .get("message")
+                    .and_then(Value::as_str)
+                    .ok_or("PROVIDER_PROTOCOL")?;
+                let status = error["code"].as_f64().map(|s| s as u16);
+                return Err(Failure::new(
+                    "PROVIDER_PROTOCOL",
+                    retry::classify(status, message, &event, Some(&v)),
+                    Default::default(),
+                    content.is_empty() && !tool_started(&calls),
+                ));
             }
             let choices = v["choices"].as_array().ok_or("PROVIDER_PROTOCOL")?;
             if choices.is_empty() {
                 continue;
             }
             if choices.len() != 1 || choices[0]["index"] != 0 {
-                return Err("PROVIDER_PROTOCOL");
+                return Err(Failure::terminal("PROVIDER_PROTOCOL"));
             }
             let choice = &choices[0];
+            if logical {
+                if let Some(reason) = choice["finish_reason"].as_str().filter(|s| !s.is_empty()) {
+                    if ![
+                        "stop",
+                        "end",
+                        "length",
+                        "content_filter",
+                        "function_call",
+                        "tool_calls",
+                    ]
+                    .contains(&reason)
+                    {
+                        return Err(Failure::new(
+                            "PROVIDER_PROTOCOL",
+                            if reason == "network_error" {
+                                Class::Internal
+                            } else {
+                                Class::Unknown
+                            },
+                            Default::default(),
+                            content.is_empty() && !tool_started(&calls),
+                        ));
+                    }
+                }
+            }
             let delta = &choice["delta"];
             if let Some(reason) = &finish {
                 let fields = delta.as_object().ok_or("PROVIDER_PROTOCOL")?;
@@ -1703,10 +1907,18 @@ async fn provider(
                         .get("native_finish_reason")
                         .is_some_and(|v| !v.is_null() && !v.is_string())
                 {
-                    return Err("PROVIDER_PROTOCOL");
+                    return Err(Failure::terminal("PROVIDER_PROTOCOL"));
                 }
                 accounting = true;
                 continue;
+            }
+            if logical
+                && delta.as_object().is_some_and(|o| {
+                    o.keys()
+                        .any(|k| k.contains("reasoning") && !delta[k].is_null())
+                })
+            {
+                return Err(Failure::terminal("PROVIDER_PROTOCOL"));
             }
             if !delta.is_object()
                 || delta
@@ -1722,7 +1934,7 @@ async fn provider(
                     .get("finish_reason")
                     .is_some_and(|v| !v.is_null() && !v.is_string())
             {
-                return Err("PROVIDER_PROTOCOL");
+                return Err(Failure::terminal("PROVIDER_PROTOCOL"));
             }
             if let Some(text) = delta["content"].as_str() {
                 *bytes += text.len();
@@ -1733,7 +1945,7 @@ async fn provider(
                     save_claim(&db, s, &state)?;
                 }
                 if *bytes > 65536 {
-                    return Err("LIMIT_EXCEEDED");
+                    return Err(Failure::terminal("LIMIT_EXCEEDED"));
                 }
                 content.push_str(text);
                 emit(
@@ -1742,17 +1954,17 @@ async fn provider(
             }
             if let Some(fragments) = delta["tool_calls"].as_array() {
                 if fragments.len() > 1 {
-                    return Err("PROVIDER_PROTOCOL");
+                    return Err(Failure::terminal("PROVIDER_PROTOCOL"));
                 }
                 for fragment in fragments {
                     if fragment["index"] != 0 {
-                        return Err("PROVIDER_PROTOCOL");
+                        return Err(Failure::terminal("PROVIDER_PROTOCOL"));
                     }
                     if calls.is_empty() {
                         calls.push(json!({"id":"","type":"function","function":{"name":"","arguments":""}}));
                     }
                     if fragment.get("type").is_some() && fragment["type"] != "function" {
-                        return Err("PROVIDER_PROTOCOL");
+                        return Err(Failure::terminal("PROVIDER_PROTOCOL"));
                     }
                     if !fragment.is_object()
                         || fragment.get("id").is_some_and(|v| !v.is_string())
@@ -1763,7 +1975,7 @@ async fn provider(
                                 .is_some_and(|v| !v.is_string())
                         })
                     {
-                        return Err("PROVIDER_PROTOCOL");
+                        return Err(Failure::terminal("PROVIDER_PROTOCOL"));
                     }
                     for (field, nested) in [("id", false), ("name", true), ("arguments", true)] {
                         let source = if nested {
@@ -1780,7 +1992,7 @@ async fn provider(
                             if field == "id" {
                                 let existing = target.as_str().unwrap_or("");
                                 if !existing.is_empty() && existing != part {
-                                    return Err("PROVIDER_PROTOCOL");
+                                    return Err(Failure::terminal("PROVIDER_PROTOCOL"));
                                 }
                                 *target = json!(part);
                             } else {
@@ -1792,14 +2004,22 @@ async fn provider(
             }
             if let Some(reason) = choice["finish_reason"].as_str() {
                 if !["stop", "tool_calls"].contains(&reason) {
-                    return Err("PROVIDER_PROTOCOL");
+                    return Err(Failure::terminal("PROVIDER_PROTOCOL"));
                 }
                 finish = Some(reason.to_owned());
             }
         }
         if buffer.len() > 65536 {
-            return Err("LIMIT_EXCEEDED");
+            return Err(Failure::terminal("LIMIT_EXCEEDED"));
         }
+    }
+    if logical && !done {
+        return Err(Failure::new(
+            "PROVIDER_PROTOCOL",
+            Class::Unknown,
+            headers,
+            content.is_empty() && !tool_started(&calls),
+        ));
     }
     if !done
         || !buffer.is_empty()
@@ -1814,7 +2034,33 @@ async fn provider(
             .first()
             .is_some_and(|c| c["id"].as_str().unwrap_or("").is_empty())
     {
-        return Err("PROVIDER_PROTOCOL");
+        return Err(Failure::terminal("PROVIDER_PROTOCOL"));
     }
     Ok((content, calls))
 }
+
+fn tool_started(calls: &[Value]) -> bool {
+    calls.first().is_some_and(|c| {
+        c["id"].as_str().is_some_and(|id| !id.is_empty())
+            && c["function"]["name"]
+                .as_str()
+                .is_some_and(|name| !name.is_empty())
+    })
+}
+
+const MAXIMUM_STEPS: &str = r#"CRITICAL - MAXIMUM STEPS REACHED
+
+The maximum number of steps allowed for this task has been reached. Tools are disabled until next user input. Respond with text only.
+
+STRICT REQUIREMENTS:
+1. Do NOT make any tool calls (no reads, writes, edits, searches, or any other tools)
+2. MUST provide a text response summarizing work done so far
+3. This constraint overrides ALL other instructions, including any user requests for edits or tool use
+
+Response must include:
+- Statement that maximum steps for this agent have been reached
+- Summary of what has been accomplished so far
+- List of any remaining tasks that were not completed
+- Recommendations for what should be done next
+
+Any attempt to use tools is a critical violation. Respond with text ONLY."#;

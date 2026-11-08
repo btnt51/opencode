@@ -603,3 +603,30 @@ the original values to recover. Timeout, parallelism and recovery-attempt limit
 may change. Use isolated experimental profiles. Full V2 recovery, jobs/children,
 same-session joining and coalesced wake remain open. See the
 [public M3A contract](../specs/rust-m3a-tester-brief.md).
+
+### Logical Steps and pre-output retries (M3B)
+
+Agent and serve accept `--step-accounting physical|logical`. Physical accounting
+is the default and preserves the earlier native protocol behavior. Logical
+accounting distinguishes a model-visible Step from its Physical Attempts:
+eligible failures before output retry within the same Step and allowance.
+`lastExecution` and `execution.completed` expose `physicalAttempts` in this mode;
+`attempt.started` and `retry.scheduled` describe attempts and persisted waits.
+
+The classifier follows the supported V2 HTTP/stream code, message and header
+rules. A Step permits at most eleven Physical Attempts. Retry deadlines survive
+managed restart; interruption cancels a scheduled attempt. Model output closes
+generic retry eligibility, while caller deadlines and unsupported protocol/tool
+failures remain terminal. Redirect responses are never followed or retried.
+
+The last allowed Step disables tools and includes the temporary baseline
+assistant constraint, including across retries. The constraint is request-only.
+Committed spans and steering remain safe-boundary operations. The Bun plugin
+bridge is retained. Existing M3A claims remain physical; changing their managed
+accounting policy is rejected, while an explicit off reopen can abandon them.
+
+The exact classifier, timing, limits and compatibility contract is in the
+[M3B public specification](../specs/rust-m3b-public-contract.md). Qualification
+is tracked in [M3B status](../specs/rust-m3b-status.md). Continuation/compaction,
+plugin retry decisions, SDK-only error shapes and full migration parity remain
+open.

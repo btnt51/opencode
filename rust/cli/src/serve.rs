@@ -233,7 +233,9 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
                 || event.starts_with("recovery.")
                 || matches!(
                     *event,
-                    "text.delta"
+                    "attempt.started"
+                        | "retry.scheduled"
+                        | "text.delta"
                         | "tool.completed"
                         | "drain.started"
                         | "drain.stopped"
