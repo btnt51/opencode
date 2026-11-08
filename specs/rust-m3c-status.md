@@ -1,7 +1,7 @@
 # M3C execution joining and coalesced wakes
 
-2026-11-08: reviewed native implementation checkpoint; final full qualification
-remains open. The Rust migration is not complete.
+2026-11-08: experimental M3C01–07 accepted after full frozen qualification and
+independent final review. The Rust migration is not complete.
 
 Baseline M3B is qualified in `27691cd394`. The shared coordinator and its
 16 public integration tests are committed in `a12c1c5aa0`; qualified opaque
@@ -22,8 +22,7 @@ the recovered active root before releasing its execution claim.
 
 Independent source and affected-test review found no unresolved findings. The
 last review confirmed exact successor promotions, original-root limits and
-live-only SSE recovery assertions. This approval does not replace full-suite
-qualification. Production ownership remained separate from public test ownership.
+live-only SSE recovery assertions. Full-suite qualification has now completed as recorded below. Production ownership remained separate from public test ownership.
 
 ## Actual validation
 
@@ -71,13 +70,23 @@ release above. All 21 Python test modules are included in two independent jobs:
 foundation/bridge/bootstrap/live-harness/native M3C, and
 agent/HTTP/inbox/drain/steering/parallelism/recovery/retry. Logs:
 `/tmp/m3c-frozen-1fec-foundation-live-native.log` and
-`/tmp/m3c-frozen-1fec-agent-recovery.log`. Both jobs were observed running;
-no final result is claimed here. A local hash manifest covers production Rust
+`/tmp/m3c-frozen-1fec-agent-recovery.log`. The foundation/bridge/bootstrap/
+live-harness/native M3C job completed with exit0: **184 tests passed in3109.302s**
+on the current release. This includes all opaque legacy-profile compatibility
+cases. The agent/HTTP/inbox/drain/steering/parallelism/recovery/retry job also
+completed with exit0: **180 tests passed in4031.102s**. All **364 Python tests**
+passed against one frozen current release; source/test/binary hashes remained
+unchanged. Both jobs are terminal and the runtime/build freeze is lifted.
+Final independent review approved experimental M3C01–07 acceptance; all prior
+findings are resolved and no new qualification gaps were reported.
+A local hash manifest covers production Rust
 sources, public tests and the executable. Do not rebuild or edit their inputs
-until both jobs terminate. Read-only planning may proceed.
+until both jobs terminate (now satisfied). Read-only planning proceeded during
+the freeze; M3D validation may now begin in its isolated worktree.
 
-Run the full required native and retained suites against one frozen current
-release and frozen tests. No whole-M3C acceptance is claimed by this checkpoint.
+The required full native and retained suites passed against the frozen current
+release/tests. This accepts the experimental M3C contract only, not full M0, M2,
+M3, broad plugin/provider parity or release readiness.
 Opaque legacy producer/profile identities and capture rules remain in the
 [fixture producer plan](rust-m3c-fixture-producer-plan.md) and
 [tester operations](rust-m3c-tester-operations.md); no SQL inspection/editing.

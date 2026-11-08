@@ -632,7 +632,7 @@ plugin retry decisions, SDK-only error shapes and full migration parity remain
 open.
 
 
-### Shared Session execution coordinator (M3C, qualification in progress)
+### Shared Session execution coordinator (M3C, experimental contract accepted)
 
 The current candidate uses one shared Rust coordinator for native Session periods
 and the exported `opencode_rust::session_execution` callback API. Runs join the
@@ -658,7 +658,8 @@ cargo test --locked --offline -p opencode-rust --test m3c_coordinator
 PYTHONPATH=e2e python3 -m unittest -v test_m3c_execution
 ```
 
-The generic coordinator and its 16 public tests passed independent review.
-Native and retained-suite qualification remains in progress; consult
+The generic coordinator, native adapters and retained suites passed independent
+review and frozen qualification: 364 Python tests, 16 Rust callback tests and
+8 TUI/Node proofs, plus required Rust/Bun checks. Consult
 [M3C status](../specs/rust-m3c-status.md). This does not complete the Rust migration
 or establish full plugin, provider, client or V2 behavior parity.
