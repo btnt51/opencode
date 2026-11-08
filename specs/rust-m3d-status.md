@@ -89,3 +89,25 @@ Instructions, actual compaction strategies, Responses/WebSocket transports,
 controls, jobs, broad plugin-domain parity, full M0/M2/M3, data migration and
 release readiness remain open. All current provider tests are synthetic loopback;
 no paid/external provider calls or user profiles.
+
+## Qualification recovery — 2026-11-09
+
+The temporary worktrees/logs and prior running processes disappeared after an
+environment reset. Commits and on-disk release artifacts survived; no terminal
+result is claimed for interrupted runs. Workspaces and evidence now live under
+rust/target on persistent storage. Continuation HEAD013602986c remains separate
+from the accepted foundation branch.
+
+Canonical full Bun check on the identical013602986c check-worktree passed35/35
+(34cached),47.494s,exit0. Durable log:
+rust/target/qualification/m3d-bun-check-r2.log.
+Initial recovered runtime run was deliberately stopped(exit130) after startup
+failures: the prescribed bootstrap's five dependency links were missing, causing
+Bun to fail resolving zod for the legacy adapter. No application fix was needed.
+After bootstrap, one public startup/persistence scenario passed in11.030s.
+New runtime and bridge regression jobs are running on frozen releasea24c9766;
+results remain pending in rust/target/qualification/execution-state.json.
+
+Uncommitted M0E harness files in the old temporary checkout were lost. Paired
+recovery briefsv1.4 retain all10cases/34clauses and strict pinned provenance;
+reimplementation takes place only in the persistent continuation worktree.
