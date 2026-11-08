@@ -24,6 +24,7 @@ struct Pending {
     reply: oneshot::Sender<Value>,
     close: bool,
     drain: bool,
+    session: String,
     _permit: tokio::sync::OwnedSemaphorePermit,
     _dispatch: tokio::sync::OwnedSemaphorePermit,
 }
@@ -211,7 +212,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
 }
 
 async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
-    let mut drain: Option<(u64, Value)> = None;
+    let mut drains = HashMap::<String, (u64, Value)>::new();
     while let Some(frame) = frames.recv().await {
         let Ok(mut value) = serde_json::from_slice::<Value>(&frame) else {
             break;
@@ -220,7 +221,7 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
             let pending = state.pending.lock().unwrap().remove(&id);
             if let Some(pending) = pending {
                 if pending.drain && value["ok"] == true {
-                    drain = Some((id, pending.id.clone()));
+                    drains.insert(pending.session.clone(), (id, pending.id.clone()));
                 }
                 value["id"] = pending.id;
                 let closed = pending.close && value["ok"] == true;
@@ -235,7 +236,10 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
             value["event"].as_str(),
             Some("drain.started" | "drain.stopped")
         ) {
-            let Some((private, public)) = drain.as_ref() else {
+            let Some(session) = value["sessionID"].as_str().map(str::to_owned) else {
+                continue;
+            };
+            let Some((private, public)) = drains.get(&session) else {
                 continue;
             };
             if value["drainID"].as_u64() != Some(*private) {
@@ -243,7 +247,7 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
             }
             value["drainID"] = public.clone();
             if value["event"] == "drain.stopped" {
-                drain = None;
+                drains.remove(&session);
             }
         }
         if let Some(event) = value["event"].as_str().filter(|event| {
@@ -518,6 +522,7 @@ async fn handle(
             reply: send,
             close,
             drain: value["op"] == "session.drain",
+            session: value["sessionID"].as_str().unwrap_or("").to_owned(),
             _permit: permit,
             _dispatch: dispatch,
         },

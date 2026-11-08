@@ -568,3 +568,15 @@ physical requests at max-steps4. History/output/tool limits remain in force.
 Drain budgets still count execution starts. Failure/interruption/restart never
 automatically wake retained steers. This does not qualify full V2 control
 semantics, parallel sessions or full M0/M2 acceptance.
+
+### Opt-in parallel sessions (M2H)
+
+Agent and serve accept `--max-active-sessions N` (N: 1–8, default 1). Distinct
+sessions can make progress concurrently; each session owns at most one execution.
+An active drain reserves its session's capacity between item executions. At
+capacity, new starts return BUSY without writes; enqueue remains admit-only,
+and existing same-session steering can join its execution. Slot release does not
+automatically wake unowned pending work. JS tool calls stay serialized through
+the shared compatibility bridge. Interrupt is session-scoped; close, EOF and
+signals stop all owned work. This preserves the experimental default lane, not
+full V2 joining/coalesced wake or wire parity.
