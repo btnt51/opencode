@@ -19,12 +19,27 @@ rust/target/continuation-worktree and rust/target/v2-baseline, pinned at
 is explicitly incomplete and unvalidated. Paired recoveryv1.4/recheckv1.5 briefs
 preserve the normative public contractv1.1.
 
-Remaining: all10baselinecases/34clauses, honest20-executable/14-blocked Rust
-comparison, dirty/extra/escaped provenance rejections, full report/error/
-atomicity/cleanup verification, allfour benchmarklanes, retained M0B checks,
-focused typechecks, canonical check and independent review. Test semantics must
-come from raw public operations; normalized remains arbitraryJSON. Boundary,
-deadline and cleanup corrections are pending after the first C01 run.
+Subsequent real baseline execution passed all ten cases/34 clauses. C10 explicitly
+enables public events.persist before admission and on reopen; the default profile
+does not retain event payloads. This is recorded in public contract v1.2 and paired
+profile brief v1.8. Native comparison after missing-cancel correction passed all
+20 supported clauses, with 14 predeclared blocked and expected exit3. Dirty,
+extra and escaped source variants rejected with preserved existing outputs.
+Reports: m0e-all-baseline-r2.json and m0e-all-compare-fixed-cancel-r2.json under
+rust/target/qualification.
+
+Independent suite r2 remains failed: nine tests, four passed/five failed,
+1177.012s. Metadata/readiness assertion corrections are being verified under
+paired v1.9 briefs. Benchmark genuinely fails opening the Rust bridge after
+the baseline SDK lane; standalone bridge opening passes. Its cause is unresolved,
+and successful per-case reports do not replace independent acceptance. Owned
+temporary-directory containment has been added and awaits runtime verification.
+
+Remaining: independent report/error/atomicity/cleanup verification, all four
+benchmark lanes, retained M0B checks, focused tool typechecks and final review.
+Canonical root check passed 35/35 tasks, but does not itself qualify these runtime
+tools. Test semantics must come from raw public operations; normalized remains
+arbitrary JSON.
 
 No registry rows or full M0/M2 milestone are qualified by this one case. Wider
 API/CLI/plugins/media/execution/Instructions/compaction/controls/jobs/platform/
