@@ -35,3 +35,7 @@ return delay>=2.0 for LimitExceeded and keep zero-delay behavior separate.
 Bound coordinator/case waits so script exhaustion or unsupported callback panic
 fails promptly. On timeout release held gates/await cooperative cleanup where
 possible. Preserve the expected LimitExceeded outcome with corrected input.
+
+## RETAINED-COMPAT setup clarification
+
+COMPAT06: instance.open setup must accommodate the inherited60-second construction window plus a documented bounded cleanup/transport margin. Keep successful reload replacement, retry behavior and exact stale-handle rejection assertions. A shorter client setup timeout is not evidence of a reload registration defect.

@@ -1,4 +1,4 @@
-# M3A durable claims and managed restart recovery — implementation v1.3
+# M3A durable claims and managed restart recovery — implementation v1.4
 
 M3A01 — Agent/serve add `--restart-recovery off|managed` (default off) and `--recovery-max-attempts N` (decimal digits1–10/default10, either mode). Invalid/missing/duplicate arguments exit2 before readiness/provider. Preserve protocol versions/default behavior. Off terminalizes unfinished work with existing restart semantics, clears recovery ownership and never requests providers. Legacy databases without checkpoints remain inert even under managed.
 
@@ -37,3 +37,7 @@ Tester additionally owns rust/e2e/test_m2b_http.py ONLY affected lost-POST fixtu
 ## Analyst amendment v1.3 — independent qualification
 
 All runtime requirements unchanged. M3A04 requires independent persisted-epoch and promotion-bound checks below competing limits: max-steps1 abandoned request exhaustion; promotion33 rejection after recovery with fewer than128 physical requests. M3A05 requires numeric drainID recovery-exhaustion evidence: cumulative delivered, failed/code terminal, retained inputs and released claim. M3A07 retains owner paths; affected M2B proxy must close upstream in finally on success/failure/exception. Run affected then expanded full suite; missing/interrupted runner never qualifies. No new pause/fault/runtime API.
+
+## RETAINED-COMPAT promotion amendment v1.4
+
+COMPAT03 supersedes the earlier pending33/no-request4 promotion example, consistently with the existing M3C recovery public subbrief. Explicitly hold request1 through all31 acknowledgements, then request2, crash and recover held request3. User33 cannot enter the exhausted original root; its retained wake runs a distinct successor with initial promotion afterStep0, fresh steps1 and exactly one successful request4. Release gates explicitly; caller deadlines must cover deliberate holds. Other original-root budgets remain unchanged.
