@@ -28,6 +28,7 @@ struct Native {
     progress: Arc<AtomicU64>,
     request: Option<reqwest::RequestBuilder>,
     messages: Vec<Value>,
+    tool_completions: Vec<usize>,
     instance: Option<String>,
 }
 fn identity() -> String {
@@ -326,6 +327,7 @@ impl Native {
             self.messages.push(
                 json!({"role":"tool","content":output,"tool_call_id":call["id"],"name":"echo"}),
             );
+            self.tool_completions.push(self.messages.len() - 1);
         }
         Ok(!calls.is_empty())
     }
@@ -346,6 +348,7 @@ impl Driver for Native {
     ) -> CallbackFuture<'a, Result<()>> {
         Box::pin(async move {
             self.messages.clear();
+            self.tool_completions.clear();
             let selected = selection(&self.db.lock().unwrap(), &self.session)?;
             self.instance = self
                 .bridge
@@ -569,14 +572,14 @@ impl Driver for Native {
                     | Stage::Finished { .. }
                     | Stage::Failed { .. }
             ) {
-                for message in &self.messages {
-                    if message["role"] == "tool" {
-                        emit(
-                            json!({"event":"tool.completed","sessionID":self.session,"itemID":self.item,"step":state.step,"callID":message["tool_call_id"],"name":"echo","content":message["content"]}),
-                        );
-                    }
+                for index in &self.tool_completions {
+                    let message = &self.messages[*index];
+                    emit(
+                        json!({"event":"tool.completed","sessionID":self.session,"itemID":self.item,"step":state.step,"callID":message["tool_call_id"],"name":"echo","content":message["content"]}),
+                    );
                 }
                 self.messages.clear();
+                self.tool_completions.clear();
             }
             Ok(())
         })
@@ -629,6 +632,7 @@ pub(super) async fn execute(
         progress: progress.0,
         request: None,
         messages: Vec::new(),
+        tool_completions: Vec::new(),
         instance: None,
     };
     for step in first..=128 {

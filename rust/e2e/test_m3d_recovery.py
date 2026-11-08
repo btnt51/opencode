@@ -358,7 +358,10 @@ class M3DRecoveryTests(unittest.TestCase):
             agent.command("c", "session.create", sessionID="m3d-retry")
             agent.command("p", "session.prompt", sessionID="m3d-retry", itemID="root", text="Say hello")
             [provider.wait_request() for _ in range(3)]
-            agent.event("execution.completed", "m3d-retry")
+            terminal = agent.event("execution.completed", "m3d-retry")
+            settled = agent.event("execution.period.settled", "m3d-retry")
+            self.assertEqual("execution.completed", terminal["event"])
+            self.assertEqual("execution.period.settled", settled["event"])
             history = agent.command("h", "session.history", sessionID="m3d-retry")
             self.assertTrue(history["ok"])
             messages = history["result"]["messages"]
@@ -376,10 +379,10 @@ class M3DRecoveryTests(unittest.TestCase):
             self.assertEqual(3, len(provider.requests))
             retry_events = [x for x in agent.events if x.get("event") == "retry.scheduled"]
             self.assertEqual(2, len(retry_events))
+            self.assertEqual([1, 1], [x["step"] for x in retry_events])
             self.assertEqual([2, 3], [x["attempt"] for x in retry_events])
             self.assertEqual([2, 3], [x["retryAttempt"] for x in retry_events])
             self.assertEqual(["retry", "continue"], [x["mode"] for x in retry_events])
-            self.assertEqual([1, 1, 1], [x["step"] for x in retry_events])
             request_messages = provider.requests[2]["messages"]
             self.assertEqual(["user", "assistant", "user"], [x["role"] for x in request_messages[-3:]])
             self.assertEqual(CONTINUE, request_messages[-1]["content"])
@@ -497,25 +500,92 @@ class M3DRecoveryTests(unittest.TestCase):
         provider = Provider([
             (200, {"Content-Type": "text/event-stream"},
              b'data: {"choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call-incomplete","type":"function","function":{"name":"echo","arguments":"{\\"text\\":"}}]},"finish_reason":"tool_calls"}]}\n\ndata: [DONE]\n\n'),
-            (200, {"Content-Type": "text/event-stream"},
-             b'data: {"choices":[{"index":0,"delta":{"content":"recovered from tool failure"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n'),
         ]).start()
         agent = None
         try:
             agent = JsonlAgent(Path.cwd(), provider)
             agent.command("c", "session.create", sessionID="m3d-tool-failure")
             agent.command("p", "session.prompt", sessionID="m3d-tool-failure", itemID="root", text="Do not execute incomplete echo")
-            [provider.wait_request() for _ in range(2)]
+            provider.wait_request()
+            terminal = agent.event("execution.failed", "m3d-tool-failure")
+            settled = agent.event("execution.period.settled", "m3d-tool-failure")
+            self.assertEqual("TOOL_FAILED", terminal["code"])
+            self.assertEqual("execution.period.settled", settled["event"])
+            self.assertEqual("failed", settled["outcome"])
+            self.assertEqual("TOOL_FAILED", settled["code"])
             history = agent.command("h", "session.history", sessionID="m3d-tool-failure")["result"]
             results = [x for x in history["messages"] if x["role"] == "tool"]
+            self.assertEqual(["user", "assistant", "tool"], [x["role"] for x in history["messages"]])
             self.assertEqual(1, len(results))
+            self.assertEqual("echo", results[0]["name"])
             self.assertEqual("TOOL_FAILED", results[0]["content"])
             self.assertEqual("call-incomplete", results[0]["tool_call_id"])
-            self.assertEqual("recovered from tool failure", history["messages"][-1]["content"])
+            self.assertEqual("TOOL_FAILED", history["messages"][1]["error"]["code"])
+            self.assertEqual("error", history["messages"][1]["finish"])
+            self.assertEqual("call-incomplete", history["messages"][1]["tool_calls"][0]["id"])
+            self.assertEqual(1, history["lastExecution"]["steps"])
+            self.assertEqual(1, history["lastExecution"]["physicalAttempts"])
+            self.assertEqual(1, len(provider.requests))
+            self.assertFalse(any(x.get("type") == "synthetic" for x in history["messages"]))
+            observed = [*agent.events, terminal, settled]
+            self.assertFalse(any(x.get("event") in {"execution.completed", "retry.scheduled", "tool.completed"}
+                                 for x in observed))
             self.assertFalse(any(x.get("event") == "tool.completed" and x.get("callID") == "call-incomplete"
-                                 for x in agent.events))
-            self.assertEqual("TOOL_FAILED", provider.requests[1]["messages"][-2]["content"])
-            self.assertEqual("tool", provider.requests[1]["messages"][-2]["role"])
+                                 for x in observed))
+        finally:
+            if agent:
+                agent.close()
+            provider.close()
+
+    def test_incomplete_echo_arguments_at_eof_continue_with_synthetic_history(self):
+        provider = Provider([
+            (200, {"Content-Type": "text/event-stream"},
+             b'data: {"choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call-incomplete","type":"function","function":{"name":"echo","arguments":"{\\"text\\":"}}]},"finish_reason":null}]}\n\n'),
+            (200, {"Content-Type": "text/event-stream"},
+             b'data: {"choices":[{"index":0,"delta":{"content":"continued"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n'),
+        ]).start()
+        agent = None
+        try:
+            agent = JsonlAgent(Path.cwd(), provider)
+            agent.command("c", "session.create", sessionID="m3d-tool-eof")
+            agent.command("p", "session.prompt", sessionID="m3d-tool-eof", itemID="root", text="Continue the response")
+            [provider.wait_request() for _ in range(2)]
+            terminal = agent.event("execution.completed", "m3d-tool-eof")
+            settled = agent.event("execution.period.settled", "m3d-tool-eof")
+            self.assertEqual("execution.completed", terminal["event"])
+            self.assertEqual("execution.period.settled", settled["event"])
+            self.assertEqual("succeeded", settled["outcome"])
+            self.assertIsNone(settled["code"])
+            history = agent.command("h", "session.history", sessionID="m3d-tool-eof")["result"]
+            messages = history["messages"]
+            self.assertEqual(["user", "assistant", "tool", "user", "assistant"], [x["role"] for x in messages])
+            self.assertEqual("PROVIDER_PROTOCOL", messages[1]["error"]["code"])
+            self.assertEqual("error", messages[1]["finish"])
+            self.assertEqual("call-incomplete", messages[1]["tool_calls"][0]["id"])
+            self.assertEqual("TOOL_FAILED", messages[2]["content"])
+            self.assertEqual("call-incomplete", messages[2]["tool_call_id"])
+            self.assertEqual(CONTINUE, messages[3]["content"])
+            self.assertEqual("synthetic", messages[3]["type"])
+            self.assertEqual("continued", messages[4]["content"])
+            self.assertNotEqual(messages[1]["id"], messages[4]["id"])
+            self.assertEqual(1, history["lastExecution"]["steps"])
+            self.assertEqual(2, history["lastExecution"]["physicalAttempts"])
+            self.assertEqual(2, len(provider.requests))
+            retry_events = [x for x in agent.events if x.get("event") == "retry.scheduled"]
+            self.assertEqual(1, len(retry_events))
+            self.assertEqual(1, retry_events[0]["step"])
+            self.assertEqual(2, retry_events[0]["attempt"])
+            self.assertEqual(2, retry_events[0]["retryAttempt"])
+            self.assertEqual("continue", retry_events[0]["mode"])
+            self.assertEqual("PROVIDER_PROTOCOL", retry_events[0]["code"])
+            request_messages = provider.requests[1]["messages"]
+            self.assertEqual("assistant", request_messages[-3]["role"])
+            self.assertEqual("tool", request_messages[-2]["role"])
+            self.assertEqual("call-incomplete", request_messages[-2]["tool_call_id"])
+            self.assertEqual(CONTINUE, request_messages[-1]["content"])
+            observed = [*agent.events, terminal, settled]
+            self.assertFalse(any(x.get("event") == "tool.completed" and x.get("callID") == "call-incomplete"
+                                 for x in observed))
         finally:
             if agent:
                 agent.close()
@@ -989,10 +1059,12 @@ class M3DRecoveryTests(unittest.TestCase):
                                extra=("--max-steps", "4", "--tool-policy", "none"))
             provider.wait_request()
             agent.event("execution.completed", "m3c_legacy_physical")
+            agent.event("execution.period.settled", "m3c_legacy_physical")
             history = agent.command("h", "session.history", sessionID="m3c_legacy_physical")["result"]
             self.assertEqual("root", history["lastExecution"]["itemID"])
             self.assertEqual(2, history["lastExecution"]["steps"])
-            self.assertEqual(2, history["lastExecution"]["physicalAttempts"])
+            self.assertNotIn("physicalAttempts", history["lastExecution"])
+            self.assertEqual(1, len(provider.requests))
         finally:
             if agent:
                 agent.close()

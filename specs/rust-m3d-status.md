@@ -46,7 +46,26 @@ lifted. Original qualified release remains untouched at SHA256
 
 Fresh public test owners received only public contracts/observations, never
 production reports/diffs. All four legacy SQLite artifacts were copied opaquely;
-no SQLite inspection or editing. Full-suite results remain unproven.
+no SQLite inspection or editing.
+
+The first full native run completed:29 tests in331.120s,26 passed,1 failure and
+2 errors, exit1 (/tmp/m3d-native-full-r1.log). A four-case follow-up completed
+in42.981s:1 passed,3 failed (/tmp/m3d-runtime-contract-affected-r2.log).
+Physical recovery passed after using its public physical-profile result fields.
+Remaining failures include a stale retry-event expectation, a terminal-event
+assertion using an unmatched backlog, and a confirmed production defect:
+synthetic TOOL_FAILED results incorrectly emit tool.completed despite no tool
+execution. Analyst runtime briefs v1.1 specify separate owner-scoped fixes.
+The corrected release (SHA256
+ ef8ccb51a768a2713023403ddda8b9e619b34038d49d19e72224d35baf12154d)
+built successfully in1m40s. Five affected public scenarios passed in54.656s,
+exit0 (/tmp/m3d-runtime-affected-r3.log), including valid tool completion and
+physical recovery. Focused review found no production defect. Its requested explicit
+settled-period outcome assertions were added in two tests and re-reviewed: P2
+resolved. An executed tool returning the literal TOOL_FAILED remains an explicit
+coverage risk; the valid-completion regression uses JS:hello. All-target Clippy exit101 found
+six needless-lifetime warnings in the shared driver trait; corrections pending.
+These focused passes do not qualify M3D; full and retained runs remain required.
 
 ## Remaining gates
 
