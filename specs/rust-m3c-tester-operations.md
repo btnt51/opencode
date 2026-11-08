@@ -12,7 +12,7 @@ notes or other coordinator status documents. No SQL inspection/editing.
 ## Artifacts and safe operations
 
 - Current shared-coordinator public CLI artifact: `/home/btnt51/ai/opencode/rust/target/release/opencode-rust`,
-  SHA-256 `735c6aeb1c8ce28c9f2d5eee3b6194d3c960977243c3de19ee1a515f210512b3`.
+  SHA-256 `e6f48df79f7bd21557ad56ca5a93a73dfc3e4ed91adfb95fbbf922fec0b75c9d`.
 - Preserved qualified legacy producer: `/tmp/opencode-m3b-qualified`,
   SHA-256 `9daa52a1492d5c689ac9635a73c5de0cb131eb5fbbd0d3bcb73291ebe8203599`.
 - Bun `/home/btnt51/.bun/bin/bun`; bridge host
@@ -29,28 +29,27 @@ notes or other coordinator status documents. No SQL inspection/editing.
 
 ## Current owned-test tasks
 
-1. The callback module previously passed13 tests; its warning cleanup and bounded
-   phase-wait audit are complete. Add the v1.2 retained-signal properties and
-   accepted captured-settlement/unpolled-operation/cancellation-waiter coverage
-   under the approved updated plan. Preserve existing assertions, format only
-   the owned file, then return frozen SHA and coverage map for component review.
-2. Four HTTP cases and seven CLI launch/cleanup cases passed on the first artifact.
-   Continue full M3C04–07 coverage and requalify it on the next compiled artifact;
-   these smoke cases are not full qualification.
-3. Applied M2F fixture corrections still need affected validation: correlate observer events because
-   an existing root's execution.started can precede drain.started; supply queued
-   eligible work before attaching an observer intended to watch failure at zero
-   deliveries (an initially empty observer stops empty); specify distinct prompt
-   content explicitly because the owned enqueue helper defaults to text hello.
-4. Revalidate the consistently adapted new capacity scenario. Its accepted prompt c1
-   remains a pending steer while capacity is full, alongside the explicitly
-   queued parked item. An old assertion expecting only parked is obsolete under
-   prompt admission and reservation rules. Current method name is
-   test_distinct_session_prompt_queues_when_period_capacity_is_full.
-5. Finish all native capacity, observer, wait/disconnect, correlation, shutdown,
-   recovery and legacy fixture tests; preserve unrelated bounds and existing
-   provider/tool/accounting/authentication assertions. Only explicitly superseded
-   v1.1 expectations may change.
+1. The generic coordinator and16 public tests are committed as `a12c1c5aa0`.
+   Warning-free root tests/Clippy and affected review passed. Keep this target
+   frozen unless a public regression requires a new owned correction.
+2. The JSONL/HTTP legacy split has run. Seven of nine methods passed initially;
+   after analyst-confirmed accounting/attempt expectation corrections, affected2
+   passed in119.405s. Current M3C module also needs ninth intent-resume coverage.
+3. Retained observer/capacity group last ran28 cases:22 passed,5 failed,1 error.
+   Approved public corrections distinguish initial observer roots from preexisting
+   roots, correlate SSE records exactly, allow command replies while forbidding
+   new events after rejection, accept queued HC reservations and release held
+   providers before collecting settlement-waiting resume replies.
+4. Correct recovery HTTP empty-observer/pending-input expectations and preserve
+   m2a/1 readiness for the explicitly frozen old M3A producer only. Current
+   candidate readiness remains m2a/2. Do not change M2G based on an assumed inbox
+   schema change: Session history and inbox.list have distinct public schemas.
+5. Add public coverage for ninth intent-creating resume rejection before intent,
+   independent input wake continuing beyond a bounded observer, and recovery
+   HTTP join registration through the approved eight-waiter BUSY witness.
+6. Root runs affected cases, then the full required native/retained suites.
+   Preserve unrelated limits, idempotency, provider/tool/accounting/authentication
+   assertions. Syntax-check and freeze owned paths with hashes before runs.
 
 ## Existing opaque fixtures
 
