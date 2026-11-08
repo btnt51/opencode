@@ -19,7 +19,9 @@ Native send/read I/O failures are Transport. Read failures retain response heade
 
 JSON-decode each available structured payload, raw body and selected message independently. Collect string values at these public JSON selectors:
 
-`code`; `name` only when `errors` is an array; `error_type`; `error.code`; `error.type`; `error.status`; `error.error_type`; `error.innererror.code`; `error.metadata.error_type`; `response.error.code`; `response.error_type`; `exception.type`.
+`code`; top-level `name` only when top-level `errors` is an array; `error_type`; `error.code`; `error.type`; `error.status`; `error.error_type`; `error.innererror.code`; `error.metadata.error_type`; `response.error.code`; `response.error_type`; `exception.type`.
+
+For example, `{"name":"insufficient_quota","errors":[]}` exposes that conditional top-level name. An element's name inside `errors` is not this selector.
 
 Also recognize a selected message beginning with a gateway label of the form `PREFIX: [CODE]`: PREFIX is nonempty and contains neither colon nor newline; CODE contains ASCII letters/digits/underscore/dot/hyphen. Codes compare case-insensitively. Nonstring selector values do not count.
 
@@ -129,6 +131,8 @@ Without override, RateLimit, ProviderInternal, UnknownProvider, native Transport
 Nonempty text or recognized tool-input/call closes pre-output eligibility. Tool-input starts when accumulated valid call ID/name are available; argument-only pending fragments do not start it. Empty text, role-only events, usage and comments do not start output. Unsupported reasoning/refusal channels remain terminal protocol failures.
 
 HTTP errors/send failures terminate as `PROVIDER_FAILED`; SSE provider errors, finish errors, response-read/incomplete failures terminate as `PROVIDER_PROTOCOL`. Caller deadline remains `PROVIDER_FAILED`. Retry exhaustion retains the underlying code. Existing limit/storage/tool codes remain.
+
+`retry.scheduled.code` uses that underlying failure code, not a classifier name: HTTP429/503/send failures use `PROVIDER_FAILED`; SSE/finish/read/incomplete failures use `PROVIDER_PROTOCOL`. There is no new `RATE_LIMIT` public code.
 
 | Input | Expected |
 | --- | --- |
