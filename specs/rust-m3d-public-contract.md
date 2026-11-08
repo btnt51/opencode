@@ -1,7 +1,9 @@
-# M3D public interface schedule v1.1
+# M3D public interface schedule v1.2
 
-Planning contract for M3D01–08, accompanying paired v1.2 briefs. Implementation
-and tests begin only after coordinator acceptance and frozen M3C qualification.
+Planning contract for M3D01–08, accompanying paired v1.4 briefs. Their
+execution-only amendment permits isolated source/test writing after contract and
+plan acceptance; runtime execution, integration and acceptance remain gated on
+frozen M3C qualification.
 No implementation or acceptance is claimed by this document.
 
 2026-11-08: coordinator accepted this interface and both v1.2 briefs after
@@ -68,6 +70,7 @@ pub struct RetryInput {
     pub error: SessionError,
     pub attempt: u32,
     pub proposed: Decision,
+    pub fallback_delay_ms: u64,
 }
 pub struct AttemptInput {
     pub scope: Scope,
@@ -80,6 +83,13 @@ pub enum Next { Retry, Continue }
 pub enum Stage {
     Ready { mode: PrepareMode },
     InFlight,
+    Deciding {
+        failure: Failure,
+        output_started: bool,
+        retry_attempt: u32,
+        proposed: Decision,
+        fallback_delay_ms: u64,
+    },
     Waiting { at_ms: u64, delay_ms: u64, next: Next },
     Finished { needs_continuation: bool },
     Failed { failure: Failure },
@@ -100,6 +110,13 @@ pub enum Action {
     AttemptStarted { input: AttemptInput },
     Rebuild { mode: PrepareMode },
     RecoveredOverflow,
+    RetryOffered {
+        failure: Failure,
+        output_started: bool,
+        retry_attempt: u32,
+        proposed: Decision,
+        fallback_delay_ms: u64,
+    },
     RecoveryScheduled {
         failure: Failure,
         output_started: bool,
@@ -187,8 +204,9 @@ Ordinary provider proposal: retry when retryable, or when output_started and
 interrupted_stream. Offer even false proposals to retry. tools_interrupted,
 Terminal and ContextOverflow bypass the hook.
 
-Ten hook opportunities per Step, consuming one per offered decision including
-veto; hook attempt values2–11. Exhaustion returns underlying failure with no
+Ten durably admitted decision opportunities per Step, including veto;
+admission precedes dispatch. Replay of the SAME opportunity does not consume
+another one. Hook attempt values2–11. Exhaustion returns underlying failure with no
 eleventh hook call. Proposed delay follows retained M3B jitter/hint rules.
 retry_after_ms is an already classification-eligible hint subject to retained
 cap. Finite nonnegative plugin delays round upward; invalid values fall back to
@@ -272,7 +290,7 @@ Host JSONL addition:
 {"id":1,"op":"session.retry","instance":"HANDLE","event":{"sessionID":"S","agent":"m2a","model":{"id":"MODEL","providerID":"native"},"error":{"type":"provider.invalid-output","message":"PROVIDER_PROTOCOL"},"attempt":2,"decision":{"retry":true,"delay":2000}}}
 ```
 
-Result {decision:{retry:false}} or {decision:{retry:true,delay:NUMBER}}. Dispatch
+Result {decision:{retry:false}} or {decision:{retry:true,delay:NUMBER|null}}. Dispatch
 actual ordered/filterable V2 registrations of selected instance. Preserve normal
 host envelope/handle/contention/timeout/cancellation rules. Invalid input:
 INVALID_REQUEST; handle: INVALID_HANDLE; execution: CALL_FAILED.
@@ -298,3 +316,48 @@ Only retry compatibility is added; other unsupported domains remain obligations.
 | Cancellation/cleanup/callback errors | Required | Required |
 | Durable restart/old profiles/counters | State resumption | Required |
 | Actual native use of shared orchestration | — | Independent source review |
+
+## Durable decision and invalid-delay amendment — v1.2
+
+Types containing Decision support PartialEq, not Eq, including Stage and State.
+
+For an eligible provider failure with allowance remaining, select fallback delay
+using retained scheduling/hint rules EVEN for false proposal. retry_attempt is
+previous scheduled_retries +2. Increment scheduled_retries once and atomically
+commit Deciding through matching RetryOffered before hook dispatch. Observe
+cancellation after commit, then invoke retry with saved inputs. Saved proposal
+is Stop or Retry with finite integer fallback; separately stored fallback is
+authoritative for invalid hook delays.
+
+For output_started:true this commit persists failed assistant and settled tool
+results. Tool work/cleanup finish BEFORE commit; commit does not execute tools.
+Pre-output admission creates no otherwise empty failed assistant. Subsequent
+RecoveryScheduled/Failed reference the same attempt/assistant without repeated
+settlement. Veto returns original failure after terminal settlement; acceptance
+persists normalized delay/deadline/next stage before another attempt.
+
+Durable decision identity: (scope.session_id, assistant_id, retry_attempt). No
+new hook-event identity field. Recovery from Deciding calls no prepare, attempt,
+compact or new_assistant_id; increments no attempt/physical/scheduled counters;
+regenerates no proposal/fallback; repeats no committed tools. Invoke retry with
+saved scope/error/ordinal/proposal/fallback and apply normal cancellation/commit
+rules. Hook replay is at-least-once; an uncommitted result may differ on replay.
+After RecoveryScheduled commits, resume deadline without hook replay. Assistant
+identity stays unchanged until existing continuation-admission boundary.
+
+Host returns original enabled delay only if finite, nonnegative JS number; else
+null (NaN, infinities, negative, missing/undefined and nonnumeric values). Rust
+uses admitted fallback for null, not zero/veto/error. Direct Rust invalid
+Decision::Retry delays use the same saved fallback. Host preserves valid values;
+Rust rounds upward and enforces representability. Malformed decision
+discriminants remain execution failures. Host INPUT is unchanged: false proposal
+is {retry:false} without delay. Rust sends no extra fallback V2 event field; host
+does not calculate timing.
+
+Example: previous scheduled_retries0, fallback2100ms, Stop proposal. Admission
+records scheduled_retries1, retry_attempt2, fallback2100. Plugin enables with
+NaN; host returns {decision:{retry:true,delay:null}}; Rust schedules2100ms from
+decision completion and saves absolute deadline. Crash during hook resumes the
+same attempt2 with fallback2100, not attempt3/new provider request. Post-output
+RetryOffered commits failed partial once; only accepted decision plus completed
+waiting admits synthetic user/new assistant. Independent restart limits remain.

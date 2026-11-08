@@ -1,4 +1,4 @@
-# M3D shared logical-Step recovery — implementation brief v1.2
+# M3D shared logical-Step recovery — implementation brief v1.4
 
 Planning only. Implementation starts after coordinator acceptance and completion
 of frozen M3C qualification. Requirements **M3D01–08**; the accompanying
@@ -62,3 +62,36 @@ Require the public acceptance matrix, retained suites with explicitly superseded
 logical assertions, Rust1.85.1 fmt/locked-offline check/Clippy/tests/release,
 canonical root `bun run check`, affected host typechecks and independent review
 verifying native use of `run_step`. Report actual results/unresolved defects.
+
+## Execution-only amendment — v1.3
+
+After coordinator acceptance of the contract and public test plan, production implementation
+may begin exclusively in `/tmp/opencode-rust-continuation`, created from
+`65fc91ef94`. This supersedes the blanket qualification-only writing start gate.
+Production ownership remains as above; do not edit tests, briefs or agent settings. Preserve other agents' work.
+
+Until frozen root jobs56190 and18950 are terminal, allow source/test-file edits
+and authorized read-only inspection only. No builds, tests, fixture production,
+host/runtime execution or dependency installation. Do not modify original
+worktree inputs, runtime or dependencies. Integration and acceptance still
+require full M3C qualification and all M3D validation/review.
+
+## Durable retry admission and invalid-delay amendment — v1.4
+
+M3D02/07: before retry-hook invocation, atomically persist incremented
+scheduled_retries, Deciding stage, original proposal and independently selected
+fallback through RetryOffered. Post-output admission also persists failed
+assistant/settled tool results. Recovery replays the SAME admitted decision with
+saved ordinal/proposal/fallback/assistant ID, no counter increment, provider
+invocation, new jitter or repeated tool execution. Hook execution is at-least-once
+after crashes; independent restart limits remain. Follow exact additive public
+types/actions in schedule v1.2 and retained cancellation/commit-error precedence.
+
+M3D04: retain fallback even for false proposal. Host canonicalizes invalid
+plugin-selected delays to JSON null; Rust uses persisted fallback. Never use
+zero or recompute fallback on recovery. Valid delays retain normalization.
+
+Require callback/native crash qualification before/during hook, committed failed
+span recovery without duplicate history or allowance reset, and unchanged V2
+plugins enabling false proposals with invalid delay. All prior ownership,
+execution restrictions, behavioral obligations and exclusions remain.
