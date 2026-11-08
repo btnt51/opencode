@@ -53,7 +53,7 @@ steers. The analyst rechecked unchanged v1.3 requirements; the tester audited th
 entire suite and corrected phase isolation, gates, receipts and exact counters.
 Affected review accepted the corrections without weakened requirements. The final
 full 38 run supersedes earlier partial results. It emitted one provider-side
-ConnectionResetError during crash testing; all 38 assertions still passed.
+ConnectionResetError during crash testing; all 38 tests still passed.
 
 ## Frozen SHA-256 identities
 
