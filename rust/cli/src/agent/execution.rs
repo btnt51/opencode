@@ -1,0 +1,1108 @@
+use super::*;
+use opencode_rust::session_execution::{
+    Coordinator, DrainRequest, Hooks, InterruptOptions, Outcome, Reason, Scope,
+};
+use std::collections::{BTreeMap, VecDeque};
+use std::future::Future;
+use std::sync::{OnceLock, Weak};
+use std::task::Poll;
+use tokio::sync::watch;
+
+struct Observer {
+    id: Value,
+    max: u64,
+    delivered: u64,
+}
+// These fields describe native placement and durable eligibility. The Coordinator
+// exclusively owns execution periods, their doorbells, cancellation and joiners.
+struct Entry {
+    gate: watch::Sender<Option<bool>>,
+    selected: bool,
+    period_id: Option<String>,
+    scope: Option<Scope>,
+    checkpoint_wake: Option<Scope>,
+    force: bool,
+    observer: Option<Observer>,
+    recovery: Option<Value>,
+    start_error: Option<&'static str>,
+    stop_reason: Option<&'static str>,
+}
+struct Placement {
+    entries: BTreeMap<String, Entry>,
+    queue: VecDeque<String>,
+    seq: u64,
+    stopping: bool,
+}
+struct Adapter {
+    c: Arc<Config>,
+    db: Arc<Mutex<Connection>>,
+    bridge: Arc<tokio::sync::Mutex<Bridge>>,
+    client: Client,
+    placement: Mutex<Placement>,
+    coordinator: OnceLock<Weak<Coordinator<&'static str>>>,
+    failed: std::sync::atomic::AtomicBool,
+}
+struct Wait {
+    id: Value,
+    detach: watch::Sender<bool>,
+    task: tokio::task::JoinHandle<()>,
+    resume: bool,
+}
+struct Engine {
+    adapter: Arc<Adapter>,
+    coordinator: Arc<Coordinator<&'static str>>,
+    waits: BTreeMap<u64, Wait>,
+    seq: u64,
+}
+fn widen(a: Option<Scope>, b: Scope) -> Option<Scope> {
+    Some(if a == Some(Scope::Input) {
+        Scope::Input
+    } else {
+        b
+    })
+}
+fn entry(force: bool, scope: Option<Scope>) -> Entry {
+    Entry {
+        gate: watch::channel(None).0,
+        selected: false,
+        period_id: None,
+        scope,
+        checkpoint_wake: None,
+        force,
+        observer: None,
+        recovery: None,
+        start_error: None,
+        stop_reason: None,
+    }
+}
+fn checkpoint(state: &mut Value, e: &Entry) {
+    state["m3c"] = json!(true);
+    state["scope"] = match e.scope {
+        Some(Scope::Input) => json!("input"),
+        Some(Scope::Steer) => json!("steer"),
+        None => Value::Null,
+    };
+    state["pendingScope"] = match e.checkpoint_wake {
+        Some(Scope::Input) => json!("input"),
+        Some(Scope::Steer) => json!("steer"),
+        None => Value::Null,
+    };
+    state["force"] = json!(e.force);
+    state["stopReason"] = json!(e.stop_reason);
+    state["drain"] = e.observer.as_ref().map_or(
+        Value::Null,
+        |o| json!({"id":o.id,"max":o.max,"delivered":o.delivered}),
+    );
+}
+fn stop_observer(session: &str, e: &mut Entry, reason: &str, code: Option<&str>) {
+    if let Some(o) = e.observer.take() {
+        emit(
+            json!({"event":"drain.stopped","sessionID":session,"drainID":o.id,"delivered":o.delivered,"reason":reason,"code":code}),
+        );
+    }
+}
+impl Adapter {
+    fn prepare(&self, session: &str, force: bool, scope: Option<Scope>) {
+        let mut p = self.placement.lock().unwrap();
+        if let Some(e) = p.entries.get(session) {
+            if !e.selected && e.gate.borrow().is_none() && !p.queue.iter().any(|s| s == session) {
+                p.queue.push_back(session.to_owned());
+            }
+            return;
+        }
+        p.entries.insert(session.to_owned(), entry(force, scope));
+        p.queue.push_back(session.to_owned());
+    }
+    fn persist(&self, session: &str) -> Result<()> {
+        let p = self.placement.lock().unwrap();
+        let Some(e) = p.entries.get(session) else {
+            return Ok(());
+        };
+        if !e.selected {
+            return Ok(());
+        }
+        let db = self.db.lock().unwrap();
+        let mut state = claim(&db, session)?.unwrap_or_else(|| fresh_claim(&self.c));
+        checkpoint(&mut state, e);
+        save_claim(&db, session, &state)
+    }
+    fn schedule(&self) {
+        let mut p = self.placement.lock().unwrap();
+        if p.stopping {
+            return;
+        }
+        while p.entries.values().filter(|e| e.selected).count() < self.c.max_active_sessions {
+            let Some(s) = p.queue.pop_front() else {
+                break;
+            };
+            let Some(e) = p.entries.get_mut(&s) else {
+                continue;
+            };
+            if e.gate.borrow().is_some() {
+                continue;
+            }
+            e.selected = true;
+            e.gate.send_replace(Some(true));
+        }
+    }
+    async fn started(&self, session: String) {
+        self.prepare(&session, false, None);
+        let mut gate = self.placement.lock().unwrap().entries[&session]
+            .gate
+            .subscribe();
+        let selected = loop {
+            if let Some(selected) = *gate.borrow_and_update() {
+                break selected;
+            }
+            if gate.changed().await.is_err() {
+                return;
+            }
+        };
+        if !selected {
+            return;
+        }
+        let result = (|| -> Result<()> {
+            let mut p = self.placement.lock().unwrap();
+            p.seq += 1;
+            let id = format!("{}-{}", std::process::id(), p.seq);
+            let e = p.entries.get_mut(&session).unwrap();
+            e.period_id = Some(id.clone());
+            let db = self.db.lock().unwrap();
+            let mut state = claim(&db, &session)?.unwrap_or_else(|| fresh_claim(&self.c));
+            checkpoint(&mut state, e);
+            save_claim(&db, &session, &state)?;
+            emit(json!({"event":"execution.period.started","sessionID":session,"periodID":id}));
+            if let Some(recovery) = &mut e.recovery {
+                let attempt = recovery["attempts"].as_u64().unwrap_or(0) + 1;
+                if attempt > self.c.recovery_max {
+                    emit(
+                        json!({"event":"recovery.failed","sessionID":session,"code":"RECOVERY_EXHAUSTED","attempt":attempt}),
+                    );
+                    if !recovery["root"].is_null() || recovery["rootRunning"] == true {
+                        save_execution(
+                            &db,
+                            &session,
+                            &json!({"itemID":recovery["root"],"status":"failed","reason":"RECOVERY_EXHAUSTED","steps":recovery["steps"]}),
+                        )?;
+                        emit(
+                            json!({"event":"execution.failed","sessionID":session,"periodID":id,"itemID":recovery["root"],"code":"RECOVERY_EXHAUSTED"}),
+                        );
+                    }
+                    return Err("RECOVERY_EXHAUSTED");
+                }
+                state["attempts"] = json!(attempt);
+                save_claim(&db, &session, &state)?;
+                emit(
+                    json!({"event":"recovery.started","sessionID":session,"itemID":recovery["root"],"attempt":attempt}),
+                );
+                append(
+                    &db,
+                    &session,
+                    vec![
+                        json!({"role":"system","content":"The server restarted while you were working. Continue from where you left off without repeating completed work."}),
+                    ],
+                )?;
+                if let Some(o) = &e.observer {
+                    emit(json!({"event":"drain.started","sessionID":session,"drainID":o.id}));
+                }
+            }
+            Ok(())
+        })();
+        if let Err(code) = result {
+            self.placement
+                .lock()
+                .unwrap()
+                .entries
+                .get_mut(&session)
+                .unwrap()
+                .start_error = Some(code);
+        }
+    }
+    async fn drain(&self, request: DrainRequest) -> Result<()> {
+        let id = {
+            let mut p = self.placement.lock().unwrap();
+            let e = p.entries.get_mut(&request.session_id).unwrap();
+            if let Some(code) = e.start_error {
+                return Err(code);
+            }
+            if request.force {
+                e.scope = Some(Scope::Input);
+                e.force = true;
+            }
+            if let Some(scope) = e.checkpoint_wake.take() {
+                e.scope = widen(e.scope, scope);
+            }
+            e.period_id.clone().ok_or("STORAGE_FAILED")?
+        };
+        PERIOD_ID.scope(id, self.drain_roots(request)).await
+    }
+    async fn drain_roots(&self, request: DrainRequest) -> Result<()> {
+        let s = &request.session_id;
+        loop {
+            if request.cancel.is_cancelled() {
+                return Ok(());
+            }
+            let root = {
+                let mut p = self.placement.lock().unwrap();
+                let e = p.entries.get_mut(s).unwrap();
+                let recovered = e
+                    .recovery
+                    .take()
+                    .filter(|state| !state["root"].is_null() || state["rootRunning"] == true);
+                if recovered.is_none() && e.observer.as_ref().is_some_and(|o| o.delivered >= o.max)
+                {
+                    stop_observer(s, e, "limit", None);
+                }
+                let scope = if e.observer.is_some() {
+                    Some(Scope::Input)
+                } else {
+                    e.scope
+                };
+                let db = self.db.lock().unwrap();
+                let batch = initial_batch(
+                    &inbox(&db, s)?
+                        .into_iter()
+                        .filter(|v| {
+                            scope == Some(Scope::Input)
+                                || scope == Some(Scope::Steer) && v["delivery"] == "steer"
+                        })
+                        .collect::<Vec<_>>(),
+                );
+                if recovered.is_none() && batch.is_empty() && !e.force {
+                    stop_observer(s, e, "empty", None);
+                    return Ok(());
+                }
+                if recovered.is_none() && !batch.is_empty() {
+                    if let Err(code) = preflight_batch(&history(&db, s)?, &batch) {
+                        stop_observer(s, e, "history_limit", Some(code));
+                        return Err(code);
+                    }
+                }
+                let item = recovered.as_ref().map_or_else(
+                    || batch.first().map_or(Value::Null, |v| v["itemID"].clone()),
+                    |state| state["root"].clone(),
+                );
+                if recovered.is_none() {
+                    if !batch.is_empty() {
+                        if let Some(o) = &mut e.observer {
+                            o.delivered += 1;
+                        }
+                    }
+                    e.force = false;
+                    db.execute_batch("BEGIN;").map_err(|_| "STORAGE_FAILED")?;
+                    let saved = (|| -> Result<()> {
+                        if !batch.is_empty() {
+                            promote(&db, s, &batch, None)?;
+                        }
+                        let mut state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
+                        checkpoint(&mut state, e);
+                        state["root"] = item.clone();
+                        state["rootRunning"] = json!(true);
+                        for key in ["steps", "epoch", "withinStep", "bytes"] {
+                            state[key] = json!(0);
+                        }
+                        if self.c.logical {
+                            state["physicalAttempts"] = json!(0);
+                        }
+                        state["retryAt"] = Value::Null;
+                        state["promotions"] = json!(batch.len());
+                        state["phase"] = json!("request");
+                        save_claim(&db, s, &state)?;
+                        save_execution(
+                            &db,
+                            s,
+                            &json!({"itemID":item,"status":"running","reason":null,"steps":0}),
+                        )?;
+                        db.execute_batch("COMMIT;").map_err(|_| "STORAGE_FAILED")
+                    })();
+                    if saved.is_err() {
+                        let _ = db.execute_batch("ROLLBACK;");
+                    }
+                    saved?;
+                }
+                emit(json!({"event":"execution.started","sessionID":s,"itemID":item}));
+                if recovered.is_none() && batch.first().is_some_and(|v| v["delivery"] == "steer") {
+                    promoted_event(s, &item, &batch, 0);
+                }
+                item
+            };
+            let count = Arc::new(AtomicU64::new(
+                claim(&self.db.lock().unwrap(), s)?.ok_or("STORAGE_FAILED")?["steps"]
+                    .as_u64()
+                    .unwrap_or(0),
+            ));
+            let result = tokio::select! {
+                result=execute(self.c.clone(),self.db.clone(),self.bridge.clone(),self.client.clone(),s,&root,(count.clone(),0))=>result,
+                _=request.cancel.cancelled()=>Err("INTERRUPTED"),
+            };
+            let result = if request.cancel.is_cancelled() {
+                Err("INTERRUPTED")
+            } else {
+                result
+            };
+            {
+                let db = self.db.lock().unwrap();
+                let state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
+                let steps = count.load(Ordering::SeqCst);
+                let interrupted = result == Err("INTERRUPTED");
+                let reason = if interrupted {
+                    state["stopReason"].as_str().unwrap_or("user").to_owned()
+                } else {
+                    result.err().unwrap_or("").to_owned()
+                };
+                save_execution(
+                    &db,
+                    s,
+                    &json!({"itemID":root,"status":if interrupted{"interrupted"}else if result.is_err(){"failed"}else{"completed"},"reason":if result.is_err(){Some(reason.as_str())}else{None},"steps":steps}),
+                )?;
+                let mut event = if interrupted {
+                    json!({"event":"execution.interrupted","sessionID":s,"itemID":root,"reason":reason})
+                } else if let Err(code) = result {
+                    json!({"event":"execution.failed","sessionID":s,"itemID":root,"code":code})
+                } else {
+                    json!({"event":"execution.completed","sessionID":s,"itemID":root,"steps":steps})
+                };
+                if state["physicalAttempts"].is_number() {
+                    event["physicalAttempts"] = state["physicalAttempts"].clone();
+                }
+                emit(event);
+            }
+            result?;
+            {
+                let mut p = self.placement.lock().unwrap();
+                let e = p.entries.get_mut(s).unwrap();
+                if e.observer.as_ref().is_some_and(|o| o.delivered >= o.max) {
+                    stop_observer(s, e, "limit", None);
+                }
+            }
+            tokio::task::yield_now().await;
+        }
+    }
+    fn settled(&self, session: &str, outcome: Outcome<&'static str>) -> Result<()> {
+        let mut p = self.placement.lock().unwrap();
+        let Some(mut e) = p.entries.remove(session) else {
+            return Ok(());
+        };
+        p.queue.retain(|s| s != session);
+        let (reason, code) = match outcome {
+            Outcome::Succeeded => (None, None),
+            Outcome::Failed(code) => (None, Some(code)),
+            Outcome::Interrupted(reason) => (
+                Some(match reason {
+                    Reason::User => "user",
+                    Reason::Inactivity => "inactivity",
+                    Reason::Shutdown => "shutdown",
+                }),
+                None,
+            ),
+        };
+        if reason.is_some() || code.is_some() {
+            if let Some(state) = &e.recovery {
+                if !state["root"].is_null() || state["rootRunning"] == true {
+                    let db = self.db.lock().unwrap();
+                    let last = history(&db, session)?["lastExecution"].clone();
+                    // Exhaustion may already have terminalized this root during
+                    // startup. A shutdown terminal still represents resumable work.
+                    if last["status"] == "running"
+                        || last["status"] == "interrupted" && last["reason"] == "shutdown"
+                    {
+                        save_execution(
+                            &db,
+                            session,
+                            &json!({"itemID":state["root"],"status":if reason.is_some(){"interrupted"}else{"failed"},"reason":reason.or(code),"steps":state["steps"]}),
+                        )?;
+                        emit(if let Some(reason) = reason {
+                            json!({"event":"execution.interrupted","sessionID":session,"periodID":e.period_id,"itemID":state["root"],"reason":reason})
+                        } else {
+                            json!({"event":"execution.failed","sessionID":session,"periodID":e.period_id,"itemID":state["root"],"code":code})
+                        });
+                    }
+                }
+            }
+        }
+        if e.observer.is_some() {
+            stop_observer(
+                session,
+                &mut e,
+                if reason == Some("shutdown") {
+                    "shutdown"
+                } else if reason.is_some() {
+                    "interrupted"
+                } else if code.is_some() {
+                    "failed"
+                } else {
+                    "empty"
+                },
+                code,
+            );
+        }
+        if reason != Some("shutdown") {
+            release(&self.db.lock().unwrap(), session)?;
+        }
+        if let Some(id) = e.period_id {
+            emit(
+                json!({"event":"execution.period.settled","sessionID":session,"periodID":id,"outcome":if reason.is_some(){"interrupted"}else if code.is_some(){"failed"}else{"succeeded"},"code":code,"reason":reason}),
+            );
+        }
+        // Only newly admitted eligibility survives this checkpoint. Whether it
+        // actually starts a successor is exclusively the Coordinator's decision.
+        if !p.stopping {
+            let mut next = entry(false, e.checkpoint_wake);
+            next.checkpoint_wake = e.checkpoint_wake;
+            p.entries.insert(session.to_owned(), next);
+        }
+        Ok(())
+    }
+}
+
+impl Engine {
+    fn new(c: Arc<Config>, db: Arc<Mutex<Connection>>, bridge: Bridge, client: Client) -> Self {
+        let adapter = Arc::new(Adapter {
+            c,
+            db,
+            bridge: Arc::new(tokio::sync::Mutex::new(bridge)),
+            client,
+            placement: Mutex::new(Placement {
+                entries: BTreeMap::new(),
+                queue: VecDeque::new(),
+                seq: 0,
+                stopping: false,
+            }),
+            coordinator: OnceLock::new(),
+            failed: std::sync::atomic::AtomicBool::new(false),
+        });
+        let started = adapter.clone();
+        let drain = adapter.clone();
+        let settled = adapter.clone();
+        let coordinator = Coordinator::new(Hooks {
+            started: Arc::new(move |s| {
+                let a = started.clone();
+                Box::pin(async move {
+                    a.started(s).await;
+                })
+            }),
+            drain: Arc::new(move |r| {
+                let a = drain.clone();
+                Box::pin(async move {
+                    let result = a.drain(r).await;
+                    if result == Err("STORAGE_FAILED") {
+                        a.failed.store(true, Ordering::SeqCst);
+                    }
+                    result
+                })
+            }),
+            settled: Arc::new(move |s, o| {
+                let a = settled.clone();
+                Box::pin(async move {
+                    if a.settled(&s, o).is_err() {
+                        a.failed.store(true, Ordering::SeqCst);
+                    }
+                    let stopping = a.placement.lock().unwrap().stopping;
+                    if stopping {
+                        if let Some(coordinator) = a.coordinator.get().and_then(Weak::upgrade) {
+                            coordinator
+                                .interrupt(
+                                    &s,
+                                    Reason::Shutdown,
+                                    InterruptOptions {
+                                        await_settlement: false,
+                                    },
+                                )
+                                .await;
+                        }
+                    }
+                })
+            }),
+        });
+        let coordinator = Arc::new(coordinator);
+        adapter.coordinator.set(Arc::downgrade(&coordinator)).ok();
+        Self {
+            adapter,
+            coordinator,
+            waits: BTreeMap::new(),
+            seq: 0,
+        }
+    }
+    async fn wait(
+        &mut self,
+        id: Value,
+        resume: bool,
+        future: impl Future<Output = Result<Value>> + Send + 'static,
+    ) {
+        let mut future = Box::pin(future);
+        if let Poll::Ready(result) = futures_util::poll!(&mut future) {
+            reply(id, result);
+            return;
+        }
+        self.seq += 1;
+        let (detach, mut receive) = watch::channel(false);
+        let public = id.clone();
+        let task = tokio::spawn(async move {
+            tokio::select! {biased; _=receive.changed()=>{}, result=future=>reply(public,result)}
+        });
+        self.waits.insert(
+            self.seq,
+            Wait {
+                id,
+                detach,
+                task,
+                resume,
+            },
+        );
+    }
+    fn detach(&mut self, id: &Value) {
+        for wait in self.waits.values().filter(|w| &w.id == id) {
+            wait.detach.send_replace(true);
+        }
+    }
+    async fn tick(&mut self) -> Result<()> {
+        if self.adapter.failed.load(Ordering::SeqCst) {
+            return Err("STORAGE_FAILED");
+        }
+        let finished = self
+            .waits
+            .iter()
+            .filter(|(_, w)| w.task.is_finished() || *w.detach.borrow())
+            .map(|(k, _)| *k)
+            .collect::<Vec<_>>();
+        for key in finished {
+            self.waits
+                .remove(&key)
+                .unwrap()
+                .task
+                .await
+                .map_err(|_| "STORAGE_FAILED")?;
+        }
+        let active = self.coordinator.active().await;
+        {
+            let mut p = self.adapter.placement.lock().unwrap();
+            p.entries.retain(|s, _| active.contains(s));
+            p.queue.retain(|s| active.contains(s));
+        }
+        self.adapter.schedule();
+        Ok(())
+    }
+    async fn wake(&self, s: &str, scope: Scope) -> Result<()> {
+        self.adapter.prepare(s, false, Some(scope));
+        {
+            let mut p = self.adapter.placement.lock().unwrap();
+            let e = p.entries.get_mut(s).unwrap();
+            e.checkpoint_wake = widen(e.checkpoint_wake, scope);
+        }
+        self.coordinator.wake(s, scope).await;
+        self.adapter.persist(s)
+    }
+    async fn command(&mut self, r: &Value, id: Value, public_id: Value) -> Result<Option<Value>> {
+        let op = r["op"].as_str().ok_or("INVALID_REQUEST")?;
+        if op == "session.execution.active" {
+            return Ok(Some(json!(self.coordinator.active().await)));
+        }
+        if !identifier(&r["sessionID"]) {
+            return Err("INVALID_REQUEST");
+        }
+        let s = r["sessionID"].as_str().unwrap();
+        if op == "session.create" {
+            self.adapter
+                .db
+                .lock()
+                .unwrap()
+                .execute("INSERT OR IGNORE INTO sessions(id) VALUES (?)", [s])
+                .map_err(|_| "STORAGE_FAILED")?;
+            return Ok(Some(json!({"sessionID":s})));
+        }
+        let h = history(&self.adapter.db.lock().unwrap(), s)?;
+        if op == "session.history" {
+            return Ok(Some(h));
+        }
+        if op == "session.inbox.list" {
+            return Ok(Some(json!(inbox(&self.adapter.db.lock().unwrap(), s)?)));
+        }
+        if op == "session.execution.isActive" {
+            return Ok(Some(json!(self.coordinator.is_active(s).await)));
+        }
+        if op == "session.wake" {
+            let scope = match r.get("scope") {
+                None => Scope::Input,
+                Some(v) if v == "input" => Scope::Input,
+                Some(v) if v == "steer" => Scope::Steer,
+                _ => return Err("INVALID_REQUEST"),
+            };
+            self.wake(s, scope).await?;
+            return Ok(Some(Value::Null));
+        }
+        if ["session.resume", "session.awaitIdle", "session.interrupt"].contains(&op) {
+            if op == "session.interrupt"
+                && ["resume", "awaitSettlement"]
+                    .iter()
+                    .any(|key| r.get(key).is_some_and(|v| !v.is_boolean()))
+            {
+                return Err("INVALID_REQUEST");
+            }
+            let wait = op != "session.interrupt" || r["awaitSettlement"] == true;
+            if wait && self.waits.len() >= 8 {
+                return Err("BUSY");
+            }
+            let coordinator = self.coordinator.clone();
+            let session = s.to_owned();
+            if op == "session.resume" {
+                if !self.coordinator.is_active(s).await {
+                    self.adapter.prepare(s, true, Some(Scope::Input));
+                }
+                let adapter = self.adapter.clone();
+                self.wait(id, op == "session.resume", async move {
+                    let outcome = coordinator.run(&session).await;
+                    if adapter.failed.load(Ordering::SeqCst) {
+                        return Err("STORAGE_FAILED");
+                    }
+                    match outcome {
+                        Outcome::Succeeded => Ok(Value::Null),
+                        Outcome::Failed(code) => Err(code),
+                        Outcome::Interrupted(_) => Err("INTERRUPTED"),
+                    }
+                })
+                .await;
+                return Ok(None);
+            }
+            if op == "session.awaitIdle" {
+                self.wait(id, op == "session.resume", async move {
+                    coordinator.await_idle(&session).await;
+                    Ok(Value::Null)
+                })
+                .await;
+                return Ok(None);
+            }
+            let queued = {
+                let mut p = self.adapter.placement.lock().unwrap();
+                if let Some(e) = p.entries.get_mut(s) {
+                    if !e.selected {
+                        e.gate.send_replace(Some(false));
+                        true
+                    } else {
+                        false
+                    }
+                } else {
+                    false
+                }
+            };
+            let interrupted = self
+                .coordinator
+                .interrupt(
+                    s,
+                    Reason::User,
+                    InterruptOptions {
+                        await_settlement: false,
+                    },
+                )
+                .await;
+            if interrupted {
+                if let Some(e) = self.adapter.placement.lock().unwrap().entries.get_mut(s) {
+                    e.stop_reason = Some("user");
+                    e.checkpoint_wake = None;
+                }
+                self.adapter.persist(s)?;
+            }
+            if queued {
+                self.adapter
+                    .placement
+                    .lock()
+                    .unwrap()
+                    .queue
+                    .retain(|key| key != s);
+            }
+            if wait {
+                self.wait(id, op == "session.resume", async move {
+                    coordinator
+                        .interrupt(
+                            &session,
+                            Reason::User,
+                            InterruptOptions {
+                                await_settlement: true,
+                            },
+                        )
+                        .await;
+                    Ok(json!({"interrupted":interrupted}))
+                })
+                .await;
+            }
+            if r["resume"] == true
+                && inbox(&self.adapter.db.lock().unwrap(), s)?
+                    .iter()
+                    .any(|v| v["delivery"] == "steer")
+            {
+                self.wake(s, Scope::Steer).await?;
+            }
+            return Ok(if wait {
+                None
+            } else {
+                Some(json!({"interrupted":interrupted}))
+            });
+        }
+        if op == "session.drain" {
+            let max = match r.get("maxItems") {
+                None => 32,
+                Some(v) => v
+                    .as_u64()
+                    .filter(|v| (1..=32).contains(v))
+                    .ok_or("INVALID_REQUEST")?,
+            };
+            if self
+                .adapter
+                .placement
+                .lock()
+                .unwrap()
+                .entries
+                .get(s)
+                .is_some_and(|e| e.observer.is_some())
+            {
+                return Err("CONFLICT");
+            }
+            let items = inbox(&self.adapter.db.lock().unwrap(), s)?;
+            if !self.coordinator.is_active(s).await {
+                preflight_batch(&h, &initial_batch(&items))?;
+            }
+            if !items.is_empty() {
+                self.adapter.prepare(s, false, None);
+                self.adapter
+                    .placement
+                    .lock()
+                    .unwrap()
+                    .entries
+                    .get_mut(s)
+                    .unwrap()
+                    .observer = Some(Observer {
+                    id: public_id.clone(),
+                    max,
+                    delivered: 0,
+                });
+                // Observer eligibility is separate from independently admitted intent.
+                self.coordinator.wake(s, Scope::Input).await;
+                self.adapter.persist(s)?;
+            }
+            // Register admission before acknowledging it; publish observer events
+            // afterward, using the public correlation rather than the transport ID.
+            reply(id, Ok(Value::Null));
+            emit(json!({"event":"drain.started","sessionID":s,"drainID":public_id}));
+            if items.is_empty() {
+                emit(
+                    json!({"event":"drain.stopped","sessionID":s,"drainID":public_id,"delivered":0,"reason":"empty","code":null}),
+                );
+            }
+            return Ok(None);
+        }
+
+        if ![
+            "session.prompt",
+            "session.enqueue",
+            "session.steer",
+            "session.inbox.cancel",
+            "session.inbox.update",
+        ]
+        .contains(&op)
+            || !identifier(&r["itemID"])
+        {
+            return Err("INVALID_REQUEST");
+        }
+        let item = r["itemID"].as_str().unwrap();
+        let old = self
+            .adapter
+            .db
+            .lock()
+            .unwrap()
+            .query_row(
+                "SELECT session,pending FROM items WHERE id=?",
+                [item],
+                |row| Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?)),
+            )
+            .optional()
+            .map_err(|_| "STORAGE_FAILED")?;
+        if ["session.prompt", "session.enqueue", "session.steer"].contains(&op) {
+            if let Some((old, _)) = old {
+                if old != s {
+                    return Err("CONFLICT");
+                }
+                return Ok(Some(json!({"sessionID":s,"itemID":item})));
+            }
+            let text = r["text"]
+                .as_str()
+                .filter(|v| !v.is_empty())
+                .ok_or("INVALID_REQUEST")?;
+            if r.get("resume")
+                .is_some_and(|v| op != "session.prompt" || !v.is_boolean())
+            {
+                return Err("INVALID_REQUEST");
+            }
+            if text.len() > 65536 {
+                return Err("LIMIT_EXCEEDED");
+            }
+            let pending = h["inbox"].as_array().ok_or("STORAGE_FAILED")?;
+            if pending.len() >= 32
+                || pending
+                    .iter()
+                    .map(|v| v["text"].as_str().unwrap().len())
+                    .sum::<usize>()
+                    + text.len()
+                    > 262144
+            {
+                return Err("LIMIT_EXCEEDED");
+            }
+            if op != "session.enqueue" && !self.coordinator.is_active(s).await {
+                let mut items = inbox(&self.adapter.db.lock().unwrap(), s)?;
+                items.push(json!({"itemID":item,"text":text,"delivery":"steer"}));
+                preflight_batch(&h, &initial_batch(&items))?;
+            }
+            self.adapter
+                .db
+                .lock()
+                .unwrap()
+                .execute(
+                    "INSERT INTO items VALUES (?,?,?,?)",
+                    params![item, s, text, if op == "session.enqueue" { 1 } else { 2 }],
+                )
+                .map_err(|_| "STORAGE_FAILED")?;
+            if op == "session.steer" || op == "session.prompt" && r["resume"] != false {
+                self.wake(
+                    s,
+                    if op == "session.prompt" {
+                        Scope::Input
+                    } else {
+                        Scope::Steer
+                    },
+                )
+                .await?;
+            }
+            return Ok(Some(json!({"sessionID":s,"itemID":item})));
+        }
+        let old = old.ok_or("NOT_FOUND")?;
+        if old.0 != s {
+            return Err("CONFLICT");
+        }
+        if op == "session.inbox.cancel" && old.1 == -1 {
+            return Ok(Some(Value::Null));
+        }
+        if old.1 <= 0 {
+            return Err("CONFLICT");
+        }
+        let mode = if op == "session.inbox.cancel" {
+            -1
+        } else {
+            match r["delivery"].as_str() {
+                Some("steer") => 2,
+                Some("queue") => 1,
+                _ => return Err("INVALID_REQUEST"),
+            }
+        };
+        if mode == 2 && !self.coordinator.is_active(s).await {
+            let items = inbox(&self.adapter.db.lock().unwrap(), s)?
+                .into_iter()
+                .map(|mut pending| {
+                    if pending["itemID"] == item {
+                        pending["delivery"] = json!("steer");
+                    }
+                    pending
+                })
+                .collect::<Vec<_>>();
+            preflight_batch(&h, &initial_batch(&items))?;
+        }
+        self.adapter
+            .db
+            .lock()
+            .unwrap()
+            .execute("UPDATE items SET pending=? WHERE id=?", params![mode, item])
+            .map_err(|_| "STORAGE_FAILED")?;
+        if mode == 2 {
+            self.wake(s, Scope::Steer).await?;
+        }
+        Ok(Some(Value::Null))
+    }
+    async fn shutdown(&mut self) -> Result<()> {
+        // A run refused by a stopping owner has not yet registered a new period.
+        // Relinquish those waiters before shutdown so they cannot start fresh work.
+        for wait in self
+            .waits
+            .values()
+            .filter(|wait| wait.resume && !wait.task.is_finished())
+        {
+            reply(wait.id.clone(), Err("INTERRUPTED"));
+            wait.detach.send_replace(true);
+        }
+        {
+            let mut p = self.adapter.placement.lock().unwrap();
+            p.stopping = true;
+            for e in p.entries.values_mut() {
+                e.checkpoint_wake = None;
+                if !e.selected {
+                    e.gate.send_replace(Some(false));
+                }
+            }
+        }
+        for s in self.coordinator.active().await {
+            if self
+                .coordinator
+                .interrupt(
+                    &s,
+                    Reason::Shutdown,
+                    InterruptOptions {
+                        await_settlement: false,
+                    },
+                )
+                .await
+            {
+                if let Some(e) = self.adapter.placement.lock().unwrap().entries.get_mut(&s) {
+                    e.stop_reason = Some("shutdown");
+                }
+                self.adapter.persist(&s)?;
+            }
+        }
+        let coordinator = self.coordinator.clone();
+        tokio::time::timeout(Duration::from_secs(1), async {
+            for s in coordinator.active().await {
+                coordinator.await_idle(&s).await;
+            }
+        })
+        .await
+        .map_err(|_| "STORAGE_FAILED")?;
+        for (_, wait) in std::mem::take(&mut self.waits) {
+            wait.task.await.map_err(|_| "STORAGE_FAILED")?;
+        }
+        Ok(())
+    }
+}
+
+pub(super) async fn run_ready(
+    c: Arc<Config>,
+    db: Arc<Mutex<Connection>>,
+    bridge: Bridge,
+    mut input: mpsc::UnboundedReceiver<Option<Vec<u8>>>,
+    early: Vec<Vec<u8>>,
+    transport: bool,
+) -> ExitCode {
+    let client = match Client::builder()
+        .no_proxy()
+        .redirect(reqwest::redirect::Policy::none())
+        .retry(reqwest::retry::never())
+        .build()
+    {
+        Ok(v) => v,
+        Err(_) => return ExitCode::FAILURE,
+    };
+    emit(json!({"event":"ready","protocol":"m2a/2"}));
+    if transport {
+        let deadline = Instant::now() + Duration::from_secs(67);
+        loop {
+            tokio::select! {
+                frame=input.recv()=>match frame{Some(Some(frame))if serde_json::from_slice::<Value>(&frame).is_ok_and(|v|v==json!({"transport":"ready"}))=>break,_=>return ExitCode::FAILURE},
+                _=tokio::time::sleep(Duration::from_millis(20))=>if super::super::interrupted()||Instant::now()>=deadline{return ExitCode::FAILURE;}
+            }
+        }
+    }
+    let mut engine = Engine::new(c, db, bridge, client);
+    let saved = match claims(&engine.adapter.db.lock().unwrap()) {
+        Ok(v) => v,
+        Err(_) => return ExitCode::FAILURE,
+    };
+    for (session, state) in saved {
+        let scope = if state["m3c"] == true {
+            match state["scope"].as_str() {
+                Some("input") => Some(Scope::Input),
+                Some("steer") => Some(Scope::Steer),
+                _ => None,
+            }
+        } else {
+            None
+        };
+        let mut e = entry(state["force"] == true, scope);
+        e.checkpoint_wake = match state["pendingScope"].as_str() {
+            Some("input") => Some(Scope::Input),
+            Some("steer") => Some(Scope::Steer),
+            _ => None,
+        };
+        if !state["drain"].is_null() {
+            e.observer = Some(Observer {
+                id: state["drain"]["id"].clone(),
+                max: state["drain"]["max"].as_u64().unwrap_or(32),
+                delivered: state["drain"]["delivered"].as_u64().unwrap_or(0),
+            });
+        }
+        e.recovery = Some(state);
+        {
+            let mut p = engine.adapter.placement.lock().unwrap();
+            p.entries.insert(session.clone(), e);
+            p.queue.push_back(session.clone());
+        }
+        engine
+            .coordinator
+            .wake(&session, scope.unwrap_or(Scope::Input))
+            .await;
+    }
+    let mut early = VecDeque::from(early);
+    loop {
+        if engine.tick().await.is_err() {
+            let _ = engine.shutdown().await;
+            return ExitCode::FAILURE;
+        }
+        let frame = if let Some(frame) = early.pop_front() {
+            Some(Some(frame))
+        } else {
+            tokio::select! {frame=input.recv()=>frame,_=tokio::time::sleep(Duration::from_millis(5))=>{if super::super::interrupted(){None}else{continue;}}}
+        };
+        let Some(Some(frame)) = frame else {
+            let failed = engine.shutdown().await.is_err();
+            return if failed || super::super::interrupted() {
+                ExitCode::FAILURE
+            } else {
+                ExitCode::SUCCESS
+            };
+        };
+        if frame.is_empty() {
+            reply(Value::Null, Err("LIMIT_EXCEEDED"));
+            continue;
+        }
+        if engine.tick().await.is_err() {
+            let _ = engine.shutdown().await;
+            return ExitCode::FAILURE;
+        }
+        let envelope = serde_json::from_slice::<Value>(&frame).unwrap_or(Value::Null);
+        if transport && envelope["transport"] == "detach" {
+            engine.detach(&envelope["correlationID"]);
+            continue;
+        }
+        let r = if transport {
+            &envelope["request"]
+        } else {
+            &envelope
+        };
+        let public_id = r["id"].clone();
+        let id = if transport {
+            envelope["correlationID"].clone()
+        } else {
+            public_id.clone()
+        };
+        if !(public_id.as_str().is_some_and(|v| !v.is_empty())
+            || super::super::safe_integer(&public_id, false))
+            || transport && !super::super::safe_integer(&id, false)
+        {
+            reply(id, Err("INVALID_REQUEST"));
+            continue;
+        }
+        if r["op"] == "close" {
+            let result = engine.shutdown().await;
+            reply(id, result.map(|()| Value::Null));
+            return if result.is_ok() {
+                ExitCode::SUCCESS
+            } else {
+                ExitCode::FAILURE
+            };
+        }
+        match engine.command(r, id.clone(), public_id).await {
+            Ok(Some(value)) => reply(id, Ok(value)),
+            Ok(None) => {}
+            Err(code) => {
+                reply(id, Err(code));
+                if code == "STORAGE_FAILED" {
+                    let _ = engine.shutdown().await;
+                    return ExitCode::FAILURE;
+                }
+            }
+        }
+    }
+}

@@ -12,7 +12,7 @@ notes or other coordinator status documents. No SQL inspection/editing.
 ## Artifacts and safe operations
 
 - Current shared-coordinator public CLI artifact: `/home/btnt51/ai/opencode/rust/target/release/opencode-rust`,
-  SHA-256 `e6f48df79f7bd21557ad56ca5a93a73dfc3e4ed91adfb95fbbf922fec0b75c9d`.
+  SHA-256 `92f847ab5ec23bb2488d2e2e60bf4f7cec791f590e0da26fb0c939ec6b913701`.
 - Preserved qualified legacy producer: `/tmp/opencode-m3b-qualified`,
   SHA-256 `9daa52a1492d5c689ac9635a73c5de0cb131eb5fbbd0d3bcb73291ebe8203599`.
 - Bun `/home/btnt51/.bun/bin/bun`; bridge host
@@ -27,35 +27,26 @@ notes or other coordinator status documents. No SQL inspection/editing.
   external models, credentials or user data. Never end a turn with a live producer.
   Root owns Git staging/commits; preserve other writers' changes.
 
-## Current owned-test tasks
+## Current owned-test state
 
-1. The generic coordinator and16 public tests are committed as `a12c1c5aa0`.
-   Warning-free root tests/Clippy and affected review passed. Keep this target
-   frozen unless a public regression requires a new owned correction.
-2. The JSONL/HTTP legacy split has run. Seven of nine methods passed initially;
-   after analyst-confirmed accounting/attempt expectation corrections, affected2
-   passed in119.405s. Current M3C module also needs ninth intent-resume coverage.
-3. Retained observer/capacity group last ran28 cases:22 passed,5 failed,1 error.
-   Approved public corrections distinguish initial observer roots from preexisting
-   roots, correlate SSE records exactly, allow command replies while forbidding
-   new events after rejection, accept queued HC reservations and release held
-   providers before collecting settlement-waiting resume replies.
-4. Correct recovery HTTP empty-observer/pending-input expectations and preserve
-   m2a/1 readiness for the explicitly frozen old M3A producer only. Current
-   candidate readiness remains m2a/2. Do not change M2G based on an assumed inbox
-   schema change: Session history and inbox.list have distinct public schemas.
-5. Add public coverage for ninth intent-creating resume rejection before intent,
-   independent input wake continuing beyond a bounded observer, and recovery
-   HTTP join registration through the approved eight-waiter BUSY witness.
-6. Root runs affected cases, then the full required native/retained suites.
-   Preserve unrelated limits, idempotency, provider/tool/accounting/authentication
-   assertions. Syntax-check and freeze owned paths with hashes before runs.
+All public test corrections are frozen and affected review has no remaining
+findings. Root owns final full qualification; no further edits or duplicate runs
+without a new scoped public assignment. Generic coordinator tests are committed.
+Native M3C, observer/capacity and retained adapter tests remain in their assigned
+public tester scopes. M3A/M3B corrections belong to the separate recovery tester
+under the [public recovery subbrief](rust-m3c-recovery-tester-brief.md).
+
+Current readiness is JSONL `m2a/2`, HTTP `m2b/2`; only the explicitly frozen
+legacy producer retains `m2a/1`. Session history and inbox.list have distinct
+public inbox shapes. Preserve per-root limits, exact successor promotions,
+idempotency, provider/tool/accounting/authentication and raw event assertions.
 
 ## Existing opaque fixtures
 
 All four were produced via the preserved legacy public CLI. Frontier artifacts
 passed both exhaustion and continuation qualification on untouched copies. Do
-not regenerate them unnecessarily. New-artifact compatibility tests remain needed.
+not regenerate them unnecessarily. All nine native compatibility tests passed on the preceding candidate; final
+full qualification on the current frozen artifact remains required.
 
 | File under rust/e2e/fixtures | SHA-256 |
 | --- | --- |

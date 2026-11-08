@@ -26,6 +26,36 @@ struct Pending {
     _permit: tokio::sync::OwnedSemaphorePermit,
     _dispatch: tokio::sync::OwnedSemaphorePermit,
 }
+// A service future can be dropped when Hyper observes a dead connection.
+// Detaching the RPC waiter must also happen on that path, after intent registration.
+struct PendingWait {
+    state: Arc<State>,
+    correlation: u64,
+}
+impl Drop for PendingWait {
+    fn drop(&mut self) {
+        if self
+            .state
+            .pending
+            .lock()
+            .unwrap()
+            .remove(&self.correlation)
+            .is_none()
+        {
+            return;
+        }
+        let mut frame = json!({"transport":"detach","correlationID":self.correlation})
+            .to_string()
+            .into_bytes();
+        frame.push(b'\n');
+        if let Err(std::sync::mpsc::TrySendError::Full(frame)) = self.state.input.try_send(frame) {
+            let input = self.state.input.clone();
+            std::thread::spawn(move || {
+                let _ = input.send(frame);
+            });
+        }
+    }
+}
 struct Subscriber {
     send: mpsc::Sender<Vec<u8>>,
     bytes: Arc<std::sync::atomic::AtomicUsize>,
@@ -39,6 +69,7 @@ struct State {
     commands: Arc<Semaphore>,
     stopping: std::sync::atomic::AtomicBool,
     failed: std::sync::atomic::AtomicBool,
+    sequence: std::sync::atomic::AtomicU64,
 }
 use std::sync::atomic::Ordering;
 
@@ -139,7 +170,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
                 let ready = tokio::time::timeout(Duration::from_secs(67), async {
                     loop {
                         tokio::select! {
-                            frame = frames.recv() => return frame.and_then(|f| serde_json::from_slice::<Value>(&f).ok()).is_some_and(|v| v["event"] == "ready" && v["protocol"] == "m2a/1"),
+                            frame = frames.recv() => return frame.and_then(|f| serde_json::from_slice::<Value>(&f).ok()).is_some_and(|v| v["event"] == "ready" && v["protocol"] == "m2a/2"),
                             _ = tokio::time::sleep(Duration::from_millis(20)) => if super::interrupted() { return false; }
                         }
                     }
@@ -151,11 +182,11 @@ pub fn main(args: &[OsString]) -> ExitCode {
                 let state = Arc::new(State {
                     token, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
                     dispatch: Arc::new(Semaphore::new(10)), commands: Arc::new(Semaphore::new(16)),
-                    stopping: std::sync::atomic::AtomicBool::new(false), failed: std::sync::atomic::AtomicBool::new(false),
+                    stopping: std::sync::atomic::AtomicBool::new(false), failed: std::sync::atomic::AtomicBool::new(false), sequence: std::sync::atomic::AtomicU64::new(1),
                 });
                 tokio::spawn(route(state.clone(), frames));
                 if super::interrupted() { return false; }
-                println!("{}", json!({"event":"ready","protocol":"m2b/1","url":format!("http://{address}")}));
+                println!("{}", json!({"event":"ready","protocol":"m2b/2","url":format!("http://{address}")}));
                 if io::stdout().flush().is_err() { return false; }
                 if input.try_send(b"{\"transport\":\"ready\"}\n".to_vec()).is_err() { return false; }
                 let connections = Arc::new(Semaphore::new(32));
@@ -167,10 +198,25 @@ pub fn main(args: &[OsString]) -> ExitCode {
                             let state = state.clone();
                             tokio::spawn(async move {
                                 let _permit = permit;
+                                let Ok(socket) = socket.into_std() else { return; };
+                                let Ok(monitor) = socket.try_clone().and_then(tokio::net::TcpStream::from_std) else { return; };
+                                let Ok(socket) = tokio::net::TcpStream::from_std(socket) else { return; };
+                                let (disconnected, disconnect) = tokio::sync::watch::channel(false);
+                                let monitor = tokio::spawn(async move {
+                                    let mut byte = [0];
+                                    loop {
+                                        match monitor.peek(&mut byte).await {
+                                            Ok(0) | Err(_) => { disconnected.send_replace(true); return; }
+                                            _ => tokio::time::sleep(Duration::from_millis(10)).await,
+                                        }
+                                    }
+                                });
                                 let io = TokioIo::new(WriteDeadline { socket, timer: None });
                                 let mut builder = http1::Builder::new();
                                 builder.timer(TokioTimer::new()).header_read_timeout(Duration::from_secs(5)).max_buf_size(16384);
-                                let _ = builder.serve_connection(io, service_fn(move |request| handle(state.clone(), request))).await;
+                                let _ = builder.serve_connection(io, service_fn(move |request| handle(state.clone(), request, disconnect.clone()))).await;
+                                monitor.abort();
+                                let _ = monitor.await;
                             });
                         }
                         _ = tokio::time::sleep(Duration::from_millis(20)) => {}
@@ -278,7 +324,7 @@ fn response(value: Value) -> Response<Body> {
             "METHOD_NOT_ALLOWED" => 405,
             "UNSUPPORTED_MEDIA_TYPE" => 415,
             "REQUEST_TIMEOUT" => 408,
-            "BUSY" | "CONFLICT" => 409,
+            "BUSY" | "CONFLICT" | "INTERRUPTED" => 409,
             "LIMIT_EXCEEDED" => 413,
             "STORAGE_FAILED" => 500,
             "SERVER_FAILED" => 503,
@@ -299,6 +345,7 @@ fn busy() -> Response<Body> {
 async fn handle(
     state: Arc<State>,
     request: Request<Incoming>,
+    mut disconnect: tokio::sync::watch::Receiver<bool>,
 ) -> Result<Response<Body>, Infallible> {
     let auth = request
         .headers()
@@ -362,7 +409,7 @@ async fn handle(
                     return None;
                 }
                 let frame = if first {
-                    b"event: connected\ndata: {\"protocol\":\"m2b/1\"}\n\n".to_vec()
+                    b"event: connected\ndata: {\"protocol\":\"m2b/2\"}\n\n".to_vec()
                 } else {
                     match tokio::time::timeout(Duration::from_secs(1), receive.recv()).await {
                         Ok(Some(frame)) => {
@@ -459,23 +506,20 @@ async fn handle(
     if state.stopping.load(Ordering::SeqCst) {
         return Ok(response(error("SERVER_FAILED")));
     }
-    let private = (0..10)
-        .find(|id| !state.pending.lock().unwrap().contains_key(id))
-        .expect("dispatch slot");
+    let private = state.sequence.fetch_add(1, Ordering::SeqCst);
     let close = value["op"] == "close";
     // Omit unknown fields and normalize invalid replacement values before wrapping.
     // Invalid replacement types remain invalid without retaining large objects;
     // the agent still decides durable retry precedence before inspecting them.
-    for key in ["op", "sessionID", "itemID", "text", "delivery"] {
+    for key in ["op", "sessionID", "itemID", "text", "delivery", "scope"] {
         if value.get(key).is_some_and(|field| !field.is_string()) {
             value[key] = json!(0);
         }
     }
-    if value
-        .get("resume")
-        .is_some_and(|resume| !resume.is_boolean())
-    {
-        value["resume"] = json!(0);
+    for key in ["resume", "awaitSettlement"] {
+        if value.get(key).is_some_and(|v| !v.is_boolean()) {
+            value[key] = json!(0);
+        }
     }
     if value
         .get("maxItems")
@@ -489,7 +533,15 @@ async fn handle(
         .retain(|key, _| {
             matches!(
                 key.as_str(),
-                "id" | "op" | "sessionID" | "itemID" | "text" | "resume" | "maxItems" | "delivery"
+                "id" | "op"
+                    | "sessionID"
+                    | "itemID"
+                    | "text"
+                    | "resume"
+                    | "maxItems"
+                    | "delivery"
+                    | "scope"
+                    | "awaitSettlement"
             )
         });
     let mut frame = json!({"correlationID":private,"request":value})
@@ -507,13 +559,24 @@ async fn handle(
             _dispatch: dispatch,
         },
     );
+    let _wait = PendingWait {
+        state: state.clone(),
+        correlation: private,
+    };
     if state.input.try_send(frame).is_err() {
         state.pending.lock().unwrap().remove(&private);
         return Ok(busy());
     }
-    Ok(response(
-        receive.await.unwrap_or_else(|_| error("SERVER_FAILED")),
-    ))
+    tokio::select! {
+        result = receive => Ok(response(result.unwrap_or_else(|_| error("SERVER_FAILED")))),
+        _ = async {
+            while !*disconnect.borrow_and_update() {
+                if disconnect.changed().await.is_err() { break; }
+            }
+        } => {
+            Ok(response(error("SERVER_FAILED")))
+        }
+    }
 }
 
 struct WriteDeadline {

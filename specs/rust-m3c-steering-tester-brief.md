@@ -45,3 +45,21 @@ reviews, diffs, SQL, credentials or external calls. Syntax-check and freeze hash
 
 Use bounded waits, preserve all captured records, and keep the file frozen until
 root completes validation. Report source-derived changes, syntax and SHA256.
+
+## Preserved HTTP ordering supplement — M3C04/07
+
+Requirements and payload/count assertions remain unchanged; initial promotion versus
+root-start stays unconstrained. Retain inherited model-span ordering:
+
+- M2B echo continuation: period start < root start < tool completion(step1) <
+  text(step2) < root completion < period settlement. Initial promotion precedes
+  tool completion.
+- M2G admission: period start precedes root start/initial promotion; root start <
+  step1 text < later promotion < step2 text < root completion < settlement.
+  Initial promotion precedes step1 text.
+- M2G invalid delivery: period start precedes both roots' events; each root start <
+  its text < its completion; first root completion < queued root start; queued
+  completion < settlement.
+
+Keep identities, modes, tool linkage, history, provider counts and raw capture.
+Validate affected methods after restoring these assertions.

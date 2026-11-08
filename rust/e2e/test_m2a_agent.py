@@ -11,6 +11,7 @@ import tempfile
 import threading
 import time
 import unittest
+from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -100,6 +101,7 @@ class Agent:
             text=True, bufsize=1, env={**os.environ, **(env or {})},
         )
         self.lines = queue.Queue()
+        self.pending = deque()
         self.reader = threading.Thread(target=self._read_stdout, daemon=True)
         self.reader.start()
 
@@ -109,6 +111,11 @@ class Agent:
         self.lines.put(None)
 
     def read(self, timeout=8):
+        if self.pending:
+            return self.pending.popleft()
+        return self._read_wire(timeout)
+
+    def _read_wire(self, timeout=8):
         try:
             line = self.lines.get(timeout=timeout)
         except queue.Empty:
@@ -123,7 +130,22 @@ class Agent:
 
     def request(self, value):
         self.send(value)
-        return self.read()
+        records = []
+        while True:
+            row = self._read_wire()
+            if row.get("id") == value.get("id"):
+                self.pending.extend(records)
+                return row
+            records.append(row)
+
+    def event(self, name, match=None, timeout=8):
+        records = []
+        while True:
+            row = self.read(timeout)
+            if row.get("event") == name and (match is None or match(row)):
+                self.pending.extendleft(reversed(records))
+                return row
+            records.append(row)
 
     def ready(self):
         event = self.read(70)
@@ -131,7 +153,7 @@ class Agent:
 
     @staticmethod
     def assert_ready(event):
-        if event != {"event": "ready", "protocol": "m2a/1"}:
+        if event != {"event": "ready", "protocol": "m2a/2"}:
             raise AssertionError("Unexpected public readiness event")
 
     def close_input(self):
@@ -175,8 +197,7 @@ class M2AAgentTests(unittest.TestCase):
 
     def test_jsonl_create_prompt_history_and_provider_contract(self):
         self.create_session()
-        self.agent.send({"id": "p", "op": "session.prompt", "sessionID": "s1", "itemID": "i1", "text": "hello"})
-        admitted = self.agent.read()
+        admitted = self.agent.request({"id": "p", "op": "session.prompt", "sessionID": "s1", "itemID": "i1", "text": "hello"})
         self.assertEqual(admitted["result"], {"sessionID": "s1", "itemID": "i1"})
         events = []
         while True:
@@ -235,8 +256,7 @@ class M2AAgentTests(unittest.TestCase):
             b"data: [DONE]\n\n",
         ]]
         self.create_session()
-        self.agent.send({"id": 4, "op": "session.prompt", "sessionID": "s1", "itemID": "i1", "text": "go"})
-        self.agent.read()
+        self.agent.request({"id": 4, "op": "session.prompt", "sessionID": "s1", "itemID": "i1", "text": "go"})
         rows = []
         while True:
             row = self.agent.read()
@@ -253,8 +273,7 @@ class M2AAgentTests(unittest.TestCase):
     def test_failed_provider_is_sanitized_and_has_no_retry(self):
         self.provider.status = 429
         self.create_session()
-        self.agent.send({"id": 6, "op": "session.prompt", "sessionID": "s1", "itemID": "i1", "text": "go"})
-        self.agent.read()
+        self.agent.request({"id": 6, "op": "session.prompt", "sessionID": "s1", "itemID": "i1", "text": "go"})
         rows = []
         while True:
             row = self.agent.read()
@@ -272,8 +291,7 @@ class M2AAgentTests(unittest.TestCase):
                       env={"OPENROUTER_API_KEY": "synthetic-m2a-key", "HTTP_PROXY": "http://127.0.0.1:9", "NO_PROXY": ""})
         agent.ready()
         agent.request({"id": 1, "op": "session.create", "sessionID": "opt"})
-        agent.send({"id": 2, "op": "session.prompt", "sessionID": "opt", "itemID": "key", "text": "hello"})
-        agent.read()
+        agent.request({"id": 2, "op": "session.prompt", "sessionID": "opt", "itemID": "key", "text": "hello"})
         while True:
             event = agent.read()
             if event.get("event") in ("execution.completed", "execution.failed"):
@@ -287,8 +305,7 @@ class M2AAgentTests(unittest.TestCase):
     def test_redirect_is_not_followed(self):
         self.provider.redirect_to = self.provider.url + "/redirected"
         self.create_session()
-        self.agent.send({"id": 30, "op": "session.prompt", "sessionID": "s1", "itemID": "redirect", "text": "go"})
-        self.agent.read()
+        self.agent.request({"id": 30, "op": "session.prompt", "sessionID": "s1", "itemID": "redirect", "text": "go"})
         terminal = None
         while True:
             row = self.agent.read()
@@ -305,8 +322,7 @@ class M2AAgentTests(unittest.TestCase):
         agent = Agent(root, provider, timeout_ms=300)
         agent.ready()
         agent.request({"id": 1, "op": "session.create", "sessionID": "timeout"})
-        agent.send({"id": 2, "op": "session.prompt", "sessionID": "timeout", "itemID": "deadline", "text": "hello"})
-        agent.read()
+        agent.request({"id": 2, "op": "session.prompt", "sessionID": "timeout", "itemID": "deadline", "text": "hello"})
         terminal = None
         while True:
             row = agent.read()
@@ -331,10 +347,8 @@ class M2AAgentTests(unittest.TestCase):
             self.provider.responses = [chunks]
             self.create_session()
             session = "s" + str(len(self.provider.requests))
-            self.agent.send({"id": f"bad-{session}", "op": "session.create", "sessionID": session})
-            self.agent.read()
-            self.agent.send({"id": f"p-{session}", "op": "session.prompt", "sessionID": session, "itemID": f"i-{session}", "text": "go"})
-            self.agent.read()
+            self.agent.request({"id": f"bad-{session}", "op": "session.create", "sessionID": session})
+            self.agent.request({"id": f"p-{session}", "op": "session.prompt", "sessionID": session, "itemID": f"i-{session}", "text": "go"})
             terminal = None
             while True:
                 row = self.agent.read()
@@ -347,8 +361,7 @@ class M2AAgentTests(unittest.TestCase):
     def test_sse_event_limit_is_enforced(self):
         self.provider.responses = [[b"data: " + b"x" * (64 * 1024) + b"\n\n"]]
         self.create_session()
-        self.agent.send({"id": 20, "op": "session.prompt", "sessionID": "s1", "itemID": "event-limit", "text": "go"})
-        self.agent.read()
+        self.agent.request({"id": 20, "op": "session.prompt", "sessionID": "s1", "itemID": "event-limit", "text": "go"})
         terminal = None
         while True:
             row = self.agent.read()
@@ -363,8 +376,7 @@ class M2AAgentTests(unittest.TestCase):
         chunks.extend([b'data: {"choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}\n\n', b"data: [DONE]\n\n"])
         self.provider.responses = [chunks]
         self.create_session()
-        self.agent.send({"id": 21, "op": "session.prompt", "sessionID": "s1", "itemID": "text-limit", "text": "go"})
-        self.agent.read()
+        self.agent.request({"id": 21, "op": "session.prompt", "sessionID": "s1", "itemID": "text-limit", "text": "go"})
         terminal = None
         while True:
             row = self.agent.read()
@@ -376,8 +388,7 @@ class M2AAgentTests(unittest.TestCase):
     def test_response_body_limit_is_enforced_with_small_sse_events(self):
         self.provider.responses = [[b": " + b"x" * 1000 + b"\n\n"] * 1100]
         self.create_session()
-        self.agent.send({"id": 22, "op": "session.prompt", "sessionID": "s1", "itemID": "body-limit", "text": "go"})
-        self.agent.read()
+        self.agent.request({"id": 22, "op": "session.prompt", "sessionID": "s1", "itemID": "body-limit", "text": "go"})
         terminal = None
         while True:
             row = self.agent.read()
@@ -401,8 +412,7 @@ class M2AAgentTests(unittest.TestCase):
             self.provider.responses = [[*(f"data: {json.dumps(event)}\n\n".encode() for event in events), b"data: [DONE]\n\n"]]
             session = f"tools-{index}"
             self.agent.request({"id": f"c-{index}", "op": "session.create", "sessionID": session})
-            self.agent.send({"id": f"p-{index}", "op": "session.prompt", "sessionID": session, "itemID": f"tool-item-{index}", "text": "go"})
-            self.agent.read()
+            self.agent.request({"id": f"p-{index}", "op": "session.prompt", "sessionID": session, "itemID": f"tool-item-{index}", "text": "go"})
             terminal = None
             while True:
                 row = self.agent.read()
@@ -428,8 +438,7 @@ class M2AAgentTests(unittest.TestCase):
         split = raw.index(b"\xc3") + 1
         self.provider.responses = [[raw[:split], raw[split:split + 1], raw[split + 1:]]]
         self.create_session()
-        self.agent.send({"id": 8, "op": "session.prompt", "sessionID": "s1", "itemID": "i1", "text": "go"})
-        self.agent.read()
+        self.agent.request({"id": 8, "op": "session.prompt", "sessionID": "s1", "itemID": "i1", "text": "go"})
         while True:
             row = self.agent.read()
             if row.get("event") in ("execution.completed", "execution.failed"):
@@ -447,8 +456,7 @@ class M2AAgentTests(unittest.TestCase):
         ]
         self.provider.responses = [[*(f"data: {json.dumps(p)}\n\n".encode() for p in payloads), b"data: [DONE]\n\n"]]
         self.create_session()
-        self.agent.send({"id": 11, "op": "session.prompt", "sessionID": "s1", "itemID": "max", "text": "go"})
-        self.agent.read()
+        self.agent.request({"id": 11, "op": "session.prompt", "sessionID": "s1", "itemID": "max", "text": "go"})
         while True:
             row = self.agent.read()
             if row.get("event") in ("execution.completed", "execution.failed"):
@@ -469,8 +477,7 @@ class M2AAgentTests(unittest.TestCase):
             ])
         self.provider.responses = responses
         self.create_session()
-        self.agent.send({"id": 13, "op": "session.prompt", "sessionID": "s1", "itemID": "steps", "text": "go"})
-        self.agent.read()
+        self.agent.request({"id": 13, "op": "session.prompt", "sessionID": "s1", "itemID": "steps", "text": "go"})
         terminal = None
         while True:
             row = self.agent.read()
@@ -645,21 +652,21 @@ class M2ALifecycleTests(unittest.TestCase):
     def test_active_interrupt_precedes_reply_and_discards_partial_span(self):
         self.provider.delay = 3
         self.create()
-        self.agent.send({"id": 2, "op": "session.prompt", "sessionID": "s", "itemID": "i", "text": "hello"})
-        self.agent.read()
-        self.assertEqual(self.agent.read()["event"], "execution.started")
-        self.agent.send({"id": 3, "op": "session.interrupt", "sessionID": "s"})
-        seen = []
-        while True:
-            row = self.agent.read()
-            seen.append(row)
-            if row.get("id") == 3:
-                break
-        interrupted = [i for i, row in enumerate(seen) if row.get("event") == "execution.interrupted"]
-        reply = next(i for i, row in enumerate(seen) if row.get("id") == 3)
-        self.assertTrue(interrupted)
-        self.assertLess(interrupted[0], reply)
-        history = self.agent.request({"id": 4, "op": "session.history", "sessionID": "s"})["result"]
+        self.agent.request({"id": 2, "op": "session.prompt", "sessionID": "s", "itemID": "i", "text": "hello"})
+        started = self.agent.event("execution.started", match=lambda row: row.get("sessionID") == "s" and row.get("itemID") == "i")
+        self.assertEqual(started["itemID"], "i")
+        reply = self.agent.request({"id": 3, "op": "session.interrupt", "sessionID": "s"})
+        self.assertEqual(reply["result"], {"interrupted": True})
+        self.assertTrue(reply["ok"])
+        self.agent.request({"id": 4, "op": "session.awaitIdle", "sessionID": "s"})
+        seen = list(self.agent.pending)
+        self.agent.pending.clear()
+        interrupted = next(row for row in seen if row.get("event") == "execution.interrupted" and row.get("periodID") == started["periodID"])
+        settled = next(row for row in seen if row.get("event") == "execution.period.settled" and row.get("periodID") == started["periodID"])
+        self.assertEqual(interrupted["reason"], "user")
+        self.assertEqual(settled["outcome"], "interrupted")
+        self.assertEqual(settled["reason"], "user")
+        history = self.agent.request({"id": 5, "op": "session.history", "sessionID": "s"})["result"]
         self.assertEqual([m["role"] for m in history["messages"]], ["user"])
         self.assertEqual(history["lastExecution"]["reason"], "user")
         time.sleep(3.1)
@@ -681,18 +688,17 @@ class M2ALifecycleTests(unittest.TestCase):
                     processes.append(agent)
                     agent.ready()
                     agent.request({"id": 1, "op": "session.create", "sessionID": "s"})
-                    agent.send({"id": 2, "op": "session.prompt", "sessionID": "s", "itemID": "shutdown", "text": "hello"})
-                    agent.read()
-                    agent.read()
+                    agent.request({"id": 2, "op": "session.prompt", "sessionID": "s", "itemID": "shutdown", "text": "hello"})
                     deadline = time.time() + 3
                     while not provider.requests and time.time() < deadline:
                         time.sleep(0.02)
                     if close_request:
-                        agent.send({"id": 3, "op": "close"})
-                        interrupted = agent.read()
-                        self.assertEqual(interrupted.get("event"), "execution.interrupted")
+                        reply = agent.request({"id": 3, "op": "close"})
+                        interrupted = agent.event("execution.interrupted", match=lambda row: row.get("itemID") == "shutdown")
+                        settled = agent.event("execution.period.settled", match=lambda row: row.get("sessionID") == "s")
                         self.assertEqual(interrupted.get("reason"), "shutdown")
-                        reply = agent.read()
+                        self.assertEqual(settled.get("outcome"), "interrupted")
+                        self.assertEqual(interrupted.get("periodID"), settled.get("periodID"))
                         self.assertEqual(reply["id"], 3)
                         self.assertIsNone(reply["result"])
                     else:
@@ -725,13 +731,15 @@ class M2ALifecycleTests(unittest.TestCase):
         conflict = self.agent.request({"id": 4, "op": "session.prompt", "sessionID": "other", "itemID": "global", "text": "two"})
         self.assertEqual(conflict["error"]["code"], "CONFLICT")
         self.provider.delay = 3
-        self.agent.send({"id": 5, "op": "session.resume", "sessionID": "s"})
-        self.agent.read()
-        self.assertEqual(self.agent.read()["event"], "execution.started")
-        busy = self.agent.request({"id": 6, "op": "session.prompt", "sessionID": "other", "itemID": "busy", "text": "busy"})
-        self.assertEqual(busy["error"]["code"], "BUSY")
+        self.agent.request({"id": 5, "op": "session.resume", "sessionID": "s"})
+        started = self.agent.event("execution.started", match=lambda row: row.get("sessionID") == "s" and row.get("itemID") == "global")
+        self.assertEqual(started["itemID"], "global")
+        admitted = self.agent.request({"id": 6, "op": "session.prompt", "sessionID": "other", "itemID": "busy", "text": "busy"})
+        self.assertTrue(admitted["ok"])
+        self.assertTrue(self.agent.request({"id": 10, "op": "session.execution.isActive", "sessionID": "other"})["result"])
         resume = self.agent.request({"id": 7, "op": "session.resume", "sessionID": "other"})
-        self.assertEqual(resume["error"]["code"], "BUSY")
+        self.assertTrue(resume["ok"])
+        self.agent.request({"id": 9, "op": "session.awaitIdle", "sessionID": "other"})
         history = self.agent.request({"id": 8, "op": "session.history", "sessionID": "other"})["result"]
         self.assertEqual(history["inbox"], [])
 
@@ -750,8 +758,7 @@ class M2ALifecycleTests(unittest.TestCase):
         oversized = "x" * 58000
         limit_error = None
         for index in range(12):
-            self.agent.send({"id": f"h-{index}", "op": "session.prompt", "sessionID": "s", "itemID": f"h-{index}", "text": oversized})
-            admitted = self.agent.read()
+            admitted = self.agent.request({"id": f"h-{index}", "op": "session.prompt", "sessionID": "s", "itemID": f"h-{index}", "text": oversized})
             if not admitted["ok"]:
                 limit_error = admitted["error"]["code"]
                 break
@@ -780,19 +787,17 @@ class M2ALifecycleTests(unittest.TestCase):
         history = restarted.request({"id": 4, "op": "session.history", "sessionID": "s"})["result"]
         self.assertEqual(history["inbox"], [{"itemID": "pending", "text": "first"}])
         self.assertEqual(self.provider.requests, [])
-        restarted.send({"id": 5, "op": "session.resume", "sessionID": "s"})
-        self.assertIsNone(restarted.read()["result"])
+        restarted.request({"id": 5, "op": "session.resume", "sessionID": "s"})
         while True:
             row = restarted.read()
-            if row.get("event") in ("execution.completed", "execution.failed"):
+            if row.get("event") == "execution.period.settled":
                 break
         self.assertEqual(len(self.provider.requests), 1)
 
     def test_restart_marks_inflight_interrupted_without_replay(self):
         self.provider.delay = 5
         self.create()
-        self.agent.send({"id": 2, "op": "session.prompt", "sessionID": "s", "itemID": "active", "text": "hello"})
-        self.agent.read()
+        self.agent.request({"id": 2, "op": "session.prompt", "sessionID": "s", "itemID": "active", "text": "hello"})
         self.agent.read()
         deadline = time.time() + 5
         while not self.provider.requests and time.time() < deadline:

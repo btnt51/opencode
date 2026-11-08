@@ -118,6 +118,21 @@ class Provider:
             time.sleep(0.01)
         raise AssertionError(f"provider request not observed for {marker} step {step}")
 
+    def wait_request_containing(self, content, role="user", timeout=5):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            for observed in self.request_log():
+                marker, step, body = observed
+                key = (marker, step)
+                if key in self.claimed_requests:
+                    continue
+                if any(message.get("role") == role and message.get("content") == content
+                       for message in body.get("messages", [])):
+                    self.claimed_requests.add(key)
+                    return observed
+            time.sleep(0.01)
+        raise AssertionError(f"provider request containing the public message was not observed: {content}")
+
     def open(self, marker):
         with self.lock:
             self.release.setdefault(marker, threading.Event()).set()
@@ -169,7 +184,7 @@ class JsonlProcess:
         self.reader = threading.Thread(target=self._read, daemon=True)
         self.reader.start()
         ready = self.next_line(timeout=70)
-        if ready != {"event": "ready", "protocol": "m2a/1"}:
+        if ready != {"event": "ready", "protocol": "m2a/2"}:
             raise AssertionError(f"unexpected readiness record: {ready!r}")
         self.next_id = 0
 
@@ -249,7 +264,7 @@ class HttpProcess:
         self.provider.children.append(self.process)
         line = self.process.stdout.readline()
         record = json.loads(line)
-        if record.get("event") != "ready" or record.get("protocol") != "m2b/1":
+        if record.get("event") != "ready" or record.get("protocol") != "m2b/2":
             raise AssertionError(f"unexpected HTTP readiness record: {record!r}")
         self.base = record["url"]
         self.port = int(self.base.rsplit(":", 1)[1])
@@ -364,7 +379,7 @@ class ParallelSessions(unittest.TestCase):
             time.sleep(0.01)
         self.fail("timed out waiting for the expected public JSONL event")
 
-    def test_two_sessions_and_capacity_release(self):
+    def test_distinct_session_prompt_queues_when_period_capacity_is_full(self):
         client = JsonlProcess(self.provider, self.db, self.directory, "--max-active-sessions", "2")
         for session in ("a", "b", "c"):
             self.assertTrue(client.command("session.create", sessionID=session)["ok"])
@@ -374,14 +389,20 @@ class ParallelSessions(unittest.TestCase):
         prompt_b = client.send("session.prompt", sessionID="b", itemID="b1", text="M2H-B")
         self.assertTrue(client.reply(prompt_b)[0]["ok"])
         self.provider.wait_request("M2H-B")
-        self.assertEqual(client.command("session.prompt", sessionID="c", itemID="c1", text="M2H-C")["error"]["code"], "BUSY")
-        self.assertEqual(client.command("session.prompt", sessionID="a", itemID="a2", text="M2H-A-SECOND", resume=False)["error"]["code"], "BUSY")
+        self.assertTrue(client.command("session.prompt", sessionID="c", itemID="c1", text="M2H-C")["ok"])
+        self.assertTrue(client.command("session.prompt", sessionID="a", itemID="a2", text="M2H-A-SECOND", resume=False)["ok"])
+        self.assertEqual(client.command("session.execution.active")["result"], ["a", "b", "c"])
         self.assertTrue(client.command("session.enqueue", sessionID="c", itemID="parked", text="M2H-C-PARK")["ok"])
-        self.assertEqual(client.command("session.inbox.list", sessionID="c")["result"], [{"itemID": "parked", "text": "M2H-C-PARK", "delivery": "queue"}])
+        self.assertEqual(client.command("session.inbox.list", sessionID="c")["result"], [
+            {"itemID": "c1", "text": "M2H-C", "delivery": "steer"},
+            {"itemID": "parked", "text": "M2H-C-PARK", "delivery": "queue"},
+        ])
         self.assertTrue(client.command("session.enqueue", sessionID="c", itemID="parked", text="replacement ignored")["ok"])
-        self.assertEqual(self.provider.count("M2H-C-PARK"), 0)
+        self.assertEqual(self.provider.count("M2H-C"), 0)
         self.provider.open("M2H-B")
         self.wait_terminal(client, "b", "b1", "completed")
+        self.provider.wait_request("M2H-C")
+        self.assertEqual(self.provider.count("M2H-C-PARK"), 0)
         a = client.command("session.history", sessionID="a")["result"]["lastExecution"]
         self.assertEqual(a["status"], "running")
         a_terminals = [
@@ -392,9 +413,11 @@ class ParallelSessions(unittest.TestCase):
             and record.get("event") in ("execution.completed", "execution.failed", "execution.interrupted")
         ]
         self.assertEqual(a_terminals, [])
-        self.assertEqual(self.provider.count("M2H-C-PARK"), 0)
-        self.assertTrue(client.command("session.resume", sessionID="c")["ok"])
-        self.provider.wait_request("M2H-C-PARK")
+        self.provider.open("M2H-C")
+        self.wait_terminal(client, "c", "c1", "completed")
+        parked_request = self.provider.wait_request_containing("M2H-C-PARK")
+        self.assertTrue(any(message.get("role") == "user" and message.get("content") == "M2H-C-PARK"
+                            for message in parked_request[2]["messages"]))
         self.provider.open("M2H-C-PARK")
         self.wait_terminal(client, "c", "parked", "completed")
         held_a = client.command("session.history", sessionID="a")["result"]["lastExecution"]
@@ -443,17 +466,18 @@ class ParallelSessions(unittest.TestCase):
             client.command("session.create", sessionID=session)
         client.command("session.prompt", sessionID="d1", itemID="one", text="M2H-DEFAULT")
         self.provider.wait_request("M2H-DEFAULT")
-        self.assertEqual(client.command("session.prompt", sessionID="d2", itemID="two", text="M2H-BLOCKED")["error"]["code"], "BUSY")
+        self.assertTrue(client.command("session.prompt", sessionID="d2", itemID="two", text="M2H-BLOCKED")["ok"])
+        self.assertEqual(client.command("session.execution.active")["result"], ["d1", "d2"])
         self.provider.open("M2H-DEFAULT")
         self.wait_terminal(client, "d1", "one", "completed")
         self.assertTrue(client.command("session.prompt", sessionID="d2", itemID="two", text="M2H-AFTERDEFAULT")["ok"])
-        self.provider.wait_request("M2H-AFTERDEFAULT")
-        self.provider.open("M2H-AFTERDEFAULT")
+        self.provider.wait_request("M2H-BLOCKED")
+        self.provider.open("M2H-BLOCKED")
         self.wait_terminal(client, "d2", "two", "completed")
         client.command("close")
         self.assertEqual(client.wait(timeout=10), 0)
 
-    def test_eight_slots_and_same_session_busy(self):
+    def test_eight_selected_periods_queue_ninth_distinct_session(self):
         client = JsonlProcess(self.provider, self.db, self.directory, "--max-active-sessions", "8")
         for i in range(9):
             self.assertTrue(client.command("session.create", sessionID=f"s{i}")["ok"])
@@ -463,8 +487,8 @@ class ParallelSessions(unittest.TestCase):
         for i in range(8):
             self.provider.wait_request(f"M2H-S{i}")
         ninth = client.command("session.prompt", sessionID="s8", itemID="i8", text="M2H-S8")
-        self.assertEqual(ninth["error"]["code"], "BUSY")
-        self.assertEqual(client.command("session.resume", sessionID="s0")["error"]["code"], "BUSY")
+        self.assertTrue(ninth["ok"])
+        self.assertEqual(client.command("session.execution.active")["result"], [f"s{i}" for i in range(9)])
         duplicate = client.command("session.prompt", sessionID="s0", itemID="i0", text="ignored")
         self.assertTrue(duplicate["ok"])
         self.assertEqual(self.provider.count("M2H-S0"), 1)
@@ -478,6 +502,9 @@ class ParallelSessions(unittest.TestCase):
             self.provider.open(f"M2H-S{i}")
         for i in range(8):
             self.wait_terminal(client, f"s{i}", f"i{i}", "completed")
+        self.provider.wait_request("M2H-S8")
+        self.provider.open("M2H-S8")
+        self.wait_terminal(client, "s8", "i8", "completed")
         client.command("close")
         self.assertEqual(client.wait(timeout=10), 0)
 
@@ -490,22 +517,151 @@ class ParallelSessions(unittest.TestCase):
         self.provider.wait_request("M2H-FAIL")
         client.command("session.prompt", sessionID="fb", itemID="fb1", text="M2H-INTERRUPT")
         self.provider.wait_request("M2H-INTERRUPT")
-        self.assertEqual(client.command("session.prompt", sessionID="fc", itemID="fc1", text="M2H-FULL")["error"]["code"], "BUSY")
+        queued = client.command("session.prompt", sessionID="fc", itemID="fc1", text="M2H-FULL")
+        self.assertTrue(queued["ok"])
+        self.assertEqual(client.command("session.execution.active")["result"], ["fa", "fb", "fc"])
         self.provider.open("M2H-FAIL")
         self.wait_terminal(client, "fa", "fa1", "failed")
-        self.assertEqual(client.command("session.prompt", sessionID="fc", itemID="fc2", text="M2H-AFTERFAIL")["ok"], True)
-        self.provider.wait_request("M2H-AFTERFAIL")
+        self.provider.wait_request("M2H-FULL")
         interrupted = client.command("session.interrupt", sessionID="fb")
         self.assertTrue(interrupted["ok"])
+        self.assertEqual(interrupted["result"], {"interrupted": True})
         _, interrupted_events = self.wait_terminal(client, "fb", "fb1", "interrupted")
         interrupted_event = next(event for event in interrupted_events if event.get("event") == "execution.interrupted")
         self.assertEqual(interrupted_event["reason"], "user")
         self.assertTrue(client.command("session.prompt", sessionID="fd", itemID="fd1", text="M2H-AFTERINTERRUPT")["ok"])
         self.provider.wait_request("M2H-AFTERINTERRUPT")
-        self.provider.open("M2H-AFTERFAIL")
+        self.provider.open("M2H-FULL")
         self.provider.open("M2H-AFTERINTERRUPT")
-        self.wait_terminal(client, "fc", "fc2", "completed")
+        self.wait_terminal(client, "fc", "fc1", "completed")
         self.wait_terminal(client, "fd", "fd1", "completed")
+        client.command("close")
+        self.assertEqual(client.wait(timeout=10), 0)
+
+    def test_limited_observer_does_not_claim_queued_session_intent(self):
+        server = HttpProcess(self.provider, self.db, self.directory, "--max-active-sessions", "1")
+        connection, events = server.events()
+        self.assertEqual(read_sse_frame(events)["event"], "connected")
+        observed = []
+        try:
+            def cmd(request_id, op, **fields):
+                return server.command({"id": request_id, "op": op, **fields})
+
+            status, reply = cmd("create", "session.create", sessionID="one")
+            self.assertEqual((status, reply["ok"]), (200, True))
+            status, queued_a = cmd("enqueue-a", "session.enqueue", sessionID="one", itemID="A", text="root A")
+            self.assertEqual((status, queued_a["result"]), (200, {"sessionID": "one", "itemID": "A"}))
+            status, queued_b = cmd("enqueue-b", "session.enqueue", sessionID="one", itemID="B", text="M2H-ROOT-B")
+            self.assertEqual((status, queued_b["result"]), (200, {"sessionID": "one", "itemID": "B"}))
+            status, drain = cmd("observer-drain", "session.drain", sessionID="one", maxItems=1)
+            self.assertEqual((status, drain["ok"], drain["result"]), (200, True, None))
+            request_a = self.provider.wait_request_containing("root A")
+            self.assertTrue(any(message.get("role") == "user" and message.get("content") == "root A"
+                                for message in request_a[2]["messages"]))
+            self.collect_sse_until(events, observed, lambda frame: frame.get("event") == "execution.started"
+                                   and frame.get("sessionID") == "one" and frame.get("itemID") == "A")
+            status, wake = cmd("input-wake", "session.wake", sessionID="one", scope="input")
+            self.assertEqual((status, wake["id"], wake["ok"]), (200, "input-wake", True))
+
+            self.provider.open("M2H-unknown")
+            self.collect_sse_until(events, observed, lambda frame: frame.get("event") == "execution.completed"
+                                   and frame.get("sessionID") == "one" and frame.get("itemID") == "A")
+            self.collect_sse_until(events, observed, lambda frame: frame.get("event") == "drain.stopped"
+                                   and frame.get("sessionID") == "one" and frame.get("drainID") == "observer-drain")
+            stop = next(frame for frame in observed if frame.get("event") == "drain.stopped"
+                        and frame.get("sessionID") == "one" and frame.get("drainID") == "observer-drain")
+            self.assertEqual((stop["delivered"], stop["reason"]), (1, "limit"))
+            self.collect_sse_until(events, observed, lambda frame: frame.get("event") == "execution.started"
+                                   and frame.get("sessionID") == "one" and frame.get("itemID") == "B")
+            period = next(frame for frame in observed if frame.get("event") == "execution.period.started"
+                          and frame.get("sessionID") == "one")
+            b_started = next(frame for frame in observed if frame.get("event") == "execution.started"
+                             and frame.get("sessionID") == "one" and frame.get("itemID") == "B")
+            self.assertEqual(b_started["periodID"], period["periodID"])
+            self.assertEqual(sum(frame.get("event") == "execution.period.started" and frame.get("sessionID") == "one"
+                                 for frame in observed), 1)
+            self.assertLess(
+                next(i for i, frame in enumerate(observed) if frame.get("event") == "drain.stopped"
+                     and frame.get("drainID") == "observer-drain"),
+                next(i for i, frame in enumerate(observed) if frame.get("event") == "execution.started"
+                     and frame.get("sessionID") == "one" and frame.get("itemID") == "B"),
+            )
+            request_b = self.provider.wait_request_containing("M2H-ROOT-B")
+            self.assertTrue(any(message.get("role") == "user" and message.get("content") == "M2H-ROOT-B"
+                                for message in request_b[2]["messages"]))
+            self.assertEqual(request_b[0], "M2H-ROOT-B")
+            self.assertEqual(request_b[1], 1)
+            running_status, running = cmd("history-b", "session.history", sessionID="one")
+            self.assertEqual((running_status, running["result"]["lastExecution"]["itemID"],
+                              running["result"]["lastExecution"]["status"]), (200, "B", "running"))
+
+            self.provider.open("M2H-ROOT-B")
+            self.collect_sse_until(events, observed, lambda frame: frame.get("event") == "execution.completed"
+                                   and frame.get("sessionID") == "one" and frame.get("itemID") == "B")
+            self.collect_sse_until(events, observed, lambda frame: frame.get("event") == "execution.period.settled"
+                                   and frame.get("sessionID") == "one")
+            idle_status, idle = cmd("idle-b", "session.awaitIdle", sessionID="one")
+            self.assertEqual((idle_status, idle["ok"], idle["result"]), (200, True, None))
+            self.assertEqual(sum(frame.get("event") == "execution.period.settled" and frame.get("sessionID") == "one"
+                                 for frame in observed), 1)
+            self.assertEqual(sum(frame.get("event") == "execution.started" and frame.get("sessionID") == "one"
+                                 and frame.get("itemID") == "A" for frame in observed), 1)
+            self.assertEqual(sum(frame.get("event") == "execution.started" and frame.get("sessionID") == "one"
+                                 and frame.get("itemID") == "B" for frame in observed), 1)
+            self.assertEqual(sum(frame.get("event") == "execution.completed" and frame.get("sessionID") == "one"
+                                 and frame.get("itemID") == "A" for frame in observed), 1)
+            self.assertEqual(sum(frame.get("event") == "execution.completed" and frame.get("sessionID") == "one"
+                                 and frame.get("itemID") == "B" for frame in observed), 1)
+            history_status, history = cmd("final-history", "session.history", sessionID="one")
+            self.assertEqual(history_status, 200)
+            self.assertEqual([message["content"] for message in history["result"]["messages"]
+                              if message.get("role") == "user"], ["root A", "M2H-ROOT-B"])
+            self.assertEqual(self.provider.count("M2H-unknown"), 1)
+            self.assertEqual(self.provider.count("M2H-ROOT-B"), 1)
+            self.assertEqual(cmd("close", "close")[0], 200)
+            self.assertEqual(server.wait(timeout=10), 0)
+        finally:
+            self.provider.open("M2H-unknown")
+            self.provider.open("M2H-ROOT-B")
+            if server.process.poll() is None:
+                server.process.kill()
+                server.wait(timeout=5)
+            connection.close()
+
+    def test_queued_reservation_interrupt_preserves_pending_input(self):
+        client = JsonlProcess(self.provider, self.db, self.directory, "--max-active-sessions", "2")
+        for session in ("qa", "qb", "qc"):
+            self.assertTrue(client.command("session.create", sessionID=session)["ok"])
+        client.command("session.prompt", sessionID="qa", itemID="qa1", text="M2H-QUEUE-A")
+        self.provider.wait_request("M2H-QUEUE-A")
+        client.command("session.prompt", sessionID="qb", itemID="qb1", text="M2H-QUEUE-B")
+        self.provider.wait_request("M2H-QUEUE-B")
+
+        queued = client.command("session.prompt", sessionID="qc", itemID="qc1", text="M2H-QUEUE-C")
+        self.assertTrue(queued["ok"])
+        self.assertEqual(client.command("session.execution.active")["result"], ["qa", "qb", "qc"])
+        before = client.command("session.history", sessionID="qc")["result"]
+
+        interrupted = client.command("session.interrupt", sessionID="qc")
+        self.assertTrue(interrupted["ok"])
+        self.assertEqual(interrupted["result"], {"interrupted": True})
+        after = client.command("session.history", sessionID="qc")["result"]
+        self.assertEqual(after["inbox"], before["inbox"])
+        self.assertEqual(after["messages"], before["messages"])
+        self.assertEqual(after["lastExecution"], before["lastExecution"])
+        self.assertEqual(client.command("session.execution.active")["result"], ["qa", "qb"])
+        self.assertFalse(any(
+            row.get("sessionID") == "qc" and row.get("event") in (
+                "execution.period.started", "execution.period.settled", "execution.started",
+                "execution.completed", "execution.failed", "execution.interrupted",
+            )
+            for row in client.observed()
+        ))
+
+        self.provider.open("M2H-QUEUE-A")
+        self.provider.open("M2H-QUEUE-B")
+        self.wait_terminal(client, "qa", "qa1", "completed")
+        self.wait_terminal(client, "qb", "qb1", "completed")
         client.command("close")
         self.assertEqual(client.wait(timeout=10), 0)
 
@@ -522,9 +678,9 @@ class ParallelSessions(unittest.TestCase):
         self.provider.wait_request("M2H-ROOT-TOOL")
         self.assertEqual(client.command("session.prompt", sessionID="other", itemID="other-item", text="M2H-OTHER-TOOL")["ok"], True)
         self.provider.wait_request("M2H-OTHER-TOOL")
-        self.assertEqual(client.command("session.prompt", sessionID="queued", itemID="q", text="M2H-QUEUE", resume=False)["error"]["code"], "BUSY")
+        self.assertTrue(client.command("session.prompt", sessionID="queued", itemID="q", text="M2H-QUEUE", resume=False)["ok"])
         self.assertTrue(client.command("session.enqueue", sessionID="queued", itemID="q", text="M2H-QUEUE")["ok"])
-        self.assertEqual(client.command("session.steer", sessionID="queued", itemID="q2", text="M2H-NO-SLOT")["error"]["code"], "BUSY")
+        self.assertTrue(client.command("session.enqueue", sessionID="queued", itemID="q2", text="M2H-NO-WAKE")["ok"])
         self.assertTrue(client.command("session.steer", sessionID="root", itemID="steer1", text="M2H-STEERED")["ok"])
         self.assertTrue(client.command("session.steer", sessionID="root", itemID="steer1", text="replacement ignored")["ok"])
         self.assertEqual(client.command("session.inbox.update", sessionID="root", itemID="steer1", delivery="queue")["ok"], True)
@@ -545,20 +701,59 @@ class ParallelSessions(unittest.TestCase):
         root_events = [r for r in records if isinstance(r, dict) and r.get("sessionID") == "root" and r.get("itemID") == "root-item"]
         self.assertEqual(sum(r.get("event") == "execution.completed" for r in root_events), 1)
         self.assertEqual(sum(r.get("event") == "execution.failed" for r in root_events), 0)
-        promoted = next(event for event in root_events if event.get("event") == "inbox.promoted")
-        self.assertEqual(promoted["itemIDs"], ["steer1"])
-        self.assertEqual(promoted["afterStep"], 1)
+        promotions = [event for event in root_events if event.get("event") == "inbox.promoted"]
+        initial_root = next(event for event in promotions if event.get("itemIDs") == ["root-item"])
+        self.assertEqual(initial_root["afterStep"], 0)
+        steered = next(event for event in promotions if event.get("itemIDs") == ["steer1"])
+        self.assertEqual(steered["afterStep"], 1)
         self.assertTrue(any(event.get("event") == "tool.completed" and event.get("step") == 1 for event in root_events))
         self.assertTrue(any(event.get("event") == "text.delta" and event.get("step") == 2 for event in root_events))
         history = client.command("session.history", sessionID="root")["result"]
         self.assertEqual(history["lastExecution"]["steps"], 2)
         self.assertEqual(history["lastExecution"]["status"], "completed")
         self.assertEqual(len(self.provider.histories["M2H-ROOT-TOOL"]), 2)
-        self.assertEqual(client.command("session.interrupt", sessionID="root")["ok"], True)
+        interrupted = client.command("session.interrupt", sessionID="root")
+        self.assertEqual(interrupted["result"], {"interrupted": False})
         self.assertTrue(client.command("session.inbox.cancel", sessionID="queued", itemID="q")["ok"])
         self.assertTrue(client.command("session.prompt", sessionID="queued", itemID="q2", text="M2H-FREED")["ok"])
-        self.provider.wait_request("M2H-FREED")
-        self.provider.open("M2H-FREED")
+        queued_history = client.command("session.history", sessionID="queued")["result"]
+        self.assertEqual([item for item in queued_history["inbox"] if item["itemID"] == "q2"],
+                         [{"itemID": "q2", "text": "M2H-NO-WAKE"}])
+        self.assertEqual(self.provider.count("M2H-NO-WAKE"), 0)
+        resume_id = client.send("session.resume", sessionID="queued")
+        queued_request = self.provider.wait_request("M2H-NO-WAKE")
+        self.assertTrue(any(message.get("role") == "user" and message.get("content") == "M2H-NO-WAKE"
+                            for message in queued_request[2]["messages"]))
+        self.provider.open("M2H-NO-WAKE")
+        resume_reply, _ = client.reply(resume_id)
+        resume_public = {
+            "id": resume_reply.get("id"),
+            "ok": resume_reply.get("ok"),
+            "error": {
+                "code": resume_reply.get("error", {}).get("code"),
+                "message": resume_reply.get("error", {}).get("message"),
+            },
+            "result": resume_reply.get("result"),
+        }
+        self.assertEqual(resume_reply.get("id"), resume_id, resume_public)
+        self.assertFalse(resume_reply.get("ok"), resume_public)
+        self.assertEqual(resume_reply.get("error", {}).get("code"), "PROVIDER_PROTOCOL", resume_public)
+        self.wait_terminal(client, "queued", "q2", "failed")
+        queued_events = [event for event in client.observed()
+                         if isinstance(event, dict) and event.get("sessionID") == "queued"
+                         and event.get("itemID") == "q2"]
+        self.assertEqual(sum(event.get("event") == "execution.started" for event in queued_events), 1)
+        failures = [event for event in queued_events if event.get("event") == "execution.failed"]
+        self.assertEqual(len(failures), 1)
+        self.assertEqual(failures[0]["code"], "PROVIDER_PROTOCOL")
+        queued_history = client.command("session.history", sessionID="queued")["result"]
+        self.assertEqual((queued_history["lastExecution"]["itemID"], queued_history["lastExecution"]["status"]),
+                         ("q2", "failed"))
+        user_contents = [message.get("content") for message in queued_history["messages"]
+                         if message.get("role") == "user"]
+        self.assertEqual(user_contents.count("M2H-NO-WAKE"), 1)
+        self.assertNotIn("M2H-FREED", user_contents)
+        self.assertEqual(self.provider.count("M2H-NO-WAKE"), 1)
         client.command("close")
         self.assertEqual(client.wait(timeout=10), 0)
 
@@ -586,7 +781,11 @@ class ParallelSessions(unittest.TestCase):
             self.assertEqual(drain_b.result(timeout=5), (200, {"id": "shared", "ok": True, "result": None}))
         self.provider.wait_request("M2H-HA", step=1)
         self.provider.wait_request("M2H-HB", step=1)
-        self.assertEqual(cmd("probe", "session.drain", sessionID="hc", maxItems=1)[0], 409)
+        self.assertEqual(cmd(44, "session.drain", sessionID="hc", maxItems=1),
+                         (200, {"id": 44, "ok": True, "result": None}))
+        status, conflict = cmd("probe", "session.drain", sessionID="hc", maxItems=1)
+        self.assertEqual(status, 409)
+        self.assertEqual(conflict["error"]["code"], "CONFLICT")
         self.assertEqual(cmd("rejected", "session.drain", sessionID="ha", maxItems=1)[0], 409)
         self.assertEqual(cmd(10, "session.history", sessionID="hb")[0], 200)
         self.assertEqual(cmd(11, "session.inbox.list", sessionID="hc")[1]["result"], [
@@ -595,7 +794,8 @@ class ParallelSessions(unittest.TestCase):
         self.assertEqual(self.provider.count("M2H-HC"), 0)
         self.provider.open("M2H-HB")
         observed = []
-        self.collect_sse_until(events, observed, lambda frame: frame.get("event") == "drain.stopped" and frame.get("sessionID") == "hb")
+        self.collect_sse_until(events, observed, lambda frame: frame.get("event") == "drain.stopped"
+                               and frame.get("sessionID") == "hb" and frame.get("drainID") == "shared")
         b_events = [event for event in observed if event.get("sessionID") == "hb"]
         self.assertEqual(sum(event.get("event") == "drain.started" for event in b_events), 1)
         self.assertEqual(sum(event.get("event") == "drain.stopped" for event in b_events), 1)
@@ -604,6 +804,9 @@ class ParallelSessions(unittest.TestCase):
         self.assertEqual(b_stop["delivered"], 1)
         self.assertEqual(b_stop["reason"], "limit")
         self.assertLess(b_events.index(next(event for event in b_events if event.get("event") == "execution.completed")), b_events.index(b_stop))
+        self.provider.wait_request("M2H-HC", step=1)
+        self.assertEqual(self.provider.count("M2H-HC"), 1)
+        self.assertEqual(cmd(14, "session.inbox.list", sessionID="hc")[1]["result"], [])
         self.assertEqual(cmd(12, "session.inbox.list", sessionID="hb")[1]["result"], [
             {"itemID": "hbB2", "text": "M2H-HB B2", "delivery": "queue"},
         ])
@@ -612,17 +815,11 @@ class ParallelSessions(unittest.TestCase):
         self.assertEqual(b_history["lastExecution"]["steps"], 1)
         self.assertEqual(b_history["lastExecution"]["status"], "completed")
         self.assertEqual(self.provider.count("M2H-HB"), 1)
-        self.assertEqual(cmd(14, "session.inbox.list", sessionID="hc")[1]["result"], [
-            {"itemID": "hcC1", "text": "M2H-HC C1", "delivery": "queue"},
-        ])
-        self.assertEqual(self.provider.count("M2H-HC"), 0)
-        self.assertEqual(cmd(44, "session.drain", sessionID="hc", maxItems=1)[0], 200)
-        self.provider.wait_request("M2H-HC", step=1)
-        self.assertEqual(self.provider.count("M2H-HC"), 1)
         self.provider.open("M2H-HA")
         a_second = self.provider.wait_request("M2H-HA", step=2)
         self.assertTrue(any(message.get("content") == "M2H-HA A2" for message in a_second[2]["messages"]))
-        self.collect_sse_until(events, observed, lambda frame: frame.get("event") == "drain.stopped" and frame.get("sessionID") == "ha")
+        self.collect_sse_until(events, observed, lambda frame: frame.get("event") == "drain.stopped"
+                               and frame.get("sessionID") == "ha" and frame.get("drainID") == "shared")
         a_events = [event for event in observed if event.get("sessionID") == "ha"]
         self.assertEqual(sum(event.get("event") == "drain.started" for event in a_events), 1)
         a_stop = next(event for event in a_events if event.get("event") == "drain.stopped")
@@ -644,7 +841,8 @@ class ParallelSessions(unittest.TestCase):
         self.assertEqual(self.provider.count("M2H-HA"), 2)
         self.assertFalse(any("M2H-HB" in json.dumps(body) for _, _, body in self.provider.request_log() if body["messages"] and any(message.get("content") == "M2H-HA A2" for message in body["messages"])))
         self.provider.open("M2H-HC")
-        self.collect_sse_until(events, observed, lambda frame: frame.get("event") == "drain.stopped" and frame.get("sessionID") == "hc")
+        self.collect_sse_until(events, observed, lambda frame: frame.get("event") == "drain.stopped"
+                               and frame.get("sessionID") == "hc" and frame.get("drainID") == 44)
         c_events = [event for event in observed if event.get("sessionID") == "hc"]
         self.assertEqual(sum(event.get("event") == "drain.started" for event in c_events), 1)
         self.assertEqual(sum(event.get("event") == "drain.stopped" for event in c_events), 1)

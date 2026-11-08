@@ -398,7 +398,7 @@ class RecoveryTests(unittest.TestCase):
 
     def test_defaults_are_inert_and_managed_recovery_records_notice(self):
         first = self.agent("--recovery-max-attempts", "10")
-        self.assertEqual(first.ready, {"event": "ready", "protocol": "m2a/1"})
+        self.assertEqual(first.ready, {"event": "ready", "protocol": "m2a/2"})
         self.assertTrue(first.command({"id": "c", "op": "session.create", "sessionID": "s"})["ok"])
         self.assertTrue(first.command({"id": "p", "op": "session.prompt", "sessionID": "s", "itemID": "root", "text": "first", "resume": True})["ok"])
         request = self.provider.next_request()
@@ -450,7 +450,7 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaises(queue.Empty):
             self.provider.requests.get(timeout=0.1)
         default = self.agent()
-        self.assertEqual(default.ready["protocol"], "m2a/1")
+        self.assertEqual(default.ready["protocol"], "m2a/2")
         default.command({"id": "close", "op": "close"})
         self.assertEqual(default.wait_exit(), 0)
 
@@ -591,6 +591,7 @@ class RecoveryTests(unittest.TestCase):
     def test_http_recovery_busy_controls_and_named_interrupt(self):
         first = Serve(self.root, self.provider)
         self.assertEqual(first.command({"id": "create", "op": "session.create", "sessionID": "s"})[0], 200)
+        self.assertEqual(first.command({"id": "create-idle-probe", "op": "session.create", "sessionID": "idle-probe"})[0], 200)
         self.assertEqual(first.command({"id": "prompt", "op": "session.prompt", "sessionID": "s", "itemID": "root", "text": "work"})[0], 200)
         original = self.provider.next_request()
         first.wait_event("text.delta", "s", "root")
@@ -598,24 +599,84 @@ class RecoveryTests(unittest.TestCase):
 
         recovered = Serve(self.root, self.provider, "--restart-recovery", "managed")
         running = self.provider.next_request()
-        self.assertEqual(recovered.command({"id": 501, "op": "session.resume", "sessionID": "s"})[1]["error"]["code"], "BUSY")
-        self.assertEqual(recovered.command({"id": "drain", "op": "session.drain", "sessionID": "s"})[1]["error"]["code"], "BUSY")
-        self.assertEqual(recovered.command({"id": "prompt-admit-only", "op": "session.prompt", "sessionID": "s",
-                                            "itemID": "busy-prompt", "text": "admit only", "resume": False})[1]["error"]["code"], "BUSY")
+        resumed = queue.Queue()
+        waiter = threading.Thread(target=lambda: resumed.put(
+            recovered.command({"id": 501, "op": "session.resume", "sessionID": "s"})
+        ))
+        waiter.start()
+        drain_status, drain_reply = recovered.command({"id": "drain", "op": "session.drain", "sessionID": "s"})
+        self.assertEqual((drain_status, drain_reply["ok"], drain_reply["result"]), (200, True, None))
+        empty_stop = recovered.wait_event("drain.stopped", "s")
+        self.assertEqual((empty_stop["drainID"], empty_stop["delivered"], empty_stop["reason"]),
+                         ("drain", 0, "empty"))
+        prompt_status, prompt_reply = recovered.command({"id": "prompt-admit-only", "op": "session.prompt", "sessionID": "s",
+                                                          "itemID": "busy-prompt", "text": "admit only", "resume": False})
+        self.assertEqual((prompt_status, prompt_reply["result"]), (200, {"sessionID": "s", "itemID": "busy-prompt"}))
+        with self.assertRaises(queue.Empty):
+            self.provider.requests.get(timeout=0.2)
         self.assertEqual(recovered.command({"id": "read", "op": "session.history", "sessionID": "s"})[0], 200)
         self.assertEqual(recovered.command({"id": "enqueue", "op": "session.enqueue", "sessionID": "s", "itemID": "later", "text": "later"})[0], 200)
         status, listing = recovered.command({"id": "list", "op": "session.inbox.list", "sessionID": "s"})
         self.assertEqual(status, 200)
-        self.assertEqual(listing["result"][0]["itemID"], "later")
+        self.assertEqual([item["itemID"] for item in listing["result"]], ["busy-prompt", "later"])
         self.assertEqual(recovered.command({"id": "cancel", "op": "session.inbox.cancel", "sessionID": "s", "itemID": "later"})[0], 200)
         self.assertEqual(recovered.command({"id": "enqueue-keep", "op": "session.enqueue", "sessionID": "s", "itemID": "keep", "text": "keep"})[0], 200)
-        self.assertEqual(recovered.command({"id": "interrupt", "op": "session.interrupt", "sessionID": "s"})[0], 200)
+
+        idle_results = queue.Queue()
+        idle_threads = []
+
+        def wait_until_idle(request_id):
+            try:
+                result = recovered.command({"id": request_id, "op": "session.awaitIdle", "sessionID": "s"})
+            except Exception as error:
+                idle_results.put((request_id, error))
+                return
+            idle_results.put((request_id, result))
+
+        for number in range(7):
+            request_id = f"await-idle-{number}"
+            thread = threading.Thread(target=wait_until_idle, args=(request_id,))
+            idle_threads.append(thread)
+            thread.start()
+
+        deadline = time.monotonic() + 5
+        while True:
+            probe_status, probe_reply = recovered.command(
+                {"id": f"idle-witness-{time.monotonic_ns()}", "op": "session.awaitIdle", "sessionID": "idle-probe"}
+            )
+            if probe_status == 409:
+                self.assertEqual(probe_reply["error"]["code"], "BUSY")
+                break
+            self.assertEqual((probe_status, probe_reply["ok"], probe_reply["result"]), (200, True, None))
+            if time.monotonic() >= deadline:
+                self.fail("public idle await witness did not observe all eight recovered waiters")
+            time.sleep(0.01)
+
+        interrupt_status, interrupt_reply = recovered.command({"id": "interrupt", "op": "session.interrupt", "sessionID": "s"})
+        self.assertEqual((interrupt_status, interrupt_reply["result"]), (200, {"interrupted": True}))
         interrupted = recovered.wait_event("execution.interrupted", "s", "root")
         self.assertEqual(interrupted["reason"], "user")
+        settled = recovered.wait_event("execution.period.settled", "s")
+        self.assertEqual((settled["outcome"], settled["code"], settled["reason"]), ("interrupted", None, "user"))
+        resume_status, resume_reply = resumed.get(timeout=10)
+        waiter.join(timeout=2)
+        self.assertFalse(waiter.is_alive())
+        self.assertEqual((resume_status, resume_reply["error"]["code"]), (409, "INTERRUPTED"))
+        for thread in idle_threads:
+            thread.join(timeout=10)
+            self.assertFalse(thread.is_alive())
+        self.assertEqual(idle_results.qsize(), 7)
+        results = [idle_results.get_nowait() for _ in range(7)]
+        self.assertEqual({request_id for request_id, _ in results}, {f"await-idle-{number}" for number in range(7)})
+        for request_id, result in results:
+            self.assertTrue(request_id.startswith("await-idle-"))
+            self.assertFalse(isinstance(result, Exception), str(result))
+            status, reply = result
+            self.assertEqual((status, reply["ok"], reply["result"]), (200, True, None))
         history = recovered.command({"id": "history", "op": "session.history", "sessionID": "s"})[1]["result"]
         self.assertEqual(history["lastExecution"]["status"], "interrupted")
         self.assertEqual(history["lastExecution"]["reason"], "user")
-        self.assertEqual(history["inbox"][0]["itemID"], "keep")
+        self.assertEqual([item["itemID"] for item in history["inbox"]], ["busy-prompt", "keep"])
         with self.assertRaises(queue.Empty):
             self.provider.requests.get(timeout=0.3)
         self.assertEqual(recovered.command({"id": "close", "op": "close"})[0], 200)
@@ -780,14 +841,16 @@ class RecoveryTests(unittest.TestCase):
 
         busy = recovered.command({"id": "new-d", "op": "session.create", "sessionID": "d"})
         self.assertTrue(busy["ok"])
-        busy = recovered.command({"id": "new-prompt", "op": "session.prompt", "sessionID": "d", "itemID": "d-root", "text": "new work"})
-        self.assertEqual(busy["error"]["code"], "BUSY")
+        queued = recovered.command({"id": "new-prompt", "op": "session.prompt", "sessionID": "d", "itemID": "d-root", "text": "new work"})
+        self.assertEqual(queued["result"], {"sessionID": "d", "itemID": "d-root"})
+        self.assertEqual(recovered.command({"id": "active-d", "op": "session.execution.isActive", "sessionID": "d"})["result"], True)
         waiting = next(session for session in ["a", "b", "c"] if session != started["sessionID"])
         waiting_root = waiting + "-root"
         self.assertTrue(recovered.command({"id": "interrupt-waiting", "op": "session.interrupt", "sessionID": waiting})["ok"])
         interrupted_events, interrupted_history = self.event_and_history(recovered, waiting, waiting_root, "execution.interrupted")
         interrupted = next(event for event in interrupted_events if event.get("event") == "execution.interrupted")
         self.assertEqual(interrupted["reason"], "user")
+        self.assertIsNone(interrupted.get("periodID"))
         self.assertEqual(interrupted_history["lastExecution"]["reason"], "user")
         with self.assertRaises(queue.Empty):
             self.provider.requests.get(timeout=0.25)
@@ -807,6 +870,17 @@ class RecoveryTests(unittest.TestCase):
         self.provider.release(next_request)
         _, second_history = self.event_and_history(recovered, second_session, second_session + "-root", "execution.completed")
         self.assertEqual(second_history["lastExecution"]["status"], "completed")
+        period = recovered.line(timeout=8)
+        while period.get("event") != "execution.period.started" or period.get("sessionID") != "d":
+            period = recovered.line(timeout=8)
+        root = recovered.line(timeout=8)
+        while root.get("event") != "execution.started" or root.get("sessionID") != "d":
+            root = recovered.line(timeout=8)
+        self.assertEqual(root["periodID"], period["periodID"])
+        queued_request = self.provider.next_request()
+        self.provider.release(queued_request)
+        _, queued_history = self.event_and_history(recovered, "d", "d-root", "execution.completed")
+        self.assertEqual(queued_history["lastExecution"]["status"], "completed")
         recovered.command({"id": "close", "op": "close"})
         recovered.wait_exit()
         for request in held:
@@ -987,6 +1061,13 @@ class RecoveryTests(unittest.TestCase):
         first.command({"id": "create", "op": "session.create", "sessionID": "s"})
         first.command({"id": "prompt", "op": "session.prompt", "sessionID": "s", "itemID": "root", "text": "budget root"})
 
+        promoted = first.line(timeout=8)
+        while (promoted.get("event") != "inbox.promoted" or promoted.get("sessionID") != "s"
+               or promoted.get("itemID") != "root" or promoted.get("afterStep") != 0):
+            promoted = first.line(timeout=8)
+        self.assertEqual(promoted["itemIDs"], ["root"])
+        promotion_events = [promoted]
+
         for number in range(1, 125):
             request = self.provider.next_request()
             self.assertEqual(request["number"], number)
@@ -997,10 +1078,18 @@ class RecoveryTests(unittest.TestCase):
             self.provider.release(request)
             if number % 4 == 0:
                 promoted = first.line(timeout=8)
-                while promoted.get("event") != "inbox.promoted" or promoted.get("sessionID") != "s":
+                while True:
+                    if (promoted.get("event") == "inbox.promoted" and promoted.get("sessionID") == "s"
+                            and promoted.get("itemID") == "root"):
+                        self.assertEqual(promoted["afterStep"], number)
+                        promotion_events.append(promoted)
+                        break
                     promoted = first.line(timeout=8)
                 self.assertEqual(promoted["afterStep"], number)
                 self.assertEqual(promoted["itemIDs"], [f"steer-{number // 4:02d}"])
+
+        self.assertEqual([event["itemIDs"] for event in promotion_events],
+                         [["root"], *[[f"steer-{number:02d}"] for number in range(1, 32)]])
 
         abandoned = self.provider.next_request()
         self.assertEqual(abandoned["number"], 125)
@@ -1021,25 +1110,69 @@ class RecoveryTests(unittest.TestCase):
         self.provider.release(last)
         final = self.provider.next_request()
         self.assertEqual(final["number"], 128)
-        self.wait_step_delta(recovered, "s", "root", 128)
+        root_step = self.wait_step_delta(recovered, "s", "root", 128)
+        original_period = root_step["periodID"]
         self.assertTrue(recovered.command({"id": "admit-over-budget", "op": "session.steer", "sessionID": "s",
                                            "itemID": "steer-32", "text": "over budget"})["ok"])
+        original_running = recovered.command({"id": "root-snapshot", "op": "session.history", "sessionID": "s"})["result"]
+        self.assertEqual(original_running["lastExecution"]["itemID"], "root")
+        self.assertEqual(original_running["lastExecution"]["steps"], 128)
+        original_tool_pairs = [message for message in original_running["messages"] if message.get("role") == "tool"]
+        self.assertEqual(len(original_tool_pairs), 95)
         self.provider.release(final)
         failure = None
-        while failure is None:
+        deadline = time.monotonic() + 20
+        while failure is None and time.monotonic() < deadline:
             event = recovered.line(timeout=8)
             if event.get("event") == "execution.failed" and event.get("sessionID") == "s" and event.get("itemID") == "root":
                 failure = event
+        self.assertIsNotNone(failure, f"root lifecycle={ [event for event in recovered.received if event.get('sessionID') == 's' and event.get('itemID') == 'root'] }")
         self.assertEqual(failure["code"], "LIMIT_EXCEEDED")
-        history = recovered.command({"id": "history", "op": "session.history", "sessionID": "s"})["result"]
-        self.assertEqual(history["lastExecution"]["status"], "failed")
-        self.assertEqual(history["lastExecution"]["steps"], 128)
-        self.assertEqual([message["itemID"] for message in history["messages"] if message.get("role") == "user"],
+        self.assertEqual(failure["periodID"], original_period)
+        self.assertEqual([message["itemID"] for message in original_running["messages"] if message.get("role") == "user"],
                          ["root"] + [f"steer-{n:02d}" for n in range(1, 32)])
-        self.assertEqual(sum(message.get("role") == "tool" for message in history["messages"]), 95)
-        self.assertEqual(history["inbox"][-1]["itemID"], "steer-32")
-        with self.assertRaises(queue.Empty):
-            self.provider.requests.get(timeout=0.3)
+        self.assertEqual(len(original_tool_pairs), 95)
+        self.assertEqual(original_running["inbox"][-1]["itemID"], "steer-32")
+        successor = self.provider.next_request(timeout=10)
+        self.assertEqual(successor["number"], 129)
+        self.assertEqual(successor["body"]["tool_choice"], "auto")
+        self.assertTrue(any(message.get("role") == "user" and message.get("content") == "continue budget"
+                            for message in successor["body"]["messages"]))
+        successor_started = None
+        deadline = time.monotonic() + 10
+        while successor_started is None and time.monotonic() < deadline:
+            event = recovered.line(timeout=8)
+            if event.get("event") == "execution.started" and event.get("sessionID") == "s" and event.get("itemID") == "steer-32":
+                successor_started = event
+        self.assertIsNotNone(successor_started, f"successor lifecycle={ [event for event in recovered.received if event.get('sessionID') == 's'] }")
+        successor_period = successor_started["periodID"]
+        self.assertNotEqual(successor_period, original_period)
+        successor_tool = None
+        deadline = time.monotonic() + 10
+        self.provider.release(successor)
+        while successor_tool is None and time.monotonic() < deadline:
+            event = recovered.line(timeout=8)
+            if event.get("event") == "tool.completed" and event.get("sessionID") == "s" and event.get("itemID") == "steer-32" and event.get("step") == 1:
+                successor_tool = event
+        self.assertIsNotNone(successor_tool)
+        for expected_number in range(130, 133):
+            request = self.provider.next_request(timeout=10)
+            self.assertEqual(request["number"], expected_number)
+            self.assertTrue(any(message.get("role") == "user" and message.get("content") == "continue budget"
+                                for message in request["body"]["messages"]))
+            self.provider.release(request)
+        completed = False
+        deadline = time.monotonic() + 10
+        while not completed and time.monotonic() < deadline:
+            event = recovered.line(timeout=8)
+            completed = event.get("event") == "execution.completed" and event.get("sessionID") == "s" and event.get("itemID") == "steer-32"
+        self.assertTrue(completed)
+        self.assertEqual(recovered.command({"id": "idle", "op": "session.awaitIdle", "sessionID": "s"})["ok"], True)
+        self.assertEqual(self.provider.request_count, 132)
+        failure_index = recovered.received.index(failure)
+        self.assertFalse(any(event.get("event") in ("text.delta", "tool.completed") and event.get("sessionID") == "s"
+                             and event.get("itemID") == "root" and event.get("periodID") == original_period
+                             for event in recovered.received[failure_index + 1:]))
         recovered.command({"id": "close", "op": "close"})
         recovered.wait_exit()
 
@@ -1148,27 +1281,72 @@ class RecoveryTests(unittest.TestCase):
         recovered = self.agent("--restart-recovery", "managed", max_steps="4", tool_policy="none")
         third_request = self.provider.next_request()
         self.assertEqual(third_request["number"], 3)
-        self.wait_step_delta(recovered, "s", "root", 3)
+        root_step = self.wait_step_delta(recovered, "s", "root", 3)
+        original_period = root_step["periodID"]
         provider_inputs = [message["content"] for message in third_request["body"]["messages"] if message.get("role") == "user"]
         self.assertEqual(provider_inputs, ["root input", *promoted_ids])
+        original_running = recovered.command({"id": "root-snapshot", "op": "session.history", "sessionID": "s"})["result"]
+        self.assertEqual(original_running["lastExecution"]["itemID"], "root")
+        self.assertEqual(original_running["lastExecution"]["steps"], 3)
+        captured_events = recovered.received
         self.assertTrue(recovered.command({"id": "admit-thirty-three", "op": "session.steer", "sessionID": "s",
                                            "itemID": "user-33", "text": "user 33"})["ok"])
+        # The loopback provider gates every response and has already selected its deterministic text response.
         self.provider.release(third_request)
         failure = None
-        while failure is None:
+        deadline = time.monotonic() + 20
+        while failure is None and time.monotonic() < deadline:
             event = recovered.line(timeout=8)
             if event.get("event") == "execution.failed" and event.get("sessionID") == "s" and event.get("itemID") == "root":
                 failure = event
+        self.assertIsNotNone(failure, f"root lifecycle={ [event for event in recovered.received if event.get('sessionID') == 's' and event.get('itemID') == 'root'] }")
         self.assertEqual(failure["code"], "LIMIT_EXCEEDED")
-        with self.assertRaises(queue.Empty):
-            self.provider.requests.get(timeout=0.3)
-        history = recovered.command({"id": "history", "op": "session.history", "sessionID": "s"})["result"]
-        self.assertEqual(history["lastExecution"]["steps"], 3)
-        self.assertEqual([message["itemID"] for message in history["messages"] if message.get("role") == "user"], ["root", *promoted_ids])
-        self.assertNotIn("user 33", json.dumps(history["messages"]))
-        self.assertEqual(history["inbox"][-1], {"itemID": "user-33", "text": "user 33"})
-        inbox = recovered.command({"id": "inbox-list", "op": "session.inbox.list", "sessionID": "s"})["result"]
-        self.assertEqual(inbox[-1], {"itemID": "user-33", "text": "user 33", "delivery": "steer"})
+        self.assertEqual(failure["periodID"], original_period)
+        self.assertEqual([message["itemID"] for message in original_running["messages"] if message.get("role") == "user"], ["root", *promoted_ids])
+        successor = self.provider.next_request(timeout=10)
+        self.assertEqual(successor["number"], 4)
+        self.assertEqual(successor["body"]["tool_choice"], "none")
+        self.assertIn("user 33", [message["content"] for message in successor["body"]["messages"] if message.get("role") == "user"])
+        successor_started = None
+        deadline = time.monotonic() + 10
+        while successor_started is None and time.monotonic() < deadline:
+            event = recovered.line(timeout=8)
+            if event.get("event") == "execution.started" and event.get("sessionID") == "s" and event.get("itemID") == "user-33":
+                successor_started = event
+        self.assertIsNotNone(successor_started)
+        successor_period = successor_started["periodID"]
+        self.assertNotEqual(successor_period, original_period)
+        successor_delta = None
+        deadline = time.monotonic() + 10
+        self.provider.release(successor)
+        while successor_delta is None and time.monotonic() < deadline:
+            event = recovered.line(timeout=8)
+            if event.get("event") == "text.delta" and event.get("sessionID") == "s" and event.get("itemID") == "user-33" and event.get("step") == 1:
+                successor_delta = event
+        self.assertIsNotNone(successor_delta)
+        completed = False
+        deadline = time.monotonic() + 10
+        while not completed and time.monotonic() < deadline:
+            event = recovered.line(timeout=8)
+            completed = event.get("event") == "execution.completed" and event.get("sessionID") == "s" and event.get("itemID") == "user-33"
+        self.assertTrue(completed)
+        self.assertEqual(recovered.command({"id": "idle", "op": "session.awaitIdle", "sessionID": "s"})["ok"], True)
+        self.assertEqual(self.provider.request_count, 4)
+        successor_promotions = [event for event in captured_events
+                                if event.get("event") == "inbox.promoted" and event.get("sessionID") == "s"
+                                and event.get("itemID") == "user-33" and event.get("periodID") == successor_period]
+        self.assertEqual(len(successor_promotions), 1)
+        self.assertEqual((successor_promotions[0]["itemIDs"], successor_promotions[0]["afterStep"]), (["user-33"], 0))
+        completed_history = recovered.command({"id": "after-successor", "op": "session.history", "sessionID": "s"})["result"]
+        self.assertEqual(completed_history["lastExecution"]["steps"], 1)
+        self.assertEqual([message["itemID"] for message in completed_history["messages"] if message.get("role") == "user"],
+                         ["root", *promoted_ids, "user-33"])
+        self.assertFalse(any(event.get("event") == "inbox.promoted" and event.get("sessionID") == "s"
+                             and event.get("itemID") == "root" and event.get("periodID") == original_period
+                             and "user-33" in event.get("itemIDs", []) for event in recovered.received))
+        self.assertFalse(any(event.get("event") in ("text.delta", "tool.completed") and event.get("sessionID") == "s"
+                             and event.get("itemID") == "root" and event.get("periodID") == original_period
+                             and event.get("step", 0) > 3 for event in recovered.received))
         recovered.command({"id": "close", "op": "close"})
         recovered.wait_exit()
         self.provider.release(second_request)
@@ -1226,19 +1404,32 @@ class RecoveryTests(unittest.TestCase):
                 self.provider.release(request)
             else:
                 failure = None
-                while failure is None:
+                lifecycle = []
+                deadline = time.monotonic() + 20
+                while failure is None and time.monotonic() < deadline:
                     event = recovered.line(timeout=8)
+                    if event.get("event") in ("execution.period.started", "execution.period.settled", "execution.failed"):
+                        lifecycle.append(event)
                     if event.get("event") == "execution.failed" and event.get("sessionID") == session and event.get("itemID") == item:
                         failure = event
+                self.assertIsNotNone(failure, f"public lifecycle={lifecycle}")
                 self.assertEqual(failure["code"], "LIMIT_EXCEEDED")
                 with self.assertRaises(queue.Empty):
                     self.provider.requests.get(timeout=0.3)
                 after = recovered.command({"id": "history-overflow", "op": "session.history", "sessionID": session})["result"]
                 self.assertEqual(after["lastExecution"]["status"], "failed")
+                self.assertEqual(after["lastExecution"]["steps"], 1)
                 self.assertEqual(after["messages"][-1], {"seq": next_seq, "role": "user", "content": text, "itemID": item})
                 self.assertNotIn(RECOVERY_TEXT, json.dumps(after["messages"]))
                 recovered.command({"id": "close", "op": "close"})
                 recovered.wait_exit()
+                reopened = Agent(root, self.provider, "--restart-recovery", "managed")
+                reopened_history = reopened.command({"id": "inert-overflow", "op": "session.history", "sessionID": session})["result"]
+                self.assertEqual(reopened_history["lastExecution"]["status"], "failed")
+                with self.assertRaises(queue.Empty):
+                    self.provider.requests.get(timeout=0.3)
+                reopened.command({"id": "close-inert", "op": "close"})
+                reopened.wait_exit()
             self.provider.release(original)
 
         run_boundary(self.root, "exact", 524288)

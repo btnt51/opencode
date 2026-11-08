@@ -101,7 +101,7 @@ class Agent:
         self.reader = threading.Thread(target=self._read, daemon=True)
         self.reader.start()
         ready = self._line(70)
-        if ready != {"event": "ready", "protocol": "m2a/1"}:
+        if ready != {"event": "ready", "protocol": "m2a/2"}:
             raise AssertionError(f"agent did not become ready: {ready!r}")
         self.counter = 0
 
@@ -203,11 +203,10 @@ class DrainTests(unittest.TestCase):
         reply_index = next(index for index, record in enumerate(self.agent.records)
                            if record.get("id") == request_id)
         events = [(index, record) for index, record in enumerate(self.agent.records)
-                  if record.get("sessionID") == session
-                  and record.get("event") in ("drain.started", "execution.started", "text.delta",
-                                               "tool.completed", "execution.completed", "execution.failed",
-                                               "execution.interrupted", "drain.stopped")]
-        self.assertTrue(events)
+                  if record.get("drainID") == request_id
+                  and record.get("event") in ("drain.started", "drain.stopped")]
+        self.assertEqual([record["event"] for _, record in events], ["drain.started", "drain.stopped"])
+        self.assertTrue(all(record.get("sessionID") == session for _, record in events))
         self.assertLess(reply_index, min(index for index, _ in events))
 
     def enqueue(self, session, item, content="hello"):
@@ -223,7 +222,7 @@ class DrainTests(unittest.TestCase):
     def test_fifo_budget_and_event_order(self):
         self.create("fifo")
         for item in ("one", "two", "three"):
-            self.enqueue("fifo", item)
+            self.enqueue("fifo", item, "fifo-" + item)
             self.provider.respond("answer-" + item)
         reply = self.drain("fifo", "drain-budget", 2)
         ok(reply, None)
@@ -262,7 +261,7 @@ class DrainTests(unittest.TestCase):
         self.provider.respond("held-answer", hold=release)
         ok(self.drain("active", "active-drain", 4), None)
         self.provider.next_request()
-        ok(self.agent.command("session.interrupt", sessionID="other"), None)
+        ok(self.agent.command("session.interrupt", sessionID="other"), {"interrupted": False})
         # New admissions and cancellation remain available while the provider is held.
         self.enqueue("active", "queued-during-run")
         self.enqueue("active", "cancel-me")
@@ -273,20 +272,21 @@ class DrainTests(unittest.TestCase):
         self.assertEqual(events[-1]["delivered"], 2)
         self.assertEqual([e["itemID"] for e in events if e.get("event") == "execution.started"],
                          ["held", "queued-during-run"])
+        self.assertNotIn("cancel-me", [item["itemID"] for item in pending_items(self.agent, "active")["inbox"]])
         self.assertEqual([x["itemID"] for x in pending_items(self.agent, "other")["inbox"]],
                          ["parked-session"])
 
     def test_idle_interrupt_is_noop_and_active_interrupt_stops_drain(self):
         self.create("interrupt")
         self.create("idle")
-        ok(self.agent.command("session.interrupt", sessionID="idle"), None)
+        ok(self.agent.command("session.interrupt", sessionID="idle"), {"interrupted": False})
         self.enqueue("interrupt", "first")
         self.enqueue("interrupt", "second")
         release = threading.Event()
         self.provider.respond("held", hold=release)
         ok(self.drain("interrupt", "interrupt-drain", 8), None)
         self.provider.next_request()
-        ok(self.agent.command("session.interrupt", sessionID="interrupt"), None)
+        ok(self.agent.command("session.interrupt", sessionID="interrupt"), {"interrupted": True})
         release.set()
         events = self.agent.events_through_stop()
         self.assertEqual(events[-1]["reason"], "interrupted")
@@ -328,33 +328,66 @@ class DrainTests(unittest.TestCase):
         self.assertTrue(self.provider.requests.empty())
         release.set()
 
-    def test_drain_conflicts_with_active_execution(self):
+    def test_drain_observer_attaches_to_active_execution(self):
         self.create("busy")
-        self.enqueue("busy", "first")
         release = threading.Event()
         self.provider.respond("held", hold=release)
-        ok(self.agent.command("session.resume", sessionID="busy"), None)
+        self.agent.command("session.prompt", sessionID="busy", itemID="first", text="first root")
         self.provider.next_request()
         reply = self.drain("busy", "busy-drain", 1)
-        self.assertFalse(reply["ok"])
-        self.assertEqual(reply["error"]["code"], "BUSY")
+        ok(reply, None)
+        events = self.agent.events_through_stop()
+        observer = [event for event in events if event.get("drainID") == "busy-drain"]
+        self.assertEqual([event["event"] for event in observer], ["drain.started", "drain.stopped"])
+        self.assertEqual(observer[-1]["delivered"], 0)
+        self.assertEqual(observer[-1]["reason"], "empty")
+        starts = [event["itemID"] for event in events if event.get("event") == "execution.started"]
+        self.assertEqual(starts, ["first"])
         release.set()
-        # Drain emits no events for rejected requests; consume execution completion via public lines.
-        while self.agent._line().get("event") != "execution.completed":
-            pass
+        ok(self.agent.command("session.awaitIdle", sessionID="busy"), None)
+        completed = [event for event in self.agent.records
+                     if event.get("event") == "execution.completed" and event.get("sessionID") == "busy"
+                     and event.get("itemID") == "first"]
+        self.assertEqual(len(completed), 1)
+        self.assertTrue(self.provider.requests.empty())
 
-    def test_ordinary_resume_delivers_only_one_pending_item(self):
-        self.create("resume-one")
-        self.enqueue("resume-one", "first")
-        self.enqueue("resume-one", "second")
-        self.provider.respond("first-answer")
-        ok(self.agent.command("session.resume", sessionID="resume-one"), None)
+    def test_failure_of_watched_active_period_stops_observer_at_zero(self):
+        self.create("watched-failure")
+        release = threading.Event()
+        self.provider.respond(status=503, hold=release)
+        self.agent.command("session.prompt", sessionID="watched-failure", itemID="root", text="watched root")
         self.provider.next_request()
-        while self.agent._line().get("event") != "execution.completed":
-            pass
+        self.enqueue("watched-failure", "eligible", "queued while root runs")
+
+        ok(self.drain("watched-failure", "zero-failure-drain", 2), None)
+        release.set()
+        events = self.agent.events_through_stop()
+        observer = [event for event in events if event.get("drainID") == "zero-failure-drain"]
+        self.assertEqual([event["event"] for event in observer], ["drain.started", "drain.stopped"])
+        self.assertEqual(observer[-1]["reason"], "failed")
+        self.assertEqual(observer[-1]["delivered"], 0)
+        self.assertEqual(observer[-1]["code"], "PROVIDER_FAILED")
+        self.assertTrue(any(event["event"] == "execution.failed" for event in events))
+        self.assertEqual([item["itemID"] for item in pending_items(self.agent, "watched-failure")["inbox"]], ["eligible"])
+
+    def test_resume_continues_through_queued_items_until_idle(self):
+        self.create("resume-one")
+        self.enqueue("resume-one", "first", "first")
+        self.enqueue("resume-one", "second", "second")
+        self.provider.respond("first-answer")
+        self.provider.respond("second-answer")
+        ok(self.agent.command("session.resume", sessionID="resume-one"), None)
+        first_request = self.provider.next_request()
+        second_request = self.provider.next_request()
+        self.assertTrue(any(message.get("content") == "first" for message in first_request["messages"]))
+        self.assertTrue(any(message.get("content") == "second" for message in second_request["messages"]))
+        completed = 0
+        while completed < 2:
+            if self.agent._line().get("event") == "execution.completed":
+                completed += 1
         history = pending_items(self.agent, "resume-one")
-        self.assertEqual([item["itemID"] for item in history["inbox"]], ["second"])
-        self.assertEqual([m["itemID"] for m in history["messages"] if m["role"] == "user"], ["first"])
+        self.assertEqual(history["inbox"], [])
+        self.assertEqual([m["itemID"] for m in history["messages"] if m["role"] == "user"], ["first", "second"])
         self.assertTrue(self.provider.requests.empty())
 
     def test_duplicate_admissions_do_not_extend_drain_budget(self):
@@ -426,10 +459,14 @@ class DrainTests(unittest.TestCase):
                       f"messageCount={len(public_history['messages'])}")
         self.assertEqual(stopped["code"], "LIMIT_EXCEEDED")
         self.assertGreaterEqual(stopped["delivered"], 1)
+        idle = self.agent.command("session.awaitIdle", sessionID="history-limit")
+        ok(idle, None)
         history = pending_items(self.agent, "history-limit")
         self.assertGreaterEqual(len(history["inbox"]), 1)
         last_execution = history["lastExecution"]
         before_messages = history["messages"]
+        before_events = len([record for record in self.agent.records if "event" in record])
+        before_provider_requests = self.provider.requests.qsize()
         rejection = self.drain("history-limit", "initial-cap-reject", 1)
         self.assertFalse(rejection["ok"])
         self.assertEqual(rejection["error"]["code"], "LIMIT_EXCEEDED")
@@ -437,6 +474,9 @@ class DrainTests(unittest.TestCase):
         self.assertEqual(after["messages"], before_messages)
         self.assertEqual(after["inbox"], history["inbox"])
         self.assertEqual(after["lastExecution"], last_execution)
+        after_events = len([record for record in self.agent.records if "event" in record])
+        self.assertEqual(after_events, before_events)
+        self.assertEqual(self.provider.requests.qsize(), before_provider_requests)
 
     def test_validation_unknown_and_execution_failure(self):
         self.create("validation")
@@ -463,7 +503,7 @@ class DrainTests(unittest.TestCase):
         server = HttpAgent(self.db + ".http", self.directory, self.provider)
         try:
             connected = server.events()
-            self.assertEqual(connected[0], ("connected", {"protocol": "m2b/1"}))
+            self.assertEqual(connected[0], ("connected", {"protocol": "m2b/2"}))
             self.assertEqual(server.command("session.create", sessionID="http"),
                              {"sessionID": "http"})
             server.command("session.enqueue", sessionID="http", itemID="http-item", text="hello")
@@ -475,7 +515,7 @@ class DrainTests(unittest.TestCase):
         finally:
             server.close()
 
-    def test_http_drain_correlation_budget_validation_and_busy(self):
+    def test_http_drain_correlation_budget_validation_and_observer_conflict(self):
         server = HttpAgent(self.db + ".http-contract", self.directory, self.provider)
         try:
             server.events()
@@ -492,19 +532,26 @@ class DrainTests(unittest.TestCase):
                                  "pending")
                 second = server.command_reply("session.drain", id=73, sessionID="http-drain", maxItems=1)
                 self.assertFalse(second["ok"])
-                self.assertEqual(second["error"]["code"], "BUSY")
+                self.assertEqual(second["error"]["code"], "CONFLICT")
                 self.assertTrue(first.done())
                 self.assertTrue(first.result()["ok"])
                 release.set()
-                events = server.read_events_until("drain.stopped")
-                self.assertEqual(events[0][1]["drainID"], "string-drain")
-                self.assertEqual(events[-1][1]["reason"], "limit")
+                events = server.read_events_until("drain.stopped", lambda data: data.get("sessionID") == "http-drain"
+                                                  and data.get("drainID") == "string-drain")
+                matching = [(name, data) for name, data in events if data.get("sessionID") == "http-drain"
+                            and data.get("drainID") == "string-drain"]
+                self.assertEqual([name for name, _ in matching], ["drain.started", "drain.stopped"])
+                self.assertEqual(matching[-1][1]["reason"], "limit")
 
             server.command("session.enqueue", sessionID="http-drain", itemID="next", text="hello")
             self.provider.respond("answer")
             self.assertIsNone(server.command("session.drain", id=73, sessionID="http-drain", maxItems=1))
-            events = server.read_events_until("drain.stopped")
-            self.assertEqual(events[0][1]["drainID"], 73)
+            events = server.read_events_until("drain.stopped", lambda data: data.get("sessionID") == "http-drain"
+                                              and data.get("drainID") == 73)
+            matching = [(name, data) for name, data in events
+                        if data.get("sessionID") == "http-drain" and data.get("drainID") == 73]
+            self.assertEqual([name for name, _ in matching], ["drain.started", "drain.stopped"])
+            self.assertEqual(matching[-1][1]["reason"], "limit")
 
             for value in (True, None, 1.5, 0, 33):
                 reply = server.command_reply("session.drain", id="invalid-" + str(value),
@@ -590,12 +637,12 @@ class HttpAgent:
                 raise AssertionError("timed out waiting for public HTTP event") from exc
         return frames
 
-    def read_events_until(self, final):
+    def read_events_until(self, final, predicate=lambda _: True):
         events = []
         deadline = time.monotonic() + 12
         while time.monotonic() < deadline:
             events.extend(self._read_frames(1))
-            if events[-1][0] == final:
+            if events[-1][0] == final and predicate(events[-1][1]):
                 return events
         raise AssertionError(f"HTTP event {final} not observed")
 

@@ -1,4 +1,4 @@
-# M3C execution joining and coalesced wakes — public tester v1.2
+# M3C execution joining and coalesced wakes — public tester v1.3
 
 **Task/requirements:** M3C, **M3C01–07**. Receive only this brief, [M3C Public Contract v1.2](rust-m3c-public-contract.md) and referenced public contracts. Plan first; coordinator approval precedes dependent edits.
 
@@ -38,3 +38,23 @@ PYTHONPATH=e2e python3 -m unittest -v test_m3c_execution
 ```
 
 Report actual exits/counts/durations/hashes; bound phase waits and await actual process death. No external calls/user data.
+
+
+## M3C07 ownership amendment — v1.3
+
+All v1.2 behavior and existing ownership remain unchanged. You may additionally
+read `rust/e2e/test_m2c_live.py` and change only the readiness expectation in
+`test_native_provider_cap_is_exact_and_default_is_unchanged` from `m2b/1` to
+`m2b/2`. Preserve all price-cap, default-policy, max-steps1, tool-pair, persistence
+and request-count assertions. Do not change the harness, fixtures, production or
+other tests. Normative public contract remains v1.2; no behavior changes.
+
+After coordinator authorization, focused public validation from `rust/` is:
+
+```sh
+PYTHONPATH=e2e python3 -m unittest -v -k test_native_provider_cap_is_exact_and_default_is_unchanged test_m2c_live
+```
+
+Root owns native runs and environment provisioning. Tester reports its plan first,
+then the changed line, syntax result and frozen test hash. Root reports actual
+command/exit/count/duration. Broader qualification remains coordinator-owned.

@@ -1,4 +1,4 @@
-# M3C execution joining and coalesced wakes — implementation v1.2
+# M3C execution joining and coalesced wakes — implementation v1.3
 
 **Task:** Full process-local same-Session execution joining and coalesced wakes; stable requirements **M3C01–07**. Accompany this brief with [M3C Public Contract v1.2](rust-m3c-public-contract.md).
 
@@ -23,3 +23,13 @@ One owner spans startup, drains, cleanup and settlement. Runs join outcomes; acc
 Require public callback and native JSONL/HTTP qualification, retained suites with explicitly superseded assertions, Rust1.85.1 fmt/locked-offline check/Clippy-Dwarnings/tests/release, root Bun check and independent review. Review must establish that native execution uses the callback-tested production coordinator. No paid calls/user data.
 
 Continuation/compaction, jobs, Location/plugin compatibility, full V2 wire parity and remaining migration obligations stay open.
+
+
+## M3C07 delivery amendment — v1.3
+
+All v1.2 behavior, production ownership, exclusions and acceptance criteria remain
+unchanged. Tester additionally owns only the native HTTP readiness assertion in
+`rust/e2e/test_m2c_live.py::test_native_provider_cap_is_exact_and_default_is_unchanged`:
+expect `m2b/2` instead of `m2b/1`, already required by the normative public contract
+v1.2. No production change is authorized by this amendment. Require focused public
+validation and actual result reporting before qualification.

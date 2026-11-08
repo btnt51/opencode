@@ -630,3 +630,35 @@ The exact classifier, timing, limits and compatibility contract is in the
 is tracked in [M3B status](../specs/rust-m3b-status.md). Continuation/compaction,
 plugin retry decisions, SDK-only error shapes and full migration parity remain
 open.
+
+
+### Shared Session execution coordinator (M3C, qualification in progress)
+
+The current candidate uses one shared Rust coordinator for native Session periods
+and the exported `opencode_rust::session_execution` callback API. Runs join the
+same Session's period through cleanup and settlement. Wakes coalesce, with input
+scope taking priority over steer scope; distinct Sessions may execute concurrently.
+
+This experimental revision uses JSONL `m2a/2` and HTTP/SSE `m2b/2`. `session.resume`
+now waits for settlement and may consume eligible queued input until idle.
+`session.prompt` admits steering input by default; `resume:false` admits it without
+a wake. `session.enqueue` remains inert queued admission. `session.interrupt`
+returns `{interrupted:boolean}` and accepts optional `awaitSettlement` and `resume`.
+The earlier one-item resume description above describes the historical checkpoint.
+See the [current public contract](../specs/rust-m3c-public-contract.md) for complete
+command, observer, capacity and recovery rules.
+
+HTTP SSE has no replay. Use JSONL output captured from process creation when
+checking automatic startup recovery events. Tests use opaque qualified legacy
+profiles and synthetic local providers; they require no API keys or old producer
+binary. Run from `rust/` with the operation paths configured as above:
+
+```sh
+cargo test --locked --offline -p opencode-rust --test m3c_coordinator
+PYTHONPATH=e2e python3 -m unittest -v test_m3c_execution
+```
+
+The generic coordinator and its 16 public tests passed independent review.
+Native and retained-suite qualification remains in progress; consult
+[M3C status](../specs/rust-m3c-status.md). This does not complete the Rust migration
+or establish full plugin, provider, client or V2 behavior parity.

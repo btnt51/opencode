@@ -10,6 +10,7 @@ import tempfile
 import threading
 import time
 import unittest
+from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -79,21 +80,28 @@ class Jsonl:
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
             bufsize=1, env=os.environ.copy())
         self.lines = queue.Queue()
+        self.pending = deque()
         def read():
             for line in self.proc.stdout:
                 self.lines.put(line)
         threading.Thread(target=read, daemon=True).start()
         ready = self.lines.get(timeout=70)
-        self.case.assertEqual(json.loads(ready), {"event": "ready", "protocol": "m2a/1"})
+        self.case.assertEqual(json.loads(ready), {"event": "ready", "protocol": "m2a/2"})
 
     def call(self, op, **fields):
         request = {"id": f"r{time.monotonic_ns()}", "op": op, **fields}
         self.proc.stdin.write(json.dumps(request) + "\n")
         self.proc.stdin.flush()
+        records = []
         while True:
             reply = json.loads(self.lines.get(timeout=10))
             if reply.get("id") == request["id"]:
+                self.pending.extend(records)
                 return reply
+            records.append(reply)
+
+    def await_idle(self, sid):
+        return self.call("session.awaitIdle", sessionID=sid)
 
     def close(self):
         if getattr(self, "proc", None) is not None and self.proc.poll() is None:
@@ -174,7 +182,8 @@ class M2EInbox(unittest.TestCase):
         self.create("a")
         for i in range(32):
             self.ok(self.enqueue("a", f"i{i}", "x"))
-        self.ok(self.agent.call("session.resume", sessionID="a"))
+        self.ok(self.agent.call("session.drain", sessionID="a", maxItems=1))
+        self.agent.await_idle("a")
         self.wait_execution("a", "i0")
         self.assertEqual(len(self.history("a")["inbox"]), 31)
         self.ok(self.enqueue("a", "replacement", "x"))
@@ -207,18 +216,21 @@ class M2EInbox(unittest.TestCase):
         self.ok(self.enqueue("a", "two", "second"))
         self.restart()
         self.assertEqual([x["itemID"] for x in self.history("a")["inbox"]], ["one", "two"])
-        self.ok(self.agent.call("session.resume", sessionID="a"))
+        self.ok(self.agent.call("session.drain", sessionID="a", maxItems=1))
+        self.agent.await_idle("a")
         self.wait_execution("a", "one")
         h = self.history("a")
         self.assertEqual([x["itemID"] for x in h["inbox"]], ["two"])
         self.assertEqual(h["messages"][0]["itemID"], "one")
-        self.ok(self.agent.call("session.resume", sessionID="a"))
+        self.ok(self.agent.call("session.drain", sessionID="a", maxItems=1))
+        self.agent.await_idle("a")
         self.wait_execution("a", "two")
         self.assertEqual(self.history("a")["inbox"], [])
 
     def test_cancelled_item_retry_stays_inert_after_restart(self):
         self.create("a")
         self.ok(self.enqueue("a", "cancelled", "first payload"))
+        self.ok(self.agent.call("session.inbox.cancel", sessionID="a", itemID="cancelled"))
         self.ok(self.agent.call("session.inbox.cancel", sessionID="a", itemID="cancelled"))
         self.restart()
         self.ok(self.enqueue("a", "cancelled", "replacement payload"))
@@ -244,11 +256,12 @@ class M2EInbox(unittest.TestCase):
         ProviderHandler.requests.get(timeout=10)
         self.ok(self.enqueue("a", "later", "stay queued"))
         self.ok(self.agent.call("session.interrupt", sessionID="a"))
+        gate.set()
+        self.agent.await_idle("a")
         history = self.history("a")
         self.assertEqual(history["lastExecution"]["status"], "interrupted")
         self.assertEqual([item["itemID"] for item in history["inbox"]], ["later"])
         self.assertEqual([message["itemID"] for message in history["messages"]], ["active"])
-        gate.set()
         ProviderHandler.gate = None
 
     def test_execution_failure_leaves_later_items_pending(self):
@@ -256,7 +269,9 @@ class M2EInbox(unittest.TestCase):
         self.ok(self.enqueue("a", "one", "first"))
         self.ok(self.enqueue("a", "two", "second"))
         ProviderHandler.failure = True
-        self.ok(self.agent.call("session.resume", sessionID="a"))
+        failed = self.agent.call("session.resume", sessionID="a")
+        self.assertFalse(failed["ok"])
+        self.assertEqual(failed["error"]["code"], "PROVIDER_FAILED")
         self.wait_execution("a", "one")
         h = self.history("a")
         self.assertEqual(h["lastExecution"]["status"], "failed")
@@ -284,10 +299,12 @@ class M2EInbox(unittest.TestCase):
         body = "z" * 65536
         for i in range(7):
             self.ok(self.enqueue("a", f"p{i}", body))
-            self.ok(self.agent.call("session.resume", sessionID="a"))
+            self.ok(self.agent.call("session.drain", sessionID="a", maxItems=1))
+            self.agent.await_idle("a")
             self.wait_execution("a", f"p{i}")
         self.ok(self.enqueue("a", "p7", body))
         before = self.history("a")
+        self.agent.await_idle("a")
         self.error(self.agent.call("session.resume", sessionID="a"), "LIMIT_EXCEEDED")
         self.assertEqual(self.history("a"), before)
 

@@ -203,9 +203,17 @@ class Provider:
 
 
 class Client:
-    def __init__(self, temp, args=(), port=0, max_steps=4, tool_policy="auto", accounting="logical", recovery="off", recovery_attempts=10):
+    def __init__(self, temp, args=(), port=0, max_steps=4, tool_policy="auto", accounting="logical", recovery="off", recovery_attempts=10,
+                 *, fixture=None, provider_port=0, model="m3b-public-test", directory=None,
+                 timeout_ms=5000, max_active_sessions=2, initial_gate=False):
         self.temp = Path(temp)
-        self.provider = Provider()
+        self.provider = Provider(provider_port)
+        self.fixture = Path(fixture) if fixture else None
+        self.model = model
+        self.directory = Path(directory) if directory else None
+        self.timeout_ms = timeout_ms
+        self.max_active_sessions = max_active_sessions
+        self.initial_gate = self.provider.gate() if initial_gate else None
         self.events = queue.Queue()
         self.seen_events = queue.Queue()
         self.event_stop = threading.Event()
@@ -227,15 +235,21 @@ class Client:
         if not BUN.is_file() or not BRIDGE.is_file():
             raise AssertionError("configured Bun/bridge host is unavailable")
         self.db = self.temp / "state.sqlite"
-        self.project = self.temp / "project"
-        self.project.mkdir()
+        if self.fixture:
+            for source in (self.fixture, Path(str(self.fixture) + "-wal"), Path(str(self.fixture) + "-shm")):
+                if source.exists():
+                    target = self.db if source == self.fixture else Path(str(self.db) + source.name[len(self.fixture.name):])
+                    shutil.copyfile(source, target)
+        self.project = self.directory or self.temp / "project"
+        if not self.directory:
+            self.project.mkdir()
         self.stdout_file = self.stdout_path.open("wb")
         self.stderr_file = self.stderr_path.open("wb")
         command = [str(BIN), "serve", "--db", str(self.db), "--directory", str(self.project),
-                   "--base-url", f"http://127.0.0.1:{self.provider.port}/v1", "--model", "m3b-public-test",
-                   "--bun", str(BUN), "--host", str(BRIDGE), "--timeout-ms", "5000", "--max-steps", str(max_steps),
+                   "--base-url", f"http://127.0.0.1:{self.provider.port}/v1", "--model", self.model,
+                   "--bun", str(BUN), "--host", str(BRIDGE), "--timeout-ms", str(self.timeout_ms), "--max-steps", str(max_steps),
                    "--tool-policy", tool_policy, "--restart-recovery", recovery, "--recovery-max-attempts", str(recovery_attempts),
-                   "--max-active-sessions", "2", "--port", str(self.port), *args]
+                   "--max-active-sessions", str(self.max_active_sessions), "--port", str(self.port), *args]
         if accounting is not None:
             command.extend(["--step-accounting", accounting])
         env = dict(os.environ)
@@ -256,7 +270,7 @@ class Client:
                     line = stream.readline()
                 if line:
                     record = json.loads(line)
-                    if record.get("event") != "ready" or record.get("protocol") != "m2b/1":
+                    if record.get("event") != "ready" or record.get("protocol") != "m2b/2":
                         raise AssertionError("unexpected public readiness record")
                     return record
             except (FileNotFoundError, json.JSONDecodeError):
@@ -1030,26 +1044,70 @@ Any attempt to use tools is a critical violation. Respond with text ONLY.""")
         self.assertTrue(gates[31].done.wait(timeout=5))
         recovery_gate = c.provider.gate()
         c.provider.add(body=sse_text("finish at promotion boundary"))
+        successor_gate = c.provider.gate()
+        c.provider.add(body=sse_text("finish successor root"))
         c.restart_managed()
         recovered_request, recovered_response = c.provider.received.get(timeout=30)
         self.assertEqual(recovered_request["model"], "m3b-public-test")
         self.assertIs(recovered_response, recovery_gate)
         running = c.history("promotions")["lastExecution"]
         self.assertEqual((running["status"], running["steps"], running["physicalAttempts"]), ("running", 32, 33))
+        self.assertEqual(len(c.provider.requests), 33)
+        captured_events = c.seen_events
         status, reply = c.call("session.steer", "promotions", ident="steer-cmd-31", itemID="steer-31", text="steer text 31")
         self.assertEqual(status, 200)
         self.assertTrue(reply["ok"])
         recovery_gate.release()
-        terminal = c.terminal("promotions", "root", timeout=60)
-        self.assertEqual(terminal["status"], "failed")
-        self.assertEqual(terminal["reason"], "LIMIT_EXCEEDED")
-        self.assertEqual(terminal["steps"], 32)
-        self.assertEqual(terminal["physicalAttempts"], 33)
-        self.assertEqual(len(c.provider.requests), 33)
+        failure = c.event("execution.failed", lambda event: event.get("sessionID") == "promotions"
+                          and event.get("itemID") == "root", timeout=20)
+        self.assertEqual(failure["code"], "LIMIT_EXCEEDED")
+        self.assertEqual((running["steps"], running["physicalAttempts"]), (32, 33))
+        successor_request, response = c.provider.received.get(timeout=10)
+        self.assertIs(response, successor_gate)
+        self.assertEqual(successor_request["tool_choice"], "auto")
+        self.assertEqual(len(c.provider.requests), 34)
+        self.assertTrue(any(message.get("role") == "user" and message.get("content") == "steer text 31"
+                            for message in successor_request["messages"]))
+        successor_started = c.event("execution.started", lambda event: event.get("sessionID") == "promotions"
+                                     and event.get("itemID") == "steer-31", timeout=10)
+        self.assertNotEqual(successor_started["periodID"], failure["periodID"])
+        successor_attempt = c.event("attempt.started", lambda event: event.get("sessionID") == "promotions"
+                                    and event.get("itemID") == "steer-31", timeout=10)
+        self.assertEqual((successor_attempt["step"], successor_attempt["physicalAttempt"]), (1, 1))
+        successor_gate.release()
+        c.event("execution.completed", lambda event: event.get("sessionID") == "promotions"
+                and event.get("itemID") == "steer-31", timeout=10)
+        c.call("session.awaitIdle", "promotions", ident="await-promotions-idle")
+        settled = c.event("execution.period.settled", lambda event: event.get("sessionID") == "promotions"
+                          and event.get("periodID") == successor_started["periodID"], timeout=10)
+        self.assertEqual(settled["outcome"], "succeeded")
+        self.assertEqual(len(c.provider.requests), 34)
         history = c.history("promotions")
         promoted = [message["itemID"] for message in history["messages"] if message["role"] == "user"]
-        self.assertEqual(promoted, ["root", *[f"steer-{index}" for index in range(31)]])
-        self.assertEqual(history["inbox"], [{"itemID": "steer-31", "text": "steer text 31"}])
+        self.assertEqual(promoted, ["root", *[f"steer-{index}" for index in range(31)], "steer-31"])
+        event_snapshot = []
+        while True:
+            try:
+                event_snapshot.append(captured_events.get_nowait())
+            except queue.Empty:
+                break
+        failure_index = next(index for index, (name, event) in enumerate(event_snapshot)
+                             if name == "execution.failed" and event == failure)
+        self.assertFalse(any(name == "attempt.started" and event.get("sessionID") == "promotions"
+                             and event.get("itemID") == "root" and event.get("periodID") == failure["periodID"]
+                             and event.get("physicalAttempt", 0) > 33 for name, event in event_snapshot))
+        self.assertFalse(any(name == "attempt.started" and event.get("sessionID") == "promotions"
+                             and event.get("itemID") == "root" and event.get("periodID") == failure["periodID"]
+                             for name, event in event_snapshot[failure_index + 1:]))
+        self.assertFalse(any(name == "inbox.promoted" and event.get("sessionID") == "promotions"
+                             and event.get("itemID") == "root" and event.get("periodID") == failure["periodID"]
+                             and "steer-31" in event.get("itemIDs", []) for name, event in event_snapshot))
+        successor_promotions = [event for name, event in event_snapshot
+                                if name == "inbox.promoted" and event.get("sessionID") == "promotions"
+                                and event.get("itemID") == "steer-31"]
+        self.assertEqual(len(successor_promotions), 1)
+        self.assertEqual((successor_promotions[0]["itemIDs"], successor_promotions[0]["afterStep"], successor_promotions[0]["periodID"]),
+                         (["steer-31"], 0, successor_started["periodID"]))
 
     def test_physical_128_cap_is_independent_of_promotion_and_step_attempt_caps(self):
         c = self.new_client("physical-cap", recovery="managed")

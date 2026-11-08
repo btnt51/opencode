@@ -316,7 +316,7 @@ class LiveHarnessTests(unittest.TestCase):
                     line = ready.get(timeout=75)
                     startup = json.loads(line)
                     self.assertEqual(startup["event"], "ready")
-                    self.assertEqual(startup["protocol"], "m2b/1")
+                    self.assertEqual(startup["protocol"], "m2b/2")
                     host, port = startup["url"].removeprefix("http://").split(":")
                     connection = http.client.HTTPConnection(host, int(port), timeout=45)
                     connections.append(connection)

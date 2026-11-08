@@ -274,7 +274,7 @@ class M2BHTTPTests(unittest.TestCase):
         self.server.stop()
 
     def test_readiness_and_ignored_stdin(self):
-        self.assertEqual(self.server.ready, {"event": "ready", "protocol": "m2b/1", "url": f"http://127.0.0.1:{self.server.port}"})
+        self.assertEqual(self.server.ready, {"event": "ready", "protocol": "m2b/2", "url": f"http://127.0.0.1:{self.server.port}"})
         self.server.process.stdin.write(b"ignored input\n")
         self.server.process.stdin.flush()
         status, _, result = self.server.command_request("session.create", sessionID="s")
@@ -328,7 +328,7 @@ class M2BHTTPTests(unittest.TestCase):
         self.assertEqual(response.status, 200)
         self.assertEqual(response.getheader("Content-Type"), "text/event-stream")
         self.assertEqual(response.getheader("Cache-Control"), "no-cache")
-        self.assertEqual(reader.next(), ("connected", {"protocol": "m2b/1"}))
+        self.assertEqual(reader.next(), ("connected", {"protocol": "m2b/2"}))
         self.assertIsNone(reader.last_id)
         status, _, reply = self.server.command_request("session.prompt", sessionID="s", itemID="i", text="hello")
         self.assertEqual(status, 200)
@@ -340,17 +340,58 @@ class M2BHTTPTests(unittest.TestCase):
             observed.append(item)
             self.assertEqual(item[1].get("event"), item[0])
             self.assertEqual(item[1].get("sessionID"), "s")
-            self.assertEqual(item[1].get("itemID"), "i")
+            if item[0] not in ("execution.period.started", "execution.period.settled"):
+                self.assertEqual(item[1].get("itemID"), "i")
             self.assertIsNone(reader.last_id)
-            if item[0] in ("execution.completed", "execution.failed", "execution.interrupted"):
+            if item[0] == "execution.period.settled":
                 break
-        names = [item[0] for item in observed]
-        self.assertEqual(names, ["execution.started", "tool.completed", "text.delta", "execution.completed"])
-        self.assertEqual(observed[0][1], {"event": "execution.started", "sessionID": "s", "itemID": "i"})
-        self.assertEqual(observed[1][1], {"event": "tool.completed", "sessionID": "s", "itemID": "i", "step": 1, "callID": "call_echo", "name": "echo", "content": "JS:hello"})
-        self.assertEqual(observed[2][1], {"event": "text.delta", "sessionID": "s", "itemID": "i", "step": 2, "content": "JS:hello"})
-        self.assertEqual(observed[3][1], {"event": "execution.completed", "sessionID": "s", "itemID": "i", "steps": 2})
-        self.assertEqual(sum(name.startswith("execution.") and name in ("execution.completed", "execution.failed", "execution.interrupted") for name in names), 1)
+        events = {name: [payload for event_name, payload in observed if event_name == name] for name in {
+            "execution.period.started", "inbox.promoted", "execution.started", "tool.completed",
+            "text.delta", "execution.completed", "execution.period.settled",
+        }}
+        self.assertEqual({name: len(payloads) for name, payloads in events.items()}, {
+            "execution.period.started": 1, "inbox.promoted": 1, "execution.started": 1,
+            "tool.completed": 1, "text.delta": 1, "execution.completed": 1,
+            "execution.period.settled": 1,
+        })
+        self.assertEqual(len(observed), 7)
+        period_started = events["execution.period.started"][0]
+        period_id = period_started["periodID"]
+        self.assertTrue(period_id)
+        self.assertEqual(period_started, {"event": "execution.period.started", "sessionID": "s", "periodID": period_id})
+        promotion = events["inbox.promoted"][0]
+        started = events["execution.started"][0]
+        tool = events["tool.completed"][0]
+        text = events["text.delta"][0]
+        completed = events["execution.completed"][0]
+        settled = events["execution.period.settled"][0]
+        self.assertEqual(promotion, {"event": "inbox.promoted", "sessionID": "s", "itemID": "i", "itemIDs": ["i"], "afterStep": 0, "periodID": period_id})
+        for payload in (promotion, started, tool, text, completed):
+            self.assertEqual(payload["periodID"], period_id)
+        self.assertEqual(started, {"event": "execution.started", "sessionID": "s", "itemID": "i", "periodID": period_id})
+        self.assertEqual(tool, {"event": "tool.completed", "sessionID": "s", "itemID": "i", "step": 1, "callID": "call_echo", "name": "echo", "content": "JS:hello", "periodID": period_id})
+        self.assertEqual(text, {"event": "text.delta", "sessionID": "s", "itemID": "i", "step": 2, "content": "JS:hello", "periodID": period_id})
+        self.assertEqual(completed, {"event": "execution.completed", "sessionID": "s", "itemID": "i", "steps": 2, "periodID": period_id})
+        self.assertEqual(settled, {"event": "execution.period.settled", "sessionID": "s", "periodID": period_id, "outcome": "succeeded", "code": None, "reason": None})
+        def event_position(name, identity):
+            return next(index for index, (event_name, payload) in enumerate(observed)
+                        if event_name == name and all(payload.get(key) == value for key, value in identity.items()))
+
+        period_start_position = event_position("execution.period.started", {"sessionID": "s", "periodID": period_id})
+        root_start_position = event_position("execution.started", {"sessionID": "s", "itemID": "i", "periodID": period_id})
+        initial_promotion_position = event_position("inbox.promoted", {"sessionID": "s", "itemID": "i", "periodID": period_id, "afterStep": 0})
+        tool_position = event_position("tool.completed", {"sessionID": "s", "itemID": "i", "periodID": period_id, "step": 1, "callID": "call_echo"})
+        text_position = event_position("text.delta", {"sessionID": "s", "itemID": "i", "periodID": period_id, "step": 2})
+        completion_position = event_position("execution.completed", {"sessionID": "s", "itemID": "i", "periodID": period_id, "steps": 2})
+        settlement_position = event_position("execution.period.settled", {"sessionID": "s", "periodID": period_id})
+        self.assertLess(period_start_position, root_start_position)
+        self.assertLess(period_start_position, initial_promotion_position)
+        self.assertLess(root_start_position, tool_position)
+        self.assertLess(initial_promotion_position, tool_position)
+        self.assertLess(tool_position, text_position)
+        self.assertLess(text_position, completion_position)
+        self.assertLess(tool_position, completion_position)
+        self.assertLess(completion_position, settlement_position)
         with self.assertRaises(TimeoutError):
             reader.next(1.2)
         history = self.server.command_request("session.history", sessionID="s")[2]["result"]
@@ -395,7 +436,7 @@ class M2BHTTPTests(unittest.TestCase):
         subscribers = [self.server.subscribe() for _ in range(4)]
         for _, response, reader in subscribers:
             self.assertEqual(response.status, 200)
-            self.assertEqual(reader.next(), ("connected", {"protocol": "m2b/1"}))
+            self.assertEqual(reader.next(), ("connected", {"protocol": "m2b/2"}))
         conn = http.client.HTTPConnection("127.0.0.1", self.server.port, timeout=6)
         self.server.connections.append(conn)
         conn.request("GET", "/experimental/m2/events", headers={"Authorization": f"Bearer {TOKEN}"})
@@ -410,7 +451,7 @@ class M2BHTTPTests(unittest.TestCase):
             probe.request("GET", "/experimental/m2/events", headers={"Authorization": f"Bearer {TOKEN}"})
             candidate = probe.getresponse()
             if candidate.status == 200:
-                self.assertEqual(SSEReader(candidate, probe).next(), ("connected", {"protocol": "m2b/1"}))
+                self.assertEqual(SSEReader(candidate, probe).next(), ("connected", {"protocol": "m2b/2"}))
                 probe.close()
                 break
             candidate.read()
@@ -535,9 +576,12 @@ class M2BHTTPTests(unittest.TestCase):
         events = []
         while "execution.started" not in [name for name, _ in events]:
             events.append(reader.next())
-        status, _, busy = self.server.command_request("session.prompt", sessionID="other", itemID="other_item", text="x")
-        self.assertEqual(status, 409)
-        self.assertEqual(busy["error"]["code"], "BUSY")
+        status, _, admitted = self.server.command_request("session.prompt", sessionID="other", itemID="other_item", text="x")
+        self.assertEqual(status, 200)
+        self.assertTrue(admitted["ok"])
+        queued_status, _, active = self.server.command_request("session.execution.isActive", sessionID="other")
+        self.assertEqual(queued_status, 200)
+        self.assertTrue(active["result"])
         conn.close()
         retry_status, _, retry = self.server.request(payload={"id": "retry", "op": "session.prompt", "sessionID": "s", "itemID": "i", "text": None})
         self.assertEqual(retry_status, 200)
@@ -549,6 +593,9 @@ class M2BHTTPTests(unittest.TestCase):
                 break
             time.sleep(0.05)
         self.assertIn(terminal["status"], ("completed", "interrupted", "failed"))
+        self.server.command_request("session.awaitIdle", sessionID="s")
+        self.server.command_request("session.awaitIdle", sessionID="other")
+        self.assertEqual(self.server.command_request("session.history", sessionID="other")[2]["result"]["messages"][0]["content"], "x")
 
         self.server.command_request("session.create", sessionID="idle")
         status, _, interrupted = self.server.command_request("session.interrupt", sessionID="idle")
@@ -560,6 +607,7 @@ class M2BHTTPTests(unittest.TestCase):
         status, _, interrupted = self.server.command_request("session.interrupt", sessionID="other")
         self.assertEqual(status, 200)
         self.assertTrue(interrupted["ok"])
+        self.server.command_request("session.awaitIdle", sessionID="other")
 
     def test_lost_post_response_can_be_reconciled_by_item_retry(self):
         self.server.command_request("session.create", sessionID="lost")
@@ -691,7 +739,7 @@ class M2BHTTPTests(unittest.TestCase):
         subscribers = [self.server.subscribe() for _ in range(4)]
         for _, response, reader in subscribers:
             self.assertEqual(response.status, 200)
-            self.assertEqual(reader.next(), ("connected", {"protocol": "m2b/1"}))
+            self.assertEqual(reader.next(), ("connected", {"protocol": "m2b/2"}))
         self.server.command_request("session.create", sessionID="responsive")
         started = time.monotonic()
         status, _, result = self.server.command_request("session.history", sessionID="responsive")
@@ -754,9 +802,14 @@ class M2BHTTPTests(unittest.TestCase):
                 server.provider.delay = 3
                 server.command_request("session.create", sessionID="active")
                 conn, _, reader = server.subscribe()
-                self.assertEqual(reader.next(), ("connected", {"protocol": "m2b/1"}))
+                self.assertEqual(reader.next(), ("connected", {"protocol": "m2b/2"}))
                 server.command_request("session.prompt", sessionID="active", itemID="work", text="hello")
-                self.assertEqual(reader.next()[0], "execution.started")
+                period_name, period = reader.next()
+                self.assertEqual(period_name, "execution.period.started")
+                self.assertTrue(period["periodID"])
+                root_name, root = reader.next()
+                self.assertEqual(root_name, "execution.started")
+                self.assertEqual((root["sessionID"], root["itemID"], root["periodID"]), ("active", "work", period["periodID"]))
                 started = time.monotonic()
                 server.process.send_signal(sig)
                 self.assertNotEqual(server.process.wait(timeout=10), 0)
@@ -771,7 +824,11 @@ class M2BHTTPTests(unittest.TestCase):
         conn, _, reader = self.server.subscribe()
         reader.next()
         self.server.command_request("session.prompt", sessionID="s", itemID="i", text="hello")
-        self.assertEqual(reader.next()[0], "execution.started")
+        period_name, period = reader.next()
+        self.assertEqual(period_name, "execution.period.started")
+        root_name, root = reader.next()
+        self.assertEqual(root_name, "execution.started")
+        self.assertEqual((root["sessionID"], root["itemID"], root["periodID"]), ("s", "i", period["periodID"]))
         conn.close()
         deadline = time.monotonic() + 7
         while time.monotonic() < deadline:
@@ -780,6 +837,7 @@ class M2BHTTPTests(unittest.TestCase):
                 break
             time.sleep(0.05)
         self.assertEqual(history["lastExecution"]["status"], "completed")
+        self.server.command_request("session.awaitIdle", sessionID="s")
 
     def test_close_with_open_nonreading_sse_stays_within_bound(self):
         self.server.command_request("session.create", sessionID="s")
