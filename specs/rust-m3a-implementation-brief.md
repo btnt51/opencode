@@ -41,3 +41,7 @@ All runtime requirements unchanged. M3A04 requires independent persisted-epoch a
 ## RETAINED-COMPAT promotion amendment v1.4
 
 COMPAT03 supersedes the earlier pending33/no-request4 promotion example, consistently with the existing M3C recovery public subbrief. Explicitly hold request1 through all31 acknowledgements, then request2, crash and recover held request3. User33 cannot enter the exhausted original root; its retained wake runs a distinct successor with initial promotion afterStep0, fresh steps1 and exactly one successful request4. Release gates explicitly; caller deadlines must cover deliberate holds. Other original-root budgets remain unchanged.
+
+## COMPAT05 policy clarification
+
+Shutdown interruption and process death preserve managed recovery claims. Direct graceful close/EOF followed by managed reopening remains recoverable under M3A02. The separate COMPAT05 inertness check requires an intermediate physical/off reopening, which relinquishes the claim: SIGKILL yields restart reason; graceful close/EOF retains shutdown reason. Never infer inertness from graceful shutdown alone.
