@@ -1,4 +1,4 @@
-# M3A durable claims and managed restart recovery — implementation v1.1
+# M3A durable claims and managed restart recovery — implementation v1.3
 
 M3A01 — Agent/serve add `--restart-recovery off|managed` (default off) and `--recovery-max-attempts N` (decimal digits1–10/default10, either mode). Invalid/missing/duplicate arguments exit2 before readiness/provider. Preserve protocol versions/default behavior. Off terminalizes unfinished work with existing restart semantics, clears recovery ownership and never requests providers. Legacy databases without checkpoints remain inert even under managed.
 
@@ -27,3 +27,13 @@ M3A04/07: Runtime must demonstrate cumulative drain delivery/continuation across
 M3A05: Complete serialized history array including notice/seq <=524288 UTF-8 bytes. Equality accepted; overflow LIMIT_EXCEEDED without notice/provider. Permitted attempt already charged; ordinary failure releases claim. Notice shape {seq,role:"system",content:EXACT_NOTICE}, no itemID.
 
 M3A07: Tester additionally owns rust/e2e/fixtures/m3a-legacy.sqlite. Generate solely through prior public M2H CLI /tmp/opencode-m3a-legacy/rust/target/release/opencode-rust with --directory /tmp, unique tempDB, held loopback request, SIGKILL then wait. Opaque byte-copy/hash only, no SQLite inspection/edit/synthetic schema. Commit fixture; CI uses it without oldbinary/skips. Coordinator owns docs/CI.
+
+## Analyst amendment v1.2
+
+M3A07 / inherited M2B: HTTP/SSE disconnect cannot cancel admitted execution. A complete submitted command MAY commit despite lost response; submission alone does not prove admission. After proven admission, same-session item retry succeeds with original payload even if replacement is otherwiseinvalid. No runtime scopechange.
+
+Tester additionally owns rust/e2e/test_m2b_http.py ONLY affected lost-POST fixture/test, alongside M3A paths; plan first. Establish admission via public observation. Transparent loopback proxy may observe successful upstreamresponse then discard it before clientdelivery; publichistory confirmsitem before malformedretry. No productionchange required.
+
+## Analyst amendment v1.3 — independent qualification
+
+All runtime requirements unchanged. M3A04 requires independent persisted-epoch and promotion-bound checks below competing limits: max-steps1 abandoned request exhaustion; promotion33 rejection after recovery with fewer than128 physical requests. M3A05 requires numeric drainID recovery-exhaustion evidence: cumulative delivered, failed/code terminal, retained inputs and released claim. M3A07 retains owner paths; affected M2B proxy must close upstream in finally on success/failure/exception. Run affected then expanded full suite; missing/interrupted runner never qualifies. No new pause/fault/runtime API.

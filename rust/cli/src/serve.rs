@@ -23,8 +23,6 @@ struct Pending {
     id: Value,
     reply: oneshot::Sender<Value>,
     close: bool,
-    drain: bool,
-    session: String,
     _permit: tokio::sync::OwnedSemaphorePermit,
     _dispatch: tokio::sync::OwnedSemaphorePermit,
 }
@@ -94,12 +92,12 @@ pub fn main(args: &[OsString]) -> ExitCode {
         Err(_) => return ExitCode::FAILURE,
     };
     command
-        .arg("agent")
+        .arg("__serve-agent")
         .args(agent_args)
         .env_remove("OPENCODE_RUST_HTTP_TOKEN")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::null());
+        .stderr(Stdio::inherit());
     if super::configure_child(&mut command).is_err() {
         return ExitCode::FAILURE;
     }
@@ -127,7 +125,8 @@ pub fn main(args: &[OsString]) -> ExitCode {
     let output = child.stdout.take().expect("child stdout");
     let (send, mut frames) = mpsc::channel(64);
     std::thread::spawn(move || {
-        let _ = super::forward(BufReader::new(output), |frame| {
+        // A valid body-sized caller ID also needs room for durable drain event metadata.
+        let _ = super::forward_with_limit(BufReader::new(output), 2_097_152, |frame| {
             send.blocking_send(frame.to_vec()).map_err(io::Error::other)
         });
     });
@@ -157,7 +156,8 @@ pub fn main(args: &[OsString]) -> ExitCode {
                 tokio::spawn(route(state.clone(), frames));
                 if super::interrupted() { return false; }
                 println!("{}", json!({"event":"ready","protocol":"m2b/1","url":format!("http://{address}")}));
-                let _ = io::stdout().flush();
+                if io::stdout().flush().is_err() { return false; }
+                if input.try_send(b"{\"transport\":\"ready\"}\n".to_vec()).is_err() { return false; }
                 let connections = Arc::new(Semaphore::new(32));
                 loop {
                     tokio::select! {
@@ -212,7 +212,6 @@ pub fn main(args: &[OsString]) -> ExitCode {
 }
 
 async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
-    let mut drains = HashMap::<String, (u64, Value)>::new();
     while let Some(frame) = frames.recv().await {
         let Ok(mut value) = serde_json::from_slice::<Value>(&frame) else {
             break;
@@ -220,9 +219,6 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
         if let Some(id) = value["id"].as_u64() {
             let pending = state.pending.lock().unwrap().remove(&id);
             if let Some(pending) = pending {
-                if pending.drain && value["ok"] == true {
-                    drains.insert(pending.session.clone(), (id, pending.id.clone()));
-                }
                 value["id"] = pending.id;
                 let closed = pending.close && value["ok"] == true;
                 let _ = pending.reply.send(value);
@@ -232,26 +228,9 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
             }
             continue;
         }
-        if matches!(
-            value["event"].as_str(),
-            Some("drain.started" | "drain.stopped")
-        ) {
-            let Some(session) = value["sessionID"].as_str().map(str::to_owned) else {
-                continue;
-            };
-            let Some((private, public)) = drains.get(&session) else {
-                continue;
-            };
-            if value["drainID"].as_u64() != Some(*private) {
-                continue;
-            }
-            value["drainID"] = public.clone();
-            if value["event"] == "drain.stopped" {
-                drains.remove(&session);
-            }
-        }
         if let Some(event) = value["event"].as_str().filter(|event| {
             event.starts_with("execution.")
+                || event.starts_with("recovery.")
                 || matches!(
                     *event,
                     "text.delta"
@@ -481,9 +460,8 @@ async fn handle(
     let private = (0..10)
         .find(|id| !state.pending.lock().unwrap().contains_key(id))
         .expect("dispatch slot");
-    value["id"] = json!(private);
     let close = value["op"] == "close";
-    // One-byte private IDs and omitted unknown fields never enlarge a command.
+    // Omit unknown fields and normalize invalid replacement values before wrapping.
     // Invalid replacement types remain invalid without retaining large objects;
     // the agent still decides durable retry precedence before inspecting them.
     for key in ["op", "sessionID", "itemID", "text", "delivery"] {
@@ -512,7 +490,9 @@ async fn handle(
                 "id" | "op" | "sessionID" | "itemID" | "text" | "resume" | "maxItems" | "delivery"
             )
         });
-    let mut frame = value.to_string().into_bytes();
+    let mut frame = json!({"correlationID":private,"request":value})
+        .to_string()
+        .into_bytes();
     frame.push(b'\n');
     let (send, receive) = oneshot::channel();
     state.pending.lock().unwrap().insert(
@@ -521,8 +501,6 @@ async fn handle(
             id,
             reply: send,
             close,
-            drain: value["op"] == "session.drain",
-            session: value["sessionID"].as_str().unwrap_or("").to_owned(),
             _permit: permit,
             _dispatch: dispatch,
         },

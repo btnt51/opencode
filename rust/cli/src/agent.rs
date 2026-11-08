@@ -25,6 +25,8 @@ struct Config {
     max_active_sessions: usize,
     price_cap: Option<(f64, f64)>,
     tool_policy: String,
+    managed: bool,
+    recovery_max: u64,
 }
 fn config(args: &[OsString]) -> Result<Config> {
     if args.len() % 2 != 0 {
@@ -47,6 +49,8 @@ fn config(args: &[OsString]) -> Result<Config> {
             "--max-active-sessions",
             "--openrouter-price-cap",
             "--tool-policy",
+            "--restart-recovery",
+            "--recovery-max-attempts",
         ]
         .contains(&key)
             || values.insert(key, value).is_some()
@@ -122,6 +126,20 @@ fn config(args: &[OsString]) -> Result<Config> {
     if !["auto", "none", "echo-once"].contains(&tool_policy) {
         return Err("INVALID_ARGUMENTS");
     }
+    let managed = match values.get("--restart-recovery").copied().unwrap_or("off") {
+        "off" => false,
+        "managed" => true,
+        _ => return Err("INVALID_ARGUMENTS"),
+    };
+    let recovery_max = values.get("--recovery-max-attempts").map_or(Ok(10), |v| {
+        if v.is_empty() || !v.bytes().all(|b| b.is_ascii_digit()) {
+            return Err("INVALID_ARGUMENTS");
+        }
+        v.parse::<u64>().map_err(|_| "INVALID_ARGUMENTS")
+    })?;
+    if !(1..=10).contains(&recovery_max) {
+        return Err("INVALID_ARGUMENTS");
+    }
     let key = match values.get("--allow-provider-env") {
         None => None,
         Some(&"OPENROUTER_API_KEY") => std::env::var("OPENROUTER_API_KEY").ok(),
@@ -140,6 +158,8 @@ fn config(args: &[OsString]) -> Result<Config> {
         max_active_sessions,
         price_cap,
         tool_policy: tool_policy.to_owned(),
+        managed,
+        recovery_max,
     })
 }
 pub(super) fn validate(args: &[OsString]) -> bool {
@@ -181,7 +201,7 @@ fn database(c: &Config) -> Result<Connection> {
     }
     db.execute_batch("PRAGMA locking_mode=EXCLUSIVE; BEGIN EXCLUSIVE;")
         .map_err(|_| "DB_BUSY")?;
-    db.execute_batch("CREATE TABLE IF NOT EXISTS identity(directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, history TEXT NOT NULL DEFAULT '[]', execution TEXT); CREATE TABLE IF NOT EXISTS items(id TEXT PRIMARY KEY, session TEXT NOT NULL, text TEXT NOT NULL, pending INTEGER NOT NULL); PRAGMA application_id=1295139121; PRAGMA user_version=1;").map_err(|_|"STORAGE_FAILED")?;
+    db.execute_batch("CREATE TABLE IF NOT EXISTS claims(session TEXT PRIMARY KEY, state TEXT NOT NULL); CREATE TABLE IF NOT EXISTS identity(directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, history TEXT NOT NULL DEFAULT '[]', execution TEXT); CREATE TABLE IF NOT EXISTS items(id TEXT PRIMARY KEY, session TEXT NOT NULL, text TEXT NOT NULL, pending INTEGER NOT NULL); PRAGMA application_id=1295139121; PRAGMA user_version=1;").map_err(|_|"STORAGE_FAILED")?;
     let identity: Option<String> = db
         .query_row("SELECT directory FROM identity", [], |r| r.get(0))
         .optional()
@@ -206,9 +226,19 @@ fn database(c: &Config) -> Result<Connection> {
         .collect::<std::result::Result<Vec<_>, _>>()
         .map_err(|_| "STORAGE_FAILED")?;
     drop(stmt);
+    if c.managed {
+        for (_, claim) in claims(&db)? {
+            if claim["policy"] != policy(c) {
+                return Err("RECOVERY_CONFIG_MISMATCH");
+            }
+        }
+    } else {
+        db.execute("DELETE FROM claims", [])
+            .map_err(|_| "STORAGE_FAILED")?;
+    }
     for (id, raw) in rows {
         let mut execution: Value = serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")?;
-        if execution["status"] == "running" {
+        if execution["status"] == "running" && (!c.managed || claim(&db, &id)?.is_none()) {
             execution["status"] = json!("interrupted");
             execution["reason"] = json!("restart");
             save_execution(&db, &id, &execution)?;
@@ -218,12 +248,71 @@ fn database(c: &Config) -> Result<Connection> {
 }
 use rusqlite::OptionalExtension;
 fn save_execution(db: &Connection, id: &str, value: &Value) -> Result<()> {
+    let terminal = value["status"] != "running" && value["reason"] != "shutdown";
+    if terminal {
+        db.execute_batch("SAVEPOINT terminal;")
+            .map_err(|_| "STORAGE_FAILED")?;
+    }
     db.execute(
         "UPDATE sessions SET execution=? WHERE id=?",
         params![value.to_string(), id],
     )
     .map_err(|_| "STORAGE_FAILED")?;
+    if terminal {
+        if let Some(mut state) = claim(db, id)? {
+            if value["status"] == "completed" && !state["drain"].is_null() {
+                state["root"] = Value::Null;
+                save_claim(db, id, &state)?;
+            } else {
+                release(db, id)?;
+            }
+        }
+        db.execute_batch("RELEASE terminal;")
+            .map_err(|_| "STORAGE_FAILED")?;
+    }
     Ok(())
+}
+fn policy(c: &Config) -> Value {
+    json!({"model":c.model,"url":c.url.as_str(),"maxSteps":c.max_steps,"toolPolicy":c.tool_policy})
+}
+fn claims(db: &Connection) -> Result<Vec<(String, Value)>> {
+    let mut stmt = db
+        .prepare("SELECT session,state FROM claims ORDER BY rowid")
+        .map_err(|_| "STORAGE_FAILED")?;
+    let rows = stmt
+        .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))
+        .map_err(|_| "STORAGE_FAILED")?
+        .collect::<std::result::Result<Vec<_>, _>>()
+        .map_err(|_| "STORAGE_FAILED")?;
+    rows.into_iter()
+        .map(|(s, raw)| Ok((s, serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED")?)))
+        .collect()
+}
+fn claim(db: &Connection, s: &str) -> Result<Option<Value>> {
+    let raw: Option<String> = db
+        .query_row("SELECT state FROM claims WHERE session=?", [s], |r| {
+            r.get(0)
+        })
+        .optional()
+        .map_err(|_| "STORAGE_FAILED")?;
+    raw.map(|raw| serde_json::from_str(&raw).map_err(|_| "STORAGE_FAILED"))
+        .transpose()
+}
+fn save_claim(db: &Connection, s: &str, state: &Value) -> Result<()> {
+    db.execute(
+        "INSERT OR REPLACE INTO claims VALUES (?,?)",
+        params![s, state.to_string()],
+    )
+    .map_err(|_| "STORAGE_FAILED")?;
+    Ok(())
+}
+fn release(db: &Connection, s: &str) -> Result<()> {
+    db.execute("DELETE FROM claims WHERE session=?", [s])
+        .map_err(|_| "STORAGE_FAILED")?;
+    Ok(())
+}
+fn fresh_claim(c: &Config) -> Value {
+    json!({"policy":policy(c),"attempts":0,"root":null,"drain":null,"steps":0,"epoch":0,"promotions":0,"bytes":0,"phase":"request"})
 }
 fn history(db: &Connection, id: &str) -> Result<Value> {
     let row = db
@@ -281,7 +370,8 @@ fn preflight_batch(h: &Value, batch: &[Value]) -> Result<()> {
     Ok(())
 }
 fn promote(db: &Connection, s: &str, batch: &[Value], initial_root: Option<&str>) -> Result<()> {
-    db.execute_batch("BEGIN;").map_err(|_| "STORAGE_FAILED")?;
+    db.execute_batch("SAVEPOINT promotion;")
+        .map_err(|_| "STORAGE_FAILED")?;
     let result = append(
         db,
         s,
@@ -305,14 +395,15 @@ fn promote(db: &Connection, s: &str, batch: &[Value], initial_root: Option<&str>
                 &json!({"itemID":root,"status":"running","reason":null,"steps":0}),
             )?;
         }
-        db.execute_batch("COMMIT;").map_err(|_| "STORAGE_FAILED")
+        db.execute_batch("RELEASE promotion;")
+            .map_err(|_| "STORAGE_FAILED")
     });
     if result.is_err() {
-        let _ = db.execute_batch("ROLLBACK;");
+        let _ = db.execute_batch("ROLLBACK TO promotion; RELEASE promotion;");
     }
     result
 }
-fn promoted(s: &str, root: &str, batch: &[Value], step: u64) {
+fn promoted_event(s: &str, root: &str, batch: &[Value], step: u64) {
     emit(
         json!({"event":"inbox.promoted","sessionID":s,"itemID":root,"itemIDs":batch.iter().map(|v| &v["itemID"]).collect::<Vec<_>>(),"afterStep":step}),
     );
@@ -440,18 +531,28 @@ struct Drain {
     delivered: u64,
 }
 fn stop_drain(
+    db: &Arc<Mutex<Connection>>,
     drains: &mut HashMap<String, Drain>,
     session: &str,
     reason: &str,
     code: Option<&str>,
 ) {
     if let Some(drain) = drains.remove(session) {
+        if reason != "shutdown" {
+            let _ = release(&db.lock().unwrap(), session);
+        }
         emit(
             json!({"event":"drain.stopped","sessionID":drain.session,"drainID":drain.id,"reason":reason,"delivered":drain.delivered,"code":code}),
         );
     }
 }
 pub fn main(args: &[OsString]) -> ExitCode {
+    start(args, false)
+}
+pub(super) fn transport_main(args: &[OsString]) -> ExitCode {
+    start(args, true)
+}
+fn start(args: &[OsString], transport: bool) -> ExitCode {
     let c = match config(args) {
         Ok(c) => Arc::new(c),
         Err(code) => {
@@ -480,13 +581,20 @@ pub fn main(args: &[OsString]) -> ExitCode {
         Ok(r) => r,
         Err(_) => return ExitCode::FAILURE,
     };
-    let status = rt.block_on(run(c, db, bridge));
+    let status = rt.block_on(run(c, db, bridge, transport));
     rt.shutdown_timeout(Duration::from_millis(100));
     status
 }
-async fn run(c: Arc<Config>, db: Arc<Mutex<Connection>>, mut bridge: Bridge) -> ExitCode {
+async fn run(
+    c: Arc<Config>,
+    db: Arc<Mutex<Connection>>,
+    mut bridge: Bridge,
+    transport: bool,
+) -> ExitCode {
     let (send, mut input) = mpsc::unbounded_channel();
     std::thread::spawn(move || {
+        // Private envelopes add correlation metadata around an already bounded HTTP command.
+        let limit = if transport { 2_097_152 } else { 1_048_576 };
         let mut reader = BufReader::new(io::stdin());
         let mut frame = Vec::new();
         let mut oversized = false;
@@ -496,14 +604,14 @@ async fn run(c: Arc<Config>, db: Arc<Mutex<Connection>>, mut bridge: Bridge) -> 
                     let _ = send.send(Some(Vec::new()));
                 } else if !frame.is_empty() {
                     let size = frame.len() - usize::from(frame.last() == Some(&b'\r'));
-                    let _ = send.send(Some(if size > 1_048_576 { Vec::new() } else { frame }));
+                    let _ = send.send(Some(if size > limit { Vec::new() } else { frame }));
                 }
                 break;
             }
             let end = buffer.iter().position(|byte| *byte == b'\n');
             let length = end.unwrap_or(buffer.len());
             if !oversized {
-                if frame.len() + length > 1_048_577 {
+                if frame.len() + length > limit + 1 {
                     oversized = true;
                     frame.clear();
                 } else {
@@ -513,7 +621,7 @@ async fn run(c: Arc<Config>, db: Arc<Mutex<Connection>>, mut bridge: Bridge) -> 
             reader.consume(length + usize::from(end.is_some()));
             if end.is_some() {
                 let size = frame.len() - usize::from(frame.last() == Some(&b'\r'));
-                let output = if oversized || size > 1_048_576 {
+                let output = if oversized || size > limit {
                     Vec::new()
                 } else {
                     frame.push(b'\n');
@@ -565,7 +673,7 @@ async fn run(c: Arc<Config>, db: Arc<Mutex<Connection>>, mut bridge: Bridge) -> 
         }
     }
     // Release the pinned startup borrow before sharing the owned host.
-    run_ready(c, db, bridge, input, early).await
+    run_ready(c, db, bridge, input, early, transport).await
 }
 async fn run_ready(
     c: Arc<Config>,
@@ -573,6 +681,7 @@ async fn run_ready(
     bridge: Bridge,
     mut input: mpsc::UnboundedReceiver<Option<Vec<u8>>>,
     early: Vec<Vec<u8>>,
+    transport: bool,
 ) -> ExitCode {
     let bridge = Arc::new(tokio::sync::Mutex::new(bridge));
     let client = match Client::builder()
@@ -588,12 +697,108 @@ async fn run_ready(
         }
     };
     emit(json!({"event":"ready","protocol":"m2a/1"}));
+    if transport {
+        // Serve releases recovery only after flushing its own public READY.
+        let deadline = Instant::now() + Duration::from_secs(67);
+        loop {
+            tokio::select! {
+                frame = input.recv() => {
+                    match frame {
+                        Some(Some(frame)) if serde_json::from_slice::<Value>(&frame).is_ok_and(|v| v == json!({"transport":"ready"})) => break,
+                        _ => return ExitCode::FAILURE,
+                    }
+                }
+                _ = tokio::time::sleep(Duration::from_millis(20)) => {
+                    if super::interrupted() || Instant::now() >= deadline { return ExitCode::FAILURE; }
+                }
+            }
+        }
+    }
     let mut active = HashMap::<String, Active>::new();
     let mut drain = HashMap::<String, Drain>::new();
+    let mut waiting = std::collections::VecDeque::from(match claims(&db.lock().unwrap()) {
+        Ok(v) => v,
+        Err(_) => return ExitCode::FAILURE,
+    });
     let mut early = std::collections::VecDeque::from(early);
     loop {
         if settle(&db, &mut active, &mut drain).await.is_err() {
             return ExitCode::FAILURE;
+        }
+        while active
+            .keys()
+            .chain(drain.keys())
+            .collect::<std::collections::HashSet<_>>()
+            .len()
+            < c.max_active_sessions
+        {
+            let Some((session, mut state)) = waiting.pop_front() else {
+                break;
+            };
+            let attempt = state["attempts"].as_u64().unwrap_or(0) + 1;
+            let item = state["root"].clone();
+            if !state["drain"].is_null() {
+                drain.insert(
+                    session.clone(),
+                    Drain {
+                        session: session.clone(),
+                        id: state["drain"]["id"].clone(),
+                        max: state["drain"]["max"].as_u64().unwrap_or(32),
+                        delivered: state["drain"]["delivered"].as_u64().unwrap_or(0),
+                    },
+                );
+            }
+            let recovered = (|| -> Result<()> {
+                let db = db.lock().unwrap();
+                if attempt > c.recovery_max {
+                    return Err("RECOVERY_EXHAUSTED");
+                }
+                state["attempts"] = json!(attempt);
+                save_claim(&db, &session, &state)?;
+                emit(
+                    json!({"event":"recovery.started","sessionID":session,"itemID":item,"attempt":attempt}),
+                );
+                append(
+                    &db,
+                    &session,
+                    vec![
+                        json!({"role":"system","content":"The server restarted while you were working. Continue from where you left off without repeating completed work."}),
+                    ],
+                )
+            })();
+            if let Err(code) = recovered {
+                if code == "RECOVERY_EXHAUSTED" {
+                    emit(
+                        json!({"event":"recovery.failed","sessionID":session,"code":code,"attempt":attempt}),
+                    );
+                }
+                let db_guard = db.lock().unwrap();
+                if !item.is_null() {
+                    if save_execution(&db_guard,&session,&json!({"itemID":item,"status":"failed","reason":code,"steps":state["steps"]})).is_err() { return ExitCode::FAILURE; }
+                    emit(
+                        json!({"event":"execution.failed","sessionID":session,"itemID":item,"code":code}),
+                    );
+                }
+                if release(&db_guard, &session).is_err() {
+                    return ExitCode::FAILURE;
+                }
+                drop(db_guard);
+                stop_drain(&db, &mut drain, &session, "failed", Some(code));
+                continue;
+            }
+            if drain.contains_key(&session) {
+                emit(
+                    json!({"event":"drain.started","sessionID":session,"drainID":state["drain"]["id"]}),
+                );
+            }
+            if let Some(item) = item.as_str() {
+                match start_execution(&c, &db, &bridge, &client, &session, item) {
+                    Ok(execution) => {
+                        active.insert(session, execution);
+                    }
+                    Err(_) => return ExitCode::FAILURE,
+                }
+            }
         }
         if early.is_empty() && input.is_empty() && !input.is_closed() && !super::interrupted() {
             let sessions = drain
@@ -604,7 +809,7 @@ async fn run_ready(
             for session in sessions {
                 let intent = &drain[&session];
                 if intent.delivered >= intent.max {
-                    stop_drain(&mut drain, &session, "limit", None);
+                    stop_drain(&db, &mut drain, &session, "limit", None);
                     continue;
                 }
                 let next = (|| -> Result<Option<String>> {
@@ -623,8 +828,9 @@ async fn run_ready(
                     ))
                 })();
                 match next {
-                    Ok(None) => stop_drain(&mut drain, &session, "empty", None),
+                    Ok(None) => stop_drain(&db, &mut drain, &session, "empty", None),
                     Err("LIMIT_EXCEEDED") => stop_drain(
+                        &db,
                         &mut drain,
                         &session,
                         "history_limit",
@@ -632,7 +838,7 @@ async fn run_ready(
                     ),
                     Err(_) => {
                         fail_storage(&db, &mut active).await;
-                        stop_drains(&mut drain, "failed", Some("STORAGE_FAILED"));
+                        stop_drains(&db, &mut drain, "failed", Some("STORAGE_FAILED"));
                         return ExitCode::FAILURE;
                     }
                     Ok(Some(item)) => {
@@ -643,7 +849,7 @@ async fn run_ready(
                             }
                             Err(_) => {
                                 fail_storage(&db, &mut active).await;
-                                stop_drains(&mut drain, "failed", Some("STORAGE_FAILED"));
+                                stop_drains(&db, &mut drain, "failed", Some("STORAGE_FAILED"));
                                 return ExitCode::FAILURE;
                             }
                         }
@@ -666,7 +872,7 @@ async fn run_ready(
         }
         let Some(Some(frame)) = frame else {
             let failed = interrupt_all(&db, &mut active, "shutdown").await.is_err();
-            stop_drains(&mut drain, "shutdown", None);
+            stop_drains(&db, &mut drain, "shutdown", None);
             return if failed || super::interrupted() {
                 ExitCode::FAILURE
             } else {
@@ -677,14 +883,29 @@ async fn run_ready(
             reply(Value::Null, Err("LIMIT_EXCEEDED"));
             continue;
         }
-        let r = serde_json::from_slice::<Value>(&frame).unwrap_or(Value::Null);
-        let id = r
+        let envelope = serde_json::from_slice::<Value>(&frame).unwrap_or(Value::Null);
+        let r = if transport {
+            &envelope["request"]
+        } else {
+            &envelope
+        };
+        let command_id = r
             .get("id")
             .filter(|v| v.as_str().is_some_and(|s| !s.is_empty()) || super::safe_integer(v, false))
             .cloned()
             .unwrap_or(Value::Null);
+        let id = if transport {
+            envelope
+                .get("correlationID")
+                .filter(|v| super::safe_integer(v, false))
+                .cloned()
+                .unwrap_or(Value::Null)
+        } else {
+            command_id.clone()
+        };
         let op = r["op"].as_str().unwrap_or("");
-        if id.is_null()
+        if command_id.is_null()
+            || id.is_null()
             || ![
                 "close",
                 "session.create",
@@ -706,7 +927,7 @@ async fn run_ready(
         }
         if op == "close" {
             let result = interrupt_all(&db, &mut active, "shutdown").await;
-            stop_drains(&mut drain, "shutdown", None);
+            stop_drains(&db, &mut drain, "shutdown", None);
             let failed = result.is_err();
             reply(id, result.map(|()| Value::Null));
             return if failed {
@@ -739,28 +960,52 @@ async fn run_ready(
                 reply(id, Err(code));
                 if code == "STORAGE_FAILED" {
                     fail_storage(&db, &mut active).await;
-                    stop_drains(&mut drain, "failed", Some("STORAGE_FAILED"));
+                    stop_drains(&db, &mut drain, "failed", Some("STORAGE_FAILED"));
                     return ExitCode::FAILURE;
                 }
                 continue;
             }
+            if let Some(index) = waiting.iter().position(|(session, _)| session == &s) {
+                let (_, state) = waiting.remove(index).unwrap();
+                if !state["root"].is_null() {
+                    let _ = save_execution(
+                        &db.lock().unwrap(),
+                        &s,
+                        &json!({"itemID":state["root"],"status":"interrupted","reason":"user","steps":state["steps"]}),
+                    );
+                    emit(
+                        json!({"event":"execution.interrupted","sessionID":s,"itemID":state["root"],"reason":"user"}),
+                    );
+                }
+                if !state["drain"].is_null() {
+                    emit(
+                        json!({"event":"drain.stopped","sessionID":s,"drainID":state["drain"]["id"],"delivered":state["drain"]["delivered"],"reason":"interrupted","code":null}),
+                    );
+                }
+            }
             let result = interrupt(&db, &mut active.remove(&s), "user").await;
-            stop_drain(&mut drain, &s, "interrupted", None);
+            if release(&db.lock().unwrap(), &s).is_err() {
+                return ExitCode::FAILURE;
+            }
+            stop_drain(&db, &mut drain, &s, "interrupted", None);
             let failed = result.is_err();
             reply(id, result.map(|()| Value::Null));
             if failed {
                 fail_storage(&db, &mut active).await;
-                stop_drains(&mut drain, "failed", Some("STORAGE_FAILED"));
+                stop_drains(&db, &mut drain, "failed", Some("STORAGE_FAILED"));
                 return ExitCode::FAILURE;
             }
             continue;
         }
-        let owned = active.contains_key(&s) || drain.contains_key(&s);
+        let owned = active.contains_key(&s)
+            || drain.contains_key(&s)
+            || waiting.iter().any(|(session, _)| session == &s);
         let full = active
             .keys()
             .chain(drain.keys())
             .collect::<std::collections::HashSet<_>>()
             .len()
+            + waiting.len()
             >= c.max_active_sessions;
         let mut start = false;
         let mut admitted_item = String::new();
@@ -946,22 +1191,29 @@ async fn run_ready(
         };
         if fatal {
             fail_storage(&db, &mut active).await;
-            stop_drains(&mut drain, "failed", Some("STORAGE_FAILED"));
+            stop_drains(&db, &mut drain, "failed", Some("STORAGE_FAILED"));
             return ExitCode::FAILURE;
         }
         if ok && op == "session.drain" {
+            let public_id = command_id.clone();
+            let mut state = fresh_claim(&c);
+            state["drain"] =
+                json!({"id":public_id,"max":r["maxItems"].as_u64().unwrap_or(32),"delivered":0});
+            if save_claim(&db.lock().unwrap(), &s, &state).is_err() {
+                return ExitCode::FAILURE;
+            }
             drain.insert(
                 s.clone(),
                 Drain {
                     session: s.clone(),
-                    id: id.clone(),
+                    id: public_id.clone(),
                     max: r["maxItems"].as_u64().unwrap_or(32),
                     delivered: 0,
                 },
             );
-            emit(json!({"event":"drain.started","sessionID":s,"drainID":id}));
+            emit(json!({"event":"drain.started","sessionID":s,"drainID":public_id}));
             if !start {
-                stop_drain(&mut drain, &s, "empty", None);
+                stop_drain(&db, &mut drain, &s, "empty", None);
             }
         }
         if !start || !ok {
@@ -975,9 +1227,9 @@ async fn run_ready(
                 }
             }
             Err(code) => {
-                stop_drain(&mut drain, &s, "failed", Some(code));
+                stop_drain(&db, &mut drain, &s, "failed", Some(code));
                 fail_storage(&db, &mut active).await;
-                stop_drains(&mut drain, "failed", Some("STORAGE_FAILED"));
+                stop_drains(&db, &mut drain, "failed", Some("STORAGE_FAILED"));
                 return ExitCode::FAILURE;
             }
         }
@@ -991,28 +1243,45 @@ fn start_execution(
     s: &str,
     admitted_item: &str,
 ) -> Result<Active> {
-    let delivery = (|| -> Result<(String, usize)> {
+    let item = {
         let db = db.lock().unwrap();
-        let batch = initial_batch(&inbox(&db, s)?);
-        let item = batch[0]["itemID"]
-            .as_str()
-            .ok_or("STORAGE_FAILED")?
-            .to_owned();
-        promote(&db, s, &batch, Some(&item))?;
-        if batch[0]["delivery"] == "steer" {
-            promoted(s, &item, &batch, 0);
-        }
-        Ok((item, batch.len()))
-    })();
-    let (item, initial_count) = match delivery {
-        Ok(value) => value,
-        Err(_) => {
-            emit(
-                json!({"event":"execution.failed","sessionID":s,"itemID":admitted_item,"code":"STORAGE_FAILED"}),
-            );
-            return Err("STORAGE_FAILED");
+        let mut state = claim(&db, s)?.unwrap_or_else(|| fresh_claim(c));
+        if let Some(root) = state["root"].as_str() {
+            root.to_owned()
+        } else {
+            let batch = initial_batch(&inbox(&db, s)?);
+            let item = batch
+                .first()
+                .and_then(|v| v["itemID"].as_str())
+                .ok_or("STORAGE_FAILED")?
+                .to_owned();
+            db.execute_batch("BEGIN;").map_err(|_| "STORAGE_FAILED")?;
+            let saved = (|| {
+                promote(&db, s, &batch, Some(&item))?;
+                state["root"] = json!(item);
+                state["steps"] = json!(0);
+                state["epoch"] = json!(0);
+                state["promotions"] = json!(batch.len());
+                state["bytes"] = json!(0);
+                state["phase"] = json!("request");
+                if !state["drain"].is_null() {
+                    state["drain"]["delivered"] =
+                        json!(state["drain"]["delivered"].as_u64().unwrap_or(0) + 1);
+                }
+                save_claim(&db, s, &state)?;
+                db.execute_batch("COMMIT;").map_err(|_| "STORAGE_FAILED")
+            })();
+            if saved.is_err() {
+                let _ = db.execute_batch("ROLLBACK;");
+            }
+            saved?;
+            if batch[0]["delivery"] == "steer" {
+                promoted_event(s, &item, &batch, 0);
+            }
+            item
         }
     };
+    let _ = admitted_item;
     {
         emit(json!({"event":"execution.started","sessionID":s,"itemID":item}));
         let c = c.clone();
@@ -1021,7 +1290,11 @@ fn start_execution(
         let client = client.clone();
         let session = s.to_owned();
         let i = item.clone();
-        let steps = Arc::new(AtomicU64::new(0));
+        let steps = Arc::new(AtomicU64::new(
+            claim(&db.lock().unwrap(), s)?.unwrap()["steps"]
+                .as_u64()
+                .unwrap_or(0),
+        ));
         let count = steps.clone();
         let task = tokio::spawn(async move {
             let result = execute(
@@ -1031,7 +1304,7 @@ fn start_execution(
                 client,
                 &session,
                 &i,
-                (count.clone(), initial_count),
+                (count.clone(), 0),
             )
             .await;
             let mut code = result.as_ref().err().copied();
@@ -1059,9 +1332,14 @@ fn start_execution(
     }
 }
 
-fn stop_drains(drains: &mut HashMap<String, Drain>, reason: &str, code: Option<&str>) {
+fn stop_drains(
+    db: &Arc<Mutex<Connection>>,
+    drains: &mut HashMap<String, Drain>,
+    reason: &str,
+    code: Option<&str>,
+) {
     for session in drains.keys().cloned().collect::<Vec<_>>() {
-        stop_drain(drains, &session, reason, code);
+        stop_drain(db, drains, &session, reason, code);
     }
 }
 async fn interrupt_all(
@@ -1093,7 +1371,7 @@ async fn settle(
     for session in finished {
         let result = active.remove(&session).unwrap().task.await;
         if let Ok(Err(code)) = result {
-            stop_drain(drains, &session, "failed", Some(code));
+            stop_drain(db, drains, &session, "failed", Some(code));
         }
         if !matches!(
             result,
@@ -1101,7 +1379,7 @@ async fn settle(
                 | Err("PROVIDER_FAILED" | "PROVIDER_PROTOCOL" | "TOOL_FAILED" | "LIMIT_EXCEEDED"))
         ) {
             fail_storage(db, active).await;
-            stop_drains(drains, "failed", Some("STORAGE_FAILED"));
+            stop_drains(db, drains, "failed", Some("STORAGE_FAILED"));
             return Err("STORAGE_FAILED");
         }
     }
@@ -1165,10 +1443,17 @@ async fn execute(
     item: &str,
     progress: (Arc<AtomicU64>, usize),
 ) -> Result<()> {
-    let mut bytes = 0;
-    let mut promotions = progress.1;
-    let mut epoch_steps = 0;
-    for step in 1..=128 {
+    let state = claim(&db.lock().unwrap(), s)?.ok_or("STORAGE_FAILED")?;
+    let mut bytes = state["bytes"].as_u64().unwrap_or(0) as usize;
+    let mut promotions = state["promotions"].as_u64().unwrap_or(0) as usize;
+    let mut epoch_steps = state["epoch"].as_u64().unwrap_or(0);
+    if state["phase"] == "done" {
+        return Ok(());
+    }
+    for step in state["steps"].as_u64().unwrap_or(0) + 1..=128 {
+        if epoch_steps >= c.max_steps {
+            return Err("LIMIT_EXCEEDED");
+        }
         epoch_steps += 1;
         let h = history(&db.lock().unwrap(), s)?;
         let messages = h["messages"]
@@ -1201,10 +1486,17 @@ async fn execute(
             s,
             &json!({"itemID":item,"status":"running","reason":null,"steps":step}),
         )?;
+        {
+            let db = db.lock().unwrap();
+            let mut state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
+            state["steps"] = json!(step);
+            state["epoch"] = json!(epoch_steps);
+            save_claim(&db, s, &state)?;
+        }
         progress.0.store(step, Ordering::SeqCst);
         let (content, calls) = tokio::time::timeout(
             Duration::from_millis(c.timeout),
-            provider(request, s, item, step, &mut bytes),
+            provider(request, s, item, step, &mut bytes, &db),
         )
         .await
         .map_err(|_| "PROVIDER_FAILED")??;
@@ -1215,12 +1507,15 @@ async fn execute(
             return Err("PROVIDER_PROTOCOL");
         }
         if calls.is_empty() {
-            append(
-                &db.lock().unwrap(),
+            let promoted = commit_span(
+                &db,
                 s,
+                &mut promotions,
                 vec![json!({"role":"assistant","content":content,"tool_calls":[]})],
+                true,
             )?;
-            if boundary(&db, s, item, step, &mut promotions)? {
+            if !promoted.is_empty() {
+                promoted_event(s, item, &promoted, step);
                 epoch_steps = 0;
                 continue;
             }
@@ -1256,18 +1551,21 @@ async fn execute(
         ).await.map_err(|_| "TOOL_FAILED")??;
         drop(bridge);
         let output = output["content"].as_str().ok_or("TOOL_FAILED")?;
-        append(
-            &db.lock().unwrap(),
+        let promoted = commit_span(
+            &db,
             s,
+            &mut promotions,
             vec![
                 json!({"role":"assistant","content":content,"tool_calls":calls}),
                 json!({"role":"tool","content":output,"tool_call_id":call["id"],"name":"echo"}),
             ],
+            false,
         )?;
         emit(
             json!({"event":"tool.completed","sessionID":s,"itemID":item,"step":step,"callID":call["id"],"name":"echo","content":output}),
         );
-        if boundary(&db, s, item, step, &mut promotions)? {
+        if !promoted.is_empty() {
+            promoted_event(s, item, &promoted, step);
             epoch_steps = 0;
         }
         if epoch_steps >= c.max_steps {
@@ -1276,28 +1574,46 @@ async fn execute(
     }
     Err("LIMIT_EXCEEDED")
 }
-fn boundary(
+fn commit_span(
     db: &Arc<Mutex<Connection>>,
     s: &str,
-    root: &str,
-    step: u64,
     count: &mut usize,
-) -> Result<bool> {
+    messages: Vec<Value>,
+    stop: bool,
+) -> Result<Vec<Value>> {
     let db = db.lock().map_err(|_| "STORAGE_FAILED")?;
-    let batch = inbox(&db, s)?
-        .into_iter()
-        .filter(|v| v["delivery"] == "steer")
-        .collect::<Vec<_>>();
-    if batch.is_empty() {
-        return Ok(false);
+    db.execute_batch("BEGIN;").map_err(|_| "STORAGE_FAILED")?;
+    let result = (|| {
+        append(&db, s, messages)?;
+        let batch = inbox(&db, s)?
+            .into_iter()
+            .filter(|v| v["delivery"] == "steer")
+            .collect::<Vec<_>>();
+        if *count + batch.len() > 32 {
+            return Err("LIMIT_EXCEEDED");
+        }
+        if !batch.is_empty() {
+            promote(&db, s, &batch, None)?;
+            *count += batch.len();
+        }
+        let mut state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
+        state["promotions"] = json!(*count);
+        if !batch.is_empty() {
+            state["epoch"] = json!(0);
+        }
+        state["phase"] = json!(if stop && batch.is_empty() {
+            "done"
+        } else {
+            "request"
+        });
+        save_claim(&db, s, &state)?;
+        db.execute_batch("COMMIT;").map_err(|_| "STORAGE_FAILED")?;
+        Ok(batch)
+    })();
+    if result.is_err() {
+        let _ = db.execute_batch("ROLLBACK;");
     }
-    if *count + batch.len() > 32 {
-        return Err("LIMIT_EXCEEDED");
-    }
-    promote(&db, s, &batch, None)?;
-    *count += batch.len();
-    promoted(s, root, &batch, step);
-    Ok(true)
+    result
 }
 async fn provider(
     request: reqwest::RequestBuilder,
@@ -1305,6 +1621,7 @@ async fn provider(
     item: &str,
     step: u64,
     bytes: &mut usize,
+    db: &Arc<Mutex<Connection>>,
 ) -> Result<(String, Vec<Value>)> {
     let mut response = request.send().await.map_err(|_| "PROVIDER_FAILED")?;
     if !response.status().is_success() {
@@ -1409,6 +1726,12 @@ async fn provider(
             }
             if let Some(text) = delta["content"].as_str() {
                 *bytes += text.len();
+                {
+                    let db = db.lock().unwrap();
+                    let mut state = claim(&db, s)?.ok_or("STORAGE_FAILED")?;
+                    state["bytes"] = json!(*bytes);
+                    save_claim(&db, s, &state)?;
+                }
                 if *bytes > 65536 {
                     return Err("LIMIT_EXCEEDED");
                 }

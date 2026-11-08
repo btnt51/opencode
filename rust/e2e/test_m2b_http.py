@@ -225,6 +225,47 @@ class Server:
         self.port = int(re.fullmatch(r"http://127\.0\.0\.1:(\d+)", self.ready["url"]).group(1))
 
 
+class ResponseDropProxy:
+    """Forwards a command response upstream, records it, and drops it downstream."""
+
+    def __init__(self, target_port):
+        self.observed = queue.Queue()
+        owner = self
+
+        class Handler(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def do_POST(self):
+                length = int(self.headers.get("Content-Length", "0"))
+                body = self.rfile.read(length)
+                upstream = http.client.HTTPConnection("127.0.0.1", target_port, timeout=6)
+                headers = {key: value for key, value in self.headers.items()
+                           if key.lower() not in ("host", "connection", "content-length", "transfer-encoding")}
+                try:
+                    upstream.request("POST", self.path, body=body, headers=headers)
+                    response = upstream.getresponse()
+                    payload = response.read()
+                    owner.observed.put((response.status, json.loads(payload)))
+                finally:
+                    upstream.close()
+                self.close_connection = True
+                self.connection.shutdown(socket.SHUT_WR)
+
+            def log_message(self, *_args):
+                pass
+
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.server.daemon_threads = True
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+        self.port = self.server.server_port
+
+    def close(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=2)
+
+
 class M2BHTTPTests(unittest.TestCase):
     def setUp(self):
         self.server = Server(self)
@@ -522,20 +563,33 @@ class M2BHTTPTests(unittest.TestCase):
 
     def test_lost_post_response_can_be_reconciled_by_item_retry(self):
         self.server.command_request("session.create", sessionID="lost")
-        sock = socket.create_connection(("127.0.0.1", self.server.port), timeout=5)
         body = json.dumps({"id": "lost-response", "op": "session.prompt", "sessionID": "lost", "itemID": "item", "text": "persist me", "resume": False}).encode()
-        wire = (f"POST /experimental/m2/command HTTP/1.1\r\nHost: 127.0.0.1\r\nAuthorization: Bearer {TOKEN}\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\nConnection: close\r\n\r\n").encode() + body
-        sock.sendall(wire)
-        sock.close()
-        deadline = time.monotonic() + 2
-        while time.monotonic() < deadline:
-            status, _, history = self.server.command_request("session.history", sessionID="lost")
-            if status == 200 and history["result"]["inbox"]:
-                break
-            time.sleep(0.05)
+        proxy = ResponseDropProxy(self.server.port)
+        conn = http.client.HTTPConnection("127.0.0.1", proxy.port, timeout=5)
+        try:
+            conn.request("POST", "/experimental/m2/command", body=body,
+                         headers={"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"})
+            with self.assertRaises(http.client.RemoteDisconnected):
+                conn.getresponse()
+            upstream_status, upstream_reply = proxy.observed.get(timeout=6)
+            self.assertEqual(upstream_status, 200)
+            self.assertEqual(upstream_reply["id"], "lost-response")
+            self.assertTrue(upstream_reply["ok"])
+            self.assertEqual(upstream_reply["result"], {"sessionID": "lost", "itemID": "item"})
+        finally:
+            conn.close()
+            proxy.close()
+
+        status, _, history = self.server.command_request("session.history", sessionID="lost")
+        self.assertEqual(status, 200)
+        self.assertEqual(history["result"]["inbox"], [{"itemID": "item", "text": "persist me"}])
+        self.assertIsNone(history["result"]["lastExecution"])
         status, _, retry = self.server.request(payload={"id": "new-request-id", "op": "session.prompt", "sessionID": "lost", "itemID": "item", "text": None, "resume": "ignored"})
         self.assertEqual(status, 200)
         self.assertTrue(retry["ok"])
+        self.assertEqual(retry["result"], {"sessionID": "lost", "itemID": "item"})
+        history = self.server.command_request("session.history", sessionID="lost")[2]["result"]
+        self.assertEqual(history["inbox"], [{"itemID": "item", "text": "persist me"}])
         self.assertEqual(self.server.provider.requests.qsize(), 0)
 
     def test_exact_body_limit_same_item_retries_preserve_first_admission(self):

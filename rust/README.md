@@ -549,8 +549,8 @@ queue. Existing prompt behavior and isolated v1 databases remain compatible.
 32) executes FIFO inbox work without another command between items. It stops
 on the first execution failure, interrupt, history limit, shutdown, empty queue
 or delivery budget. It emits correlated `drain.started`/`drain.stopped` events.
-Enqueue and pending cancellation remain available during execution. Drain intent
-is local to the process and is never resumed automatically after restart.
+Enqueue and pending cancellation remain available during execution. By default,
+drains are not resumed automatically after restart; M3A adds explicit managed recovery.
 Existing one-item `session.resume` behavior is preserved. Steering, concurrent
 sessions, V2 wire parity and full M0/M2 qualification remain open.
 
@@ -565,8 +565,8 @@ A promoted batch resets the step allowance once; physical request counts keep
 increasing and echo-once remains first-request-only. Each execution admits at
 most 32 user promotions including its initial delivery, hence at most 128
 physical requests at max-steps4. History/output/tool limits remain in force.
-Drain budgets still count execution starts. Failure/interruption/restart never
-automatically wake retained steers. This does not qualify full V2 control
+Drain budgets still count execution starts. Failure/user interruption and default
+restart do not automatically wake retained steers. This does not qualify full V2 control
 semantics, parallel sessions or full M0/M2 acceptance.
 
 ### Opt-in parallel sessions (M2H)
@@ -580,3 +580,26 @@ automatically wake unowned pending work. JS tool calls stay serialized through
 the shared compatibility bridge. Interrupt is session-scoped; close, EOF and
 signals stop all owned work. This preserves the experimental default lane, not
 full V2 joining/coalesced wake or wire parity.
+
+### Managed restart recovery (M3A)
+
+Agent and serve accept `--restart-recovery off|managed` (default `off`) and
+`--recovery-max-attempts N` (1–10, default 10). Managed startup resumes claimed
+work after readiness, including active roots and remaining owned drain work.
+Physical request counts, step allowances, promotion/output limits and drain
+budgets survive shutdown or process death. Completed assistant/tool spans are
+retained; uncommitted effects can repeat. Recovery is at-least-once.
+
+Each selected recovery increments a durable attempt before it starts. Exhaustion
+stops that claim with `RECOVERY_EXHAUSTED`. Completion, failure and user interrupt
+release ownership; shutdown preserves it. Waiting recoveries reserve their
+sessions and run within `--max-active-sessions`. SQLite exclusive ownership
+prevents a second process from recovering the same profile.
+
+Reopening with `off` relinquishes recovery without provider calls. Legacy profiles
+without recovery records remain inert. In managed mode with outstanding claims, changing model,
+base URL, max-steps or tool-policy fails with `RECOVERY_CONFIG_MISMATCH`; restore
+the original values to recover. Timeout, parallelism and recovery-attempt limit
+may change. Use isolated experimental profiles. Full V2 recovery, jobs/children,
+same-session joining and coalesced wake remain open. See the
+[public M3A contract](../specs/rust-m3a-tester-brief.md).

@@ -96,6 +96,13 @@ jobs:
         run: |
           set -o pipefail
           python3 -m unittest test_m2b_http 2>&1 | tee logs/m2b-http.log
+      - name: Managed Rust restart recovery suite
+        working-directory: rust
+        env:
+          PYTHONPATH: e2e
+        run: |
+          set -o pipefail
+          python3 -m unittest test_m3a_recovery 2>&1 | tee logs/m3a-recovery.log
       - name: Typecheck native OpenRouter harness
         run: |
           set -o pipefail

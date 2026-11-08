@@ -1,4 +1,4 @@
-# M3A durable claims and managed restart recovery — public tester v1.1
+# M3A durable claims and managed restart recovery — public tester v1.3
 
 Public interfaces: specs/rust-m2h-tester-brief.md v1.2 and listed public contracts, except changes below. Test CLI/JSONL/HTTP only.
 
@@ -29,3 +29,21 @@ M3A04: No public pause between drain items. A crash may retain a completed item 
 M3A05: Complete serialized history array limit524288 UTF-8bytes. Notice {seq:N,role:"system",content:EXACT_NOTICE}, nextseq/no itemID. Include array punctuation/fields/sequence-digit overhead. ASCII compact JSON separators=(",",":") gives applicable length. Equality succeeds; overflow LIMIT_EXCEEDED without notice/provider. Calculate from public history, never storage.
 
 M3A07: Own also rust/e2e/fixtures/m3a-legacy.sqlite. Generate opaque fixture via provided old publicCLI, --directory /tmp, unique tempDB, held loopbackrequest, SIGKILL/wait, byte-copy/hash only. No SQLite inspection/editing. Commit fixture; routine tests/CI copy it and reopen --directory /tmp. Oldgenerator absence must not skip coverage.
+
+## Analyst amendment v1.2
+
+M3A07 / retained HTTP: HTTP/SSE disconnect cannot cancel admitted execution. Complete submitted command MAY commit despite lostresponse; closingimmediately does not proveadmission. After provenadmission, same-item/session retry succeeds and preservesoriginalpayload even when replacement isinvalid. Keep all v1.1 guarantees; no runtime scopechange.
+
+Additional ownership rust/e2e/test_m2b_http.py, ONLY affected lost-POST fixture/test. May read this publictestmodule and publiccontracts; production/other-source restrictions unchanged. Submit PLAN beforeediting. Use a transparentlocalhostproxy: forwardPOST, observe successful upstreamadmissionresponse, discard before anyclientresponse. Confirm item via publichistory, then malformedretry mustsucceed/originalpayload unchanged. Keep response-loss assertion; do not accept eitheroutcome afterprovenadmission. Clean everyproxy/connection/process. Fix evidenceofadmission, do not demand everyunobservedPOST commit or weaken admitted-item retry.
+
+## Analyst amendment v1.3 — independent qualification
+
+Runtime contract unchanged. Updated PLAN before edits. Add deterministic public cases:
+
+M3A04 epoch: max-steps1/tool-policy none, hold request1, kill/wait. Managed restart fails root LIMIT_EXCEEDED with steps1, no provider2. Verify terminal history; another managed reopen remains inert.
+
+M3A04 promotions: max-steps4/tool-policy none, hold rootrequest1, admit31 steers. Finish1, observe promotion, hold2, kill/wait. Managed request3 held: admit one additionalsteer, finish3. Expect LIMIT_EXCEEDED, cumulative steps3, no request4; extra item pending/notvisible; original32 promoted inputs present exactlyonce. This isolates promotion cap below128requests.
+
+M3A05 drain: JSONL numericcommandID, multiplequeueditems, maxItems2or3, recovery-max-attempts1. Hold firstrootrequest, kill/wait. Recoveryattempt1 issuesrequest, hold/kill/wait. Next managed startup emits recovery.failed attempt2/codeRECOVERY_EXHAUSTED, fails active root, drain.stopped originalnumericID/delivered1/reasonfailed/samecode. No furtherprovider; laterqueueditems pending. Another managed reopen inert provesrelease. JSONL gives startupobservations; no crossadapter case required.
+
+M3A07 cleanup: affected M2B proxy upstream connection closes in finally on everyoutcome. Preserve admission/lostresponse assertions. Await realterminals/history. Run newaffected/proxychecks then expanded fullM3A, report completedexit/count/duration. No hiddenpause/faultAPI ornewsemantics.

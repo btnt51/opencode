@@ -13,6 +13,10 @@ fn main() -> ExitCode {
     if args.first().and_then(|arg| arg.to_str()) == Some("serve") {
         return serve::main(&args[1..]);
     }
+    // The serve subprocess uses an envelope protocol, separate from public agent JSONL.
+    if args.first().and_then(|arg| arg.to_str()) == Some("__serve-agent") {
+        return agent::transport_main(&args[1..]);
+    }
     if args.first().and_then(|arg| arg.to_str()) == Some("agent") {
         return agent::main(&args[1..]);
     }
@@ -426,8 +430,12 @@ fn configure_child(command: &mut Command) -> io::Result<()> {
     Ok(())
 }
 
-fn forward(
+fn forward(reader: impl BufRead, write: impl FnMut(&[u8]) -> io::Result<()>) -> io::Result<()> {
+    forward_with_limit(reader, 1_048_576, write)
+}
+fn forward_with_limit(
     mut reader: impl BufRead,
+    limit: usize,
     mut write: impl FnMut(&[u8]) -> io::Result<()>,
 ) -> io::Result<()> {
     let mut frame = Vec::new();
@@ -442,7 +450,7 @@ fn forward(
         }
         let newline = buffer.iter().position(|byte| *byte == b'\n');
         let length = newline.unwrap_or(buffer.len());
-        if frame.len() + length > 1_048_576 {
+        if frame.len() + length > limit {
             return Err(io::Error::other("frame limit"));
         }
         frame.extend_from_slice(&buffer[..length]);
