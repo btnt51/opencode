@@ -187,7 +187,7 @@ function validOpen(request: Envelope) {
   )
     return false
   try {
-    return statSync(request.directory).isDirectory() && request.plugins.every((path) => statSync(path).isFile())
+    return statSync(request.directory).isDirectory()
   } catch {
     return false
   }

@@ -1,0 +1,21 @@
+# Bridge open classification — implementation brief v1.0
+
+OPEN01–03, establishedM1a/M1c/M3D contracts authoritative. Own ONLY continuation
+rust/bridge-host/main.ts. No immutablecheck-worktree/Rust/SDK/dependency/test/
+fixture/protocol/deadline changes. M0Eharness ownershipseparate.
+OPEN01 defaultopen validfields+absoluteunimportablemodule =>correlatedOPEN_FAILED,
+cleanup,exit1. Malformedmode/directory/plugins/relativeornonstrings =>INVALID_REQUEST
+nonfatal; existingdirectoryrequired. SuccessfulPromise/Effectunchanged.
+OPEN02 sharedvalidatorrestore sufficient: absolutepluginstrings proceedconstruct;
+explicitinstanceconstruction/importfailure INSTANCE_FAILED,release/cleanup,
+unrelatedinstancespreserved. No unnecessarydefault-onlyspecialcase.
+OPEN03 retainnativeCLI existingabsolutepluginfiles/modevalidation exit2 before
+ready/provider; invalidnewsession.create overrides INVALID_REQUEST beforecreation/
+provider. Rustindependentfilesystemvalidationalreadyowns theseboundaries.
+Evidence: currentvalidOpen statsplugins ->missingpathmisclassifiedINVALID_REQUEST
+exit0. Foundationchecksabsoluteformonly thencreateSDKimportfailure alreadymaps
+defaultfatalOPEN_FAILED or explicitINSTANCE_FAILED. Removepluginfilestat only;
+preserveexistingdirectoryvalidation. Rustsupervisorfatalclassificationalreadyright.
+Acceptance retainedmissingopen test,malformednonfatal+close,successfulopening/
+instancefailurepreservation,existingnativeinvalidselectionchecks. Rootrunschecks;
+noRustrebuildneeded; focusedreviewbothbriefs/finaldiff.
