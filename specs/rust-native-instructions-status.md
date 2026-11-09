@@ -42,3 +42,12 @@ The original build wrapper incorrectly labels contract version1.3; the separate
 `native-instructions-v14-r1-descriptor.json` binds actual v1.4 contracts and sources
 without overwriting original artifacts. Earlier b00 candidate is historical.
 Native functional evidence and final review remain pending.
+
+Reference correction r2 completed2 tests in50.078s, both failing. One assertion
+searched for a bare literal rather than the rendered context block; the restart
+assertion expected a native-only recovery event from the pinned reference.
+The restart artifact records all owners stopped but a close timeout remains a
+cleanup error. Positive restart evidence and lifecycle corrections are pending;
+no native result is inferred. See `ni-reference-boundaries-r2/` artifacts.
+Next compaction planning is recorded in [rust-compaction-next.md](rust-compaction-next.md);
+its strategy/transport interfaces are not yet writer-ready.
