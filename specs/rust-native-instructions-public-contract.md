@@ -574,3 +574,29 @@ until run; CRUD/hash/size/revision obligations are unchanged.
 Reference restart cleanup failed in a test helper. Correct owned lifecycle,
 preserve original failures and report cleanup errors separately; obtain unmasked
 restart evidence before NI03 acceptance. No restart outcome is inferred.
+
+
+## NI03 pinned-reference restart proof (v1.4 operation clarification)
+
+No reference event named recovery.started is required; native events/counters
+remain separate obligations. Require the complete public chain: hold original
+identified input's primary request with baseline A; PUT B acknowledged with no
+chronological B update yet; SIGKILL actual SDK owner without graceful close and
+record death; reopen the same database/project/provider/config profile with its
+configured passive observer installed before startup recovery. Do not submit a
+new prompt to wake recovery.
+
+Require durable session.synthetic with metadata.notice="restart", description
+"Continuing after restart", and exact text:
+The server restarted while you were working. Continue from where you left off without repeating completed work.
+Then require session.execution.started and successful completion. Public context
+uses type="synthetic" plus metadata.notice="restart", not a subtype field.
+
+Recovered preparation retains baseline A plus exactly one chronological B update
+before its primary request. Original user ID/text is visible once, with one
+admission/delivery and no pending duplicate. Deduplicate replayed log snapshots
+by durable identity, retaining restart and update identities. Instruction updates
+are separate System messages with instructions provenance. Check complete rendered
+context blocks rather than bare scalar strings, preserving v1.4 wire boundaries.
+The r2 artifact's seq7 notice/seq8 start/seq9 update/seq15 success are observations,
+not a clean qualification pass: assertion and cleanup errors still require repair.
