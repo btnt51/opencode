@@ -105,3 +105,17 @@ home stopping and deduplication. Test SHA256
 NI05 genuine permission blocking/recovery/retention passed earlier in r2. Claimed
 profile compatibility/legacy off claims/JSONL complement, full current-candidate
 regressions and final whole-NI review remain required. Optimized build is pending.
+
+## Optimized candidate qualification update — 2026-11-09
+
+Candidate SHA256 c9766f05bbf4eeee704d9d589af70e44e4662f6a97b06875de99b40a517e99a6
+completed the combined existing Instructions/HTTP suites:19/19PASS329.332s,
+exit0, ni-release-final-suite-r1.log/.exit.json. Every recorded source and
+binary hash matches before/after. Current main test SHA256 is
+7866a8418d686251e80f8f034aedb1fd6a896db81a9e0db3ab46efb714854997.
+Bridge/bootstrap regression also passed129/129985.562s on this candidate.
+The full retained regression remains live; final independent review is still
+required. NI07, whole Instructions parity and whole M3 remain open.
+
+Per rust-closure-order.md, no new M3 functionality is being added while full M0
+and then M2 are closed. Existing qualification evidence is preserved.

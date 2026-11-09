@@ -22,8 +22,9 @@ Evidence resides under rust/target/qualification in the main workspace.
   before/after source and binary hashes match.
 - ni-release-retained-full-r7: process handle75482 confirmed live after these
   results; no successful qualification claimed until a terminal result exists.
-- ni-release-final-suite-r1: combined existing Instructions and HTTP suites
-  started under handle78938; result pending.
+- ni-release-final-suite-r1: terminal exit0,19/19 tests,329.332s unittest
+  time; source and binary hashes unchanged. This covers the declared existing
+  Instructions and HTTP suites; final independent review remains required.
 
 These checks qualify only their declared scenarios. They do not close M0,
 M2, M3, all plugin compatibility or the migration. Historical failed runs remain
