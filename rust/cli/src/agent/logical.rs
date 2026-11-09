@@ -176,6 +176,7 @@ fn encode(state: &State) -> Value {
 fn restore(saved: &Value, c: &Config, s: &str, step: u64, physical: u64, resume: bool) -> State {
     let value = &saved["logicalStep"];
     let stage = match value["stage"]["kind"].as_str() {
+        Some("inflight") => Stage::InFlight,
         Some("waiting") => Stage::Waiting {
             at_ms: value["stage"]["at"].as_u64().unwrap_or(0),
             delay_ms: value["stage"]["delay"].as_u64().unwrap_or(0),

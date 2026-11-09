@@ -313,6 +313,12 @@ pub async fn run_step<D: Driver>(
         if state.physical_attempts >= state.physical_limit {
             return Outcome::LimitExceeded;
         }
+        // An abandoned admitted attempt cannot spend another ordinary recovery
+        // after all ten decisions. Waiting decisions and immediate rebuilds
+        // still retain their separately admitted work.
+        if matches!(state.stage, Stage::InFlight) && state.scheduled_retries >= 10 {
+            return Outcome::LimitExceeded;
+        }
         if let Stage::Waiting { at_ms, next, .. } = state.stage.clone() {
             callback!(driver.wait_until(at_ms, cancel.clone()));
             state.stage = Stage::Ready {
