@@ -32,3 +32,13 @@ Restart verification was masked by a missing test-control cleanup method. Neithe
 failure is evidence that the native candidate passed or failed runtime parity.
 Artifacts: `rust/target/qualification/ni-reference-boundaries-r1/` and matching
 `.log` / `.exit.json`. These failed runs remain preserved.
+
+The v1.4 provider-boundary correction has passed36 Rust tests and debug build
+in40.576s with all source hashes unchanged; formatting and strict offline
+all-target Clippy also passed. Current immutable candidate:
+`rust/target/native-instructions/candidates/native-instructions-v14-r1/opencode-rust`,
+SHA256 `19c658dad9a35ce62490ab77d50bf2f367998757a90b92b5a61a637dd3ca4fcd`.
+The original build wrapper incorrectly labels contract version1.3; the separate
+`native-instructions-v14-r1-descriptor.json` binds actual v1.4 contracts and sources
+without overwriting original artifacts. Earlier b00 candidate is historical.
+Native functional evidence and final review remain pending.

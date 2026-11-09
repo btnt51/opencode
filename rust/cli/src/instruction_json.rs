@@ -93,6 +93,28 @@ impl Json {
     pub fn pretty(&self) -> String {
         self.serialize(Some(2), 0, false)
     }
+    /// Normalize only a transient provider copy; durable JSON keeps its code units.
+    pub fn well_formed(self) -> Self {
+        match self {
+            Self::String(units) => Self::String(well_formed_units(units)),
+            Self::Array(values) => Self::Array(values.into_iter().map(Self::well_formed).collect()),
+            Self::Object(mut fields) => {
+                fields.sort_by_key(|(key, _)| index(key).map_or((1, 0), |index| (0, index)));
+                let mut normalized: Vec<(Vec<u16>, Self)> = Vec::with_capacity(fields.len());
+                for (key, value) in fields {
+                    let key = well_formed_units(key);
+                    let value = value.well_formed();
+                    if let Some((_, prior)) = normalized.iter_mut().find(|(name, _)| *name == key) {
+                        *prior = value;
+                        continue;
+                    }
+                    normalized.push((key, value));
+                }
+                Self::Object(normalized)
+            }
+            value => value,
+        }
+    }
     fn serialize(&self, indent: Option<usize>, depth: usize, canonical: bool) -> String {
         match self {
             Self::Null => "null".into(),
@@ -142,6 +164,9 @@ impl Json {
             }
         }
     }
+}
+fn well_formed_units(units: Vec<u16>) -> Vec<u16> {
+    String::from_utf16_lossy(&units).encode_utf16().collect()
 }
 fn index(key: &[u16]) -> Option<u32> {
     let text = String::from_utf16(key).ok()?;

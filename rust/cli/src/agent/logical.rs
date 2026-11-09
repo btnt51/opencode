@@ -395,7 +395,7 @@ impl Driver for Native {
                 .client
                 .post(self.c.url.clone())
                 .header("content-type", "application/json")
-                .body(body.compact());
+                .body(body.well_formed().compact());
             if let Some(key) = &self.c.key {
                 request = request.bearer_auth(key);
             }
