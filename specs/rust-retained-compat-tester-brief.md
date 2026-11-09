@@ -1,56 +1,58 @@
-# RETAINED-COMPAT — public tester brief v1.1
+# RETAINED-COMPAT — public tester brief v1.2
 
-Stable COMPAT01–07; plan before edits. Use public JSONL m2a/2, HTTP m2b/2 and
-host operations with synthetic loopback providers and temporary profiles. Existing
-M3A/B/C contracts apply with amendments below; M3D public schedule v1.3 and public
-corrections v1.5 govern continuation/history. Conflicting M3B terminal-after-output
-and unconditional11 Physical Attempt expectations are explicitly superseded.
+COMPAT05 is superseded by the [public v1.3 addendum](rust-retained-compat-cross-accounting-tester-brief.md).
 
-- COMPAT01: ten ordinary failures, held admitted attempt11, direct crash, await
-  death, managed reopen. Original root fails LIMIT_EXCEEDED with logical steps1,
-  physicalAttempts11, exactly11 provider requests and no12. Completed exhaustion
-  retains underlying failure code. Immediate rebuild allowances and root128 remain;
-  eleven is not a universal Physical Attempt ceiling.
-- COMPAT02: preset success responses before releasing failures. Partial text then
-  incomplete EOF/eligible interrupted provider stream continues in one Step/two
-  Attempts. Require retry.scheduled attempt2/retryAttempt2/mode continue with
-  underlying code. History has failed partial assistant, exact documented synthetic
-  user and distinct successful assistant; next request includes them in order.
-  Recognized complete valid echo settles once with linked result and never replays.
-  Pre-output incomplete streams retry. Preserve terminal malformed/unsupported
-  protocol, caller deadline, forbidden/interrupted tools, veto and exhaustion cases.
-  Correct both retained post-output SSE and partial-EOF cases. Each uses one
-  interrupted request plus one preset success: completed/settled, steps1,
-  physicalAttempts2, one schedule with code PROVIDER_PROTOCOL. A separate pre-output
-  EOF/success plus post-output EOF/success totals four requests. Exact synthetic:
-  "The previous response was interrupted. Continue from where you left off without repeating completed content."
-- COMPAT03: physical mode max-steps4/tool-policy none. Hold request1 until31 steer
-  acknowledgements, release/verify ordered promotion, hold2, crash, recover held3.
-  Admit user33, release3. Original root fails LIMIT_EXCEEDED, held snapshot steps3,
-  no original-root request4/user33 promotion. Distinct successor promotes user33
-  once, itemIDs:["user-33"], afterStep0, fresh steps1, successful request4. Settled
-  history root+31 inputs+user33 each once; total4 requests. Do not require logical-
-  only attempt fields in physical mode. Explicitly configure the case's caller
-  deadline above the complete deliberate hold window; default5s is insufficient.
-- COMPAT04: preset responses before interrupt/resume. Result {interrupted:true},
-  original settled period interrupted/user, distinct completed steer successor,
-  queued input still pending, exactly two requests.
-- COMPAT05: preserve direct graceful close/EOF→managed recovery: shutdown retains
-  the claim and managed reopening recovers. Separately SIGKILL actual agent with
-  stdin open, await death→physical/off: interrupted/restart, no request→managed
-  inert. Separately graceful close/EOF→physical/off: interrupted/shutdown→managed
-  inert. Intermediate off relinquishes the claim. Never interchange reasons.
-- COMPAT06: bound instance.open setup above60s with documented cleanup/transport
-  margin. Retain reload replacement behavior and exact stale-handle rejection.
-- COMPAT07: preserve argument-fragment and every other retained assertion. Await
-  matching terminal, period settlement and settled history before final counts.
+Stable COMPAT01–07; replaces v1.1. Plan first. Preserve already-correct tests;
+correct only missing/incorrect coverage. Public JSONL m2a/2, HTTP m2b/2 and host
+operations, synthetic loopback providers and temporary profiles remain unchanged.
 
-Allowed writes: rust/e2e/test_m3a_recovery.py, test_m3b_retry.py,
-test_m3c_execution.py, test_m3d_recovery.py only. No production inspection, SQL,
-opaque-fixture modification or external services. Gates release explicitly and
-clean up on all outcomes; caller deadlines must cover deliberate holds.
+COMPAT01: preserve abandoned ordinary attempt11→managed failure LIMIT_EXCEEDED,
+steps1/physicalAttempts11, eleven requests/no12. Keep separate rebuild allowances
+and root128; no universal physical11 ceiling.
 
-Python stdlib; coordinator supplies OPENCODE_RUST_BIN, OPENCODE_BUN,
-OPENCODE_BRIDGE_HOST. From rust/: PYTHONPATH=e2e python3 -m unittest -v
-test_m3a_recovery test_m3b_retry test_m3c_execution test_m3d_recovery.
-Coordinator owns runtime runs. Report public failures, hashes and actual results.
+COMPAT02 requires four independent chains:
+
+| Public scenario | Steps/Attempts | Requests and schedules |
+| --- | --- | --- |
+| M3B pre-output EOF→success | 1/2 | two, one mode retry |
+| M3B partial EOF→success | 1/2 | two, one mode continue; these two sessions total4 |
+| M3D HTTP503→partial EOF→success | 1/3 | three; steps[1,1], attempts/retryAttempts[2,3], modes[retry,continue] |
+| M3D completed echo Step1→partial EOF Step2→successful continuation Step2 | 2/3 | three; completed first-Step echo call/result once, never replayed |
+
+Separate EOF sessions cannot replace the mixed503 chain. Same-attempt echo+partial
+cannot replace completed-prior-Step coverage; it may remain separately.
+
+For every partial continuation assert ordered settled history: original input and
+prior completed spans, failed partial assistant with failure annotation, applicable
+linked tool result, synthetic user, distinct successful assistant. Exact synthetic:
+"The previous response was interrupted. Continue from where you left off without repeating completed content."
+Capture next provider request and assert settled partial assistant/call/result before
+that exact synthetic user. Preserve distinct assistant IDs. Preset responses before
+release; await matching terminal, period settlement and settled history. Preserve
+corrected SSE continuation, terminal protocol/deadline/tool protections, veto and
+exhaustion assertions.
+
+COMPAT03: preserve explicit gates and case-specific300000ms caller timeout. Original
+root physical steps3/LIMIT_EXCEEDED excludes user33; distinct successor promotes once
+afterStep0 with fresh steps1. Exactly4 requests, inputs each once.
+
+COMPAT04: preserve preset responses, interrupted/user original, distinct successful
+steer period, parked queue and two requests.
+
+COMPAT05: preserve direct graceful close/EOF→managed recovery. Separate SIGKILL
+with stdin open→physical/off: interrupted/restart→managed inert. Separate graceful
+shutdown→physical/off: interrupted/shutdown→managed inert. Off consumes the claim.
+For close send {"id":"close-control","op":"close"}, observe correlated success and
+await exit. For EOF close stdin without close, then await exit. Do not use an
+EOF-only helper for close. Never interchange reasons.
+
+COMPAT06: preserve construction setup above60s plus bounded cleanup margin, reload
+replacement and exact stale-handle rejection. COMPAT07: preserve fixed fragments,
+all other retained assertions and unrelated frozen inputs; no unrelated rewrites.
+
+Own only rust/e2e/test_m3a_recovery.py, test_m3b_retry.py, test_m3c_execution.py,
+test_m3d_recovery.py. No production inspection, SQL or opaque-fixture changes.
+Python stdlib; coordinator supplies absolute runtime paths and runs tests. From
+rust/: PYTHONPATH=e2e python3 -m unittest -v test_m3a_recovery test_m3b_retry
+test_m3c_execution test_m3d_recovery. Syntax checks safe. Clean owned gates/processes;
+report actual results and hashes.
