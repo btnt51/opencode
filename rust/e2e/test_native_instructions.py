@@ -791,9 +791,17 @@ class BaselineUnreadableInstructions(unittest.TestCase):
             delivery = [event for event in after_session_events if public_event_name(event).endswith("session.inbox.delivered")]
             self.assertEqual(len(admission), 1)
             self.assertEqual(len(delivery), 1)
-            self.assertTrue(has_public_pair(admission[0], "itemID", "msg_ni_retry_reference"))
-            self.assertTrue(has_public_pair(delivery[0], "itemID", "msg_ni_retry_reference"))
-            self.assertTrue(any("reference retry root" in value for value in public_strings(delivery[0])))
+            enqueued_data = public_event_data(admission[0])
+            delivered_data = public_event_data(delivery[0])
+            self.assertEqual(enqueued_data.get("inboxID"), "msg_ni_retry_reference")
+            self.assertEqual(enqueued_data.get("item", {}).get("type"), "user")
+            self.assertEqual(enqueued_data.get("item", {}).get("payload", {}).get("text"), "reference retry root")
+            self.assertEqual(enqueued_data.get("item", {}).get("delivery"), "steer")
+            self.assertEqual(delivered_data, {"sessionID": retry_session_id, "inboxID": "msg_ni_retry_reference"})
+            retry_context = report["observations"]["retry_context"]
+            original_users = [message for message in retry_context if message.get("type") == "user" and message.get("id") == "msg_ni_retry_reference"]
+            self.assertEqual(len(original_users), 1)
+            self.assertEqual(original_users[0].get("text"), "reference retry root")
 
             self.assertTrue(any("\ud800" in value for value in public_strings(update_data.get("text", ""))))
             actual_update_block = 'The context under "retry" changed and supersedes the previous value:\n<context key="retry">\n\ud800\n</context>'

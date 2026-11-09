@@ -69,3 +69,13 @@ This is a qualification draft, not full NI01–08 acceptance. Native retry/resta
 echo continuation, discovery, unavailable sources, raw HTTP matrix, claimed profile
 mismatch, legacy off claims, all broader checks and final review remain pending.
 Generated old fixture JSON is excluded from the source checkpoint.
+
+Reference retry r7 is now PASS1/1 in22.987s: complete durable Step identity/order,
+exact A/B context blocks, original user identity, actual normalized provider wire
+and clean SDK/provider shutdown. Native echo r1 is PASS1/1 in19.466s on19c658:
+retry→JS echo→continuation gives2 logical Steps and3 Physical Attempts. Reports:
+`ni-reference-retry-r7/reference-boundaries-v14-r2.json` and
+`ni-native-echo-r1/native-echo-retry-accounting.json`; matching logs/exit markers
+bind test SHA256 `60adbe4f9a25d86554565fb63a000274951af07a6785caa08bb38f674d2927f0`
+and unchanged sources/binary. Native retry/restart instruction refresh remains the
+next independent batch. Full NI qualification and review are still open.
