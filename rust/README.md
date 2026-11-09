@@ -756,3 +756,29 @@ exactly 28 cases with bounded output, deadlines and descendant cleanup. No model
 credentials are supplied to child processes. Every phase-1 CLI outcome is
 `unproven`; raw capture completion does not establish parser, handler or Rust
 parity. See the [public contract](../specs/rust-m0l-public-contract.md).
+
+Phase-2 checks compare all 28 observed results with independent public help and
+validation criteria. The qualification report embeds the original observation as
+input evidence; expectations remain in a separate portable fixture. To replay the
+checks without executing the CLI, run from `rust/`:
+
+```sh
+python3 - <<'PY'
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+observation = json.loads(Path("../specs/rust-m0l-phase2-qualification.json").read_text())["capture_observation"]
+with tempfile.TemporaryDirectory(prefix="m0l-replay-") as directory:
+    report = Path(directory) / "capture.json"
+    report.write_text(json.dumps(observation, ensure_ascii=False, indent=2) + "\n")
+    env = os.environ | {"PYTHONPATH": "e2e", "OPENCODE_M0L_PHASE2_REPORT": str(report)}
+    raise SystemExit(subprocess.call(["python3", "-B", "-m", "unittest", "-v", "test_m0l_cli_adjudication"], env=env))
+PY
+```
+
+This replays the recorded reference profile. It does not establish native Rust
+CLI behavior, valid handler behavior, or full CLI and platform parity. Separate
+`--days -1` exercises the lexer; it does not test the days schema predicate.

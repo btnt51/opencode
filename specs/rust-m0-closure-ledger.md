@@ -8,7 +8,7 @@ The requirement groups below preserve the original migration scope.
 
 | ID | Existing evidence | Remaining acceptance evidence |
 | --- | --- | --- |
-| M0-R1 Inventory | baseline.inventory.json; baseline.behavior.json has954 features; M0J provider/media facade inventory43/23; M0K CLI declarations45nodes/121localparams+global | Behavior enumeration_complete=false;4773 unresolved entries. Complete provider wildcard/config/auth/model-selection and behavior profiles; M0L real CLI help/parser errors, handler behavior, legacy contracts and platform matrix. Registry still marks all954 baseline features planned; the current M0I evidence overlay links136 distinct features without status promotion. |
+| M0-R1 Inventory | baseline.inventory.json; baseline.behavior.json has954 features; M0J provider/media facade inventory43/23; M0K CLI declarations45nodes/121localparams+global | Behavior enumeration_complete=false;4773 unresolved entries. Complete provider wildcard/config/auth/model-selection and behavior profiles; remaining CLI help/parser and handler profiles beyond the qualified M0L28 cases, legacy contracts and platform matrix. Registry still marks all954 baseline features planned; the current M0I evidence overlay links136 distinct features without status promotion. |
 | M0-R2 Transports | M0C declaration reconciliation; M0D136 auth boundaries, info and initial SSE | Domain results/errors, custom WebSocket/RPC/forms/PTY/ACP semantics and actual consumer scenarios. Route declarations do not establish behavior. |
 | M0-R3 Session | M0E34/34 admission clauses; M0F v1.3 30/30 Instructions clauses (historical v1.2 retains29pass/1unproven); accepted M0G10 execution/retry/restart clauses | Complete execution/retry/restart matrix, compaction/controls/jobs and broader Instructions profiles. Native20pass/14blocked admission comparison is a separate target result. |
 | M0-R4 Data | Schema/migration source inventory | Real versioned datasets, imports, unknown/corrupt schemas, WAL backup and rollback preserving newly confirmed writes. |
@@ -40,11 +40,13 @@ M0I now indexes the exact accepted baseline claims in rust/baseline.evidence.jso
 constant/template paths and16 formerly unmatched route tuples are resolved;
 4773 registry entries remain unresolved. M0J adds the provider/media facade
 declaration inventory; its behavioral and wildcard boundaries stay open.
-Next M0 work: M0L unchanged-entrypoint CLI help/argument-validation corpus
-(declaration hierarchy/flags/defaults are indexed by M0K),
-legacy and platform inventory, custom transports/consumers,
-and the remaining baseline matrix with broader Session profiles and original
-M0 obligations.
+M0L now qualifies its selected28 source CLI help/parser cases (see phase2 act).
+Immediate next work remains M0-R1 CLI: account for uncovered commands/parameters
+against the45-node/121-parameter declarations, then qualify the missing help,
+parser and handler profiles. In particular, separate --days -1 did not exercise
+the days schema; that gap remains explicit. Legacy/platform inventory, custom
+transports/consumers and all broader Session/data/plugin/security/measurement
+requirements remain in the original worklist. No new M3 implementation begins.
 The unresolved registry entries and unenumerated public surfaces remain open;
 accepted small corpora do not automatically qualify whole domains.
 
@@ -178,3 +180,20 @@ stderr и кодов завершения с публичными контрак
 Стенд и сам факт захвата не закрывают M0L или полный M0. Обработчики команд,
 остальные CLI-контракты и все исходные обязательства M0 сохраняются. Новые
 возможности M3 до закрытия M0 не добавляются.
+
+
+## M0L: завершена квалификация выбранных 28 CLI-сценариев
+
+Фаза 2 принята по M0L09–13/v1.3 после независимого ревью CLEAR. Все 28 случаев
+проверены относительно ожиданий из закреплённых деклараций и CLI framework:
+справка, canonical usage/позиционные маркеры, флаги/алиасы/варианты и связанные
+диагностики ошибок. Полный набор — 11/11, без пропусков; canonical check успешен.
+Повторная проверка встроенного исходного наблюдения также дала 11/11 без CLI.
+[Квалификация с привязками и исходным наблюдением](rust-m0l-phase2-qualification.json),
+[профиль и ограничения](rust-m0l-status.md).
+
+Сырые unproven-флаги неизменны; отдельные reference_qualified относятся только
+к выбранным 28 случаям. Rust counterpart=false. Отдельное --days -1 проверяет
+лексер, а не отрицательную границу days. Остальные CLI-команды/обработчики,
+положительные границы/config/env/legacy/platform и все M0-R2–R8 остаются открыты.
+Полный M0/M2/M3 не принят; M0-R1 и трассировка требуют дальнейшей работы.
