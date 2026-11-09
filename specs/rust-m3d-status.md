@@ -1,5 +1,55 @@
 # M3D shared logical-Step recovery
 
+## Current qualification — 2026-11-09
+
+M3D remains unaccepted. The authoritative implementation is now the persistent
+worktree `rust/target/continuation-worktree`, branch `rust-continuation`, source
+checkpoint `6cb0ef7b4d`. The retained production guard is committed in `c6b34291ab`;
+subsequent commits change tests/docs only. Historical `/tmp` paths below describe
+older runs and are not current workspaces or surviving evidence.
+
+The frozen optimized artifact is `rust/target/compat/release/opencode-rust`,
+SHA256 `4ff4939c103ba4ad00dd27369a780a4aa3ea0a0601b146cece1d1cdf6ce0b2fb`.
+Keep the original accepted M3C release and frozen M3D fixture release `a24c9766`
+separate; neither has been replaced by this qualification candidate.
+
+Current evidence lives in `rust/target/qualification`:
+
+| Gate | Evidence | Actual result |
+| --- | --- | --- |
+| Rust formatting, locked/offline all-target Clippy, workspace tests | `retained-compat-production-frozen-r1.json`, `retained-compat-clippy-r1.log`, `retained-compat-rust-tests-r1.log` | Passed;36 tests include16 coordinator and20 shared-driver cases |
+| Optimized locked/offline build | `retained-compat-release-build-r1.log` | Passed in17m44s; exact4ff4939c artifact above |
+| Canonical Bun lint/typecheck | `consolidated-bun-check-r4.log` |35/35 tasks passed;0 lint warnings/errors |
+| Affected bridge-host typecheck | `bridge-host-typecheck-open-r1.log` | Passed |
+| Complete bridge/bootstrap runtime | `retained-compat-bridge-release-r1.log` and `.exit.json` |129/129 passed in1044.060s;exit0;binary hash unchanged |
+| TUI/Node consumer proofs | `retained-compat-consumer-r1.log` and `.exit.json` |8/8 passed in29.98s;exit0 |
+| Full retained/native recovery runtime | `retained-compat-full-v14-release-r2.log` |222 selected tests;RUNNING, no full result claimed |
+| Source/coverage review of M3D01–08 | Final diff from accepted M3C `a54721f885` | No confirmed production defect; required cancellation coverage remains open |
+
+The full runtime starts with the corrected actual-SIGKILL/independent-HTTP-and-JSONL
+attempt11 case; it passed with durable LIMIT_EXCEEDED, steps1/physicalAttempts11,
+matching terminal/settlement period, awaitIdle null and no request12. Inputs are
+bound by `retained-compat-full-v14-frozen-r2.json`; invocation is recorded in
+`retained-compat-full-v14-failfast-r2.json`. Earlier failed/interrupted runs remain
+unqualified and preserved. See [retained compatibility status](rust-retained-compat-status.md)
+for public-contract corrections and the complete correction history.
+
+Final static review confirms actual native use of shared `run_step`, durable
+settlement/decisions, separate allowances, cancellation/commit precedence and
+instance routing. It identifies a P2 acceptance gap in M3D04/06/07 public tests:
+malformed cancellation controls, completed/nonretry targets, repeated cancellation
+during cleanup, acknowledgement order and unrelated-call preservation. These
+requirements remain mandatory. A separate qualification module is being planned
+so the running222-test inputs stay frozen. Successful real tool output literally
+`TOOL_FAILED` is a documented nonblocking regression-test gap: production tracks
+actual execution independently of result content.
+
+M0E is accepted separately as a partial R3 admission corpus; it closes neither
+full M0 nor M2/M3. Instructions, actual compaction, controls, jobs, broad plugin
+compatibility and the remaining migration stages retain their original scope.
+
+## Historical implementation and qualification record
+
 2026-11-08: implementation candidate passes component and focused cancellation
 checks. Full native/retained qualification and final review remain pending.
 This does not complete M3D or the Rust migration.
