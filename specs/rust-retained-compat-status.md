@@ -130,3 +130,12 @@ The unchanged isolated case passed1/1 in8.064s (retained-m3c-wait-quota-repro-r1
 Cause remains unclassified. QWAIT01–05 require controlled held roots and public
 waiter diagnostics without weakening quota witnesses or changing shared defaults.
 Focused validation/review and a fresh complete passing run remain mandatory.
+
+QWAIT focused qualification: corrected test SHA256
+`5fcaad2996db1ac82c4cef0a0f53cbff18df747bb46284e842dafcdc57bc0a06`
+passed1/1 in16.145s on frozen4ff (`retained-qwait-focused-r3.log`/exit marker).
+Affected static review is CLEAR. Ten public snapshots in
+`qwait-focused-r3/qwait-public-witnesses.jsonl` preserve exact quota witnesses,
+held roots, independent completion and labeled requests. Earlier r1/r2 diagnostic
+fixture runs failed before valid quota testing and remain preserved. The original
+full-run failure remains unclassified; fresh complete qualification is required.
