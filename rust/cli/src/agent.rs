@@ -1,3 +1,8 @@
+#[path = "instruction_json.rs"]
+pub(super) mod instruction_json;
+use instruction_json::Json;
+#[path = "instructions.rs"]
+mod instructions;
 use super::retry::{self, Class, Failure};
 use reqwest::{Client, Url};
 use rusqlite::{params, Connection};
@@ -29,6 +34,7 @@ struct Config {
     recovery_max: u64,
     logical: bool,
     plugins: Value,
+    instructions: Option<instructions::Profile>,
 }
 fn validate_selection(value: &Value) -> Result<Value> {
     if !value.is_object()
@@ -91,6 +97,8 @@ fn config(args: &[OsString]) -> Result<Config> {
             "--recovery-max-attempts",
             "--step-accounting",
             "--plugin-mode",
+            "--instructions",
+            "--instruction-config",
         ]
         .contains(&key)
             || values.insert(key, value).is_some()
@@ -189,6 +197,12 @@ fn config(args: &[OsString]) -> Result<Config> {
         "logical" => true,
         _ => return Err("INVALID_ARGUMENTS"),
     };
+    let instructions = instructions::Profile::resolve(
+        values.get("--instructions").copied().unwrap_or("off"),
+        values.get("--instruction-config").copied(),
+        logical,
+        &directory,
+    )?;
     let key = match values.get("--allow-provider-env") {
         None => None,
         Some(&"OPENROUTER_API_KEY") => std::env::var("OPENROUTER_API_KEY").ok(),
@@ -219,6 +233,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         recovery_max,
         logical,
         plugins,
+        instructions,
     })
 }
 pub(super) fn validate(args: &[OsString]) -> bool {
@@ -246,6 +261,24 @@ fn emit(mut value: Value) {
     let mut out = io::stdout().lock();
     let _ = writeln!(out, "{value}");
     let _ = out.flush();
+}
+fn emit_json(value: Json) {
+    let mut out = io::stdout().lock();
+    let _ = writeln!(out, "{}", value.compact());
+    let _ = out.flush();
+}
+fn reply_json(id: Json, result: Result<Json>) {
+    let mut envelope = Json::object();
+    envelope.set("id", id);
+    envelope.set("ok", Json::Bool(result.is_ok()));
+    match result {
+        Ok(value) => envelope.set("result", value),
+        Err(code) => envelope.set(
+            "error",
+            Json::from_value(&json!({"code":code,"message":code})),
+        ),
+    }
+    emit_json(envelope);
 }
 fn reply(id: Value, result: Result<Value>) {
     emit(match result {
@@ -279,6 +312,9 @@ fn database(c: &Config) -> Result<Connection> {
     db.execute_batch("PRAGMA locking_mode=EXCLUSIVE; BEGIN EXCLUSIVE;")
         .map_err(|_| "DB_BUSY")?;
     db.execute_batch("CREATE TABLE IF NOT EXISTS plugin_selections(session TEXT PRIMARY KEY, selection TEXT NOT NULL); CREATE TABLE IF NOT EXISTS claims(session TEXT PRIMARY KEY, state TEXT NOT NULL); CREATE TABLE IF NOT EXISTS identity(directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, history TEXT NOT NULL DEFAULT '[]', execution TEXT); CREATE TABLE IF NOT EXISTS items(id TEXT PRIMARY KEY, session TEXT NOT NULL, text TEXT NOT NULL, pending INTEGER NOT NULL); PRAGMA application_id=1295139121; PRAGMA user_version=1;").map_err(|_|"STORAGE_FAILED")?;
+    if c.instructions.is_some() {
+        instructions::initialize(&db)?;
+    }
     let identity: Option<String> = db
         .query_row("SELECT directory FROM identity", [], |r| r.get(0))
         .optional()
@@ -303,11 +339,32 @@ fn database(c: &Config) -> Result<Connection> {
         .collect::<std::result::Result<Vec<_>, _>>()
         .map_err(|_| "STORAGE_FAILED")?;
     drop(stmt);
+    for (_, claim) in claims(&db)? {
+        let mode = claim["policy"]["instructions"].as_str().unwrap_or("off");
+        let config = claim["policy"]
+            .get("instructionConfig")
+            .cloned()
+            .unwrap_or(Value::Null);
+        if mode
+            != if c.instructions.is_some() {
+                "v2"
+            } else {
+                "off"
+            }
+            || config != json!(c.instructions.as_ref().map(|profile| &profile.config))
+        {
+            return Err("RECOVERY_CONFIG_MISMATCH");
+        }
+    }
     if c.managed {
         for (_, claim) in claims(&db)? {
             let mut saved = claim["policy"].clone();
             if saved.get("stepAccounting").is_none() {
                 saved["stepAccounting"] = json!("physical");
+            }
+            if saved.get("instructions").is_none() {
+                saved["instructions"] = json!("off");
+                saved["instructionConfig"] = Value::Null;
             }
             if saved != policy(c) {
                 return Err("RECOVERY_CONFIG_MISMATCH");
@@ -367,7 +424,7 @@ fn save_execution(db: &Connection, id: &str, value: &Value) -> Result<()> {
     Ok(())
 }
 fn policy(c: &Config) -> Value {
-    json!({"model":c.model,"url":c.url.as_str(),"maxSteps":c.max_steps,"toolPolicy":c.tool_policy,"stepAccounting":if c.logical {"logical"} else {"physical"}})
+    json!({"model":c.model,"url":c.url.as_str(),"maxSteps":c.max_steps,"toolPolicy":c.tool_policy,"stepAccounting":if c.logical {"logical"} else {"physical"},"instructions":if c.instructions.is_some() {"v2"} else {"off"},"instructionConfig":c.instructions.as_ref().map(|profile| &profile.config)})
 }
 fn claims(db: &Connection) -> Result<Vec<(String, Value)>> {
     let mut stmt = db
@@ -430,7 +487,7 @@ fn history(db: &Connection, id: &str) -> Result<Value> {
         .collect::<std::result::Result<Vec<_>, _>>()
         .map_err(|_| "STORAGE_FAILED")?;
     Ok(
-        json!({"sessionID":id,"messages":serde_json::from_str::<Vec<Value>>(&row.0).map_err(|_|"STORAGE_FAILED")?,"inbox":inbox,"pluginSelection":selection(db,id)?,"lastExecution":row.1.map(|s|serde_json::from_str::<Value>(&s)).transpose().map_err(|_|"STORAGE_FAILED")?}),
+        json!({"sessionID":id,"messages":bookkeeping_messages(&row.0)?,"inbox":inbox,"pluginSelection":selection(db,id)?,"lastExecution":row.1.map(|s|serde_json::from_str::<Value>(&s)).transpose().map_err(|_|"STORAGE_FAILED")?}),
     )
 }
 fn inbox(db: &Connection, id: &str) -> Result<Vec<Value>> {
@@ -454,12 +511,17 @@ fn initial_batch(items: &[Value]) -> Vec<Value> {
     }
     items.iter().take(1).cloned().collect()
 }
-fn preflight_batch(h: &Value, batch: &[Value]) -> Result<()> {
-    let mut h = h.clone();
+fn preflight_batch(db: &Connection, session: &str, batch: &[Value]) -> Result<()> {
+    let mut messages = raw_messages(db, session)?;
     for item in batch {
-        preflight_user(&h, &item["itemID"], &item["text"])?;
-        let messages = h["messages"].as_array_mut().ok_or("STORAGE_FAILED")?;
-        messages.push(json!({"seq":messages.len()+1,"role":"user","content":item["text"],"itemID":item["itemID"]}));
+        let mut message = Json::from_value(
+            &json!({"role":"user","content":item["text"],"itemID":item["itemID"]}),
+        );
+        message.set("seq", Json::Number((messages.len() + 1) as f64));
+        messages.push(message);
+        if Json::Array(messages.clone()).compact().len() > 512 * 1024 {
+            return Err("LIMIT_EXCEEDED");
+        }
     }
     Ok(())
 }
@@ -502,31 +564,76 @@ fn promoted_event(s: &str, root: &Value, batch: &[Value], step: u64) {
         json!({"event":"inbox.promoted","sessionID":s,"itemID":root,"itemIDs":batch.iter().map(|v| &v["itemID"]).collect::<Vec<_>>(),"afterStep":step}),
     );
 }
-fn append(db: &Connection, id: &str, mut messages: Vec<Value>) -> Result<()> {
-    let h = history(db, id)?;
-    let mut all = h["messages"].as_array().ok_or("STORAGE_FAILED")?.clone();
-    for message in &mut messages {
-        message["seq"] = json!(all.len() + 1);
-        all.push(message.clone());
+fn raw_messages(db: &Connection, session: &str) -> Result<Vec<Json>> {
+    let raw = db
+        .query_row(
+            "SELECT history FROM sessions WHERE id=?",
+            [session],
+            |row| row.get::<_, String>(0),
+        )
+        .optional()
+        .map_err(|_| "STORAGE_FAILED")?
+        .ok_or("NOT_FOUND")?;
+    match instruction_json::parse(raw.as_bytes()).map_err(|_| "STORAGE_FAILED")? {
+        Json::Array(messages) => Ok(messages),
+        _ => Err("STORAGE_FAILED"),
     }
-    let raw = serde_json::to_string(&all).map_err(|_| "STORAGE_FAILED")?;
+}
+// Execution bookkeeping needs inbox/status and ordinary message identities only.
+// Public history, budgets and provider requests always read the full UTF-16 history.
+fn bookkeeping_messages(raw: &str) -> Result<Vec<Value>> {
+    let Json::Array(messages) =
+        instruction_json::parse(raw.as_bytes()).map_err(|_| "STORAGE_FAILED")?
+    else {
+        return Err("STORAGE_FAILED");
+    };
+    messages
+        .into_iter()
+        .filter(|message| {
+            !message
+                .get("type")
+                .is_some_and(|kind| kind.is("instructions"))
+        })
+        .map(|message| message.value().map_err(|_| "STORAGE_FAILED"))
+        .collect()
+}
+fn public_history(db: &Connection, session: &str) -> Result<Json> {
+    let mut value = Json::from_value(&history(db, session)?);
+    value.set("messages", Json::Array(raw_messages(db, session)?));
+    Ok(value)
+}
+fn provider_messages(db: &Connection, session: &str, logical: bool) -> Result<Vec<Json>> {
+    let mut messages = raw_messages(db, session)?;
+    for message in &mut messages {
+        let instructions = message
+            .get("type")
+            .is_some_and(|kind| kind.is("instructions"));
+        for key in ["seq", "itemID"] {
+            message.remove(key);
+        }
+        if logical || instructions {
+            for key in ["id", "finish", "error", "type", "instructionRevision"] {
+                message.remove(key);
+            }
+        }
+    }
+    Ok(messages)
+}
+fn append(db: &Connection, id: &str, messages: Vec<Value>) -> Result<()> {
+    append_json(db, id, messages.iter().map(Json::from_value).collect())
+}
+fn append_json(db: &Connection, id: &str, messages: Vec<Json>) -> Result<()> {
+    let mut all = raw_messages(db, id)?;
+    for mut message in messages {
+        message.set("seq", Json::Number((all.len() + 1) as f64));
+        all.push(message);
+    }
+    let raw = Json::Array(all).compact();
     if raw.len() > 512 * 1024 {
         return Err("LIMIT_EXCEEDED");
     }
     db.execute("UPDATE sessions SET history=? WHERE id=?", params![raw, id])
         .map_err(|_| "STORAGE_FAILED")?;
-    Ok(())
-}
-fn preflight_user(h: &Value, item: &Value, text: &Value) -> Result<()> {
-    let mut messages = h["messages"].as_array().ok_or("STORAGE_FAILED")?.clone();
-    messages.push(json!({"seq":messages.len()+1,"role":"user","content":text,"itemID":item}));
-    if serde_json::to_vec(&messages)
-        .map_err(|_| "STORAGE_FAILED")?
-        .len()
-        > 512 * 1024
-    {
-        return Err("LIMIT_EXCEEDED");
-    }
     Ok(())
 }
 struct Bridge {
@@ -855,21 +962,8 @@ async fn execute(
             return Err("LIMIT_EXCEEDED");
         }
         epoch_steps += 1;
-        let h = history(&db.lock().unwrap(), s)?;
-        let messages = h["messages"]
-            .as_array()
-            .ok_or("STORAGE_FAILED")?
-            .iter()
-            .map(|message| {
-                let mut message = message.clone();
-                if let Some(fields) = message.as_object_mut() {
-                    fields.remove("seq");
-                    fields.remove("itemID");
-                }
-                message
-            })
-            .collect::<Vec<_>>();
-        let mut body = json!({"model":c.model,"stream":true,"max_tokens":256,"messages":messages,"tools":[tool()],"tool_choice":"auto"});
+        let messages = provider_messages(&db.lock().unwrap(), s, false)?;
+        let mut body = json!({"model":c.model,"stream":true,"max_tokens":256,"messages":[],"tools":[tool()],"tool_choice":"auto"});
         body["tool_choice"] = match c.tool_policy.as_str() {
             "echo-once" if step == 1 => json!({"type":"function","function":{"name":"echo"}}),
             "none" | "echo-once" => json!("none"),
@@ -878,7 +972,12 @@ async fn execute(
         if let Some((prompt, completion)) = c.price_cap {
             body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
         }
-        let mut request = client.post(c.url.clone()).json(&body);
+        let mut body = Json::from_value(&body);
+        body.set("messages", Json::Array(messages));
+        let mut request = client
+            .post(c.url.clone())
+            .header("content-type", "application/json")
+            .body(body.compact());
         if let Some(key) = &c.key {
             request = request.bearer_auth(key);
         }

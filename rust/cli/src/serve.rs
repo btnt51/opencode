@@ -1,3 +1,4 @@
+use super::agent::instruction_json::{self, Json};
 use futures_util::stream;
 use http::{Request, Response, StatusCode};
 use http_body_util::{BodyExt, Full, StreamBody};
@@ -20,8 +21,8 @@ use tokio::sync::{mpsc, oneshot, Semaphore};
 
 type Body = http_body_util::combinators::UnsyncBoxBody<Bytes, Infallible>;
 struct Pending {
-    id: Value,
-    reply: oneshot::Sender<Value>,
+    id: Json,
+    reply: oneshot::Sender<Json>,
     close: bool,
     _permit: tokio::sync::OwnedSemaphorePermit,
     _dispatch: tokio::sync::OwnedSemaphorePermit,
@@ -259,14 +260,14 @@ pub fn main(args: &[OsString]) -> ExitCode {
 
 async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
     while let Some(frame) = frames.recv().await {
-        let Ok(mut value) = serde_json::from_slice::<Value>(&frame) else {
+        let Ok(mut value) = instruction_json::parse(&frame) else {
             break;
         };
-        if let Some(id) = value["id"].as_u64() {
+        if let Some(id) = value.get("id").and_then(Json::integer) {
             let pending = state.pending.lock().unwrap().remove(&id);
             if let Some(pending) = pending {
-                value["id"] = pending.id;
-                let closed = pending.close && value["ok"] == true;
+                value.set("id", pending.id);
+                let closed = pending.close && value.get("ok") == Some(&Json::Bool(true));
                 let _ = pending.reply.send(value);
                 if closed {
                     state.stopping.store(true, Ordering::SeqCst);
@@ -274,11 +275,15 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
             }
             continue;
         }
-        if let Some(event) = value["event"].as_str().filter(|event| {
+        if let Some(event) = value.get("event").and_then(Json::text).filter(|event| {
             event.starts_with("execution.")
                 || event.starts_with("recovery.")
                 || matches!(
-                    *event,
+                    event.as_str(),
+                    "instructions.updated" | "instructions.blocked"
+                )
+                || matches!(
+                    event.as_str(),
                     "attempt.started"
                         | "retry.scheduled"
                         | "text.delta"
@@ -288,7 +293,7 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
                         | "inbox.promoted"
                 )
         }) {
-            let frame = format!("event: {event}\ndata: {value}\n\n").into_bytes();
+            let frame = format!("event: {event}\ndata: {}\n\n", value.compact()).into_bytes();
             state.subscribers.lock().unwrap().retain(|subscriber| {
                 if subscriber.bytes.load(Ordering::SeqCst) + frame.len() > 1_048_576 {
                     return false;
@@ -314,10 +319,19 @@ fn error(code: &str) -> Value {
     json!({"id":null,"ok":false,"error":{"code":code,"message":code}})
 }
 fn response(value: Value) -> Response<Body> {
-    let status = if value["ok"] == true {
+    response_json(Json::from_value(&value))
+}
+fn response_json(value: Json) -> Response<Body> {
+    let status = if value.get("ok") == Some(&Json::Bool(true)) {
         200
     } else {
-        match value["error"]["code"].as_str().unwrap_or("") {
+        match value
+            .get("error")
+            .and_then(|value| value.get("code"))
+            .and_then(Json::text)
+            .as_deref()
+            .unwrap_or("")
+        {
             "UNAUTHORIZED" => 401,
             "FORBIDDEN" => 403,
             "NOT_FOUND" => 404,
@@ -327,14 +341,14 @@ fn response(value: Value) -> Response<Body> {
             "BUSY" | "CONFLICT" | "INTERRUPTED" => 409,
             "LIMIT_EXCEEDED" => 413,
             "STORAGE_FAILED" => 500,
-            "SERVER_FAILED" => 503,
+            "SERVER_FAILED" | "INSTRUCTIONS_UNAVAILABLE" => 503,
             _ => 400,
         }
     };
     Response::builder()
         .status(status)
         .header("content-type", "application/json")
-        .body(Full::new(Bytes::from(value.to_string())).boxed_unsync())
+        .body(Full::new(Bytes::from(value.compact())).boxed_unsync())
         .expect("response")
 }
 fn busy() -> Response<Body> {
@@ -489,12 +503,29 @@ async fn handle(
         Ok(Err(code)) => return Ok(response(error(code))),
         Ok(Ok(data)) => data,
     };
-    let mut value = match serde_json::from_slice::<Value>(&data) {
-        Ok(value) if value.is_object() => value,
+    let wire = match instruction_json::parse(&data) {
+        Ok(value @ Json::Object(_)) => value,
         _ => return Ok(response(error("INVALID_REQUEST"))),
     };
-    let id = value["id"].clone();
-    if id.as_str().is_none_or(|s| s.is_empty()) && !super::safe_integer(&id, false) {
+    let native = wire.get("op").and_then(Json::text).is_some_and(|op| {
+        [
+            "session.instructions.entry.list",
+            "session.instructions.entry.put",
+            "session.instructions.entry.remove",
+            "session.history",
+        ]
+        .contains(&op.as_str())
+    });
+    let mut value = if native {
+        json!({})
+    } else {
+        match serde_json::from_slice::<Value>(&data) {
+            Ok(value) if value.is_object() => value,
+            _ => return Ok(response(error("INVALID_REQUEST"))),
+        }
+    };
+    let id = wire.get("id").cloned().unwrap_or(Json::Null);
+    if !id.identifier() {
         return Ok(response(error("INVALID_REQUEST")));
     }
     let Ok(permit) = state.commands.clone().try_acquire_owned() else {
@@ -544,9 +575,16 @@ async fn handle(
                     | "awaitSettlement"
             )
         });
-    let mut frame = json!({"correlationID":private,"request":value})
-        .to_string()
-        .into_bytes();
+    let mut frame = if native {
+        let mut envelope = Json::object();
+        envelope.set("correlationID", Json::Number(private as f64));
+        envelope.set("request", wire);
+        envelope.compact().into_bytes()
+    } else {
+        json!({"correlationID":private,"request":value})
+            .to_string()
+            .into_bytes()
+    };
     frame.push(b'\n');
     let (send, receive) = oneshot::channel();
     state.pending.lock().unwrap().insert(
@@ -568,7 +606,7 @@ async fn handle(
         return Ok(busy());
     }
     tokio::select! {
-        result = receive => Ok(response(result.unwrap_or_else(|_| error("SERVER_FAILED")))),
+        result = receive => Ok(response_json(result.unwrap_or_else(|_| Json::from_value(&error("SERVER_FAILED"))))),
         _ = async {
             while !*disconnect.borrow_and_update() {
                 if disconnect.changed().await.is_err() { break; }

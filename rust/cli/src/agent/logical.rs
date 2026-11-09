@@ -1,6 +1,6 @@
 use super::{
-    append, claim, commit_span, emit, history, promoted_event, provider, save_claim,
-    save_execution, selection, tool, tool_started, Bridge, Config, Result, MAXIMUM_STEPS,
+    append, claim, commit_span, emit, promoted_event, provider, save_claim, save_execution,
+    selection, tool, tool_started, Bridge, Config, Result, MAXIMUM_STEPS,
 };
 use crate::retry::{self, Class, Failure};
 use opencode_rust::session_execution::CancelSignal;
@@ -360,24 +360,23 @@ impl Driver for Native {
             if cancel.is_cancelled() {
                 return Ok(());
             }
-            let h = history(&self.db.lock().unwrap(), &self.session)?;
-            let mut messages = h["messages"]
-                .as_array()
-                .ok_or("STORAGE_FAILED")?
-                .iter()
-                .map(|message| {
-                    let mut message = message.clone();
-                    if let Some(fields) = message.as_object_mut() {
-                        for key in ["seq", "itemID", "id", "finish", "error", "type"] {
-                            fields.remove(key);
-                        }
-                    }
-                    message
-                })
-                .collect::<Vec<_>>();
+            if let Some(profile) = &self.c.instructions {
+                super::instructions::observe(&self.db.lock().unwrap(), &self.session, profile)?;
+            }
+            let mut messages =
+                super::provider_messages(&self.db.lock().unwrap(), &self.session, true)?;
+            if self.c.instructions.is_some() {
+                if let Some(baseline) =
+                    super::instructions::baseline(&self.db.lock().unwrap(), &self.session)?
+                {
+                    messages.insert(0, baseline);
+                }
+            }
             let final_allowance = self.epoch == self.c.max_steps;
             if final_allowance {
-                messages.push(json!({"role":"assistant","content":MAXIMUM_STEPS}));
+                messages.push(super::Json::from_value(
+                    &json!({"role":"assistant","content":MAXIMUM_STEPS}),
+                ));
             }
             let step = self.step;
             let choice = match self.c.tool_policy.as_str() {
@@ -386,11 +385,17 @@ impl Driver for Native {
                 "none" | "echo-once" => json!("none"),
                 _ => json!("auto"),
             };
-            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":messages,"tools":[tool()],"tool_choice":choice});
+            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":[tool()],"tool_choice":choice});
             if let Some((prompt, completion)) = self.c.price_cap {
                 body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
             }
-            let mut request = self.client.post(self.c.url.clone()).json(&body);
+            let mut body = super::Json::from_value(&body);
+            body.set("messages", super::Json::Array(messages));
+            let mut request = self
+                .client
+                .post(self.c.url.clone())
+                .header("content-type", "application/json")
+                .body(body.compact());
             if let Some(key) = &self.c.key {
                 request = request.bearer_auth(key);
             }

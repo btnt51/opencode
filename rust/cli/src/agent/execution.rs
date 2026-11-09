@@ -273,7 +273,7 @@ impl Adapter {
                     return Ok(());
                 }
                 if recovered.is_none() && !batch.is_empty() {
-                    if let Err(code) = preflight_batch(&history(&db, s)?, &batch) {
+                    if let Err(code) = preflight_batch(&db, s, &batch) {
                         stop_observer(s, e, "history_limit", Some(code));
                         return Err(code);
                     }
@@ -283,6 +283,9 @@ impl Adapter {
                     |state| state["root"].clone(),
                 );
                 if recovered.is_none() {
+                    if let Some(profile) = &self.c.instructions {
+                        instructions::observe(&db, s, profile)?;
+                    }
                     if !batch.is_empty() {
                         if let Some(o) = &mut e.observer {
                             o.delivered += 1;
@@ -606,6 +609,37 @@ impl Engine {
         self.coordinator.wake(s, scope).await;
         self.adapter.persist(s)
     }
+    fn instruction_command(&self, request: &Json) -> Option<Result<Json>> {
+        let op = request.get("op").and_then(Json::text)?;
+        if ![
+            "session.instructions.entry.list",
+            "session.instructions.entry.put",
+            "session.instructions.entry.remove",
+            "session.history",
+        ]
+        .contains(&op.as_str())
+        {
+            return None;
+        }
+        Some((|| {
+            let session = request
+                .get("sessionID")
+                .and_then(Json::text)
+                .ok_or("INVALID_REQUEST")?;
+            if !identifier(&json!(session)) {
+                return Err("INVALID_REQUEST");
+            }
+            let db = self.adapter.db.lock().unwrap();
+            if op == "session.history" {
+                return public_history(&db, &session);
+            }
+            history(&db, &session)?;
+            if self.adapter.c.instructions.is_none() {
+                return Err("INVALID_REQUEST");
+            }
+            instructions::command(&db, &session, &op, request)
+        })())
+    }
     async fn command(&mut self, r: &Value, id: Value, public_id: Value) -> Result<Option<Value>> {
         let op = r["op"].as_str().ok_or("INVALID_REQUEST")?;
         if op == "session.execution.active" {
@@ -807,7 +841,7 @@ impl Engine {
             }
             let items = inbox(&self.adapter.db.lock().unwrap(), s)?;
             if !self.coordinator.is_active(s).await {
-                preflight_batch(&h, &initial_batch(&items))?;
+                preflight_batch(&self.adapter.db.lock().unwrap(), s, &initial_batch(&items))?;
             }
             if !items.is_empty() {
                 self.adapter.prepare(s, false, None);
@@ -897,7 +931,7 @@ impl Engine {
             if op != "session.enqueue" && !self.coordinator.is_active(s).await {
                 let mut items = inbox(&self.adapter.db.lock().unwrap(), s)?;
                 items.push(json!({"itemID":item,"text":text,"delivery":"steer"}));
-                preflight_batch(&h, &initial_batch(&items))?;
+                preflight_batch(&self.adapter.db.lock().unwrap(), s, &initial_batch(&items))?;
             }
             self.adapter
                 .db
@@ -953,7 +987,7 @@ impl Engine {
                     pending
                 })
                 .collect::<Vec<_>>();
-            preflight_batch(&h, &initial_batch(&items))?;
+            preflight_batch(&self.adapter.db.lock().unwrap(), s, &initial_batch(&items))?;
         }
         self.adapter
             .db
@@ -1112,6 +1146,43 @@ pub(super) async fn run_ready(
         if engine.tick().await.is_err() {
             let _ = engine.shutdown().await;
             return ExitCode::FAILURE;
+        }
+        if let Ok(envelope) = instruction_json::parse(&frame) {
+            let request = if transport {
+                envelope.get("request").unwrap_or(&Json::Null)
+            } else {
+                &envelope
+            };
+            let public_id = request.get("id").cloned().unwrap_or(Json::Null);
+            let correlation = envelope.get("correlationID").cloned().unwrap_or(Json::Null);
+            let ni_command = request.get("op").and_then(Json::text).is_some_and(|op| {
+                [
+                    "session.instructions.entry.list",
+                    "session.instructions.entry.put",
+                    "session.instructions.entry.remove",
+                    "session.history",
+                ]
+                .contains(&op.as_str())
+            });
+            if ni_command
+                && (!public_id.identifier() || transport && correlation.integer().is_none())
+            {
+                reply_json(
+                    if transport { correlation } else { public_id },
+                    Err("INVALID_REQUEST"),
+                );
+                continue;
+            }
+            if let Some(result) = engine.instruction_command(request) {
+                let id = if transport { correlation } else { public_id };
+                let failed = result == Err("STORAGE_FAILED");
+                reply_json(id, result);
+                if failed {
+                    let _ = engine.shutdown().await;
+                    return ExitCode::FAILURE;
+                }
+                continue;
+            }
         }
         let envelope = serde_json::from_slice::<Value>(&frame).unwrap_or(Value::Null);
         if transport && envelope["transport"] == "detach" {
