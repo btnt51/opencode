@@ -27,7 +27,7 @@ Current evidence lives in `rust/target/qualification`:
 | Full retained/native recovery runtime | `retained-compat-full-v14-release-r2.log` |FAILED at151 tests:150 passed,1 waiter-witness failure;2462.444s;exit1 |
 | Previously unexecuted M3B/C/D cases | `retained-compat-unrun57-release-r1.log` and `.exit.json` |57/57 passed in1072.451s;exit0 |
 | Corrected M3A waiter fixture | `retained-http-waiters-fixed-r1.log` and `.exit.json` |1/1 passed in20.277s;affected static review CLEAR |
-| Fresh full retained qualification | `retained-compat-full-waiters-release-r3.log` |222 selected tests;RUNNING;fixed waiter case first passed;no full result claimed |
+| Fresh full retained qualification | `retained-compat-full-waiters-release-r3.log` |Stopped after160 tests:159PASS/1ERROR near-body-limit drain.started;not qualified |
 | Source/coverage review of M3D01–08 | Final diff from accepted M3C `a54721f885` | No confirmed production defect; cancellation coverage qualified; final evidence review awaits full run |
 
 The earlier full runtime started with the corrected actual-SIGKILL/independent-HTTP-and-JSONL
@@ -52,8 +52,11 @@ use60000ms only for this case's seed/recovery attempts, explicit provider gates,
 the409/BUSY witness, exact interruption/reply/inbox/accounting assertions and
 bounded cleanup. The corrected case passed in20.277s; affected review is CLEAR.
 The failed full run remains unqualified. All57 unexecuted M3B/C/D cases passed
-separately; a fresh complete222-test run is required and is running now, with the
-corrected waiter case first. Its frozen inputs are
+separately. The fresh complete222-test run stopped after160 tests:159 passed,
+and the near-body-limit HTTP drain-ID case timed out waiting for drain.started.
+The unchanged isolated repetition passed in16.047s on the same4ff binary; root
+cause investigation remains open. A complete passing run is still required.
+The failed run's frozen inputs are
 `retained-compat-full-waiters-frozen-r3.json` and selectors
 `retained-compat-full-waiters-selectors-r3.json`.
 

@@ -1,6 +1,6 @@
-# M0F Instructions corpus — implementation brief v1.1
+# M0F Instructions corpus — implementation brief v1.2
 
-Implement reusable instructions-corpus against [public contract v1.1](rust-m0f-public-contract.md),
+Implement reusable instructions-corpus against [public contract v1.2](rust-m0f-public-contract.md),
 requirements M0F01–08. This is baseline evidence, not native Instructions work.
 
 Production ownership: NEW `rust/tools/run-instructions-corpus.ts` and
@@ -40,3 +40,17 @@ Delivery: new paths, focused type/lint evidence, coordinator-run genuine baselin
 and negative cases, independent CLI/artifact tests and read-only review. No writers
 begin until coordinator accepts contract and fresh tester plan. Tests belong only
 to independent tester; do not inspect/edit them.
+
+## Required runtime corrections v1.2
+
+Enable discovery in isolated profiles; do not weaken absent AGENTS assertions.
+Establish owned home/config/project/upward-discovery boundaries before imports.
+Keep provider routing stable. M0F07 must distinguish fresh initialization from
+legitimate retained pre-cutoff chronology: verify baselineB/noA, fresh hashB delta
+without text, no new obsolete update, preserved prefix and removed selected suffix.
+Do not modify baseline history or require unexposed metadata. After proved process
+reaping, attempt owned-state removal independently of graceful acknowledgements;
+keep false flags, original errors and honest state_removed. Do not rewrite passed
+clauses when a global cleanup error occurs. Root runs affected02/06/07 and fault
+checks, then full corpus/independent suite and affected review. No tests, baseline
+or existing frozen inputs may be edited.

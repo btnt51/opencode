@@ -87,5 +87,8 @@ interrupt semantics while isolating provider/client deadlines and explicit gates
 The scoped corrected case passed in20.277s with affected review CLEAR. Separate
 execution of all57 previously unexecuted M3B/C/D cases passed in1072.451s. These
 results do not turn the failed full run into a pass. The fresh complete selection
-is running in retained-compat-full-waiters-release-r3.log on the same4ff release;
-its corrected first case passed. Final qualification remains pending.
+stopped after160 tests in2721.139s:159 passed and the near-body-limit HTTP drain-ID
+case timed out waiting for its first drain.started event. Its unchanged isolated
+repetition passed in16.047s on the same4ff release. The cause remains under
+investigation; neither full run qualifies. Evidence: retained-compat-full-waiters-
+release-r3.log and retained-near-limit-release-r1.log with terminal exit markers.

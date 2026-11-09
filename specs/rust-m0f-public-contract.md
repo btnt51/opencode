@@ -1,4 +1,4 @@
-# M0F Instructions corpus — public contract v1.1
+# M0F Instructions corpus — public contract v1.2
 
 Coordinator-approved contract for reusable reference evidence. Task
 `instructions-corpus`; immutable baseline
@@ -82,7 +82,7 @@ Use OpenCode.create from @opencode/sdk without embedding overrides:
   events: { persist: true },
   config: {
     directory: ABS_CONFIG,
-    project: false,
+    project: true,
     content: JSON.stringify({
       model: "fixture/fixture-model",
       compaction: { auto: false },
@@ -372,3 +372,37 @@ reflects selected completeness. Summary cases counts selected cases only.
 
 Native Instructions, broad discovery/guidance/skill/MCP/reference producers,
 durable unavailable-source integration and remaining M0–M8 scope are not waived.
+
+## Runtime qualification amendment v1.2
+
+All30 clauses, eight requirements, three lanes, CLI/report schemas and exits are
+unchanged. First genuine full execution observed24 pass,5 fail,1 unproven; the
+failures identify fixture setup/oracle defects, not permission to edit the pinned
+application or relabel failed observations as passes.
+
+For discovery-dependent M0F02/M0F06, project discovery must be enabled. The public
+config.project flag controls both project configuration and instruction discovery.
+Establish owned home/config/project roots before baseline imports, use
+OPENCODE_TEST_HOME and owned XDG paths, and keep upward discovery inside owned
+roots (an owned Git anchor if needed). Record actual options/paths. Preserve all
+AGENTS origin/destination, epoch, reopen and stable-route assertions.
+
+For M0F07.commit-reset, revert removes the selected projected message/suffix
+inclusively, not legitimate earlier history or historical durable-log facts.
+Require currentB/noobsoleteA in the new epoch baseline, a fresh post-commit
+instructions.updated delta containing hashB without chronological text, no NEW
+obsolete A-to-B announcement after commit when B is unchanged, preserved projected
+prefix and removed selected suffix. An updateB preceding the selected boundary
+remains legitimate: preserve its identity/order. Do not require its disappearance
+from historical messages/logs. Do not demand private initialization metadata;
+public initial-shaped delta/hash and absent text are the required observation.
+
+For M0F08, graceful acknowledgement, process termination and filesystem removal
+are separate facts. Once all owned processes are actually proved stopped, attempt
+removal of every owned disposable state directory even if scope/resource close
+acknowledgements were unavailable. Keep false acknowledgement flags and original
+operational/cleanup errors; state_removed independently reflects actual removal.
+Never delete unowned outputs or turn process death into a false successful scope
+closure. A controlled operational kill remains failed even after state removal.
+An explicit cleanup-failure fixture retains completed clause results but global
+CLEANUP_FAILED/exit1, including when actual cleanup booleans are all true.
