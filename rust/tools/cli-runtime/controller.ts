@@ -1,0 +1,48 @@
+import { statSync } from "node:fs"
+import { isAbsolute } from "node:path"
+import { fileURLToPath } from "node:url"
+import { Failure, identity, verifiedSources } from "./identity"
+
+export const limitations = ["phase1_raw_capture_only", "all_cli_outcomes_unproven_until_phase2_adjudication", "thirdparty_transitive_file_content_not_fully_qualified", "no_handler_or_runtime_parity_claim", "m0l_qualification_remains_open", "full_m0_remains_open"]
+
+export async function run() {
+  const args = process.argv.slice(2)
+  if (args.length !== 1 || !["--preflight", "--run"].includes(args[0]!)) {
+    process.stderr.write("usage: probe-cli-runtime.ts --preflight|--run\n")
+    process.exitCode = 2
+    return
+  }
+  const report = {
+    schema_version: 1, task: "M0L", mode: args[0]!.slice(2), status: "blocked", failure_code: null as string | null,
+    identity: null as ReturnType<typeof identity> | null, isolation: null, cases: [],
+    cleanup: { processes: [], owned_paths: [], complete: true }, limitations,
+  }
+  try {
+    const root = process.env.OPENCODE_M0L_BASELINE_ROOT
+    if (!root) throw new Failure("configuration_missing")
+    if (!isAbsolute(root)) throw new Failure("configuration_invalid")
+    try {
+      if (!statSync(root).isDirectory()) throw new Failure("configuration_invalid")
+    } catch { throw new Failure("configuration_invalid") }
+    try { report.identity = identity(root) } catch (error) {
+      throw error instanceof Failure ? error : new Failure("identity_unverified")
+    }
+    const home = process.env.HOME
+    if (!home || !isAbsolute(home) || home === "/" || ["/usr", "/bin", "/lib", "/etc", "/proc", "/dev", "/tmp", "/run", "/sandbox"].some((path) => home === path || home.startsWith(path + "/"))) throw new Failure("isolation_unavailable")
+    const child = Bun.spawn(["/usr/bin/python3", "-I", "-B", fileURLToPath(new URL("./supervisor.py", import.meta.url))], {
+      env: { HOME: home, PATH: "/usr/bin:/bin", LANG: "C.UTF-8", LC_ALL: "C.UTF-8" },
+      stdin: new Blob([JSON.stringify({ ...report, projection_entries: verifiedSources.get(report.identity) })]), stdout: "pipe", stderr: "pipe",
+    })
+    const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited])
+    if (stderr || ![0, 1].includes(code)) throw new Failure("internal_error")
+    const result: unknown = JSON.parse(stdout)
+    if (!result || typeof result !== "object" || !("schema_version" in result) || result.schema_version !== 1 || !("status" in result)) throw new Failure("internal_error")
+    process.stdout.write(JSON.stringify(result, null, 2) + "\n")
+    process.exitCode = code
+    return
+  } catch (error) {
+    report.failure_code = error instanceof Failure ? error.code : "internal_error"
+  }
+  process.stdout.write(JSON.stringify(report, null, 2) + "\n")
+  process.exitCode = 1
+}

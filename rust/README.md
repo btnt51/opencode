@@ -732,3 +732,27 @@ application modules, configuration, credentials, or providers. The existing
 954-entry inventory and its 4773 unresolved entries are separate and unchanged.
 Current AI/Core/Plugin ownership maps to Rust AI and the Bun SDK adapter at M5;
 scenario evidence, runtime qualification, and full M0 completion remain open.
+
+### Isolated reference CLI capture (M0L phase 1)
+
+`tools/probe-cli-runtime.ts` verifies the pinned source tree and captures help
+and invalid-argument observations from its unchanged CLI entrypoint. This Linux
+profile requires Bun, Python 3, `unshare` and `bwrap`. It preserves the HOME string
+and UID while providing private writable state, a verified read-only source
+projection and separate dependency mounts. Every capture gets fresh state.
+Twelve harmless controls must pass before application execution. Only application
+cases receive the verified official CLI configs and a read-only dependency alias
+in their private cwd; control processes receive neither the configs nor preload.
+
+From the repository root, with an existing provisioned baseline checkout:
+
+```sh
+OPENCODE_M0L_BASELINE_ROOT=/absolute/baseline bun --no-env-file rust/tools/probe-cli-runtime.ts --preflight
+OPENCODE_M0L_BASELINE_ROOT=/absolute/baseline bun --no-env-file rust/tools/probe-cli-runtime.ts --run
+```
+
+The commands emit a JSON report to stdout. `--run` repeats the gate and captures
+exactly 28 cases with bounded output, deadlines and descendant cleanup. No model
+credentials are supplied to child processes. Every phase-1 CLI outcome is
+`unproven`; raw capture completion does not establish parser, handler or Rust
+parity. See the [public contract](../specs/rust-m0l-public-contract.md).
