@@ -231,3 +231,14 @@ Durable replay13/13 passes; final review CLEAR covers R1S01–07.
 No registry promotion or fullCLI/Rust/M0 claim.
 Service lifecycle, remaining handlers/config/env/defaults/global actions/platforms
 and original M0-R2–R8 remain open. Continue within M0-R1 CLI.
+
+
+## Next M0-R1 CLI service block — not accepted
+
+Channel-aware configuration/registration migration and nonspawning status/stop:
+fixed165scenarios/207children across8 officialbuildprofiles, contractv1.1.
+Implementation/pre-capture independent5/5 and review CLEAR are complete.
+The fixed207child capture is running; acceptance requires its full adjudication,
+ownedPID/cleanup corroboration, durable replay and final evidence review. [Status](rust-m0r1-service-status.md),
+[remaining CLI worklist](rust-m0r1-cli-remaining.md). Keep within M0-R1; broader
+lifecycle and all remaining original obligations stay open.
