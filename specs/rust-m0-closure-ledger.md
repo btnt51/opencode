@@ -8,7 +8,7 @@ The requirement groups below preserve the original migration scope.
 
 | ID | Existing evidence | Remaining acceptance evidence |
 | --- | --- | --- |
-| M0-R1 Inventory | baseline.inventory.json; baseline.behavior.json has954 features | Behavior enumeration_complete=false;4773 unresolved entries. Complete provider/media inventory, CLI flags/errors, legacy contracts and platform matrix. Registry still marks all954 baseline features planned; the current M0I evidence overlay links136 distinct features without status promotion. |
+| M0-R1 Inventory | baseline.inventory.json; baseline.behavior.json has954 features; M0J provider/media facade inventory43/23 | Behavior enumeration_complete=false;4773 unresolved entries. Complete provider wildcard/config/auth/model-selection and behavior profiles; CLI flags/errors, legacy contracts and platform matrix. Registry still marks all954 baseline features planned; the current M0I evidence overlay links136 distinct features without status promotion. |
 | M0-R2 Transports | M0C declaration reconciliation; M0D136 auth boundaries, info and initial SSE | Domain results/errors, custom WebSocket/RPC/forms/PTY/ACP semantics and actual consumer scenarios. Route declarations do not establish behavior. |
 | M0-R3 Session | M0E34/34 admission clauses; M0F v1.3 30/30 Instructions clauses (historical v1.2 retains29pass/1unproven); accepted M0G10 execution/retry/restart clauses | Complete execution/retry/restart matrix, compaction/controls/jobs and broader Instructions profiles. Native20pass/14blocked admission comparison is a separate target result. |
 | M0-R4 Data | Schema/migration source inventory | Real versioned datasets, imports, unknown/corrupt schemas, WAL backup and rollback preserving newly confirmed writes. |
@@ -38,8 +38,10 @@ No new native M3 feature is part of these baseline deliverables.
 M0I now indexes the exact accepted baseline claims in rust/baseline.evidence.json:
 314 mapped/34 unmapped claims and136 linked/818 unlinked features. The six
 constant/template paths and16 formerly unmatched route tuples are resolved;
-4773 registry entries remain unresolved. Next M0 work: complete provider/media,
-CLI flags/errors, legacy and platform inventory, custom transports/consumers,
+4773 registry entries remain unresolved. M0J adds the provider/media facade
+declaration inventory; its behavioral and wildcard boundaries stay open.
+Next M0 work: CLI command hierarchy/flags/aliases/defaults/choices/errors,
+legacy and platform inventory, custom transports/consumers,
 and the remaining baseline matrix with broader Session profiles and original
 M0 obligations.
 The unresolved registry entries and unenumerated public surfaces remain open;
@@ -107,3 +109,25 @@ features: current314 mapped/34 unmapped,136 linked/818 unlinked. Historical M0H
 954/4779 and282/66/120/834 remain accepted historical results. Missing corpora,
 custom transports/consumers and all original migration/plugin obligations remain
 open; full M0/M2/M3 are not closed.
+
+## M0J provider/media declaration boundary
+
+Required M0J checks complete:8/8 independent tests, strict/lint, existing
+byte checks and canonical35/35; final review CLEAR (rust-m0j-status.md).
+New standalone baseline.provider-media.json enumerates43 exported provider
+namespaces and23 media protocol declarations in22 modules:6inline,8stream,9queued.
+It records lifecycle/unsupported fields/default routes,67 immutable Git blobs
+and38 dynamic declaration fields. Dynamic is distinct from absent. Both Fal
+adapters retain shared queued helper lineage; Stability upscale remains distinct.
+
+All seven existing artifacts/generators are byte-preserved;954feature IDs and
+4773 registry unresolved records remain unchanged. Stable new provider/media
+record IDs support later scenario mapping; no registry qualification is promoted.
+Shared migration ownership is AI/Core/Plugin -> Rust AI+Bun SDK adapter,M5.
+Per-capability scenario/status mapping and runtime qualification remain open.
+
+CLI hierarchy/flags/aliases/defaults/choices/error contracts is the next M0-R1
+deliverable. Provider wildcard subpaths/config/auth/model selection, LLM codecs/
+continuation, media body/decoder/error/model-specific and runtime stream/poll/
+resume/cancel behavior, plus all original M0 obligations remain required.
+Full M0/M2/M3 remains open; declaration enumeration is not runtime qualification.
