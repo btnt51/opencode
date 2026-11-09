@@ -123,5 +123,10 @@ the complete JSONL Agent class matches pre-NEAR2576dbf74e and diagnostics remain
 Serve-owned. The affected promotion-budget JSONL and near-limit HTTP cases both
 passed in30.363s, exit0 (retained-near-jsonl-affected-r5.log);4ff unchanged.
 Current M3A SHAa39fc4cd8793c63ddca087ff64506510c13fa1cb6413d07635afe3371226f078.
-A new complete222-test selection is running in retained-compat-full-near-release-r5.log
-with frozen/selectors r5 artifacts; no complete passing result is claimed.
+The complete222-test selection in retained-compat-full-near-release-r5.log is
+terminal, exit1:205 ran in4900.327s,204PASS/1FAIL;17 were not executed. The M3C
+wait-slot test missed BUSY after replacement. Binary4ff hashes match before/after.
+The unchanged isolated case passed1/1 in8.064s (retained-m3c-wait-quota-repro-r1.log).
+Cause remains unclassified. QWAIT01–05 require controlled held roots and public
+waiter diagnostics without weakening quota witnesses or changing shared defaults.
+Focused validation/review and a fresh complete passing run remain mandatory.

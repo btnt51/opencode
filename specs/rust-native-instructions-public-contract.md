@@ -1,4 +1,4 @@
-# Native Instructions — public contract v1.1
+# Native Instructions — public contract v1.3
 
 NI01–08 define the first native Instructions deliverable. This is a staged opt-in;
 full parity/default activation remain mandatory. No whole Instructions/M3 acceptance.
@@ -40,12 +40,13 @@ observed state nor adds history. A removal remains observable across restart unt
 applied. No tombstone representation is prescribed; prior current state plus inventory
 may supply removal provenance. Keep blobs referenced by epoch/current state available.
 
-Observe before initial inbox delivery and at logical Step boundaries. Initial
-observation establishes an epoch baseline without chronological System text. Later
-changes/removals freeze exact rendered text once in ordered history. Unchanged values,
-retries/reopen do not duplicate updates. Per-attempt preparation reloads committed
-baseline/history without re-observing mid-Step mutations. Persist initial/current
-values and revisions through restart.
+Initial preparation observes before inbox delivery. Subsequent provider-attempt
+preparation refreshes sources and committed context, including retries and recovery.
+Initial observation establishes an epoch baseline without chronological System text.
+Later changes/removals freeze exact rendered text once in ordered history. Unchanged
+observations emit nothing; already-issued requests retain their prepared context.
+Persist maps/blobs/revisions across restart; do not confuse native durable counters
+with restoration of the pinned reference runner's transient preparation.
 
 ## NI04: sources, canonical hashes and discovery
 
@@ -130,7 +131,7 @@ testing. Privilege bypass is setup failure, not pass/skip. Execute equivalent pi
 public baseline stimulus before runtime-equivalence claim; fresh discovery initialization/
 reopen or observed watcher refresh required, not assumed chmod detection with disabled
 watchers. Semantics derive from pinned definitions, but this real permission stimulus
-has NOT yet been executed. M0F runner-gap remains historical, not automatically promoted.
+requires independent runtime qualification before acceptance. M0F runner-gap remains historical, not automatically promoted.
 
 ## NI06: observations
 
@@ -255,3 +256,287 @@ await sdk.plugin({
 Capture without mutation. Use same-ID prompt/resume clarification above; record actual
 baseline errors, not proposed native503. Public loopback Responses fixtures are described
 in rust-m0f-public-contract.md v1.2. All test-home/config roots precede SDK imports.
+
+## NI v1.2 normative boundary amendments
+
+These replace conflicting v1.1 wording. NI01–08, staged activation, discovery,
+rendering and pending parity obligations remain unchanged.
+
+### Delta/revision
+
+```ts
+type Hash = string // exactly64 lowercase hexadecimal characters
+type Delta = Record<string, Hash | "removed">
+type InstructionsUpdated = {
+  event: "instructions.updated"
+  sessionID: string
+  revision: number
+  delta: Delta
+  text?: string
+}
+```
+
+Delta is a source-keyed object, not an ordered array; removal marker is literal
+"removed". First successful observation commits revision1 and available hashes
+without chronological text/System message. Initial unavailable commits no revision.
+Each later nonempty delta increments once; unchanged emits/increments nothing.
+Rendered-empty deltas still commit revision without text. Revision/state/history
+commit atomically; reopen continues committed revision without duplicate emission.
+
+### Blob identity and hash-only state
+
+Initial/current state stores source-key→hash maps only; dereference the single
+content-addressed blob store. Do not persist dereferenced value snapshots in state
+or execution claims. Canonical sorting is for hashing, not payload storage.
+Preserve observed ECMAScript property enumeration order in blob payloads.
+
+First DURABLY inserted payload for a hash wins across observations/Sessions; never
+overwrite with a canonical-equivalent ordering. Within one observation the admission
+hash→payload map takes the LAST source in supported source order for an equivalent
+hash. If unseen, that candidate becomes the stored payload. This is canonical
+identity behavior, not a speculative cryptographic-collision policy.
+
+Entry listing reflects authoritative entry ordering, while model rendering from
+stored maps dereferences retained blob ordering. A later Session may therefore
+render first stored ordering while listing its own different equivalent ordering.
+Frozen chronological text and authoritative entry input remain separate; no
+redundant snapshot waiver is granted.
+
+### Accepted JSON boundary
+
+Accepted decoded JSON includes null/boolean/string/arrays/objects recursively and
+FINITE IEEE754 binary64 numbers. Strings AND object keys may contain escaped lone
+UTF-16 surrogates. Preserve them through entry storage/listing/rendering/hash/output;
+never reject because native strings are UTF-8 or substitute U+FFFD/sentinels.
+
+Decode raw numeric lexemes using ECMAScript number semantics before validation:
+9007199254740993 becomes9007199254740992; negative zero serializes0.
+Raw {"value":1e400} becomes nonfinite and fails INVALID_REQUEST/HTTP400; literal
+Infinity is invalid JSON. SDK Infinity/NaN arguments are DIFFERENT: JSON.stringify
+sends null, so successful null admission is not raw-nonfinite acceptance.
+
+The262144-byte limit measures normalized ECMAScript JSON.stringify(value) UTF-8
+bytes, not raw request bytes. A JSON string with a lone surrogate takes8 serialized
+bytes, while the emoji string "😀" takes6. Canonical hashing uses the same string/
+number semantics and recursive UTF-16 key sorting. Keep raw-wire probes so serializers
+cannot hide the distinction. Pinned schema/decoder definitions establish expected
+behavior; actual wire evidence remains required before acceptance. Parser limitations
+are failing compatibility cases, not permission to narrow the contract.
+
+## NI05 primary/auxiliary request qualification
+
+Initial unavailable observation requires ZERO TOTAL provider requests. After restoring
+readability, require one PRIMARY request, exactly one original visible input and an
+empty consumed inbox item. Auxiliary title traffic is legitimate; retain/classify it,
+not duplicate primary execution. Do not infer kind from prompt text or drop traffic.
+
+Register passive public hooks before prompting (callbacks may return void/Promise<void>):
+
+```ts
+const modelRequests = []
+const httpRequests = []
+await sdk.plugin({
+  id: "fixture.request-observer",
+  async setup(ctx) {
+    const model = await ctx.session.hook("model.request", event => {
+      modelRequests.push({ sessionID: event.sessionID, agent: event.agent,
+        model: event.model, kind: event.kind, baseURL: event.baseURL })
+    })
+    const http = await ctx.session.hook("http.request", async event => {
+      httpRequests.push({ sessionID: event.sessionID, agent: event.agent,
+        model: event.model, kind: event.kind, method: event.request.method,
+        url: event.request.url, body: await event.request.clone().text() })
+    })
+    return async () => { await http.dispose(); await model.dispose() }
+  },
+})
+```
+
+kind is primary/title/compaction/generate. Model request hook supplies identity/kind/
+routing, NOT message contents. Do not mutate events/routes/headers/requests.
+Correlate each actual loopback wire request to its http.request observation by method,
+URL and exact raw body, retaining occurrence identity for duplicates. Report unmatched
+or ambiguous observations explicitly; preserve all traffic. Do not assert native503
+on pinned baseline. The public first run observed title plus primary after restoration;
+its initial pending/no-visible-user/no-provider and exactly-once delivery held, while
+the old total-request count assertion failed. This is not a passing qualification.
+
+## Public raw HTTP and native launch appendix
+
+These are operation details, not a native runtime-equivalence claim.
+
+### Pinned assembled HttpApi
+
+Public @opencode/server/fetch exports ServerFetch.make(options?:ServerOptions), an
+Effect returning (Request)=>Promise<Response> requiring Scope. Root supplies
+OPENCODE_NI_SERVER_ENTRY=BASELINE/packages/server/src/fetch.ts and a fixture-local
+public effect package link to the pinned installation; do not inspect source/private
+helpers. Use the approved owned SDK options (separate DB, model fetching disabled,
+events.persist:true) plus password:"fixture-password". No replacement services.
+
+```ts
+import { Effect, Exit, Scope } from "effect"
+const { ServerFetch } = await import(process.env.OPENCODE_NI_SERVER_ENTRY!)
+const scope = await Effect.runPromise(Scope.make())
+try {
+  const handler = await Effect.runPromise(
+    ServerFetch.make({ ...ownedOptions, password: "fixture-password" })
+      .pipe(Scope.provide(scope)),
+  )
+  const response = await handler(new Request(
+    `http://baseline.local/api/experimental/session/${sessionID}/instructions/entries/test`,
+    { method: "PUT", headers: {
+        authorization: `Basic ${btoa("opencode:fixture-password")}`,
+        "content-type": "application/json",
+      }, body: String.raw`{"value":"\ud800"}` },
+  ))
+  const status = response.status
+  const rawBody = await response.text()
+} finally {
+  await Effect.runPromise(Scope.close(scope, Exit.void))
+}
+```
+
+Create first via authenticated POST /api/session with
+{id:"ses_fixture",location:{directory:ownedProject},model:{providerID:"fixture",id:"fixture-model"}};
+expect200 {data:SessionInfo}. Handler ready after construction. Optional actual TCP
+uses Bun.serve({hostname:"127.0.0.1",port:0,fetch:handler}); stop during cleanup.
+Close SDK before reopening its DB in handler, or use a separate owned database.
+
+Send literal raw bodies, not JSON.stringify around cases being tested. Retain status,
+headers and exact response text. Baseline entry put204/empty; list200 {data:[...]};
+errors use public baseline JSON, NOT native M2 envelopes.
+
+### Native candidate CLI / HTTP
+
+Root supplies absolute BIN/BUN/HOST and owned DB/project/config/loopback paths:
+
+```text
+BIN agent --db ABS_DB --directory ABS_PROJECT
+  --base-url http://127.0.0.1:PORT/v1 --model fixture-model
+  --bun ABS_BUN --host ABS_HOST --timeout-ms 60000
+  --tool-policy none --max-steps 4 --step-accounting logical
+  --instructions v2 --instruction-config ABS_CONFIG --restart-recovery managed
+```
+
+Only a candidate implementing NI accepts new flags; retained4ff is not NI-capable.
+Agent readiness {event:"ready",protocol:"m2a/2"}. LF-terminated JSON commands:
+
+```json
+{"id":1,"op":"session.create","sessionID":"s"}
+{"id":2,"op":"session.prompt","sessionID":"s","itemID":"root","text":"fixture","resume":true}
+{"id":3,"op":"session.history","sessionID":"s"}
+{"id":4,"op":"session.resume","sessionID":"s"}
+{"id":5,"op":"session.awaitIdle","sessionID":"s"}
+{"id":6,"op":"close"}
+```
+
+Reply {id,ok:true,result} or {id,ok:false,error:{code,message}}; interleaved events,
+correlate by ID. Resume joins outcome, awaitIdle ignores outcome. Existing public
+M2A/M2B/M3C contracts govern unrelated commands/limits; NI requirements override
+only documented additions.
+
+HTTP: replace agent with serve, add --port 0, set synthetic
+OPENCODE_RUST_HTTP_TOKEN matching [A-Za-z0-9_-]{32,128}. Readiness m2b/2 includes url.
+POST /experimental/m2/command and GET /experimental/m2/events use Bearer token.
+Consume connected before later-event assertions; SSE event:NAME plus JSON data:,
+live-only/no replay.
+
+Native provider appends /chat/completions to base URL; above profile sends
+POST /v1/chat/completions. Reply200 text/event-stream:
+
+```text
+data: {"choices":[{"index":0,"delta":{"content":"fixture answer"},"finish_reason":null}]}
+
+data: {"choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+
+```
+
+Retain request bodies/System contents/events; use explicit gates and bounded cleanup.
+
+## NI03 v1.3 preparation-boundary correction
+
+This replaces conflicting earlier NI03 wording; NI01–08 identifiers and other
+contracts remain stable. Initial preparation observes before inbox delivery.
+Subsequent provider-attempt preparation reloads sources, observes current values
+and reloads committed context, INCLUDING generic pre-output retries.
+
+A mutation never changes an already-issued request. It may become visible on the
+next preparation within the SAME logical Step. Managed process recovery performs
+fresh preparation from durable history/source state; it is not restoration of the
+reference runner's transient retry preparation. Idle reopen likewise observes
+current sources when execution next prepares.
+
+For observedA → durably stored/unobservedB → retry/recovery: retain epoch baselineA,
+commit one chronological updateB before the next request; do not replace epoch
+baseline with B. If B already committed before crash, do not duplicate it. Persist
+delta/blobs/current maps/frozen chronology atomically, retaining revision continuity.
+
+Pinned restart begins a fresh drain, not a promise to resume the same transient
+Step/Physical Attempt. Native M3D durable counters remain governed by their existing
+contract; matching Instructions preparation does NOT authorize resetting counters.
+
+Genuine public gated-retry AND managed-restart reference probes are qualification
+prerequisites. NI05 unavailability success does not establish these boundaries.
+No runtime pass for these separate cases is inferred from source definitions.
+
+## NI v1.3 public retry/restart operation appendix
+
+OpenCode.create(approvedOptions) and ServerFetch.make(approvedOptions) automatically
+start recovery of surviving execution claims. No SDK restartRecovery flag/private
+resume helper. Use persistent owned DB/project/provider/config; confirm old actual
+owner is dead before reopening. This is source-supported; actual probe still required.
+
+To observe startup, configure an owned local plugin directory in PUBLIC config:
+
+```ts
+config: { directory: ownedConfig, project: true,
+  content: JSON.stringify({ ...approvedProviderConfiguration,
+    plugins: [ownedObserverDirectory] }) }
+```
+
+Neither late sdk.plugin nor creation plugins:[observer] provides a safe before-
+recovery observation barrier. Create ownedObserverDirectory/index.ts BEFORE launch:
+
+```ts
+import { appendFile } from "node:fs/promises"
+const record = value => appendFile("/OWNED/observations.jsonl", JSON.stringify(value)+"\n")
+export default {
+  id: "fixture.startup-observer",
+  async setup(ctx) {
+    const registrations = []
+    registrations.push(await ctx.session.hook("context", event => record({hook:"context",event})))
+    registrations.push(await ctx.session.hook("model.request", event => record({
+      hook:"model.request", event:{sessionID:event.sessionID, agent:event.agent,
+        model:event.model, kind:event.kind, baseURL:event.baseURL} })))
+    registrations.push(await ctx.session.hook("http.request", async event => record({
+      hook:"http.request",sessionID:event.sessionID,kind:event.kind,
+      method:event.request.method,url:event.request.url,body:await event.request.clone().text()})))
+    registrations.push(await ctx.session.hook("retry", event => record({hook:"retry",event})))
+    return async () => { for (const registration of registrations.reverse()) await registration.dispose() }
+  },
+}
+```
+
+Use a real owned pathname; same configured plugin on reopen. Capture without mutation.
+It activates with Location plugins before model execution. Correlate actual wire by
+method/URL/raw body and occurrence; retain auxiliary traffic.
+
+Crash recipe: parent retains loopback provider URL; child SDK owns persistent profile.
+Observe primaryA and hold response; public putB acknowledges; confirm B has not yet
+produced an instruction update. SIGKILL actual child, await death WITHOUT SDK close.
+New child opens same DB/project/provider/config; automatic recovery prepares fresh.
+Require epochA, one chronologicalB before recovered primary, restart notice and no
+duplicate original user. Persisted logs/events.persist:true and configured observer
+capture startup; don't demand startup events through a late live subscription.
+
+Generic retry: gate first PRIMARY; acknowledge putB; release503 application/json:
+{"error":{"message":"fixture server busy","type":"server_error"}}
+with x-should-retry:true. Later primary succeeds, auxiliary traffic classified separately.
+Require PUBLIC retry hook attempt2 and durable session.retry.scheduled with Session ID,
+assistantMessageID,attempt2,at deadline,structured error. Link fresh context/retried
+wire to it; this distinguishes Core preparation from provider-internal resend.
+Pre-output retry keeps assistant identity and admits no new input. These recipes
+are not runtime passes; qualification remains required.
