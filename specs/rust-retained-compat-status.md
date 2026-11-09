@@ -92,3 +92,21 @@ case timed out waiting for its first drain.started event. Its unchanged isolated
 repetition passed in16.047s on the same4ff release. The cause remains under
 investigation; neither full run qualifies. Evidence: retained-compat-full-waiters-
 release-r3.log and retained-near-limit-release-r1.log with terminal exit markers.
+
+## Near-limit diagnostic qualification
+
+The unchanged isolated near-limit case passed in16.047s; this did not explain the
+full r3 failure. NEAR01–05 preserve900000-character IDs/defaults/all recovery
+assertions while surfacing reader EOF/errors, ordered raw SSE/frame counts,
+correlated HTTP replies and bounded diagnostic manifests. Final affected static
+review is CLEAR. Focused r4 passed in23.998s on unchanged4ff; actual manifests
+preserve seed sigkill/-9 and recovered public-close/0 across repeated cleanup.
+Raw files contain exact900000-character started/stopped IDs; neither manifest
+is truncated. Prior diagnostic artifacts remain retained, including the earlier
+incorrect termination label. Evidence: retained-near-limit-diagnostics-r4.log,
+its exit marker and near-limit-r4/*.json/*.sse.
+
+A fresh full222-test failfast selection is running with this case first:
+retained-compat-full-near-release-r4.log, frozen inputs
+retained-compat-full-near-frozen-r4.json and selectors
+retained-compat-full-near-selectors-r4.json. Full qualification remains open.

@@ -187,6 +187,8 @@ class Agent:
         return code
 
     def kill(self):
+        if self.capture_diagnostics:
+            self._ensure_history_observed()
         self.proc.kill()
         self.proc.wait(timeout=10)
         self.reader.join(timeout=2)
@@ -196,11 +198,45 @@ class Agent:
 
 
 class Serve:
-    def __init__(self, root, provider, *extra, timeout_ms="5000", command_timeout=8, event_timeout=10):
+    def __init__(self, root, provider, *extra, timeout_ms="5000", command_timeout=8, event_timeout=10,
+                 capture_diagnostics=False):
         self.root = root
+        self.provider = provider
         self.command_timeout = command_timeout
+        self.capture_diagnostics = capture_diagnostics
         self.env = {**os.environ, "OPENCODE_RUST_HTTP_TOKEN": TOKEN}
         self.stdout = queue.Queue()
+        self.events = queue.Queue()
+        self.reader_stop = threading.Event()
+        self.reader_lock = threading.Lock()
+        self.reader_state = "starting"
+        self.reader_error = None
+        self.frames = []
+        self.parsed_events = []
+        self.total_sse_bytes = 0
+        self.incomplete_trailing = b""
+        self.raw_limit = 8 * 1024 * 1024
+        self.raw_bytes_written = 0
+        self.raw_truncated = False
+        self.raw_path = None
+        self.manifest_path = None
+        self.manifest_limit = 2 * 1024 * 1024
+        self.manifest_error = None
+        self.raw_stream = None
+        self.artifact_error = None
+        self.command_records = []
+        self.diagnostic_sessions = set()
+        self.public_close_ack = False
+        self.terminal_observation = None
+        if capture_diagnostics and os.environ.get("OPENCODE_NEAR_DIAGNOSTICS"):
+            try:
+                target = Path(os.environ["OPENCODE_NEAR_DIAGNOSTICS"])
+                target.mkdir(parents=True, exist_ok=True)
+                self.raw_path = target / f"m3a-near-{os.getpid()}-{time.monotonic_ns()}.sse"
+                self.manifest_path = self.raw_path.with_suffix(".json")
+                self.raw_stream = self.raw_path.open("wb")
+            except OSError as error:
+                self.artifact_error = self.sanitize_error(error)
         self.proc = subprocess.Popen(
             [BIN, "serve", "--db", str(root / "db.sqlite"), "--directory", str(root / "project"),
              "--base-url", provider.url, "--model", "m3a-test", "--bun", BUN, "--host", BRIDGE,
@@ -218,7 +254,6 @@ class Serve:
         ready = json.loads(self.ready)
         self.url = ready["url"]
         self.parts = urlsplit(self.url)
-        self.events = queue.Queue()
         self.event_connection = http.client.HTTPConnection(self.parts.hostname, self.parts.port, timeout=event_timeout)
         self.event_connection.request("GET", "/experimental/m2/events", headers={"Authorization": "Bearer " + TOKEN})
         self.event_response = self.event_connection.getresponse()
@@ -237,68 +272,430 @@ class Serve:
         self.stdout.put(None)
 
     def _read_events(self):
-        name = None
-        while True:
-            line = self.event_response.readline().decode("utf-8")
-            if not line:
-                self.events.put(None)
-                return
-            line = line.rstrip("\r\n")
-            if line.startswith("event: "):
-                name = line[7:]
-            if line.startswith("data: "):
-                try:
-                    value = json.loads(line[6:])
-                except json.JSONDecodeError:
+        frame = bytearray()
+        total = 0
+        with self.reader_lock:
+            self.reader_state = "reading"
+        try:
+            while True:
+                raw_line = self.event_response.readline()
+                if not raw_line:
+                    self._record_trailing(bytes(frame), total)
+                    with self.reader_lock:
+                        self.reader_state = "intentional-stop" if self.reader_stop.is_set() else "eof"
+                    self.events.put(None)
+                    return
+                total += len(raw_line)
+                frame.extend(raw_line)
+                if self.capture_diagnostics:
+                    with self.reader_lock:
+                        self.total_sse_bytes = total
+                        self.incomplete_trailing = bytes(frame)
+                if raw_line not in (b"\n", b"\r\n"):
                     continue
-                value.setdefault("event", name)
-                self.events.put(value)
+                raw = bytes(frame)
+                frame.clear()
+                if self.capture_diagnostics:
+                    with self.reader_lock:
+                        self.incomplete_trailing = b""
                 name = None
+                data = []
+                for raw_field in raw.splitlines():
+                    field = raw_field.decode("utf-8").rstrip("\r\n")
+                    if field.startswith("event: "):
+                        name = field[7:]
+                    if field.startswith("data: "):
+                        data.append(field[6:])
+                value = None
+                if data:
+                    try:
+                        value = json.loads("\n".join(data))
+                    except json.JSONDecodeError:
+                        pass
+                    if value is not None:
+                        value.setdefault("event", name)
+                        if self.capture_diagnostics:
+                            with self.reader_lock:
+                                self.parsed_events.append(value)
+                        self.events.put(value)
+                if self.capture_diagnostics:
+                    self._record_frame(raw, name, total, value is not None)
+        except Exception as error:
+            if self.capture_diagnostics:
+                self._record_trailing(bytes(frame), total)
+            if self.reader_stop.is_set():
+                with self.reader_lock:
+                    self.reader_state = "intentional-stop"
+            else:
+                sanitized = self.sanitize_error(error)
+                with self.reader_lock:
+                    self.reader_state = "error"
+                    self.reader_error = sanitized
+                self.events.put({"event": "_reader_error", "error": sanitized})
+            self.events.put(None)
+
+    @staticmethod
+    def sanitize_error(error):
+        return {"class": type(error).__name__, "message": str(error).replace(TOKEN, "[redacted]")[:512]}
+
+    def _record_frame(self, raw, name, total, parsed):
+        with self.reader_lock:
+            self.frames.append({
+                "ordinal": len(self.frames) + 1,
+                "eventType": name,
+                "utf8Bytes": len(raw),
+                "totalBytes": total,
+                "parsed": parsed,
+            })
+        self._write_raw(raw)
+
+    def _record_trailing(self, raw, total):
+        with self.reader_lock:
+            self.total_sse_bytes = total
+            self.incomplete_trailing = raw
+        self._write_raw(raw)
+
+    def _write_raw(self, raw):
+        if not self.raw_stream or not raw:
+            return
+        with self.reader_lock:
+            remaining = self.raw_limit - self.raw_bytes_written
+            chunk = raw[:max(0, remaining)]
+            if not chunk:
+                self.raw_truncated = True
+                return
+            try:
+                self.raw_stream.write(chunk)
+                self.raw_stream.flush()
+                self.raw_bytes_written += len(chunk)
+                if len(chunk) < len(raw):
+                    self.raw_truncated = True
+            except OSError as error:
+                self.artifact_error = self.sanitize_error(error)
+
+    def reader_snapshot(self):
+        with self.reader_lock:
+            return {
+                "state": self.reader_state,
+                "error": self.reader_error,
+                "alive": self.sse_reader.is_alive() if hasattr(self, "sse_reader") else False,
+                "frames": list(self.frames),
+                "parsedEventCount": len(self.parsed_events),
+                "totalBytes": self.total_sse_bytes,
+                "incompleteTrailingBytes": len(self.incomplete_trailing),
+                "incompleteTrailingPreviewHex": self.incomplete_trailing[:128].hex(),
+                "rawArtifact": str(self.raw_path) if self.raw_path else None,
+                "rawBytesWritten": self.raw_bytes_written,
+                "rawBytesLimit": self.raw_limit,
+                "rawTruncated": self.raw_truncated,
+                "artifactError": self.artifact_error,
+            }
+
+    @staticmethod
+    def _id_summary(value):
+        if value is None:
+            return None
+        text = str(value)
+        if len(text) <= 256:
+            return text
+        return {"length": len(text), "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+
+    def _summary_value(self, value):
+        if isinstance(value, str) and len(value) > 256:
+            return {"length": len(value), "sha256": hashlib.sha256(value.encode("utf-8")).hexdigest()}
+        if isinstance(value, dict):
+            return {key: self._summary_value(value[key]) for key in list(value)[:16]}
+        if isinstance(value, list):
+            return {"count": len(value), "items": [self._summary_value(item) for item in value[:16]]}
+        return value
+
+    def _command_summary(self, record):
+        reply = record.get("reply")
+        result = reply.get("result") if isinstance(reply, dict) else None
+        if record.get("operation") == "session.history" and isinstance(result, dict):
+            last = result.get("lastExecution")
+            result_summary = {
+                "sessionID": self._id_summary(result.get("sessionID")),
+                "messageCount": len(result.get("messages", [])),
+                "inboxCount": len(result.get("inbox", [])),
+                "inbox": [{"itemID": self._id_summary(item.get("itemID")),
+                           "textLength": len(item.get("text", ""))}
+                          for item in result.get("inbox", [])[:16]],
+                "lastExecution": {key: self._id_summary(last.get(key))
+                                  if key == "itemID" else last.get(key)
+                                  for key in ("itemID", "status", "reason", "steps")}
+                if isinstance(last, dict) else last,
+            }
+        else:
+            result_summary = self._summary_value(result)
+        error = reply.get("error") if isinstance(reply, dict) else None
+        if isinstance(error, dict):
+            error_summary = {"code": error.get("code"),
+                             "message": str(error.get("message", "")).replace(TOKEN, "[redacted]")[:512]}
+        else:
+            error_summary = self._summary_value(error)
+        return {
+            "requestID": self._id_summary(record.get("requestID")),
+            "operation": record.get("operation"),
+            "sessionID": self._id_summary(record.get("sessionID")),
+            "status": record.get("status"),
+            "replyID": self._id_summary(reply.get("id")) if isinstance(reply, dict) else None,
+            "correlated": isinstance(reply, dict) and reply.get("id") == record.get("requestID"),
+            "ok": reply.get("ok") if isinstance(reply, dict) else None,
+            "hasResult": isinstance(reply, dict) and "result" in reply,
+            "result": result_summary,
+            "error": error_summary,
+            "transportError": record.get("transportError"),
+        }
 
     def command(self, value, request_timeout=None):
         request_timeout = self.command_timeout if request_timeout is None else request_timeout
+        if self.capture_diagnostics and value.get("sessionID"):
+            self.diagnostic_sessions.add(value["sessionID"])
         conn = http.client.HTTPConnection(self.parts.hostname, self.parts.port, timeout=request_timeout)
-        conn.request("POST", "/experimental/m2/command", body=json.dumps(value),
-                     headers={"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json"})
-        response = conn.getresponse()
-        body = json.loads(response.read())
-        conn.close()
-        return response.status, body
+        try:
+            conn.request("POST", "/experimental/m2/command", body=json.dumps(value),
+                         headers={"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json"})
+            response = conn.getresponse()
+            body = json.loads(response.read())
+            status = response.status
+            record = {"requestID": value.get("id"), "operation": value.get("op"), "sessionID": value.get("sessionID"),
+                      "status": status, "reply": body}
+        except Exception as error:
+            record = {"requestID": value.get("id"), "operation": value.get("op"), "sessionID": value.get("sessionID"),
+                      "status": None,
+                      "reply": None, "transportError": self.sanitize_error(error)}
+            if self.capture_diagnostics:
+                with self.reader_lock:
+                    self.command_records.append(self._command_summary(record))
+                    self.command_records = self.command_records[-16:]
+            raise
+        finally:
+            conn.close()
+        if self.capture_diagnostics:
+            with self.reader_lock:
+                self.command_records.append(self._command_summary(record))
+                self.command_records = self.command_records[-16:]
+        if (value.get("op") == "close" and status == 200 and isinstance(body, dict)
+                and body.get("id") == value.get("id") and body.get("ok") is True):
+            self.public_close_ack = True
+        return status, body
+
+    def _event_summary(self, event):
+        result = {key: self._id_summary(event.get(key)) if key in ("sessionID", "itemID")
+                  else event.get(key)
+                  for key in ("event", "sessionID", "periodID", "itemID", "reason", "outcome", "code", "delivered")
+                  if key in event}
+        if "drainID" in event:
+            result["drainID"] = self._id_summary(event["drainID"])
+        return result
+
+    def public_diagnostics(self, session):
+        reader = self.reader_snapshot()
+        with self.reader_lock:
+            prior_commands = list(self.command_records[-8:])
+            parsed = list(self.parsed_events)
+        with self.provider.lock:
+            arrivals = [{"model": model, "number": request["number"],
+                         "toolChoice": self._summary_value(request["body"].get("tool_choice")),
+                         "messageCount": len(request["body"].get("messages", [])),
+                         "gateReleased": request["gate"].is_set()}
+                        for model, requests in self.provider.gates.items() for request in requests]
+            provider_request_count = self.provider.request_count
+        queue_depth = self.provider.requests.qsize()
+        probe_id = f"near-history-{time.monotonic_ns()}"
+        history_probe = {"status": None, "reply": None, "error": None}
+        try:
+            status, reply = self.command({"id": probe_id, "op": "session.history", "sessionID": session}, request_timeout=8)
+            history_probe = {"status": status,
+                             "reply": self._command_summary({"requestID": probe_id, "operation": "session.history",
+                                                             "sessionID": session, "status": status, "reply": reply})}
+        except Exception as error:
+            history_probe["error"] = self.sanitize_error(error)
+        with self.reader_lock:
+            commands = list(self.command_records[-8:])
+        return {
+            "httpCommandsBeforeHistoryProbe": prior_commands,
+            "historyProbe": history_probe,
+            "httpCommandsAfterHistoryProbe": commands,
+            "reader": reader,
+            "parsedEvents": [self._event_summary(event) for event in parsed[-64:]],
+            "parsedEventCount": len(parsed),
+            "providerRequestCount": provider_request_count,
+            "providerArrivalQueueDepth": queue_depth,
+            "providerArrivals": arrivals[-64:],
+            "providerArrivalCount": len(arrivals),
+        }
+
+    def _ensure_history_observed(self):
+        if not self.capture_diagnostics:
+            return
+        with self.reader_lock:
+            observed = {record.get("sessionID") for record in self.command_records
+                        if record.get("operation") == "session.history"}
+        for session in sorted(self.diagnostic_sessions - observed):
+            try:
+                self.command({"id": f"near-final-history-{time.monotonic_ns()}",
+                              "op": "session.history", "sessionID": session}, request_timeout=2)
+            except Exception:
+                pass
+
+    def _persist_manifest(self, outcome):
+        if not self.capture_diagnostics or not self.manifest_path:
+            return
+        reader = self.reader_snapshot()
+        frames = reader.pop("frames")
+        with self.reader_lock:
+            commands = list(self.command_records)
+            events = list(self.parsed_events)
+        with self.provider.lock:
+            arrivals = [{"model": model, "number": request["number"],
+                         "toolChoice": self._summary_value(request["body"].get("tool_choice")),
+                         "messageCount": len(request["body"].get("messages", [])),
+                         "gateReleased": request["gate"].is_set()}
+                        for model, requests in self.provider.gates.items() for request in requests]
+            request_count = self.provider.request_count
+        manifest = {
+            "version": "M3A-NEAR01-05",
+            "outcome": self.terminal_observation["cause"],
+            "termination": dict(self.terminal_observation),
+            "reader": reader,
+            "frameCount": len(frames),
+            "frames": frames,
+            "parsedEventCount": len(events),
+            "parsedEvents": [self._event_summary(event) for event in events[-64:]],
+            "httpCommands": commands[-16:],
+            "historyDiagnostics": [record for record in commands if record.get("operation") == "session.history"],
+            "provider": {"requestCount": request_count,
+                         "arrivalQueueDepth": self.provider.requests.qsize(),
+                         "arrivals": arrivals[-64:], "arrivalCount": len(arrivals)},
+            "rawArtifact": str(self.raw_path) if self.raw_path else None,
+            "rawBytesWritten": self.raw_bytes_written,
+            "rawBytesLimit": self.raw_limit,
+            "rawTruncated": self.raw_truncated,
+            "manifestTruncated": False,
+            "frameMetadataTruncated": False,
+            "manifestBytesLimit": self.manifest_limit,
+        }
+        encoded = json.dumps(manifest, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        if len(encoded) > self.manifest_limit:
+            manifest["parsedEvents"] = manifest["parsedEvents"][-16:]
+            manifest["httpCommands"] = manifest["httpCommands"][-8:]
+            manifest["historyDiagnostics"] = manifest["historyDiagnostics"][-8:]
+            manifest["provider"]["arrivals"] = manifest["provider"]["arrivals"][-16:]
+            manifest["manifestTruncated"] = True
+            encoded = json.dumps(manifest, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        if len(encoded) > self.manifest_limit:
+            manifest["frames"] = frames if len(frames) <= 256 else frames[:128] + frames[-128:]
+            manifest["omittedFrameMetadata"] = max(0, len(frames) - len(manifest["frames"]))
+            manifest["manifestTruncated"] = True
+            manifest["frameMetadataTruncated"] = manifest["omittedFrameMetadata"] > 0
+            encoded = json.dumps(manifest, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        if len(encoded) > self.manifest_limit:
+            self.manifest_error = {"class": "ManifestTooLarge", "message": f"encoded manifest exceeded {self.manifest_limit} bytes"}
+            print(json.dumps({"nearLimitManifestError": self.manifest_error,
+                              "manifestPath": str(self.manifest_path)}, separators=(",", ":")))
+            return
+        try:
+            temporary = self.manifest_path.with_suffix(".json.tmp")
+            temporary.write_bytes(encoded)
+            temporary.replace(self.manifest_path)
+        except OSError as error:
+            self.manifest_error = self.sanitize_error(error)
+            print(json.dumps({"nearLimitManifestError": self.manifest_error,
+                              "manifestPath": str(self.manifest_path)}, separators=(",", ":")))
+
+    def _diagnostic_failure(self, name, session, error):
+        snapshot = self.public_diagnostics(session)
+        original = self.sanitize_error(error)
+        return AssertionError(
+            f"waiting for public SSE event {name!r} failed with {original}; "
+            f"public diagnostic={json.dumps(snapshot, ensure_ascii=False, separators=(',', ':'))}"
+        )
 
     def next_event(self, timeout=8):
-        value = self.events.get(timeout=timeout)
+        try:
+            value = self.events.get(timeout=timeout)
+        except queue.Empty:
+            snapshot = self.reader_snapshot()
+            if snapshot["state"] == "error":
+                raise AssertionError(f"SSE reader failed: {snapshot['error']}")
+            raise
         if value is None:
-            raise AssertionError("SSE stream closed before expected public event")
+            snapshot = self.reader_snapshot()
+            if snapshot["state"] == "error":
+                raise AssertionError(f"SSE reader failed: {snapshot['error']}")
+            if snapshot["state"] == "eof":
+                raise AssertionError("SSE reader reached EOF before expected public event")
+            raise AssertionError("SSE reader stopped intentionally before expected public event")
+        if value.get("event") == "_reader_error":
+            raise AssertionError(f"SSE reader failed: {value.get('error')}")
         return value
 
     def wait_event(self, name, session, item=None, timeout=8):
         deadline = time.monotonic() + timeout
-        while time.monotonic() < deadline:
-            event = self.next_event(timeout=max(0.1, deadline - time.monotonic()))
-            if event.get("event") == name and event.get("sessionID") == session and (item is None or event.get("itemID") == item):
-                return event
-        raise AssertionError("matching public SSE event did not arrive")
+        try:
+            while time.monotonic() < deadline:
+                event = self.next_event(timeout=max(0.1, deadline - time.monotonic()))
+                if event.get("event") == name and event.get("sessionID") == session and (item is None or event.get("itemID") == item):
+                    return event
+            failure = AssertionError("matching public SSE event did not arrive")
+        except Exception as error:
+            failure = error
+        if self.capture_diagnostics:
+            raise self._diagnostic_failure(name, session, failure) from None
+        raise failure
 
     def kill(self):
-        self.proc.kill()
+        was_alive = self.proc.poll() is None
+        if was_alive:
+            self.proc.kill()
         self.proc.wait(timeout=10)
+        if self.capture_diagnostics:
+            self.reader_stop.set()
+            self.event_connection.close()
         self.sse_reader.join(timeout=5)
         if self.sse_reader.is_alive():
             raise AssertionError("SSE reader did not stop after server termination")
-        self.event_connection.close()
+        if not self.capture_diagnostics:
+            self.event_connection.close()
         self.stdout_reader.join(timeout=2)
         close_pipe(self.proc.stdout)
         close_pipe(self.proc.stderr)
+        if self.capture_diagnostics:
+            if self.terminal_observation is None:
+                cause = "sigkill" if was_alive else "public-close" if self.public_close_ack else "already-exited"
+                self.terminal_observation = {"cause": cause, "exitCode": self.proc.returncode}
+            self._persist_manifest("killed")
+        if self.raw_stream:
+            self.raw_stream.close()
 
     def close(self):
+        if self.capture_diagnostics:
+            self._ensure_history_observed()
+        if self.capture_diagnostics:
+            self.reader_stop.set()
+        was_alive = self.proc.poll() is None
         code = self.proc.wait(timeout=10)
+        if self.capture_diagnostics:
+            self.event_connection.close()
         self.sse_reader.join(timeout=5)
         if self.sse_reader.is_alive():
             raise AssertionError("SSE reader did not stop after graceful server shutdown")
-        self.event_connection.close()
+        if not self.capture_diagnostics:
+            self.event_connection.close()
         self.stdout_reader.join(timeout=2)
         close_pipe(self.proc.stdout)
         close_pipe(self.proc.stderr)
+        if self.capture_diagnostics:
+            if self.terminal_observation is None:
+                cause = "public-close" if self.public_close_ack else "exited-without-close-ack"
+                if not was_alive and not self.public_close_ack:
+                    cause = "already-exited"
+                self.terminal_observation = {"cause": cause, "exitCode": code}
+            self._persist_manifest("closed")
+        if self.raw_stream:
+            self.raw_stream.close()
         return code
 
 
@@ -1111,30 +1508,60 @@ class RecoveryTests(unittest.TestCase):
         self.provider.release(abandoned_recovery)
 
     def test_near_body_limit_http_drain_id_survives_recovery(self):
-        first = Serve(self.root, self.provider)
-        self.assertEqual(first.command({"id": "create", "op": "session.create", "sessionID": "s"})[0], 200)
-        self.assertEqual(first.command({"id": "enqueue", "op": "session.enqueue", "sessionID": "s", "itemID": "one", "text": "one item"})[0], 200)
-        drain_id = "D" * 900000
-        command = {"id": drain_id, "op": "session.drain", "sessionID": "s", "maxItems": 1}
-        self.assertLess(len(json.dumps(command, separators=(",", ":")).encode()), 1048576)
-        self.assertEqual(first.command(command)[0], 200)
-        started = first.wait_event("drain.started", "s")
-        self.assertEqual(started["drainID"], drain_id)
-        original = self.provider.next_request()
-        first.wait_event("text.delta", "s", "one")
-        first.kill()
+        first = None
+        recovered = None
+        original = None
+        resumed = None
+        try:
+            first = Serve(self.root, self.provider, capture_diagnostics=True)
+            self.assertEqual(first.command({"id": "create", "op": "session.create", "sessionID": "s"})[0], 200)
+            self.assertEqual(first.command({"id": "enqueue", "op": "session.enqueue", "sessionID": "s", "itemID": "one", "text": "one item"})[0], 200)
+            drain_id = "D" * 900000
+            command = {"id": drain_id, "op": "session.drain", "sessionID": "s", "maxItems": 1}
+            self.assertLess(len(json.dumps(command, separators=(",", ":")).encode()), 1048576)
+            drain_status, drain_reply = first.command(command)
+            self.assertEqual(drain_status, 200)
+            self.assertEqual(drain_reply.get("id"), drain_id)
+            self.assertIs(drain_reply.get("ok"), True)
+            self.assertIsNone(drain_reply.get("result"))
+            started = first.wait_event("drain.started", "s")
+            self.assertEqual(started["drainID"], drain_id)
+            original = self.provider.next_request()
+            first.wait_event("text.delta", "s", "one")
+            running_status, running_reply = first.command({"id": "history-before-kill", "op": "session.history", "sessionID": "s"})
+            self.assertEqual(running_status, 200)
+            self.assertEqual(running_reply.get("id"), "history-before-kill")
+            self.assertIs(running_reply.get("ok"), True)
+            self.assertEqual(running_reply["result"]["lastExecution"]["status"], "running")
+            first.kill()
 
-        recovered = Serve(self.root, self.provider, "--restart-recovery", "managed")
-        resumed = self.provider.next_request()
-        self.provider.release(original)
-        self.provider.release(resumed)
-        stopped = recovered.wait_event("drain.stopped", "s", timeout=15)
-        self.assertEqual(stopped["drainID"], drain_id)
-        self.assertEqual(stopped["delivered"], 1)
-        self.assertEqual(stopped["reason"], "limit")
-        self.assertEqual(recovered.command({"id": 700, "op": "session.history", "sessionID": "s"})[0], 200)
-        self.assertEqual(recovered.command({"id": "close", "op": "close"})[0], 200)
-        recovered.close()
+            recovered = Serve(self.root, self.provider, "--restart-recovery", "managed", capture_diagnostics=True)
+            resumed = self.provider.next_request()
+            self.provider.release(original)
+            self.provider.release(resumed)
+            stopped = recovered.wait_event("drain.stopped", "s", timeout=15)
+            self.assertEqual(stopped["drainID"], drain_id)
+            self.assertEqual(stopped["delivered"], 1)
+            self.assertEqual(stopped["reason"], "limit")
+            history_status, history_reply = recovered.command({"id": 700, "op": "session.history", "sessionID": "s"})
+            self.assertEqual(history_status, 200)
+            self.assertEqual(history_reply.get("id"), 700)
+            self.assertIs(history_reply.get("ok"), True)
+            self.assertEqual(recovered.command({"id": "close", "op": "close"})[0], 200)
+            self.assertEqual(recovered.close(), 0)
+            recovered = None
+        finally:
+            if original is not None:
+                self.provider.release(original)
+            if resumed is not None:
+                self.provider.release(resumed)
+            for server in (recovered, first):
+                if server is None:
+                    continue
+                if server.proc.poll() is None:
+                    server.kill()
+                else:
+                    server.close()
 
     def test_promotion_and_physical_request_budgets_survive_recovery(self):
         self.provider.budget_tools = True
