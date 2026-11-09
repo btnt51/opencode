@@ -467,7 +467,9 @@ class Client:
         self.restart_profile("logical", "managed")
 
     def close_for_reopen(self):
-        self.call("close")
+        status, reply = self.call("close", ident="close-control")
+        if reply.get("id") != "close-control" or status != 200 or reply.get("ok") is not True:
+            raise AssertionError("public close control did not receive its correlated success reply")
         self.proc.wait(timeout=10)
         self.event_stop.set()
         if self.event_response:
@@ -832,24 +834,111 @@ Any attempt to use tools is a critical violation. Respond with text ONLY.""")
         self.assertEqual(c.terminal("http-failure", "http-root")["status"], "completed")
         self.assertNotIn("sensitive raw detail", json.dumps(c.history("http-failure")))
 
-    def test_nonempty_text_and_recognized_tool_call_close_retry_gate(self):
+    def test_postoutput_text_and_valid_echo_continue_without_replay(self):
         c = self.client
         c.create("prior-text")
         partial = b"data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"partial text\"},\"finish_reason\":null}]}\n\n"
-        error = b"event: error\ndata: {\"error\":{\"message\":\"server busy\",\"code\":503}}\n\n"
-        c.provider.add(200, partial + error)
+        text_gate = c.provider.add_partial_stream(
+            partial, b"event: error\ndata: {\"error\":{\"message\":\"server busy\",\"code\":503}}\n\n"
+        )
+        c.provider.add()
         c.prompt("prior-text", "root", "must not retry after output")
-        self.assertEqual(c.terminal("prior-text", "root")["status"], "failed")
-        self.assertEqual(len(c.provider.requests), 1)
-        self.assertNotIn("partial text", json.dumps(c.history("prior-text")))
+        request, response = c.provider.received.get(timeout=10)
+        self.assertEqual(request["model"], "m3b-public-test")
+        self.assertEqual(request["messages"][-1]["content"], "must not retry after output")
+        self.assertIsInstance(response, PartialStream)
+        c.event("text.delta", lambda e: e["sessionID"] == "prior-text" and e["itemID"] == "root")
+        text_gate.release()
+        self.assertTrue(text_gate.done.wait(timeout=5))
+        scheduled = c.event("retry.scheduled", lambda e: e["sessionID"] == "prior-text")
+        self.assertEqual((scheduled["attempt"], scheduled["retryAttempt"], scheduled["mode"], scheduled["code"]),
+                         (2, 2, "continue", "PROVIDER_PROTOCOL"))
+        terminal = c.terminal("prior-text", "root")
+        c.event("execution.period.settled", lambda e: e["sessionID"] == "prior-text")
+        history = c.history("prior-text")
+        messages = history["messages"]
+        next_request, next_response = c.provider.received.get(timeout=10)
+        self.assertEqual(next_request["model"], "m3b-public-test")
+        self.assertEqual(next_response[0], 200)
+        self.assertEqual(terminal["status"], "completed")
+        self.assertEqual([message["role"] for message in messages], ["user", "assistant", "user", "assistant"])
+        self.assertEqual(messages[0]["content"], "must not retry after output")
+        self.assertEqual(messages[1]["content"], "partial text")
+        self.assertEqual(messages[1]["finish"], "error")
+        self.assertEqual(messages[1]["error"], {"code": "PROVIDER_PROTOCOL"})
+        self.assertEqual(messages[2]["type"], "synthetic")
+        self.assertEqual(messages[2]["content"], "The previous response was interrupted. Continue from where you left off without repeating completed content.")
+        self.assertNotIn("itemID", messages[2])
+        self.assertEqual(messages[3]["content"], "ok")
+        self.assertNotEqual(messages[1]["id"], messages[3]["id"])
+        self.assertEqual(history["lastExecution"]["steps"], 1)
+        self.assertEqual(history["lastExecution"]["physicalAttempts"], 2)
+        self.assertEqual(len(c.provider.requests), 2)
+        self.assertEqual([message["role"] for message in next_request["messages"][-3:]], ["user", "assistant", "user"])
+        self.assertEqual([message["content"] for message in next_request["messages"][-3:]], [
+            "must not retry after output", "partial text",
+            "The previous response was interrupted. Continue from where you left off without repeating completed content.",
+        ])
 
         c.create("tool-output")
         call = {"choices": [{"index": 0, "delta": {"tool_calls": [{"index": 0, "id": "recognized-call", "type": "function", "function": {"name": "echo", "arguments": "{\"text\":\"hello\"}"}}]}, "finish_reason": None}]}
-        c.provider.add(200, b"data: " + json_bytes(call) + b"\n\nevent: error\ndata: {\"error\":{\"message\":\"server busy\",\"code\":503}}\n\n")
+        tool_gate = c.provider.add_partial_stream(
+            b"data: " + json_bytes(call) + b"\n\n",
+            b"event: error\ndata: {\"error\":{\"message\":\"server busy\",\"code\":503}}\n\n",
+        )
+        c.provider.add()
         c.prompt("tool-output", "tool-root", "do not execute after provider error")
-        self.assertEqual(c.terminal("tool-output", "tool-root")["status"], "failed")
-        self.assertEqual(len(c.provider.requests), 2)
-        self.assertNotIn("recognized-call", json.dumps(c.history("tool-output")))
+        request, response = c.provider.received.get(timeout=10)
+        self.assertEqual(request["model"], "m3b-public-test")
+        self.assertEqual(request["messages"][-1]["content"], "do not execute after provider error")
+        self.assertIsInstance(response, PartialStream)
+        tool_gate.release()
+        self.assertTrue(tool_gate.done.wait(timeout=5))
+        scheduled = c.event("retry.scheduled", lambda e: e["sessionID"] == "tool-output")
+        self.assertEqual((scheduled["attempt"], scheduled["retryAttempt"], scheduled["mode"], scheduled["code"]),
+                         (2, 2, "continue", "PROVIDER_PROTOCOL"))
+        terminal = c.terminal("tool-output", "tool-root")
+        c.event("execution.period.settled", lambda e: e["sessionID"] == "tool-output")
+        history = c.history("tool-output")
+        next_request, next_response = c.provider.received.get(timeout=10)
+        self.assertEqual(next_request["model"], "m3b-public-test")
+        self.assertEqual(next_response[0], 200)
+        self.assertEqual(terminal["status"], "completed")
+        self.assertEqual([message["role"] for message in history["messages"]], ["user", "assistant", "tool", "user", "assistant"])
+        self.assertEqual(history["messages"][0]["content"], "do not execute after provider error")
+        tool_messages = [message for message in history["messages"] if message.get("role") == "tool"]
+        self.assertEqual(len(tool_messages), 1)
+        self.assertEqual((tool_messages[0]["tool_call_id"], tool_messages[0]["content"]), ("recognized-call", "JS:hello"))
+        failed = history["messages"][1]
+        synthetic = history["messages"][3]
+        successful = history["messages"][4]
+        self.assertEqual(failed["finish"], "error")
+        self.assertEqual(failed["error"], {"code": "PROVIDER_PROTOCOL"})
+        self.assertEqual(synthetic["type"], "synthetic")
+        self.assertEqual(synthetic["content"], "The previous response was interrupted. Continue from where you left off without repeating completed content.")
+        self.assertNotIn("itemID", synthetic)
+        self.assertEqual(successful["content"], "ok")
+        self.assertNotEqual(failed["id"], successful["id"])
+        self.assertEqual(history["lastExecution"]["steps"], 1)
+        self.assertEqual(history["lastExecution"]["physicalAttempts"], 2)
+        self.assertEqual(len(c.provider.requests), 4)
+        next_messages = next_request["messages"]
+        call_message = next(message for message in next_messages if message.get("role") == "assistant" and message.get("tool_calls"))
+        linked_result = next(message for message in next_messages if message.get("role") == "tool" and message.get("tool_call_id") == "recognized-call")
+        continuation = next(message for message in next_messages if message.get("role") == "user" and message.get("content") == "The previous response was interrupted. Continue from where you left off without repeating completed content.")
+        root_input = next(message for message in next_messages if message.get("role") == "user" and message.get("content") == "do not execute after provider error")
+        self.assertLess(next_messages.index(call_message), next_messages.index(linked_result))
+        self.assertLess(next_messages.index(linked_result), next_messages.index(continuation))
+        self.assertLess(next_messages.index(root_input), next_messages.index(call_message))
+        tool_events = []
+        while True:
+            try:
+                name, event = c.seen_events.get_nowait()
+            except queue.Empty:
+                break
+            if name == "tool.completed" and event.get("sessionID") == "tool-output" and event.get("callID") == "recognized-call":
+                tool_events.append(event)
+        self.assertEqual(len(tool_events), 1)
 
     def test_empty_text_role_usage_and_comments_do_not_close_retry_gate(self):
         c = self.client
@@ -926,7 +1015,7 @@ Any attempt to use tools is a critical violation. Respond with text ONLY.""")
         self.assertTrue(gate.done.wait(timeout=5))
         self.assertEqual(len(c.provider.requests), 2)
 
-    def test_preoutput_incomplete_stream_retries_but_postoutput_incomplete_is_terminal(self):
+    def test_preoutput_incomplete_stream_retries_and_postoutput_continues(self):
         c = self.client
         c.create("incomplete-empty")
         c.provider.add(200, b": comment only\n\n")
@@ -941,10 +1030,33 @@ Any attempt to use tools is a critical violation. Respond with text ONLY.""")
         c.provider.add(200, text)
         c.provider.add()
         c.prompt("incomplete-text", "text-incomplete-item", "do not retry after text")
-        terminal = c.terminal("incomplete-text", "text-incomplete-item")
-        self.assertEqual((terminal["status"], terminal["reason"]), ("failed", "PROVIDER_PROTOCOL"))
-        self.assertNotIn("partial span", json.dumps(c.history("incomplete-text")))
-        self.assertEqual(len(c.provider.requests), 3)
+        continuation = c.event("retry.scheduled", lambda e: e["sessionID"] == "incomplete-text")
+        self.assertEqual((continuation["attempt"], continuation["retryAttempt"], continuation["mode"], continuation["code"]),
+                         (2, 2, "continue", "PROVIDER_PROTOCOL"))
+        terminal_event = c.event("execution.completed", lambda e: e["sessionID"] == "incomplete-text"
+                                 and e["itemID"] == "text-incomplete-item")
+        c.event("execution.period.settled", lambda e: e["sessionID"] == "incomplete-text"
+                and e["periodID"] == terminal_event["periodID"])
+        terminal = c.history("incomplete-text")["lastExecution"]
+        self.assertEqual(terminal["status"], "completed")
+        history = c.history("incomplete-text")
+        messages = history["messages"]
+        self.assertEqual([x["role"] for x in messages], ["user", "assistant", "user", "assistant"])
+        self.assertEqual(messages[0]["content"], "do not retry after text")
+        self.assertEqual((messages[1]["content"], messages[1]["finish"], messages[1]["error"]["code"]),
+                         ("partial span", "error", "PROVIDER_PROTOCOL"))
+        self.assertEqual(messages[2]["type"], "synthetic")
+        self.assertEqual(messages[3]["content"], "ok")
+        self.assertNotEqual(messages[1]["id"], messages[3]["id"])
+        self.assertEqual(history["lastExecution"]["steps"], 1)
+        self.assertEqual(history["lastExecution"]["physicalAttempts"], 2)
+        request_messages = c.provider.requests[-1]["messages"]
+        self.assertEqual([message["role"] for message in request_messages[-3:]], ["user", "assistant", "user"])
+        self.assertEqual([message["content"] for message in request_messages[-3:]], [
+            "do not retry after text", "partial span",
+            "The previous response was interrupted. Continue from where you left off without repeating completed content.",
+        ])
+        self.assertEqual(len(c.provider.requests), 4)
 
     def test_read_failure_retains_override_headers_and_is_protocol_failure(self):
         c = self.client
@@ -1010,12 +1122,22 @@ Any attempt to use tools is a critical violation. Respond with text ONLY.""")
         for _ in range(11):
             c.provider.add(503, json_bytes({"error": {"message": "temporary outage"}}), {"x-should-retry": "true"})
         c.prompt("attempt-cap", "root", "exhaust per-step request budget")
-        terminal = c.terminal("attempt-cap", "root", timeout=120)
+        schedules = [c.event("retry.scheduled", lambda e: e["sessionID"] == "attempt-cap") for _ in range(10)]
+        failed = c.event("execution.failed", lambda e: e["sessionID"] == "attempt-cap" and e["itemID"] == "root", timeout=120)
+        c.event("execution.period.settled", lambda e: e["sessionID"] == "attempt-cap"
+                and e["periodID"] == failed["periodID"], timeout=30)
+        terminal = c.history("attempt-cap")["lastExecution"]
         self.assertEqual(terminal["status"], "failed")
         self.assertEqual(terminal["steps"], 1)
         self.assertEqual(terminal["physicalAttempts"], 11)
         self.assertEqual(terminal["reason"], "PROVIDER_FAILED")
         self.assertEqual(len(c.provider.requests), 11)
+        self.assertTrue(all(event["code"] == "PROVIDER_FAILED" for event in schedules))
+        self.assertEqual([event["attempt"] for event in schedules], list(range(2, 12)))
+        schedules = [event for event in c.seen_events.queue
+                     if event[0] == "retry.scheduled" and event[1].get("sessionID") == "attempt-cap"]
+        self.assertEqual(len(schedules), 10)
+        self.assertTrue(all(event[1]["code"] == "PROVIDER_FAILED" for event in schedules))
 
     def test_thirty_third_promotion_fails_before_physical_cap(self):
         c = self.new_client("promotions", recovery="managed")
@@ -1304,21 +1426,25 @@ Any attempt to use tools is a critical violation. Respond with text ONLY.""")
         gate = c.provider.gate()
         c.provider.add()
         c.prompt("abandoned-eleven", "root", "abandon the last allowed attempt")
+        schedules = []
         for request_index in range(10):
             request, response = c.provider.received.get(timeout=15)
             self.assertEqual(request["model"], "m3b-public-test")
             self.assertEqual(response[0], 503)
             scheduled = c.event("retry.scheduled", lambda e, request_index=request_index:
                                 e["sessionID"] == "abandoned-eleven" and e["attempt"] == request_index + 2)
+            schedules.append(scheduled)
             self.assertGreaterEqual(scheduled["delay"], 0)
         request, response = c.provider.received.get(timeout=20)
         self.assertEqual(request["model"], "m3b-public-test")
         self.assertIs(response, gate)
-        c.kill_for_managed_recovery()
+        running = c.history("abandoned-eleven")["lastExecution"]
+        self.assertEqual((running["status"], running["steps"], running["physicalAttempts"]), ("running", 1, 11))
+        c.close_for_reopen()
         gate.release()
         self.assertTrue(gate.done.wait(timeout=5))
         c.restart_managed()
-        deadline = time.monotonic() + 20
+        deadline = time.monotonic() + 30
         history = c.history("abandoned-eleven")
         while history["lastExecution"]["status"] == "running" and time.monotonic() < deadline:
             time.sleep(0.05)
@@ -1327,7 +1453,14 @@ Any attempt to use tools is a critical violation. Respond with text ONLY.""")
                          ("failed", "LIMIT_EXCEEDED"))
         self.assertEqual(history["lastExecution"]["steps"], 1)
         self.assertEqual(history["lastExecution"]["physicalAttempts"], 11)
+        status, idle = c.call("session.awaitIdle", "abandoned-eleven", ident="await-idle-eleven")
+        self.assertEqual(status, 200)
+        self.assertTrue(idle["ok"])
+        self.assertIsNone(idle["result"])
+        self.assertTrue(all(event["code"] == "PROVIDER_FAILED" for event in schedules))
+        self.assertEqual([event["attempt"] for event in schedules], list(range(2, 12)))
         self.assertEqual(len(c.provider.requests), 11)
+        self.assertTrue(c.provider.received.empty())
 
     def test_classifier_public_selector_and_context_families(self):
         cases = [
@@ -1763,7 +1896,7 @@ Any attempt to use tools is a critical violation. Respond with text ONLY.""")
                 err.close()
             provider.close()
 
-    def test_logical_claim_abandoned_by_physical_off_is_not_resurrected(self):
+    def test_logical_shutdown_claim_consumed_by_physical_off_is_not_resurrected(self):
         c = self.new_client("logical-off-abandonment", recovery="managed")
         c.create("logical-off")
         gate = c.provider.gate()
@@ -1772,21 +1905,23 @@ Any attempt to use tools is a critical violation. Respond with text ONLY.""")
         request, response = c.provider.received.get(timeout=10)
         self.assertEqual(request["model"], "m3b-public-test")
         self.assertIs(response, gate)
-        c.kill_for_managed_recovery()
+        running = c.history("logical-off")["lastExecution"]
+        self.assertEqual((running["status"], running["steps"], running["physicalAttempts"]), ("running", 1, 1))
+        c.close_for_reopen()
         gate.release()
         self.assertTrue(gate.done.wait(timeout=5))
 
         c.restart_profile("physical", "off")
         abandoned = c.history("logical-off")["lastExecution"]
         self.assertEqual((abandoned["status"], abandoned["reason"], abandoned["steps"], abandoned["physicalAttempts"]),
-                         ("interrupted", "restart", 1, 1))
+                         ("interrupted", "shutdown", 1, 1))
         self.assertEqual(len(c.provider.requests), 1)
         c.close_for_reopen()
 
         c.restart_profile("physical", "managed")
         persisted = c.history("logical-off")["lastExecution"]
         self.assertEqual((persisted["status"], persisted["reason"], persisted["steps"], persisted["physicalAttempts"]),
-                         ("interrupted", "restart", 1, 1))
+                         ("interrupted", "shutdown", 1, 1))
         self.assertEqual(len(c.provider.requests), 1)
 
 

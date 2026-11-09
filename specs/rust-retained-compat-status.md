@@ -44,8 +44,26 @@ Evidence: retained-compat-abandoned-public-probe-r2.json and its summary.
 Paired briefs v1.4 settle the corrections. The tester completed scoped release-only
 promotion gates and60000ms timeout, exact per-phase request consumption, durable HTTP
 startup polling, and an independent SIGKILL/HTTP/JSONL attempt11 case. Syntax and
-AST checks passed; static review and four focused runtime checks are in progress
-(retained-compat-v14-focused-r1.log). The full bridge/bootstrap129 check is running
+AST checks passed. Four focused checks completed in255.895s: the three corrected
+retained cases passed; the new attempt11 case stopped on a test helper AttributeError.
+The test owner corrected HTTP command calls/envelope assertions and removed a
+strictly weaker duplicate case; affected static re-review was CLEAR. The first full
+run then exposed a second test assertion defect: settlement failures use `code`,
+with null `reason`, while durable history uses `lastExecution.reason`. The analyst
+rechecked the unchanged v1.4 public contract; the test owner corrected this assertion
+and affected re-review is CLEAR. The known-failing full run was intentionally
+interrupted and is not qualified.
+
+The complete222-test retained suite is running again with failfast enabled and the
+corrected attempt11 case first (retained-compat-full-v14-release-r2.log). Exact source
+hashes and invocation are retained in retained-compat-full-v14-frozen-r2.json and
+retained-compat-full-v14-failfast-r2.json. No production code changed during these
+fixture corrections. The corrected first case has now passed: actual SIGKILL,
+independent HTTP/JSONL reopen, durable1/11 failure, same-period terminal settlement,
+idle/null and no request12. The remaining full-suite cases are still running;
+this first-case result does not qualify the full suite.
+The eight TUI/Node consumer checks passed in29.98s
+(retained-compat-consumer-r1.log). The full bridge/bootstrap129 check is running
 on the same frozen release (retained-compat-bridge-release-r1.log).
 The full retained suite has not been qualified by these results.
 

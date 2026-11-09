@@ -100,17 +100,23 @@ class Provider:
 
 
 class JsonlAgent:
-    def __init__(self, directory, provider, extra=(), db=None, model="m3d-test", accounting="logical"):
+    def __init__(self, directory, provider, extra=(), db=None, model="m3d-test", accounting="logical", recovery="managed",
+                 max_steps=None, tool_policy=None):
         self.temp = tempfile.TemporaryDirectory(prefix="m3d-")
         self.profile = Path(self.temp.name) / "profile"
         self.profile.mkdir()
         self.db = db or self.profile / "db.sqlite"
         self.env = private_env(self.temp.name, OPENROUTER_API_KEY=TOKEN)
+        command = [BIN, "agent", "--directory", str(directory), "--db", str(self.db),
+                   "--base-url", provider.url, "--model", model, "--allow-provider-env", "OPENROUTER_API_KEY",
+                   "--bun", BUN, "--host", BRIDGE, "--restart-recovery", recovery,
+                   "--step-accounting", accounting, *extra]
+        if max_steps is not None:
+            command.extend(["--max-steps", str(max_steps)])
+        if tool_policy is not None:
+            command.extend(["--tool-policy", tool_policy])
         self.proc = subprocess.Popen(
-            [BIN, "agent", "--directory", str(directory), "--db", str(self.db),
-             "--base-url", provider.url, "--model", model, "--allow-provider-env", "OPENROUTER_API_KEY",
-             "--bun", BUN, "--host", BRIDGE, "--restart-recovery", "managed",
-             "--step-accounting", accounting, *extra],
+            command,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             text=True, bufsize=1, env=self.env,
         )
@@ -171,15 +177,21 @@ class JsonlAgent:
 
 
 class HttpAgent:
-    def __init__(self, directory, provider):
+    def __init__(self, directory, provider, db=None, model="m3d-http", accounting="logical", recovery="managed",
+                 max_steps=None, tool_policy=None):
         self.temp = tempfile.TemporaryDirectory(prefix="m3d-http-")
-        self.db = Path(self.temp.name) / "db.sqlite"
+        self.db = Path(db) if db else Path(self.temp.name) / "db.sqlite"
         self.env = private_env(self.temp.name, OPENROUTER_API_KEY=TOKEN, OPENCODE_RUST_HTTP_TOKEN=TOKEN)
+        command = [BIN, "serve", "--db", str(self.db), "--directory", str(directory),
+                   "--base-url", provider.url, "--model", model, "--allow-provider-env", "OPENROUTER_API_KEY",
+                   "--bun", BUN, "--host", BRIDGE, "--port", "0", "--restart-recovery", recovery,
+                   "--step-accounting", accounting]
+        if max_steps is not None:
+            command.extend(["--max-steps", str(max_steps)])
+        if tool_policy is not None:
+            command.extend(["--tool-policy", tool_policy])
         self.proc = subprocess.Popen(
-            [BIN, "serve", "--db", str(self.db), "--directory", str(directory),
-             "--base-url", provider.url, "--model", "m3d-http", "--allow-provider-env", "OPENROUTER_API_KEY",
-             "--bun", BUN, "--host", BRIDGE, "--port", "0", "--restart-recovery", "managed",
-             "--step-accounting", "logical"],
+            command,
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env=self.env,
         )
         try:
@@ -300,6 +312,12 @@ class BridgeHost:
         self.send(ident, op, **fields)
         return self.receive(ident)
 
+    def call_with_timeout(self, op, timeout, **fields):
+        ident = self.next_id
+        self.next_id += 1
+        self.send(ident, op, **fields)
+        return self.receive(ident, timeout=timeout)
+
     def close(self):
         if self.proc.poll() is None:
             self.call("close")
@@ -349,7 +367,7 @@ class M3DRecoveryTests(unittest.TestCase):
     def test_http503_then_partial_eof_then_success_is_one_logical_step(self):
         provider = Provider([
             (503, {"Content-Type": "application/json"}, b'{"error":{"message":"busy"}}'),
-            (200, {"Content-Type": "text/event-stream"}, b"data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Partial\"}}]}\n\n"),
+            (200, {"Content-Type": "text/event-stream"}, b"data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Partial\"},\"finish_reason\":null}]}\n\n"),
             (200, {"Content-Type": "text/event-stream"}, b"data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\" remainder\"},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"),
         ]).start()
         agent = None
@@ -366,6 +384,7 @@ class M3DRecoveryTests(unittest.TestCase):
             self.assertTrue(history["ok"])
             messages = history["result"]["messages"]
             self.assertEqual(["user", "assistant", "user", "assistant"], [x["role"] for x in messages])
+            self.assertEqual(messages[0]["content"], "Say hello")
             self.assertEqual("Partial", messages[1]["content"])
             self.assertEqual("error", messages[1]["finish"])
             self.assertEqual({"code": "PROVIDER_PROTOCOL"}, messages[1]["error"])
@@ -383,9 +402,10 @@ class M3DRecoveryTests(unittest.TestCase):
             self.assertEqual([2, 3], [x["attempt"] for x in retry_events])
             self.assertEqual([2, 3], [x["retryAttempt"] for x in retry_events])
             self.assertEqual(["retry", "continue"], [x["mode"] for x in retry_events])
+            self.assertEqual(["PROVIDER_FAILED", "PROVIDER_PROTOCOL"], [x["code"] for x in retry_events])
             request_messages = provider.requests[2]["messages"]
             self.assertEqual(["user", "assistant", "user"], [x["role"] for x in request_messages[-3:]])
-            self.assertEqual(CONTINUE, request_messages[-1]["content"])
+            self.assertEqual(["Say hello", "Partial", CONTINUE], [x["content"] for x in request_messages[-3:]])
         finally:
             if agent:
                 agent.close()
@@ -396,7 +416,7 @@ class M3DRecoveryTests(unittest.TestCase):
             (200, {"Content-Type": "text/event-stream"},
              b'data: {"choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call-once","type":"function","function":{"name":"echo","arguments":"{\\"text\\":\\"hello\\"}"}}]},"finish_reason":"tool_calls"}]}\n\ndata: [DONE]\n\n'),
             (200, {"Content-Type": "text/event-stream"},
-             b'data: {"choices":[{"index":0,"delta":{"content":"Part"}}]}\n\n'),
+             b'data: {"choices":[{"index":0,"delta":{"content":"Part"},"finish_reason":null}]}\n\n'),
             (200, {"Content-Type": "text/event-stream"},
              b'data: {"choices":[{"index":0,"delta":{"content":" done"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n'),
         ]).start()
@@ -406,20 +426,58 @@ class M3DRecoveryTests(unittest.TestCase):
             agent.command("c", "session.create", sessionID="m3d-echo")
             agent.command("p", "session.prompt", sessionID="m3d-echo", itemID="root", text="Use echo once, then answer")
             [provider.wait_request() for _ in range(3)]
+            agent.event("execution.completed", "m3d-echo")
+            agent.event("execution.period.settled", "m3d-echo")
             history = agent.command("h", "session.history", sessionID="m3d-echo")["result"]
+            messages = history["messages"]
             self.assertEqual(2, history["lastExecution"]["steps"])
             self.assertEqual(3, history["lastExecution"]["physicalAttempts"])
-            tool_messages = [x for x in history["messages"] if x["role"] == "tool"]
+            self.assertEqual("Use echo once, then answer", messages[0]["content"])
+            tool_calls = [call for message in messages if message.get("role") == "assistant"
+                          for call in message.get("tool_calls", [])]
+            tool_messages = [message for message in messages if message.get("role") == "tool"]
+            self.assertEqual(1, len(tool_calls))
+            self.assertEqual("call-once", tool_calls[0]["id"])
             self.assertEqual(1, len(tool_messages))
             self.assertEqual("JS:hello", tool_messages[0]["content"])
             self.assertEqual("call-once", tool_messages[0]["tool_call_id"])
+            partial = next(message for message in messages
+                           if message.get("role") == "assistant" and message.get("finish") == "error")
+            self.assertEqual("Part", partial["content"])
+            self.assertEqual({"code": "PROVIDER_PROTOCOL"}, partial["error"])
+            synthetic = [message for message in messages if message.get("type") == "synthetic"]
+            self.assertEqual(1, len(synthetic))
+            self.assertEqual(CONTINUE, synthetic[0]["content"])
+            self.assertNotIn("itemID", synthetic[0])
+            successful = next(message for message in messages
+                              if message.get("role") == "assistant" and message.get("finish") != "error"
+                              and message.get("content") == " done")
+            self.assertNotEqual(partial["id"], successful["id"])
+            call_message = next(message for message in messages
+                                if message.get("role") == "assistant" and message.get("tool_calls"))
+            self.assertLess(messages.index(call_message), messages.index(tool_messages[0]))
+            self.assertLess(messages.index(tool_messages[0]), messages.index(partial))
+            self.assertLess(messages.index(partial), messages.index(synthetic[0]))
+            self.assertLess(messages.index(synthetic[0]), messages.index(successful))
             last_request = provider.requests[2]["messages"]
-            roles = [x["role"] for x in last_request]
-            self.assertIn("tool", roles)
-            self.assertLess(roles.index("tool"), len(roles) - 1)
-            self.assertEqual("user", roles[-1])
-            self.assertEqual(CONTINUE, last_request[-1]["content"])
-            self.assertEqual(1, len([x for x in agent.events if x.get("event") == "tool.completed" and x.get("sessionID") == "m3d-echo"]))
+            call_request_index = next(index for index, message in enumerate(last_request)
+                                      if message.get("role") == "assistant" and message.get("tool_calls"))
+            tool_request_index = next(index for index, message in enumerate(last_request)
+                                      if message.get("role") == "tool" and message.get("tool_call_id") == "call-once")
+            partial_request_index = next(index for index, message in enumerate(last_request)
+                                         if message.get("role") == "assistant" and message.get("content") == "Part")
+            synthetic_request_index = next(index for index, message in enumerate(last_request)
+                                           if message.get("role") == "user" and message.get("content") == CONTINUE)
+            self.assertLess(call_request_index, tool_request_index)
+            self.assertLess(tool_request_index, partial_request_index)
+            self.assertLess(partial_request_index, synthetic_request_index)
+            retry_events = [event for event in agent.events
+                            if event.get("event") == "retry.scheduled" and event.get("sessionID") == "m3d-echo"]
+            self.assertEqual(1, len(retry_events))
+            self.assertEqual((2, "PROVIDER_PROTOCOL", "continue", 2, 2),
+                             (retry_events[0]["step"], retry_events[0]["code"], retry_events[0]["mode"], retry_events[0]["attempt"], retry_events[0]["retryAttempt"]))
+            self.assertEqual(1, len([event for event in agent.events
+                                    if event.get("event") == "tool.completed" and event.get("sessionID") == "m3d-echo"]))
         finally:
             if agent:
                 agent.close()
@@ -445,6 +503,7 @@ class M3DRecoveryTests(unittest.TestCase):
             [provider.wait_request(timeout=15) for _ in range(11)]
             terminal = agent.event("execution.failed", "m3d-mixed-exhaustion", timeout=20)
             self.assertEqual("PROVIDER_PROTOCOL", terminal["code"])
+            agent.event("execution.period.settled", "m3d-mixed-exhaustion")
             self.assertEqual(11, len(provider.requests))
             with self.assertRaises(queue.Empty):
                 provider.arrived.get(timeout=.2)
@@ -482,6 +541,7 @@ class M3DRecoveryTests(unittest.TestCase):
             self.assertTrue(prompted["ok"], f"public session.prompt failed: {prompted}")
             [provider.wait_request(timeout=15) for _ in range(2)]
             agent.event("execution.failed", "m3d-final-tools")
+            agent.event("execution.period.settled", "m3d-final-tools")
             self.assertEqual(2, len(provider.requests))
             with self.assertRaises(queue.Empty):
                 provider.arrived.get(timeout=.2)
@@ -638,6 +698,7 @@ class M3DRecoveryTests(unittest.TestCase):
             agent.command("p", "session.prompt", sessionID="m3d-http-continue", itemID="root", text="HTTP continuation")
             [provider.wait_request() for _ in range(2)]
             agent.wait_event("execution.completed", "m3d-http-continue")
+            agent.wait_event("execution.period.settled", "m3d-http-continue")
             scheduled = agent.wait_event("retry.scheduled", "m3d-http-continue")
             self.assertEqual("continue", scheduled["mode"])
             self.assertEqual(2, scheduled["attempt"])
@@ -835,7 +896,8 @@ class M3DRecoveryTests(unittest.TestCase):
             invalid = host.call("session.retry", instance="invalid-handle", event={})
             self.assertFalse(invalid["ok"])
             self.assertEqual("INVALID_REQUEST", invalid["error"]["code"])
-            opened = host.call("instance.open", mode="promise", directory=str(directory), plugins=[str(plugin)])
+            # The public host permits 60s of instance construction; leave 15s for transport and bounded cleanup.
+            opened = host.call_with_timeout("instance.open", 75, mode="promise", directory=str(directory), plugins=[str(plugin)])
             self.assertTrue(opened["ok"])
             instance = opened["result"]["instance"]
             retry_event = {
@@ -992,7 +1054,8 @@ class M3DRecoveryTests(unittest.TestCase):
             directory = Path(temp.name)
             plugin = self.plugin_fixture("promise", directory)
             host = BridgeHost()
-            opened = host.call("instance.open", mode="promise", directory=str(directory), plugins=[str(plugin)])
+            # The public host permits 60s of instance construction; leave 15s for transport and bounded cleanup.
+            opened = host.call_with_timeout("instance.open", 75, mode="promise", directory=str(directory), plugins=[str(plugin)])
             old = opened["result"]["instance"]
             event = {
                 "sessionID": "m3d-reload", "agent": "m2a",
@@ -1136,12 +1199,13 @@ class M3DRecoveryTests(unittest.TestCase):
         gate = threading.Event()
         provider = Provider([
             (200, {"Content-Type": "text/event-stream"},
-             b"data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"uncommitted\"}}]}\n\n", gate),
+             b"data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"uncommitted\"},\"finish_reason\":null}]}\n\n", gate),
             (200, {"Content-Type": "text/event-stream"},
              b"data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"recovered\"},\"finish_reason\":\"stop\"}]}\n\ndata: [DONE]\n\n"),
         ]).start()
         first = None
         second = None
+        third = None
         temp = tempfile.TemporaryDirectory(prefix="m3d-crash-")
         db = Path(temp.name) / "db.sqlite"
         try:
@@ -1151,10 +1215,12 @@ class M3DRecoveryTests(unittest.TestCase):
             provider.wait_request()
             first.event("text.delta", "m3d-crash")
             first.kill()
+            self.assertFalse(first.proc.stdin.closed)
             first = None
             second = JsonlAgent(Path.cwd(), provider, db=db)
             provider.wait_request()
             second.event("execution.completed", "m3d-crash")
+            second.event("execution.period.settled", "m3d-crash")
             history = second.command("h", "session.history", sessionID="m3d-crash")
             self.assertTrue(history["ok"])
             messages = history["result"]["messages"]
@@ -1162,14 +1228,252 @@ class M3DRecoveryTests(unittest.TestCase):
             self.assertEqual("recovered", messages[-1]["content"])
             self.assertEqual(1, history["result"]["lastExecution"]["steps"])
             self.assertEqual(2, history["result"]["lastExecution"]["physicalAttempts"])
+            second.close()
+            second = None
+            third = JsonlAgent(Path.cwd(), provider, db=db)
+            self.assertEqual("completed", third.command("h-again", "session.history", sessionID="m3d-crash")
+                             ["result"]["lastExecution"]["status"])
+            self.assertEqual(2, len(provider.requests))
         finally:
             gate.set()
             if first:
                 first.close()
             if second:
                 second.close()
+            if third:
+                third.close()
             provider.close()
             temp.cleanup()
+
+    def test_attempt_eleven_startup_http_and_jsonl_copies_preserve_durable_failure(self):
+        session = "m3d-attempt-eleven-startup"
+        model = "m3d-attempt-eleven"
+        gate = threading.Event()
+        failure = (503, {"Content-Type": "application/json", "x-should-retry": "true"},
+                   b'{"error":{"message":"temporary outage"}}')
+        partial = (200, {"Content-Type": "text/event-stream"},
+                   b'data: {"choices":[{"index":0,"delta":{"content":"held attempt eleven"},"finish_reason":null}]}\n\n', gate)
+        provider = Provider([*([failure] * 10), partial]).start()
+        original = None
+        http = None
+        jsonl = None
+        temp = tempfile.TemporaryDirectory(prefix="m3d-attempt-eleven-copies-")
+        root = Path(temp.name)
+        original_db = root / "original" / "db.sqlite"
+        http_db = root / "http" / "db.sqlite"
+        jsonl_db = root / "jsonl" / "db.sqlite"
+        try:
+            original_db.parent.mkdir()
+            http_db.parent.mkdir()
+            jsonl_db.parent.mkdir()
+            original = JsonlAgent(Path.cwd(), provider, db=original_db, model=model,
+                                  accounting="logical", recovery="managed", max_steps=4, tool_policy="none")
+            original.command("c", "session.create", sessionID=session)
+            original.command("p", "session.prompt", sessionID=session, itemID="root", text="Exhaust startup recovery budget")
+            for ordinal in range(10):
+                request = provider.wait_request(timeout=20)
+                self.assertEqual(request["model"], model)
+                scheduled = original.event("retry.scheduled", session, timeout=20)
+                self.assertEqual((scheduled["step"], scheduled["attempt"], scheduled["retryAttempt"],
+                                  scheduled["mode"], scheduled["code"]),
+                                 (1, ordinal + 2, ordinal + 2, "retry", "PROVIDER_FAILED"))
+            request = provider.wait_request(timeout=20)
+            self.assertEqual(request["model"], model)
+            original.event("text.delta", session)
+            running = original.command("h-running", "session.history", sessionID=session)["result"]["lastExecution"]
+            self.assertEqual((running["status"], running["steps"], running["physicalAttempts"]), ("running", 1, 11))
+            self.assertEqual(len(provider.requests), 11)
+
+            original.kill()
+            self.assertFalse(original.proc.stdin.closed)
+            original = None
+            gate.set()
+            for target in (http_db, jsonl_db):
+                for suffix in ("", "-wal", "-shm"):
+                    source = Path(str(original_db) + suffix)
+                    if source.is_file():
+                        shutil.copyfile(source, Path(str(target) + suffix))
+
+            http = HttpAgent(Path.cwd(), provider, db=http_db, model=model,
+                             accounting="logical", recovery="managed", max_steps=4, tool_policy="none")
+            deadline = time.monotonic() + 30
+            history_ids = iter(range(1000))
+
+            def http_history():
+                ident = f"http-history-{next(history_ids)}"
+                reply = http.command(ident, "session.history", sessionID=session)
+                if reply.get("id") != ident or reply.get("ok") is not True:
+                    raise AssertionError("HTTP history command did not return its correlated success reply")
+                return reply["result"]
+
+            http_history_result = http_history()
+            while http_history_result["lastExecution"]["status"] == "running" and time.monotonic() < deadline:
+                time.sleep(0.05)
+                http_history_result = http_history()
+            self.assertEqual((http_history_result["lastExecution"]["status"], http_history_result["lastExecution"]["reason"],
+                              http_history_result["lastExecution"]["steps"], http_history_result["lastExecution"]["physicalAttempts"]),
+                             ("failed", "LIMIT_EXCEEDED", 1, 11))
+            idle = http.command("await-idle-http", "session.awaitIdle", sessionID=session)
+            self.assertEqual(idle.get("id"), "await-idle-http")
+            self.assertIs(idle.get("ok"), True)
+            self.assertIsNone(idle.get("result"))
+            http_history_result = http_history()
+            self.assertEqual((http_history_result["lastExecution"]["status"], http_history_result["lastExecution"]["reason"],
+                              http_history_result["lastExecution"]["steps"], http_history_result["lastExecution"]["physicalAttempts"]),
+                             ("failed", "LIMIT_EXCEEDED", 1, 11))
+            self.assertEqual(len(provider.requests), 11)
+            http.close()
+            http = None
+
+            jsonl = JsonlAgent(Path.cwd(), provider, db=jsonl_db, model=model,
+                               accounting="logical", recovery="managed", max_steps=4, tool_policy="none")
+            terminal = jsonl.event("execution.failed", session, timeout=30)
+            self.assertEqual(terminal["code"], "LIMIT_EXCEEDED")
+            settled = jsonl.event("execution.period.settled", session, timeout=30)
+            self.assertEqual(settled["periodID"], terminal["periodID"])
+            self.assertEqual((settled["outcome"], settled["code"], settled["reason"]),
+                             ("failed", "LIMIT_EXCEEDED", None))
+            history = jsonl.command("h-final", "session.history", sessionID=session)
+            self.assertEqual(history.get("id"), "h-final")
+            self.assertIs(history.get("ok"), True)
+            jsonl_history = history["result"]
+            self.assertEqual((jsonl_history["lastExecution"]["status"], jsonl_history["lastExecution"]["reason"],
+                              jsonl_history["lastExecution"]["steps"], jsonl_history["lastExecution"]["physicalAttempts"]),
+                             ("failed", "LIMIT_EXCEEDED", 1, 11))
+            idle = jsonl.command("await-idle", "session.awaitIdle", sessionID=session)
+            self.assertEqual(idle.get("id"), "await-idle")
+            self.assertIs(idle.get("ok"), True)
+            self.assertIsNone(idle.get("result"))
+            self.assertEqual(len(provider.requests), 11)
+            self.assertTrue(provider.arrived.empty())
+        finally:
+            gate.set()
+            if original:
+                original.close()
+            if http:
+                http.close()
+            if jsonl:
+                jsonl.close()
+            provider.close()
+            temp.cleanup()
+
+    def test_sigkill_with_open_stdin_records_restart_and_managed_reopen_is_inert(self):
+        gate = threading.Event()
+        provider = Provider([
+            (200, {"Content-Type": "text/event-stream"},
+             b"data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"held partial\"},\"finish_reason\":null}]}\n\n", gate),
+        ]).start()
+        first = None
+        second = None
+        third = None
+        temp = tempfile.TemporaryDirectory(prefix="m3d-open-stdin-kill-")
+        db = Path(temp.name) / "db.sqlite"
+        try:
+            first = JsonlAgent(Path.cwd(), provider, db=db, accounting="logical", recovery="managed")
+            first.command("c", "session.create", sessionID="m3d-open-stdin-kill")
+            first.command("p", "session.prompt", sessionID="m3d-open-stdin-kill", itemID="root", text="Crash while held")
+            provider.wait_request()
+            first.event("text.delta", "m3d-open-stdin-kill")
+            running = first.command("h-running", "session.history", sessionID="m3d-open-stdin-kill")["result"]["lastExecution"]
+            self.assertEqual((running["status"], running["steps"], running["physicalAttempts"]), ("running", 1, 1))
+            first.kill()
+            self.assertFalse(first.proc.stdin.closed)
+            first = None
+
+            second = JsonlAgent(Path.cwd(), provider, db=db, accounting="physical", recovery="off")
+            history = second.command("h", "session.history", sessionID="m3d-open-stdin-kill")["result"]
+            self.assertEqual((history["lastExecution"]["status"], history["lastExecution"]["reason"]),
+                             ("interrupted", "restart"))
+            self.assertEqual(history["lastExecution"]["steps"], 1)
+            self.assertEqual(history["lastExecution"]["physicalAttempts"], 1)
+            self.assertEqual(len(provider.requests), 1)
+            self.assertTrue(provider.arrived.empty())
+            second.close()
+            second = None
+
+            third = JsonlAgent(Path.cwd(), provider, db=db, accounting="physical", recovery="managed")
+            reopened = third.command("h-again", "session.history", sessionID="m3d-open-stdin-kill")["result"]
+            self.assertEqual((reopened["lastExecution"]["status"], reopened["lastExecution"]["reason"]),
+                             ("interrupted", "restart"))
+            self.assertEqual((reopened["lastExecution"]["steps"], reopened["lastExecution"]["physicalAttempts"]), (1, 1))
+            self.assertEqual((reopened["lastExecution"]["status"], reopened["lastExecution"]["reason"],
+                              reopened["lastExecution"]["steps"], reopened["lastExecution"]["physicalAttempts"]),
+                             (history["lastExecution"]["status"], history["lastExecution"]["reason"],
+                              history["lastExecution"]["steps"], history["lastExecution"]["physicalAttempts"]))
+            self.assertEqual(len(provider.requests), 1)
+            self.assertTrue(provider.arrived.empty())
+        finally:
+            gate.set()
+            if first:
+                first.close()
+            if second:
+                second.close()
+            if third:
+                third.close()
+            provider.close()
+            temp.cleanup()
+
+    def test_graceful_shutdown_claim_consumption_is_inert_after_off_reopen(self):
+        for shutdown in ("close", "eof"):
+            with self.subTest(shutdown=shutdown):
+                gate = threading.Event()
+                provider = Provider([
+                    (200, {"Content-Type": "text/event-stream"},
+                     b"data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"held partial\"},\"finish_reason\":null}]}\n\n", gate),
+                ]).start()
+                first = None
+                off = None
+                managed = None
+                temp = tempfile.TemporaryDirectory(prefix=f"m3d-shutdown-{shutdown}-")
+                db = Path(temp.name) / "db.sqlite"
+                session = f"m3d-shutdown-{shutdown}"
+                try:
+                    first = JsonlAgent(Path.cwd(), provider, db=db, accounting="physical", recovery="managed")
+                    first.command("c", "session.create", sessionID=session)
+                    first.command("p", "session.prompt", sessionID=session, itemID="root", text="Graceful shutdown")
+                    provider.wait_request()
+                    first.event("text.delta", session)
+                    if shutdown == "close":
+                        closed = first.command("close-control", "close")
+                        self.assertEqual(closed["id"], "close-control")
+                        self.assertTrue(closed["ok"])
+                        first.proc.wait(timeout=10)
+                        first.reader.join(timeout=2)
+                        first.temp.cleanup()
+                    else:
+                        first.proc.stdin.close()
+                        first.proc.wait(timeout=10)
+                        first.reader.join(timeout=2)
+                        first.temp.cleanup()
+                    first = None
+
+                    off = JsonlAgent(Path.cwd(), provider, db=db, accounting="physical", recovery="off")
+                    history = off.command("h-off", "session.history", sessionID=session)["result"]
+                    self.assertEqual((history["lastExecution"]["status"], history["lastExecution"]["reason"]),
+                                     ("interrupted", "shutdown"))
+                    self.assertEqual(history["lastExecution"]["steps"], 1)
+                    self.assertEqual(len(provider.requests), 1)
+                    self.assertTrue(provider.arrived.empty())
+                    off.close()
+                    off = None
+
+                    managed = JsonlAgent(Path.cwd(), provider, db=db, accounting="physical", recovery="managed")
+                    reopened = managed.command("h-managed", "session.history", sessionID=session)["result"]
+                    self.assertEqual((reopened["lastExecution"]["status"], reopened["lastExecution"]["reason"]),
+                                     ("interrupted", "shutdown"))
+                    self.assertEqual(len(provider.requests), 1)
+                    self.assertTrue(provider.arrived.empty())
+                finally:
+                    gate.set()
+                    if first:
+                        first.close()
+                    if off:
+                        off.close()
+                    if managed:
+                        managed.close()
+                    provider.close()
+                    temp.cleanup()
+
 
     def test_restart_during_saved_retry_deadline_does_not_replay_hook_or_schedule(self):
         provider = Provider([
@@ -1195,6 +1499,7 @@ class M3DRecoveryTests(unittest.TestCase):
             provider.wait_request(timeout=20)
             self.assertGreaterEqual(provider.request_times[1], scheduled["at"])
             second.event("execution.completed", "m3d-wait")
+            second.event("execution.period.settled", "m3d-wait")
             attempts = [x for x in second.events if x.get("event") == "attempt.started" and x.get("sessionID") == "m3d-wait"]
             self.assertEqual(1, len(attempts))
             self.assertEqual(2, attempts[0]["attempt"])
@@ -1227,6 +1532,7 @@ class M3DRecoveryTests(unittest.TestCase):
             self.assertTrue(interrupted["ok"])
             terminal = agent.event("execution.interrupted", "m3d-backoff-interrupt")
             self.assertEqual("user", terminal["reason"])
+            agent.event("execution.period.settled", "m3d-backoff-interrupt")
             history = agent.command("h", "session.history", sessionID="m3d-backoff-interrupt")["result"]
             self.assertEqual("interrupted", history["lastExecution"]["status"])
             self.assertEqual(1, history["lastExecution"]["physicalAttempts"])
@@ -1272,6 +1578,7 @@ class M3DRecoveryTests(unittest.TestCase):
             scheduled = second.event("retry.scheduled", "m3d-deciding")
             self.assertGreaterEqual(scheduled["delay"], 7000)
             second.event("execution.completed", "m3d-deciding")
+            second.event("execution.period.settled", "m3d-deciding")
             history = second.command("h", "session.history", sessionID="m3d-deciding")["result"]
             self.assertEqual(1, history["lastExecution"]["steps"])
             self.assertEqual(2, history["lastExecution"]["physicalAttempts"])
@@ -1327,6 +1634,7 @@ class M3DRecoveryTests(unittest.TestCase):
             (directory / "release").touch()
             provider.wait_request(timeout=20)
             second.event("execution.completed", "m3d-post-output")
+            second.event("execution.period.settled", "m3d-post-output")
             history = second.command("h", "session.history", sessionID="m3d-post-output")["result"]
             self.assertEqual(1, len([x for x in history["messages"] if x.get("tool_call_id") == "echo-once"]))
             self.assertEqual(1, len([x for x in history["messages"] if x.get("type") == "synthetic"]))
@@ -1365,6 +1673,7 @@ class M3DRecoveryTests(unittest.TestCase):
             second = JsonlAgent(Path.cwd(), provider, db=db)
             provider.wait_request()
             second.event("execution.completed", "m3d-synthetic")
+            second.event("execution.period.settled", "m3d-synthetic")
             history = second.command("h", "session.history", sessionID="m3d-synthetic")["result"]
             synthetics = [x for x in history["messages"] if x.get("type") == "synthetic"]
             self.assertEqual(1, len(synthetics))

@@ -47,6 +47,7 @@ class Provider:
         self.request_count = 0
         self.budget_tools = False
         self.large_output = False
+        self.release_only = False
 
         owner = self
 
@@ -89,7 +90,10 @@ class Provider:
                     self.wfile.flush()
                 except (BrokenPipeError, ConnectionResetError):
                     return
-                gate.wait(15)
+                if owner.release_only:
+                    gate.wait()
+                else:
+                    gate.wait(15)
                 try:
                     self.wfile.write(data[split:])
                     self.wfile.flush()
@@ -767,6 +771,16 @@ class RecoveryTests(unittest.TestCase):
                 if method == "eof":
                     first.proc.stdin.close()
                     self.assertEqual(first.wait_exit(), 0)
+                    reopened = Agent(root, self.provider, "--restart-recovery", "managed")
+                    recovery = self.provider.next_request()
+                    self.assertEqual(recovery["body"]["messages"][-1]["content"], RECOVERY_TEXT)
+                    self.provider.release(held)
+                    self.provider.release(recovery)
+                    _, history = self.event_and_history(reopened, "s", "root", "execution.completed")
+                    self.assertEqual(history["lastExecution"]["status"], "completed")
+                    reopened.command({"id": "close", "op": "close"})
+                    reopened.wait_exit()
+                    continue
                 else:
                     first.proc.send_signal(signal.SIGINT if method == "sigint" else signal.SIGTERM)
                     self.assertNotEqual(first.wait_exit(), 0)
@@ -1259,7 +1273,8 @@ class RecoveryTests(unittest.TestCase):
         self.provider.release(original)
 
     def test_promotion_budget_survives_recovery_and_rejects_user_thirty_three(self):
-        first = self.agent("--restart-recovery", "managed", max_steps="4", tool_policy="none")
+        self.provider.release_only = True
+        first = self.agent("--restart-recovery", "managed", max_steps="4", tool_policy="none", timeout_ms="60000")
         first.command({"id": "create", "op": "session.create", "sessionID": "s"})
         first.command({"id": "prompt", "op": "session.prompt", "sessionID": "s", "itemID": "root", "text": "root input"})
         first_request = self.provider.next_request()
@@ -1278,7 +1293,7 @@ class RecoveryTests(unittest.TestCase):
         self.wait_step_delta(first, "s", "root", 2)
         first.kill()
 
-        recovered = self.agent("--restart-recovery", "managed", max_steps="4", tool_policy="none")
+        recovered = self.agent("--restart-recovery", "managed", max_steps="4", tool_policy="none", timeout_ms="60000")
         third_request = self.provider.next_request()
         self.assertEqual(third_request["number"], 3)
         root_step = self.wait_step_delta(recovered, "s", "root", 3)
@@ -1302,6 +1317,15 @@ class RecoveryTests(unittest.TestCase):
         self.assertIsNotNone(failure, f"root lifecycle={ [event for event in recovered.received if event.get('sessionID') == 's' and event.get('itemID') == 'root'] }")
         self.assertEqual(failure["code"], "LIMIT_EXCEEDED")
         self.assertEqual(failure["periodID"], original_period)
+        original_settled = None
+        deadline = time.monotonic() + 10
+        while original_settled is None and time.monotonic() < deadline:
+            event = recovered.line(timeout=8)
+            if (event.get("event") == "execution.period.settled" and event.get("sessionID") == "s"
+                    and event.get("periodID") == original_period):
+                original_settled = event
+        self.assertIsNotNone(original_settled)
+        self.assertEqual(original_settled["outcome"], "failed")
         self.assertEqual([message["itemID"] for message in original_running["messages"] if message.get("role") == "user"], ["root", *promoted_ids])
         successor = self.provider.next_request(timeout=10)
         self.assertEqual(successor["number"], 4)
@@ -1330,6 +1354,15 @@ class RecoveryTests(unittest.TestCase):
             event = recovered.line(timeout=8)
             completed = event.get("event") == "execution.completed" and event.get("sessionID") == "s" and event.get("itemID") == "user-33"
         self.assertTrue(completed)
+        successor_settled = None
+        deadline = time.monotonic() + 10
+        while successor_settled is None and time.monotonic() < deadline:
+            event = recovered.line(timeout=8)
+            if (event.get("event") == "execution.period.settled" and event.get("sessionID") == "s"
+                    and event.get("periodID") == successor_period):
+                successor_settled = event
+        self.assertIsNotNone(successor_settled)
+        self.assertEqual(successor_settled["outcome"], "succeeded")
         self.assertEqual(recovered.command({"id": "idle", "op": "session.awaitIdle", "sessionID": "s"})["ok"], True)
         self.assertEqual(self.provider.request_count, 4)
         successor_promotions = [event for event in captured_events

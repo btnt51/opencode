@@ -558,10 +558,10 @@ class M3CExecutionTests(unittest.TestCase):
 
         client.assert_ok(*client.call("session.steer", "interrupt-resume", itemID="steer", text="retained steer"))
         client.assert_ok(*client.call("session.enqueue", "interrupt-resume", itemID="queued", text="parked input"))
-        status, interrupted = client.call("session.interrupt", "interrupt-resume", resume=True)
-        self.assertEqual((status, interrupted["result"]), (200, {"interrupted": True}))
         client.provider.add(body=sse_text("interrupted response"))
         client.provider.add(body=sse_text("steer complete"))
+        status, interrupted = client.call("session.interrupt", "interrupt-resume", resume=True)
+        self.assertEqual((status, interrupted["result"]), (200, {"interrupted": True}))
         gate.release()
         interrupted_root = client.event(
             "execution.interrupted",
