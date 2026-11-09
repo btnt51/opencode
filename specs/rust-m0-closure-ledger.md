@@ -8,7 +8,7 @@ The requirement groups below preserve the original migration scope.
 
 | ID | Existing evidence | Remaining acceptance evidence |
 | --- | --- | --- |
-| M0-R1 Inventory | baseline.inventory.json; baseline.behavior.json has954 features; M0J provider/media facade inventory43/23; M0K CLI declarations45nodes/121localparams+global | Behavior enumeration_complete=false;4773 unresolved entries. Complete provider wildcard/config/auth/model-selection and behavior profiles; remaining CLI handler/config/environment/default/positive-boundary profiles beyond M0L28 and the accepted M0-R1 CLI reference corpus (46help/44invalid combined), legacy contracts and platform matrix. Registry still marks all954 baseline features planned; the current M0I evidence overlay links136 distinct features without status promotion. |
+| M0-R1 Inventory | baseline.inventory.json; baseline.behavior.json has954 features; M0J provider/media facade inventory43/23; M0K CLI declarations45nodes/121localparams+global; accepted local state78/117 and channel/migration/nonspawning service165/207 reference corpora | Behavior enumeration_complete=false;4773 unresolved entries. Complete provider wildcard/config/auth/model-selection and behavior profiles; remaining CLI handler/config/environment/default/positive-boundary profiles beyond M0L28, accepted M0-R1 help/rejection corpus (46help/44invalid), local state78/117 and channel/migration/nonspawning service165/207, legacy contracts and platform matrix. Registry still marks all954 baseline features planned; the current M0I evidence overlay links136 distinct features without status promotion. |
 | M0-R2 Transports | M0C declaration reconciliation; M0D136 auth boundaries, info and initial SSE | Domain results/errors, custom WebSocket/RPC/forms/PTY/ACP semantics and actual consumer scenarios. Route declarations do not establish behavior. |
 | M0-R3 Session | M0E34/34 admission clauses; M0F v1.3 30/30 Instructions clauses (historical v1.2 retains29pass/1unproven); accepted M0G10 execution/retry/restart clauses | Complete execution/retry/restart matrix, compaction/controls/jobs and broader Instructions profiles. Native20pass/14blocked admission comparison is a separate target result. |
 | M0-R4 Data | Schema/migration source inventory | Real versioned datasets, imports, unknown/corrupt schemas, WAL backup and rollback preserving newly confirmed writes. |
@@ -233,12 +233,14 @@ Service lifecycle, remaining handlers/config/env/defaults/global actions/platfor
 and original M0-R2–R8 remain open. Continue within M0-R1 CLI.
 
 
-## Next M0-R1 CLI service block — not accepted
+## M0-R1 CLI service scoped reference checkpoint accepted
 
 Channel-aware configuration/registration migration and nonspawning status/stop:
 fixed165scenarios/207children across8 officialbuildprofiles, contractv1.1.
 Implementation/pre-capture independent5/5 and review CLEAR are complete.
-The fixed207child capture is running; acceptance requires its full adjudication,
-ownedPID/cleanup corroboration, durable replay and final evidence review. [Status](rust-m0r1-service-status.md),
+The fixed165scenario/207child capture and independent6/6 are complete.
+All64 owned fixture PID lineages externally corroborate;833paths/696generations
+are gone. Durable replay6/6 and10rawroundtrips pass; final evidence review CLEAR
+accepts R1V01–08 on2026-11-10. No fullCLI/Rust/M0 or registry promotion. [Status](rust-m0r1-service-status.md),
 [remaining CLI worklist](rust-m0r1-cli-remaining.md). Keep within M0-R1; broader
 lifecycle and all remaining original obligations stay open.
