@@ -1,0 +1,3999 @@
+{
+  "schema_version": 1,
+  "task": "M0L-P2",
+  "brief_version": "1.3",
+  "status": "accepted",
+  "scope": "28 selected reference CLI help and validation cases",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "source_basis_commit": "bae845575009b056d45eee212541bc16b947b793",
+  "declarations": {
+    "path": "rust/baseline.cli.json",
+    "sha256": "6f1e5b20ed261b5af5585c876cd4711507300ff04d7700726c47b98530464415"
+  },
+  "input_capture_sha256": "6b7f91014ddae6002d325b317de1661f3925568963337d0c089d316029323faf",
+  "capture_serialization": "UTF-8 JSON, indent=2, original field order, trailing LF",
+  "capture_observation": {
+    "schema_version": 1,
+    "task": "M0L",
+    "mode": "run",
+    "status": "complete",
+    "failure_code": null,
+    "identity": {
+      "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "baseline_root": "/home/btnt51/ai/opencode/rust/target/v2-baseline",
+      "tree": "878385c2b1118e3295b4ab0c582d6d0a1ab4e955",
+      "source_manifest": {
+        "count": 7908,
+        "sha256": "de1f1341bcabf006923fc36f1301426ce00cc083fc40db070f9395e50acbc3cb"
+      },
+      "lockfile_sha256": "98b48aeabc1d4f01a4d4b3852a5f5640c78f94cd9d8be40187f0aa2b84c959ce",
+      "bun": {
+        "path": "/home/btnt51/.bun/bin/bun",
+        "sha256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1",
+        "version": "1.4.2"
+      },
+      "resolved_dependencies": [
+        {
+          "specifier": "@opentui/solid/preload",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+          "package": "@opentui/solid",
+          "version": "0.5.10",
+          "sha256": "11b79b276fd38ba95b2763aa4cb3af093a04f52e65617fd95d77c59a03e145e3"
+        },
+        {
+          "specifier": "@tsconfig/bun/tsconfig.json",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@tsconfig+bun@1.0.9/node_modules/@tsconfig/bun/tsconfig.json",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@tsconfig+bun@1.0.9/node_modules/@tsconfig/bun/tsconfig.json",
+          "package": "@tsconfig/bun",
+          "version": "1.0.9",
+          "sha256": "71f3e26ccf80535aecdafd9d4fb4d4751c530f71039a74e2c4726d243e5814bf"
+        },
+        {
+          "specifier": "./commands/commands",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5"
+        },
+        {
+          "specifier": "./config",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config/index.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config/index.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "ba90d1a5bc826326344f7f8031de5c165fa0b77bb47e78bb2eff5097e4e16497"
+        },
+        {
+          "specifier": "./cpu-profile",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/cpu-profile.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/cpu-profile.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "0c1c374bde19d0f1c65cac749303c430cdaf4d6700ffe3e8a436aead427fd434"
+        },
+        {
+          "specifier": "./framework/runtime",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework/runtime.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework/runtime.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "a67639b44ccd5e895528d5b99cd46504fa757ea493f71a2189cd27114969504c"
+        },
+        {
+          "specifier": "./heap",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/heap.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/heap.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "baf75a98c359fd930b207a0c5773016815a48a49c4acdea46d7f8c0f82b2db33"
+        },
+        {
+          "specifier": "./services/updater",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services/updater.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services/updater.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "573d4c9d4d3a26ecd9f4511a2211304552f3cd8c3c5e6d7e270ebd848ecff363"
+        },
+        {
+          "specifier": "./version",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/version.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/version.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "91bc229970b2ddf688f2aa5b3e582229b8ac600a5232af1d8d4e4171a3757ab2"
+        },
+        {
+          "specifier": "@effect/platform-node",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/index.js",
+          "package": "@effect/platform-node",
+          "version": "4.0.0-rc.112",
+          "sha256": "9bb0651b5ab118600f41765981400e78d6abab66e9a737ab05feff6c5df0fb4a"
+        },
+        {
+          "specifier": "@opencode/util/effect/layer-node",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/layer-node.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/layer-node.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "6e0c05021bf01d3146b33180fa9440911e262b69d9e244a726407a2835fa36d1"
+        },
+        {
+          "specifier": "@opencode/util/global",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "56929986af9096e499e028d4f9090341ddbfb3e3b28e4d6039787f5f685fab15"
+        },
+        {
+          "specifier": "@opencode/util/npm",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/npm.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/npm.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "9189dfa528cfa725b9614b231192e559549857ef58a1c10f1b11eba554a3de3e"
+        },
+        {
+          "specifier": "@opencode/util/observability",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "9a8bd65b84b597b8b6b8dc5ea070fbc04ec57711c33c70b1427d240cd4b4f909"
+        },
+        {
+          "specifier": "@opencode/util/process",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/process.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/process.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "44ea5d09fe3152e53ef15be750762d4a9162f70d833f340d17e1b95fccff62b1"
+        },
+        {
+          "specifier": "effect",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "c0d5efdfd7396d61e64a05ff5558ce19c2540e1cb97decc853ac27cd1380ccfe"
+        },
+        {
+          "specifier": "effect/Runtime",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f"
+        },
+        {
+          "specifier": "../framework/spec",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/commands",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework/spec.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework/spec.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "6e891b8ab209dacea1a173654e71abf15323de70449a79b861b27e3c8a1efab1"
+        },
+        {
+          "specifier": "../services/updater",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/commands",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services/updater.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services/updater.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "573d4c9d4d3a26ecd9f4511a2211304552f3cd8c3c5e6d7e270ebd848ecff363"
+        },
+        {
+          "specifier": "effect",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/commands",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "c0d5efdfd7396d61e64a05ff5558ce19c2540e1cb97decc853ac27cd1380ccfe"
+        },
+        {
+          "specifier": "effect/unstable/cli",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/commands",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "8747272d35f6d44ffd23e70eb56779e1ef9ee8b571988d600584ea912a6f77ed"
+        },
+        {
+          "specifier": "./config",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config/config.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config/config.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "da6c5f587db71c6da91780cb41777d2ca4129b77ffc716ac3d2d876b371d2f95"
+        },
+        {
+          "specifier": "./migrate",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config/migrate.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config/migrate.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "c316e03684e3000f1ab7a4fd0a7bc9a06b4c83b5a454f56c1a39daf82d006614"
+        },
+        {
+          "specifier": "./schema",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config/schema.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config/schema.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "1c0b3eba21a8f5174cb75c807ab2c8eabaaaafef56afd4764c1762a490072064"
+        },
+        {
+          "specifier": "@opencode/tui/config",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/index.tsx",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/index.tsx",
+          "package": "@opencode/tui",
+          "version": "2.0.16",
+          "sha256": "e226f6dc1b0db780a4ec7d0f24f1565d9ff8ce99451555dbdd07bc15d52d07e3"
+        },
+        {
+          "specifier": "@opencode/tui/config/keybind",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/keybind.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/keybind.ts",
+          "package": "@opencode/tui",
+          "version": "2.0.16",
+          "sha256": "5949e54c3d64396ecc8ecb731afa330eaf59d915cd72205c2bd83f46278bf4eb"
+        },
+        {
+          "specifier": "@opencode/tui/config/v1",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/v1/index.tsx",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/v1/index.tsx",
+          "package": "@opencode/tui",
+          "version": "2.0.16",
+          "sha256": "0fc878f17f8fae086c19eb2dc1cfb048aac38707d24ad3578be46b025d7cc41f"
+        },
+        {
+          "specifier": "@opencode/tui/config/v1/keybind",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/v1/keybind.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/v1/keybind.ts",
+          "package": "@opencode/tui",
+          "version": "2.0.16",
+          "sha256": "7595a31698a57abf56a2a143fb5c54cf61308b76bc6f8a5547d69dcb780c98c4"
+        },
+        {
+          "specifier": "@opencode/util/flock",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/flock.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/flock.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "2f396602bd0763076943f32979682d5c8f2851ec5d04ae2041ab884fa262cece"
+        },
+        {
+          "specifier": "@opencode/util/global",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "56929986af9096e499e028d4f9090341ddbfb3e3b28e4d6039787f5f685fab15"
+        },
+        {
+          "specifier": "effect",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "c0d5efdfd7396d61e64a05ff5558ce19c2540e1cb97decc853ac27cd1380ccfe"
+        },
+        {
+          "specifier": "immer",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/immer@11.1.4/node_modules/immer/dist/immer.mjs",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/immer@11.1.4/node_modules/immer/dist/immer.mjs",
+          "package": "immer",
+          "version": "11.1.4",
+          "sha256": "5d2d2af9741072a4700e9585cbfb26b6cf56aefe9bd940e1c7f78006f43adcc4"
+        },
+        {
+          "specifier": "jsonc-parser",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/jsonc-parser@3.3.1/node_modules/jsonc-parser/lib/umd/main.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/jsonc-parser@3.3.1/node_modules/jsonc-parser/lib/umd/main.js",
+          "package": "jsonc-parser",
+          "version": "3.3.1",
+          "sha256": "6dc132e2e792a9616688ff93d10dd671c1fbcfa3301d76bff3e81193d049337d"
+        },
+        {
+          "specifier": "../commands/commands",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5"
+        },
+        {
+          "specifier": "../config",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config/index.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/config/index.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "ba90d1a5bc826326344f7f8031de5c165fa0b77bb47e78bb2eff5097e4e16497"
+        },
+        {
+          "specifier": "../services/updater",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services/updater.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services/updater.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "573d4c9d4d3a26ecd9f4511a2211304552f3cd8c3c5e6d7e270ebd848ecff363"
+        },
+        {
+          "specifier": "./runtime",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework/runtime.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework/runtime.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "a67639b44ccd5e895528d5b99cd46504fa757ea493f71a2189cd27114969504c"
+        },
+        {
+          "specifier": "./spec",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework/spec.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework/spec.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "6e891b8ab209dacea1a173654e71abf15323de70449a79b861b27e3c8a1efab1"
+        },
+        {
+          "specifier": "@opencode/util/global",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "56929986af9096e499e028d4f9090341ddbfb3e3b28e4d6039787f5f685fab15"
+        },
+        {
+          "specifier": "@opencode/util/npm",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/npm.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/npm.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "9189dfa528cfa725b9614b231192e559549857ef58a1c10f1b11eba554a3de3e"
+        },
+        {
+          "specifier": "effect",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "c0d5efdfd7396d61e64a05ff5558ce19c2540e1cb97decc853ac27cd1380ccfe"
+        },
+        {
+          "specifier": "effect/unstable/cli",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/framework",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "8747272d35f6d44ffd23e70eb56779e1ef9ee8b571988d600584ea912a6f77ed"
+        },
+        {
+          "specifier": "../util/error",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/util/error.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/util/error.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "88bc380f129d7f24e198aaf67337de7cee2e55e978b7efce7e1cc34bb6819deb"
+        },
+        {
+          "specifier": "../version",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/version.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/version.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "91bc229970b2ddf688f2aa5b3e582229b8ac600a5232af1d8d4e4171a3757ab2"
+        },
+        {
+          "specifier": "./retained-image",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services/retained-image.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services/retained-image.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "b9499620353b387c2f0cb85e6d4c6210f115abe4892f756895339e05a12c47b0"
+        },
+        {
+          "specifier": "./updater",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services/updater.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services/updater.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "573d4c9d4d3a26ecd9f4511a2211304552f3cd8c3c5e6d7e270ebd848ecff363"
+        },
+        {
+          "specifier": "./updater-action",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services/updater-action.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services/updater-action.ts",
+          "package": "@opencode/cli",
+          "version": "2.0.16",
+          "sha256": "7491afc9a80f134480a9ab996fc9670d27779f94c4f393f99c00ab714e0580d8"
+        },
+        {
+          "specifier": "@opencode/util/global",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "56929986af9096e499e028d4f9090341ddbfb3e3b28e4d6039787f5f685fab15"
+        },
+        {
+          "specifier": "@opencode/util/process",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/process.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/process.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "44ea5d09fe3152e53ef15be750762d4a9162f70d833f340d17e1b95fccff62b1"
+        },
+        {
+          "specifier": "effect",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "c0d5efdfd7396d61e64a05ff5558ce19c2540e1cb97decc853ac27cd1380ccfe"
+        },
+        {
+          "specifier": "effect/unstable/process",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/process/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/process/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "818a9f3a0eece22ee183cef1b6f64e67f38a379c4af7e6758aeb667411f94200"
+        },
+        {
+          "specifier": "jsonc-parser",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/services",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/jsonc-parser@3.3.1/node_modules/jsonc-parser/lib/umd/main.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/jsonc-parser@3.3.1/node_modules/jsonc-parser/lib/umd/main.js",
+          "package": "jsonc-parser",
+          "version": "3.3.1",
+          "sha256": "6dc132e2e792a9616688ff93d10dd671c1fbcfa3301d76bff3e81193d049337d"
+        },
+        {
+          "specifier": "./schema.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/schema/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/schema/src/schema.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/schema/src/schema.ts",
+          "package": "@opencode/schema",
+          "version": "2.0.16",
+          "sha256": "a7cdac1ae9d21d9d71a3783a730ca29bc8fbe769d01479a19101a81eec2bb447"
+        },
+        {
+          "specifier": "./vcs.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/schema/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/schema/src/vcs.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/schema/src/vcs.ts",
+          "package": "@opencode/schema",
+          "version": "2.0.16",
+          "sha256": "9cd92807e597e9c54ca6b0f8ba0ed143825f88ad5c990bbc5def33776687a3b3"
+        },
+        {
+          "specifier": "effect",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/schema/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "c0d5efdfd7396d61e64a05ff5558ce19c2540e1cb97decc853ac27cd1380ccfe"
+        },
+        {
+          "specifier": ".",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/index.tsx",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/index.tsx",
+          "package": "@opencode/tui",
+          "version": "2.0.16",
+          "sha256": "e226f6dc1b0db780a4ec7d0f24f1565d9ff8ce99451555dbdd07bc15d52d07e3"
+        },
+        {
+          "specifier": "./keybind",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/keybind.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/keybind.ts",
+          "package": "@opencode/tui",
+          "version": "2.0.16",
+          "sha256": "5949e54c3d64396ecc8ecb731afa330eaf59d915cd72205c2bd83f46278bf4eb"
+        },
+        {
+          "specifier": "@opencode/schema/vcs",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/schema/src/vcs.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/schema/src/vcs.ts",
+          "package": "@opencode/schema",
+          "version": "2.0.16",
+          "sha256": "9cd92807e597e9c54ca6b0f8ba0ed143825f88ad5c990bbc5def33776687a3b3"
+        },
+        {
+          "specifier": "@opentui/keymap/extras",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+keymap@0.5.10+6cb4e595ba9a1bfb/node_modules/@opentui/keymap/src/extras/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+keymap@0.5.10+6cb4e595ba9a1bfb/node_modules/@opentui/keymap/src/extras/index.js",
+          "package": "@opentui/keymap",
+          "version": "0.5.10",
+          "sha256": "b72b0731d56adf5c8a99518e6c74104464f4962b09296701d0fa3b06c6b5f58f"
+        },
+        {
+          "specifier": "effect",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "c0d5efdfd7396d61e64a05ff5558ce19c2540e1cb97decc853ac27cd1380ccfe"
+        },
+        {
+          "specifier": "solid-js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/solid-js@1.9.15/node_modules/solid-js/dist/server.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/solid-js@1.9.15/node_modules/solid-js/dist/server.js",
+          "package": "solid-js",
+          "version": "1.9.15",
+          "sha256": "235116247558cb098c1abfbb66ea613f72c8a2ad3a1e35ac33c391dbc46ae91b"
+        },
+        {
+          "specifier": "solid-js/store",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/solid-js@1.9.15/node_modules/solid-js/store/dist/server.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/solid-js@1.9.15/node_modules/solid-js/store/dist/server.js",
+          "package": "solid-js",
+          "version": "1.9.15",
+          "sha256": "fabd7edc9c9cd6636bc366fcde65b5a66296478592b95d2d2200996db44ceba7"
+        },
+        {
+          "specifier": ".",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/v1",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/v1/index.tsx",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/v1/index.tsx",
+          "package": "@opencode/tui",
+          "version": "2.0.16",
+          "sha256": "0fc878f17f8fae086c19eb2dc1cfb048aac38707d24ad3578be46b025d7cc41f"
+        },
+        {
+          "specifier": "./keybind",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/v1",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/v1/keybind.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/v1/keybind.ts",
+          "package": "@opencode/tui",
+          "version": "2.0.16",
+          "sha256": "7595a31698a57abf56a2a143fb5c54cf61308b76bc6f8a5547d69dcb780c98c4"
+        },
+        {
+          "specifier": "@opentui/keymap/extras",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/v1",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+keymap@0.5.10+6cb4e595ba9a1bfb/node_modules/@opentui/keymap/src/extras/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+keymap@0.5.10+6cb4e595ba9a1bfb/node_modules/@opentui/keymap/src/extras/index.js",
+          "package": "@opentui/keymap",
+          "version": "0.5.10",
+          "sha256": "b72b0731d56adf5c8a99518e6c74104464f4962b09296701d0fa3b06c6b5f58f"
+        },
+        {
+          "specifier": "effect",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/v1",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "c0d5efdfd7396d61e64a05ff5558ce19c2540e1cb97decc853ac27cd1380ccfe"
+        },
+        {
+          "specifier": "solid-js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/src/config/v1",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/solid-js@1.9.15/node_modules/solid-js/dist/server.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/solid-js@1.9.15/node_modules/solid-js/dist/server.js",
+          "package": "solid-js",
+          "version": "1.9.15",
+          "sha256": "235116247558cb098c1abfbb66ea613f72c8a2ad3a1e35ac33c391dbc46ae91b"
+        },
+        {
+          "specifier": "#global-roots",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global-roots.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global-roots.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "6cdc234ac155e308dadeb62682c687468ba656fd463482d00fce025c9dc819b6"
+        },
+        {
+          "specifier": "./cross-spawn-spawner.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/cross-spawn-spawner.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/cross-spawn-spawner.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "3bf4347de52716b158ca28b918238264faa52e6106035527c28fee6c21535e35"
+        },
+        {
+          "specifier": "./effect-flock.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect-flock.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect-flock.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "6a57d5ec1ff6a6c6132a5bba1d9a700b35f539622d8ce54a11d106c8074cac6b"
+        },
+        {
+          "specifier": "./effect/app-node-platform.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/app-node-platform.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/app-node-platform.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "ff5b10172ab8693a05a49f5e2af8a2ea24b6a9871ae90affe4481d7cb1e1a862"
+        },
+        {
+          "specifier": "./effect/app-node.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/app-node.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/app-node.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "6666b4eb3de1e96218172279a113a2ae6fc1f56bf93f6a502d2bbd5f93d1deff"
+        },
+        {
+          "specifier": "./effect/layer-node.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/layer-node.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/layer-node.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "6e0c05021bf01d3146b33180fa9440911e262b69d9e244a726407a2835fa36d1"
+        },
+        {
+          "specifier": "./effect/runtime.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/runtime.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/runtime.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "4a7af6e11543b4d2e291efa5cc2ea7a9b226a7c057ae68af364fa5204cbcc314"
+        },
+        {
+          "specifier": "./effect/service-use.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/service-use.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/service-use.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "c822dfd22e911d6997fe8544f7f4bc90c25510a9d3fc9b5053e0688ea665657d"
+        },
+        {
+          "specifier": "./flock.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/flock.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/flock.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "2f396602bd0763076943f32979682d5c8f2851ec5d04ae2041ab884fa262cece"
+        },
+        {
+          "specifier": "./fs-util.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/fs-util.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/fs-util.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "7dd2a256df3a1d8cc7e702938f82f8c38b139cb349e067b9706aedf306964717"
+        },
+        {
+          "specifier": "./glob.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/glob.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/glob.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "f840181c53dfdd75eb169cc969ba109b225a1fad99fbe11cfd4198974a83a2e3"
+        },
+        {
+          "specifier": "./global.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "56929986af9096e499e028d4f9090341ddbfb3e3b28e4d6039787f5f685fab15"
+        },
+        {
+          "specifier": "./hash.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/hash.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/hash.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "0d0816d1eb3cabcbea8394fe30c4e28206a32ff3cd07bb09b7999a86b14dd100"
+        },
+        {
+          "specifier": "./npm-config.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/npm-config.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/npm-config.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "259a153d5bf3b0451894a027663bf75bab66259205f5fb2346a69059200d3ba4"
+        },
+        {
+          "specifier": "./npm.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/npm.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/npm.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "9189dfa528cfa725b9614b231192e559549857ef58a1c10f1b11eba554a3de3e"
+        },
+        {
+          "specifier": "./observability.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "9a8bd65b84b597b8b6b8dc5ea070fbc04ec57711c33c70b1427d240cd4b4f909"
+        },
+        {
+          "specifier": "./observability/logging.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability/logging.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability/logging.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "63b48bcb01e696b5c02d23e9e0bccde06dfa2c4fd24b73b07c75d752cc54141f"
+        },
+        {
+          "specifier": "./observability/otlp.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability/otlp.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability/otlp.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "220e7c6f82e554e1963f8c4f31fe76c18dbc971f993ad147f406f05b7bd9a757"
+        },
+        {
+          "specifier": "./process.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/process.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/process.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "44ea5d09fe3152e53ef15be750762d4a9162f70d833f340d17e1b95fccff62b1"
+        },
+        {
+          "specifier": "@effect/platform-node/NodeFileSystem",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodeFileSystem.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodeFileSystem.js",
+          "package": "@effect/platform-node",
+          "version": "4.0.0-rc.112",
+          "sha256": "a9e2a586e7ccb9362381b82a497fd31a48d83d93e86e73ab66982b47cfc4ae48"
+        },
+        {
+          "specifier": "@effect/platform-node/NodeSink",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodeSink.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodeSink.js",
+          "package": "@effect/platform-node",
+          "version": "4.0.0-rc.112",
+          "sha256": "c207c44aa667392d16ace052354482c8c1d9fe2964b09590749507607e987183"
+        },
+        {
+          "specifier": "@effect/platform-node/NodeStream",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodeStream.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodeStream.js",
+          "package": "@effect/platform-node",
+          "version": "4.0.0-rc.112",
+          "sha256": "3a1287784a6b4dd966b2e31659ea4c9fcd9c0e772ca9db12258050f8f97c8538"
+        },
+        {
+          "specifier": "cross-spawn",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/cross-spawn@7.0.6/node_modules/cross-spawn/index.js",
+          "package": "cross-spawn",
+          "version": "7.0.6",
+          "sha256": "b8e01cb18ba87ee1b0e5eb2eb1ce6cbb25a2bdd229f9e08671f8a10ed7e3ad35"
+        },
+        {
+          "specifier": "effect",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "c0d5efdfd7396d61e64a05ff5558ce19c2540e1cb97decc853ac27cd1380ccfe"
+        },
+        {
+          "specifier": "effect/Array",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Array.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Array.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "76c78f79e1996febec9631e126086e075d1d8ec7df3e32cba5915d1118f62866"
+        },
+        {
+          "specifier": "effect/unstable/http",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/http/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/http/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "07d88c995a6f3c969bad977349b6c01d7219e6662f1ce339d7f6c25d06b98030"
+        },
+        {
+          "specifier": "effect/unstable/observability",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/observability/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/observability/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "7130477c8561feea00c32bda136b5f8c10dd28ffc73eebd43e959d5662c78544"
+        },
+        {
+          "specifier": "effect/unstable/process",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/process/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/process/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "818a9f3a0eece22ee183cef1b6f64e67f38a379c4af7e6758aeb667411f94200"
+        },
+        {
+          "specifier": "effect/unstable/process/ChildProcessSpawner",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/process/ChildProcessSpawner.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/process/ChildProcessSpawner.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "063c7ae278b39bb760b766d4c5060d6982f88aec4b6bec505f753e2b059139fc"
+        },
+        {
+          "specifier": "glob",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/glob@13.0.5/node_modules/glob/dist/esm/index.min.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/glob@13.0.5/node_modules/glob/dist/esm/index.min.js",
+          "package": "glob",
+          "version": "13.0.5",
+          "sha256": "ad3b32399ff6ba58a7615e3560a74f6129d355722bd7786153b2e62dd1e1284f"
+        },
+        {
+          "specifier": "mime-types",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/mime-types@3.0.2/node_modules/mime-types/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/mime-types@3.0.2/node_modules/mime-types/index.js",
+          "package": "mime-types",
+          "version": "3.0.2",
+          "sha256": "7de0cc894fd1d45cc9e4d0b5ad76d00aca6cb04966bed947bdfbf7d710c61c06"
+        },
+        {
+          "specifier": "minimatch",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/minimatch@10.2.5/node_modules/minimatch/dist/esm/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/minimatch@10.2.5/node_modules/minimatch/dist/esm/index.js",
+          "package": "minimatch",
+          "version": "10.2.5",
+          "sha256": "59821ec2ce0d3df968292036e5c831ad322b33e9c33a949ecbc9dfe125d165be"
+        },
+        {
+          "specifier": "../observability.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "9a8bd65b84b597b8b6b8dc5ea070fbc04ec57711c33c70b1427d240cd4b4f909"
+        },
+        {
+          "specifier": "./app-node-platform.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/app-node-platform.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/app-node-platform.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "ff5b10172ab8693a05a49f5e2af8a2ea24b6a9871ae90affe4481d7cb1e1a862"
+        },
+        {
+          "specifier": "./app-node.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/app-node.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/app-node.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "6666b4eb3de1e96218172279a113a2ae6fc1f56bf93f6a502d2bbd5f93d1deff"
+        },
+        {
+          "specifier": "./layer-node.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/layer-node.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/layer-node.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "6e0c05021bf01d3146b33180fa9440911e262b69d9e244a726407a2835fa36d1"
+        },
+        {
+          "specifier": "./memo-map.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/memo-map.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect/memo-map.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "fdd26f534a919cba6ba6cf994ab8c0e5461ec77f99c87b9e961440261b46828a"
+        },
+        {
+          "specifier": "@effect/platform-node/NodeFileSystem",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodeFileSystem.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodeFileSystem.js",
+          "package": "@effect/platform-node",
+          "version": "4.0.0-rc.112",
+          "sha256": "a9e2a586e7ccb9362381b82a497fd31a48d83d93e86e73ab66982b47cfc4ae48"
+        },
+        {
+          "specifier": "@effect/platform-node/NodePath",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodePath.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodePath.js",
+          "package": "@effect/platform-node",
+          "version": "4.0.0-rc.112",
+          "sha256": "ffc32feee2cfd57c6402a60087c347f13d5b00e11ee215bdc54c5d5f504c5677"
+        },
+        {
+          "specifier": "effect",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "c0d5efdfd7396d61e64a05ff5558ce19c2540e1cb97decc853ac27cd1380ccfe"
+        },
+        {
+          "specifier": "effect/unstable/http",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/effect",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/http/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/http/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "07d88c995a6f3c969bad977349b6c01d7219e6662f1ce339d7f6c25d06b98030"
+        },
+        {
+          "specifier": "../global.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/global.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "56929986af9096e499e028d4f9090341ddbfb3e3b28e4d6039787f5f685fab15"
+        },
+        {
+          "specifier": "./logging.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability/logging.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability/logging.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "63b48bcb01e696b5c02d23e9e0bccde06dfa2c4fd24b73b07c75d752cc54141f"
+        },
+        {
+          "specifier": "./otlp.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability/otlp.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability/otlp.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "220e7c6f82e554e1963f8c4f31fe76c18dbc971f993ad147f406f05b7bd9a757"
+        },
+        {
+          "specifier": "./shared.js",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability/shared.ts",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability/shared.ts",
+          "package": "@opencode/util",
+          "version": "2.0.16",
+          "sha256": "36eb33684817dd9f4c583fc71ac60593ee36bebb619ad1036835abdfbde6b418"
+        },
+        {
+          "specifier": "effect",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "c0d5efdfd7396d61e64a05ff5558ce19c2540e1cb97decc853ac27cd1380ccfe"
+        },
+        {
+          "specifier": "effect/unstable/observability",
+          "from": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/src/observability",
+          "resolved": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/observability/index.js",
+          "realpath": "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/observability/index.js",
+          "package": "effect",
+          "version": "4.0.0-rc.112",
+          "sha256": "7130477c8561feea00c32bda136b5f8c10dd28ffc73eebd43e959d5662c78544"
+        }
+      ],
+      "build_profile": {
+        "cli_name": "opencode",
+        "version": "local",
+        "channel": "local",
+        "artifact": "cli",
+        "conditions": "bun-default",
+        "preload": [
+          "@opentui/solid/preload"
+        ],
+        "define": false,
+        "bun_config": {
+          "source": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/bunfig.toml",
+          "effective": "/sandbox/cwd/bunfig.toml",
+          "sha256": "a2d7f9a1a4cf00535c67be545ba87351ba98fc50c122a058aba2d021749331ca"
+        },
+        "tsconfig": {
+          "source": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/tsconfig.json",
+          "effective": "/sandbox/cwd/tsconfig.json",
+          "sha256": "9d9f145c6fc36c3c470760f2456e05fc25728718e8a8416bc0bf82554da05f92"
+        },
+        "node_modules": {
+          "source": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/node_modules",
+          "effective": "/sandbox/cwd/node_modules",
+          "readonly": true
+        }
+      },
+      "verified": true
+    },
+    "isolation": {
+      "backend": "unshare+bwrap",
+      "tools": [
+        {
+          "name": "unshare",
+          "path": "/usr/bin/unshare",
+          "sha256": "285119fd3989039d50f8904b619b2abb8b795cb56753eb0235c8c031eb880a21",
+          "version": "2.41.5"
+        },
+        {
+          "name": "bwrap",
+          "path": "/usr/bin/bwrap",
+          "sha256": "b3b829e18a7d43ee589dc37e351cb9480ff7301b493d8227b8c754294638b976",
+          "version": "0.12.0"
+        }
+      ],
+      "controls": [
+        {
+          "name": "uid_preserved",
+          "status": "pass",
+          "evidence": [
+            "synthetic control passed"
+          ]
+        },
+        {
+          "name": "home_preserved",
+          "status": "pass",
+          "evidence": [
+            "synthetic control passed"
+          ]
+        },
+        {
+          "name": "private_cwd",
+          "status": "pass",
+          "evidence": [
+            "synthetic control passed"
+          ]
+        },
+        {
+          "name": "private_write",
+          "status": "pass",
+          "evidence": [
+            "synthetic control passed"
+          ]
+        },
+        {
+          "name": "host_canary_hidden",
+          "status": "pass",
+          "evidence": [
+            "synthetic control passed"
+          ]
+        },
+        {
+          "name": "readonly_input",
+          "status": "pass",
+          "evidence": [
+            "synthetic control passed"
+          ]
+        },
+        {
+          "name": "ipv4_denied",
+          "status": "pass",
+          "evidence": [
+            "synthetic control passed"
+          ]
+        },
+        {
+          "name": "ipv6_denied",
+          "status": "pass",
+          "evidence": [
+            "synthetic control passed"
+          ]
+        },
+        {
+          "name": "pathname_unix_denied",
+          "status": "pass",
+          "evidence": [
+            "synthetic control passed"
+          ]
+        },
+        {
+          "name": "abstract_unix_denied",
+          "status": "pass",
+          "evidence": [
+            "synthetic control passed"
+          ]
+        },
+        {
+          "name": "child_environment_allowlisted",
+          "status": "pass",
+          "evidence": [
+            "synthetic control passed"
+          ]
+        },
+        {
+          "name": "descendant_cleanup",
+          "status": "pass",
+          "evidence": [
+            "synthetic control passed"
+          ]
+        }
+      ],
+      "environment_names": [
+        "HOME",
+        "LANG",
+        "LC_ALL",
+        "NO_COLOR",
+        "OPENCODE_CONFIG_DIR",
+        "OPENCODE_TEST_HOME",
+        "PATH",
+        "PWD",
+        "TEMP",
+        "TERM",
+        "TMP",
+        "TMPDIR",
+        "XDG_CACHE_HOME",
+        "XDG_CONFIG_HOME",
+        "XDG_DATA_HOME",
+        "XDG_STATE_HOME"
+      ],
+      "mounts": {
+        "readonly": [
+          "/etc/ld.so.cache",
+          "/etc/localtime",
+          "/etc/ssl/certs",
+          "/home/btnt51/.bun/bin/bun",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/node_modules",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/schema/node_modules",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/tui/node_modules",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/util/node_modules",
+          "/sandbox/cwd/bunfig.toml",
+          "/sandbox/cwd/node_modules",
+          "/sandbox/cwd/tsconfig.json",
+          "/tmp/opencode-m0l-tf6ag3dp/group",
+          "/tmp/opencode-m0l-tf6ag3dp/passwd",
+          "/tmp/opencode-m0l-tf6ag3dp/readonly",
+          "/usr"
+        ],
+        "writable": [
+          "/home/btnt51",
+          "/run",
+          "/sandbox",
+          "/tmp"
+        ]
+      },
+      "limits": {
+        "process_timeout_ms": 15000,
+        "stdout_bytes": 1048576,
+        "stderr_bytes": 1048576
+      },
+      "home_preserved": true,
+      "uid_preserved": true
+    },
+    "cases": [
+      {
+        "id": "help-root",
+        "argv": [
+          "--help"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBPcGVuQ29kZSBjb21tYW5kIGxpbmUgaW50ZXJmYWNlCgpVU0FHRQogIG9wZW5jb2RlIDxzdWJjb21tYW5kPiBbZmxhZ3NdIFs8ZGlyZWN0b3J5Pl0KCkFSR1VNRU5UUwogIGRpcmVjdG9yeSBzdHJpbmcgICAgRGlyZWN0b3J5IHRvIHN0YXJ0IE9wZW5Db2RlIGluIChvcHRpb25hbCkKCkZMQUdTCiAgLS1zdGFuZGFsb25lICAgICAgICAgICAgUnVuIHdpdGggYSBwcml2YXRlIHNlcnZlciBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLXNlcnZlciBzdHJpbmcgICAgICAgICBDb25uZWN0IHRvIGEgc2VydmVyIFVSTCBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLWF1dG8gICAgICAgICAgICAgICAgICBBdXRvLWFwcHJvdmUgcGVybWlzc2lvbnMgdGhhdCBhcmUgbm90IGV4cGxpY2l0bHkgZGVuaWVkCiAgLS1jb250aW51ZSwgLWMgICAgICAgICAgQ29udGludWUgdGhlIGxhc3Qgc2Vzc2lvbgogIC0tc2Vzc2lvbiwgLXMgc3RyaW5nICAgIFNlc3Npb24gSUQgdG8gY29udGludWUKICAtLXByb21wdCBzdHJpbmcgICAgICAgICBQcm9tcHQgdG8gdXNlCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQoKU1VCQ09NTUFORFMKICB1cGdyYWRlLCB1cGRhdGUgICAgVXBncmFkZSBPcGVuQ29kZSB0byB0aGUgbGF0ZXN0IG9yIGEgc3BlY2lmaWMgdmVyc2lvbgogIHVuaW5zdGFsbCAgICAgICAgICBVbmluc3RhbGwgT3BlbkNvZGUgYW5kIHJlbW92ZSBhbGwgcmVsYXRlZCBmaWxlcwogIGFjcCAgICAgICAgICAgICAgICBTdGFydCBhbiBBZ2VudCBDbGllbnQgUHJvdG9jb2wgc2VydmVyCiAgYXBpICAgICAgICAgICAgICAgIE1ha2UgYSByZXF1ZXN0IHRvIHRoZSBydW5uaW5nIHNlcnZlcgogIGRlYnVnICAgICAgICAgICAgICBEZWJ1Z2dpbmcgYW5kIHRyb3VibGVzaG9vdGluZyB0b29scwogIGF1dGggICAgICAgICAgICAgICBtYW5hZ2UgQUkgcHJvdmlkZXJzIGFuZCBjcmVkZW50aWFscwogIG1jcCAgICAgICAgICAgICAgICBNYW5hZ2UgTUNQIChNb2RlbCBDb250ZXh0IFByb3RvY29sKSBzZXJ2ZXJzCiAgcGx1Z2luICAgICAgICAgICAgIE1hbmFnZSBwbHVnaW5zCiAgbW9kZWxzICAgICAgICAgICAgIExpc3QgYWxsIGF2YWlsYWJsZSBtb2RlbHMKICBzdGF0cyAgICAgICAgICAgICAgU2hvdyBzaGFyZWFibGUgdXNhZ2Ugc3RhdGlzdGljcwogIG1pbmkgICAgICAgICAgICAgICBTdGFydCB0aGUgbWluaW1hbCBpbnRlcmFjdGl2ZSBpbnRlcmZhY2UKICBydW4gICAgICAgICAgICAgICAgUnVuIE9wZW5Db2RlIHdpdGggYSBtZXNzYWdlCiAgc2Vzc2lvbiAgICAgICAgICAgIE1hbmFnZSBzZXNzaW9ucwogIHNlcnZpY2UgICAgICAgICAgICBNYW5hZ2UgdGhlIGJhY2tncm91bmQgc2VydmVyCiAgcmVsb2FkICAgICAgICAgICAgIFJlbG9hZCBjb25maWd1cmF0aW9uCiAgcGFpciAgICAgICAgICAgICAgIFNob3cgc2VydmVyIHBhaXJpbmcgaW5mb3JtYXRpb24KICBzZXJ2ZSAgICAgICAgICAgICAgU3RhcnQgdGhlIHYyIEFQSSBhbmQgd2ViIHNlcnZlcgo=",
+        "stderr_base64": "",
+        "exit_code": 0,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5723
+      },
+      {
+        "id": "help-upgrade",
+        "argv": [
+          "upgrade",
+          "--help"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBVcGdyYWRlIE9wZW5Db2RlIHRvIHRoZSBsYXRlc3Qgb3IgYSBzcGVjaWZpYyB2ZXJzaW9uCgpVU0FHRQogIG9wZW5jb2RlIHVwZ3JhZGUgW2ZsYWdzXSBbPHRhcmdldD5dCgpBUkdVTUVOVFMKICB0YXJnZXQgc3RyaW5nICAgIFZlcnNpb24gdG8gdXBncmFkZSB0byAod2l0aCBvciB3aXRob3V0IGEgbGVhZGluZyB2KSAob3B0aW9uYWwpCgpGTEFHUwogIC0tbWV0aG9kLCAtbSBjaG9pY2UgICAgSW5zdGFsbGF0aW9uIG1ldGhvZCB0byB1c2UgKGNob2ljZXM6IGN1cmwsIG5wbSwgcG5wbSwgYnVuLCB5YXJuLCB2cCwgYnJldykKCkdMT0JBTCBGTEFHUwogIC0taGVscCwgLWggICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyBoZWxwIGluZm9ybWF0aW9uCiAgLS12ZXJzaW9uLCAtdiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTaG93IHZlcnNpb24gaW5mb3JtYXRpb24KICAtLXdpemFyZCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFN0YXJ0IHdpemFyZCBtb2RlIGZvciBhIGNvbW1hbmQKICAtLWNvbXBsZXRpb25zIDxiYXNofHpzaHxmaXNofHNoPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFByaW50IHNoZWxsIGNvbXBsZXRpb24gc2NyaXB0IChjaG9pY2VzOiBiYXNoLCB6c2gsIGZpc2gsIHNoKQogIC0tbG9nLWxldmVsIDxhbGx8dHJhY2V8ZGVidWd8aW5mb3x3YXJufHdhcm5pbmd8ZXJyb3J8ZmF0YWx8bm9uZT4gICAgU2V0cyB0aGUgbWluaW11bSBsb2cgbGV2ZWwgKGNob2ljZXM6IGFsbCwgdHJhY2UsIGRlYnVnLCBpbmZvLCB3YXJuLCB3YXJuaW5nLCBlcnJvciwgZmF0YWwsIG5vbmUpCiAgLS1wcmludC1sb2dzICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBsb2dzIHRvIHN0ZGVyciAoc2VydmVyIGxvZ3MgcmVxdWlyZSAtLXN0YW5kYWxvbmUpCg==",
+        "stderr_base64": "",
+        "exit_code": 0,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5542
+      },
+      {
+        "id": "help-update",
+        "argv": [
+          "update",
+          "--help"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBVcGdyYWRlIE9wZW5Db2RlIHRvIHRoZSBsYXRlc3Qgb3IgYSBzcGVjaWZpYyB2ZXJzaW9uCgpVU0FHRQogIG9wZW5jb2RlIHVwZ3JhZGUgW2ZsYWdzXSBbPHRhcmdldD5dCgpBUkdVTUVOVFMKICB0YXJnZXQgc3RyaW5nICAgIFZlcnNpb24gdG8gdXBncmFkZSB0byAod2l0aCBvciB3aXRob3V0IGEgbGVhZGluZyB2KSAob3B0aW9uYWwpCgpGTEFHUwogIC0tbWV0aG9kLCAtbSBjaG9pY2UgICAgSW5zdGFsbGF0aW9uIG1ldGhvZCB0byB1c2UgKGNob2ljZXM6IGN1cmwsIG5wbSwgcG5wbSwgYnVuLCB5YXJuLCB2cCwgYnJldykKCkdMT0JBTCBGTEFHUwogIC0taGVscCwgLWggICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyBoZWxwIGluZm9ybWF0aW9uCiAgLS12ZXJzaW9uLCAtdiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTaG93IHZlcnNpb24gaW5mb3JtYXRpb24KICAtLXdpemFyZCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFN0YXJ0IHdpemFyZCBtb2RlIGZvciBhIGNvbW1hbmQKICAtLWNvbXBsZXRpb25zIDxiYXNofHpzaHxmaXNofHNoPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFByaW50IHNoZWxsIGNvbXBsZXRpb24gc2NyaXB0IChjaG9pY2VzOiBiYXNoLCB6c2gsIGZpc2gsIHNoKQogIC0tbG9nLWxldmVsIDxhbGx8dHJhY2V8ZGVidWd8aW5mb3x3YXJufHdhcm5pbmd8ZXJyb3J8ZmF0YWx8bm9uZT4gICAgU2V0cyB0aGUgbWluaW11bSBsb2cgbGV2ZWwgKGNob2ljZXM6IGFsbCwgdHJhY2UsIGRlYnVnLCBpbmZvLCB3YXJuLCB3YXJuaW5nLCBlcnJvciwgZmF0YWwsIG5vbmUpCiAgLS1wcmludC1sb2dzICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBsb2dzIHRvIHN0ZGVyciAoc2VydmVyIGxvZ3MgcmVxdWlyZSAtLXN0YW5kYWxvbmUpCg==",
+        "stderr_base64": "",
+        "exit_code": 0,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5316
+      },
+      {
+        "id": "help-run",
+        "argv": [
+          "run",
+          "--help"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBSdW4gT3BlbkNvZGUgd2l0aCBhIG1lc3NhZ2UKClVTQUdFCiAgb3BlbmNvZGUgcnVuIFtmbGFnc10gWzxtZXNzYWdlLi4uPl0KCkFSR1VNRU5UUwogIG1lc3NhZ2UuLi4gc3RyaW5nICAgIE1lc3NhZ2UgdG8gc2VuZCAob3B0aW9uYWwpCgpGTEFHUwogIC0tc3RhbmRhbG9uZSAgICAgICAgICAgIFJ1biB3aXRoIGEgcHJpdmF0ZSBzZXJ2ZXIgaW5zdGVhZCBvZiB0aGUgYmFja2dyb3VuZCBzZXJ2aWNlCiAgLS1zZXJ2ZXIgc3RyaW5nICAgICAgICAgQ29ubmVjdCB0byBhIHNlcnZlciBVUkwgaW5zdGVhZCBvZiB0aGUgYmFja2dyb3VuZCBzZXJ2aWNlCiAgLS1jb250aW51ZSwgLWMgICAgICAgICAgQ29udGludWUgdGhlIGxhc3Qgc2Vzc2lvbgogIC0tc2Vzc2lvbiwgLXMgc3RyaW5nICAgIFNlc3Npb24gSUQgdG8gY29udGludWUKICAtLWZvcmsgICAgICAgICAgICAgICAgICBGb3JrIHRoZSBzZXNzaW9uIGJlZm9yZSBjb250aW51aW5nCiAgLS1tb2RlbCwgLW0gc3RyaW5nICAgICAgTW9kZWwgdG8gdXNlIGluIHRoZSBmb3JtYXQgcHJvdmlkZXIvbW9kZWwjdmFyaWFudAogIC0tYWdlbnQgc3RyaW5nICAgICAgICAgIEFnZW50IHRvIHVzZQogIC0tZm9ybWF0IGNob2ljZSAgICAgICAgIE91dHB1dCBmb3JtYXQgKGNob2ljZXM6IGRlZmF1bHQsIGpzb24pCiAgLS1maWxlLCAtZiBzdHJpbmcgICAgICAgRmlsZSB0byBhdHRhY2ggdG8gdGhlIG1lc3NhZ2UKICAtLXRpdGxlIHN0cmluZyAgICAgICAgICBTZXNzaW9uIHRpdGxlCiAgLS10aGlua2luZyAgICAgICAgICAgICAgU2hvdyB0aGlua2luZyBibG9ja3MKICAtLWF1dG8gICAgICAgICAgICAgICAgICBBdXRvLWFwcHJvdmUgcGVybWlzc2lvbnMgdGhhdCBhcmUgbm90IGV4cGxpY2l0bHkgZGVuaWVkCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "",
+        "exit_code": 0,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5375
+      },
+      {
+        "id": "help-stats",
+        "argv": [
+          "stats",
+          "--help"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBTaG93IHNoYXJlYWJsZSB1c2FnZSBzdGF0aXN0aWNzCgpVU0FHRQogIG9wZW5jb2RlIHN0YXRzIFtmbGFnc10KCkZMQUdTCiAgLS1zdGFuZGFsb25lICAgICAgICBSdW4gd2l0aCBhIHByaXZhdGUgc2VydmVyIGluc3RlYWQgb2YgdGhlIGJhY2tncm91bmQgc2VydmljZQogIC0tc2VydmVyIHN0cmluZyAgICAgQ29ubmVjdCB0byBhIHNlcnZlciBVUkwgaW5zdGVhZCBvZiB0aGUgYmFja2dyb3VuZCBzZXJ2aWNlCiAgLS1kYXlzIGludGVnZXIgICAgICBTaG93IHRoZSBsYXN0IE4gZGF5czsgMCBtZWFucyB0b2RheQogIC0teWVhciBpbnRlZ2VyICAgICAgU2hvdyBhIGNhbGVuZGFyIHllYXIKICAtLWFsbCAgICAgICAgICAgICAgIFNob3cgbGlmZXRpbWUgc3RhdGlzdGljcwogIC0tcHJvamVjdCBzdHJpbmcgICAgRmlsdGVyIGJ5IHByb2plY3QgSUQsIG9yIHVzZSAiLiIgZm9yIHRoZSBjdXJyZW50IHByb2plY3QKICAtLW1vZGVscyAgICAgICAgICAgIFNob3cgbW9kZWwgdXNhZ2UKICAtLXRvb2xzICAgICAgICAgICAgIFNob3cgdG9vbCByZWxpYWJpbGl0eQogIC0tY29zdCAgICAgICAgICAgICAgU2hvdyBjb3N0IGFuZCB0b2tlbiBkZXRhaWxzCiAgLS1mdWxsICAgICAgICAgICAgICBTaG93IGV2ZXJ5IGRldGFpbGVkIHNlY3Rpb24KICAtLWxpbWl0IGludGVnZXIgICAgIE51bWJlciBvZiByb3dzIGluIGRldGFpbGVkIHNlY3Rpb25zCiAgLS1qc29uICAgICAgICAgICAgICBPdXRwdXQgc3RhdGlzdGljcyBhcyBKU09OCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "",
+        "exit_code": 0,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5352
+      },
+      {
+        "id": "help-session-list",
+        "argv": [
+          "session",
+          "list",
+          "--help"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBMaXN0IHRvcC1sZXZlbCBzZXNzaW9ucyBpbiB0aGUgY3VycmVudCBwcm9qZWN0LCBuZXdlc3QgZmlyc3QKClVTQUdFCiAgb3BlbmNvZGUgc2Vzc2lvbiBsaXN0IFtmbGFnc10KCkZMQUdTCiAgLS1zdGFuZGFsb25lICAgICAgICAgICAgICAgUnVuIHdpdGggYSBwcml2YXRlIHNlcnZlciBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLXNlcnZlciBzdHJpbmcgICAgICAgICAgICBDb25uZWN0IHRvIGEgc2VydmVyIFVSTCBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLW1heC1jb3VudCwgLW4gaW50ZWdlciAgICBMaW1pdCB0byBOIG1vc3QgcmVjZW50IHNlc3Npb25zIChkZWZhdWx0OiAxMDApCiAgLS1mb3JtYXQgY2hvaWNlICAgICAgICAgICAgT3V0cHV0IGZvcm1hdCAoY2hvaWNlczogdGFibGUsIGpzb24pCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "",
+        "exit_code": 0,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5369
+      },
+      {
+        "id": "help-pair",
+        "argv": [
+          "pair",
+          "--help"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBTaG93IHNlcnZlciBwYWlyaW5nIGluZm9ybWF0aW9uCgpVU0FHRQogIG9wZW5jb2RlIHBhaXIgW2ZsYWdzXQoKRkxBR1MKICAtLXVybCBzdHJpbmcgICAgQWR2ZXJ0aXNlIGFuIGV4dGVybmFsIEhUVFAoUykgc2VydmVyIFVSTCBpbiB0aGUgcGFpcmluZyBRUiBjb2RlCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "",
+        "exit_code": 0,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5426
+      },
+      {
+        "id": "root-unknown-flag",
+        "argv": [
+          "--m0l-invalid-option"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBPcGVuQ29kZSBjb21tYW5kIGxpbmUgaW50ZXJmYWNlCgpVU0FHRQogIG9wZW5jb2RlIDxzdWJjb21tYW5kPiBbZmxhZ3NdIFs8ZGlyZWN0b3J5Pl0KCkFSR1VNRU5UUwogIGRpcmVjdG9yeSBzdHJpbmcgICAgRGlyZWN0b3J5IHRvIHN0YXJ0IE9wZW5Db2RlIGluIChvcHRpb25hbCkKCkZMQUdTCiAgLS1zdGFuZGFsb25lICAgICAgICAgICAgUnVuIHdpdGggYSBwcml2YXRlIHNlcnZlciBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLXNlcnZlciBzdHJpbmcgICAgICAgICBDb25uZWN0IHRvIGEgc2VydmVyIFVSTCBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLWF1dG8gICAgICAgICAgICAgICAgICBBdXRvLWFwcHJvdmUgcGVybWlzc2lvbnMgdGhhdCBhcmUgbm90IGV4cGxpY2l0bHkgZGVuaWVkCiAgLS1jb250aW51ZSwgLWMgICAgICAgICAgQ29udGludWUgdGhlIGxhc3Qgc2Vzc2lvbgogIC0tc2Vzc2lvbiwgLXMgc3RyaW5nICAgIFNlc3Npb24gSUQgdG8gY29udGludWUKICAtLXByb21wdCBzdHJpbmcgICAgICAgICBQcm9tcHQgdG8gdXNlCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQoKU1VCQ09NTUFORFMKICB1cGdyYWRlLCB1cGRhdGUgICAgVXBncmFkZSBPcGVuQ29kZSB0byB0aGUgbGF0ZXN0IG9yIGEgc3BlY2lmaWMgdmVyc2lvbgogIHVuaW5zdGFsbCAgICAgICAgICBVbmluc3RhbGwgT3BlbkNvZGUgYW5kIHJlbW92ZSBhbGwgcmVsYXRlZCBmaWxlcwogIGFjcCAgICAgICAgICAgICAgICBTdGFydCBhbiBBZ2VudCBDbGllbnQgUHJvdG9jb2wgc2VydmVyCiAgYXBpICAgICAgICAgICAgICAgIE1ha2UgYSByZXF1ZXN0IHRvIHRoZSBydW5uaW5nIHNlcnZlcgogIGRlYnVnICAgICAgICAgICAgICBEZWJ1Z2dpbmcgYW5kIHRyb3VibGVzaG9vdGluZyB0b29scwogIGF1dGggICAgICAgICAgICAgICBtYW5hZ2UgQUkgcHJvdmlkZXJzIGFuZCBjcmVkZW50aWFscwogIG1jcCAgICAgICAgICAgICAgICBNYW5hZ2UgTUNQIChNb2RlbCBDb250ZXh0IFByb3RvY29sKSBzZXJ2ZXJzCiAgcGx1Z2luICAgICAgICAgICAgIE1hbmFnZSBwbHVnaW5zCiAgbW9kZWxzICAgICAgICAgICAgIExpc3QgYWxsIGF2YWlsYWJsZSBtb2RlbHMKICBzdGF0cyAgICAgICAgICAgICAgU2hvdyBzaGFyZWFibGUgdXNhZ2Ugc3RhdGlzdGljcwogIG1pbmkgICAgICAgICAgICAgICBTdGFydCB0aGUgbWluaW1hbCBpbnRlcmFjdGl2ZSBpbnRlcmZhY2UKICBydW4gICAgICAgICAgICAgICAgUnVuIE9wZW5Db2RlIHdpdGggYSBtZXNzYWdlCiAgc2Vzc2lvbiAgICAgICAgICAgIE1hbmFnZSBzZXNzaW9ucwogIHNlcnZpY2UgICAgICAgICAgICBNYW5hZ2UgdGhlIGJhY2tncm91bmQgc2VydmVyCiAgcmVsb2FkICAgICAgICAgICAgIFJlbG9hZCBjb25maWd1cmF0aW9uCiAgcGFpciAgICAgICAgICAgICAgIFNob3cgc2VydmVyIHBhaXJpbmcgaW5mb3JtYXRpb24KICBzZXJ2ZSAgICAgICAgICAgICAgU3RhcnQgdGhlIHYyIEFQSSBhbmQgd2ViIHNlcnZlcgo=",
+        "stderr_base64": "CkVSUk9SCiAgVW5yZWNvZ25pemVkIGZsYWc6IC0tbTBsLWludmFsaWQtb3B0aW9uIGluIGNvbW1hbmQgb3BlbmNvZGUK",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5370
+      },
+      {
+        "id": "root-missing-session",
+        "argv": [
+          "--session"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBPcGVuQ29kZSBjb21tYW5kIGxpbmUgaW50ZXJmYWNlCgpVU0FHRQogIG9wZW5jb2RlIDxzdWJjb21tYW5kPiBbZmxhZ3NdIFs8ZGlyZWN0b3J5Pl0KCkFSR1VNRU5UUwogIGRpcmVjdG9yeSBzdHJpbmcgICAgRGlyZWN0b3J5IHRvIHN0YXJ0IE9wZW5Db2RlIGluIChvcHRpb25hbCkKCkZMQUdTCiAgLS1zdGFuZGFsb25lICAgICAgICAgICAgUnVuIHdpdGggYSBwcml2YXRlIHNlcnZlciBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLXNlcnZlciBzdHJpbmcgICAgICAgICBDb25uZWN0IHRvIGEgc2VydmVyIFVSTCBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLWF1dG8gICAgICAgICAgICAgICAgICBBdXRvLWFwcHJvdmUgcGVybWlzc2lvbnMgdGhhdCBhcmUgbm90IGV4cGxpY2l0bHkgZGVuaWVkCiAgLS1jb250aW51ZSwgLWMgICAgICAgICAgQ29udGludWUgdGhlIGxhc3Qgc2Vzc2lvbgogIC0tc2Vzc2lvbiwgLXMgc3RyaW5nICAgIFNlc3Npb24gSUQgdG8gY29udGludWUKICAtLXByb21wdCBzdHJpbmcgICAgICAgICBQcm9tcHQgdG8gdXNlCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQoKU1VCQ09NTUFORFMKICB1cGdyYWRlLCB1cGRhdGUgICAgVXBncmFkZSBPcGVuQ29kZSB0byB0aGUgbGF0ZXN0IG9yIGEgc3BlY2lmaWMgdmVyc2lvbgogIHVuaW5zdGFsbCAgICAgICAgICBVbmluc3RhbGwgT3BlbkNvZGUgYW5kIHJlbW92ZSBhbGwgcmVsYXRlZCBmaWxlcwogIGFjcCAgICAgICAgICAgICAgICBTdGFydCBhbiBBZ2VudCBDbGllbnQgUHJvdG9jb2wgc2VydmVyCiAgYXBpICAgICAgICAgICAgICAgIE1ha2UgYSByZXF1ZXN0IHRvIHRoZSBydW5uaW5nIHNlcnZlcgogIGRlYnVnICAgICAgICAgICAgICBEZWJ1Z2dpbmcgYW5kIHRyb3VibGVzaG9vdGluZyB0b29scwogIGF1dGggICAgICAgICAgICAgICBtYW5hZ2UgQUkgcHJvdmlkZXJzIGFuZCBjcmVkZW50aWFscwogIG1jcCAgICAgICAgICAgICAgICBNYW5hZ2UgTUNQIChNb2RlbCBDb250ZXh0IFByb3RvY29sKSBzZXJ2ZXJzCiAgcGx1Z2luICAgICAgICAgICAgIE1hbmFnZSBwbHVnaW5zCiAgbW9kZWxzICAgICAgICAgICAgIExpc3QgYWxsIGF2YWlsYWJsZSBtb2RlbHMKICBzdGF0cyAgICAgICAgICAgICAgU2hvdyBzaGFyZWFibGUgdXNhZ2Ugc3RhdGlzdGljcwogIG1pbmkgICAgICAgICAgICAgICBTdGFydCB0aGUgbWluaW1hbCBpbnRlcmFjdGl2ZSBpbnRlcmZhY2UKICBydW4gICAgICAgICAgICAgICAgUnVuIE9wZW5Db2RlIHdpdGggYSBtZXNzYWdlCiAgc2Vzc2lvbiAgICAgICAgICAgIE1hbmFnZSBzZXNzaW9ucwogIHNlcnZpY2UgICAgICAgICAgICBNYW5hZ2UgdGhlIGJhY2tncm91bmQgc2VydmVyCiAgcmVsb2FkICAgICAgICAgICAgIFJlbG9hZCBjb25maWd1cmF0aW9uCiAgcGFpciAgICAgICAgICAgICAgIFNob3cgc2VydmVyIHBhaXJpbmcgaW5mb3JtYXRpb24KICBzZXJ2ZSAgICAgICAgICAgICAgU3RhcnQgdGhlIHYyIEFQSSBhbmQgd2ViIHNlcnZlcgo=",
+        "stderr_base64": "CkVSUk9SCiAgTWlzc2luZyB2YWx1ZSBmb3IgZmxhZyAtLXNlc3Npb24uIEV4cGVjdGVkOiBzdHJpbmcK",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5369
+      },
+      {
+        "id": "upgrade-invalid-method",
+        "argv": [
+          "upgrade",
+          "--method",
+          "m0l-invalid"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBVcGdyYWRlIE9wZW5Db2RlIHRvIHRoZSBsYXRlc3Qgb3IgYSBzcGVjaWZpYyB2ZXJzaW9uCgpVU0FHRQogIG9wZW5jb2RlIHVwZ3JhZGUgW2ZsYWdzXSBbPHRhcmdldD5dCgpBUkdVTUVOVFMKICB0YXJnZXQgc3RyaW5nICAgIFZlcnNpb24gdG8gdXBncmFkZSB0byAod2l0aCBvciB3aXRob3V0IGEgbGVhZGluZyB2KSAob3B0aW9uYWwpCgpGTEFHUwogIC0tbWV0aG9kLCAtbSBjaG9pY2UgICAgSW5zdGFsbGF0aW9uIG1ldGhvZCB0byB1c2UgKGNob2ljZXM6IGN1cmwsIG5wbSwgcG5wbSwgYnVuLCB5YXJuLCB2cCwgYnJldykKCkdMT0JBTCBGTEFHUwogIC0taGVscCwgLWggICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyBoZWxwIGluZm9ybWF0aW9uCiAgLS12ZXJzaW9uLCAtdiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTaG93IHZlcnNpb24gaW5mb3JtYXRpb24KICAtLXdpemFyZCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFN0YXJ0IHdpemFyZCBtb2RlIGZvciBhIGNvbW1hbmQKICAtLWNvbXBsZXRpb25zIDxiYXNofHpzaHxmaXNofHNoPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFByaW50IHNoZWxsIGNvbXBsZXRpb24gc2NyaXB0IChjaG9pY2VzOiBiYXNoLCB6c2gsIGZpc2gsIHNoKQogIC0tbG9nLWxldmVsIDxhbGx8dHJhY2V8ZGVidWd8aW5mb3x3YXJufHdhcm5pbmd8ZXJyb3J8ZmF0YWx8bm9uZT4gICAgU2V0cyB0aGUgbWluaW11bSBsb2cgbGV2ZWwgKGNob2ljZXM6IGFsbCwgdHJhY2UsIGRlYnVnLCBpbmZvLCB3YXJuLCB3YXJuaW5nLCBlcnJvciwgZmF0YWwsIG5vbmUpCiAgLS1wcmludC1sb2dzICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBsb2dzIHRvIHN0ZGVyciAoc2VydmVyIGxvZ3MgcmVxdWlyZSAtLXN0YW5kYWxvbmUpCg==",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLW1ldGhvZDogIm0wbC1pbnZhbGlkIi4gRXhwZWN0ZWQ6ICJjdXJsIiB8ICJucG0iIHwgInBucG0iIHwgImJ1biIgfCAieWFybiIgfCAidnAiIHwgImJyZXciCg==",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5344
+      },
+      {
+        "id": "update-invalid-method",
+        "argv": [
+          "update",
+          "--method",
+          "m0l-invalid"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBVcGdyYWRlIE9wZW5Db2RlIHRvIHRoZSBsYXRlc3Qgb3IgYSBzcGVjaWZpYyB2ZXJzaW9uCgpVU0FHRQogIG9wZW5jb2RlIHVwZ3JhZGUgW2ZsYWdzXSBbPHRhcmdldD5dCgpBUkdVTUVOVFMKICB0YXJnZXQgc3RyaW5nICAgIFZlcnNpb24gdG8gdXBncmFkZSB0byAod2l0aCBvciB3aXRob3V0IGEgbGVhZGluZyB2KSAob3B0aW9uYWwpCgpGTEFHUwogIC0tbWV0aG9kLCAtbSBjaG9pY2UgICAgSW5zdGFsbGF0aW9uIG1ldGhvZCB0byB1c2UgKGNob2ljZXM6IGN1cmwsIG5wbSwgcG5wbSwgYnVuLCB5YXJuLCB2cCwgYnJldykKCkdMT0JBTCBGTEFHUwogIC0taGVscCwgLWggICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyBoZWxwIGluZm9ybWF0aW9uCiAgLS12ZXJzaW9uLCAtdiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTaG93IHZlcnNpb24gaW5mb3JtYXRpb24KICAtLXdpemFyZCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFN0YXJ0IHdpemFyZCBtb2RlIGZvciBhIGNvbW1hbmQKICAtLWNvbXBsZXRpb25zIDxiYXNofHpzaHxmaXNofHNoPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFByaW50IHNoZWxsIGNvbXBsZXRpb24gc2NyaXB0IChjaG9pY2VzOiBiYXNoLCB6c2gsIGZpc2gsIHNoKQogIC0tbG9nLWxldmVsIDxhbGx8dHJhY2V8ZGVidWd8aW5mb3x3YXJufHdhcm5pbmd8ZXJyb3J8ZmF0YWx8bm9uZT4gICAgU2V0cyB0aGUgbWluaW11bSBsb2cgbGV2ZWwgKGNob2ljZXM6IGFsbCwgdHJhY2UsIGRlYnVnLCBpbmZvLCB3YXJuLCB3YXJuaW5nLCBlcnJvciwgZmF0YWwsIG5vbmUpCiAgLS1wcmludC1sb2dzICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBsb2dzIHRvIHN0ZGVyciAoc2VydmVyIGxvZ3MgcmVxdWlyZSAtLXN0YW5kYWxvbmUpCg==",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLW1ldGhvZDogIm0wbC1pbnZhbGlkIi4gRXhwZWN0ZWQ6ICJjdXJsIiB8ICJucG0iIHwgInBucG0iIHwgImJ1biIgfCAieWFybiIgfCAidnAiIHwgImJyZXciCg==",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5369
+      },
+      {
+        "id": "upgrade-missing-method",
+        "argv": [
+          "upgrade",
+          "--method"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBVcGdyYWRlIE9wZW5Db2RlIHRvIHRoZSBsYXRlc3Qgb3IgYSBzcGVjaWZpYyB2ZXJzaW9uCgpVU0FHRQogIG9wZW5jb2RlIHVwZ3JhZGUgW2ZsYWdzXSBbPHRhcmdldD5dCgpBUkdVTUVOVFMKICB0YXJnZXQgc3RyaW5nICAgIFZlcnNpb24gdG8gdXBncmFkZSB0byAod2l0aCBvciB3aXRob3V0IGEgbGVhZGluZyB2KSAob3B0aW9uYWwpCgpGTEFHUwogIC0tbWV0aG9kLCAtbSBjaG9pY2UgICAgSW5zdGFsbGF0aW9uIG1ldGhvZCB0byB1c2UgKGNob2ljZXM6IGN1cmwsIG5wbSwgcG5wbSwgYnVuLCB5YXJuLCB2cCwgYnJldykKCkdMT0JBTCBGTEFHUwogIC0taGVscCwgLWggICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyBoZWxwIGluZm9ybWF0aW9uCiAgLS12ZXJzaW9uLCAtdiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTaG93IHZlcnNpb24gaW5mb3JtYXRpb24KICAtLXdpemFyZCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFN0YXJ0IHdpemFyZCBtb2RlIGZvciBhIGNvbW1hbmQKICAtLWNvbXBsZXRpb25zIDxiYXNofHpzaHxmaXNofHNoPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFByaW50IHNoZWxsIGNvbXBsZXRpb24gc2NyaXB0IChjaG9pY2VzOiBiYXNoLCB6c2gsIGZpc2gsIHNoKQogIC0tbG9nLWxldmVsIDxhbGx8dHJhY2V8ZGVidWd8aW5mb3x3YXJufHdhcm5pbmd8ZXJyb3J8ZmF0YWx8bm9uZT4gICAgU2V0cyB0aGUgbWluaW11bSBsb2cgbGV2ZWwgKGNob2ljZXM6IGFsbCwgdHJhY2UsIGRlYnVnLCBpbmZvLCB3YXJuLCB3YXJuaW5nLCBlcnJvciwgZmF0YWwsIG5vbmUpCiAgLS1wcmludC1sb2dzICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBsb2dzIHRvIHN0ZGVyciAoc2VydmVyIGxvZ3MgcmVxdWlyZSAtLXN0YW5kYWxvbmUpCg==",
+        "stderr_base64": "CkVSUk9SCiAgTWlzc2luZyB2YWx1ZSBmb3IgZmxhZyAtLW1ldGhvZC4gRXhwZWN0ZWQ6IGN1cmwgfCBucG0gfCBwbnBtIHwgYnVuIHwgeWFybiB8IHZwIHwgYnJldwo=",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5332
+      },
+      {
+        "id": "run-invalid-format",
+        "argv": [
+          "run",
+          "--format",
+          "m0l-invalid"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBSdW4gT3BlbkNvZGUgd2l0aCBhIG1lc3NhZ2UKClVTQUdFCiAgb3BlbmNvZGUgcnVuIFtmbGFnc10gWzxtZXNzYWdlLi4uPl0KCkFSR1VNRU5UUwogIG1lc3NhZ2UuLi4gc3RyaW5nICAgIE1lc3NhZ2UgdG8gc2VuZCAob3B0aW9uYWwpCgpGTEFHUwogIC0tc3RhbmRhbG9uZSAgICAgICAgICAgIFJ1biB3aXRoIGEgcHJpdmF0ZSBzZXJ2ZXIgaW5zdGVhZCBvZiB0aGUgYmFja2dyb3VuZCBzZXJ2aWNlCiAgLS1zZXJ2ZXIgc3RyaW5nICAgICAgICAgQ29ubmVjdCB0byBhIHNlcnZlciBVUkwgaW5zdGVhZCBvZiB0aGUgYmFja2dyb3VuZCBzZXJ2aWNlCiAgLS1jb250aW51ZSwgLWMgICAgICAgICAgQ29udGludWUgdGhlIGxhc3Qgc2Vzc2lvbgogIC0tc2Vzc2lvbiwgLXMgc3RyaW5nICAgIFNlc3Npb24gSUQgdG8gY29udGludWUKICAtLWZvcmsgICAgICAgICAgICAgICAgICBGb3JrIHRoZSBzZXNzaW9uIGJlZm9yZSBjb250aW51aW5nCiAgLS1tb2RlbCwgLW0gc3RyaW5nICAgICAgTW9kZWwgdG8gdXNlIGluIHRoZSBmb3JtYXQgcHJvdmlkZXIvbW9kZWwjdmFyaWFudAogIC0tYWdlbnQgc3RyaW5nICAgICAgICAgIEFnZW50IHRvIHVzZQogIC0tZm9ybWF0IGNob2ljZSAgICAgICAgIE91dHB1dCBmb3JtYXQgKGNob2ljZXM6IGRlZmF1bHQsIGpzb24pCiAgLS1maWxlLCAtZiBzdHJpbmcgICAgICAgRmlsZSB0byBhdHRhY2ggdG8gdGhlIG1lc3NhZ2UKICAtLXRpdGxlIHN0cmluZyAgICAgICAgICBTZXNzaW9uIHRpdGxlCiAgLS10aGlua2luZyAgICAgICAgICAgICAgU2hvdyB0aGlua2luZyBibG9ja3MKICAtLWF1dG8gICAgICAgICAgICAgICAgICBBdXRvLWFwcHJvdmUgcGVybWlzc2lvbnMgdGhhdCBhcmUgbm90IGV4cGxpY2l0bHkgZGVuaWVkCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLWZvcm1hdDogIm0wbC1pbnZhbGlkIi4gRXhwZWN0ZWQ6ICJkZWZhdWx0IiB8ICJqc29uIgo=",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5406
+      },
+      {
+        "id": "stats-negative-days",
+        "argv": [
+          "stats",
+          "--days",
+          "-1"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBTaG93IHNoYXJlYWJsZSB1c2FnZSBzdGF0aXN0aWNzCgpVU0FHRQogIG9wZW5jb2RlIHN0YXRzIFtmbGFnc10KCkZMQUdTCiAgLS1zdGFuZGFsb25lICAgICAgICBSdW4gd2l0aCBhIHByaXZhdGUgc2VydmVyIGluc3RlYWQgb2YgdGhlIGJhY2tncm91bmQgc2VydmljZQogIC0tc2VydmVyIHN0cmluZyAgICAgQ29ubmVjdCB0byBhIHNlcnZlciBVUkwgaW5zdGVhZCBvZiB0aGUgYmFja2dyb3VuZCBzZXJ2aWNlCiAgLS1kYXlzIGludGVnZXIgICAgICBTaG93IHRoZSBsYXN0IE4gZGF5czsgMCBtZWFucyB0b2RheQogIC0teWVhciBpbnRlZ2VyICAgICAgU2hvdyBhIGNhbGVuZGFyIHllYXIKICAtLWFsbCAgICAgICAgICAgICAgIFNob3cgbGlmZXRpbWUgc3RhdGlzdGljcwogIC0tcHJvamVjdCBzdHJpbmcgICAgRmlsdGVyIGJ5IHByb2plY3QgSUQsIG9yIHVzZSAiLiIgZm9yIHRoZSBjdXJyZW50IHByb2plY3QKICAtLW1vZGVscyAgICAgICAgICAgIFNob3cgbW9kZWwgdXNhZ2UKICAtLXRvb2xzICAgICAgICAgICAgIFNob3cgdG9vbCByZWxpYWJpbGl0eQogIC0tY29zdCAgICAgICAgICAgICAgU2hvdyBjb3N0IGFuZCB0b2tlbiBkZXRhaWxzCiAgLS1mdWxsICAgICAgICAgICAgICBTaG93IGV2ZXJ5IGRldGFpbGVkIHNlY3Rpb24KICAtLWxpbWl0IGludGVnZXIgICAgIE51bWJlciBvZiByb3dzIGluIGRldGFpbGVkIHNlY3Rpb25zCiAgLS1qc29uICAgICAgICAgICAgICBPdXRwdXQgc3RhdGlzdGljcyBhcyBKU09OCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SUwogIE1pc3NpbmcgdmFsdWUgZm9yIGZsYWcgLS1kYXlzLiBFeHBlY3RlZDogaW50ZWdlcgogIFVucmVjb2duaXplZCBmbGFnOiAtMSBpbiBjb21tYW5kIG9wZW5jb2RlIHN0YXRzCg==",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5315
+      },
+      {
+        "id": "stats-zero-limit",
+        "argv": [
+          "stats",
+          "--limit",
+          "0"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBTaG93IHNoYXJlYWJsZSB1c2FnZSBzdGF0aXN0aWNzCgpVU0FHRQogIG9wZW5jb2RlIHN0YXRzIFtmbGFnc10KCkZMQUdTCiAgLS1zdGFuZGFsb25lICAgICAgICBSdW4gd2l0aCBhIHByaXZhdGUgc2VydmVyIGluc3RlYWQgb2YgdGhlIGJhY2tncm91bmQgc2VydmljZQogIC0tc2VydmVyIHN0cmluZyAgICAgQ29ubmVjdCB0byBhIHNlcnZlciBVUkwgaW5zdGVhZCBvZiB0aGUgYmFja2dyb3VuZCBzZXJ2aWNlCiAgLS1kYXlzIGludGVnZXIgICAgICBTaG93IHRoZSBsYXN0IE4gZGF5czsgMCBtZWFucyB0b2RheQogIC0teWVhciBpbnRlZ2VyICAgICAgU2hvdyBhIGNhbGVuZGFyIHllYXIKICAtLWFsbCAgICAgICAgICAgICAgIFNob3cgbGlmZXRpbWUgc3RhdGlzdGljcwogIC0tcHJvamVjdCBzdHJpbmcgICAgRmlsdGVyIGJ5IHByb2plY3QgSUQsIG9yIHVzZSAiLiIgZm9yIHRoZSBjdXJyZW50IHByb2plY3QKICAtLW1vZGVscyAgICAgICAgICAgIFNob3cgbW9kZWwgdXNhZ2UKICAtLXRvb2xzICAgICAgICAgICAgIFNob3cgdG9vbCByZWxpYWJpbGl0eQogIC0tY29zdCAgICAgICAgICAgICAgU2hvdyBjb3N0IGFuZCB0b2tlbiBkZXRhaWxzCiAgLS1mdWxsICAgICAgICAgICAgICBTaG93IGV2ZXJ5IGRldGFpbGVkIHNlY3Rpb24KICAtLWxpbWl0IGludGVnZXIgICAgIE51bWJlciBvZiByb3dzIGluIGRldGFpbGVkIHNlY3Rpb25zCiAgLS1qc29uICAgICAgICAgICAgICBPdXRwdXQgc3RhdGlzdGljcyBhcyBKU09OCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLWxpbWl0OiAiMCIuIEV4cGVjdGVkOiBTY2hlbWEgdmFsaWRhdGlvbiBmYWlsZWQ6IEV4cGVjdGVkIGEgdmFsdWUgZ3JlYXRlciB0aGFuIG9yIGVxdWFsIHRvIDEK",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5401
+      },
+      {
+        "id": "stats-low-year",
+        "argv": [
+          "stats",
+          "--year",
+          "1969"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBTaG93IHNoYXJlYWJsZSB1c2FnZSBzdGF0aXN0aWNzCgpVU0FHRQogIG9wZW5jb2RlIHN0YXRzIFtmbGFnc10KCkZMQUdTCiAgLS1zdGFuZGFsb25lICAgICAgICBSdW4gd2l0aCBhIHByaXZhdGUgc2VydmVyIGluc3RlYWQgb2YgdGhlIGJhY2tncm91bmQgc2VydmljZQogIC0tc2VydmVyIHN0cmluZyAgICAgQ29ubmVjdCB0byBhIHNlcnZlciBVUkwgaW5zdGVhZCBvZiB0aGUgYmFja2dyb3VuZCBzZXJ2aWNlCiAgLS1kYXlzIGludGVnZXIgICAgICBTaG93IHRoZSBsYXN0IE4gZGF5czsgMCBtZWFucyB0b2RheQogIC0teWVhciBpbnRlZ2VyICAgICAgU2hvdyBhIGNhbGVuZGFyIHllYXIKICAtLWFsbCAgICAgICAgICAgICAgIFNob3cgbGlmZXRpbWUgc3RhdGlzdGljcwogIC0tcHJvamVjdCBzdHJpbmcgICAgRmlsdGVyIGJ5IHByb2plY3QgSUQsIG9yIHVzZSAiLiIgZm9yIHRoZSBjdXJyZW50IHByb2plY3QKICAtLW1vZGVscyAgICAgICAgICAgIFNob3cgbW9kZWwgdXNhZ2UKICAtLXRvb2xzICAgICAgICAgICAgIFNob3cgdG9vbCByZWxpYWJpbGl0eQogIC0tY29zdCAgICAgICAgICAgICAgU2hvdyBjb3N0IGFuZCB0b2tlbiBkZXRhaWxzCiAgLS1mdWxsICAgICAgICAgICAgICBTaG93IGV2ZXJ5IGRldGFpbGVkIHNlY3Rpb24KICAtLWxpbWl0IGludGVnZXIgICAgIE51bWJlciBvZiByb3dzIGluIGRldGFpbGVkIHNlY3Rpb25zCiAgLS1qc29uICAgICAgICAgICAgICBPdXRwdXQgc3RhdGlzdGljcyBhcyBKU09OCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLXllYXI6ICIxOTY5Ii4gRXhwZWN0ZWQ6IFNjaGVtYSB2YWxpZGF0aW9uIGZhaWxlZDogRXhwZWN0ZWQgYSB2YWx1ZSBiZXR3ZWVuIDE5NzAgYW5kIDk5OTkK",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5350
+      },
+      {
+        "id": "stats-high-year",
+        "argv": [
+          "stats",
+          "--year",
+          "10000"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBTaG93IHNoYXJlYWJsZSB1c2FnZSBzdGF0aXN0aWNzCgpVU0FHRQogIG9wZW5jb2RlIHN0YXRzIFtmbGFnc10KCkZMQUdTCiAgLS1zdGFuZGFsb25lICAgICAgICBSdW4gd2l0aCBhIHByaXZhdGUgc2VydmVyIGluc3RlYWQgb2YgdGhlIGJhY2tncm91bmQgc2VydmljZQogIC0tc2VydmVyIHN0cmluZyAgICAgQ29ubmVjdCB0byBhIHNlcnZlciBVUkwgaW5zdGVhZCBvZiB0aGUgYmFja2dyb3VuZCBzZXJ2aWNlCiAgLS1kYXlzIGludGVnZXIgICAgICBTaG93IHRoZSBsYXN0IE4gZGF5czsgMCBtZWFucyB0b2RheQogIC0teWVhciBpbnRlZ2VyICAgICAgU2hvdyBhIGNhbGVuZGFyIHllYXIKICAtLWFsbCAgICAgICAgICAgICAgIFNob3cgbGlmZXRpbWUgc3RhdGlzdGljcwogIC0tcHJvamVjdCBzdHJpbmcgICAgRmlsdGVyIGJ5IHByb2plY3QgSUQsIG9yIHVzZSAiLiIgZm9yIHRoZSBjdXJyZW50IHByb2plY3QKICAtLW1vZGVscyAgICAgICAgICAgIFNob3cgbW9kZWwgdXNhZ2UKICAtLXRvb2xzICAgICAgICAgICAgIFNob3cgdG9vbCByZWxpYWJpbGl0eQogIC0tY29zdCAgICAgICAgICAgICAgU2hvdyBjb3N0IGFuZCB0b2tlbiBkZXRhaWxzCiAgLS1mdWxsICAgICAgICAgICAgICBTaG93IGV2ZXJ5IGRldGFpbGVkIHNlY3Rpb24KICAtLWxpbWl0IGludGVnZXIgICAgIE51bWJlciBvZiByb3dzIGluIGRldGFpbGVkIHNlY3Rpb25zCiAgLS1qc29uICAgICAgICAgICAgICBPdXRwdXQgc3RhdGlzdGljcyBhcyBKU09OCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLXllYXI6ICIxMDAwMCIuIEV4cGVjdGVkOiBTY2hlbWEgdmFsaWRhdGlvbiBmYWlsZWQ6IEV4cGVjdGVkIGEgdmFsdWUgYmV0d2VlbiAxOTcwIGFuZCA5OTk5Cg==",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5417
+      },
+      {
+        "id": "stats-noninteger-limit",
+        "argv": [
+          "stats",
+          "--limit",
+          "abc"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBTaG93IHNoYXJlYWJsZSB1c2FnZSBzdGF0aXN0aWNzCgpVU0FHRQogIG9wZW5jb2RlIHN0YXRzIFtmbGFnc10KCkZMQUdTCiAgLS1zdGFuZGFsb25lICAgICAgICBSdW4gd2l0aCBhIHByaXZhdGUgc2VydmVyIGluc3RlYWQgb2YgdGhlIGJhY2tncm91bmQgc2VydmljZQogIC0tc2VydmVyIHN0cmluZyAgICAgQ29ubmVjdCB0byBhIHNlcnZlciBVUkwgaW5zdGVhZCBvZiB0aGUgYmFja2dyb3VuZCBzZXJ2aWNlCiAgLS1kYXlzIGludGVnZXIgICAgICBTaG93IHRoZSBsYXN0IE4gZGF5czsgMCBtZWFucyB0b2RheQogIC0teWVhciBpbnRlZ2VyICAgICAgU2hvdyBhIGNhbGVuZGFyIHllYXIKICAtLWFsbCAgICAgICAgICAgICAgIFNob3cgbGlmZXRpbWUgc3RhdGlzdGljcwogIC0tcHJvamVjdCBzdHJpbmcgICAgRmlsdGVyIGJ5IHByb2plY3QgSUQsIG9yIHVzZSAiLiIgZm9yIHRoZSBjdXJyZW50IHByb2plY3QKICAtLW1vZGVscyAgICAgICAgICAgIFNob3cgbW9kZWwgdXNhZ2UKICAtLXRvb2xzICAgICAgICAgICAgIFNob3cgdG9vbCByZWxpYWJpbGl0eQogIC0tY29zdCAgICAgICAgICAgICAgU2hvdyBjb3N0IGFuZCB0b2tlbiBkZXRhaWxzCiAgLS1mdWxsICAgICAgICAgICAgICBTaG93IGV2ZXJ5IGRldGFpbGVkIHNlY3Rpb24KICAtLWxpbWl0IGludGVnZXIgICAgIE51bWJlciBvZiByb3dzIGluIGRldGFpbGVkIHNlY3Rpb25zCiAgLS1qc29uICAgICAgICAgICAgICBPdXRwdXQgc3RhdGlzdGljcyBhcyBKU09OCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLWxpbWl0OiAiYWJjIi4gRXhwZWN0ZWQgYSBzdHJpbmcgcmVwcmVzZW50aW5nIGEgZmluaXRlIG51bWJlcgo=",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5600
+      },
+      {
+        "id": "session-list-zero-max",
+        "argv": [
+          "session",
+          "list",
+          "--max-count",
+          "0"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBMaXN0IHRvcC1sZXZlbCBzZXNzaW9ucyBpbiB0aGUgY3VycmVudCBwcm9qZWN0LCBuZXdlc3QgZmlyc3QKClVTQUdFCiAgb3BlbmNvZGUgc2Vzc2lvbiBsaXN0IFtmbGFnc10KCkZMQUdTCiAgLS1zdGFuZGFsb25lICAgICAgICAgICAgICAgUnVuIHdpdGggYSBwcml2YXRlIHNlcnZlciBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLXNlcnZlciBzdHJpbmcgICAgICAgICAgICBDb25uZWN0IHRvIGEgc2VydmVyIFVSTCBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLW1heC1jb3VudCwgLW4gaW50ZWdlciAgICBMaW1pdCB0byBOIG1vc3QgcmVjZW50IHNlc3Npb25zIChkZWZhdWx0OiAxMDApCiAgLS1mb3JtYXQgY2hvaWNlICAgICAgICAgICAgT3V0cHV0IGZvcm1hdCAoY2hvaWNlczogdGFibGUsIGpzb24pCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLW1heC1jb3VudDogIjAiLiBFeHBlY3RlZDogU2NoZW1hIHZhbGlkYXRpb24gZmFpbGVkOiBFeHBlY3RlZCBhIHZhbHVlIGdyZWF0ZXIgdGhhbiBvciBlcXVhbCB0byAxCg==",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5373
+      },
+      {
+        "id": "session-list-invalid-format",
+        "argv": [
+          "session",
+          "list",
+          "--format",
+          "m0l-invalid"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBMaXN0IHRvcC1sZXZlbCBzZXNzaW9ucyBpbiB0aGUgY3VycmVudCBwcm9qZWN0LCBuZXdlc3QgZmlyc3QKClVTQUdFCiAgb3BlbmNvZGUgc2Vzc2lvbiBsaXN0IFtmbGFnc10KCkZMQUdTCiAgLS1zdGFuZGFsb25lICAgICAgICAgICAgICAgUnVuIHdpdGggYSBwcml2YXRlIHNlcnZlciBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLXNlcnZlciBzdHJpbmcgICAgICAgICAgICBDb25uZWN0IHRvIGEgc2VydmVyIFVSTCBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLW1heC1jb3VudCwgLW4gaW50ZWdlciAgICBMaW1pdCB0byBOIG1vc3QgcmVjZW50IHNlc3Npb25zIChkZWZhdWx0OiAxMDApCiAgLS1mb3JtYXQgY2hvaWNlICAgICAgICAgICAgT3V0cHV0IGZvcm1hdCAoY2hvaWNlczogdGFibGUsIGpzb24pCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLWZvcm1hdDogIm0wbC1pbnZhbGlkIi4gRXhwZWN0ZWQ6ICJ0YWJsZSIgfCAianNvbiIK",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5477
+      },
+      {
+        "id": "session-delete-missing-id",
+        "argv": [
+          "session",
+          "delete"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBEZWxldGUgYSBzZXNzaW9uIGFuZCBpdHMgY2hpbGQgc2Vzc2lvbnMKClVTQUdFCiAgb3BlbmNvZGUgc2Vzc2lvbiBkZWxldGUgW2ZsYWdzXSA8c2Vzc2lvbklEPgoKQVJHVU1FTlRTCiAgc2Vzc2lvbklEIHN0cmluZyAgICBTZXNzaW9uIElEIHRvIGRlbGV0ZQoKRkxBR1MKICAtLXN0YW5kYWxvbmUgICAgICAgUnVuIHdpdGggYSBwcml2YXRlIHNlcnZlciBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLXNlcnZlciBzdHJpbmcgICAgQ29ubmVjdCB0byBhIHNlcnZlciBVUkwgaW5zdGVhZCBvZiB0aGUgYmFja2dyb3VuZCBzZXJ2aWNlCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgTWlzc2luZyByZXF1aXJlZCBhcmd1bWVudDogc2Vzc2lvbklECg==",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5321
+      },
+      {
+        "id": "session-import-missing-file",
+        "argv": [
+          "session",
+          "import"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBJbXBvcnQgc2Vzc2lvbiBkYXRhIGZyb20gYSBKU09OIGZpbGUgb3IgVVJMCgpVU0FHRQogIG9wZW5jb2RlIHNlc3Npb24gaW1wb3J0IFtmbGFnc10gPGZpbGU+CgpBUkdVTUVOVFMKICBmaWxlIHN0cmluZyAgICBKU09OIGZpbGUgb3IgVVJMIHRvIGltcG9ydAoKRkxBR1MKICAtLXN0YW5kYWxvbmUgICAgICAgICAgUnVuIHdpdGggYSBwcml2YXRlIHNlcnZlciBpbnN0ZWFkIG9mIHRoZSBiYWNrZ3JvdW5kIHNlcnZpY2UKICAtLXNlcnZlciBzdHJpbmcgICAgICAgQ29ubmVjdCB0byBhIHNlcnZlciBVUkwgaW5zdGVhZCBvZiB0aGUgYmFja2dyb3VuZCBzZXJ2aWNlCiAgLS1kaXJlY3Rvcnkgc3RyaW5nICAgIERpcmVjdG9yeSBpbiB3aGljaCB0byBpbXBvcnQgdGhlIHNlc3Npb24KCkdMT0JBTCBGTEFHUwogIC0taGVscCwgLWggICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyBoZWxwIGluZm9ybWF0aW9uCiAgLS12ZXJzaW9uLCAtdiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTaG93IHZlcnNpb24gaW5mb3JtYXRpb24KICAtLXdpemFyZCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFN0YXJ0IHdpemFyZCBtb2RlIGZvciBhIGNvbW1hbmQKICAtLWNvbXBsZXRpb25zIDxiYXNofHpzaHxmaXNofHNoPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFByaW50IHNoZWxsIGNvbXBsZXRpb24gc2NyaXB0IChjaG9pY2VzOiBiYXNoLCB6c2gsIGZpc2gsIHNoKQogIC0tbG9nLWxldmVsIDxhbGx8dHJhY2V8ZGVidWd8aW5mb3x3YXJufHdhcm5pbmd8ZXJyb3J8ZmF0YWx8bm9uZT4gICAgU2V0cyB0aGUgbWluaW11bSBsb2cgbGV2ZWwgKGNob2ljZXM6IGFsbCwgdHJhY2UsIGRlYnVnLCBpbmZvLCB3YXJuLCB3YXJuaW5nLCBlcnJvciwgZmF0YWwsIG5vbmUpCiAgLS1wcmludC1sb2dzICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBsb2dzIHRvIHN0ZGVyciAoc2VydmVyIGxvZ3MgcmVxdWlyZSAtLXN0YW5kYWxvbmUpCg==",
+        "stderr_base64": "CkVSUk9SCiAgTWlzc2luZyByZXF1aXJlZCBhcmd1bWVudDogZmlsZQo=",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5426
+      },
+      {
+        "id": "pair-missing-url",
+        "argv": [
+          "pair",
+          "--url"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBTaG93IHNlcnZlciBwYWlyaW5nIGluZm9ybWF0aW9uCgpVU0FHRQogIG9wZW5jb2RlIHBhaXIgW2ZsYWdzXQoKRkxBR1MKICAtLXVybCBzdHJpbmcgICAgQWR2ZXJ0aXNlIGFuIGV4dGVybmFsIEhUVFAoUykgc2VydmVyIFVSTCBpbiB0aGUgcGFpcmluZyBRUiBjb2RlCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgTWlzc2luZyB2YWx1ZSBmb3IgZmxhZyAtLXVybC4gRXhwZWN0ZWQ6IHN0cmluZwo=",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5442
+      },
+      {
+        "id": "pair-malformed-url",
+        "argv": [
+          "pair",
+          "--url",
+          "m0l-invalid"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBTaG93IHNlcnZlciBwYWlyaW5nIGluZm9ybWF0aW9uCgpVU0FHRQogIG9wZW5jb2RlIHBhaXIgW2ZsYWdzXQoKRkxBR1MKICAtLXVybCBzdHJpbmcgICAgQWR2ZXJ0aXNlIGFuIGV4dGVybmFsIEhUVFAoUykgc2VydmVyIFVSTCBpbiB0aGUgcGFpcmluZyBRUiBjb2RlCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLXVybDogIm0wbC1pbnZhbGlkIi4gRXhwZWN0ZWQgYW4gSFRUUChTKSBzZXJ2ZXIgVVJMIHdpdGhvdXQgY3JlZGVudGlhbHMsIHF1ZXJ5IHBhcmFtZXRlcnMsIG9yIGEgZnJhZ21lbnQK",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5435
+      },
+      {
+        "id": "pair-invalid-scheme",
+        "argv": [
+          "pair",
+          "--url",
+          "ftp://example.invalid"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBTaG93IHNlcnZlciBwYWlyaW5nIGluZm9ybWF0aW9uCgpVU0FHRQogIG9wZW5jb2RlIHBhaXIgW2ZsYWdzXQoKRkxBR1MKICAtLXVybCBzdHJpbmcgICAgQWR2ZXJ0aXNlIGFuIGV4dGVybmFsIEhUVFAoUykgc2VydmVyIFVSTCBpbiB0aGUgcGFpcmluZyBRUiBjb2RlCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLXVybDogImZ0cDovL2V4YW1wbGUuaW52YWxpZCIuIEV4cGVjdGVkIGFuIEhUVFAoUykgc2VydmVyIFVSTCB3aXRob3V0IGNyZWRlbnRpYWxzLCBxdWVyeSBwYXJhbWV0ZXJzLCBvciBhIGZyYWdtZW50Cg==",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5402
+      },
+      {
+        "id": "pair-credentials",
+        "argv": [
+          "pair",
+          "--url",
+          "https://user:pass@example.invalid"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBTaG93IHNlcnZlciBwYWlyaW5nIGluZm9ybWF0aW9uCgpVU0FHRQogIG9wZW5jb2RlIHBhaXIgW2ZsYWdzXQoKRkxBR1MKICAtLXVybCBzdHJpbmcgICAgQWR2ZXJ0aXNlIGFuIGV4dGVybmFsIEhUVFAoUykgc2VydmVyIFVSTCBpbiB0aGUgcGFpcmluZyBRUiBjb2RlCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLXVybDogImh0dHBzOi8vdXNlcjpwYXNzQGV4YW1wbGUuaW52YWxpZCIuIEV4cGVjdGVkIGFuIEhUVFAoUykgc2VydmVyIFVSTCB3aXRob3V0IGNyZWRlbnRpYWxzLCBxdWVyeSBwYXJhbWV0ZXJzLCBvciBhIGZyYWdtZW50Cg==",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5445
+      },
+      {
+        "id": "pair-query",
+        "argv": [
+          "pair",
+          "--url",
+          "https://example.invalid/?x=1"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBTaG93IHNlcnZlciBwYWlyaW5nIGluZm9ybWF0aW9uCgpVU0FHRQogIG9wZW5jb2RlIHBhaXIgW2ZsYWdzXQoKRkxBR1MKICAtLXVybCBzdHJpbmcgICAgQWR2ZXJ0aXNlIGFuIGV4dGVybmFsIEhUVFAoUykgc2VydmVyIFVSTCBpbiB0aGUgcGFpcmluZyBRUiBjb2RlCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLXVybDogImh0dHBzOi8vZXhhbXBsZS5pbnZhbGlkLz94PTEiLiBFeHBlY3RlZCBhbiBIVFRQKFMpIHNlcnZlciBVUkwgd2l0aG91dCBjcmVkZW50aWFscywgcXVlcnkgcGFyYW1ldGVycywgb3IgYSBmcmFnbWVudAo=",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5381
+      },
+      {
+        "id": "pair-fragment",
+        "argv": [
+          "pair",
+          "--url",
+          "https://example.invalid/#x"
+        ],
+        "qualification": "unproven",
+        "stdout_base64": "REVTQ1JJUFRJT04KICBTaG93IHNlcnZlciBwYWlyaW5nIGluZm9ybWF0aW9uCgpVU0FHRQogIG9wZW5jb2RlIHBhaXIgW2ZsYWdzXQoKRkxBR1MKICAtLXVybCBzdHJpbmcgICAgQWR2ZXJ0aXNlIGFuIGV4dGVybmFsIEhUVFAoUykgc2VydmVyIFVSTCBpbiB0aGUgcGFpcmluZyBRUiBjb2RlCgpHTE9CQUwgRkxBR1MKICAtLWhlbHAsIC1oICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFNob3cgaGVscCBpbmZvcm1hdGlvbgogIC0tdmVyc2lvbiwgLXYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyB2ZXJzaW9uIGluZm9ybWF0aW9uCiAgLS13aXphcmQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTdGFydCB3aXphcmQgbW9kZSBmb3IgYSBjb21tYW5kCiAgLS1jb21wbGV0aW9ucyA8YmFzaHx6c2h8ZmlzaHxzaD4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBzaGVsbCBjb21wbGV0aW9uIHNjcmlwdCAoY2hvaWNlczogYmFzaCwgenNoLCBmaXNoLCBzaCkKICAtLWxvZy1sZXZlbCA8YWxsfHRyYWNlfGRlYnVnfGluZm98d2Fybnx3YXJuaW5nfGVycm9yfGZhdGFsfG5vbmU+ICAgIFNldHMgdGhlIG1pbmltdW0gbG9nIGxldmVsIChjaG9pY2VzOiBhbGwsIHRyYWNlLCBkZWJ1ZywgaW5mbywgd2Fybiwgd2FybmluZywgZXJyb3IsIGZhdGFsLCBub25lKQogIC0tcHJpbnQtbG9ncyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgUHJpbnQgbG9ncyB0byBzdGRlcnIgKHNlcnZlciBsb2dzIHJlcXVpcmUgLS1zdGFuZGFsb25lKQo=",
+        "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLXVybDogImh0dHBzOi8vZXhhbXBsZS5pbnZhbGlkLyN4Ii4gRXhwZWN0ZWQgYW4gSFRUUChTKSBzZXJ2ZXIgVVJMIHdpdGhvdXQgY3JlZGVudGlhbHMsIHF1ZXJ5IHBhcmFtZXRlcnMsIG9yIGEgZnJhZ21lbnQK",
+        "exit_code": 1,
+        "signal": null,
+        "timed_out": false,
+        "output_limited": false,
+        "elapsed_ms": 5407
+      }
+    ],
+    "cleanup": {
+      "processes": [
+        {
+          "pid": 504031,
+          "start_identity": "8553363",
+          "stopped": true
+        },
+        {
+          "pid": 504032,
+          "start_identity": "8553381",
+          "stopped": true
+        },
+        {
+          "pid": 504035,
+          "start_identity": "8554005",
+          "stopped": true
+        },
+        {
+          "pid": 504036,
+          "start_identity": "8554006",
+          "stopped": true
+        },
+        {
+          "pid": 504038,
+          "start_identity": "8554007",
+          "stopped": true
+        },
+        {
+          "pid": 504039,
+          "start_identity": "8554030",
+          "stopped": true
+        },
+        {
+          "pid": 504040,
+          "start_identity": "8554030",
+          "stopped": true
+        },
+        {
+          "pid": 504042,
+          "start_identity": "8554048",
+          "stopped": true
+        },
+        {
+          "pid": 504043,
+          "start_identity": "8554048",
+          "stopped": true
+        },
+        {
+          "pid": 504044,
+          "start_identity": "8554049",
+          "stopped": true
+        },
+        {
+          "pid": 504045,
+          "start_identity": "8554057",
+          "stopped": true
+        },
+        {
+          "pid": 504051,
+          "start_identity": "8555560",
+          "stopped": true
+        },
+        {
+          "pid": 504052,
+          "start_identity": "8555560",
+          "stopped": true
+        },
+        {
+          "pid": 504053,
+          "start_identity": "8555562",
+          "stopped": true
+        },
+        {
+          "pid": 504074,
+          "start_identity": "8556132",
+          "stopped": true
+        },
+        {
+          "pid": 504075,
+          "start_identity": "8556133",
+          "stopped": true
+        },
+        {
+          "pid": 504076,
+          "start_identity": "8556134",
+          "stopped": true
+        },
+        {
+          "pid": 504109,
+          "start_identity": "8556687",
+          "stopped": true
+        },
+        {
+          "pid": 504110,
+          "start_identity": "8556687",
+          "stopped": true
+        },
+        {
+          "pid": 504111,
+          "start_identity": "8556689",
+          "stopped": true
+        },
+        {
+          "pid": 504127,
+          "start_identity": "8557218",
+          "stopped": true
+        },
+        {
+          "pid": 504128,
+          "start_identity": "8557219",
+          "stopped": true
+        },
+        {
+          "pid": 504129,
+          "start_identity": "8557220",
+          "stopped": true
+        },
+        {
+          "pid": 504145,
+          "start_identity": "8557756",
+          "stopped": true
+        },
+        {
+          "pid": 504146,
+          "start_identity": "8557757",
+          "stopped": true
+        },
+        {
+          "pid": 504147,
+          "start_identity": "8557758",
+          "stopped": true
+        },
+        {
+          "pid": 504164,
+          "start_identity": "8558292",
+          "stopped": true
+        },
+        {
+          "pid": 504165,
+          "start_identity": "8558292",
+          "stopped": true
+        },
+        {
+          "pid": 504166,
+          "start_identity": "8558294",
+          "stopped": true
+        },
+        {
+          "pid": 504187,
+          "start_identity": "8558829",
+          "stopped": true
+        },
+        {
+          "pid": 504188,
+          "start_identity": "8558829",
+          "stopped": true
+        },
+        {
+          "pid": 504189,
+          "start_identity": "8558831",
+          "stopped": true
+        },
+        {
+          "pid": 504207,
+          "start_identity": "8559372",
+          "stopped": true
+        },
+        {
+          "pid": 504208,
+          "start_identity": "8559372",
+          "stopped": true
+        },
+        {
+          "pid": 504209,
+          "start_identity": "8559374",
+          "stopped": true
+        },
+        {
+          "pid": 504225,
+          "start_identity": "8559909",
+          "stopped": true
+        },
+        {
+          "pid": 504226,
+          "start_identity": "8559909",
+          "stopped": true
+        },
+        {
+          "pid": 504227,
+          "start_identity": "8559911",
+          "stopped": true
+        },
+        {
+          "pid": 504242,
+          "start_identity": "8560446",
+          "stopped": true
+        },
+        {
+          "pid": 504243,
+          "start_identity": "8560446",
+          "stopped": true
+        },
+        {
+          "pid": 504244,
+          "start_identity": "8560448",
+          "stopped": true
+        },
+        {
+          "pid": 504259,
+          "start_identity": "8560981",
+          "stopped": true
+        },
+        {
+          "pid": 504260,
+          "start_identity": "8560981",
+          "stopped": true
+        },
+        {
+          "pid": 504261,
+          "start_identity": "8560982",
+          "stopped": true
+        },
+        {
+          "pid": 504277,
+          "start_identity": "8561518",
+          "stopped": true
+        },
+        {
+          "pid": 504278,
+          "start_identity": "8561518",
+          "stopped": true
+        },
+        {
+          "pid": 504279,
+          "start_identity": "8561519",
+          "stopped": true
+        },
+        {
+          "pid": 504298,
+          "start_identity": "8562051",
+          "stopped": true
+        },
+        {
+          "pid": 504299,
+          "start_identity": "8562052",
+          "stopped": true
+        },
+        {
+          "pid": 504300,
+          "start_identity": "8562053",
+          "stopped": true
+        },
+        {
+          "pid": 504315,
+          "start_identity": "8562592",
+          "stopped": true
+        },
+        {
+          "pid": 504316,
+          "start_identity": "8562593",
+          "stopped": true
+        },
+        {
+          "pid": 504317,
+          "start_identity": "8562594",
+          "stopped": true
+        },
+        {
+          "pid": 504332,
+          "start_identity": "8563124",
+          "stopped": true
+        },
+        {
+          "pid": 504333,
+          "start_identity": "8563124",
+          "stopped": true
+        },
+        {
+          "pid": 504334,
+          "start_identity": "8563126",
+          "stopped": true
+        },
+        {
+          "pid": 504351,
+          "start_identity": "8563664",
+          "stopped": true
+        },
+        {
+          "pid": 504352,
+          "start_identity": "8563665",
+          "stopped": true
+        },
+        {
+          "pid": 504353,
+          "start_identity": "8563666",
+          "stopped": true
+        },
+        {
+          "pid": 504371,
+          "start_identity": "8564199",
+          "stopped": true
+        },
+        {
+          "pid": 504372,
+          "start_identity": "8564200",
+          "stopped": true
+        },
+        {
+          "pid": 504373,
+          "start_identity": "8564201",
+          "stopped": true
+        },
+        {
+          "pid": 504395,
+          "start_identity": "8564741",
+          "stopped": true
+        },
+        {
+          "pid": 504396,
+          "start_identity": "8564742",
+          "stopped": true
+        },
+        {
+          "pid": 504397,
+          "start_identity": "8564743",
+          "stopped": true
+        },
+        {
+          "pid": 504425,
+          "start_identity": "8565301",
+          "stopped": true
+        },
+        {
+          "pid": 504426,
+          "start_identity": "8565302",
+          "stopped": true
+        },
+        {
+          "pid": 504427,
+          "start_identity": "8565303",
+          "stopped": true
+        },
+        {
+          "pid": 504443,
+          "start_identity": "8565839",
+          "stopped": true
+        },
+        {
+          "pid": 504444,
+          "start_identity": "8565840",
+          "stopped": true
+        },
+        {
+          "pid": 504445,
+          "start_identity": "8565841",
+          "stopped": true
+        },
+        {
+          "pid": 504462,
+          "start_identity": "8566387",
+          "stopped": true
+        },
+        {
+          "pid": 504463,
+          "start_identity": "8566387",
+          "stopped": true
+        },
+        {
+          "pid": 504464,
+          "start_identity": "8566389",
+          "stopped": true
+        },
+        {
+          "pid": 504480,
+          "start_identity": "8566919",
+          "stopped": true
+        },
+        {
+          "pid": 504481,
+          "start_identity": "8566920",
+          "stopped": true
+        },
+        {
+          "pid": 504482,
+          "start_identity": "8566921",
+          "stopped": true
+        },
+        {
+          "pid": 504502,
+          "start_identity": "8567462",
+          "stopped": true
+        },
+        {
+          "pid": 504503,
+          "start_identity": "8567463",
+          "stopped": true
+        },
+        {
+          "pid": 504504,
+          "start_identity": "8567464",
+          "stopped": true
+        },
+        {
+          "pid": 504525,
+          "start_identity": "8568007",
+          "stopped": true
+        },
+        {
+          "pid": 504526,
+          "start_identity": "8568007",
+          "stopped": true
+        },
+        {
+          "pid": 504527,
+          "start_identity": "8568008",
+          "stopped": true
+        },
+        {
+          "pid": 504544,
+          "start_identity": "8568550",
+          "stopped": true
+        },
+        {
+          "pid": 504545,
+          "start_identity": "8568551",
+          "stopped": true
+        },
+        {
+          "pid": 504546,
+          "start_identity": "8568552",
+          "stopped": true
+        },
+        {
+          "pid": 504560,
+          "start_identity": "8569091",
+          "stopped": true
+        },
+        {
+          "pid": 504561,
+          "start_identity": "8569091",
+          "stopped": true
+        },
+        {
+          "pid": 504562,
+          "start_identity": "8569093",
+          "stopped": true
+        },
+        {
+          "pid": 504579,
+          "start_identity": "8569635",
+          "stopped": true
+        },
+        {
+          "pid": 504580,
+          "start_identity": "8569636",
+          "stopped": true
+        },
+        {
+          "pid": 504581,
+          "start_identity": "8569637",
+          "stopped": true
+        },
+        {
+          "pid": 504596,
+          "start_identity": "8570174",
+          "stopped": true
+        },
+        {
+          "pid": 504597,
+          "start_identity": "8570174",
+          "stopped": true
+        },
+        {
+          "pid": 504598,
+          "start_identity": "8570176",
+          "stopped": true
+        }
+      ],
+      "owned_paths": [
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/controls",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/controls/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/controls/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/controls/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/controls/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/dependency-alias",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-pair",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-pair/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-pair/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-pair/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-pair/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-root",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-root/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-root/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-root/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-root/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-run/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-run/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-run/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-run/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-session-list",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-session-list/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-session-list/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-session-list/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-session-list/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-stats",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-stats/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-stats/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-stats/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-stats/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-update",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-update/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-update/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-update/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-update/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-upgrade",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-upgrade/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-upgrade/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-upgrade/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/help-upgrade/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-credentials",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-credentials/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-credentials/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-credentials/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-credentials/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-fragment",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-fragment/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-fragment/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-fragment/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-fragment/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-invalid-scheme",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-invalid-scheme/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-invalid-scheme/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-invalid-scheme/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-invalid-scheme/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-malformed-url",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-malformed-url/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-malformed-url/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-malformed-url/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-malformed-url/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-missing-url",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-missing-url/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-missing-url/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-missing-url/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-missing-url/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-query",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-query/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-query/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-query/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/pair-query/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/root-missing-session",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/root-missing-session/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/root-missing-session/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/root-missing-session/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/root-missing-session/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/root-unknown-flag",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/root-unknown-flag/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/root-unknown-flag/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/root-unknown-flag/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/root-unknown-flag/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/run-invalid-format",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/run-invalid-format/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/run-invalid-format/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/run-invalid-format/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/run-invalid-format/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-delete-missing-id",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-delete-missing-id/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-delete-missing-id/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-delete-missing-id/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-delete-missing-id/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-import-missing-file",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-import-missing-file/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-import-missing-file/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-import-missing-file/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-import-missing-file/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-list-invalid-format",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-list-invalid-format/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-list-invalid-format/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-list-invalid-format/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-list-invalid-format/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-list-zero-max",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-list-zero-max/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-list-zero-max/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-list-zero-max/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/session-list-zero-max/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/source",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-high-year",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-high-year/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-high-year/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-high-year/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-high-year/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-low-year",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-low-year/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-low-year/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-low-year/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-low-year/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-negative-days",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-negative-days/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-negative-days/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-negative-days/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-negative-days/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-noninteger-limit",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-noninteger-limit/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-noninteger-limit/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-noninteger-limit/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-noninteger-limit/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-zero-limit",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-zero-limit/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-zero-limit/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-zero-limit/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/stats-zero-limit/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/update-invalid-method",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/update-invalid-method/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/update-invalid-method/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/update-invalid-method/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/update-invalid-method/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/upgrade-invalid-method",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/upgrade-invalid-method/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/upgrade-invalid-method/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/upgrade-invalid-method/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/upgrade-invalid-method/tmp",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/upgrade-missing-method",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/upgrade-missing-method/home",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/upgrade-missing-method/run",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/upgrade-missing-method/sandbox",
+          "removed": true
+        },
+        {
+          "path": "/tmp/opencode-m0l-tf6ag3dp/upgrade-missing-method/tmp",
+          "removed": true
+        }
+      ],
+      "complete": true
+    },
+    "limitations": [
+      "phase1_raw_capture_only",
+      "all_cli_outcomes_unproven_until_phase2_adjudication",
+      "thirdparty_transitive_file_content_not_fully_qualified",
+      "no_handler_or_runtime_parity_claim",
+      "m0l_qualification_remains_open",
+      "full_m0_remains_open"
+    ]
+  },
+  "expectations": {
+    "path": "rust/e2e/fixtures/m0l-phase2-expectations.json",
+    "sha256": "4860c8570a3f567496775a728b05eb622b85314039dca0aa346b75eb66951cc8",
+    "origin": "independently derived public contract; no captured-output snapshots"
+  },
+  "tests": {
+    "path": "rust/e2e/test_m0l_cli_adjudication.py",
+    "sha256": "909b9a239b428303b6a8dcaa9bb315f699ce05d830627457928015bedd5adbb1",
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 0.862,
+    "log_sha256": "ea26b6b057d707ed95cdf95fb0f1daef082231098ea7be890381c32ac5560d2a",
+    "proof_sha256": "ae04d5f8861ecd7e3c326c47fa8a03e3de7b788c9aed8d99b4d4b8ef4ba50134",
+    "phase1_sources_preserved": true,
+    "inputs_unchanged": true
+  },
+  "canonical_check": {
+    "exit_code": 0,
+    "seconds": 4.477,
+    "proof_sha256": "3b9b8e279ca95efb12b2dee9c9024825db10707235a0990a4e7826954749a475"
+  },
+  "review": {
+    "status": "CLEAR",
+    "scope": "M0L09-13 selected 28-case reference CLI profile",
+    "blocking_findings": 0,
+    "read_only_independent_review": true
+  },
+  "results": [
+    {
+      "id": "help-root",
+      "argv": [
+        "--help"
+      ],
+      "declaration_owner": "cli:$",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 0,
+        "stdout_all": [
+          "upgrade",
+          "update",
+          "uninstall",
+          "acp",
+          "api",
+          "debug",
+          "auth",
+          "mcp",
+          "plugin",
+          "models",
+          "stats",
+          "mini",
+          "run",
+          "session",
+          "service",
+          "reload",
+          "pair",
+          "serve",
+          "--standalone",
+          "--server",
+          "--auto",
+          "--continue",
+          "--session",
+          "--prompt",
+          "-c",
+          "-s",
+          "--help",
+          "-h",
+          "--version",
+          "-v",
+          "--wizard",
+          "--completions",
+          "--log-level",
+          "--print-logs"
+        ],
+        "stdout_regex": [],
+        "stdout_forbidden": [
+          "--yolo",
+          "--dangerously-skip-permissions"
+        ],
+        "stderr_heading": false,
+        "diagnostic_groups": [],
+        "usage_path": [
+          "opencode"
+        ],
+        "usage": "opencode <subcommand> [flags] [<directory>]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "help-upgrade",
+      "argv": [
+        "upgrade",
+        "--help"
+      ],
+      "declaration_owner": "cli:upgrade",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 0,
+        "stdout_all": [
+          "upgrade",
+          "target",
+          "--method",
+          "-m",
+          "curl",
+          "npm",
+          "pnpm",
+          "bun",
+          "yarn",
+          "vp",
+          "brew",
+          "--help",
+          "-h",
+          "--version",
+          "-v",
+          "--wizard",
+          "--completions",
+          "--log-level",
+          "--print-logs"
+        ],
+        "stdout_regex": [],
+        "stdout_forbidden": [
+          "--yolo",
+          "--dangerously-skip-permissions"
+        ],
+        "stderr_heading": false,
+        "diagnostic_groups": [],
+        "usage_path": [
+          "opencode",
+          "upgrade"
+        ],
+        "usage": "opencode upgrade [flags] [<target>]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "help-update",
+      "argv": [
+        "update",
+        "--help"
+      ],
+      "declaration_owner": "cli:upgrade",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 0,
+        "stdout_all": [
+          "upgrade",
+          "target",
+          "--method",
+          "-m",
+          "curl",
+          "npm",
+          "pnpm",
+          "bun",
+          "yarn",
+          "vp",
+          "brew",
+          "--help",
+          "-h",
+          "--version",
+          "-v",
+          "--wizard",
+          "--completions",
+          "--log-level",
+          "--print-logs"
+        ],
+        "stdout_regex": [],
+        "stdout_forbidden": [
+          "--yolo",
+          "--dangerously-skip-permissions"
+        ],
+        "stderr_heading": false,
+        "diagnostic_groups": [],
+        "usage_path": [
+          "opencode",
+          "upgrade"
+        ],
+        "usage": "opencode upgrade [flags] [<target>]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "help-run",
+      "argv": [
+        "run",
+        "--help"
+      ],
+      "declaration_owner": "cli:run",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 0,
+        "stdout_all": [
+          "run",
+          "message",
+          "--standalone",
+          "--server",
+          "--continue",
+          "--session",
+          "--fork",
+          "--model",
+          "--agent",
+          "--format",
+          "--file",
+          "--title",
+          "--thinking",
+          "--auto",
+          "-c",
+          "-s",
+          "-m",
+          "-f",
+          "default",
+          "json",
+          "--help",
+          "-h",
+          "--version",
+          "-v",
+          "--wizard",
+          "--completions",
+          "--log-level",
+          "--print-logs"
+        ],
+        "stdout_regex": [],
+        "stdout_forbidden": [
+          "--yolo",
+          "--dangerously-skip-permissions"
+        ],
+        "stderr_heading": false,
+        "diagnostic_groups": [],
+        "usage_path": [
+          "opencode",
+          "run"
+        ],
+        "usage": "opencode run [flags] [<message...>]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "help-stats",
+      "argv": [
+        "stats",
+        "--help"
+      ],
+      "declaration_owner": "cli:stats",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 0,
+        "stdout_all": [
+          "stats",
+          "--standalone",
+          "--server",
+          "--days",
+          "--year",
+          "--all",
+          "--project",
+          "--models",
+          "--tools",
+          "--cost",
+          "--full",
+          "--limit",
+          "--json",
+          "--help",
+          "-h",
+          "--version",
+          "-v",
+          "--wizard",
+          "--completions",
+          "--log-level",
+          "--print-logs"
+        ],
+        "stdout_regex": [],
+        "stdout_forbidden": [
+          "--yolo",
+          "--dangerously-skip-permissions"
+        ],
+        "stderr_heading": false,
+        "diagnostic_groups": [],
+        "usage_path": [
+          "opencode",
+          "stats"
+        ],
+        "usage": "opencode stats [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "help-session-list",
+      "argv": [
+        "session",
+        "list",
+        "--help"
+      ],
+      "declaration_owner": "cli:session/list",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 0,
+        "stdout_all": [
+          "session list",
+          "--standalone",
+          "--server",
+          "--max-count",
+          "-n",
+          "--format",
+          "table",
+          "json",
+          "--help",
+          "-h",
+          "--version",
+          "-v",
+          "--wizard",
+          "--completions",
+          "--log-level",
+          "--print-logs"
+        ],
+        "stdout_regex": [],
+        "stdout_forbidden": [
+          "--yolo",
+          "--dangerously-skip-permissions"
+        ],
+        "stderr_heading": false,
+        "diagnostic_groups": [],
+        "usage_path": [
+          "opencode",
+          "session",
+          "list"
+        ],
+        "usage": "opencode session list [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "help-pair",
+      "argv": [
+        "pair",
+        "--help"
+      ],
+      "declaration_owner": "cli:pair",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 0,
+        "stdout_all": [
+          "pair",
+          "--url",
+          "--help",
+          "-h",
+          "--version",
+          "-v",
+          "--wizard",
+          "--completions",
+          "--log-level",
+          "--print-logs"
+        ],
+        "stdout_regex": [
+          "http\\s*\\(s\\)"
+        ],
+        "stdout_forbidden": [
+          "--yolo",
+          "--dangerously-skip-permissions"
+        ],
+        "stderr_heading": false,
+        "diagnostic_groups": [],
+        "usage_path": [
+          "opencode",
+          "pair"
+        ],
+        "usage": "opencode pair [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "root-unknown-flag",
+      "argv": [
+        "--m0l-invalid-option"
+      ],
+      "declaration_owner": "cli:$",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "unrecognized",
+            "--m0l-invalid-option",
+            "opencode"
+          ]
+        ],
+        "usage_path": [
+          "opencode"
+        ],
+        "usage": "opencode <subcommand> [flags] [<directory>]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "root-missing-session",
+      "argv": [
+        "--session"
+      ],
+      "declaration_owner": "cli:$",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "missing value for flag",
+            "--session",
+            "expected",
+            "string"
+          ]
+        ],
+        "usage_path": [
+          "opencode"
+        ],
+        "usage": "opencode <subcommand> [flags] [<directory>]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "upgrade-invalid-method",
+      "argv": [
+        "upgrade",
+        "--method",
+        "m0l-invalid"
+      ],
+      "declaration_owner": "cli:upgrade",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--method",
+            "\"m0l-invalid\"",
+            "curl",
+            "npm",
+            "pnpm",
+            "bun",
+            "yarn",
+            "vp",
+            "brew"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "upgrade"
+        ],
+        "usage": "opencode upgrade [flags] [<target>]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "update-invalid-method",
+      "argv": [
+        "update",
+        "--method",
+        "m0l-invalid"
+      ],
+      "declaration_owner": "cli:upgrade",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--method",
+            "\"m0l-invalid\"",
+            "curl",
+            "npm",
+            "pnpm",
+            "bun",
+            "yarn",
+            "vp",
+            "brew"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "upgrade"
+        ],
+        "usage": "opencode upgrade [flags] [<target>]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "upgrade-missing-method",
+      "argv": [
+        "upgrade",
+        "--method"
+      ],
+      "declaration_owner": "cli:upgrade",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "missing value for flag",
+            "--method",
+            "expected",
+            "curl",
+            "npm",
+            "pnpm",
+            "bun",
+            "yarn",
+            "vp",
+            "brew"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "upgrade"
+        ],
+        "usage": "opencode upgrade [flags] [<target>]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "run-invalid-format",
+      "argv": [
+        "run",
+        "--format",
+        "m0l-invalid"
+      ],
+      "declaration_owner": "cli:run",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--format",
+            "\"m0l-invalid\"",
+            "default",
+            "json"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "run"
+        ],
+        "usage": "opencode run [flags] [<message...>]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "stats-negative-days",
+      "argv": [
+        "stats",
+        "--days",
+        "-1"
+      ],
+      "declaration_owner": "cli:stats",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "missing value for flag",
+            "--days",
+            "expected",
+            "integer"
+          ],
+          [
+            "unrecognized",
+            "-1",
+            "opencode",
+            "stats"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "stats"
+        ],
+        "usage": "opencode stats [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "stats-zero-limit",
+      "argv": [
+        "stats",
+        "--limit",
+        "0"
+      ],
+      "declaration_owner": "cli:stats",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--limit",
+            "\"0\"",
+            "greater than or equal to 1"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "stats"
+        ],
+        "usage": "opencode stats [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "stats-low-year",
+      "argv": [
+        "stats",
+        "--year",
+        "1969"
+      ],
+      "declaration_owner": "cli:stats",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--year",
+            "\"1969\"",
+            "between 1970 and 9999"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "stats"
+        ],
+        "usage": "opencode stats [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "stats-high-year",
+      "argv": [
+        "stats",
+        "--year",
+        "10000"
+      ],
+      "declaration_owner": "cli:stats",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--year",
+            "\"10000\"",
+            "between 1970 and 9999"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "stats"
+        ],
+        "usage": "opencode stats [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "stats-noninteger-limit",
+      "argv": [
+        "stats",
+        "--limit",
+        "abc"
+      ],
+      "declaration_owner": "cli:stats",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--limit",
+            "\"abc\"",
+            "finite",
+            "number"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "stats"
+        ],
+        "usage": "opencode stats [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "session-list-zero-max",
+      "argv": [
+        "session",
+        "list",
+        "--max-count",
+        "0"
+      ],
+      "declaration_owner": "cli:session/list",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--max-count",
+            "\"0\"",
+            "greater than or equal to 1"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "session",
+          "list"
+        ],
+        "usage": "opencode session list [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "session-list-invalid-format",
+      "argv": [
+        "session",
+        "list",
+        "--format",
+        "m0l-invalid"
+      ],
+      "declaration_owner": "cli:session/list",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--format",
+            "\"m0l-invalid\"",
+            "table",
+            "json"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "session",
+          "list"
+        ],
+        "usage": "opencode session list [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "session-delete-missing-id",
+      "argv": [
+        "session",
+        "delete"
+      ],
+      "declaration_owner": "cli:session/delete",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "missing required argument",
+            "sessionID"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "session",
+          "delete"
+        ],
+        "usage": "opencode session delete [flags] <sessionID>"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "session-import-missing-file",
+      "argv": [
+        "session",
+        "import"
+      ],
+      "declaration_owner": "cli:session/import",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "missing required argument",
+            "file"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "session",
+          "import"
+        ],
+        "usage": "opencode session import [flags] <file>"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "pair-missing-url",
+      "argv": [
+        "pair",
+        "--url"
+      ],
+      "declaration_owner": "cli:pair",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "missing value for flag",
+            "--url",
+            "expected",
+            "string"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "pair"
+        ],
+        "usage": "opencode pair [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "pair-malformed-url",
+      "argv": [
+        "pair",
+        "--url",
+        "m0l-invalid"
+      ],
+      "declaration_owner": "cli:pair",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--url",
+            "\"m0l-invalid\"",
+            "HTTP(S)",
+            "without credentials",
+            "query",
+            "fragment"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "pair"
+        ],
+        "usage": "opencode pair [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "pair-invalid-scheme",
+      "argv": [
+        "pair",
+        "--url",
+        "ftp://example.invalid"
+      ],
+      "declaration_owner": "cli:pair",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--url",
+            "\"ftp://example.invalid\"",
+            "HTTP(S)",
+            "without credentials",
+            "query",
+            "fragment"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "pair"
+        ],
+        "usage": "opencode pair [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "pair-credentials",
+      "argv": [
+        "pair",
+        "--url",
+        "https://user:pass@example.invalid"
+      ],
+      "declaration_owner": "cli:pair",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--url",
+            "\"https://user:pass@example.invalid\"",
+            "HTTP(S)",
+            "without credentials",
+            "query",
+            "fragment"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "pair"
+        ],
+        "usage": "opencode pair [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "pair-query",
+      "argv": [
+        "pair",
+        "--url",
+        "https://example.invalid/?x=1"
+      ],
+      "declaration_owner": "cli:pair",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--url",
+            "\"https://example.invalid/?x=1\"",
+            "HTTP(S)",
+            "without credentials",
+            "query",
+            "fragment"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "pair"
+        ],
+        "usage": "opencode pair [flags]"
+      },
+      "discrepancies": []
+    },
+    {
+      "id": "pair-fragment",
+      "argv": [
+        "pair",
+        "--url",
+        "https://example.invalid/#x"
+      ],
+      "declaration_owner": "cli:pair",
+      "current_owner": "CLI",
+      "target_owner": "Rust CLI",
+      "migration_stage": "M6",
+      "adjudication_passed": true,
+      "reference_qualified": true,
+      "rust_counterpart_qualified": false,
+      "criteria_passed": {
+        "exit_code": 1,
+        "stdout_all": [],
+        "stdout_regex": [],
+        "stdout_forbidden": [],
+        "stderr_heading": true,
+        "diagnostic_groups": [
+          [
+            "invalid value for flag",
+            "--url",
+            "\"https://example.invalid/#x\"",
+            "HTTP(S)",
+            "without credentials",
+            "query",
+            "fragment"
+          ]
+        ],
+        "usage_path": [
+          "opencode",
+          "pair"
+        ],
+        "usage": "opencode pair [flags]"
+      },
+      "discrepancies": []
+    }
+  ],
+  "selected_reference_profile_qualified": true,
+  "raw_phase1_qualification_flags_preserved": true,
+  "full_cli_qualified": false,
+  "full_m0_complete": false,
+  "rust_counterpart_qualified": false,
+  "limitations": [
+    "selected_28_help_and_invalid_argument_cases_only",
+    "separate_minus_one_exercises_lexer_not_days_schema",
+    "valid_handlers_and_positive_schema_bounds_not_exercised",
+    "other_commands_options_config_env_defaults_and_platforms_remain_open",
+    "thirdparty_transitive_content_bounded",
+    "no_native_Rust_CLI_parity_claim"
+  ],
+  "durable_replay": {
+    "exit_code": 0,
+    "tests_passed": 11,
+    "skipped": 0,
+    "seconds": 0.814,
+    "embedded_observation_sha256": "6b7f91014ddae6002d325b317de1661f3925568963337d0c089d316029323faf",
+    "owned_state_removed": true,
+    "application_executed": false,
+    "proof_sha256": "071e594130dda27502daa90a46b16a2544bb2ba61075c0d63faafa56d9469593"
+  },
+  "paths_relative_to": "rust-continuation implementation worktree",
+  "common_criteria_passed": [
+    "exact ordered ID and argv; raw phase1 qualification flags preserved",
+    "valid UTF-8/base64 without ANSI escapes",
+    "nonempty standalone DESCRIPTION, USAGE, FLAGS and GLOBAL FLAGS in every stdout help document",
+    "complete canonical ordered usage with required positional markers; layout whitespace tolerated",
+    "expected exit and stream placement; no signals/timeouts/output limits"
+  ],
+  "relational_criteria_passed": [
+    {
+      "cases": [
+        "help-upgrade",
+        "help-update"
+      ],
+      "criterion": "whole help documents equivalent after layout-whitespace normalization",
+      "passed": true
+    }
+  ]
+}
