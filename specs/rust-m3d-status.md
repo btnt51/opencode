@@ -31,8 +31,10 @@ Current evidence lives in `rust/target/qualification`:
 | Near-limit diagnostic qualification | `retained-near-limit-diagnostics-r4.log` / `near-limit-r4/` |1PASS23.998s;reviewCLEAR;exact900k IDs;truthfulsigkill/-9 vs public-close/0 manifests |
 | Previous near full qualification | `retained-compat-full-near-release-r4.log` |Stopped after5 tests:4PASS/1ERROR;JSONL Agent.kill accidental diagnostics attribute;4ff unchanged;not qualified |
 | Restored JSONL helper | `retained-near-jsonl-affected-r5.log` |2PASS30.363s;full-class reviewCLEAR;a39M3A;4ff unchanged |
-| Latest full retained qualification | `retained-compat-full-near-release-r5.log` and `.exit.json` |FAILED after205 tests:204PASS/1FAIL in4900.327s;17 not executed;M3C after-replacement BUSY witness missing;4ff unchanged |
+| Previous full retained qualification | `retained-compat-full-near-release-r5.log` and `.exit.json` |FAILED after205 tests:204PASS/1FAIL in4900.327s;17 not executed;M3C after-replacement BUSY witness missing;4ff unchanged |
 | Unchanged isolated M3C quota reproduction | `retained-m3c-wait-quota-repro-r1.log` and `.exit.json` |1PASS8.064s;4ff unchanged;full-run failure remains unclassified |
+| Latest full retained qualification | `retained-compat-full-qwait-release-r6.log` and `.exit.json` |FAILED after197 tests:196PASS/1FAIL in4237.492s;25notrun;Retry-After date delay6977 below unsupported fixed7000 bound;4ff stable |
+| Unchanged isolated DateHint reproduction | `retained-m3b-date-hint-repro-r1.log` |1PASS8.314s;original6977 lacks evaluation timestamps;no product verdict |
 | Source/coverage review of M3D01–08 | Final diff from accepted M3C `a54721f885` | No confirmed production defect; cancellation coverage qualified; final evidence review awaits full run |
 
 The earlier full runtime started with the corrected actual-SIGKILL/independent-HTTP-and-JSONL
@@ -216,3 +218,24 @@ Affected static review is CLEAR. Ten public snapshots in
 held roots, independent completion and labeled requests. Earlier r1/r2 diagnostic
 fixture runs failed before valid quota testing and remain preserved. The original
 full-run failure remains unclassified; fresh complete qualification is required.
+
+### HTTP-date fixture correction
+
+The r6 full run is terminal, exit1, not qualified. QWAIT and the near-limit case
+passed; the new failure is the M3B HTTP-date oracle. An absolute target generated
+before dispatch and truncated to seconds need not retain7000ms at classification.
+DATE01–04 require exact header/UTC target, truthful provider/reader/consumer clock
+brackets, derived jitter/cap-aware delay bounds, date dominance, date-arm request
+deltas, cancellation and cleanup. Numeric arms and production4ff remain unchanged.
+Focused timing runs and affected read-only review precede any fresh full run.
+Earlier6977ms cannot be classified precisely without its missing timestamps.
+
+DATE01–04 focused correction is qualified: final M3B source SHA256
+`5314bdc9e7355435cf8529aa851bed28d7c0d95641a6a5cd3457dd4639e56f48`;
+`retained-m3b-date-hint-focused-r6.log` passed1/1 in10.697s on unchanged4ff.
+Truthful timing/unit/clock-profile artifacts are retained in
+`date-hint-focused-r6/m3b-date-hint-result.json`; final affected review CLEAR.
+Numeric arms, date request delta1, interruption and cleanup checks remain.
+The corrected oracle derives bounds from absolute target and observed timestamps;
+it does not retroactively qualify the failed197-test run. Fresh full qualification
+of the current candidate remains required.
