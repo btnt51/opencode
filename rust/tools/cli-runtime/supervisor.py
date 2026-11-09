@@ -167,6 +167,215 @@ def state_snapshot(directory, env):
                 database_file_exists=False if selected == ':memory:' else physical(database).is_file())
 
 
+SERVICE_CHANNELS = ['latest', 'dev', 'beta', 'next', 'local', 'prod', 'feature/a', 'feature?a']
+SERVICE_ELIGIBLE = [1, 2, 3, 5, 6, 7]
+
+
+def service_name(channel):
+    return 'service.json' if channel in SERVICE_CHANNELS[:4] else 'service-' + channel.replace('/', '-').replace('?', '-') + '.json'
+
+
+def service_legacy(channel):
+    return 'service-' + hashlib.sha1(channel.encode()).hexdigest() + '.json'
+
+
+def service_scenarios():
+    rows = []
+    get = ['service', 'get']
+    def add(name, steps, configs=None, registrations=None):
+        rows.append((name, steps, configs or {}, registrations or {}))
+    for profile, channel in enumerate(SERVICE_CHANNELS):
+        current = service_name(channel)
+        for row, commands in enumerate([[get], [get], [['service', 'set', 'hostname', 'written.example.test'], get + ['hostname'], get + ['password'], get + ['password'], get], [['debug', 'paths', 'db']]], 1):
+            add(f'A{profile+1:02}-{row}', [(profile, command) for command in commands], {current: 'F'} if row == 2 else {})
+    for index, profile in enumerate(SERVICE_ELIGIBLE, 1):
+        channel = SERVICE_CHANNELS[profile]
+        for row, (legacy, current) in enumerate([('F', None), ('F', 'G'), ('BAD', None), ('INVALID', None), ('F', 'BAD'), ('U', None)], 1):
+            seeds = {service_legacy(channel): legacy}
+            if current:
+                seeds[service_name(channel)] = current
+            add(f'B{index:02}-{row}', [(profile, get)], seeds)
+    for index, profile in [(7, 0), (8, 4)]:
+        add(f'B{index:02}', [(profile, get)], {service_legacy(SERVICE_CHANNELS[profile]): 'F'})
+    status = ['service', 'status']
+    for profile in range(8):
+        add(f'C{profile+1:02}-1', [(profile, status)])
+    for name, seed in [('C09', 'BAD'), ('C10', ('H', '9.8.7', 0)), ('C11', ('H', '9.8.7', None))]:
+        add(name, [(4, status)], registrations={'service-local.json': seed})
+    for index, profile in enumerate(SERVICE_ELIGIBLE, 12):
+        channel = SERVICE_CHANNELS[profile]
+        versions = ['9.8.7', None, '7.0.0', f'0.0.0-{channel}-123', f'0.0.0-{channel}-123.4', f'0.0.0-{channel}-123x', f'0.0.0-{channel}-123.4.5', f'0.0.0-{channel}-']
+        for category, version in enumerate(versions, 1):
+            add(f'C{index:02}-{category}', [(profile, status)], registrations={service_legacy(channel): ('H', version, None)})
+    for index, profile in enumerate([5, 6, 7], 18):
+        channel = SERVICE_CHANNELS[profile]
+        for row in range(1, 6):
+            seeds = {'service.json': ('J', '9.8.7', None)}
+            if row != 1:
+                seeds[service_legacy(channel)] = ('H', '7.0.0' if row == 3 else '9.8.7', None)
+            if row >= 4:
+                seeds[service_name(channel)] = 'BAD' if row == 4 else ('K', '7.0.0', None)
+            add(f'C{index:02}-{row}', [(profile, status)], registrations=seeds)
+    for profile, channel in enumerate(SERVICE_CHANNELS):
+        for row in [1, 2]:
+            add(f'D{profile+1:02}-{row}', [(profile, ['service', 'stop'])], registrations={service_name(channel): 'BAD'} if row == 2 else {})
+    add('D09', [(4, ['service', 'stop'])], registrations={'service-local.json': ('H', '9.8.7', 0)})
+    add('E01', [(0, ['service', 'set', 'hostname', 'first.example.test']), (1, get + ['hostname']), (2, ['service', 'set', 'hostname', 'second.example.test']), (3, get + ['hostname'])])
+    add('E02', [(6, ['service', 'set', 'hostname', 'collision.example.test']), (7, get + ['hostname']), (5, get + ['hostname'])])
+    add('E03', [(5, ['service', 'set', 'hostname', 'prod.example.test']), (4, get + ['hostname']), (0, get + ['hostname'])])
+    add('E04', [(2, get + ['password']), (1, get + ['password']), (3, get), (0, get + ['password'])])
+    return rows
+
+
+def service_inventory(steps, case_id):
+    profiles = sorted({profile for profile, _ in steps})
+    names = {'service.json', *(service_name(SERVICE_CHANNELS[profile]) for profile in profiles), *(service_legacy(SERVICE_CHANNELS[profile]) for profile in profiles if profile in SERVICE_ELIGIBLE)}
+    configs = set(names)
+    if case_id in ('B07', 'B08'):
+        configs.add(service_legacy(SERVICE_CHANNELS[profiles[0]]))
+    return ([f'/sandbox/config/{name}' for name in sorted(configs)], [f'/sandbox/xdg/state/opencode/{name}' for name in sorted(names)])
+
+
+def service_snapshot(directory, inventory):
+    def file(path):
+        target = directory / path.lstrip('/')
+        exists = target.exists()
+        return dict(path=path, exists=exists, mode=target.stat().st_mode & 0o7777 if exists else None,
+                    bytes_base64=base64.b64encode(target.read_bytes()).decode() if exists else None)
+    configs, registrations = inventory
+    return dict(configs=[file(path) for path in configs], registrations=[file(path) for path in registrations],
+                temporaries=[file(path + '.tmp') for path in configs],
+                database_file_exists=any(path.is_file() for path in (directory / 'sandbox/xdg/data').rglob('*.db')))
+
+
+def service_seed(directory, configs, registrations, pid=None):
+    for root, seeds in [('config', configs), ('xdg/state/opencode', registrations)]:
+        for name, seed in seeds.items():
+            if root == 'config':
+                value = dict(STATE_FULL)
+                if seed == 'G':
+                    value = dict(hostname='current.example.test')
+                if seed == 'INVALID':
+                    value['port'] = 0
+                if seed == 'U':
+                    value['unknown'] = 'retained-on-disk'
+            elif seed != 'BAD':
+                label, version, fixed = seed
+                value = dict(id='fixture-' + label.lower())
+                if version is not None:
+                    value['version'] = version
+                value.update(url='http://127.0.0.1:9', pid=pid if fixed is None else fixed, password='service-fixture-secret')
+            target = directory / 'sandbox' / root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text('{\n' if seed == 'BAD' else json.dumps(value, indent=2) + '\n')
+            target.chmod(0o600)
+
+
+def service_registration_expected(directory, registrations, case_id):
+    root = directory / 'sandbox/xdg/state/opencode'
+    expected = {name: (root / name).read_bytes() for name in registrations}
+    after = dict(expected)
+    if case_id.startswith('C') and '-' in case_id:
+        group, row = (int(part) for part in case_id[1:].split('-'))
+        if 12 <= group <= 17 and row in (1, 4, 5):
+            channel = SERVICE_CHANNELS[SERVICE_ELIGIBLE[group - 12]]
+            after[service_name(channel)] = expected[service_legacy(channel)]
+        if 18 <= group <= 20 and row <= 3:
+            channel = SERVICE_CHANNELS[[5, 6, 7][group - 18]]
+            source = service_legacy(channel) if row == 2 else 'service.json'
+            after[service_name(channel)] = expected[source]
+    return expected, after
+
+
+def service_registration_guard(directory, inventory, expected, argv, attestation, live=True):
+    root = directory / 'sandbox/xdg/state/opencode'
+    for path in inventory[1]:
+        target = directory / path.lstrip('/')
+        name = Path(path).name
+        if name not in expected:
+            if target.exists() or target.is_symlink():
+                raise Failure('capture_failed')
+            continue
+        if target.is_symlink() or not target.is_file() or target.stat().st_mode & 0o7777 != 0o600 or target.read_bytes() != expected[name]:
+            raise Failure('capture_failed')
+        data = expected[name]
+        if data == b'{\n':
+            continue
+        value = json.loads(data)
+        pid = value['pid']
+        if pid == 0:
+            continue
+        if argv != ['service', 'status'] or not attestation or pid != attestation['fixture']['namespace_pid']:
+            raise Failure('isolation_failed')
+        measured = service_measure(attestation['fixture']['host_pid']) if live else attestation['after']
+        if measured != attestation['before']:
+            raise Failure('isolation_failed')
+    if root.exists() and any(path.name not in expected for path in root.iterdir()):
+        raise Failure('capture_failed')
+
+
+SERVICE_WRAPPER = r"""
+import os,sys,time,subprocess
+from pathlib import Path
+root=Path('/sandbox')
+(root/'wrapper-ready').write_text(str(os.getpid()))
+while not (root/'wrapper-go').exists():time.sleep(.005)
+code=subprocess.call(sys.argv[1:],stdin=subprocess.DEVNULL)
+(root/'wrapper-done').write_text(str(code))
+while not (root/'wrapper-release').exists():time.sleep(.005)
+sys.exit(code)
+"""
+
+
+def service_measure(pid):
+    current = identities()
+    if pid not in current or current[pid][2] == 'Z':
+        raise Failure('isolation_failed')
+    nspid = next(line.split()[1:] for line in Path(f'/proc/{pid}/status').read_text().splitlines() if line.startswith('NSpid:'))
+    return dict(alive=True, start_identity=current[pid][1], pid_namespace=os.readlink(f'/proc/{pid}/ns/pid'), nspid=[int(value) for value in nspid])
+
+
+def service_hook(supervisor, directory, configs, registrations, attestation):
+    root = directory / 'sandbox'
+    def hook():
+        if not attestation and (root / 'wrapper-ready').exists():
+            namespace_pid = int((root / 'wrapper-ready').read_text())
+            for child in list(supervisor.active):
+                supervisor.observe(child.pid)
+            current = identities()
+            candidates = []
+            for pid, start in supervisor.observed:
+                if pid not in current or current[pid][1] != start or current[pid][2] == 'Z':
+                    continue
+                measured = service_measure(pid)
+                if measured['nspid'][-1] == namespace_pid and len(measured['nspid']) > 1:
+                    candidates.append((pid, measured))
+            if not candidates:
+                return
+            if len(candidates) != 1:
+                raise Failure('isolation_failed')
+            pid, measured = candidates[0]
+            lineage = []
+            ancestor = pid
+            while ancestor != os.getpid():
+                parent, start, _, _ = current[ancestor]
+                lineage.insert(0, dict(pid=ancestor, start_identity=start, parent_pid=parent))
+                ancestor = parent
+                if ancestor not in current:
+                    raise Failure('isolation_failed')
+            fixture = dict(host_pid=pid, start_identity=measured['start_identity'], namespace_pid=namespace_pid,
+                           pid_namespace=measured['pid_namespace'], nspid=measured['nspid'])
+            attestation.update(role='namespace-wrapper', controller=dict(pid=os.getpid(), start_identity=current[os.getpid()][1]),
+                               lineage=lineage, fixture=fixture, before=measured, after=None)
+            service_seed(directory, configs, registrations, namespace_pid)
+        if attestation and attestation['after'] is None and (root / 'wrapper-done').exists():
+            measured = service_measure(attestation['fixture']['host_pid'])
+            if measured != attestation['before']:
+                raise Failure('isolation_failed')
+            attestation['after'] = measured
+    return hook
+
+
 class Failure(Exception):
     pass
 
@@ -249,7 +458,7 @@ class Supervisor:
         self.cleanup_ok = self.cleanup_ok and all(self.observed.values())
         self.active.discard(child)
 
-    def run(self, command, env):
+    def run(self, command, env, hook=None):
         start = time.monotonic()
         child = subprocess.Popen(command, env=env, stdin=subprocess.DEVNULL,
                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -264,9 +473,16 @@ class Supervisor:
         selector.register(child.stderr, selectors.EVENT_READ, 1)
         timed_out = False
         output_limited = False
+        hook_failure = None
         try:
             while selector.get_map():
                 self.observe(child.pid)
+                if hook is not None:
+                    try:
+                        hook()
+                    except Failure as error:
+                        hook_failure = str(error)
+                        break
                 if time.monotonic() - start >= TIMEOUT:
                     timed_out = True
                     break
@@ -282,7 +498,7 @@ class Supervisor:
                         break
                 if output_limited:
                     break
-            if not timed_out and not output_limited:
+            if not timed_out and not output_limited and hook_failure is None:
                 try:
                     child.wait(timeout=max(.001, TIMEOUT - (time.monotonic() - start)))
                 except subprocess.TimeoutExpired:
@@ -297,7 +513,8 @@ class Supervisor:
             code = child.returncode
         return dict(stdout=bytes(streams[0]), stderr=bytes(streams[1]), code=code,
                     timed_out=timed_out, output_limited=output_limited,
-                    elapsed_ms=max(0, int((time.monotonic() - start) * 1000)))
+                    elapsed_ms=max(0, int((time.monotonic() - start) * 1000)),
+                    **({'hook_failure': hook_failure} if hook_failure is not None else {}))
 
 
 CONTROL_CODE = r'''
@@ -466,7 +683,7 @@ def main(report):
                 destination = '/inputs/readonly' if path == str(readonly) else '/etc/passwd' if path == str(state / 'passwd') else '/etc/group' if path == str(state / 'group') else path
                 result += ['--ro-bind', path, destination]
             if application:
-                profile = report['identity']['build_profile']
+                profile = report['identity']['build_profiles'][0] if report['task'] == 'M0-R1-CLI-SERVICE' else report['identity']['build_profile']
                 for name in ['bun_config', 'tsconfig']:
                     config = profile[name]
                     source = projection / Path(config['source']).relative_to(baseline)
@@ -513,9 +730,64 @@ def main(report):
             backing_paths.append(str(alias_projection))
             # Preserve relative package-store links by resolving them at their original paths.
             # Scope links target the original scope directory for the same reason.
-            alias_source = Path(report['identity']['build_profile']['node_modules']['source'])
+            alias_source = Path((report['identity']['build_profiles'][0] if report['task'] == 'M0-R1-CLI-SERVICE' else report['identity']['build_profile'])['node_modules']['source'])
             for entry in sorted(alias_source.iterdir(), key=lambda path: path.name):
                 (alias_projection / entry.name).symlink_to(entry)
+            if report['task'] == 'M0-R1-CLI-SERVICE':
+                for case_id, steps, configs, registrations in service_scenarios():
+                    application_command = fresh_command(case_id, application=True)
+                    directory = state / case_id
+                    inventory = service_inventory(steps, case_id)
+                    valid = any(seed != 'BAD' and seed[2] is None for seed in registrations.values())
+                    if not valid:
+                        service_seed(directory, configs, registrations)
+                    scenario = dict(id=case_id, fixture=case_id,
+                                    profile_ids=[f'p{profile+1:02}' for profile in sorted({profile for profile, _ in steps})],
+                                    environment_delta={}, steps=[])
+                    expected = service_registration_expected(directory, registrations, case_id) if not valid else None
+                    for index, (profile_index, argv) in enumerate(steps, 1):
+                        if argv[:2] not in [['service', 'get'], ['service', 'set'], ['service', 'status'], ['service', 'stop'], ['debug', 'paths']] or (valid and argv != ['service', 'status']):
+                            raise Failure('isolation_failed')
+                        profile = report['identity']['build_profiles'][profile_index]
+                        cli = [str(bun), '--no-env-file', *profile['define_argv'], str(baseline / 'packages/cli/src/index.ts'), *argv]
+                        attestation = {}
+                        before = None if valid else service_snapshot(directory, inventory)
+                        if not valid:
+                            service_registration_guard(directory, inventory, expected[0], argv, None)
+                        callback = service_hook(supervisor, directory, configs, registrations, attestation) if valid else None
+                        def hook():
+                            nonlocal before, expected
+                            callback()
+                            if before is None and attestation:
+                                expected = service_registration_expected(directory, registrations, case_id)
+                                service_registration_guard(directory, inventory, expected[0], argv, attestation)
+                                before = service_snapshot(directory, inventory)
+                                (directory / 'sandbox/wrapper-go').touch()
+                            if attestation.get('after') is not None and not (directory / 'sandbox/wrapper-release').exists():
+                                service_registration_guard(directory, inventory, expected[1], argv, attestation)
+                                (directory / 'sandbox/wrapper-release').touch()
+                        result = supervisor.run(application_command + (['/usr/bin/python3', '-I', '-B', '-c', SERVICE_WRAPPER, *cli] if valid else cli), env, hook if valid else None)
+                        if before is None:
+                            raise Failure(result.get('hook_failure', 'isolation_failed'))
+                        code = result['code']
+                        after = service_snapshot(directory, inventory)
+                        if not scenario['steps']:
+                            report['cases'].append(scenario)
+                        scenario['steps'].append(dict(id=f'{case_id}:{index}', profile_id=profile['id'], define_argv=profile['define_argv'], argv=argv,
+                            environment_names=NAMES, qualification='unproven', pid_attestation=attestation if valid else None, before=before,
+                            stdout_base64=base64.b64encode(result['stdout']).decode(), stderr_base64=base64.b64encode(result['stderr']).decode(),
+                            exit_code=code if code is not None and code >= 0 else None,
+                            signal=signal.Signals(-code).name if code is not None and code < 0 else None,
+                            timed_out=result['timed_out'], output_limited=result['output_limited'], elapsed_ms=result['elapsed_ms'], after=after))
+                        if not supervisor.cleanup_ok:
+                            raise Failure('cleanup_failed')
+                        if result.get('hook_failure'):
+                            raise Failure(result['hook_failure'])
+                        service_registration_guard(directory, inventory, expected[1], argv, attestation if valid else None, live=False)
+                        if valid and (before is None or attestation.get('after') is None):
+                            raise Failure('isolation_failed')
+                        if result['timed_out'] or result['output_limited'] or code is None or code < 0:
+                            raise Failure('capture_timeout' if result['timed_out'] else 'capture_output_limit' if result['output_limited'] else 'capture_failed')
             if report['task'] == 'M0-R1-CLI-STATE':
                 started = False
                 for case_id, fixture, delta, commands in state_scenarios():
@@ -560,7 +832,7 @@ def main(report):
                             raise Failure('capture_failed')
                         if result['timed_out'] or result['output_limited'] or code is None or code < 0:
                             raise Failure('capture_timeout' if result['timed_out'] else 'capture_output_limit' if result['output_limited'] else 'capture_failed')
-            for case_id, argv in ([] if report['task'] == 'M0-R1-CLI-STATE' else COVERAGE_CASES if report['task'] == 'M0-R1-CLI' else CASES):
+            for case_id, argv in ([] if report['task'] in ('M0-R1-CLI-STATE', 'M0-R1-CLI-SERVICE') else COVERAGE_CASES if report['task'] == 'M0-R1-CLI' else CASES):
                 try:
                     result = supervisor.run(fresh_command(case_id, application=True) + [str(bun), '--no-env-file', str(baseline / 'packages/cli/src/index.ts'), *argv], env)
                 except OSError:

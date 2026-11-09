@@ -11,7 +11,7 @@ const sha = (bytes: Uint8Array | string) => new Bun.CryptoHasher("sha256").updat
 
 export const verifiedSources = new WeakMap<object, { path: string; mode: string; git_blob: string; sha256: string }[]>()
 
-export function identity(input: string, state = false) {
+export function identity(input: string, state: boolean | "service" = false) {
   const root = realpathSync(input)
   const git = (...args: string[]) => {
     const result = Bun.spawnSync(["/usr/bin/git", ...args], {
@@ -97,7 +97,7 @@ export function identity(input: string, state = false) {
   if (!["packages/cli/bunfig.toml", "packages/cli/tsconfig.json"].every((path) => paths.has(path))) throw new Failure("identity_unverified")
   visit(join(root, "packages/cli/src/index.ts"))
   if (state) {
-    for (const path of ["service/get", "service/set", "service/unset", "debug/paths"]) visit(join(root, `packages/cli/src/commands/handlers/${path}.ts`))
+    for (const path of (state === "service" ? ["service/get", "service/set", "service/status", "service/stop", "debug/paths"] : ["service/get", "service/set", "service/unset", "debug/paths"])) visit(join(root, `packages/cli/src/commands/handlers/${path}.ts`))
   }
   recordDependency("@opentui/solid/preload", join(root, "packages/cli"))
   recordDependency("@tsconfig/bun/tsconfig.json", join(root, "packages/cli"))
@@ -111,9 +111,23 @@ export function identity(input: string, state = false) {
     build_profile: { cli_name: "opencode", version: "local", channel: "local", artifact: "cli", conditions: "bun-default", preload: ["@opentui/solid/preload"], define: false, bun_config: { source: join(root, "packages/cli/bunfig.toml"), effective: "/sandbox/cwd/bunfig.toml", sha256: sha(readFileSync(join(root, "packages/cli/bunfig.toml"))) }, tsconfig: { source: join(root, "packages/cli/tsconfig.json"), effective: "/sandbox/cwd/tsconfig.json", sha256: sha(readFileSync(join(root, "packages/cli/tsconfig.json"))) }, node_modules: { source: join(root, "packages/cli/node_modules"), effective: "/sandbox/cwd/node_modules", readonly: true } },
     verified: true,
   }
-  if (state) {
+  if (state === true) {
     const normalized = result.resolved_dependencies.map((record) => Object.fromEntries(Object.entries(record).map(([key, value]) => [key, typeof value === "string" ? value.replaceAll(root, "B") : value])))
     if (result.resolved_dependencies.length !== 134 || visited.size !== 55 || new Set(result.resolved_dependencies.map((record) => record.package)).size !== 17 || sha(JSON.stringify(normalized) + "\n") !== "ba25631b1fb938482e8ac9366dc79ebaa44b0fbfb827c0df140eb792b48bb7e3") throw new Failure("identity_unverified")
+  }
+  if (state === "service") {
+    const profile = result.build_profile
+    const service = {
+      baseline_commit: result.baseline_commit, baseline_root: result.baseline_root, tree: result.tree,
+      source_manifest: result.source_manifest, lockfile_sha256: result.lockfile_sha256, bun: result.bun,
+      resolved_dependencies: result.resolved_dependencies,
+      build_profiles: ["latest", "dev", "beta", "next", "local", "prod", "feature/a", "feature?a"].map((channel, index) => {
+        const defines = [{ name: "OPENCODE_VERSION", value: "9.8.7" }, { name: "OPENCODE_CLI_NAME", value: "opencode" }, { name: "OPENCODE_CHANNEL", value: channel }, { name: "OPENCODE_ARTIFACT", value: "cli" }]
+        return { id: `p${String(index + 1).padStart(2, "0")}`, cli_name: profile.cli_name, version: "9.8.7", channel, artifact: profile.artifact, conditions: profile.conditions, preload: profile.preload, defines, define_argv: defines.flatMap((item) => ["--define", `${item.name}:${JSON.stringify(item.value)}`]), bun_config: profile.bun_config, tsconfig: profile.tsconfig, node_modules: profile.node_modules }
+      }), verified: true,
+    }
+    verifiedSources.set(service, records)
+    return service
   }
   verifiedSources.set(result, records)
   return result
