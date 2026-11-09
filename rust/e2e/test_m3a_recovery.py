@@ -187,8 +187,6 @@ class Agent:
         return code
 
     def kill(self):
-        if self.capture_diagnostics:
-            self._ensure_history_observed()
         self.proc.kill()
         self.proc.wait(timeout=10)
         self.reader.join(timeout=2)

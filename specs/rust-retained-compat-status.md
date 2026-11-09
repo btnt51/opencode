@@ -110,3 +110,18 @@ A fresh full222-test failfast selection is running with this case first:
 retained-compat-full-near-release-r4.log, frozen inputs
 retained-compat-full-near-frozen-r4.json and selectors
 retained-compat-full-near-selectors-r4.json. Full qualification remains open.
+
+Full near-diagnostic r4 stopped after5 tests in209.297s:4PASS/1ERROR.
+The promotion-budget JSONL fixture reached Agent.kill(), where an accidental
+HTTP-only diagnostics call references a missing attribute. This is a test-helper
+regression introduced by NEAR, not evidence of a Rust product defect. Analyst
+recheck/owner correction and a new complete run remain required. Binary4ff
+hashes match before/after. The earlier full r3 failure remains unexplained.
+
+The test owner removed the misplaced diagnostics lines; read-only review confirms
+the complete JSONL Agent class matches pre-NEAR2576dbf74e and diagnostics remain
+Serve-owned. The affected promotion-budget JSONL and near-limit HTTP cases both
+passed in30.363s, exit0 (retained-near-jsonl-affected-r5.log);4ff unchanged.
+Current M3A SHAa39fc4cd8793c63ddca087ff64506510c13fa1cb6413d07635afe3371226f078.
+A new complete222-test selection is running in retained-compat-full-near-release-r5.log
+with frozen/selectors r5 artifacts; no complete passing result is claimed.
