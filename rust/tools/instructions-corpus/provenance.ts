@@ -19,7 +19,6 @@ const verify = (path: string) => {
   const canonical = realpathSync(path)
   if (!canonical.startsWith(root + "/")) throw new Error("BASELINE_IMPORT_ESCAPE")
   if (canonical.includes("/node_modules/")) return canonical
-  if (loaded.has(canonical)) return canonical
   const bytes = readFileSync(canonical)
   const expected = blobs.get(relative(root, canonical))
   if (!expected) throw new Error("BASELINE_IDENTITY")

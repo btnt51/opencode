@@ -1,5 +1,13 @@
 # M0F Instructions reference corpus — status
 
+Current v1.3 companion accepted2026-11-09:30/30 clauses,9/9 independent tests,
+strict/build/lint/canonical35/35 and final review CLEAR. Genuine project-file
+permission denial now proves M0F03 durable blocking and same-ID recovery under
+full loaded-source provenance. See [v1.3 acceptance](rust-m0f-runner-closure.md).
+Unsupported-host runtime remains untested. Full M0/native Instructions stay open.
+
+## Historical v1.2 acceptance (unchanged)
+
 2026-11-09: accepted for the declared pinned reference profile under
 [public contract v1.2](rust-m0f-public-contract.md). See
 [acceptance and artifact boundaries](rust-m0f-closure.md).

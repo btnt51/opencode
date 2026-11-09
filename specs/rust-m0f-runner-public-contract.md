@@ -176,3 +176,27 @@ Add conditional unsupported aggregation checks whenever genuine unsupported
 controls are observed. Do not fabricate unsupported controls or substitute that
 branch for positive qualification. Report unsupported-profile behavior as
 dynamically untested without a genuine unsupported run.
+
+## Phase-local replay markers and unsupported aggregation — ratified v1.3
+
+Validate log.synced separately from durable Session facts; durable collections
+exclude markers. Each phase references all same-Session durable facts through
+that phase's read cursor, plus its own replay marker(s). Recovered phases may
+reuse earlier durable-operation references but need not reference an earlier
+phase's marker. Determine completeness using durable.seq <= phaseMarker.seq,
+event-ID deduplication and sequence order. Markers require operation references,
+not event IDs.
+
+When genuine external controls yield unsupported capability, assert actual
+control references, PROJECT_PERMISSION_DENIAL_UNSUPPORTED and failure-free
+aggregation: selected03 fivePASS/oneUNPROVEN; full29PASS/oneUNPROVEN;exit3.
+Current supported-host qualification requires sixPASS/30PASS respectively,exit0.
+Do not fabricate unsupported runs; mark that dynamic profile untested when no
+genuine control/run exists.
+
+## CLI exit selection — ratified v1.3
+
+Standalone --describe always exits0, independent of capability. Select run status
+from genuine external controls before asserting it: supported6/30PASS,exit0;
+unsupported5/1 or29/1,exit3 with required reason/control references. Preserve
+prior CLI/negative checks and mandatory current supported-host qualification.

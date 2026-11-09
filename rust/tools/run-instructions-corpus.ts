@@ -82,7 +82,6 @@ async function main() {
   }
   if (!cleanup.scopes_closed || !cleanup.processes_stopped || !cleanup.resources_closed || !cleanup.state_removed) errors.push({ code: "CLEANUP_FAILED", case_id: null, operation_id: null, message: "owned runtime cleanup incomplete" })
   const clauses = selected.flatMap((item) => item.clauses.map((definition) => {
-    if (definition.id === "M0F03.runner-gap") return { ...definition, status: "unproven" as Status, operation_ids: [], reason: "NO_PUBLIC_DETERMINISTIC_UNAVAILABLE_SOURCE_STIMULUS" }
     const observed = outcomes.get(definition.id)
     const valid = observed && observed.operation_ids.length > 0 && observed.operation_ids.every((id) => operations.some((value) => value.id === id))
     return { ...definition, status: valid ? observed.status : "fail" as Status, operation_ids: observed?.operation_ids ?? [], reason: valid ? observed.reason : "CASE_ABORTED" }

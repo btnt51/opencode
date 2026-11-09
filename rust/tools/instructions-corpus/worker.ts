@@ -8,6 +8,7 @@ import type { Json, Operation, Outcome } from "./evidence"
 import type { Lane } from "./catalog"
 import { scenarios } from "./scenarios"
 import { library } from "./library"
+import { permissionControl, permissionRecovery } from "./permission"
 
 console.log = console.error
 const root = process.env.M0F_BASELINE_ROOT!
@@ -87,6 +88,7 @@ const close = async () => {
   record("lifecycle", "sdk-http", { operation: "close" }, { scopes_closed: true })
 }
 const open = async (mode: "sdk" | "http" = "sdk") => {
+  provenance.entries().forEach((value) => provenance.verify(value.path))
   if (sdk || scope) await close()
   if (mode === "http") {
     scope = await Effect.runPromise(Scope.make())
@@ -118,8 +120,8 @@ const httpCall = async (method: string, path: string, body?: Json) => {
   record("http", "sdk-http", captured.value, result, { request: captured.raw, response: text })
   return result
 }
-const call = async <T>(name: string, input: Json, operation: () => Promise<T>) => {
-  const held = name === "session.prompt" || (name === "session.compact" && !summary) ? gate() : undefined
+const call = async <T>(name: string, input: Json, operation: () => Promise<T>, awaitProvider = true) => {
+  const held = awaitProvider && (name === "session.prompt" || (name === "session.compact" && !summary)) ? gate() : undefined
   try {
     const result = await operation()
     if (held) { await held.arrived; held.release() }
@@ -132,6 +134,7 @@ const call = async <T>(name: string, input: Json, operation: () => Promise<T>) =
   } finally { held?.release() }
 }
 const session = () => { if (!sdk) throw new Error("SDK profile is not open"); return sdk.session }
+const messages = () => { if (!sdk) throw new Error("SDK profile is not open"); return sdk.message }
 const create = async (location = project) => {
   const input = { id: `ses_m0f${crypto.randomUUID().replaceAll("-", "")}`, location: { directory: location }, model: { providerID: "fixture", id: "fixture-model" } }
   const result = await call("session.create", input, () => session().create(input))
@@ -147,23 +150,36 @@ const prompt = async (sessionID: string, text: string) => {
   await call("session.wait", { sessionID }, () => session().wait({ sessionID }))
   return input.id
 }
+const durableEvents = new Set<string>()
 const log = async (sessionID: string) => {
   const result: Json[] = []
-  for await (const event of session().log({ sessionID, follow: false })) { result.push(json(event)); record("event", "sdk-http", { method: "session.log", sessionID, follow: false }, event) }
+  for await (const event of session().log({ sessionID, follow: false })) {
+    result.push(json(event))
+    const id = (event as { id?: string }).id
+    if (caseID === "M0F03" && id && durableEvents.has(id)) continue
+    if (id) durableEvents.add(id)
+    record("event", "sdk-http", { method: "session.log", sessionID, follow: false }, event)
+  }
   return result
 }
-const harness = { root, directory, project, options, operations, snapshots, record, outcome, ids, open, close, httpCall, call, session, create, put, entries, prompt, log, setFail: (value: boolean) => { failCompaction = value }, setSummary: (value: boolean) => { summary = value }, provenance, require, checkpoint, providerURL: provider.url.origin }
+const unproven = (ids: string[]) => emit({ type: "outcome", value: { id: "M0F03.runner-gap", status: "unproven", operation_ids: ids, reason: "PROJECT_PERMISSION_DENIAL_UNSUPPORTED" } satisfies Outcome })
+const harness = { messages, unproven, root, directory, project, options, operations, snapshots, record, outcome, ids, open, close, httpCall, call, session, create, put, entries, prompt, log, setFail: (value: boolean) => { failCompaction = value }, setSummary: (value: boolean) => { summary = value }, provenance, require, checkpoint, providerURL: provider.url.origin }
 export type Harness = typeof harness
 let ready = false
 let failed = false
 const cleanup = { scopes_closed: false, resources_closed: false }
+let permission: Awaited<ReturnType<typeof permissionControl>> | undefined
 try {
+  if (caseID === "M0F03") permission = await permissionControl(harness)
   await open(caseID === "M0F01" ? "http" : "sdk")
   if (caseID === "bootstrap") await open("http")
   ready = true
   const executable = await realpath(process.execPath)
   await write({ type: "ready", options, bun: { path: executable, version: Bun.version, sha256: new Bun.CryptoHasher("sha256").update(await Bun.file(executable).arrayBuffer()).digest("hex") }, pid: process.pid })
-  if (caseID === "M0F03") await library(harness)
+  if (caseID === "M0F03") {
+    await library(harness)
+    await permissionRecovery(harness, permission!)
+  }
   if (caseID !== "bootstrap" && caseID !== "M0F03") await scenarios(caseID, harness)
   if (sessions.size) {
     await open("http")
@@ -174,7 +190,12 @@ try {
       if (replay.status !== 200 || typeof replay.body !== "string") throw new Error("durable HTTP replay failed")
       replay.body.split(/\r?\n\r?\n/).filter(Boolean).forEach((frame) => {
         const data = frame.split(/\r?\n/).filter((line) => line.startsWith("data:")).map((line) => line.slice(5).trimStart()).join("\n")
-        if (data) record("event", "sdk-http", { method: "HTTP durable log", sessionID }, JSON.parse(data), { request: null, response: frame + "\n\n" })
+        if (data) {
+          const event = JSON.parse(data) as { id?: string }
+          if (caseID === "M0F03" && event.id && durableEvents.has(event.id)) return
+          if (event.id) durableEvents.add(event.id)
+          record("event", "sdk-http", { method: "HTTP durable log", sessionID }, event, { request: null, response: frame + "\n\n" })
+        }
       })
     }
   }
@@ -183,6 +204,9 @@ try {
   const category = error instanceof Error ? error.message.match(/BASELINE_(IMPORT_ESCAPE|DIRTY|IDENTITY)/)?.[0] : undefined
   await write({ type: ready ? "error" : "bootstrap-error", code: category ?? (ready ? "OPERATION_ERROR" : "BOOTSTRAP_FAILED"), message: ready ? "case operation failed" : "public runtime initialization failed" })
 } finally {
+  if (permission) {
+    try { await permission.restore() } catch { failed = true; await write({ type: "error", code: "CLEANUP_FAILED", message: "project permission restoration failed" }) }
+  }
   try { await close(); cleanup.scopes_closed = true } catch { failed = true }
   try { await provider.stop(true); cleanup.resources_closed = true } catch { failed = true }
   await Promise.allSettled([...pending])

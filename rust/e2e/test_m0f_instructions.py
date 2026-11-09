@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from test_m0f_runner_permission import assert_supported_runner_evidence, assert_unsupported_aggregation_if_genuine_control
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,9 +40,22 @@ def invoke(*args, timeout=75):
     return run_owned(
         [BUN, "--no-env-file", str(CLI), *args],
         cwd=ROOT.parent,
-        env={"PATH": os.environ.get("PATH", "")},
+        env=cli_env(),
         timeout=timeout,
     )
+
+
+def cli_env():
+    names = (
+        "OPENCODE_M0F_BASELINE",
+        "OPENCODE_BUN",
+        "OPENCODE_M0F_FAILURE_FIXTURES",
+        "OPENCODE_M0F_PERMISSION_CONTROL",
+        "OPENCODE_M0F_DIRTY_BASELINE",
+        "OPENCODE_M0F_EXTRA_BASELINE",
+        "OPENCODE_M0F_ESCAPE_BASELINE",
+    )
+    return {"PATH": os.environ.get("PATH", ""), **{name: os.environ[name] for name in names if name in os.environ}}
 
 
 def run_owned(command, *, cwd, env, timeout):
@@ -645,11 +659,13 @@ class InstructionsCorpusCli(unittest.TestCase):
             result = invoke("--baseline-root", BASELINE, "--bun", BUN, "--case", "M0F03", "--output", str(artifact), timeout=435)
             self.assertTrue(artifact.is_file())
             self.assertEqual(result.stdout, artifact.read_bytes())
-        self.assertEqual(result.returncode, 3)
         self.assertTrue(result.stdout.endswith(b"\n"))
         self.assertEqual(result.stdout.count(b"\n"), 1)
         report = json.loads(result.stdout)
         check_report_shape(self, report)
+        if assert_unsupported_aggregation_if_genuine_control(self, report, result, full=False):
+            return
+        self.assertEqual(result.returncode, 0)
         self.assertEqual(
             set(report),
             {"schema_version", "task", "baseline_commit", "status", "selected_cases", "provenance", "operations", "clauses", "mappings", "coverage", "summary", "cleanup", "errors"},
@@ -660,7 +676,9 @@ class InstructionsCorpusCli(unittest.TestCase):
         self.assertEqual(report["selected_cases"], ["M0F03"])
         self.assertIn(report["status"], {"pass", "fail", "unproven"})
         self.assertEqual([item["id"] for item in report["clauses"]], [f"M0F03.{name}" for name in CATALOGUE["M0F03"]])
-        described = json.loads(invoke("--describe").stdout)
+        described_result = invoke("--describe")
+        self.assertEqual(described_result.returncode, 0)
+        described = json.loads(described_result.stdout)
         described_case = next(case for case in described["cases"] if case["id"] == "M0F03")
         self.assertEqual(
             [(clause["id"], clause["lane"], clause["expectation"]) for clause in report["clauses"]],
@@ -670,8 +688,8 @@ class InstructionsCorpusCli(unittest.TestCase):
         self.assertEqual(report["coverage"][1]["clause_ids"], [item["id"] for item in report["clauses"]])
         self.assertEqual(report["summary"]["cases"]["total"], 1)
         self.assertEqual(report["summary"]["clauses"]["total"], 6)
-        self.assertEqual(report["summary"]["cases"], {"total": 1, "pass": 0, "fail": 0, "unproven": 1})
-        self.assertEqual(report["summary"]["clauses"], {"total": 6, "pass": 5, "fail": 0, "unproven": 1})
+        self.assertEqual(report["summary"]["cases"], {"total": 1, "pass": 1, "fail": 0, "unproven": 0})
+        self.assertEqual(report["summary"]["clauses"], {"total": 6, "pass": 6, "fail": 0, "unproven": 0})
         self.assertEqual(report["errors"], [])
         self.assertEqual(report["provenance"]["baseline_root"], BASELINE)
         self.assertEqual(report["provenance"]["bun"]["path"], BUN)
@@ -692,16 +710,22 @@ class InstructionsCorpusCli(unittest.TestCase):
         self.assertEqual(report["cleanup"]["processes_stopped"], True)
         self.assertEqual(report["cleanup"]["resources_closed"], True)
         self.assertEqual(report["cleanup"]["state_removed"], True)
-        self.assertEqual(report["status"], "unproven")
-        self.assertEqual(next(item for item in report["clauses"] if item["id"] == "M0F03.runner-gap")["status"], "unproven")
+        self.assertEqual(report["status"], "pass")
+        runner_gap = next(item for item in report["clauses"] if item["id"] == "M0F03.runner-gap")
+        self.assertEqual(runner_gap["status"], "pass")
+        assert_supported_runner_evidence(self, report, runner_gap)
 
-    def test_full_run_retains_runner_gap_as_unproven(self):
+    def test_full_run_proves_runner_gap(self):
         result = invoke("--baseline-root", BASELINE, "--bun", BUN, timeout=2235)
-        self.assertEqual(result.returncode, 3)
         report = json.loads(result.stdout)
         check_report_shape(self, report)
+        if assert_unsupported_aggregation_if_genuine_control(self, report, result, full=True):
+            return
+        self.assertEqual(result.returncode, 0)
         self.assertEqual(report["selected_cases"], list(CATALOGUE))
-        described = json.loads(invoke("--describe").stdout)
+        described_result = invoke("--describe")
+        self.assertEqual(described_result.returncode, 0)
+        described = json.loads(described_result.stdout)
         expected_clauses = [clause for case in described["cases"] for clause in case["clauses"]]
         self.assertEqual(
             [(clause["id"], clause["requirement"], clause["lane"], clause["expectation"]) for clause in report["clauses"]],
@@ -710,9 +734,6 @@ class InstructionsCorpusCli(unittest.TestCase):
         operation_ids = {operation["id"] for operation in report["operations"]}
         for clause in report["clauses"]:
             self.assertTrue(set(clause["operation_ids"]).issubset(operation_ids))
-            if clause["id"] == "M0F03.runner-gap":
-                self.assertEqual(clause["operation_ids"], [])
-                continue
             linked = [operation for operation in report["operations"] if operation["id"] in clause["operation_ids"]]
             self.assertTrue(any(operation["lane"] == clause["lane"] for operation in linked))
             if clause["lane"] == "native-provider":
@@ -737,20 +758,21 @@ class InstructionsCorpusCli(unittest.TestCase):
         self.assertTrue(report["cleanup"]["resources_closed"])
         self.assertTrue(report["cleanup"]["state_removed"])
         runner_gap = next(item for item in report["clauses"] if item["id"] == "M0F03.runner-gap")
-        self.assertEqual(runner_gap["status"], "unproven")
-        self.assertEqual(runner_gap["reason"], "NO_PUBLIC_DETERMINISTIC_UNAVAILABLE_SOURCE_STIMULUS")
-        self.assertEqual(sum(item["status"] == "pass" for item in report["clauses"]), 29)
-        self.assertEqual(sum(item["status"] == "unproven" for item in report["clauses"]), 1)
+        self.assertEqual(runner_gap["status"], "pass")
+        self.assertIsNone(runner_gap["reason"])
+        assert_supported_runner_evidence(self, report, runner_gap)
+        self.assertEqual(sum(item["status"] == "pass" for item in report["clauses"]), 30)
+        self.assertEqual(sum(item["status"] == "unproven" for item in report["clauses"]), 0)
         self.assertEqual(sum(item["status"] == "fail" for item in report["clauses"]), 0)
         self.assertEqual(report["errors"], [])
-        self.assertEqual(report["coverage"][-1]["status"], "unproven")
+        self.assertEqual(report["coverage"][-1]["status"], "pass")
 
     def test_operational_failure_retains_evidence_and_reaps_owned_processes(self):
         manifest, fixture, ledger = fixture_spec("operational")
         result = run_owned(
             [manifest["bun"]["path"], "--no-env-file", str(CLI), "--baseline-root", BASELINE, "--bun", fixture["path"], "--case", "M0F01"],
             cwd=ROOT.parent,
-            env={"PATH": os.environ.get("PATH", "")},
+            env=cli_env(),
             timeout=435,
         )
         self.assertEqual(result.returncode, 1)
@@ -774,7 +796,7 @@ class InstructionsCorpusCli(unittest.TestCase):
         result = run_owned(
             [manifest["bun"]["path"], "--no-env-file", str(CLI), "--baseline-root", BASELINE, "--bun", fixture["path"], "--case", "M0F01"],
             cwd=ROOT.parent,
-            env={"PATH": os.environ.get("PATH", "")},
+            env=cli_env(),
             timeout=435,
         )
         self.assertEqual(result.returncode, 1)

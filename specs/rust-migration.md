@@ -381,6 +381,11 @@ M0F принят 9 ноября как эталонный корпус Instructi
 и не закрытие полного M0/M3. [Акт и артефакты](rust-m0f-closure.md),
 [состояние](rust-m0f-status.md), [контракт](rust-m0f-public-contract.md).
 
+Дополнение M0F v1.3 принято 9 ноября: недоступность проектных инструкций
+и восстановление того же сообщения подтверждены с полным provenance.
+30/30 условий, независимые9/9, review CLEAR. Исторический результат v1.2
+сохранён; полный M0 остаётся открыт. [Акт v1.3](rust-m0f-runner-closure.md).
+
 ### Security parity
 
 Permissions и sandbox независимы: пользовательское Allow не отменяет deny policy. При запрошенной недоступной изоляции shell и local MCP отклоняются, включая missing/unusable bubblewrap; silent fallback запрещён.
