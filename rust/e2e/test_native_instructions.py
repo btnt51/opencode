@@ -1221,7 +1221,9 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 attempt1_index, attempt1 = agent.wait_event("attempt.started", lambda event: event_session(event) == session_id)
                 self.assertEqual((attempt1.get("itemID"), attempt1.get("step"), attempt1.get("attempt"), attempt1.get("physicalAttempt")), (item_id, 1, 1, 1))
                 first_body = json.loads(first_request["body"])
-                self.assertIn("before", json.dumps(first_body["messages"], ensure_ascii=True))
+                baseline_block = '<context key="retry">\nbefore\n</context>'
+                first_system = list(chat_message_contents(first_body, "system"))
+                self.assertEqual(sum(content.count(baseline_block) for content in first_system), 1)
                 events_before = [event for event in agent.events if event_session(event) == session_id]
                 put = agent.command("session.instructions.entry.put", sessionID=session_id, key="retry", value="wide-\ud800-tail")
                 self.assertTrue(put["ok"])
@@ -1233,6 +1235,7 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 idle = agent.command("session.awaitIdle", sessionID=session_id)
                 self.assertTrue(idle["ok"])
                 history = agent.command("session.history", sessionID=session_id)["result"]
+                entries = agent.command("session.instructions.entry.list", sessionID=session_id)["result"]
                 events = [event for event in agent.events if event_session(event) == session_id]
                 updates = instruction_updates(events)
                 self.assertEqual((attempt2.get("itemID"), attempt2.get("step"), attempt2.get("attempt"), attempt2.get("physicalAttempt")), (item_id, 1, 2, 2))
@@ -1241,21 +1244,34 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 self.assertEqual(update["revision"], 2)
                 self.assertIn("api/retry", update["delta"])
                 self.assertTrue(update.get("text"))
+                actual_update_block = 'The context under "retry" changed and supersedes the previous value:\n<context key="retry">\nwide-\ud800-tail\n</context>'
+                wire_update_block = 'The context under "retry" changed and supersedes the previous value:\n<context key="retry">\nwide-\ufffd-tail\n</context>'
+                self.assertEqual(update.get("text"), actual_update_block)
+                self.assertEqual(next(entry["value"] for entry in entries if entry["key"] == "retry"), "wide-\ud800-tail")
                 retry_events = [event for event in events if public_event_name(event).endswith("retry.scheduled")]
                 self.assertTrue(retry_events)
                 second_body = json.loads(second_request["body"])
-                serialized = json.dumps(second_body["messages"], ensure_ascii=True)
-                self.assertIn("before", serialized)
-                self.assertIn("changed and supersedes", serialized)
-                self.assertIn("\\ud800", serialized)
+                second_system = list(chat_message_contents(second_body, "system"))
+                self.assertEqual(sum(content.count(baseline_block) for content in second_system), 1)
+                self.assertEqual(sum(content.count(wire_update_block) for content in second_system), 1)
+                wire_text = "\n".join(public_strings(second_body))
+                self.assertIn("wide-\ufffd-tail", wire_text)
+                self.assertNotIn("wide-\ud800-tail", wire_text)
+                history_system = list(chat_message_contents({"messages": history["messages"]}, "system"))
+                self.assertEqual(sum(content.count(actual_update_block) for content in history_system), 1)
+                self.assertEqual(public_event_data(retry_events[0]).get("itemID"), item_id)
+                self.assertEqual(public_event_data(retry_events[0]).get("attempt"), 2)
                 self.assertEqual(history["lastExecution"]["steps"], 1)
                 self.assertEqual(history["lastExecution"]["physicalAttempts"], 2)
                 self.assertEqual(sum(1 for message in history["messages"] if message.get("itemID") == item_id or message.get("id") == item_id), 1)
+                self.assertFalse(any(item.get("itemID") == item_id for item in history["inbox"]))
                 report = {"first_request": first_request, "second_request": second_request, "events_before": events_before, "events_after_put": events_after_put, "events": events, "history": history, "provider_requests": provider.requests, "process_stderr": agent.stderr_lines}
                 (Path(os.environ["OPENCODE_NI_ARTIFACTS"]) / "native-retry-boundary.json").write_text(json.dumps(report, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
             finally:
-                agent.close()
-                provider.close()
+                try:
+                    agent.close()
+                finally:
+                    provider.close()
 
     def test_native_managed_restart_refreshes_context_and_counters(self):
         with tempfile.TemporaryDirectory(prefix="ni-native-restart-") as scratch:
@@ -1274,6 +1290,10 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 self.assertEqual((attempt1.get("itemID"), attempt1.get("step"), attempt1.get("attempt"), attempt1.get("physicalAttempt")), (item_id, 1, 1, 1))
                 self.assertEqual(first_history["lastExecution"]["steps"], 1)
                 self.assertEqual(first_history["lastExecution"]["physicalAttempts"], 1)
+                first_body = json.loads(first_request["body"])
+                baseline_block = '<context key="restart">\nbefore\n</context>'
+                first_system = list(chat_message_contents(first_body, "system"))
+                self.assertEqual(sum(content.count(baseline_block) for content in first_system), 1)
                 first.command("session.instructions.entry.put", sessionID=session_id, key="restart", value="wide-\ud800-tail")
                 events_before_kill = [event for event in first.events if event_session(event) == session_id]
                 self.assertEqual(len(instruction_updates(events_before_kill)), 1)
@@ -1285,6 +1305,7 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 await_idle = second.command("session.awaitIdle", sessionID=session_id)
                 self.assertTrue(await_idle["ok"])
                 history = second.command("session.history", sessionID=session_id)["result"]
+                entries = second.command("session.instructions.entry.list", sessionID=session_id)["result"]
                 events = [event for event in second.events if event_session(event) == session_id]
                 recovery = [event for event in events if public_event_name(event).endswith("recovery.started")]
                 attempts = [event for event in events if public_event_name(event).endswith("attempt.started")]
@@ -1299,22 +1320,35 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 update = public_event_data(updates[0])
                 self.assertEqual(update["revision"], 2)
                 self.assertIn("api/restart", update["delta"])
+                actual_update_block = 'The context under "restart" changed and supersedes the previous value:\n<context key="restart">\nwide-\ud800-tail\n</context>'
+                wire_update_block = 'The context under "restart" changed and supersedes the previous value:\n<context key="restart">\nwide-\ufffd-tail\n</context>'
+                self.assertEqual(update.get("text"), actual_update_block)
+                self.assertEqual(next(entry["value"] for entry in entries if entry["key"] == "restart"), "wide-\ud800-tail")
                 recovered_body = json.loads(second_request["body"])
-                serialized = json.dumps(recovered_body["messages"], ensure_ascii=True)
-                self.assertIn("before", serialized)
-                self.assertIn("changed and supersedes", serialized)
-                self.assertIn("\\ud800", serialized)
+                recovered_system = list(chat_message_contents(recovered_body, "system"))
+                self.assertEqual(sum(content.count(baseline_block) for content in recovered_system), 1)
+                self.assertEqual(sum(content.count(wire_update_block) for content in recovered_system), 1)
+                wire_text = "\n".join(public_strings(recovered_body))
+                self.assertIn("wide-\ufffd-tail", wire_text)
+                self.assertNotIn("wide-\ud800-tail", wire_text)
+                history_system = list(chat_message_contents({"messages": history["messages"]}, "system"))
+                self.assertEqual(sum(content.count(actual_update_block) for content in history_system), 1)
                 self.assertEqual(history["lastExecution"]["steps"], 1)
                 self.assertEqual(history["lastExecution"]["physicalAttempts"], 2)
                 self.assertEqual(sum(1 for message in history["messages"] if message.get("itemID") == item_id or message.get("id") == item_id), 1)
+                self.assertFalse(any(item.get("itemID") == item_id for item in history["inbox"]))
                 report = {"killed": killed, "first_request": first_request, "second_request": second_request, "first_history": first_history, "events_before_kill": events_before_kill, "recovery_events": events, "history": history, "provider_requests": provider.requests}
                 (Path(os.environ["OPENCODE_NI_ARTIFACTS"]) / "native-restart-boundary.json").write_text(json.dumps(report, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
             finally:
-                if second is not None and second.process.poll() is None:
-                    second.close()
-                if first.process.poll() is None:
-                    first.kill()
-                provider.close()
+                try:
+                    if second is not None and second.process.poll() is None:
+                        second.close()
+                finally:
+                    try:
+                        if first.process.poll() is None:
+                            first.kill()
+                    finally:
+                        provider.close()
 
     def test_native_retry_echo_continuation_accounting(self):
         with tempfile.TemporaryDirectory(prefix="ni-native-echo-") as scratch:

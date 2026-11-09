@@ -79,3 +79,14 @@ retry→JS echo→continuation gives2 logical Steps and3 Physical Attempts. Repo
 bind test SHA256 `60adbe4f9a25d86554565fb63a000274951af07a6785caa08bb38f674d2927f0`
 and unchanged sources/binary. Native retry/restart instruction refresh remains the
 next independent batch. Full NI qualification and review are still open.
+
+Native retry/restart r1 passed2/2 in31.351s on immutable19c658. Exact epoch A plus
+one chronological B update, lossless public/history text versus normalized Chat
+wire, original input identity and native Step/Attempt accounting were asserted.
+Sources/binary stayed unchanged; test SHA256
+`532b5adb176620e71c00e0ace076520b503da6203dcc540e12904a43e6d518c9`.
+Reports: `ni-native-retry-restart-r1/native-retry-boundary.json` and
+`native-restart-boundary.json`, with matching log/exit marker. Broad NI acceptance
+still requires discovery/unavailability, raw HTTP/SSE/size matrix, claimed-profile
+compatibility, all regressions and final review. Independent HTTP qualification
+has disjoint paired briefs and test ownership; no production correction is inferred.
