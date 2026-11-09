@@ -514,6 +514,14 @@ boundaries, other platforms, Rust CLI parity or fullM0. Further work remains
 within M0-R1 CLI. [Status](rust-m0r1-cli-status.md),
 [qualification](rust-m0r1-cli-qualification.json).
 
+M0-R1 CLI state scoped reference checkpoint accepts78scenarios/117children of local service
+configuration and debug paths against the unchanged pinnedCLI. Independent13/13,
+old8/11/13, durable replay13/13 and canonical Bun35/35 pass; final review CLEAR.
+Service lifecycle, remaining CLI/config/env/default/global-action profiles,
+platforms, nativeRust and fullM0 remain open.
+[State status](rust-m0r1-state-status.md),
+[qualification](rust-m0r1-state-qualification.json).
+
 ## Будущие возможности после завершения переноса
 
 [Совместная работа сессий через сабагентов](agent-collaboration.md) — согласованный

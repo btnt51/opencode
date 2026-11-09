@@ -49,6 +49,42 @@ SELECTOR_ANCHORS = [
     ("P10", ["debug", "paths", "log"], "/sandbox/xdg/data/opencode/log\n"),
     ("P11", ["debug", "paths", "repos"], "/sandbox/xdg/data/opencode/repos\n"),
 ]
+P01_LITERAL_STDOUT = (
+    "home       /sandbox/test-home\n"
+    "data       /sandbox/xdg/data/opencode\n"
+    "cache      /sandbox/xdg/cache/opencode\n"
+    "config     /sandbox/config\n"
+    "state      /sandbox/xdg/state/opencode\n"
+    "tmp        /tmp/opencode\n"
+    "bin        /sandbox/xdg/cache/opencode/bin\n"
+    "log        /sandbox/xdg/data/opencode/log\n"
+    "repos      /sandbox/xdg/data/opencode/repos\n"
+    "db         /sandbox/xdg/data/opencode/opencode-local.db\n"
+)
+P01_PREVIOUS_WRONG_ORDER = (
+    "home       /sandbox/test-home\n"
+    "data       /sandbox/xdg/data/opencode\n"
+    "bin        /sandbox/xdg/cache/opencode/bin\n"
+    "log        /sandbox/xdg/data/opencode/log\n"
+    "repos      /sandbox/xdg/data/opencode/repos\n"
+    "cache      /sandbox/xdg/cache/opencode\n"
+    "config     /sandbox/config\n"
+    "state      /sandbox/xdg/state/opencode\n"
+    "tmp        /tmp/opencode\n"
+    "db         /sandbox/xdg/data/opencode/opencode-local.db\n"
+)
+P01_CACHE_CONFIG_SWAPPED = (
+    "home       /sandbox/test-home\n"
+    "data       /sandbox/xdg/data/opencode\n"
+    "config     /sandbox/config\n"
+    "cache      /sandbox/xdg/cache/opencode\n"
+    "state      /sandbox/xdg/state/opencode\n"
+    "tmp        /tmp/opencode\n"
+    "bin        /sandbox/xdg/cache/opencode/bin\n"
+    "log        /sandbox/xdg/data/opencode/log\n"
+    "repos      /sandbox/xdg/data/opencode/repos\n"
+    "db         /sandbox/xdg/data/opencode/opencode-local.db\n"
+)
 
 
 def _ordered(obj, keys, label):
@@ -510,7 +546,7 @@ def _expected_path_stdout(cid):
         "db":"/sandbox/xdg/data/opencode/opencode-local.db",
     }
     number = int(cid[1:])
-    key_order = ["home", "data", "bin", "log", "repos", "cache", "config", "state", "tmp", "db"]
+    key_order = ["home", "data", "cache", "config", "state", "tmp", "bin", "log", "repos", "db"]
     if number == 1:
         return "".join(f"{key:<10} {mapping[key]}\n" for key in key_order).encode()
     if number in range(2, 12):
@@ -648,6 +684,8 @@ def _validate_isolation(isolation, mode="run", identity=None):
         if len(paths) != len(set(paths)):
             raise AssertionError(f"R1S02 duplicate {group} mounts")
     baseline_root = identity.get("baseline_root") if identity else None
+    if mode == "run" and not baseline_root:
+        raise AssertionError("R1S02 run source root unavailable")
     readonly = isolation["mounts"]["readonly"]
     writable = isolation["mounts"]["writable"]
     if baseline_root:
@@ -658,12 +696,14 @@ def _validate_isolation(isolation, mode="run", identity=None):
     if mode == "preflight":
         if any(path in readonly for path in ("/sandbox/cwd/bunfig.toml", "/sandbox/cwd/tsconfig.json", "/sandbox/cwd/node_modules")):
             raise AssertionError("R1S02 application mounts present during preflight")
+        protected_readonly = [baseline_root] if baseline_root else []
     else:
         required = {"/sandbox/cwd/bunfig.toml", "/sandbox/cwd/tsconfig.json", "/sandbox/cwd/node_modules", f"{baseline_root}/packages/cli/node_modules"}
         if not required.issubset(set(readonly)):
             raise AssertionError("R1S02 official config/dependency mounts")
         if required.intersection(set(writable)):
             raise AssertionError("R1S02 read-only application mounts writable")
+        protected_readonly = [baseline_root, *required]
     host_home = os.environ.get("HOME")
     if any(path in ("/", "/home") or (path == "/root" and path != host_home) for path in writable):
         raise AssertionError("R1S02 broad writable mount")
@@ -674,20 +714,25 @@ def _validate_isolation(isolation, mode="run", identity=None):
         allowed_writable.add(host_home)
     if any(path not in allowed_writable and not path.startswith(("/run/", "/sandbox/", "/tmp/")) for path in writable):
         raise AssertionError("R1S02 unsupported writable destination")
-    if any(baseline_root and path != baseline_root and path != host_home and baseline_root.startswith(path.rstrip("/") + "/") for path in writable):
-        raise AssertionError("R1S02 writable ancestor of verified source")
     if identity is not None and mode == "run":
         for dependency in identity["resolved_dependencies"]:
             realpath = dependency["realpath"]
-            requires_specific_mount = "/node_modules/" in realpath or not realpath.startswith(baseline_root.rstrip("/") + "/")
-            covering = [path for path in readonly if realpath == path or realpath.startswith(path.rstrip("/") + "/")]
-            if not covering or (requires_specific_mount and baseline_root in covering and len(covering) == 1):
+            covering = [path for path in readonly if _path_is_at_or_below(realpath, path)]
+            if not covering:
                 raise AssertionError("R1S02 resolved dependency read-only mount")
-            if any(realpath == path or realpath.startswith(path.rstrip("/") + "/") for path in writable):
-                raise AssertionError("R1S02 writable dependency exposure")
+            protected_readonly.append(max(covering, key=lambda path: len(Path(path).parts)))
+    for protected in protected_readonly:
+        if any(_path_is_at_or_below(path, protected) for path in writable):
+            raise AssertionError("R1S02 writable overlay inside protected read-only input")
     limits = isolation.get("limits", {})
     if limits != {"process_timeout_ms": 15000, "stdout_bytes": 1048576, "stderr_bytes": 1048576}:
         raise AssertionError("R1S02 capture bounds")
+
+
+def _path_is_at_or_below(path, parent):
+    path_parts = Path(path).parts
+    parent_parts = Path(parent).parts
+    return path_parts[:len(parent_parts)] == parent_parts
 
 
 def _validate_cleanup(cleanup, status, started, failure_code, identity=None):
@@ -885,6 +930,13 @@ def validate_selector_anchor(cid, argv, stdout):
     _validate_step_result({"id":cid}, 1, step)
 
 
+def validate_p01_literal(argv, stdout):
+    if argv != ["debug", "paths"]:
+        raise AssertionError("P01 literal argv")
+    step = {"stdout_base64":base64.b64encode(stdout.encode()).decode(), "stderr_base64":"", "exit_code":0}
+    _validate_step_result({"id":"P01"}, 1, step)
+
+
 class PublicContractTests(unittest.TestCase):
     def test_inventory_is_fixed_public_contract(self):
         inventory = expected_inventory()
@@ -936,7 +988,10 @@ class PublicContractTests(unittest.TestCase):
 
     def test_private_home_destination_is_allowed_with_controls_and_cleanup(self):
         isolation = synthetic_private_home_isolation()
-        _validate_isolation(isolation, "preflight")
+        source = os.environ["HOME"] + "/verified-source"
+        isolation["mounts"]["readonly"].append(source)
+        isolation["mounts"]["readonly"].sort()
+        _validate_isolation(isolation, "preflight", {"baseline_root":source})
         cleanup = {"processes":[], "owned_paths":[{"path":"/tmp/private-home-backing", "removed":True}], "complete":True}
         _validate_cleanup(cleanup, "complete", 0, None)
         home = os.environ["HOME"]
@@ -951,6 +1006,27 @@ class PublicContractTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "unsupported writable destination"):
             _validate_isolation(unsupported, "preflight")
 
+    def test_private_writable_parents_preserve_more_specific_readonly_inputs(self):
+        isolation = synthetic_private_home_isolation()
+        source = "/private/verified-source"
+        dependency_root = source + "/packages/cli/node_modules"
+        readonly_inputs = [source, dependency_root, "/sandbox/cwd/bunfig.toml", "/sandbox/cwd/tsconfig.json", "/sandbox/cwd/node_modules"]
+        isolation["mounts"]["readonly"].extend(readonly_inputs)
+        isolation["mounts"]["readonly"].sort()
+        identity = {"baseline_root":source, "resolved_dependencies":[{"realpath":dependency_root + "/pkg/index.js"}]}
+        _validate_isolation(isolation, "run", identity)
+        component_sibling = copy.deepcopy(isolation)
+        component_sibling["mounts"]["writable"].append("/sandbox/cwd/node_modules-extra")
+        component_sibling["mounts"]["writable"].sort()
+        _validate_isolation(component_sibling, "run", identity)
+        for overlay in (dependency_root, dependency_root + "/pkg/cache", "/sandbox/cwd/node_modules/pkg/cache"):
+            with self.subTest(overlay=overlay):
+                candidate = copy.deepcopy(isolation)
+                candidate["mounts"]["writable"].append(overlay)
+                candidate["mounts"]["writable"].sort()
+                with self.assertRaises(AssertionError):
+                    _validate_isolation(candidate, "run", identity)
+
     def test_literal_selector_rows_are_independently_anchored(self):
         for index, row in enumerate(SELECTOR_ANCHORS):
             cid, argv, stdout = row
@@ -961,6 +1037,13 @@ class PublicContractTests(unittest.TestCase):
                     validate_selector_anchor(cid, argv, other[2])
                 with self.assertRaises(AssertionError):
                     validate_selector_anchor(other[0], argv, stdout)
+
+    def test_p01_literal_order_and_literal_wrong_order_negatives(self):
+        validate_p01_literal(["debug", "paths"], P01_LITERAL_STDOUT)
+        for wrong_order in (P01_PREVIOUS_WRONG_ORDER, P01_CACHE_CONFIG_SWAPPED):
+            with self.subTest(order=wrong_order.splitlines()[2]):
+                with self.assertRaises(AssertionError):
+                    validate_p01_literal(["debug", "paths"], wrong_order)
 
 
 if __name__ == "__main__":

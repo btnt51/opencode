@@ -826,3 +826,46 @@ This replays reference help and rejection behavior. The negative controller test
 also invoke its public CLI with invalid arguments/configuration; they never start
 an application capture. It does not qualify valid handlers, configuration/default
 behavior, other platforms, native Rust CLI behavior, or full M0.
+
+The CLI state checkpoint records 78 local service-configuration/path scenarios
+and 117 separate CLI processes. It includes persistent configuration bytes/modes,
+registration absence, database-path precedence and cleanup observations. See its
+[status](../specs/rust-m0r1-state-status.md) for the exact qualification boundary.
+
+Replay its embedded observations from `rust/e2e/` with `OPENCODE_BUN` set to an
+absolute executable. This replays the recorded local profile, including HOME;
+it does not run a new application capture:
+
+```sh
+python3 - <<'PY'
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+qualification = json.loads(Path("../../specs/rust-m0r1-state-qualification.json").read_text())
+assert os.environ["HOME"] == qualification["profile"]["preserved_home"], "Replay requires the recorded HOME context"
+with tempfile.TemporaryDirectory(prefix="m0r1-state-replay-") as directory:
+    env = os.environ | {
+        "OPENCODE_REPO": str(Path("../..").resolve()),
+        "OPENCODE_BUN": os.environ["OPENCODE_BUN"],
+        "OPENCODE_M0R1_STATE_ALLOW_PREFLIGHT": "1",
+    }
+    for name, key in (
+        ("OPENCODE_M0R1_STATE_REPORT", "capture_observation"),
+        ("OPENCODE_M0R1_STATE_PREFLIGHT_REPORT", "preflight_observation"),
+    ):
+        path = Path(directory) / (name + ".json")
+        path.write_text(json.dumps(qualification[key], ensure_ascii=False, indent=2) + "\n")
+        env[name] = str(path)
+    raise SystemExit(subprocess.call([
+        "python3", "-B", "-m", "unittest", "discover", "-v",
+        "-s", "tests/cli-state", "-p", "test_*.py",
+    ], env=env))
+PY
+```
+
+Negative controller-interface tests invoke only invalid argument/configuration
+paths. Service lifecycle, other CLI domains/platforms and native Rust parity
+remain separate work.
