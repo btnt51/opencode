@@ -90,3 +90,18 @@ Reports: `ni-native-retry-restart-r1/native-retry-boundary.json` and
 still requires discovery/unavailability, raw HTTP/SSE/size matrix, claimed-profile
 compatibility, all regressions and final review. Independent HTTP qualification
 has disjoint paired briefs and test ownership; no production correction is inferred.
+
+NI04 date rendering mismatch is corrected: pinned text has no terminal period;
+previous native19 appended one. Both initial/changed renderers now follow the
+exact v1.4 literals, preserving date values and hashes. Strict offline Clippy/fmt,
+36 Rust tests and debug build passed (18.242s, source hashes unchanged). New immutable
+candidate: `rust/target/native-instructions/candidates/native-instructions-v14-date-r1/opencode-rust`,
+SHA256 `c404111c010f2c9209f8ec49e02db2a1e7367e41b6511888c109a1e93fe83fa2`.
+Old19 is preserved as historical evidence. Native discovery r4 passed1/1 in17.264s
+on c404: exact date line, source order and ordered hash, frozen epoch plus
+chronological addition, fresh three-source Session, replacement/diff/removal,
+home stopping and deduplication. Test SHA256
+`86bee39e3a9f557599041a6c1e60fb7219ef95a0b5688fc87b21f1a5ecea931f`.
+NI05 genuine permission blocking/recovery/retention passed earlier in r2. Claimed
+profile compatibility/legacy off claims/JSONL complement, full current-candidate
+regressions and final whole-NI review remain required. Optimized build is pending.
