@@ -24,6 +24,7 @@ OBSERVER_SOURCE = FIXTURE_DIR / "observer/index.ts"
 REFERENCE_CONTROL = FIXTURE_DIR / "reference_sdk_control.ts"
 REFERENCE_BOUNDARIES = FIXTURE_DIR / "reference_boundaries.ts"
 NATIVE_BIN = Path(os.environ.get("OPENCODE_RUST_BIN", ""))
+LEGACY_BIN = Path(os.environ.get("OPENCODE_NI_LEGACY_BIN", ""))
 BRIDGE_HOST = Path(os.environ.get("OPENCODE_BRIDGE_HOST", ""))
 
 
@@ -458,9 +459,10 @@ class NativeGateProvider:
 
 
 class NativeAgent:
-    def __init__(self, provider, root, db_name="native.db", instructions="v2", tool_policy="none", reuse=False, directory=None, instruction_config=None, test_home=None, project=None):
-        if not NATIVE_BIN.is_absolute() or not NATIVE_BIN.is_file():
-            raise RuntimeError("setup failure: OPENCODE_RUST_BIN must name the supplied immutable candidate")
+    def __init__(self, provider, root, db_name="native.db", instructions="v2", tool_policy="none", reuse=False, directory=None, instruction_config=None, test_home=None, project=None, binary=None, legacy=False):
+        self.binary = Path(binary) if binary is not None else NATIVE_BIN
+        if not self.binary.is_absolute() or not self.binary.is_file():
+            raise RuntimeError("setup failure: selected public Rust agent binary is unavailable")
         if not BUN.is_absolute() or not BUN.is_file() or not BRIDGE_HOST.is_absolute() or not BRIDGE_HOST.is_file():
             raise RuntimeError("setup failure: supplied Bun or bridge host path is unavailable")
         self.root = Path(root)
@@ -483,9 +485,13 @@ class NativeAgent:
             "XDG_CONFIG_HOME": str(self.xdg),
             "OPENCODE_TEST_HOME": str(self.home),
         }
-        command = [str(NATIVE_BIN), "agent", "--db", str(self.database), "--directory", str(self.directory), "--base-url", provider.base_url, "--model", "fixture-model", "--bun", str(BUN), "--host", str(BRIDGE_HOST), "--timeout-ms", "60000", "--tool-policy", tool_policy, "--max-steps", "4", "--step-accounting", "logical", "--instructions", instructions, "--restart-recovery", "managed"]
-        if instructions == "v2":
-            command.extend(["--instruction-config", str(self.config)])
+        command = [str(self.binary), "agent", "--db", str(self.database), "--directory", str(self.directory), "--base-url", provider.base_url, "--model", "fixture-model", "--bun", str(BUN), "--host", str(BRIDGE_HOST), "--timeout-ms", "60000", "--tool-policy", tool_policy, "--max-steps", "4", "--step-accounting", "logical"]
+        if not legacy:
+            command.extend(["--instructions", instructions])
+            if instructions == "v2":
+                command.extend(["--instruction-config", str(self.config)])
+        command.extend(["--restart-recovery", "managed"])
+        self.command_args = command
         self.process = subprocess.Popen(command, cwd=self.directory, env=self.env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
         self.items = queue.Queue()
         self.events = []
@@ -558,6 +564,18 @@ class NativeAgent:
                 self.condition.wait(remaining)
             reply = self.replies.pop(request_id)
         return reply
+
+    def raw_command(self, frame, request_id, timeout=75):
+        self.process.stdin.write(frame + "\n")
+        self.process.stdin.flush()
+        deadline = time.monotonic() + timeout
+        with self.condition:
+            while request_id not in self.replies:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("native raw JSONL command did not reply")
+                self.condition.wait(remaining)
+            return self.replies.pop(request_id)
 
     def close(self):
         errors = []
@@ -682,6 +700,12 @@ class BaselineUnreadableInstructions(unittest.TestCase):
             self.assertEqual(next(item["value"] for item in later_entries if item["key"] == "b"), {"a": 2, "z": 1})
             self.assertEqual(next(item["value"] for item in same_entries if item["key"] == "aa"), {"north": 1, "south": 2})
             self.assertEqual(next(item["value"] for item in same_entries if item["key"] == "bb"), {"south": 2, "north": 1})
+            self.assertEqual(list(next(item["value"] for item in first_entries if item["key"] == "a")), ["z", "a"])
+            self.assertEqual(list(next(item["value"] for item in later_entries if item["key"] == "b")), ["a", "z"])
+            self.assertEqual(list(next(item["value"] for item in same_entries if item["key"] == "aa")), ["north", "south"])
+            self.assertEqual(list(next(item["value"] for item in same_entries if item["key"] == "bb")), ["south", "north"])
+            first_numeric = next(item["value"] for item in first_entries if item["key"] == "numeric")
+            self.assertEqual(list(first_numeric), ["2", "10", "A"])
 
             first_update = instruction_updates(report["observations"]["first_stored"]["events"])
             later_update = instruction_updates(report["observations"]["later_equivalent"]["events"])
@@ -726,6 +750,7 @@ class BaselineUnreadableInstructions(unittest.TestCase):
             retry_second = json.loads(retry_wire[1]["body"])
             self.assertLess(first_wire["instructions"].index('"z": 1'), first_wire["instructions"].index('"a": 2'))
             self.assertLess(later_wire["instructions"].index('"z": 1'), later_wire["instructions"].index('"a": 2'))
+            self.assertLess(first_wire["instructions"].index('"2": "two"'), first_wire["instructions"].index('"10": "ten"'))
             self.assertLess(same_wire["instructions"].index('"south": 2'), same_wire["instructions"].index('"north": 1'))
             same_instruction_text = same_wire["instructions"]
             for key in ("aa", "bb"):
@@ -1173,6 +1198,108 @@ class BaselineUnreadableInstructions(unittest.TestCase):
             results["default_v2"] = default_v2
             (Path(os.environ["OPENCODE_NI_ARTIFACTS"]) / "native-activation-cli.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
 
+    def test_native_entry_removal_survives_restart_once(self):
+        artifacts = Path(os.environ.get("OPENCODE_NI_ARTIFACTS", ""))
+        if not artifacts.is_absolute() or not artifacts.is_dir():
+            self.fail("setup failure: OPENCODE_NI_ARTIFACTS must name the supplied existing artifact directory")
+        with tempfile.TemporaryDirectory(prefix="ni-native-removal-restart-") as scratch:
+            provider = NativeGateProvider()
+            owners = []
+            cleanup_errors = []
+            primary_failure = None
+            report = {"sessionID": "ses_native_removal_restart", "itemID": "msg_native_removal_restart", "phase": "started"}
+            try:
+                session_id = report["sessionID"]
+                owner = NativeAgent(provider, scratch)
+                owners.append(owner)
+                self.assertTrue(owner.command("session.create", sessionID=session_id)["ok"])
+                self.assertTrue(owner.command("session.instructions.entry.put", sessionID=session_id, key="reopen", value="initial value")["ok"])
+                self.assertTrue(owner.command("session.prompt", sessionID=session_id, itemID=report["itemID"], text="initialize before removal")["ok"])
+                report["first_request"] = provider.wait_request(1)
+                self.assertTrue(owner.command("session.awaitIdle", sessionID=session_id)["ok"])
+                first_history = owner.command("session.history", sessionID=session_id)["result"]
+                first_events = [event for event in owner.events if event_session(event) == session_id]
+                first_updates = instruction_updates(first_events)
+                self.assertEqual(len(first_updates), 1)
+                self.assertEqual(public_event_data(first_updates[0]).get("revision"), 1)
+                report.update({"first_history": first_history, "first_events": first_events, "phase": "initial_observation_committed"})
+
+                self.assertTrue(owner.command("session.instructions.entry.remove", sessionID=session_id, key="reopen")["ok"])
+                report["entry_list_after_remove"] = owner.command("session.instructions.entry.list", sessionID=session_id)["result"]
+                self.assertEqual(report["entry_list_after_remove"], [])
+                self.assertEqual(len(instruction_updates([event for event in owner.events if event_session(event) == session_id])), 1)
+                owner.close()
+                report["first_owner_closed"] = owner.process.poll() == 0
+                self.assertTrue(report["first_owner_closed"])
+
+                owner = NativeAgent(provider, scratch, reuse=True)
+                owners.append(owner)
+                self.assertTrue(owner.command("session.instructions.entry.list", sessionID=session_id)["ok"])
+                self.assertEqual(owner.command("session.instructions.entry.list", sessionID=session_id)["result"], [])
+                self.assertTrue(owner.command("session.prompt", sessionID=session_id, itemID="msg_native_removal_after_restart", text="observe removal after restart")["ok"])
+                report["second_request"] = provider.wait_request(2)
+                self.assertTrue(owner.command("session.awaitIdle", sessionID=session_id)["ok"])
+                second_history = owner.command("session.history", sessionID=session_id)["result"]
+                second_events = [event for event in owner.events if event_session(event) == session_id]
+                all_updates = instruction_updates(dedupe_durable_events([*first_events, *second_events]))
+                self.assertEqual([public_event_data(event).get("revision") for event in all_updates], [1, 2])
+                removal = public_event_data(all_updates[-1])
+                removal_text = 'The context under "reopen" no longer applies. Disregard it.'
+                self.assertEqual(removal["delta"], {"api/reopen": "removed"})
+                self.assertEqual(removal.get("text"), removal_text)
+                second_system = "\n".join(chat_message_contents({"messages": second_history["messages"]}, "system"))
+                self.assertEqual(second_system.count(removal_text), 1)
+                report.update({"second_history": second_history, "second_events": second_events, "phase": "removal_committed_after_restart"})
+                owner.close()
+                report["second_owner_closed"] = owner.process.poll() == 0
+                self.assertTrue(report["second_owner_closed"])
+
+                owner = NativeAgent(provider, scratch, reuse=True)
+                owners.append(owner)
+                self.assertTrue(owner.command("session.instructions.entry.list", sessionID=session_id)["ok"])
+                self.assertEqual(owner.command("session.instructions.entry.list", sessionID=session_id)["result"], [])
+                self.assertTrue(owner.command("session.prompt", sessionID=session_id, itemID="msg_native_removal_reopened_again", text="prepare after second reopen")["ok"])
+                report["third_request"] = provider.wait_request(3)
+                self.assertTrue(owner.command("session.awaitIdle", sessionID=session_id)["ok"])
+                final_history = owner.command("session.history", sessionID=session_id)["result"]
+                final_events = [event for event in owner.events if event_session(event) == session_id]
+                final_updates = instruction_updates(dedupe_durable_events([*first_events, *second_events, *final_events]))
+                self.assertEqual([public_event_data(event).get("revision") for event in final_updates], [1, 2])
+                self.assertEqual(sum(1 for event in final_updates if public_event_data(event).get("text") == removal_text), 1)
+                final_system = "\n".join(chat_message_contents({"messages": final_history["messages"]}, "system"))
+                self.assertEqual(final_system.count(removal_text), 1)
+                self.assertEqual(final_history["lastExecution"]["status"], "completed")
+                self.assertEqual(len(provider.requests), 3)
+                report.update({"final_history": final_history, "final_events": final_events, "phase": "removal_persisted_without_duplicate"})
+            except BaseException as cause:
+                primary_failure = cause
+                report["failure"] = {"type": type(cause).__name__, "message": str(cause)}
+            finally:
+                for owner in owners:
+                    if owner.process.poll() is None:
+                        try:
+                            owner.close()
+                        except BaseException as cause:
+                            cleanup_errors.append({"pid": owner.process.pid, "type": type(cause).__name__, "message": str(cause)})
+                            if owner.process.poll() is None:
+                                try:
+                                    owner.kill()
+                                except BaseException as kill_cause:
+                                    cleanup_errors.append({"pid": owner.process.pid, "type": type(kill_cause).__name__, "message": str(kill_cause)})
+                try:
+                    provider.close()
+                except BaseException as cause:
+                    cleanup_errors.append({"resource": "provider", "type": type(cause).__name__, "message": str(cause)})
+                report.update({"provider_requests": provider.requests, "owner_processes": [{"pid": owner.process.pid, "returncode": owner.process.poll(), "stopped": owner.process.poll() is not None} for owner in owners], "cleanup": {"provider_stopped": not provider.thread.is_alive(), "errors": cleanup_errors}})
+                try:
+                    (artifacts / "native-entry-removal-restart.json").write_text(json.dumps(report, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
+                except BaseException as cause:
+                    cleanup_errors.append({"resource": "report", "type": type(cause).__name__, "message": str(cause)})
+            if primary_failure is not None:
+                raise primary_failure
+            self.assertFalse(cleanup_errors, json.dumps(cleanup_errors))
+            self.assertTrue(report["cleanup"]["provider_stopped"])
+
     def test_native_blob_order_rendering_cases(self):
         with tempfile.TemporaryDirectory(prefix="ni-native-blobs-") as scratch:
             provider = NativeGateProvider()
@@ -1181,7 +1308,7 @@ class BaselineUnreadableInstructions(unittest.TestCase):
             sessions = {}
             try:
                 profiles = [
-                    ("ses_native_blob_first", [("a", {"z": 1, "a": 2})]),
+                    ("ses_native_blob_first", [("a", {"z": 1, "a": 2}), ("numeric", {"10": "ten", "2": "two", "A": "upper"})]),
                     ("ses_native_blob_later", [("b", {"a": 2, "z": 1})]),
                     ("ses_native_blob_same", [("aa", {"north": 1, "south": 2}), ("bb", {"south": 2, "north": 1})]),
                 ]
@@ -1190,8 +1317,9 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                     for key, value in entries:
                         agent.command("session.instructions.entry.put", sessionID=session_id, key=key, value=value)
                     item_id = f"msg_{session_id}"
+                    request_number = len(provider.requests) + 1
                     agent.command("session.prompt", sessionID=session_id, itemID=item_id, text=f"blob render {session_id}")
-                    provider.wait_request(len(provider.requests) + 1)
+                    provider.wait_request(request_number)
                     agent.command("session.awaitIdle", sessionID=session_id)
                     sessions[session_id] = agent.command("session.instructions.entry.list", sessionID=session_id)["result"]
                 requests = list(provider.requests)
@@ -1200,6 +1328,7 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                 later_text = "\n".join(chat_message_contents(later_body, "system"))
                 same_text = "\n".join(chat_message_contents(same_body, "system"))
                 self.assertLess(first_text.index('"z": 1'), first_text.index('"a": 2'))
+                self.assertLess(first_text.index('"2": "two"'), first_text.index('"10": "ten"'))
                 self.assertLess(later_text.index('"z": 1'), later_text.index('"a": 2'))
                 self.assertLess(same_text.index('"south": 2'), same_text.index('"north": 1'))
                 for key in ("aa", "bb"):
@@ -1208,6 +1337,12 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                     self.assertLess(same_text.index('"south": 2', start, end), same_text.index('"north": 1', start, end))
                 self.assertEqual(sessions["ses_native_blob_later"][0]["value"], {"a": 2, "z": 1})
                 self.assertEqual(sessions["ses_native_blob_same"], [{"key": "aa", "value": {"north": 1, "south": 2}}, {"key": "bb", "value": {"south": 2, "north": 1}}])
+                first_entries = sessions["ses_native_blob_first"]
+                self.assertEqual(list(next(item["value"] for item in first_entries if item["key"] == "a")), ["z", "a"])
+                self.assertEqual(list(next(item["value"] for item in first_entries if item["key"] == "numeric")), ["2", "10", "A"])
+                self.assertEqual(list(sessions["ses_native_blob_later"][0]["value"]), ["a", "z"])
+                self.assertEqual(list(sessions["ses_native_blob_same"][0]["value"]), ["north", "south"])
+                self.assertEqual(list(sessions["ses_native_blob_same"][1]["value"]), ["south", "north"])
                 events = [event for event in agent.events if event_session(event) in {item[0] for item in profiles}]
                 same_updates = instruction_updates([event for event in events if event_session(event) == "ses_native_blob_same"])
                 self.assertEqual(len(same_updates), 1)
@@ -1812,6 +1947,307 @@ class BaselineUnreadableInstructions(unittest.TestCase):
             finally:
                 agent.close()
                 provider.close()
+
+    def test_native_recovery_rejects_changed_claim_configuration(self):
+        artifacts = Path(os.environ.get("OPENCODE_NI_ARTIFACTS", ""))
+        if not artifacts.is_absolute() or not artifacts.is_dir():
+            self.fail("setup failure: OPENCODE_NI_ARTIFACTS must name the supplied existing artifact directory")
+        reports = []
+        for suffix, replacement_mode in (("config", "v2"), ("mode", "off")):
+            with self.subTest(replacement_mode=replacement_mode), tempfile.TemporaryDirectory(prefix=f"ni-native-claim-{suffix}-") as scratch:
+                root = Path(scratch)
+                provider = NativeGateProvider(mode="crash")
+                original = NativeAgent(provider, root / "profile")
+                session_id = f"ses_native_claim_{suffix}"
+                item_id = f"msg_native_claim_{suffix}"
+                case_report = {"suffix": suffix, "replacement_mode": replacement_mode, "phase": "started", "provider_requests": []}
+                cleanup_errors = []
+                primary_failure = None
+                recovered = None
+                try:
+                    self.assertTrue(original.command("session.create", sessionID=session_id)["ok"])
+                    self.assertTrue(original.command("session.prompt", sessionID=session_id, itemID=item_id, text="claim configuration recovery")["ok"])
+                    first_request = provider.wait_request(1)
+                    first_history = original.command("session.history", sessionID=session_id)["result"]
+                    case_report.update({"first_request": first_request, "first_history": first_history, "phase": "held_claim"})
+                    self.assertEqual(first_history["lastExecution"]["status"], "running")
+                    original.kill()
+                    self.assertEqual(original.process.returncode, -signal.SIGKILL)
+                    provider.release_gate.set()
+
+                    changed = list(original.command_args)
+                    if replacement_mode == "v2":
+                        different_config = root / "different-config"
+                        different_config.mkdir()
+                        changed[changed.index("--instruction-config") + 1] = str(different_config)
+                    else:
+                        mode_index = changed.index("--instructions")
+                        del changed[mode_index:mode_index + 2]
+                        config_index = changed.index("--instruction-config")
+                        del changed[config_index:config_index + 2]
+                    case_report["changed_argv"] = changed
+                    rejected = subprocess.run(changed, cwd=original.directory, env=original.env, check=False, capture_output=True, text=True, timeout=30)
+                    public_error = next((line for line in rejected.stderr.splitlines() if "RECOVERY_CONFIG_MISMATCH" in line), "")
+                    case_report.update({"mismatch_exit": rejected.returncode, "mismatch_stdout": rejected.stdout, "mismatch_stderr_public_error": public_error, "phase": "mismatch_rejected"})
+                    self.assertNotEqual(rejected.returncode, 0)
+                    self.assertEqual(rejected.stdout, "")
+                    self.assertIn("RECOVERY_CONFIG_MISMATCH", rejected.stderr)
+                    self.assertEqual(len(provider.requests), 1)
+
+                    recovered = NativeAgent(provider, root / "profile", reuse=True)
+                    provider.wait_request(2)
+                    self.assertTrue(recovered.command("session.awaitIdle", sessionID=session_id)["ok"])
+                    history = recovered.command("session.history", sessionID=session_id)["result"]
+                    events = [event for event in recovered.events if event_session(event) == session_id]
+                    self.assertEqual(history["lastExecution"]["status"], "completed")
+                    self.assertEqual(history["lastExecution"]["steps"], 1)
+                    self.assertEqual(history["lastExecution"]["physicalAttempts"], 2)
+                    self.assertEqual(sum(1 for message in history["messages"] if message.get("itemID") == item_id or message.get("id") == item_id), 1)
+                    self.assertFalse(any(item.get("itemID") == item_id for item in history["inbox"]))
+                    self.assertTrue(any(public_event_name(event).endswith("recovery.started") for event in events))
+                    self.assertEqual(len(provider.requests), 2)
+                    case_report.update({"events": events, "history": history, "phase": "original_profile_recovered"})
+                except BaseException as cause:
+                    primary_failure = cause
+                    case_report["failure"] = {"type": type(cause).__name__, "message": str(cause)}
+                finally:
+                    if recovered is not None and recovered.process.poll() is None:
+                        try:
+                            recovered.close()
+                        except BaseException as cause:
+                            cleanup_errors.append({"resource": "recovered.close", "type": type(cause).__name__, "message": str(cause)})
+                            if recovered.process.poll() is None:
+                                try:
+                                    recovered.kill()
+                                except BaseException as kill_cause:
+                                    cleanup_errors.append({"resource": "recovered.kill", "type": type(kill_cause).__name__, "message": str(kill_cause)})
+                    if original.process.poll() is None:
+                        try:
+                            original.kill()
+                        except BaseException as cause:
+                            cleanup_errors.append({"resource": "original.kill", "type": type(cause).__name__, "message": str(cause)})
+                    try:
+                        provider.close()
+                    except BaseException as cause:
+                        cleanup_errors.append({"resource": "provider", "type": type(cause).__name__, "message": str(cause)})
+                    case_report["provider_requests"] = provider.requests
+                    case_report["original_returncode"] = original.process.returncode
+                    case_report["cleanup"] = {"original_stopped": original.process.poll() is not None, "recovered_stopped": recovered is None or recovered.process.poll() is not None, "provider_stopped": not provider.thread.is_alive(), "errors": cleanup_errors}
+                    reports.append(case_report)
+                    try:
+                        (artifacts / "native-claim-config-mismatch.json").write_text(json.dumps(reports, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
+                    except BaseException as cause:
+                        cleanup_errors.append({"resource": "report", "type": type(cause).__name__, "message": str(cause)})
+                if primary_failure is not None:
+                    raise primary_failure
+                self.assertFalse(cleanup_errors, json.dumps(cleanup_errors))
+
+    def test_native_legacy_claim_recovers_with_instructions_off(self):
+        artifacts = Path(os.environ.get("OPENCODE_NI_ARTIFACTS", ""))
+        if not artifacts.is_absolute() or not artifacts.is_dir():
+            self.fail("setup failure: OPENCODE_NI_ARTIFACTS must name the supplied existing artifact directory")
+        if not LEGACY_BIN.is_absolute() or not LEGACY_BIN.is_file():
+            self.fail("setup failure: supplied immutable legacy public producer is unavailable")
+        with tempfile.TemporaryDirectory(prefix="ni-native-legacy-claim-") as scratch:
+            provider = NativeGateProvider(mode="crash")
+            legacy = NativeAgent(provider, scratch, binary=LEGACY_BIN, legacy=True)
+            session_id = "ses_native_legacy_claim"
+            item_id = "msg_native_legacy_claim"
+            report = {"sessionID": session_id, "itemID": item_id, "legacy_command": legacy.command_args}
+            recovered = None
+            try:
+                self.assertNotIn("--instructions", legacy.command_args)
+                self.assertNotIn("--instruction-config", legacy.command_args)
+                self.assertTrue(legacy.command("session.create", sessionID=session_id)["ok"])
+                self.assertTrue(legacy.command("session.prompt", sessionID=session_id, itemID=item_id, text="legacy claim recovery")["ok"])
+                report["first_request"] = provider.wait_request(1)
+                report["held_history"] = legacy.command("session.history", sessionID=session_id)["result"]
+                self.assertEqual(report["held_history"]["lastExecution"]["status"], "running")
+                legacy.kill()
+                report["legacy_sigkill"] = legacy.process.returncode == -signal.SIGKILL
+                self.assertTrue(report["legacy_sigkill"])
+                provider.release_gate.set()
+                recovered = NativeAgent(provider, scratch, instructions="off", reuse=True)
+                self.assertNotIn("--instruction-config", recovered.command_args)
+                provider.wait_request(2)
+                self.assertTrue(recovered.command("session.awaitIdle", sessionID=session_id)["ok"])
+                history = recovered.command("session.history", sessionID=session_id)["result"]
+                events = [event for event in recovered.events if event_session(event) == session_id]
+                report.update({"recovery_events": events, "history": history, "provider_requests": provider.requests})
+                self.assertEqual(history["lastExecution"]["status"], "completed")
+                self.assertEqual(sum(1 for message in history["messages"] if message.get("itemID") == item_id or message.get("id") == item_id), 1)
+                self.assertFalse(any(item.get("itemID") == item_id for item in history["inbox"]))
+                self.assertTrue(any(public_event_name(event).endswith("recovery.started") for event in events))
+                self.assertEqual(history["lastExecution"]["steps"], 1)
+                self.assertEqual(history["lastExecution"]["physicalAttempts"], 2)
+                self.assertEqual(len(provider.requests), 2)
+                (artifacts / "native-legacy-claim-off-recovery.json").write_text(json.dumps(report, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
+            finally:
+                if recovered is not None and recovered.process.poll() is None:
+                    recovered.close()
+                if legacy.process.poll() is None:
+                    legacy.kill()
+                provider.close()
+
+    def test_native_jsonl_raw_number_and_surrogate_boundaries(self):
+        artifacts = Path(os.environ.get("OPENCODE_NI_ARTIFACTS", ""))
+        if not artifacts.is_absolute() or not artifacts.is_dir():
+            self.fail("setup failure: OPENCODE_NI_ARTIFACTS must name the supplied existing artifact directory")
+        with tempfile.TemporaryDirectory(prefix="ni-native-jsonl-") as scratch:
+            provider = NativeGateProvider()
+            agent = NativeAgent(provider, scratch)
+            session_id = "ses_native_jsonl_boundaries"
+            raw_frames = []
+            valid_replies = []
+            invalid_replies = []
+            cleanup_errors = []
+            primary_failure = None
+            report = {"sessionID": session_id, "phase": "started", "raw_frames": raw_frames, "valid_replies": valid_replies, "invalid_replies": invalid_replies}
+            try:
+                report["phase"] = "session_created"
+                self.assertTrue(agent.command("session.create", sessionID=session_id)["ok"])
+
+                def put(request_id, key, raw_value):
+                    frame = f'{{"id":{request_id},"op":"session.instructions.entry.put","sessionID":"{session_id}","key":{json.dumps(key)},"value":{raw_value}}}'
+                    raw_frames.append(frame)
+                    reply = agent.raw_command(frame, request_id)
+                    self.assertEqual(reply.get("id"), request_id)
+                    return reply
+
+                values = [
+                    (101, "json.zero", "-0"),
+                    (102, "json.precision", "9007199254740993"),
+                    (103, "json.maximum", "1.7976931348623157e308"),
+                    (104, "json.subnormal", "5e-324"),
+                    (105, "json.high", '"\\ud800"'),
+                    (106, "json.low", '"\\udfff"'),
+                    (107, "json.pair", '"\\ud83d\\ude00"'),
+                    (108, "json.literal", '"\\\\ud800"'),
+                    (109, "json.keys", '{"\\ud800":"lone","\\ufffd":"replacement"}'),
+                ]
+                for item in values:
+                    valid_replies.append(put(*item))
+                report["phase"] = "valid_raw_values_stored"
+                self.assertTrue(all(reply["ok"] for reply in valid_replies))
+                for request_id, key, raw_value in ((110, "json.overflow", "1e400"),):
+                    frame = f'{{"id":{request_id},"op":"session.instructions.entry.put","sessionID":"{session_id}","key":{json.dumps(key)},"value":{raw_value}}}'
+                    raw_frames.append(frame)
+                    reply = agent.raw_command(frame, None)
+                    invalid_replies.append(reply)
+                    self.assertIsNone(reply.get("id"))
+                    self.assertFalse(reply["ok"])
+                    self.assertEqual(reply["error"]["code"], "INVALID_REQUEST")
+                infinity = f'{{"id":111,"op":"session.instructions.entry.put","sessionID":"{session_id}","key":"json.infinity","value":Infinity}}'
+                raw_frames.append(infinity)
+                infinity_reply = agent.raw_command(infinity, None)
+                invalid_replies.append(infinity_reply)
+                self.assertIsNone(infinity_reply.get("id"))
+                self.assertFalse(infinity_reply["ok"])
+                self.assertEqual(infinity_reply["error"]["code"], "INVALID_REQUEST")
+                malformed = f'{{"id":112,"op":"session.instructions.entry.put","sessionID":"{session_id}","key":"json.malformed","value":'
+                raw_frames.append(malformed)
+                malformed_reply = agent.raw_command(malformed, None)
+                invalid_replies.append(malformed_reply)
+                self.assertIsNone(malformed_reply.get("id"))
+                self.assertFalse(malformed_reply["ok"])
+                self.assertEqual(malformed_reply["error"]["code"], "INVALID_REQUEST")
+                report["phase"] = "decode_errors_received_with_null_id"
+                listed_reply = agent.command("session.instructions.entry.list", sessionID=session_id)
+                self.assertTrue(listed_reply["ok"])
+                listed = listed_reply["result"]
+                report.update({"post_error_list_reply": listed_reply, "phase": "post_error_list_liveness_proved"})
+
+                values_by_key = {item["key"]: item["value"] for item in listed}
+                self.assertEqual(values_by_key["json.zero"], 0)
+                self.assertEqual(values_by_key["json.precision"], 9007199254740992)
+                self.assertEqual(values_by_key["json.maximum"], 1.7976931348623157e308)
+                self.assertEqual(values_by_key["json.subnormal"], 5e-324)
+                self.assertEqual(values_by_key["json.high"], "\ud800")
+                self.assertEqual(values_by_key["json.low"], "\udfff")
+                self.assertEqual(values_by_key["json.pair"], "😀")
+                self.assertEqual(values_by_key["json.literal"], "\\ud800")
+                self.assertEqual(values_by_key["json.keys"], {"\ud800": "lone", "\ufffd": "replacement"})
+                self.assertNotIn("json.overflow", values_by_key)
+                self.assertNotIn("json.infinity", values_by_key)
+                self.assertNotIn("json.malformed", values_by_key)
+                distinct_key_object = values_by_key["json.keys"]
+                self.assertEqual(len(distinct_key_object), 2)
+                report["entries"] = listed
+
+                self.assertTrue(agent.command("session.prompt", sessionID=session_id, itemID="msg_native_jsonl_initial", text="render JSONL boundary values")["ok"])
+                first_request = provider.wait_request(1)
+                self.assertTrue(agent.command("session.awaitIdle", sessionID=session_id)["ok"])
+                first_body = json.loads(first_request["body"])
+                first_system = "\n".join(chat_message_contents(first_body, "system"))
+                initial_updates = instruction_updates([event for event in agent.events if event_session(event) == session_id])
+                self.assertEqual(len(initial_updates), 1)
+                initial_delta = public_event_data(initial_updates[0])["delta"]
+                self.assertEqual(initial_delta["api/json.high"], hashlib.sha256(b'"\\ud800"').hexdigest())
+                object_canonical = b'{"\\ud800":"lone","' + "\ufffd".encode("utf-8") + b'":"replacement"}'
+                self.assertEqual(initial_delta["api/json.keys"], hashlib.sha256(object_canonical).hexdigest())
+                rendered_blocks = {
+                    "json.high": '<context key="json.high">\n\ufffd\n</context>',
+                    "json.low": '<context key="json.low">\n\ufffd\n</context>',
+                    "json.literal": '<context key="json.literal">\n\\ud800\n</context>',
+                    "json.pair": '<context key="json.pair">\n😀\n</context>',
+                    "json.keys": '<context key="json.keys">\n{\n  "\\ud800": "lone",\n  "�": "replacement"\n}\n</context>',
+                }
+                for key, block in rendered_blocks.items():
+                    self.assertEqual(first_system.count(block), 1, key)
+                first_wire_text = "\n".join(public_strings(first_body))
+                self.assertNotIn("\ud800", first_wire_text)
+                self.assertNotIn("\udfff", first_wire_text)
+                report.update({"first_request": first_request, "first_events": [event for event in agent.events if event_session(event) == session_id], "phase": "first_render_verified"})
+
+                changed = "changed-\ud800-value"
+                update = agent.command("session.instructions.entry.put", sessionID=session_id, key="json.high", value=changed)
+                self.assertTrue(update["ok"])
+                self.assertTrue(agent.command("session.prompt", sessionID=session_id, itemID="msg_native_jsonl_update", text="render changed wide entry")["ok"])
+                second_request = provider.wait_request(2)
+                self.assertTrue(agent.command("session.awaitIdle", sessionID=session_id)["ok"])
+                history = agent.command("session.history", sessionID=session_id)["result"]
+                events = [event for event in agent.events if event_session(event) == session_id]
+                second_body = json.loads(second_request["body"])
+                second_wire = "\n".join(public_strings(second_body))
+                self.assertIn("changed-�-value", second_wire)
+                self.assertNotIn(changed, second_wire)
+                updated = instruction_updates(events)
+                self.assertEqual(len(updated), 2)
+                update_data = public_event_data(updated[-1])
+                self.assertEqual(update_data["revision"], 2)
+                self.assertTrue(jsonl_hash(update_data["delta"]["api/json.high"]))
+                self.assertIn(changed, update_data.get("text", ""))
+                history_system = "\n".join(chat_message_contents({"messages": history["messages"]}, "system"))
+                self.assertIn(changed, history_system)
+                self.assertEqual(history["lastExecution"]["status"], "completed")
+                report.update({"second_request": second_request, "events": events, "history": history, "phase": "completed"})
+            except BaseException as cause:
+                primary_failure = cause
+                report["failure"] = {"type": type(cause).__name__, "message": str(cause)}
+            finally:
+                try:
+                    agent.close()
+                except BaseException as cause:
+                    cleanup_errors.append({"resource": "agent", "type": type(cause).__name__, "message": str(cause)})
+                    if agent.process.poll() is None:
+                        try:
+                            agent.kill()
+                        except BaseException as kill_cause:
+                            cleanup_errors.append({"resource": "agent.kill", "type": type(kill_cause).__name__, "message": str(kill_cause)})
+                try:
+                    provider.close()
+                except BaseException as cause:
+                    cleanup_errors.append({"resource": "provider", "type": type(cause).__name__, "message": str(cause)})
+                report.update({"raw_frames": raw_frames, "valid_replies": valid_replies, "invalid_replies": invalid_replies, "requests": provider.requests, "events": [event for event in agent.events if event_session(event) == session_id], "cleanup": {"process_stopped": agent.process.poll() is not None, "provider_stopped": not provider.thread.is_alive(), "errors": cleanup_errors}})
+                try:
+                    (artifacts / "native-jsonl-boundaries.json").write_text(json.dumps(report, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
+                except BaseException as cause:
+                    cleanup_errors.append({"resource": "report", "type": type(cause).__name__, "message": str(cause)})
+            if primary_failure is not None:
+                raise primary_failure
+            self.assertFalse(cleanup_errors, json.dumps(cleanup_errors))
+            self.assertTrue(report["cleanup"]["process_stopped"])
+            self.assertTrue(report["cleanup"]["provider_stopped"])
 
     def test_public_baseline_unreadable_project_file(self):
         if os.getuid() != 1000:

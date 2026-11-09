@@ -111,7 +111,10 @@ try {
   sdk = await OpenCode.create(profile)
   await addObserver()
 
-  const firstStored = await runPrompt("ses_ni_first_blob", [{ key: "a", value: { z: 1, a: 2 } }])
+  const firstStored = await runPrompt("ses_ni_first_blob", [
+    { key: "a", value: { z: 1, a: 2 } },
+    { key: "numeric", value: { "10": "ten", "2": "two", A: "upper" } },
+  ])
   const laterEquivalent = await runPrompt("ses_ni_later_blob", [{ key: "b", value: { a: 2, z: 1 } }])
   const sameObservation = await runPrompt("ses_ni_same_observation", [
     { key: "aa", value: { north: 1, south: 2 } },

@@ -1,6 +1,6 @@
 # Native Instructions — status, 2026-11-09
 
-Implementation is a draft against public contract v1.3, NI01–08. It is not
+Implementation is a draft against public contract v1.4, NI01–08. It is not
 accepted as native Instructions parity or completion of M3. NI07 dependencies
 (compaction, fork, move, revert and additional producers) remain mandatory.
 
@@ -119,3 +119,20 @@ required. NI07, whole Instructions parity and whole M3 remain open.
 
 Per rust-closure-order.md, no new M3 functionality is being added while full M0
 and then M2 are closed. Existing qualification evidence is preserved.
+
+## Review correction evidence — 2026-11-09
+
+Read-only final review found a provider-wait race and missing authoritative
+property-order/removal-restart assertions in the public tests. The test owner
+corrected these without production changes. Affected runtime passed3/3 in74.668s,
+exit0, ni-review-affected-r1.log/.exit.json; all source/binary hashes match.
+Affected static re-review is CLEAR. New main test SHA256:
+8e7653b381ca8ab5cb680c7181387ae78c4e8cb925540f3b5c4733eb48e2ca82;
+reference_boundaries.ts SHA256:
+ca6c62f7fe6aab3c45a8d0f486df9f0060b3e92c14a136e0cd18689440e0638c.
+The complete main+HTTP suite terminated20/20PASS375.485s, exit0,
+ni-reviewed-final-suite-r2.log/.exit.json. Final review is CLEAR for implemented
+NI01–06/08 declared scope; all seven test/fixture and14 production/build hashes
+match reviewed sources and unchanged candidate c9766f05. Whole retained
+regression is still pending. Neither whole Instructions/M3 nor NI07 integrations
+are accepted.
