@@ -600,3 +600,21 @@ are separate System messages with instructions provenance. Check complete render
 context blocks rather than bare scalar strings, preserving v1.4 wire boundaries.
 The r2 artifact's seq7 notice/seq8 start/seq9 update/seq15 success are observations,
 not a clean qualification pass: assertion and cleanup errors still require repair.
+
+
+## NI03 pinned-reference retry correlation (v1.4 operation clarification)
+
+User inbox ID differs from generated assistant message ID. Identify original
+admission/delivery by its inboxID. Observe the first session.step.started during
+that Session's held-primary phase and retain its assistantMessageID. Require
+session.retry.scheduled for that Session/assistant with attempt2, numeric at and
+structured error for the induced503; subsequent step.started and successful
+step.ended retain that assistant ID. Repeated step.started across attempts is
+expected. Public retry hook has no assistantMessageID: correlate Session,
+agent/model, attempt2, induced error and controlled phase instead.
+
+Require two correlated primary wire requests, one user admission/delivery,
+chronological B before request2 and no duplicate update. These passive hook and
+durable scheduled facts distinguish Core generic retry from provider resending.
+Match complete rendered api/retry baseline/update blocks in context/history/wire;
+bare before, isolated U+FFFD or changed-and-supersedes text are insufficient.
