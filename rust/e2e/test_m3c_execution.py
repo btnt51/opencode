@@ -647,7 +647,10 @@ class M3CExecutionTests(unittest.TestCase):
         self.assertEqual(len(client.provider.requests), 1)
 
     def test_wait_slots_release_on_disconnect_and_correlate_repeated_ids(self):
-        client = self.client
+        self.client.stop(graceful=False)
+        client_root = tempfile.mkdtemp(prefix="m3c-qwait-", dir=self.temp.name)
+        client = Client(client_root, tool_policy="none", recovery="off", timeout_ms=60000)
+        self.client = client
         client.create("wait-a")
         client.create("wait-b")
         client.create("idle-probe")
@@ -658,12 +661,11 @@ class M3CExecutionTests(unittest.TestCase):
         self.assertEqual((status, queued_intent["result"]),
                          (200, {"sessionID": "intent-session", "itemID": "intent-item"}))
         intent_before = client.history("intent-session")
-        gate_a = client.provider.gate()
-        client.prompt("wait-a", "root-a", "wait a")
-        client.provider.received.get(timeout=10)
-        gate_b = client.provider.gate()
-        client.prompt("wait-b", "root-b", "wait b")
-        client.provider.received.get(timeout=10)
+        gate_a = None
+        gate_b = None
+        intent_gate = None
+        released = {"wait-a": False, "wait-b": False, "intent": False}
+        started_at = time.monotonic()
 
         def wait_command(op, session, ident):
             payload = json.dumps({"id": ident, "op": op, "sessionID": session}, separators=(",", ":")).encode()
@@ -673,108 +675,276 @@ class M3CExecutionTests(unittest.TestCase):
                 headers={"Authorization": f"Bearer {client.token}", "Content-Type": "application/json"},
                 method="POST",
             )
-            with urllib.request.urlopen(request, timeout=30) as response:
-                return response.status, json.loads(response.read())
+            try:
+                with urllib.request.urlopen(request, timeout=60) as response:
+                    return response.status, json.loads(response.read())
+            except urllib.error.HTTPError as error:
+                return error.code, json.loads(error.read())
 
-        with ThreadPoolExecutor(max_workers=9) as pool:
-            waits = [
-                (ident, pool.submit(wait_command, "session.awaitIdle", "wait-a", ident))
-                for ident in (0, "repeated", 0, "repeated")
-            ]
-            waits.extend(
-                (ident, pool.submit(wait_command, "session.resume", "wait-b", ident))
-                for ident in ("0", "repeated", "0")
+        waits = []
+        detached = None
+        quota_witnesses = []
+
+        def snapshot(stage, quota_witness=None):
+            value = {"stage": stage, "elapsed_seconds": time.monotonic() - started_at,
+                     "controlled_gate_releases": dict(released), "quota_witness": quota_witness,
+                     "prior_busy_witnesses": list(quota_witnesses)}
+            for label, operation in (
+                ("active", lambda: client.call("session.execution.active")),
+                ("wait_a_history", lambda: client.history("wait-a")),
+                ("wait_b_history", lambda: client.history("wait-b")),
+            ):
+                try:
+                    value[label] = operation()
+                except BaseException as error:
+                    value[label + "_error"] = type(error).__name__
+            try:
+                value["provider_arrivals"] = [
+                    {"index": index, "model": request.get("model"),
+                     "message_count": len(request.get("messages", []))}
+                    for index, request in enumerate(client.provider.requests)
+                ]
+                value["provider_count"] = len(client.provider.requests)
+            except BaseException as error:
+                value["provider_arrivals_error"] = type(error).__name__
+            records = [(f"request-{index:02d}", session, operation, ident, future)
+                       for index, (session, operation, ident, future) in enumerate(waits, start=1)]
+            records.append(("request-detached", "wait-a", "session.awaitIdle", "detached", None))
+            value["waiters"] = []
+            for label, session, operation, ident, future in records:
+                record = {"label": label, "session": session, "operation": operation, "requested_id": ident,
+                          "pending": future is None and detached is not None or
+                                     future is not None and not future.done(),
+                          "result": None, "error": None, "returned_id": None}
+                if future is not None and future.done():
+                    try:
+                        record["result"] = future.result()
+                        if isinstance(record["result"], tuple) and len(record["result"]) == 2:
+                            record["returned_id"] = record["result"][1].get("id")
+                    except BaseException as error:
+                        record["error"] = type(error).__name__
+                value["waiters"].append(record)
+            artifacts = os.environ.get("OPENCODE_QWAIT_ARTIFACTS")
+            if artifacts:
+                try:
+                    path = Path(artifacts) / "qwait-public-witnesses.jsonl"
+                    with path.open("a", encoding="utf-8") as output:
+                        output.write(json.dumps(value, sort_keys=True) + "\n")
+                except BaseException:
+                    pass
+            return value
+
+        def wait_for_full_quota(label):
+            deadline = time.monotonic() + 5
+            index = 0
+            while time.monotonic() < deadline:
+                index += 1
+                status, reply = client.call("session.awaitIdle", "idle-probe", f"{label}-{index}")
+                if status == 409:
+                    self.assertEqual(reply["error"]["code"], "BUSY")
+                    quota_witnesses.append(label)
+                    snapshot(label, "observed BUSY")
+                    return
+                self.assertEqual((status, reply.get("result")), (200, None))
+            evidence = snapshot(label, "missing BUSY")
+            roots_running = all(
+                evidence.get(key, {}).get("lastExecution", {}).get("status") == "running"
+                for key in ("wait_a_history", "wait_b_history")
             )
+            retained = [record for record in evidence.get("waiters", [])
+                        if record["label"] != "request-detached"]
+            pending = sum(record["pending"] for record in retained)
+            settled = [record["label"] for record in retained if not record["pending"]]
+            classification = "preconditions-invalidated" if not roots_running or settled else "admission-unverified"
+            if roots_running and len(retained) == 8 and pending == 8:
+                classification = "healthy-roots-and-eight-pending; slot admission remains unverified"
+            self.fail(f"public wait-quota probe missed BUSY ({label}); classification={classification}, "
+                      f"roots_running={roots_running}, pending_requests={pending}, settled_waiters={settled}, "
+                      f"prior_BUSY_witnesses={quota_witnesses}; pending requests do not prove admitted slots")
 
-            disconnected = http.client.HTTPConnection("127.0.0.1", urlsplit(client.url).port, timeout=5)
-            disconnected.request(
-                "POST",
-                "/experimental/m2/command",
-                body=json.dumps({"id": "detached", "op": "session.awaitIdle", "sessionID": "wait-a"}),
-                headers={"Authorization": f"Bearer {client.token}", "Content-Type": "application/json"},
-            )
-            def wait_for_full_quota(label):
-                deadline = time.monotonic() + 5
-                index = 0
-                while time.monotonic() < deadline:
-                    index += 1
-                    status, reply = client.call(
-                        "session.awaitIdle", "idle-probe", f"{label}-{index}"
-                    )
-                    if status == 409:
-                        self.assertEqual(reply["error"]["code"], "BUSY")
-                        return
-                    self.assertEqual((status, reply.get("result")), (200, None))
-                self.fail(f"public wait-quota probe did not observe BUSY: {label}")
+        def wait_for_released_slot(label):
+            deadline = time.monotonic() + 5
+            index = 0
+            while time.monotonic() < deadline:
+                index += 1
+                status, reply = client.call("session.awaitIdle", "idle-probe", f"{label}-{index}")
+                if status == 200:
+                    self.assertIsNone(reply.get("result"))
+                    snapshot(label, "released slot observed")
+                    return
+                self.assertEqual((status, reply["error"]["code"]), (409, "BUSY"))
+            self.fail(f"public wait-quota probe did not observe a released slot: {label}")
 
-            def wait_for_released_slot(label):
-                deadline = time.monotonic() + 5
-                index = 0
-                while time.monotonic() < deadline:
-                    index += 1
-                    status, reply = client.call(
-                        "session.awaitIdle", "idle-probe", f"{label}-{index}"
-                    )
-                    if status == 200:
-                        self.assertIsNone(reply.get("result"))
-                        return
-                    self.assertEqual((status, reply["error"]["code"]), (409, "BUSY"))
-                self.fail(f"public wait-quota probe did not observe a released slot: {label}")
+        phase = "root-setup"
+        try:
+            gate_a = client.provider.gate()
+            client.prompt("wait-a", "root-a", "wait a")
+            client.provider.received.get(timeout=10)
+            gate_b = client.provider.gate()
+            client.prompt("wait-b", "root-b", "wait b")
+            client.provider.received.get(timeout=10)
+            phase = "quota-sequence"
+            pool = ThreadPoolExecutor(max_workers=9)
+            released_a = False
+            released_b = False
+            failure = None
+            try:
+                waits.extend([
+                    ("wait-a", "session.awaitIdle", ident,
+                     pool.submit(wait_command, "session.awaitIdle", "wait-a", ident))
+                    for ident in (0, "repeated", 0, "repeated")
+                ])
+                waits.extend(
+                    ("wait-b", "session.resume", ident,
+                     pool.submit(wait_command, "session.resume", "wait-b", ident))
+                    for ident in ("0", "repeated", "0")
+                )
 
-            wait_for_full_quota("before-disconnect")
-            disconnected.close()
-            wait_for_released_slot("after-disconnect")
-            waits.append(("repeated", pool.submit(wait_command, "session.resume", "wait-b", "repeated")))
-            wait_for_full_quota("after-replacement")
-            status, busy = client.call("session.awaitIdle", "wait-a", "ninth-wait")
-            self.assertEqual(status, 409)
-            self.assertEqual(busy["error"]["code"], "BUSY")
-            self.assertEqual(client.history("wait-a")["lastExecution"]["status"], "running")
-            status, intent_busy = client.call("session.resume", "intent-session", "ninth-intent-resume")
-            self.assertEqual(status, 409)
-            self.assertEqual(intent_busy["error"]["code"], "BUSY")
-            self.assertEqual(client.history("intent-session"), intent_before)
+                detached = http.client.HTTPConnection("127.0.0.1", urlsplit(client.url).port, timeout=5)
+                detached.request(
+                    "POST",
+                    "/experimental/m2/command",
+                    body=json.dumps({"id": "detached", "op": "session.awaitIdle", "sessionID": "wait-a"}),
+                    headers={"Authorization": f"Bearer {client.token}", "Content-Type": "application/json"},
+                )
+                roots = snapshot("roots-running-before-quota", "pre-quota")
+                self.assertEqual(roots["wait_a_history"]["lastExecution"]["status"], "running")
+                self.assertEqual(roots["wait_b_history"]["lastExecution"]["status"], "running")
+                self.assertEqual(roots["provider_count"], 2)
+                wait_for_full_quota("before-disconnect")
+                snapshot("eight-waiters-admitted")
+                detached.close()
+                detached = None
+                wait_for_released_slot("after-disconnect")
+                snapshot("detached-slot-released")
+                waits.append(("wait-b", "session.resume", "repeated",
+                              pool.submit(wait_command, "session.resume", "wait-b", "repeated")))
+                wait_for_full_quota("after-replacement")
+                replacement = snapshot("replacement-joined-and-quota-full", "observed BUSY")
+                self.assertEqual(replacement["wait_a_history"]["lastExecution"]["status"], "running")
+                self.assertEqual(replacement["wait_b_history"]["lastExecution"]["status"], "running")
+                self.assertTrue(all(record["pending"] for record in replacement["waiters"]
+                                    if record["label"] != "request-detached"))
+                status, busy = client.call("session.awaitIdle", "wait-a", "ninth-wait")
+                self.assertEqual(status, 409)
+                self.assertEqual(busy["error"]["code"], "BUSY")
+                self.assertEqual(client.history("wait-a")["lastExecution"]["status"], "running")
+                status, intent_busy = client.call("session.resume", "intent-session", "ninth-intent-resume")
+                self.assertEqual(status, 409)
+                self.assertEqual(intent_busy["error"]["code"], "BUSY")
+                self.assertEqual(client.history("intent-session"), intent_before)
+                snapshot("ninth-waits-rejected")
 
-            client.create("admission-only")
-            status, admitted = client.call(
-                "session.prompt", "admission-only", "prompt-while-full", itemID="pending", text="pending", resume=False
-            )
-            self.assertEqual((status, admitted["result"]), (200, {"sessionID": "admission-only", "itemID": "pending"}))
+                client.create("admission-only")
+                status, admitted = client.call(
+                    "session.prompt", "admission-only", "prompt-while-full", itemID="pending", text="pending", resume=False
+                )
+                self.assertEqual((status, admitted["result"]), (200, {"sessionID": "admission-only", "itemID": "pending"}))
 
-            client.provider.add(body=sse_text("a complete"))
-            gate_a.release()
-            for expected_id, future in waits[:4]:
-                status, reply = future.result(timeout=30)
-                self.assertEqual((status, reply["id"], reply["ok"], reply["result"]), (200, expected_id, True, None))
-            self.assertTrue(all(not future.done() for _, future in waits[4:]))
+                client.provider.add(body=sse_text("a complete"))
+                gate_a.release()
+                released_a = True
+                released["wait-a"] = True
+                for expected_session, expected_op, expected_id, future in waits[:4]:
+                    status, reply = future.result(timeout=60)
+                    self.assertEqual((status, reply["id"], reply["ok"], reply["result"]),
+                                     (200, expected_id, True, None))
+                self.assertTrue(all(not future.done() for _, _, _, future in waits[4:]))
+                snapshot("a-settled-b-still-pending")
 
-            client.provider.add(body=sse_text("b complete"))
-            gate_b.release()
-            for expected_id, future in waits[4:]:
-                status, reply = future.result(timeout=30)
-                self.assertEqual((status, reply["id"], reply["ok"], reply["result"]), (200, expected_id, True, None))
-            self.assertEqual([client.history("admission-only")["inbox"][0]["itemID"]], ["pending"])
-            self.assertEqual(client.history("intent-session"), intent_before)
-            status, active = client.call("session.execution.active")
-            self.assertEqual(status, 200)
-            self.assertNotIn("intent-session", active["result"])
-            self.assertEqual(len(client.provider.requests), 2)
+                client.provider.add(body=sse_text("b complete"))
+                gate_b.release()
+                released_b = True
+                released["wait-b"] = True
+                for expected_session, expected_op, expected_id, future in waits[4:]:
+                    status, reply = future.result(timeout=60)
+                    self.assertEqual((status, reply["id"], reply["ok"], reply["result"]),
+                                     (200, expected_id, True, None))
+                snapshot("b-settled")
+                self.assertEqual([client.history("admission-only")["inbox"][0]["itemID"]], ["pending"])
+                self.assertEqual(client.history("intent-session"), intent_before)
+                status, active = client.call("session.execution.active")
+                self.assertEqual(status, 200)
+                self.assertNotIn("intent-session", active["result"])
+                self.assertEqual(len(client.provider.requests), 2)
+            except BaseException as error:
+                failure = error
+                try:
+                    witness = snapshot("failure-diagnostics")
+                    requests = [
+                        {"session": session, "operation": op, "requested_id": ident,
+                         "pending": not future.done(), "result": None, "error": None, "returned_id": None}
+                        for session, op, ident, future in waits
+                    ]
+                    for record, (_, _, _, future) in zip(requests, waits):
+                        if future.done():
+                            try:
+                                result = future.result()
+                                record["result"] = result
+                                record["returned_id"] = result[1].get("id")
+                            except BaseException as diagnostic_error:
+                                record["error"] = type(diagnostic_error).__name__
+                    artifacts = os.environ.get("OPENCODE_QWAIT_ARTIFACTS")
+                    if artifacts:
+                        with (Path(artifacts) / "qwait-public-witnesses.jsonl").open("a", encoding="utf-8") as output:
+                            output.write(json.dumps({"stage": "waiter-diagnostics", "snapshot": witness,
+                                                     "requests": requests}, sort_keys=True) + "\n")
+                except BaseException:
+                    pass
+                raise
+            finally:
+                if detached is not None:
+                    detached.close()
+                if not released_a:
+                    gate_a.release()
+                    released["wait-a"] = True
+                if not released_b:
+                    gate_b.release()
+                    released["wait-b"] = True
+                for _, _, _, future in waits:
+                    if not future.done():
+                        try:
+                            future.result(timeout=60)
+                        except BaseException:
+                            if failure is None:
+                                raise
+                pool.shutdown(wait=True)
 
+            phase = "explicit-intent"
             intent_gate = client.provider.gate()
             with ThreadPoolExecutor(max_workers=1) as intent_pool:
                 resume = intent_pool.submit(
                     client.call, "session.resume", "intent-session", "accepted-intent-resume"
                 )
-                request, held = client.provider.received.get(timeout=10)
-                self.assertIs(held, intent_gate)
-                self.assertTrue(any(message.get("role") == "user" and message.get("content") == "intent pending"
-                                    for message in request["messages"]))
-                client.provider.add(body=sse_text("intent session completed"))
-                intent_gate.release()
-                status, reply = resume.result(timeout=30)
-                self.assertEqual((status, reply["ok"], reply["result"]), (200, True, None))
+                try:
+                    request, held = client.provider.received.get(timeout=10)
+                    self.assertIs(held, intent_gate)
+                    self.assertTrue(any(message.get("role") == "user" and message.get("content") == "intent pending"
+                                        for message in request["messages"]))
+                    client.provider.add(body=sse_text("intent session completed"))
+                    intent_gate.release()
+                    released["intent"] = True
+                    status, reply = resume.result(timeout=30)
+                    self.assertEqual((status, reply["ok"], reply["result"]), (200, True, None))
+                finally:
+                    if not released["intent"]:
+                        intent_gate.release()
+                        released["intent"] = True
             self.assertEqual(client.history("intent-session")["lastExecution"]["status"], "completed")
-        self.assertEqual(len(client.provider.requests), 3)
+            self.assertEqual(len(client.provider.requests), 3)
+        except BaseException:
+            try:
+                snapshot(f"{phase}-failure-diagnostics")
+            except BaseException:
+                pass
+            raise
+        finally:
+            if detached is not None:
+                detached.close()
+            for name, gate in (("wait-a", gate_a), ("wait-b", gate_b), ("intent", intent_gate)):
+                if gate is not None and not released[name]:
+                    gate.release()
+                    released[name] = True
 
 
 if __name__ == "__main__":
