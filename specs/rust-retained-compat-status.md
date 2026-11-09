@@ -70,8 +70,10 @@ The full retained suite has not been qualified by these results.
 
 Static production review found no defects. Fixture corrections retain independent
 mixed retry/continuation and prior-Step echo coverage, exact graceful/crash reasons,
-direct managed shutdown recovery and intermediate-off claim consumption. These
-tests still require affected live checks, a frozen release artifact, full retained
-runtime/bridge/consumer checks and final evidence review before acceptance.
+direct managed shutdown recovery and intermediate-off claim consumption. The additional cancellation matrix passed9/9 in95.918s after test-only fixture
+corrections (m3d-cancel-qualification-runtime-r3.log); affected static review is
+CLEAR. Canonical Bun check repeated after these fixtures passed35/35 in4.218s
+(consolidated-bun-check-r5.log). Full222 retained runtime and final evidence review
+still remain before acceptance.
 M0E is accepted separately as a partial R3 admission corpus; this does not close
 full M0, M2 or M3.

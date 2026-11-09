@@ -19,10 +19,11 @@ Current evidence lives in `rust/target/qualification`:
 | --- | --- | --- |
 | Rust formatting, locked/offline all-target Clippy, workspace tests | `retained-compat-production-frozen-r1.json`, `retained-compat-clippy-r1.log`, `retained-compat-rust-tests-r1.log` | Passed;36 tests include16 coordinator and20 shared-driver cases |
 | Optimized locked/offline build | `retained-compat-release-build-r1.log` | Passed in17m44s; exact4ff4939c artifact above |
-| Canonical Bun lint/typecheck | `consolidated-bun-check-r4.log` |35/35 tasks passed;0 lint warnings/errors |
+| Canonical Bun lint/typecheck | `consolidated-bun-check-r5.log` and `.exit.json` |35/35 tasks passed in4.218s;0 lint warnings/errors |
 | Affected bridge-host typecheck | `bridge-host-typecheck-open-r1.log` | Passed |
 | Complete bridge/bootstrap runtime | `retained-compat-bridge-release-r1.log` and `.exit.json` |129/129 passed in1044.060s;exit0;binary hash unchanged |
 | TUI/Node consumer proofs | `retained-compat-consumer-r1.log` and `.exit.json` |8/8 passed in29.98s;exit0 |
+| Additional cancellation matrix | `m3d-cancel-qualification-runtime-r3.log` and `.exit.json` |9/9 passed in95.918s;exit0;frozen4ff binary unchanged |
 | Full retained/native recovery runtime | `retained-compat-full-v14-release-r2.log` |222 selected tests;RUNNING, no full result claimed |
 | Source/coverage review of M3D01–08 | Final diff from accepted M3C `a54721f885` | No confirmed production defect; required cancellation coverage remains open |
 
@@ -39,8 +40,17 @@ settlement/decisions, separate allowances, cancellation/commit precedence and
 instance routing. It identifies a P2 acceptance gap in M3D04/06/07 public tests:
 malformed cancellation controls, completed/nonretry targets, repeated cancellation
 during cleanup, acknowledgement order and unrelated-call preservation. These
-requirements remain mandatory. A separate qualification module is being planned
-so the running222-test inputs stay frozen. Successful real tool output literally
+requirements remain mandatory. The separate cancellation module now closes the identified matrix gap without
+changing the running222-test inputs. Its first run failed7 setup cases and2
+fixture cases; the second passed8/9 with one incorrect concurrent-RPC expectation.
+The test owner corrected fixture dependency links, callback/disposal cleanup,
+validation/FIFO/busy expectations and process/pipe teardown. Analyst briefs v1.1
+retain CANCEL01–07 unchanged. Final affected static review is CLEAR; all9 cases
+passed in95.918s on4ff4939c, with hashes bound by
+`m3d-cancel-qualification-frozen-r3.json`. Both failed runs remain preserved and
+unqualified. Canonical Bun lint/typecheck was repeated after the new fixtures and
+passed35/35 in4.218s. No application code was changed for this qualification.
+Successful real tool output literally
 `TOOL_FAILED` is a documented nonblocking regression-test gap: production tracks
 actual execution independently of result content.
 

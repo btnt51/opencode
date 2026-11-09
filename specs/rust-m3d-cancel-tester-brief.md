@@ -1,4 +1,4 @@
-# M3D-CANCEL-QUAL public tester brief v1.0
+# M3D-CANCEL-QUAL public tester brief v1.1
 
 Independently qualify M3D04/06/07 with CANCEL01–07. Plan first. Public authority:
 `rust-m3d-public-contract.md` cancellation v1.3, `rust-m1c-tester-brief.md`,
@@ -17,7 +17,7 @@ Retry example:
 
 Control: `{"id":"cancel-18","op":"session.retry.cancel","requestID":17}`.
 
-- CANCEL01: malformed JSON/envelopes; missing requestID; null, boolean,
+- CANCEL01: malformed JSON/envelopes while idle; missing requestID; null, boolean,
   fractional, unsafe-integer and object IDs; equal control/target IDs. Malformed
   envelope gives null-ID INVALID_REQUEST. Valid envelope/invalid fields gives
   control-correlated INVALID_REQUEST. Strings including empty and safe integers
@@ -57,9 +57,27 @@ Own only `rust/e2e/test_m3d_cancel.py` and new
 `rust/e2e/fixtures/m3d/cancel-*`. Python stdlib/public plugin APIs only. No SQL,
 external services, production inspection or dependency edits. Construction may
 take60s plus bounded cleanup margin. Use temporary synthetic profiles; fixtures
-may link their temporary node_modules to the worktree node_modules for resolution.
+must separately link public plugin packages and `effect` in temporary node_modules;
+use worktree packages/plugin and packages/plugin/node_modules/effect. Verify targets
+exist; do not change shared dependencies.
 
 Coordinator supplies OPENCODE_RUST_BIN/OPENCODE_BUN/OPENCODE_BRIDGE_HOST and owns
 runtime. From `rust/`: `PYTHONPATH=e2e python3 -m unittest -v test_m3d_cancel`.
 Return hashes, syntax results and selectors; report actual runtime only if run
 by coordinator. No runtime during authoring; report plan before edits.
+
+## Operational amendment v1.1
+
+CANCEL01–07 are unchanged. Malformed envelopes retain ordinary FIFO; only
+recognized controls with invalid fields are tested during held work. Equal empty
+control/target IDs return correlated INVALID_REQUEST. Effect ensuring also runs
+on normal completion: release both work/cleanup gates for expected normal success.
+Another explicit RPC while one is held returns RESOURCE_BUSY; test unrelated work
+with controls then exercise handles sequentially. Require correlated open success
+before handle use and close/reap owned children on every setup failure.
+Read fixture JSONL markers. Promise callbacks need their own try/finally cleanup
+gate/markers and every invoked RPC registration; instance-disposal cleanup must
+not run on retry cancellation. Add missing requestID, completed retry and
+already-cancelled-after-terminal false results, same-handle successful retry reuse,
+no late duplicates, and exact sanitized Promise original/ack with no ack before
+cooperative release. Updated plan first; root owns runtime.

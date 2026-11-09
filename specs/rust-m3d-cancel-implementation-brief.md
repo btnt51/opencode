@@ -1,4 +1,4 @@
-# M3D-CANCEL-QUAL implementation brief v1.0
+# M3D-CANCEL-QUAL implementation brief v1.1
 
 Qualify existing M3D04/06/07 cancellation requirements. Stable IDs CANCEL01–07.
 Authority: `rust-m3d-public-contract.md`, nondestructive cancellation v1.3,
@@ -40,3 +40,20 @@ Tester owns only `rust/e2e/test_m3d_cancel.py` and new
 production, briefs or dependencies. Coordinator supplies binary/Bun/host paths
 and owns runtime. Plan acceptance and disjoint-path confirmation precede writes.
 Uncooperative cleanup retains bounded nonzero termination, never invented success.
+
+## Operational amendment v1.1
+
+Public CANCEL01–07 behavior is unchanged. The failed89.373s run is not a
+production diagnosis. Preserve existing frozen222 inputs and dependency trees.
+Fixture-local links must separately resolve public plugin packages and `effect`
+from `packages/plugin/node_modules/effect`; root node_modules alone is insufficient.
+Malformed envelopes retain ordinary FIFO: exercise them idle. Recognized invalid
+controls leave held work unchanged; equal empty IDs are invalid. Effect ensuring
+runs on normal completion too: release cleanup gates for normal-result cases.
+Second explicit RPC while busy returns RESOURCE_BUSY. Require correlated successful
+open before using handles; setup failure still reaps owned processes/resources.
+Read JSONL markers, not uncreated files. Promise fixtures must register invoked
+RPCs; retry callback try/finally cleanup is separate from instance disposal.
+Complete missing requestID, completed/already-cancelled target, no-duplicate,
+same-handle retry reuse and exact cooperative Promise reply-order/barrier cases.
+Require updated plan, syntax checks, root runtime and affected review.
