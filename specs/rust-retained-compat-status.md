@@ -63,8 +63,9 @@ independent HTTP/JSONL reopen, durable1/11 failure, same-period terminal settlem
 idle/null and no request12. The remaining full-suite cases are still running;
 this first-case result does not qualify the full suite.
 The eight TUI/Node consumer checks passed in29.98s
-(retained-compat-consumer-r1.log). The full bridge/bootstrap129 check is running
-on the same frozen release (retained-compat-bridge-release-r1.log).
+(retained-compat-consumer-r1.log). The complete bridge/bootstrap129 check passed in1044.060s on the same frozen
+release (retained-compat-bridge-release-r1.log and .exit.json); exit0 and binary
+hashes before/after match.
 The full retained suite has not been qualified by these results.
 
 Static production review found no defects. Fixture corrections retain independent
