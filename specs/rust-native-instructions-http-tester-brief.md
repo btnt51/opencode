@@ -12,7 +12,8 @@ BIN serve --db ABS_DB --directory ABS_PROJECT --base-url http://127.0.0.1:PORT/v
 --tool-policy none --max-steps 4 --step-accounting logical --instructions v2
 --instruction-config ABS_CONFIG --restart-recovery managed --port 0
 Own HOME/XDG/config/project. Synthetic OPENCODE_RUST_HTTP_TOKEN matches
-[A-Za-z0-9_-]{32,128}. Read READY m2b/2 URL; Bearer TOKEN authentication.
+[A-Za-z0-9_-]{32,128}. Read READY m2b/2 URL; Bearer TOKEN authentication. M3C public contract overrides
+older M2B examples: SSE connected also carries protocol m2b/2.
 
 POST /experimental/m2/command Content-Type application/json with raw text:
 {"id":"put-1","op":"session.instructions.entry.put","sessionID":"s","key":"test","value":null}
