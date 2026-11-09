@@ -58,3 +58,14 @@ clean: actual first-ownerSIGKILL/-9, second public-close/0, all stopped, no clea
 errors. Analyst recheck confirms user inbox ID and generated Step assistant ID
 must be correlated separately; retry-only test correction is pending. A passing
 restart alone is not native Instructions acceptance.
+
+The first native basics are now independently executed: activation/default profile,
+CRUD/off retention and blob representation order all passed on candidate19c658.
+`ni-affected-reference-native-r2.log` ran4 tests in85.107s:3 native PASS and1
+reference retry FAIL (test expected itemID rather than the actual inboxID).
+Source/binary hashes were unchanged and ResourceWarning count was zero. Test file
+SHA256 `679c5033fdedca0faeb01c3eb684f4d39db5863cf9a5aa9099061e6089a81dc8`.
+This is a qualification draft, not full NI01–08 acceptance. Native retry/restart,
+echo continuation, discovery, unavailable sources, raw HTTP matrix, claimed profile
+mismatch, legacy off claims, all broader checks and final review remain pending.
+Generated old fixture JSON is excluded from the source checkpoint.

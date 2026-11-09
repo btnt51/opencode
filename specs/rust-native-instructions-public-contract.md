@@ -605,8 +605,10 @@ not a clean qualification pass: assertion and cleanup errors still require repai
 ## NI03 pinned-reference retry correlation (v1.4 operation clarification)
 
 User inbox ID differs from generated assistant message ID. Identify original
-admission/delivery by its inboxID. Observe the first session.step.started during
-that Session's held-primary phase and retain its assistantMessageID. Require
+admission/delivery by its inboxID. Derive the first matching session.step.started
+from completed deduplicated history and retain its assistantMessageID. A held
+HTTP request does not guarantee this event in a concurrent log snapshot; synced
+only completes that snapshot. Preserve pre-release initial A/no-B evidence. Require
 session.retry.scheduled for that Session/assistant with attempt2, numeric at and
 structured error for the induced503; subsequent step.started and successful
 step.ended retain that assistant ID. Repeated step.started across attempts is
@@ -618,3 +620,10 @@ chronological B before request2 and no duplicate update. These passive hook and
 durable scheduled facts distinguish Core generic retry from provider resending.
 Match complete rendered api/retry baseline/update blocks in context/history/wire;
 bare before, isolated U+FFFD or changed-and-supersedes text are insufficient.
+
+For the controlled two-attempt reference scenario, completed durable order is
+startX → scheduled retryX → one chronological B update → second startX → successful
+endX → execution success. Missing final events fail; do not replace them with
+sleeps. Correlate hook observation order between matching primary HTTP observations,
+retaining retry decision/delay and scheduled timestamp without requiring exact
+callback-time arithmetic equality. Pre-release step.started is not required.
