@@ -1,6 +1,6 @@
-# M0F Instructions corpus — public tester brief v1.1
+# M0F Instructions corpus — public tester brief v1.2
 
-Independently qualify instructions-corpus using [public contract v1.1](rust-m0f-public-contract.md),
+Independently qualify instructions-corpus using [public contract v1.2](rust-m0f-public-contract.md),
 M0F01–08. Plan first. No production-source inspection, private helpers, SQL,
 application replacement or source-introspection techniques.
 
@@ -42,3 +42,17 @@ Use Python stdlib and public runtime tools; no external providers, credentials o
 during authoring. Return plan before edits, then test hashes/selectors/syntax and
 sanitized public failures. Do not read implementer reports/diffs or other production
 sources. Requirements change only through revised paired briefs.
+
+## Public runtime corrections v1.2
+
+Preserve all30 clauses/lanes. Require actual discovered AGENTS origin/destination
+and durable move chronology with enabled discovery inside owned roots. For revert,
+use chosen cutoff plus public history/log order: new baselineB/noA, fresh post-commit
+hashB delta without chronological text, no newly obsolete update, retained prefix
+and removed selected message/suffix. Earlier updateB before cutoff is legitimate
+retained history, not a new post-commit update; do not demand private metadata or
+search arbitrary letters globally. Match exact entry blocks/identities/order.
+After actual worker reaping, require attempted owned-state removal even if graceful
+acknowledgements remain false; preserve errors/exit1 and truthful independent flags.
+Explicit cleanup-failure fixture may have all cleanup flags true and passed clauses
+while global CLEANUP_FAILED still fails. Plan before changes; no production reads.
