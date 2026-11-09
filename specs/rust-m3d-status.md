@@ -4,7 +4,7 @@
 
 M3D remains unaccepted. The authoritative implementation is now the persistent
 worktree `rust/target/continuation-worktree`, branch `rust-continuation`, source
-checkpoint `6cb0ef7b4d`. The retained production guard is committed in `c6b34291ab`;
+checkpoint `ab54e85ec4`, plus the scoped waiter-fixture correction below. The retained production guard is committed in `c6b34291ab`;
 subsequent commits change tests/docs only. Historical `/tmp` paths below describe
 older runs and are not current workspaces or surviving evidence.
 
@@ -24,10 +24,13 @@ Current evidence lives in `rust/target/qualification`:
 | Complete bridge/bootstrap runtime | `retained-compat-bridge-release-r1.log` and `.exit.json` |129/129 passed in1044.060s;exit0;binary hash unchanged |
 | TUI/Node consumer proofs | `retained-compat-consumer-r1.log` and `.exit.json` |8/8 passed in29.98s;exit0 |
 | Additional cancellation matrix | `m3d-cancel-qualification-runtime-r3.log` and `.exit.json` |9/9 passed in95.918s;exit0;frozen4ff binary unchanged |
-| Full retained/native recovery runtime | `retained-compat-full-v14-release-r2.log` |222 selected tests;RUNNING, no full result claimed |
-| Source/coverage review of M3D01–08 | Final diff from accepted M3C `a54721f885` | No confirmed production defect; required cancellation coverage remains open |
+| Full retained/native recovery runtime | `retained-compat-full-v14-release-r2.log` |FAILED at151 tests:150 passed,1 waiter-witness failure;2462.444s;exit1 |
+| Previously unexecuted M3B/C/D cases | `retained-compat-unrun57-release-r1.log` and `.exit.json` |57/57 passed in1072.451s;exit0 |
+| Corrected M3A waiter fixture | `retained-http-waiters-fixed-r1.log` and `.exit.json` |1/1 passed in20.277s;affected static review CLEAR |
+| Fresh full retained qualification | `retained-compat-full-waiters-release-r3.log` |222 selected tests;RUNNING;fixed waiter case first passed;no full result claimed |
+| Source/coverage review of M3D01–08 | Final diff from accepted M3C `a54721f885` | No confirmed production defect; cancellation coverage qualified; final evidence review awaits full run |
 
-The full runtime starts with the corrected actual-SIGKILL/independent-HTTP-and-JSONL
+The earlier full runtime started with the corrected actual-SIGKILL/independent-HTTP-and-JSONL
 attempt11 case; it passed with durable LIMIT_EXCEEDED, steps1/physicalAttempts11,
 matching terminal/settlement period, awaitIdle null and no request12. Inputs are
 bound by `retained-compat-full-v14-frozen-r2.json`; invocation is recorded in
@@ -40,7 +43,21 @@ settlement/decisions, separate allowances, cancellation/commit precedence and
 instance routing. It identifies a P2 acceptance gap in M3D04/06/07 public tests:
 malformed cancellation controls, completed/nonretry targets, repeated cancellation
 during cleanup, acknowledgement order and unrelated-call preservation. These
-requirements remain mandatory. The separate cancellation module now closes the identified matrix gap without
+requirements remain mandatory. The first full retained run on the corrected fixtures stopped at151 tests because
+its HTTP waiter witness did not observe eight registrations before the5000ms
+provider deadline. The unchanged isolated case then passed in15.721s. Analyst
+review found no production defect and settled WAIT01–04: preserve defaults,
+use60000ms only for this case's seed/recovery attempts, explicit provider gates,
+75-second client/event bounds, matching running history before admission and at
+the409/BUSY witness, exact interruption/reply/inbox/accounting assertions and
+bounded cleanup. The corrected case passed in20.277s; affected review is CLEAR.
+The failed full run remains unqualified. All57 unexecuted M3B/C/D cases passed
+separately; a fresh complete222-test run is required and is running now, with the
+corrected waiter case first. Its frozen inputs are
+`retained-compat-full-waiters-frozen-r3.json` and selectors
+`retained-compat-full-waiters-selectors-r3.json`.
+
+The separate cancellation module now closes the identified matrix gap without
 changing the running222-test inputs. Its first run failed7 setup cases and2
 fixture cases; the second passed8/9 with one incorrect concurrent-RPC expectation.
 The test owner corrected fixture dependency links, callback/disposal cleanup,

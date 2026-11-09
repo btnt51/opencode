@@ -77,3 +77,15 @@ CLEAR. Canonical Bun check repeated after these fixtures passed35/35 in4.218s
 still remain before acceptance.
 M0E is accepted separately as a partial R3 admission corpus; this does not close
 full M0, M2 or M3.
+
+## Final retained run correction
+
+The full222 selection stopped after151 tests in2462.444s:150 passed and one M3A
+HTTP eight-waiter witness failed. The unchanged isolated case passed in15.721s;
+no product defect was established. WAIT01–04 retain the quota, correlation and
+interrupt semantics while isolating provider/client deadlines and explicit gates.
+The scoped corrected case passed in20.277s with affected review CLEAR. Separate
+execution of all57 previously unexecuted M3B/C/D cases passed in1072.451s. These
+results do not turn the failed full run into a pass. The fresh complete selection
+is running in retained-compat-full-waiters-release-r3.log on the same4ff release;
+its corrected first case passed. Final qualification remains pending.

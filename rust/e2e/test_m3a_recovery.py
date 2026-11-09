@@ -196,14 +196,15 @@ class Agent:
 
 
 class Serve:
-    def __init__(self, root, provider, *extra):
+    def __init__(self, root, provider, *extra, timeout_ms="5000", command_timeout=8, event_timeout=10):
         self.root = root
+        self.command_timeout = command_timeout
         self.env = {**os.environ, "OPENCODE_RUST_HTTP_TOKEN": TOKEN}
         self.stdout = queue.Queue()
         self.proc = subprocess.Popen(
             [BIN, "serve", "--db", str(root / "db.sqlite"), "--directory", str(root / "project"),
              "--base-url", provider.url, "--model", "m3a-test", "--bun", BUN, "--host", BRIDGE,
-             "--timeout-ms", "5000", "--port", "0", *extra],
+             "--timeout-ms", str(timeout_ms), "--port", "0", *extra],
             cwd=root, env=self.env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             text=True, bufsize=1,
         )
@@ -218,7 +219,7 @@ class Serve:
         self.url = ready["url"]
         self.parts = urlsplit(self.url)
         self.events = queue.Queue()
-        self.event_connection = http.client.HTTPConnection(self.parts.hostname, self.parts.port, timeout=10)
+        self.event_connection = http.client.HTTPConnection(self.parts.hostname, self.parts.port, timeout=event_timeout)
         self.event_connection.request("GET", "/experimental/m2/events", headers={"Authorization": "Bearer " + TOKEN})
         self.event_response = self.event_connection.getresponse()
         if self.event_response.status != 200:
@@ -254,8 +255,9 @@ class Serve:
                 self.events.put(value)
                 name = None
 
-    def command(self, value):
-        conn = http.client.HTTPConnection(self.parts.hostname, self.parts.port, timeout=8)
+    def command(self, value, request_timeout=None):
+        request_timeout = self.command_timeout if request_timeout is None else request_timeout
+        conn = http.client.HTTPConnection(self.parts.hostname, self.parts.port, timeout=request_timeout)
         conn.request("POST", "/experimental/m2/command", body=json.dumps(value),
                      headers={"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json"})
         response = conn.getresponse()
@@ -593,100 +595,165 @@ class RecoveryTests(unittest.TestCase):
         self.provider.release(held)
 
     def test_http_recovery_busy_controls_and_named_interrupt(self):
-        first = Serve(self.root, self.provider)
-        self.assertEqual(first.command({"id": "create", "op": "session.create", "sessionID": "s"})[0], 200)
-        self.assertEqual(first.command({"id": "create-idle-probe", "op": "session.create", "sessionID": "idle-probe"})[0], 200)
-        self.assertEqual(first.command({"id": "prompt", "op": "session.prompt", "sessionID": "s", "itemID": "root", "text": "work"})[0], 200)
-        original = self.provider.next_request()
-        first.wait_event("text.delta", "s", "root")
-        first.kill()
-
-        recovered = Serve(self.root, self.provider, "--restart-recovery", "managed")
-        running = self.provider.next_request()
+        self.provider.release_only = True
+        first = Serve(self.root, self.provider, timeout_ms="60000", command_timeout=75, event_timeout=75)
+        recovered = None
+        original = None
+        running = None
         resumed = queue.Queue()
-        waiter = threading.Thread(target=lambda: resumed.put(
-            recovered.command({"id": 501, "op": "session.resume", "sessionID": "s"})
-        ))
-        waiter.start()
-        drain_status, drain_reply = recovered.command({"id": "drain", "op": "session.drain", "sessionID": "s"})
-        self.assertEqual((drain_status, drain_reply["ok"], drain_reply["result"]), (200, True, None))
-        empty_stop = recovered.wait_event("drain.stopped", "s")
-        self.assertEqual((empty_stop["drainID"], empty_stop["delivered"], empty_stop["reason"]),
-                         ("drain", 0, "empty"))
-        prompt_status, prompt_reply = recovered.command({"id": "prompt-admit-only", "op": "session.prompt", "sessionID": "s",
-                                                          "itemID": "busy-prompt", "text": "admit only", "resume": False})
-        self.assertEqual((prompt_status, prompt_reply["result"]), (200, {"sessionID": "s", "itemID": "busy-prompt"}))
-        with self.assertRaises(queue.Empty):
-            self.provider.requests.get(timeout=0.2)
-        self.assertEqual(recovered.command({"id": "read", "op": "session.history", "sessionID": "s"})[0], 200)
-        self.assertEqual(recovered.command({"id": "enqueue", "op": "session.enqueue", "sessionID": "s", "itemID": "later", "text": "later"})[0], 200)
-        status, listing = recovered.command({"id": "list", "op": "session.inbox.list", "sessionID": "s"})
-        self.assertEqual(status, 200)
-        self.assertEqual([item["itemID"] for item in listing["result"]], ["busy-prompt", "later"])
-        self.assertEqual(recovered.command({"id": "cancel", "op": "session.inbox.cancel", "sessionID": "s", "itemID": "later"})[0], 200)
-        self.assertEqual(recovered.command({"id": "enqueue-keep", "op": "session.enqueue", "sessionID": "s", "itemID": "keep", "text": "keep"})[0], 200)
-
         idle_results = queue.Queue()
+        waiter = None
         idle_threads = []
+        try:
+            self.assertEqual(first.command({"id": "create", "op": "session.create", "sessionID": "s"})[0], 200)
+            self.assertEqual(first.command({"id": "create-idle-probe", "op": "session.create", "sessionID": "idle-probe"})[0], 200)
+            self.assertEqual(first.command({"id": "prompt", "op": "session.prompt", "sessionID": "s", "itemID": "root", "text": "work"})[0], 200)
+            original = self.provider.next_request()
+            first.wait_event("text.delta", "s", "root", timeout=75)
+            first.kill()
+            first = None
 
-        def wait_until_idle(request_id):
-            try:
-                result = recovered.command({"id": request_id, "op": "session.awaitIdle", "sessionID": "s"})
-            except Exception as error:
-                idle_results.put((request_id, error))
-                return
-            idle_results.put((request_id, result))
+            recovered = Serve(self.root, self.provider, "--restart-recovery", "managed",
+                              timeout_ms="60000", command_timeout=75, event_timeout=75)
+            running = self.provider.next_request()
+            running_delta = recovered.wait_event("text.delta", "s", "root", timeout=75)
+            history_status, history_reply = recovered.command({"id": "running-history", "op": "session.history", "sessionID": "s"})
+            self.assertEqual(history_status, 200)
+            self.assertEqual(history_reply["id"], "running-history")
+            self.assertTrue(history_reply["ok"])
+            running_history = history_reply["result"]["lastExecution"]
+            self.assertEqual((running_history["itemID"], running_history["status"]), ("root", "running"))
 
-        for number in range(7):
-            request_id = f"await-idle-{number}"
-            thread = threading.Thread(target=wait_until_idle, args=(request_id,))
-            idle_threads.append(thread)
-            thread.start()
+            def wait_for_resume():
+                try:
+                    resumed.put(recovered.command({"id": 501, "op": "session.resume", "sessionID": "s"}))
+                except Exception as error:
+                    resumed.put(error)
 
-        deadline = time.monotonic() + 5
-        while True:
-            probe_status, probe_reply = recovered.command(
-                {"id": f"idle-witness-{time.monotonic_ns()}", "op": "session.awaitIdle", "sessionID": "idle-probe"}
-            )
-            if probe_status == 409:
-                self.assertEqual(probe_reply["error"]["code"], "BUSY")
-                break
-            self.assertEqual((probe_status, probe_reply["ok"], probe_reply["result"]), (200, True, None))
-            if time.monotonic() >= deadline:
+            waiter = threading.Thread(target=wait_for_resume)
+            waiter.start()
+
+            drain_status, drain_reply = recovered.command({"id": "drain", "op": "session.drain", "sessionID": "s"})
+            self.assertEqual((drain_status, drain_reply["ok"], drain_reply["result"]), (200, True, None))
+            empty_stop = recovered.wait_event("drain.stopped", "s", timeout=75)
+            self.assertEqual((empty_stop["drainID"], empty_stop["delivered"], empty_stop["reason"]),
+                             ("drain", 0, "empty"))
+            prompt_status, prompt_reply = recovered.command({"id": "prompt-admit-only", "op": "session.prompt", "sessionID": "s",
+                                                              "itemID": "busy-prompt", "text": "admit only", "resume": False})
+            self.assertEqual((prompt_status, prompt_reply["result"]), (200, {"sessionID": "s", "itemID": "busy-prompt"}))
+            with self.assertRaises(queue.Empty):
+                self.provider.requests.get(timeout=0.2)
+            self.assertEqual(recovered.command({"id": "read", "op": "session.history", "sessionID": "s"})[0], 200)
+            self.assertEqual(recovered.command({"id": "enqueue", "op": "session.enqueue", "sessionID": "s", "itemID": "later", "text": "later"})[0], 200)
+            status, listing = recovered.command({"id": "list", "op": "session.inbox.list", "sessionID": "s"})
+            self.assertEqual(status, 200)
+            self.assertEqual([item["itemID"] for item in listing["result"]], ["busy-prompt", "later"])
+            self.assertEqual(recovered.command({"id": "cancel", "op": "session.inbox.cancel", "sessionID": "s", "itemID": "later"})[0], 200)
+            self.assertEqual(recovered.command({"id": "enqueue-keep", "op": "session.enqueue", "sessionID": "s", "itemID": "keep", "text": "keep"})[0], 200)
+
+            def wait_until_idle(request_id):
+                try:
+                    idle_results.put((request_id, recovered.command(
+                        {"id": request_id, "op": "session.awaitIdle", "sessionID": "s"}
+                    )))
+                except Exception as error:
+                    idle_results.put((request_id, error))
+
+            for number in range(7):
+                request_id = f"await-idle-{number}"
+                thread = threading.Thread(target=wait_until_idle, args=(request_id,))
+                idle_threads.append(thread)
+                thread.start()
+
+            deadline = time.monotonic() + 60
+            for number in range(1000):
+                probe_id = f"idle-witness-{number}"
+                probe_status, probe_reply = recovered.command(
+                    {"id": probe_id, "op": "session.awaitIdle", "sessionID": "idle-probe"}
+                )
+                self.assertEqual(probe_reply.get("id"), probe_id)
+                if probe_status == 409:
+                    self.assertEqual(probe_reply["error"]["code"], "BUSY")
+                    break
+                self.assertEqual((probe_status, probe_reply["ok"], probe_reply["result"]), (200, True, None))
+                if time.monotonic() >= deadline:
+                    self.fail("public idle await witness did not observe all eight recovered waiters")
+                time.sleep(0.01)
+            else:
                 self.fail("public idle await witness did not observe all eight recovered waiters")
-            time.sleep(0.01)
 
-        interrupt_status, interrupt_reply = recovered.command({"id": "interrupt", "op": "session.interrupt", "sessionID": "s"})
-        self.assertEqual((interrupt_status, interrupt_reply["result"]), (200, {"interrupted": True}))
-        interrupted = recovered.wait_event("execution.interrupted", "s", "root")
-        self.assertEqual(interrupted["reason"], "user")
-        settled = recovered.wait_event("execution.period.settled", "s")
-        self.assertEqual((settled["outcome"], settled["code"], settled["reason"]), ("interrupted", None, "user"))
-        resume_status, resume_reply = resumed.get(timeout=10)
-        waiter.join(timeout=2)
-        self.assertFalse(waiter.is_alive())
-        self.assertEqual((resume_status, resume_reply["error"]["code"]), (409, "INTERRUPTED"))
-        for thread in idle_threads:
-            thread.join(timeout=10)
-            self.assertFalse(thread.is_alive())
-        self.assertEqual(idle_results.qsize(), 7)
-        results = [idle_results.get_nowait() for _ in range(7)]
-        self.assertEqual({request_id for request_id, _ in results}, {f"await-idle-{number}" for number in range(7)})
-        for request_id, result in results:
-            self.assertTrue(request_id.startswith("await-idle-"))
-            self.assertFalse(isinstance(result, Exception), str(result))
-            status, reply = result
-            self.assertEqual((status, reply["ok"], reply["result"]), (200, True, None))
-        history = recovered.command({"id": "history", "op": "session.history", "sessionID": "s"})[1]["result"]
-        self.assertEqual(history["lastExecution"]["status"], "interrupted")
-        self.assertEqual(history["lastExecution"]["reason"], "user")
-        self.assertEqual([item["itemID"] for item in history["inbox"]], ["busy-prompt", "keep"])
-        with self.assertRaises(queue.Empty):
-            self.provider.requests.get(timeout=0.3)
-        self.assertEqual(recovered.command({"id": "close", "op": "close"})[0], 200)
-        recovered.close()
-        self.provider.release(original)
-        self.provider.release(running)
+            witness_status, witness_reply = recovered.command(
+                {"id": "history-after-busy-witness", "op": "session.history", "sessionID": "s"}
+            )
+            self.assertEqual(witness_status, 200)
+            self.assertEqual(witness_reply.get("id"), "history-after-busy-witness")
+            self.assertTrue(witness_reply["ok"])
+            witness_execution = witness_reply["result"]["lastExecution"]
+            self.assertEqual((witness_execution["itemID"], witness_execution["status"]), ("root", "running"))
+
+            interrupt_status, interrupt_reply = recovered.command({"id": "interrupt", "op": "session.interrupt", "sessionID": "s"})
+            self.assertEqual(interrupt_reply.get("id"), "interrupt")
+            self.assertEqual((interrupt_status, interrupt_reply["result"]), (200, {"interrupted": True}))
+            interrupted = recovered.wait_event("execution.interrupted", "s", "root", timeout=75)
+            self.assertEqual(interrupted["reason"], "user")
+            self.assertEqual(interrupted["periodID"], running_delta["periodID"])
+            settled = recovered.wait_event("execution.period.settled", "s", timeout=75)
+            self.assertEqual(settled["periodID"], running_delta["periodID"])
+            self.assertEqual((settled["outcome"], settled["code"], settled["reason"]), ("interrupted", None, "user"))
+            resume_result = resumed.get(timeout=60)
+            waiter.join(timeout=10)
+            self.assertFalse(waiter.is_alive())
+            self.assertFalse(isinstance(resume_result, Exception), str(resume_result))
+            resume_status, resume_reply = resume_result
+            self.assertEqual(resume_reply.get("id"), 501)
+            self.assertEqual((resume_status, resume_reply["error"]["code"]), (409, "INTERRUPTED"))
+            for thread in idle_threads:
+                thread.join(timeout=60)
+                self.assertFalse(thread.is_alive())
+            self.assertEqual(idle_results.qsize(), 7)
+            results = [idle_results.get_nowait() for _ in range(7)]
+            self.assertEqual({request_id for request_id, _ in results}, {f"await-idle-{number}" for number in range(7)})
+            for request_id, result in results:
+                self.assertFalse(isinstance(result, Exception), str(result))
+                status, reply = result
+                self.assertEqual(reply.get("id"), request_id)
+                self.assertEqual((status, reply["ok"], reply["result"]), (200, True, None))
+            history = recovered.command({"id": "history", "op": "session.history", "sessionID": "s"})[1]["result"]
+            self.assertEqual(history["lastExecution"]["status"], "interrupted")
+            self.assertEqual(history["lastExecution"]["reason"], "user")
+            self.assertEqual([item["itemID"] for item in history["inbox"]], ["busy-prompt", "keep"])
+            self.assertEqual(self.provider.request_count, 2)
+            with self.assertRaises(queue.Empty):
+                self.provider.requests.get(timeout=0.3)
+            close_status, close_reply = recovered.command({"id": "close", "op": "close"})
+            self.assertEqual((close_reply.get("id"), close_status, close_reply["ok"]), ("close", 200, True))
+            self.assertEqual(recovered.close(), 0)
+            recovered = None
+        finally:
+            if recovered is not None and recovered.proc.poll() is None:
+                try:
+                    recovered.command({"id": "cleanup-interrupt", "op": "session.interrupt", "sessionID": "s"},
+                                      request_timeout=10)
+                except Exception:
+                    pass
+                try:
+                    recovered.command({"id": "cleanup-close", "op": "close"}, request_timeout=10)
+                except Exception:
+                    pass
+                if recovered.proc.poll() is None:
+                    recovered.kill()
+                else:
+                    recovered.close()
+            if first is not None and first.proc.poll() is None:
+                first.kill()
+            if original is not None:
+                self.provider.release(original)
+            if running is not None:
+                self.provider.release(running)
+            if waiter is not None:
+                waiter.join(timeout=10)
+            for thread in idle_threads:
+                thread.join(timeout=10)
 
     def test_user_interruption_is_terminal_for_managed_reopen(self):
         first = self.agent("--restart-recovery", "managed")
