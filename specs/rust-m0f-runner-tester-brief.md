@@ -60,21 +60,9 @@ Instructions/M3 remain open.
 
 ## Public SDK type clarification — ratified v1.3
 
-Preserve actual response shapes: session.inbox.list returns an array;
-session.context returns an array; message.list returns
-{data:[...],cursor:{previous:string|null,next:string|null}}. Original user counts
-come from message.list response.data. Blocked inbox contains original pending
-item; blocked user page is {data:[],cursor:{previous:null,next:null}}. Blocked
-context may contain execution-status information: require absence of the original
-user, not an empty context. Recovered page.data contains exactly one original
-{id,text,type:"user",time:{created:...}}.
-
-Blocked failure event is session.execution.failed with
-data:{sessionID,error:{type:"unknown",message:"Instruction initialization blocked by unavailable sources: core/instructions"}}.
-Recovery terminates with session.execution.succeeded, not
-session.execution.completed. Preserve event envelopes/sequences; log.synced is
-the replay marker. This clarifies existing public types without schema/scope or
-requirement changes.
+Use exact companion SDK shapes: inbox/context arrays, message.list page.data;
+blocked context may carry status. Failure/success are session.execution.failed
+and session.execution.succeeded. Preserve actual envelopes and replay markers.
 
 ## Ratified event/correlation details
 
@@ -84,3 +72,18 @@ retaining wire additions. Require recovery reopen between restore/resume, not
 every open. Use structured IDs and exhaustive phase references including markers.
 Current supported positive gate is mandatory; unsupported aggregation assertions
 are conditional on genuine controls, with absent runtime coverage reported.
+
+## Phase-local markers
+
+Apply the companion marker/aggregation clarification. Durable arrays exclude
+log.synced; check phase-local markers separately. Recovered references reuse old
+durable facts, not old markers, through current marker.seq. Unsupported checks
+require genuine external controls and specified5/1 or29/1,exit3; current supported
+host remains6/30,exit0.
+
+## CLI exit selection — ratified v1.3
+
+Standalone --describe always exits0, independent of capability. Select run status
+from genuine external controls before asserting it: supported6/30PASS,exit0;
+unsupported5/1 or29/1,exit3 with required reason/control references. Preserve
+prior CLI/negative checks and mandatory current supported-host qualification.
