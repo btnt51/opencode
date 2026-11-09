@@ -51,3 +51,10 @@ cleanup error. Positive restart evidence and lifecycle corrections are pending;
 no native result is inferred. See `ni-reference-boundaries-r2/` artifacts.
 Next compaction planning is recorded in [rust-compaction-next.md](rust-compaction-next.md);
 its strategy/transport interfaces are not yet writer-ready.
+
+Reference r3 completed2 tests in40.156s: managed restart passed, retry failed its
+hardcoded assistant-ID assertion. Sources were stable. Restart cleanup is now
+clean: actual first-ownerSIGKILL/-9, second public-close/0, all stopped, no cleanup
+errors. Analyst recheck confirms user inbox ID and generated Step assistant ID
+must be correlated separately; retry-only test correction is pending. A passing
+restart alone is not native Instructions acceptance.
