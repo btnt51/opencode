@@ -439,7 +439,8 @@ only documented additions.
 HTTP: replace agent with serve, add --port 0, set synthetic
 OPENCODE_RUST_HTTP_TOKEN matching [A-Za-z0-9_-]{32,128}. Readiness m2b/2 includes url.
 POST /experimental/m2/command and GET /experimental/m2/events use Bearer token.
-Consume connected before later-event assertions; SSE event:NAME plus JSON data:,
+Consume connected before later-event assertions; its protocol is m2b/2 under
+the M3C public override, superseding older M2B examples. SSE event:NAME plus JSON data:,
 live-only/no replay.
 
 Native provider appends /chat/completions to base URL; above profile sends
