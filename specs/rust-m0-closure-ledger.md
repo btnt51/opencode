@@ -8,14 +8,14 @@ The requirement groups below preserve the original migration scope.
 
 | ID | Existing evidence | Remaining acceptance evidence |
 | --- | --- | --- |
-| M0-R1 Inventory | baseline.inventory.json; baseline.behavior.json has954 features | Behavior enumeration_complete=false;4779 unresolved entries. Complete provider/media inventory, CLI flags/errors, legacy contracts and platform matrix. Registry currently marks all954 baseline features planned; newer evidence needs exact links. |
+| M0-R1 Inventory | baseline.inventory.json; baseline.behavior.json has954 features | Behavior enumeration_complete=false;4779 unresolved entries. Complete provider/media inventory, CLI flags/errors, legacy contracts and platform matrix. Registry still marks all954 baseline features planned; the M0H evidence overlay links120 distinct features without status promotion. |
 | M0-R2 Transports | M0C declaration reconciliation; M0D136 auth boundaries, info and initial SSE | Domain results/errors, custom WebSocket/RPC/forms/PTY/ACP semantics and actual consumer scenarios. Route declarations do not establish behavior. |
 | M0-R3 Session | M0E34/34 admission clauses; M0F v1.3 30/30 Instructions clauses (historical v1.2 retains29pass/1unproven); accepted M0G10 execution/retry/restart clauses | Complete execution/retry/restart matrix, compaction/controls/jobs and broader Instructions profiles. Native20pass/14blocked admission comparison is a separate target result. |
 | M0-R4 Data | Schema/migration source inventory | Real versioned datasets, imports, unknown/corrupt schemas, WAL backup and rollback preserving newly confirmed writes. |
 | M0-R5 Plugins | Accepted M1 bridge and declared public surfaces | Current and legacy plugin corpus, all domains, selected instances, scope/lifecycle behavior and SDK/Workerd baseline evidence. Bridge readiness does not qualify every domain. |
 | M0-R6 Security and fork features | Source/test references | Public negative sandbox/network/environment cases, /goal completion and blocked behavior, Telegram and per-destination proxy baseline corpus. |
 | M0-R7 Measurements and delivery | Four basic startup/list benchmark lanes in M0E qualification | Session latency/throughput/cancel/recovery/memory baseline; platform/install/update/stop/rollback behavior and numerical performance gates before M2 acceptance. |
-| M0-R8 Traceability | Partial closures and explicit status documents | Reconcile exact evidence with requirements, retain missing/unproven outcomes, complete required reviews and repeatable checks. |
+| M0-R8 Traceability | Partial closures and explicit status documents | M0H indexes348 scoped accepted claims:282 mapped/66 explicitly unmapped,120 linked/834 unlinked features. Complete remaining mapping, missing corpora, reviews and repeatable checks. |
 
 Sources: rust-migration.md, rust-m0-implementation-brief.md,
 rust-m0b-implementation-brief.md, rust-m0c-status.md, rust-m0d-status.md,
@@ -35,8 +35,9 @@ Linux/euid1000 profile:30/30 clauses,9/9 independent tests and review CLEAR.
 See rust-m0f-runner-closure.md; the historical v1.2 result remains unchanged.
 No new native M3 feature is part of these baseline deliverables.
 
-Next M0 work: M0-R1/R8, reconcile the feature registry with exact accepted
-clause/artifact references before extending the remaining baseline matrix.
+M0H now indexes the exact accepted baseline claims in rust/baseline.evidence.json.
+Next M0 work: complete unresolved inventory/transport boundaries and extend the
+remaining baseline matrix with broader Session profiles and original M0 obligations.
 The unresolved registry entries and unenumerated public surfaces remain open;
 accepted small corpora do not automatically qualify whole domains.
 
@@ -48,3 +49,33 @@ runner scenario, not every unsupported-host/platform or instruction producer.
 
 This ledger is a closure worklist, not acceptance of any missing requirement.
 Full M0, M2 and M3 remain open; M0–M8 are unchanged.
+
+## M0H evidence overlay
+
+rust/baseline.evidence.json indexes exactly348 baseline_ts claims:136 M0C
+OpenAPI declarations,136 M0D authentication boundaries, authenticated info and
+initial SSE,34 M0E admission clauses,30 current M0F v1.3 clauses and10 M0G
+execution clauses. There are282 mapped claims and66 explicitly unmapped claims,
+linking120 distinct existing feature IDs;834 features remain unlinked.
+
+Route links compare method, path and operation_id, normalizing only
+`:parameter` versus `{parameter}`. The16 unmatched route tuples in each C/D
+set remain unmapped rather than guessed from names. M0E admission and M0F01
+HTTP CRUD links are related_surface references; they do not promote whole
+features. Other Instructions library/SDK and M0G SDK execution claims remain
+unmapped because the registry does not enumerate their exact boundaries.
+SDK observations do not qualify Promise/Effect/TUI plugin execution.
+
+Retained M0E/F/G reports are cited repository-relatively under
+rust/target/qualification with exact clause locators. M0D uses its accepted
+repository status observation summary because no raw report was found in the
+available retained corpus; that availability gap remains explicit. Historical
+M0F v1.2 remains29pass/1required-unproven, separate from current v1.3 30pass.
+Native M0E20pass/14blocked remains a separate target comparison.
+
+The registry is unchanged:954 features,4779 unresolved entries (4770 generic
+placeholders,3 parameterized-return and6 HTTP extraction), enumeration_complete:false.
+This is a traceability index, not new runtime qualification or a substitute for
+missing corpus. Remaining work includes inventory and custom transports/consumers,
+broader Session/Instructions profiles and all original M0-R4–R7 obligations.
+Full M0 remains open.
