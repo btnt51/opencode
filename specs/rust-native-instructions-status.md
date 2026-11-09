@@ -23,3 +23,12 @@ These results qualify reference observations, not the native candidate. Native
 functional tests, reference retry/restart probes, representation-order probes,
 retained checks and final independent review are still pending. The frozen4ff
 retained M3D binary is separate from this candidate.
+
+Production draft checkpoint: continuation commit `93ce79d9e5` (not acceptance).
+The first reference retry/restart batch ended exit1:2 tests in28.296s. The retry
+wire carried U+FFFD for a lone-surrogate context value; JSON CRUD observations
+remain distinct from provider encoding. Analyst boundary clarification is pending.
+Restart verification was masked by a missing test-control cleanup method. Neither
+failure is evidence that the native candidate passed or failed runtime parity.
+Artifacts: `rust/target/qualification/ni-reference-boundaries-r1/` and matching
+`.log` / `.exit.json`. These failed runs remain preserved.
