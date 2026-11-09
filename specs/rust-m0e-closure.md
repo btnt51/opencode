@@ -26,8 +26,8 @@ Verified evidence in rust/target/qualification:
 
 Artifact boundaries remain explicit. The independent suite uses frozen native
 release a24c9766 and failure fixtures forwarding its actual replies to verify
-honest reporting, including real failures. The supported20/14 comparison above uses the
-corrected cancellation debug artifact1522d1bd. A separate complete comparison now
+honest reporting, including real failures. The earlier supported20/14 comparison
+used corrected cancellation debug artifact1522d1bd. The current complete comparison
 confirms the same20/14 split on recovery release4ff4939c, with no failures/errors,
 all cleanup flags true and output file equal to stdout. Its provenance binds that
 exact binary and current host; this result is not inferred from older artifacts.

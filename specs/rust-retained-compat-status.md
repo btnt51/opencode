@@ -29,14 +29,30 @@ Production snapshot: retained-compat-production-frozen-r1.json.
 The isolated optimized release build completed in17m44s, artifact
 rust/target/compat/release/opencode-rust, SHA256
 4ff4939c103ba4ad00dd27369a780a4aa3ea0a0601b146cece1d1cdf6ce0b2fb.
-Its25 affected checks are running against retained-compat-release-frozen-r2.json.
-Preliminary output includes passing graceful EOF/signal recovery and two failing
-promotion/post-output cases; final failure details and consolidated fixes remain
-pending. The full retained suite has not been qualified by these results.
+The affected release run completed:25 tests in749.972s,22 passed and3 failed.
+The failures were fixture defects: an unsupported300000ms CLI deadline, an
+unconsumed successful request record crossing test phases, and subscribing to
+live-only HTTP SSE after a startup failure had already occurred.
+
+A separate public probe on this release killed the agent with stdin open after
+admitted request11, then reopened independent opaque database copies through HTTP
+and JSONL. Both exposed durable LIMIT_EXCEEDED with steps1/physicalAttempts11 and
+awaitIdle null. JSONL captured from process creation also exposed execution.failed
+and same-period execution.period.settled. Provider request count remained11.
+Evidence: retained-compat-abandoned-public-probe-r2.json and its summary.
+
+Paired briefs v1.4 settle the corrections. The tester completed scoped release-only
+promotion gates and60000ms timeout, exact per-phase request consumption, durable HTTP
+startup polling, and an independent SIGKILL/HTTP/JSONL attempt11 case. Syntax and
+AST checks passed; static review and four focused runtime checks are in progress
+(retained-compat-v14-focused-r1.log). The full bridge/bootstrap129 check is running
+on the same frozen release (retained-compat-bridge-release-r1.log).
+The full retained suite has not been qualified by these results.
 
 Static production review found no defects. Fixture corrections retain independent
 mixed retry/continuation and prior-Step echo coverage, exact graceful/crash reasons,
 direct managed shutdown recovery and intermediate-off claim consumption. These
 tests still require affected live checks, a frozen release artifact, full retained
 runtime/bridge/consumer checks and final evidence review before acceptance.
-Unrelated M0E work and its independent suite remain separate and open.
+M0E is accepted separately as a partial R3 admission corpus; this does not close
+full M0, M2 or M3.
