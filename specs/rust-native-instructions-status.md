@@ -133,6 +133,13 @@ ca6c62f7fe6aab3c45a8d0f486df9f0060b3e92c14a136e0cd18689440e0638c.
 The complete main+HTTP suite terminated20/20PASS375.485s, exit0,
 ni-reviewed-final-suite-r2.log/.exit.json. Final review is CLEAR for implemented
 NI01–06/08 declared scope; all seven test/fixture and14 production/build hashes
-match reviewed sources and unchanged candidate c9766f05. Whole retained
-regression is still pending. Neither whole Instructions/M3 nor NI07 integrations
-are accepted.
+match reviewed sources and unchanged candidate c9766f05. Whole retained regression later passed222/222 on unchanged c976; declared
+experimental M3D/retained qualification is accepted in rust-m3d-closure.md.
+Neither whole Instructions/M3 nor NI07 integrations are accepted.
+
+## Current retained regression disposition
+
+Current c976 completed222/222 retained,129/129 bridge,9/9 cancellation,
+8/8 retained TUI/Node,36Rust tests,fmt/strictClippy andBun35 checks. Final
+M3D/retained review is CLEAR, index m3d-current-qualification-r7.json.
+This does not close NI07, whole Instructions, full M0/M2/M3 or V2 API parity.
