@@ -1,6 +1,36 @@
 # Retained recovery compatibility — status
 
-2026-11-09: full retained/M3D qualification remains open. The historical frozen
+## Current qualification — 2026-11-09
+
+Declared experimental M3D01–08 and retained compatibility are accepted on the
+current optimized candidate:
+`rust/target/native-instructions/candidates/native-instructions-v14-release-r1/opencode-rust`,
+SHA256 c9766f05bbf4eeee704d9d589af70e44e4662f6a97b06875de99b40a517e99a6.
+See [acceptance](rust-m3d-closure.md). Historical4ff failed full runs remain
+unaccepted; this disposition does not retroactively qualify them.
+
+Current evidence under rust/target/qualification:
+
+| Gate | Actual result |
+| --- | --- |
+| Frozen retained runtime | ni-release-retained-full-r7:222/222PASS5179.615s,exit0 |
+| Bridge/bootstrap | ni-release-bridge-r1:129/129PASS985.562s,exit0 |
+| Additional cancellation | ni-release-cancel-r1:9/9PASS79.396s,exit0 |
+| Retained TUI/Node | ni-release-consumers-r2:8/8PASS28.63s,Node24.21.0,contract60000ms |
+| Fresh Rust gates | ni-release-rust-gates-r1:fmt0,strictlockedofflineClippy0,36testsPASS |
+| Canonical Bun |35/35PASS; current package/bridge-host source unchanged fromc6b34291ab |
+| Final review/source binding |CLEAR;14production+10retainedtest hashes matchrelease/current |
+
+Hash-bound index: m3d-current-qualification-r7.json. Retained TUI/Node tests do
+not establish native V2 HTTP consumer parity. Literal-success TOOL_FAILED is a
+nonblocking standalone coverage limitation; classification independently follows
+actual execution, as verified statically and by required malformed/valid-call tests.
+Full M0/M2/M3, NI07, broad plugin/provider/API parity, user-data migration and
+release readiness remain open. No new M3 functionality was added for this audit.
+
+## Historical qualification records
+
+At the historical checkpoint, full retained/M3D qualification was open. The historical frozen
 runtime run had219 tests, seven failures and one error. Paired COMPAT01–07 briefs
 and the v1.3 cross-accounting addendum preserve the full public obligations.
 
