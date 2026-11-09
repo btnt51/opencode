@@ -53,6 +53,12 @@ exits; cleanup-fixture normal-exit/nonzero-code checks remain strict. Corrected
 retained ledger checks passed, focused review was clear, and the actual operational
 rerun passed1/1 in319.536s (m0e-operational-affected-r6.log).
 
+Full independent r3 then completed:9 tests in1357.852s, eight passed; only the
+benchmark test's one-physical-newline expectation failed. The actual legacy
+benchmark pretty JSON contained four passing lanes. Paired v1.12 preserves that
+format and corrects only the stdout assertion. Focused benchmark passed1/1 in
+31.939s (m0e-benchmark-focused-r4.log); corrected full nine-test r4 is running.
+
 Retained M0B passed all seven tests in577.356s, including genuine benchmark
 execution, registry schema, drift/error handling and deterministic generation
 (m0e-retained-m0b-r1.log). Focused changed-tool typechecks passed.

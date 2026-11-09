@@ -26,6 +26,14 @@ Debug artifact: rust/target/compat/debug/opencode-rust,
 SHA256 cd14c487a8186f0bf2f6448049498ce8e096b7070e855cb81cc4e842c1d90ef1.
 Production snapshot: retained-compat-production-frozen-r1.json.
 
+The isolated optimized release build completed in17m44s, artifact
+rust/target/compat/release/opencode-rust, SHA256
+4ff4939c103ba4ad00dd27369a780a4aa3ea0a0601b146cece1d1cdf6ce0b2fb.
+Its25 affected checks are running against retained-compat-release-frozen-r2.json.
+Preliminary output includes passing graceful EOF/signal recovery and two failing
+promotion/post-output cases; final failure details and consolidated fixes remain
+pending. The full retained suite has not been qualified by these results.
+
 Static production review found no defects. Fixture corrections retain independent
 mixed retry/continuation and prior-Step echo coverage, exact graceful/crash reasons,
 direct managed shutdown recovery and intermediate-off claim consumption. These
