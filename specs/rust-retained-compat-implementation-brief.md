@@ -1,44 +1,56 @@
-# RETAINED-COMPAT — implementation brief v1.2
+# RETAINED-COMPAT — implementation brief v1.4
 
-COMPAT05 is superseded by the [v1.3 addendum](rust-retained-compat-cross-accounting-implementation-brief.md).
+Stable COMPAT01–07. Replaces conflicting earlier fixture instructions; this round
+has **no production writes**. Public JSONL m2a/2, HTTP m2b/2, accounting/errors and
+M3D continuation remain unchanged. HTTP SSE is live-only, without startup replay.
 
-Stable COMPAT01–07; replaces v1.1. This round corrects public test coverage only:
-**no production writes indicated**. JSONL m2a/2, HTTP m2b/2 and host operations
-remain unchanged. M3D continuation supersedes obsolete M3B terminal/discard rules.
+- COMPAT01: keep abandoned ordinary11→LIMIT_EXCEEDED, steps1/physical11, no12.
+  Establish ten ordinary decisions and running counters/request11; SIGKILL actual
+  JSONL agent with stdin open, await death, copy temporary profile opaquely.
+  Independent HTTP managed reopen verifies durable matching terminal history and
+  awaitIdle/null, request count11. Independent JSONL reopen captures stdout from
+  creation, requires execution.failed and same-period settlement/outcome failed,
+  exact counters/idle/count. Never demand past startup events through late HTTP
+  SSE or remove terminal-event coverage. Keep identical policy/endpoint/project
+  directory; only DB paths differ. Keep provider alive across copies. Separate
+  rebuild allowances/root128 unchanged.
+- COMPAT02: consume/correlate both provider requests per phase before the next.
+  Preserve partial text→eligible SSE503→success and valid echo→eligible SSE503→
+  success: one Step/two Attempts/one continue schedule each, total4 requests.
+  Capture each exact continuation request; check failed span/tool result before
+  exact synthetic user. Text/SSE503 must not become EOF. Keep separate M3B EOF
+  sessions2+2; M3D503→partialEOF→success1Step/3Attempts and prior-Step echo→partial
+  Step2→continue2Steps/3Attempts. Preserve terminal/veto/exhaustion protections.
+- COMPAT03: use accepted caller timeout60000, replacing rejected300000. Gates
+  release only explicitly/cleanup, never timed15s completion. Bound controls within
+  the accepted deadline; keep31 acks/exact batch, recovered original-root steps3/
+  LIMIT_EXCEEDED, distinct user33 successor/fresh steps1/initial promotion, four
+  requests. No production timeout-bound expansion.
+- COMPAT04: keep responses preset before wake, interrupted/user original, distinct
+  successful steer period, parked queue and two requests.
+- COMPAT05: preserve v1.3 logical/managed→physical/off→physical/managed sequences:
+  actual SIGKILL gives restart, acknowledged close gives shutdown; counters1/1 and
+  request count1 remain. Preserve direct close/EOF→managed recovery and distinct
+  close/EOF stimuli.
+- COMPAT06: keep construction setup above60s plus bounded cleanup margin, exact
+  reload replacement/stale-handle rejection.
+- COMPAT07: preserve reviewed coverage, fixed fragments, opaque fixtures, frozen
+  inputs, unrelated work and every remaining parity obligation.
 
-- COMPAT01: preserve corrected abandoned ordinary attempt11 recovery: ten ordinary
-  decisions, steps1/physicalAttempts11, LIMIT_EXCEEDED before request12. Completed
-  exhaustion keeps underlying code; separate immediate rebuild allowances/root128
-  remain. Existing guard candidate is frozen.
-- COMPAT02: preserve distinct chains, without replacing them with simpler cases:
-  M3B pre-output EOF→success is one Step/two Attempts, retry; M3B partial EOF→success
-  is one Step/two Attempts, continue. Combined independent sessions total4 requests.
-  M3D HTTP503→partial EOF→success is one Step/three Attempts with schedules
-  attempts/retryAttempts[2,3], modes[retry,continue]. M3D completed echo Step1→partial
-  EOF Step2→successful continuation Step2 is two Steps/three Attempts, committed
-  echo call/result once. Same-attempt echo+partial is optional and cannot substitute
-  for prior-Step coverage. Require failed spans, exact synthetic user, distinct
-  assistant IDs and ordered next-request history, with applicable tool results.
-  Preserve corrected SSE cases, terminal protections, veto/exhaustion.
-- COMPAT03: preserve explicit gates, case-specific300000ms caller deadline,
-  original-root steps3/LIMIT_EXCEEDED, distinct user33 successor, one initial
-  afterStep0 promotion/fresh steps1, total4 requests.
-- COMPAT04: preserve responses preset before wake, interrupted/user original,
-  distinct successful steer period, parked queue and two requests.
-- COMPAT05: shutdown/death preserve managed claims. Direct close/EOF→managed remains
-  recoverable. Separate SIGKILL→physical/off gives restart, graceful→physical/off
-  gives shutdown; later managed inertness follows off consuming the claim. Explicit
-  close must send public close and observe acknowledgement before exit; EOF closes
-  stdin without close. An EOF-only helper cannot exercise both.
-- COMPAT06: preserve bounded instance.open construction above inherited60s plus
-  cleanup/transport margin, exact reload replacement/stale-handle rejection.
-- COMPAT07: preserve fixed fragments, opaque fixtures, all retained assertions and
-  unrelated active work. No unrelated M3D rewrite.
+Probe R2 on unchanged release confirms HTTP durable failure and JSONL failure/
+settlement with no12. Previous probe script collision is not an application failure.
 
-Tester owns only four dedicated M3A/B/C/D Python modules. Implementer retains
-production ownership, with no correction indicated this round. No SQL manipulation,
-API/dependency/generated-artifact changes. Coordinator saves both v1.2 briefs first.
-Review actual scenario chains, counts/accounting, synthetic/history and distinct
-close/EOF stimuli. Require affected checks, full retained suite, independent review
-and actual hashes/exit/count/duration. Existing Rust/Bun checks remain evidence
-for unchanged production; preserve active M0 jobs/artifacts.
+Tester owns four dedicated M3A–D Python modules only. No production, dependency/API,
+committed opaque-fixture or SQL changes. Coordinator saves both briefs first;
+require focused checks, full retained qualification and independent review with
+actual hashes/exits/counts/durations. No essential ambiguity remains.
+
+## v1.4 operation clarification
+
+Update the existing M3B attempt11 HTTP case too: durable failed/LIMIT_EXCEEDED,
+steps1/physicalAttempts11, awaitIdle/null and exactly11 requests, without late
+startup-SSE waits. It may use acknowledged graceful close while request11 is held
+then managed reopening; mandatory actual SIGKILL/independent HTTP copy/byte-zero
+JSONL failure and settlement remain in the new case. Do not leave, skip or disable
+the known failing old case. Release-only gates apply specifically to the promotion
+fixture mode; preserve other M3A gate behavior. Requirements/version unchanged.
