@@ -1,4 +1,4 @@
-# Public contract v1.3 — M0-R1 CLI state
+# Public contract v1.4 — M0-R1 CLI state
 
 Task M0-R1-CLI-STATE, R1S01–07. Only the stated reference profile is covered.
 Inherit transport/identity/isolation/cleanup requirements from
@@ -294,3 +294,36 @@ expectation helper or a listing-order transformation. Each literal observation
 must be accepted; swapping in another row's distinct stdout must fail. Reject
 mismatched ID/argv associations. Shared helper-generated positives alone cannot
 prove these mappings. Root alone runs affected tests/review before capture.
+
+## Listing precision v1.4 — R1S05/R1S06
+
+Only P01 ordering supersedes prior text. Source verification establishes runtime
+object insertion order home,data,cache,config,state,tmp,bin,log,repos,db. The
+previous expectation followed a declaration order. Exact stdout is:
+
+```text
+home       /sandbox/test-home
+data       /sandbox/xdg/data/opencode
+cache      /sandbox/xdg/cache/opencode
+config     /sandbox/config
+state      /sandbox/xdg/state/opencode
+tmp        /tmp/opencode
+bin        /sandbox/xdg/cache/opencode/bin
+log        /sandbox/xdg/data/opencode/log
+repos      /sandbox/xdg/data/opencode/repos
+db         /sandbox/xdg/data/opencode/opencode-local.db
+```
+
+Each line is key.padEnd(10)+space+value+LF, including finalLF. Require an
+independent literal positive observation, not generated through the adjudicator's
+expectation helper. Independently supplied wrong-order observations must fail:
+previous home,data,bin,log,repos,cache,config,state,tmp,db order; and correctorder
+with only cache/config swapped. Keep values/spacing identical in negative cases.
+P02–P11 v1.3 literal anchors stay unchanged. Counts78/117, production/cases/env
+and all other requirements stay unchanged.
+
+Reuse unchanged rawcapture57576cd9988fa2167c3faeba539f52a71c6d20b69ccaa1433df5b6f374125979.
+This is a source-confirmed expectation correction, not a validation waiver. Retain
+pre-captureoracleCF/Git062, originalcapture and failedadjudication; record corrected
+oracle separately. Root reruns fullindependent suite and obtains affectedreview
+before acceptance. No repeat applicationcapture is necessary or authorized.

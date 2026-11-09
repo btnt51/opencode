@@ -217,3 +217,17 @@ Final review CLEAR accepts only this scoped reference checkpoint.
 No registry features are promoted;954features/4773unresolved remain unchanged.
 Handlers/config/env/defaults/positive boundaries/platform/Rust parity and full
 M0-R1/M0 remain open. Continue CLI profiles before another domain or newM3 work.
+
+
+## M0-R1 CLI state scoped reference checkpoint accepted
+
+Fixed local-channel service configuration/path profile:78scenarios/117children,
+all5configkeys and10selectors. Independent13/13 passes; originalfresh28/62
+regressions and current8/11/13 suites pass. Canonical Bun35/35 cached succeeds.
+All12controls pass;398ownedpaths/362PIDgenerations cleaned. Rawcapture and
+pre-captureoracle are retained with source-confirmed expectation corrections.
+[Status](rust-m0r1-state-status.md), [qualification](rust-m0r1-state-qualification.json).
+Durable replay13/13 passes; final review CLEAR covers R1S01–07.
+No registry promotion or fullCLI/Rust/M0 claim.
+Service lifecycle, remaining handlers/config/env/defaults/global actions/platforms
+and original M0-R2–R8 remain open. Continue within M0-R1 CLI.
