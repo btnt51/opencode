@@ -1,6 +1,6 @@
 # M0-R1 CLI coverage — in progress
 
-Contract v1.3, R1C01–06. This checkpoint remains **unaccepted**; full M0 remains
+Contract v1.4, R1C01–06. This scoped reference checkpoint is **accepted** after final review CLEAR; full M0 remains
 open. It targets 39 additional help documents and 23 invalid invocations, combined
 with seven accepted help documents to cover 45 canonical commands and the update
 alias. The declaration accounting remains 121 local parameters plus print-logs.
@@ -18,22 +18,35 @@ alias. The declaration accounting remains 121 local parameters plus print-logs.
   generation among the 95 recorded identities. Twenty accepted inputs are
   byte-preserved, including the historical observation and expectation fixture.
 
-## Remaining acceptance
+## Current capture and remaining acceptance
 
-The v1.2 new oracle passed six report-independent checks, but review rejected it:
-its accepted-report selection was wrong, table parsing confused declarations and
-prose, diagnostic relationships were too weak, and some transport assertions
-contradicted incomplete-report semantics. Replaying the seven accepted help
-observations confirmed that the new parser incorrectly rejected all seven.
-Those six checks therefore do not establish the required semantic gate.
+The corrected v1.3 oracle passed 7/7 pre-capture tests, seven accepted-help
+compatibility cases and preflight validation, then received affected review
+CLEAR for capture. The frozen pre-capture oracle SHA256 was
+`96fb7f2be5aa2f39bd520a5ed91db227c3dfe2a8fbf58ea06ee1c0e05c3bdcf5`.
+Earlier rejected oracle revisions and their failures remain retained evidence.
 
-Analyst rechecked the contract and supplied the paired v1.3 briefs plus public
-clarification. Corrected expectations must be frozen, pass existing-help
-compatibility and meaningful isolated mutations, and receive affected review
-before the new 62-case application capture. Root then executes the capture,
-independent adjudication and final checks/review, and records durable evidence.
-No new capture has started. No handler/config/environment/default/positive-boundary,
+The 62-case capture completed in 362.850 seconds: 39 help exits0 and23 invalid
+exits1, no signal, timeout or output limit, all12 controls passed. All318 owned
+paths were removed and no recorded generation among197 remained alive. Capture
+SHA256: `2552a0381feec2aab79a805228d0a2be616f2b7d1b8f2cd985c0fef39a298523`.
+All raw cases remain unproven.
+
+Independent final run r1 checked13 tests: all46 help documents and20/23 additional
+invalid diagnostics passed. Three subcases exposed overly literal expectation
+wording, rather than capture failures. Analyst independently source-verified the
+format choice alternatives, cors length-at-least1 schema and auto boolean lexemes;
+paired v1.4 briefs preserve semantic criteria and refine their public rendering.
+The original oracle and failed adjudication remain archived. The same raw capture
+will be reused; no application change or repeat capture is needed for these fixes.
+
+A fresh canonical `bun run check` succeeded:35/35 tasks, all35 cache hits.
+Corrected v1.4 final adjudication passed13/13 tests without skips, including all46
+help documents and23/23 new invalid diagnostics. Durable evidence is accepted in rust-m0r1-cli-qualification.json after final
+review CLEAR for R1C01–06. Replay of the embedded observations also passed13/13
+without application capture. The accepted profile is Linux/aarch64, uid1000,
+Bun1.4.2. No handler/config/environment/default/positive-boundary,
 platform, Rust parity, full CLI or full M0 qualification is claimed.
 
-Operational logs and hashes: `rust/target/qualification/m0r1-cli-*`. These local
-logs supplement, and do not replace, the pending durable qualification artifact.
+Operational logs/hashes: `rust/target/qualification/m0r1-cli-*`. Local logs supplement
+and do not replace the pending durable qualification artifact.

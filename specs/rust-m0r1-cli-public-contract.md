@@ -1,4 +1,4 @@
-# Public contract v1.3 — M0-R1 CLI coverage
+# Public contract v1.4 — M0-R1 CLI coverage
 
 Baseline3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a. Declaration artifact SHA256
 6f1e5b20ed261b5af5585c876cd4711507300ff04d7700726c47b98530464415.
@@ -302,3 +302,78 @@ Debug paths help must advertise all ten distinct choices db/home/data/config/cac
 state/tmp/bin/log/repos in descriptive text, allowing wrapping and whole tokens.
 The declaration remains name choice with optional indication; no enumerated type
 suffix is required. Its invalid-name diagnostic separately includes all ten.
+
+## Public null-version clarification v1.3
+
+From tracked workspace manifests at pinned commit
+3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a, ONLY these packages omit their own
+version property. B denotes the report's absolute verified baseline root:
+
+| Package | Expected package root |
+| --- | --- |
+| @opencode/console-resource | B/packages/console/resource |
+| @opencode/posts | B/packages/posts |
+| @opencode/script | B/packages/script |
+| @opencode/storybook | B/packages/storybook |
+| @opencode/files | B/services/files |
+| @opencode/www | B/services/www |
+
+A null-version dependency must use one exact name above. Normalize absolute POSIX
+paths and compare complete components: both resolved and realpath remain within
+normalized B; realpath additionally lies within its mapped package root.
+B/../outside escapes; B/packages/script-other is not B/packages/script.
+Resolved may use a workspace symlink alias under B/node_modules if normalized
+containment holds and reported realpath reaches the mapped package root. Merely
+residing under B/node_modules permits no null version. Root's identity verifier
+proves manifest bytes/actual symlink resolution; tests validate reports against
+this frozen mapping without reading the filesystem behind reported paths.
+Counts/cases/scope unchanged.
+
+## Public diagnostic clarification v1.4
+
+R1C01–06, 45 canonical commands, 121 parameters, 62 cases, ownership and every
+other v1.3 guard remain unchanged. Only the following three wording criteria
+supersede conflicting earlier text. These are source-verified refinements of
+existing semantic requirements. Preserve pre-capture oracle SHA256
+96fb7f2be5aa2f39bd520a5ed91db227c3dfe2a8fbf58ea06ee1c0e05c3bdcf5 and unchanged
+capture SHA256 2552a0381feec2aab79a805228d0a2be616f2b7d1b8f2cd985c0fef39a298523.
+Record the corrected oracle separately. Reuse that observation; no recapture is
+necessary or authorized for these expectation corrections.
+
+1. auth-list-invalid-format requires invalid-value class, --format, exact quoted
+   m0r1-invalid, and distinct expected alternatives default/json in the SAME
+   statement. Literal choice is unnecessary:
+
+```text
+ERROR
+  Invalid value for flag --format: "m0r1-invalid". Expected: "default" | "json"
+```
+
+2. serve-empty-cors requires empty-value class, --cors and the nonempty-string
+   schema constraint. Supported schema wording expresses length at least1;
+   neither nonempty nor string must literally appear:
+
+```text
+ERROR
+  Missing value for flag --cors. Expected: Schema validation failed: Expected a value with a length of at least 1
+```
+
+Generic Expected:string, minimum length0, or a constraint in another diagnostic
+fails. Earlier supported nonempty spelling variants remain semantic equivalents.
+
+3. root-invalid-auto requires invalid-value class, --auto, exact quoted
+   m0r1-invalid and all TEN expected boolean lexemes as distinct alternatives
+   associated with its expected-value clause. Literal boolean is unnecessary:
+
+```text
+ERROR
+  Invalid value for flag --auto: "m0r1-invalid". Expected "true" | "yes" | "on" | "1" | "y" | "false" | "no" | "off" | "0" | "n"
+```
+
+Allow existing wrapping and ERROR/ERRORS headings. Keep statement relationships;
+whole-document tokens cannot satisfy these rules. Add realistic positives without
+the formerly required generic words and isolated negatives for removed alternatives,
+changed constraints, mismatched subjects/values and split unrelated statements.
+Tester edits only authorized test paths and reads no production/observations.
+Root reruns independent adjudication and affected checks, followed by review.
+No production/capture changes, new cases or handler/fullCLI/Rust/M0 acceptance.

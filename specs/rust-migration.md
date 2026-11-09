@@ -506,6 +506,14 @@ M0L принят для выбранных 28 сценариев исходно�
 Rust counterpart и полный M0 остаются открытыми; дальнейшая работа остаётся в M0.
 [Состояние M0L](rust-m0l-status.md), [акт фазы 2](rust-m0l-phase2-qualification.json).
 
+The accepted M0-R1 CLI reference checkpoint completes the help corpus for45canonical commands
+and the update alias, accounting for121local parameters. Combined reference
+coverage is46help/44invalid; independent13/13 and canonical Bun35/35 pass. Final
+review CLEAR accepts this scoped checkpoint. This does not accept handlers/config/env/defaults/positive
+boundaries, other platforms, Rust CLI parity or fullM0. Further work remains
+within M0-R1 CLI. [Status](rust-m0r1-cli-status.md),
+[qualification](rust-m0r1-cli-qualification.json).
+
 ## Будущие возможности после завершения переноса
 
 [Совместная работа сессий через сабагентов](agent-collaboration.md) — согласованный

@@ -782,3 +782,47 @@ PY
 This replays the recorded reference profile. It does not establish native Rust
 CLI behavior, valid handler behavior, or full CLI and platform parity. Separate
 `--days -1` exercises the lexer; it does not test the days schema predicate.
+
+The M0-R1 CLI checkpoint extends the reference corpus to all 45 canonical command
+help paths and the `update` alias, with 121 local parameters and 23 additional
+invalid invocations. It preserves the original 28-case observation separately.
+The qualification status and remaining obligations are recorded in
+[the checkpoint status](../specs/rust-m0r1-cli-status.md).
+
+To replay the embedded observations without application capture, set
+`OPENCODE_BUN` to an absolute Bun executable and run from `rust/`:
+
+```sh
+python3 - <<'PY'
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+qualification = json.loads(Path("../specs/rust-m0r1-cli-qualification.json").read_text())
+accepted = json.loads(Path("../specs/rust-m0l-phase2-qualification.json").read_text())
+with tempfile.TemporaryDirectory(prefix="m0r1-replay-") as directory:
+    reports = {
+        "OPENCODE_M0R1_CLI_REPORT": qualification["capture_observation"],
+        "OPENCODE_M0R1_CLI_PREFLIGHT_REPORT": qualification["preflight_observation"],
+        "OPENCODE_M0R1_CLI_ACCEPTED_REPORT": accepted["capture_observation"],
+    }
+    env = os.environ | {
+        "PYTHONPATH": "e2e",
+        "OPENCODE_REPO": str(Path("..").resolve()),
+        "OPENCODE_BUN": os.environ["OPENCODE_BUN"],
+        "OPENCODE_M0R1_CLI_ALLOW_PREFLIGHT": "1",
+    }
+    for name, observation in reports.items():
+        report = Path(directory) / (name + ".json")
+        report.write_text(json.dumps(observation, ensure_ascii=False, indent=2) + "\n")
+        env[name] = str(report)
+    raise SystemExit(subprocess.call(["python3", "-B", "-m", "unittest", "-v", "test_m0r1_cli_coverage"], env=env))
+PY
+```
+
+This replays reference help and rejection behavior. The negative controller tests
+also invoke its public CLI with invalid arguments/configuration; they never start
+an application capture. It does not qualify valid handlers, configuration/default
+behavior, other platforms, native Rust CLI behavior, or full M0.
