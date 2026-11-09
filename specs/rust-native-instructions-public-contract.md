@@ -1,4 +1,4 @@
-# Native Instructions — public contract v1.3
+# Native Instructions — public contract v1.4
 
 NI01–08 define the first native Instructions deliverable. This is a staged opt-in;
 full parity/default activation remain mandatory. No whole Instructions/M3 acceptance.
@@ -540,3 +540,37 @@ assistantMessageID,attempt2,at deadline,structured error. Link fresh context/ret
 wire to it; this distinguishes Core preparation from provider-internal resend.
 Pre-output retry keeps assistant identity and admits no new input. These recipes
 are not runtime passes; qualification remains required.
+
+
+## v1.4 NI06 amendment: durable text and provider preparation
+
+This amendment supersedes conflicting v1.3 provider-wire expectations; NI01–08
+remain stable. Accepted UTF-16 content stays lossless in entry admission/listing,
+blob payloads, canonical hashes, frozen chronological text and public history.
+Passive context/compaction observations retain rendered text including lone code
+units. model.request provides identity/routing, not message content.
+
+The transient prepared provider request is normalized to well-formed Unicode
+before protocol lowering. Actual http.request and provider wire therefore carry
+U+FFFD for each unpaired surrogate in actual request strings. Valid pairs remain
+unchanged. Apply recursively to strings/property names, preserving array order
+and ordinary ECMAScript enumeration, without canonical sorting. If normalized keys
+coincide, the last enumerated original property supplies the value with ordinary
+overwrite ordering. Apply only to relevant existing request shapes; no invented
+public fields or testing endpoints. Never persist the normalized copy.
+
+Normalize code units before JSON serialization, never serialized text by search
+and replacement. Literal six ASCII characters `\ud800` remain those characters.
+Pretty-JSON object rendering can contain literal surrogate escape text: do not
+decode/sanitize that text again. Actual lone U+D800 stays lone in context/history
+and becomes U+FFFD on provider wire; an emoji pair remains unchanged throughout.
+
+Recorded pinned Responses retry evidence retains U+D800 in context and durable
+update text while matching HTTP carries U+FFFD. Earlier escaped-surrogate wire
+expectation was an incorrect oracle. Preserve raw HTTP evidence and assert decoded
+content at its genuine protocol location. Native Chat behavior remains unqualified
+until run; CRUD/hash/size/revision obligations are unchanged.
+
+Reference restart cleanup failed in a test helper. Correct owned lifecycle,
+preserve original failures and report cleanup errors separately; obtain unmasked
+restart evidence before NI03 acceptance. No restart outcome is inferred.
