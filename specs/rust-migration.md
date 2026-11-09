@@ -374,6 +374,13 @@ C10 квалифицирует отдельно объявленный проф�
 автоматически не квалифицируются. [Акт и точные артефакты](rust-m0e-closure.md),
 [состояние](rust-m0e-status.md), [публичный контракт](rust-m0e-public-contract.md).
 
+M0F принят 9 ноября как эталонный корпус Instructions выбранного профиля:
+семь сценариев, 29 подтверждённых условий и одно обязательное UNPROVEN.
+Независимый набор прошёл 8/8 за 332 с; review CLEAR, Bun check 35/35.
+Это эталон закреплённой TypeScript-базы, а не нативная реализация Instructions
+и не закрытие полного M0/M3. [Акт и артефакты](rust-m0f-closure.md),
+[состояние](rust-m0f-status.md), [контракт](rust-m0f-public-contract.md).
+
 ### Security parity
 
 Permissions и sandbox независимы: пользовательское Allow не отменяет deny policy. При запрошенной недоступной изоляции shell и local MCP отклоняются, включая missing/unusable bubblewrap; silent fallback запрещён.
