@@ -10,7 +10,7 @@ The requirement groups below preserve the original migration scope.
 | --- | --- | --- |
 | M0-R1 Inventory | baseline.inventory.json; baseline.behavior.json has954 features | Behavior enumeration_complete=false;4779 unresolved entries. Complete provider/media inventory, CLI flags/errors, legacy contracts and platform matrix. Registry currently marks all954 baseline features planned; newer evidence needs exact links. |
 | M0-R2 Transports | M0C declaration reconciliation; M0D136 auth boundaries, info and initial SSE | Domain results/errors, custom WebSocket/RPC/forms/PTY/ACP semantics and actual consumer scenarios. Route declarations do not establish behavior. |
-| M0-R3 Session | M0E34/34 admission clauses; M0F29 passing Instructions clauses and1 required unproven | Complete execution/retry/restart matrix, compaction/controls/jobs and outstanding Instructions runner evidence. Native20pass/14blocked admission comparison is a separate target result. |
+| M0-R3 Session | M0E34/34 admission clauses; M0F29 passing Instructions clauses and1 required unproven; accepted M0G10 execution/retry/restart clauses | Complete execution/retry/restart matrix, compaction/controls/jobs and outstanding Instructions runner evidence. Native20pass/14blocked admission comparison is a separate target result. |
 | M0-R4 Data | Schema/migration source inventory | Real versioned datasets, imports, unknown/corrupt schemas, WAL backup and rollback preserving newly confirmed writes. |
 | M0-R5 Plugins | Accepted M1 bridge and declared public surfaces | Current and legacy plugin corpus, all domains, selected instances, scope/lifecycle behavior and SDK/Workerd baseline evidence. Bridge readiness does not qualify every domain. |
 | M0-R6 Security and fork features | Source/test references | Public negative sandbox/network/environment cases, /goal completion and blocked behavior, Telegram and per-destination proxy baseline corpus. |
@@ -24,14 +24,16 @@ The count of unresolved registry entries is not a count of product bugs.
 
 ## Next executable deliverable
 
-A reusable pinned-baseline execution/restart corpus: normal completion,
+M0G is accepted for its declared reference profile (rust-m0g-closure.md): normal completion,
 pre-output503 retry and active SIGKILL/reopen recovery, using real public SDK/HTTP
 and owned deterministic provider fixtures. Derive the exact public profile from
 the pinned baseline and existing observations; do not invent recovery semantics.
 Prior reference artifacts ni-reference-retry-r7 and ni-reference-boundaries-r3
 can seed scenario design but do not replace full independent qualification.
-Implementation begins only after consistent versioned implementation and public
-tester briefs are settled. No new native M3 feature is part of this deliverable.
+Next required gap: M0F03 durable unavailable-source integration under full
+loaded-source provenance. Its next profile requires settled paired briefs and
+independent qualification; the existing v1.2 required-unproven result is unchanged.
+No new native M3 feature is part of these baseline deliverables.
 
 ## Evidence boundaries
 

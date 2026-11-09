@@ -1,8 +1,9 @@
 # M0G execution/restart baseline — status, 2026-11-09
 
-**Not accepted.** The frozen draft implements the paired v1.0 briefs, negative
-operation addenda v1.2 and evidence/timing clarifications v1.3. Final independent
-suite is running; whole M0/M2/M3 and the original M0–M8 obligations remain open.
+**Accepted for the declared M0G reference profile.** See rust-m0g-closure.md.
+Paired v1.0 briefs, negative-operation addenda v1.2 and evidence/timing
+clarifications v1.3 remain normative. Whole M0/M2/M3 and original M0–M8
+obligations remain open.
 
 ## Implemented reference profile
 
@@ -34,7 +35,9 @@ Artifacts are retained under the main workspace rust/target/qualification.
 | Final startup-timeout probe | m0g-n1-direct-r3:expected exit1,75.172s,no outer watchdog,stable sources; sanitized version-stage deadline diagnostic |
 | Independent process proof | m0g-n1-direct-r3-process-proof.json:all3 ledger identities absent;no coordinator signals |
 | Affected static review | CLEAR after final request/response evidence assertion correction; no outstanding scoped defects |
-| Final independent11-test suite | m0g-independent-final-r4,handle94053:running; no result claimed |
+| Final independent11-test suite | m0g-independent-final-r4:11/11PASS716.928s,exit0;stable sources |
+| Final genuine corpus | m0g-final-corpus-r4:3cases/10clausesPASS180.652s,exit0;errors[],cleanuptrue,file==stdout,stable sources |
+| Final cleanup/evidence review | 13identities absent without coordinator signals;N3modes restored+ownedtree removed;final review accepted profile |
 
 Final test SHA256:
 c70143926f028de09df85261c158765bbc12cf4bb227de759ee47d90d006c833.
@@ -68,8 +71,7 @@ Its owned process identities were verified absent; recorded N3 modes were restor
 and the leftover owned tree removed. Operator-abort/restoration artifacts remain.
 Final assertions now inspect the request link and response flags separately.
 
-Remaining acceptance: complete final independent suite and genuine full positive
-run on final source, inspect artifacts/process cleanup, restore any N3 state,
-resolve actual failures, and obtain final evidence review. Narrow positives and
-static CLEAR alone do not close M0G or full M0. Runtime validation uses local
-fixtures and synthetic credentials without external model calls or user profiles.
+All declared M0G acceptance gates are now satisfied and hash-bound by
+m0g-qualification-final-r4.json; final evidence review found no unresolved findings.
+Full M0 remains open. Runtime validation used local fixtures and synthetic
+credentials without external model calls or user profiles.
