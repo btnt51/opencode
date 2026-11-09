@@ -1,64 +1,45 @@
-# Native Instructions — public tester brief v1.1
+# Native Instructions — public tester brief v1.3
 
 Independently qualify NI01–08 against rust-native-instructions-public-contract.md
-v1.1 (complete public appendix). Plan first. Own only NEW
-rust/e2e/test_native_instructions.py and fixtures/native-instructions/**.
+v1.3, including unchanged profile/discovery/rendering and public SDK operations.
+Plan first. Own ONLY new rust/e2e/test_native_instructions.py and
+fixtures/native-instructions/**. No production inspection, SQL/private injection.
 
-NI01: valid/default/invalid flags, explicit logical requirement, v2 without explicit
-config using owned XDG roots, off errors and managed-recovery mismatch. Old off
-profiles preserve behavior. Use documented correlated JSONL/experimental HTTP/SSE.
-NI02: entry CRUD, JSON types, replacement/no-op, sorting/isolation, removal/reinsertion,
-exact262144-byte acceptance/262145 rejection and reopen. Infer effects from public
-entries/events/history/actual provider requests; no SQL/private introspection.
-NI03: hold attempt, mutate entry, retry then advance logical Step. Apply mutation
-only next Step; require exact baseline/update/removal text and one frozen System
-message per actual change; unchanged/retry/restart no duplicates. Initial baseline
-separate from chronology; retain IDs/ordering.
-NI04: appendix keys/order/hashes/literal renderings. Owned global plus nearest/farther
-AGENTS, missing/removal/change, environment/date, entry order; short replacement and
-long compact diff. Capture actual model requests/public event hashes.
-NI05: unprivileged profile; ordinary read must fail on existing discoverable project
-AGENTS. Initial input pending/no baseline/provider, blocked keys and error503. Restore
-permissions, explicitly resume once. After initialization unavailable retains old source;
-restored changed content emits real update once. Restore permissions during cleanup.
-Execute equivalent pinned public baseline stimulus before parity claim. Fresh reopen
-may reset discovery; don't assume disabled watchers noticed chmod. Global denial differs.
-Privilege bypass is setup failure, not pass/skip; no fake source endpoint/private service.
-NI06: canonical deltas/committed revisions, initial absent text, exact later System
-messages; reopen no duplicate. Instructions revision is not V2 event cursor.
-NI07/08: explicitly report pending compaction/fork/move/revert, producers/plugins,
-physical mode and default activation. Don't declare whole Instructions/M3 accepted.
+NI01–03: activation/API, CRUD/isolation, initial baseline, fresh-preparation chronology,
+removals/retry/restart/recovery. Updated delta is source-keyed object with64hex hash
+values or literal removed. Initial success revision1/no text; failed initialization
+no revision. Unchanged emits/increments nothing; reopen continues without duplicates.
 
-Use owned home/XDG/config/project roots, synthetic loopback providers, explicit gates
-and bounded cleanup. Public reference SDK/HTTP operation profile is documented in
-rust-m0f-public-contract.md v1.2; no production/private helper inspection or application
-replacement. Coordinator supplies artifacts, owns runtime. Return plan before edits,
-then hashes/static checks and actual sanitized public failures/results.
+NI02 representation cases on fresh profiles: equivalent object orderings hash alike;
+first durably stored blob order remains rendered across Sessions/reopen while
+entry listing retains authoritative order. When two new equivalent sources share
+an unseen hash within one observation, last source's payload ordering wins. Infer
+through public entries/hashes/actual model requests, never storage inspection.
 
-## Pinned public SDK execution operation clarification
+NI04–05: exact sources/renderings and genuine unreadable project file. Record
+actual pinned observations independently from native error mapping; no assumed503.
+Owned roots/normal unprivileged permissions restored on every path. Same-ID prompt
+schedules queued input in pinned SDK; wait observes idle. Detailed public methods
+and no-standalone-server bootstrap are in the normative contract.
 
-The pinned Promise SDK exports no session.resume. Retry the original pending input:
+NI06 JSON matrix: raw HTTP text AND SDK calls; escaped lone high/low surrogate
+strings/object keys, valid pair, negative zero, precision rounding, finite extremes,
+raw overflow/malformed tokens. Lossless round-trip/hashes/rendering. Raw1e400 fails;
+SDK Infinity transmits null (test null, don't conflate). Normalized byte limits:
+lone-surrogate string8 bytes/emoji string6. Retain raw wire so serializer cannot
+hide cases. Native parser limitations are compatibility failures, no waiver.
 
-```ts
-await sdk.session.prompt({ sessionID, id: originalMessageID, text: originalText, resume: true })
-await sdk.session.wait({ sessionID })
-```
+NI07–08: keep dependent whole-parity obligations pending, report all gaps. Root
+owns runtime and provides artifacts; require actual pinned wire evidence before
+acceptance. Existing baseline-only phase continues first; broad NI test writing
+awaits its public findings/plan approval. Syntax/AST only during authoring.
 
-Use original ID/payload: admission remains the original input; scheduling must not add
-a second input. Prompt acknowledges admission/scheduling, not joined execution success;
-wait observes idle independently of outcome. Before restoration require original admitted
-item still in public inbox, no visible user message/provider request, and attempted
-execution settled; retain actual public error/event observations. After restoration and
-same-ID prompt require delivery/execution exactly once with no duplicate inbox/message.
-Do not assert native INSTRUCTIONS_UNAVAILABLE/503 against pinned SDK; native mapping is
-proposed interface only. The real baseline stimulus must establish the reference
-expectation rather than assuming it.
-
-For explicitly steered work only, public session.interrupt({sessionID,resume:true})
-followed by session.wait schedules eligible retained steering; it does not resume queued
-prompts. At idle interrupted:false does not mean no resume scheduled. Prefer same-ID
-prompt for this baseline fixture. Fresh discovery initialization/reopen after permission
-change is valid; do not assume disabled watchers noticed chmod.
-
-Public bootstrap/SDK operation details are in the normative public contract section
-"Pinned SDK bootstrap and public operations"; use that profile without private helpers.
+NI03 correction: do NOT retainA through all retries. Add separately evidenced
+reference/native gated cases: hold primaryA, acknowledge putB, release retryable
+pre-output failure → next prepared request keeps epochA plus one updateB; and
+holdA, acknowledge unobservedB, kill actual owner → reopen/recover with epochA plus
+one updateB before request. Also crash after committed B: no duplicate update.
+Capture real wire/context/durable events/history and auxiliary traffic. Reference
+restart does not promise same transient Step/Attempt; native durable M3D counters
+must remain unchanged by this preparation correction. These probes are required,
+not assumed passes from NI05.
