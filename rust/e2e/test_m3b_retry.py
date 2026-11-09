@@ -9,6 +9,7 @@ import hashlib
 import http.server
 import json
 import email.utils
+import math
 import os
 import queue
 import shutil
@@ -46,6 +47,23 @@ def sse_text(content="ok"):
     return b"".join(b"data: " + json_bytes(row) + b"\n\n" for row in rows) + b"data: [DONE]\n\n"
 
 
+def clock_window():
+    before = time.time()
+    monotonic = time.monotonic()
+    after = time.time()
+    return {"wall_before": before, "monotonic": monotonic, "wall_after": after}
+
+
+def clock_elapsed(window_start, window_end, clock):
+    if clock == "wall":
+        start = (math.floor(window_start["wall_before"] * 1000), math.ceil(window_start["wall_after"] * 1000))
+        end = (math.floor(window_end["wall_before"] * 1000), math.ceil(window_end["wall_after"] * 1000))
+    else:
+        start = (math.floor(window_start["monotonic"] * 1000), math.ceil(window_start["monotonic"] * 1000))
+        end = (math.floor(window_end["monotonic"] * 1000), math.ceil(window_end["monotonic"] * 1000))
+    return end[0] - start[1], end[1] - start[0]
+
+
 def sse_echo(call_id, value):
     row = {"choices": [{"index": 0, "delta": {"tool_calls": [{"index": 0, "id": call_id, "type": "function",
                                                                       "function": {"name": "echo", "arguments": json.dumps({"text": value}, separators=(",", ":"))}}]},
@@ -70,6 +88,11 @@ class DropResponse:
         self.content_length = content_length
 
 
+class DateHintResponse:
+    def __init__(self, horizon_seconds):
+        self.horizon_seconds = horizon_seconds
+
+
 class PartialStream:
     def __init__(self, prefix, suffix, gate):
         self.prefix = prefix
@@ -83,6 +106,7 @@ class Provider:
     def __init__(self, port=0):
         self.responses = collections.deque()
         self.received = queue.Queue()
+        self.date_observations = queue.Queue()
         self.requests = []
         self.gates = []
         self.lock = threading.Lock()
@@ -138,6 +162,23 @@ class Provider:
                     except (BrokenPipeError, ConnectionResetError, OSError):
                         response.gate.done.set()
                     return
+                if isinstance(response, DateHintResponse):
+                    header_before = clock_window()
+                    date = email.utils.formatdate(header_before["wall_before"] + response.horizon_seconds, usegmt=True)
+                    header_after = clock_window()
+                    emission_before = clock_window()
+                    self.send_response(429)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Retry-After", date)
+                    body = json_bytes({"message": "rate limit"})
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    self.wfile.flush()
+                    emission_after = clock_window()
+                    owner.date_observations.put({"header": date, "header_generation": [header_before, header_after],
+                                                 "response_emission": [emission_before, emission_after]})
+                    return
                 status, headers, body = response
                 self.send_response(status)
                 for name, value in headers.items():
@@ -180,6 +221,9 @@ class Provider:
     def add_drop(self, status=200, body=b"", headers=None, content_length=1000):
         self.responses.append(DropResponse(status, {"Content-Type": "text/event-stream", **(headers or {})}, body, content_length))
 
+    def add_date_hint(self, horizon_seconds=8):
+        self.responses.append(DateHintResponse(horizon_seconds))
+
     def add_partial_stream(self, prefix, suffix):
         gate = Gate()
         self.gates.append(gate)
@@ -216,6 +260,7 @@ class Client:
         self.initial_gate = self.provider.gate() if initial_gate else None
         self.events = queue.Queue()
         self.seen_events = queue.Queue()
+        self.date_retry_event_observations = None
         self.event_stop = threading.Event()
         self.connected = threading.Event()
         self.token = TOKEN
@@ -308,6 +353,8 @@ class Client:
                         self.connected.set()
                     elif event_name and data:
                         value = json.loads("\n".join(data))
+                        if self.date_retry_event_observations is not None and event_name == "retry.scheduled" and value.get("sessionID") == "hint-date" and value.get("attempt") == 2:
+                            self.date_retry_event_observations.put((value, clock_window()))
                         self.events.put((event_name, value))
                         self.seen_events.put((event_name, value))
                     event_name, data = None, []
@@ -1811,16 +1858,81 @@ Any attempt to use tools is a critical violation. Respond with text ONLY.""")
 
         session, item = "hint-date", "hint-date-item"
         c.create(session)
-        date = email.utils.formatdate(time.time() + 8, usegmt=True)
-        c.provider.add(429, json_bytes({"message": "rate limit"}), {"retry-after": date})
-        c.prompt(session, item, "HTTP date hint")
-        retry = c.event("retry.scheduled", lambda e: e["sessionID"] == session)
-        self.assertGreaterEqual(retry["delay"], 7000)
-        self.assertLessEqual(retry["delay"], 9000)
-        status, reply = c.call("session.interrupt", session, ident="hint-date-interrupt")
-        self.assertEqual(status, 200)
-        self.assertTrue(reply["ok"])
-        self.assertEqual(c.terminal(session, item)["status"], "interrupted")
+        date_request_baseline = len(c.provider.requests)
+        c.provider.add_date_hint()
+        c.date_retry_event_observations = queue.Queue()
+        timing = {"sessionID": session, "itemID": item, "commandID": f"prompt-{item}",
+                  "interruptCommandID": "hint-date-interrupt", "provider_request_count_before": date_request_baseline}
+        try:
+            timing["command_dispatch"] = clock_window()
+            c.prompt(session, item, "HTTP date hint")
+            timing["command_response"] = clock_window()
+            provider_observation = c.provider.date_observations.get(timeout=5)
+            timing["header_generation"] = provider_observation["header_generation"]
+            timing["response_emission"] = provider_observation["response_emission"]
+            timing["retry_after"] = provider_observation["header"]
+            target = email.utils.parsedate_to_datetime(timing["retry_after"])
+            timing["target_epoch_ms"] = math.ceil(target.timestamp() * 1000)
+            retry = c.event("retry.scheduled", lambda e: e["sessionID"] == session and e["attempt"] == 2)
+            timing["retry_event_queue_consumption"] = clock_window()
+            observed_retry, reader_observation = c.date_retry_event_observations.get(timeout=5)
+            timing["retry_event_reader_observation"] = reader_observation
+            self.assertEqual(observed_retry, retry)
+            header_start, header_end = timing["header_generation"]
+            emission_before, emission_after = timing["response_emission"]
+            reader_receipt = timing["retry_event_reader_observation"]
+            queue_consumption = timing["retry_event_queue_consumption"]
+            self.assertLessEqual(header_end["monotonic"], emission_before["monotonic"],
+                                 "fixture timing: header generation did not precede response emission")
+            self.assertLessEqual(emission_before["monotonic"], reader_receipt["monotonic"],
+                                 "fixture timing: response emission did not precede retry event receipt")
+            self.assertLessEqual(reader_receipt["monotonic"], queue_consumption["monotonic"],
+                                 "fixture timing: event reader observation did not precede queue consumption")
+            ordered_windows = [timing["command_dispatch"], header_start, emission_before, reader_receipt, queue_consumption]
+            for start, end in zip(ordered_windows, ordered_windows[1:]):
+                wall_elapsed = clock_elapsed(start, end, "wall")
+                monotonic_elapsed = clock_elapsed(start, end, "monotonic")
+                self.assertLessEqual(max(wall_elapsed[0], monotonic_elapsed[0]),
+                                     min(wall_elapsed[1], monotonic_elapsed[1]),
+                                     "fixture timing: wall and monotonic clock intervals disagree")
+            timing["retry_event_delay"] = retry["delay"]
+            timing["retry_event_at"] = retry["at"]
+            timing["provider_request_count_after_retry"] = len(c.provider.requests)
+            timing["provider_request_delta_after_retry"] = timing["provider_request_count_after_retry"] - date_request_baseline
+            timing["date_lower_bound_wall_seconds"] = emission_before["wall_before"]
+            timing["retry_receipt_upper_bound_wall_seconds"] = reader_receipt["wall_after"]
+            lower = math.ceil(max(1600, min(900000, max(0, timing["target_epoch_ms"] - math.ceil(timing["retry_receipt_upper_bound_wall_seconds"] * 1000)))))
+            upper = math.ceil(max(2400, min(900000, max(0, timing["target_epoch_ms"] - math.floor(timing["date_lower_bound_wall_seconds"] * 1000)))))
+            timing["derived_lower_ms"] = lower
+            timing["derived_upper_ms"] = upper
+            self.assertGreater(timing["target_epoch_ms"] - math.ceil(timing["retry_receipt_upper_bound_wall_seconds"] * 1000), 2400,
+                               "fixture timing: date hint did not dominate retry jitter")
+            self.assertLessEqual(lower, upper, "fixture timing: derived date interval is inverted")
+            self.assertGreaterEqual(retry["delay"], lower)
+            self.assertLessEqual(retry["delay"], upper)
+            self.assertEqual(timing["provider_request_delta_after_retry"], 1)
+            status, reply = c.call("session.interrupt", session, ident="hint-date-interrupt")
+            self.assertEqual(status, 200)
+            self.assertTrue(reply["ok"])
+            self.assertEqual(c.terminal(session, item)["status"], "interrupted")
+            timing["provider_request_count_after_interrupt"] = len(c.provider.requests)
+            timing["provider_request_delta_after_interrupt"] = timing["provider_request_count_after_interrupt"] - date_request_baseline
+            self.assertEqual(timing["provider_request_delta_after_interrupt"], 1)
+        except Exception:
+            try:
+                c.call("session.interrupt", session, ident="hint-date-interrupt-cleanup")
+            except Exception:
+                pass
+            raise
+        finally:
+            artifact_dir = os.environ.get("OPENCODE_DATE_ARTIFACTS")
+            if artifact_dir:
+                try:
+                    Path(artifact_dir).mkdir(parents=True, exist_ok=True)
+                    artifact = Path(artifact_dir) / "m3b-date-hint-result.json"
+                    artifact.write_text(json.dumps(timing, indent=2, sort_keys=True))
+                except OSError:
+                    pass
 
     def test_old_claimed_physical_profile_survives_logical_mismatch(self):
         fixture = RUST / "e2e/fixtures/m3b-m3a.sqlite"

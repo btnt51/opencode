@@ -139,3 +139,21 @@ Affected static review is CLEAR. Ten public snapshots in
 held roots, independent completion and labeled requests. Earlier r1/r2 diagnostic
 fixture runs failed before valid quota testing and remain preserved. The original
 full-run failure remains unclassified; fresh complete qualification is required.
+
+The r6 full222-test run has ended:197 executed in4237.492s,196PASS/1FAIL,25notrun,
+exit1. Failure: test_retry_after_numeric_precedence_and_date_hints observed6977ms
+against fixed>=7000. Frozen4ff unchanged; unchanged isolated casePASS8.314s.
+The fixed date bound is not implied by absolute HTTP-date semantics. Paired
+DATE01–04 briefs preserve numeric/cancellation checks and require measured bounds,
+truthful timing artifacts and valid fixture preconditions. Original failure remains
+unqualified/unclassified; no production defect or concurrency cause is inferred.
+
+DATE01–04 focused correction is qualified: final M3B source SHA256
+`5314bdc9e7355435cf8529aa851bed28d7c0d95641a6a5cd3457dd4639e56f48`;
+`retained-m3b-date-hint-focused-r6.log` passed1/1 in10.697s on unchanged4ff.
+Truthful timing/unit/clock-profile artifacts are retained in
+`date-hint-focused-r6/m3b-date-hint-result.json`; final affected review CLEAR.
+Numeric arms, date request delta1, interruption and cleanup checks remain.
+The corrected oracle derives bounds from absolute target and observed timestamps;
+it does not retroactively qualify the failed197-test run. Fresh full qualification
+of the current candidate remains required.
