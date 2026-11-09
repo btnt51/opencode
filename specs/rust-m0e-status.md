@@ -1,6 +1,11 @@
 # M0E immutable admission baseline — status
 
-2026-11-09: full M0E remains unaccepted. The initial recovered C01 baseline
+2026-11-09: M0E01–07 is accepted for partial R3 admission qualification after the
+independent nine-test suite passed in1168.225s and final evidence review cleared.
+See [acceptance and exact artifact boundaries](rust-m0e-closure.md). Full M0/M2
+and broader parity/performance remain open.
+
+Historical recovery: the initial recovered C01 baseline
 scenario passed2/2 clauses through the real pinned V2 HTTP application. Raw
 admission replies preserved the original message ID and first payload on retry;
 the final inbox contained exactly one original entry. Cleanup flags were true;
@@ -63,8 +68,9 @@ Retained M0B passed all seven tests in577.356s, including genuine benchmark
 execution, registry schema, drift/error handling and deterministic generation
 (m0e-retained-m0b-r1.log). Focused changed-tool typechecks passed.
 
-Remaining: independent report/error/atomicity/cleanup verification, full nine-test
-suite and affected final review.
+The final full nine-test rerun passed; no M0E review findings remain. Current
+recovery release4ff4939c is being compared separately; the larger migration
+obligations below remain open.
 Canonical root check passed 35/35 tasks, but does not itself qualify these runtime
 tools. Test semantics must come from raw public operations; normalized remains
 arbitrary JSON.
