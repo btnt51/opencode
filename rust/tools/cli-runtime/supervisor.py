@@ -52,6 +52,44 @@ CASES = [
 ]
 
 
+# Closed coverage policy: callers cannot supply commands or a case file.
+COVERAGE_HELP_PATHS = [
+    'acp', 'api', 'auth', 'auth/list', 'auth/login', 'auth/logout', 'auth/switch',
+    'debug', 'debug/agents', 'debug/config', 'debug/paths',
+    'mcp', 'mcp/add', 'mcp/auth', 'mcp/list', 'mcp/logout', 'mini', 'models',
+    'plugin', 'plugin/add', 'plugin/check', 'plugin/list', 'plugin/remove', 'plugin/update',
+    'reload', 'serve', 'service', 'service/get', 'service/restart', 'service/set',
+    'service/start', 'service/status', 'service/stop', 'service/unset',
+    'session', 'session/delete', 'session/export', 'session/import', 'uninstall',
+]
+COVERAGE_CASES = [('help-' + path.replace('/', '-'), path.split('/') + ['--help'])
+                  for path in COVERAGE_HELP_PATHS] + [
+    ('api-missing-request', ['api']),
+    ('mcp-add-missing-name', ['mcp', 'add']),
+    ('mcp-auth-missing-name', ['mcp', 'auth']),
+    ('mcp-logout-missing-name', ['mcp', 'logout']),
+    ('plugin-add-missing-package', ['plugin', 'add']),
+    ('plugin-remove-missing-package', ['plugin', 'remove']),
+    ('service-set-missing-key', ['service', 'set']),
+    ('service-set-missing-value', ['service', 'set', 'm0r1']),
+    ('service-unset-missing-key', ['service', 'unset']),
+    ('auth-list-invalid-format', ['auth', 'list', '--format', 'm0r1-invalid']),
+    ('debug-paths-invalid-name', ['debug', 'paths', 'm0r1-invalid']),
+    ('mini-invalid-replay-limit', ['mini', '--replay-limit', 'abc']),
+    ('serve-invalid-port', ['serve', '--port', 'abc']),
+    ('stats-inline-negative-days', ['stats', '--days=-1']),
+    ('serve-empty-cors', ['serve', '--cors=']),
+    ('api-invalid-param', ['api', 'GET', '/m0r1', '--param', 'm0r1-invalid']),
+    ('mcp-add-invalid-header', ['mcp', 'add', 'm0r1', '--header', 'm0r1-invalid']),
+    ('mcp-add-invalid-env', ['mcp', 'add', 'm0r1', '--env', 'm0r1-invalid']),
+    ('api-header-overflow', ['api', 'GET', '/m0r1'] + ['--header', 'm0r1'] * 101),
+    ('auth-answer-overflow', ['auth', 'login'] + ['--answer', 'm0r1'] * 101),
+    ('run-file-overflow', ['run'] + ['--file', 'm0r1'] * 101),
+    ('root-invalid-auto', ['--auto=m0r1-invalid']),
+    ('api-request-overflow', ['api', 'GET', '/m0r1', 'm0r1-extra']),
+]
+
+
 class Failure(Exception):
     pass
 
@@ -401,7 +439,7 @@ def main(report):
             alias_source = Path(report['identity']['build_profile']['node_modules']['source'])
             for entry in sorted(alias_source.iterdir(), key=lambda path: path.name):
                 (alias_projection / entry.name).symlink_to(entry)
-            for case_id, argv in CASES:
+            for case_id, argv in (COVERAGE_CASES if report['task'] == 'M0-R1-CLI' else CASES):
                 try:
                     result = supervisor.run(fresh_command(case_id, application=True) + [str(bun), '--no-env-file', str(baseline / 'packages/cli/src/index.ts'), *argv], env)
                 except OSError:

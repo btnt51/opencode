@@ -1,21 +1,21 @@
-import { statSync } from "node:fs"
+import { readFileSync, statSync } from "node:fs"
 import { isAbsolute } from "node:path"
 import { fileURLToPath } from "node:url"
 import { Failure, identity, verifiedSources } from "./identity"
 
 export const limitations = ["phase1_raw_capture_only", "all_cli_outcomes_unproven_until_phase2_adjudication", "thirdparty_transitive_file_content_not_fully_qualified", "no_handler_or_runtime_parity_claim", "m0l_qualification_remains_open", "full_m0_remains_open"]
 
-export async function run() {
+export async function run(policy: "runtime" | "coverage" = "runtime") {
   const args = process.argv.slice(2)
   if (args.length !== 1 || !["--preflight", "--run"].includes(args[0]!)) {
-    process.stderr.write("usage: probe-cli-runtime.ts --preflight|--run\n")
+    process.stderr.write(`usage: probe-cli-${policy === "coverage" ? "coverage" : "runtime"}.ts --preflight|--run\n`)
     process.exitCode = 2
     return
   }
   const report = {
-    schema_version: 1, task: "M0L", mode: args[0]!.slice(2), status: "blocked", failure_code: null as string | null,
+    schema_version: 1, task: policy === "coverage" ? "M0-R1-CLI" : "M0L", mode: args[0]!.slice(2), status: "blocked", failure_code: null as string | null,
     identity: null as ReturnType<typeof identity> | null, isolation: null, cases: [],
-    cleanup: { processes: [], owned_paths: [], complete: true }, limitations,
+    cleanup: { processes: [], owned_paths: [], complete: true }, limitations: policy === "coverage" ? ["raw_capture_only", "semantic_adjudication_required", "thirdparty_transitive_file_content_not_fully_qualified", "handler_config_environment_and_positive_boundaries_open", "rust_cli_parity_unqualified", "full_m0_remains_open"] : limitations,
   }
   try {
     const root = process.env.OPENCODE_M0L_BASELINE_ROOT
@@ -24,6 +24,12 @@ export async function run() {
     try {
       if (!statSync(root).isDirectory()) throw new Failure("configuration_invalid")
     } catch { throw new Failure("configuration_invalid") }
+    if (policy === "coverage") {
+      try {
+        const declaration = readFileSync(fileURLToPath(new URL("../../baseline.cli.json", import.meta.url)))
+        if (new Bun.CryptoHasher("sha256").update(declaration).digest("hex") !== "6f1e5b20ed261b5af5585c876cd4711507300ff04d7700726c47b98530464415") throw new Failure("identity_unverified")
+      } catch { throw new Failure("identity_unverified") }
+    }
     try { report.identity = identity(root) } catch (error) {
       throw error instanceof Failure ? error : new Failure("identity_unverified")
     }
