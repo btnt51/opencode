@@ -653,7 +653,7 @@ fn render_initial(key: &str, value: &Json) -> Result<Vec<u16>> {
             value.text().ok_or("STORAGE_FAILED")?
         )),
         "core/date" => text(&format!(
-            "Today's date: {}.",
+            "Today's date: {}",
             value.text().ok_or("STORAGE_FAILED")?
         )),
         "core/instructions" => text(
@@ -694,7 +694,7 @@ fn render(key: &str, value: &Json, prior: Option<&Json>) -> Result<Vec<u16>> {
             value.text().ok_or("STORAGE_FAILED")?
         )),
         "core/date" => text(&format!(
-            "Today's date is now: {}.",
+            "Today's date is now: {}",
             value.text().ok_or("STORAGE_FAILED")?
         )),
         "core/instructions" => text(&discovery_delta(

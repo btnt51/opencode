@@ -2,6 +2,7 @@
 
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import hashlib
 import os
 from pathlib import Path
 import queue
@@ -52,6 +53,19 @@ def instruction_updates(events):
 
 def jsonl_hash(value):
     return isinstance(value, str) and len(value) == 64 and all(character in "0123456789abcdef" for character in value)
+
+
+def public_canonical_json(value):
+    if isinstance(value, dict):
+        keys = sorted(value, key=lambda key: key.encode("utf-16-be", "surrogatepass"))
+        return "{" + ",".join(f"{json.dumps(key, ensure_ascii=False)}:{public_canonical_json(value[key])}" for key in keys) + "}"
+    if isinstance(value, list):
+        return "[" + ",".join(public_canonical_json(item) for item in value) + "]"
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+
+
+def public_hash(value):
+    return hashlib.sha256(public_canonical_json(value).encode("utf-8")).hexdigest()
 
 
 def responses_system_contents(body):
@@ -234,12 +248,12 @@ class ReferenceSDKControl:
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
         self.project = self.root / "project"
-        self.project.mkdir(exist_ok=True)
+        self.project.mkdir(parents=True, exist_ok=True)
         (self.project / ".git").mkdir(exist_ok=True)
         self.config = self.root / "config"
-        self.config.mkdir(exist_ok=True)
+        self.config.mkdir(parents=True, exist_ok=True)
         self.home = self.root / "home"
-        self.home.mkdir(exist_ok=True)
+        self.home.mkdir(parents=True, exist_ok=True)
         self.database = self.root / database_name
         self.observer = self.root / "observer"
         self.observer.mkdir(exist_ok=True)
@@ -444,19 +458,20 @@ class NativeGateProvider:
 
 
 class NativeAgent:
-    def __init__(self, provider, root, db_name="native.db", instructions="v2", tool_policy="none", reuse=False):
+    def __init__(self, provider, root, db_name="native.db", instructions="v2", tool_policy="none", reuse=False, directory=None, instruction_config=None, test_home=None, project=None):
         if not NATIVE_BIN.is_absolute() or not NATIVE_BIN.is_file():
             raise RuntimeError("setup failure: OPENCODE_RUST_BIN must name the supplied immutable candidate")
         if not BUN.is_absolute() or not BUN.is_file() or not BRIDGE_HOST.is_absolute() or not BRIDGE_HOST.is_file():
             raise RuntimeError("setup failure: supplied Bun or bridge host path is unavailable")
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
-        self.project = self.root / "project"
+        self.project = Path(project) if project is not None else self.root / "project"
         self.project.mkdir(exist_ok=True)
         (self.project / ".git").mkdir(exist_ok=True)
-        self.config = self.root / "instruction-config"
+        self.directory = Path(directory) if directory is not None else self.project
+        self.config = Path(instruction_config) if instruction_config is not None else self.root / "instruction-config"
         self.config.mkdir(exist_ok=True)
-        self.home = self.root / "home"
+        self.home = Path(test_home) if test_home is not None else self.root / "home"
         self.home.mkdir(exist_ok=True)
         self.xdg = self.root / "xdg"
         self.xdg.mkdir(exist_ok=True)
@@ -468,10 +483,10 @@ class NativeAgent:
             "XDG_CONFIG_HOME": str(self.xdg),
             "OPENCODE_TEST_HOME": str(self.home),
         }
-        command = [str(NATIVE_BIN), "agent", "--db", str(self.database), "--directory", str(self.project), "--base-url", provider.base_url, "--model", "fixture-model", "--bun", str(BUN), "--host", str(BRIDGE_HOST), "--timeout-ms", "60000", "--tool-policy", tool_policy, "--max-steps", "4", "--step-accounting", "logical", "--instructions", instructions, "--restart-recovery", "managed"]
+        command = [str(NATIVE_BIN), "agent", "--db", str(self.database), "--directory", str(self.directory), "--base-url", provider.base_url, "--model", "fixture-model", "--bun", str(BUN), "--host", str(BRIDGE_HOST), "--timeout-ms", "60000", "--tool-policy", tool_policy, "--max-steps", "4", "--step-accounting", "logical", "--instructions", instructions, "--restart-recovery", "managed"]
         if instructions == "v2":
             command.extend(["--instruction-config", str(self.config)])
-        self.process = subprocess.Popen(command, cwd=self.root, env=self.env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
+        self.process = subprocess.Popen(command, cwd=self.directory, env=self.env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
         self.items = queue.Queue()
         self.events = []
         self.replies = {}
@@ -1205,6 +1220,428 @@ class BaselineUnreadableInstructions(unittest.TestCase):
                     agent.close()
                 finally:
                     provider.close()
+
+    def test_native_discovery_rendering_and_canonical_hashes(self):
+        artifacts = Path(os.environ.get("OPENCODE_NI_ARTIFACTS", ""))
+        if not artifacts.is_absolute() or not artifacts.is_dir():
+            self.fail("setup failure: OPENCODE_NI_ARTIFACTS must name the supplied existing artifact directory")
+        with tempfile.TemporaryDirectory(prefix="ni-native-discovery-") as scratch:
+            root = Path(scratch)
+            project = root / "project"
+            project.mkdir()
+            subprocess.run(["git", "init", "--quiet", str(project)], cwd=root, env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": os.environ.get("LANG", "C.UTF-8"), "HOME": str(root)}, check=True, timeout=30)
+            nested = project / "nested"
+            launch = nested / "leaf"
+            launch.mkdir(parents=True)
+            home = root / "home"
+            home.mkdir()
+            config = root / "instruction-config"
+            config.mkdir()
+            xdg = root / "xdg"
+            xdg.mkdir()
+            global_file = config / "AGENTS.md"
+            nearest_file = nested / "AGENTS.md"
+            farther_file = project / "AGENTS.md"
+            global_content = "GLOBAL-A\n"
+            farther_lines = [f"line-{index:02d}-" + chr(ord("A") + index) * 80 for index in range(12)]
+            farther_content = "\n".join(farther_lines) + "\n"
+            global_file.write_text(global_content, encoding="utf-8")
+            farther_file.write_text(farther_content, encoding="utf-8")
+
+            numeric_value = {"10": "ten", "2": "two", "A": "upper", "\ue000": "bmp", "😀": "astral"}
+            array_value = [1, "é", "e\u0301", {"z": 0, "a": 1}]
+            numeric_canonical = '{"10":"ten","2":"two","A":"upper","😀":"astral","\ue000":"bmp"}'
+            array_canonical = '[1,"é","e\u0301",{"a":1,"z":0}]'
+            numeric_hash = hashlib.sha256(numeric_canonical.encode("utf-8")).hexdigest()
+            array_hash = hashlib.sha256(array_canonical.encode("utf-8")).hexdigest()
+            self.assertEqual(public_canonical_json(numeric_value), numeric_canonical)
+            self.assertEqual(public_canonical_json(array_value), array_canonical)
+            self.assertNotEqual(public_hash(["é"]), public_hash(["e\u0301"]))
+
+            provider = NativeGateProvider()
+            agent = NativeAgent(provider, root / "profile", directory=launch, instruction_config=config, test_home=home, project=project)
+            session_id = "ses_native_discovery"
+            report = {"sessionID": session_id, "source_paths": {"global": str(global_file.resolve()), "farther": str(farther_file.resolve()), "nearest": str(nearest_file.resolve())}}
+            primary_failure = None
+            cleanup_errors = []
+            dedup_provider = None
+            dedup_agent = None
+            try:
+                agent.command("session.create", sessionID=session_id)
+                for key, value in (("hash.numeric", numeric_value), ("hash.array", array_value)):
+                    self.assertTrue(agent.command("session.instructions.entry.put", sessionID=session_id, key=key, value=value)["ok"])
+
+                def prepare(item_id, text, target_session=None):
+                    target = target_session or session_id
+                    number = len(provider.requests) + 1
+                    self.assertTrue(agent.command("session.prompt", sessionID=target, itemID=item_id, text=text)["ok"])
+                    request = provider.wait_request(number)
+                    self.assertTrue(agent.command("session.awaitIdle", sessionID=target)["ok"])
+                    return json.loads(request["body"])
+
+                first_body = prepare("msg_ni04_initial", "NI04 initial source order")
+                system_first = "\n".join(chat_message_contents(first_body, "system"))
+                expected_environment = "\n".join((
+                    "Here is some useful information about the environment you are running in:",
+                    "<env>",
+                    f"  Current conversation session ID: {session_id}",
+                    f"  Working directory: {launch.resolve()}",
+                    f"  Workspace root folder: {project.resolve()}",
+                    "  Is directory a git repo: yes",
+                    "  Platform: linux",
+                    "  Prefer /tmp/opencode over generic system temporary directories such as /tmp; it is pre-created and approved for external access.",
+                    "</env>",
+                ))
+                local = time.localtime()
+                date_text = f"Today's date: {time.strftime('%a %b %d %Y', local)}"
+                for line in expected_environment.splitlines():
+                    self.assertIn(line, system_first)
+                self.assertIn(date_text, system_first.splitlines())
+                global_block = f"Instructions from: {global_file.resolve()}\n{global_content}"
+                farther_block = f"Instructions from: {farther_file.resolve()}\n{farther_content}"
+                self.assertLess(system_first.index(expected_environment.splitlines()[0]), system_first.index(date_text))
+                self.assertLess(system_first.index(date_text), system_first.index(global_block))
+                self.assertLess(system_first.index(global_block), system_first.index(farther_block))
+                numeric_render = system_first[system_first.index('<context key="hash.numeric">'):system_first.index("</context>", system_first.index('<context key="hash.numeric">'))]
+                self.assertLess(numeric_render.index('"2": "two"'), numeric_render.index('"10": "ten"'))
+                self.assertLess(numeric_render.index('"\ue000": "bmp"'), numeric_render.index('"😀": "astral"'))
+
+                sources = [{"path": str(global_file.resolve()), "content": global_content}, {"path": str(farther_file.resolve()), "content": farther_content}]
+                updates = instruction_updates([event for event in agent.events if event_session(event) == session_id])
+                self.assertEqual(len(updates), 1)
+                initial = public_event_data(updates[0])
+                self.assertEqual(initial.get("revision"), 1)
+                self.assertNotIn("text", initial)
+                self.assertEqual(initial["delta"]["api/hash.numeric"], numeric_hash)
+                self.assertEqual(initial["delta"]["api/hash.array"], array_hash)
+                self.assertEqual(initial["delta"]["core/instructions"], public_hash(sources))
+                self.assertTrue(jsonl_hash(initial["delta"]["core/environment"]))
+                self.assertTrue(jsonl_hash(initial["delta"]["core/date"]))
+
+                nearest_content = "NEAR-A\n"
+                nearest_file.write_text(nearest_content, encoding="utf-8")
+                second_body = prepare("msg_ni04_add", "NI04 add nearest source")
+                second_systems = list(chat_message_contents(second_body, "system"))
+                system_second = "\n".join(second_systems)
+                nearest_block = f"Instructions from: {nearest_file.resolve()}\n{nearest_content}"
+                self.assertLess(system_second.index(global_block), system_second.index(farther_block))
+                self.assertEqual(sum(content.count(nearest_block) for content in second_systems), 1)
+                self.assertTrue(any(global_block in content and farther_block in content for content in second_systems))
+                self.assertTrue(any(nearest_block in content for content in second_systems))
+                add_update = instruction_updates([event for event in agent.events if event_session(event) == session_id])[-1]
+                add_data = public_event_data(add_update)
+                add_text = f"New instructions apply from:\n{nearest_block}"
+                self.assertEqual(add_data.get("revision"), 2)
+                self.assertEqual(add_data.get("text"), add_text)
+                sources_three = [*sources[:1], {"path": str(nearest_file.resolve()), "content": nearest_content}, *sources[1:]]
+                self.assertEqual(add_data["delta"]["core/instructions"], public_hash(sources_three))
+
+                fresh_session = "ses_native_discovery_all_sources"
+                self.assertTrue(agent.command("session.create", sessionID=fresh_session)["ok"])
+                fresh_body = prepare("msg_ni04_fresh_three", "NI04 initial all source order", fresh_session)
+                fresh_system = "\n".join(chat_message_contents(fresh_body, "system"))
+                fresh_events = [event for event in agent.events if event_session(event) == fresh_session]
+                fresh_update = instruction_updates(fresh_events)[0]
+                fresh_data = public_event_data(fresh_update)
+                fresh_history = agent.command("session.history", sessionID=fresh_session)["result"]
+                self.assertEqual(fresh_data.get("revision"), 1)
+                self.assertNotIn("text", fresh_data)
+                self.assertEqual(fresh_data["delta"]["core/instructions"], public_hash(sources_three))
+                self.assertIn(f"Current conversation session ID: {fresh_session}", fresh_system)
+                self.assertLess(fresh_system.index(global_block), fresh_system.index(nearest_block))
+                self.assertLess(fresh_system.index(nearest_block), fresh_system.index(farther_block))
+                self.assertEqual(fresh_history["lastExecution"]["status"], "completed")
+                fresh_users = [message for message in fresh_history["messages"] if message.get("itemID") == "msg_ni04_fresh_three" or message.get("id") == "msg_ni04_fresh_three"]
+                self.assertEqual(len(fresh_users), 1)
+                self.assertEqual(fresh_users[0].get("content"), "NI04 initial all source order")
+                self.assertFalse(any(item.get("itemID") == "msg_ni04_fresh_three" for item in fresh_history["inbox"]))
+
+                nearest_content = "NEAR-B\n"
+                nearest_file.write_text(nearest_content, encoding="utf-8")
+                prepare("msg_ni04_replace", "NI04 small replacement")
+                replacement_update = instruction_updates([event for event in agent.events if event_session(event) == session_id])[-1]
+                replacement_data = public_event_data(replacement_update)
+                replacement_text = f"The instructions changed:\nInstructions from: {nearest_file.resolve()}\n{nearest_content}"
+                self.assertEqual(replacement_data.get("revision"), 3)
+                self.assertEqual(replacement_data.get("text"), replacement_text)
+                self.assertEqual(replacement_data["delta"]["core/instructions"], public_hash([sources[0], {"path": str(nearest_file.resolve()), "content": nearest_content}, sources[1]]))
+
+                long_new_lines = list(farther_lines)
+                long_new_lines[6] = "line-06-" + "Z" * 80
+                long_new_content = "\n".join(long_new_lines) + "\n"
+                farther_file.write_text(long_new_content, encoding="utf-8")
+                prepare("msg_ni04_diff", "NI04 long source compact diff")
+                diff_update = instruction_updates([event for event in agent.events if event_session(event) == session_id])[-1]
+                diff_data = public_event_data(diff_update)
+                hunk_lines = ["@@ -4,7 +4,7 @@"] + [f" {farther_lines[index]}" for index in (3, 4, 5)] + [f"-{farther_lines[6]}", f"+{long_new_lines[6]}"] + [f" {farther_lines[index]}" for index in (7, 8, 9)]
+                golden_hunk = "\n".join(hunk_lines)
+                diff_text = f"The instructions from {farther_file.resolve()} changed. Here's the diff:\n```diff\n{golden_hunk}\n```"
+                replacement_candidate = f"The instructions changed:\nInstructions from: {farther_file.resolve()}\n{long_new_content}"
+                utf16_length = lambda value: len(value.encode("utf-16-le", "surrogatepass")) // 2
+                self.assertEqual(diff_data.get("revision"), 4)
+                self.assertEqual(diff_data.get("text"), diff_text)
+                self.assertLess(utf16_length(diff_text), utf16_length(replacement_candidate))
+                self.assertEqual(diff_data["delta"]["core/instructions"], public_hash([sources[0], {"path": str(nearest_file.resolve()), "content": nearest_content}, {"path": str(farther_file.resolve()), "content": long_new_content}]))
+
+                nearest_file.unlink()
+                prepare("msg_ni04_remove", "NI04 remove nearest source")
+                remove_update = instruction_updates([event for event in agent.events if event_session(event) == session_id])[-1]
+                remove_data = public_event_data(remove_update)
+                self.assertEqual(remove_data.get("revision"), 5)
+                self.assertEqual(remove_data.get("text"), f"The instructions from {nearest_file.resolve()} no longer apply.")
+                self.assertEqual(remove_data["delta"]["core/instructions"], public_hash([sources[0], {"path": str(farther_file.resolve()), "content": long_new_content}]))
+                self.assertEqual(len(instruction_updates([event for event in agent.events if event_session(event) == session_id])), 5)
+
+                dedup_root = root / "home-stop-profile"
+                dedup_project = dedup_root / "project"
+                dedup_project.mkdir(parents=True)
+                subprocess.run(["git", "init", "--quiet", str(dedup_project)], cwd=dedup_root, env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": os.environ.get("LANG", "C.UTF-8"), "HOME": str(dedup_root)}, check=True, timeout=30)
+                home_directory = dedup_project / "nested" / "home"
+                launch_directory = home_directory / "child"
+                launch_directory.mkdir(parents=True)
+                (dedup_project / "AGENTS.md").write_text("PROJECT-ABOVE-HOME\n", encoding="utf-8")
+                (home_directory / "AGENTS.md").write_text("HOME-GLOBAL\n", encoding="utf-8")
+                launch_agents = launch_directory / "AGENTS.md"
+                launch_agents.write_text("LAUNCH-NEAR\n", encoding="utf-8")
+                dedup_provider = NativeGateProvider()
+                dedup_agent = NativeAgent(dedup_provider, dedup_root / "agent", directory=launch_directory, instruction_config=home_directory, test_home=home_directory, project=dedup_project)
+                dedup_session = "ses_native_home_stop"
+                dedup_agent.command("session.create", sessionID=dedup_session)
+                dedup_agent.command("session.prompt", sessionID=dedup_session, itemID="msg_ni04_home", text="NI04 home stopping and dedup")
+                dedup_request = dedup_provider.wait_request(1)
+                dedup_agent.command("session.awaitIdle", sessionID=dedup_session)
+                dedup_system = "\n".join(chat_message_contents(json.loads(dedup_request["body"]), "system"))
+                home_path = str((home_directory / "AGENTS.md").resolve())
+                launch_path = str(launch_agents.resolve())
+                project_path = str((dedup_project / "AGENTS.md").resolve())
+                self.assertLess(dedup_system.index(f"Instructions from: {home_path}"), dedup_system.index(f"Instructions from: {launch_path}"))
+                self.assertEqual(dedup_system.count(f"Instructions from: {home_path}"), 1)
+                self.assertNotIn("PROJECT-ABOVE-HOME", dedup_system)
+                dedup_update = instruction_updates([event for event in dedup_agent.events if event_session(event) == dedup_session])[0]
+                dedup_sources = [{"path": home_path, "content": "HOME-GLOBAL\n"}, {"path": launch_path, "content": "LAUNCH-NEAR\n"}]
+                self.assertEqual(public_event_data(dedup_update)["delta"]["core/instructions"], public_hash(dedup_sources))
+                self.assertNotEqual(home_path, project_path)
+
+                report.update({"hash_vectors": {"numeric": numeric_hash, "array": array_hash}, "sources": sources, "fresh_session": fresh_session, "fresh_request": fresh_body, "fresh_events": fresh_events, "fresh_history": fresh_history, "home_stop_session": dedup_session})
+            except BaseException as cause:
+                primary_failure = cause
+                report["failure"] = {"type": type(cause).__name__, "message": str(cause)}
+            finally:
+                for owner in (dedup_agent, agent):
+                    if owner is None:
+                        continue
+                    try:
+                        owner.close()
+                    except BaseException as cause:
+                        cleanup_errors.append({"pid": owner.process.pid, "type": type(cause).__name__, "message": str(cause)})
+                        if owner.process.poll() is None:
+                            try:
+                                owner.kill()
+                            except BaseException as kill_cause:
+                                cleanup_errors.append({"pid": owner.process.pid, "type": type(kill_cause).__name__, "message": str(kill_cause)})
+                for service in (dedup_provider, provider):
+                    if service is None:
+                        continue
+                    try:
+                        service.close()
+                    except BaseException as cause:
+                        cleanup_errors.append({"resource": "provider", "type": type(cause).__name__, "message": str(cause)})
+                report["requests"] = provider.requests
+                report["events"] = [event for event in agent.events if event_session(event) == session_id]
+                report["home_stop_requests"] = dedup_provider.requests if dedup_provider is not None else []
+                report["home_stop_events"] = [event for event in dedup_agent.events if event_session(event) == "ses_native_home_stop"] if dedup_agent is not None else []
+                report["source_contents"] = {str(path.resolve()): path.read_text(encoding="utf-8") if path.exists() else None for path in (global_file, nearest_file, farther_file)}
+                report["cleanup"] = {"processes_stopped": all(owner is None or owner.process.poll() is not None for owner in (dedup_agent, agent)), "providers_stopped": all(service is None or not service.thread.is_alive() for service in (dedup_provider, provider)), "errors": cleanup_errors}
+                try:
+                    (artifacts / "native-discovery-render-hash.json").write_text(json.dumps(report, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
+                except BaseException as cause:
+                    cleanup_errors.append({"resource": "report", "type": type(cause).__name__, "message": str(cause)})
+            if primary_failure is not None:
+                raise primary_failure
+            self.assertFalse(cleanup_errors, json.dumps(cleanup_errors))
+            self.assertTrue(report["cleanup"]["processes_stopped"])
+            self.assertTrue(report["cleanup"]["providers_stopped"])
+
+    def test_native_unavailable_source_recovery_and_later_retention(self):
+        if os.getuid() != 1000:
+            self.fail("setup failure: unavailable-source stimulus requires ordinary uid 1000")
+        artifacts = Path(os.environ.get("OPENCODE_NI_ARTIFACTS", ""))
+        if not artifacts.is_absolute() or not artifacts.is_dir():
+            self.fail("setup failure: OPENCODE_NI_ARTIFACTS must name the supplied existing artifact directory")
+        with tempfile.TemporaryDirectory(prefix="ni-native-unavailable-") as scratch:
+            root = Path(scratch)
+            project = root / "project"
+            project.mkdir()
+            subprocess.run(["git", "init", "--quiet", str(project)], cwd=root, env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": os.environ.get("LANG", "C.UTF-8"), "HOME": str(root)}, check=True, timeout=30)
+            config = root / "instruction-config"
+            config.mkdir()
+            agents = project / "AGENTS.md"
+            initial_content = "PROJECT-AGENT-A\n"
+            next_content = "PROJECT-AGENT-B\n"
+            agents.write_text(initial_content, encoding="utf-8")
+            os.chmod(agents, 0)
+            provider = NativeGateProvider()
+            agent = None
+            permissions_restored = False
+            primary_failure = None
+            cleanup_errors = []
+            report = {"sessionID": "ses_native_unavailable", "itemID": "msg_native_unavailable", "projectSource": str(agents.resolve())}
+            try:
+                try:
+                    agents.read_text(encoding="utf-8")
+                except PermissionError:
+                    denied = True
+                else:
+                    denied = False
+                self.assertTrue(denied, "setup failure: ordinary read did not fail for owned mode-000 AGENTS.md")
+                report["permission_denied_before_start"] = denied
+                agent = NativeAgent(provider, root / "agent", directory=project, instruction_config=config, project=project)
+                session_id = "ses_native_unavailable"
+                item_id = "msg_native_unavailable"
+                self.assertTrue(agent.command("session.create", sessionID=session_id)["ok"])
+                admission = agent.command("session.prompt", sessionID=session_id, itemID=item_id, text="native unavailable root", resume=False)
+                self.assertTrue(admission["ok"])
+                report["admission_ack"] = admission
+                blocked_resume = agent.command("session.resume", sessionID=session_id)
+                report["blocked_resume"] = blocked_resume
+                self.assertFalse(blocked_resume["ok"])
+                self.assertEqual(blocked_resume["error"]["code"], "INSTRUCTIONS_UNAVAILABLE")
+                blocked_history = agent.command("session.history", sessionID=session_id)["result"]
+                report["blocked_history"] = blocked_history
+                blocked_events = [event for event in agent.events if event_session(event) == session_id]
+                report["blocked_events"] = blocked_events
+                blocked = [event for event in blocked_events if public_event_name(event).endswith("instructions.blocked")]
+                self.assertTrue(blocked)
+                blocked_data = public_event_data(blocked[-1])
+                self.assertEqual(blocked_data.get("sessionID"), session_id)
+                self.assertIn("core/instructions", blocked_data.get("keys", []))
+                self.assertEqual(instruction_updates(blocked_events), [])
+                self.assertFalse(any(public_event_name(event).endswith("attempt.started") or public_event_name(event).endswith("session.step.started") for event in blocked_events))
+                self.assertEqual(provider.requests, [])
+                self.assertTrue(any(item.get("itemID") == item_id for item in blocked_history["inbox"]))
+                self.assertFalse(any(message.get("itemID") == item_id or message.get("id") == item_id for message in blocked_history["messages"]))
+
+                os.chmod(agents, 0o644)
+                permissions_restored = True
+                self.assertTrue(agent.command("session.resume", sessionID=session_id)["ok"])
+                first_request = provider.wait_request(1)
+                self.assertTrue(agent.command("session.awaitIdle", sessionID=session_id)["ok"])
+                first_history = agent.command("session.history", sessionID=session_id)["result"]
+                report["first_history"] = first_history
+                first_events = [event for event in agent.events if event_session(event) == session_id]
+                report["first_events"] = first_events
+                report["first_request"] = first_request
+                first_updates = instruction_updates(first_events)
+                self.assertEqual(len(first_updates), 1)
+                first_update = public_event_data(first_updates[0])
+                self.assertEqual(first_update.get("revision"), 1)
+                self.assertNotIn("text", first_update)
+                self.assertIn(initial_content.strip(), "\n".join(public_strings(json.loads(first_request["body"]))))
+                first_user = [message for message in first_history["messages"] if message.get("itemID") == item_id or message.get("id") == item_id]
+                self.assertEqual(len(first_user), 1)
+                self.assertEqual(first_user[0].get("content"), "native unavailable root")
+                self.assertFalse(any(item.get("itemID") == item_id for item in first_history["inbox"]))
+
+                os.chmod(agents, 0)
+                permissions_restored = False
+                try:
+                    agents.read_text(encoding="utf-8")
+                except PermissionError:
+                    later_denied = True
+                else:
+                    later_denied = False
+                self.assertTrue(later_denied, "setup failure: ordinary read did not fail after initialization")
+                self.assertTrue(agent.command("session.instructions.entry.put", sessionID=session_id, key="independent", value="before")["ok"])
+                self.assertTrue(agent.command("session.instructions.entry.put", sessionID=session_id, key="independent", value="after")["ok"])
+                self.assertTrue(agent.command("session.prompt", sessionID=session_id, itemID="msg_native_retained", text="independent available change")["ok"])
+                second_request = provider.wait_request(2)
+                self.assertTrue(agent.command("session.awaitIdle", sessionID=session_id)["ok"])
+                second_history = agent.command("session.history", sessionID=session_id)["result"]
+                report["second_history"] = second_history
+                second_events = [event for event in agent.events if event_session(event) == session_id]
+                report["second_events"] = second_events
+                report["second_request"] = second_request
+                second_updates = instruction_updates(second_events)
+                self.assertEqual(len(second_updates), 2)
+                second_update = public_event_data(second_updates[-1])
+                self.assertEqual(second_update.get("revision"), 2)
+                self.assertEqual(set(second_update["delta"]), {"api/independent"})
+                second_system = "\n".join(chat_message_contents(json.loads(second_request["body"]), "system"))
+                self.assertIn(f"Instructions from: {agents.resolve()}\n{initial_content}", second_system)
+                self.assertIn("<context key=\"independent\">\nafter\n</context>", second_system)
+                self.assertNotIn("PROJECT-AGENT-B", second_system)
+                self.assertEqual(sum(1 for message in second_history["messages"] if message.get("itemID") == item_id or message.get("id") == item_id), 1)
+
+                os.chmod(agents, 0o644)
+                permissions_restored = True
+                agents.write_text(next_content, encoding="utf-8")
+                self.assertTrue(agent.command("session.prompt", sessionID=session_id, itemID="msg_native_source_restored", text="restored source change")["ok"])
+                third_request = provider.wait_request(3)
+                self.assertTrue(agent.command("session.awaitIdle", sessionID=session_id)["ok"])
+                final_history = agent.command("session.history", sessionID=session_id)["result"]
+                report["final_history"] = final_history
+                final_events = [event for event in agent.events if event_session(event) == session_id]
+                report["final_events"] = final_events
+                report["third_request"] = third_request
+                final_updates = instruction_updates(final_events)
+                self.assertEqual(len(final_updates), 3)
+                third_update = public_event_data(final_updates[-1])
+                self.assertEqual(third_update.get("revision"), 3)
+                self.assertIn("core/instructions", third_update["delta"])
+                self.assertEqual(third_update.get("text"), f"The instructions changed:\nInstructions from: {agents.resolve()}\n{next_content}")
+                third_system = "\n".join(chat_message_contents(json.loads(third_request["body"]), "system"))
+                self.assertIn(f"Instructions from: {agents.resolve()}\n{next_content}", third_system)
+                expected_users = {item_id: "native unavailable root", "msg_native_retained": "independent available change", "msg_native_source_restored": "restored source change"}
+                for expected_id, expected_text in expected_users.items():
+                    user_messages = [message for message in final_history["messages"] if message.get("itemID") == expected_id or message.get("id") == expected_id]
+                    self.assertEqual(len(user_messages), 1)
+                    self.assertEqual(user_messages[0].get("content"), expected_text)
+                self.assertFalse(final_history["inbox"])
+                self.assertEqual(len(provider.requests), 3)
+                self.assertEqual(len([event for event in final_events if public_event_name(event).endswith("attempt.started")]), 3)
+                self.assertTrue(permissions_restored)
+            except BaseException as cause:
+                primary_failure = cause
+                report["failure"] = {"type": type(cause).__name__, "message": str(cause)}
+            finally:
+                if not permissions_restored:
+                    try:
+                        os.chmod(agents, 0o644)
+                        permissions_restored = True
+                    except BaseException as cause:
+                        cleanup_errors.append({"resource": "AGENTS.md", "type": type(cause).__name__, "message": str(cause)})
+                if agent is not None:
+                    try:
+                        agent.close()
+                    except BaseException as cause:
+                        cleanup_errors.append({"pid": agent.process.pid, "type": type(cause).__name__, "message": str(cause)})
+                        if agent.process.poll() is None:
+                            try:
+                                agent.kill()
+                            except BaseException as kill_cause:
+                                cleanup_errors.append({"pid": agent.process.pid, "type": type(kill_cause).__name__, "message": str(kill_cause)})
+                    try:
+                        provider.close()
+                    except BaseException as cause:
+                        cleanup_errors.append({"resource": "provider", "type": type(cause).__name__, "message": str(cause)})
+                else:
+                    try:
+                        provider.close()
+                    except BaseException as cause:
+                        cleanup_errors.append({"resource": "provider", "type": type(cause).__name__, "message": str(cause)})
+                report["provider_requests"] = provider.requests
+                report["permissions_restored"] = permissions_restored
+                report["cleanup"] = {"process_stopped": agent is None or agent.process.poll() is not None, "provider_stopped": not provider.thread.is_alive(), "permissions_restored": permissions_restored, "errors": cleanup_errors}
+                try:
+                    (artifacts / "native-unavailable-recovery.json").write_text(json.dumps(report, ensure_ascii=True, indent=2) + "\n", encoding="utf-8")
+                except BaseException as cause:
+                    cleanup_errors.append({"resource": "report", "type": type(cause).__name__, "message": str(cause)})
+            if primary_failure is not None:
+                raise primary_failure
+            self.assertFalse(cleanup_errors, json.dumps(cleanup_errors))
+            self.assertTrue(report["cleanup"]["process_stopped"])
+            self.assertTrue(report["cleanup"]["provider_stopped"])
+            self.assertTrue(report["cleanup"]["permissions_restored"])
 
     def test_native_retry_refreshes_context_within_same_logical_step(self):
         with tempfile.TemporaryDirectory(prefix="ni-native-retry-") as scratch:
