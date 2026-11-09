@@ -1,9 +1,9 @@
-# M0-R1 CLI service — capture in progress
+# M0-R1 CLI service — scoped reference checkpoint accepted
 
 Task M0-R1-CLI-SERVICE, paired briefs/public contractv1.1, R1V01–08.
 Channel-aware configuration/registration migration and nonspawning status/stop;
 fixed165 scenarios/207 CLI children across8 explicit official build profiles.
-A32/64,B38/38,C74/74,D17/17,E4/14. This block is NOT accepted yet.
+A32/64,B38/38,C74/74,D17/17,E4/14. Accepted2026-11-10 for this fixed reference profile only.
 
 ## Readiness evidence
 
@@ -34,12 +34,25 @@ are retained and corrected. All34 frozen accepted artifacts remain byte-preserve
 
 ## Actual capture
 
-Root started the fixed207child service capture after readiness CLEAR. It is
-running; no completed service report/adjudication or acceptance is claimed.
-An independent external observer records only owned descendant PID/generation,
-lineage/namespace metadata for later corroboration, without environment/cmdline
-capture or signals. Exact live handle/evidence is in local ignored
-rust/target/qualification/execution-state.json.
+The fixed165scenario/207child capture completed in1232.451s: all207exit0,
+empty stderr, no signals/timeouts/outputlimits. All12controls passed. Raw SHA256:
+8f1c7d8712f5e05519ad64babc245e80b0a7b0582e99e823c186f47ded3db5c5.
+All raw qualifications remain unproven; separate judgments cover this profile.
+
+Full independent suite6/6 passes without skips against the unchanged capture.
+An external observer corroborates all64 owned fixture generations, namespaces
+and exact measured lineages. Root checked actual cleanup in the capture outer
+PID namespace:833paths gone,696process generations gone, no unknown/mismatched
+ownership evidence. External sampling corroborates measured times; exact
+before/after boundaries use reviewed controller observations.
+
+[Durable qualification](rust-m0r1-service-qualification.json) embeds the original
+observations, independent sampled metadata, frozen identity/oracle/code bindings,
+165scenario/207child judgments and regression evidence. The documented
+[replay](rust-m0r1-service-replay.md) passes6/6; all10embedded raw roundtrips and
+the pre-capture oracle hash verify. No application recapture occurs.
+The first full-suite launch had a root unittest discovery argument-order error;
+that attempt is retained and the corrected command passes without source changes.
 
 Valid registrations are status-only, with owned namespace-wrapper PID and
 before/after generation evidence. Other commands permit only absent or specified
@@ -47,9 +60,9 @@ malformed/invalid registrations. Network denied, actual HOME retained with priva
 contents, no user services/credentials. Root verified legacy cleanup in the same
 execution-permission context as the captures.
 
-Before acceptance: finish207capture; independent full adjudication; corroborate
-ownership and actual cleanup; durable replay/source bindings; final evidence
-review and commit. Raw observations remain unproven.
+Final evidence review CLEAR accepts R1V01–08 for this fixed reference scope.
+Raw observations remain unproven; acceptance is a separate act. Full CLI/Rust/M0
+remain open and no registry feature is promoted.
 
 Healthy discovery, actual daemon stop/start/restart/network lifecycle/listening
 ports, remaining CLI handlers/config/env/platforms, native Rust and fullCLI/M0
