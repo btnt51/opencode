@@ -90,6 +90,83 @@ COVERAGE_CASES = [('help-' + path.replace('/', '-'), path.split('/') + ['--help'
 ]
 
 
+# Closed state policy; fixtures and arguments are never accepted from callers.
+STATE_FULL = dict(hostname='127.0.0.2', port=4098, password='m0r1-fixture-password',
+                  cors=['https://one.example.test'], env=dict(A='alpha', B='beta'))
+
+
+def state_scenarios():
+    rows = []
+
+    def add(name, fixture, commands, delta=None):
+        rows.append((name, fixture, delta or {}, commands))
+
+    get = ['service', 'get']
+    add('S01', 'absent', [get])
+    add('S02', 'absent', [get + suffix for suffix in [['hostname'], ['port'], ['cors'], ['env'], ['env', 'MISSING']]])
+    add('S03', 'absent', [get + ['password'], get + ['password'], get])
+    add('S04', 'full', [get + suffix for suffix in [[], ['hostname'], ['port'], ['password'], ['cors'], ['env'], ['env', 'A'], ['env', 'MISSING']]])
+    for name, fixture in [('S05', 'corrupt'), ('S06', 'invalid-port')]:
+        add(name, fixture, [get, get + ['port'], get + ['env']])
+    add('S07', 'empty-password', [get + ['password'], get + ['password'], get])
+    setters = [['hostname', '127.0.0.9'], ['hostname', ''], ['port', '1'], ['port', '65535'],
+               ['port', '1e3'], ['port', '0x10'], ['password', 'm0r1-replacement'], ['password', ''],
+               ['cors', 'https://two.example.test'], ['cors', ' https://two.example.test , http://127.0.0.1:8080 '],
+               ['env', 'A', 'replaced'], ['env', 'C', '']]
+    for index, suffix in enumerate(setters, 1):
+        add(f'M{index:02}', 'full', [['service', 'set', *suffix], get])
+    for index, suffix in enumerate([['hostname'], ['port'], ['password'], ['cors'], ['env', 'A'], ['env', 'A'], ['env', 'MISSING'], ['port']], 1):
+        add(f'U{index:02}', 'single-env' if index == 6 else 'absent' if index == 8 else 'full', [['service', 'unset', *suffix], get])
+    for verb in ['get', 'set', 'unset']:
+        add('E01-' + verb, 'full', [['service', verb, 'm0r1-unknown', *(['x'] if verb == 'set' else [])]])
+    for family, verb in [('E02', 'get'), ('E03', 'set'), ('E04', 'unset')]:
+        for key in ['hostname', 'port', 'password', 'cors']:
+            add(f'{family}-{key}', 'full', [['service', verb, key, *(['x'] if verb == 'set' else []), 'extra']])
+    add('E05', 'full', [['service', 'set', 'env', 'A']])
+    add('E06', 'full', [['service', 'unset', 'env']])
+    for name, value in [('zero', '0'), ('high', '65536'), ('fraction', '1.5'), ('text', 'abc'), ('infinity', 'Infinity')]:
+        add('E07-' + name, 'full', [['service', 'set', 'port', value]])
+    for name, value in [('scheme', 'ftp://one.example.test'), ('slash', 'https://one.example.test/'),
+                        ('path', 'https://one.example.test/path'), ('credentials', 'https://u:p@one.example.test'),
+                        ('comma', 'https://one.example.test,'), ('relative', 'one.example.test')]:
+        add('E08-' + name, 'full', [['service', 'set', 'cors', value]])
+    add('P01', 'absent', [['debug', 'paths']])
+    for index, key in enumerate(['db', 'home', 'data', 'config', 'cache', 'state', 'tmp', 'bin', 'log', 'repos'], 2):
+        add(f'P{index:02}', 'absent', [['debug', 'paths', key]])
+    paths = [
+        ('config', {'OPENCODE_CONFIG_DIR': None}),
+        ('config', {'OPENCODE_CONFIG_DIR': '/sandbox/override-config', 'XDG_CONFIG_HOME': '/sandbox/other-config'}),
+        ('home', {'OPENCODE_TEST_HOME': None}),
+        ('db', {'OPENCODE_DB': 'nested/custom.db'}), ('db', {'OPENCODE_DB': '/sandbox/db/custom.db'}),
+        ('db', {'OPENCODE_DB': ':memory:'}), ('db', {'OPENCODE_DISABLE_CHANNEL_DB': '1'}),
+        ('db', {'OPENCODE_DISABLE_CHANNEL_DB': 'true'}), ('db', {'OPENCODE_DISABLE_CHANNEL_DB': '0'}),
+        ('db', {'OPENCODE_DISABLE_CHANNEL_DB': 'false'}),
+        ('db', {'OPENCODE_DB': 'nested/custom.db', 'OPENCODE_DISABLE_CHANNEL_DB': '1'}), ('db', {'OPENCODE_DB': ''})]
+    for index, (key, delta) in enumerate(paths, 12):
+        add(f'P{index:02}', 'absent', [['debug', 'paths', key]], delta)
+    return rows
+
+
+def state_snapshot(directory, env):
+    def physical(path):
+        return directory / path.lstrip('/')
+
+    def file(path):
+        target = physical(path)
+        exists = target.exists()
+        return dict(path=path, exists=exists, mode=target.stat().st_mode & 0o7777 if exists else None,
+                    bytes_base64=base64.b64encode(target.read_bytes()).decode() if exists else None)
+
+    config = env.get('OPENCODE_CONFIG_DIR', env['XDG_CONFIG_HOME'] + '/opencode') + '/service-local.json'
+    data = env['XDG_DATA_HOME'] + '/opencode'
+    selected = env.get('OPENCODE_DB', 'opencode.db' if env.get('OPENCODE_DISABLE_CHANNEL_DB') in ('1', 'true') else 'opencode-local.db')
+    database = selected if selected.startswith('/') else data + '/' + selected
+    registrations = [dict(path=path, exists=physical(path).exists() or physical(path).is_symlink()) for path in
+                     ['/sandbox/xdg/state/opencode/service-local.json', '/sandbox/xdg/state/opencode/service.json']]
+    return dict(config=file(config), temporary=file(config + '.tmp'), registrations=registrations,
+                database_file_exists=False if selected == ':memory:' else physical(database).is_file())
+
+
 class Failure(Exception):
     pass
 
@@ -439,7 +516,51 @@ def main(report):
             alias_source = Path(report['identity']['build_profile']['node_modules']['source'])
             for entry in sorted(alias_source.iterdir(), key=lambda path: path.name):
                 (alias_projection / entry.name).symlink_to(entry)
-            for case_id, argv in (COVERAGE_CASES if report['task'] == 'M0-R1-CLI' else CASES):
+            if report['task'] == 'M0-R1-CLI-STATE':
+                started = False
+                for case_id, fixture, delta, commands in state_scenarios():
+                    scenario_env = {key: value for key, value in {**env, **delta}.items() if value is not None}
+                    application_command = fresh_command(case_id, application=True)
+                    directory = state / case_id
+                    if fixture != 'absent':
+                        value = dict(STATE_FULL)
+                        if fixture == 'empty-password':
+                            value['password'] = ''
+                        if fixture == 'single-env':
+                            value['env'] = dict(A='alpha')
+                        if fixture == 'invalid-port':
+                            value['port'] = 0
+                        contents = 'not-json\n' if fixture == 'corrupt' else json.dumps(value, indent=2) + '\n'
+                        target = directory / 'sandbox/config/service-local.json'
+                        target.write_text(contents)
+                        target.chmod(0o600)
+                    scenario = dict(id=case_id, fixture=fixture, environment_delta=delta, steps=[])
+                    for index, argv in enumerate(commands, 1):
+                        before = state_snapshot(directory, scenario_env)
+                        if any(row['exists'] for row in before['registrations']):
+                            raise Failure('capture_failed' if started else 'isolation_failed')
+                        started = True
+                        if not scenario['steps']:
+                            report['cases'].append(scenario)
+                        try:
+                            result = supervisor.run(application_command + [str(bun), '--no-env-file', str(baseline / 'packages/cli/src/index.ts'), *argv], scenario_env)
+                        except OSError:
+                            result = dict(stdout=b'', stderr=b'', code=None, timed_out=False, output_limited=False, elapsed_ms=0)
+                        code = result['code']
+                        after = state_snapshot(directory, scenario_env)
+                        scenario['steps'].append(dict(id=f'{case_id}:{index}', argv=argv,
+                            environment_names=sorted(scenario_env), qualification='unproven', before=before,
+                            stdout_base64=base64.b64encode(result['stdout']).decode(), stderr_base64=base64.b64encode(result['stderr']).decode(),
+                            exit_code=code if code is not None and code >= 0 else None,
+                            signal=signal.Signals(-code).name if code is not None and code < 0 else None,
+                            timed_out=result['timed_out'], output_limited=result['output_limited'], elapsed_ms=result['elapsed_ms'], after=after))
+                        if not supervisor.cleanup_ok:
+                            raise Failure('cleanup_failed')
+                        if any(row['exists'] for row in after['registrations']):
+                            raise Failure('capture_failed')
+                        if result['timed_out'] or result['output_limited'] or code is None or code < 0:
+                            raise Failure('capture_timeout' if result['timed_out'] else 'capture_output_limit' if result['output_limited'] else 'capture_failed')
+            for case_id, argv in ([] if report['task'] == 'M0-R1-CLI-STATE' else COVERAGE_CASES if report['task'] == 'M0-R1-CLI' else CASES):
                 try:
                     result = supervisor.run(fresh_command(case_id, application=True) + [str(bun), '--no-env-file', str(baseline / 'packages/cli/src/index.ts'), *argv], env)
                 except OSError:

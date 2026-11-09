@@ -11,7 +11,7 @@ const sha = (bytes: Uint8Array | string) => new Bun.CryptoHasher("sha256").updat
 
 export const verifiedSources = new WeakMap<object, { path: string; mode: string; git_blob: string; sha256: string }[]>()
 
-export function identity(input: string) {
+export function identity(input: string, state = false) {
   const root = realpathSync(input)
   const git = (...args: string[]) => {
     const result = Bun.spawnSync(["/usr/bin/git", ...args], {
@@ -96,6 +96,9 @@ export function identity(input: string) {
   }
   if (!["packages/cli/bunfig.toml", "packages/cli/tsconfig.json"].every((path) => paths.has(path))) throw new Failure("identity_unverified")
   visit(join(root, "packages/cli/src/index.ts"))
+  if (state) {
+    for (const path of ["service/get", "service/set", "service/unset", "debug/paths"]) visit(join(root, `packages/cli/src/commands/handlers/${path}.ts`))
+  }
   recordDependency("@opentui/solid/preload", join(root, "packages/cli"))
   recordDependency("@tsconfig/bun/tsconfig.json", join(root, "packages/cli"))
   if (!isAbsolute(process.execPath) || resolve(process.execPath) !== process.execPath) throw new Failure("identity_unverified")
@@ -107,6 +110,10 @@ export function identity(input: string) {
     resolved_dependencies: [...dependencies.values()].sort((a, b) => a.from < b.from ? -1 : a.from > b.from ? 1 : a.specifier < b.specifier ? -1 : a.specifier > b.specifier ? 1 : 0),
     build_profile: { cli_name: "opencode", version: "local", channel: "local", artifact: "cli", conditions: "bun-default", preload: ["@opentui/solid/preload"], define: false, bun_config: { source: join(root, "packages/cli/bunfig.toml"), effective: "/sandbox/cwd/bunfig.toml", sha256: sha(readFileSync(join(root, "packages/cli/bunfig.toml"))) }, tsconfig: { source: join(root, "packages/cli/tsconfig.json"), effective: "/sandbox/cwd/tsconfig.json", sha256: sha(readFileSync(join(root, "packages/cli/tsconfig.json"))) }, node_modules: { source: join(root, "packages/cli/node_modules"), effective: "/sandbox/cwd/node_modules", readonly: true } },
     verified: true,
+  }
+  if (state) {
+    const normalized = result.resolved_dependencies.map((record) => Object.fromEntries(Object.entries(record).map(([key, value]) => [key, typeof value === "string" ? value.replaceAll(root, "B") : value])))
+    if (result.resolved_dependencies.length !== 134 || visited.size !== 55 || new Set(result.resolved_dependencies.map((record) => record.package)).size !== 17 || sha(JSON.stringify(normalized) + "\n") !== "ba25631b1fb938482e8ac9366dc79ebaa44b0fbfb827c0df140eb792b48bb7e3") throw new Failure("identity_unverified")
   }
   verifiedSources.set(result, records)
   return result

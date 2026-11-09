@@ -1,4 +1,4 @@
-# M0-R1 CLI coverage — in progress
+# M0-R1 CLI coverage — accepted reference profile
 
 Contract v1.4, R1C01–06. This scoped reference checkpoint is **accepted** after final review CLEAR; full M0 remains
 open. It targets 39 additional help documents and 23 invalid invocations, combined
@@ -37,8 +37,8 @@ invalid diagnostics passed. Three subcases exposed overly literal expectation
 wording, rather than capture failures. Analyst independently source-verified the
 format choice alternatives, cors length-at-least1 schema and auto boolean lexemes;
 paired v1.4 briefs preserve semantic criteria and refine their public rendering.
-The original oracle and failed adjudication remain archived. The same raw capture
-will be reused; no application change or repeat capture is needed for these fixes.
+The original oracle and failed adjudication remain archived. The same raw capture was reused; no application change or repeat capture was
+needed for these fixes.
 
 A fresh canonical `bun run check` succeeded:35/35 tasks, all35 cache hits.
 Corrected v1.4 final adjudication passed13/13 tests without skips, including all46
@@ -49,4 +49,4 @@ Bun1.4.2. No handler/config/environment/default/positive-boundary,
 platform, Rust parity, full CLI or full M0 qualification is claimed.
 
 Operational logs/hashes: `rust/target/qualification/m0r1-cli-*`. Local logs supplement
-and do not replace the pending durable qualification artifact.
+and do not replace the accepted durable qualification artifact.
