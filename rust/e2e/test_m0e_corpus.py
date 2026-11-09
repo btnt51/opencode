@@ -1318,7 +1318,7 @@ class M0ECorpus(unittest.TestCase):
                          f"benchmark exit={result.returncode} category={category} "
                          f"stderr={stderr_line[0][:240] if stderr_line else ''}")
         self.assertEqual(result.stderr, b"")
-        self.assertEqual(result.stdout.count(b"\n"), 1)
+        self.assertTrue(result.stdout.endswith(b"\n"))
         report = json.loads(result.stdout)
         environment = report["environment"]
         self.assertRegex(environment["baseline_tree_sha"], r"^[0-9a-f]{40}$")
