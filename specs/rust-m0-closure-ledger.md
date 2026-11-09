@@ -8,7 +8,7 @@ The requirement groups below preserve the original migration scope.
 
 | ID | Existing evidence | Remaining acceptance evidence |
 | --- | --- | --- |
-| M0-R1 Inventory | baseline.inventory.json; baseline.behavior.json has954 features; M0J provider/media facade inventory43/23; M0K CLI declarations45nodes/121localparams+global | Behavior enumeration_complete=false;4773 unresolved entries. Complete provider wildcard/config/auth/model-selection and behavior profiles; remaining CLI help/parser and handler profiles beyond the qualified M0L28 cases, legacy contracts and platform matrix. Registry still marks all954 baseline features planned; the current M0I evidence overlay links136 distinct features without status promotion. |
+| M0-R1 Inventory | baseline.inventory.json; baseline.behavior.json has954 features; M0J provider/media facade inventory43/23; M0K CLI declarations45nodes/121localparams+global | Behavior enumeration_complete=false;4773 unresolved entries. Complete provider wildcard/config/auth/model-selection and behavior profiles; remaining CLI handler/config/environment/default/positive-boundary profiles beyond M0L28 and the accepted M0-R1 CLI reference corpus (46help/44invalid combined), legacy contracts and platform matrix. Registry still marks all954 baseline features planned; the current M0I evidence overlay links136 distinct features without status promotion. |
 | M0-R2 Transports | M0C declaration reconciliation; M0D136 auth boundaries, info and initial SSE | Domain results/errors, custom WebSocket/RPC/forms/PTY/ACP semantics and actual consumer scenarios. Route declarations do not establish behavior. |
 | M0-R3 Session | M0E34/34 admission clauses; M0F v1.3 30/30 Instructions clauses (historical v1.2 retains29pass/1unproven); accepted M0G10 execution/retry/restart clauses | Complete execution/retry/restart matrix, compaction/controls/jobs and broader Instructions profiles. Native20pass/14blocked admission comparison is a separate target result. |
 | M0-R4 Data | Schema/migration source inventory | Real versioned datasets, imports, unknown/corrupt schemas, WAL backup and rollback preserving newly confirmed writes. |
@@ -41,10 +41,12 @@ constant/template paths and16 formerly unmatched route tuples are resolved;
 4773 registry entries remain unresolved. M0J adds the provider/media facade
 declaration inventory; its behavioral and wildcard boundaries stay open.
 M0L now qualifies its selected28 source CLI help/parser cases (see phase2 act).
-Immediate next work remains M0-R1 CLI: account for uncovered commands/parameters
-against the45-node/121-parameter declarations, then qualify the missing help,
-parser and handler profiles. In particular, separate --days -1 did not exercise
-the days schema; that gap remains explicit. Legacy/platform inventory, custom
+Immediate work remains M0-R1 CLI. Its accepted reference corpus accounts for all45
+canonical commands/solealias/121localparams and passes46help/44invalid combined
+reference cases after final review CLEAR. Inline --days=-1 now tests the negative
+nonnegative-schema boundary, separately from the old lexer case. Valid handlers,
+config/environment/defaults, positive boundaries and permitted cardinalities
+remain unqualified. Legacy/platform inventory, custom
 transports/consumers and all broader Session/data/plugin/security/measurement
 requirements remain in the original worklist. No new M3 implementation begins.
 The unresolved registry entries and unenumerated public surfaces remain open;
@@ -197,3 +199,21 @@ stderr и кодов завершения с публичными контрак
 лексер, а не отрицательную границу days. Остальные CLI-команды/обработчики,
 положительные границы/config/env/legacy/platform и все M0-R2–R8 остаются открыты.
 Полный M0/M2/M3 не принят; M0-R1 и трассировка требуют дальнейшей работы.
+
+
+## M0-R1 CLI scoped reference checkpoint accepted
+
+The unchanged pinned CLI produced39 additional help documents and23 invalid
+invocations. Combined with M0L, reference coverage is46help/44invalid,45canonical
+commands+update alias,121local parameters. Independent final tests13/13 pass;
+canonical Bun check35/35 succeeds. All12 isolation controls pass; no timeout,
+signal or output limit. All318 owned paths and197 observed process generations
+were cleaned. The original28 fresh regression and original8/11 suites also pass.
+
+The v1.4 source-confirmed diagnostic clarification retains the pre-capture oracle
+and failed adjudication; raw capture remains unchanged and unproven. Accepted
+[qualification](rust-m0r1-cli-qualification.json), [status](rust-m0r1-cli-status.md).
+Final review CLEAR accepts only this scoped reference checkpoint.
+No registry features are promoted;954features/4773unresolved remain unchanged.
+Handlers/config/env/defaults/positive boundaries/platform/Rust parity and full
+M0-R1/M0 remain open. Continue CLI profiles before another domain or newM3 work.
