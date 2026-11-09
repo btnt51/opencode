@@ -8,7 +8,7 @@ The requirement groups below preserve the original migration scope.
 
 | ID | Existing evidence | Remaining acceptance evidence |
 | --- | --- | --- |
-| M0-R1 Inventory | baseline.inventory.json; baseline.behavior.json has954 features; M0J provider/media facade inventory43/23 | Behavior enumeration_complete=false;4773 unresolved entries. Complete provider wildcard/config/auth/model-selection and behavior profiles; CLI flags/errors, legacy contracts and platform matrix. Registry still marks all954 baseline features planned; the current M0I evidence overlay links136 distinct features without status promotion. |
+| M0-R1 Inventory | baseline.inventory.json; baseline.behavior.json has954 features; M0J provider/media facade inventory43/23; M0K CLI declarations45nodes/121localparams+global | Behavior enumeration_complete=false;4773 unresolved entries. Complete provider wildcard/config/auth/model-selection and behavior profiles; M0L real CLI help/parser errors, handler behavior, legacy contracts and platform matrix. Registry still marks all954 baseline features planned; the current M0I evidence overlay links136 distinct features without status promotion. |
 | M0-R2 Transports | M0C declaration reconciliation; M0D136 auth boundaries, info and initial SSE | Domain results/errors, custom WebSocket/RPC/forms/PTY/ACP semantics and actual consumer scenarios. Route declarations do not establish behavior. |
 | M0-R3 Session | M0E34/34 admission clauses; M0F v1.3 30/30 Instructions clauses (historical v1.2 retains29pass/1unproven); accepted M0G10 execution/retry/restart clauses | Complete execution/retry/restart matrix, compaction/controls/jobs and broader Instructions profiles. Native20pass/14blocked admission comparison is a separate target result. |
 | M0-R4 Data | Schema/migration source inventory | Real versioned datasets, imports, unknown/corrupt schemas, WAL backup and rollback preserving newly confirmed writes. |
@@ -40,7 +40,8 @@ M0I now indexes the exact accepted baseline claims in rust/baseline.evidence.jso
 constant/template paths and16 formerly unmatched route tuples are resolved;
 4773 registry entries remain unresolved. M0J adds the provider/media facade
 declaration inventory; its behavioral and wildcard boundaries stay open.
-Next M0 work: CLI command hierarchy/flags/aliases/defaults/choices/errors,
+Next M0 work: M0L unchanged-entrypoint CLI help/argument-validation corpus
+(declaration hierarchy/flags/defaults are indexed by M0K),
 legacy and platform inventory, custom transports/consumers,
 and the remaining baseline matrix with broader Session profiles and original
 M0 obligations.
@@ -126,8 +127,33 @@ record IDs support later scenario mapping; no registry qualification is promoted
 Shared migration ownership is AI/Core/Plugin -> Rust AI+Bun SDK adapter,M5.
 Per-capability scenario/status mapping and runtime qualification remain open.
 
-CLI hierarchy/flags/aliases/defaults/choices/error contracts is the next M0-R1
-deliverable. Provider wildcard subpaths/config/auth/model selection, LLM codecs/
+M0K adds the declared hierarchy/flags/defaults; M0L real help/argument-validation
+is the immediate next M0-R1 deliverable; handler/runtime errors remain required. Provider wildcard subpaths/config/auth/model selection, LLM codecs/
 continuation, media body/decoder/error/model-specific and runtime stream/poll/
 resume/cancel behavior, plus all original M0 obligations remain required.
 Full M0/M2/M3 remains open; declaration enumeration is not runtime qualification.
+
+## M0K CLI declaration boundary
+
+Required checks complete:9/9 independent tests,strict/lint,existingchecks and
+canonical35/35; finalreview CLEAR. Source profile
+is nine immutable baseline blobs (rust-m0k-public-contract.md). New standalone
+baseline.cli.json enumerates45nodes,121local parameters (93flags/28arguments),
+oneglobalPrintLogs and44orderedchild edges (7nonleaf/38leaves). It preserves
+expansion/positional/alias/choice order,47explicitdefaults,57optional modifiers,
+7cardinality modifiers,5hidden params,16flagaliases,5schemas and one transform.
+Root naming and pair URL transformation remain explicitly dynamic. Help prose
+200/100 is not promoted to parser defaults. Global source is commands.ts:7.
+
+Existingnine artifacts/generators and954/4773 registry remain byte-preserved.
+Shared migration owner CLI -> Rust CLI,M6; per-capability scenario/status mapping
+remains open. Declarations do not qualify framework flags, option inheritance/
+negation, handler/config/env defaults, rendering, runtime errors or exit statuses.
+
+M0L is IMMEDIATELY NEXT: unchanged pinned entrypoint root/subcommand help and
+invalid choices/required arguments/integer-schema boundaries/pair URLs, recording
+actual stdout/stderr/status/build provenance. Verify isolatedOPENCODE_TEST_HOME/
+XDG/CWD with HOME preserved, dotenv disabled, credentials/telemetry/askpass absent,
+network denied and subprocesses bounded BEFORE probes. No valid handler-reaching
+commands, reconstructed parser or empty-handler substitute qualify this gate.
+Full M0/M2/M3, plugins, legacy/platform and all original obligations remain open.
