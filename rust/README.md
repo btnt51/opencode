@@ -130,6 +130,22 @@ Full M0 behavioral scenarios and benchmarks remain open. The artifact's pending
 M1 list is the historical foundation checkpoint; current proof results are in
 the closure report above. No product API or generated client changed here.
 
+## M0K static CLI declarations
+
+`bun --no-env-file rust/tools/generate-cli.ts` generates `rust/baseline.cli.json`
+from nine immutable Git blobs at the pinned baseline. Add `--check` to compare
+without writing, or `--output <path>` to select an existing parent directory.
+The static declaration inventory records 45 commands, their direct child order,
+121 local parameters and one global flag. Dynamic root naming and the pairing
+URL transform remain explicitly unresolved; descriptions do not supply parser
+defaults. No application entrypoint or handler executes during generation.
+
+CLI runtime help and argument/error behavior remain unqualified. M0L is the
+immediate next milestone: capture the unchanged pinned entrypoint under verified
+isolated initialization before freezing runtime expectations. A reconstructed
+parser or empty handlers cannot establish CLI parity. Full M0, M2, M3, plugin
+and runtime obligations remain open.
+
 ## Experimental SDK plugin host
 
 M1a adds a Rust process supervisor and a JSONL Bun host using the real

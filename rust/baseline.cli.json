@@ -1,0 +1,3990 @@
+{
+  "schema_version": "m0k/1",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "commands": [
+    {
+      "id": "cli:$",
+      "path": [],
+      "parent_id": null,
+      "name": {
+        "resolution": "dynamic",
+        "value": null,
+        "fallback": "opencode"
+      },
+      "aliases": [],
+      "children": [
+        "cli:upgrade",
+        "cli:uninstall",
+        "cli:acp",
+        "cli:api",
+        "cli:debug",
+        "cli:auth",
+        "cli:mcp",
+        "cli:plugin",
+        "cli:models",
+        "cli:stats",
+        "cli:mini",
+        "cli:run",
+        "cli:session",
+        "cli:service",
+        "cli:reload",
+        "cli:pair",
+        "cli:serve"
+      ],
+      "description": "OpenCode command line interface",
+      "params": [
+        {
+          "id": "cli:$:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:$:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        },
+        {
+          "id": "cli:$:param:auto",
+          "key": "auto",
+          "kind": "flag",
+          "name": "auto",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Auto-approve permissions that are not explicitly denied",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 27
+          }
+        },
+        {
+          "id": "cli:$:param:yolo",
+          "key": "yolo",
+          "kind": "flag",
+          "name": "yolo",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": true,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": null,
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 31
+          }
+        },
+        {
+          "id": "cli:$:param:dangerouslySkipPermissions",
+          "key": "dangerouslySkipPermissions",
+          "kind": "flag",
+          "name": "dangerously-skip-permissions",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": true,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": null,
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 32
+          }
+        },
+        {
+          "id": "cli:$:param:directory",
+          "key": "directory",
+          "kind": "argument",
+          "name": "directory",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Directory to start OpenCode in",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 43
+          }
+        },
+        {
+          "id": "cli:$:param:continue",
+          "key": "continue",
+          "kind": "flag",
+          "name": "continue",
+          "type": "boolean",
+          "aliases": [
+            "c"
+          ],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Continue the last session",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 47
+          }
+        },
+        {
+          "id": "cli:$:param:session",
+          "key": "session",
+          "kind": "flag",
+          "name": "session",
+          "type": "string",
+          "aliases": [
+            "s"
+          ],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Session ID to continue",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 52
+          }
+        },
+        {
+          "id": "cli:$:param:prompt",
+          "key": "prompt",
+          "kind": "flag",
+          "name": "prompt",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Prompt to use",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 57
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 38
+      }
+    },
+    {
+      "id": "cli:acp",
+      "path": [
+        "acp"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "acp",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Start an Agent Client Protocol server",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 99
+      }
+    },
+    {
+      "id": "cli:api",
+      "path": [
+        "api"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "api",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Make a request to the running server",
+      "params": [
+        {
+          "id": "cli:api:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:api:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        },
+        {
+          "id": "cli:api:param:request",
+          "key": "request",
+          "kind": "argument",
+          "name": "operation | method path",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": {
+            "modifier": "variadic",
+            "min": 1,
+            "max": 2
+          },
+          "schema": null,
+          "transform": null,
+          "description": "OpenAPI operation ID, or an HTTP method followed by a path",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 104
+          }
+        },
+        {
+          "id": "cli:api:param:data",
+          "key": "data",
+          "kind": "flag",
+          "name": "data",
+          "type": "string",
+          "aliases": [
+            "d"
+          ],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Request body",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 108
+          }
+        },
+        {
+          "id": "cli:api:param:header",
+          "key": "header",
+          "kind": "flag",
+          "name": "header",
+          "type": "string",
+          "aliases": [
+            "H"
+          ],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": {
+            "modifier": "atMost",
+            "min": null,
+            "max": 100
+          },
+          "schema": null,
+          "transform": null,
+          "description": "Request header in name:value form",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 109
+          }
+        },
+        {
+          "id": "cli:api:param:param",
+          "key": "param",
+          "kind": "flag",
+          "name": "param",
+          "type": "keyValuePair",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "OpenAPI path or query parameter",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 114
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 100
+      }
+    },
+    {
+      "id": "cli:auth",
+      "path": [
+        "auth"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "auth",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [
+        "cli:auth/list",
+        "cli:auth/login",
+        "cli:auth/logout",
+        "cli:auth/switch"
+      ],
+      "description": "manage AI providers and credentials",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 144
+      }
+    },
+    {
+      "id": "cli:auth/list",
+      "path": [
+        "auth",
+        "list"
+      ],
+      "parent_id": "cli:auth",
+      "name": {
+        "resolution": "literal",
+        "value": "list",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "list providers and credentials",
+      "params": [
+        {
+          "id": "cli:auth/list:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:auth/list:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        },
+        {
+          "id": "cli:auth/list:param:format",
+          "key": "format",
+          "kind": "flag",
+          "name": "format",
+          "type": "choice",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": "default"
+          },
+          "choices": [
+            "default",
+            "json"
+          ],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Output format",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 151
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 147
+      }
+    },
+    {
+      "id": "cli:auth/login",
+      "path": [
+        "auth",
+        "login"
+      ],
+      "parent_id": "cli:auth",
+      "name": {
+        "resolution": "literal",
+        "value": "login",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "log in to a provider",
+      "params": [
+        {
+          "id": "cli:auth/login:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:auth/login:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        },
+        {
+          "id": "cli:auth/login:param:target",
+          "key": "target",
+          "kind": "argument",
+          "name": "target",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Integration ID, name, or well-known provider URL",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 161
+          }
+        },
+        {
+          "id": "cli:auth/login:param:method",
+          "key": "method",
+          "kind": "flag",
+          "name": "method",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Authentication method ID",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 165
+          }
+        },
+        {
+          "id": "cli:auth/login:param:answer",
+          "key": "answer",
+          "kind": "flag",
+          "name": "answer",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": {
+            "modifier": "atMost",
+            "min": null,
+            "max": 100
+          },
+          "schema": null,
+          "transform": null,
+          "description": "Provider form answer (key=value; repeat for multiple fields)",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 166
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 157
+      }
+    },
+    {
+      "id": "cli:auth/logout",
+      "path": [
+        "auth",
+        "logout"
+      ],
+      "parent_id": "cli:auth",
+      "name": {
+        "resolution": "literal",
+        "value": "logout",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "log out of a saved account",
+      "params": [
+        {
+          "id": "cli:auth/logout:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:auth/logout:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        },
+        {
+          "id": "cli:auth/logout:param:target",
+          "key": "target",
+          "kind": "argument",
+          "name": "target",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Integration ID or name",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 176
+          }
+        },
+        {
+          "id": "cli:auth/logout:param:credential",
+          "key": "credential",
+          "kind": "argument",
+          "name": "credential",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Credential ID or label (opens an account picker when omitted)",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 180
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 172
+      }
+    },
+    {
+      "id": "cli:auth/switch",
+      "path": [
+        "auth",
+        "switch"
+      ],
+      "parent_id": "cli:auth",
+      "name": {
+        "resolution": "literal",
+        "value": "switch",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "switch the active account for an integration",
+      "params": [
+        {
+          "id": "cli:auth/switch:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:auth/switch:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        },
+        {
+          "id": "cli:auth/switch:param:target",
+          "key": "target",
+          "kind": "argument",
+          "name": "target",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Integration ID or name",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 190
+          }
+        },
+        {
+          "id": "cli:auth/switch:param:credential",
+          "key": "credential",
+          "kind": "argument",
+          "name": "credential",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Credential ID or label (opens an account picker when omitted)",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 194
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 186
+      }
+    },
+    {
+      "id": "cli:debug",
+      "path": [
+        "debug"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "debug",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [
+        "cli:debug/agents",
+        "cli:debug/config",
+        "cli:debug/paths"
+      ],
+      "description": "Debugging and troubleshooting tools",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 117
+      }
+    },
+    {
+      "id": "cli:debug/agents",
+      "path": [
+        "debug",
+        "agents"
+      ],
+      "parent_id": "cli:debug",
+      "name": {
+        "resolution": "literal",
+        "value": "agents",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "List all agents",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 120
+      }
+    },
+    {
+      "id": "cli:debug/config",
+      "path": [
+        "debug",
+        "config"
+      ],
+      "parent_id": "cli:debug",
+      "name": {
+        "resolution": "literal",
+        "value": "config",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "List configuration sources",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 121
+      }
+    },
+    {
+      "id": "cli:debug/paths",
+      "path": [
+        "debug",
+        "paths"
+      ],
+      "parent_id": "cli:debug",
+      "name": {
+        "resolution": "literal",
+        "value": "paths",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Show global paths (data, config, cache, state)",
+      "params": [
+        {
+          "id": "cli:debug/paths:param:name",
+          "key": "name",
+          "kind": "argument",
+          "name": "name",
+          "type": "choice",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [
+            "db",
+            "home",
+            "data",
+            "config",
+            "cache",
+            "state",
+            "tmp",
+            "bin",
+            "log",
+            "repos"
+          ],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Print only one path: db, home, data, config, cache, state, tmp, bin, log, repos",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 125
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 122
+      }
+    },
+    {
+      "id": "cli:mcp",
+      "path": [
+        "mcp"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "mcp",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [
+        "cli:mcp/list",
+        "cli:mcp/add",
+        "cli:mcp/auth",
+        "cli:mcp/logout"
+      ],
+      "description": "Manage MCP (Model Context Protocol) servers",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 202
+      }
+    },
+    {
+      "id": "cli:mcp/add",
+      "path": [
+        "mcp",
+        "add"
+      ],
+      "parent_id": "cli:mcp",
+      "name": {
+        "resolution": "literal",
+        "value": "add",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Add an MCP server to your configuration",
+      "params": [
+        {
+          "id": "cli:mcp/add:param:name",
+          "key": "name",
+          "kind": "argument",
+          "name": "name",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Name of the MCP server",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 209
+          }
+        },
+        {
+          "id": "cli:mcp/add:param:command",
+          "key": "command",
+          "kind": "argument",
+          "name": "command",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": {
+            "modifier": "variadic",
+            "min": 0,
+            "max": null
+          },
+          "schema": null,
+          "transform": null,
+          "description": "Command and arguments for a local server, passed after --",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 210
+          }
+        },
+        {
+          "id": "cli:mcp/add:param:url",
+          "key": "url",
+          "kind": "flag",
+          "name": "url",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "URL for a remote MCP server",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 214
+          }
+        },
+        {
+          "id": "cli:mcp/add:param:header",
+          "key": "header",
+          "kind": "flag",
+          "name": "header",
+          "type": "keyValuePair",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "HTTP header for a remote server, as name=value",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 215
+          }
+        },
+        {
+          "id": "cli:mcp/add:param:env",
+          "key": "env",
+          "kind": "flag",
+          "name": "env",
+          "type": "keyValuePair",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Environment variable for a local server, as name=value",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 219
+          }
+        },
+        {
+          "id": "cli:mcp/add:param:global",
+          "key": "global",
+          "kind": "flag",
+          "name": "global",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Write to the global config instead of the project config",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 223
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 206
+      }
+    },
+    {
+      "id": "cli:mcp/auth",
+      "path": [
+        "mcp",
+        "auth"
+      ],
+      "parent_id": "cli:mcp",
+      "name": {
+        "resolution": "literal",
+        "value": "auth",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Authenticate with an OAuth-capable remote MCP server",
+      "params": [
+        {
+          "id": "cli:mcp/auth:param:name",
+          "key": "name",
+          "kind": "argument",
+          "name": "name",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Name of the MCP server",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 231
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 229
+      }
+    },
+    {
+      "id": "cli:mcp/list",
+      "path": [
+        "mcp",
+        "list"
+      ],
+      "parent_id": "cli:mcp",
+      "name": {
+        "resolution": "literal",
+        "value": "list",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "List configured MCP servers and their status",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 205
+      }
+    },
+    {
+      "id": "cli:mcp/logout",
+      "path": [
+        "mcp",
+        "logout"
+      ],
+      "parent_id": "cli:mcp",
+      "name": {
+        "resolution": "literal",
+        "value": "logout",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Remove stored OAuth credentials for an MCP server",
+      "params": [
+        {
+          "id": "cli:mcp/logout:param:name",
+          "key": "name",
+          "kind": "argument",
+          "name": "name",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Name of the MCP server",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 235
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 233
+      }
+    },
+    {
+      "id": "cli:mini",
+      "path": [
+        "mini"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "mini",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Start the minimal interactive interface",
+      "params": [
+        {
+          "id": "cli:mini:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:mini:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        },
+        {
+          "id": "cli:mini:param:continue",
+          "key": "continue",
+          "kind": "flag",
+          "name": "continue",
+          "type": "boolean",
+          "aliases": [
+            "c"
+          ],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Continue the last session",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 322
+          }
+        },
+        {
+          "id": "cli:mini:param:session",
+          "key": "session",
+          "kind": "flag",
+          "name": "session",
+          "type": "string",
+          "aliases": [
+            "s"
+          ],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Session ID to continue",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 327
+          }
+        },
+        {
+          "id": "cli:mini:param:fork",
+          "key": "fork",
+          "kind": "flag",
+          "name": "fork",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Fork the session when continuing",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 332
+          }
+        },
+        {
+          "id": "cli:mini:param:replay",
+          "key": "replay",
+          "kind": "flag",
+          "name": "replay",
+          "type": "boolean",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Restore session history on resume and resize (disable with --no-replay)",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 336
+          }
+        },
+        {
+          "id": "cli:mini:param:replayLimit",
+          "key": "replayLimit",
+          "kind": "flag",
+          "name": "replay-limit",
+          "type": "integer",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Limit replay to the newest N messages (default: 200)",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 340
+          }
+        },
+        {
+          "id": "cli:mini:param:model",
+          "key": "model",
+          "kind": "flag",
+          "name": "model",
+          "type": "string",
+          "aliases": [
+            "m"
+          ],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Model to use in the format provider/model",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 344
+          }
+        },
+        {
+          "id": "cli:mini:param:agent",
+          "key": "agent",
+          "kind": "flag",
+          "name": "agent",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Agent to use",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 349
+          }
+        },
+        {
+          "id": "cli:mini:param:prompt",
+          "key": "prompt",
+          "kind": "flag",
+          "name": "prompt",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Prompt to use",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 350
+          }
+        },
+        {
+          "id": "cli:mini:param:demo",
+          "key": "demo",
+          "kind": "flag",
+          "name": "demo",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": true,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": null,
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 351
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 318
+      }
+    },
+    {
+      "id": "cli:models",
+      "path": [
+        "models"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "models",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "List all available models",
+      "params": [
+        {
+          "id": "cli:models:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:models:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 283
+      }
+    },
+    {
+      "id": "cli:pair",
+      "path": [
+        "pair"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "pair",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Show server pairing information",
+      "params": [
+        {
+          "id": "cli:pair:param:url",
+          "key": "url",
+          "kind": "flag",
+          "name": "url",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": {
+            "resolution": "dynamic",
+            "error": "Expected an HTTP(S) server URL without credentials, query parameters, or a fragment"
+          },
+          "description": "Advertise an external HTTP(S) server URL in the pairing QR code",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 500
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 497
+      }
+    },
+    {
+      "id": "cli:plugin",
+      "path": [
+        "plugin"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "plugin",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [
+        "cli:plugin/list",
+        "cli:plugin/add",
+        "cli:plugin/check",
+        "cli:plugin/update",
+        "cli:plugin/remove"
+      ],
+      "description": "Manage plugins",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 239
+      }
+    },
+    {
+      "id": "cli:plugin/add",
+      "path": [
+        "plugin",
+        "add"
+      ],
+      "parent_id": "cli:plugin",
+      "name": {
+        "resolution": "literal",
+        "value": "add",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Install a plugin and add it to the global configuration",
+      "params": [
+        {
+          "id": "cli:plugin/add:param:package",
+          "key": "package",
+          "kind": "argument",
+          "name": "package",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "npm registry or Git package specifier",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 254
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 251
+      }
+    },
+    {
+      "id": "cli:plugin/check",
+      "path": [
+        "plugin",
+        "check"
+      ],
+      "parent_id": "cli:plugin",
+      "name": {
+        "resolution": "literal",
+        "value": "check",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Check package plugins for updates",
+      "params": [
+        {
+          "id": "cli:plugin/check:param:target",
+          "key": "target",
+          "kind": "argument",
+          "name": "target",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Configured package target",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 260
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 257
+      }
+    },
+    {
+      "id": "cli:plugin/list",
+      "path": [
+        "plugin",
+        "list"
+      ],
+      "parent_id": "cli:plugin",
+      "name": {
+        "resolution": "literal",
+        "value": "list",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "List plugins",
+      "params": [
+        {
+          "id": "cli:plugin/list:param:builtin",
+          "key": "builtin",
+          "kind": "flag",
+          "name": "builtin",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Include built-in server plugins",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 245
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 242
+      }
+    },
+    {
+      "id": "cli:plugin/remove",
+      "path": [
+        "plugin",
+        "remove"
+      ],
+      "parent_id": "cli:plugin",
+      "name": {
+        "resolution": "literal",
+        "value": "remove",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Remove a plugin from global configuration",
+      "params": [
+        {
+          "id": "cli:plugin/remove:param:package",
+          "key": "package",
+          "kind": "argument",
+          "name": "package",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "configured package specifier",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 278
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 275
+      }
+    },
+    {
+      "id": "cli:plugin/update",
+      "path": [
+        "plugin",
+        "update"
+      ],
+      "parent_id": "cli:plugin",
+      "name": {
+        "resolution": "literal",
+        "value": "update",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Update package plugins",
+      "params": [
+        {
+          "id": "cli:plugin/update:param:target",
+          "key": "target",
+          "kind": "argument",
+          "name": "target",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Configured package target; omit to update all outdated plugins",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 269
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 266
+      }
+    },
+    {
+      "id": "cli:reload",
+      "path": [
+        "reload"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "reload",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Reload configuration",
+      "params": [
+        {
+          "id": "cli:reload:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:reload:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 491
+      }
+    },
+    {
+      "id": "cli:run",
+      "path": [
+        "run"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "run",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Run OpenCode with a message",
+      "params": [
+        {
+          "id": "cli:run:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:run:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        },
+        {
+          "id": "cli:run:param:message",
+          "key": "message",
+          "kind": "argument",
+          "name": "message",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": {
+            "modifier": "variadic",
+            "min": 0,
+            "max": null
+          },
+          "schema": null,
+          "transform": null,
+          "description": "Message to send",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 358
+          }
+        },
+        {
+          "id": "cli:run:param:continue",
+          "key": "continue",
+          "kind": "flag",
+          "name": "continue",
+          "type": "boolean",
+          "aliases": [
+            "c"
+          ],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Continue the last session",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 362
+          }
+        },
+        {
+          "id": "cli:run:param:session",
+          "key": "session",
+          "kind": "flag",
+          "name": "session",
+          "type": "string",
+          "aliases": [
+            "s"
+          ],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Session ID to continue",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 367
+          }
+        },
+        {
+          "id": "cli:run:param:fork",
+          "key": "fork",
+          "kind": "flag",
+          "name": "fork",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Fork the session before continuing",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 372
+          }
+        },
+        {
+          "id": "cli:run:param:model",
+          "key": "model",
+          "kind": "flag",
+          "name": "model",
+          "type": "string",
+          "aliases": [
+            "m"
+          ],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Model to use in the format provider/model#variant",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 376
+          }
+        },
+        {
+          "id": "cli:run:param:agent",
+          "key": "agent",
+          "kind": "flag",
+          "name": "agent",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Agent to use",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 381
+          }
+        },
+        {
+          "id": "cli:run:param:format",
+          "key": "format",
+          "kind": "flag",
+          "name": "format",
+          "type": "choice",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": "default"
+          },
+          "choices": [
+            "default",
+            "json"
+          ],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Output format",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 382
+          }
+        },
+        {
+          "id": "cli:run:param:file",
+          "key": "file",
+          "kind": "flag",
+          "name": "file",
+          "type": "string",
+          "aliases": [
+            "f"
+          ],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": {
+            "modifier": "atMost",
+            "min": null,
+            "max": 100
+          },
+          "schema": null,
+          "transform": null,
+          "description": "File to attach to the message",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 386
+          }
+        },
+        {
+          "id": "cli:run:param:title",
+          "key": "title",
+          "kind": "flag",
+          "name": "title",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Session title",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 391
+          }
+        },
+        {
+          "id": "cli:run:param:thinking",
+          "key": "thinking",
+          "kind": "flag",
+          "name": "thinking",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Show thinking blocks",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 392
+          }
+        },
+        {
+          "id": "cli:run:param:auto",
+          "key": "auto",
+          "kind": "flag",
+          "name": "auto",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Auto-approve permissions that are not explicitly denied",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 27
+          }
+        },
+        {
+          "id": "cli:run:param:yolo",
+          "key": "yolo",
+          "kind": "flag",
+          "name": "yolo",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": true,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": null,
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 31
+          }
+        },
+        {
+          "id": "cli:run:param:dangerouslySkipPermissions",
+          "key": "dangerouslySkipPermissions",
+          "kind": "flag",
+          "name": "dangerously-skip-permissions",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": true,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": null,
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 32
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 354
+      }
+    },
+    {
+      "id": "cli:serve",
+      "path": [
+        "serve"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "serve",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Start the v2 API and web server",
+      "params": [
+        {
+          "id": "cli:serve:param:hostname",
+          "key": "hostname",
+          "kind": "flag",
+          "name": "hostname",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": null,
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 518
+          }
+        },
+        {
+          "id": "cli:serve:param:port",
+          "key": "port",
+          "kind": "flag",
+          "name": "port",
+          "type": "integer",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": null,
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 519
+          }
+        },
+        {
+          "id": "cli:serve:param:cors",
+          "key": "cors",
+          "kind": "flag",
+          "name": "cors",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": {
+            "modifier": "atLeast",
+            "min": 0,
+            "max": null
+          },
+          "schema": "Schema.NonEmptyString",
+          "transform": null,
+          "description": "Additional allowed CORS origin (repeat for multiple origins)",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 520
+          }
+        },
+        {
+          "id": "cli:serve:param:service",
+          "key": "service",
+          "kind": "flag",
+          "name": "service",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": null,
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 525
+          }
+        },
+        {
+          "id": "cli:serve:param:stdio",
+          "key": "stdio",
+          "kind": "flag",
+          "name": "stdio",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": null,
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 526
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 515
+      }
+    },
+    {
+      "id": "cli:service",
+      "path": [
+        "service"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "service",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [
+        "cli:service/start",
+        "cli:service/restart",
+        "cli:service/status",
+        "cli:service/stop",
+        "cli:service/get",
+        "cli:service/set",
+        "cli:service/unset"
+      ],
+      "description": "Manage the background server",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 449
+      }
+    },
+    {
+      "id": "cli:service/get",
+      "path": [
+        "service",
+        "get"
+      ],
+      "parent_id": "cli:service",
+      "name": {
+        "resolution": "literal",
+        "value": "get",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Get service configuration",
+      "params": [
+        {
+          "id": "cli:service/get:param:key",
+          "key": "key",
+          "kind": "argument",
+          "name": "key",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Service setting or env",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 459
+          }
+        },
+        {
+          "id": "cli:service/get:param:name",
+          "key": "name",
+          "kind": "argument",
+          "name": "name",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Environment variable name",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 460
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 456
+      }
+    },
+    {
+      "id": "cli:service/restart",
+      "path": [
+        "service",
+        "restart"
+      ],
+      "parent_id": "cli:service",
+      "name": {
+        "resolution": "literal",
+        "value": "restart",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Restart the background server",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 453
+      }
+    },
+    {
+      "id": "cli:service/set",
+      "path": [
+        "service",
+        "set"
+      ],
+      "parent_id": "cli:service",
+      "name": {
+        "resolution": "literal",
+        "value": "set",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Set service configuration",
+      "params": [
+        {
+          "id": "cli:service/set:param:key",
+          "key": "key",
+          "kind": "argument",
+          "name": "key",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Service setting or env",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 469
+          }
+        },
+        {
+          "id": "cli:service/set:param:value",
+          "key": "value",
+          "kind": "argument",
+          "name": "value",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Setting value or environment variable name",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 470
+          }
+        },
+        {
+          "id": "cli:service/set:param:nestedValue",
+          "key": "nestedValue",
+          "kind": "argument",
+          "name": "env-value",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Environment variable value",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 473
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 466
+      }
+    },
+    {
+      "id": "cli:service/start",
+      "path": [
+        "service",
+        "start"
+      ],
+      "parent_id": "cli:service",
+      "name": {
+        "resolution": "literal",
+        "value": "start",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Start the background server",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 452
+      }
+    },
+    {
+      "id": "cli:service/status",
+      "path": [
+        "service",
+        "status"
+      ],
+      "parent_id": "cli:service",
+      "name": {
+        "resolution": "literal",
+        "value": "status",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Show background server status",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 454
+      }
+    },
+    {
+      "id": "cli:service/stop",
+      "path": [
+        "service",
+        "stop"
+      ],
+      "parent_id": "cli:service",
+      "name": {
+        "resolution": "literal",
+        "value": "stop",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Stop the background server",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 455
+      }
+    },
+    {
+      "id": "cli:service/unset",
+      "path": [
+        "service",
+        "unset"
+      ],
+      "parent_id": "cli:service",
+      "name": {
+        "resolution": "literal",
+        "value": "unset",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Unset service configuration",
+      "params": [
+        {
+          "id": "cli:service/unset:param:key",
+          "key": "key",
+          "kind": "argument",
+          "name": "key",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Service setting or env",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 482
+          }
+        },
+        {
+          "id": "cli:service/unset:param:name",
+          "key": "name",
+          "kind": "argument",
+          "name": "name",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Environment variable name",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 483
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 479
+      }
+    },
+    {
+      "id": "cli:session",
+      "path": [
+        "session"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "session",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [
+        "cli:session/list",
+        "cli:session/delete",
+        "cli:session/export",
+        "cli:session/import"
+      ],
+      "description": "Manage sessions",
+      "params": [],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 396
+      }
+    },
+    {
+      "id": "cli:session/delete",
+      "path": [
+        "session",
+        "delete"
+      ],
+      "parent_id": "cli:session",
+      "name": {
+        "resolution": "literal",
+        "value": "delete",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Delete a session and its child sessions",
+      "params": [
+        {
+          "id": "cli:session/delete:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:session/delete:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        },
+        {
+          "id": "cli:session/delete:param:sessionID",
+          "key": "sessionID",
+          "kind": "argument",
+          "name": "sessionID",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Session ID to delete",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 419
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 415
+      }
+    },
+    {
+      "id": "cli:session/export",
+      "path": [
+        "session",
+        "export"
+      ],
+      "parent_id": "cli:session",
+      "name": {
+        "resolution": "literal",
+        "value": "export",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Export session data as JSON",
+      "params": [
+        {
+          "id": "cli:session/export:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:session/export:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        },
+        {
+          "id": "cli:session/export:param:session",
+          "key": "session",
+          "kind": "argument",
+          "name": "session",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Session ID to export",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 426
+          }
+        },
+        {
+          "id": "cli:session/export:param:sanitize",
+          "key": "sanitize",
+          "kind": "flag",
+          "name": "sanitize",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Redact sensitive transcript and file data",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 430
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 422
+      }
+    },
+    {
+      "id": "cli:session/import",
+      "path": [
+        "session",
+        "import"
+      ],
+      "parent_id": "cli:session",
+      "name": {
+        "resolution": "literal",
+        "value": "import",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Import session data from a JSON file or URL",
+      "params": [
+        {
+          "id": "cli:session/import:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:session/import:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        },
+        {
+          "id": "cli:session/import:param:file",
+          "key": "file",
+          "kind": "argument",
+          "name": "file",
+          "type": "string",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "JSON file or URL to import",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 440
+          }
+        },
+        {
+          "id": "cli:session/import:param:directory",
+          "key": "directory",
+          "kind": "flag",
+          "name": "directory",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Directory in which to import the session",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 441
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 436
+      }
+    },
+    {
+      "id": "cli:session/list",
+      "path": [
+        "session",
+        "list"
+      ],
+      "parent_id": "cli:session",
+      "name": {
+        "resolution": "literal",
+        "value": "list",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "List top-level sessions in the current project, newest first",
+      "params": [
+        {
+          "id": "cli:session/list:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:session/list:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        },
+        {
+          "id": "cli:session/list:param:maxCount",
+          "key": "maxCount",
+          "kind": "flag",
+          "name": "max-count",
+          "type": "integer",
+          "aliases": [
+            "n"
+          ],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": "Schema.Int.check(Schema.isGreaterThanOrEqualTo(1))",
+          "transform": null,
+          "description": "Limit to N most recent sessions (default: 100)",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 403
+          }
+        },
+        {
+          "id": "cli:session/list:param:format",
+          "key": "format",
+          "kind": "flag",
+          "name": "format",
+          "type": "choice",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": "table"
+          },
+          "choices": [
+            "table",
+            "json"
+          ],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Output format",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 409
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 399
+      }
+    },
+    {
+      "id": "cli:stats",
+      "path": [
+        "stats"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "stats",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Show shareable usage statistics",
+      "params": [
+        {
+          "id": "cli:stats:param:standalone",
+          "key": "standalone",
+          "kind": "flag",
+          "name": "standalone",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Run with a private server instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 16
+          }
+        },
+        {
+          "id": "cli:stats:param:server",
+          "key": "server",
+          "kind": "flag",
+          "name": "server",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Connect to a server URL instead of the background service",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 20
+          }
+        },
+        {
+          "id": "cli:stats:param:days",
+          "key": "days",
+          "kind": "flag",
+          "name": "days",
+          "type": "integer",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": "Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))",
+          "transform": null,
+          "description": "Show the last N days; 0 means today",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 291
+          }
+        },
+        {
+          "id": "cli:stats:param:year",
+          "key": "year",
+          "kind": "flag",
+          "name": "year",
+          "type": "integer",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": "Schema.Int.check(Schema.isBetween({ minimum: 1970, maximum: 9_999 }))",
+          "transform": null,
+          "description": "Show a calendar year",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 296
+          }
+        },
+        {
+          "id": "cli:stats:param:all",
+          "key": "all",
+          "kind": "flag",
+          "name": "all",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Show lifetime statistics",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 301
+          }
+        },
+        {
+          "id": "cli:stats:param:project",
+          "key": "project",
+          "kind": "flag",
+          "name": "project",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Filter by project ID, or use \".\" for the current project",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 302
+          }
+        },
+        {
+          "id": "cli:stats:param:models",
+          "key": "models",
+          "kind": "flag",
+          "name": "models",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Show model usage",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 306
+          }
+        },
+        {
+          "id": "cli:stats:param:tools",
+          "key": "tools",
+          "kind": "flag",
+          "name": "tools",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Show tool reliability",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 307
+          }
+        },
+        {
+          "id": "cli:stats:param:cost",
+          "key": "cost",
+          "kind": "flag",
+          "name": "cost",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Show cost and token details",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 308
+          }
+        },
+        {
+          "id": "cli:stats:param:full",
+          "key": "full",
+          "kind": "flag",
+          "name": "full",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Show every detailed section",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 309
+          }
+        },
+        {
+          "id": "cli:stats:param:limit",
+          "key": "limit",
+          "kind": "flag",
+          "name": "limit",
+          "type": "integer",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": 5
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": "Schema.Int.check(Schema.isGreaterThanOrEqualTo(1))",
+          "transform": null,
+          "description": "Number of rows in detailed sections",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 310
+          }
+        },
+        {
+          "id": "cli:stats:param:json",
+          "key": "json",
+          "kind": "flag",
+          "name": "json",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Output statistics as JSON",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 315
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 287
+      }
+    },
+    {
+      "id": "cli:uninstall",
+      "path": [
+        "uninstall"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "uninstall",
+        "fallback": null
+      },
+      "aliases": [],
+      "children": [],
+      "description": "Uninstall OpenCode and remove all related files",
+      "params": [
+        {
+          "id": "cli:uninstall:param:keepConfig",
+          "key": "keepConfig",
+          "kind": "flag",
+          "name": "keep-config",
+          "type": "boolean",
+          "aliases": [
+            "c"
+          ],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Keep configuration files",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 78
+          }
+        },
+        {
+          "id": "cli:uninstall:param:keepData",
+          "key": "keepData",
+          "kind": "flag",
+          "name": "keep-data",
+          "type": "boolean",
+          "aliases": [
+            "d"
+          ],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Keep session data and snapshots",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 83
+          }
+        },
+        {
+          "id": "cli:uninstall:param:dryRun",
+          "key": "dryRun",
+          "kind": "flag",
+          "name": "dry-run",
+          "type": "boolean",
+          "aliases": [],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Show what would be removed without removing",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 88
+          }
+        },
+        {
+          "id": "cli:uninstall:param:force",
+          "key": "force",
+          "kind": "flag",
+          "name": "force",
+          "type": "boolean",
+          "aliases": [
+            "f"
+          ],
+          "optional": false,
+          "default": {
+            "resolution": "literal",
+            "value": false
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Skip confirmation prompts",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 92
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 75
+      }
+    },
+    {
+      "id": "cli:upgrade",
+      "path": [
+        "upgrade"
+      ],
+      "parent_id": "cli:$",
+      "name": {
+        "resolution": "literal",
+        "value": "upgrade",
+        "fallback": null
+      },
+      "aliases": [
+        "update"
+      ],
+      "children": [],
+      "description": "Upgrade OpenCode to the latest or a specific version",
+      "params": [
+        {
+          "id": "cli:upgrade:param:target",
+          "key": "target",
+          "kind": "argument",
+          "name": "target",
+          "type": "string",
+          "aliases": [],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Version to upgrade to (with or without a leading v)",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 64
+          }
+        },
+        {
+          "id": "cli:upgrade:param:method",
+          "key": "method",
+          "kind": "flag",
+          "name": "method",
+          "type": "choice",
+          "aliases": [
+            "m"
+          ],
+          "optional": true,
+          "default": {
+            "resolution": "absent",
+            "value": null
+          },
+          "choices": [
+            "curl",
+            "npm",
+            "pnpm",
+            "bun",
+            "yarn",
+            "vp",
+            "brew"
+          ],
+          "hidden": false,
+          "cardinality": null,
+          "schema": null,
+          "transform": null,
+          "description": "Installation method to use",
+          "source": {
+            "path": "packages/cli/src/commands/commands.ts",
+            "line": 68
+          }
+        }
+      ],
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 60
+      }
+    }
+  ],
+  "globals": [
+    {
+      "id": "cli:global:print-logs",
+      "key": "print-logs",
+      "kind": "flag",
+      "name": "print-logs",
+      "type": "boolean",
+      "aliases": [],
+      "optional": false,
+      "default": {
+        "resolution": "literal",
+        "value": false
+      },
+      "choices": [],
+      "hidden": false,
+      "cardinality": null,
+      "schema": null,
+      "transform": null,
+      "description": "Print logs to stderr (server logs require --standalone)",
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 7
+      }
+    }
+  ],
+  "runtime_inputs": [
+    "root_name_build_override",
+    "version_build_value_or_local",
+    "channel_build_value_or_local",
+    "artifact_build_value_or_cli"
+  ],
+  "sources": [
+    {
+      "path": "bun.lock",
+      "blob": "a4ba66dfe1886141c4e9e9240bfbee0b4e63e09f"
+    },
+    {
+      "path": "package.json",
+      "blob": "dd2eec9ba472968c01731bc3dd45380a274504b1"
+    },
+    {
+      "path": "packages/cli/package.json",
+      "blob": "573a701139b68937e72b29fbc354452c94456a15"
+    },
+    {
+      "path": "packages/cli/src/commands/commands.ts",
+      "blob": "682953ae97a48c12350bbe1547849c743534b23a"
+    },
+    {
+      "path": "packages/cli/src/framework/runtime.ts",
+      "blob": "76c99ab9df5e3c381e790cac216df53399e94ea4"
+    },
+    {
+      "path": "packages/cli/src/framework/spec.ts",
+      "blob": "587993299740988bbcff0d884ddbc55ad6ac0c3d"
+    },
+    {
+      "path": "packages/cli/src/index.ts",
+      "blob": "9bdd0dcb32ba4186190325b3637775ff18aafb5c"
+    },
+    {
+      "path": "packages/cli/src/services/updater.ts",
+      "blob": "20828386c51fba67f4deca4ef80c40ea360fa1ba"
+    },
+    {
+      "path": "packages/cli/src/version.ts",
+      "blob": "7124c72b5181b8123e12e06dfb963dc3cdbf9577"
+    }
+  ],
+  "unresolved": [
+    {
+      "owner_id": "cli:$",
+      "field": "name",
+      "reason": "dynamic_declaration",
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 38
+      }
+    },
+    {
+      "owner_id": "cli:pair:param:url",
+      "field": "transform",
+      "reason": "dynamic_declaration",
+      "source": {
+        "path": "packages/cli/src/commands/commands.ts",
+        "line": 500
+      }
+    }
+  ],
+  "limitations": [
+    "framework_generated_options_and_parser_error_rendering_unqualified",
+    "local_option_inheritance_and_boolean_negation_unqualified",
+    "handler_defaults_environment_config_and_runtime_errors_unqualified",
+    "pair_url_transform_runtime_behavior_unqualified",
+    "cli_runtime_help_and_argument_validation_corpus_required_next",
+    "legacy_platform_and_remaining_m0_obligations_open",
+    "full_m0_m2_m3_remain_open"
+  ],
+  "declaration_enumeration_complete": true,
+  "behavior_qualified": false,
+  "full_m0_complete": false
+}
