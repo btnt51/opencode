@@ -68,9 +68,11 @@ Retained M0B passed all seven tests in577.356s, including genuine benchmark
 execution, registry schema, drift/error handling and deterministic generation
 (m0e-retained-m0b-r1.log). Focused changed-tool typechecks passed.
 
-The final full nine-test rerun passed; no M0E review findings remain. Current
-recovery release4ff4939c is being compared separately; the larger migration
-obligations below remain open.
+The final full nine-test rerun passed; no M0E review findings remain. A separate
+complete comparison on recovery release4ff4939c passed20 supported clauses with
+zero failures and14 predeclared blocked, expected exit3. Cleanup flags are true,
+errors empty and stdout equals the file. The larger migration obligations below
+remain open.
 Canonical root check passed 35/35 tasks, but does not itself qualify these runtime
 tools. Test semantics must come from raw public operations; normalized remains
 arbitrary JSON.

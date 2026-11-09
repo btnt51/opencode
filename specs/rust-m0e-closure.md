@@ -18,7 +18,7 @@ Verified evidence in rust/target/qualification:
 | --- | --- |
 | Independent suite | m0e-independent-suite-r4.log:9/9, exit0,1168.225s |
 | Real baseline corpus | m0e-all-baseline-r2.json:34/34 clauses |
-| Supported native comparison | m0e-all-compare-fixed-cancel-r2.json:20 pass/14 explicitly blocked, expected exit3 |
+| Current release comparison | m0e-compare-compat-release-r1.json:20 pass/0 fail/14 explicitly blocked, expected exit3 |
 | Four genuine benchmark lanes | m0e-benchmark-fixed-cache-r1.json; retained independent benchmark artifact |
 | Retained M0B | m0e-retained-m0b-r1.log:7/7,577.356s |
 | Canonical root check | consolidated-bun-check-r4.log:35/35,4.313s |
@@ -27,9 +27,11 @@ Verified evidence in rust/target/qualification:
 Artifact boundaries remain explicit. The independent suite uses frozen native
 release a24c9766 and failure fixtures forwarding its actual replies to verify
 honest reporting, including real failures. The supported20/14 comparison above uses the
-corrected cancellation debug artifact1522d1bd. The newer recovery release4ff4939c
-is undergoing a separately recorded comparison; its outcome is not inferred from
-these reports. Source/test freeze: m0e-full-suite-frozen-r5.json, code commits
+corrected cancellation debug artifact1522d1bd. A separate complete comparison now
+confirms the same20/14 split on recovery release4ff4939c, with no failures/errors,
+all cleanup flags true and output file equal to stdout. Its provenance binds that
+exact binary and current host; this result is not inferred from older artifacts.
+Source/test freeze: m0e-full-suite-frozen-r5.json, code commits
 a6cc73b65a and d7d325b817.
 
 Negative checks verify dirty/extra/escaped sources, no-report errors, preserved old
