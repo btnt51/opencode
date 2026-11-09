@@ -1,0 +1,25 @@
+# Native Instructions — status, 2026-11-09
+
+Implementation is a draft against public contract v1.3, NI01–08. It is not
+accepted as native Instructions parity or completion of M3. NI07 dependencies
+(compaction, fork, move, revert and additional producers) remain mandatory.
+
+The continuation worktree contains opt-in v2 instruction discovery, entry CRUD,
+canonical hashing, revision/delta persistence and preparation-time observation,
+plus a UTF-16 JSON codec for ECMAScript-compatible values. Default/off profiles
+remain subject to retained regression qualification.
+
+Static/build evidence is `rust/target/qualification/native-instructions-v13-r2.exit.json`:
+36 Rust tests and debug build passed, with all14 source hashes unchanged.
+Locked/offline all-target Clippy with warnings denied and formatting passed.
+Immutable runtime candidate:
+`rust/target/native-instructions/candidates/native-instructions-v13-r2/opencode-rust`,
+SHA256 `b00c6520884b372bfb65e10922efc35c383554cc4165c1791aff87cbc7cc6367`.
+
+Independent pinned-reference observations passed: genuine unreadable project
+instructions and restored admission,1 test in14.405s (`ni05-baseline-r2.log`);
+raw HttpApi/SDK JSON boundary matrix,1 test in11.564s (`ni-json-baseline-r1.log`).
+These results qualify reference observations, not the native candidate. Native
+functional tests, reference retry/restart probes, representation-order probes,
+retained checks and final independent review are still pending. The frozen4ff
+retained M3D binary is separate from this candidate.
