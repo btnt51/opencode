@@ -692,3 +692,27 @@ from `rust/`:
 cargo test --locked --offline -p opencode-rust --test m3d_step
 PYTHONPATH=e2e python3 -m unittest -v test_m3d_recovery
 ```
+
+### Provider and media declarations (M0J)
+
+`baseline.provider-media.json` inventories the 43 provider namespace facades and
+23 media protocol declarations in immutable baseline Git commit
+`3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a`. It records default route declarations,
+dynamic fields, immutable blob references, and Fal queue helper lineage. It does
+not qualify request encoding, decoding, authentication, polling, streaming,
+cancellation, or model-specific behavior. Provider wildcard subpaths and the
+CLI command hierarchy remain open M0 work.
+
+From the repository root, regenerate or check the canonical artifact with:
+
+```sh
+bun --no-env-file rust/tools/generate-provider-media.ts
+bun --no-env-file rust/tools/generate-provider-media.ts --check
+```
+
+`--output <path>` selects an existing parent directory; relative output paths use
+the invocation directory. Extraction reads immutable Git blobs without loading
+application modules, configuration, credentials, or providers. The existing
+954-entry inventory and its 4773 unresolved entries are separate and unchanged.
+Current AI/Core/Plugin ownership maps to Rust AI and the Bun SDK adapter at M5;
+scenario evidence, runtime qualification, and full M0 completion remain open.
