@@ -263,7 +263,7 @@ try {
   const inventoryText = await Bun.file(new URL("../baseline.inventory.json", import.meta.url)).text()
   if (
     new Bun.CryptoHasher("sha256").update(inventoryText).digest("hex") !==
-    "ee0de1d602be5263ae395fc87c9fdc41c7b351ee53fed3813afe86ac2d772334"
+    "a0fb9bef83d1ddcdd0f11fc6c75bc04c213b1f2074b1b3a64499cf6b267c4f7d"
   )
     throw new Error("immutable declaration inventory identity mismatch")
   const inventory = JSON.parse(inventoryText)
@@ -280,13 +280,23 @@ try {
       owner: { current: "typescript", target: "rust", stage: "M0B" },
     })
   }
-  for (const endpoint of inventory.http.endpoints)
+  // These six declarations retain the placeholder identities assigned before path resolution.
+  const historicHttpLines: Record<string, number[]> = {
+    "packages/protocol/src/groups/project.ts": [11, 22],
+    "packages/protocol/src/groups/worktree.ts": [22, 36, 50, 64],
+  }
+  for (const endpoint of inventory.http.endpoints) {
     declaration(
       "http",
-      endpoint.source.path + "#" + endpoint.name + " " + endpoint.method + " " + endpoint.path,
+      endpoint.source.path +
+        "#" +
+        (historicHttpLines[endpoint.source.path]?.includes(endpoint.source.line)
+          ? "line-" + endpoint.source.line
+          : endpoint.name + " " + endpoint.method + " " + endpoint.path),
       JSON.stringify(endpoint),
       endpoint.source,
     )
+  }
   for (const entry of inventory.http.unresolved) {
     const path = entry.source.path + "#line-" + entry.source.line
     declaration("http", path, entry.reason, entry.source)

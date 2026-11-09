@@ -69,12 +69,12 @@ class M0HEvidenceTests(unittest.TestCase):
         self.assertEqual(evidence["registry"], {
             "path": "rust/baseline.behavior.json",
             "features_total": 954,
-            "unresolved_total": 4779,
+            "unresolved_total": 4773,
             "enumeration_complete": False,
         })
         registry = self.registry
         self.assertEqual(registry["summary"]["features_total"], 954)
-        self.assertEqual(registry["summary"]["unresolved_total"], 4779)
+        self.assertEqual(registry["summary"]["unresolved_total"], 4773)
         self.assertFalse(registry["summary"]["enumeration_complete"])
         self.assertEqual(registry["baseline"]["commit"], PIN)
         self.assertTrue(all(claim["target"] == "baseline_ts" for claim in evidence["claims"]))
@@ -149,7 +149,9 @@ class M0HEvidenceTests(unittest.TestCase):
                         except (TypeError, json.JSONDecodeError):
                             continue
                         if isinstance(parsed, dict) and all(key in parsed for key in ("method", "path", "operation_id")):
-                            matching_signatures.append((parsed["method"], normalize_path(parsed["path"]), parsed["operation_id"]))
+                            identity = parsed.get("operation_identity")
+                            if isinstance(identity, dict) and isinstance(identity.get("id"), str):
+                                matching_signatures.append((parsed["method"], normalize_path(parsed["path"]), identity["id"]))
                     expected_route = (claim["route"]["method"], normalize_path(claim["route"]["path"]), claim["route"]["operation_id"])
                     self.assertIn(expected_route, matching_signatures)
                 linked.add(item["feature_id"])
@@ -157,11 +159,13 @@ class M0HEvidenceTests(unittest.TestCase):
             mapped += bool(mappings)
         summary = evidence["summary"]
         self.assertEqual(summary["claims_total"], 348)
-        self.assertEqual(summary["mapped_claims"], mapped)
-        self.assertEqual(summary["unmapped_claims"], 348 - mapped)
-        self.assertEqual(summary["linked_features"], len(linked))
-        self.assertEqual(summary["unlinked_features"], 954 - len(linked))
-        self.assertEqual(summary["registry_unresolved_total"], 4779)
+        self.assertEqual(summary["mapped_claims"], 314)
+        self.assertEqual(summary["unmapped_claims"], 34)
+        self.assertEqual(mapped, 314)
+        self.assertEqual(summary["linked_features"], 136)
+        self.assertEqual(len(linked), 136)
+        self.assertEqual(summary["unlinked_features"], 818)
+        self.assertEqual(summary["registry_unresolved_total"], 4773)
 
     def test_historical_f_results_and_ledger_stays_open(self):
         evidence = self.evidence

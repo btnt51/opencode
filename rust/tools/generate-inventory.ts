@@ -121,6 +121,7 @@ try {
     name: string
     path: string
     operation_id: string | null
+    operation_identity: { id: string; origin: "explicit" | "group_endpoint"; group: string | null }
     source: { path: string; line: number }
   }[] = []
   const unresolved: { source: { path: string; line: number }; reason: string }[] = []
@@ -132,8 +133,29 @@ try {
   const locationAnnotation = locationTokens.slice(locationIndex + 3, end(locationTokens, locationIndex + 6))
   const groupFiles = files.filter((path) => path.startsWith("packages/protocol/src/groups/") && path.endsWith(".ts"))
   if (!groupFiles.length) throw new Error("missing HTTP groups")
+  const openapi = JSON.parse(read("packages/protocol/openapi.json"))
+  if (!read("bun.lock").includes('"effect@4.0.0-rc.112"')) throw new Error("unexpected pinned Effect version")
   for (const path of groupFiles) {
     const ts = tokens(read(path))
+    // Resolve only unambiguous same-file string constants and simple templates.
+    const constants = new Map<string, string>()
+    for (let k = 0; k < ts.length; k++) {
+      if (!matches(ts, k, ["const"]) || ts[k + 2]?.text !== "=" || ts[k + 3]?.literal === undefined) continue
+      if (ts[k + 4]?.line === ts[k + 3].line && ts[k + 4]?.text !== ";") continue
+      const name = ts[k + 1].text
+      if (ts.filter((token, index) => token.text === name && ts[index - 1]?.text === "const").length !== 1) continue
+      constants.set(name, ts[k + 3].literal!)
+    }
+    const groups: { start: number; finish: number; name: string }[] = []
+    for (let k = 0; k < ts.length; k++) {
+      if (!matches(ts, k, ["HttpApiGroup", ".", "make", "("]) || ts[k + 4]?.literal === undefined) continue
+      let cursor = end(ts, k + 3) + 1
+      while (ts[cursor]?.text === "." && ts[cursor + 2]?.text === "(") {
+        const close = end(ts, cursor + 2)
+        if (ts[cursor + 1].text === "add") groups.push({ start: cursor + 3, finish: close, name: ts[k + 4].literal! })
+        cursor = close + 1
+      }
+    }
     for (let i = 0; i < ts.length; i++) {
       if (!matches(ts, i, ["HttpApiEndpoint", "."])) continue
       const source = { path, line: ts[i].line }
@@ -146,7 +168,12 @@ try {
       }
       const finish = end(ts, i + 3)
       const name = ts[i + 4]?.literal
-      const route = ts[i + 6]?.literal
+      const routeToken = ts[i + 6]
+      const template = /^`\$\{([\w$]+)\}([^`$\\]*)`$/.exec(routeToken?.text ?? "")
+      const route =
+        routeToken?.literal ??
+        constants.get(routeToken?.text) ??
+        (template && constants.has(template[1]) ? constants.get(template[1])! + template[2] : undefined)
       if (
         name === undefined ||
         route === undefined ||
@@ -190,11 +217,28 @@ try {
         unresolved.push({ source, reason: "unresolved_operation_identifier" })
         continue
       }
+      const group = groups.filter((group) => group.start <= i && i < group.finish)
+      const identity = ids[0] ?? (group.length === 1 ? group[0].name + "." + name : undefined)
+      const method = ts[i + 2].text === "del" ? "DELETE" : ts[i + 2].text.toUpperCase()
+      // Fallback identities require both immutable group membership and the pinned OpenAPI tuple.
+      if (
+        !identity ||
+        (!ids.length &&
+          openapi.paths[route.replace(/:([\w]+)/g, "{$1}")]?.[method.toLowerCase()]?.operationId !== identity)
+      ) {
+        unresolved.push({ source, reason: "unresolved_operation_identifier" })
+        continue
+      }
       endpoints.push({
         method: ts[i + 2].text === "del" ? "DELETE" : ts[i + 2].text.toUpperCase(),
         name,
         path: route,
         operation_id: ids[0] ?? null,
+        operation_identity: {
+          id: identity,
+          origin: ids.length ? "explicit" : "group_endpoint",
+          group: ids.length ? null : group[0].name,
+        },
         source,
       })
     }
