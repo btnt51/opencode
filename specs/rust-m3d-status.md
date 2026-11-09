@@ -27,7 +27,9 @@ Current evidence lives in `rust/target/qualification`:
 | Full retained/native recovery runtime | `retained-compat-full-v14-release-r2.log` |FAILED at151 tests:150 passed,1 waiter-witness failure;2462.444s;exit1 |
 | Previously unexecuted M3B/C/D cases | `retained-compat-unrun57-release-r1.log` and `.exit.json` |57/57 passed in1072.451s;exit0 |
 | Corrected M3A waiter fixture | `retained-http-waiters-fixed-r1.log` and `.exit.json` |1/1 passed in20.277s;affected static review CLEAR |
-| Fresh full retained qualification | `retained-compat-full-waiters-release-r3.log` |Stopped after160 tests:159PASS/1ERROR near-body-limit drain.started;not qualified |
+| Previous full retained qualification | `retained-compat-full-waiters-release-r3.log` |Stopped after160 tests:159PASS/1ERROR near-body-limit drain.started;not qualified |
+| Near-limit diagnostic qualification | `retained-near-limit-diagnostics-r4.log` / `near-limit-r4/` |1PASS23.998s;reviewCLEAR;exact900k IDs;truthfulsigkill/-9 vs public-close/0 manifests |
+| Current full retained qualification | `retained-compat-full-near-release-r4.log` |222 tests;RUNNING;near-limit case first;4ff frozen;no final result claimed |
 | Source/coverage review of M3D01–08 | Final diff from accepted M3C `a54721f885` | No confirmed production defect; cancellation coverage qualified; final evidence review awaits full run |
 
 The earlier full runtime started with the corrected actual-SIGKILL/independent-HTTP-and-JSONL
