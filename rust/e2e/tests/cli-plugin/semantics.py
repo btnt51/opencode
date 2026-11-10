@@ -249,7 +249,13 @@ def _assert_add_preserves(before, after, path, target):
     for key, value in old.items():
         if key != "plugins":
             _need(new.get(key) == value, f"{path}: unrelated configuration value {key!r} changed")
-    _need(set(new) == set(old) | {"plugins"}, f"{path}: add introduced unrelated configuration keys")
+    if path == CLI_CONFIG and old_raw is None:
+        _need(new.get("$schema") == "https://opencode.ai/v2/cli.json",
+              f"{path}: newly created CLI configuration lacks the public schema")
+    expected_keys = set(old) | {"plugins"}
+    if path == CLI_CONFIG and old_raw is None:
+        expected_keys.add("$schema")
+    _need(set(new) == expected_keys, f"{path}: add introduced unrelated configuration keys")
     old_plugins = old.get("plugins", [])
     new_plugins = new.get("plugins", [])
     _need(isinstance(old_plugins, list) and isinstance(new_plugins, list), f"{path}: plugins must be arrays")
@@ -310,7 +316,9 @@ def _assert_observed_markers(fixture, capture, step_index):
 def _list_row(package, revision=None):
     identifier = package["id"] or "-"
     version = package["version"] or "-"
-    if package["runtime"] == "invalid" or (package["repository_key"] and package["revision"]):
+    if package["runtime"] == "invalid":
+        version = "-"
+    elif package["repository_key"] and package["revision"]:
         version = (revision or package["revision"] or package["version"])[:7]
     if package["version"] == "local":
         version = "local"
@@ -331,12 +339,16 @@ def _assert_list(text, packages, revisions=None, builtin=False):
     data = lines[1:]
     expected = sorted((_list_row(package, (revisions or {}).get(package["key"])) for package in packages), key=lambda row: (row[0], row[2]))
     parsed = []
+    id_width = lines[0].index("  VERSION")
+    version_start = id_width + 2
+    source_start = lines[0].index("  SOURCE", version_start)
+    version_width = source_start - version_start
     for line in data:
-        match = re.fullmatch(r"(.+?)  (.+?)  (.+)", line)
-        _need(match is not None, f"list output row is not formatted in three columns: {line!r}")
-        parsed.append(tuple(part.strip() for part in match.groups()))
-    id_width = max([len("ID"), *(len(row[0]) for row in parsed)])
-    version_width = max([len("VERSION"), *(len(row[1]) for row in parsed)])
+        _need(len(line) >= source_start + 3, f"list output row is not formatted in three columns: {line!r}")
+        row = (line[:id_width].strip(), line[version_start:source_start].strip(), line[source_start + 2:])
+        parsed.append(row)
+    id_width = max(len("ID"), *(len(row[0]) for row in parsed))
+    version_width = max(len("VERSION"), *(len(row[1]) for row in parsed))
     _need(lines[0] == "ID".ljust(id_width) + "  " + "VERSION".ljust(version_width) + "  SOURCE", "list header columns are not padded to data widths")
     for line, row in zip(data, parsed):
         expected_line = row[0].ljust(id_width) + "  " + row[1].ljust(version_width) + "  " + row[2]
@@ -479,6 +491,7 @@ def _check_case(case, fixture):
             _result(captures[0], _expected_add(package, path) + "\n")
             _entry_present(captures[0]["after"], path, package["target"])
             _assert_add_preserves(captures[0]["before"], captures[0]["after"], path, package["target"])
+            _assert_comment_preservation(captures[0]["before"], captures[0]["after"], [path])
             changed_paths = {path}
             if package["runtime"] in ("server", "dual"):
                 changed_paths.add(f"/sandbox/markers/{package['key'].lower()}.json")
@@ -487,6 +500,8 @@ def _check_case(case, fixture):
             if len(captures) > 1 and captures[1]["argv"][1:2] == ["add"]:
                 duplicate_message = _expected_add(package, path) if package["runtime"] == "tui" else f'Plugin "{package["target"]}" is already configured in {path}'
                 _result(captures[1], duplicate_message + "\n")
+                _need(captures[1]["before"] == captures[1]["after"],
+                      "repeated admission changed the captured configuration snapshot")
                 if package["runtime"] == "server":
                     _need(captures[1]["before"] == captures[1]["after"], "duplicate add changed configuration/options")
                 else:
@@ -594,8 +609,7 @@ def _check_case(case, fixture):
         text, _ = _result(captures[1])
         _assert_list(text, [package])
         _assert_configs_equal(captures[1]["before"], captures[1]["after"], case_id)
-        revision = package["revision"][:7]
-        _result(captures[2], f"Server\n  {target} {revision} (check failed)\n", status=1)
+        _result(captures[2], f"Server\n  {target} (check failed)\n", status=1)
         _assert_configs_equal(captures[2]["before"], captures[2]["after"], case_id)
         return
 

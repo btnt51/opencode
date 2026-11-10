@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "task": "M0-R1-CLI-PLUGIN",
+  "contract_version": "1.3",
+  "status": "not_accepted",
+  "attempt": "m0r1-plugin-runtime-r1",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "production_commit": "b1b83a9075e02fa0d960eb9f8b744b4e99fd15cd",
+  "actual_execution": {
+    "exit_code": 0,
+    "status": "complete",
+    "seconds": 732.815,
+    "cases": 36,
+    "cli_captures": 65,
+    "watchdog_timeout": false,
+    "accepted_inputs_preserved": true,
+    "fixture_inputs_preserved": true
+  },
+  "physical_cleanup": {
+    "report_sha256": "afcc608756e83e485d20497b7a625cf443bac87e4f038e1e24bcfa9768a97484",
+    "audit_pid_namespace": "pid:[4026531836]",
+    "paths_checked": 3051,
+    "generations_checked": 344,
+    "present_paths": [],
+    "live_generations": [],
+    "errors": [],
+    "retained_artifacts": [],
+    "pass": true
+  },
+  "validation": {
+    "semantic_pass": false,
+    "first_semantic_failure": "list output lacks the public ID/VERSION/SOURCE header",
+    "binding_audit_pass": false,
+    "binding_audit_failure": "required host generation missing from independent observer",
+    "full_suite_run": false,
+    "final_review_pass": false,
+    "diagnostic_case_semantics": {
+      "passed": 26,
+      "failed": 10,
+      "qualification": false
+    }
+  },
+  "observed_issues": [
+    "First server inventory sometimes omits configured server plugins, while subsequent commands find them; root cause under analysis.",
+    "Some null-scoped cleanup generations were externally observed in case namespaces; ownership requires correction before acceptance.",
+    "Sampled external observation missed auxiliary generations; mandatory captured CLI and run Git generations were all observed, but current binding builder demands every auxiliary generation."
+  ],
+  "evidence_archives": {
+    "m0r1-plugin-runtime-r1.report.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-plugin-attempt-r1/m0r1-plugin-runtime-r1.report.json.gz",
+      "sha256": "afcc608756e83e485d20497b7a625cf443bac87e4f038e1e24bcfa9768a97484",
+      "compressed_sha256": "39bcf484bcbd911a9359d8f38fc3f25ca90b27ec32529ae746f4e07903e0db76",
+      "bytes": 2642105
+    },
+    "m0r1-plugin-runtime-r1.observer.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-plugin-attempt-r1/m0r1-plugin-runtime-r1.observer.json.gz",
+      "sha256": "e076105411425c02bcf622bea19348aa0f3a5f999a2757fce2d805894bd107e3",
+      "compressed_sha256": "b567d4053a755c4bff54eafad057003c2b63c87b5b013b74ba5cbb327f441e8f",
+      "bytes": 5372091
+    },
+    "m0r1-plugin-runtime-r1.producer-audit.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-plugin-attempt-r1/m0r1-plugin-runtime-r1.producer-audit.json.gz",
+      "sha256": "dda87ac09584dc270ba0764627f6d24c0d4e28fd6960bd7f54492c9763b94d97",
+      "compressed_sha256": "94df30a92069aa1bfdcf581a430143265d4fe4d94e93ddef369a5a678fff779a",
+      "bytes": 1026017
+    },
+    "m0r1-plugin-runtime-r1.exit.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-plugin-attempt-r1/m0r1-plugin-runtime-r1.exit.json.gz",
+      "sha256": "a2f278f85fd7ced5e0b3b0479725531810e891c0fb9c2e6626bb429877293d60",
+      "compressed_sha256": "468d2347aa6bfd7c108415f2705ea79ece3996f8bed01686af6c634e1bd9ab6f",
+      "bytes": 122508
+    },
+    "m0r1-plugin-runtime-r1.stderr": {
+      "compressed_path": "specs/evidence/rust-m0r1-plugin-attempt-r1/m0r1-plugin-runtime-r1.stderr.gz",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compressed_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "bytes": 0
+    },
+    "m0r1-plugin-runtime-r1-root-audit.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-plugin-attempt-r1/m0r1-plugin-runtime-r1-root-audit.json.gz",
+      "sha256": "fb0610150d9c46331ffc35ad40e5518a248ca6bcc3e35863a1f95e01b9b629e3",
+      "compressed_sha256": "86a598cafc17a4c5e37f3de6e342409395f5b0d4e256616875cd6bf44a023d07",
+      "bytes": 299
+    },
+    "m0r1-plugin-runtime-r1-semantic-diagnostic-r1.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-plugin-attempt-r1/m0r1-plugin-runtime-r1-semantic-diagnostic-r1.json.gz",
+      "sha256": "2cf24fda17b3013383174a0f3c7917984784ee3d7077c2fa6776cb5dae1e2792",
+      "compressed_sha256": "959616df0b2348fdfbc14f098d316660b6067e9e6c4abe2c38653601a62be133",
+      "bytes": 124
+    },
+    "m0r1-plugin-runtime-r1-list-diagnostic-r1.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-plugin-attempt-r1/m0r1-plugin-runtime-r1-list-diagnostic-r1.json.gz",
+      "sha256": "bc8e56bcd3b296efb6b9d386aaf83c773658255918f464fcc1c9590eb40271a0",
+      "compressed_sha256": "e3d625168b2a3ebf954456963698f85d525d661a713dc9956245f1f813f14540",
+      "bytes": 7906
+    },
+    "m0r1-plugin-runtime-r1-public-diagnostic-r1.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-plugin-attempt-r1/m0r1-plugin-runtime-r1-public-diagnostic-r1.json.gz",
+      "sha256": "49d2a3184588ac717c64a9bebc98510b55fb5b49c320f56628d2dd5eed914639",
+      "compressed_sha256": "5ba0eaade655396662ae0621e444be443999e52b83a447610d6b4c3270fcce24",
+      "bytes": 23622
+    },
+    "run-m0r1-plugin-runtime.py": {
+      "compressed_path": "specs/evidence/rust-m0r1-plugin-attempt-r1/run-m0r1-plugin-runtime.py.gz",
+      "sha256": "879168ae1f07dda2c5a41983767cd15c75d0a0ac07d39486bad58fdd42eb1496",
+      "compressed_sha256": "df0cbacb0229c3481ad3bf584441ab5ab99a63771e661b0393d624fa7c81e8fe",
+      "bytes": 7907
+    },
+    "audit-m0r1-plugin-runtime.py": {
+      "compressed_path": "specs/evidence/rust-m0r1-plugin-attempt-r1/audit-m0r1-plugin-runtime.py.gz",
+      "sha256": "e08fae3a2f5e1cf62940e5b0a49d1c771ad2d4d66fc03c6a50f9c03c9b414a84",
+      "compressed_sha256": "33d80f424256759603ea93f1ecbb84c4651027ccbab35453b51bb3871a4eb7a0",
+      "bytes": 15167
+    },
+    "audit-m0r1-lifecycle-stage.py": {
+      "compressed_path": "specs/evidence/rust-m0r1-plugin-attempt-r1/audit-m0r1-lifecycle-stage.py.gz",
+      "sha256": "20b6f5caeca5b0096e6e84e57d3f91ed4417cdc94e9909bc38f5a2034e89a76f",
+      "compressed_sha256": "ef292dffd18fb53307eafba7a5de30910b93da08ddcc1e52e0b712d8e64b39cd",
+      "bytes": 2251
+    },
+    "m0r1-plugin-runtime-r1-case-semantic-diagnostic-r1.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-plugin-attempt-r1/m0r1-plugin-runtime-r1-case-semantic-diagnostic-r1.json.gz",
+      "sha256": "36c75841ba8a142b5e69a2cdb62e42b1f59e5bc7f4c9745217256e0c5d9c8b9d",
+      "compressed_sha256": "da8239f9d6ed187ddc8727f7da4fade67cb09875654a4a41e7aafd53e37c979e",
+      "bytes": 3286
+    }
+  },
+  "qualified": {
+    "plugin_reference_profile": false,
+    "rust_cli_parity": false,
+    "full_cli": false,
+    "full_m0": false
+  },
+  "limitations": [
+    "Raw complete means capture completed, not behavior accepted.",
+    "Immutable first-attempt bytes retained; no reclassification as a passing result."
+  ],
+  "confirmed_causes": [
+    "Cold Location activation is asynchronous; first inventory can precede configured server plugin registration.",
+    "Some auxiliary case processes were incorrectly labelled shared by producer bookkeeping.",
+    "Semantic test incorrectly rejects legitimate $schema in a newly created cli.json.",
+    "Semantic table regex misparses legal column padding."
+  ]
+}

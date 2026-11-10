@@ -276,7 +276,7 @@ class SemanticContractTests(unittest.TestCase):
             {"id": "A02-03", "argv": ["plugin", "list"], "advance_before": None},
         ]
         item = fixture("A02", steps[0]["argv"], [package], ["/sandbox/markers/t-tui.json"], steps)
-        cli = {CONFIGS[4]: json.dumps({"plugins": [target]}, indent=2).encode() + b"\n"}
+        cli = {CONFIGS[4]: json.dumps({"$schema": "https://opencode.ai/v2/cli.json", "plugins": [target]}, indent=2).encode() + b"\n"}
         add_message = f'TUI plugin "{target}" installed and added to {CONFIGS[4]}\n'.encode()
         row = [("-", "c" * 7, target)]
         report_case = {"id": "A02", "steps": [
@@ -288,6 +288,31 @@ class SemanticContractTests(unittest.TestCase):
 
         evaluated = {**cli, "/sandbox/markers/t-tui.json": b'{"evaluated":true}\n'}
         report_case["steps"][0]["after"] = snapshot(evaluated, item["marker_files"])
+        with self.assertRaises(AssertionError):
+            validate_case(item, report_case)
+
+        invalid_cli = {CONFIGS[4]: json.dumps({"plugins": [target]}, indent=2).encode() + b"\n"}
+        report_case["steps"][0]["after"] = snapshot(invalid_cli, item["marker_files"])
+        with self.assertRaises(AssertionError):
+            validate_case(item, report_case)
+
+        existing = {CONFIGS[4]: b'// keep this comment\n{"$schema":"https://opencode.ai/v2/cli.json","plugins":[],"setting":true}\n'}
+        added = {CONFIGS[4]: b'// keep this comment\n{"$schema":"https://opencode.ai/v2/cli.json","plugins":["' +
+                 target.encode() + b'"],"setting":true}\n'}
+        report_case = {"id": "A02", "steps": [
+            capture("A02-01", steps[0]["argv"], existing, added,
+                    f'TUI plugin "{target}" installed and added to {CONFIGS[4]}\n'.encode(),
+                    extra_paths=item["marker_files"]),
+            capture("A02-02", steps[1]["argv"], added, added,
+                    f'TUI plugin "{target}" installed and added to {CONFIGS[4]}\n'.encode(),
+                    extra_paths=item["marker_files"]),
+            capture("A02-03", steps[2]["argv"], added, added, list_output([("-", "c" * 7, target)]),
+                    extra_paths=item["marker_files"]),
+        ]}
+        validate_case(item, report_case)
+
+        report_case["steps"][0]["after"] = snapshot({CONFIGS[4]: added[CONFIGS[4]].replace(b"// keep this comment\n", b"")},
+                                                     item["marker_files"])
         with self.assertRaises(AssertionError):
             validate_case(item, report_case)
 
@@ -337,6 +362,64 @@ class SemanticContractTests(unittest.TestCase):
         validate_case(item, report_case)
 
         report_case["steps"][1]["stdout_base64"] = encoded(list_output([("external-plugin", "1.0.0", "registry-target"), ("opencode.plan", "-", "builtin")]))
+        with self.assertRaises(AssertionError):
+            validate_case(item, report_case)
+
+    def test_failed_definition_uses_dash_version_in_list_and_omits_revision_on_check(self):
+        target = "git+file:///sandbox/git/f#" + "f" * 40
+        package = {"key": "F", "name": "fixture-invalid", "id": None, "runtime": "invalid",
+                   "target": target, "preparation": "cold", "repository_key": None, "version": None,
+                   "revision": "f" * 40, "options": {}, "server_path": None, "tui_directory": None}
+        steps = [
+            {"id": "E01-01", "argv": ["plugin", "add", target], "advance_before": None},
+            {"id": "E01-02", "argv": ["plugin", "list"], "advance_before": None},
+            {"id": "E01-03", "argv": ["plugin", "check", target], "advance_before": None},
+        ]
+        item = fixture("E01", steps[0]["argv"], [package], steps=steps)
+        configured = {CONFIGS[0]: json.dumps({"plugins": [target]}, indent=2).encode() + b"\n"}
+        report_case = {"id": "E01", "steps": [
+            capture("E01-01", steps[0]["argv"], {}, configured,
+                    f'Plugin "{target}" installed and added to {CONFIGS[0]}\n'.encode()),
+            capture("E01-02", steps[1]["argv"], configured, configured,
+                    list_output([("-", "-", target)])),
+            capture("E01-03", steps[2]["argv"], configured, configured,
+                    f"Server\n  {target} (check failed)\n".encode(), status=1),
+        ]}
+        validate_case(item, report_case)
+
+        report_case["steps"][1]["stdout_base64"] = encoded(list_output([("-", "f" * 7, target)]))
+        with self.assertRaises(AssertionError):
+            validate_case(item, report_case)
+
+        report_case["steps"][1]["stdout_base64"] = encoded(list_output([("-", "-", target)]))
+        report_case["steps"][2]["stdout_base64"] = encoded(f"Server\n  {target} {'f' * 7} (check failed)\n".encode())
+        with self.assertRaises(AssertionError):
+            validate_case(item, report_case)
+
+    def test_dash_version_rows_allow_id_column_padding(self):
+        packages = [
+            {"key": "J", "name": "long-server", "id": "fixture.substantially.long.identifier", "runtime": "server",
+             "target": "/sandbox/fixtures/long", "preparation": "cold", "repository_key": None,
+             "version": None, "revision": None, "options": {}, "server_path": "/sandbox/fixtures/long/server.js",
+             "tui_directory": None},
+            {"key": "TS", "name": "short-server", "id": "x", "runtime": "server",
+             "target": "/sandbox/fixtures/short", "preparation": "cold", "repository_key": None,
+             "version": None, "revision": None, "options": {}, "server_path": "/sandbox/fixtures/short/server.js",
+             "tui_directory": None},
+        ]
+        item = fixture("L02", ["plugin", "list"], packages,
+                       ["/sandbox/markers/j.json", "/sandbox/markers/ts.json"])
+        markers = {
+            "/sandbox/markers/j.json": json.dumps({"id": packages[0]["id"], "revision": "a", "options": {}}, indent=2).encode() + b"\n",
+            "/sandbox/markers/ts.json": json.dumps({"id": packages[1]["id"], "revision": "a", "options": {}}, indent=2).encode() + b"\n",
+        }
+        rows = [(packages[0]["id"], "-", packages[0]["server_path"]),
+                (packages[1]["id"], "-", packages[1]["server_path"])]
+        report_case = {"id": "L02", "steps": [capture("L02-01", ["plugin", "list"], markers, markers,
+                                                               list_output(rows), extra_paths=item["marker_files"])]}
+        validate_case(item, report_case)
+
+        report_case["steps"][0]["stdout_base64"] = encoded(list_output([(rows[0][0], "", rows[0][2]), rows[1]]))
         with self.assertRaises(AssertionError):
             validate_case(item, report_case)
 

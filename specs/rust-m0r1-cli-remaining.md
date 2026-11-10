@@ -11,7 +11,7 @@ Only accepted scoped qualifications may establish behavior, not this worklist.
 | debug and agents/config | none | Valid handlers and config resolution |
 | debug paths | fixed local10selectors/env/DB; eight channel DB filenames | Other selector/channel/env/platform combinations |
 | mcp and add/auth/list/logout | none | Config, cardinalities, transport/auth/errors |
-| plugin and add/check/list/remove/update | none | Config, JS compatibility, packages/lifecycle/errors |
+| plugin and add/check/list/remove/update | fixed settled36/65 source/local owned-fixture profile;17server launches/66HTTP | Cold-start inventory; remote resolution; broader JS/legacy/Effect/lifecycle/TUI; channels/platforms/Rust parity |
 | service and get/set/unset | fixed local state78/117; selected eight-channel get/set, migration/sharing/collisions; fixed lifecycle M/N active mutations | Remaining fields/operations/channel combinations and host failure profiles |
 | service status/stop | selected offline absent/corrupt/unreachable status and absent/corrupt stop; fixed lifecycle healthy source-local/dev discovery and real stop | Broader channel/host/platform profiles |
 | service start/restart | fixed lifecycle32/130 source-local/dev election/start/replacement/credentials/PTY/failure/recovery | Other channels/platforms, legacy replacement and arbitrary terminal workloads |
@@ -31,3 +31,11 @@ M0-R1-CLI-LIFECYCLE v1.5 is accepted2026-11-10 for its fixed32scenario/130child
 source-local/dev-compiled API-only reference profile, independent17/17 and final
 review CLEAR. See `rust-m0r1-lifecycle-v15-qualification.json` and replay notes.
 Only those selected profiles are promoted; native Rust CLI parity remains open.
+
+M0-R1-CLI-PLUGIN v1.4 is accepted2026-11-10 for its explicit settled reference
+profile:36cases/65plugin captures,17server launches,66HTTP requests,21Git
+repositories and27/27 independent tests; final review CLEAR. Physical proof
+covers355generations and3051paths, with45sampled auxiliary misses disclosed.
+See `rust-m0r1-plugin-v14-qualification.json` and replay notes. Initial cold-start
+inventory race and all remaining profiles stay open. Full CLI/M0/native Rust
+parity are not accepted by this qualification.

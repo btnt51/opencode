@@ -297,10 +297,10 @@ def validate_report(report, raw, manifest, manifest_raw, bindings, binding_raw):
                     else:
                         decoded = base64.b64decode(data, validate=True)
                         require(file.get("sha256") == digest(decoded), "snapshot bytes digest mismatch")
-        validate_initial_inputs(cid, fixture_by_id[cid], captures[0])
+        validate_inventory_preparation(cid, case, fixture_by_id[cid])
+        validate_initial_inputs(cid, fixture_by_id[cid], captures[0], case)
         for previous, following in zip(captures, captures[1:]):
-            require(paths_to_bytes(previous["after"]) == paths_to_bytes(following["before"]),
-                    f"{cid}: snapshots are discontinuous")
+            validate_snapshot_boundary(case, fixture_by_id[cid], previous, following)
         marker_operations = [op for op in case.get("operations", []) if op.get("kind") == "marker_wait"]
         for op in case.get("operations", []):
             if op.get("kind") == "git":
@@ -309,6 +309,10 @@ def validate_report(report, raw, manifest, manifest_raw, bindings, binding_raw):
                 require(list(op) == ["id", "case_id", "phase", "namespace_id", "kind", "path",
                                      "expected_sha256", "observed_sha256", "elapsed_ms"],
                         "marker observation schema order mismatch")
+            elif op.get("kind") == "server_launch":
+                validate_server_launch(op, cid, case["namespace_id"])
+            elif op.get("kind") == "http_preparation":
+                validate_http_preparation_shape(op, cid, case["namespace_id"])
             else:
                 require(False, "unknown run operation kind")
         validate_marker_observations(cid, case, fixture_by_id[cid], marker_operations)
@@ -334,7 +338,7 @@ def validate_report(report, raw, manifest, manifest_raw, bindings, binding_raw):
                 for resource in cleanup.get("processes", []) + cleanup.get("owned_paths", [])),
             "cleanup resource has unknown namespace scope")
     require(bindings.get("schema_version") == 1 and bindings.get("task") == TASK and
-            bindings.get("contract_version") == "1.3" and bindings.get("complete") is True,
+            bindings.get("contract_version") == "1.4" and bindings.get("complete") is True,
             "root qualification bindings incomplete")
     require(list(bindings.get("report", {})) == ["path", "sha256"] and
             list(bindings.get("fixture_manifest", {})) == ["path", "sha256"] and
@@ -568,6 +572,25 @@ def validate_report(report, raw, manifest, manifest_raw, bindings, binding_raw):
         for operation, mapping in zip(run_git, git_mappings):
             require(mapping.get("namespace") == operation.get("process_identity"),
                     "Git namespace process identity mismatch")
+        launches = [op for op in case.get("operations", []) if op.get("kind") == "server_launch"]
+        server_mappings = [item for item in mappings if item.get("role") == "server"]
+        require([item.get("operation_id") for item in server_mappings] == [op.get("id") for op in launches] and
+                all(item.get("capture_id") is None for item in server_mappings),
+                "server launch process mapping mismatch")
+        for operation, mapping in zip(launches, server_mappings):
+            require(mapping.get("namespace") == operation.get("process_identity"),
+                    "server launch namespace process identity mismatch")
+        http_operations = [op for op in case.get("operations", []) if op.get("kind") == "http_preparation"]
+        if http_operations:
+            matching_controls = [item for item in mappings if item.get("role") == "control" and
+                                 item.get("host") == proof.get("controller_host")]
+            require(len(matching_controls) == 1,
+                    "HTTP readiness has no unique actual controller mapping")
+            controller_mapping = matching_controls[0]
+            require(controller_mapping.get("capture_id") is None and controller_mapping.get("operation_id") is None and
+                    all(operation.get("process_identity") == controller_mapping.get("namespace")
+                        for operation in http_operations),
+                    "HTTP readiness identity differs from actual control mapping")
         process_gens = {(p.get("host", {}).get("pid"), p.get("host", {}).get("start_identity"))
                         for p in mappings}
         cleanup_gens = {(p.get("host", {}).get("pid"), p.get("host", {}).get("start_identity"))
@@ -575,7 +598,12 @@ def validate_report(report, raw, manifest, manifest_raw, bindings, binding_raw):
         require(process_gens <= cleanup_gens, "mapped process absent from physical cleanup proof")
         report_cleanup_gens = {(p.get("pid"), p.get("start_identity")) for p in cleanup.get("processes", [])
                                if p.get("namespace_id") == case["namespace_id"]}
-        require(process_gens == report_cleanup_gens, "report cleanup process coverage differs from root mappings")
+        proof_cleanup_gens = {(p.get("host", {}).get("pid"), p.get("host", {}).get("start_identity"))
+                              for p in proof.get("cleanup", {}).get("processes", [])}
+        require(report_cleanup_gens == proof_cleanup_gens,
+                "physical cleanup process coverage differs from case-scoped report")
+        require(process_gens <= proof_cleanup_gens,
+                "mapped process absent from physical cleanup proof")
         require(proof.get("cleanup", {}).get("complete") is True and
                 proof["cleanup"].get("namespace_gone") is True, "physical cleanup proof incomplete")
         require(all(p.get("gone") is True and (p.get("reaped") is True or p.get("reaped") is None)
@@ -630,6 +658,76 @@ def validate_report(report, raw, manifest, manifest_raw, bindings, binding_raw):
     require(shared.get("evidence_ids") and set(shared["evidence_ids"]) <= set(artifact_ids) and
             "cleanup" in {artifact_kinds.get(evidence_id) for evidence_id in shared["evidence_ids"]},
             "shared cleanup evidence binding missing")
+    audit_artifacts = [artifact for artifact in artifacts if artifact.get("id") == "all-discovered-physical"]
+    require(len(audit_artifacts) == 1 and audit_artifacts[0].get("kind") == "cleanup",
+            "all-discovered physical audit artifact missing")
+    audit_artifact = audit_artifacts[0]
+    with open(audit_artifact["path"], "rb") as stream:
+        audit_raw = stream.read()
+    require(digest(audit_raw) == audit_artifact["sha256"], "all-discovered audit artifact digest mismatch")
+    try:
+        audit = json.loads(audit_raw)
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise ContractError("all-discovered audit artifact is malformed JSON") from error
+    require(audit_raw == canonical(audit) and
+            list(audit) == ["schema_version", "task", "contract_version", "report_sha256", "processes",
+                            "paths", "independently_observed", "sampling_missed", "extra_processes",
+                            "extra_paths", "sampling", "pass"] and
+            audit.get("schema_version") == 1 and audit.get("task") == TASK and
+            audit.get("contract_version") == "1.4" and audit.get("report_sha256") == digest(raw) and
+            audit.get("sampling") == {"method": "sampled_proc", "exhaustive": False} and
+            audit.get("pass") is True,
+            "all-discovered physical audit schema/identity incomplete")
+    audit_processes = audit.get("processes", [])
+    audit_paths = audit.get("paths", [])
+    audit_generations = {(item.get("host", {}).get("pid"), item.get("host", {}).get("start_identity"))
+                         for item in audit_processes}
+    audit_path_set = {item.get("path") for item in audit_paths}
+    require(len(audit_generations) == len(audit_processes) and len(audit_path_set) == len(audit_paths) and
+            all(list(item) == ["host", "gone", "reaped"] and list(item.get("host", {})) == ["pid", "start_identity"] and
+                item["host"].get("pid", 0) > 0 and item["host"].get("start_identity") and
+                item.get("gone") is True and item.get("reaped") in {True, None} for item in audit_processes) and
+            all(list(item) == ["path", "absent"] and os.path.isabs(item.get("path", "")) and
+                item.get("absent") is True for item in audit_paths),
+            "all-discovered physical audit contains invalid/unclean resources")
+    reported_generations = {(item["pid"], item["start_identity"]) for item in cleanup.get("processes", [])}
+    observed = {(item.get("pid"), item.get("start_identity")) for item in audit.get("independently_observed", [])}
+    sampling_missed = {(item.get("pid"), item.get("start_identity")) for item in audit.get("sampling_missed", [])}
+    extra_generations = {(item.get("pid"), item.get("start_identity")) for item in audit.get("extra_processes", [])}
+    reported_paths = {item["path"] for item in cleanup.get("owned_paths", [])}
+    extra_paths = set(audit.get("extra_paths", []))
+    require(all(list(item) == ["pid", "start_identity"] and item.get("pid", 0) > 0 and item.get("start_identity")
+                for key in ("independently_observed", "sampling_missed", "extra_processes")
+                for item in audit.get(key, [])) and
+            len(observed) == len(audit.get("independently_observed", [])) and
+            len(sampling_missed) == len(audit.get("sampling_missed", [])) and
+            len(extra_generations) == len(audit.get("extra_processes", [])) and
+            len(extra_paths) == len(audit.get("extra_paths", [])) and
+            all(os.path.isabs(path) for path in extra_paths),
+            "all-discovered audit generation/path lists contain duplicates or invalid entries")
+    require(reported_generations <= audit_generations and observed <= audit_generations and
+            reported_paths <= audit_path_set and
+            sampling_missed == reported_generations - observed and
+            extra_generations == audit_generations - reported_generations and
+            extra_paths == audit_path_set - reported_paths,
+            "all-discovered audit does not exactly cover report, observation, misses, and extras")
+    mandatory_hosts = set()
+    for proof in bound_cases:
+        mandatory_hosts.add((proof["controller_host"]["pid"], proof["controller_host"]["start_identity"]))
+        mandatory_hosts.add((proof["namespace_host"]["pid"], proof["namespace_host"]["start_identity"]))
+        mandatory_hosts.update((mapping["host"]["pid"], mapping["host"]["start_identity"])
+                              for mapping in proof.get("processes", [])
+                              if mapping.get("role") in {"cli", "git", "server", "control"})
+        require("all-discovered-physical" in proof.get("cleanup", {}).get("evidence_ids", []),
+                "case cleanup does not reference all-discovered physical audit")
+    require(mandatory_hosts <= observed and "all-discovered-physical" in shared.get("evidence_ids", []),
+            "all-discovered audit omits mandatory independent observations or shared reference")
+    waitable_audit_hosts = {(mapping["host"]["pid"], mapping["host"]["start_identity"])
+                            for proof in bound_cases for mapping in proof.get("processes", [])
+                            if mapping.get("waitable_by_auditor")}
+    require(all(item.get("reaped") is True if (item["host"]["pid"], item["host"]["start_identity"])
+                in waitable_audit_hosts else item.get("reaped") in {True, None} for item in audit_processes),
+            "all-discovered physical audit violates waitability/reaping requirements")
     for proof in bindings.get("git", []):
         require(list(proof) == ["case_id", "repository_key", "revision_a", "revision_b", "initial_moving",
                                 "b_descends_from_a", "preparation_operation_ids", "advance_operation_ids",
@@ -648,11 +746,18 @@ def validate_report(report, raw, manifest, manifest_raw, bindings, binding_raw):
                              for proof in bound_cases}
     require(len(namespace_generations) == len(bound_cases), "namespace initialization generation reused across cases")
     require_git_coverage(manifest, report, bindings)
+    inventory_ops = [op for case in cases for op in case["operations"] if op.get("kind") == "http_preparation"]
+    server_launches = [op for case in cases for op in case["operations"] if op.get("kind") == "server_launch"]
+    expected_inventory_ids = {cid for cid in CASE_IDS if cid in INVENTORY_CASES}
+    require(sum(len(inventory_captures(case)) for case in cases) == 33 and
+            {case["id"] for case in cases if inventory_captures(case)} == expected_inventory_ids and
+            len(inventory_ops) >= 66 and len(server_launches) == 17,
+            "settled inventory preparation/server launch qualification count mismatch")
     validate_semantics(manifest, report)
     return True
 
 
-def validate_initial_inputs(case_id, fixture, capture):
+def validate_initial_inputs(case_id, fixture, capture, case):
     initial = {item["path"]: item for item in capture["before"]["files"]}
     declared = {item["sandbox_path"]: item for item in fixture.get("files", [])}
     for path, item in declared.items():
@@ -662,10 +767,273 @@ def validate_initial_inputs(case_id, fixture, capture):
         require(expected.get("bytes_base64") is not None and
                 expected.get("sha256") == item.get("sha256") and expected.get("mode") == item.get("mode"),
                 f"{case_id}: initial snapshot does not match frozen fixture input")
-    for path in set(fixture.get("config_files", [])) | set(fixture.get("marker_files", [])):
+    for path in fixture.get("config_files", []):
         observed = initial[path]
         if path not in declared:
             require(observed.get("bytes_base64") is None, f"{case_id}: undeclared input unexpectedly present")
+    first_is_inventory = len(capture.get("argv", [])) > 1 and capture["argv"][1] in {"list", "check", "update"}
+    plugin_responses = [operation for operation in case.get("operations", [])
+                        if operation.get("kind") == "http_preparation" and
+                        operation.get("capture_id") == capture["id"] and operation.get("endpoint") == "plugin"]
+    ready = False
+    if first_is_inventory and plugin_responses:
+        latest = max(plugin_responses, key=lambda operation: operation["attempt"])
+        envelope = json.loads(base64.b64decode(latest["result"]["body_base64"], validate=True))
+        ready = readiness_ready(envelope.get("data"), fixture, capture["id"])
+    package_markers = {f"/sandbox/markers/{package['key'].lower()}.json": package
+                       for package in fixture.get("packages", [])
+                       if package.get("runtime") in {"server", "dual"} and package.get("id")}
+    for path in fixture.get("marker_files", []):
+        observed = initial[path]
+        if observed.get("bytes_base64") is None:
+            continue
+        if path in declared:
+            continue
+        package = package_markers.get(path)
+        require(package is not None and first_is_inventory and ready,
+                f"{case_id}: initial preparation created an undeclared/noninventory marker")
+        marker_bytes = base64.b64decode(observed["bytes_base64"], validate=True)
+        expected = {"id": package["id"], "revision": "a", "options": package.get("options", {})}
+        require(marker_bytes == canonical(expected) and observed.get("sha256") == digest(marker_bytes),
+                f"{case_id}: initial preparation marker differs from frozen identity/options/revision")
+
+
+INVENTORY_CASES = {"A01", "A02", "A03", "A07", "C03", "C05", "L01", "L02", "L03",
+                   "L04", "K01", "K02", "K03", "K04", "U01", "U02", "E01"}
+
+
+def inventory_captures(case):
+    return [capture for capture in case["steps"]
+            if len(capture.get("argv", [])) > 1 and capture["argv"][1] in {"list", "check", "update"}]
+
+
+def validate_server_launch(operation, case_id, namespace_id):
+    require(list(operation) == ["id", "case_id", "phase", "namespace_id", "kind", "profile_id", "argv",
+                                "cwd", "process_identity", "stdout_base64", "stderr_base64", "exit_code",
+                                "signal", "timed_out", "output_limited", "elapsed_ms"],
+            "server launch schema order mismatch")
+    require(operation.get("id") == f"{case_id}-server-launch" and operation.get("case_id") == case_id and
+            operation.get("phase") == "run" and operation.get("namespace_id") == namespace_id and
+            operation.get("kind") == "server_launch" and operation.get("profile_id") == "s" and
+            operation.get("argv")[-2:] == ["serve", "--service"] and operation.get("cwd") == "/sandbox/cwd",
+            "server launch public identity/arguments mismatch")
+    gen = operation.get("process_identity", {})
+    require(list(gen) == ["pid", "start_identity"] and gen.get("pid", 0) > 0 and gen.get("start_identity") and
+            (operation.get("exit_code") is None or isinstance(operation.get("exit_code"), int)) and
+            (operation.get("signal") is None or isinstance(operation.get("signal"), str)) and
+            operation.get("timed_out") is False and operation.get("output_limited") is False and
+            isinstance(operation.get("elapsed_ms"), int) and 0 <= operation["elapsed_ms"] <= 180000,
+            "server launch process/terminal result invalid")
+    for stream in ("stdout_base64", "stderr_base64"):
+        decoded = base64.b64decode(operation[stream], validate=True)
+        require(base64.b64encode(decoded).decode() == operation[stream], "server launch stream is noncanonical")
+
+
+def validate_http_preparation_shape(operation, case_id, namespace_id):
+    require(list(operation) == ["id", "case_id", "phase", "namespace_id", "kind", "capture_id", "attempt",
+                                "endpoint", "process_identity", "request", "result"],
+            "HTTP preparation schema order mismatch")
+    require(operation.get("case_id") == case_id and operation.get("phase") == "run" and
+            operation.get("namespace_id") == namespace_id and operation.get("kind") == "http_preparation" and
+            isinstance(operation.get("attempt"), int) and operation["attempt"] > 0 and
+            operation.get("endpoint") in {"integration", "plugin"},
+            "HTTP preparation identity/attempt invalid")
+    capture_id = operation.get("capture_id")
+    endpoint = operation["endpoint"]
+    require(operation.get("id") == f"{capture_id}-ready-{operation['attempt']:04d}-{endpoint}",
+            "HTTP preparation ID mismatch")
+    request = operation.get("request", {})
+    expected_path = "/api/integration" if endpoint == "integration" else "/api/plugin"
+    require(list(request) == ["method", "path", "location", "authentication"] and
+            request == {"method": "GET", "path": expected_path,
+                        "location": {"directory": "/sandbox/cwd"}, "authentication": "owned_service"},
+            "HTTP preparation request mismatch")
+    result = operation.get("result", {})
+    require(list(result) == ["status", "body_base64", "error", "elapsed_ms"] and
+            (result.get("status") is None or isinstance(result.get("status"), int)) and
+            isinstance(result.get("body_base64"), str) and
+            (result.get("error") is None or isinstance(result.get("error"), str)) and
+            isinstance(result.get("elapsed_ms"), int) and 0 <= result["elapsed_ms"] <= 5000,
+            "HTTP preparation result schema invalid")
+    gen = operation.get("process_identity", {})
+    require(list(gen) == ["pid", "start_identity"] and gen.get("pid", 0) > 0 and gen.get("start_identity"),
+            "HTTP preparation controller identity missing")
+
+
+def expected_readiness_data(fixture, capture_id):
+    capture_number = int(capture_id.rsplit("-", 1)[1])
+    entries = [{"id": "opencode.plan", "source": {"type": "builtin"},
+                "features": {"server": True}, "state": {"status": "active"}}]
+    for package in fixture.get("packages", []):
+        runtime = package.get("runtime")
+        if runtime == "invalid":
+            entries.append({"source": {"type": "package", "target": package["target"]},
+                            "features": {"server": True},
+                            "state": {"status": "failed", "error": "Frozen public fixture diagnostic"}})
+            continue
+        if runtime not in {"server", "dual"}:
+            continue
+        if package.get("version") == "local":
+            source = {"type": "local", "path": package["server_path"]}
+        else:
+            version = package.get("version")
+            repo = next((item for item in fixture.get("repositories", [])
+                         if item["key"] == package.get("repository_key")), None)
+            if repo is not None:
+                version = repo["revision_b"] if fixture["case_id"] == "U01" and capture_number >= 5 else repo["revision_a"]
+            if package.get("key") == "Q":
+                version = "1.0.0"
+            source = {"type": "package", "target": package["target"], "version": version}
+        entries.append({"id": package["id"], "source": source, "features": {"server": True},
+                        "state": {"status": "active"}})
+    return entries
+
+
+def readiness_ready(data, fixture, capture_id):
+    if not isinstance(data, list) or any(not isinstance(entry, dict) or
+                                         not isinstance(entry.get("source"), dict) or
+                                         not isinstance(entry.get("features"), dict) or
+                                         not isinstance(entry.get("state"), dict) for entry in data):
+        return False
+    builtin = [entry for entry in data if entry.get("id") == "opencode.plan"]
+    if len(builtin) != 1 or builtin[0].get("source") != {"type": "builtin"} or \
+            builtin[0].get("features", {}).get("server") is not True or \
+            builtin[0].get("state", {}).get("status") != "active":
+        return False
+    for package in fixture.get("packages", []):
+        matches = [entry for entry in data if entry.get("id") == package.get("id") and package.get("id") is not None]
+        if package.get("runtime") == "invalid":
+            matches = [entry for entry in data if entry.get("source", {}).get("target") == package["target"]]
+            if len(matches) != 1 or "id" in matches[0] or "version" in matches[0].get("source", {}) or \
+                    matches[0].get("source", {}).get("type") != "package" or \
+                    matches[0].get("state", {}).get("status") != "failed" or \
+                    not isinstance(matches[0].get("state", {}).get("error"), str) or not matches[0]["state"]["error"]:
+                return False
+            continue
+        if package.get("runtime") not in {"server", "dual"}:
+            if package.get("runtime") == "tui" and any(
+                    entry.get("source", {}).get("target") == package["target"] for entry in data):
+                return False
+            continue
+        expected = next(entry for entry in expected_readiness_data(fixture, capture_id)
+                        if entry.get("id") == package["id"])
+        if len(matches) != 1 or not readiness_source_matches(matches[0].get("source"), expected["source"]) or \
+                matches[0].get("features", {}).get("server") is not True or \
+                matches[0].get("state", {}).get("status") != "active":
+            return False
+    return True
+
+
+def readiness_source_matches(actual, expected):
+    if not isinstance(actual, dict) or actual.get("type") != expected.get("type"):
+        return False
+    if expected.get("type") == "package":
+        if actual.get("target") != expected.get("target") or actual.get("version") != expected.get("version"):
+            return False
+        extras = set(actual) - {"type", "target", "version"}
+        return extras <= {"outdated", "updating"} and all(actual[key] is True for key in extras)
+    return actual.get("path") == expected.get("path") and set(actual) == {"type", "path"}
+
+
+def validate_snapshot_boundary(case, fixture, previous, following):
+    before = {item["path"]: item for item in previous["after"]["files"]}
+    after = {item["path"]: item for item in following["before"]["files"]}
+    if before == after:
+        return
+    capture_id = following["id"]
+    is_inventory = len(following.get("argv", [])) > 1 and following["argv"][1] in {"list", "check", "update"}
+    require(is_inventory, f"{case['id']}: noninventory snapshot boundary changed")
+    plugin_responses = [operation for operation in case.get("operations", [])
+                       if operation.get("kind") == "http_preparation" and
+                       operation.get("capture_id") == capture_id and operation.get("endpoint") == "plugin"]
+    require(plugin_responses, f"{case['id']}: snapshot boundary lacks preparation for following capture")
+    latest = max(plugin_responses, key=lambda operation: operation["attempt"])
+    body = json.loads(base64.b64decode(latest["result"]["body_base64"], validate=True))
+    require(readiness_ready(body.get("data"), fixture, capture_id),
+            f"{case['id']}: snapshot boundary preparation is not successful for following capture")
+    changed = {path for path in before if before[path] != after[path]}
+    packages = {f"/sandbox/markers/{package['key'].lower()}.json": package
+                for package in fixture.get("packages", [])
+                if package.get("runtime") in {"server", "dual"} and package.get("id")}
+    for path in changed:
+        package = packages.get(path)
+        require(package is not None and before[path]["bytes_base64"] is None and
+                before[path]["mode"] is None and before[path]["sha256"] is None and
+                after[path]["bytes_base64"] is not None,
+                f"{case['id']}: snapshot boundary changed a configuration, existing marker, or undeclared path")
+        marker_bytes = base64.b64decode(after[path]["bytes_base64"], validate=True)
+        marker = json.loads(marker_bytes)
+        capture_number = int(capture_id.rsplit("-", 1)[1])
+        revision = "b" if case["id"] == "U01" and capture_number >= 5 else "a"
+        expected = {"id": package["id"], "revision": revision, "options": package.get("options", {})}
+        expected_bytes = canonical(expected)
+        require(marker == expected and marker_bytes == expected_bytes and
+                digest(expected_bytes) == after[path]["sha256"],
+                f"{case['id']}: prepared setup marker does not match frozen identity/options/revision")
+
+
+def validate_inventory_preparation(case_id, case, fixture):
+    captures = inventory_captures(case)
+    launches = [op for op in case.get("operations", []) if op.get("kind") == "server_launch"]
+    http = [op for op in case.get("operations", []) if op.get("kind") == "http_preparation"]
+    if not captures:
+        require(not launches and not http, f"{case_id}: preparation evidence exists without inventory capture")
+        return
+    require(case_id in INVENTORY_CASES and len(launches) == 1 and launches[0]["id"] == f"{case_id}-server-launch",
+            f"{case_id}: inventory case lacks exactly one owned server launch")
+    ordered = case["operations"]
+    launch_index = ordered.index(launches[0])
+    require(launch_index < min((ordered.index(op) for op in http), default=len(ordered)),
+            f"{case_id}: server launch does not precede HTTP readiness evidence")
+    by_capture = {}
+    for operation in http:
+        validate_http_preparation_shape(operation, case_id, case["namespace_id"])
+        by_capture.setdefault(operation["capture_id"], []).append(operation)
+    require(set(by_capture) == {capture["id"] for capture in captures},
+            f"{case_id}: readiness evidence does not cover every inventory capture")
+    for capture in captures:
+        pairs = by_capture[capture["id"]]
+        attempts = sorted({item["attempt"] for item in pairs})
+        require(attempts == list(range(1, len(attempts) + 1)),
+                f"{case_id}: readiness attempts are not consecutively numbered")
+        ready_on_final = False
+        for attempt in attempts:
+            pair = [item for item in pairs if item["attempt"] == attempt]
+            require([item["endpoint"] for item in pair] == ["integration", "plugin"],
+                    f"{case_id}: readiness attempt must request integration before plugin")
+            integration, plugin = pair
+            for item in pair:
+                result = item["result"]
+                require(result["status"] == 200 and result["error"] is None,
+                        f"{case_id}: HTTP readiness request failed")
+                body = base64.b64decode(result["body_base64"], validate=True)
+                require(base64.b64encode(body).decode() == result["body_base64"],
+                        f"{case_id}: HTTP response body is not canonical base64")
+                try:
+                    envelope = json.loads(body)
+                except (UnicodeDecodeError, json.JSONDecodeError) as error:
+                    raise ContractError(f"{case_id}: HTTP readiness body is malformed JSON") from error
+                require(isinstance(envelope, dict) and isinstance(envelope.get("location"), dict) and
+                        envelope["location"].get("directory") == "/sandbox/cwd" and
+                        isinstance(envelope.get("data"), list),
+                        f"{case_id}: HTTP readiness location/data envelope invalid")
+            integration_body = json.loads(base64.b64decode(integration["result"]["body_base64"]))
+            plugin_body = json.loads(base64.b64decode(plugin["result"]["body_base64"]))
+            require(isinstance(integration_body["data"], list), f"{case_id}: integration data is not an array")
+            ready = readiness_ready(plugin_body["data"], fixture, capture["id"])
+            require(not ready or attempt == attempts[-1],
+                    f"{case_id}: preparation continued after readiness was already satisfied")
+            ready_on_final = ready
+        require(sum(item["result"]["elapsed_ms"] for item in pairs) <= 15000,
+                f"{case_id}: readiness request time exceeded the total preparation bound")
+        require(ready_on_final, f"{case_id}: final readiness response does not prove required inventory")
+        first_http_index = min(ordered.index(item) for item in pairs)
+        require(launch_index < first_http_index,
+                f"{case_id}: HTTP preparation preceded owned server launch")
+        for marker in (op for op in ordered if op.get("kind") == "marker_wait" and
+                       op.get("id", "").startswith(capture["id"] + "-marker-")):
+            require(max(ordered.index(item) for item in pairs) < ordered.index(marker),
+                    f"{case_id}: readiness preparation followed capture observation")
 
 
 def validate_marker_observations(case_id, case, fixture, operations):
@@ -907,7 +1275,8 @@ def render_list(fixture, case_id):
     for package in fixture.get("packages", []):
         key = package.get("key")
         package_id = package.get("id") or "-"
-        version = package_version(package, fixture, updated=case_id in {"U01", "U02"})
+        version = "-" if package.get("runtime") == "invalid" else package_version(
+            package, fixture, updated=case_id in {"U01", "U02"})
         if package.get("runtime") == "server" and version == "local":
             source = package.get("server_path") or "-"
         elif package.get("runtime") == "tui" and package.get("target", "").startswith("/"):
@@ -1207,8 +1576,7 @@ def validate_case_semantics(case_id, fixture, captures):
         require(check["exit_code"] == 1 and decoded(check["stderr_base64"]) == "",
                 "E01: immutable failed definition check status mismatch")
         target = check["argv"][-1]
-        package = next(package for package in fixture["packages"] if package["key"] == "F")
-        expected = f"Server\n  {target} {package['revision'][:7]} (check failed)\n"
+        expected = f"Server\n  {target} (check failed)\n"
         require(decoded(check["stdout_base64"]) == expected,
                 "E01: immutable failed definition check message mismatch")
     if case_id == "K01":
@@ -1344,8 +1712,8 @@ def expected_statuses(case_id):
 
 def validate_markers(case_id, fixture, capture, capture_index):
     files = paths_to_bytes(capture["after"])
-    expected_setup = (case_id in {"A01", "A03", "A07", "C02", "C03", "U01", "L02"} or
-                      case_id.startswith("C01-"))
+    action = capture["argv"][1] if len(capture.get("argv", [])) > 1 else None
+    inventory = action in {"list", "check", "update"}
     for package in fixture.get("packages", []):
         key = package["key"].lower()
         marker_path = next((path for path in fixture.get("marker_files", [])
@@ -1353,8 +1721,11 @@ def validate_markers(case_id, fixture, capture, capture_index):
         if marker_path is None:
             continue
         data = files.get(marker_path)
-        if package.get("runtime") not in {"server", "dual"} or not package.get("id") or not expected_setup:
+        if package.get("runtime") not in {"server", "dual"} or not package.get("id"):
             require(data is None, f"{case_id}: non-server/invalid package ran setup")
+            continue
+        if data is None:
+            require(not inventory, f"{case_id}: inventory capture omitted server setup marker")
             continue
         if case_id in {"U01", "U02"} and capture_index >= 4:
             revision = "b"
@@ -1532,7 +1903,8 @@ def serialize_config(original, config):
 def add_config(state, path, target):
     entry = state.get(path)
     original = entry["bytes"] if entry else None
-    config = parse_config(original) if original is not None else {}
+    config = parse_config(original) if original is not None else (
+        {"$schema": "https://opencode.ai/v2/cli.json"} if path.endswith("/cli.json") else {})
     entries = config.setdefault("plugins", [])
     if target_in(entries, target):
         return
@@ -1720,6 +2092,30 @@ def synthetic_report_and_bindings(manifest, manifest_raw, evidence_path):
         operations = []
         fixture = manifest["fixtures"][CASE_IDS.index(cid)]
         state = {path: {"bytes": data, "mode": 420} for path, data in synthetic_initial_configs(cid).items()}
+        controller_namespace = {"pid": 5000 + CASE_IDS.index(cid), "start_identity": "controller-ns-" + cid}
+        controller_host = {"pid": 2000, "start_identity": "controller-" + cid}
+        if inventory_captures({"steps": [{"argv": step["argv"]} for step in fixture["steps"]]}):
+            launch_identity = {"pid": 6000 + CASE_IDS.index(cid), "start_identity": "server-" + cid}
+            launch_id = f"{cid}-server-launch"
+            operations.append({"id": launch_id, "case_id": cid, "phase": "run", "namespace_id": namespace,
+                               "kind": "server_launch", "profile_id": "s", "argv": ["serve", "--service"],
+                               "cwd": "/sandbox/cwd", "process_identity": launch_identity,
+                               "stdout_base64": "", "stderr_base64": "", "exit_code": 0, "signal": None,
+                               "timed_out": False, "output_limited": False, "elapsed_ms": 1})
+            launch_host = {"pid": 8500 + CASE_IDS.index(cid), "start_identity": "host-server-" + cid}
+            mappings.append({"role": "server", "capture_id": None, "operation_id": launch_id,
+                             "namespace": launch_identity, "host": launch_host,
+                             "parent_host": controller_host, "waitable_by_auditor": True})
+            cleanup_processes.append({"host": launch_host, "gone": True, "reaped": True})
+            all_cleanup_processes.append({"pid": launch_host["pid"], "start_identity": launch_host["start_identity"],
+                                          "stopped": True, "namespace_id": namespace})
+            mappings.append({"role": "control", "capture_id": None, "operation_id": None,
+                             "namespace": controller_namespace, "host": controller_host,
+                             "parent_host": None, "waitable_by_auditor": True})
+            cleanup_processes.append({"host": controller_host, "gone": True, "reaped": True})
+            all_cleanup_processes.append({"pid": controller_host["pid"],
+                                          "start_identity": controller_host["start_identity"],
+                                          "stopped": True, "namespace_id": namespace})
         for n in range(1, CASE_COUNTS[cid] + 1):
             fixture_step = fixture["steps"][n - 1]
             advance = fixture_step.get("advance_before")
@@ -1740,6 +2136,23 @@ def synthetic_report_and_bindings(manifest, manifest_raw, evidence_path):
                 cleanup_processes.append({"host": git_host, "gone": True, "reaped": True})
                 all_cleanup_processes.append({"pid": git_host["pid"], "start_identity": git_host["start_identity"],
                                               "stopped": True, "namespace_id": namespace})
+            capture_action = fixture_step["argv"][1] if len(fixture_step["argv"]) > 1 else None
+            if capture_action in {"list", "check", "update"}:
+                for attempt, endpoint in ((1, "integration"), (1, "plugin")):
+                    path = "/api/integration" if endpoint == "integration" else "/api/plugin"
+                    data = [] if endpoint == "integration" else expected_readiness_data(fixture, fixture_step["id"])
+                    body = canonical({"location": {"directory": "/sandbox/cwd"}, "data": data})
+                    operations.append({"id": f"{fixture_step['id']}-ready-{attempt:04d}-{endpoint}",
+                                       "case_id": cid, "phase": "run", "namespace_id": namespace,
+                                       "kind": "http_preparation", "capture_id": fixture_step["id"],
+                                       "attempt": attempt, "endpoint": endpoint,
+                                       "process_identity": controller_namespace,
+                                       "request": {"method": "GET", "path": path,
+                                                   "location": {"directory": "/sandbox/cwd"},
+                                                   "authentication": "owned_service"},
+                                       "result": {"status": 200,
+                                                  "body_base64": base64.b64encode(body).decode(),
+                                                  "error": None, "elapsed_ms": 1}})
             before = encode_snapshot(fixture, state)
             identity = {"pid": n, "start_identity": f"g-{cid}-{n}"}
             stdout, stderr, status = synthetic_result(cid, n, fixture, state)
@@ -1768,7 +2181,7 @@ def synthetic_report_and_bindings(manifest, manifest_raw, evidence_path):
         cases.append({"id": cid, "fixture": cid, "namespace_id": namespace,
                       "steps": steps, "operations": operations})
         proofs.append({"case_id": cid, "namespace_id": namespace,
-                       "controller_host": {"pid": 2000, "start_identity": "controller-" + cid},
+                       "controller_host": controller_host,
                        "namespace_host": {"pid": 3000, "start_identity": "namespace-" + cid},
                        "processes": mappings,
                        "cleanup": {"processes": cleanup_processes, "paths": [], "namespace_gone": True,
@@ -1822,6 +2235,42 @@ def synthetic_report_and_bindings(manifest, manifest_raw, evidence_path):
               "limitations": limitations}
     report = json.loads(canonical(report))
     report_raw = canonical(report)
+    report_generations = {(item["pid"], item["start_identity"])
+                          for item in report["cleanup"]["processes"]}
+    report_paths = {item["path"] for item in report["cleanup"]["owned_paths"]}
+    mandatory_observed = set()
+    for proof in proofs:
+        mandatory_observed.add((proof["controller_host"]["pid"], proof["controller_host"]["start_identity"]))
+        mandatory_observed.add((proof["namespace_host"]["pid"], proof["namespace_host"]["start_identity"]))
+        mandatory_observed.update((mapping["host"]["pid"], mapping["host"]["start_identity"])
+                                 for mapping in proof["processes"])
+    independently_observed = [
+        {"pid": pid, "start_identity": start} for pid, start in sorted(mandatory_observed)
+    ]
+    physical_generations = report_generations | mandatory_observed | {(9910, "independent-extra-generation")}
+    physical_processes = [
+        {"host": {"pid": pid, "start_identity": start}, "gone": True, "reaped": True}
+        for pid, start in sorted(physical_generations)
+    ]
+    sampling_missed = report_generations - mandatory_observed
+    extra_generations = physical_generations - report_generations
+    physical_paths = sorted(report_paths | {"/tmp/synthetic/independent-extra"})
+    audit = {"schema_version": 1, "task": TASK, "contract_version": "1.4",
+             "report_sha256": digest(report_raw), "processes": physical_processes,
+             "paths": [{"path": path, "absent": True} for path in physical_paths],
+             "independently_observed": independently_observed,
+             "sampling_missed": [{"pid": pid, "start_identity": start}
+                                 for pid, start in sorted(sampling_missed)],
+             "extra_processes": [{"pid": pid, "start_identity": start}
+                                 for pid, start in sorted(extra_generations)],
+             "extra_paths": ["/tmp/synthetic/independent-extra"],
+             "sampling": {"method": "sampled_proc", "exhaustive": False}, "pass": True}
+    audit_path = evidence_path + ".all-discovered"
+    audit_raw = canonical(audit)
+    with open(audit_path, "wb") as stream:
+        stream.write(audit_raw)
+    for proof in proofs:
+        proof["cleanup"]["evidence_ids"].append("all-discovered-physical")
     identity = report["identity"]
     git_proofs = []
     for fixture in manifest["fixtures"]:
@@ -1845,7 +2294,7 @@ def synthetic_report_and_bindings(manifest, manifest_raw, evidence_path):
                  "evidence_ids": ["sourceid", "toolid"]}
     with open(evidence_path, "wb") as stream:
         stream.write(evidence_bytes)
-    bindings = {"schema_version": 1, "task": TASK, "contract_version": "1.3",
+    bindings = {"schema_version": 1, "task": TASK, "contract_version": "1.4",
                 "report": {"path": "/tmp/capture/report.json", "sha256": digest(report_raw)},
                 "fixture_manifest": {"path": "/tmp/fixture/manifest.json", "sha256": digest(manifest_raw)},
                 "reference": reference,
@@ -1854,11 +2303,14 @@ def synthetic_report_and_bindings(manifest, manifest_raw, evidence_path):
                               {"id": "sourceid", "path": evidence_path, "sha256": digest(evidence_bytes),
                                "kind": "source_identity"}] +
                               [{"id": kind, "path": evidence_path, "sha256": digest(evidence_bytes), "kind": kind}
-                               for kind in ("git_objects", "git_operation", "process_mapping", "cleanup")],
+                               for kind in ("git_objects", "git_operation", "process_mapping", "cleanup")] +
+                              [{"id": "all-discovered-physical", "path": audit_path,
+                                "sha256": digest(audit_raw), "kind": "cleanup"}],
                 "git": git_proofs, "cases": proofs,
                 "shared_cleanup": {"processes": [{"host": shared_host, "gone": True, "reaped": True}],
                                    "paths": [{"path": shared_owned_path, "absent": True}],
-                                   "complete": True, "evidence_ids": ["cleanup"]},
+                                   "complete": True,
+                                   "evidence_ids": ["cleanup", "all-discovered-physical"]},
                 "complete": True}
     bindings = json.loads(canonical(bindings))
     bindings_raw = canonical(bindings)
@@ -1888,8 +2340,7 @@ def synthetic_result(case_id, number, fixture, state):
     if case_id == "K04":
         return "", f"Plugin is not configured: {target}\n", 1
     if case_id == "E01" and number == 3:
-        package = next(package for package in fixture["packages"] if package["key"] == "F")
-        return f"Server\n  {target} {package['revision'][:7]} (check failed)\n", "", 1
+        return f"Server\n  {target} (check failed)\n", "", 1
     if case_id in {"A01", "C03"} and ((case_id == "A01" and number == 2) or (case_id == "C03" and number == 1)):
         path = selected_server_path(fixture, state)
         return f'Plugin "{target}" is already configured in {path}\n', "", 0
@@ -2143,6 +2594,481 @@ class PublicEvidenceTests(unittest.TestCase):
             self.assertRaisesRegex(ContractError, "expected marker digest", validate_report, report, raw,
                                   manifest, manifest_raw, bindings, canonical(bindings))
 
+    def test_settled_inventory_launch_and_readiness_mutations_are_rejected(self):
+        manifest = synthetic_fixture()
+        manifest_raw = canonical(manifest)
+        with tempfile.TemporaryDirectory() as directory:
+            evidence_path = os.path.join(directory, "tool-evidence.json")
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            self.assertTrue(validate_report(report, raw, manifest, manifest_raw, bindings, canonical(bindings)))
+
+            for flags in ({"outdated": True}, {"updating": True},
+                          {"outdated": True, "updating": True}):
+                report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+                a01 = next(case for case in report["cases"] if case["id"] == "A01")
+                plugin = next(op for op in a01["operations"] if op.get("kind") == "http_preparation" and
+                              op["endpoint"] == "plugin")
+                body = json.loads(base64.b64decode(plugin["result"]["body_base64"]))
+                server = next(entry for entry in body["data"] if entry.get("id") == "fixture.server")
+                server["source"].update(flags)
+                plugin["result"]["body_base64"] = base64.b64encode(canonical(body)).decode()
+                raw = rebind_report(report, bindings)
+                self.assertTrue(validate_report(report, raw, manifest, manifest_raw, bindings, canonical(bindings)))
+
+            for field, wrong in (("target", "fixture-wrong#moving"), ("version", "0" * 40)):
+                report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+                a01 = next(case for case in report["cases"] if case["id"] == "A01")
+                plugin = next(op for op in a01["operations"] if op.get("kind") == "http_preparation" and
+                              op["endpoint"] == "plugin")
+                body = json.loads(base64.b64decode(plugin["result"]["body_base64"]))
+                server = next(entry for entry in body["data"] if entry.get("id") == "fixture.server")
+                server["source"][field] = wrong
+                server["source"]["updating"] = True
+                plugin["result"]["body_base64"] = base64.b64encode(canonical(body)).decode()
+                raw = rebind_report(report, bindings)
+                self.assertRaisesRegex(ContractError, "final readiness response", validate_report, report, raw,
+                                      manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            a01 = next(case for case in report["cases"] if case["id"] == "A01")
+            a01["operations"].remove(next(op for op in a01["operations"] if op["kind"] == "server_launch"))
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "server launch", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            a01 = next(case for case in report["cases"] if case["id"] == "A01")
+            a01["operations"].remove(next(op for op in a01["operations"]
+                                          if op.get("kind") == "http_preparation" and op["endpoint"] == "plugin"))
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "integration before plugin|cover every inventory",
+                                  validate_report, report, raw, manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            a01 = next(case for case in report["cases"] if case["id"] == "A01")
+            ready = next(op for op in a01["operations"] if op.get("kind") == "http_preparation" and
+                         op["endpoint"] == "plugin")
+            response = json.loads(base64.b64decode(ready["result"]["body_base64"]))
+            response["location"]["directory"] = "/wrong/location"
+            ready["result"]["body_base64"] = base64.b64encode(canonical(response)).decode()
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "location/data envelope", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            a01 = next(case for case in report["cases"] if case["id"] == "A01")
+            ready = next(op for op in a01["operations"] if op.get("kind") == "http_preparation" and
+                         op["endpoint"] == "integration")
+            ready["result"]["status"] = 503
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "HTTP readiness request failed", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+    def test_all_discovered_physical_audit_rejects_omissions_and_false_results(self):
+        manifest = synthetic_fixture()
+        manifest_raw = canonical(manifest)
+        with tempfile.TemporaryDirectory() as directory:
+            evidence_path = os.path.join(directory, "tool-evidence.json")
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            self.assertTrue(validate_report(report, raw, manifest, manifest_raw, bindings, canonical(bindings)))
+            artifact = next(item for item in bindings["artifacts"] if item["id"] == "all-discovered-physical")
+
+            def rebind_audit(audit):
+                audit_raw = canonical(audit)
+                with open(artifact["path"], "wb") as stream:
+                    stream.write(audit_raw)
+                artifact["sha256"] = digest(audit_raw)
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            artifact = next(item for item in bindings["artifacts"] if item["id"] == "all-discovered-physical")
+            with open(artifact["path"], "rb") as stream:
+                audit = json.loads(stream.read())
+            audit["extra_processes"] = []
+            rebind_audit(audit)
+            self.assertRaisesRegex(ContractError, "does not exactly cover", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            artifact = next(item for item in bindings["artifacts"] if item["id"] == "all-discovered-physical")
+            with open(artifact["path"], "rb") as stream:
+                audit = json.loads(stream.read())
+            audit["processes"][0]["gone"] = False
+            rebind_audit(audit)
+            self.assertRaisesRegex(ContractError, "invalid/unclean resources", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            artifact = next(item for item in bindings["artifacts"] if item["id"] == "all-discovered-physical")
+            with open(artifact["path"], "rb") as stream:
+                audit = json.loads(stream.read())
+            selected_mapping = next(mapping for mapping in bindings["cases"][0]["processes"]
+                                    if mapping.get("role") == "cli")
+            selected = {"pid": selected_mapping["host"]["pid"],
+                        "start_identity": selected_mapping["host"]["start_identity"]}
+            selected_generation = (selected["pid"], selected["start_identity"])
+            independently_observed = {(item["pid"], item["start_identity"])
+                                      for item in audit["independently_observed"]}
+            physical_generations = {(item["host"]["pid"], item["host"]["start_identity"])
+                                    for item in audit["processes"]}
+            self.assertIn(selected_generation, independently_observed)
+            self.assertIn(selected_generation, physical_generations)
+            audit["independently_observed"] = [item for item in audit["independently_observed"]
+                                               if (item["pid"], item["start_identity"]) != selected_generation]
+            reported_generations = {(item["pid"], item["start_identity"])
+                                    for item in report["cleanup"]["processes"]}
+            remaining_observed = {(item["pid"], item["start_identity"])
+                                  for item in audit["independently_observed"]}
+            audit["sampling_missed"] = [{"pid": pid, "start_identity": start}
+                                        for pid, start in sorted(reported_generations - remaining_observed)]
+            self.assertNotIn(selected_generation, remaining_observed)
+            rebind_audit(audit)
+            self.assertRaisesRegex(ContractError, "mandatory independent observations", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+    def test_preparation_may_activate_only_frozen_server_markers_at_inventory_boundary(self):
+        manifest = synthetic_fixture()
+        manifest_raw = canonical(manifest)
+        with tempfile.TemporaryDirectory() as directory:
+            evidence_path = os.path.join(directory, "tool-evidence.json")
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            fixture = next(item for item in manifest["fixtures"] if item["case_id"] == "A01")
+            marker_path = "/sandbox/markers/s.json"
+            marker = canonical({"id": "fixture.server", "revision": "a", "options": {}})
+            self._set_snapshot_file(self._capture(report, "A01", 1)["after"], marker_path, None)
+            self._set_snapshot_file(self._capture(report, "A01", 2)["before"], marker_path, None)
+            self._set_snapshot_file(self._capture(report, "A01", 2)["after"], marker_path, None)
+            self._set_snapshot_file(self._capture(report, "A01", 3)["before"], marker_path, marker)
+            optional_observation = next(op for op in self._case(report, "A01")["operations"]
+                                        if op.get("kind") == "marker_wait" and op["id"] == "A01-01-marker-S")
+            optional_observation["observed_sha256"] = None
+            raw = rebind_report(report, bindings)
+            self.assertTrue(validate_report(report, raw, manifest, manifest_raw, bindings, canonical(bindings)))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            self._make_preparation_activation(report)
+            case = self._case(report, "A01")
+            case["operations"] = [op for op in case["operations"]
+                                  if not (op.get("kind") == "http_preparation" and op.get("capture_id") == "A01-03")]
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "readiness evidence does not cover", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            self._make_preparation_activation(report)
+            failed = next(op for op in self._case(report, "A01")["operations"]
+                          if op.get("kind") == "http_preparation" and op.get("capture_id") == "A01-03" and
+                          op.get("endpoint") == "plugin")
+            failed["result"]["status"] = 503
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "HTTP readiness request failed", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            self._make_preparation_activation(report)
+            wrong_capture = next(op for op in self._case(report, "A01")["operations"]
+                                 if op.get("kind") == "http_preparation" and op.get("capture_id") == "A01-03" and
+                                 op.get("endpoint") == "plugin")
+            wrong_capture["capture_id"] = "A01-02"
+            wrong_capture["id"] = "A01-02-ready-0001-plugin"
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "readiness evidence does not cover", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            case = self._case(report, "A01")
+            marker_path = "/sandbox/markers/s.json"
+            marker = canonical({"id": "fixture.server", "revision": "a", "options": {}})
+            self._set_snapshot_file(self._capture(report, "A01", 1)["after"], marker_path, None)
+            self._set_snapshot_file(self._capture(report, "A01", 2)["before"], marker_path, marker)
+            self._set_snapshot_file(self._capture(report, "A01", 2)["after"], marker_path, marker)
+            self._set_snapshot_file(self._capture(report, "A01", 3)["before"], marker_path, marker)
+            observation = next(op for op in case["operations"]
+                               if op.get("kind") == "marker_wait" and op["id"] == "A01-01-marker-S")
+            observation["observed_sha256"] = None
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "noninventory snapshot boundary changed", validate_report,
+                                  report, raw, manifest, manifest_raw, bindings, canonical(bindings))
+
+    def test_initial_inventory_preparation_may_create_only_expected_server_markers(self):
+        manifest = synthetic_fixture()
+        manifest_raw = canonical(manifest)
+        with tempfile.TemporaryDirectory() as directory:
+            evidence_path = os.path.join(directory, "tool-evidence.json")
+            for case_id, keys in (("L02", {"J", "TS"}), ("K01", {"J"}), ("K02", {"S"})):
+                report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+                fixture = next(item for item in manifest["fixtures"] if item["case_id"] == case_id)
+                first = self._capture(report, case_id, 1)
+                for package in fixture["packages"]:
+                    if package["key"] not in keys:
+                        continue
+                    path = f"/sandbox/markers/{package['key'].lower()}.json"
+                    marker = canonical({"id": package["id"], "revision": "a", "options": package["options"]})
+                    self._set_snapshot_file(first["before"], path, marker)
+                raw = rebind_report(report, bindings)
+                self.assertTrue(validate_report(report, raw, manifest, manifest_raw, bindings, canonical(bindings)))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            fixture = next(item for item in manifest["fixtures"] if item["case_id"] == "L02")
+            first = self._capture(report, "L02", 1)
+            package = fixture["packages"][0]
+            marker_path = f"/sandbox/markers/{package['key'].lower()}.json"
+            marker = canonical({"id": package["id"], "revision": "a", "options": package["options"]})
+            self._set_snapshot_file(first["before"], marker_path, marker)
+            self._case(report, "L02")["operations"] = [op for op in self._case(report, "L02")["operations"]
+                                                        if not (op.get("kind") == "http_preparation" and
+                                                                op.get("capture_id") == first["id"])]
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "readiness evidence does not cover", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            fixture = next(item for item in manifest["fixtures"] if item["case_id"] == "L02")
+            first = self._capture(report, "L02", 1)
+            package = fixture["packages"][0]
+            marker_path = f"/sandbox/markers/{package['key'].lower()}.json"
+            marker = canonical({"id": package["id"], "revision": "a", "options": package["options"]})
+            self._set_snapshot_file(first["before"], marker_path, marker)
+            wrong_capture = next(op for op in self._case(report, "L02")["operations"]
+                                 if op.get("kind") == "http_preparation" and op.get("capture_id") == first["id"] and
+                                 op.get("endpoint") == "plugin")
+            wrong_capture["capture_id"] = "L02-02"
+            wrong_capture["id"] = "L02-02-ready-0001-plugin"
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "readiness evidence does not cover", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            first = self._capture(report, "L02", 1)
+            package = next(item for item in fixture["packages"] if item["key"] == "J")
+            marker_path = f"/sandbox/markers/{package['key'].lower()}.json"
+            marker = canonical({"id": package["id"], "revision": "a", "options": package["options"]})
+            self._set_snapshot_file(first["before"], marker_path, marker)
+            failed = next(op for op in self._case(report, "L02")["operations"]
+                          if op.get("kind") == "http_preparation" and op.get("capture_id") == first["id"] and
+                          op.get("endpoint") == "plugin")
+            failed["result"]["status"] = 503
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "HTTP readiness request failed", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            for field, value in (("id", "fixture.wrong"), ("options", {"wrong": True}), ("revision", "b")):
+                report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+                fixture = next(item for item in manifest["fixtures"] if item["case_id"] == "L02")
+                first = self._capture(report, "L02", 1)
+                package = next(item for item in fixture["packages"] if item["key"] == "J")
+                payload = {"id": package["id"], "revision": "a", "options": package["options"]}
+                payload[field] = value
+                self._set_snapshot_file(first["before"], f"/sandbox/markers/{package['key'].lower()}.json",
+                                        canonical(payload))
+                raw = rebind_report(report, bindings)
+                self.assertRaisesRegex(ContractError, "initial preparation marker differs", validate_report,
+                                      report, raw, manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            fixture = next(item for item in manifest["fixtures"] if item["case_id"] == "L02")
+            first = self._capture(report, "L02", 1)
+            package = next(item for item in fixture["packages"] if item["key"] == "J")
+            marker_path = f"/sandbox/markers/{package['key'].lower()}.json"
+            marker = canonical({"id": package["id"], "revision": "a", "options": package["options"]})
+            self._set_snapshot_file(first["before"], marker_path, marker)
+            marker_file = next(item for item in first["before"]["files"] if item["path"] == marker_path)
+            marker_file["sha256"] = "0" * 64
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "snapshot bytes digest mismatch", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            frozen_k02 = next(item for item in manifest["fixtures"] if item["case_id"] == "K02")
+            first = self._capture(report, "K02", 1)
+            config = next(item for item in first["before"]["files"]
+                          if item["path"] == "/sandbox/config/opencode.json")
+            frozen_mode = next(item["mode"] for item in frozen_k02["files"]
+                               if item["sandbox_path"] == config["path"])
+            changed_mode = 0o600 if frozen_mode != 0o600 else 0o644
+            self.assertNotEqual(changed_mode, config["mode"])
+            self.assertNotEqual(changed_mode, frozen_mode)
+            config["mode"] = changed_mode
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "initial snapshot does not match frozen fixture input",
+                                  validate_report, report, raw, manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            first = self._capture(report, "K02", 1)
+            config = next(item for item in first["before"]["files"]
+                          if item["path"] == "/sandbox/config/opencode.json")
+            changed = b'{"plugins":["altered"]}\n'
+            config["bytes_base64"] = base64.b64encode(changed).decode()
+            config["sha256"] = digest(changed)
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "initial snapshot does not match frozen fixture input",
+                                  validate_report, report, raw, manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            first = self._capture(report, "K02", 1)
+            first["before"]["files"][0]["path"] = "/sandbox/unknown"
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "snapshot inventory mismatch", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            first = self._capture(report, "A01", 1)
+            fixture = next(item for item in manifest["fixtures"] if item["case_id"] == "A01")
+            package = next(item for item in fixture["packages"] if item["key"] == "S")
+            marker = canonical({"id": package["id"], "revision": "a", "options": package["options"]})
+            self._set_snapshot_file(first["before"], "/sandbox/markers/s.json", marker)
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "noninventory marker", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            first = self._capture(report, "A02", 1)
+            self._set_snapshot_file(first["before"], "/sandbox/markers/t-tui.json", b'{"evaluated":true}\n')
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "initial preparation created", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+    def test_snapshot_boundaries_compare_full_records_even_when_markers_activate(self):
+        manifest = synthetic_fixture()
+        manifest_raw = canonical(manifest)
+        with tempfile.TemporaryDirectory() as directory:
+            evidence_path = os.path.join(directory, "tool-evidence.json")
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            previous = self._capture(report, "U01", 2)["after"]
+            before = self._capture(report, "U01", 3)["before"]
+            config = next(item for item in before["files"] if item["path"] == "/sandbox/config/opencode.json")
+            previous_config = next(item for item in previous["files"]
+                                   if item["path"] == "/sandbox/config/opencode.json")
+            self.assertEqual({key: value for key, value in config.items() if key != "mode"},
+                             {key: value for key, value in previous_config.items() if key != "mode"})
+            self._change_mode(config)
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "snapshot boundary changed a configuration", validate_report,
+                                  report, raw, manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            previous = self._capture(report, "U01", 2)["after"]
+            before = self._capture(report, "U01", 3)["before"]
+            marker = next(item for item in before["files"]
+                          if item["path"] == "/sandbox/markers/s.json")
+            previous_marker = next(item for item in previous["files"]
+                                   if item["path"] == "/sandbox/markers/s.json")
+            self.assertEqual({key: value for key, value in marker.items() if key != "mode"},
+                             {key: value for key, value in previous_marker.items() if key != "mode"})
+            self._change_mode(marker)
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "existing marker", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            self._make_preparation_activation(report)
+            before = self._capture(report, "A01", 3)["before"]
+            config = next(item for item in before["files"] if item["path"] == "/sandbox/config/opencode.json")
+            self._change_mode(config)
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "snapshot boundary changed a configuration", validate_report,
+                                  report, raw, manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            marker_path = "/sandbox/markers/s.json"
+            self._set_snapshot_file(self._capture(report, "U01", 1)["after"], marker_path, None)
+            self._set_snapshot_file(self._capture(report, "U01", 2)["before"], marker_path,
+                                    canonical({"id": "fixture.server", "revision": "a", "options": {}}))
+            observation = next(op for op in self._case(report, "U01")["operations"]
+                               if op.get("kind") == "marker_wait" and op["id"] == "U01-01-marker-S")
+            observation["observed_sha256"] = None
+            marker = next(item for item in self._capture(report, "U01", 3)["before"]["files"]
+                          if item["path"] == marker_path)
+            self._change_mode(marker)
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "existing marker", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            self._make_preparation_activation(report)
+            changed_config = self._capture(report, "A01", 3)["before"]["files"]
+            config = next(item for item in changed_config if item["path"] == "/sandbox/config/opencode.json")
+            changed = b'{"plugins":["different"]}\n'
+            config["bytes_base64"] = base64.b64encode(changed).decode()
+            config["sha256"] = digest(changed)
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "configuration, existing marker, or undeclared path",
+                                  validate_report, report, raw, manifest, manifest_raw, bindings, canonical(bindings))
+
+            for field, value in (("id", "wrong.id"), ("options", {"wrong": True}), ("revision", "b")):
+                report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+                fixture = next(item for item in manifest["fixtures"] if item["case_id"] == "A01")
+                package = next(item for item in fixture["packages"] if item["key"] == "S")
+                server_marker_path = f"/sandbox/markers/{package['key'].lower()}.json"
+                baseline_marker = canonical({"id": package["id"], "revision": "a", "options": package["options"]})
+                self._make_preparation_activation(report)
+                before = self._capture(report, "A01", 3)["before"]
+                self.assertIn(server_marker_path, {item["path"] for item in before["files"]})
+                payload = json.loads(baseline_marker)
+                payload[field] = value
+                self.assertNotEqual(canonical(payload), baseline_marker)
+                self._set_snapshot_file(before, server_marker_path, canonical(payload))
+                raw = rebind_report(report, bindings)
+                self.assertRaisesRegex(ContractError, "prepared setup marker does not match", validate_report, report,
+                                      raw, manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            fixture = next(item for item in manifest["fixtures"] if item["case_id"] == "A01")
+            package = next(item for item in fixture["packages"] if item["key"] == "S")
+            server_marker_path = f"/sandbox/markers/{package['key'].lower()}.json"
+            baseline_marker = canonical({"id": package["id"], "revision": "a", "options": package["options"]})
+            self._make_preparation_activation(report)
+            previous_after = self._capture(report, "A01", 2)["after"]
+            following_before = self._capture(report, "A01", 3)["before"]
+            self.assertIn(server_marker_path, {item["path"] for item in previous_after["files"]})
+            self.assertIn(server_marker_path, {item["path"] for item in following_before["files"]})
+            self._set_snapshot_file(previous_after, server_marker_path, baseline_marker)
+            wrong_payload = json.loads(baseline_marker)
+            wrong_payload["options"] = {"changed": True}
+            wrong_existing = canonical(wrong_payload)
+            self.assertNotEqual(wrong_existing, baseline_marker)
+            self._set_snapshot_file(following_before, server_marker_path, wrong_existing)
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "existing marker", validate_report, report, raw,
+                                  manifest, manifest_raw, bindings, canonical(bindings))
+
+            report, raw, bindings, _ = synthetic_report_and_bindings(manifest, manifest_raw, evidence_path)
+            tui = self._case(report, "A02")
+            tui_path = "/sandbox/markers/t-tui.json"
+            self._set_snapshot_file(self._capture(report, "A02", 1)["after"], tui_path, None)
+            self._set_snapshot_file(self._capture(report, "A02", 2)["before"], tui_path, b'{"evaluated":true}\n')
+            raw = rebind_report(report, bindings)
+            self.assertRaisesRegex(ContractError, "noninventory snapshot boundary changed", validate_report,
+                                  report, raw, manifest, manifest_raw, bindings, canonical(bindings))
+
+    def _case(self, report, case_id):
+        return next(case for case in report["cases"] if case["id"] == case_id)
+
+    def _capture(self, report, case_id, number):
+        return self._case(report, case_id)["steps"][number - 1]
+
+    def _set_snapshot_file(self, snapshot, path, content):
+        item = next(file for file in snapshot["files"] if file["path"] == path)
+        item["mode"] = None if content is None else 420
+        item["bytes_base64"] = None if content is None else base64.b64encode(content).decode()
+        item["sha256"] = None if content is None else digest(content)
+
+    def _change_mode(self, item):
+        changed_mode = 0o600 if item["mode"] != 0o600 else 0o644
+        self.assertNotEqual(changed_mode, item["mode"])
+        item["mode"] = changed_mode
+
+    def _make_preparation_activation(self, report):
+        marker_path = "/sandbox/markers/s.json"
+        marker = canonical({"id": "fixture.server", "revision": "a", "options": {}})
+        self._set_snapshot_file(self._capture(report, "A01", 1)["after"], marker_path, None)
+        self._set_snapshot_file(self._capture(report, "A01", 2)["before"], marker_path, None)
+        self._set_snapshot_file(self._capture(report, "A01", 2)["after"], marker_path, None)
+        self._set_snapshot_file(self._capture(report, "A01", 3)["before"], marker_path, marker)
+        observation = next(op for op in self._case(report, "A01")["operations"]
+                           if op.get("kind") == "marker_wait" and op["id"] == "A01-01-marker-S")
+        observation["observed_sha256"] = None
+
     def _clear_add_marker(self, report, case_id, operation_id):
         case = next(case for case in report["cases"] if case["id"] == case_id)
         operation = next(op for op in case["operations"] if op["id"] == operation_id)
@@ -2157,6 +3083,15 @@ class PublicEvidenceTests(unittest.TestCase):
 def rebind_report(report, bindings):
     raw = canonical(report)
     bindings["report"]["sha256"] = digest(raw)
+    audit_artifact = next(artifact for artifact in bindings["artifacts"]
+                          if artifact.get("id") == "all-discovered-physical")
+    with open(audit_artifact["path"], "rb") as stream:
+        audit = json.loads(stream.read())
+    audit["report_sha256"] = digest(raw)
+    audit_raw = canonical(audit)
+    with open(audit_artifact["path"], "wb") as stream:
+        stream.write(audit_raw)
+    audit_artifact["sha256"] = digest(audit_raw)
     return raw
 
 
