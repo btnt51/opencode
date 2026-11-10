@@ -7,7 +7,7 @@ Only accepted scoped qualifications may establish behavior, not this worklist.
 | Nodes | Accepted handlers | Remaining profiles |
 | --- | --- | --- |
 | Root | none | Default/TUI, server selection, config/env/defaults, valid flags/positionals |
-| auth and list/login/logout/switch | none | Credentials, selection, interactive/noninteractive, failures |
+| auth and list/login/logout/switch | fixed88cases/93CLI source-local owned-fixture profile;86servers/397HTTP | Other auth/config/env/channel/platform/legacy profiles and native Rust parity |
 | debug and agents/config | none | Valid handlers and config resolution |
 | debug paths | fixed local10selectors/env/DB; eight channel DB filenames | Other selector/channel/env/platform combinations |
 | mcp and add/auth/list/logout | none | Config, cardinalities, transport/auth/errors |
@@ -39,3 +39,12 @@ covers355generations and3051paths, with45sampled auxiliary misses disclosed.
 See `rust-m0r1-plugin-v14-qualification.json` and replay notes. Initial cold-start
 inventory race and all remaining profiles stay open. Full CLI/M0/native Rust
 parity are not accepted by this qualification.
+
+M0-R1-CLI-AUTH v1.5 is accepted2026-11-10 for its fixed88case/93CLI/86server/
+397HTTP source-local profile,17/17 independent tests and final review CLEAR.
+Artifact rejection coverage includes72required-member omission variants,
+9encoding/JSON variants and2nested-inventory variants with later same-case
+failure preservation. Physical audit verifies465union generations and4538paths
+absent, with external matches for267mandatory and9auxiliary mappings; sampling
+is not exhaustive. See [Auth status](rust-m0r1-auth-status.md) and its qualification/replay.
+Other auth profiles, native Rust parity, full CLI and full M0 stay open.
