@@ -16,7 +16,10 @@
 - Регрессия прежних native agent/HTTP путей: 56/56 за 596.661s; запуск
   предшествует последним добавлениям только в opt-in TUI API.
 - Read-only review v1.3/v1.4: CLEAR.
-- Живой OpenRouter smoke этого интерфейса пока не выполнен.
+- Живой OpenRouter smoke: PASS, реальный TUI показал RUST_TUI_LIVE_OK;
+  один text-only prompt на mistralai/mistral-nemo по свежему каталогу.
+  [Проверяемый отчёт](evidence/rust-tui-mvp/openrouter-live.json),
+  [экран TUI](evidence/rust-tui-mvp/openrouter-live-screen.txt).
 
 Логи сохранены в `rust/target/qualification/rust-tui-*.log` основного дерева.
 Предыдущие неуспешные прогоны не объявлены успешными.
@@ -38,9 +41,9 @@ OPENCODE_RUST_BIN=/home/btnt51/ai/opencode/rust/target/release/opencode-rust \
 
 TUI-4 полностью не закрыт: история и продолжение после рестарта проверены через
 публичный HTTP, но повторное открытие истории самим TUI требует отдельного
-подтверждения. Также остаются live smoke, пагинация/порядок выборки message history,
+подтверждения. Также остаются пагинация/порядок выборки message history,
 аварийное согласование UI-проекций с native history. Файловые инструменты, shell,
 MCP и полный набор плагинов не входят в этот первый текстовый сценарий.
 
 Следующая задача: подтвердить повторное открытие сессии в production TUI,
-включая правильный порядок сообщений, затем отдельный live smoke.
+включая правильный порядок сообщений, затем зафиксировать приёмку текстового MVP.
