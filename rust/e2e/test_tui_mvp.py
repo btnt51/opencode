@@ -449,7 +449,7 @@ class TuiMvpTests(unittest.TestCase):
         self.assertEqual({event["data"]["assistantMessageID"] for event in deltas}, {assistant_id})
         self.assertTrue(any(event.get("type") == "session.step.started" and
                             event["data"].get("assistantMessageID") == assistant_id for event in events))
-        status, page = app.call("GET", f"/api/session/{session['id']}/message")
+        status, page = app.call("GET", f"/api/session/{session['id']}/message?limit=20&order=asc")
         self.assertEqual(status, 200)
         assistant = next(item for item in page["data"] if item.get("type") == "assistant")
         self.assertEqual(assistant["id"], assistant_id)
@@ -512,11 +512,11 @@ class TuiMvpTests(unittest.TestCase):
         watch.collect(lambda event: event.get("type") == "server.connected", timeout=3)
         app.call("POST", f"/api/session/{session['id']}/prompt", {"text": "hello"})
         watch.collect(lambda event: event.get("type") == "session.execution.succeeded", timeout=8)
-        before = app.call("GET", f"/api/session/{session['id']}/message")[1]["data"]
+        before = app.call("GET", f"/api/session/{session['id']}/message?limit=20&order=asc")[1]["data"]
         app.stop()
         restarted = App(self, app.provider, root=app.root)
         self.apps.append(restarted)
-        after = restarted.call("GET", f"/api/session/{session['id']}/message")[1]["data"]
+        after = restarted.call("GET", f"/api/session/{session['id']}/message?limit=20&order=asc")[1]["data"]
         self.assertEqual([item["id"] for item in before], [item["id"] for item in after])
         self.assertEqual(restarted.call("GET", f"/api/session/{session['id']}")[1]["data"]["id"], session["id"])
         previous = len(restarted.provider.requests)
@@ -751,6 +751,207 @@ class TuiMvpTests(unittest.TestCase):
                     process.wait(timeout=2)
             os.close(master)
             proxy.close()
+            scratch.cleanup()
+
+    def test_tui_restart_reopens_history_and_continues(self):
+        provider = Provider()
+        provider.mode = "demo"
+        app = self.app(provider)
+        scratch = tempfile.TemporaryDirectory(prefix="rust-tui-reopen-")
+        self.addCleanup(scratch.cleanup)
+        scratch_root = Path(scratch.name)
+        answer_first = "Rust TUI demo: REOPEN_FIRST"
+        answer_second = "Rust TUI demo: REOPEN_SECOND"
+
+        def launch(server_url=None, session_id=None, prompt=None):
+            master, slave = pty.openpty()
+            import fcntl
+            import struct
+            import termios
+            fcntl.ioctl(master, termios.TIOCSWINSZ, struct.pack("HHHH", 24, 80, 0, 0))
+            env = os.environ.copy()
+            env.update({"OPENCODE_PASSWORD": TOKEN, "OPENCODE_TUI_ENTRY": os.environ["OPENCODE_TUI_ENTRY"],
+                        "OPENCODE_TUI_CWD": os.environ["OPENCODE_TUI_CWD"],
+                        "OPENCODE_TEST_HOME": str(scratch_root / "home"),
+                        "XDG_CONFIG_HOME": str(scratch_root / "config"),
+                        "XDG_DATA_HOME": str(scratch_root / "data"),
+                        "XDG_STATE_HOME": str(scratch_root / "state"),
+                        "XDG_CACHE_HOME": str(scratch_root / "cache"), "TERM": "xterm-256color"})
+            env.pop("OPENROUTER_API_KEY", None)
+            command = [os.environ["OPENCODE_BUN"], "--no-env-file"]
+            preload = os.environ.get("OPENCODE_TUI_PRELOAD")
+            if preload:
+                command.extend(["--preload", preload])
+            command.extend([env["OPENCODE_TUI_ENTRY"], "--server", server_url or app.base])
+            if session_id:
+                command.extend(["--session", session_id])
+            if prompt:
+                command.extend(["--prompt", prompt])
+            process = subprocess.Popen(command, cwd=env["OPENCODE_TUI_CWD"], env=env, stdin=slave, stdout=slave,
+                                       stderr=slave, start_new_session=True, close_fds=True)
+            os.close(slave)
+            screen = pyte.Screen(80, 24)
+            stream = pyte.Stream(screen)
+            decoder = codecs.getincrementaldecoder("utf-8")("replace")
+            selector = selectors.DefaultSelector()
+            selector.register(master, selectors.EVENT_READ)
+            return process, master, screen, stream, decoder, selector
+
+        def read_terminal(master, screen, stream, decoder, selector, answered):
+            if not selector.select(0.1):
+                return
+            try:
+                data = os.read(master, 4096)
+            except OSError:
+                return
+            answer_terminal_queries(master, data, answered)
+            stream.feed(decoder.decode(data))
+
+        def stop_tui(process, master):
+            if process.poll() is None:
+                try:
+                    os.killpg(process.pid, signal.SIGTERM)
+                    process.wait(timeout=2)
+                except (ProcessLookupError, subprocess.TimeoutExpired):
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    process.wait(timeout=2)
+            os.close(master)
+
+        first_watch = app.watch()
+        self.addCleanup(first_watch.close)
+        first_watch.collect(lambda event: event.get("type") == "server.connected", timeout=3)
+        first_session = app.create(title="reopen history")
+        first = launch(session_id=first_session["id"], prompt="REOPEN_FIRST")
+        first_process, first_master, first_screen, first_stream, first_decoder, first_selector = first
+        first_answered = set()
+        first_events = []
+        first_succeeded = False
+        first_deadline = time.monotonic() + min(120, max(1, int(os.environ.get("OPENCODE_TUI_TEST_TIMEOUT", "60"))))
+        try:
+            while time.monotonic() < first_deadline:
+                read_terminal(first_master, first_screen, first_stream, first_decoder, first_selector, first_answered)
+                visible = "\n".join(first_screen.display)
+                while True:
+                    try:
+                        event = first_watch.items.get_nowait()
+                    except queue.Empty:
+                        break
+                    if not isinstance(event, Exception):
+                        first_events.append(event)
+                first_succeeded = any(event.get("type") == "session.execution.succeeded" for event in first_events)
+                if answer_first in visible and first_succeeded:
+                    break
+            self.assertIn(answer_first, "\n".join(first_screen.display), "first real TUI prompt did not render its answer")
+            self.assertTrue(first_succeeded, "first real TUI prompt had no successful execution event")
+            first_admissions = [event for event in first_events if event.get("type") == "session.inbox.enqueued" and
+                                event.get("data", {}).get("item", {}).get("payload", {}).get("text") == "REOPEN_FIRST"]
+            self.assertEqual(len(first_admissions), 1)
+            self.assertEqual(len(provider.requests), 1)
+            session_id = first_admissions[0]["data"]["sessionID"]
+            self.assertEqual(session_id, first_session["id"])
+            self.assertEqual(len([event for event in first_events if event.get("type") == "session.created"]), 1)
+        finally:
+            stop_tui(first_process, first_master)
+            first_watch.close()
+
+        def read_messages(order=None):
+            query = "limit=20" if order is None else "limit=20&order=" + order
+            status, page = app.call("GET", f"/api/session/{session_id}/message?{query}")
+            self.assertEqual(status, 200)
+            self.assertIn("data", page)
+            self.assertIn("cursor", page)
+            return page
+
+        asc = read_messages("asc")["data"]
+        desc = read_messages("desc")["data"]
+        default = read_messages()["data"]
+        self.assertEqual([item["id"] for item in desc], [item["id"] for item in reversed(asc)])
+        self.assertEqual([item["id"] for item in default], [item["id"] for item in desc])
+        self.assertEqual(app.call("GET", f"/api/session/{session_id}/message?order=invalid")[0], 400)
+        self.assertEqual(app.call("GET", f"/api/session/{session_id}/message", token="wrong")[0], 401)
+        self.assertEqual(app.call("GET", "/api/session/unknown/message")[0], 404)
+        original_ids = [item["id"] for item in asc]
+        original_values = [(item.get("type"), item.get("text") if item.get("type") == "user" else
+                            "".join(part.get("text", "") for part in item.get("content", []))) for item in asc]
+        self.assertEqual([item.get("type") for item in asc], ["user", "assistant"])
+        self.assertEqual(asc[0]["text"], "REOPEN_FIRST")
+        self.assertEqual("".join(part.get("text", "") for part in asc[1]["content"]), answer_first)
+
+        app.stop()
+        restarted = App(self, app.provider, root=app.root)
+        self.apps.append(restarted)
+        reopened = restarted.call("GET", f"/api/session/{session_id}/message?limit=20&order=asc")[1]["data"]
+        self.assertEqual([item["id"] for item in reopened], original_ids)
+        reopened_values = [(item.get("type"), item.get("text") if item.get("type") == "user" else
+                            "".join(part.get("text", "") for part in item.get("content", []))) for item in reopened]
+        self.assertEqual(reopened_values, original_values)
+
+        second_watch = restarted.watch()
+        self.addCleanup(second_watch.close)
+        second_watch.collect(lambda event: event.get("type") == "server.connected", timeout=3)
+        second = launch(server_url=restarted.base, session_id=session_id)
+        second_process, second_master, second_screen, second_stream, second_decoder, second_selector = second
+        second_answered = set()
+        second_events = []
+        answer = False
+        second_deadline = time.monotonic() + min(120, max(1, int(os.environ.get("OPENCODE_TUI_TEST_TIMEOUT", "60"))))
+        try:
+            while time.monotonic() < second_deadline:
+                read_terminal(second_master, second_screen, second_stream, second_decoder, second_selector, second_answered)
+                rows = second_screen.display
+                visible = "\n".join(rows)
+                user_position = visible.find("REOPEN_FIRST")
+                assistant_position = visible.find(answer_first)
+                if user_position >= 0 and assistant_position > user_position:
+                    break
+                if second_process.poll() is not None:
+                    self.fail("reopened TUI exited before showing committed history")
+            self.assertGreaterEqual(user_position, 0, "reopened transcript did not render the original user message")
+            self.assertGreater(assistant_position, user_position, "reopened transcript did not render user before assistant")
+            os.write(second_master, b"REOPEN_SECOND\r")
+            terminal_success = False
+            while time.monotonic() < second_deadline:
+                read_terminal(second_master, second_screen, second_stream, second_decoder, second_selector, second_answered)
+                if answer_second in "\n".join(second_screen.display):
+                    answer = True
+                while True:
+                    try:
+                        event = second_watch.items.get_nowait()
+                    except queue.Empty:
+                        break
+                    if not isinstance(event, Exception):
+                        second_events.append(event)
+                terminal_success = any(event.get("type") == "session.execution.succeeded" for event in second_events)
+                if answer and terminal_success:
+                    break
+            self.assertTrue(answer, "reopened TUI did not render the continuation answer")
+            self.assertTrue(terminal_success, "continuation had no successful execution event")
+            admissions = [event for event in second_events if event.get("type") == "session.inbox.enqueued" and
+                          event.get("data", {}).get("sessionID") == session_id and
+                          event.get("data", {}).get("item", {}).get("payload", {}).get("text") == "REOPEN_SECOND"]
+            executions = [event for event in second_events if event.get("type") == "session.execution.started" and
+                          event.get("data", {}).get("sessionID") == session_id]
+            terminals = [event for event in second_events if event.get("type") in (
+                "session.execution.succeeded", "session.execution.failed", "session.execution.interrupted") and
+                event.get("data", {}).get("sessionID") == session_id]
+            self.assertEqual(len(admissions), 1)
+            self.assertEqual(len(executions), 1)
+            self.assertEqual([event.get("type") for event in terminals], ["session.execution.succeeded"])
+            self.assertEqual(len(provider.requests), 2)
+            after = restarted.call("GET", f"/api/session/{session_id}/message?limit=20&order=asc")[1]["data"]
+            self.assertEqual([item["id"] for item in after[:len(original_ids)]], original_ids)
+            after_values = [(item.get("type"), item.get("text") if item.get("type") == "user" else
+                             "".join(part.get("text", "") for part in item.get("content", [])))
+                            for item in after[:len(original_ids)]]
+            self.assertEqual(after_values, original_values)
+            self.assertEqual(after[len(original_ids)]["text"], "REOPEN_SECOND")
+            self.assertEqual("".join(part.get("text", "") for part in after[len(original_ids) + 1]["content"]), answer_second)
+        finally:
+            stop_tui(second_process, second_master)
+            second_watch.close()
             scratch.cleanup()
 
 

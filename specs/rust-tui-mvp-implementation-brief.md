@@ -97,3 +97,20 @@ Existing local getters: agent.current(), model.ready, model.catalogReady,
 model.selection(), model.available(selection). model.ready covers local prefs
 only. Prevent premature submission reactively before consuming sent flag.
 PromptRef.submit() is void; do not widen interfaces or assume return success.
+
+## Analyst addendum v1.5 — TUI-4 real restart/reopen
+
+After a real TUI prompt REOPEN_FIRST completes, restart same nativeDB/directory,
+launch real TUI --session ID, verify chronological committed user/assistant pair,
+then submit REOPEN_SECOND once and see its answer. Original message IDs/content
+remain unchanged; public observations prove exactly one continuation admission/
+execution. Use VT viewport and HTTP only, never storage queries.
+
+GET /api/session/:id/message ordering: order=asc oldestfirst; order=desc newest
+first; omittedorder defaults desc matching publicserver; invalidorder400. Follow
+committed sequence, not lexicalIDs/timestamps. Same data/cursor wire envelope,
+auth/unknownsession unchanged. Corpus uses limit20, no paginationexpansion.
+Existing tests requiring chronology must explicitly request order=asc. Update
+testplan before writing. Existing default/delayed --prompt tests unchanged.
+
+Existing tui_api.rs ownership suffices. Clientrequests desc and reverses page; current adapterignoresorder. Launcheronly if demonstratedreopen defect, no TUI edits.

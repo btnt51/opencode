@@ -85,6 +85,42 @@ impl Api {
             )
             .is_ok()
     }
+    fn deliver_user(&self, sid: &str, id: &str) -> bool {
+        let raw = self
+            .db
+            .lock()
+            .unwrap()
+            .query_row(
+                "SELECT data FROM tui_items WHERE id=? AND session=?",
+                params![id, sid],
+                |row| row.get::<_, String>(0),
+            )
+            .optional();
+        let value = match raw {
+            Ok(Some(raw)) => match serde_json::from_str::<Value>(&raw) {
+                Ok(value) => value,
+                Err(_) => return false,
+            },
+            Ok(None) => return true,
+            Err(_) => return false,
+        };
+        let message =
+            json!({"id":id,"type":"user","time":value["time"],"text":value["payload"]["text"]});
+        match self.db.lock().unwrap().execute(
+            "INSERT OR IGNORE INTO tui_messages VALUES (?,?,?)",
+            params![id, sid, message.to_string()],
+        ) {
+            Ok(0) => true,
+            Ok(_) => {
+                self.event(
+                    "session.inbox.delivered",
+                    json!({"sessionID":sid,"inboxID":id}),
+                );
+                true
+            }
+            Err(_) => false,
+        }
+    }
     pub(super) fn native_event(&self, event: &Value) {
         let Some(sid) = event["sessionID"].as_str() else {
             return;
@@ -93,31 +129,22 @@ impl Api {
             "inbox.promoted" => {
                 if let Some(items) = event["itemIDs"].as_array() {
                     for item in items {
-                        self.event(
-                            "session.inbox.delivered",
-                            json!({"sessionID":sid,"inboxID":item}),
-                        );
                         if let Some(id) = item.as_str() {
-                            let raw = self
-                                .db
-                                .lock()
-                                .unwrap()
-                                .query_row("SELECT data FROM tui_items WHERE id=?", [id], |r| {
-                                    r.get::<_, String>(0)
-                                })
-                                .optional()
-                                .ok()
-                                .flatten();
-                            if let Some(raw) = raw {
-                                if let Ok(v) = serde_json::from_str::<Value>(&raw) {
-                                    if !self.save_message(sid,json!({"id":id,"type":"user","time":v["time"],"text":v["payload"]["text"]})) { self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}})); return; }
-                                }
+                            if !self.deliver_user(sid, id) {
+                                self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
+                                return;
                             }
                         }
                     }
                 }
             }
             "execution.started" => {
+                if let Some(id) = event["itemID"].as_str() {
+                    if !self.deliver_user(sid, id) {
+                        self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}}));
+                        return;
+                    }
+                }
                 self.event("session.execution.started", json!({"sessionID":sid}));
                 let mid = self.id("msg");
                 let started = now();
@@ -530,10 +557,17 @@ async fn session_route(
             reply(200, json!({"data":[]}))
         }
         ("GET", "message") => {
+            let params = reqwest::Url::parse(&format!("http://localhost/?{query}")).unwrap();
+            let order = params.query_pairs().find(|(key, _)| key == "order");
+            let sql = match order.as_ref().map(|(_, value)| value.as_ref()) {
+                Some("asc") => "SELECT data FROM tui_messages WHERE session=? ORDER BY rowid ASC",
+                None | Some("desc") => {
+                    "SELECT data FROM tui_messages WHERE session=? ORDER BY rowid DESC"
+                }
+                _ => return failure(400, "Invalid message order"),
+            };
             let db = api.db.lock().unwrap();
-            let Ok(mut stmt) =
-                db.prepare("SELECT data FROM tui_messages WHERE session=? ORDER BY rowid")
-            else {
+            let Ok(mut stmt) = db.prepare(sql) else {
                 return failure(503, "Storage unavailable");
             };
             let Ok(rows) = stmt.query_map([sid], |r| r.get::<_, String>(0)) else {
