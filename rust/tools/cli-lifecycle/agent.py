@@ -69,7 +69,7 @@ def cli(request):
     reap()
     return results
 
-def http(request):
+def request_http(request):
     started=time.monotonic();status=None;headers=[];body=b'';error=None;connection=None
     try:
         parsed=urlsplit(request['url'])
@@ -92,7 +92,7 @@ for line in sys.stdin:
     try:
         request=json.loads(line);reap()
         if request['action']=='cli':result=cli(request)
-        elif request['action']=='http':result=http(request['request'])
+        elif request['action']=='http':result=request_http(request['request'])
         elif request['action']=='fixture':
             code="import socket,time;s=socket.socket();s.bind(('127.0.0.1',41001));s.listen(1);print('ready',flush=True);time.sleep(600)"
             child=subprocess.Popen(['/usr/bin/python3','-I','-B','-c',code],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
