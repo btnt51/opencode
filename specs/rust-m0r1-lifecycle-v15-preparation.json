@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "task": "M0-R1-CLI-LIFECYCLE",
+  "contract": "v1.5 + evidence clarification",
+  "scope": "readiness only; new genuine capture mandatory",
+  "cases_expected": 32,
+  "cli_children_expected": 130,
+  "preparation_checks_passed": 16,
+  "skipped": 0,
+  "protected_paths": 58,
+  "old_v14_captures_reinterpreted": false,
+  "source_sha256": {
+    "rust/tools/probe-cli-lifecycle.ts": "f7378451a691da0f1a8056f206fcaba49f27ae0ce77ad7b4445ee96964910517",
+    "rust/tools/cli-lifecycle/agent.py": "2b60943a5c4b44d1b0e15343fb46215a039450298a69c7ea78828a8c1d403b3a",
+    "rust/tools/cli-lifecycle/artifacts.ts": "66a170e98f8157659ff973bb48020fd8de68ade0f1e415125880ef416e296c14",
+    "rust/tools/cli-lifecycle/build-worker.ts": "2730a9c8fa0d3012dd147cccb930cc2ed1549eabc3243246afdc4b765119a9ee",
+    "rust/tools/cli-lifecycle/capture.py": "5f477a7b09b012150e5fed2ecf7402a43719bb9fe85796424b80141aa39ba249",
+    "rust/tools/cli-lifecycle/configuration.ts": "426949cbe39925a7072fa86561d8ab94ef4630a644599bd873ef5768ab17d159",
+    "rust/tools/cli-lifecycle/controller.ts": "e4075fe9ef0597d5082982172f545a55bc55bbf8bf910ccddc1c933ad6d4f25d",
+    "rust/tools/cli-lifecycle/identity.ts": "8fc83d675e383e0d0005482fb63e0e232b720b674e0fcb6b27a1ab0ea10eeb81",
+    "rust/tools/cli-lifecycle/net-launch.py": "98a04a4a4d8075240394839303a49475acdc033bfa6b3e8be6c34c1e2852ceb7",
+    "rust/tools/cli-lifecycle/supervisor.py": "89fc5b3937112d63cc41d210f760f3acf91fb7f216845cca959117351e20a2f5"
+  },
+  "tester_sha256": "d2d624408703e13143203cb135c79e66a383d3d0eded53f902c0dbd8e729715d",
+  "evidence_sha256": {
+    "m0r1-lifecycle-runtime-v15-production-frozen-r1.json": "188a9103251461278e79318aece7c786c4aae54bdb60c290de22de27aee7d7e4",
+    "m0r1-lifecycle-runtime-v15-oracle-frozen-r2.json": "ae29f81e3de4b1077991ac7847b228b97eb4a9b7eb7dd622f81b86867a48f4bc",
+    "m0r1-lifecycle-runtime-v15-preserved-r1.json": "2ab64b3a1d4cbe9c073297d6e5550695735b6a08564a8dbc3e0b68d48a314d3f",
+    "m0r1-lifecycle-runtime-v15-static-r1.exit.json": "a20d01426182bb0ddf64d5e2314fb49b05b0c87d7976a4cbfbdb8740cd8a057a",
+    "m0r1-lifecycle-runtime-v15-prefix-r2.exit.json": "75a23cc61367188b90ae2a4cf9c1cb8ff156424dfc643b8a329a2991d3a5078a"
+  },
+  "owned_fixture_audit_helper_sha256": "2268671ffc62ca6581bfe351abf14a9c400cedccb1d6a41229972b1d075cc25a",
+  "review": "CLEAR for preparation commit and new isolated32/130v1.5recapture",
+  "required_final_evidence": [
+    "new complete genuine32/130report",
+    "full independent validation",
+    "source/artifact byte preservation",
+    "host generation/namespace mapping",
+    "physical cleanup/reaping audit",
+    "actual mount provenance mapping L09 namespace directory to removed owned host backing path"
+  ],
+  "qualified": {
+    "preparation": true,
+    "genuine_v15_runtime": false,
+    "full_cli": false,
+    "full_m0": false,
+    "rust_cli_parity": false
+  }
+}
