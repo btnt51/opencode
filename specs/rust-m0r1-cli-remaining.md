@@ -1,5 +1,7 @@
 # M0-R1 CLI remaining obligations
 
+**Priority update, 2026-11-11:** active work is [TUI-1–4](rust-mvp-tui.md). This CLI baseline backlog is deferred, including unaccepted debug-startup. Its earlier next-step instructions below are historical.
+
 Current executable breakdown: [M0.01–M0.30](rust-migration-tasks.md), reviewed
 2026-11-11. The first pending result is acceptance of debug early-startup;
 its latest independent-test corrections have not been rerun or finally reviewed.

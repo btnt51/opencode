@@ -1,5 +1,7 @@
 # Full M0 closure ledger — 2026-11-09
 
+**Priority update, 2026-11-11:** the user selected [retained TUI on Rust](rust-mvp-tui.md) as the first usable deliverable. Full M0 remains required for full parity, but no longer blocks the experimental MVP. Debug-startup work is preserved and deferred; the previous resume queue below is historical.
+
 ## Current navigation — 2026-11-11
 
 The executable worklist is now [M0.01–M0.65](rust-migration-tasks.md), covering
