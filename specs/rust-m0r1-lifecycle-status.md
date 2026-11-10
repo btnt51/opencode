@@ -33,3 +33,18 @@ Durable readiness evidence: rust-m0r1-lifecycle-runtime-preparation.json.
 Next: execute all32 scenarios/130 children; independently validate actual report,
 host-generation mapping, artifact bytes and cleanup; review/commit acceptance.
 No new native M3 features or another migration domain are started by this block.
+
+## Genuine runtime attempts
+
+Preparation was committed in continuationc42a784573/roote2af7deaf6.
+RUN-r1 preserved2cases/9CLIattempts but source preload resolution failed.
+A canonical already-frozen preload path and private read-only dependency aliases
+corrected source startup without changing baseline/config/identity/builds.
+Affected review cleared it and preparation checks remained15/15PASS.
+RUN-r2 then started the genuine source service successfully (CLI exit0/URL),
+but capture failed before its first HTTP result. Analyst is rechecking that
+runtime failure before another correction. Neither incomplete attempt qualifies
+the32/130 matrix. Source/dependency/native/artifact bytes remained unchanged.
+Both cleanup/mapping audits passed; details and immutable raw evidence hashes
+are retained in rust-m0r1-lifecycle-runtime-attempts.json. Original raw failures
+remain archived and the independent oracle is unchanged.
