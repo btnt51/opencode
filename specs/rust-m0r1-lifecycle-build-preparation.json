@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "task": "M0-R1-CLI-LIFECYCLE",
+  "scope": "preflight and authentic offline BUILD preparation only",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "build_configuration_sha256": "b379e6023de5215a6987ca205a7b331b1f3cb0fa0f1c725625e6fed5541ebbea",
+  "artifact_manifest": {
+    "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-lifecycle-artifacts-r1/manifest.json",
+    "sha256": "1f9ff8fdc3c998dabe06f8ff1e47ff884f5abfaf724ffdd3e75f26e6a4ec9b87"
+  },
+  "builds": [
+    {
+      "id": "BUILD:a",
+      "artifact": {
+        "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-lifecycle-artifacts-r1/a/opencode",
+        "sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+        "size": 186960168,
+        "mode": 493
+      },
+      "consumed_inputs": 3888,
+      "workspace_git_bound": 1350,
+      "plugins": 5
+    },
+    {
+      "id": "BUILD:b",
+      "artifact": {
+        "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-lifecycle-artifacts-r1/b/opencode",
+        "sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+        "size": 186960168,
+        "mode": 493
+      },
+      "consumed_inputs": 3888,
+      "workspace_git_bound": 1350,
+      "plugins": 5
+    }
+  ],
+  "independent_tests": {
+    "prefix_passed": 8,
+    "build_passed": 9,
+    "skipped": 0
+  },
+  "controls_passed": 13,
+  "cleanup": {
+    "same_host_pid_namespace": "pid:[4026531836]",
+    "paths_checked": 1082,
+    "generations_checked": 17,
+    "all_absent": true
+  },
+  "preserved_accepted_paths": 45,
+  "evidence_sha256": {
+    "m0r1-lifecycle-preflight-r3.report.json": "beb5a4c9da7f08e8493926f2de434cbfc24badc3a2ed1eb105d6169d2d7946a6",
+    "m0r1-lifecycle-preflight-r3-cleanup-audit.json": "724de3334aff0073f46b897f9345bf39e5ec0cb4158f60ef5decdd9f00cdca50",
+    "m0r1-lifecycle-build-r1.report.json": "5079fa4d09f78647ab4a90c375026957f43acbf1e7dc2233b5d24ef8202916d9",
+    "m0r1-lifecycle-build-r1-root-audit.json": "c027b8e8b0ead96b8e49f1dd6174908999c6ec6e1b1eaae40cb902df22a051de",
+    "m0r1-lifecycle-build-r2.report.json": "97c1c3f0eca3deed08c85492b6b2ecf016b9ed3d01e653aa13fc0bbbcf787e5e",
+    "m0r1-lifecycle-build-r2-root-audit.json": "8da1af14e6331334b8f648ea32c8b50fb06550acf3351f1145cbe24ebb0bb97a",
+    "m0r1-lifecycle-build-r2-inputs-audit.json": "d84df3a5fd9bac19753a1f5a6f57297f364d00d44fcf8a8e601480325299d54b",
+    "m0r1-lifecycle-static-r4.exit.json": "a8732d53c6e67a944002f828566fbd9d5ea925b91b64ea5ae87de4639b804772",
+    "m0r1-lifecycle-independent-prefix-r3.exit.json": "c3f11614593d64e3458f51dd45ee30b94752c72ce76df18cdff145370e1b859b",
+    "m0r1-lifecycle-independent-build-r1.exit.json": "61a28c735d306a96f16311ce9b1bb1c8807da3fa0a139b0a7143165073d244e0",
+    "m0r1-lifecycle-build-production-frozen-r6.json": "ef9b3ae4a48a421ac610db4ddf1e79cbc58013fe1809202648dd3413c4c68841",
+    "m0r1-lifecycle-build-oracle-frozen-r2.json": "f9bb56d11ed411e7e692bb5d070dd638d977121e3623f4abf2c72a2f74242025"
+  },
+  "production_sha256": {
+    "rust/tools/probe-cli-lifecycle.ts": "f7378451a691da0f1a8056f206fcaba49f27ae0ce77ad7b4445ee96964910517",
+    "rust/tools/cli-lifecycle/build-worker.ts": "2730a9c8fa0d3012dd147cccb930cc2ed1549eabc3243246afdc4b765119a9ee",
+    "rust/tools/cli-lifecycle/configuration.ts": "426949cbe39925a7072fa86561d8ab94ef4630a644599bd873ef5768ab17d159",
+    "rust/tools/cli-lifecycle/controller.ts": "91d6928b8c1da27173b1e48a25aadccaf8c94c3d35ef318636e9f4c8a3221624",
+    "rust/tools/cli-lifecycle/identity.ts": "8fc83d675e383e0d0005482fb63e0e232b720b674e0fcb6b27a1ab0ea10eeb81",
+    "rust/tools/cli-lifecycle/net-launch.py": "98a04a4a4d8075240394839303a49475acdc033bfa6b3e8be6c34c1e2852ceb7",
+    "rust/tools/cli-lifecycle/supervisor.py": "66818fcc75bb214e4a6e4f4e29f3c46ca01aee6ec7f1e46f42ac4a05176bf082"
+  },
+  "tester_sha256": "9f0e5c9116ec2d1c6fe45d19e37aabf2efb7ccc3b7c256190176bad6102608bf",
+  "qualified": {
+    "build_preparation": true,
+    "runtime_lifecycle": false,
+    "full_cli": false,
+    "full_m0": false,
+    "rust_cli_parity": false
+  },
+  "remaining": [
+    "Implement persistent runtime scenario controller and strict nested artifact validation",
+    "Complete independent runtime oracle for32scenarios/130CLIchildren",
+    "Execute and adjudicate actual runtime matrix",
+    "Review and commit lifecycle acceptance separately"
+  ]
+}
