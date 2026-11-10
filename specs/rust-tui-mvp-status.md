@@ -1,49 +1,58 @@
-# Rust TUI: первый работающий текстовый сценарий
+# Rust TUI MVP: текстовый сценарий принят
 
-11 ноября 2026. Реализация находится в `rust/target/continuation-worktree`
-(branch rust-continuation). Полный Rust-перенос и полный паритет не приняты.
+11 ноября 2026. Реализация: `rust/target/continuation-worktree`, branch
+`rust-continuation`. Приняты TUI-1–4 для заявленного text-only профиля с отдельной
+новой native БД: подключение существующего production TUI, создание сессии,
+автоматический prompt/stream, прерывание через публичный API, история после
+перезапуска и продолжение в заново открытом TUI.
 
-Подтверждено: настоящий сохранённый TUI подключается к Rust, создаёт сессию,
-автоматически отправляет --prompt и показывает ответ без Enter. Rust владеет
-запросом модели и durable history. Проверка с задержанными agent/model responses
-подтверждает одну сессию, одно admission и один provider request.
+Полный Rust-перенос и полный паритет остаются открытыми. Из исходных M0–M8
+принят только M1; этот MVP не повышает остальные этапы автоматически.
 
-## Проверки
+## Доказательства
 
-- Release build, fmt и all-target Clippy с -D warnings: успешно.
-- Канонический Bun check: 35/35, включая новый TUI typecheck.
-- Текущий публичный MVP corpus: 9/9 за 125.861s на release-бинарнике.
-- Регрессия прежних native agent/HTTP путей: 56/56 за 596.661s; запуск
-  предшествует последним добавлениям только в opt-in TUI API.
-- Read-only review v1.3/v1.4: CLEAR.
-- Живой OpenRouter smoke: PASS, реальный TUI показал RUST_TUI_LIVE_OK;
-  один text-only prompt на mistralai/mistral-nemo по свежему каталогу.
-  [Проверяемый отчёт](evidence/rust-tui-mvp/openrouter-live.json),
-  [экран TUI](evidence/rust-tui-mvp/openrouter-live-screen.txt).
+- Полный текущий public corpus на dev-бинарнике: 10/10 за 179.748s.
+- Actual production TUI restart/reopen/continuation на release: PASS, 56.146s.
+- Реальный TUI сам отправляет --prompt, без Enter. Delayed-bootstrap scenario
+  подтверждает ровно одну сессию, одно admission и один provider request.
+- Release build, fmt, all-target Clippy -D warnings: успешно. Bun check: 35/35.
+- Affected read-only review: CLEAR.
+- Прежние native agent/HTTP interfaces: 56/56 за 596.661s; этот прогон предшествует
+  последним изменениям только opt-in TUI API, прежние runtime-пути не менялись.
+- OpenRouter live: PASS, production TUI показал RUST_TUI_LIVE_OK; один короткий
+  text-only prompt на mistralai/mistral-nemo по свежему каталогу.
+  [Отчёт](evidence/rust-tui-mvp/openrouter-live.json),
+  [экран](evidence/rust-tui-mvp/openrouter-live-screen.txt).
 
-Логи сохранены в `rust/target/qualification/rust-tui-*.log` основного дерева.
-Предыдущие неуспешные прогоны не объявлены успешными.
+Release SHA256: `a342b86ca215be346f96c6fc16751a96a1abdfac1490c01e7b69772cb0a445cb`.
+Frozen binary, source/test hashes и проверяемые логи сохранены в основном дереве:
+`rust/target/qualification/tui-v15-final/qualification.json`,
+`rust/target/qualification/rust-tui-v15-full.log`,
+`rust/target/qualification/rust-tui-reopen-release.log`. Старые failed-прогоны
+не объявлены успешными. В полном run был нефатальный traceback при закрытии
+тестового HTTP-forwarder; итог unittest — OK.
 
-## Запуск из основного workspace
+## Запуск из /home/btnt51/ai/opencode
 
 ```sh
-OPENCODE_RUST_BIN=/home/btnt51/ai/opencode/rust/target/release/opencode-rust \
+OPENCODE_RUST_BIN="$PWD/rust/target/release/opencode-rust" \
 /home/btnt51/.bun/bin/bun --no-env-file \
-/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/tools/tui-mvp.ts \
+rust/target/continuation-worktree/rust/tools/tui-mvp.ts \
 --demo --db /tmp/opencode-rust-tui.sqlite --directory "$PWD" --prompt "Привет"
 ```
 
-Без --prompt текст можно вводить вручную. Demo работает без API-ключа.
-Не использовать продуктовую БД; вместе с этой отдельной БД сохранять
-`<db>.tui.sqlite` с проекциями интерфейса.
+Demo не требует ключа. Без --prompt можно вводить текст вручную. Для повторного
+открытия использовать ту же БД/directory и --session SESSION_ID. Сохранять
+вместе native БД и `<db>.tui.sqlite`; продуктовая БД OpenCode не используется.
 
-## Что ещё не принято
+## Открытые границы
 
-TUI-4 полностью не закрыт: история и продолжение после рестарта проверены через
-публичный HTTP, но повторное открытие истории самим TUI требует отдельного
-подтверждения. Также остаются пагинация/порядок выборки message history,
-аварийное согласование UI-проекций с native history. Файловые инструменты, shell,
-MCP и полный набор плагинов не входят в этот первый текстовый сценарий.
+Ранние sidecars, созданные до исправления initial user delivery, могут не
+показывать пользователя в UI при сохранённой native history. Они не
+восстанавливаются этим изменением; следующая отдельная задача — недеструктивная
+совместимость таких профилей с сохранением старых assistant IDs.
 
-Следующая задача: подтвердить повторное открытие сессии в production TUI,
-включая правильный порядок сообщений, затем зафиксировать приёмку текстового MVP.
+Пагинация/cursors и общее аварийное согласование проекций не квалифицированы.
+Usage/cost placeholders не являются измеренным потреблением. Файловые инструменты,
+shell, MCP, полный plugin corpus, миграция продуктовых данных и поставка остаются
+обязательствами полного переноса.

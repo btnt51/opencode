@@ -96,3 +96,18 @@ Default real PTY/VT demo must show Rust TUI demo: PTY demo without injectedEnter
 Validate delayed public bootstrap responses deterministically; observe request/
 output counts only, no frontend internals. Existing required checks unchanged;
 include affected TUI package typecheck and affected review.
+
+## Analyst addendum v1.5 — TUI-4 real restart/reopen
+
+After a real TUI prompt REOPEN_FIRST completes, restart same nativeDB/directory,
+launch real TUI --session ID, verify chronological committed user/assistant pair,
+then submit REOPEN_SECOND once and see its answer. Original message IDs/content
+remain unchanged; public observations prove exactly one continuation admission/
+execution. Use VT viewport and HTTP only, never storage queries.
+
+GET /api/session/:id/message ordering: order=asc oldestfirst; order=desc newest
+first; omittedorder defaults desc matching publicserver; invalidorder400. Follow
+committed sequence, not lexicalIDs/timestamps. Same data/cursor wire envelope,
+auth/unknownsession unchanged. Corpus uses limit20, no paginationexpansion.
+Existing tests requiring chronology must explicitly request order=asc. Update
+testplan before writing. Existing default/delayed --prompt tests unchanged.
