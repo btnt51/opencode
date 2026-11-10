@@ -1,0 +1,4297 @@
+{
+  "task": "M0-R1-CLI-DEBUG-STARTUP",
+  "contract_version": "1.0.1",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "frozen_before_candidate_capture": true,
+  "groups": [
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "0",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json"
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "0",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json"
+      },
+      "environment_absent": [],
+      "observation_paths": [
+        "/sandbox/absent-explicit.json",
+        "/sandbox/absent-owned-instruction",
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/service-local.json",
+        "/sandbox/explicit-state/opencode/service-local.json",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "P02-H",
+      "source_group": "P02",
+      "source_case_id": "P02",
+      "ordering": "H",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "P02-H-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "P02-H-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "P02-H-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P02-H-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "P02-H-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P02-H-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "P02-H-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "P02-H-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P02-H-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P02-H-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "0",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json"
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "0",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json"
+      },
+      "environment_absent": [],
+      "observation_paths": [
+        "/sandbox/absent-explicit.json",
+        "/sandbox/absent-owned-instruction",
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/service-local.json",
+        "/sandbox/explicit-state/opencode/service-local.json",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "P02-C",
+      "source_group": "P02",
+      "source_case_id": "P02",
+      "ordering": "C",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "P02-C-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "P02-C-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "P02-C-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "P02-C-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P02-C-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P02-C-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "P02-C-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "P02-C-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P02-C-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P02-C-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "35f11aa6d9f145d2b6c7128e367859bb3c02b915fc4feac69102c7785017aea9",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.json",
+          "mode": 384,
+          "sha256": "3cc6611541e202df94ffa9a0ddb0693eec4240028d0eeec848ca9ebb05eb15f1",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "a7fa24768bfe579bbe3db01f429b83f562dc29bfd17e095baf82d8fb8196d898",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/opencode.jsonc",
+          "mode": 384,
+          "sha256": "fca08da4599b5e9906daea555717b4ba1b632abf3ecb938e83b122d0c7f08f05",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/explicit.json",
+          "mode": 384,
+          "sha256": "3198b2df235b7ece7c56a4e822af73e7c9c0962ecd12694533dc10a7f6f964e6",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.json",
+          "mode": 384,
+          "sha256": "4c62200766d4393855dae15257ea161e755754db4fcd8be22a6b384c00a2be6f",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.jsonc",
+          "mode": 384,
+          "sha256": "ef85275f0141f8cfb1d4274668c88b77f243bf362cd5e001ab575778aff1aa2d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "9adc2356eeabcf7d0332a64344428c5d1621cde1a1d9ef478792e00fa6ccb37d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "8059121374ee27fbed7d509ebb750324ba6d9dc641305450af8f146ba65cbc16",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.json",
+          "mode": 384,
+          "sha256": "b70288bc1ad2ba2c1b5e7d68495027b46f49388c79316774ee6deb473b2bdb17",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.jsonc",
+          "mode": 384,
+          "sha256": "5fbfb527da292dbd72428b3352974d361f90ca24736dc5f3de9542ab07ed12ec",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "f869f866570c7e4f77bba93c926e4e6ffbdba87bd4099730c057218e95effcc2",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "518ce669a8a7874ba4b5e1b13e5c4b3a90d41b1a18d6f1fe4b763ab8596e2197",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMiJ9Cg=="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "0",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}"
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "0",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}"
+      },
+      "environment_absent": [],
+      "observation_paths": [
+        "/sandbox/.opencode/opencode.json",
+        "/sandbox/.opencode/opencode.jsonc",
+        "/sandbox/absent-explicit.json",
+        "/sandbox/absent-owned-instruction",
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/opencode.jsonc",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/.opencode/opencode.json",
+        "/sandbox/cwd/.opencode/opencode.jsonc",
+        "/sandbox/cwd/opencode.json",
+        "/sandbox/cwd/opencode.jsonc",
+        "/sandbox/explicit-state/opencode/service-local.json",
+        "/sandbox/explicit.json",
+        "/sandbox/opencode.json",
+        "/sandbox/opencode.jsonc",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/config/opencode/opencode.json",
+        "/sandbox/xdg/config/opencode/opencode.jsonc",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "P03-H",
+      "source_group": "P03",
+      "source_case_id": "P03",
+      "ordering": "H",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "P03-H-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "P03-H-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "P03-H-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P03-H-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "P03-H-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P03-H-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "P03-H-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "P03-H-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P03-H-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P03-H-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "35f11aa6d9f145d2b6c7128e367859bb3c02b915fc4feac69102c7785017aea9",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.json",
+          "mode": 384,
+          "sha256": "3cc6611541e202df94ffa9a0ddb0693eec4240028d0eeec848ca9ebb05eb15f1",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "a7fa24768bfe579bbe3db01f429b83f562dc29bfd17e095baf82d8fb8196d898",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/opencode.jsonc",
+          "mode": 384,
+          "sha256": "fca08da4599b5e9906daea555717b4ba1b632abf3ecb938e83b122d0c7f08f05",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/explicit.json",
+          "mode": 384,
+          "sha256": "3198b2df235b7ece7c56a4e822af73e7c9c0962ecd12694533dc10a7f6f964e6",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.json",
+          "mode": 384,
+          "sha256": "4c62200766d4393855dae15257ea161e755754db4fcd8be22a6b384c00a2be6f",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.jsonc",
+          "mode": 384,
+          "sha256": "ef85275f0141f8cfb1d4274668c88b77f243bf362cd5e001ab575778aff1aa2d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "9adc2356eeabcf7d0332a64344428c5d1621cde1a1d9ef478792e00fa6ccb37d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "8059121374ee27fbed7d509ebb750324ba6d9dc641305450af8f146ba65cbc16",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.json",
+          "mode": 384,
+          "sha256": "b70288bc1ad2ba2c1b5e7d68495027b46f49388c79316774ee6deb473b2bdb17",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.jsonc",
+          "mode": 384,
+          "sha256": "5fbfb527da292dbd72428b3352974d361f90ca24736dc5f3de9542ab07ed12ec",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "f869f866570c7e4f77bba93c926e4e6ffbdba87bd4099730c057218e95effcc2",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "518ce669a8a7874ba4b5e1b13e5c4b3a90d41b1a18d6f1fe4b763ab8596e2197",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMiJ9Cg=="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "0",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}"
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "0",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}"
+      },
+      "environment_absent": [],
+      "observation_paths": [
+        "/sandbox/.opencode/opencode.json",
+        "/sandbox/.opencode/opencode.jsonc",
+        "/sandbox/absent-explicit.json",
+        "/sandbox/absent-owned-instruction",
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/opencode.jsonc",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/.opencode/opencode.json",
+        "/sandbox/cwd/.opencode/opencode.jsonc",
+        "/sandbox/cwd/opencode.json",
+        "/sandbox/cwd/opencode.jsonc",
+        "/sandbox/explicit-state/opencode/service-local.json",
+        "/sandbox/explicit.json",
+        "/sandbox/opencode.json",
+        "/sandbox/opencode.jsonc",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/config/opencode/opencode.json",
+        "/sandbox/xdg/config/opencode/opencode.jsonc",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "P03-C",
+      "source_group": "P03",
+      "source_case_id": "P03",
+      "ordering": "C",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "P03-C-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "P03-C-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "P03-C-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "P03-C-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P03-C-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P03-C-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "P03-C-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "P03-C-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P03-C-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "P03-C-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/custom-config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/custom-config/opencode.json",
+          "mode": 384,
+          "sha256": "afefc39680e75c4db1a5c6e1dfcc800033bd355e5b6038300d7825400504d892",
+          "bytes_base64": "eyJ1c2VybmFtZSI6Im93bmVkLWN1c3RvbSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/relative/explicit.json",
+          "mode": 384,
+          "sha256": "570571de7b1d3b26c1963825a04dd47e538dd8f2333ca44e2646d9f41ca24ebb",
+          "bytes_base64": "eyJ1c2VybmFtZSI6Im93bmVkLXtlbnY6T1dORURfREVCVUdfUFJFU0VOVH0te2VudjpPV05FRF9ERUJVR19BQlNFTlR9IiwicHJvdmlkZXJzIjp7Im93bmVkIjp7ImJvZHkiOnsiZmlsZSI6IntmaWxlOi4vb3duZWQtdGV4dC50eHR9In19fX0K"
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/relative/owned-text.txt",
+          "mode": 384,
+          "sha256": "5ce6dfb77be9c4af47eac5ed932db504c4d5311619ea21cd79d14c209544ccd2",
+          "bytes_base64": "CiAgb3duZWQgInF1b3RlZCIgXCBwYXRoICAK"
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/custom-config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "relative/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": null,
+        "OPENCODE_DISABLE_PROJECT_CONFIG": null,
+        "OWNED_DEBUG_PRESENT": "owned-env",
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/custom-config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "relative/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-inline\"}",
+        "OWNED_DEBUG_PRESENT": "owned-env"
+      },
+      "environment_absent": [
+        "OPENCODE_CONFIG_PROJECT_DISABLE",
+        "OPENCODE_DISABLE_PROJECT_CONFIG",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/custom-config/opencode.json",
+        "/sandbox/custom-config/service-local.json",
+        "/sandbox/cwd/relative/explicit.json",
+        "/sandbox/cwd/relative/owned-text.txt",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "E01-H",
+      "source_group": "E01",
+      "source_case_id": "E01",
+      "ordering": "H",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "E01-H-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "E01-H-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "E01-H-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E01-H-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E01-H-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E01-H-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E01-H-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "E01-H-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E01-H-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E01-H-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/custom-config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/custom-config/opencode.json",
+          "mode": 384,
+          "sha256": "afefc39680e75c4db1a5c6e1dfcc800033bd355e5b6038300d7825400504d892",
+          "bytes_base64": "eyJ1c2VybmFtZSI6Im93bmVkLWN1c3RvbSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/relative/explicit.json",
+          "mode": 384,
+          "sha256": "570571de7b1d3b26c1963825a04dd47e538dd8f2333ca44e2646d9f41ca24ebb",
+          "bytes_base64": "eyJ1c2VybmFtZSI6Im93bmVkLXtlbnY6T1dORURfREVCVUdfUFJFU0VOVH0te2VudjpPV05FRF9ERUJVR19BQlNFTlR9IiwicHJvdmlkZXJzIjp7Im93bmVkIjp7ImJvZHkiOnsiZmlsZSI6IntmaWxlOi4vb3duZWQtdGV4dC50eHR9In19fX0K"
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/relative/owned-text.txt",
+          "mode": 384,
+          "sha256": "5ce6dfb77be9c4af47eac5ed932db504c4d5311619ea21cd79d14c209544ccd2",
+          "bytes_base64": "CiAgb3duZWQgInF1b3RlZCIgXCBwYXRoICAK"
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/custom-config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "relative/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": null,
+        "OPENCODE_DISABLE_PROJECT_CONFIG": null,
+        "OWNED_DEBUG_PRESENT": "owned-env",
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/custom-config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "relative/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-inline\"}",
+        "OWNED_DEBUG_PRESENT": "owned-env"
+      },
+      "environment_absent": [
+        "OPENCODE_CONFIG_PROJECT_DISABLE",
+        "OPENCODE_DISABLE_PROJECT_CONFIG",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/custom-config/opencode.json",
+        "/sandbox/custom-config/service-local.json",
+        "/sandbox/cwd/relative/explicit.json",
+        "/sandbox/cwd/relative/owned-text.txt",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "E01-C",
+      "source_group": "E01",
+      "source_case_id": "E01",
+      "ordering": "C",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "E01-C-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "E01-C-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "E01-C-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E01-C-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E01-C-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E01-C-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E01-C-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "E01-C-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E01-C-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E01-C-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "35f11aa6d9f145d2b6c7128e367859bb3c02b915fc4feac69102c7785017aea9",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.json",
+          "mode": 384,
+          "sha256": "3cc6611541e202df94ffa9a0ddb0693eec4240028d0eeec848ca9ebb05eb15f1",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "a7fa24768bfe579bbe3db01f429b83f562dc29bfd17e095baf82d8fb8196d898",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/opencode.jsonc",
+          "mode": 384,
+          "sha256": "fca08da4599b5e9906daea555717b4ba1b632abf3ecb938e83b122d0c7f08f05",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/explicit.json",
+          "mode": 384,
+          "sha256": "3198b2df235b7ece7c56a4e822af73e7c9c0962ecd12694533dc10a7f6f964e6",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.json",
+          "mode": 384,
+          "sha256": "4c62200766d4393855dae15257ea161e755754db4fcd8be22a6b384c00a2be6f",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.jsonc",
+          "mode": 384,
+          "sha256": "ef85275f0141f8cfb1d4274668c88b77f243bf362cd5e001ab575778aff1aa2d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "9adc2356eeabcf7d0332a64344428c5d1621cde1a1d9ef478792e00fa6ccb37d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "8059121374ee27fbed7d509ebb750324ba6d9dc641305450af8f146ba65cbc16",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.json",
+          "mode": 384,
+          "sha256": "b70288bc1ad2ba2c1b5e7d68495027b46f49388c79316774ee6deb473b2bdb17",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.jsonc",
+          "mode": 384,
+          "sha256": "5fbfb527da292dbd72428b3352974d361f90ca24736dc5f3de9542ab07ed12ec",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "f869f866570c7e4f77bba93c926e4e6ffbdba87bd4099730c057218e95effcc2",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "518ce669a8a7874ba4b5e1b13e5c4b3a90d41b1a18d6f1fe4b763ab8596e2197",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMiJ9Cg=="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": null,
+        "OWNED_DEBUG_PRESENT": null,
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": "1"
+      },
+      "environment_absent": [
+        "OPENCODE_DISABLE_PROJECT_CONFIG",
+        "OWNED_DEBUG_PRESENT",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/.opencode/opencode.json",
+        "/sandbox/.opencode/opencode.jsonc",
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/opencode.jsonc",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/.opencode/opencode.json",
+        "/sandbox/cwd/.opencode/opencode.jsonc",
+        "/sandbox/cwd/opencode.json",
+        "/sandbox/cwd/opencode.jsonc",
+        "/sandbox/explicit.json",
+        "/sandbox/opencode.json",
+        "/sandbox/opencode.jsonc",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/config/opencode/opencode.json",
+        "/sandbox/xdg/config/opencode/opencode.jsonc",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "E02-new-H",
+      "source_group": "E02-new",
+      "source_case_id": "E02-new",
+      "ordering": "H",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "E02-new-H-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "E02-new-H-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "E02-new-H-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-new-H-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E02-new-H-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-new-H-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E02-new-H-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "E02-new-H-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-new-H-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-new-H-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "35f11aa6d9f145d2b6c7128e367859bb3c02b915fc4feac69102c7785017aea9",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.json",
+          "mode": 384,
+          "sha256": "3cc6611541e202df94ffa9a0ddb0693eec4240028d0eeec848ca9ebb05eb15f1",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "a7fa24768bfe579bbe3db01f429b83f562dc29bfd17e095baf82d8fb8196d898",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/opencode.jsonc",
+          "mode": 384,
+          "sha256": "fca08da4599b5e9906daea555717b4ba1b632abf3ecb938e83b122d0c7f08f05",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/explicit.json",
+          "mode": 384,
+          "sha256": "3198b2df235b7ece7c56a4e822af73e7c9c0962ecd12694533dc10a7f6f964e6",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.json",
+          "mode": 384,
+          "sha256": "4c62200766d4393855dae15257ea161e755754db4fcd8be22a6b384c00a2be6f",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.jsonc",
+          "mode": 384,
+          "sha256": "ef85275f0141f8cfb1d4274668c88b77f243bf362cd5e001ab575778aff1aa2d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "9adc2356eeabcf7d0332a64344428c5d1621cde1a1d9ef478792e00fa6ccb37d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "8059121374ee27fbed7d509ebb750324ba6d9dc641305450af8f146ba65cbc16",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.json",
+          "mode": 384,
+          "sha256": "b70288bc1ad2ba2c1b5e7d68495027b46f49388c79316774ee6deb473b2bdb17",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.jsonc",
+          "mode": 384,
+          "sha256": "5fbfb527da292dbd72428b3352974d361f90ca24736dc5f3de9542ab07ed12ec",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "f869f866570c7e4f77bba93c926e4e6ffbdba87bd4099730c057218e95effcc2",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "518ce669a8a7874ba4b5e1b13e5c4b3a90d41b1a18d6f1fe4b763ab8596e2197",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMiJ9Cg=="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": null,
+        "OWNED_DEBUG_PRESENT": null,
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": "1"
+      },
+      "environment_absent": [
+        "OPENCODE_DISABLE_PROJECT_CONFIG",
+        "OWNED_DEBUG_PRESENT",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/.opencode/opencode.json",
+        "/sandbox/.opencode/opencode.jsonc",
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/opencode.jsonc",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/.opencode/opencode.json",
+        "/sandbox/cwd/.opencode/opencode.jsonc",
+        "/sandbox/cwd/opencode.json",
+        "/sandbox/cwd/opencode.jsonc",
+        "/sandbox/explicit.json",
+        "/sandbox/opencode.json",
+        "/sandbox/opencode.jsonc",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/config/opencode/opencode.json",
+        "/sandbox/xdg/config/opencode/opencode.jsonc",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "E02-new-C",
+      "source_group": "E02-new",
+      "source_case_id": "E02-new",
+      "ordering": "C",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "E02-new-C-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "E02-new-C-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "E02-new-C-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E02-new-C-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-new-C-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-new-C-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E02-new-C-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "E02-new-C-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-new-C-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-new-C-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "35f11aa6d9f145d2b6c7128e367859bb3c02b915fc4feac69102c7785017aea9",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.json",
+          "mode": 384,
+          "sha256": "3cc6611541e202df94ffa9a0ddb0693eec4240028d0eeec848ca9ebb05eb15f1",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "a7fa24768bfe579bbe3db01f429b83f562dc29bfd17e095baf82d8fb8196d898",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/opencode.jsonc",
+          "mode": 384,
+          "sha256": "fca08da4599b5e9906daea555717b4ba1b632abf3ecb938e83b122d0c7f08f05",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/explicit.json",
+          "mode": 384,
+          "sha256": "3198b2df235b7ece7c56a4e822af73e7c9c0962ecd12694533dc10a7f6f964e6",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.json",
+          "mode": 384,
+          "sha256": "4c62200766d4393855dae15257ea161e755754db4fcd8be22a6b384c00a2be6f",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.jsonc",
+          "mode": 384,
+          "sha256": "ef85275f0141f8cfb1d4274668c88b77f243bf362cd5e001ab575778aff1aa2d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "9adc2356eeabcf7d0332a64344428c5d1621cde1a1d9ef478792e00fa6ccb37d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "8059121374ee27fbed7d509ebb750324ba6d9dc641305450af8f146ba65cbc16",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.json",
+          "mode": 384,
+          "sha256": "b70288bc1ad2ba2c1b5e7d68495027b46f49388c79316774ee6deb473b2bdb17",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.jsonc",
+          "mode": 384,
+          "sha256": "5fbfb527da292dbd72428b3352974d361f90ca24736dc5f3de9542ab07ed12ec",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "f869f866570c7e4f77bba93c926e4e6ffbdba87bd4099730c057218e95effcc2",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "518ce669a8a7874ba4b5e1b13e5c4b3a90d41b1a18d6f1fe4b763ab8596e2197",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMiJ9Cg=="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": null,
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "TrUe",
+        "OWNED_DEBUG_PRESENT": null,
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "TrUe"
+      },
+      "environment_absent": [
+        "OPENCODE_CONFIG_PROJECT_DISABLE",
+        "OWNED_DEBUG_PRESENT",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/.opencode/opencode.json",
+        "/sandbox/.opencode/opencode.jsonc",
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/opencode.jsonc",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/.opencode/opencode.json",
+        "/sandbox/cwd/.opencode/opencode.jsonc",
+        "/sandbox/cwd/opencode.json",
+        "/sandbox/cwd/opencode.jsonc",
+        "/sandbox/explicit.json",
+        "/sandbox/opencode.json",
+        "/sandbox/opencode.jsonc",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/config/opencode/opencode.json",
+        "/sandbox/xdg/config/opencode/opencode.jsonc",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "E02-legacy-H",
+      "source_group": "E02-legacy",
+      "source_case_id": "E02-legacy",
+      "ordering": "H",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "E02-legacy-H-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "E02-legacy-H-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "E02-legacy-H-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-legacy-H-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E02-legacy-H-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-legacy-H-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E02-legacy-H-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "E02-legacy-H-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-legacy-H-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-legacy-H-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "35f11aa6d9f145d2b6c7128e367859bb3c02b915fc4feac69102c7785017aea9",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.json",
+          "mode": 384,
+          "sha256": "3cc6611541e202df94ffa9a0ddb0693eec4240028d0eeec848ca9ebb05eb15f1",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "a7fa24768bfe579bbe3db01f429b83f562dc29bfd17e095baf82d8fb8196d898",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/opencode.jsonc",
+          "mode": 384,
+          "sha256": "fca08da4599b5e9906daea555717b4ba1b632abf3ecb938e83b122d0c7f08f05",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/explicit.json",
+          "mode": 384,
+          "sha256": "3198b2df235b7ece7c56a4e822af73e7c9c0962ecd12694533dc10a7f6f964e6",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.json",
+          "mode": 384,
+          "sha256": "4c62200766d4393855dae15257ea161e755754db4fcd8be22a6b384c00a2be6f",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.jsonc",
+          "mode": 384,
+          "sha256": "ef85275f0141f8cfb1d4274668c88b77f243bf362cd5e001ab575778aff1aa2d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "9adc2356eeabcf7d0332a64344428c5d1621cde1a1d9ef478792e00fa6ccb37d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "8059121374ee27fbed7d509ebb750324ba6d9dc641305450af8f146ba65cbc16",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.json",
+          "mode": 384,
+          "sha256": "b70288bc1ad2ba2c1b5e7d68495027b46f49388c79316774ee6deb473b2bdb17",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.jsonc",
+          "mode": 384,
+          "sha256": "5fbfb527da292dbd72428b3352974d361f90ca24736dc5f3de9542ab07ed12ec",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "f869f866570c7e4f77bba93c926e4e6ffbdba87bd4099730c057218e95effcc2",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "518ce669a8a7874ba4b5e1b13e5c4b3a90d41b1a18d6f1fe4b763ab8596e2197",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMiJ9Cg=="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": null,
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "TrUe",
+        "OWNED_DEBUG_PRESENT": null,
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "TrUe"
+      },
+      "environment_absent": [
+        "OPENCODE_CONFIG_PROJECT_DISABLE",
+        "OWNED_DEBUG_PRESENT",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/.opencode/opencode.json",
+        "/sandbox/.opencode/opencode.jsonc",
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/opencode.jsonc",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/.opencode/opencode.json",
+        "/sandbox/cwd/.opencode/opencode.jsonc",
+        "/sandbox/cwd/opencode.json",
+        "/sandbox/cwd/opencode.jsonc",
+        "/sandbox/explicit.json",
+        "/sandbox/opencode.json",
+        "/sandbox/opencode.jsonc",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/config/opencode/opencode.json",
+        "/sandbox/xdg/config/opencode/opencode.jsonc",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "E02-legacy-C",
+      "source_group": "E02-legacy",
+      "source_case_id": "E02-legacy",
+      "ordering": "C",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "E02-legacy-C-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "E02-legacy-C-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "E02-legacy-C-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E02-legacy-C-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-legacy-C-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-legacy-C-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E02-legacy-C-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "E02-legacy-C-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-legacy-C-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-legacy-C-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "35f11aa6d9f145d2b6c7128e367859bb3c02b915fc4feac69102c7785017aea9",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.json",
+          "mode": 384,
+          "sha256": "3cc6611541e202df94ffa9a0ddb0693eec4240028d0eeec848ca9ebb05eb15f1",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "a7fa24768bfe579bbe3db01f429b83f562dc29bfd17e095baf82d8fb8196d898",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/opencode.jsonc",
+          "mode": 384,
+          "sha256": "fca08da4599b5e9906daea555717b4ba1b632abf3ecb938e83b122d0c7f08f05",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/explicit.json",
+          "mode": 384,
+          "sha256": "3198b2df235b7ece7c56a4e822af73e7c9c0962ecd12694533dc10a7f6f964e6",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.json",
+          "mode": 384,
+          "sha256": "4c62200766d4393855dae15257ea161e755754db4fcd8be22a6b384c00a2be6f",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.jsonc",
+          "mode": 384,
+          "sha256": "ef85275f0141f8cfb1d4274668c88b77f243bf362cd5e001ab575778aff1aa2d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "9adc2356eeabcf7d0332a64344428c5d1621cde1a1d9ef478792e00fa6ccb37d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "8059121374ee27fbed7d509ebb750324ba6d9dc641305450af8f146ba65cbc16",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.json",
+          "mode": 384,
+          "sha256": "b70288bc1ad2ba2c1b5e7d68495027b46f49388c79316774ee6deb473b2bdb17",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.jsonc",
+          "mode": 384,
+          "sha256": "5fbfb527da292dbd72428b3352974d361f90ca24736dc5f3de9542ab07ed12ec",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "f869f866570c7e4f77bba93c926e4e6ffbdba87bd4099730c057218e95effcc2",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "518ce669a8a7874ba4b5e1b13e5c4b3a90d41b1a18d6f1fe4b763ab8596e2197",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMiJ9Cg=="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": "0",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "true",
+        "OWNED_DEBUG_PRESENT": null,
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": "0",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "true"
+      },
+      "environment_absent": [
+        "OWNED_DEBUG_PRESENT",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/.opencode/opencode.json",
+        "/sandbox/.opencode/opencode.jsonc",
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/opencode.jsonc",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/.opencode/opencode.json",
+        "/sandbox/cwd/.opencode/opencode.jsonc",
+        "/sandbox/cwd/opencode.json",
+        "/sandbox/cwd/opencode.jsonc",
+        "/sandbox/explicit.json",
+        "/sandbox/opencode.json",
+        "/sandbox/opencode.jsonc",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/config/opencode/opencode.json",
+        "/sandbox/xdg/config/opencode/opencode.jsonc",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "E02-precedence-H",
+      "source_group": "E02-precedence",
+      "source_case_id": "E02-precedence",
+      "ordering": "H",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "E02-precedence-H-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "E02-precedence-H-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "E02-precedence-H-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-precedence-H-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E02-precedence-H-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-precedence-H-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E02-precedence-H-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "E02-precedence-H-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-precedence-H-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-precedence-H-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "35f11aa6d9f145d2b6c7128e367859bb3c02b915fc4feac69102c7785017aea9",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.json",
+          "mode": 384,
+          "sha256": "3cc6611541e202df94ffa9a0ddb0693eec4240028d0eeec848ca9ebb05eb15f1",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/config/opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "a7fa24768bfe579bbe3db01f429b83f562dc29bfd17e095baf82d8fb8196d898",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/opencode.jsonc",
+          "mode": 384,
+          "sha256": "fca08da4599b5e9906daea555717b4ba1b632abf3ecb938e83b122d0c7f08f05",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wMyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/explicit.json",
+          "mode": 384,
+          "sha256": "3198b2df235b7ece7c56a4e822af73e7c9c0962ecd12694533dc10a7f6f964e6",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.json",
+          "mode": 384,
+          "sha256": "4c62200766d4393855dae15257ea161e755754db4fcd8be22a6b384c00a2be6f",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.jsonc",
+          "mode": 384,
+          "sha256": "ef85275f0141f8cfb1d4274668c88b77f243bf362cd5e001ab575778aff1aa2d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNiJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "9adc2356eeabcf7d0332a64344428c5d1621cde1a1d9ef478792e00fa6ccb37d",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wNyJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "8059121374ee27fbed7d509ebb750324ba6d9dc641305450af8f146ba65cbc16",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.json",
+          "mode": 384,
+          "sha256": "b70288bc1ad2ba2c1b5e7d68495027b46f49388c79316774ee6deb473b2bdb17",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0wOSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.jsonc",
+          "mode": 384,
+          "sha256": "5fbfb527da292dbd72428b3352974d361f90ca24736dc5f3de9542ab07ed12ec",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMCJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "f869f866570c7e4f77bba93c926e4e6ffbdba87bd4099730c057218e95effcc2",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.jsonc",
+          "mode": 384,
+          "sha256": "518ce669a8a7874ba4b5e1b13e5c4b3a90d41b1a18d6f1fe4b763ab8596e2197",
+          "bytes_base64": "eyJ1c2VybmFtZSI6ICJvd25lZC1sYXllci0xMiJ9Cg=="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": "0",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "true",
+        "OWNED_DEBUG_PRESENT": null,
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-layer-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": "0",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "true"
+      },
+      "environment_absent": [
+        "OWNED_DEBUG_PRESENT",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/.opencode/opencode.json",
+        "/sandbox/.opencode/opencode.jsonc",
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/opencode.jsonc",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/.opencode/opencode.json",
+        "/sandbox/cwd/.opencode/opencode.jsonc",
+        "/sandbox/cwd/opencode.json",
+        "/sandbox/cwd/opencode.jsonc",
+        "/sandbox/explicit.json",
+        "/sandbox/opencode.json",
+        "/sandbox/opencode.jsonc",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/config/opencode/opencode.json",
+        "/sandbox/xdg/config/opencode/opencode.jsonc",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "E02-precedence-C",
+      "source_group": "E02-precedence",
+      "source_case_id": "E02-precedence",
+      "ordering": "C",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "E02-precedence-C-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "E02-precedence-C-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "E02-precedence-C-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E02-precedence-C-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-precedence-C-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-precedence-C-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E02-precedence-C-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "E02-precedence-C-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-precedence-C-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E02-precedence-C-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "46c4cb6d88bfe8940a82a58938f04b3f87a27ee142bc4c1af926c9caa47937f2",
+          "bytes_base64": "eyJ1c2VybmFtZSI6Im93bmVkLWtlcHQiLCJzaGVsbCI6Nywib3duZWRfdW5rbm93biI6Im93bmVkLWRyb3AifQo="
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/config/opencode.jsonc",
+          "mode": 384,
+          "sha256": "acc07b62f23f458923737c4cd4a66bd05d1e71eb4f384003baaf2dcc760d6349",
+          "bytes_base64": "WzFdCg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.json",
+          "mode": 384,
+          "sha256": "edb4b1cda954408a4f12f1951ffa327e4e42e3b35f77bf4fa54087de6ddc105a",
+          "bytes_base64": "eyJ1c2VybmFtZSI6Im93bmVkLXNlY3VyaXR5Iiwic2FuZGJveCI6eyJuZXR3b3JrIjp7InN1cnByaXNlIjp0cnVlfX19Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.jsonc",
+          "mode": 384,
+          "sha256": "41c2b4d83461bfe9c76d5c430f59620172bf29077fa47bf9c890f2b815890222",
+          "bytes_base64": "Ly8gb3duZWQgY29tbWVudAp7InVzZXJuYW1lIjoib3duZWQtanNvbmMiLCJzbmFwc2hvdCI6ZmFsc2UsfQo="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": null,
+        "OPENCODE_CONFIG_CONTENT": null,
+        "OPENCODE_CONFIG_PROJECT_DISABLE": null,
+        "OPENCODE_DISABLE_PROJECT_CONFIG": null,
+        "OWNED_DEBUG_PRESENT": null,
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json"
+      },
+      "environment_absent": [
+        "OPENCODE_CONFIG",
+        "OPENCODE_CONFIG_CONTENT",
+        "OPENCODE_CONFIG_PROJECT_DISABLE",
+        "OPENCODE_DISABLE_PROJECT_CONFIG",
+        "OWNED_DEBUG_PRESENT",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/opencode.jsonc",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/opencode.jsonc",
+        "/sandbox/opencode.json",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "E03-H",
+      "source_group": "E03",
+      "source_case_id": "E03",
+      "ordering": "H",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "E03-H-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "E03-H-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "E03-H-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E03-H-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E03-H-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E03-H-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E03-H-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "E03-H-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E03-H-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E03-H-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "46c4cb6d88bfe8940a82a58938f04b3f87a27ee142bc4c1af926c9caa47937f2",
+          "bytes_base64": "eyJ1c2VybmFtZSI6Im93bmVkLWtlcHQiLCJzaGVsbCI6Nywib3duZWRfdW5rbm93biI6Im93bmVkLWRyb3AifQo="
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/config/opencode.jsonc",
+          "mode": 384,
+          "sha256": "acc07b62f23f458923737c4cd4a66bd05d1e71eb4f384003baaf2dcc760d6349",
+          "bytes_base64": "WzFdCg=="
+        },
+        {
+          "sandbox_path": "/sandbox/opencode.json",
+          "mode": 384,
+          "sha256": "edb4b1cda954408a4f12f1951ffa327e4e42e3b35f77bf4fa54087de6ddc105a",
+          "bytes_base64": "eyJ1c2VybmFtZSI6Im93bmVkLXNlY3VyaXR5Iiwic2FuZGJveCI6eyJuZXR3b3JrIjp7InN1cnByaXNlIjp0cnVlfX19Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/opencode.jsonc",
+          "mode": 384,
+          "sha256": "41c2b4d83461bfe9c76d5c430f59620172bf29077fa47bf9c890f2b815890222",
+          "bytes_base64": "Ly8gb3duZWQgY29tbWVudAp7InVzZXJuYW1lIjoib3duZWQtanNvbmMiLCJzbmFwc2hvdCI6ZmFsc2UsfQo="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": null,
+        "OPENCODE_CONFIG_CONTENT": null,
+        "OPENCODE_CONFIG_PROJECT_DISABLE": null,
+        "OPENCODE_DISABLE_PROJECT_CONFIG": null,
+        "OWNED_DEBUG_PRESENT": null,
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json"
+      },
+      "environment_absent": [
+        "OPENCODE_CONFIG",
+        "OPENCODE_CONFIG_CONTENT",
+        "OPENCODE_CONFIG_PROJECT_DISABLE",
+        "OPENCODE_DISABLE_PROJECT_CONFIG",
+        "OWNED_DEBUG_PRESENT",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/opencode.jsonc",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/opencode.jsonc",
+        "/sandbox/opencode.json",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "E03-C",
+      "source_group": "E03",
+      "source_case_id": "E03",
+      "ordering": "C",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "E03-C-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "E03-C-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "E03-C-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E03-C-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E03-C-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E03-C-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "E03-C-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "E03-C-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E03-C-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "E03-C-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/custom-config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/custom-config/opencode.json",
+          "mode": 384,
+          "sha256": "afefc39680e75c4db1a5c6e1dfcc800033bd355e5b6038300d7825400504d892",
+          "bytes_base64": "eyJ1c2VybmFtZSI6Im93bmVkLWN1c3RvbSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/relative/explicit.json",
+          "mode": 384,
+          "sha256": "570571de7b1d3b26c1963825a04dd47e538dd8f2333ca44e2646d9f41ca24ebb",
+          "bytes_base64": "eyJ1c2VybmFtZSI6Im93bmVkLXtlbnY6T1dORURfREVCVUdfUFJFU0VOVH0te2VudjpPV05FRF9ERUJVR19BQlNFTlR9IiwicHJvdmlkZXJzIjp7Im93bmVkIjp7ImJvZHkiOnsiZmlsZSI6IntmaWxlOi4vb3duZWQtdGV4dC50eHR9In19fX0K"
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/relative/owned-text.txt",
+          "mode": 384,
+          "sha256": "5ce6dfb77be9c4af47eac5ed932db504c4d5311619ea21cd79d14c209544ccd2",
+          "bytes_base64": "CiAgb3duZWQgInF1b3RlZCIgXCBwYXRoICAK"
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/custom-config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/cwd/relative/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": null,
+        "OPENCODE_DISABLE_PROJECT_CONFIG": null,
+        "OWNED_DEBUG_PRESENT": "owned-env",
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/custom-config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/cwd/relative/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-inline\"}",
+        "OWNED_DEBUG_PRESENT": "owned-env"
+      },
+      "environment_absent": [
+        "OPENCODE_CONFIG_PROJECT_DISABLE",
+        "OPENCODE_DISABLE_PROJECT_CONFIG",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/custom-config/opencode.json",
+        "/sandbox/custom-config/service-local.json",
+        "/sandbox/cwd/relative/explicit.json",
+        "/sandbox/cwd/relative/owned-text.txt",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "V01-H",
+      "source_group": "V01",
+      "source_case_id": "V01",
+      "ordering": "H",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "V01-H-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "V01-H-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "V01-H-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V01-H-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "V01-H-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V01-H-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "V01-H-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "V01-H-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V01-H-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V01-H-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/custom-config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/custom-config/opencode.json",
+          "mode": 384,
+          "sha256": "afefc39680e75c4db1a5c6e1dfcc800033bd355e5b6038300d7825400504d892",
+          "bytes_base64": "eyJ1c2VybmFtZSI6Im93bmVkLWN1c3RvbSJ9Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/relative/explicit.json",
+          "mode": 384,
+          "sha256": "570571de7b1d3b26c1963825a04dd47e538dd8f2333ca44e2646d9f41ca24ebb",
+          "bytes_base64": "eyJ1c2VybmFtZSI6Im93bmVkLXtlbnY6T1dORURfREVCVUdfUFJFU0VOVH0te2VudjpPV05FRF9ERUJVR19BQlNFTlR9IiwicHJvdmlkZXJzIjp7Im93bmVkIjp7ImJvZHkiOnsiZmlsZSI6IntmaWxlOi4vb3duZWQtdGV4dC50eHR9In19fX0K"
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/relative/owned-text.txt",
+          "mode": 384,
+          "sha256": "5ce6dfb77be9c4af47eac5ed932db504c4d5311619ea21cd79d14c209544ccd2",
+          "bytes_base64": "CiAgb3duZWQgInF1b3RlZCIgXCBwYXRoICAK"
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/custom-config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/cwd/relative/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-inline\"}",
+        "OPENCODE_CONFIG_PROJECT_DISABLE": null,
+        "OPENCODE_DISABLE_PROJECT_CONFIG": null,
+        "OWNED_DEBUG_PRESENT": "owned-env",
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/custom-config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": "/sandbox/cwd/relative/explicit.json",
+        "OPENCODE_CONFIG_CONTENT": "{\"username\":\"owned-inline\"}",
+        "OWNED_DEBUG_PRESENT": "owned-env"
+      },
+      "environment_absent": [
+        "OPENCODE_CONFIG_PROJECT_DISABLE",
+        "OPENCODE_DISABLE_PROJECT_CONFIG",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/custom-config/opencode.json",
+        "/sandbox/custom-config/service-local.json",
+        "/sandbox/cwd/relative/explicit.json",
+        "/sandbox/cwd/relative/owned-text.txt",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "V01-C",
+      "source_group": "V01",
+      "source_case_id": "V01",
+      "ordering": "C",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "V01-C-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "V01-C-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "V01-C-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "V01-C-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V01-C-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V01-C-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "V01-C-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "V01-C-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V01-C-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V01-C-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "1d7c7480cec9b62c93e2c3bc319516482a197dd590f7dcfff22c340c457c4925",
+          "bytes_base64": "eyJkZWZhdWx0X2FnZW50IjoiemV0YSIsImFnZW50cyI6eyJidWlsZCI6eyJkaXNhYmxlZCI6dHJ1ZX0sImFscGhhIjp7Im1vZGUiOiJzdWJhZ2VudCIsImhpZGRlbiI6dHJ1ZSwic3lzdGVtIjoib3duZWQtZ2xvYmFsIiwiZGVzY3JpcHRpb24iOiJvd25lZC1nbG9iYWwifSwiemV0YSI6eyJtb2RlIjoicHJpbWFyeSJ9LCJwbGFuIjp7ImRlc2NyaXB0aW9uIjoib3duZWQtcGxhbiIsInJlcXVlc3QiOnsiaGVhZGVycyI6eyJBdXRob3JpemF0aW9uIjoib3duZWQtYWdlbnQtaGVhZGVyIn0sImJvZHkiOnsidG9rZW4iOiJvd25lZC1hZ2VudC1ib2R5In19fX19Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "ee2b47e867d9acdde7fa72fd1c7437e6d08e859c3c7102db7cc3726e38303403",
+          "bytes_base64": "eyJhZ2VudHMiOnsiYWxwaGEiOnsiZGVzY3JpcHRpb24iOiJvd25lZC1wcm9qZWN0IiwicmVxdWVzdCI6eyJoZWFkZXJzIjp7IlgtT3duZWQiOiJvd25lZC1wcm9qZWN0LWhlYWRlciJ9fX19fQo="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": null,
+        "OPENCODE_CONFIG_CONTENT": null,
+        "OPENCODE_CONFIG_PROJECT_DISABLE": null,
+        "OPENCODE_DISABLE_PROJECT_CONFIG": null,
+        "OWNED_DEBUG_PRESENT": null,
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json"
+      },
+      "environment_absent": [
+        "OPENCODE_CONFIG",
+        "OPENCODE_CONFIG_CONTENT",
+        "OPENCODE_CONFIG_PROJECT_DISABLE",
+        "OPENCODE_DISABLE_PROJECT_CONFIG",
+        "OWNED_DEBUG_PRESENT",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/.opencode/opencode.json",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "V02-H",
+      "source_group": "V02",
+      "source_case_id": "V02",
+      "ordering": "H",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "V02-H-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "V02-H-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "V02-H-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V02-H-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "V02-H-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V02-H-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "V02-H-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "V02-H-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V02-H-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V02-H-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "1d7c7480cec9b62c93e2c3bc319516482a197dd590f7dcfff22c340c457c4925",
+          "bytes_base64": "eyJkZWZhdWx0X2FnZW50IjoiemV0YSIsImFnZW50cyI6eyJidWlsZCI6eyJkaXNhYmxlZCI6dHJ1ZX0sImFscGhhIjp7Im1vZGUiOiJzdWJhZ2VudCIsImhpZGRlbiI6dHJ1ZSwic3lzdGVtIjoib3duZWQtZ2xvYmFsIiwiZGVzY3JpcHRpb24iOiJvd25lZC1nbG9iYWwifSwiemV0YSI6eyJtb2RlIjoicHJpbWFyeSJ9LCJwbGFuIjp7ImRlc2NyaXB0aW9uIjoib3duZWQtcGxhbiIsInJlcXVlc3QiOnsiaGVhZGVycyI6eyJBdXRob3JpemF0aW9uIjoib3duZWQtYWdlbnQtaGVhZGVyIn0sImJvZHkiOnsidG9rZW4iOiJvd25lZC1hZ2VudC1ib2R5In19fX19Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/opencode.json",
+          "mode": 384,
+          "sha256": "ee2b47e867d9acdde7fa72fd1c7437e6d08e859c3c7102db7cc3726e38303403",
+          "bytes_base64": "eyJhZ2VudHMiOnsiYWxwaGEiOnsiZGVzY3JpcHRpb24iOiJvd25lZC1wcm9qZWN0IiwicmVxdWVzdCI6eyJoZWFkZXJzIjp7IlgtT3duZWQiOiJvd25lZC1wcm9qZWN0LWhlYWRlciJ9fX19fQo="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": null,
+        "OPENCODE_CONFIG_CONTENT": null,
+        "OPENCODE_CONFIG_PROJECT_DISABLE": null,
+        "OPENCODE_DISABLE_PROJECT_CONFIG": null,
+        "OWNED_DEBUG_PRESENT": null,
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json"
+      },
+      "environment_absent": [
+        "OPENCODE_CONFIG",
+        "OPENCODE_CONFIG_CONTENT",
+        "OPENCODE_CONFIG_PROJECT_DISABLE",
+        "OPENCODE_DISABLE_PROJECT_CONFIG",
+        "OWNED_DEBUG_PRESENT",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/.opencode/opencode.json",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "V02-C",
+      "source_group": "V02",
+      "source_case_id": "V02",
+      "ordering": "C",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "V02-C-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "V02-C-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "V02-C-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "V02-C-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V02-C-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V02-C-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "V02-C-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "V02-C-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V02-C-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V02-C-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/config/agents/owned.md",
+          "mode": 384,
+          "sha256": "39860ba86cef860ecca5e679fd780cf6e52569d7a37de8cf9be23ed61b441966",
+          "bytes_base64": "LS0tCmRlc2NyaXB0aW9uOiBvd25lZC1nbG9iYWwKaGlkZGVuOiB0cnVlCi0tLQoKb3duZWQgZ2xvYmFsIGJvZHkK"
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/agents/owned.md",
+          "mode": 384,
+          "sha256": "cf834b82fef31aaa1865989105084efaa6c0f528196606240f222d09b6437694",
+          "bytes_base64": "LS0tCmRlc2NyaXB0aW9uOiBvd25lZC1wcm9qZWN0Ci0tLQoKb3duZWQgcHJvamVjdCBib2R5Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/agents/nested/leaf.md",
+          "mode": 384,
+          "sha256": "8f2fee390d3e37e11b3c3926ca6dcc445281b018b86225ad483a9894ec3aec6e",
+          "bytes_base64": "LS0tCm1vZGU6IHN1YmFnZW50Ci0tLQoKb3duZWQgbmVzdGVkIGJvZHkK"
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/modes/primary.md",
+          "mode": 384,
+          "sha256": "11714d0e9dad260b9b8a8be3036355a005ebf8177f2312c3ac485d8c8eefe7ab",
+          "bytes_base64": "LS0tCm1vZGU6IHN1YmFnZW50Ci0tLQoKb3duZWQgbW9kZSBib2R5Cg=="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": null,
+        "OPENCODE_CONFIG_CONTENT": null,
+        "OPENCODE_CONFIG_PROJECT_DISABLE": null,
+        "OPENCODE_DISABLE_PROJECT_CONFIG": null,
+        "OWNED_DEBUG_PRESENT": null,
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json"
+      },
+      "environment_absent": [
+        "OPENCODE_CONFIG",
+        "OPENCODE_CONFIG_CONTENT",
+        "OPENCODE_CONFIG_PROJECT_DISABLE",
+        "OPENCODE_DISABLE_PROJECT_CONFIG",
+        "OWNED_DEBUG_PRESENT",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/config/agents/owned.md",
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/.opencode/agents/nested/leaf.md",
+        "/sandbox/cwd/.opencode/agents/owned.md",
+        "/sandbox/cwd/.opencode/modes/primary.md",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "V03-H",
+      "source_group": "V03",
+      "source_case_id": "V03",
+      "ordering": "H",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "V03-H-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "V03-H-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "V03-H-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V03-H-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "V03-H-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V03-H-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "V03-H-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "V03-H-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V03-H-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V03-H-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "sandbox_path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/config/service-local.json",
+          "mode": 384,
+          "sha256": "1239e2a734cc37bf0f7ae73cf73d89cba02cf512b7102fb385ef520d9ef5501a",
+          "bytes_base64": "eyJwb3J0Ijo0OTM3NSwicGFzc3dvcmQiOiJvd25lZC1kZWJ1Zy1tYW5hZ2VkIn0K"
+        },
+        {
+          "sandbox_path": "/sandbox/xdg/cache/opencode/models.json",
+          "mode": 384,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+          "bytes_base64": "e30K"
+        },
+        {
+          "sandbox_path": "/sandbox/config/agents/owned.md",
+          "mode": 384,
+          "sha256": "39860ba86cef860ecca5e679fd780cf6e52569d7a37de8cf9be23ed61b441966",
+          "bytes_base64": "LS0tCmRlc2NyaXB0aW9uOiBvd25lZC1nbG9iYWwKaGlkZGVuOiB0cnVlCi0tLQoKb3duZWQgZ2xvYmFsIGJvZHkK"
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/agents/owned.md",
+          "mode": 384,
+          "sha256": "cf834b82fef31aaa1865989105084efaa6c0f528196606240f222d09b6437694",
+          "bytes_base64": "LS0tCmRlc2NyaXB0aW9uOiBvd25lZC1wcm9qZWN0Ci0tLQoKb3duZWQgcHJvamVjdCBib2R5Cg=="
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/agents/nested/leaf.md",
+          "mode": 384,
+          "sha256": "8f2fee390d3e37e11b3c3926ca6dcc445281b018b86225ad483a9894ec3aec6e",
+          "bytes_base64": "LS0tCm1vZGU6IHN1YmFnZW50Ci0tLQoKb3duZWQgbmVzdGVkIGJvZHkK"
+        },
+        {
+          "sandbox_path": "/sandbox/cwd/.opencode/modes/primary.md",
+          "mode": 384,
+          "sha256": "11714d0e9dad260b9b8a8be3036355a005ebf8177f2312c3ac485d8c8eefe7ab",
+          "bytes_base64": "LS0tCm1vZGU6IHN1YmFnZW50Ci0tLQoKb3duZWQgbW9kZSBib2R5Cg=="
+        }
+      ],
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json",
+        "OPENCODE_CONFIG": null,
+        "OPENCODE_CONFIG_CONTENT": null,
+        "OPENCODE_CONFIG_PROJECT_DISABLE": null,
+        "OPENCODE_DISABLE_PROJECT_CONFIG": null,
+        "OWNED_DEBUG_PRESENT": null,
+        "OWNED_DEBUG_ABSENT": null
+      },
+      "server_launch_environment": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/xdg/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/xdg/cache/opencode/models.json"
+      },
+      "environment_absent": [
+        "OPENCODE_CONFIG",
+        "OPENCODE_CONFIG_CONTENT",
+        "OPENCODE_CONFIG_PROJECT_DISABLE",
+        "OPENCODE_DISABLE_PROJECT_CONFIG",
+        "OWNED_DEBUG_PRESENT",
+        "OWNED_DEBUG_ABSENT"
+      ],
+      "observation_paths": [
+        "/sandbox/config/agents/owned.md",
+        "/sandbox/config/opencode.json",
+        "/sandbox/config/service-local.json",
+        "/sandbox/cwd/.opencode/agents/nested/leaf.md",
+        "/sandbox/cwd/.opencode/agents/owned.md",
+        "/sandbox/cwd/.opencode/modes/primary.md",
+        "/sandbox/xdg/cache/opencode/models.json",
+        "/sandbox/xdg/state/opencode/service-local.json"
+      ],
+      "id": "V03-C",
+      "source_group": "V03",
+      "source_case_id": "V03",
+      "ordering": "C",
+      "source_manifest_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3",
+      "actions": [
+        {
+          "id": "V03-C-launch",
+          "kind": "server_launch",
+          "argv": [
+            "serve",
+            "--service"
+          ]
+        },
+        {
+          "id": "V03-C-ready",
+          "kind": "http",
+          "path": "/api/info",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "readiness_boundary": true,
+          "startup_attempts": 25,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000,
+          "location_headers": []
+        },
+        {
+          "id": "V03-C-early-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "V03-C-early-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V03-C-config-http",
+          "kind": "http",
+          "path": "/api/config?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V03-C-config-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "config"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        },
+        {
+          "id": "V03-C-activation",
+          "kind": "http",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed",
+          "activation_boundary": true,
+          "startup_attempts": 5,
+          "retry_delay_ms": 200,
+          "timeout_ms": 10000
+        },
+        {
+          "id": "V03-C-plugins",
+          "kind": "http",
+          "path": "/api/plugin?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V03-C-final-http",
+          "kind": "http",
+          "path": "/api/agent?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "method": "GET",
+          "body": null,
+          "target": "managed"
+        },
+        {
+          "id": "V03-C-final-cli",
+          "kind": "cli",
+          "argv": [
+            "debug",
+            "agents"
+          ],
+          "stream_mode": "pipe",
+          "environment_overlay": {},
+          "pty": null
+        }
+      ]
+    }
+  ],
+  "source_groups": [
+    "P02",
+    "P03",
+    "E01",
+    "E02-new",
+    "E02-legacy",
+    "E02-precedence",
+    "E03",
+    "V01",
+    "V02",
+    "V03"
+  ],
+  "accepted_input_sha256": "968f014f47fe544888777d2ab25ed6014a179a8978dcdf0cfcda96b7d467b1a3"
+}

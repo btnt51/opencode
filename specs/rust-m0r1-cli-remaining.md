@@ -1,12 +1,10 @@
 # M0-R1 CLI remaining obligations
 
-**Priority update, 2026-11-11:** active work is [TUI-1–4](rust-mvp-tui.md). This CLI baseline backlog is deferred, including unaccepted debug-startup. Its earlier next-step instructions below are historical.
+**Current checkpoint, 2026-11-11:** retained text TUI MVP and historical repair are accepted. M0.01 debug-startup reference is now accepted; next is M0.02, a finite matrix of remaining CLI profiles. Full CLI/M0 and native parity remain open.
 
-Current executable breakdown: [M0.01–M0.30](rust-migration-tasks.md), reviewed
-2026-11-11. The first pending result is acceptance of debug early-startup;
-its latest independent-test corrections have not been rerun or finally reviewed.
-This page retains the accepted profile boundaries. New planning does not promote
-any profile or resume the paused implementation.
+Executable breakdown: [M0.01–M0.30](rust-migration-tasks.md).
+See [startup acceptance](rust-m0r1-debug-startup-status.md) for scope, hashes,
+17/17 independent checks, 35/35 Bun check and replay limitations.
 
 Pinned baseline3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a. All45 canonical nodes
 plus update have accepted help; invalid parsing does not establish valid handlers.
@@ -16,7 +14,7 @@ Only accepted scoped qualifications may establish behavior, not this worklist.
 | --- | --- | --- |
 | Root | none | Default/TUI, server selection, config/env/defaults, valid flags/positionals |
 | auth and list/login/logout/switch | fixed88cases/93CLI source-local owned-fixture profile;86servers/397HTTP | Other auth/config/env/channel/platform/legacy profiles and native Rust parity |
-| debug and agents/config | fixed v1.1:21assertions/15groups/26CLI/13servers/66HTTP after explicit activation | Early startup; other profiles/channels/platforms; native Rust parity |
+| debug and agents/config | fixed v1.1:21assertions/15groups/26CLI/13servers/66HTTP after explicit activation | Fixed early-startup profile now accepted separately; other profiles/channels/platforms; native Rust parity |
 | debug paths | fixed local10selectors/env/DB; eight channel DB filenames | Other selector/channel/env/platform combinations |
 | mcp and add/auth/list/logout | none | Config, cardinalities, transport/auth/errors |
 | plugin and add/check/list/remove/update | fixed settled36/65 source/local owned-fixture profile;17server launches/66HTTP | Cold-start inventory; remote resolution; broader JS/legacy/Effect/lifecycle/TUI; channels/platforms/Rust parity |
@@ -63,3 +61,5 @@ independent21/21, rootaudit98generations/13781paths and54mandatorymappings,
 canonical35/35, runtime/testreviewCLEAR. Failedv1.0.1r1/r2 remainunaccepted.
 Early-startupvariability, nativeparity/fullCLI/fullM0 remainopen.
 See [debug status](rust-m0r1-debug-reference-status.md) andqualification.
+
+M0.01 startup acceptance supersedes the historical early-startup-open statement above only for its fixed 20-group profile. Other debug profiles remain open.

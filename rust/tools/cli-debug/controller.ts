@@ -25,6 +25,11 @@ function fresh(name: string) {
 }
 
 export async function run() {
+  if (process.env.OPENCODE_M0R1_DEBUG_DISCOVERY_PROFILE === "startup") {
+    const { startup } = await import("./startup")
+    await startup()
+    return
+  }
   if (process.env.OPENCODE_M0R1_DEBUG_DISCOVERY_PROFILE === "reference") {
     const { reference } = await import("./reference")
     await reference()

@@ -1,14 +1,10 @@
 # Full M0 closure ledger — 2026-11-09
 
-**Priority update, 2026-11-11:** the user selected [retained TUI on Rust](rust-mvp-tui.md) as the first usable deliverable. Full M0 remains required for full parity, but no longer blocks the experimental MVP. Debug-startup work is preserved and deferred; the previous resume queue below is historical.
+**Current checkpoint, 2026-11-11:** retained text TUI MVP and historical repair are accepted. [M0.01 startup reference](rust-m0r1-debug-startup-status.md) is accepted in its fixed scope. Full M0 remains open; M1 alone is accepted at macro level.
 
 ## Current navigation — 2026-11-11
 
-The executable worklist is now [M0.01–M0.65](rust-migration-tasks.md), covering
-all eight original M0 requirement groups. Resume with M0.01: qualify the latest
-debug-startup test corrections, complete the affected review and acceptance.
-Then finish the remaining CLI profiles before other M0 groups. Full M0 stays
-open; M1 alone is accepted at macro level. Implementation remains paused.
+Follow [M0.01–M0.65](rust-migration-tasks.md), next **M0.02**: finite remaining CLI profile matrix. Startup acceptance records 17/17 independent checks, archived report replay 17/17 with original fixture paths, Bun 35/35 and affected review CLEAR. No full native parity or new runtime capture is implied.
 
 The dated checkpoints below are retained evidence and historical sequencing.
 Their old “next”/“immediately next” instructions do not override the new queue.
