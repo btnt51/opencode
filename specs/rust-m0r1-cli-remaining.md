@@ -1,5 +1,11 @@
 # M0-R1 CLI remaining obligations
 
+Current executable breakdown: [M0.01–M0.30](rust-migration-tasks.md), reviewed
+2026-11-11. The first pending result is acceptance of debug early-startup;
+its latest independent-test corrections have not been rerun or finally reviewed.
+This page retains the accepted profile boundaries. New planning does not promote
+any profile or resume the paused implementation.
+
 Pinned baseline3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a. All45 canonical nodes
 plus update have accepted help; invalid parsing does not establish valid handlers.
 Only accepted scoped qualifications may establish behavior, not this worklist.
