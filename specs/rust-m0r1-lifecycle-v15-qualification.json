@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "task": "M0-R1-CLI-LIFECYCLE",
+  "contract": "v1.5 + evidence/lifetime clarifications",
+  "status": "accepted",
+  "requirements": [
+    "R1L01",
+    "R1L02",
+    "R1L03",
+    "R1L04",
+    "R1L05",
+    "R1L06",
+    "R1L07",
+    "R1L08"
+  ],
+  "scope": "fixed Linux aarch64 source-local and dev-compiled API-only lifecycle reference profile",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "production_basis_commit": "0f00e2e8c0363088d2b68ac1d34f0f11efb9435d",
+  "profiles": {
+    "s": "source local",
+    "a": "genuine dev compiled 9.8.7",
+    "b": "genuine dev compiled 9.8.8"
+  },
+  "counts": {
+    "scenarios": 32,
+    "cli_children": 130,
+    "http": 100,
+    "cli_profiles": {
+      "s": 117,
+      "a": 7,
+      "b": 6
+    },
+    "http_statuses": {
+      "200": 95,
+      "401": 4,
+      "500": 1
+    },
+    "independent_tests": 17,
+    "skipped": 0
+  },
+  "runtime_report_sha256": "e3953358ea0c46f7579e160579d92c5fe6d4a7be8f0d7efbe8afa9ab57f3067f",
+  "runtime_observer_sha256": "abf34c190995b1c0724c51c0f4b20d6afcde11938b54fede0c630bcf7475ed23",
+  "raw_report_semantic_status_unchanged": true,
+  "source_bindings": {
+    "rust/tools/probe-cli-lifecycle.ts": "f7378451a691da0f1a8056f206fcaba49f27ae0ce77ad7b4445ee96964910517",
+    "rust/tools/cli-lifecycle/agent.py": "2b60943a5c4b44d1b0e15343fb46215a039450298a69c7ea78828a8c1d403b3a",
+    "rust/tools/cli-lifecycle/artifacts.ts": "66a170e98f8157659ff973bb48020fd8de68ade0f1e415125880ef416e296c14",
+    "rust/tools/cli-lifecycle/build-worker.ts": "2730a9c8fa0d3012dd147cccb930cc2ed1549eabc3243246afdc4b765119a9ee",
+    "rust/tools/cli-lifecycle/capture.py": "5f477a7b09b012150e5fed2ecf7402a43719bb9fe85796424b80141aa39ba249",
+    "rust/tools/cli-lifecycle/configuration.ts": "426949cbe39925a7072fa86561d8ab94ef4630a644599bd873ef5768ab17d159",
+    "rust/tools/cli-lifecycle/controller.ts": "e4075fe9ef0597d5082982172f545a55bc55bbf8bf910ccddc1c933ad6d4f25d",
+    "rust/tools/cli-lifecycle/identity.ts": "8fc83d675e383e0d0005482fb63e0e232b720b674e0fcb6b27a1ab0ea10eeb81",
+    "rust/tools/cli-lifecycle/net-launch.py": "98a04a4a4d8075240394839303a49475acdc033bfa6b3e8be6c34c1e2852ceb7",
+    "rust/tools/cli-lifecycle/supervisor.py": "89fc5b3937112d63cc41d210f760f3acf91fb7f216845cca959117351e20a2f5"
+  },
+  "checker_bindings": {
+    "rust/e2e/tests/cli-lifecycle/test_public_contract.py": "29bf8ed15209545910a26de79fb171039a1d2ca42ffaa5cec54b88f076187253",
+    "specs/rust-m0r1-lifecycle-implementation-brief.md": "9c01c4f5c52d6af5adab1af7b19c2ee8da9a1298da9715d78a724102863d479c",
+    "specs/rust-m0r1-lifecycle-tester-brief.md": "3289ca747ad4ca09bd3efbf3dc7963b026b9a1431e1ea7318b7938c6e77bda4e",
+    "specs/rust-m0r1-lifecycle-public-contract.md": "ca6872447ec4aab153c18b9236fba4f0df0686224574cf28ce8dad83acb8cffd",
+    "specs/rust-m0r1-lifecycle-profile-order.md": "357167c53d3e899877297fa99aa287912db3ccff5591469829c8e46ed2ce6bb9",
+    "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-lifecycle-identity-manifest.json": "ee4fc3c7a1f35106af04b0d831b53a0fa779f3de4286103c887498d80fd6271d",
+    "specs/rust-m0r1-lifecycle-runtime-clarifications.md": "46dda5b5402b5e6aa82a65cc4dc86b89c97c33d4ba884509e1e36ae17c5cfb94",
+    "specs/rust-m0r1-lifecycle-v15-implementation-brief.md": "0e44e0de483ab4263fc2218fe720eb3d17c1d7de5bc65d177c592dc4dccf657b",
+    "specs/rust-m0r1-lifecycle-v15-tester-brief.md": "b2dd8a8967dac196c62f429d87f544e79f67f335157050690b0bf2f564adff77",
+    "specs/rust-m0r1-lifecycle-v15-public-contract.md": "580425b30bed6ffb651c52013bf570814a5597124b1c0428f261105d2c6b05f2",
+    "specs/rust-m0r1-lifecycle-v15-evidence-clarifications.md": "2d047a39ee56f84f7eae9b09d157d2c2d2f23b3e19ae4586d3b9602835389468",
+    "specs/rust-m0r1-lifecycle-v15-lifetime-clarifications.md": "cce78f2732daa577bf499a7cb9e7385955e690731717da0809f12ec74b1464da"
+  },
+  "oracle_history": {
+    "pre_capture": "r2",
+    "post_capture": "r3",
+    "changes_after_capture": true,
+    "reason": "Analyst clarified recycled namespace identifiers and registered/elected generation comparisons; independent mutants preserve original-generation, convergence and termination obligations.",
+    "original_failed_validation_retained": true,
+    "immutable_v15_capture_replayed": true,
+    "older_v14_captures_reinterpreted": false
+  },
+  "evidence_archives": {
+    "m0r1-lifecycle-runtime-v15-r1.report.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-r1.report.json.gz",
+      "sha256": "e3953358ea0c46f7579e160579d92c5fe6d4a7be8f0d7efbe8afa9ab57f3067f",
+      "compressed_sha256": "645c0b03db6387b5df1dff23fa3617b070ed8d077fa975451efead92469873ed",
+      "bytes": 13924617
+    },
+    "m0r1-lifecycle-runtime-v15-r1.observer.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-r1.observer.json.gz",
+      "sha256": "abf34c190995b1c0724c51c0f4b20d6afcde11938b54fede0c630bcf7475ed23",
+      "compressed_sha256": "e998346d21ceebf92490c378a862ce8f4c568e0e13546cc1176c82a8196e45c4",
+      "bytes": 6543703
+    },
+    "m0r1-lifecycle-runtime-v15-r1.exit.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-r1.exit.json.gz",
+      "sha256": "8fe9f522e28059f55f5d447fad58fb4c3e9a0c9198f41e467b07942d944fd434",
+      "compressed_sha256": "6891c922bc8fb237b70c3ae016cdbdd1968dc441af656312b3fe6813ecd3058c",
+      "bytes": 17215
+    },
+    "m0r1-lifecycle-runtime-v15-r1-root-audit.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-r1-root-audit.json.gz",
+      "sha256": "e9dbed22144f346f8e3b2f51298d60a3cc58dd0a3029a57e4152bd6513dc79d3",
+      "compressed_sha256": "062be226f2e6c78376e6ce91ac5d45225b5e32326cfb54298370de4e7f564d3f",
+      "bytes": 299
+    },
+    "m0r1-lifecycle-runtime-v15-r1-mapping-audit.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-r1-mapping-audit.json.gz",
+      "sha256": "b81da55d8eb2362a8788962e75b8f57caef5259dd973766698deade6f9a426c9",
+      "compressed_sha256": "129bede6374198caaf3ecdf88765feaf66b64da03f0423853cd5bf74fdfe58d8",
+      "bytes": 18350
+    },
+    "m0r1-lifecycle-runtime-v15-r1-owned-fixture-audit.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-r1-owned-fixture-audit.json.gz",
+      "sha256": "455ec2c3583afd8d250e3ee1f8cc0d7f6f0359f10ded44dc7c97f4773cf6fdff",
+      "compressed_sha256": "a40c0a9d08d6de8487e9f24c96fa4eaefa297314874b8cd357cb93859773ad4d",
+      "bytes": 1305
+    },
+    "m0r1-lifecycle-runtime-v15-r1-namespace-lifetimes-audit.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-r1-namespace-lifetimes-audit.json.gz",
+      "sha256": "2422d29ca5c718679ff3134be5c9ed1c17654a97fd2157a7852e74f7a5264b32",
+      "compressed_sha256": "5e5b14078b2695ce1fc6b9d8631cd95dcf2929a9d1ece4a4a39dbc19e401834f",
+      "bytes": 356302
+    },
+    "m0r1-lifecycle-runtime-v15-full-r1.exit.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-full-r1.exit.json.gz",
+      "sha256": "de05d8d86bc4d18eb39c150484c45a875f959e5b2b828daf1cf9b2d77eec1e0a",
+      "compressed_sha256": "524dad3c534cb891366f4283ac04297f8ddc37c6a53f41f14ce03e288f899a2a",
+      "bytes": 16670
+    },
+    "m0r1-lifecycle-runtime-v15-full-r1.log": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-full-r1.log.gz",
+      "sha256": "795733d774caf1acea2b9671e29dcb4b631a90c4bb9f8d92417234834924445c",
+      "compressed_sha256": "dc695c351edf305410f4f7ce7cf5c04bf7e0342b86cc0d1166669820f7deb445",
+      "bytes": 3526
+    },
+    "m0r1-lifecycle-runtime-v15-static-r1.exit.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-static-r1.exit.json.gz",
+      "sha256": "a20d01426182bb0ddf64d5e2314fb49b05b0c87d7976a4cbfbdb8740cd8a057a",
+      "compressed_sha256": "12db327251af57a22938bdbcc28f323de71d83ce7a5a7d66e6be91ace65263c8",
+      "bytes": 15239
+    },
+    "m0r1-lifecycle-runtime-v15-oracle-frozen-r2.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-oracle-frozen-r2.json.gz",
+      "sha256": "ae29f81e3de4b1077991ac7847b228b97eb4a9b7eb7dd622f81b86867a48f4bc",
+      "compressed_sha256": "585eec7a0b7cf59af2b36a0c7bf2d55a74c6d4342996da95322e29b8a9b3b7aa",
+      "bytes": 1386
+    },
+    "audit-m0r1-lifecycle-namespace-lifetimes.py": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/audit-m0r1-lifecycle-namespace-lifetimes.py.gz",
+      "sha256": "e92d94158bbdfef4307bf36a8ed20c22ff0ca25b6d9e22948919489709db4e2f",
+      "compressed_sha256": "0250dc5d8acadbdfdb333e87e0d7e24f2efa461b29bb6a72b6875418498385ba",
+      "bytes": 5608
+    },
+    "audit-m0r1-lifecycle-owned-fixture.py": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/audit-m0r1-lifecycle-owned-fixture.py.gz",
+      "sha256": "2268671ffc62ca6581bfe351abf14a9c400cedccb1d6a41229972b1d075cc25a",
+      "compressed_sha256": "9acfa603b797314838d7635aa082ff86e7e5d0fe20789803516f5a1643c21905",
+      "bytes": 3354
+    },
+    "audit-m0r1-lifecycle-runtime-mapping.py": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/audit-m0r1-lifecycle-runtime-mapping.py.gz",
+      "sha256": "feef9fd59e1946ba09817710e5c426a0dae4e484daf27c17dcdf1f4dfd193d95",
+      "compressed_sha256": "f8aaa6e855516a052d54489ab023f00cceaf699207fcde213dd5c572bff8daed",
+      "bytes": 2783
+    },
+    "audit-m0r1-lifecycle-stage.py": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/audit-m0r1-lifecycle-stage.py.gz",
+      "sha256": "20b6f5caeca5b0096e6e84e57d3f91ed4417cdc94e9909bc38f5a2034e89a76f",
+      "compressed_sha256": "ef292dffd18fb53307eafba7a5de30910b93da08ddcc1e52e0b712d8e64b39cd",
+      "bytes": 2251
+    },
+    "run-m0r1-lifecycle-runtime-v15.py": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/run-m0r1-lifecycle-runtime-v15.py.gz",
+      "sha256": "1058d82fad3185ccb2d7127fa657f0377856a754ded70989b361e0f4c8437446",
+      "compressed_sha256": "c73b2c031a1ea7665b278cd8622a1f0ad194eb505c7e83f56faa9a6cd483ce2c",
+      "bytes": 7077
+    },
+    "run-m0r1-lifecycle-runtime-v15-independent.py": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/run-m0r1-lifecycle-runtime-v15-independent.py.gz",
+      "sha256": "1fcebec1413ce205eb2f79af1421e2b63da662b0f1a7c632bf09b3595d5c4ce0",
+      "compressed_sha256": "5e98eb474fba7cd2dceb0d39ee5471bfb1e4ce06e3b02e3359be5d5bd7c32268",
+      "bytes": 3701
+    },
+    "m0r1-lifecycle-runtime-v15-full-r2.exit.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-full-r2.exit.json.gz",
+      "sha256": "1adc8fa5513e8a0bc25b37f1e26734cd50c766b239116b46eaccb4d5c04069d3",
+      "compressed_sha256": "d465eb67308294b36a1a27583ad2698a3b5872a18bdd8b999946c86e6173f903",
+      "bytes": 16934
+    },
+    "m0r1-lifecycle-runtime-v15-full-r2.log": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-full-r2.log.gz",
+      "sha256": "de48ca7004a2761cd0e9355630d655dd673a9b0d03b329ecc34c1b2fe192cef6",
+      "compressed_sha256": "c15e23f49ba5a07988a8d1319d047d38411c214522322f091a3e3ee57bd6f76d",
+      "bytes": 2456
+    },
+    "m0r1-lifecycle-runtime-v15-oracle-frozen-r3.json": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-oracle-frozen-r3.json.gz",
+      "sha256": "9ee65f6725e8bc36ac7eb6100f9c7581c6457eddfe7c6df8b1ce2ab01505e0fb",
+      "compressed_sha256": "2421189a68ad29459e577274b690fae6d4d3ab9e9e327e570c05e4b6e29c46b4",
+      "bytes": 1516
+    },
+    "m0r1-lifecycle-runtime-v15-oracle-r2.zip": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-oracle-r2.zip.gz",
+      "sha256": "0c0ea1c738257b3864f6ad3f3ad337103d430dbab55fa7b927f608d221bb3c78",
+      "compressed_sha256": "ea3aeeddf6c11690e00584c14111109662487777c74ecc7b8eadba1745503a97",
+      "bytes": 245085
+    },
+    "m0r1-lifecycle-runtime-v15-oracle-r3.zip": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/m0r1-lifecycle-runtime-v15-oracle-r3.zip.gz",
+      "sha256": "b5cdccdf3c5ecf41c38026629302c2ed93c85a3cb6a28777b2970279b40a5614",
+      "compressed_sha256": "4a265a95e55bd704a03823260088fae4ba5259d393df2e6743df1b1101be7b37",
+      "bytes": 65641
+    },
+    "test_public_contract.py": {
+      "compressed_path": "specs/evidence/rust-m0r1-lifecycle-v15/test_public_contract.py.gz",
+      "sha256": "29bf8ed15209545910a26de79fb171039a1d2ca42ffaa5cec54b88f076187253",
+      "compressed_sha256": "e432f56ed560d4565dc8fa4f7c997f6e058a624c9f01f8758d30eaccdac8666b",
+      "bytes": 202598
+    }
+  },
+  "audits": {
+    "physical_cleanup": {
+      "evidence": "m0r1-lifecycle-runtime-v15-r1-root-audit.json",
+      "pass": true
+    },
+    "generation_mapping": {
+      "evidence": "m0r1-lifecycle-runtime-v15-r1-mapping-audit.json",
+      "pass": true
+    },
+    "owned_database_fixture": {
+      "evidence": "m0r1-lifecycle-runtime-v15-r1-owned-fixture-audit.json",
+      "pass": true
+    },
+    "namespace_lifetimes": {
+      "evidence": "m0r1-lifecycle-runtime-v15-r1-namespace-lifetimes-audit.json",
+      "pass": true
+    }
+  },
+  "checks": {
+    "full_independent_validation": {
+      "exit_code": 0,
+      "tests": 17,
+      "skipped": 0,
+      "accepted_inputs_preserved": true,
+      "artifacts_preserved": true
+    },
+    "production_static_canonical": {
+      "exit_code": 0,
+      "steps": [
+        {
+          "step": "strict",
+          "exit_code": 0,
+          "seconds": 0.613
+        },
+        {
+          "step": "lint",
+          "exit_code": 0,
+          "seconds": 0.104
+        },
+        {
+          "step": "canonical",
+          "exit_code": 0,
+          "seconds": 4.423
+        }
+      ],
+      "python_ast": true,
+      "accepted_inputs_preserved": true,
+      "sources_before": {
+        "rust/baseline.inventory.json": "a0fb9bef83d1ddcdd0f11fc6c75bc04c213b1f2074b1b3a64499cf6b267c4f7d",
+        "rust/baseline.behavior.json": "7b794e8a8eec2d7429e2ba7d814f14afb94df85da299597442938642f75b465f",
+        "rust/baseline.http.json": "b11020af1ca02f57d4563c6e18fdddbe07d8a7fbba122bbf863360d0616d517a",
+        "rust/baseline.evidence.json": "7a74a80d2290a7708ade4be87817dec1aa6297bba9404752321fd001e3b8f15f",
+        "rust/baseline.provider-media.json": "c40641ecc96462ed505b821cedaed05fea47ad4f50425144ec918a0397307e0e",
+        "rust/baseline.cli.json": "6f1e5b20ed261b5af5585c876cd4711507300ff04d7700726c47b98530464415",
+        "rust/tools/generate-inventory.ts": "8db8fa92e5cdff07f4acb715da4cab0c68f9696ee9645181c954aebe7315554f",
+        "rust/tools/generate-behavior.ts": "a375ff9ef4e91850eca1b351036ddc63d497423505c2d8c0604866be0af2731e",
+        "rust/tools/reconcile-http.ts": "638d8c53186183e301634cb595775cdadde7965b74295c7a051ab5c324c1641e",
+        "rust/tools/generate-provider-media.ts": "2f0b6dec6bbf7fc7bce28731cd16d4d76846c4c4fa3b0962a2ef5f2f34fbb42e",
+        "rust/tools/generate-cli.ts": "f6ef8e79b2848b7a683ffd44fc296ee17256936db1a09fde6a0a6faa26d4b903",
+        "rust/tools/probe-cli-runtime.ts": "c5c49d5a8b1c64cb6ebeb0ec8abf50f337b19a744293adcdd6e50990e625d9ad",
+        "rust/e2e/test_m0l_cli_runtime.py": "837575ba1c30f6b9c20bccf1f69b9ac76fac0713cdf774e8119e54d7f6e1d01f",
+        "rust/e2e/fixtures/m0l-cases.json": "670a519951d9fb3eb01dd675ee526156564042f191a92e2d4d38ff613f029d56",
+        "rust/e2e/test_m0l_cli_adjudication.py": "909b9a239b428303b6a8dcaa9bb315f699ce05d830627457928015bedd5adbb1",
+        "rust/e2e/fixtures/m0l-phase2-expectations.json": "4860c8570a3f567496775a728b05eb622b85314039dca0aa346b75eb66951cc8",
+        "specs/rust-m0l-phase2-implementation-brief.md": "595a96d33850d3b59433ac440361ae91f27b3eb8a1ea71e962da51b8d8757686",
+        "specs/rust-m0l-phase2-tester-brief.md": "a82bc4ce738037047502f9cb754f517996b72abfd779e166d9806d47f255daf5",
+        "specs/rust-m0l-phase2-public-contract.md": "b613f7f98be8e4632cfef768667803b93c13b1f7df06a69423d94d881e4b3ba0",
+        "specs/rust-m0l-phase2-qualification.json": "42faa1c59fbae919054b66949990241667803160755b53bc4e92733a394e8483",
+        "rust/tools/probe-cli-coverage.ts": "9b77f41c8ac99de796637e944137e4319782041525b4b9ad08645549ab9e71aa",
+        "rust/e2e/test_m0r1_cli_coverage.py": "76f56481ccf961016a78e30c2aa66b8648dd4eca8db22fe5f96448145680d4c8",
+        "specs/rust-m0r1-cli-qualification.json": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "specs/rust-m0r1-cli-implementation-brief.md": "51895b8b242556e83736746c95f94ad23441bd3fc3c5f6614fd3e3bb6e9f9a0a",
+        "specs/rust-m0r1-cli-tester-brief.md": "6c7e4b76ab50c16a53108abf9e017e382fa5ba2761c31f4e99c3237ea4c2704f",
+        "specs/rust-m0r1-cli-public-contract.md": "88af769f1fe52ddb83f449f8e45808048f44c0e028640f4487c5f44e1df57b6f",
+        "rust/tools/probe-cli-state.ts": "d99ff8ad02a7911e68fe393137d6d3b4900d236b355a15467fa3998acd69baad",
+        "rust/e2e/tests/cli-state/test_public_contract.py": "154f7d878b1c6639702675687984df85bc7325900830f678c475adb41b6498a1",
+        "rust/e2e/tests/cli-state/fixtures/service-full.json": "7e6fc5802009c57283124f2d69dac38a298e3f821646b80d4361b230b4c72a21",
+        "rust/e2e/tests/cli-state/fixtures/service-invalid-port.json": "6e26675662feb347fbc770747a880d882ad0058f09257255591f51519975147b",
+        "specs/rust-m0r1-state-implementation-brief.md": "2f8202102fd6cf1e09fa87aafa397083a3ba04e6689403f28da8de7aea5be074",
+        "specs/rust-m0r1-state-tester-brief.md": "89ace89e3bf6d9457cf3448a32215915de121b682cffec8ae83dbdb84c55ef80",
+        "specs/rust-m0r1-state-public-contract.md": "06cd79e9525ba3b37dee9ba751fb1fbc740562280508e1b6265563bff54bc067",
+        "specs/rust-m0r1-state-qualification.json": "68d3a5ced53b19acb7ca0d99ca4629fe5fb050cf9444fff3e8a188743c482e80",
+        "rust/tools/probe-cli-service.ts": "f3a67a3162d0ca9c968301a5faabc360b3f6271208e1bfef8fc980b67717430f",
+        "rust/tools/cli-runtime/controller.ts": "cc0a5c03a8a9da942cde4157b45c7818a6cff52389e9517b012020adcd3585c9",
+        "rust/tools/cli-runtime/identity.ts": "8125a47d2dc179420ffbcd0dc9f3b7066650568d902d6634011edeb2e99a5a84",
+        "rust/tools/cli-runtime/supervisor.py": "9fcf54b74e40045c0425610bd6b81233c61c6826f0dac5e1cd59d0103b50ac21",
+        "rust/e2e/tests/cli-service/test_public_contract.py": "fa6bf7f70bb08e2a9c7fc7d848e2f60dcc76874bc5210ce1ceb8aab75e1db88d",
+        "specs/rust-m0r1-service-implementation-brief.md": "c3457f1c10c97afb4614605b13d45a1056788a44b7489cc69c526304581e0b99",
+        "specs/rust-m0r1-service-tester-brief.md": "0eefeb3d290ee5d893973042df66c0f9b24c7c5481c6a95c6ac42427728b5ee0",
+        "specs/rust-m0r1-service-public-contract.md": "ee809366f47837a389f7a80373f6168cae3669f8f15be373821f07995b4dcddf",
+        "specs/rust-m0r1-service-identity.json": "57a36f5318ce8809d6c04f72a6c6d4fd43a85db8c0447ed0b6acb31585713c9f",
+        "specs/rust-m0r1-service-replay.md": "a9692c9ea78e8a1437d3808b75f6e2760bc8b6305f85ad4844cb88e0b8767c13",
+        "specs/rust-m0r1-service-qualification.json": "0f8fe3b60c9669962f10a618a0d46a5899449feb5f18ad4f1d23f6f618535b2c",
+        "rust/tools/cli-lifecycle/build-worker.ts": "2730a9c8fa0d3012dd147cccb930cc2ed1549eabc3243246afdc4b765119a9ee",
+        "rust/tools/cli-lifecycle/configuration.ts": "426949cbe39925a7072fa86561d8ab94ef4630a644599bd873ef5768ab17d159",
+        "rust/tools/cli-lifecycle/identity.ts": "8fc83d675e383e0d0005482fb63e0e232b720b674e0fcb6b27a1ab0ea10eeb81",
+        "rust/tools/cli-lifecycle/net-launch.py": "98a04a4a4d8075240394839303a49475acdc033bfa6b3e8be6c34c1e2852ceb7",
+        "specs/rust-m0r1-lifecycle-build-preparation.json": "2c976517cf11828f2d6fc89d586e3f63a73710d8127a2c950335cc2241a254be",
+        "specs/rust-m0r1-lifecycle-implementation-brief.md": "9c01c4f5c52d6af5adab1af7b19c2ee8da9a1298da9715d78a724102863d479c",
+        "specs/rust-m0r1-lifecycle-tester-brief.md": "3289ca747ad4ca09bd3efbf3dc7963b026b9a1431e1ea7318b7938c6e77bda4e",
+        "specs/rust-m0r1-lifecycle-public-contract.md": "ca6872447ec4aab153c18b9236fba4f0df0686224574cf28ce8dad83acb8cffd",
+        "specs/rust-m0r1-lifecycle-profile-order.md": "357167c53d3e899877297fa99aa287912db3ccff5591469829c8e46ed2ce6bb9",
+        "specs/rust-m0r1-lifecycle-runtime-clarifications.md": "46dda5b5402b5e6aa82a65cc4dc86b89c97c33d4ba884509e1e36ae17c5cfb94",
+        "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-lifecycle-runtime-r1.report.json": "30848274e5df266f91888a7f96a45bec816a3c084e6cfddc8fe8374cddc46c58",
+        "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-lifecycle-runtime-r2.report.json": "bf87d569b838a9e83c03e640556557879eb9f376ceeb5fb4eb9a52df239292c3",
+        "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-lifecycle-runtime-r3.report.json": "935db0b00d81642c98911c2cf694ad16a03b2da4576cc056bb356b1758793b00",
+        "rust/tools/probe-cli-lifecycle.ts": "f7378451a691da0f1a8056f206fcaba49f27ae0ce77ad7b4445ee96964910517",
+        "rust/tools/cli-lifecycle/agent.py": "2b60943a5c4b44d1b0e15343fb46215a039450298a69c7ea78828a8c1d403b3a",
+        "rust/tools/cli-lifecycle/artifacts.ts": "66a170e98f8157659ff973bb48020fd8de68ade0f1e415125880ef416e296c14",
+        "rust/tools/cli-lifecycle/capture.py": "5f477a7b09b012150e5fed2ecf7402a43719bb9fe85796424b80141aa39ba249",
+        "rust/tools/cli-lifecycle/controller.ts": "e4075fe9ef0597d5082982172f545a55bc55bbf8bf910ccddc1c933ad6d4f25d",
+        "rust/tools/cli-lifecycle/supervisor.py": "89fc5b3937112d63cc41d210f760f3acf91fb7f216845cca959117351e20a2f5"
+      },
+      "sources_after": {
+        "rust/baseline.inventory.json": "a0fb9bef83d1ddcdd0f11fc6c75bc04c213b1f2074b1b3a64499cf6b267c4f7d",
+        "rust/baseline.behavior.json": "7b794e8a8eec2d7429e2ba7d814f14afb94df85da299597442938642f75b465f",
+        "rust/baseline.http.json": "b11020af1ca02f57d4563c6e18fdddbe07d8a7fbba122bbf863360d0616d517a",
+        "rust/baseline.evidence.json": "7a74a80d2290a7708ade4be87817dec1aa6297bba9404752321fd001e3b8f15f",
+        "rust/baseline.provider-media.json": "c40641ecc96462ed505b821cedaed05fea47ad4f50425144ec918a0397307e0e",
+        "rust/baseline.cli.json": "6f1e5b20ed261b5af5585c876cd4711507300ff04d7700726c47b98530464415",
+        "rust/tools/generate-inventory.ts": "8db8fa92e5cdff07f4acb715da4cab0c68f9696ee9645181c954aebe7315554f",
+        "rust/tools/generate-behavior.ts": "a375ff9ef4e91850eca1b351036ddc63d497423505c2d8c0604866be0af2731e",
+        "rust/tools/reconcile-http.ts": "638d8c53186183e301634cb595775cdadde7965b74295c7a051ab5c324c1641e",
+        "rust/tools/generate-provider-media.ts": "2f0b6dec6bbf7fc7bce28731cd16d4d76846c4c4fa3b0962a2ef5f2f34fbb42e",
+        "rust/tools/generate-cli.ts": "f6ef8e79b2848b7a683ffd44fc296ee17256936db1a09fde6a0a6faa26d4b903",
+        "rust/tools/probe-cli-runtime.ts": "c5c49d5a8b1c64cb6ebeb0ec8abf50f337b19a744293adcdd6e50990e625d9ad",
+        "rust/e2e/test_m0l_cli_runtime.py": "837575ba1c30f6b9c20bccf1f69b9ac76fac0713cdf774e8119e54d7f6e1d01f",
+        "rust/e2e/fixtures/m0l-cases.json": "670a519951d9fb3eb01dd675ee526156564042f191a92e2d4d38ff613f029d56",
+        "rust/e2e/test_m0l_cli_adjudication.py": "909b9a239b428303b6a8dcaa9bb315f699ce05d830627457928015bedd5adbb1",
+        "rust/e2e/fixtures/m0l-phase2-expectations.json": "4860c8570a3f567496775a728b05eb622b85314039dca0aa346b75eb66951cc8",
+        "specs/rust-m0l-phase2-implementation-brief.md": "595a96d33850d3b59433ac440361ae91f27b3eb8a1ea71e962da51b8d8757686",
+        "specs/rust-m0l-phase2-tester-brief.md": "a82bc4ce738037047502f9cb754f517996b72abfd779e166d9806d47f255daf5",
+        "specs/rust-m0l-phase2-public-contract.md": "b613f7f98be8e4632cfef768667803b93c13b1f7df06a69423d94d881e4b3ba0",
+        "specs/rust-m0l-phase2-qualification.json": "42faa1c59fbae919054b66949990241667803160755b53bc4e92733a394e8483",
+        "rust/tools/probe-cli-coverage.ts": "9b77f41c8ac99de796637e944137e4319782041525b4b9ad08645549ab9e71aa",
+        "rust/e2e/test_m0r1_cli_coverage.py": "76f56481ccf961016a78e30c2aa66b8648dd4eca8db22fe5f96448145680d4c8",
+        "specs/rust-m0r1-cli-qualification.json": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "specs/rust-m0r1-cli-implementation-brief.md": "51895b8b242556e83736746c95f94ad23441bd3fc3c5f6614fd3e3bb6e9f9a0a",
+        "specs/rust-m0r1-cli-tester-brief.md": "6c7e4b76ab50c16a53108abf9e017e382fa5ba2761c31f4e99c3237ea4c2704f",
+        "specs/rust-m0r1-cli-public-contract.md": "88af769f1fe52ddb83f449f8e45808048f44c0e028640f4487c5f44e1df57b6f",
+        "rust/tools/probe-cli-state.ts": "d99ff8ad02a7911e68fe393137d6d3b4900d236b355a15467fa3998acd69baad",
+        "rust/e2e/tests/cli-state/test_public_contract.py": "154f7d878b1c6639702675687984df85bc7325900830f678c475adb41b6498a1",
+        "rust/e2e/tests/cli-state/fixtures/service-full.json": "7e6fc5802009c57283124f2d69dac38a298e3f821646b80d4361b230b4c72a21",
+        "rust/e2e/tests/cli-state/fixtures/service-invalid-port.json": "6e26675662feb347fbc770747a880d882ad0058f09257255591f51519975147b",
+        "specs/rust-m0r1-state-implementation-brief.md": "2f8202102fd6cf1e09fa87aafa397083a3ba04e6689403f28da8de7aea5be074",
+        "specs/rust-m0r1-state-tester-brief.md": "89ace89e3bf6d9457cf3448a32215915de121b682cffec8ae83dbdb84c55ef80",
+        "specs/rust-m0r1-state-public-contract.md": "06cd79e9525ba3b37dee9ba751fb1fbc740562280508e1b6265563bff54bc067",
+        "specs/rust-m0r1-state-qualification.json": "68d3a5ced53b19acb7ca0d99ca4629fe5fb050cf9444fff3e8a188743c482e80",
+        "rust/tools/probe-cli-service.ts": "f3a67a3162d0ca9c968301a5faabc360b3f6271208e1bfef8fc980b67717430f",
+        "rust/tools/cli-runtime/controller.ts": "cc0a5c03a8a9da942cde4157b45c7818a6cff52389e9517b012020adcd3585c9",
+        "rust/tools/cli-runtime/identity.ts": "8125a47d2dc179420ffbcd0dc9f3b7066650568d902d6634011edeb2e99a5a84",
+        "rust/tools/cli-runtime/supervisor.py": "9fcf54b74e40045c0425610bd6b81233c61c6826f0dac5e1cd59d0103b50ac21",
+        "rust/e2e/tests/cli-service/test_public_contract.py": "fa6bf7f70bb08e2a9c7fc7d848e2f60dcc76874bc5210ce1ceb8aab75e1db88d",
+        "specs/rust-m0r1-service-implementation-brief.md": "c3457f1c10c97afb4614605b13d45a1056788a44b7489cc69c526304581e0b99",
+        "specs/rust-m0r1-service-tester-brief.md": "0eefeb3d290ee5d893973042df66c0f9b24c7c5481c6a95c6ac42427728b5ee0",
+        "specs/rust-m0r1-service-public-contract.md": "ee809366f47837a389f7a80373f6168cae3669f8f15be373821f07995b4dcddf",
+        "specs/rust-m0r1-service-identity.json": "57a36f5318ce8809d6c04f72a6c6d4fd43a85db8c0447ed0b6acb31585713c9f",
+        "specs/rust-m0r1-service-replay.md": "a9692c9ea78e8a1437d3808b75f6e2760bc8b6305f85ad4844cb88e0b8767c13",
+        "specs/rust-m0r1-service-qualification.json": "0f8fe3b60c9669962f10a618a0d46a5899449feb5f18ad4f1d23f6f618535b2c",
+        "rust/tools/cli-lifecycle/build-worker.ts": "2730a9c8fa0d3012dd147cccb930cc2ed1549eabc3243246afdc4b765119a9ee",
+        "rust/tools/cli-lifecycle/configuration.ts": "426949cbe39925a7072fa86561d8ab94ef4630a644599bd873ef5768ab17d159",
+        "rust/tools/cli-lifecycle/identity.ts": "8fc83d675e383e0d0005482fb63e0e232b720b674e0fcb6b27a1ab0ea10eeb81",
+        "rust/tools/cli-lifecycle/net-launch.py": "98a04a4a4d8075240394839303a49475acdc033bfa6b3e8be6c34c1e2852ceb7",
+        "specs/rust-m0r1-lifecycle-build-preparation.json": "2c976517cf11828f2d6fc89d586e3f63a73710d8127a2c950335cc2241a254be",
+        "specs/rust-m0r1-lifecycle-implementation-brief.md": "9c01c4f5c52d6af5adab1af7b19c2ee8da9a1298da9715d78a724102863d479c",
+        "specs/rust-m0r1-lifecycle-tester-brief.md": "3289ca747ad4ca09bd3efbf3dc7963b026b9a1431e1ea7318b7938c6e77bda4e",
+        "specs/rust-m0r1-lifecycle-public-contract.md": "ca6872447ec4aab153c18b9236fba4f0df0686224574cf28ce8dad83acb8cffd",
+        "specs/rust-m0r1-lifecycle-profile-order.md": "357167c53d3e899877297fa99aa287912db3ccff5591469829c8e46ed2ce6bb9",
+        "specs/rust-m0r1-lifecycle-runtime-clarifications.md": "46dda5b5402b5e6aa82a65cc4dc86b89c97c33d4ba884509e1e36ae17c5cfb94",
+        "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-lifecycle-runtime-r1.report.json": "30848274e5df266f91888a7f96a45bec816a3c084e6cfddc8fe8374cddc46c58",
+        "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-lifecycle-runtime-r2.report.json": "bf87d569b838a9e83c03e640556557879eb9f376ceeb5fb4eb9a52df239292c3",
+        "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-lifecycle-runtime-r3.report.json": "935db0b00d81642c98911c2cf694ad16a03b2da4576cc056bb356b1758793b00",
+        "rust/tools/probe-cli-lifecycle.ts": "f7378451a691da0f1a8056f206fcaba49f27ae0ce77ad7b4445ee96964910517",
+        "rust/tools/cli-lifecycle/agent.py": "2b60943a5c4b44d1b0e15343fb46215a039450298a69c7ea78828a8c1d403b3a",
+        "rust/tools/cli-lifecycle/artifacts.ts": "66a170e98f8157659ff973bb48020fd8de68ade0f1e415125880ef416e296c14",
+        "rust/tools/cli-lifecycle/capture.py": "5f477a7b09b012150e5fed2ecf7402a43719bb9fe85796424b80141aa39ba249",
+        "rust/tools/cli-lifecycle/controller.ts": "e4075fe9ef0597d5082982172f545a55bc55bbf8bf910ccddc1c933ad6d4f25d",
+        "rust/tools/cli-lifecycle/supervisor.py": "89fc5b3937112d63cc41d210f760f3acf91fb7f216845cca959117351e20a2f5"
+      }
+    }
+  },
+  "qualified": {
+    "reference_profile": true,
+    "rust_cli_parity": false,
+    "full_cli": false,
+    "full_m0": false
+  },
+  "macro_progress": {
+    "accepted": 1,
+    "total": 9
+  },
+  "limitations": [
+    "raw_capture_only",
+    "semantic_adjudication_required",
+    "thirdparty_transitive_file_content_not_fully_qualified",
+    "linux_source_local_and_dev_compiled_api_only_lifecycle_profile",
+    "other_channels_platforms_and_legacy_protocol_replacement_unqualified",
+    "web_ui_distribution_and_arbitrary_terminal_workloads_unqualified",
+    "rust_cli_parity_unqualified",
+    "full_m0_remains_open"
+  ],
+  "final_review": {
+    "result": "CLEAR",
+    "reviewer": "lifecycle_lifetimes_review",
+    "requirements": [
+      "R1L01",
+      "R1L02",
+      "R1L03",
+      "R1L04",
+      "R1L05",
+      "R1L06",
+      "R1L07",
+      "R1L08"
+    ],
+    "scope": "fixed Linux aarch64 source-local and dev-compiled API-only lifecycle reference profile",
+    "read_only": true,
+    "checks": [
+      "original source/compiled generation continuity",
+      "registered marker and unchanged explicit convergence",
+      "independent17/17 on immutable capture",
+      "distinct namespace lifetime evidence and physical cleanup",
+      "all production/checker/archive hash bindings"
+    ],
+    "limitations": [
+      "sampled external observation",
+      "no whole CLI, native Rust parity or full M0 acceptance"
+    ]
+  },
+  "accepted_date": "2026-11-10"
+}
