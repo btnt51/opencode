@@ -34,3 +34,10 @@ Verified HTTP fix is committed in continuationefd7b3cd97, with root evidence
 c0f8e117dd. Next: freeze v1.5 code/oracle, static checks and synthetic/public
 validation, affected review, genuine full32/130 recapture and independent audits.
 No new native M3 or another migration domain is started by this correction.
+
+The revised v1.5 harness/oracle is now frozen:16/16 preparation checks, strict/
+lint/Python AST/canonical check and affected readiness review pass. New evidence
+clarification keeps host-backed cleanup proof with root and allows truthful ended
+metadata variants. Readiness record: rust-m0r1-lifecycle-v15-preparation.json.
+Next genuine v1.5 capture must pass full validation and the mapped owned-fixture
+physical-removal audit; no lifecycle qualification is granted yet.

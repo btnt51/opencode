@@ -8,6 +8,7 @@ from pathlib import Path
 import selectors
 import signal
 import socket
+import stat
 import subprocess
 import time
 from urllib.parse import urlsplit
@@ -46,7 +47,7 @@ class Scenario:
         if identifier=='L05':
             path=self.directory/'xdg/state/opencode/service-local.json';path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'{\n');path.chmod(0o600)
         if identifier=='L09':
-            path=self.directory/'config/opencode.json';path.write_bytes(b'{\n');path.chmod(0o600)
+            path=self.directory/'xdg/data/opencode/opencode-local.db';path.parent.mkdir(parents=True,exist_ok=True);path.mkdir(mode=0o700);path.chmod(0o700)
         agent=Path(__file__).with_name('agent.py')
         self.child=subprocess.Popen(argv+['/usr/bin/python3','-I','-B',str(agent)],env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
         supervisor.active.add(self.child);supervisor.roots.pop(self.child.pid,None)
@@ -73,6 +74,7 @@ class Scenario:
                 elif 'serve' in item['argv'] and '--service' in item['argv']:item['role']='daemon'
                 elif any('opencode-pty' in arg for arg in item['argv']):item['role']='pty-helper'
                 elif item['argv']==['/bin/sleep','300']:item['role']='terminal'
+                elif (not item['argv'] or item['executable'] is None) and (pid,start) in self.seen:item['role']=self.seen[(pid,start)]['role']
                 if item['role']=='daemon' and item['alive']:
                     try:
                         marker=next((value.split(b'=',1)[1].decode() for value in (Path('/proc')/str(pid)/'environ').read_bytes().split(b'\0') if value.startswith(MARKER.encode()+b'=')),None)
@@ -83,14 +85,14 @@ class Scenario:
         for key,item in self.seen.items():
             if key not in live:item['alive']=False;item['state']=None;item['marker']=None
 
-    def message(self):
+    def message(self,deadline=None):
         while True:
             if b'\n' in self.buffer:
                 line,_,remaining=self.buffer.partition(b'\n');self.buffer=bytearray(remaining)
                 try:return json.loads(line)
                 except (ValueError,UnicodeError):raise Failure('capture_failed')
             self.collect()
-            if time.monotonic()>self.deadline:raise Failure('capture_timeout')
+            if time.monotonic()>min(self.deadline,deadline if deadline is not None else self.deadline):raise Failure('capture_timeout')
             for key,_ in self.selector.select(.01):
                 chunk=os.read(key.fileobj.fileno(),65536)
                 if not chunk:raise Failure('capture_failed')
@@ -101,12 +103,12 @@ class Scenario:
                     self.buffer.extend(chunk)
                     if len(self.buffer)>6*LIMIT:raise Failure('capture_output_limit')
 
-    def rpc(self,request):
+    def rpc(self,request,deadline=None):
         if request['action']=='cli':self.pending=[]
         try:self.child.stdin.write((json.dumps(request,separators=(',',':'))+'\n').encode());self.child.stdin.flush()
         except OSError:raise Failure('capture_failed')
         while True:
-            message=self.message()
+            message=self.message(deadline)
             if message.get('event')=='launch':
                 self.attempted=True;self.cli_pids.add(message['namespace_pid']);self.collect()
                 self.pending.append(dict(started=message['started_ms'],streams=[bytearray(),bytearray()]))
@@ -124,6 +126,14 @@ class Scenario:
             metadata=target.stat()
             return dict(path=path,exists=True,mode=metadata.st_mode&0o777,bytes_base64=encoded(target.read_bytes()))
         except FileNotFoundError:return dict(path=path,exists=False,mode=None,bytes_base64=None)
+
+    def database(self,path):
+        target=self.directory/Path(path).relative_to('/sandbox')
+        try:metadata=target.lstat()
+        except FileNotFoundError:return dict(path=path,exists=False,kind=None,mode=None)
+        kind='file' if stat.S_ISREG(metadata.st_mode) else 'directory' if stat.S_ISDIR(metadata.st_mode) else None
+        if kind is None:raise Failure('capture_failed')
+        return dict(path=path,exists=True,kind=kind,mode=metadata.st_mode&0o7777)
 
     def registration(self,profile='s'):
         path=self.directory/'xdg/state/opencode'/('service-local.json' if profile=='s' else 'service.json')
@@ -170,7 +180,7 @@ class Scenario:
         directory=self.directory/'xdg/state/opencode'
         temporary=sorted('/sandbox/xdg/state/opencode/'+path.name for path in directory.glob('service*.tmp')) if directory.exists() else []
         databases=sorted('/sandbox/xdg/data/opencode/'+name+suffix for name in ['opencode-local.db','opencode.db'] for suffix in ['','-shm','-wal'])
-        return dict(configs=[self.file(path) for path in configs],registrations=[self.file(path) for path in registrations],temporaries=[self.file(path+'.tmp') for path in configs],registration_temporaries=[self.file(path) for path in temporary],databases=[dict(path=path,exists=(self.directory/Path(path).relative_to('/sandbox')).exists()) for path in databases],processes=[copy.deepcopy(self.seen[key]) for key in sorted(self.seen)],listeners=self.listeners())
+        return dict(configs=[self.file(path) for path in configs],registrations=[self.file(path) for path in registrations],temporaries=[self.file(path+'.tmp') for path in configs],registration_temporaries=[self.file(path) for path in temporary],databases=[self.database(path) for path in databases],processes=[copy.deepcopy(self.seen[key]) for key in sorted(self.seen)],listeners=self.listeners())
 
     def cli(self,argv,profile='s',ready=True):
         results=self.cli_group([(profile,argv)],False)
@@ -268,6 +278,21 @@ class Scenario:
         self.operations.append(dict(id=self.id+':control:'+suffix,kind='control',profile_id=None,request=request,result=dict(applied=applied,error=error,elapsed_ms=int((time.monotonic()-started)*1000)),before=before,after=after))
         if not applied:raise Failure('capture_failed')
 
+    def settle_port(self):
+        started=time.monotonic();before=self.snapshot();deadline=min(self.deadline,started+180)
+        error=None;failure=None
+        try:
+            while True:
+                self.rpc(dict(action='reap'),deadline)
+                after=self.snapshot()
+                if time.monotonic()>=deadline:raise Failure('capture_timeout')
+                if not any(item['role']=='daemon' and item['alive'] for item in after['processes']):break
+                time.sleep(.05)
+        except Failure as caught:
+            failure=caught;error='timeout' if str(caught)=='capture_timeout' else str(caught);after=self.snapshot()
+        self.operations.append(dict(id='L08:observe:port-settled',kind='observe',profile_id=None,request=dict(subject='processes',target=None),result=dict(observed=after,error=error,elapsed_ms=int((time.monotonic()-started)*1000)),before=before,after=after))
+        if failure:raise failure
+
     def origins(self,prefix):
         self.http(prefix+'-old-origin:0001',origin='https://old.example.test')
         self.http(prefix+'-new-origin:0001',origin='https://changed.example.test')
@@ -320,7 +345,7 @@ class Scenario:
                 if identifier=='L10':self.control('replace','replace-registration-id',target,'replaced-fixture');self.control('evict','wait-exit',target)
                 self.cli(['service','start'])
             self.cli(['service','stop'])
-        elif identifier=='L08':self.control('occupy','start-port-fixture',value='127.0.0.1:41001');self.cli(['service','start'])
+        elif identifier=='L08':self.control('occupy','start-port-fixture',value='127.0.0.1:41001');self.cli(['service','start']);self.settle_port()
         elif identifier=='L09':
             self.cli(['service','start']);self.http('failed-info:0001',password=OLD);self.cli(['service','status']);self.cli(['service','start']);self.cli(['service','stop'])
         elif identifier.startswith('M'):

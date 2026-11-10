@@ -54,7 +54,7 @@ EXPECTED_CLI_TAILS = {
 EXPECTED_PROFILE_LISTS = {**{scenario: ["s"] for scenario in SCENARIOS if not scenario.startswith("C")}, "C01": ["a"], "C02": ["a", "b"], "C03": ["a", "b"], "C04": ["s", "a"]}
 EXPECTED_CLI_PROFILES = {**{scenario: ["s"] * count for scenario, count in EXPECTED_CHILD_COUNTS.items() if not scenario.startswith("C")}, "C01": ["a", "a", "a"], "C02": ["a", "b", "b", "b", "b"], "C03": ["a", "b", "b"], "C04": ["s", "a", "a", "s", "s"]}
 EXPECTED_ERROR_SUBSTRING = {
-    "L08": ("Managed service port 41001", "already in use"),
+    "L08": "Timed out waiting for the background service to start",
     "N01": "Port must be between 1 and 65535", "N02": "Port must be between 1 and 65535",
     "N03": "CORS must be a comma-separated list of HTTP(S) origins without paths or trailing slashes",
     "N04": "Usage: opencode service set env <key> <value>",
@@ -104,7 +104,7 @@ def _empty_snapshot():
     configs = ["/sandbox/config/opencode.json", "/sandbox/config/service-local.json", "/sandbox/config/service.json"]
     registrations = ["/sandbox/xdg/state/opencode/service-local.json", "/sandbox/xdg/state/opencode/service.json"]
     file_records = lambda paths: [{"path": path, "exists": False, "mode": None, "bytes_base64": None} for path in paths]
-    return {"configs": file_records(configs), "registrations": file_records(registrations), "temporaries": file_records(sorted([f"{path}.tmp" for path in configs])), "registration_temporaries": [], "databases": [{"path": path, "exists": False} for path in sorted([f"/sandbox/xdg/data/opencode/{name}{suffix}" for name in ("opencode-local.db", "opencode.db") for suffix in ("", "-shm", "-wal")])], "processes": [], "listeners": []}
+    return {"configs": file_records(configs), "registrations": file_records(registrations), "temporaries": file_records(sorted([f"{path}.tmp" for path in configs])), "registration_temporaries": [], "databases": [{"path": path, "exists": False, "kind": None, "mode": None} for path in sorted([f"/sandbox/xdg/data/opencode/{name}{suffix}" for name in ("opencode-local.db", "opencode.db") for suffix in ("", "-shm", "-wal")])], "processes": [], "listeners": []}
 
 
 def _synthetic_namespace(case_id):
@@ -132,9 +132,6 @@ def _synthetic_snapshot(case_id, configs=None, active=None, registrations=None, 
         if config is not None:
             raw = json.dumps(config, indent=2).encode() + b"\n"
             file_record.update(exists=True, mode=384, bytes_base64=_b64(raw))
-    if case_id == "L09":
-        opencode = next(item for item in snapshot["configs"] if item["path"] == "/sandbox/config/opencode.json")
-        opencode.update(exists=True, mode=384, bytes_base64=_b64(b"{\n"))
     for profile_id, metadata in registrations.items():
         path = "/sandbox/xdg/state/opencode/service-local.json" if profile_id == "s" else "/sandbox/xdg/state/opencode/service.json"
         file_record = next(item for item in snapshot["registrations"] if item["path"] == path)
@@ -154,6 +151,8 @@ def _synthetic_snapshot(case_id, configs=None, active=None, registrations=None, 
         pid = 2000 + SCENARIOS.index(case_id) * 100 + profile_order[profile_id] * 20 + generation
         executable = "/tools/bun" if profile_id == "s" else f"/artifacts/{profile_id}/opencode"
         daemon = {"pid": pid, "start_identity": _synthetic_start_identity(case_id, "daemon", profile_id, generation), "parent_pid": controller["pid"], "namespace_pid": namespace_pid, "pid_namespace": pid_namespace, "nspid": [pid, namespace_pid], "role": "daemon", "alive": alive, "state": "S" if alive else None, "executable": executable, "argv": ["service", "start"], "marker": marker_values.get(profile_id) if alive else None}
+        if case_id == "L09" and not alive:
+            daemon.update(executable=None, argv=[])
         processes.append(daemon)
         if alive:
             listeners.append({"address": metadata["url"].split("://", 1)[1].rsplit(":", 1)[0], "port": int(metadata["url"].rsplit(":", 1)[1]), "owner": {"pid": pid, "start_identity": daemon["start_identity"]}})
@@ -172,7 +171,9 @@ def _synthetic_snapshot(case_id, configs=None, active=None, registrations=None, 
     snapshot["listeners"] = sorted(listeners, key=lambda item: (item["address"], item["port"], item["owner"]["pid"]))
     for profile_id in databases:
         main = "/sandbox/xdg/data/opencode/opencode-local.db" if profile_id == "s" else "/sandbox/xdg/data/opencode/opencode.db"
-        next(item for item in snapshot["databases"] if item["path"] == main).update(exists=True)
+        next(item for item in snapshot["databases"] if item["path"] == main).update(exists=True, kind="file", mode=384)
+    if case_id == "L09":
+        next(item for item in snapshot["databases"] if item["path"].endswith("/opencode-local.db")).update(exists=True, kind="directory", mode=448)
     return snapshot
 
 
@@ -642,13 +643,17 @@ def _check_snapshot(snapshot):
             raise AssertionError("file presence/mode/bytes observation is inconsistent")
         if file_record["exists"]:
             _decode_bytes(file_record["bytes_base64"])
-    if any(list(item) != ["path", "exists"] for item in snapshot["databases"]):
+    if any(list(item) != ["path", "exists", "kind", "mode"] or not isinstance(item["exists"], bool) for item in snapshot["databases"]):
         raise AssertionError("database inventory schema/order mismatch")
+    if any((item["exists"] and (item["kind"] not in ("file", "directory") or not isinstance(item["mode"], int) or item["mode"] < 0)) or (not item["exists"] and (item["kind"] is not None or item["mode"] is not None)) for item in snapshot["databases"]):
+        raise AssertionError("database node kind/mode evidence is invalid")
     process_keys = ["pid", "start_identity", "parent_pid", "namespace_pid", "pid_namespace", "nspid", "role", "alive", "state", "executable", "argv", "marker"]
     identities = []
     for process in snapshot["processes"]:
         if list(process) != process_keys or process["pid"] <= 0 or process["namespace_pid"] <= 0 or not re.fullmatch(r"[0-9]+", process["start_identity"]):
             raise AssertionError("process identity schema is invalid")
+        if process["role"] not in {"controller", "cli", "daemon", "pty-helper", "terminal", "port-fixture", "other"}:
+            raise AssertionError("process role is outside the public inventory")
         if process["executable"] is not None and not Path(process["executable"]).is_absolute():
             raise AssertionError("process executable path is not absolute")
         if process["nspid"][0] != process["pid"] or process["nspid"][-1] != process["namespace_pid"] or not re.fullmatch(r"pid:\[\d+\]", process["pid_namespace"]):
@@ -733,10 +738,41 @@ def _check_initial_fixture_config(case):
         elif config[path]["exists"]:
             raise AssertionError("scenario contained an unspecified service config")
     opencode = config["/sandbox/config/opencode.json"]
-    if case["id"] == "L09":
-        _check_private_file(opencode, opencode["path"], b"{\n")
-    elif opencode["exists"]:
+    if opencode["exists"]:
         raise AssertionError("scenario contained an unspecified project config")
+
+
+def _database_node(snapshot, path):
+    matches = [item for item in snapshot["databases"] if item["path"] == path]
+    if len(matches) != 1:
+        raise AssertionError(f"required database node evidence missing or duplicated: {path}")
+    return matches[0]
+
+
+def _check_l09_database_fixture(case):
+    main_path = "/sandbox/xdg/data/opencode/opencode-local.db"
+    snapshots = [case["initial"], case["final"], *[operation[side] for operation in case["operations"] for side in ("before", "after")]]
+    for snapshot in snapshots:
+        main = _database_node(snapshot, main_path)
+        if not main["exists"] or main["kind"] != "directory" or main["mode"] != 448:
+            raise AssertionError("L09 blocking database fixture was not retained as a mode 0700 directory")
+        if any(item["exists"] for item in snapshot["databases"] if item["path"] != main_path):
+            raise AssertionError("L09 blocking database fixture created an unexpected database node")
+        config_map = {item["path"]: item for item in snapshot["configs"]}
+        _check_private_file(config_map["/sandbox/config/service-local.json"], "/sandbox/config/service-local.json", json.dumps(FIXTURE_CONFIG, indent=2).encode() + b"\n")
+        if config_map["/sandbox/config/opencode.json"]["exists"] or config_map["/sandbox/config/service.json"]["exists"]:
+            raise AssertionError("L09 created an unspecified project or compiled config fixture")
+        if any(item["exists"] for item in snapshot["temporaries"]):
+            raise AssertionError("L09 retained a config temporary at a normal boundary")
+
+
+def _check_main_database_placement(before, after, profile_id):
+    name = "opencode-local.db" if profile_id == "s" else "opencode.db"
+    path = f"/sandbox/xdg/data/opencode/{name}"
+    old_node = _database_node(before, path)
+    new_node = _database_node(after, path)
+    if old_node["path"] != new_node["path"] or not old_node["exists"] or not new_node["exists"] or old_node["kind"] != "file" or new_node["kind"] != "file":
+        raise AssertionError("service recovery changed healthy main database placement or file kind")
 
 
 def _live_generations(snapshot):
@@ -816,6 +852,16 @@ def _check_runtime_scenarios(cases):
     by_id = {case["id"]: case for case in cases}
     for case in cases:
         measured_generations = {}
+        measured_roles = {}
+        all_snapshots = [case["initial"], case["final"], *[operation[side] for operation in case["operations"] for side in ("before", "after")]]
+        for snapshot in all_snapshots:
+            if any(item["exists"] for item in snapshot["temporaries"]):
+                raise AssertionError("config temporary survived a normal public snapshot boundary")
+            for process in snapshot["processes"]:
+                key = (process["pid"], process["start_identity"])
+                if key in measured_roles and measured_roles[key] != process["role"]:
+                    raise AssertionError("established process role/provenance changed across snapshots")
+                measured_roles[key] = process["role"]
         for operation in case["operations"]:
             for registration_file in operation["after"]["registrations"]:
                 if not registration_file["exists"]:
@@ -830,9 +876,11 @@ def _check_runtime_scenarios(cases):
                     raise AssertionError("registration identity changed its measured host process generation")
                 measured_generations[registration["id"]] = generation
         _check_initial_fixture_config(case)
+        if case["id"] == "L09":
+            _check_l09_database_fixture(case)
         if any(process["role"] == "daemon" and process["alive"] for process in case["final"]["processes"]):
             raise AssertionError("scenario finished with a live managed daemon")
-        if any(item["exists"] for item in case["initial"]["databases"]):
+        if case["id"] != "L09" and any(item["exists"] for item in case["initial"]["databases"]):
             raise AssertionError("scenario did not begin with isolated database state")
         if list(case["isolation"]) != ["controller", "pid_namespace", "network_namespace"]:
             raise AssertionError("scenario isolation identity schema mismatch")
@@ -846,8 +894,8 @@ def _check_runtime_scenarios(cases):
             if operation["result"]["exit_code"] == 0 and tail[-1] in ("start", "restart"):
                 database_name = "opencode-local.db" if operation["profile_id"] == "s" else "opencode.db"
                 database = next(item for item in operation["after"]["databases"] if item["path"].endswith("/" + database_name))
-                if not database["exists"]:
-                    raise AssertionError("healthy startup did not create its selected database")
+                if not database["exists"] or database["kind"] != "file":
+                    raise AssertionError("healthy startup did not create a regular selected database file")
 
     expected_control_actions = {"L06": ["signal", "wait-exit"], "L07": ["signal"], "L08": ["start-port-fixture"], "L10": ["replace-registration-id", "wait-exit"]}
     for case in cases:
@@ -911,11 +959,37 @@ def _check_runtime_scenarios(cases):
             matches = [operation_id for operation_id in actual_http if operation_id.startswith(prefix)]
             if not matches or sorted(int(operation_id.rsplit(":", 1)[1]) for operation_id in matches) != list(range(1, len(matches) + 1)):
                 raise AssertionError("readiness polling records are missing or reordered")
-        expected_observes = 1 if case_id.startswith("P") else 0
+        expected_observes = 1 if case_id.startswith("P") or case_id == "L08" else 0
         marker_observes = [operation for operation in case["operations"] if operation["kind"] == "observe" and operation["request"]["subject"] == "marker"]
         process_observes = [operation for operation in case["operations"] if operation["kind"] == "observe" and operation["request"]["subject"] == "processes"]
         if marker_observes or len(process_observes) != expected_observes:
             raise AssertionError("scenario observe inventory mismatch")
+        if case_id == "L08":
+            observe = _operation(case, "L08:observe:port-settled")
+            failed_start = _cli(case, 1)
+            auxiliaries = [operation for operation in case["operations"] if operation["kind"] not in ("cli", "control")]
+            if [operation["id"] for operation in auxiliaries] != ["L08:observe:port-settled"]:
+                raise AssertionError("port-conflict scenario has an unexpected auxiliary operation")
+            if observe["kind"] != "observe" or observe["profile_id"] is not None or observe["request"] != {"subject": "processes", "target": None} or observe["result"]["error"] is not None or not 0 <= observe["result"]["elapsed_ms"] <= 180000 or observe["result"]["observed"] != observe["after"]:
+                raise AssertionError("port-conflict natural settling observation is invalid or unbounded")
+            if sum(operation["result"]["elapsed_ms"] for operation in case["operations"]) > 600000:
+                raise AssertionError("port-conflict scenario exceeded its public scenario deadline")
+            if case["operations"].index(observe) != case["operations"].index(failed_start) + 1 or observe["before"] != failed_start["after"]:
+                raise AssertionError("port-conflict settling observation did not follow the CLI exit snapshot")
+            contenders = [process for process in failed_start["after"]["processes"] if process["role"] == "daemon"]
+            settled = [process for process in observe["after"]["processes"] if process["role"] == "daemon"]
+            if any(process["alive"] for process in settled) or any(not any((candidate["pid"], candidate["start_identity"]) == (process["pid"], process["start_identity"]) and candidate["role"] == "daemon" and not candidate["alive"] for candidate in settled) for process in contenders):
+                raise AssertionError("port-conflict contenders were not naturally reaped with provenance retained")
+            _registration_absent(case["initial"])
+            _registration_absent(failed_start["after"])
+            _registration_absent(observe["after"])
+            if any(listener["owner"]["pid"] in {process["pid"] for process in failed_start["after"]["processes"] if process["role"] == "daemon"} for listener in failed_start["after"]["listeners"]):
+                raise AssertionError("port-conflict contender unexpectedly owned a listener")
+            fixture = [process for process in observe["after"]["processes"] if process["role"] == "port-fixture" and process["alive"]]
+            fixture_listeners = [listener for listener in observe["after"]["listeners"] if listener["port"] == 41001 and listener["owner"] == {"pid": fixture[0]["pid"], "start_identity": fixture[0]["start_identity"]}] if fixture else []
+            if len(fixture) != 1 or len(fixture_listeners) != 1 or len(observe["after"]["listeners"]) != 1:
+                raise AssertionError("port fixture did not remain alive and bound through natural settling")
+            _registration_absent(case["final"])
     l02 = by_id["L02"]
     _check_health_response(_operation(l02, "L02:http:no-auth:0001"), 401, "local", 1, "http://127.0.0.1:41001")
     _check_health_response(_operation(l02, "L02:http:wrong-auth:0001"), 401, "local", 1, "http://127.0.0.1:41001")
@@ -928,9 +1002,17 @@ def _check_runtime_scenarios(cases):
     failed_after_retry = _registration(_cli(l09, 3)["after"])
     if not failed_before or failed_before["id"] != failed_after_status["id"] or failed_before["id"] != failed_after_retry["id"]:
         raise AssertionError("repeated failed boot replaced the owned failed generation")
+    failed_processes = [process for process in _cli(l09, 1)["after"]["processes"] if process["role"] == "daemon" and process["namespace_pid"] == failed_before["pid"]]
+    if len(failed_processes) != 1:
+        raise AssertionError("failed registration lacks a measured owned process generation")
+    failed_generation = (failed_processes[0]["pid"], failed_processes[0]["start_identity"])
     for operation in (_cli(l09, 1), _cli(l09, 2), _cli(l09, 3)):
-        if not any(process["role"] == "daemon" and process["namespace_pid"] == failed_before["pid"] and process["alive"] for process in operation["after"]["processes"]):
+        live_failed = [process for process in operation["after"]["processes"] if process["role"] == "daemon" and process["namespace_pid"] == failed_before["pid"] and process["alive"]]
+        if len(live_failed) != 1 or (live_failed[0]["pid"], live_failed[0]["start_identity"]) != failed_generation:
             raise AssertionError("failed boot daemon was not retained as an owned stoppable process")
+    ended_failed = [process for process in _cli(l09, 4)["after"]["processes"] if process["role"] == "daemon" and process["namespace_pid"] == failed_before["pid"]]
+    if len(ended_failed) != 1 or (ended_failed[0]["pid"], ended_failed[0]["start_identity"]) != failed_generation or ended_failed[0]["role"] != "daemon" or ended_failed[0]["alive"]:
+        raise AssertionError("stopped failed generation did not retain its ended identity and provenance")
 
     l01 = by_id["L01"]
     first = _registration(_cli(l01, 1)["after"])
@@ -1003,8 +1085,8 @@ def _check_runtime_scenarios(cases):
     before_fixture = [process for process in _cli(l08, 1)["before"]["processes"] if process["role"] == "port-fixture" and process["alive"]]
     if not before_fixture or not any(listener["port"] == 41001 and listener["owner"]["pid"] == before_fixture[0]["pid"] for listener in _cli(l08, 1)["before"]["listeners"]):
         raise AssertionError("port fixture was not present in the start attempt's before snapshot")
-    if any(process["role"] == "daemon" and process["alive"] for process in _cli(l08, 1)["after"]["processes"]):
-        raise AssertionError("port conflict unexpectedly created a managed daemon")
+    if any(item["exists"] for item in _cli(l08, 1)["after"]["registrations"]):
+        raise AssertionError("port conflict unexpectedly created a service registration")
     if not any(process["role"] == "port-fixture" and process["alive"] for process in _cli(l08, 1)["after"]["processes"]):
         raise AssertionError("port conflict fixture did not remain alive")
 
@@ -1024,8 +1106,10 @@ def _check_runtime_scenarios(cases):
 
     l06_first = _registration(_cli(by_id["L06"], 1)["after"])
     l06_second = _registration(_cli(by_id["L06"], 2)["after"])
-    if l06_first["password"] != l06_second["password"] or _cli(by_id["L06"], 1)["after"]["databases"] != _cli(by_id["L06"], 2)["after"]["databases"]:
+    if l06_first["password"] != l06_second["password"]:
         raise AssertionError("process recovery changed credential or database placement")
+    _check_main_database_placement(_cli(by_id["L06"], 1)["after"], _cli(by_id["L06"], 2)["after"], "s")
+    _check_main_database_placement(_cli(by_id["L07"], 1)["after"], _cli(by_id["L07"], 3)["after"], "s")
 
     c01 = by_id["C01"]
     if c01["profile_ids"] != ["a"] or _registration(_cli(c01, 1)["after"], "a")["version"] != "9.8.7":
@@ -1220,10 +1304,23 @@ def _check_runtime_scenarios(cases):
             raise AssertionError("invalid mutation did not begin from the fixture configuration")
         if before_file["bytes_base64"] != after_file["bytes_base64"]:
             raise AssertionError("invalid mutation changed config bytes")
-        before_daemons = {(item["pid"], item["start_identity"]) for item in mutation["before"]["processes"] if item["role"] == "daemon" and item["alive"]}
-        after_daemons = {(item["pid"], item["start_identity"]) for item in mutation["after"]["processes"] if item["role"] == "daemon" and item["alive"]}
-        if len(before_daemons) != 1 or before_daemons != after_daemons:
+        before_registration = _registration(mutation["before"], mutation["profile_id"])
+        after_registration = _registration(mutation["after"], mutation["profile_id"])
+        if (before_registration["id"], before_registration["pid"], before_registration["url"]) != (after_registration["id"], after_registration["pid"], after_registration["url"]):
             raise AssertionError("invalid mutation did not preserve healthy service generation")
+        before_registered = [process for process in mutation["before"]["processes"] if process["role"] == "daemon" and process["namespace_pid"] == before_registration["pid"] and process["alive"]]
+        after_registered = [process for process in mutation["after"]["processes"] if process["role"] == "daemon" and process["namespace_pid"] == after_registration["pid"] and process["alive"]]
+        if len(before_registered) != 1 or len(after_registered) != 1 or (before_registered[0]["pid"], before_registered[0]["start_identity"]) != (after_registered[0]["pid"], after_registered[0]["start_identity"]):
+            raise AssertionError("invalid mutation did not preserve the registered healthy generation")
+        if before_registered[0]["pid"] != after_registered[0]["pid"]:
+            raise AssertionError("registered process host identity changed across invalid mutation")
+        before_registered_pids = {registration["pid"] for registration in (_registration(mutation["before"], mutation["profile_id"]),)}
+        after_registered_pids = {registration["pid"] for registration in (_registration(mutation["after"], mutation["profile_id"]),)}
+        before_transients = {(process["pid"], process["start_identity"]) for process in mutation["before"]["processes"] if process["role"] == "daemon" and process["namespace_pid"] not in before_registered_pids}
+        after_transients = {(process["pid"], process["start_identity"]) for process in mutation["after"]["processes"] if process["role"] == "daemon" and process["namespace_pid"] not in after_registered_pids}
+        if not before_transients.issubset(after_transients):
+            raise AssertionError("unregistered contender generation was not retained independently")
+        _check_main_database_placement(mutation["before"], mutation["after"], mutation["profile_id"])
 
     for case_id in ("L03", "C03"):
         case = by_id[case_id]
@@ -1381,6 +1478,8 @@ def _synthetic_run_report():
             if case_id in ("P01", "P02") and cli_index == 3 and terminal_fixture is not None:
                 before = snapshot(2, active=_synthetic_active_after(case_id, 2), terminal={"pid": terminal_fixture["pid"], "alive": False}, helper_alive=False)
                 after = snapshot(cli_index, active=active_after, terminal={"pid": terminal_fixture["pid"], "alive": False}, helper_alive=False)
+            if case_id == "L08" and cli_index == 1:
+                _add_l08_contenders(after, alive=True)
             expected_code = 1 if cli_index in EXPECTED_NONZERO_CHILDREN.get(case_id, set()) else 0
             tail = EXPECTED_CLI_TAILS[case_id][cli_index - 1]
             stopped_output = cli_index in EXPECTED_STOPPED_STATUS.get(case_id, set())
@@ -1406,6 +1505,12 @@ def _synthetic_run_report():
             profile = next(item for item in identity["profiles"] if item["id"] == profile_id)
             cli_record = _synthetic_operation(case_id, f"{case_id}:cli:{cli_index:02}", "cli", profile_id, {"argv": tail, "executable": profile["executable"], "executable_sha256": profile["executable_sha256"], "environment_names": _synthetic_isolation()["environment_names"], "concurrent_group": f"{case_id}:group:01" if case_id in ("L03", "C03") and cli_index in (1, 2) else None}, {"stdout_base64": _b64(stdout), "stderr_base64": _b64(stderr), "exit_code": expected_code, "signal": None, "timed_out": False, "output_limited": False, "started_ms": started, "ended_ms": ended, "elapsed_ms": ended - started}, before, after)
             operations.append(cli_record)
+            if case_id == "L08" and cli_index == 1:
+                settled = json.loads(json.dumps(after))
+                for process in settled["processes"]:
+                    if process["role"] == "daemon":
+                        process.update(alive=False, state=None, executable=None, argv=[], marker=None)
+                operations.append(_synthetic_operation(case_id, "L08:observe:port-settled", "observe", None, {"subject": "processes", "target": None}, {"observed": settled, "error": None, "elapsed_ms": 150}, after, settled))
             if case_id == "L02" and cli_index == 1:
                 registration = _registration(after, "s")
                 operations.append(_synthetic_health(case_id, "L02:http:no-auth:0001", "s", after, status=401, password=None))
@@ -1468,6 +1573,8 @@ def _synthetic_run_report():
                     operation["before"] = group_before
                     operation["after"] = group_after
         final = _synthetic_state(case_id, cli_count, active={}, config_index=cli_count, port_fixture=case_id == "L08", terminal={"pid": 900 + int(case_id[-1]), "alive": False} if case_id in ("P01", "P02") else None)
+        if case_id == "L08":
+            _add_l08_contenders(final, alive=False)
         pid_namespace, network_namespace = _synthetic_namespace(case_id)
         cases.append({"id": case_id, "fixture": case_id, "profile_ids": profile_ids, "isolation": {"controller": {"pid": 10, "start_identity": _synthetic_start_identity(case_id, "controller")}, "pid_namespace": pid_namespace, "network_namespace": network_namespace}, "initial": initial, "operations": operations, "final": final})
 
@@ -1476,7 +1583,8 @@ def _synthetic_run_report():
         for snapshot in [case["initial"], case["final"], *[item[side] for item in case["operations"] for side in ("before", "after")]]:
             for process in snapshot["processes"]:
                 cleanup_processes[(process["pid"], process["start_identity"])] = {"pid": process["pid"], "start_identity": process["start_identity"], "stopped": True}
-    cleanup = {"processes": sorted(cleanup_processes.values(), key=lambda item: (item["pid"], item["start_identity"])), "owned_paths": sorted([{"path": f"/sandbox/state/{case_id}", "removed": True} for case_id in SCENARIOS], key=lambda item: item["path"]), "retained_artifacts": [], "complete": True}
+    owned_paths = [{"path": f"/tmp/lifecycle-host-owned/{case_id}", "removed": True} for case_id in SCENARIOS]
+    cleanup = {"processes": sorted(cleanup_processes.values(), key=lambda item: (item["pid"], item["start_identity"])), "owned_paths": sorted(owned_paths, key=lambda item: item["path"]), "retained_artifacts": [], "complete": True}
     report = {"schema_version": 1, "task": "M0-R1-CLI-LIFECYCLE", "mode": "run", "status": "complete", "failure_code": None, "identity": identity, "isolation": _synthetic_isolation(), "artifact_manifest": {"path": "/artifacts/manifest.json", "sha256": _sha(manifest_bytes)}, "builds": builds, "cases": cases, "cleanup": cleanup, "limitations": ["raw_capture_only", "semantic_adjudication_required", "thirdparty_transitive_file_content_not_fully_qualified", "linux_source_local_and_dev_compiled_api_only_lifecycle_profile", "other_channels_platforms_and_legacy_protocol_replacement_unqualified", "web_ui_distribution_and_arbitrary_terminal_workloads_unqualified", "rust_cli_parity_unqualified", "full_m0_remains_open"]}
     return report, manifest
 
@@ -1529,8 +1637,9 @@ def _synthetic_state(case_id, index, active=None, config_index=None, failed=Fals
                 metadata = _synthetic_case_meta(case_id, profile, generation, FIXTURE_CONFIG)
             registrations[profile] = metadata
             generations[(profile, generation)] = metadata
-            dbs.add(profile)
-        if index > 0 and case_id != "L08":
+            if case_id != "L09":
+                dbs.add(profile)
+        if index > 0 and case_id not in ("L08", "L09"):
             dbs.add(profile)
         if profile == "s":
             marker = configs[profile].get("env", {}).get("OPENCODE_LIFECYCLE_MARKER") if configs[profile] else None
@@ -1540,10 +1649,36 @@ def _synthetic_state(case_id, index, active=None, config_index=None, failed=Fals
                 marker = "new"
             markers[profile] = marker
     snapshot = _synthetic_snapshot(case_id, configs, active, registrations, generations, dbs, markers, port_fixture, terminal, helper_alive)
+    if case_id == "N01" and index > 0:
+        _add_n_transient(snapshot, case_id, alive=index == 1)
+        if index in (1, 2):
+            for suffix in ("-shm", "-wal"):
+                node = next(item for item in snapshot["databases"] if item["path"].endswith("/opencode-local.db" + suffix))
+                if index == 1 or suffix == "-wal":
+                    node.update(exists=True, kind="file", mode=384 if index == 1 else 420)
     if case_id == "L05" and index == 0:
         record = next(item for item in snapshot["registrations"] if item["path"].endswith("service-local.json"))
         record.update(exists=True, mode=384, bytes_base64=_b64(b"{\n"))
     return snapshot
+
+
+def _add_n_transient(snapshot, case_id, alive):
+    pid_namespace, _ = _synthetic_namespace(case_id)
+    host_pid = 8500 + SCENARIOS.index(case_id)
+    namespace_pid = 1300 + SCENARIOS.index(case_id)
+    process = {"pid": host_pid, "start_identity": _synthetic_start_identity(case_id, "daemon", "s", 99), "parent_pid": 10, "namespace_pid": namespace_pid, "pid_namespace": pid_namespace, "nspid": [host_pid, namespace_pid], "role": "daemon", "alive": alive, "state": "S" if alive else None, "executable": "/tools/bun" if alive else None, "argv": ["service", "start"] if alive else [], "marker": None}
+    snapshot["processes"].append(process)
+    snapshot["processes"].sort(key=lambda item: (item["pid"], item["start_identity"]))
+
+
+def _add_l08_contenders(snapshot, alive):
+    case_id = "L08"
+    pid_namespace, _ = _synthetic_namespace(case_id)
+    for index in (1, 2):
+        host_pid = 9000 + SCENARIOS.index(case_id) * 10 + index
+        namespace_pid = 700 + index
+        snapshot["processes"].append({"pid": host_pid, "start_identity": _synthetic_start_identity(case_id, "daemon", "s", 80 + index), "parent_pid": 10, "namespace_pid": namespace_pid, "pid_namespace": pid_namespace, "nspid": [host_pid, namespace_pid], "role": "daemon", "alive": alive, "state": "S" if alive else None, "executable": "/tools/bun" if alive else None, "argv": ["service", "start"] if alive else [], "marker": None})
+    snapshot["processes"].sort(key=lambda item: (item["pid"], item["start_identity"]))
 
 
 def _synthetic_operation(case_id, operation_id, kind, profile_id, request, result, before, after):
@@ -1884,6 +2019,34 @@ class SavedEvidenceContract(unittest.TestCase):
             with self.assertRaises(AssertionError):
                 _validate_run_report(mutant, manifest)
 
+    def test_synthetic_l08_timeout_prefix_and_cleanup(self):
+        report, _ = _synthetic_run_report()
+        l08_index = SCENARIOS.index("L08")
+        report["cases"] = report["cases"][:l08_index + 1]
+        l08 = report["cases"][-1]
+        settle = _operation(l08, "L08:observe:port-settled")
+        settle["result"]["error"] = "timeout"
+        settle["after"] = settle["before"]
+        settle["result"]["observed"] = settle["before"]
+        report["status"] = "incomplete"
+        report["failure_code"] = "capture_timeout"
+        process_records = {}
+        for case in report["cases"]:
+            snapshots = [case["initial"], case["final"], *[operation[side] for operation in case["operations"] for side in ("before", "after")]]
+            for snapshot in snapshots:
+                for process in snapshot["processes"]:
+                    process_records[(process["pid"], process["start_identity"])] = {"pid": process["pid"], "start_identity": process["start_identity"], "stopped": True}
+        report["cleanup"] = {"processes": sorted(process_records.values(), key=lambda item: (item["pid"], item["start_identity"])), "owned_paths": [{"path": f"/tmp/lifecycle-host-owned/{case['id']}", "removed": True} for case in report["cases"]], "retained_artifacts": [], "complete": True}
+        self.assertEqual([case["id"] for case in report["cases"]], SCENARIOS[:l08_index + 1])
+        self.assertEqual(report["status"], "incomplete")
+        self.assertEqual(report["failure_code"], "capture_timeout")
+        self.assertEqual(settle["result"]["error"], "timeout")
+        self.assertTrue(report["cleanup"]["complete"])
+        self.assertTrue(all(process["stopped"] for process in report["cleanup"]["processes"]))
+        contenders = [process for process in _cli(l08, 1)["after"]["processes"] if process["role"] == "daemon"]
+        cleaned = {(item["pid"], item["start_identity"]) for item in report["cleanup"]["processes"]}
+        self.assertTrue(all((process["pid"], process["start_identity"]) in cleaned for process in contenders))
+
     def test_synthetic_same_size_artifact_corruption_is_detected(self):
         original = b"synthetic-compiled-artifact-fixture"
         expected_digest = _sha(original)
@@ -2092,6 +2255,73 @@ class SavedEvidenceContract(unittest.TestCase):
         cli_two["result"]["elapsed_ms"] = 0
         with self.assertRaises(AssertionError):
             _validate_run_report(election, manifest)
+        l09_database_kind = json.loads(json.dumps(baseline))
+        l09 = next(case for case in l09_database_kind["cases"] if case["id"] == "L09")
+        _database_node(l09["initial"], "/sandbox/xdg/data/opencode/opencode-local.db").update(kind="file", mode=384)
+        with self.assertRaises(AssertionError):
+            _validate_run_report(l09_database_kind, manifest)
+        missing_port_settle = json.loads(json.dumps(baseline))
+        l08 = next(case for case in missing_port_settle["cases"] if case["id"] == "L08")
+        l08["operations"] = [operation for operation in l08["operations"] if operation["id"] != "L08:observe:port-settled"]
+        with self.assertRaises(AssertionError):
+            _validate_run_report(missing_port_settle, manifest)
+        unsettled_port_contender = json.loads(json.dumps(baseline))
+        l08 = next(case for case in unsettled_port_contender["cases"] if case["id"] == "L08")
+        settle = _operation(l08, "L08:observe:port-settled")
+        next(process for process in settle["after"]["processes"] if process["role"] == "daemon")["alive"] = True
+        settle["result"]["observed"] = settle["after"]
+        with self.assertRaises(AssertionError):
+            _validate_run_report(unsettled_port_contender, manifest)
+        timeout_port_settle = json.loads(json.dumps(baseline))
+        l08 = next(case for case in timeout_port_settle["cases"] if case["id"] == "L08")
+        _operation(l08, "L08:observe:port-settled")["result"]["error"] = "timeout"
+        with self.assertRaises(AssertionError):
+            _validate_run_report(timeout_port_settle, manifest)
+        l09_config_invented = json.loads(json.dumps(baseline))
+        l09 = next(case for case in l09_config_invented["cases"] if case["id"] == "L09")
+        next(item for item in l09["initial"]["configs"] if item["path"] == "/sandbox/config/opencode.json").update(exists=True, mode=384, bytes_base64=_b64(b"{}\n"))
+        with self.assertRaises(AssertionError):
+            _validate_run_report(l09_config_invented, manifest)
+        ended_metadata_retained = json.loads(json.dumps(baseline))
+        l09 = next(case for case in ended_metadata_retained["cases"] if case["id"] == "L09")
+        ended_after = next(process for process in _cli(l09, 4)["after"]["processes"] if process["role"] == "daemon" and not process["alive"])
+        ended_final = next(process for process in l09["final"]["processes"] if process["role"] == "daemon" and not process["alive"])
+        for process in (ended_after, ended_final):
+            process.update(state="Z", executable="/tools/bun", argv=["service", "start"])
+        _validate_run_report(ended_metadata_retained, manifest)
+        ended_generation_alive = json.loads(json.dumps(baseline))
+        l09 = next(case for case in ended_generation_alive["cases"] if case["id"] == "L09")
+        next(process for process in _cli(l09, 4)["after"]["processes"] if process["role"] == "daemon")["alive"] = True
+        with self.assertRaises(AssertionError):
+            _validate_run_report(ended_generation_alive, manifest)
+        ended_provenance_lost = json.loads(json.dumps(baseline))
+        l09 = next(case for case in ended_provenance_lost["cases"] if case["id"] == "L09")
+        failed_pid = _registration(_cli(l09, 1)["after"])["pid"]
+        _cli(l09, 4)["after"]["processes"] = [process for process in _cli(l09, 4)["after"]["processes"] if process["namespace_pid"] != failed_pid]
+        with self.assertRaises(AssertionError):
+            _validate_run_report(ended_provenance_lost, manifest)
+        l09_cleanup_failed = json.loads(json.dumps(baseline))
+        l09_cleanup_failed["cleanup"]["owned_paths"][0]["removed"] = False
+        with self.assertRaises(AssertionError):
+            _validate_run_report(l09_cleanup_failed, manifest)
+        ended_role_downgrade = json.loads(json.dumps(baseline))
+        l09 = next(case for case in ended_role_downgrade["cases"] if case["id"] == "L09")
+        ended_generation = next(process for process in _cli(l09, 4)["after"]["processes"] if process["role"] == "daemon" and not process["alive"])
+        ended_generation["role"] = "other"
+        with self.assertRaises(AssertionError):
+            _validate_run_report(ended_role_downgrade, manifest)
+        n_transient_dropped = json.loads(json.dumps(baseline))
+        n01 = next(case for case in n_transient_dropped["cases"] if case["id"] == "N01")
+        _operation(n01, "N01:cli:02")["after"]["processes"] = [process for process in _operation(n01, "N01:cli:02")["after"]["processes"] if process["namespace_pid"] != 1300 + SCENARIOS.index("N01")]
+        with self.assertRaises(AssertionError):
+            _validate_run_report(n_transient_dropped, manifest)
+        n_registered_replaced = json.loads(json.dumps(baseline))
+        n01 = next(case for case in n_registered_replaced["cases"] if case["id"] == "N01")
+        n01_after = _operation(n01, "N01:cli:02")["after"]
+        registered_pid = _registration(n01_after)["pid"]
+        next(process for process in n01_after["processes"] if process["role"] == "daemon" and process["namespace_pid"] == registered_pid)["start_identity"] = "999999999"
+        with self.assertRaises(AssertionError):
+            _validate_run_report(n_registered_replaced, manifest)
 
         paths = ["/sandbox/config/opencode.json", "/sandbox/config/service-local.json", "/sandbox/config/service.json"]
         registration_paths = ["/sandbox/xdg/state/opencode/service-local.json", "/sandbox/xdg/state/opencode/service.json"]
@@ -2101,7 +2331,7 @@ class SavedEvidenceContract(unittest.TestCase):
             "configs": file_records(paths), "registrations": file_records(registration_paths),
             "temporaries": file_records(sorted([f"{path}.tmp" for path in paths])),
             "registration_temporaries": [],
-            "databases": [{"path": path, "exists": False} for path in sorted([f"/sandbox/xdg/data/opencode/{name}{suffix}" for name in ("opencode-local.db", "opencode.db") for suffix in ("", "-shm", "-wal")])],
+            "databases": [{"path": path, "exists": False, "kind": None, "mode": None} for path in sorted([f"/sandbox/xdg/data/opencode/{name}{suffix}" for name in ("opencode-local.db", "opencode.db") for suffix in ("", "-shm", "-wal")])],
             "processes": [process], "listeners": [],
         }
         _check_snapshot(snapshot)
