@@ -8,7 +8,7 @@ Only accepted scoped qualifications may establish behavior, not this worklist.
 | --- | --- | --- |
 | Root | none | Default/TUI, server selection, config/env/defaults, valid flags/positionals |
 | auth and list/login/logout/switch | fixed88cases/93CLI source-local owned-fixture profile;86servers/397HTTP | Other auth/config/env/channel/platform/legacy profiles and native Rust parity |
-| debug and agents/config | none | Valid handlers and config resolution |
+| debug and agents/config | fixed v1.1:21assertions/15groups/26CLI/13servers/66HTTP after explicit activation | Early startup; other profiles/channels/platforms; native Rust parity |
 | debug paths | fixed local10selectors/env/DB; eight channel DB filenames | Other selector/channel/env/platform combinations |
 | mcp and add/auth/list/logout | none | Config, cardinalities, transport/auth/errors |
 | plugin and add/check/list/remove/update | fixed settled36/65 source/local owned-fixture profile;17server launches/66HTTP | Cold-start inventory; remote resolution; broader JS/legacy/Effect/lifecycle/TUI; channels/platforms/Rust parity |
@@ -48,3 +48,10 @@ failure preservation. Physical audit verifies465union generations and4538paths
 absent, with external matches for267mandatory and9auxiliary mappings; sampling
 is not exhaustive. See [Auth status](rust-m0r1-auth-status.md) and its qualification/replay.
 Other auth profiles, native Rust parity, full CLI and full M0 stay open.
+
+M0-R1-CLI-DEBUG-REFERENCE v1.1 accepts21assertions over15shared inputgroups after
+explicit integration/plugin activation. Fullcapture26CLI/13servers/66HTTP,
+independent21/21, rootaudit98generations/13781paths and54mandatorymappings,
+canonical35/35, runtime/testreviewCLEAR. Failedv1.0.1r1/r2 remainunaccepted.
+Early-startupvariability, nativeparity/fullCLI/fullM0 remainopen.
+See [debug status](rust-m0r1-debug-reference-status.md) andqualification.

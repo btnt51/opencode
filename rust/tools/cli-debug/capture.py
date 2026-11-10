@@ -84,6 +84,13 @@ class Scenario(auth.Scenario):
             capture.update(action_id=step['action_id'], startup_attempt=step['startup_attempt'])
         if result['error']:
             raise transport.Failure('capture_' + result['error'])
+        if manifest['task'] == 'M0-R1-CLI-DEBUG-REFERENCE' and step['path'].startswith('/api/plugin?'):
+            if result['status'] != 200:
+                raise transport.Failure('activation_boundary_failed')
+            inventory = json.loads(base64.b64decode(result['body_base64']))['data']
+            states = {item['id']: item.get('state', {}).get('status') for item in inventory}
+            if 'failed' in states.values() or not all(states.get(identifier) == 'active' for identifier in ['opencode.agent', 'opencode.config.agent', 'opencode.config.reference', 'opencode.config.compatibility', 'opencode.config.worktree']):
+                raise transport.Failure('activation_boundary_failed')
         return capture
 
     def activation_boundary(self, step, index, action):
@@ -102,6 +109,8 @@ class Scenario(auth.Scenario):
             if attempt < step['startup_attempts']:
                 time.sleep(step['retry_delay_ms'] / 1000)
         boundary['exhausted'] = True
+        if manifest['task'] == 'M0-R1-CLI-DEBUG-REFERENCE':
+            raise transport.Failure('activation_boundary_failed')
 
     def execute(self):
         self.case['initial'] = self.snapshot()

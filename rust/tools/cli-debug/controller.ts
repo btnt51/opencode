@@ -25,6 +25,11 @@ function fresh(name: string) {
 }
 
 export async function run() {
+  if (process.env.OPENCODE_M0R1_DEBUG_DISCOVERY_PROFILE === "reference") {
+    const { reference } = await import("./reference")
+    await reference()
+    return
+  }
   const args = process.argv.slice(2)
   if (args.length !== 1 || !["--prepare", "--preflight", "--discover"].includes(args[0]!)) {
     process.stderr.write("usage: probe-cli-debug.ts --prepare|--preflight|--discover\n")
