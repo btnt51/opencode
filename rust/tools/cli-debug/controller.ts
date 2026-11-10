@@ -7,6 +7,9 @@ import { regular } from "../cli-plugin/fixtures"
 
 const pin = "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
 const ids = ["P01", "P02", "P03", "P04", "P05", "P06-malformed-jsonc", "P06-missing-file", "P07"]
+const extensionIds = ["E01", "E02-new", "E02-legacy", "E02-precedence", "E03", "E04", "E05"]
+const priorManifestSHA = "80117f166f4750f874710243154c4aa635a4a4d953463e4e84587f9839cf911d"
+const priorDiscovery = { contract_version: "0.2", sha256: "707b8ecdfdf074eb0581fb51b73364877494b1cee0e18f944c1b2060543abcd0", purpose: "metadata_only" }
 
 function required(name: string) {
   const value = process.env[name]
@@ -27,13 +30,17 @@ export async function run() {
     process.exitCode = 2
     return
   }
-  const report = { schema_version: 1, task: "M0-R1-CLI-DEBUG-DISCOVERY", contract_version: "0.2", mode: args[0]!.slice(2), status: "blocked", failure_code: null as string | null, identity: null as unknown, isolation: null as unknown, fixture_manifest: null as unknown, cases: [], cleanup: { processes: [], owned_paths: [], retained_artifacts: [], complete: true } }
+  const profile = process.env.OPENCODE_M0R1_DEBUG_DISCOVERY_PROFILE ?? "pilot"
+  const extension = profile === "extension"
+  const report = { schema_version: 1, task: "M0-R1-CLI-DEBUG-DISCOVERY", contract_version: extension ? "0.3" : "0.2", ...(extension ? { discovery_profile: profile, prior_discovery: priorDiscovery } : {}), mode: args[0]!.slice(2), status: "blocked", failure_code: null as string | null, identity: null as unknown, isolation: null as unknown, fixture_manifest: null as unknown, cases: [], cleanup: { processes: [], owned_paths: [], retained_artifacts: [], complete: true } }
   try {
+    if (!["pilot", "extension"].includes(profile)) throw new Failure("configuration_invalid")
     const baseline = regular(required("OPENCODE_M0L_BASELINE_ROOT"), true)
     const identityPath = regular(required("OPENCODE_M0R1_LIFECYCLE_IDENTITY_MANIFEST"))
-    const payloadPath = regular(required("OPENCODE_M0R1_DEBUG_REDACTION_INPUT"))
-    const payloadSHA = required("OPENCODE_M0R1_DEBUG_REDACTION_SHA256")
+    const payloadPath = regular(required(extension ? "OPENCODE_M0R1_DEBUG_PRIOR_FIXTURE_MANIFEST" : "OPENCODE_M0R1_DEBUG_REDACTION_INPUT"))
+    const payloadSHA = required(extension ? "OPENCODE_M0R1_DEBUG_PRIOR_FIXTURE_MANIFEST_SHA256" : "OPENCODE_M0R1_DEBUG_REDACTION_SHA256")
     if (!/^[a-f0-9]{64}$/.test(payloadSHA) || hash(readFileSync(payloadPath)) !== payloadSHA) throw new Failure("fixture_unverified")
+    if (extension && payloadSHA !== priorManifestSHA) throw new Failure("fixture_unverified")
     const derived = derive(baseline, join(baseline, "..", ".opencode-lifecycle-output"))
     const identityBytes = readFileSync(identityPath)
     if (derived.source.baseline_commit !== pin || JSON.stringify(JSON.parse(identityBytes.toString())) !== JSON.stringify(derived.frozen)) throw new Failure("identity_unverified")
@@ -42,7 +49,7 @@ export async function run() {
       const output = fresh("OPENCODE_M0R1_DEBUG_PREPARE_OUTPUT")
       const home = required("HOME")
       if (!isAbsolute(home) || home === "/") throw new Failure("isolation_unavailable")
-      const child = Bun.spawn(["/usr/bin/python3", "-I", "-B", fileURLToPath(new URL("./prepare.py", import.meta.url)), output, payloadPath, payloadSHA], { env: { PATH: "/usr/bin:/bin", LANG: "C.UTF-8" }, stdin: new Blob([JSON.stringify({ identity: report.identity, home })]), stdout: "pipe", stderr: "pipe" })
+      const child = Bun.spawn(["/usr/bin/python3", "-I", "-B", fileURLToPath(new URL("./prepare.py", import.meta.url)), output, payloadPath, payloadSHA], { env: { PATH: "/usr/bin:/bin", LANG: "C.UTF-8" }, stdin: new Blob([JSON.stringify({ identity: report.identity, home, profile, prior_discovery: priorDiscovery })]), stdout: "pipe", stderr: "pipe" })
       const [stdout, stderr, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited])
       if (code !== 0 || stderr) throw new Failure("preparation_failed")
       process.stdout.write(stdout)
@@ -53,16 +60,28 @@ export async function run() {
     const bytes = readFileSync(fixturePath)
     if (!/^[a-f0-9]{64}$/.test(fixtureSHA) || hash(bytes) !== fixtureSHA) throw new Failure("fixture_unverified")
     const manifest = JSON.parse(bytes.toString())
-    if (manifest.schema_version !== 1 || manifest.task !== report.task || manifest.contract_version !== "0.2" || manifest.baseline_commit !== pin || JSON.stringify(manifest.fixtures?.map((item: { case_id: string }) => item.case_id)) !== JSON.stringify(ids) || manifest.redaction_input.path !== payloadPath || manifest.redaction_input.sha256 !== payloadSHA) throw new Failure("fixture_unverified")
+    const input = extension ? manifest.prior_input_manifest : manifest.redaction_input
+    if (manifest.schema_version !== 1 || manifest.task !== report.task || manifest.contract_version !== report.contract_version || manifest.baseline_commit !== pin || JSON.stringify(manifest.fixtures?.map((item: { case_id: string }) => item.case_id)) !== JSON.stringify(extension ? extensionIds : ids) || input.path !== payloadPath || input.sha256 !== payloadSHA) throw new Failure("fixture_unverified")
+    if (extension && (manifest.discovery_profile !== profile || JSON.stringify(manifest.prior_discovery) !== JSON.stringify(priorDiscovery))) throw new Failure("fixture_unverified")
     if (manifest.home !== process.env.HOME || JSON.stringify(manifest.identity) !== JSON.stringify(report.identity)) throw new Failure("identity_unverified")
+    const prior = extension ? JSON.parse(readFileSync(payloadPath).toString()).fixtures.find((fixture: { case_id: string }) => fixture.case_id === "P03") : null
     for (const fixture of manifest.fixtures) {
       for (const file of fixture.files) {
         regular(file.source_path)
         if (!file.sandbox_path.startsWith("/sandbox/") || resolve(file.sandbox_path) !== file.sandbox_path || file.source_path !== join(dirname(fixturePath), fixture.case_id, file.sandbox_path.slice(9)) || lstatSync(file.source_path).uid !== process.getuid!() || (lstatSync(file.source_path).mode & 0o7777) !== file.mode || hash(readFileSync(file.source_path)) !== file.sha256) throw new Failure("fixture_unverified")
+        if (extension && fixture.case_id.startsWith("E02-")) {
+          const source = prior.files.find((item: { sandbox_path: string }) => item.sandbox_path === file.sandbox_path)
+          if (!source || file.sha256 !== source.sha256 || file.mode !== source.mode || file.source_reference?.source_path !== source.source_path || file.source_reference.sha256 !== source.sha256 || file.source_reference.mode !== source.mode || file.source_reference.manifest_path !== payloadPath || file.source_reference.manifest_sha256 !== payloadSHA) throw new Failure("fixture_unverified")
+          regular(source.source_path)
+          if (source.source_path !== join(dirname(payloadPath), "P03", source.sandbox_path.slice(9)) || (lstatSync(source.source_path).mode & 0o7777) !== source.mode || hash(readFileSync(source.source_path)) !== source.sha256) throw new Failure("fixture_unverified")
+        }
       }
+      if (extension && fixture.case_id.startsWith("E02-") && (fixture.files.length !== prior.files.length || JSON.stringify(fixture.prior_environment_reference?.environment_overlay) !== JSON.stringify(prior.environment_overlay) || JSON.stringify(fixture.prior_environment_reference?.server_launch_environment) !== JSON.stringify(prior.server_launch_environment))) throw new Failure("fixture_unverified")
     }
-    const redaction = manifest.fixtures.find((fixture: { case_id: string }) => fixture.case_id === "P04").files.find((file: { sandbox_path: string }) => file.sandbox_path === "/sandbox/config/opencode.json")
-    if (redaction.sha256 !== payloadSHA) throw new Failure("fixture_unverified")
+    if (!extension) {
+      const redaction = manifest.fixtures.find((fixture: { case_id: string }) => fixture.case_id === "P04").files.find((file: { sandbox_path: string }) => file.sandbox_path === "/sandbox/config/opencode.json")
+      if (redaction.sha256 !== payloadSHA) throw new Failure("fixture_unverified")
+    }
     report.fixture_manifest = { path: fixturePath, sha256: fixtureSHA }
     const audit = fresh("OPENCODE_M0R1_DEBUG_AUDIT_OUTPUT")
     const home = process.env.HOME

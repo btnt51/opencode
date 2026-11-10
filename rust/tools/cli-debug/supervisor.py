@@ -61,13 +61,21 @@ try:
     reference = result['fixture_manifest']
     if hashlib.sha256(Path(reference['path']).read_bytes()).hexdigest() != reference['sha256']:
         raise ValueError('manifest changed')
-    payload = capture.manifest['redaction_input']
+    payload = capture.manifest.get('prior_input_manifest') or capture.manifest['redaction_input']
     if hashlib.sha256(Path(payload['path']).read_bytes()).hexdigest() != payload['sha256']:
-        raise ValueError('redaction input changed')
+        raise ValueError('reference input changed')
+    for fixture in capture.manifest['fixtures']:
+        for item in fixture['files']:
+            reference = item.get('source_reference')
+            if reference is not None and hashlib.sha256(Path(reference['source_path']).read_bytes()).hexdigest() != reference['sha256']:
+                raise ValueError('prior input changed')
 except (OSError, ValueError):
     result['failure_code'] = 'fixture_unverified'
     result['status'] = 'incomplete' if result['cases'] else 'blocked'
-result['cleanup']['retained_artifacts'].extend([dict(path=result['fixture_manifest']['path'], sha256=result['fixture_manifest']['sha256'], reason='pre-existing frozen discovery manifest'), dict(path=capture.manifest['redaction_input']['path'], sha256=capture.manifest['redaction_input']['sha256'], reason='ROOT owned redaction input')] + [dict(path=item['source_path'], sha256=item['sha256'], reason='pre-existing frozen owned input') for fixture in capture.manifest['fixtures'] for item in fixture['files']])
+reference_input = capture.manifest.get('prior_input_manifest') or capture.manifest['redaction_input']
+result['cleanup']['retained_artifacts'].extend([dict(path=result['fixture_manifest']['path'], sha256=result['fixture_manifest']['sha256'], reason='pre-existing frozen discovery manifest'), dict(path=reference_input['path'], sha256=reference_input['sha256'], reason='immutable prior input manifest' if capture.manifest.get('prior_input_manifest') else 'ROOT owned redaction input')] + [dict(path=item['source_path'], sha256=item['sha256'], reason='pre-existing frozen owned input') for fixture in capture.manifest['fixtures'] for item in fixture['files']])
+prior_sources = {item['source_reference']['source_path']: item['source_reference']['sha256'] for fixture in capture.manifest['fixtures'] for item in fixture['files'] if 'source_reference' in item}
+result['cleanup']['retained_artifacts'].extend(dict(path=path, sha256=digest, reason='immutable original P03 input') for path, digest in prior_sources.items())
 try:
     with open(audit_output, 'x', encoding='utf8') as handle:
         json.dump(dict(schema_version=1, task=report['task'], qualification='producer_observations_only', cases=observations, cleanup=result['cleanup']), handle, indent=2)
