@@ -244,3 +244,15 @@ are gone. Durable replay6/6 and10rawroundtrips pass; final evidence review CLEAR
 accepts R1V01–08 on2026-11-10. No fullCLI/Rust/M0 or registry promotion. [Status](rust-m0r1-service-status.md),
 [remaining CLI worklist](rust-m0r1-cli-remaining.md). Keep within M0-R1; broader
 lifecycle and all remaining original obligations stay open.
+
+## M0-R1 CLI Auth scoped reference accepted
+
+Fixed88cases/93CLI/86server/397HTTP offline Linux source/local v1.5 profile
+accepted after17/17 independent checks, physical/provenance audit and final
+review CLEAR. The negative artifact matrix preserves later independent same-case
+failures after missing members and invalid encoded/nested JSON evidence.
+All465union generations/4538paths are absent; all267mandatory and9auxiliary
+mappings externally match. Sampling is not exhaustive. Failed history retains
+its frozen expectations. See [Auth status](rust-m0r1-auth-status.md) and qualification/replay.
+No native Rust auth/full CLI/full M0 or registry promotion; continue remaining
+M0-R1 CLI profiles before new native M2/M3 functionality.
