@@ -306,8 +306,7 @@ def _validate_capture(report):
     if [case["id"] for case in cases] != SCENARIOS:
         raise AssertionError("scenario inventory is missing, reordered, or unknown")
     count = 0
-    pid_namespaces = []
-    network_namespaces = []
+    controller_generations = []
     for case in cases:
         if list(case) != ["id", "fixture", "profile_ids", "isolation", "initial", "operations", "final"]:
             raise AssertionError("case schema/order mismatch")
@@ -316,8 +315,9 @@ def _validate_capture(report):
         controller = case["isolation"]["controller"]
         if list(controller) != ["pid", "start_identity"] or controller["pid"] <= 0 or not re.fullmatch(r"[0-9]+", controller["start_identity"]):
             raise AssertionError("case controller generation identity is invalid")
-        pid_namespaces.append(case["isolation"]["pid_namespace"])
-        network_namespaces.append(case["isolation"]["network_namespace"])
+        if not re.fullmatch(r"pid:\[\d+\]", case["isolation"]["pid_namespace"]) or not re.fullmatch(r"net:\[\d+\]", case["isolation"]["network_namespace"]):
+            raise AssertionError("scenario namespace identity is invalid")
+        controller_generations.append((controller["pid"], controller["start_identity"]))
         _check_snapshot(case["initial"])
         _check_snapshot(case["final"])
         if any(process["pid_namespace"] != case["isolation"]["pid_namespace"] for snapshot in (case["initial"], case["final"]) for process in snapshot["processes"]):
@@ -397,8 +397,8 @@ def _validate_capture(report):
             count += 1
     if count != 130:
         raise AssertionError("capture does not contain exactly 130 CLI children")
-    if len(set(pid_namespaces)) != len(cases) or len(set(network_namespaces)) != len(cases):
-        raise AssertionError("scenario namespaces were reused")
+    if len(set(controller_generations)) != len(controller_generations):
+        raise AssertionError("scenario controller generation was reused")
     cleanup = report["cleanup"]
     _check_cleanup(cleanup)
     if not cleanup["complete"] or any(not p["stopped"] for p in cleanup["processes"]) or any(not p["removed"] for p in cleanup["owned_paths"]):
@@ -686,6 +686,15 @@ def _check_marker(processes, expected):
     daemons = [proc for proc in processes if proc["role"] == "daemon" and proc["alive"]]
     if len(daemons) != 1 or daemons[0]["marker"] != expected:
         raise AssertionError("controlled marker did not reach exactly the live daemon")
+
+
+def _check_registered_marker(snapshot, profile_id, expected):
+    registration = _registration(snapshot, profile_id)
+    elected = [process for process in snapshot["processes"] if process["role"] == "daemon" and process["namespace_pid"] == registration["pid"]]
+    if len(elected) != 1 or not elected[0]["alive"] or elected[0]["marker"] != expected:
+        raise AssertionError("controlled marker does not match the registered live service generation")
+    if not any(listener["owner"] == {"pid": elected[0]["pid"], "start_identity": elected[0]["start_identity"]} and listener["address"] == registration["url"].split("://", 1)[1].rsplit(":", 1)[0] and listener["port"] == int(registration["url"].rsplit(":", 1)[1]) for listener in snapshot["listeners"]):
+        raise AssertionError("registered service generation does not own its public listener")
 
 
 def _check_election(group, starts):
@@ -1142,9 +1151,30 @@ def _check_runtime_scenarios(cases):
         _check_private_file(config_file, config_path)
         if json.loads(base64.b64decode(config_file["bytes_base64"]))["password"] != registration["password"]:
             raise AssertionError("C04 generated credential was not persisted in its private config")
-    source_process = next(process for process in _cli(c04, 3)["after"]["processes"] if process["namespace_pid"] == source_registration["pid"] and process["role"] == "daemon")
-    if _live_generations(_cli(c04, 3)["after"]) != {(source_process["pid"], source_process["start_identity"])}:
-        raise AssertionError("compiled stop disturbed independent source daemon")
+    source_process = next(process for process in _cli(c04, 2)["after"]["processes"] if process["namespace_pid"] == source_registration["pid"] and process["role"] == "daemon")
+    compiled_process = next(process for process in _cli(c04, 2)["after"]["processes"] if process["namespace_pid"] == compiled_registration["pid"] and process["role"] == "daemon")
+    c04_after_stop = _cli(c04, 3)["after"]
+    source_after_stop = _registration(c04_after_stop, "s")
+    compiled_pid = compiled_registration["pid"]
+    if source_after_stop != source_registration:
+        raise AssertionError("compiled stop changed the registered source service")
+    source_generation = (source_process["pid"], source_process["start_identity"])
+    if not source_process["alive"] or not compiled_process["alive"] or not any(process["role"] == "daemon" and process["namespace_pid"] == source_registration["pid"] and process["alive"] and (process["pid"], process["start_identity"]) == source_generation for process in c04_after_stop["processes"]):
+        raise AssertionError("compiled stop ended the registered source generation")
+    if any(process["role"] == "daemon" and process["namespace_pid"] == compiled_pid and process["alive"] for process in c04_after_stop["processes"]):
+        raise AssertionError("compiled stop left its registered generation alive")
+    ended_compiled = [process for process in c04_after_stop["processes"] if process["role"] == "daemon" and process["namespace_pid"] == compiled_pid and (process["pid"], process["start_identity"]) == (compiled_process["pid"], compiled_process["start_identity"]) and not process["alive"]]
+    if len(ended_compiled) != 1:
+        raise AssertionError("compiled stop did not retain the ended registered generation")
+    _registration_absent(c04_after_stop, "a")
+    source_owner = {"pid": source_generation[0], "start_identity": source_generation[1]}
+    compiled_owner = {"pid": ended_compiled[0]["pid"], "start_identity": ended_compiled[0]["start_identity"]}
+    if not any(listener["owner"] == source_owner and listener["address"] == source_registration["url"].split("://", 1)[1].rsplit(":", 1)[0] and listener["port"] == int(source_registration["url"].rsplit(":", 1)[1]) for listener in c04_after_stop["listeners"]):
+        raise AssertionError("compiled stop removed the source service listener")
+    if any(listener["owner"] == compiled_owner for listener in c04_after_stop["listeners"]):
+        raise AssertionError("compiled stop retained the ended generation listener")
+    if base64.b64decode(_cli(c04, 4)["result"]["stdout_base64"]) != (source_registration["url"] + "\n").encode():
+        raise AssertionError("source status after compiled stop did not retain its healthy URL")
 
     for number in range(1, 11):
         case = by_id[f"M{number:02}"]
@@ -1250,8 +1280,8 @@ def _check_runtime_scenarios(cases):
     for number in range(1, 11):
         case = by_id[f"M{number:02}"]
         after_marker = "new" if number == 5 else None if number == 10 else "old"
-        _check_marker(_cli(case, 1)["after"]["processes"], "old")
-        _check_marker(_cli(case, 4)["after"]["processes"], after_marker)
+        _check_registered_marker(_cli(case, 1)["after"], "s", "old")
+        _check_registered_marker(_cli(case, 4)["after"], "s", after_marker)
         if any(operation["kind"] == "observe" and operation["request"]["subject"] == "marker" for operation in case["operations"]):
             raise AssertionError("daemon marker values before and after mutation do not match configuration")
 
@@ -2322,6 +2352,97 @@ class SavedEvidenceContract(unittest.TestCase):
         next(process for process in n01_after["processes"] if process["role"] == "daemon" and process["namespace_pid"] == registered_pid)["start_identity"] = "999999999"
         with self.assertRaises(AssertionError):
             _validate_run_report(n_registered_replaced, manifest)
+
+        recycled_namespaces = json.loads(json.dumps(baseline))
+        first_case, second_case = recycled_namespaces["cases"][:2]
+        second_case["isolation"]["pid_namespace"] = first_case["isolation"]["pid_namespace"]
+        second_case["isolation"]["network_namespace"] = first_case["isolation"]["network_namespace"]
+        for operation in second_case["operations"]:
+            for side in ("before", "after"):
+                for process in operation[side]["processes"]:
+                    process["pid_namespace"] = first_case["isolation"]["pid_namespace"]
+        for snapshot in (second_case["initial"], second_case["final"]):
+            for process in snapshot["processes"]:
+                process["pid_namespace"] = first_case["isolation"]["pid_namespace"]
+        _validate_run_report(recycled_namespaces, manifest)
+
+        within_case_namespace_drift = json.loads(json.dumps(recycled_namespaces))
+        second_case = within_case_namespace_drift["cases"][1]
+        second_case["operations"][0]["after"]["processes"][0]["pid_namespace"] = "pid:[999999]"
+        with self.assertRaises(AssertionError):
+            _validate_run_report(within_case_namespace_drift, manifest)
+
+        duplicate_controller_generation = json.loads(json.dumps(baseline))
+        duplicate_controller_generation["cases"][1]["isolation"]["controller"] = duplicate_controller_generation["cases"][0]["isolation"]["controller"]
+        with self.assertRaises(AssertionError):
+            _validate_run_report(duplicate_controller_generation, manifest)
+
+        marker_snapshot = json.loads(json.dumps(_cli(next(case for case in baseline["cases"] if case["id"] == "M01"), 1)["after"]))
+        registered = _registration(marker_snapshot)
+        elected = next(process for process in marker_snapshot["processes"] if process["role"] == "daemon" and process["namespace_pid"] == registered["pid"])
+        contender = dict(elected, pid=elected["pid"] + 70000, start_identity="987654321", namespace_pid=elected["namespace_pid"] + 70000, nspid=[elected["pid"] + 70000, elected["namespace_pid"] + 70000], marker="contender")
+        marker_snapshot["processes"].append(contender)
+        marker_snapshot["processes"].sort(key=lambda process: (process["pid"], process["start_identity"]))
+        _check_registered_marker(marker_snapshot, "s", "old")
+        registered["pid"] = contender["namespace_pid"]
+        registration_record = next(item for item in marker_snapshot["registrations"] if item["exists"])
+        registration_record["bytes_base64"] = _b64(json.dumps(registered, separators=(",", ":")).encode() + b"\n")
+        with self.assertRaises(AssertionError):
+            _check_registered_marker(marker_snapshot, "s", "old")
+
+        wrong_registered_marker = json.loads(json.dumps(_cli(next(case for case in baseline["cases"] if case["id"] == "M01"), 1)["after"]))
+        wrong_registration = _registration(wrong_registered_marker)
+        next(process for process in wrong_registered_marker["processes"] if process["role"] == "daemon" and process["namespace_pid"] == wrong_registration["pid"])["marker"] = "wrong"
+        with self.assertRaises(AssertionError):
+            _check_registered_marker(wrong_registered_marker, "s", "old")
+
+        c04_source_ended = json.loads(json.dumps(baseline))
+        c04 = next(case for case in c04_source_ended["cases"] if case["id"] == "C04")
+        source_registration = _registration(_cli(c04, 1)["after"], "s")
+        source_after_stop = next(process for process in _cli(c04, 3)["after"]["processes"] if process["role"] == "daemon" and process["namespace_pid"] == source_registration["pid"])
+        source_after_stop["alive"] = False
+        source_after_stop["state"] = None
+        with self.assertRaises(AssertionError):
+            _validate_run_report(c04_source_ended, manifest)
+
+        c04_compiled_alive = json.loads(json.dumps(baseline))
+        c04 = next(case for case in c04_compiled_alive["cases"] if case["id"] == "C04")
+        compiled_registration = _registration(_cli(c04, 2)["after"], "a")
+        compiled_after_stop = next(process for process in _cli(c04, 3)["after"]["processes"] if process["role"] == "daemon" and process["namespace_pid"] == compiled_registration["pid"])
+        compiled_after_stop["alive"] = True
+        compiled_after_stop["state"] = "S"
+        with self.assertRaises(AssertionError):
+            _validate_run_report(c04_compiled_alive, manifest)
+
+        c04_with_transient = json.loads(json.dumps(baseline))
+        c04 = next(case for case in c04_with_transient["cases"] if case["id"] == "C04")
+        live_boundary = _cli(c04, 3)["after"]
+        transient = dict(next(process for process in live_boundary["processes"] if process["role"] == "daemon" and process["alive"]), pid=88000, start_identity="888000", namespace_pid=88000, nspid=[88000, 88000], marker=None)
+        for snapshot in (live_boundary, _cli(c04, 4)["before"]):
+            snapshot["processes"].append(dict(transient))
+            snapshot["processes"].sort(key=lambda process: (process["pid"], process["start_identity"]))
+        ended_transient = dict(transient, alive=False, state=None)
+        for snapshot in (_cli(c04, 4)["after"], c04["final"]):
+            snapshot["processes"].append(dict(ended_transient))
+            snapshot["processes"].sort(key=lambda process: (process["pid"], process["start_identity"]))
+        _validate_run_report(c04_with_transient, manifest)
+
+        c04_source_replaced = json.loads(json.dumps(baseline))
+        c04 = next(case for case in c04_source_replaced["cases"] if case["id"] == "C04")
+        original_source = _registration(_cli(c04, 1)["after"], "s")
+        source_generation = next(process for process in _cli(c04, 2)["after"]["processes"] if process["role"] == "daemon" and process["namespace_pid"] == original_source["pid"])
+        replaced_host_pid = source_generation["pid"] + 77000
+        replaced_start = "777000"
+        for snapshot in (_cli(c04, 3)["after"], _cli(c04, 4)["before"]):
+            process = next(process for process in snapshot["processes"] if process["role"] == "daemon" and process["namespace_pid"] == original_source["pid"])
+            old_owner = {"pid": process["pid"], "start_identity": process["start_identity"]}
+            process.update(pid=replaced_host_pid, start_identity=replaced_start, parent_pid=10, nspid=[replaced_host_pid, process["namespace_pid"]])
+            for listener in snapshot["listeners"]:
+                if listener["owner"] == old_owner:
+                    listener["owner"] = {"pid": replaced_host_pid, "start_identity": replaced_start}
+            snapshot["processes"].sort(key=lambda process: (process["pid"], process["start_identity"]))
+        with self.assertRaises(AssertionError):
+            _validate_run_report(c04_source_replaced, manifest)
 
         paths = ["/sandbox/config/opencode.json", "/sandbox/config/service-local.json", "/sandbox/config/service.json"]
         registration_paths = ["/sandbox/xdg/state/opencode/service-local.json", "/sandbox/xdg/state/opencode/service.json"]
