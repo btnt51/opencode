@@ -77,11 +77,31 @@ class Scenario(auth.Scenario):
             raise transport.Failure('capture_failed')
         before = self.snapshot()
         parsed = urlsplit(step['path'])
-        result = self.rpc(dict(action='plugin_http', url=registration['url'] + parsed.path, query=parsed.query, method='GET', body_base64='', headers=[['authorization', 'Basic ' + base64.b64encode(('opencode:' + registration['password']).encode()).decode()], ['accept-encoding', 'identity']], timeout_ms=10000))
+        result = self.rpc(dict(action='plugin_http', url=registration['url'] + parsed.path, query=parsed.query, method='GET', body_base64='', headers=[['authorization', 'Basic ' + base64.b64encode(('opencode:' + registration['password']).encode()).decode()], ['accept-encoding', 'identity']], timeout_ms=step.get('timeout_ms', 10000)))
         capture = dict(id=step['id'], sequence_index=index, kind='http', method='GET', url=registration['url'] + step['path'], path=step['path'], target=step['target'], authentication='owned_service', body_base64='', before=before, result=result, after=self.snapshot(), process_identity=self.controller_namespace)
         self.operations.append(capture)
+        if 'action_id' in step:
+            capture.update(action_id=step['action_id'], startup_attempt=step['startup_attempt'])
         if result['error']:
             raise transport.Failure('capture_' + result['error'])
+        return capture
+
+    def activation_boundary(self, step, index, action):
+        boundary = dict(action_id=step['id'], observation_ids=[], succeeded=False, first_attempt_succeeded=False, had_failed_responses=False, exhausted=False)
+        self.case['activation_boundary'] = boundary
+        action['observation_ids'] = boundary['observation_ids']
+        for attempt in range(1, step['startup_attempts'] + 1):
+            identifier = step['id'] + '-attempt-' + str(attempt).zfill(2)
+            boundary['observation_ids'].append(identifier)
+            capture = self.request(dict(step, id=identifier, action_id=step['id'], startup_attempt=attempt), index)
+            if capture['result']['status'] == 200:
+                boundary['succeeded'] = True
+                boundary['first_attempt_succeeded'] = attempt == 1
+                return
+            boundary['had_failed_responses'] = True
+            if attempt < step['startup_attempts']:
+                time.sleep(step['retry_delay_ms'] / 1000)
+        boundary['exhausted'] = True
 
     def execute(self):
         self.case['initial'] = self.snapshot()
@@ -95,7 +115,10 @@ class Scenario(auth.Scenario):
                 elif step['kind'] == 'explicit_server_launch':
                     self.launch_explicit(step, index)
                 elif step['kind'] == 'http':
-                    self.request(step, index)
+                    if step.get('activation_boundary'):
+                        self.activation_boundary(step, index, action)
+                    else:
+                        self.request(step, index)
                 else:
                     self.cli(step, index)
                 action['status'] = 'captured'
