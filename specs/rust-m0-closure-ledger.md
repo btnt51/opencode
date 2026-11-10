@@ -1,5 +1,17 @@
 # Full M0 closure ledger — 2026-11-09
 
+## Current navigation — 2026-11-11
+
+The executable worklist is now [M0.01–M0.65](rust-migration-tasks.md), covering
+all eight original M0 requirement groups. Resume with M0.01: qualify the latest
+debug-startup test corrections, complete the affected review and acceptance.
+Then finish the remaining CLI profiles before other M0 groups. Full M0 stays
+open; M1 alone is accepted at macro level. Implementation remains paused.
+
+The dated checkpoints below are retained evidence and historical sequencing.
+Their old “next”/“immediately next” instructions do not override the new queue.
+Registry counts below are the last recorded inventory, not a fresh runtime audit.
+
 Full M0 remains OPEN. The baseline is
 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a. Authoritative implementation
 and inventory paths are in rust/target/continuation-worktree. Qualification
@@ -22,7 +34,7 @@ rust-m0b-implementation-brief.md, rust-m0c-status.md, rust-m0d-status.md,
 rust-m0e-closure.md, rust-m0f-closure.md and rust-m1-closure.md.
 The count of unresolved registry entries is not a count of product bugs.
 
-## Next executable deliverable
+## Historical sequencing checkpoints
 
 M0G is accepted for its declared reference profile (rust-m0g-closure.md): normal completion,
 pre-output503 retry and active SIGKILL/reopen recovery, using real public SDK/HTTP

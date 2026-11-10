@@ -1,0 +1,426 @@
+# Rust migration: исполняемый план M0–M8
+
+Перепроверен 11 ноября 2026 года. Это детализация [исходного плана](rust-migration.md),
+а не новый объём переноса. Baseline: `3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a`.
+Состояние сверено с актами приёмки и рабочими деревьями `rust-foundation`
+(`da4bbbb8ab`) и `rust-continuation` (`c7914da52a`) до этого изменения документации.
+Реализация находится в `rust/target/continuation-worktree`.
+
+**Принят 1 из 9 этапов — M1. Открыты 8: M0 и M2–M8.** В M2/M3 уже есть
+принятые экспериментальные части. Они сохраняются и используются при завершении
+этапов. Перенос кода на паузе; изменение плана его не возобновляет.
+
+## Как исполнять и считать завершение
+
+- **Принято** — завершён именно результат строки в указанном объёме, есть акт.
+- **Частично** — есть относящийся к задаче код или принятый ограниченный профиль;
+  критерий всей строки ещё не выполнен.
+- **Проверить** — подготовлена текущая работа, но её последние изменения ещё
+  не прошли требуемую проверку и итоговое ревью.
+- **Открыто** — результат не принят; это не утверждение об отсутствии любого кода.
+
+ID задач постоянны. Одна строка — один проверяемый результат и один акт его
+завершения. До исполнения строки с несколькими операциями/платформами её brief
+фиксирует конечный список случаев из baseline. Если это несколько самостоятельных
+изменений, они получают дочерние ID вида `M5.01.a`; родитель закрывается после всех
+дочерних задач. Новые требования не добавляются через бесконечное расширение
+профиля: найденный пробел записывается в соответствующую открытую строку.
+
+Для изменения поведения цикл один: согласованные implementation/tester briefs →
+реализация и независимые публичные тесты → требуемые проверки → ревью → акт и
+коммит. Это критерии завершения каждой задачи, а не дополнительные этапы плана.
+Тестер получает только публичный контракт. Исправления направляются владельцу
+кода или тестов по `AGENTS.md`. Для документации достаточно проверки ссылок,
+полноты и согласованности статусов. Значительный завершённый результат коммитится;
+чужие и незавершённые изменения в этот коммит не включаются.
+
+Приёмка этапа требует всех его обязательных задач, входных зависимостей и общего
+exit gate исходного плана. Число строк не является процентом готовности: их
+трудоёмкость различается. Успешный reference-прогон TS не означает Rust-паритет;
+проверка деклараций не заменяет выполнение поведения. Неуспешные прогоны остаются
+неуспешными. Уже принятые доказательства повторно используются, если их исходники
+и контракт не изменились; полный обязательный набор выполняется перед приёмкой.
+
+## Очередь и зависимости
+
+| Этап | Состояние | Условие начала/приёмки | Порядок сейчас |
+| --- | --- | --- | --- |
+| M0 | Частично | Закреплённый baseline; приёмка всех M0-R1–R8 | Первый открытый этап |
+| M1 | Принято | Declaration foundation M0; [акт готовности моста](rust-m1-closure.md) | Сохранить, повторять только затронутые проверки |
+| M2 | Частично | M1 для разработки; полный M0 для приёмки | После M0 закончить и принять |
+| M3 | Частично | Принятый M2 | После M2 |
+| M4 | Открыто | Принятый M3 | После M3 |
+| M5 | Открыто | M3; исполнение с побочными эффектами и приёмка после M4 | По умолчанию после M4 |
+| M6 | Открыто | Принятые M4 и M5 | После M5 |
+| M7 | Открыто | Исследование данных после M0; приёмка после M6 | По умолчанию после M6 |
+| M8 | Открыто | Принятые M6 и M7 | Последний этап |
+
+По возобновлении первая задача — **M0.01**. Затем закрываются CLI-задачи
+M0.02–M0.30; далее остальные группы M0 по порядку ниже. Переход в другую группу
+возможен после закрытия текущей либо записи конкретного внешнего блокера и
+независимой следующей задачи. Незавершённая группа при этом остаётся открытой.
+Новые native-возможности M2/M3 до приёмки полного M0 не начинаются.
+
+Независимую подготовку M5 после M3 и исследование M7 после M0 исходный план
+допускает; это возможность, а не команда переключаться между этапами.
+Для каждого рабочего захода выбирается один следующий результат с точным ID.
+
+Внутри группы порядок по ID используется по умолчанию. Явные исключения:
+
+| Задача | Предшествующие результаты |
+| --- | --- |
+| M0.30 | M0.02–29; legacy-контракты учитываются отдельно в M0.35 |
+| M0.37 | M0.31–36 и уже принятый CLI inventory |
+| M0.64–65 | Все группы M0-R1–R7; готовые evidence links можно заполнять по мере закрытия строк |
+| M3.14 | M3.12–13, M3.15–17; проверяется Session-семантика, файловый revert интегрируется в M4.14 |
+| M3.16 | M3.15 и M3.06–09 |
+| M4.15 | M4.01–14; до готовности policy инструменты проверяются только в изолированных fixtures |
+| M5.12–13 | M3 durable state и M1 bridge; исполнение side effects требует M4 |
+| M6.13–18 | Нужные данному потребителю операции M6.01–12 и M5 |
+| M7.09 | M7.01–08; M7.11 требует M7.10; M7.12 требует M7.09–11 и M6 |
+| M8.11 | M8.01–10; M8.12 после M8.11, M8.13 после переключения |
+
+## M0 — контракты и измерения исходной версии
+
+Все строки M0 относятся к исходной версии, кроме сверки трассировки. Rust-реализация
+соответствующих возможностей принимается в M2–M8. Владельцы текущего и целевого
+поведения фиксируются в реестре; общий [ledger M0](rust-m0-closure-ledger.md)
+сохраняет подробную историю доказательств.
+
+### M0-R1: текущая работа и CLI
+
+Приняты ограниченные help/invalid, service state/channel/lifecycle, plugin, auth
+и debug-after-activation профили. Их границы и ссылки собраны в
+[CLI remaining](rust-m0r1-cli-remaining.md). Они не требуют повторного создания.
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M0.01 | Проверить | Закрыть текущий debug early-startup профиль v1.0.1 | Последняя версия независимых тестов проверена на сохранённом захвате 20 случаев/60 CLI/120 HTTP; устранены подтверждённые дефекты, выполнены требуемые проверки и итоговое ревью; акт, воспроизведение и значимый коммит сохранены. Ненаблюдавшиеся фазы не объявлены наблюдавшимися |
+| M0.02 | Частично | Составить конечную матрицу оставшихся CLI-профилей | Каждая из 45 команд, alias update, 121 local parameter и globals связаны с принятым либо конкретным отсутствующим случаем; обязательные сочетания config/env/channel/platform перечислены без требования полного декартова произведения |
+| M0.03 | Открыто | Зафиксировать запуск root/TUI | Выбор сервера, directory/positionals и штатный запуск сохранённого TUI имеют наблюдения stdout/stderr/exit и подключения |
+| M0.04 | Открыто | Зафиксировать `mcp add` | Допустимые аргументы, cardinalities, запись конфигурации и ошибки воспроизводятся |
+| M0.05 | Открыто | Зафиксировать `mcp auth` | Авторизация, отказ и отмена проверены с контролируемым endpoint |
+| M0.06 | Открыто | Зафиксировать `mcp list` | Пустой/настроенный/ошибочный transport дают закреплённые публичные результаты |
+| M0.07 | Открыто | Зафиксировать `mcp logout` | Удаление credentials и повторное выполнение имеют ожидаемый результат |
+| M0.08 | Открыто | Зафиксировать `session list` | Defaults, фильтры, положительные границы и connection errors покрыты |
+| M0.09 | Открыто | Зафиксировать `session export` | Публичный формат и ошибки отсутствующей сессии закреплены на отдельной БД |
+| M0.10 | Открыто | Зафиксировать `session import` | Корректный/повторный/некорректный импорт имеют закреплённые результаты |
+| M0.11 | Открыто | Зафиксировать `session delete` | Удаление и отсутствующий ID проверены без пользовательских данных |
+| M0.12 | Открыто | Зафиксировать `run` | Prompt, stream, завершение, прерывание и ошибки проверены с deterministic provider |
+| M0.13 | Открыто | Зафиксировать `mini` | Ввод, вывод, выход и выбор подключения воспроизводятся |
+| M0.14 | Открыто | Зафиксировать `serve` | Bind, readiness, auth, остановка и ошибка занятого адреса имеют контракт |
+| M0.15 | Открыто | Зафиксировать `api` | Допустимые вызовы, форматы и ошибки проверены через публичный CLI |
+| M0.16 | Открыто | Зафиксировать `acp` | Handshake, запрос, отмена и завершение процесса проверены клиентом протокола |
+| M0.17 | Открыто | Зафиксировать `models` | Выбор provider/config, пустой каталог и ошибки имеют воспроизводимые результаты |
+| M0.18 | Открыто | Зафиксировать `pair` | URL transformation, допустимые входы и ошибки подключения закреплены |
+| M0.19 | Открыто | Зафиксировать `reload` | Перезагрузка выбранного сервера и отказ имеют наблюдаемый результат |
+| M0.20 | Открыто | Зафиксировать `stats` | Пустые данные, valid days/bounds и агрегаты проверены на фиксированных данных |
+| M0.21 | Открыто | Зафиксировать `upgrade`/alias `update` | Detection, dry-run, успех и отказ обновления проверены на изолированной установке |
+| M0.22 | Открыто | Зафиксировать `uninstall` | Удаление, сохранение данных и повторный запуск имеют контракт на отдельной установке |
+| M0.23 | Частично | Закрыть недостающие service-профили | Только отсутствующие клетки M0.02 по полям, каналам, legacy replacement и host failures дополнены наблюдениями |
+| M0.24 | Частично | Закрыть недостающие auth-профили CLI | Пробелы config/env/channel/platform относительно принятого v1.5 закрыты; provider auth описывается также в M0.32 |
+| M0.25 | Частично | Зафиксировать холодную инвентаризацию plugin CLI | Результат до активации, порядок переходов и граница готовности проверены отдельно от settled-профиля |
+| M0.26 | Частично | Зафиксировать удалённое разрешение plugin CLI | Controlled package/git sources, версии и ошибки разрешения имеют reference-результаты |
+| M0.27 | Частично | Закрыть оставшиеся debug-профили | Незаполненные selector/env/channel/platform клетки после M0.01 связаны с доказательствами |
+| M0.28 | Открыто | Зафиксировать framework globals | Version/completions/wizard/log-level/print-logs имеют отдельные случаи и ожидаемые side effects |
+| M0.29 | Частично | Зафиксировать общие правила CLI options | Inheritance, negation, defaults, permitted cardinalities и config/env precedence имеют конечную таблицу случаев |
+| M0.30 | Частично | Сверить полноту CLI reference | Все клетки M0.02 закрыты доказательством или явно обоснованной неприменимостью; отсутствующие платформы остаются блокерами, а Rust-паритет отнесён к M6.12 |
+
+### M0-R1: остальной инвентарь; после M0.30
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M0.31 | Частично | Закрыть публичный provider/media inventory | Помимо 43 exports/23 declarations перечислены wildcard subpaths, dynamic boundaries и отдельные IDs всех публичных операций |
+| M0.32 | Открыто | Зафиксировать provider configuration/auth/model selection | Defaults, credentials/refresh, model metadata и ошибки разрешения имеют публичные reference-случаи |
+| M0.33 | Открыто | Зафиксировать LLM wire-профили | Для каждого baseline-протокола есть text/tools/usage/cache/error/continuation/stream-cancel fixtures без скрытой нормализации |
+| M0.34 | Открыто | Зафиксировать media-профили | Для inline/stream/queued протоколов перечислены body/decoder/model-specific варианты и подтверждены submit/poll/resume/cancel/errors |
+| M0.35 | Частично | Выделить legacy-контракты | Зафиксирован источник прежней `dev`, отдельные IDs API/plugin/import/auth/shell контрактов и целевые адаптеры; V2 и legacy не смешаны |
+| M0.36 | Открыто | Зафиксировать платформенную матрицу | Для каждого поддерживаемого OS/arch/runtime указаны требуемые возможности, средства проверки и известные ограничения |
+| M0.37 | Частично | Завершить каталог возможностей | У каждого capability ID есть точная операция, current/target owner, этап и публичный сценарий; 4 773 unresolved записи разобраны, enumeration_complete подтверждён полнотой, а не сменой флага |
+
+### M0-R2: публичные транспорты; после инвентаря
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M0.38 | Частично | Дополнить HTTP reference результатами доменов | Каждая операция связана с success/error/defaults, auth/CORS/Location; расхождения OpenAPI и исходников объяснены |
+| M0.39 | Частично | Зафиксировать SSE/replay | Cursor, порядок, replay→live, Unicode/framing, disconnect/cancel/backpressure наблюдаются через публичный transport |
+| M0.40 | Открыто | Зафиксировать WebSocket/RPC | Handshake, запрос/ответ/ошибка, correlation и закрытие соединения закреплены |
+| M0.41 | Открыто | Зафиксировать forms | Создание, ответ, отклонение, отмена и исчезновение потребителя имеют reference-контракт |
+| M0.42 | Открыто | Зафиксировать PTY/persistent PTY | Create/read/write/resize/attach/detach/restart/exit проверены отдельно для обоих lifecycle |
+| M0.43 | Открыто | Зафиксировать потребительские протоколы | Конечные сценарии существующих web/TUI/desktop/SDK/ACP потребителей связаны с реальными вызовами; декларации клиента не заменяют запуск |
+
+### M0-R3: сессии; после транспортных контрактов
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M0.44 | Частично | Завершить admission/delivery reference | Принятые 34 clauses дополнены отсутствующими control/conflict/cancel/steer случаями; закреплены атомарность доставки и first-admission semantics |
+| M0.45 | Частично | Завершить execution/retry/restart reference | Дополнены существующие 10 clauses: Step/Attempt, allowance, continuation, interrupt, claims, crash boundaries и durable limit accounting |
+| M0.46 | Частично | Завершить Instructions reference | К принятым 30 clauses добавлены недостающие producers и fork/move/revert/epoch/unavailable-source профили |
+| M0.47 | Открыто | Зафиксировать compaction | Plugin strategy selection, prepared request, replacement window, overflow/rejection, usage и checkpoint имеют случаи |
+| M0.48 | Открыто | Зафиксировать controls/jobs | Pending move/compaction, порядок controls, background jobs и их восстановление имеют публичные сценарии |
+
+### M0-R4: данные; reference, без реализации Rust-мигратора
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M0.49 | Частично | Подготовить versioned datasets | Поддерживаемые schema versions представлены обезличенными данными с sessions/events/instructions/plugin state/claims/jobs и ожидаемыми связями |
+| M0.50 | Открыто | Зафиксировать import/export и отказ схем | Форматы и поведение unknown/corrupt schema подтверждены на копиях |
+| M0.51 | Открыто | Зафиксировать WAL-consistent backup | Полученная согласованная копия открывается и проходит сверку IDs/relationships/event order |
+| M0.52 | Открыто | Определить проверяемый rollback-контракт | На TS fixtures зафиксирован набор подтверждённых записей и проверка их сохранения после обратного импорта; Rust reverse export принимается только в M7 |
+
+### M0-R5: плагины и SDK
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M0.53 | Частично | Собрать corpus текущих плагинов | Каждый публичный V2 domain/method связан с unchanged fixture, ошибками, ordering и side effects; пользовательские плагины включены при наличии, недоступные отмечены блокерами |
+| M0.54 | Частично | Собрать corpus legacy-плагинов | Старые package entrypoints/hooks/options/tools/auth/shell/SDK/TUI имеют неизменённые fixtures, отдельно от V2 |
+| M0.55 | Частично | Зафиксировать instance/scope lifecycle | Setup, selected instances, reload, dispose/finalizers, reentrant SDK, storage и RPC наблюдаются вне ограниченного M1 proof |
+| M0.56 | Частично | Зафиксировать embedding/Workerd baseline | Existing Promise/Effect embedded apps и Workerd entrypoints имеют повторяемые runtime-сценарии и явно перечисленные ограничения |
+
+### M0-R6: security и доработки форка
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M0.57 | Открыто | Зафиксировать sandbox/files/process policy | Allow/deny, symlinks, cwd, env, output bounds и owned-process cleanup имеют отрицательные и положительные случаи |
+| M0.58 | Открыто | Зафиксировать network policy | Restricted relay и provider/MCP networking дают ожидаемые allow/deny/proxy результаты на controlled endpoints |
+| M0.59 | Открыто | Зафиксировать `/goal` | Complete и sandbox-blocked fixtures воспроизводят статус и инструкции; общий бесконечный scheduler не обещается |
+| M0.60 | Открыто | Зафиксировать Telegram/proxy | Уведомления, ошибки доставки и per-destination proxy проверены с изолированным endpoint |
+
+### M0-R7: измерения и поставка
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M0.61 | Частично | Записать baseline производительности | К четырём basic lanes добавлены latency/throughput/cancel/recovery/memory с фиксированными входами, окружением и статистикой |
+| M0.62 | Открыто | Установить численные performance gates | Для каждой метрики задан предел и метод сравнения до измерения Rust-кандидата; нет произвольного «достаточно быстро» |
+| M0.63 | Открыто | Зафиксировать жизненный цикл поставки | Install/update/start/stop/uninstall/rollback покрывают M0.36 на отдельных установках; CLI-результаты M0.21–22 переиспользованы |
+
+### M0-R8: трассировка и приёмка
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M0.64 | Частично | Связать capability → scenario → evidence | Дополнены текущие 314 mapped/34 unmapped claims и 136 linked/818 unlinked features; relation-only links не повышают статус возможности |
+| M0.65 | Частично | Принять полный M0 | M0.01–64 закрыты, обязательный reference corpus воспроизводим, все R1–R8 и численные gates проверены, итоговый акт перечисляет доказательства без неизвестных обязательных границ |
+
+## M1 — каркас и проверка совместимости
+
+Этап принят как **feasibility/readiness**, а не полная совместимость. Входом был
+declaration foundation M0. Нижеследующее разбиение отражает существующий
+[акт M1](rust-m1-closure.md); заново выполнять весь этап не требуется.
+
+| ID | Статус | Атомарный результат | Готово, когда / принятый объём |
+| --- | --- | --- | --- |
+| M1.01 | Принято | Cargo/toolchain/lock/bootstrap | Воспроизводимая локальная сборка и закреплённые зависимости; удалённый CI ещё не квалифицирован |
+| M1.02 | Принято | Rust supervisor ↔ Bun protocol | Handshake, frames, IDs, errors, bounds и lifecycle доказаны в M1a/b |
+| M1.03 | Принято | Promise/Effect synchronous editors | Неизменённые sample plugins сохраняют порядок и семантику transform |
+| M1.04 | Принято | AI handles/stream/cancel | Ограниченный model bridge выполняет stream/tool/cancel и освобождение ресурсов |
+| M1.05 | Принято | Explicit instances и reentrant SDK | Callback не блокирует обратный RPC; изоляция, reload/dispose и Rust-owned KV доказаны в M1c; это не durable product storage |
+| M1.06 | Принято | Legacy tools/hooks proof | Неизменённые samples, execution hooks и awaitable dispose квалифицированы в M1d/e |
+| M1.07 | Принято | Crash/cancel/lifetime proof | M1f подтверждает bounded failure и owned-child cleanup; detached descendants и другие платформы остаются M4/M6/M8 |
+| M1.08 | Принято | TUI plugin proof | Сохранённый production renderer выполняет unchanged plugin, command/keybinding/render/unload; Node capture проверен |
+| M1.09 | Принято | Embedded/Workerd архитектурное решение | Стратегия и runtime-блокеры записаны; TS host сохраняется до M6, HTTP не подменяет same-process API |
+| M1.10 | Принято | Акт готовности моста | Доказательства и downstream blockers сведены в акт от 7 ноября; полный M0 и паритет не объявлены принятыми |
+
+## M2 — автономный Rust-агент
+
+Вход: M1, а по текущему порядку — завершённый M0 до дальнейшего развития и приёмки.
+Имеющиеся доказательства: [M2A](rust-m2a-status.md), [M2B](rust-m2b-status.md),
+[M2C](rust-m2c-status.md). Экспериментальный `/experimental/m2` не выдаётся за V2 API.
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M2.01 | Открыто | Сопоставить экспериментальный агент с закрытым M0 | Составлен конечный список расхождений минимального агента и M0; full V2 consumers оставлены в M6 |
+| M2.02 | Частично | Изолированное durable-хранилище агента | Create/open, atomic writes, schema ошибок и повторное открытие проходят M2-specific corpus; нет TS writer |
+| M2.03 | Частично | Native model request/stream | Один нативный протокол проходит text/tool/error/usage/cancel fixtures без TS SessionRunner |
+| M2.04 | Частично | Prompt → assistant response | Создание сессии, prompt, stream и terminal state связаны одним публичным ID и сохраняются |
+| M2.05 | Частично | JS transform в native запросе | Неизменённый plugin изменяет подготовленный запрос в ожидаемой фазе через принятый мост |
+| M2.06 | Частично | Безопасный JS tool → continuation | Детерминированный tool без shell/произвольной записи возвращает связанный результат, модель продолжает ответ |
+| M2.07 | Частично | Interrupt автономного агента | Публичная отмена останавливает stream/tool в границах M2 и не оставляет активную работу |
+| M2.08 | Частично | Reopen history | После рестарта видны подтверждённые сообщения и tool results; нет неявного запуска TS runner |
+| M2.09 | Частично | CLI и HTTP/SSE входы агента | Одинаковые M2 операции проходят через оба входа с auth/errors/закрытием соединения |
+| M2.10 | Частично | Финальный M2 deterministic и live smoke | Замороженный кандидат проходит обязательный corpus и отдельный OpenRouter stream/tool/cancel smoke; выбор самой дешёвой пригодной модели проверяется на момент запуска, секреты не логируются |
+| M2.11 | Открыто | Принять M2 | M0 и M1 приняты; M2.01–10 выполнены на согласованном кандидате, exit gate prompt→tool→answer→reopen подтверждён актом |
+
+## M3 — Session Core и восстановление
+
+Вход: принятый M2. Уже подготовлены [FIFO M2E](rust-m2e-status.md),
+[drain M2F](rust-m2f-status.md), [steering M2G](rust-m2g-status.md),
+[concurrency M2H](rust-m2h-status.md), [claims M3A](rust-m3a-status.md),
+[Steps M3B](rust-m3b-status.md), [coordinator M3C](rust-m3c-status.md),
+[shared Step M3D](rust-m3d-closure.md). Это части реализации, не полный M3.
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M3.01 | Частично | Durable admission/delivery | Enqueue публикуется до wake; consume inbox и visible message атомарны, resume:false остаётся admit-only |
+| M3.02 | Частично | Idempotency ID | Pending/delivered user и synthetic соблюдают first admission wins; cross-Session/type конфликтуют |
+| M3.03 | Частично | Pending cancel/update | До доставки можно отменять и менять queue/steer; публичные результаты совпадают с M0 |
+| M3.04 | Частично | Порядок queue/steer | Safe/idle boundaries, compaction priority до move, FIFO и один queued item дают baseline порядок |
+| M3.05 | Частично | Process-local coordinator | Same-Session join/coalesced wake и параллельные разные Sessions проходят corpus; coordinator принимает Session ID без Location layer |
+| M3.06 | Частично | Logical Step/Physical Attempt accounting | Один stream на Attempt, pre-output retry не расходует новый Step; allowances сбрасываются при продвижении нового ввода по baseline |
+| M3.07 | Частично | Durable continuation | Перед продолжением перечитывается история; incomplete stream и один full-context retry после rejection сохраняют counters и checkpoints |
+| M3.08 | Частично | Claims lifecycle | Completion/failure/user interrupt снимают claim, shutdown/death сохраняют; takeover живого владельца запрещён |
+| M3.09 | Частично | Managed restart | Claimed top-level Sessions восстанавливаются с точным durable attempt accounting/limit и terminalization; нет обещания exactly-once |
+| M3.10 | Частично | Session interruption | Active local chain отменяется; known idle/unowned — no-op, unknown Session — публичная ошибка |
+| M3.11 | Частично | Location и selected plugin instance | Runner/model/tools/permissions привязаны к Location; выбранный instance сохраняет cache key, isolation и cleanup |
+| M3.12 | Частично | Instructions assembly/persistence | Built-ins/discovery/guidance/entries и blobs/state/changed hashes формируют запрос и хронологические updates; guidance/skills/MCP/reference/plugin producers из NI07 подключены по baseline |
+| M3.13 | Частично | Instructions unavailable sources | Сохраняется последнее значение; только initial complete delta блокируется по baseline; отказ и восстановление проверены публичным corpus |
+| M3.14 | Открыто | Instructions epochs | Compaction/move/revert/fork интеграции NI07 дают правильные baseline/current значения и chronological text, включая ранний fork cutoff |
+| M3.15 | Открыто | Native compaction strategy bridge | Plugin registry выбирает последнюю стратегию и преобразует prepared request в replacement window; Core сохраняет policy/accounting |
+| M3.16 | Открыто | Overflow-compaction recovery | Единственный rebuild, rejection/interruption/usage и durable checkpoint проходят reference cases |
+| M3.17 | Открыто | Move/compaction controls | Control conflicts, pending delivery и порядок выполняются по M0, без подмены user idempotency |
+| M3.18 | Открыто | Background jobs persistence | Состояние, отмена, restart и связь с Session сохраняются по baseline |
+| M3.19 | Открыто | Event projections/replay | Durable events содержат новые факты; производное состояние строится проекциями, replay ownership отделено от execution |
+| M3.20 | Частично | Crash-boundary qualification | Матрица до/после admission/delivery/claim/provider/tool/job/host crash проходит; допустимые повторные эффекты явно записаны |
+| M3.21 | Открыто | Принять M3 | Все R3 reference cases, оставшиеся Instructions/compaction/controls/jobs, physical/default profiles и включение по умолчанию квалифицированы; обязательный regression и итоговое ревью пройдены |
+
+## M4 — инструменты и security
+
+Вход: M3 и готовые reference-контракты M0-R6. Policy-задачи M4.08–12
+обязательны до выполнения tools/MCP с побочными эффектами вне изолированных тестов.
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M4.01 | Открыто | File read/list | Пути, кодировки, отсутствующие файлы и ограничения вывода совпадают с baseline |
+| M4.02 | Открыто | Search | Glob/text search, порядок, exclusions и truncation проходят фиксированные project fixtures |
+| M4.03 | Открыто | Edit/write | Изменение файла, конфликты и ошибки сохраняют baseline контракт |
+| M4.04 | Открыто | Apply patch | Multi-file patch, неверный контекст и частичные ошибки имеют проверенный атомарный/неатомарный baseline результат |
+| M4.05 | Открыто | Shell execution | Cwd/env/stdin/stdout/stderr/exit, timeout/cancel и streaming проверены |
+| M4.06 | Открыто | Background process tools | Spawn/status/read/stop и cleanup descendants соблюдают документированную границу владения |
+| M4.07 | Открыто | Permission decisions/forms | Allow/deny/ask, запоминание решений и отмена ожидания совпадают с baseline |
+| M4.08 | Открыто | Filesystem sandbox | Allowed roots, traversal/symlink и deny cases проверены реальными файловыми операциями |
+| M4.09 | Открыто | Restricted networking/relay | Разрешённые endpoints доступны, запрещённые недоступны; proxy и relay не обходят policy |
+| M4.10 | Открыто | Provider/MCP network policy | Оба транспорта применяют baseline policy; отказы и отмена не оставляют соединения |
+| M4.11 | Открыто | Environment/credential boundary | Передаваемые env и redaction соответствуют M0; secrets не попадают в публичный output |
+| M4.12 | Открыто | Resource/output limits | Process/time/output limits и truncation/cancel воспроизводят baseline без зависаний |
+| M4.13 | Открыто | Snapshot | Снимок рабочего состояния пригоден для baseline diff/revert и не захватывает лишние данные |
+| M4.14 | Открыто | Revert | Подтверждённый revert восстанавливает files/session state и Instructions согласно M3 |
+| M4.15 | Открыто | Реальная задача изменения проекта | Rust-агент читает, меняет и проверяет тестовый проект; отдельно проходит denial и cleanup |
+| M4.16 | Открыто | Принять M4 | Положительные/отрицательные M0-R6 cases и M4.15 проходят; ограничения arbitrary JS и owned processes явно сохранены |
+
+## M5 — AI, плагины и расширения
+
+Вход: M3; принятие и исполнение расширений с эффектами — после M4.
+Состав операций берётся из закрытых M0.31–35 и M0.53–56, а не из новых догадок.
+Для больших семейств ниже дочерние задачи создаются по protocol/domain ID до записи кода.
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M5.01 | Открыто | Provider config/catalog/model resolution | Metadata, defaults, model selection и ошибки совпадают с M0.32 |
+| M5.02 | Открыто | Provider credentials/auth refresh | Login/token/refresh/logout hooks сохраняют существующие контракты и policy M4 |
+| M5.03 | Частично | Native LLM protocol adapters | Все протоколы M0.33 проходят text/tools/usage/cache/reasoning/continuation/error cases; один M2 adapter не закрывает семейство |
+| M5.04 | Частично | JS AI SDK providers | Models/streams/abort/resources исполняются в Bun; Rust получает совместимые frames и явные ошибки |
+| M5.05 | Открыто | Inline media protocols | Все inline маршруты M0.34 проходят body/result/model-specific/error corpus |
+| M5.06 | Открыто | Streaming media protocols | Stream framing/decoder/termination/cancel проходят corpus для каждого маршрута |
+| M5.07 | Открыто | Queued media protocols | Submit/poll/resume/cancel и terminal errors совпадают с baseline |
+| M5.08 | Частично | Plugin source/options loading | Package/local/git sources, dependency resolution, options и ошибки проходят unchanged fixtures |
+| M5.09 | Частично | Promise plugin domains | Каждый Promise domain/method M0.53 проходит transforms/hooks/order/errors без изменения плагина |
+| M5.10 | Частично | Effect plugin domains | Каждый Effect domain/method и scopes/finalizers проходит unchanged corpus |
+| M5.11 | Частично | Public host API/lifecycle | Source/open/reload/dispose, registration cleanup и failure имеют baseline результат |
+| M5.12 | Частично | Durable plugin storage | Read/write/scan/revision и restart используют Rust storage через RPC, без прямого доступа host к продуктовой БД |
+| M5.13 | Частично | Plugin RPC/reentrant SDK | Callback/отмена/error/correlation и обратные SDK вызовы проходят без lock deadlock |
+| M5.14 | Частично | Legacy plugin adapters | Старые entrypoints, hooks/options/tools/BunShell/auth/SDK callbacks работают на неизменённых M0.54 fixtures |
+| M5.15 | Открыто | MCP transport lifecycle | Baseline transports выполняют connect/list/call/cancel/disconnect по M4 policy |
+| M5.16 | Открыто | MCP authentication | Auth/refresh/logout/reconnect и отказ проходят controlled provider corpus |
+| M5.17 | Открыто | Skills/commands | Discovery, parameters, rendering/invocation и priority совпадают с baseline |
+| M5.18 | Открыто | VCS/worktree callbacks | Creation/selection/diff/cleanup и plugin callbacks проходят на отдельных Git fixtures |
+| M5.19 | Открыто | Workspace/instance operations | Existing placement, move и cleanup соблюдают M3; omitted workspaceID остаётся implicit-local, новая кластеризация не добавляется |
+| M5.20 | Открыто | Websearch/codemode/reference extensions | Публичные операции и ошибки этих доменов проходят corpus и ограничения M4 |
+| M5.21 | Открыто | `/goal` | Регистрация, инструкции, complete и blocked поведение совпадают с M0.59 |
+| M5.22 | Открыто | Принять M5 | Все V2 и legacy domain IDs закрыты unchanged corpus, включая реальные доступные плагины; отсутствующий обязательный corpus остаётся блокером |
+
+## M6 — API, CLI и существующие потребители
+
+Вход: M4 и M5. Цель — публичный V2/legacy паритет; experimental M2 API его
+не заменяет. При изменении Protocol/Server HttpApi клиент генерируется штатным
+`bun run generate` из `packages/client`, generated files вручную не правятся.
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M6.01 | Частично | V2 HTTP schemas/routes | Все M0.38 success/errors/defaults и OpenAPI tuples совпадают, включая config/migration/generate |
+| M6.02 | Частично | HTTP auth/CORS/Location | Вся матрица доступа и routing проходит существующим клиентом |
+| M6.03 | Частично | SSE/replay/live | Cursor/order/framing/reconnect/backpressure/cancel проходят M0.39 без скрытых retries |
+| M6.04 | Открыто | WebSocket/RPC transport | Existing clients проходят M0.40, включая disconnect и pending operations |
+| M6.05 | Открыто | Forms API | Existing consumer проходит M0.41 совместно с M4.07 |
+| M6.06 | Открыто | Обычный PTY | Create/read/write/resize/exit/cleanup совпадают с M0.42 |
+| M6.07 | Открыто | Persistent terminals | Attach/detach/reconnect/restart, retention и exit проходят baseline lifecycle |
+| M6.08 | Открыто | LSP | Startup, diagnostics, запросы, cancellation и shutdown проходят через публичные операции |
+| M6.09 | Открыто | File watchers | Подписка, изменения, удаления/rename и cleanup совпадают с baseline |
+| M6.10 | Открыто | ACP adapter | Existing ACP client проходит handshake/session/prompt/cancel/errors |
+| M6.11 | Открыто | Service supervisor | Election/discovery/credentials/channel/update/replacement/stop совпадают с service reference |
+| M6.12 | Частично | Полный Rust CLI | Каждая команда/flag/env/default M0.02–30 проходит тот же corpus с эквивалентными outputs/exits; Rust запускает сохранённый TUI |
+| M6.13 | Открыто | Web consumer | Существующий Solid app проходит M0.43 на Rust server, включая stream/forms/terminal |
+| M6.14 | Частично | TUI consumer/plugins | Production TUI и unchanged TUI plugins проходят запуск/session/render/actions/reconnect/dispose на Rust server |
+| M6.15 | Открыто | Desktop consumer | Существующий Electron app проходит startup/server lifecycle/session/terminal/update integration |
+| M6.16 | Частично | Promise/Effect client SDK | Публичные clients проходят V2 corpus; runtime dependencies не тянут Core/Server в Client |
+| M6.17 | Открыто | Same-process embedded SDK | Existing embedding app проходит router/callbacks/plugin registration/asyncDispose с выбранным native bridge, без скрытой HTTP-подмены |
+| M6.18 | Открыто | Workerd runtime | Подготовленный для Workerd артефакт проходит existing entrypoints без локального Bun subprocess; переходный TS host сохраняется до этого gate |
+| M6.19 | Открыто | Legacy API lane | Старые client calls M0.35 проходят выделенные адаптеры отдельно от V2 |
+| M6.20 | Открыто | Telegram/per-destination proxy | Уведомления, failure и маршрутизация совпадают с M0.60 и network policy |
+| M6.21 | Открыто | Остальные integration consumers | Simulation/plugin-browser/util/theme/codemode и обращения console/billing/stats/sites/infra к заменяемым API проверены; сами продукты не переписываются |
+| M6.22 | Открыто | Принять M6 | HTTP/SSE/RPC/CLI/UI/SDK/ACP/terminal/legacy обязательный corpus и итоговое ревью проходят на одном согласованном кандидате |
+
+## M7 — пользовательские данные и обратный переход
+
+Вход для реализации после исследования: результаты M0-R4; финальная приёмка
+только после M6. Используются копии данных. TS и Rust не пишут одну БД одновременно;
+две recovery-копии не запускаются с реальными provider/tool credentials.
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M7.01 | Открыто | Migration manifest/version routing | Каждая поддерживаемая source schema M0.49 имеет target mapping, version и reproducible manifest |
+| M7.02 | Открыто | Backup перед миграцией | Остановка старого writer и WAL-consistent backup подтверждены проверкой целостности, оригинал сохранён |
+| M7.03 | Открыто | Dry-run validator | Не меняя источник, показывает совместимость/объём/ошибки и отклоняет unknown/corrupt schema |
+| M7.04 | Открыто | Sessions/messages/events importer | IDs, relations, order и подтверждённые сообщения совпадают после импорта |
+| M7.05 | Открыто | Instructions importer | Blobs/state/entries/epochs и history rendering совпадают |
+| M7.06 | Открыто | Plugin state importer | Durable storage/options/связи instance переносятся без потери |
+| M7.07 | Открыто | Pending inbox/controls importer | Недоставленные элементы, conflicts/delivery mode и controls сохраняют семантику |
+| M7.08 | Открыто | Claims/jobs importer | Recovery markers, attempts и jobs переносятся без двойного выполнения при переключении |
+| M7.09 | Открыто | Проверка результата миграции | Публичные запросы TS/Rust к эквивалентным копиям подтверждают весь dataset manifest |
+| M7.10 | Открыто | Forward export | Rust выгружает документированный переносимый результат с проверкой полноты |
+| M7.11 | Открыто | Reverse export в TS schema | После новых Rust-записей TS читает результат и видит все подтверждённые записи |
+| M7.12 | Открыто | Rehearsal миграции и возврата | Backup→dry-run→import→Rust writes→reverse export→TS запуск проходит на versioned datasets; неопределённые внешние эффекты явно учитываются |
+| M7.13 | Открыто | Принять M7 | Весь data corpus и failure/rollback cases зелёные; возврат старого backup с потерей новых записей не засчитывается |
+
+## M8 — поставка и переключение
+
+Вход: принятые M6 и M7. До M7 rollout использует только отдельные тестовые данные.
+Проверки платформ обязательны по M0.36; настроенный CI не равен выполненному CI.
+
+| ID | Статус | Атомарный результат | Готово, когда |
+| --- | --- | --- | --- |
+| M8.01 | Открыто | Platform build matrix | Для каждого OS/arch из M0.36 собраны артефакты и выполнены runtime checks на целевой среде |
+| M8.02 | Открыто | Bun host/runtime packaging | Установка получает совместимый Bun и JS assets; запуск не зависит от dev checkout |
+| M8.03 | Открыто | Native addons/UI assets packaging | OpenTUI/Electron/native dependencies и retained assets присутствуют и запускаются |
+| M8.04 | Открыто | Install | Чистая установка, пути/права/channels и offline installed start проходят delivery corpus |
+| M8.05 | Открыто | Update | Обновление бинарника/host/assets согласовано с service lifecycle и schema policy; сбой оставляет рабочий путь возврата |
+| M8.06 | Открыто | Uninstall | Сервис и собственные артефакты удаляются, пользовательские данные сохраняются согласно baseline |
+| M8.07 | Открыто | Release rollback | Артефакты и данные возвращаются по M7 после новых записей; процедура воспроизводима из установленного пакета |
+| M8.08 | Открыто | Performance qualification | Все метрики проходят заранее заданные M0.62 пределы в сравнимом окружении; результаты сохранены |
+| M8.09 | Открыто | Полный release regression/CI | Обязательные deterministic, plugin, transport, consumer, migration и platform suites проходят; отдельный live smoke записан |
+| M8.10 | Открыто | Документация установки/эксплуатации | Описаны запуск, плагины, миграция, возврат, ограничения, диагностика и сохранённый Bun runtime |
+| M8.11 | Открыто | Canary | Ограниченный rollout по готовому manifest проходит заранее заданные success/stop критерии и проверку возврата |
+| M8.12 | Открыто | Rust default и акт M8 | Все M0–M7 приняты, M8.01–11 закрыты, переключение и rollback подтверждены; статус всего переноса обновлён |
+| M8.13 | Открыто | Отдельный PR удаления TS backend | После M8.12 выявлены и удалены только заменённые backend paths; сохраняются UI/Bun и ещё нужные совместимые компоненты; regression пройден |
+
+M8.13 — отдельная завершающая работа исходного плана после переключения.
+Акт переключения M8.12 не выдаётся за факт удаления TS backend; завершение всего
+перечня работ включает и этот отдельный PR. Публикация/merge выполняются в пределах
+полученного разрешения, локальная подготовка PR не означает deployment.
+
+## Что исправлено при перепроверке
+
+1. Единая текущая очередь заменяет противоречивые исторические «следующий M0L»
+   и «следующий M0G». Их прежние акты и неуспешные попытки не переписаны.
+2. Завершение полного M0 отделено от принятого M1 proof и частичных M2/M3.
+3. Для каждого этапа появились отдельные результаты и условия приёмки; reference,
+   реализация и финальное сравнение имеют разные задачи.
+4. Обязательства embedded/Workerd, legacy plugins/API, данных с новыми записями,
+   платформ и доработок форка сохранены. Неизвестные обязательные границы блокируют
+   приёмку, а не исчезают после маленького успешного профиля.
+5. [Agent collaboration](agent-collaboration.md) и
+   [subagent Git workspaces](subagent-git-workspaces.md) остаются отдельными
+   возможностями **после переноса**, вне M0–M8. Уже подготовленные документы и
+   незавершённые startup-изменения сохраняются.
+
+Планирование не добавляет новых результатов тестов. На этой контрольной точке
+последние исправления независимых startup-тестов ещё не проверены, итоговый акт
+startup не принят. Их завершение — M0.01 после возобновления работы.
