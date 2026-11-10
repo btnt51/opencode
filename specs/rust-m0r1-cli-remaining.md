@@ -1,6 +1,6 @@
 # M0-R1 CLI remaining obligations
 
-**Current checkpoint, 2026-11-11:** retained text TUI MVP and historical repair are accepted. M0.01 debug-startup reference is now accepted; next is M0.02, a finite matrix of remaining CLI profiles. Full CLI/M0 and native parity remain open.
+**Current checkpoint, 2026-11-11:** retained text TUI MVP and historical repair are accepted. M0.01 debug-startup reference is now accepted; [M0.02 finite matrix](rust-m0r1-cli-matrix-status.md) is accepted; next is M0.03 root/TUI reference. Full CLI/M0 and native parity remain open.
 
 Executable breakdown: [M0.01–M0.30](rust-migration-tasks.md).
 See [startup acceptance](rust-m0r1-debug-startup-status.md) for scope, hashes,
