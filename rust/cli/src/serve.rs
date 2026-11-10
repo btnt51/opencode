@@ -19,6 +19,9 @@ use std::time::Duration;
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio::sync::{mpsc, oneshot, Semaphore};
 
+#[path = "tui_api.rs"]
+mod tui_api;
+
 type Body = http_body_util::combinators::UnsyncBoxBody<Bytes, Infallible>;
 struct Pending {
     id: Json,
@@ -63,6 +66,7 @@ struct Subscriber {
 }
 struct State {
     token: String,
+    tui: Option<tui_api::Api>,
     input: std::sync::mpsc::SyncSender<Vec<u8>>,
     pending: Mutex<HashMap<u64, Pending>>,
     subscribers: Mutex<Vec<Subscriber>>,
@@ -81,11 +85,17 @@ pub fn main(args: &[OsString]) -> ExitCode {
     };
     let mut agent_args = Vec::new();
     let mut port = None;
+    let mut tui = false;
     if args.len() % 2 != 0 {
         return invalid();
     }
     for pair in args.chunks_exact(2) {
-        if pair[0] == "--port" {
+        if pair[0] == "--tui-compat" {
+            if pair[1] != "on" || tui {
+                return invalid();
+            }
+            tui = true;
+        } else if pair[0] == "--port" {
             let Some(value) = pair[1].to_str() else {
                 return invalid();
             };
@@ -111,6 +121,17 @@ pub fn main(args: &[OsString]) -> ExitCode {
     {
         return invalid();
     }
+    let tui = if tui {
+        if !agent_args
+            .chunks_exact(2)
+            .any(|pair| pair[0] == "--tool-policy" && pair[1] == "none")
+        {
+            return invalid();
+        }
+        Some(agent_args.clone())
+    } else {
+        None
+    };
     let listener =
         match std::net::TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, port.unwrap_or(0))) {
             Ok(listener) => listener,
@@ -180,11 +201,13 @@ pub fn main(args: &[OsString]) -> ExitCode {
                 if listener.set_nonblocking(true).is_err() { return false; }
                 let Ok(listener) = tokio::net::TcpListener::from_std(listener) else { return false };
                 let Ok(address) = listener.local_addr() else { return false };
+                let tui = match tui { Some(args) => match tui_api::Api::new(&args) { Ok(api) => Some(api), Err(_) => return false }, None => None };
                 let state = Arc::new(State {
-                    token, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
+                    token, tui, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
                     dispatch: Arc::new(Semaphore::new(10)), commands: Arc::new(Semaphore::new(16)),
                     stopping: std::sync::atomic::AtomicBool::new(false), failed: std::sync::atomic::AtomicBool::new(false), sequence: std::sync::atomic::AtomicU64::new(1),
                 });
+                if let Some(api) = &state.tui { *api.url.lock().unwrap() = format!("http://{address}"); }
                 tokio::spawn(route(state.clone(), frames));
                 if super::interrupted() { return false; }
                 println!("{}", json!({"event":"ready","protocol":"m2b/2","url":format!("http://{address}")}));
@@ -275,6 +298,11 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
             }
             continue;
         }
+        if let Some(api) = &state.tui {
+            if let Ok(event) = serde_json::from_str::<Value>(&value.compact()) {
+                api.native_event(&event);
+            }
+        }
         if let Some(event) = value.get("event").and_then(Json::text).filter(|event| {
             event.starts_with("execution.")
                 || event.starts_with("recovery.")
@@ -361,6 +389,9 @@ async fn handle(
     request: Request<Incoming>,
     mut disconnect: tokio::sync::watch::Receiver<bool>,
 ) -> Result<Response<Body>, Infallible> {
+    if request.uri().path().starts_with("/api") {
+        return Ok(tui_api::handle(state, request).await);
+    }
     let auth = request
         .headers()
         .get_all("authorization")

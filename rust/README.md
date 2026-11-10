@@ -11,6 +11,45 @@ This Rust 1.85 workspace embeds an inventory of baseline commit
 The experimental M2A agent adds a small Rust-owned execution path; it does not
 implement the complete V2 Session Core or claim full migration parity.
 
+
+## Experimental retained TUI on Rust
+
+The opt-in text-only adapter connects the existing production TUI to the native
+Rust session/model path. Build from `rust/` with `cargo build --locked --offline
+--release`, then from the repository root run:
+
+```sh
+bun --no-env-file rust/tools/tui-mvp.ts --demo --db /tmp/rust-tui-demo.sqlite --directory "$PWD"
+```
+
+The sidecar `<db>.tui.sqlite` stores UI projections; preserve it alongside the
+native DB when reopening or copying this experimental profile.
+
+The launcher accepts `--session ID` to reopen a session and `--prompt TEXT` to
+submit through the retained TUI. `OPENCODE_RUST_BIN` can select another absolute
+release binary. Demo mode uses a local streaming provider and needs no API key.
+Live mode requires `--model MODEL_ID` and `OPENROUTER_API_KEY`; its default base URL
+is OpenRouter. Use a fresh isolated database, never the installed service's DB.
+The launcher attaches with explicit `--server` and does not replace that service.
+
+The public PTY tests reconstruct the actual terminal viewport with pinned
+`pyte`/`wcwidth` test dependencies. Install them separately from application runtime:
+
+```sh
+python3 -m pip install --target rust/target/tui-python-deps -r rust/e2e/fixtures/tui-mvp/requirements.txt
+```
+
+When running from `rust/`, include `e2e:target/tui-python-deps` in `PYTHONPATH`
+and supply absolute `OPENCODE_RUST_BIN`, `OPENCODE_BUN`, `OPENCODE_BRIDGE_HOST`,
+`OPENCODE_TUI_ENTRY`, and `OPENCODE_TUI_CWD`. Acceptance runs leave
+`OPENCODE_TUI_TEST_ENTER` unset; that flag is only a manual-input diagnostic.
+
+This slice supports text conversations. File editing, shell, MCP and other coding
+actions remain unsupported. Usage/cost zero placeholders are not measured usage.
+Pagination and recovery of UI projections across abrupt crashes remain incomplete.
+Acceptance is tracked in [the TUI MVP plan](../specs/rust-mvp-tui.md); the presence
+of this launcher alone does not establish that the TUI has passed verification.
+
 ## Experimental M2A agent
 
 M2A provides a JSONL service with Rust HTTP/SSE orchestration, isolated SQLite and

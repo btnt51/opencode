@@ -65,12 +65,15 @@ export function Home() {
     untrack(() => composer.set(prompt))
   })
 
-  // Wait for the model store to be ready before auto-submitting --prompt.
+  // Wait for the agent and model catalog as well as local preferences before consuming --prompt.
   createEffect(() => {
     const r = ref()
     if (sent) return
     if (!r) return
-    if (!local.model.ready) return
+    if (!local.model.ready || !local.model.catalogReady) return
+    if (!local.agent.current()) return
+    const selection = local.model.selection()
+    if (!selection || !local.model.available(selection)) return
     if (!args.prompt) return
     if (r.current.text !== args.prompt) return
     sent = true

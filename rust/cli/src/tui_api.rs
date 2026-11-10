@@ -1,0 +1,671 @@
+use super::*;
+use rusqlite::{params, Connection, OptionalExtension};
+use std::sync::atomic::AtomicU64;
+
+pub(super) struct Api {
+    db: Mutex<Connection>,
+    directory: String,
+    model: String,
+    pub(super) url: Mutex<String>,
+    events: tokio::sync::broadcast::Sender<String>,
+    active: Mutex<HashMap<String, Value>>,
+    admission: tokio::sync::Mutex<()>,
+    sequence: AtomicU64,
+}
+fn now() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_millis() as u64
+}
+fn tokens() -> Value {
+    json!({"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}})
+}
+impl Api {
+    pub(super) fn new(args: &[OsString]) -> Result<Self, ()> {
+        let get = |key: &str| {
+            args.chunks_exact(2)
+                .find(|p| p[0] == key)
+                .and_then(|p| p[1].to_str())
+                .ok_or(())
+        };
+        if get("--tool-policy")? != "none" {
+            return Err(());
+        }
+        // The native agent holds its database in SQLite EXCLUSIVE locking mode.
+        // Keep this derived public projection beside it so the HTTP process never
+        // competes with, or weakens, the native execution owner's storage lock.
+        // Construction occurs only after that owner has validated the native DB.
+        let db = Connection::open(format!("{}.tui.sqlite", get("--db")?)).map_err(|_| ())?;
+        db.busy_timeout(Duration::from_secs(5)).map_err(|_| ())?;
+        db.execute_batch("CREATE TABLE IF NOT EXISTS tui_sessions(id TEXT PRIMARY KEY, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS tui_items(id TEXT PRIMARY KEY, session TEXT NOT NULL, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS tui_messages(id TEXT PRIMARY KEY, session TEXT NOT NULL, data TEXT NOT NULL);").map_err(|_| ())?;
+        Ok(Self {
+            db: Mutex::new(db),
+            directory: get("--directory")?.into(),
+            model: get("--model")?.into(),
+            url: Mutex::new(String::new()),
+            events: tokio::sync::broadcast::channel(256).0,
+            active: Mutex::new(HashMap::new()),
+            admission: tokio::sync::Mutex::new(()),
+            sequence: AtomicU64::new(1),
+        })
+    }
+    fn id(&self, prefix: &str) -> String {
+        format!(
+            "{prefix}_{:x}_{:x}",
+            now(),
+            self.sequence.fetch_add(1, Ordering::SeqCst)
+        )
+    }
+    fn model(&self) -> Value {
+        json!({"id":self.model,"providerID":"rust"})
+    }
+    fn location(&self) -> Value {
+        json!({"directory":self.directory,"project":{"id":"prj_rust","directory":self.directory,"canonical":self.directory}})
+    }
+    fn model_info(&self) -> Value {
+        json!({"id":self.model,"modelID":self.model,"providerID":"rust","name":format!("{} (experimental text-only)",self.model),"capabilities":{"tools":false,"input":["text"],"output":["text"]},"variants":[],"time":{"released":0},"cost":[],"status":"alpha","enabled":true,"limit":{"context":65536,"output":256}})
+    }
+    fn event(&self, kind: &str, data: Value) {
+        let sid = data["sessionID"].as_str().unwrap_or("server");
+        let seq = self.sequence.fetch_add(1, Ordering::SeqCst);
+        let _=self.events.send(json!({"id":format!("evt_{}_{}",now(),seq),"created":now(),"type":kind,"data":data,"location":{"directory":self.directory},"durable":{"aggregateID":sid,"seq":seq,"version":1}}).to_string());
+    }
+    fn save_message(&self, sid: &str, message: Value) -> bool {
+        self.db
+            .lock()
+            .unwrap()
+            .execute(
+                "INSERT OR IGNORE INTO tui_messages VALUES (?,?,?)",
+                params![
+                    message["id"].as_str().unwrap_or(""),
+                    sid,
+                    message.to_string()
+                ],
+            )
+            .is_ok()
+    }
+    pub(super) fn native_event(&self, event: &Value) {
+        let Some(sid) = event["sessionID"].as_str() else {
+            return;
+        };
+        match event["event"].as_str().unwrap_or("") {
+            "inbox.promoted" => {
+                if let Some(items) = event["itemIDs"].as_array() {
+                    for item in items {
+                        self.event(
+                            "session.inbox.delivered",
+                            json!({"sessionID":sid,"inboxID":item}),
+                        );
+                        if let Some(id) = item.as_str() {
+                            let raw = self
+                                .db
+                                .lock()
+                                .unwrap()
+                                .query_row("SELECT data FROM tui_items WHERE id=?", [id], |r| {
+                                    r.get::<_, String>(0)
+                                })
+                                .optional()
+                                .ok()
+                                .flatten();
+                            if let Some(raw) = raw {
+                                if let Ok(v) = serde_json::from_str::<Value>(&raw) {
+                                    if !self.save_message(sid,json!({"id":id,"type":"user","time":v["time"],"text":v["payload"]["text"]})) { self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}})); return; }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            "execution.started" => {
+                self.event("session.execution.started", json!({"sessionID":sid}));
+                let mid = self.id("msg");
+                let started = now();
+                self.active
+                    .lock()
+                    .unwrap()
+                    .insert(sid.into(), json!({"id":mid,"text":"","started":started}));
+                self.event("session.step.started",json!({"sessionID":sid,"assistantMessageID":mid,"agent":"rust","model":self.model(),"started":started}));
+                self.event(
+                    "session.text.started",
+                    json!({"sessionID":sid,"assistantMessageID":mid,"ordinal":0}),
+                );
+            }
+            "text.delta" => {
+                let mut active = self.active.lock().unwrap();
+                if let Some(span) = active.get_mut(sid) {
+                    let delta = event["content"].as_str().unwrap_or("");
+                    span["text"] = json!(format!("{}{delta}", span["text"].as_str().unwrap_or("")));
+                    self.event("session.text.delta",json!({"sessionID":sid,"assistantMessageID":span["id"],"ordinal":0,"delta":delta}));
+                }
+            }
+            "execution.completed" | "execution.failed" | "execution.interrupted" => {
+                let span = self.active.lock().unwrap().remove(sid);
+                if event["event"] == "execution.completed" {
+                    if let Some(span) = span {
+                        if !self.save_message(sid,json!({"id":span["id"],"type":"assistant","agent":"rust","model":self.model(),"time":{"created":span["started"],"completed":now()},"content":[{"type":"text","text":span["text"]}],"finish":"stop"})) { self.event("session.execution.failed",json!({"sessionID":sid,"error":{"type":"storage","message":"Storage unavailable"}})); return; }
+                        self.event("session.text.ended",json!({"sessionID":sid,"assistantMessageID":span["id"],"ordinal":0,"text":span["text"]}));
+                        self.event("session.step.ended",json!({"sessionID":sid,"assistantMessageID":span["id"],"finish":"stop","cost":0,"tokens":tokens()}));
+                    }
+                    self.event("session.execution.succeeded", json!({"sessionID":sid}));
+                } else if event["event"] == "execution.interrupted" {
+                    self.event("session.execution.interrupted",json!({"sessionID":sid,"reason":if event["reason"] == "shutdown" {"shutdown"} else {"user"}}));
+                } else {
+                    let error = json!({"type":"provider","message":"Native execution failed"});
+                    if let Some(span) = span {
+                        self.event(
+                            "session.step.failed",
+                            json!({"sessionID":sid,"assistantMessageID":span["id"],"error":error}),
+                        );
+                    }
+                    self.event(
+                        "session.execution.failed",
+                        json!({"sessionID":sid,"error":error}),
+                    );
+                }
+            }
+            _ => {}
+        }
+    }
+    fn session(&self, sid: &str) -> Option<Value> {
+        self.db
+            .lock()
+            .unwrap()
+            .query_row("SELECT data FROM tui_sessions WHERE id=?", [sid], |r| {
+                r.get::<_, String>(0)
+            })
+            .optional()
+            .ok()
+            .flatten()
+            .and_then(|v| serde_json::from_str(&v).ok())
+    }
+}
+fn reply(status: u16, value: Value) -> Response<Body> {
+    Response::builder()
+        .status(status)
+        .header("content-type", "application/json")
+        .body(Full::new(Bytes::from(value.to_string())).boxed_unsync())
+        .unwrap()
+}
+fn failure(status: u16, message: &str) -> Response<Body> {
+    reply(status, json!({"message":message}))
+}
+async fn rpc(state: &Arc<State>, mut value: Value) -> Result<Value, u16> {
+    let private = state.sequence.fetch_add(1, Ordering::SeqCst);
+    value["id"] = json!(private);
+    let permit = state
+        .commands
+        .clone()
+        .try_acquire_owned()
+        .map_err(|_| 409u16)?;
+    let dispatch = state
+        .dispatch
+        .clone()
+        .acquire_owned()
+        .await
+        .map_err(|_| 503u16)?;
+    let (send, receive) = oneshot::channel();
+    state.pending.lock().unwrap().insert(
+        private,
+        Pending {
+            id: Json::Number(private as f64),
+            reply: send,
+            close: false,
+            _permit: permit,
+            _dispatch: dispatch,
+        },
+    );
+    let _wait = PendingWait {
+        state: state.clone(),
+        correlation: private,
+    };
+    state
+        .input
+        .try_send(format!("{}\n", json!({"correlationID":private,"request":value})).into_bytes())
+        .map_err(|_| 503u16)?;
+    let result = receive.await.map_err(|_| 503u16)?;
+    let result: Value = serde_json::from_str(&result.compact()).map_err(|_| 503u16)?;
+    if result["ok"] == true {
+        return Ok(result["result"].clone());
+    }
+    Err(match result["error"]["code"].as_str().unwrap_or("") {
+        "NOT_FOUND" => 404,
+        "CONFLICT" | "BUSY" => 409,
+        _ => 400,
+    })
+}
+fn basic(token: &str) -> String {
+    const TABLE: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let input = format!("opencode:{token}").into_bytes();
+    let mut out = String::from("Basic ");
+    for chunk in input.chunks(3) {
+        let n = ((chunk[0] as u32) << 16)
+            | ((chunk.get(1).copied().unwrap_or(0) as u32) << 8)
+            | chunk.get(2).copied().unwrap_or(0) as u32;
+        out.push(TABLE[((n >> 18) & 63) as usize] as char);
+        out.push(TABLE[((n >> 12) & 63) as usize] as char);
+        out.push(if chunk.len() > 1 {
+            TABLE[((n >> 6) & 63) as usize] as char
+        } else {
+            '='
+        });
+        out.push(if chunk.len() > 2 {
+            TABLE[(n & 63) as usize] as char
+        } else {
+            '='
+        });
+    }
+    out
+}
+pub(super) async fn handle(state: Arc<State>, request: Request<Incoming>) -> Response<Body> {
+    if std::env::var("OPENCODE_RUST_TUI_TRACE").as_deref() != Ok("1") {
+        return handle_request(state, request).await;
+    }
+    let method = request.method().clone();
+    let path = request.uri().path().to_owned();
+    eprintln!("tui-api request {method} {path}");
+    let response = handle_request(state, request).await;
+    eprintln!(
+        "tui-api response {method} {path} {}",
+        response.status().as_u16()
+    );
+    response
+}
+
+async fn handle_request(state: Arc<State>, request: Request<Incoming>) -> Response<Body> {
+    let Some(api) = &state.tui else {
+        return failure(404, "Not found");
+    };
+    if request.headers().get_all("authorization").iter().count() != 1
+        || request
+            .headers()
+            .get("authorization")
+            .and_then(|v| v.to_str().ok())
+            != Some(basic(&state.token).as_str())
+    {
+        return failure(401, "Unauthorized");
+    }
+    if request.headers().contains_key("origin") {
+        return failure(403, "Forbidden");
+    }
+    let path = request.uri().path().to_owned();
+    let query = request.uri().query().unwrap_or("").to_owned();
+    let method = request.method().as_str().to_owned();
+    if path == "/api/event" && method == "GET" {
+        let receive = api.events.subscribe();
+        let body = stream::unfold((receive, true), |(mut receive, first)| async move {
+            let frame = if first {
+                "data: {\"id\":\"evt_connected\",\"type\":\"server.connected\",\"data\":{}}\n\n"
+                    .into()
+            } else {
+                match tokio::time::timeout(Duration::from_secs(1), receive.recv()).await {
+                    Ok(Ok(v)) => format!("data: {v}\n\n"),
+                    Ok(Err(_)) => return None,
+                    Err(_) => ": heartbeat\n\n".into(),
+                }
+            };
+            Some((
+                Ok::<_, Infallible>(Frame::data(Bytes::from(frame))),
+                (receive, false),
+            ))
+        });
+        return Response::builder()
+            .header("content-type", "text/event-stream")
+            .header("cache-control", "no-cache")
+            .body(StreamBody::new(body).boxed_unsync())
+            .unwrap();
+    }
+    let body = if method == "POST" {
+        match request.into_body().collect().await {
+            Ok(b) => {
+                let bytes = b.to_bytes();
+                if bytes.len() > 1_048_576 {
+                    return failure(400, "Invalid input");
+                }
+                if bytes.is_empty() {
+                    json!({})
+                } else {
+                    match serde_json::from_slice::<Value>(&bytes) {
+                        Ok(v) if v.is_object() => v,
+                        _ => return failure(400, "Invalid input"),
+                    }
+                }
+            }
+            _ => return failure(400, "Invalid input"),
+        }
+    } else {
+        Value::Null
+    };
+    route_api(&state, api, &method, &path, &query, body).await
+}
+async fn route_api(
+    state: &Arc<State>,
+    api: &Api,
+    method: &str,
+    path: &str,
+    query: &str,
+    body: Value,
+) -> Response<Body> {
+    let location = api.location();
+    if method == "GET" {
+        let value = match path {
+            "/api/info" => Some(
+                json!({"version":"2.0.16+rust-tui-mvp","pid":std::process::id(),"urls":[*api.url.lock().unwrap()],"paths":{"tmp":std::env::temp_dir()}}),
+            ),
+            "/api/location" => Some(location.clone()),
+            // Legacy V1 import is not required in the validated native storage domain.
+            "/api/experimental/migration/v1" => Some(json!({"status":"completed"})),
+            "/api/project" | "/api/config" => Some(json!([])),
+            "/api/vcs" => Some(json!({"location":location,"data":{"branch":{}}})),
+            "/api/model" => Some(json!({"location":location,"data":[api.model_info()]})),
+            "/api/model/default" => Some(json!({"location":location,"data":api.model_info()})),
+            "/api/agent" => Some(
+                json!({"location":location,"data":[{"id":"rust","name":"rust","description":"Experimental native text-only backend","mode":"primary","hidden":false,"model":api.model(),"request":{"settings":{},"headers":{},"body":{}},"permissions":[]}]}),
+            ),
+            "/api/provider" => Some(
+                json!({"location":location,"data":[{"id":"rust","name":"Experimental native text-only","activation":"enabled","package":"rust"}]}),
+            ),
+            "/api/mcp/resource" => {
+                Some(json!({"location":location,"data":{"resources":[],"templates":[]}}))
+            }
+            "/api/fs/list"
+            | "/api/plugin"
+            | "/api/command"
+            | "/api/integration"
+            | "/api/mcp"
+            | "/api/reference"
+            | "/api/skill"
+            | "/api/shell"
+            | "/api/websearch/provider"
+            | "/api/form"
+            | "/api/permission/request" => Some(json!({"location":location,"data":[]})),
+            _ => None,
+        };
+        if let Some(value) = value {
+            return reply(200, value);
+        }
+    }
+    session_route(state, api, method, path, query, body).await
+}
+async fn session_route(
+    state: &Arc<State>,
+    api: &Api,
+    method: &str,
+    path: &str,
+    query: &str,
+    body: Value,
+) -> Response<Body> {
+    let _admission = api.admission.lock().await;
+    if path == "/api/session/active" && method == "GET" {
+        let active = rpc(state, json!({"op":"session.execution.active"}))
+            .await
+            .unwrap_or(json!([]));
+        let mut data = serde_json::Map::new();
+        if let Some(ids) = active.as_array() {
+            for id in ids {
+                if let Some(id) = id.as_str() {
+                    data.insert(id.into(), json!({"type":"running"}));
+                }
+            }
+        }
+        return reply(200, json!({"data":data}));
+    }
+    if path == "/api/session" && method == "POST" {
+        if body.get("agent").is_some_and(|v| v != "rust")
+            || body.get("model").is_some_and(|v| v != &api.model())
+            || body
+                .get("location")
+                .is_some_and(|v| v["directory"] != api.directory)
+        {
+            return failure(400, "Unsupported selection");
+        }
+        if ["attachments", "files", "agents", "skills"]
+            .iter()
+            .any(|key| {
+                body.get(*key)
+                    .is_some_and(|v| v.as_array().is_none_or(|a| !a.is_empty()))
+            })
+        {
+            return failure(501, "Attachments unsupported");
+        }
+        let sid = match body.get("id") {
+            Some(Value::String(id)) if !id.is_empty() => id.clone(),
+            Some(_) => return failure(400, "Invalid session ID"),
+            None => api.id("ses"),
+        };
+        if let Some(session) = api.session(&sid) {
+            return reply(200, json!({"data":session}));
+        }
+        if let Err(status) = rpc(state, json!({"op":"session.create","sessionID":sid})).await {
+            return failure(status, "Session creation failed");
+        }
+        let mut session = json!({"id":sid,"projectID":"prj_rust","agent":"rust","model":api.model(),"cost":0,"tokens":tokens(),"time":{"created":now(),"updated":now()},"location":{"directory":api.directory},"title":body["title"]});
+        if body.get("title").is_none() {
+            session.as_object_mut().unwrap().remove("title");
+        }
+        if body.get("title").is_some_and(|v| !v.is_string()) {
+            return failure(400, "Invalid title");
+        }
+        if api
+            .db
+            .lock()
+            .unwrap()
+            .execute(
+                "INSERT INTO tui_sessions VALUES (?,?)",
+                params![sid, session.to_string()],
+            )
+            .is_err()
+        {
+            return failure(503, "Storage unavailable");
+        }
+        let mut created = json!({"sessionID":sid,"projectID":"prj_rust","location":{"directory":api.directory},"slug":sid,"title":body["title"],"agent":"rust","model":api.model(),"version":"2.0.16+rust-tui-mvp"});
+        if body.get("title").is_none() {
+            created.as_object_mut().unwrap().remove("title");
+        }
+        api.event("session.created", created);
+        return reply(200, json!({"data":session}));
+    }
+    if path == "/api/session" && method == "GET" {
+        let db = api.db.lock().unwrap();
+        let Ok(mut stmt) = db.prepare("SELECT data FROM tui_sessions ORDER BY rowid DESC") else {
+            return failure(503, "Storage unavailable");
+        };
+        let rows = stmt.query_map([], |r| r.get::<_, String>(0));
+        let Ok(rows) = rows else {
+            return failure(503, "Storage unavailable");
+        };
+        let mut data = rows
+            .filter_map(Result::ok)
+            .filter_map(|r| serde_json::from_str::<Value>(&r).ok())
+            .collect::<Vec<_>>();
+        let params = reqwest::Url::parse(&format!("http://localhost/?{query}"))
+            .unwrap()
+            .query_pairs()
+            .map(|(k, v)| (k.into_owned(), v.into_owned()))
+            .collect::<HashMap<_, _>>();
+        if params
+            .get("parentID")
+            .is_some_and(|v| !v.is_empty() && *v != "null")
+        {
+            data.clear();
+        }
+        if params.get("directory").is_some_and(|v| v != &api.directory)
+            || params.get("project").is_some_and(|v| v != "prj_rust")
+        {
+            data.clear();
+        }
+        if let Some(search) = params.get("search") {
+            data.retain(|v| v["title"].as_str().unwrap_or("").contains(search));
+        }
+        if params.get("order").is_some_and(|v| v == "asc") {
+            data.reverse();
+        }
+        if let Some(limit) = params.get("limit").and_then(|v| v.parse::<usize>().ok()) {
+            data.truncate(limit);
+        }
+        return reply(200, json!({"data":data,"cursor":{}}));
+    }
+    let trimmed = path
+        .strip_prefix("/api/session/")
+        .or_else(|| path.strip_prefix("/api/experimental/session/"));
+    let Some(trimmed) = trimmed else {
+        return failure(501, "Unsupported operation");
+    };
+    let (sid, action) = trimmed.split_once('/').unwrap_or((trimmed, ""));
+    let Some(session) = api.session(sid) else {
+        return failure(404, "Unknown session");
+    };
+    match (method, action) {
+        ("GET", "") => reply(200, json!({"data":session})),
+        ("POST", "agent") | ("POST", "model") => {
+            if action == "agent" && body["agent"] != "rust"
+                || action == "model" && body["model"] != api.model()
+            {
+                return failure(400, "Unsupported selection");
+            }
+            reply(204, Value::Null)
+        }
+        ("POST", "view") => reply(204, Value::Null),
+        ("GET", "form") | ("GET", "terminal") | ("GET", "permission") => {
+            reply(200, json!({"data":[]}))
+        }
+        ("GET", "message") => {
+            let db = api.db.lock().unwrap();
+            let Ok(mut stmt) =
+                db.prepare("SELECT data FROM tui_messages WHERE session=? ORDER BY rowid")
+            else {
+                return failure(503, "Storage unavailable");
+            };
+            let Ok(rows) = stmt.query_map([sid], |r| r.get::<_, String>(0)) else {
+                return failure(503, "Storage unavailable");
+            };
+            let data = rows
+                .filter_map(Result::ok)
+                .filter_map(|r| serde_json::from_str::<Value>(&r).ok())
+                .collect::<Vec<_>>();
+            reply(200, json!({"data":data,"cursor":{}}))
+        }
+        ("GET", "inbox") => {
+            let native = match rpc(state, json!({"op":"session.inbox.list","sessionID":sid})).await
+            {
+                Ok(v) => v,
+                Err(status) => return failure(status, "Inbox unavailable"),
+            };
+            let data = native
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(|v| {
+                    api.db
+                        .lock()
+                        .unwrap()
+                        .query_row(
+                            "SELECT data FROM tui_items WHERE id=?",
+                            [v["itemID"].as_str().unwrap_or("")],
+                            |r| r.get::<_, String>(0),
+                        )
+                        .ok()
+                        .and_then(|r| serde_json::from_str::<Value>(&r).ok())
+                })
+                .collect::<Vec<_>>();
+            reply(200, json!({"data":data}))
+        }
+        ("POST", "interrupt") => match rpc(
+            state,
+            json!({"op":"session.interrupt","sessionID":sid,"awaitSettlement":true}),
+        )
+        .await
+        {
+            Ok(_) => reply(204, Value::Null),
+            Err(status) => failure(status, "Interrupt failed"),
+        },
+        ("POST", "prompt") => {
+            if ["attachments", "files", "agents", "skills"]
+                .iter()
+                .any(|key| {
+                    body.get(*key)
+                        .is_some_and(|v| v.as_array().is_none_or(|a| !a.is_empty()))
+                })
+            {
+                return failure(501, "Attachments unsupported");
+            }
+            let item = match body.get("id") {
+                Some(Value::String(v)) if !v.is_empty() => v.clone(),
+                Some(_) => return failure(400, "Invalid item ID"),
+                None => api.id("msg"),
+            };
+            let old = api
+                .db
+                .lock()
+                .unwrap()
+                .query_row(
+                    "SELECT session,data FROM tui_items WHERE id=?",
+                    [&item],
+                    |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)),
+                )
+                .optional()
+                .ok()
+                .flatten();
+            if let Some((owner, raw)) = old {
+                if owner != sid {
+                    return failure(409, "Item identity conflict");
+                }
+                return reply(
+                    200,
+                    json!({"data":serde_json::from_str::<Value>(&raw).unwrap_or(Value::Null)}),
+                );
+            }
+            let Some(text) = body["text"]
+                .as_str()
+                .filter(|v| !v.is_empty() && v.len() <= 65536)
+            else {
+                return failure(400, "Text must contain 1 to 65536 bytes");
+            };
+            let delivery = body
+                .get("delivery")
+                .and_then(Value::as_str)
+                .unwrap_or("steer");
+            if !["steer", "queue"].contains(&delivery)
+                || body.get("resume").is_some_and(|v| !v.is_boolean())
+            {
+                return failure(400, "Invalid delivery");
+            }
+            let active = rpc(state, json!({"op":"session.execution.active"}))
+                .await
+                .unwrap_or(json!([]));
+            if active.as_array().is_some_and(|a| !a.is_empty()) {
+                return failure(409, "Native execution already active");
+            }
+            let value = json!({"id":item,"sessionID":sid,"time":{"created":now()},"type":"user","payload":{"text":text},"delivery":delivery});
+            if let Err(status) = rpc(
+                state,
+                json!({"op":"session.enqueue","sessionID":sid,"itemID":item,"text":text}),
+            )
+            .await
+            {
+                return failure(status, "Admission failed");
+            }
+            if api
+                .db
+                .lock()
+                .unwrap()
+                .execute(
+                    "INSERT INTO tui_items VALUES (?,?,?)",
+                    params![item, sid, value.to_string()],
+                )
+                .is_err()
+            {
+                return failure(503, "Storage unavailable");
+            }
+            api.event("session.inbox.enqueued",json!({"sessionID":sid,"inboxID":item,"item":{"type":"user","payload":{"text":text},"delivery":delivery}}));
+            if body["resume"] != false {
+                if let Err(status) = rpc(state, json!({"op":"session.wake","sessionID":sid})).await
+                {
+                    return failure(status, "Execution unavailable");
+                }
+            }
+            reply(200, json!({"data":value}))
+        }
+        _ => failure(501, "Unsupported operation"),
+    }
+}
