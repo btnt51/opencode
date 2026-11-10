@@ -2,6 +2,7 @@
 import base64
 import ctypes
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -68,13 +69,13 @@ class Supervisor:
                         pass
         return {(p, current[p][1]) for p in owned if p in current}
 
-    def stop(self, child):
+    def stop(self, child, timeout=3):
         self.observe(child.pid)
         try:
             os.killpg(child.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
-        deadline = time.monotonic() + 3
+        deadline = time.monotonic() + timeout
         while True:
             self.observe(child.pid)
             current = identities()
@@ -278,6 +279,8 @@ def main(request):
                 roots.add(str(directory/'node_modules'))
                 roots.add(str((directory/'node_modules').resolve()))
             directory=directory.parent
+        if report['mode']=='run':
+            roots.update(profile['executable'] for profile in report['identity']['profiles'][1:])
         roots.update(path for path in ['/etc/ld.so.cache','/etc/ssl/certs','/etc/localtime'] if Path(path).exists())
         report['isolation']=dict(backend='unshare+bwrap',tools=tools,
             controls=[dict(name=name,status='unavailable',evidence=[]) for name in CONTROLS],
@@ -285,7 +288,7 @@ def main(request):
             limits=dict(process_timeout_ms=180000,http_timeout_ms=5000,scenario_timeout_ms=600000,scenario_teardown_ms=30000,
                 build_timeout_ms=600000,build_total_timeout_ms=1200000,build_address_space_bytes=8589934592,
                 run_timeout_ms=3600000,stdout_bytes=LIMIT,stderr_bytes=LIMIT),home_preserved=False,uid_preserved=False)
-        def command(label,build=False):
+        def command(label,build=False,runtime=False):
             directory=state/label;directory.mkdir()
             result=['/usr/bin/unshare','--user','--map-current-user','--net','--keep-caps','/usr/bin/python3','-I','-B',str(controller_dir/'net-launch.py'),
                 '/usr/bin/bwrap','--unshare-user','--unshare-ipc','--unshare-pid','--unshare-uts','--die-with-parent','--cap-drop','ALL',
@@ -302,6 +305,10 @@ def main(request):
                 report['isolation']['mounts']['readonly']=sorted(set(report['isolation']['mounts']['readonly'])|{'/inputs/sources.json'})
                 report['isolation']['mounts']['writable']=sorted(set(report['isolation']['mounts']['writable'])|{request['output']})
                 result+=['--bind',str(state/'build'),request['output'],'--ro-bind',str(state/'sources.json'),'/inputs/sources.json']
+            if runtime:
+                source_configs=[(projection/'packages/cli/bunfig.toml','/sandbox/cwd/bunfig.toml'),(projection/'packages/cli/tsconfig.json','/sandbox/cwd/tsconfig.json'),(baseline/'packages/cli/node_modules','/sandbox/cwd/node_modules')]
+                for source,target in source_configs:result+=['--ro-bind',str(source),target]
+                report['isolation']['mounts']['readonly']=sorted(set(report['isolation']['mounts']['readonly'])|{target for _,target in source_configs})
             return result+['--chdir','/sandbox/cwd','--remount-ro','/']
         control_command=command('controls')
         control=supervisor.run(control_command+['/usr/bin/python3','-I','-B','-c',CONTROL_CODE,str(uid),home,str(canary),pathname,abstract.encode().hex(),json.dumps(NAMES),json.dumps(outer_canaries)],env)
@@ -327,7 +334,10 @@ def main(request):
         report['isolation']['home_preserved']=measured.get('home_preserved') is True
         report['isolation']['uid_preserved']=measured.get('uid_preserved') is True
         if not all(row['status']=='pass' for row in report['isolation']['controls']):raise Failure('isolation_failed')
-        if report['mode']=='run':raise Failure('capture_failed')
+        if report['mode']=='run':
+            spec=importlib.util.spec_from_file_location('lifecycle_capture',controller_dir/'capture.py')
+            capture=importlib.util.module_from_spec(spec);spec.loader.exec_module(capture)
+            capture.run(report,supervisor,command,state,env,Failure)
         if report['mode']=='build':
             (state/'build').mkdir();(state/'sources.json').write_text(json.dumps(entries))
             for identifier in ['a','b']:
@@ -374,8 +384,12 @@ def main(request):
                 report['cleanup']['retained_artifacts'].append(dict(path=str(path),sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
             for profile,record in zip(report['identity']['profiles'][1:],report['builds']):profile['executable_sha256']=record['artifact']['sha256']
         report['status']='complete'
-    except Failure as error:report['failure_code']=str(error)
-    except Exception:report['failure_code']='internal_error'
+    except Failure as error:
+        report['failure_code']=str(error)
+        if report['cases']:report['status']='incomplete'
+    except Exception:
+        report['failure_code']='internal_error'
+        if report['cases']:report['status']='incomplete'
     finally:
         if report['failure_code']:
             for path in reversed(published):
@@ -395,7 +409,14 @@ def main(request):
             except OSError:report['cleanup']['complete']=False
             report['cleanup']['owned_paths']=sorted([dict(path=path,removed=not Path(path).exists()) for path in paths],key=lambda row:row['path'])
             report['cleanup']['complete']=report['cleanup']['complete'] and all(row['removed'] for row in report['cleanup']['owned_paths'])
-        if not report['cleanup']['complete']:report['failure_code']='cleanup_failed';report['status']='blocked'
+        if report['mode']=='run':
+            try:
+                for build in report['builds']:
+                    if hashlib.sha256(Path(build['artifact']['path']).read_bytes()).hexdigest()!=build['artifact']['sha256']:raise Failure('artifact_unverified')
+                if hashlib.sha256(Path(report['artifact_manifest']['path']).read_bytes()).hexdigest()!=report['artifact_manifest']['sha256']:raise Failure('artifact_unverified')
+            except (OSError,Failure):
+                report['failure_code']='artifact_unverified';report['status']='incomplete' if report['cases'] else 'blocked'
+        if not report['cleanup']['complete']:report['failure_code']='cleanup_failed';report['status']='incomplete' if report['cases'] else 'blocked'
     return report
 
 if __name__=='__main__':

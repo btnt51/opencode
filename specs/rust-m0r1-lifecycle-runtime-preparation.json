@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "task": "M0-R1-CLI-LIFECYCLE",
+  "scope": "runtime capture preparation; genuine runtime matrix not executed yet",
+  "contract": "v1.4 plus profile-order and runtime clarifications",
+  "cases_expected": 32,
+  "cli_children_expected": 130,
+  "prefix_tests_passed": 15,
+  "skipped": 0,
+  "isolation_controls_passed": 13,
+  "preflight_cleanup": {
+    "paths_absent": 1019,
+    "generations_absent": 11,
+    "audit_pid_namespace": "pid:[4026531836]"
+  },
+  "preserved_paths": 53,
+  "production_sha256": {
+    "rust/tools/probe-cli-lifecycle.ts": "f7378451a691da0f1a8056f206fcaba49f27ae0ce77ad7b4445ee96964910517",
+    "rust/tools/cli-lifecycle/agent.py": "d39d9998e1137572d8341d0c5f086fcefa834615124fb15467aab6262124eb73",
+    "rust/tools/cli-lifecycle/artifacts.ts": "66a170e98f8157659ff973bb48020fd8de68ade0f1e415125880ef416e296c14",
+    "rust/tools/cli-lifecycle/build-worker.ts": "2730a9c8fa0d3012dd147cccb930cc2ed1549eabc3243246afdc4b765119a9ee",
+    "rust/tools/cli-lifecycle/capture.py": "610bfd7fa9e4d669225c49fd0cee972e6098154583baaedca0aca49b3f82eab9",
+    "rust/tools/cli-lifecycle/configuration.ts": "426949cbe39925a7072fa86561d8ab94ef4630a644599bd873ef5768ab17d159",
+    "rust/tools/cli-lifecycle/controller.ts": "e4075fe9ef0597d5082982172f545a55bc55bbf8bf910ccddc1c933ad6d4f25d",
+    "rust/tools/cli-lifecycle/identity.ts": "8fc83d675e383e0d0005482fb63e0e232b720b674e0fcb6b27a1ab0ea10eeb81",
+    "rust/tools/cli-lifecycle/net-launch.py": "98a04a4a4d8075240394839303a49475acdc033bfa6b3e8be6c34c1e2852ceb7",
+    "rust/tools/cli-lifecycle/supervisor.py": "181f058b27ab9cec7716952726e6baa76bef2d23c5d272ffff3e26827532bc38"
+  },
+  "tester_sha256": "3ac501be3524cadfe37b3ce5268186cae52cfda0012767c39342f355740565e3",
+  "runtime_input_manifest": {
+    "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-lifecycle-runtime-manifest-r1.json",
+    "sha256": "1f9ff8fdc3c998dabe06f8ff1e47ff884f5abfaf724ffdd3e75f26e6a4ec9b87",
+    "original_manifest": {
+      "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-lifecycle-artifacts-r1/manifest.json",
+      "sha256": "1f9ff8fdc3c998dabe06f8ff1e47ff884f5abfaf724ffdd3e75f26e6a4ec9b87"
+    },
+    "unchanged_build_records": true
+  },
+  "evidence_sha256": {
+    "m0r1-lifecycle-runtime-production-frozen-r4.json": "6df10ddc7c35d5cb6a0b4886c7fd1e022625e03f09689d16301573f0529712bf",
+    "m0r1-lifecycle-runtime-oracle-frozen-r8.json": "b5fe6d0cf2ace680f6312107fbeb86ad658216db817a45dd4331faadc6d25f7e",
+    "m0r1-lifecycle-runtime-static-r3.exit.json": "14b619ef7e61ae8d98184cf087b5d8791a25a322e2f96b84e184d0f59f699a50",
+    "m0r1-lifecycle-runtime-prefix-r3.exit.json": "916e9d492d3ae303ed96a100c6079c5c4e601db35d11714c8208c5772eacad38",
+    "m0r1-lifecycle-runtime-preflight-r1.report.json": "54ac524d963a4c965a295a70b86e6dd93529c79f2b3a233a3c41c60af033ba1d",
+    "m0r1-lifecycle-runtime-preflight-r1-root-audit.json": "4a68b686fdfec37c11619304bd61819992737d170365bbfd0aa91fc557b484d5",
+    "m0r1-lifecycle-runtime-input-manifest-freeze-r1.json": "5515e090aa09da4c14c8b25cd7905d92362bd49313cb31fbd3bfc8d218a6554b"
+  },
+  "review": "CLEAR for preparation commit and isolated32/130RUN; all6findings resolved",
+  "qualification": {
+    "runtime_capture_preparation": true,
+    "actual_lifecycle": false,
+    "full_cli": false,
+    "full_m0": false,
+    "rust_cli_parity": false
+  },
+  "remaining": [
+    "Execute genuine32scenario/130child matrix",
+    "Independently validate actual report, host mapping, artifacts and cleanup",
+    "Review genuine evidence and commit lifecycle acceptance"
+  ]
+}

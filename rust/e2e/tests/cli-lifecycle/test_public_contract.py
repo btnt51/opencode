@@ -51,10 +51,10 @@ EXPECTED_CLI_TAILS = {
     "C03": [["service", "start"], ["service", "start"], ["service", "stop"]],
     "C04": [["service", "start"], ["service", "start"], ["service", "stop"], ["service", "status"], ["service", "stop"]],
 }
-EXPECTED_PROFILE_LISTS = {**{scenario: ["s"] for scenario in SCENARIOS if not scenario.startswith("C")}, "C01": ["a"], "C02": ["a", "b"], "C03": ["a", "b"], "C04": ["a", "s"]}
+EXPECTED_PROFILE_LISTS = {**{scenario: ["s"] for scenario in SCENARIOS if not scenario.startswith("C")}, "C01": ["a"], "C02": ["a", "b"], "C03": ["a", "b"], "C04": ["s", "a"]}
 EXPECTED_CLI_PROFILES = {**{scenario: ["s"] * count for scenario, count in EXPECTED_CHILD_COUNTS.items() if not scenario.startswith("C")}, "C01": ["a", "a", "a"], "C02": ["a", "b", "b", "b", "b"], "C03": ["a", "b", "b"], "C04": ["s", "a", "a", "s", "s"]}
 EXPECTED_ERROR_SUBSTRING = {
-    "L08": "Managed service port 41001 is already in use",
+    "L08": ("Managed service port 41001", "already in use"),
     "N01": "Port must be between 1 and 65535", "N02": "Port must be between 1 and 65535",
     "N03": "CORS must be a comma-separated list of HTTP(S) origins without paths or trailing slashes",
     "N04": "Usage: opencode service set env <key> <value>",
@@ -62,7 +62,7 @@ EXPECTED_ERROR_SUBSTRING = {
     "N06": "Unknown service config key: unknown",
 }
 EXPECTED_ERROR_SUBSTRING["L09"] = "Background service failed to start"
-EXPECTED_STOPPED_STATUS = {"L01": {5}, "L07": {2}, **{f"M{i:02}": {3} for i in range(1, 11)}}
+EXPECTED_STOPPED_STATUS = {"L01": {5}, "L07": {2}, "L09": {2}, "P01": {3}, **{f"M{i:02}": {3} for i in range(1, 11)}}
 FIXTURE_CONFIG = {"hostname": "127.0.0.1", "port": 41001, "password": "lifecycle-old-password", "cors": ["https://old.example.test"], "env": {"OPENCODE_LIFECYCLE_MARKER": "old"}}
 
 
@@ -93,6 +93,210 @@ def _b64(raw):
     return base64.b64encode(raw).decode("ascii")
 
 
+def _decode_bytes(value):
+    raw = base64.b64decode(value, validate=True)
+    if _b64(raw) != value:
+        raise AssertionError("byte evidence is not canonical base64")
+    return raw
+
+
+def _empty_snapshot():
+    configs = ["/sandbox/config/opencode.json", "/sandbox/config/service-local.json", "/sandbox/config/service.json"]
+    registrations = ["/sandbox/xdg/state/opencode/service-local.json", "/sandbox/xdg/state/opencode/service.json"]
+    file_records = lambda paths: [{"path": path, "exists": False, "mode": None, "bytes_base64": None} for path in paths]
+    return {"configs": file_records(configs), "registrations": file_records(registrations), "temporaries": file_records(sorted([f"{path}.tmp" for path in configs])), "registration_temporaries": [], "databases": [{"path": path, "exists": False} for path in sorted([f"/sandbox/xdg/data/opencode/{name}{suffix}" for name in ("opencode-local.db", "opencode.db") for suffix in ("", "-shm", "-wal")])], "processes": [], "listeners": []}
+
+
+def _synthetic_namespace(case_id):
+    namespace_id = 100 + SCENARIOS.index(case_id)
+    return f"pid:[{namespace_id}]", f"net:[{namespace_id}]"
+
+
+def _synthetic_start_identity(case_id, role, profile_id=None, generation=0):
+    role_offset = {"controller": 0, "daemon": 100, "port-fixture": 800, "terminal": 900, "pty-helper": 901}[role]
+    profile_offset = {None: 0, "s": 0, "a": 20, "b": 40}[profile_id]
+    return str(100000 + SCENARIOS.index(case_id) * 1000 + role_offset + profile_offset + generation)
+
+
+def _synthetic_snapshot(case_id, configs=None, active=None, registrations=None, generations=None, databases=None, marker_values=None, port_fixture=False, terminal=None, helper_alive=False, malformed_registration=False):
+    snapshot = _empty_snapshot()
+    configs = configs or {}
+    active = active or {}
+    registrations = registrations or {}
+    generations = generations or {}
+    databases = databases or set()
+    marker_values = marker_values or {}
+    for profile_id, config in configs.items():
+        path = "/sandbox/config/service-local.json" if profile_id == "s" else "/sandbox/config/service.json"
+        file_record = next(item for item in snapshot["configs"] if item["path"] == path)
+        if config is not None:
+            raw = json.dumps(config, indent=2).encode() + b"\n"
+            file_record.update(exists=True, mode=384, bytes_base64=_b64(raw))
+    if case_id == "L09":
+        opencode = next(item for item in snapshot["configs"] if item["path"] == "/sandbox/config/opencode.json")
+        opencode.update(exists=True, mode=384, bytes_base64=_b64(b"{\n"))
+    for profile_id, metadata in registrations.items():
+        path = "/sandbox/xdg/state/opencode/service-local.json" if profile_id == "s" else "/sandbox/xdg/state/opencode/service.json"
+        file_record = next(item for item in snapshot["registrations"] if item["path"] == path)
+        raw = b"{\n" if malformed_registration else json.dumps(metadata, separators=(",", ":")).encode() + b"\n"
+        file_record.update(exists=True, mode=384, bytes_base64=_b64(raw))
+    controller = {"pid": 10, "start_identity": _synthetic_start_identity(case_id, "controller")}
+    pid_namespace, _ = _synthetic_namespace(case_id)
+    all_generations = dict(generations)
+    for profile_id, generation in active.items():
+        all_generations[(profile_id, generation)] = registrations.get(profile_id) or _synthetic_registration(profile_id, generation, configs.get(profile_id))
+    processes = [{"pid": 10, "start_identity": controller["start_identity"], "parent_pid": 1, "namespace_pid": 10, "pid_namespace": pid_namespace, "nspid": [10], "role": "controller", "alive": True, "state": "S", "executable": "/controller/probe-cli-lifecycle", "argv": ["probe-cli-lifecycle.ts", "--run"], "marker": None}]
+    listeners = []
+    profile_order = {"s": 0, "a": 1, "b": 2}
+    for (profile_id, generation), metadata in sorted(all_generations.items(), key=lambda item: (profile_order[item[0][0]], item[0][1])):
+        alive = active.get(profile_id) == generation
+        namespace_pid = 200 + profile_order[profile_id] * 20 + generation
+        pid = 2000 + SCENARIOS.index(case_id) * 100 + profile_order[profile_id] * 20 + generation
+        executable = "/tools/bun" if profile_id == "s" else f"/artifacts/{profile_id}/opencode"
+        daemon = {"pid": pid, "start_identity": _synthetic_start_identity(case_id, "daemon", profile_id, generation), "parent_pid": controller["pid"], "namespace_pid": namespace_pid, "pid_namespace": pid_namespace, "nspid": [pid, namespace_pid], "role": "daemon", "alive": alive, "state": "S" if alive else None, "executable": executable, "argv": ["service", "start"], "marker": marker_values.get(profile_id) if alive else None}
+        processes.append(daemon)
+        if alive:
+            listeners.append({"address": metadata["url"].split("://", 1)[1].rsplit(":", 1)[0], "port": int(metadata["url"].rsplit(":", 1)[1]), "owner": {"pid": pid, "start_identity": daemon["start_identity"]}})
+    if port_fixture:
+        fixture_identity = _synthetic_start_identity(case_id, "port-fixture")
+        processes.append({"pid": 90, "start_identity": fixture_identity, "parent_pid": controller["pid"], "namespace_pid": 90, "pid_namespace": pid_namespace, "nspid": [90], "role": "port-fixture", "alive": True, "state": "S", "executable": "/fixture/tcp-listener", "argv": ["fixture"], "marker": None})
+        listeners.append({"address": "127.0.0.1", "port": 41001, "owner": {"pid": 90, "start_identity": fixture_identity}})
+    if terminal is not None:
+        terminal_host_pid = 6000 + SCENARIOS.index(case_id) * 100
+        processes.append({"pid": terminal_host_pid, "start_identity": _synthetic_start_identity(case_id, "terminal"), "parent_pid": 10, "namespace_pid": terminal["pid"], "pid_namespace": pid_namespace, "nspid": [terminal_host_pid, terminal["pid"]], "role": "terminal", "alive": terminal["alive"], "state": "S" if terminal["alive"] else None, "executable": "/bin/sleep", "argv": ["/bin/sleep", "300"], "marker": None})
+        if helper_alive or not terminal["alive"]:
+            helper_host_pid = terminal_host_pid + 1
+            helper_namespace_pid = terminal["pid"] + 1
+            processes.append({"pid": helper_host_pid, "start_identity": _synthetic_start_identity(case_id, "pty-helper"), "parent_pid": terminal_host_pid, "namespace_pid": helper_namespace_pid, "pid_namespace": pid_namespace, "nspid": [helper_host_pid, helper_namespace_pid], "role": "pty-helper", "alive": helper_alive, "state": "S" if helper_alive else None, "executable": "/usr/bin/pty-helper", "argv": ["pty-helper"], "marker": None})
+    snapshot["processes"] = sorted(processes, key=lambda item: (item["pid"], item["start_identity"]))
+    snapshot["listeners"] = sorted(listeners, key=lambda item: (item["address"], item["port"], item["owner"]["pid"]))
+    for profile_id in databases:
+        main = "/sandbox/xdg/data/opencode/opencode-local.db" if profile_id == "s" else "/sandbox/xdg/data/opencode/opencode.db"
+        next(item for item in snapshot["databases"] if item["path"] == main).update(exists=True)
+    return snapshot
+
+
+def _synthetic_registration(profile_id, generation, config=None, version=None):
+    config = config or FIXTURE_CONFIG
+    hostname = config.get("hostname", "127.0.0.1")
+    port = config.get("port", 49375 if profile_id == "s" else 49374)
+    identity = generation + {"s": 0, "a": 100, "b": 200}[profile_id]
+    return {"id": f"00000000-0000-4000-8000-{identity:012d}", "version": version or ("local" if profile_id == "s" else "9.8.7" if profile_id == "a" else "9.8.8"), "url": f"http://{hostname}:{port}", "pid": 200 + {"s": 0, "a": 20, "b": 40}[profile_id] + generation, "password": config.get("password", "lifecycle-old-password")}
+
+
+def _synthetic_config(scenario, profile_id, cli_index=0):
+    if scenario == "L01":
+        if cli_index:
+            return {"hostname": "127.0.0.1", "port": 49375, "password": "A" * 43}
+        return None
+    if scenario == "C04":
+        if cli_index == 0:
+            return None
+        return {"hostname": "127.0.0.1", "port": 49375 if profile_id == "s" else 49374, "password": ("A" if profile_id == "s" else "B") * 43}
+    if scenario.startswith("C") and scenario != "C04" and profile_id == "s":
+        return None
+    config = dict(FIXTURE_CONFIG)
+    if scenario.startswith("M"):
+        number = int(scenario[1:])
+        if cli_index >= 2:
+            if number == 1:
+                config["hostname"] = "127.0.0.2"
+            if number == 2:
+                config["port"] = 41002
+            if number == 3:
+                config["password"] = "lifecycle-new-password"
+            if number == 4:
+                config["cors"] = ["https://changed.example.test"]
+            if number == 5:
+                config["env"] = {"OPENCODE_LIFECYCLE_MARKER": "new"}
+            if number == 6:
+                config.pop("hostname")
+            if number == 7:
+                config.pop("port")
+            if number == 8:
+                if cli_index >= 4:
+                    config["password"] = "B" * 43
+                else:
+                    config.pop("password")
+            if number == 9:
+                config.pop("cors")
+            if number == 10:
+                config.pop("env")
+    return config
+
+
+def _synthetic_case_meta(case_id, profile_id, generation, config, version=None):
+    if case_id == "L01":
+        config = {"hostname": "127.0.0.1", "port": 49375, "password": "A" * 43}
+    if case_id == "C04":
+        config = {"hostname": "127.0.0.1", "port": 49375 if profile_id == "s" else 49374, "password": ("A" if profile_id == "s" else "B") * 43}
+    if case_id.startswith("M") and int(case_id[1:]) == 8 and generation >= 2:
+        config = {**config, "password": "B" * 43}
+    return _synthetic_registration(profile_id, generation, config, version)
+
+
+def _check_operation_record(operation):
+    if list(operation) != ["id", "kind", "profile_id", "request", "result", "before", "after"]:
+        raise AssertionError("operation schema/order mismatch")
+    if operation["kind"] not in {"cli", "http", "control", "observe"}:
+        raise AssertionError("unknown operation kind")
+    _check_snapshot(operation["before"])
+    _check_snapshot(operation["after"])
+    if operation["kind"] == "cli":
+        if list(operation["request"]) != ["argv", "executable", "executable_sha256", "environment_names", "concurrent_group"] or list(operation["result"]) != ["stdout_base64", "stderr_base64", "exit_code", "signal", "timed_out", "output_limited", "started_ms", "ended_ms", "elapsed_ms"]:
+            raise AssertionError("CLI operation schema/order mismatch")
+        _decode_bytes(operation["result"]["stdout_base64"])
+        _decode_bytes(operation["result"]["stderr_base64"])
+    if operation["kind"] == "http":
+        if list(operation["request"]) != ["method", "url", "headers", "body_base64"] or list(operation["result"]) != ["status", "headers", "body_base64", "error", "elapsed_ms"]:
+            raise AssertionError("HTTP operation schema/order mismatch")
+        _decode_bytes(operation["request"]["body_base64"])
+        _decode_bytes(operation["result"]["body_base64"])
+    if operation["kind"] == "control":
+        if list(operation["request"]) != ["action", "target", "value", "deadline_ms"] or list(operation["result"]) != ["applied", "error", "elapsed_ms"]:
+            raise AssertionError("control operation schema/order mismatch")
+        target = operation["request"]["target"]
+        if target is not None and (list(target) != ["pid", "start_identity"] or target["pid"] <= 0 or not re.fullmatch(r"[0-9]+", target["start_identity"])):
+            raise AssertionError("control generation target is invalid")
+    if operation["kind"] == "observe":
+        if list(operation["request"]) != ["subject", "target"] or list(operation["result"]) != ["observed", "error", "elapsed_ms"]:
+            raise AssertionError("observe operation schema/order mismatch")
+        if operation["result"]["error"] is not None:
+            raise AssertionError("successful observe record contains an error")
+
+
+def _validate_run_report(report, artifact_manifest):
+    if list(report) != ["schema_version", "task", "mode", "status", "failure_code", "identity", "isolation", "artifact_manifest", "builds", "cases", "cleanup", "limitations"]:
+        raise AssertionError("run report schema/order mismatch")
+    if report["schema_version"] != 1 or report["task"] != "M0-R1-CLI-LIFECYCLE" or report["mode"] != "run" or report["status"] != "complete" or report["failure_code"] is not None:
+        raise AssertionError("run report completion identity mismatch")
+    if report["limitations"] != ["raw_capture_only", "semantic_adjudication_required", "thirdparty_transitive_file_content_not_fully_qualified", "linux_source_local_and_dev_compiled_api_only_lifecycle_profile", "other_channels_platforms_and_legacy_protocol_replacement_unqualified", "web_ui_distribution_and_arbitrary_terminal_workloads_unqualified", "rust_cli_parity_unqualified", "full_m0_remains_open"]:
+        raise AssertionError("run report qualification limits changed")
+    _check_identity(report["identity"])
+    _check_isolation(report["isolation"])
+    _check_cleanup(report["cleanup"])
+    if not report["cleanup"]["complete"] or report["cleanup"]["retained_artifacts"]:
+        raise AssertionError("run report retained or failed cleanup")
+    if list(artifact_manifest) != ["schema_version", "task", "baseline_commit", "identity_manifest_sha256", "build_configuration_sha256", "builds"]:
+        raise AssertionError("artifact manifest schema/order mismatch")
+    if [build["id"] for build in report["builds"]] != ["BUILD:a", "BUILD:b"] or report["builds"] != artifact_manifest["builds"]:
+        raise AssertionError("run did not copy the frozen compiled build records")
+    for build in report["builds"]:
+        _check_build(build, report["identity"]["baseline_root"])
+    if artifact_manifest["baseline_commit"] != report["identity"]["baseline_commit"] or artifact_manifest["identity_manifest_sha256"] != report["identity"]["identity_manifest"]["sha256"] or artifact_manifest["build_configuration_sha256"] != report["identity"]["build_configuration_sha256"]:
+        raise AssertionError("run artifact manifest is bound to different identity")
+    if report["artifact_manifest"] is None or report["artifact_manifest"]["sha256"] != _sha(json.dumps(artifact_manifest, ensure_ascii=False, indent=2).encode() + b"\n"):
+        raise AssertionError("run artifact manifest digest binding mismatch")
+    if list(report["artifact_manifest"]) != ["path", "sha256"] or not Path(report["artifact_manifest"]["path"]).is_absolute():
+        raise AssertionError("run artifact manifest path binding is invalid")
+    readonly = set(report["isolation"]["mounts"]["readonly"])
+    writable = set(report["isolation"]["mounts"]["writable"])
+    if any(build["artifact"]["path"] not in readonly or build["artifact"]["path"] in writable for build in report["builds"]):
+        raise AssertionError("frozen compiled artifacts were not mounted read-only during run")
+    _validate_capture(report)
+    _check_runtime_scenarios(report["cases"])
+
+
 def _validate_capture(report):
     if report["status"] != "complete" or report["failure_code"] is not None:
         raise AssertionError("capture is not a successful complete result")
@@ -101,7 +305,22 @@ def _validate_capture(report):
     if [case["id"] for case in cases] != SCENARIOS:
         raise AssertionError("scenario inventory is missing, reordered, or unknown")
     count = 0
+    pid_namespaces = []
+    network_namespaces = []
     for case in cases:
+        if list(case) != ["id", "fixture", "profile_ids", "isolation", "initial", "operations", "final"]:
+            raise AssertionError("case schema/order mismatch")
+        if list(case["isolation"]) != ["controller", "pid_namespace", "network_namespace"]:
+            raise AssertionError("case isolation schema/order mismatch")
+        controller = case["isolation"]["controller"]
+        if list(controller) != ["pid", "start_identity"] or controller["pid"] <= 0 or not re.fullmatch(r"[0-9]+", controller["start_identity"]):
+            raise AssertionError("case controller generation identity is invalid")
+        pid_namespaces.append(case["isolation"]["pid_namespace"])
+        network_namespaces.append(case["isolation"]["network_namespace"])
+        _check_snapshot(case["initial"])
+        _check_snapshot(case["final"])
+        if any(process["pid_namespace"] != case["isolation"]["pid_namespace"] for snapshot in (case["initial"], case["final"]) for process in snapshot["processes"]):
+            raise AssertionError("scenario boundary process escaped its PID namespace")
         if case["fixture"] != case["id"]:
             raise AssertionError("scenario fixture identity mismatch")
         if case["profile_ids"] != EXPECTED_PROFILE_LISTS[case["id"]]:
@@ -109,6 +328,14 @@ def _validate_capture(report):
         cli = [op for op in case["operations"] if op["kind"] == "cli"]
         if len(cli) != EXPECTED_CHILD_COUNTS[case["id"]]:
             raise AssertionError("scenario CLI child count mismatch")
+        for operation in case["operations"]:
+            _check_operation_record(operation)
+            for snapshot in (operation["before"], operation["after"]):
+                if any(process["pid_namespace"] != case["isolation"]["pid_namespace"] for process in snapshot["processes"]):
+                    raise AssertionError("process inventory escaped its scenario PID namespace")
+        operation_ids = [operation["id"] for operation in case["operations"]]
+        if len(operation_ids) != len(set(operation_ids)):
+            raise AssertionError("scenario contains duplicate operation identities")
         for index, operation in enumerate(cli, 1):
             if operation["id"] != f'{case["id"]}:cli:{index:02}':
                 raise AssertionError("scenario CLI child order or identity mismatch")
@@ -137,10 +364,16 @@ def _validate_capture(report):
             expected_environment = sorted(["HOME", "LANG", "LC_ALL", "NO_COLOR", "OPENCODE_CONFIG_DIR", "OPENCODE_DISABLE_FFF", "OPENCODE_DISABLE_FILEWATCHER", "OPENCODE_DISABLE_MODELS_FETCH", "OPENCODE_DISABLE_PROJECT_CONFIG", "OPENCODE_TEST_HOME", "PATH", "PWD", "TEMP", "TERM", "TMP", "TMPDIR", "XDG_CACHE_HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME"])
             if operation["request"]["environment_names"] != expected_environment:
                 raise AssertionError("CLI environment names violate the public allowlist")
-            stdout = base64.b64decode(result["stdout_base64"])
-            stderr = base64.b64decode(result["stderr_base64"])
+            stdout = _decode_bytes(result["stdout_base64"])
+            stderr = _decode_bytes(result["stderr_base64"])
+            if len(stdout) > 1048576 or len(stderr) > 1048576:
+                raise AssertionError("CLI output exceeded its public byte limit")
             if expected_code:
-                if stdout or EXPECTED_ERROR_SUBSTRING[case["id"]].encode() not in stderr:
+                expected_error = EXPECTED_ERROR_SUBSTRING.get(case["id"])
+                if expected_error is None:
+                    raise AssertionError("failing CLI child lacks a public diagnostic expectation")
+                substrings = expected_error if isinstance(expected_error, tuple) else (expected_error,)
+                if stdout or any(substring.encode() not in stderr for substring in substrings):
                     raise AssertionError("expected CLI error did not preserve its public diagnostic")
             elif stderr:
                 raise AssertionError("successful CLI child emitted stderr")
@@ -157,14 +390,14 @@ def _validate_capture(report):
                     raise AssertionError("URL command output must be one line ending in LF")
                 else:
                     url = stdout.decode("utf-8").removesuffix("\n")
-                    registration = next((item for snapshot in (operation["before"], operation["after"]) for item in snapshot["registrations"] if item["exists"] and item["path"].endswith("service-local.json" if operation["profile_id"] == "s" else "service.json")), None)
-                    if registration is not None:
-                        registered_url = json.loads(base64.b64decode(registration["bytes_base64"]))["url"]
-                        if url != registered_url:
-                            raise AssertionError("CLI URL does not match the public registration")
+                    registration = _registration(operation["after"], operation["profile_id"])
+                    if url != registration["url"]:
+                        raise AssertionError("CLI URL does not match its post-command public registration")
             count += 1
     if count != 130:
         raise AssertionError("capture does not contain exactly 130 CLI children")
+    if len(set(pid_namespaces)) != len(cases) or len(set(network_namespaces)) != len(cases):
+        raise AssertionError("scenario namespaces were reused")
     cleanup = report["cleanup"]
     _check_cleanup(cleanup)
     if not cleanup["complete"] or any(not p["stopped"] for p in cleanup["processes"]) or any(not p["removed"] for p in cleanup["owned_paths"]):
@@ -304,6 +537,8 @@ def _check_cleanup(cleanup):
         raise AssertionError("cleanup process inventory schema/order mismatch")
     if any(item["pid"] <= 0 or not item["start_identity"] or not isinstance(item["stopped"], bool) for item in processes):
         raise AssertionError("cleanup process identity/status invalid")
+    if any(not re.fullmatch(r"[0-9]+", item["start_identity"]) for item in processes):
+        raise AssertionError("cleanup start identity is not a kernel tick string")
     if any(list(item) != ["path", "removed"] for item in paths) or paths != sorted(paths, key=lambda item: item["path"]):
         raise AssertionError("cleanup path inventory schema/order mismatch")
     if any(not Path(item["path"]).is_absolute() or not isinstance(item["removed"], bool) for item in paths):
@@ -389,7 +624,7 @@ def _check_snapshot(snapshot):
     expected_registrations = ["/sandbox/xdg/state/opencode/service-local.json", "/sandbox/xdg/state/opencode/service.json"]
     if [item["path"] for item in snapshot["configs"]] != expected_configs or [item["path"] for item in snapshot["registrations"]] != expected_registrations:
         raise AssertionError("snapshot config/registration inventory mismatch")
-    expected_temps = sorted(expected_configs + [f"{path}.tmp" for path in expected_configs])
+    expected_temps = sorted([f"{path}.tmp" for path in expected_configs])
     if [item["path"] for item in snapshot["temporaries"]] != expected_temps:
         raise AssertionError("snapshot temporary inventory is incomplete or unordered")
     if snapshot["registration_temporaries"] != sorted(snapshot["registration_temporaries"], key=lambda item: item["path"]):
@@ -405,13 +640,17 @@ def _check_snapshot(snapshot):
             raise AssertionError("private config or registration permissions mismatch")
         if not isinstance(file_record["exists"], bool) or (file_record["exists"] and (file_record["mode"] is None or file_record["bytes_base64"] is None)) or (not file_record["exists"] and (file_record["mode"] is not None or file_record["bytes_base64"] is not None)):
             raise AssertionError("file presence/mode/bytes observation is inconsistent")
+        if file_record["exists"]:
+            _decode_bytes(file_record["bytes_base64"])
     if any(list(item) != ["path", "exists"] for item in snapshot["databases"]):
         raise AssertionError("database inventory schema/order mismatch")
     process_keys = ["pid", "start_identity", "parent_pid", "namespace_pid", "pid_namespace", "nspid", "role", "alive", "state", "executable", "argv", "marker"]
     identities = []
     for process in snapshot["processes"]:
-        if list(process) != process_keys or process["pid"] <= 0 or process["namespace_pid"] <= 0 or not process["start_identity"]:
+        if list(process) != process_keys or process["pid"] <= 0 or process["namespace_pid"] <= 0 or not re.fullmatch(r"[0-9]+", process["start_identity"]):
             raise AssertionError("process identity schema is invalid")
+        if process["executable"] is not None and not Path(process["executable"]).is_absolute():
+            raise AssertionError("process executable path is not absolute")
         if process["nspid"][0] != process["pid"] or process["nspid"][-1] != process["namespace_pid"] or not re.fullmatch(r"pid:\[\d+\]", process["pid_namespace"]):
             raise AssertionError("process namespace identity mismatch")
         if process["role"] != "daemon" and process["marker"] is not None:
@@ -426,7 +665,7 @@ def _check_snapshot(snapshot):
     for listener in snapshot["listeners"]:
         if list(listener) != ["address", "port", "owner"]:
             raise AssertionError("listener schema/order mismatch")
-        if listener["address"] not in ("127.0.0.1", "::1"):
+        if listener["address"] != "::1" and not re.fullmatch(r"127(?:\.\d{1,3}){3}", listener["address"]):
             raise AssertionError("listener is outside private loopback")
 
 
@@ -467,7 +706,18 @@ def _cli(case, index):
 def _registration(snapshot, profile_id="s"):
     suffix = "service-local.json" if profile_id == "s" else "service.json"
     matches = [item for item in snapshot["registrations"] if item["path"].endswith(suffix) and item["exists"]]
-    return json.loads(base64.b64decode(matches[0]["bytes_base64"])) if matches else None
+    if len(matches) != 1:
+        raise AssertionError(f"required registration evidence missing or duplicated: {suffix}")
+    try:
+        return json.loads(base64.b64decode(matches[0]["bytes_base64"]))
+    except (ValueError, json.JSONDecodeError) as error:
+        raise AssertionError(f"required registration evidence is malformed: {suffix}") from error
+
+
+def _registration_absent(snapshot, profile_id="s"):
+    suffix = "service-local.json" if profile_id == "s" else "service.json"
+    if any(item["path"].endswith(suffix) and item["exists"] for item in snapshot["registrations"]):
+        raise AssertionError(f"registration unexpectedly remains present: {suffix}")
 
 
 def _check_initial_fixture_config(case):
@@ -505,11 +755,17 @@ def _check_http_public(operation, case):
     result = operation["result"]
     if request["method"] not in ("GET", "POST") or result["elapsed_ms"] > 5000:
         raise AssertionError("HTTP request does not match the public interface/time bound")
+    if len(base64.b64decode(result["body_base64"])) > 1048576 or result["elapsed_ms"] < 0:
+        raise AssertionError("HTTP response exceeded its public output/time bound")
     if request["headers"] != sorted(request["headers"], key=lambda pair: pair[0]):
         raise AssertionError("HTTP headers are not lexically ordered")
     if not request["url"].endswith("/api/info"):
         return
     status = result["status"]
+    if status is None:
+        if not operation["id"].split(":http:", 1)[-1].startswith(("cli", "group")) or result["error"] is None or base64.b64decode(result["body_base64"]):
+            raise AssertionError("only readiness polling may record a failed transport attempt")
+        return
     if status == 401:
         _check_health_response(operation, 401, "local", 1, "http://127.0.0.1:41001")
         auth = dict(request["headers"]).get("authorization")
@@ -531,8 +787,7 @@ def _check_http_public(operation, case):
         raise AssertionError("/api/info response identity fields are invalid")
     profile = operation["profile_id"] or "s"
     reg_path = "/sandbox/xdg/state/opencode/service-local.json" if profile == "s" else "/sandbox/xdg/state/opencode/service.json"
-    snapshots = [operation["before"], operation["after"]]
-    registration = next((item for snapshot in snapshots for item in snapshot["registrations"] if item["path"] == reg_path and item["exists"]), None)
+    registration = next((item for item in operation["after"]["registrations"] if item["path"] == reg_path and item["exists"]), None)
     if registration is None:
         raise AssertionError("health response has no matching public registration evidence")
     _check_private_file(registration, reg_path)
@@ -541,11 +796,14 @@ def _check_http_public(operation, case):
         raise AssertionError("service registration shape mismatch")
     if body["version"] != registration_value["version"] or body["pid"] != registration_value["pid"] or body["urls"] != [registration_value["url"]]:
         raise AssertionError("/api/info does not match service registration")
+    if status == 500 and operation["id"] == "L09:http:failed-info:0001":
+        if dict(request["headers"]).get("authorization") != "Basic " + _b64(b"opencode:lifecycle-old-password"):
+            raise AssertionError("failed-health probe did not use the registered credential")
     valid_versions = {"local"} if profile == "s" else {"9.8.7", "9.8.8"}
     if body["version"] not in valid_versions:
         raise AssertionError("service version does not match selected profile")
     if status == 200:
-        live = [process for snapshot in snapshots for process in snapshot["processes"] if process["namespace_pid"] == body["pid"] and process["alive"] and process["role"] == "daemon"]
+        live = [process for process in operation["after"]["processes"] if process["namespace_pid"] == body["pid"] and process["alive"] and process["role"] == "daemon"]
         if not live:
             raise AssertionError("healthy response does not match a measured live daemon")
         password = registration_value["password"]
@@ -557,6 +815,20 @@ def _check_http_public(operation, case):
 def _check_runtime_scenarios(cases):
     by_id = {case["id"]: case for case in cases}
     for case in cases:
+        measured_generations = {}
+        for operation in case["operations"]:
+            for registration_file in operation["after"]["registrations"]:
+                if not registration_file["exists"]:
+                    continue
+                profile_id = "s" if registration_file["path"].endswith("service-local.json") else "a"
+                registration = _registration(operation["after"], profile_id)
+                matches = [process for process in operation["after"]["processes"] if process["role"] == "daemon" and process["namespace_pid"] == registration["pid"]]
+                if len(matches) != 1:
+                    raise AssertionError("registration namespace PID lacks one measured daemon generation")
+                generation = (matches[0]["pid"], matches[0]["start_identity"])
+                if registration["id"] in measured_generations and measured_generations[registration["id"]] != generation:
+                    raise AssertionError("registration identity changed its measured host process generation")
+                measured_generations[registration["id"]] = generation
         _check_initial_fixture_config(case)
         if any(process["role"] == "daemon" and process["alive"] for process in case["final"]["processes"]):
             raise AssertionError("scenario finished with a live managed daemon")
@@ -596,6 +868,11 @@ def _check_runtime_scenarios(cases):
                 raise AssertionError("recovery signal target is not a measured owned generation")
             if case["id"] == "L06" and (controls[1]["request"]["target"] != target or controls[1]["request"]["deadline_ms"] != 15000):
                 raise AssertionError("SIGKILL recovery was not reaped within its public deadline")
+            matching_after = [process for process in control["after"]["processes"] if process["pid"] == target["pid"] and process["start_identity"] == target["start_identity"]]
+            if case["id"] == "L06" and any(process["alive"] for process in matching_after):
+                raise AssertionError("SIGKILL did not end its owned generation")
+            if case["id"] == "L07" and (not matching_after or not any(process["alive"] and process["state"] in ("T", "t") for process in matching_after)):
+                raise AssertionError("SIGSTOP did not leave the owned generation stopped")
         if case["id"] == "L08":
             if controls[0]["request"]["target"] is not None or controls[0]["request"]["value"] != "127.0.0.1:41001":
                 raise AssertionError("port fixture used an unexpected address or target")
@@ -603,6 +880,42 @@ def _check_runtime_scenarios(cases):
             replace, wait = controls
             if replace["request"]["value"] != "replaced-fixture" or replace["request"]["target"] is None or wait["request"]["deadline_ms"] != 15000:
                 raise AssertionError("registration eviction controls do not match the fixed contract")
+    for case in cases:
+        case_id = case["id"]
+        expected_http = set()
+        readiness_prefixes = set()
+        for index, tail in enumerate(EXPECTED_CLI_TAILS[case_id], 1):
+            if index in EXPECTED_NONZERO_CHILDREN.get(case_id, set()) or tail[-1] not in ("start", "restart"):
+                continue
+            readiness_prefixes.add(f"{case_id}:http:{'group01-ready' if case_id in ('L03', 'C03') and index in (1, 2) else f'cli{index:02}-ready'}:")
+        if case_id == "L02":
+            expected_http.update({"L02:http:no-auth:0001", "L02:http:wrong-auth:0001"})
+        if case_id == "L09":
+            expected_http.add("L09:http:failed-info:0001")
+        if case_id.startswith("M"):
+            expected_http.update({f"{case_id}:http:{phase}-{origin}:0001" for phase in ("before", "after") for origin in ("old-origin", "new-origin")})
+            if case_id in ("M03", "M08"):
+                expected_http.add(f"{case_id}:http:old-password:0001")
+        if case_id.startswith("P"):
+            expected_http.update({f"{case_id}:http:session-create:0001", f"{case_id}:http:terminal-create:0001"})
+        if case_id == "P02":
+            expected_http.add("P02:http:terminal-list:0001")
+        actual_http = [operation["id"] for operation in case["operations"] if operation["kind"] == "http"]
+        for operation_id in actual_http:
+            if not any(operation_id.startswith(prefix) for prefix in readiness_prefixes) and operation_id not in expected_http:
+                raise AssertionError("scenario contains an unknown HTTP operation")
+        for operation_id in expected_http:
+            if operation_id not in actual_http:
+                raise AssertionError("scenario is missing a required HTTP operation")
+        for prefix in readiness_prefixes:
+            matches = [operation_id for operation_id in actual_http if operation_id.startswith(prefix)]
+            if not matches or sorted(int(operation_id.rsplit(":", 1)[1]) for operation_id in matches) != list(range(1, len(matches) + 1)):
+                raise AssertionError("readiness polling records are missing or reordered")
+        expected_observes = 1 if case_id.startswith("P") else 0
+        marker_observes = [operation for operation in case["operations"] if operation["kind"] == "observe" and operation["request"]["subject"] == "marker"]
+        process_observes = [operation for operation in case["operations"] if operation["kind"] == "observe" and operation["request"]["subject"] == "processes"]
+        if marker_observes or len(process_observes) != expected_observes:
+            raise AssertionError("scenario observe inventory mismatch")
     l02 = by_id["L02"]
     _check_health_response(_operation(l02, "L02:http:no-auth:0001"), 401, "local", 1, "http://127.0.0.1:41001")
     _check_health_response(_operation(l02, "L02:http:wrong-auth:0001"), 401, "local", 1, "http://127.0.0.1:41001")
@@ -610,6 +923,14 @@ def _check_runtime_scenarios(cases):
     failed = _operation(l09, "L09:http:failed-info:0001")
     if failed["result"]["status"] != 500:
         raise AssertionError("failed boot health endpoint did not return 500")
+    failed_before = _registration(_cli(l09, 1)["after"])
+    failed_after_status = _registration(_cli(l09, 2)["after"])
+    failed_after_retry = _registration(_cli(l09, 3)["after"])
+    if not failed_before or failed_before["id"] != failed_after_status["id"] or failed_before["id"] != failed_after_retry["id"]:
+        raise AssertionError("repeated failed boot replaced the owned failed generation")
+    for operation in (_cli(l09, 1), _cli(l09, 2), _cli(l09, 3)):
+        if not any(process["role"] == "daemon" and process["namespace_pid"] == failed_before["pid"] and process["alive"] for process in operation["after"]["processes"]):
+            raise AssertionError("failed boot daemon was not retained as an owned stoppable process")
 
     l01 = by_id["L01"]
     first = _registration(_cli(l01, 1)["after"])
@@ -619,26 +940,40 @@ def _check_runtime_scenarios(cases):
         raise AssertionError("source-local start/restart generation semantics mismatch")
     if not re.fullmatch(r"[A-Za-z0-9_-]{43}", first["password"]) or first["password"] != restarted["password"]:
         raise AssertionError("generated service password did not persist across restart")
-    if _registration(_cli(l01, 4)["after"]) is not None or _registration(_cli(l01, 6)["after"]) is not None:
-        raise AssertionError("stop did not remove service registration")
+    generated_config = next(item for item in _cli(l01, 1)["after"]["configs"] if item["path"] == "/sandbox/config/service-local.json")
+    restarted_config = next(item for item in _cli(l01, 7)["after"]["configs"] if item["path"] == "/sandbox/config/service-local.json")
+    _check_private_file(generated_config, generated_config["path"])
+    _check_private_file(restarted_config, restarted_config["path"])
+    if generated_config["bytes_base64"] != restarted_config["bytes_base64"]:
+        raise AssertionError("generated config credentials were not preserved across restart")
+    _registration_absent(_cli(l01, 4)["after"])
+    _registration_absent(_cli(l01, 6)["after"])
 
     l04 = by_id["L04"]
     l04_start = _registration(_cli(l04, 1)["after"])
     l04_restart = _registration(_cli(l04, 2)["after"])
     if l04_start["url"] != l04_restart["url"] or l04_start["id"] == l04_restart["id"] or l04_start["password"] != l04_restart["password"]:
         raise AssertionError("restart did not preserve configured URL/credential with a new identity")
+    if next(item for item in _cli(l04, 1)["after"]["configs"] if item["path"].endswith("service-local.json"))["bytes_base64"] != next(item for item in _cli(l04, 2)["after"]["configs"] if item["path"].endswith("service-local.json"))["bytes_base64"]:
+        raise AssertionError("restart changed unchanged service configuration bytes")
 
     for case_id in ("L03", "C03"):
         case = by_id[case_id]
         start_one, start_two = _cli(case, 1), _cli(case, 2)
+        if case["operations"].index(start_two) != case["operations"].index(start_one) + 1 or any(operation["id"] == f"{case_id}:http:cli01-ready:0001" for operation in case["operations"]):
+            raise AssertionError("concurrent starts are not adjacent or have an individual readiness record")
         if start_one["before"] != start_two["before"] or start_one["after"] != start_two["after"]:
             raise AssertionError("paired starts did not retain equal group snapshots")
         if len(_live_generations(start_one["after"])) != 1:
             raise AssertionError("concurrent starts did not converge to one daemon")
+        if _cli(case, 3)["result"]["started_ms"] < max(start_one["result"]["ended_ms"], start_two["result"]["ended_ms"]):
+            raise AssertionError("sequential CLI action began before the paired start group completed")
         if case_id == "L03":
             direct = _cli(case, 3)["result"]
             if base64.b64decode(direct["stdout_base64"]) or base64.b64decode(direct["stderr_base64"]) or direct["exit_code"] != 0:
                 raise AssertionError("direct incumbent serve was not a silent no-op")
+            if _live_generations(_cli(case, 3)["after"]) != _live_generations(start_one["after"]):
+                raise AssertionError("direct incumbent serve created or replaced a daemon")
 
     l05 = by_id["L05"]
     seeded = next(item for item in l05["initial"]["registrations"] if item["path"].endswith("service-local.json"))
@@ -656,10 +991,18 @@ def _check_runtime_scenarios(cases):
         if case_id == "L07":
             old = controls[0]["request"]["target"]
             after_recovery = _cli(case, 3)["after"]["processes"]
-            if any(process["pid"] == old["pid"] and process["start_identity"] == old["start_identity"] and process["alive"] for process in after_recovery):
+            if not any(process["pid"] == old["pid"] and process["start_identity"] == old["start_identity"] and not process["alive"] for process in after_recovery):
                 raise AssertionError("stopped old daemon was not ended during recovery")
+            if not any(process["pid"] == old["pid"] and process["start_identity"] == old["start_identity"] and process["alive"] and process["state"] in ("T", "t") for process in _cli(case, 3)["before"]["processes"]):
+                raise AssertionError("stopped old daemon did not remain alive until recovery")
 
     l08 = by_id["L08"]
+    occupy = next(operation for operation in l08["operations"] if operation["kind"] == "control")
+    if l08["operations"].index(occupy) >= l08["operations"].index(_cli(l08, 1)):
+        raise AssertionError("port fixture was not bound before the managed service start")
+    before_fixture = [process for process in _cli(l08, 1)["before"]["processes"] if process["role"] == "port-fixture" and process["alive"]]
+    if not before_fixture or not any(listener["port"] == 41001 and listener["owner"]["pid"] == before_fixture[0]["pid"] for listener in _cli(l08, 1)["before"]["listeners"]):
+        raise AssertionError("port fixture was not present in the start attempt's before snapshot")
     if any(process["role"] == "daemon" and process["alive"] for process in _cli(l08, 1)["after"]["processes"]):
         raise AssertionError("port conflict unexpectedly created a managed daemon")
     if not any(process["role"] == "port-fixture" and process["alive"] for process in _cli(l08, 1)["after"]["processes"]):
@@ -675,8 +1018,9 @@ def _check_runtime_scenarios(cases):
     wait_control = next(operation for operation in l10["operations"] if operation["kind"] == "control" and operation["request"]["action"] == "wait-exit")
     if old_process["namespace_pid"] != l10_start["pid"] or wait_control["request"]["target"] != replacement[0]["request"]["target"] or l10_restart["id"] == l10_start["id"] or l10_restart["password"] != l10_start["password"]:
         raise AssertionError("registration self-eviction did not replace its original generation")
-    if _registration(_cli(l09, 4)["after"]) is not None:
-        raise AssertionError("stopping failed boot did not remove its registration")
+    if _registration(replacement[0]["after"])["id"] != "replaced-fixture" or any(process["pid"] == old_process["pid"] and process["start_identity"] == old_process["start_identity"] and process["alive"] for process in wait_control["after"]["processes"]):
+        raise AssertionError("registration identifier replacement did not evict the old daemon")
+    _registration_absent(_cli(l09, 4)["after"])
 
     l06_first = _registration(_cli(by_id["L06"], 1)["after"])
     l06_second = _registration(_cli(by_id["L06"], 2)["after"])
@@ -686,6 +1030,11 @@ def _check_runtime_scenarios(cases):
     c01 = by_id["C01"]
     if c01["profile_ids"] != ["a"] or _registration(_cli(c01, 1)["after"], "a")["version"] != "9.8.7":
         raise AssertionError("compiled 9.8.7 caller identity mismatch")
+    for case_id in ("C01", "C02", "C03"):
+        case = by_id[case_id]
+        snapshots = [case["initial"], case["final"], *[operation[side] for operation in case["operations"] for side in ("before", "after")]]
+        if any(item["exists"] for snapshot in snapshots for item in snapshot["registrations"] if item["path"].endswith("service-local.json")):
+            raise AssertionError("compiled-only case created source-local service registration")
     c02 = by_id["C02"]
     a_start = _registration(_cli(c02, 1)["after"], "a")
     b_reuse = _registration(_cli(c02, 2)["after"], "b")
@@ -702,6 +1051,13 @@ def _check_runtime_scenarios(cases):
     compiled_registration = _registration(_cli(c04, 2)["after"], "a")
     if source_registration["url"].endswith(":49375") is False or compiled_registration["url"].endswith(":49374") is False:
         raise AssertionError("source and compiled defaults did not use separate ports")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{43}", source_registration["password"]) or not re.fullmatch(r"[A-Za-z0-9_-]{43}", compiled_registration["password"]):
+        raise AssertionError("C04 generated credentials have the wrong public length")
+    for profile_id, registration, config_path in (("s", source_registration, "/sandbox/config/service-local.json"), ("a", compiled_registration, "/sandbox/config/service.json")):
+        config_file = next(item for item in _cli(c04, 2)["after"]["configs"] if item["path"] == config_path)
+        _check_private_file(config_file, config_path)
+        if json.loads(base64.b64decode(config_file["bytes_base64"]))["password"] != registration["password"]:
+            raise AssertionError("C04 generated credential was not persisted in its private config")
     source_process = next(process for process in _cli(c04, 3)["after"]["processes"] if process["namespace_pid"] == source_registration["pid"] and process["role"] == "daemon")
     if _live_generations(_cli(c04, 3)["after"]) != {(source_process["pid"], source_process["start_identity"])}:
         raise AssertionError("compiled stop disturbed independent source daemon")
@@ -716,6 +1072,11 @@ def _check_runtime_scenarios(cases):
             raise AssertionError("unset password did not generate a fresh credential")
         if number == 8 and not re.fullmatch(r"[A-Za-z0-9_-]{43}", registration["password"]):
             raise AssertionError("unset password did not generate a new service secret")
+        if number == 8:
+            saved = next(item for item in _cli(case, 4)["after"]["configs"] if item["path"] == "/sandbox/config/service-local.json")
+            _check_private_file(saved, saved["path"])
+            if json.loads(base64.b64decode(saved["bytes_base64"]))["password"] != registration["password"]:
+                raise AssertionError("M08 fresh password was not persisted after restart")
         if number in (1, 2, 6, 7):
             host = "127.0.0.2" if number == 1 else "127.0.0.1"
             port = 41002 if number == 2 else 49375 if number == 7 else 41001
@@ -746,6 +1107,13 @@ def _check_runtime_scenarios(cases):
 
     for case_id in ("P01", "P02"):
         case = by_id[case_id]
+        before_terminal = _registration(_cli(case, 1)["after"])
+        if before_terminal["password"] != "lifecycle-old-password":
+            raise AssertionError("PTY scenario did not preserve its configured service credential")
+        if case_id == "P02":
+            after_restart = _registration(_cli(case, 2)["after"])
+            if after_restart["id"] == before_terminal["id"] or after_restart["password"] != before_terminal["password"]:
+                raise AssertionError("terminal restart did not replace the daemon with its credential preserved")
         session = _http_body(_operation(case, f"{case_id}:http:session-create:0001"))["data"]
         if not session.get("id", "").startswith("ses"):
             raise AssertionError("created session did not expose its public session identifier")
@@ -763,25 +1131,45 @@ def _check_runtime_scenarios(cases):
         if dict(terminal_operation["request"]["headers"]).get("authorization") != expected_auth or dict(session_operation["request"]["headers"]).get("authorization") != expected_auth:
             raise AssertionError("terminal fixture request did not use its service credential")
         _check_terminal(terminal, session["id"])
-        terminal_processes = [process for operation in case["operations"] if operation["kind"] == "observe" for process in operation["result"]["observed"]["processes"] if process["pid"] == terminal["pid"]]
+        terminal_processes = [process for operation in case["operations"] if operation["kind"] == "observe" for process in operation["result"]["observed"]["processes"] if process["namespace_pid"] == terminal["pid"]]
         if not terminal_processes or not any(process["role"] == "terminal" and process["alive"] for process in terminal_processes):
             raise AssertionError("terminal PID is not tied to an owned live terminal process")
+        terminal_observation = next(operation for operation in case["operations"] if operation["kind"] == "observe" and operation["request"]["subject"] == "processes")
+        observed_generation = [process for process in terminal_processes if process["role"] == "terminal" and process["namespace_pid"] == terminal["pid"] and process["start_identity"] == terminal_observation["request"]["target"]["start_identity"]]
+        if len(observed_generation) != 1 or terminal_observation["request"]["target"]["pid"] != observed_generation[0]["pid"]:
+            raise AssertionError("terminal API PID was not bound to its measured process generation")
+        if not any(process["role"] == "terminal" and process["alive"] and process["argv"] == ["/bin/sleep", "300"] for process in terminal_processes):
+            raise AssertionError("terminal process evidence does not identify the requested sleep workload")
         if case_id == "P02" and _http_body(_operation(case, "P02:http:terminal-list:0001")) != {"data": []}:
             raise AssertionError("old session retains a terminal after restart")
-        old_terminal = [process for process in case["final"]["processes"] if process["pid"] == terminal["pid"]]
+        old_terminal = [process for process in case["final"]["processes"] if process["namespace_pid"] == terminal["pid"] and process["role"] == "terminal"]
         if not old_terminal or any(process["alive"] for process in old_terminal):
             raise AssertionError("terminal process survived explicit stop/restart")
+        boundary = _cli(case, 2)
+        before_terminal = [process for process in boundary["before"]["processes"] if process["namespace_pid"] == terminal["pid"] and process["role"] == "terminal"]
+        before_helpers = [process for process in boundary["before"]["processes"] if process["role"] == "pty-helper"]
+        after_terminal = [process for process in boundary["after"]["processes"] if process["namespace_pid"] == terminal["pid"] and process["role"] == "terminal"]
+        after_helpers = [process for process in boundary["after"]["processes"] if process["role"] == "pty-helper"]
+        if not before_terminal or not any(process["alive"] for process in before_terminal) or not before_helpers or not any(process["alive"] for process in before_helpers):
+            raise AssertionError("terminal/helper generation did not survive until explicit stop/restart")
+        if not after_terminal or any(process["alive"] for process in after_terminal) or not after_helpers or any(process["alive"] for process in after_helpers):
+            raise AssertionError("terminal/helper generation was not ended by explicit stop/restart")
+        if (before_terminal[0]["pid"], before_terminal[0]["start_identity"]) != (after_terminal[0]["pid"], after_terminal[0]["start_identity"]) or (before_helpers[0]["pid"], before_helpers[0]["start_identity"]) != (after_helpers[0]["pid"], after_helpers[0]["start_identity"]):
+            raise AssertionError("explicit stop/restart evidence does not track the original PTY generations")
         helpers = [process for operation in case["operations"] if operation["kind"] == "observe" for process in operation["result"]["observed"]["processes"] if process["role"] == "pty-helper"]
         final_helpers = [process for process in case["final"]["processes"] if process["role"] == "pty-helper"]
         if not helpers or not final_helpers or any(process["alive"] for process in final_helpers):
             raise AssertionError("PTY helper did not end after explicit stop/restart")
+        if not any(process["pid"] == before_helpers[0]["pid"] and process["start_identity"] == before_helpers[0]["start_identity"] and not process["alive"] for process in final_helpers):
+            raise AssertionError("final evidence does not retain the original PTY helper generation")
 
     for number in range(1, 11):
         case = by_id[f"M{number:02}"]
-        marker_observations = [operation["result"]["observed"]["processes"] for operation in case["operations"] if operation["kind"] == "observe" and operation["request"]["subject"] == "marker"]
-        expected_marker = "new" if number == 5 else None if number == 10 else "old"
-        if not marker_observations or any(not any(process["role"] == "daemon" and process["alive"] and process["marker"] == expected_marker for process in processes) for processes in marker_observations):
-            raise AssertionError("daemon marker value did not match service configuration")
+        after_marker = "new" if number == 5 else None if number == 10 else "old"
+        _check_marker(_cli(case, 1)["after"]["processes"], "old")
+        _check_marker(_cli(case, 4)["after"]["processes"], after_marker)
+        if any(operation["kind"] == "observe" and operation["request"]["subject"] == "marker" for operation in case["operations"]):
+            raise AssertionError("daemon marker values before and after mutation do not match configuration")
 
     for number in range(1, 11):
         case_id = f"M{number:02}"
@@ -797,11 +1185,10 @@ def _check_runtime_scenarios(cases):
         if original != FIXTURE_CONFIG or base64.b64decode(before_config["bytes_base64"]) != json.dumps(FIXTURE_CONFIG, indent=2).encode() + b"\n":
             raise AssertionError("valid mutation did not begin from the fixture configuration")
         field = ["hostname", "port", "password", "cors", "env"][((number - 1) % 5)]
-        if field == "env":
-            if set(original) - {"env"} != set(changed) - {"env"}:
-                raise AssertionError("environment mutation changed unrelated configuration")
-        elif set(original) - {field} != set(changed) - {field}:
-            raise AssertionError("valid mutation changed unrelated configuration")
+        original_unselected = {key: value for key, value in original.items() if key != field}
+        changed_unselected = {key: value for key, value in changed.items() if key != field}
+        if original_unselected != changed_unselected:
+            raise AssertionError("valid mutation changed an unselected configuration value")
         if number == 1 and changed.get("hostname") != "127.0.0.2":
             raise AssertionError("hostname mutation did not persist")
         if number == 2 and changed.get("port") != 41002:
@@ -861,8 +1248,8 @@ def _check_runtime_scenarios(cases):
             suffixes = [int(item["id"].rsplit(":", 1)[1]) for item in anchors]
             if not suffixes or suffixes != list(range(1, len(suffixes) + 1)):
                 raise AssertionError("successful start/restart lacks ordered readiness evidence")
-            if any(item["result"]["status"] != 200 for item in anchors):
-                raise AssertionError("readiness anchor did not establish a healthy daemon")
+            if anchors[-1]["result"]["status"] != 200 or anchors[-1]["result"]["error"] is not None:
+                raise AssertionError("readiness polling did not end with a healthy daemon identity")
         if case["id"] == "L02":
             order = [operation["id"] for operation in case["operations"]]
             if not order.index("L02:http:no-auth:0001") < order.index("L02:http:wrong-auth:0001") < order.index("L02:http:cli01-ready:0001"):
@@ -874,42 +1261,13 @@ def _check_runtime_scenarios(cases):
                     raise AssertionError("capture issued an out-of-scope model or prompt request")
 
 
-def _synthetic_capture():
-    cases = []
-    for scenario in SCENARIOS:
-        operations = []
-        for index in range(1, EXPECTED_CHILD_COUNTS[scenario] + 1):
-            tail = EXPECTED_CLI_TAILS[scenario][index - 1]
-            code = 1 if index in EXPECTED_NONZERO_CHILDREN.get(scenario, set()) else 0
-            stdout = b""
-            if not code and tail[-1] in {"start", "restart", "status"}:
-                stdout = b"stopped\n" if index in EXPECTED_STOPPED_STATUS.get(scenario, set()) else b"http://127.0.0.1:41001\n"
-            started = 100 if scenario in ("L03", "C03") and index in (1, 2) else index * 20
-            ended = started + 10
-            operations.append({
-                "id": f"{scenario}:cli:{index:02}", "kind": "cli",
-                "profile_id": EXPECTED_CLI_PROFILES[scenario][index - 1],
-                "request": {"argv": tail, "executable": "/tmp/bun" if EXPECTED_CLI_PROFILES[scenario][index - 1] == "s" else f"/tmp/{EXPECTED_CLI_PROFILES[scenario][index - 1]}/opencode", "executable_sha256": "a" * 64 if EXPECTED_CLI_PROFILES[scenario][index - 1] == "s" else "b" * 64 if EXPECTED_CLI_PROFILES[scenario][index - 1] == "a" else "c" * 64, "environment_names": sorted(["HOME", "LANG", "LC_ALL", "NO_COLOR", "OPENCODE_CONFIG_DIR", "OPENCODE_DISABLE_FFF", "OPENCODE_DISABLE_FILEWATCHER", "OPENCODE_DISABLE_MODELS_FETCH", "OPENCODE_DISABLE_PROJECT_CONFIG", "OPENCODE_TEST_HOME", "PATH", "PWD", "TEMP", "TERM", "TMP", "TMPDIR", "XDG_CACHE_HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME"]), "concurrent_group": f"{scenario}:group:01" if scenario in ("L03", "C03") and index in (1, 2) else None},
-                "result": {"stdout_base64": _b64(stdout), "stderr_base64": _b64(EXPECTED_ERROR_SUBSTRING[scenario].encode()) if code else _b64(b""), "exit_code": code, "signal": None, "timed_out": False, "output_limited": False, "started_ms": started, "ended_ms": ended, "elapsed_ms": ended - started},
-            })
-        cases.append({"id": scenario, "fixture": scenario, "profile_ids": EXPECTED_PROFILE_LISTS[scenario], "operations": operations})
-    return {
-        "status": "complete", "failure_code": None, "identity": {"profiles": [
-            {"id": "s", "executable": "/tmp/bun", "executable_sha256": "a" * 64},
-            {"id": "a", "executable": "/tmp/a/opencode", "executable_sha256": "b" * 64},
-            {"id": "b", "executable": "/tmp/b/opencode", "executable_sha256": "c" * 64},
-        ]}, "cases": cases,
-        "cleanup": {"complete": True, "processes": [], "owned_paths": []},
-    }
-
-
 def _synthetic_identity():
     dependencies = sorted([{"specifier": f"dep-{index:04}", "from": f"/workspace/packages/p{index // 100}", "resolved": f"/workspace/node_modules/dep-{index:04}", "realpath": f"/workspace/node_modules/dep-{index:04}", "package": f"dep-{index:04}", "version": "1.0.0", "sha256": "d" * 64} for index in range(3350)], key=lambda item: (item["from"], item["specifier"]))
     names = ["OPENCODE_VERSION", "OPENCODE_CLI_NAME", "OPENCODE_CHANNEL", "OPENCODE_ARTIFACT", "OPENCODE_LIBC", "FFF_LIBC", "process.env.OPENTUI_LIBC"]
     def profile(profile_id, execution, version, channel, executable, digest, entrypoint, preload, defines):
         return {"id": profile_id, "execution": execution, "cli_name": "opencode", "version": version, "channel": channel, "artifact": "cli", "conditions": "bun-default", "preload": preload, "defines": defines, "executable": executable, "executable_sha256": digest, "entrypoint": entrypoint}
     profiles = [
-        profile("s", "source", "local", "local", "/tools/bun", "a" * 64, "/workspace/packages/opencode/src/index.ts", ["@opentui/solid/preload"], []),
+        profile("s", "source", "local", "local", "/tools/bun", "a" * 64, "/workspace/packages/cli/src/index.ts", ["@opentui/solid/preload"], []),
         profile("a", "compiled", "9.8.7", "dev", "/artifacts/a/opencode", "b" * 64, None, [], [{"name": name, "value": value} for name, value in zip(names, ["9.8.7", "opencode", "dev", "cli", "glibc", "gnu", "glibc"])]),
         profile("b", "compiled", "9.8.8", "dev", "/artifacts/b/opencode", "c" * 64, None, [], [{"name": name, "value": value} for name, value in zip(names, ["9.8.8", "opencode", "dev", "cli", "glibc", "gnu", "glibc"])]),
     ]
@@ -921,6 +1279,314 @@ def _synthetic_identity():
         "identity_manifest": {"path": "/tmp/identity.json", "sha256": "3" * 64},
         "build_configuration_sha256": "b379e6023de5215a6987ca205a7b331b1f3cb0fa0f1c725625e6fed5541ebbea", "profiles": profiles, "verified": True,
     }
+
+
+def _synthetic_build_record(profile_id):
+    version = "9.8.7" if profile_id == "a" else "9.8.8"
+    names = ["OPENCODE_VERSION", "OPENCODE_CLI_NAME", "OPENCODE_CHANNEL", "OPENCODE_ARTIFACT", "OPENCODE_LIBC", "FFF_LIBC", "process.env.OPENTUI_LIBC"]
+    roles = ["app-assets", "solid-transform", "parcel-binding", "pty-embedding", "simulation-graph"]
+    plugin_names = ["opencode-app-assets", "bun-plugin-solid", "parcel-watcher-binding", "opencode-pty-binary", "opencode-simulation-graph"]
+    inputs = sorted([{"path": path, "kind": "workspace", "sha256": "4" * 64, "size": 100, "git_blob": "5" * 40} for path in ["/workspace/packages/cli/src/index.ts", "/workspace/packages/cli/tsconfig.json", "/workspace/packages/simulation/src/frontend/simulation.ts", "/workspace/packages/simulation/src/frontend/server.ts", "/workspace/packages/simulation/src/control-server.ts"]] + [{"path": "dependency:fixture", "kind": "dependency", "sha256": "6" * 64, "size": 200, "git_blob": None}, {"path": "native:fixture", "kind": "native", "sha256": "7" * 64, "size": 300, "git_blob": None}, {"path": "virtual:opencode-app-assets", "kind": "virtual", "sha256": _sha(b"export default {}"), "size": 17, "git_blob": None}], key=lambda item: (item["path"], item["kind"]))
+    configuration = {"entrypoints": ["/workspace/packages/cli/src/index.ts"], "tsconfig": "/workspace/packages/cli/tsconfig.json", "target": "bun", "format": "esm", "minify": True, "bytecode": True, "sourcemap": "inline", "splitting": True, "external": ["node-gyp"], "compile": {"autoloadBunfig": False, "autoloadDotenv": False, "autoloadTsconfig": True, "autoloadPackageJson": True, "target": "bun-linux-arm64", "executablePath": None, "outfile": f"/artifacts/{profile_id}/opencode", "execArgv": ["--smol", f"--user-agent=opencode/dev/{version}/cli", "--use-system-ca", "--no-warnings", "--"], "windows": {}}, "define": [{"name": name, "literal": json.dumps(value)} for name, value in zip(names, [version, "opencode", "dev", "cli", "glibc", "gnu", "glibc"])], "web_assets": "official-empty-archive", "plugins": plugin_names}
+    return {"id": f"BUILD:{profile_id}", "profile_id": profile_id, "status": "complete", "configuration": configuration, "plugins": [{"role": role, "name": name, "entrypoint": f"/workspace/plugins/{name}.ts", "sha256": "a" * 64} for role, name in zip(roles, plugin_names)], "inputs": inputs, "input_manifest_sha256": _sha(json.dumps(inputs, ensure_ascii=False, separators=(",", ":")).encode() + b"\n"), "stdout_base64": _b64(b""), "stderr_base64": _b64(b""), "exit_code": 0, "signal": None, "timed_out": False, "output_limited": False, "elapsed_ms": 1000, "artifact": {"path": f"/artifacts/{profile_id}/opencode", "sha256": "b" * 64 if profile_id == "a" else "c" * 64, "size": 100, "mode": 493}}
+
+
+def _synthetic_isolation():
+    controls = ["uid_preserved", "home_preserved", "private_cwd", "private_write", "host_canary_hidden", "readonly_input", "ipv4_external_denied", "ipv6_external_denied", "private_loopback_only", "pathname_unix_denied", "abstract_unix_denied", "child_environment_allowlisted", "descendant_cleanup"]
+    return {"backend": "unshare+bwrap", "tools": [{"name": name, "path": f"/usr/bin/{name}", "sha256": "a" * 64, "version": "1"} for name in ("unshare", "bwrap")], "controls": [{"name": name, "status": "pass", "evidence": ["synthetic public evidence"]} for name in controls], "environment_names": sorted(["HOME", "LANG", "LC_ALL", "NO_COLOR", "OPENCODE_CONFIG_DIR", "OPENCODE_DISABLE_FFF", "OPENCODE_DISABLE_FILEWATCHER", "OPENCODE_DISABLE_MODELS_FETCH", "OPENCODE_DISABLE_PROJECT_CONFIG", "OPENCODE_TEST_HOME", "PATH", "PWD", "TEMP", "TERM", "TMP", "TMPDIR", "XDG_CACHE_HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME"]), "mounts": {"readonly": ["/artifacts/a/opencode", "/artifacts/b/opencode", "/artifacts/manifest.json"], "writable": ["/sandbox"]}, "limits": {"process_timeout_ms": 180000, "http_timeout_ms": 5000, "scenario_timeout_ms": 600000, "scenario_teardown_ms": 30000, "build_timeout_ms": 600000, "build_total_timeout_ms": 1200000, "build_address_space_bytes": 8589934592, "run_timeout_ms": 3600000, "stdout_bytes": 1048576, "stderr_bytes": 1048576}, "home_preserved": True, "uid_preserved": True}
+
+
+def _synthetic_run_report():
+    identity = _synthetic_identity()
+    builds = [_synthetic_build_record("a"), _synthetic_build_record("b")]
+    manifest = {"schema_version": 1, "task": "M0-R1-CLI-LIFECYCLE", "baseline_commit": identity["baseline_commit"], "identity_manifest_sha256": identity["identity_manifest"]["sha256"], "build_configuration_sha256": identity["build_configuration_sha256"], "builds": builds}
+    manifest_bytes = json.dumps(manifest, ensure_ascii=False, indent=2).encode() + b"\n"
+    cases = []
+    for case_id in SCENARIOS:
+        profile_ids = EXPECTED_PROFILE_LISTS[case_id]
+        config_index = 0
+        initial = _synthetic_state(case_id, 0, active={})
+        if case_id == "L05":
+            seeded = next(item for item in initial["registrations"] if item["path"].endswith("service-local.json"))
+            seeded.update(exists=True, mode=384, bytes_base64=_b64(b"{\n"))
+        operations = []
+        terminal_fixture = None
+
+        def snapshot(index, active=None, failed=False, replaced=False, port_fixture=False, terminal=None, helper_alive=False, config_index_override=None):
+            selected_index = index if config_index_override is None else config_index_override
+            return _synthetic_state(case_id, index, active=active, config_index=selected_index, failed=failed, replaced=replaced, port_fixture=port_fixture or case_id == "L08", terminal=terminal, helper_alive=helper_alive)
+
+        def control(operation_id, action, target, value, before, after, deadline=0):
+            operations.append(_synthetic_control(case_id, operation_id, action, target, value, before, after, deadline))
+
+        def readiness(cli_index, state, grouped=False):
+            profile_id = EXPECTED_CLI_PROFILES[case_id][cli_index - 1]
+            registration = _registration(state, profile_id)
+            if case_id == "C02" and cli_index in (2, 3):
+                profile_id = "b"
+                registration = _registration(state, "b")
+            prefix = f"{case_id}:http:{'group01' if grouped else f'cli{cli_index:02}'}-ready:"
+            if case_id == "L01" and cli_index == 1:
+                failed_poll = _synthetic_health(case_id, prefix + "0001", profile_id, state, password=registration["password"])
+                failed_poll["result"].update(status=None, body_base64=_b64(b""), error="connection refused")
+                operations.append(failed_poll)
+                operation_id = prefix + "0002"
+            else:
+                operation_id = prefix + "0001"
+            operations.append(_synthetic_health(case_id, operation_id, profile_id, state, password=registration["password"]))
+
+        def add_origin_probes(phase, state, number):
+            reg = _registration(state, "s")
+            current_password = reg["password"]
+            for suffix, origin, password in (("old-origin", "https://old.example.test", current_password), ("new-origin", "https://changed.example.test", current_password)):
+                op_id = f"{case_id}:http:{phase}-{suffix}:0001"
+                operations.append(_synthetic_health(case_id, op_id, "s", state, password=password, origin=origin))
+            _ = number
+
+        cli_count = EXPECTED_CHILD_COUNTS[case_id]
+        cli_initial = initial
+        if case_id == "L08":
+            fixture_after = snapshot(0, active={}, port_fixture=True)
+            control(f"{case_id}:control:occupy", "start-port-fixture", None, "127.0.0.1:41001", initial, fixture_after)
+            cli_initial = fixture_after
+        for cli_index in range(1, cli_count + 1):
+            active_after = _synthetic_active_after(case_id, cli_index)
+            current_index = cli_index
+            failed_start = case_id == "L09" and cli_index in (1, 2, 3)
+            after = snapshot(cli_index, active=active_after, failed=failed_start, port_fixture=case_id == "L08")
+            before = cli_initial if cli_index == 1 else snapshot(cli_index - 1, active=_synthetic_active_after(case_id, cli_index - 1), failed=case_id == "L09" and cli_index - 1 in (1, 2, 3), port_fixture=case_id == "L08", config_index_override=cli_index - 1)
+            if case_id in ("L06", "L07") and cli_index == 2:
+                if case_id == "L07":
+                    before = snapshot(1, active={"s": 1})
+                    next(process for process in before["processes"] if process["role"] == "daemon" and process["alive"])["state"] = "T"
+                    after = before
+                else:
+                    before = snapshot(1, active={}, port_fixture=False)
+            if case_id == "L07" and cli_index == 2:
+                after = before
+            if case_id == "L07" and cli_index == 3:
+                before = snapshot(2, active={"s": 1})
+                next(process for process in before["processes"] if process["role"] == "daemon" and process["alive"])["state"] = "T"
+            if case_id == "L10" and cli_index == 2:
+                before = snapshot(1, active={}, replaced=True)
+            if case_id in ("L03", "C03") and cli_index in (1, 2):
+                before = initial
+                after = snapshot(2, active=_synthetic_active_after(case_id, 2))
+            if case_id == "C02" and cli_index == 3:
+                before = snapshot(2, active={"a": 1})
+                after = snapshot(3, active={"a": 1})
+            if case_id in ("P01", "P02") and cli_index == 2 and terminal_fixture is not None:
+                before = snapshot(1, active={"s": 1}, terminal={"pid": terminal_fixture["pid"], "alive": True}, helper_alive=True)
+                after = snapshot(cli_index, active=active_after, terminal={"pid": terminal_fixture["pid"], "alive": False}, helper_alive=False)
+            if case_id in ("P01", "P02") and cli_index == 3 and terminal_fixture is not None:
+                before = snapshot(2, active=_synthetic_active_after(case_id, 2), terminal={"pid": terminal_fixture["pid"], "alive": False}, helper_alive=False)
+                after = snapshot(cli_index, active=active_after, terminal={"pid": terminal_fixture["pid"], "alive": False}, helper_alive=False)
+            expected_code = 1 if cli_index in EXPECTED_NONZERO_CHILDREN.get(case_id, set()) else 0
+            tail = EXPECTED_CLI_TAILS[case_id][cli_index - 1]
+            stopped_output = cli_index in EXPECTED_STOPPED_STATUS.get(case_id, set())
+            stdout = b""
+            stderr = b""
+            if expected_code:
+                error_diagnostics = EXPECTED_ERROR_SUBSTRING[case_id]
+                stderr = "; ".join(error_diagnostics).encode() if isinstance(error_diagnostics, tuple) else error_diagnostics.encode()
+            if not expected_code and tail[-1] in {"start", "restart", "status"}:
+                if stopped_output:
+                    stdout = b"stopped\n"
+                else:
+                    registration = _registration(after, EXPECTED_CLI_PROFILES[case_id][cli_index - 1])
+                    stdout = f"{registration['url']}\n".encode()
+            if case_id in ("L03", "C03") and cli_index in (1, 2):
+                started = 100 + cli_index - 1
+            elif case_id in ("L03", "C03") and cli_index >= 3:
+                started = 112 + (cli_index - 3) * 20
+            else:
+                started = cli_index * 20
+            ended = started + 10
+            profile_id = EXPECTED_CLI_PROFILES[case_id][cli_index - 1]
+            profile = next(item for item in identity["profiles"] if item["id"] == profile_id)
+            cli_record = _synthetic_operation(case_id, f"{case_id}:cli:{cli_index:02}", "cli", profile_id, {"argv": tail, "executable": profile["executable"], "executable_sha256": profile["executable_sha256"], "environment_names": _synthetic_isolation()["environment_names"], "concurrent_group": f"{case_id}:group:01" if case_id in ("L03", "C03") and cli_index in (1, 2) else None}, {"stdout_base64": _b64(stdout), "stderr_base64": _b64(stderr), "exit_code": expected_code, "signal": None, "timed_out": False, "output_limited": False, "started_ms": started, "ended_ms": ended, "elapsed_ms": ended - started}, before, after)
+            operations.append(cli_record)
+            if case_id == "L02" and cli_index == 1:
+                registration = _registration(after, "s")
+                operations.append(_synthetic_health(case_id, "L02:http:no-auth:0001", "s", after, status=401, password=None))
+                operations.append(_synthetic_health(case_id, "L02:http:wrong-auth:0001", "s", after, status=401, password="lifecycle-wrong-password"))
+                readiness(cli_index, after)
+            elif case_id == "L09" and cli_index == 1:
+                operations.append(_synthetic_health(case_id, "L09:http:failed-info:0001", "s", after, status=500, password="lifecycle-old-password"))
+            elif case_id in ("L03", "C03") and cli_index == 1:
+                pass
+            elif case_id in ("L03", "C03") and cli_index == 2:
+                readiness(cli_index, after, grouped=True)
+            elif not expected_code and tail[-1] in ("start", "restart"):
+                readiness(cli_index, after)
+            if case_id == "L06" and cli_index == 1:
+                old = next(item for item in after["processes"] if item["role"] == "daemon" and item["alive"])
+                target = {"pid": old["pid"], "start_identity": old["start_identity"]}
+                killed = snapshot(1, active={})
+                control(f"{case_id}:control:kill", "signal", target, "SIGKILL", after, killed)
+                control(f"{case_id}:control:reap", "wait-exit", target, None, killed, killed, 15000)
+            if case_id == "L07" and cli_index == 1:
+                old = next(item for item in after["processes"] if item["role"] == "daemon" and item["alive"])
+                target = {"pid": old["pid"], "start_identity": old["start_identity"]}
+                stopped_state = snapshot(1, active={"s": 1})
+                next(process for process in stopped_state["processes"] if process["role"] == "daemon" and process["alive"])["state"] = "T"
+                control(f"{case_id}:control:stop", "signal", target, "SIGSTOP", after, stopped_state)
+            if case_id == "L10" and cli_index == 1:
+                old = next(item for item in after["processes"] if item["role"] == "daemon" and item["alive"])
+                target = {"pid": old["pid"], "start_identity": old["start_identity"]}
+                replaced_state = snapshot(1, active={"s": 1}, replaced=True)
+                control(f"{case_id}:control:replace", "replace-registration-id", target, "replaced-fixture", after, replaced_state)
+                stopped_state = snapshot(1, active={})
+                control(f"{case_id}:control:evict", "wait-exit", target, None, replaced_state, stopped_state, 15000)
+            if case_id.startswith("M") and cli_index == 1:
+                add_origin_probes("before", after, int(case_id[1:]))
+            if case_id.startswith("M") and cli_index == 4:
+                add_origin_probes("after", after, int(case_id[1:]))
+                if case_id in ("M03", "M08"):
+                    operations.append(_synthetic_health(case_id, f"{case_id}:http:old-password:0001", "s", after, status=401, password="lifecycle-old-password"))
+            if case_id in ("P01", "P02") and cli_index == 1:
+                registration = _registration(after, "s")
+                session = {"id": f"ses_{case_id.lower()}"}
+                operations.append(_synthetic_http(case_id, f"{case_id}:http:session-create:0001", "s", f"{registration['url']}/api/session", 200, after, after, "lifecycle-old-password", None, json.dumps({"data": session}, separators=(",", ":")).encode(), [], b"{}"))
+                terminal_info = {"id": f"pty_persistent_{900 + int(case_id[-1])}", "title": "lifecycle-fixture", "command": "/bin/sleep", "args": ["300"], "cwd": "/sandbox/cwd", "status": "running", "pid": 900 + int(case_id[-1]), "sessionID": session["id"], "foregroundProcess": None, "size": {"cols": 80, "rows": 24}, "output": {"head": 0, "tail": 0}}
+                terminal_fixture = terminal_info
+                terminal_request = {"command": "/bin/sleep", "args": ["300"], "cwd": "/sandbox/cwd", "title": "lifecycle-fixture", "env": {}, "size": {"cols": 80, "rows": 24}}
+                terminal_body = json.dumps({"data": terminal_info}, separators=(",", ":")).encode()
+                terminal_op = _synthetic_http(case_id, f"{case_id}:http:terminal-create:0001", "s", f"{registration['url']}/api/experimental/session/{session['id']}/terminal", 200, after, after, "lifecycle-old-password", None, terminal_body, [], json.dumps(terminal_request, separators=(",", ":")).encode())
+                operations.append(terminal_op)
+                observed = _synthetic_state(case_id, 1, active={"s": 1}, terminal={"pid": terminal_info["pid"], "alive": True}, helper_alive=True)
+                observed_terminal = next(process for process in observed["processes"] if process["role"] == "terminal" and process["namespace_pid"] == terminal_info["pid"])
+                operations.append(_synthetic_observe(case_id, f"{case_id}:observe:terminal", "processes", {"pid": observed_terminal["pid"], "start_identity": observed_terminal["start_identity"]}, observed))
+            if case_id == "P02" and cli_index == 2:
+                registration = _registration(after, "s")
+                operations.append(_synthetic_http(case_id, "P02:http:terminal-list:0001", "s", f"{registration['url']}/api/experimental/session/ses_p02/terminal", 200, after, after, "lifecycle-old-password", None, b'{"data":[]}'))
+        if case_id in ("L03", "C03"):
+            group_before = initial
+            group_after = snapshot(2, active={"a": 1} if case_id == "C03" else {"s": 1})
+            for operation in operations:
+                if operation["kind"] == "cli" and operation["id"] in (f"{case_id}:cli:01", f"{case_id}:cli:02"):
+                    operation["before"] = group_before
+                    operation["after"] = group_after
+        final = _synthetic_state(case_id, cli_count, active={}, config_index=cli_count, port_fixture=case_id == "L08", terminal={"pid": 900 + int(case_id[-1]), "alive": False} if case_id in ("P01", "P02") else None)
+        pid_namespace, network_namespace = _synthetic_namespace(case_id)
+        cases.append({"id": case_id, "fixture": case_id, "profile_ids": profile_ids, "isolation": {"controller": {"pid": 10, "start_identity": _synthetic_start_identity(case_id, "controller")}, "pid_namespace": pid_namespace, "network_namespace": network_namespace}, "initial": initial, "operations": operations, "final": final})
+
+    cleanup_processes = {}
+    for case in cases:
+        for snapshot in [case["initial"], case["final"], *[item[side] for item in case["operations"] for side in ("before", "after")]]:
+            for process in snapshot["processes"]:
+                cleanup_processes[(process["pid"], process["start_identity"])] = {"pid": process["pid"], "start_identity": process["start_identity"], "stopped": True}
+    cleanup = {"processes": sorted(cleanup_processes.values(), key=lambda item: (item["pid"], item["start_identity"])), "owned_paths": sorted([{"path": f"/sandbox/state/{case_id}", "removed": True} for case_id in SCENARIOS], key=lambda item: item["path"]), "retained_artifacts": [], "complete": True}
+    report = {"schema_version": 1, "task": "M0-R1-CLI-LIFECYCLE", "mode": "run", "status": "complete", "failure_code": None, "identity": identity, "isolation": _synthetic_isolation(), "artifact_manifest": {"path": "/artifacts/manifest.json", "sha256": _sha(manifest_bytes)}, "builds": builds, "cases": cases, "cleanup": cleanup, "limitations": ["raw_capture_only", "semantic_adjudication_required", "thirdparty_transitive_file_content_not_fully_qualified", "linux_source_local_and_dev_compiled_api_only_lifecycle_profile", "other_channels_platforms_and_legacy_protocol_replacement_unqualified", "web_ui_distribution_and_arbitrary_terminal_workloads_unqualified", "rust_cli_parity_unqualified", "full_m0_remains_open"]}
+    return report, manifest
+
+
+def _synthetic_active_after(case_id, index):
+    tables = {
+        "L01": [{"s": 1}, {"s": 1}, {"s": 1}, {}, {}, {}, {"s": 2}, {}],
+        "L02": [{"s": 1}, {}], "L03": [{"s": 1}, {"s": 1}, {"s": 1}, {}],
+        "L04": [{"s": 1}, {"s": 2}, {}], "L05": [{"s": 1}, {}],
+        "L06": [{"s": 1}, {"s": 2}, {}], "L07": [{"s": 1}, {}, {"s": 2}, {}],
+        "L08": [{}], "L09": [{"s": 1}, {"s": 1}, {"s": 1}, {}], "L10": [{"s": 1}, {"s": 2}, {}],
+        "P01": [{"s": 1}, {}, {}], "P02": [{"s": 1}, {"s": 2}, {}],
+        "C01": [{"a": 1}, {"a": 1}, {}], "C02": [{"a": 1}, {"a": 1}, {"a": 1}, {"b": 2}, {}],
+        "C03": [{"a": 1}, {"a": 1}, {}], "C04": [{"s": 1}, {"s": 1, "a": 1}, {"s": 1}, {"s": 1}, {}],
+    }
+    if case_id in tables:
+        return tables[case_id][index - 1]
+    if case_id.startswith("M"):
+        return [{"s": 1}, {}, {}, {"s": 2}, {}][index - 1]
+    if case_id.startswith("N"):
+        return [{"s": 1}, {"s": 1}, {"s": 1}, {}][index - 1]
+    raise AssertionError("unknown synthetic scenario")
+
+
+def _synthetic_state(case_id, index, active=None, config_index=None, failed=False, replaced=False, port_fixture=False, terminal=None, helper_alive=False, stopped=None):
+    active = active if active is not None else ({} if index == 0 else _synthetic_active_after(case_id, index))
+    config_index = index if config_index is None else config_index
+    profiles = EXPECTED_PROFILE_LISTS[case_id]
+    configs = {profile: _synthetic_config(case_id, profile, config_index) for profile in profiles}
+    generations = {}
+    registrations = {}
+    dbs = set()
+    markers = {}
+    for profile in profiles:
+        seen = [generation for step in range(1, index + 1) for seen_profile, generation in _synthetic_active_after(case_id, step).items() if seen_profile == profile]
+        highest = max([active.get(profile, 0), *seen], default=0)
+        for generation in range(1, highest + 1):
+            cfg = _synthetic_config(case_id, profile, 4 if generation == 2 and case_id.startswith("M") else 1)
+            version = "9.8.7" if case_id == "C02" and generation == 1 and profile == "a" else None
+            metadata = _synthetic_case_meta(case_id, profile, generation, cfg, version)
+            generations[(profile, generation)] = metadata
+        if active.get(profile):
+            generation = active[profile]
+            cfg = configs[profile]
+            version = "9.8.7" if case_id == "C02" and generation == 1 else None
+            metadata = _synthetic_case_meta(case_id, profile, generation, cfg, version)
+            if case_id == "L10" and replaced:
+                metadata["id"] = "replaced-fixture"
+            if case_id == "L09" and failed:
+                metadata = _synthetic_case_meta(case_id, profile, generation, FIXTURE_CONFIG)
+            registrations[profile] = metadata
+            generations[(profile, generation)] = metadata
+            dbs.add(profile)
+        if index > 0 and case_id != "L08":
+            dbs.add(profile)
+        if profile == "s":
+            marker = configs[profile].get("env", {}).get("OPENCODE_LIFECYCLE_MARKER") if configs[profile] else None
+            if case_id.startswith("M") and int(case_id[1:]) not in (5, 10):
+                marker = "old"
+            if case_id == "M05" and config_index >= 4:
+                marker = "new"
+            markers[profile] = marker
+    snapshot = _synthetic_snapshot(case_id, configs, active, registrations, generations, dbs, markers, port_fixture, terminal, helper_alive)
+    if case_id == "L05" and index == 0:
+        record = next(item for item in snapshot["registrations"] if item["path"].endswith("service-local.json"))
+        record.update(exists=True, mode=384, bytes_base64=_b64(b"{\n"))
+    return snapshot
+
+
+def _synthetic_operation(case_id, operation_id, kind, profile_id, request, result, before, after):
+    return {"id": operation_id, "kind": kind, "profile_id": profile_id, "request": request, "result": result, "before": before, "after": after}
+
+
+def _synthetic_http(case_id, operation_id, profile_id, route, status, before, after, password, origin=None, body=None, response_headers=None, request_body=b""):
+    headers = []
+    if password is not None:
+        headers.append(["authorization", "Basic " + _b64(f"opencode:{password}".encode())])
+    if origin is not None:
+        headers.append(["origin", origin])
+    headers.sort(key=lambda item: item[0])
+    result_headers = response_headers or []
+    result_headers = sorted(result_headers, key=lambda item: item[0])
+    response_body = body if body is not None else b""
+    result = {"status": status, "headers": result_headers, "body_base64": _b64(response_body), "error": None, "elapsed_ms": 1}
+    request = {"method": "POST" if request_body else "GET", "url": route, "headers": headers, "body_base64": _b64(request_body)}
+    return _synthetic_operation(case_id, operation_id, "http", profile_id, request, result, before, after)
+
+
+def _synthetic_health(case_id, operation_id, profile_id, snapshot, status=200, password="lifecycle-old-password", origin=None):
+    registration = _registration(snapshot, profile_id)
+    if status == 401:
+        return _synthetic_http(case_id, operation_id, profile_id, f"{registration['url']}/api/info", 401, snapshot, snapshot, password, origin, b"", [["www-authenticate", 'Basic realm="Secure Area"']])
+    body = {"version": registration["version"], "pid": registration["pid"], "urls": [registration["url"]], "paths": {"tmp": "/tmp/opencode"}}
+    config_path = "/sandbox/config/service-local.json" if profile_id == "s" else "/sandbox/config/service.json"
+    config_file = next(item for item in snapshot["configs"] if item["path"] == config_path)
+    config = json.loads(base64.b64decode(config_file["bytes_base64"])) if config_file["exists"] else {}
+    response_headers = [["access-control-allow-origin", origin]] if origin is not None and origin in config.get("cors", []) else []
+    return _synthetic_http(case_id, operation_id, profile_id, f"{registration['url']}/api/info", status, snapshot, snapshot, password, origin, json.dumps(body, separators=(",", ":")).encode(), response_headers)
+
+
+def _synthetic_control(case_id, operation_id, action, target, value, before, after, deadline=0):
+    request = {"action": action, "target": target, "value": value, "deadline_ms": deadline}
+    result = {"applied": True, "error": None, "elapsed_ms": 1}
+    return _synthetic_operation(case_id, operation_id, "control", None, request, result, before, after)
+
+
+def _synthetic_observe(case_id, operation_id, subject, target, snapshot):
+    request = {"subject": subject, "target": target}
+    result = {"observed": snapshot, "error": None, "elapsed_ms": 1}
+    return _synthetic_operation(case_id, operation_id, "observe", None, request, result, snapshot, snapshot)
 
 
 class IndependentScenarioOracle(unittest.TestCase):
@@ -1059,7 +1725,10 @@ class SavedEvidenceContract(unittest.TestCase):
 
     def test_build_report_and_artifact_manifest(self):
         _, report = self._report("OPENCODE_M0R1_LIFECYCLE_BUILD_REPORT", "build")
-        manifest_path = self._path("OPENCODE_M0R1_LIFECYCLE_ARTIFACT_MANIFEST")
+        output = Path(os.environ["OPENCODE_M0R1_LIFECYCLE_BUILD_OUTPUT_ROOT"])
+        self.assertTrue(output.is_absolute())
+        manifest_path = output / "manifest.json"
+        self.assertTrue(manifest_path.is_file())
         manifest, raw = _decode_json(manifest_path)
         self.assertEqual(raw, json.dumps(manifest, ensure_ascii=False, indent=2).encode() + b"\n")
         self.assertEqual(report["cases"], [])
@@ -1077,7 +1746,6 @@ class SavedEvidenceContract(unittest.TestCase):
         self.assertEqual(report["identity"]["identity_manifest"], self._report("OPENCODE_M0R1_LIFECYCLE_PREFLIGHT_REPORT", "preflight")[1]["identity"]["identity_manifest"])
         self.assertEqual(report["artifact_manifest"], {"path": str(manifest_path), "sha256": _sha(raw)})
         self.assertEqual(Path(manifest_path).stat().st_mode & 0o777, 0o600)
-        output = Path(os.environ["OPENCODE_M0R1_LIFECYCLE_BUILD_OUTPUT_ROOT"])
         self.assertEqual(manifest_path, output / "manifest.json")
         self.assertEqual(sorted(item.name for item in output.iterdir()), ["a", "b", "manifest.json"])
         self.assertEqual(sorted(item.name for item in (output / "a").iterdir()), ["opencode"])
@@ -1100,11 +1768,13 @@ class SavedEvidenceContract(unittest.TestCase):
 
     def test_run_report_has_full_ordered_capture(self):
         _, report = self._report("OPENCODE_M0R1_LIFECYCLE_REPORT", "run")
-        _validate_capture(report)
-        _check_runtime_scenarios(report["cases"])
         self.assertEqual([b["id"] for b in report["builds"]], ["BUILD:a", "BUILD:b"])
         manifest_path = self._path("OPENCODE_M0R1_LIFECYCLE_ARTIFACT_MANIFEST")
         manifest, manifest_raw = _decode_json(manifest_path)
+        published_manifest = Path(os.environ["OPENCODE_M0R1_LIFECYCLE_BUILD_OUTPUT_ROOT"]) / "manifest.json"
+        self.assertTrue(published_manifest.is_file())
+        self.assertEqual(manifest_raw, published_manifest.read_bytes())
+        _validate_run_report(report, manifest)
         self.assertEqual(report["artifact_manifest"], {"path": str(manifest_path), "sha256": _sha(manifest_raw)})
         self.assertEqual(report["builds"], manifest["builds"])
         self.assertEqual(report["cleanup"]["retained_artifacts"], [])
@@ -1117,7 +1787,7 @@ class SavedEvidenceContract(unittest.TestCase):
         self.assertTrue(all(case["operations"] for case in report["cases"]))
         for case in report["cases"]:
             self.assertEqual(case["fixture"], case["id"])
-            self.assertEqual(case["profile_ids"], sorted(set(case["profile_ids"])))
+            self.assertEqual(case["profile_ids"], EXPECTED_PROFILE_LISTS[case["id"]])
             operation_ids = [operation["id"] for operation in case["operations"]]
             self.assertEqual(len(operation_ids), len(set(operation_ids)))
             cli_ids = [operation["id"] for operation in case["operations"] if operation["kind"] == "cli"]
@@ -1158,27 +1828,61 @@ class SavedEvidenceContract(unittest.TestCase):
         self.assertEqual(re.fullmatch(r"[0-9a-f]{64}", _sha(b"oracle")) is not None, True)
 
     def test_synthetic_complete_capture_and_mutations(self):
-        valid = _synthetic_capture()
-        _validate_capture(valid)
+        valid, manifest = _synthetic_run_report()
+        _validate_run_report(valid, manifest)
         mutations = []
-        missing = _synthetic_capture()
+        missing = json.loads(json.dumps(valid))
         missing["cases"].pop(4)
         mutations.append(missing)
-        reordered = _synthetic_capture()
+        reordered = json.loads(json.dumps(valid))
         reordered["cases"][0], reordered["cases"][1] = reordered["cases"][1], reordered["cases"][0]
         mutations.append(reordered)
-        unknown = _synthetic_capture()
+        unknown = json.loads(json.dumps(valid))
         unknown["cases"][0]["id"] = "L00"
         mutations.append(unknown)
-        false_success = _synthetic_capture()
+        false_success = json.loads(json.dumps(valid))
         false_success["cases"][0]["operations"][0]["result"]["exit_code"] = 1
         mutations.append(false_success)
-        incomplete = _synthetic_capture()
+        incomplete = json.loads(json.dumps(valid))
         incomplete["cleanup"]["processes"].append({"stopped": False})
         mutations.append(incomplete)
+        malformed_healthy_registration = json.loads(json.dumps(valid))
+        l05_start = _cli(next(case for case in malformed_healthy_registration["cases"] if case["id"] == "L05"), 1)
+        next(item for item in l05_start["after"]["registrations"] if item["path"].endswith("service-local.json")).update(bytes_base64=_b64(b"{\n"))
+        mutations.append(malformed_healthy_registration)
+        missing_required_registration = json.loads(json.dumps(valid))
+        l01_start = _cli(next(case for case in missing_required_registration["cases"] if case["id"] == "L01"), 1)
+        next(item for item in l01_start["after"]["registrations"] if item["path"].endswith("service-local.json")).update(exists=False, mode=None, bytes_base64=None)
+        mutations.append(missing_required_registration)
+        failed_health_auth = json.loads(json.dumps(valid))
+        next(operation for operation in next(case for case in failed_health_auth["cases"] if case["id"] == "L09")["operations"] if operation["id"] == "L09:http:failed-info:0001")["request"]["headers"] = []
+        mutations.append(failed_health_auth)
+        relocated_cli_start = json.loads(json.dumps(valid))
+        l03 = next(case for case in relocated_cli_start["cases"] if case["id"] == "L03")
+        _cli(l03, 3)["result"].update(started_ms=60, ended_ms=70, elapsed_ms=10)
+        mutations.append(relocated_cli_start)
+        early_c03_followup = json.loads(json.dumps(valid))
+        c03 = next(case for case in early_c03_followup["cases"] if case["id"] == "C03")
+        _cli(c03, 3)["result"].update(started_ms=60, ended_ms=70, elapsed_ms=10)
+        mutations.append(early_c03_followup)
+        wrong_namespace_pid = json.loads(json.dumps(valid))
+        l09_start = _cli(next(case for case in wrong_namespace_pid["cases"] if case["id"] == "L09"), 1)
+        record = next(item for item in l09_start["after"]["registrations"] if item["path"].endswith("service-local.json"))
+        value = json.loads(base64.b64decode(record["bytes_base64"]))
+        value["pid"] += 1
+        record["bytes_base64"] = _b64(json.dumps(value, separators=(",", ":")).encode() + b"\n")
+        mutations.append(wrong_namespace_pid)
+        stopped_generation_lost = json.loads(json.dumps(valid))
+        l07 = next(case for case in stopped_generation_lost["cases"] if case["id"] == "L07")
+        old_target = next(operation for operation in l07["operations"] if operation["kind"] == "control")["request"]["target"]
+        old_after = _cli(l07, 3)["after"]["processes"]
+        old_process = next(process for process in old_after if process["pid"] == old_target["pid"] and process["start_identity"] == old_target["start_identity"])
+        old_process["alive"] = True
+        old_process["state"] = "T"
+        mutations.append(stopped_generation_lost)
         for mutant in mutations:
             with self.assertRaises(AssertionError):
-                _validate_capture(mutant)
+                _validate_run_report(mutant, manifest)
 
     def test_synthetic_same_size_artifact_corruption_is_detected(self):
         original = b"synthetic-compiled-artifact-fixture"
@@ -1315,7 +2019,7 @@ class SavedEvidenceContract(unittest.TestCase):
         _check_marker([{"role": "daemon", "alive": True, "marker": "old"}], "old")
         with self.assertRaises(AssertionError):
             _check_marker([{"role": "daemon", "alive": True, "marker": "wrong"}], "old")
-        terminal = {"status": "running", "pid": 22, "id": "pty_persistent_22", "command": "/bin/sleep", "args": ["300"], "cwd": "/sandbox/cwd", "sessionID": "ses_example"}
+        terminal = {"id": "pty_persistent_22", "title": "lifecycle-fixture", "command": "/bin/sleep", "args": ["300"], "cwd": "/sandbox/cwd", "status": "running", "pid": 22, "sessionID": "ses_example", "foregroundProcess": None, "size": {"cols": 80, "rows": 24}, "output": {"head": 0, "tail": 0}}
         _check_terminal(terminal, "ses_example")
         mutant = dict(terminal, status="exited")
         with self.assertRaises(AssertionError):
@@ -1325,26 +2029,77 @@ class SavedEvidenceContract(unittest.TestCase):
         _check_election("L03:group:01", starts)
         with self.assertRaises(AssertionError):
             _check_election("L03:group:01", [starts[0], dict(starts[1], started_ms=5)])
-        prefix = _synthetic_capture()
+        baseline, manifest = _synthetic_run_report()
+        prefix = json.loads(json.dumps(baseline))
         prefix["cases"][0]["operations"][0]["id"] = "L01:cli:02"
         with self.assertRaises(AssertionError):
-            _validate_capture(prefix)
-        timed = _synthetic_capture()
+            _validate_run_report(prefix, manifest)
+        timed = json.loads(json.dumps(baseline))
         timed["cases"][0]["operations"][0]["result"]["elapsed_ms"] = 180001
         with self.assertRaises(AssertionError):
-            _validate_capture(timed)
-        unclean = _synthetic_capture()
+            _validate_run_report(timed, manifest)
+        unclean = json.loads(json.dumps(baseline))
         unclean["cleanup"]["owned_paths"].append({"removed": False})
         with self.assertRaises(AssertionError):
-            _validate_capture(unclean)
+            _validate_run_report(unclean, manifest)
+
+        missing_profile = json.loads(json.dumps(baseline))
+        missing_profile["cases"][31]["profile_ids"] = ["a", "s"]
+        with self.assertRaises(AssertionError):
+            _validate_run_report(missing_profile, manifest)
+        unknown_operation = json.loads(json.dumps(baseline))
+        unknown_operation["cases"][0]["operations"][0]["unexpected"] = True
+        with self.assertRaises(AssertionError):
+            _validate_run_report(unknown_operation, manifest)
+        auth = json.loads(json.dumps(baseline))
+        next(op for op in auth["cases"][1]["operations"] if op["id"] == "L02:http:no-auth:0001")["request"]["headers"].append(["authorization", "Basic leak"])
+        with self.assertRaises(AssertionError):
+            _validate_run_report(auth, manifest)
+        cors = json.loads(json.dumps(baseline))
+        next(op for op in cors["cases"][13]["operations"] if op["id"] == "M04:http:after-new-origin:0001")["result"]["headers"].clear()
+        with self.assertRaises(AssertionError):
+            _validate_run_report(cors, manifest)
+        pty = json.loads(json.dumps(baseline))
+        terminal_op = next(op for op in pty["cases"][26]["operations"] if op["id"] == "P01:http:terminal-create:0001")
+        terminal = json.loads(base64.b64decode(terminal_op["result"]["body_base64"]))
+        terminal["data"]["status"] = "exited"
+        terminal_op["result"]["body_base64"] = _b64(json.dumps(terminal, separators=(",", ":")).encode())
+        with self.assertRaises(AssertionError):
+            _validate_run_report(pty, manifest)
+        pty_host_namespace_mixup = json.loads(json.dumps(baseline))
+        pty_observation = next(op for op in pty_host_namespace_mixup["cases"][26]["operations"] if op["kind"] == "observe")
+        pty_observation["request"]["target"]["pid"] = 901
+        with self.assertRaises(AssertionError):
+            _validate_run_report(pty_host_namespace_mixup, manifest)
+        unrelated_config_change = json.loads(json.dumps(baseline))
+        m01 = next(case for case in unrelated_config_change["cases"] if case["id"] == "M01")
+        mutation_operation = _cli(m01, 2)
+        config_file = next(item for item in mutation_operation["after"]["configs"] if item["path"] == "/sandbox/config/service-local.json")
+        config_value = json.loads(base64.b64decode(config_file["bytes_base64"]))
+        config_value["port"] = 41002
+        config_file["bytes_base64"] = _b64(json.dumps(config_value, indent=2).encode() + b"\n")
+        with self.assertRaises(AssertionError):
+            _validate_run_report(unrelated_config_change, manifest)
+        missing_marker_change = json.loads(json.dumps(baseline))
+        m05 = next(case for case in missing_marker_change["cases"] if case["id"] == "M05")
+        process = next(proc for proc in _cli(m05, 4)["after"]["processes"] if proc["role"] == "daemon" and proc["alive"])
+        process["marker"] = "old"
+        with self.assertRaises(AssertionError):
+            _validate_run_report(missing_marker_change, manifest)
+        election = json.loads(json.dumps(baseline))
+        cli_two = next(op for op in election["cases"][2]["operations"] if op["id"] == "L03:cli:02")
+        cli_two["result"]["started_ms"] = cli_two["result"]["ended_ms"]
+        cli_two["result"]["elapsed_ms"] = 0
+        with self.assertRaises(AssertionError):
+            _validate_run_report(election, manifest)
 
         paths = ["/sandbox/config/opencode.json", "/sandbox/config/service-local.json", "/sandbox/config/service.json"]
         registration_paths = ["/sandbox/xdg/state/opencode/service-local.json", "/sandbox/xdg/state/opencode/service.json"]
         file_records = lambda values: [{"path": path, "exists": False, "mode": None, "bytes_base64": None} for path in values]
-        process = {"pid": 10, "start_identity": "start-identity", "parent_pid": 1, "namespace_pid": 10, "pid_namespace": "pid:[10]", "nspid": [10], "role": "daemon", "alive": True, "state": "S", "executable": "/path/opencode", "argv": ["service", "start"], "marker": "old"}
+        process = {"pid": 10, "start_identity": "123456", "parent_pid": 1, "namespace_pid": 10, "pid_namespace": "pid:[10]", "nspid": [10], "role": "daemon", "alive": True, "state": "S", "executable": "/path/opencode", "argv": ["service", "start"], "marker": "old"}
         snapshot = {
             "configs": file_records(paths), "registrations": file_records(registration_paths),
-            "temporaries": file_records(sorted(paths + [f"{path}.tmp" for path in paths])),
+            "temporaries": file_records(sorted([f"{path}.tmp" for path in paths])),
             "registration_temporaries": [],
             "databases": [{"path": path, "exists": False} for path in sorted([f"/sandbox/xdg/data/opencode/{name}{suffix}" for name in ("opencode-local.db", "opencode.db") for suffix in ("", "-shm", "-wal")])],
             "processes": [process], "listeners": [],
@@ -1352,6 +2107,10 @@ class SavedEvidenceContract(unittest.TestCase):
         _check_snapshot(snapshot)
         mutant = json.loads(json.dumps(snapshot))
         mutant["processes"][0]["pid_namespace"] = "pid:broken"
+        with self.assertRaises(AssertionError):
+            _check_snapshot(mutant)
+        mutant = json.loads(json.dumps(snapshot))
+        mutant["processes"][0]["start_identity"] = "not-kernel-ticks"
         with self.assertRaises(AssertionError):
             _check_snapshot(mutant)
         mutant = json.loads(json.dumps(snapshot))

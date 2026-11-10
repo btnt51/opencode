@@ -1,6 +1,7 @@
 import { accessSync, constants, lstatSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs"
 import { dirname, isAbsolute, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
+import { artifactOutput, artifacts } from "./artifacts"
 import { Failure } from "./identity"
 import { configuration, derive, hash, values } from "./configuration"
 
@@ -43,22 +44,23 @@ export async function run() {
           if (dirname(path) === path) break
         }
         const metadata = statSync(output)
-        if (metadata.uid !== process.getuid!() || (metadata.mode & 0o777) !== 0o700 || readdirSync(output).length || realpathSync(output) === realpathSync(baseline) || realpathSync(output).startsWith(realpathSync(baseline) + "/")) throw new Failure("configuration_invalid")
+        if (metadata.uid !== process.getuid!() || (metadata.mode & 0o7777) !== 0o700 || readdirSync(output).length || realpathSync(output) === realpathSync(baseline) || realpathSync(output).startsWith(realpathSync(baseline) + "/")) throw new Failure("configuration_invalid")
       } catch { throw new Failure("configuration_invalid") }
     }
     const artifactSHA = mode === "run" ? process.env.OPENCODE_M0R1_LIFECYCLE_ARTIFACT_MANIFEST_SHA256 : null
     if (mode === "run" && !artifactSHA) throw new Failure("configuration_missing")
     if (artifactSHA && !/^[0-9a-f]{64}$/.test(artifactSHA)) throw new Failure("configuration_invalid")
     const artifactBytes = artifactPath ? readFileSync(artifactPath) : null
-    // Run derives normalized build configuration against the frozen artifact output root.
-    const buildRoot = output ?? dirname(artifactPath!)
+    // This sibling path is used only for output-independent identity normalization.
     const derived = (() => {
-      try { return derive(baseline, buildRoot) } catch (error) { throw error instanceof Failure ? error : new Failure("identity_unverified") }
+      try { return derive(baseline, output ?? join(dirname(baseline), ".opencode-lifecycle-output")) } catch (error) { throw error instanceof Failure ? error : new Failure("identity_unverified") }
     })()
     const identityBytes = readFileSync(identityPath)
     try {
       if (JSON.stringify(JSON.parse(identityBytes.toString())) !== JSON.stringify(derived.frozen)) throw new Failure("identity_unverified")
     } catch { throw new Failure("identity_unverified") }
+    if (artifactBytes && hash(artifactBytes) !== artifactSHA) throw new Failure("artifact_unverified")
+    const buildRoot = output ?? artifactOutput(artifactBytes!)
     const profiles = [
       { id: "s", execution: "source", cli_name: "opencode", version: "local", channel: "local", artifact: "cli", conditions: "bun-default", preload: ["@opentui/solid/preload"], defines: [], executable: derived.source.bun.path, executable_sha256: derived.source.bun.sha256, entrypoint: join(baseline, "packages/cli/src/index.ts") },
       ...(["a", "b"] as const).map((id) => ({ id, execution: "compiled", cli_name: "opencode", version: id === "a" ? "9.8.7" : "9.8.8", channel: "dev", artifact: "cli", conditions: "bun-default", preload: [], defines: values(id === "a" ? "9.8.7" : "9.8.8"), executable: join(buildRoot, id, "opencode"), executable_sha256: null as string | null, entrypoint: null })),
@@ -68,18 +70,13 @@ export async function run() {
       resolved_dependencies: derived.source.resolved_dependencies, native_inputs: derived.native_inputs,
       identity_manifest: { path: identityPath, sha256: hash(identityBytes) }, build_configuration_sha256: derived.build_configuration_sha256, profiles, verified: true }
     if (artifactBytes) {
-      if (hash(artifactBytes) !== artifactSHA) throw new Failure("artifact_unverified")
-      try {
-        const manifest = JSON.parse(artifactBytes.toString())
-        if (manifest.schema_version !== 1 || manifest.task !== report.task || manifest.baseline_commit !== derived.source.baseline_commit || manifest.identity_manifest_sha256 !== hash(identityBytes) || manifest.build_configuration_sha256 !== derived.build_configuration_sha256 || manifest.builds.length !== 2) throw new Failure("artifact_unverified")
-        for (const [index, id] of ["a", "b"].entries()) {
-          const build = manifest.builds[index]
-          if (build.id !== `BUILD:${id}` || build.profile_id !== id || build.status !== "complete" || build.artifact.path !== profiles[index + 1]!.executable || !statSync(build.artifact.path).isFile() || (statSync(build.artifact.path).mode & 0o777) !== 0o755 || hash(readFileSync(build.artifact.path)) !== build.artifact.sha256) throw new Failure("artifact_unverified")
-          profiles[index + 1]!.executable_sha256 = build.artifact.sha256
-        }
-        report.artifact_manifest = { path: artifactPath, sha256: artifactSHA }
-        report.builds = manifest.builds
-      } catch { throw new Failure("artifact_unverified") }
+      const builds = await artifacts(artifactBytes, baseline, hash(identityBytes), derived.build_configuration_sha256, derived.records)
+      for (const [index, build] of builds.entries()) {
+        profiles[index + 1]!.executable = build.artifact.path
+        profiles[index + 1]!.executable_sha256 = build.artifact.sha256
+      }
+      report.artifact_manifest = { path: artifactPath, sha256: artifactSHA }
+      report.builds = builds
     }
     const home = process.env.HOME
     if (!home || !isAbsolute(home) || home === "/") throw new Failure("isolation_unavailable")
