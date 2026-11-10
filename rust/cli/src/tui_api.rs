@@ -261,6 +261,130 @@ async fn rpc(state: &Arc<State>, mut value: Value) -> Result<Value, u16> {
         _ => 400,
     })
 }
+fn projection_rows(db: &Connection, sql: &str, sid: &str) -> Result<Vec<Value>, ()> {
+    let mut statement = db.prepare(sql).map_err(|_| ())?;
+    let rows = statement
+        .query_map([sid], |row| {
+            Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
+        })
+        .map_err(|_| ())?;
+    rows.map(|row| {
+        let (id, raw) = row.map_err(|_| ())?;
+        let value: Value = serde_json::from_str(&raw).map_err(|_| ())?;
+        if value["id"].as_str() != Some(id.as_str()) {
+            return Err(());
+        }
+        Ok(value)
+    })
+    .collect()
+}
+
+fn preserved_time(value: &Value) -> Option<Value> {
+    value
+        .as_f64()
+        .filter(|time| time.is_finite() && *time >= 0.0)
+        .map(|_| value.clone())
+}
+
+// Native order is authoritative; assistant ordinal mapping is safe only when
+// every preserved assistant has a matching committed text span in that order.
+fn reconcile_history(
+    native: &Value,
+    projected: &[Value],
+    admissions: &[Value],
+    session: &Value,
+) -> Result<Vec<Value>, ()> {
+    let messages = native["messages"].as_array().ok_or(())?;
+    let assistants = projected
+        .iter()
+        .filter(|message| message["type"] == "assistant")
+        .collect::<Vec<_>>();
+    let native_assistants = messages
+        .iter()
+        .filter(|message| message["role"] == "assistant")
+        .collect::<Vec<_>>();
+    if assistants.len() != native_assistants.len() {
+        return Err(());
+    }
+    for (native, projected) in native_assistants.iter().zip(&assistants) {
+        let text = native["content"].as_str().ok_or(())?;
+        let content = projected["content"].as_array().ok_or(())?;
+        if content.len() != 1
+            || content[0]["type"] != "text"
+            || content[0]["text"] != text
+            || projected["finish"] != "stop"
+            || preserved_time(&projected["time"]["created"]).is_none()
+            || preserved_time(&projected["time"]["completed"]).is_none()
+            || native
+                .get("tool_calls")
+                .is_some_and(|calls| calls.as_array().is_none_or(|calls| !calls.is_empty()))
+        {
+            return Err(());
+        }
+    }
+    let mut assistant = 0;
+    let mut ids = std::collections::HashSet::new();
+    let mut result = Vec::with_capacity(messages.len());
+    for message in messages {
+        let value = match message["role"].as_str() {
+            Some("assistant") => {
+                let value = assistants[assistant].clone();
+                assistant += 1;
+                value
+            }
+            Some("user") => {
+                let id = message["itemID"]
+                    .as_str()
+                    .filter(|id| !id.is_empty())
+                    .ok_or(())?;
+                let text = message["content"].as_str().ok_or(())?;
+                let existing = projected.iter().find(|value| value["id"] == id);
+                if existing.is_some_and(|value| value["type"] != "user" || value["text"] != text) {
+                    return Err(());
+                }
+                let admission = admissions.iter().find(|value| value["id"] == id);
+                if admission.is_some_and(|value| {
+                    value["sessionID"] != session["id"]
+                        || value["type"] != "user"
+                        || value["payload"]["text"] != text
+                }) {
+                    return Err(());
+                }
+                let created = existing
+                    .and_then(|value| preserved_time(&value["time"]["created"]))
+                    .or_else(|| {
+                        admission.and_then(|value| preserved_time(&value["time"]["created"]))
+                    })
+                    .or_else(|| {
+                        assistants
+                            .get(assistant)
+                            .and_then(|value| preserved_time(&value["time"]["created"]))
+                    })
+                    .or_else(|| preserved_time(&session["time"]["created"]))
+                    .ok_or(())?;
+                let mut value = existing
+                    .cloned()
+                    .unwrap_or_else(|| json!({"id":id,"type":"user","text":text}));
+                value["time"]["created"] = created;
+                value
+            }
+            _ => return Err(()),
+        };
+        let id = value["id"].as_str().filter(|id| !id.is_empty()).ok_or(())?;
+        if !ids.insert(id.to_owned()) {
+            return Err(());
+        }
+        result.push(value);
+    }
+    if projected
+        .iter()
+        .any(|value| value["id"].as_str().is_none_or(|id| !ids.contains(id)))
+    {
+        return Err(());
+    }
+    Ok(result)
+}
+
 fn basic(token: &str) -> String {
     const TABLE: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     let input = format!("opencode:{token}").into_bytes();
@@ -559,24 +683,40 @@ async fn session_route(
         ("GET", "message") => {
             let params = reqwest::Url::parse(&format!("http://localhost/?{query}")).unwrap();
             let order = params.query_pairs().find(|(key, _)| key == "order");
-            let sql = match order.as_ref().map(|(_, value)| value.as_ref()) {
-                Some("asc") => "SELECT data FROM tui_messages WHERE session=? ORDER BY rowid ASC",
-                None | Some("desc") => {
-                    "SELECT data FROM tui_messages WHERE session=? ORDER BY rowid DESC"
-                }
+            let descending = match order.as_ref().map(|(_, value)| value.as_ref()) {
+                Some("asc") => false,
+                None | Some("desc") => true,
                 _ => return failure(400, "Invalid message order"),
             };
-            let db = api.db.lock().unwrap();
-            let Ok(mut stmt) = db.prepare(sql) else {
-                return failure(503, "Storage unavailable");
+            let native = match rpc(state, json!({"op":"session.history","sessionID":sid})).await {
+                Ok(native) => native,
+                Err(status) => return failure(status, "History unavailable"),
             };
-            let Ok(rows) = stmt.query_map([sid], |r| r.get::<_, String>(0)) else {
-                return failure(503, "Storage unavailable");
+            let snapshot = {
+                let db = api.db.lock().unwrap();
+                projection_rows(
+                    &db,
+                    "SELECT id,data FROM tui_messages WHERE session=? ORDER BY rowid",
+                    sid,
+                )
+                .and_then(|messages| {
+                    projection_rows(
+                        &db,
+                        "SELECT id,data FROM tui_items WHERE session=? ORDER BY rowid",
+                        sid,
+                    )
+                    .map(|admissions| (messages, admissions))
+                })
             };
-            let data = rows
-                .filter_map(Result::ok)
-                .filter_map(|r| serde_json::from_str::<Value>(&r).ok())
-                .collect::<Vec<_>>();
+            let data = snapshot.and_then(|(messages, admissions)| {
+                reconcile_history(&native, &messages, &admissions, &session)
+            });
+            let Ok(mut data) = data else {
+                return failure(503, "History unavailable");
+            };
+            if descending {
+                data.reverse();
+            }
             reply(200, json!({"data":data,"cursor":{}}))
         }
         ("GET", "inbox") => {

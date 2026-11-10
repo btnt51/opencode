@@ -71,6 +71,9 @@ Rust server/agent и TUI. Отдельная проверка с OpenRouter ис
 ## Приёмка текстового профиля
 
 TUI-1–4 приняты по [акту](rust-tui-mvp-status.md). Полный текущий corpus10/10,
-release reopen PASS, live OpenRouter PASS. Это не завершение M0–M8. Следующая
-атомарная задача — восстановить неполные UI-проекции ранних native профилей,
-сохранив сообщения и ранее выданные IDs.
+release reopen PASS, live OpenRouter PASS. Это не завершение M0–M8. Совместимость ранних профилей принята отдельно по акту HR1–4 ниже.
+
+## Совместимость ранних профилей
+
+[HR1–4 приняты](rust-tui-history-repair-status.md): полный corpus13/13, release3/3.
+Основная история не переписывается. Неизвестные assistant IDs не подменяются.
