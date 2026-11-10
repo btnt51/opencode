@@ -32,6 +32,8 @@ def proc(pid):
 class Scenario:
     def __init__(self,identifier,profiles,report,supervisor,command,state,env,run_deadline):
         self.id=identifier;self.profiles={item['id']:item for item in report['identity']['profiles']}
+        self.source_preload=next((item['realpath'] for item in report['identity']['resolved_dependencies'] if item['specifier']=='@opentui/solid/preload' and item['from']==str(Path(report['identity']['baseline_root'])/'packages/cli')),None)
+        if self.source_preload is None:raise Failure('identity_unverified')
         self.supervisor=supervisor;self.seen={};self.cli_pids=set();self.fixture_pids=set();self.controller=None
         self.namespace=None;self.network=None;self.cli_number=0;self.operations=[];self.buffer=bytearray();self.stderr=bytearray()
         self.epoch=time.monotonic();self.deadline=min(self.epoch+600,run_deadline);self.attempted=False;self.pending=[]
@@ -179,7 +181,7 @@ class Scenario:
         before=self.snapshot()
         group=self.id+':group:01' if concurrent else None
         failure=None
-        try:results=self.rpc(dict(action='cli',members=[dict(profile=self.profiles[profile],argv=argv) for profile,argv in members],epoch=self.epoch))
+        try:results=self.rpc(dict(action='cli',members=[dict(profile=self.profiles[profile],argv=argv,preload=self.source_preload if profile=='s' else None) for profile,argv in members],epoch=self.epoch))
         except Failure as caught:
             failure=caught;ended=int((time.monotonic()-self.epoch)*1000)
             results=[dict(stdout_base64=encoded(item['streams'][0]),stderr_base64=encoded(item['streams'][1]),exit_code=None,signal=None,timed_out=str(caught)=='capture_timeout',output_limited=False,started_ms=item['started'],ended_ms=ended,elapsed_ms=ended-item['started']) for item in self.pending]

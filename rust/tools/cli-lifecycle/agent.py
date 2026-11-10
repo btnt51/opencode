@@ -31,7 +31,7 @@ def cli(request):
     for member_index,member in enumerate(request['members']):
         profile=member['profile']
         command=[profile['executable']]
-        if profile['id']=='s':command+=['--no-env-file','--preload','@opentui/solid/preload',profile['entrypoint']]
+        if profile['id']=='s':command+=['--no-env-file','--preload',member['preload'],profile['entrypoint']]
         started=int((time.monotonic()-epoch)*1000)
         child=subprocess.Popen(command+member['argv'],env=dict(os.environ),cwd='/sandbox/cwd',stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
         item=dict(child=child,started=started,ended=None,streams=[bytearray(),bytearray()],timed_out=False,output_limited=False)

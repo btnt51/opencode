@@ -306,7 +306,7 @@ def main(request):
                 report['isolation']['mounts']['writable']=sorted(set(report['isolation']['mounts']['writable'])|{request['output']})
                 result+=['--bind',str(state/'build'),request['output'],'--ro-bind',str(state/'sources.json'),'/inputs/sources.json']
             if runtime:
-                source_configs=[(projection/'packages/cli/bunfig.toml','/sandbox/cwd/bunfig.toml'),(projection/'packages/cli/tsconfig.json','/sandbox/cwd/tsconfig.json'),(baseline/'packages/cli/node_modules','/sandbox/cwd/node_modules')]
+                source_configs=[(projection/'packages/cli/bunfig.toml','/sandbox/cwd/bunfig.toml'),(projection/'packages/cli/tsconfig.json','/sandbox/cwd/tsconfig.json'),(state/'dependency-alias','/sandbox/cwd/node_modules')]
                 for source,target in source_configs:result+=['--ro-bind',str(source),target]
                 report['isolation']['mounts']['readonly']=sorted(set(report['isolation']['mounts']['readonly'])|{target for _,target in source_configs})
             return result+['--chdir','/sandbox/cwd','--remount-ro','/']
@@ -335,6 +335,12 @@ def main(request):
         report['isolation']['uid_preserved']=measured.get('uid_preserved') is True
         if not all(row['status']=='pass' for row in report['isolation']['controls']):raise Failure('isolation_failed')
         if report['mode']=='run':
+            # Relocating raw node_modules breaks its relative package-store links.
+            # Point each private lookup entry at its original read-only location;
+            # the ordinary bunfig preload also needs this on daemon self-reexec.
+            alias=state/'dependency-alias';alias.mkdir()
+            for entry in sorted((baseline/'packages/cli/node_modules').iterdir(),key=lambda path:path.name):
+                (alias/entry.name).symlink_to(entry)
             spec=importlib.util.spec_from_file_location('lifecycle_capture',controller_dir/'capture.py')
             capture=importlib.util.module_from_spec(spec);spec.loader.exec_module(capture)
             capture.run(report,supervisor,command,state,env,Failure)
