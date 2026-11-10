@@ -1,50 +1,36 @@
-# M0-R1 CLI lifecycle — runtime capture ready
+# M0-R1 CLI lifecycle — v1.5 correction in progress
 
-The service channel reference profile remains accepted in continuation68ea4595c8
-and root2c2f482f14. Authentic offline lifecycle builds were accepted as preparation
-in continuationd91e260c12/rootcc173dd543; both original binaries and manifest are
-unchanged. Full CLI/M0 and the Rust+JS-plugin migration remain open.
+The original Rust+JS-plugin migration, full CLI and M0 remain open. Work stays
+inside the current CLI lifecycle block. Build preparation remains accepted;
+its genuine source/compiled artifacts and identity are unchanged.
 
-The settled v1.4 contract fixes32 scenarios/130 CLI children across source-local
-and dev-compiled9.8.7/9.8.8 profiles. The implementation now includes a persistent
-private scenario agent, host-visible generation/namespace/snapshot capture,
-closed nested artifact validation and complete L/M/N/P/C orchestration.
+The first complete v1.4 capture, RUN-r3, executed all32 scenarios/130 CLI children
+and102 HTTP observations in1346.314 seconds. Actual profiles were source-local
+and dev-compiled9.8.7/9.8.8. Raw operational status was complete, but independent
+validation passed15/16: semantic acceptance has NOT been granted.
 
-Root strict type checks, lint, Python AST and canonical bun run check passed.
-Independent preparation suite passed15/15, no skips: the full synthetic positive
-and corrupted-report mutants use the same validator as genuine evidence. Early
-synthetic failures and two analyst root-problem rechecks remain archived under
-qualification; requirements were not weakened. Public clarifications are saved
-in rust-m0r1-lifecycle-profile-order.md and
-rust-m0r1-lifecycle-runtime-clarifications.md.
+Independent same-host cleanup audit confirmed2302 paths and349 generations gone.
+The separate observer matched all32 controllers and131 critical generations;
+no mapping failures or observer errors. All7908 source records,3897 consumed/
+resolved/native files, compiled binaries and manifest remained unchanged.
 
-Updated preflight passed13/13 controls. Independent same-host PID-namespace audit
-confirmed1019 disposable paths and11 process generations absent. All53 protected
-paths and original build outputs remain unchanged. Reviewer cleared the six
-runtime readiness findings, including capture-wide180s CLI bound, completed-build
-600s limit, PID domains, snapshot markers, config values and stage manifest paths.
+Source/evidence review established necessary corrections: parent occupied-port
+error is a timeout and pending contenders must settle naturally; malformed JSON
+is warning-only and cannot prove failed boot; an owned directory at the SQLite
+pathname causes a genuine initialization failure. Established process roles must
+survive unavailable termination metadata. Invalid-mutation checks bind to the
+registered healthy generation, and WAL/SHM presence/mode remains observational.
 
-The genuine RUN will read an unchanged relocated manifest (frozenSHA
-1f9ff8fdc3c998dabe06f8ff1e47ff884f5abfaf724ffdd3e75f26e6a4ec9b87)
-and use the original absolute binary paths. No rebuild or generated-binary
-execution occurred during preparation. Actual runtime behavior remains unproven.
+Paired analyst v1.5 briefs and exact public amendments are saved in
+rust-m0r1-lifecycle-v15-{implementation-brief,tester-brief,public-contract}.md.
+They preserve32/130, all profiles/artifacts and global bounds. Database metadata
+adds kind/mode; L09 uses0700 directory at source main DB pathname; L08 adds one
+bounded natural-settling observation, no extra CLI/scenario. Old v1.4 documents,
+reports and53 protected paths remain immutable; old captures are not v1.5 proof.
+Production and independent tests are being amended in disjoint owned paths.
 
-Durable readiness evidence: rust-m0r1-lifecycle-runtime-preparation.json.
-Next: execute all32 scenarios/130 children; independently validate actual report,
-host-generation mapping, artifact bytes and cleanup; review/commit acceptance.
-No new native M3 features or another migration domain are started by this block.
-
-## Genuine runtime attempts
-
-Preparation was committed in continuationc42a784573/roote2af7deaf6.
-RUN-r1 preserved2cases/9CLIattempts but source preload resolution failed.
-A canonical already-frozen preload path and private read-only dependency aliases
-corrected source startup without changing baseline/config/identity/builds.
-Affected review cleared it and preparation checks remained15/15PASS.
-RUN-r2 then started the genuine source service successfully (CLI exit0/URL),
-but capture failed before its first HTTP result. Analyst is rechecking that
-runtime failure before another correction. Neither incomplete attempt qualifies
-the32/130 matrix. Source/dependency/native/artifact bytes remained unchanged.
-Both cleanup/mapping audits passed; details and immutable raw evidence hashes
-are retained in rust-m0r1-lifecycle-runtime-attempts.json. Original raw failures
-remain archived and the independent oracle is unchanged.
+Retained actual attempts/audits: rust-m0r1-lifecycle-runtime-attempts.json.
+Verified HTTP fix is committed in continuationefd7b3cd97, with root evidence
+c0f8e117dd. Next: freeze v1.5 code/oracle, static checks and synthetic/public
+validation, affected review, genuine full32/130 recapture and independent audits.
+No new native M3 or another migration domain is started by this correction.
