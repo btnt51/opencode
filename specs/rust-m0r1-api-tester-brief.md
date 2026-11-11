@@ -1,4 +1,4 @@
-# TESTER BRIEF v1.0.2 — M0.15 finite api reference
+# TESTER BRIEF v1.0.4 — M0.15 finite api reference
 
 PlanFIRST, ownONLY tests/cli-api/test_api.py. No production/helperimplementation/privateartifactinspection. API01–07 mapping: create/data/headers; pathparams/server; query; raw/no-content; HTTPerrors/headeroverride; requestrejections; evidence/cleanup.
 
@@ -30,3 +30,28 @@ Initialcapture NOTacceptance; ninecasesunchanged. CREATE/GET/LISTexit0, JSONwrap
 AfterANSIremoval assert ONLYlogicalSUBSTRINGS: UNKNOWN `Operation not found: fixture.operation.missing`; MISSING_PARAM `Missing path parameter: sessionID`; BROKENHEADER `Error: Invalid header, expected name:value: BrokenHeader`. No undocumentedprefix/fulltracerequirement.
 
 CREATE/GETJSONstructurallyidentical/matchdeclaredfields, propertyorderNOTimposed. LISTdata EXACT[S], cursor.previous/cursor.next opaqueSTRINGS, doNOTdecode/private-stateinspect. HTTPwrappersretained/oneLF. Deleteddetail/export404. Publicordering OUTSIDE>S>OLD, inside[S,OLD], postdelete[OUTSIDE,OLD]. Bothsentinelcanonicalexportsunchangedthrougherrors, activeempty/identity/bootstrapbytespreserved. Existingbounds/cleanup/privacy/reviewstrict.
+
+## v1.0.3 — exact public composition and existing response/evidence requirements
+
+Use EXACTpublicsequence (no bootstrapmkdir/directTestCaseimport):
+```python
+import test_mcp_list
+inner = test_mcp_list.TestMcpList("test_three_profiles")
+self.addCleanup(lambda: self.assertTrue(inner.doCleanups()))
+inner.setUp()
+inner.profile_roots = {"empty": inner.root / "project"}
+inner.bootstrap = inner.profile_roots["empty"]
+inner._configure_environment()
+inner._install_runtime()
+```
+Preserveinheritednamespaces/profiles.empty.cwd. Holdnonzeroreservedport THROUGHsetters,releaseimmediatelyBEFOREstart; markservicepossiblebeforehand. PersistEVERYcompletedpreflight/CLI/serviceresult BEFOREassert/nextop. Requireactualstarted/reaped/notimedout/expectedexit/nosignal/completionwithinassignedbound; laterexpectedexitcannoterasetimeout. Retainfallback/unreaped/partialfacts.
+
+ReadinessONE90swindow, retryvalid503FULLhealth (version/ownpositivePID/URLmembership/paths.tmp,extrasallowed). HTTP10s ANDremainingstartupbudget. Preserveknownstatus/availablebytes INCLUDING IncompleteRead.partial/timing/readfailure BEFOREpropagation; no partialcomplete. Alloriginalsprivate/hashbound, noAuthvalues/frameworktracespublic.
+
+ActualOpenAPIfields: paths["/api/session"]["post"].operationId=session.create; paths["/api/session"]["get"].operationId=session.list; paths["/api/session/{sessionID}"]["get"].operationId=session.get (notarbitrarytextsearch). CREATE/GET COMPLETEparsedJSONenvelopes structurallyequal andequalindependentHTTPGET/api/session/S. RequirePRESENTcorrect data.id/title/location.directory/metadata; directoryBOOTSTRAP, metadata{fixture:API_DATA}. Exportdata.info confirmsfields/data.messages==[]. LISTcomplete data==[CREATE.data], cursorsopaquestrings.
+
+EveryJSONstdout INCLUDING404 exactlyONEtrailingLF. Last3errorlogicalsubstringsafterANSIremoval; rawstderrprivate. SnapshotBOTHsentinelexports immediatelyafterDELETE ANDafterallerrors; unchanged/exactinventory/activeempty/bootstrapbytes/stableversionPIDURLs. NineCALLlabels CREATE,GET,LIST,DELETE,NOTFOUND,UNAUTHORIZED,UNKNOWN,MISSING_PARAM,BROKENHEADER implementSEVEN existingAPI01–07 requirementIDs. No newcase/framework/production/helperchange; sixresidualsandalloriginaloracles/deadlines unchanged.
+
+## v1.0.4 — public managed health schema
+
+AuthenticatedGET U/api/info with Basic opencode:mcp-list-test-password. BOTH200 and retryable503 FLATbody {"version":"local","pid":123,"urls":["U"],"paths":{"tmp":"STRING"}}. PIDpositiveINT (managedSERVER, notunittest/servicestartCLI); urlsstringlistCONTAINSU; paths.tmpSTRING; extrasallowed. NOdatawrapper/lifecyclecode requirement. RetainPID/checkstability/coordinatorOSownership. FirstVALID200ready; valid503retry within90soverall, optional200ms; eachHTTP10s/remainingbudget. Unexpectedstatus/malformedtypes/transportfailure/exhaustion FAILsetupwithrecordedevidence. Ninecases/scopeunchanged.

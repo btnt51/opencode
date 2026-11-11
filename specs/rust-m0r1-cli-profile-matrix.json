@@ -209,6 +209,15 @@
       "sha256": "e45d6aa8e19947bf45f07ea078598571a1f97eddd059bdc6bdd914afd458f0bc",
       "profile": "Finite source serve reference; final review CLEAR",
       "claims": "Five serve cases; five original local parameter residuals missing/partialM0.29. No wholecommand/native/platform qualification; RUN09M6.12 remains open."
+    },
+    {
+      "id": "api",
+      "qualification": "specs/rust-m0r1-api-qualification.json",
+      "artifact": "specs/rust-m0r1-api-qualification.json",
+      "archive_member": null,
+      "sha256": "1f1b95d9101e066d653f5400cd759845c540fad13e08a65b7bd2f89264107cd8",
+      "profile": "Finite source api reference; final review CLEAR",
+      "claims": "Nine api calls; six original local parameter residuals missing/partialM0.29. No wholecommand/native/platform qualification; RUN09M6.12 remains open."
     }
   ],
   "commands": [
@@ -259,12 +268,13 @@
         "accepted:cli:api-header-overflow",
         "accepted:cli:api-request-overflow"
       ],
-      "accepted_handler_cases": [],
-      "missing_cases": [
+      "accepted_handler_cases": [
         "remaining:cli:api:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.15",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-api-qualification.json"
     },
     {
       "id": "cli:auth",
@@ -2112,12 +2122,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/15"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:api:handler"
+      ],
       "missing_cases": [
         "remaining:cli:api:param:standalone"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.15"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.15",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/parameter_usage/standalone"
+        }
+      ]
     },
     {
       "id": "cli:api:param:server",
@@ -2137,12 +2157,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/16"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:api:handler"
+      ],
       "missing_cases": [
         "remaining:cli:api:param:server"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.15"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.15",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/parameter_usage/server"
+        }
+      ]
     },
     {
       "id": "cli:api:param:request",
@@ -2166,12 +2196,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/20"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:api:handler"
+      ],
       "missing_cases": [
         "remaining:cli:api:param:request"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.15"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.15",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/parameter_usage/request"
+        }
+      ]
     },
     {
       "id": "cli:api:param:data",
@@ -2193,12 +2233,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/17"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:api:handler"
+      ],
       "missing_cases": [
         "remaining:cli:api:param:data"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.15"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.15",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/parameter_usage/data"
+        }
+      ]
     },
     {
       "id": "cli:api:param:header",
@@ -2224,12 +2274,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/18"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:api:handler"
+      ],
       "missing_cases": [
         "remaining:cli:api:param:header"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.15"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.15",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/parameter_usage/header"
+        }
+      ]
     },
     {
       "id": "cli:api:param:param",
@@ -2249,12 +2309,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/19"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:api:handler"
+      ],
       "missing_cases": [
         "remaining:cli:api:param:param"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.15"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.15",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/parameter_usage/param"
+        }
+      ]
     },
     {
       "id": "cli:auth/list:param:standalone",
@@ -31467,7 +31537,7 @@
     },
     {
       "id": "remaining:cli:api:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:api",
       "owner_task": "M0.15",
@@ -31483,8 +31553,22 @@
       "inventory_ids": [
         "cli:api"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/cases"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "api",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/handler_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false
     },
     {
       "id": "remaining:cli:auth:handler",
@@ -32913,7 +32997,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:api",
-      "owner_task": "M0.15",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode api --standalone",
         "input_variants": [
@@ -32932,14 +33016,23 @@
         "cli:api:param:standalone"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.15",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/parameter_usage/standalone"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
       "id": "remaining:cli:api:param:server",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:api",
-      "owner_task": "M0.15",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode api --server",
         "input_variants": [
@@ -32958,14 +33051,23 @@
         "cli:api:param:server"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.15",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/parameter_usage/server"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
       "id": "remaining:cli:api:param:request",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:api",
-      "owner_task": "M0.15",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode api <operation | method path>",
         "input_variants": [
@@ -32985,14 +33087,23 @@
         "cli:api:param:request"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.15",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/parameter_usage/request"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
       "id": "remaining:cli:api:param:data",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:api",
-      "owner_task": "M0.15",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode api --data",
         "input_variants": [
@@ -33012,14 +33123,23 @@
         "cli:api:param:data"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.15",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/parameter_usage/data"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
       "id": "remaining:cli:api:param:header",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:api",
-      "owner_task": "M0.15",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode api --header",
         "input_variants": [
@@ -33040,14 +33160,23 @@
         "cli:api:param:header"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.15",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/parameter_usage/header"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
       "id": "remaining:cli:api:param:param",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:api",
-      "owner_task": "M0.15",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode api --param",
         "input_variants": [
@@ -33066,7 +33195,16 @@
         "cli:api:param:param"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.15",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-api-qualification.json",
+          "pointer": "/parameter_usage/param"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
       "id": "remaining:cli:auth/list:param:standalone",
@@ -36856,8 +36994,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 800,
-    "missing_cases": 169,
+    "accepted_cases": 801,
+    "missing_cases": 168,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
