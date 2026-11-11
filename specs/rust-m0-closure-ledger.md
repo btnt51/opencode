@@ -4,7 +4,7 @@
 
 ## Current navigation — 2026-11-11
 
-Follow [M0.01–M0.65](rust-migration-tasks.md), [M0.02 matrix accepted](rust-m0r1-cli-matrix-status.md), next **M0.03**: root/TUI reference. Startup acceptance records 17/17 independent checks, archived report replay 17/17 with original fixture paths, Bun 35/35 and affected review CLEAR. No full native parity or new runtime capture is implied.
+Follow [M0.01–M0.65](rust-migration-tasks.md), [M0.02 matrix accepted](rust-m0r1-cli-matrix-status.md), [M0.03.a explicit TUI reference accepted](rust-m0r1-root-tui-a-status.md), next **M0.03.b** managed startup/reuse; parent M0.03 stays open. Startup acceptance records 17/17 independent checks, archived report replay 17/17 with original fixture paths, Bun 35/35 and affected review CLEAR. No full native parity or new runtime capture is implied.
 
 The dated checkpoints below are retained evidence and historical sequencing.
 Their old “next”/“immediately next” instructions do not override the new queue.
