@@ -1,22 +1,20 @@
 # План переноса OpenCode V2 на Rust
 
-**Приоритет изменён пользователем 11 ноября:** сначала [существующий TUI на Rust](rust-mvp-tui.md), четыре видимых результата TUI-1–4. Прежняя очередь полного M0 ниже остаётся историей; она не блокирует экспериментальный MVP. Полный паритет и приёмка M0–M8 сохраняются отдельными обязательствами.
+**Новый порядок по решению пользователя:** реализовать конкретную возможность на
+Rust, затем сравнить тот же сценарий с оригинальным OpenCode и закрыть результат
+проверками, ревью и коммитом. [Исполняемая очередь](rust-delivery-plan.md).
+Существующий текстовый TUI MVP принят; следующий результат — M4.05.a, bash в
+отдельном subprocess с pipe, где сбой команды не завершает Rust-агента.
 
-## Текущая очередь и атомарные задачи — 11 ноября 2026
+[193 задачи M0–M8](rust-migration-tasks.md) сохраняют свои ID, статусы и полный
+объём обязательств. 31 принято, 61 частично, 101 открыта. Принят один крупный
+этап M1; текстовый MVP не закрывает весь перенос. Серийный reference-аудит M0
+больше не является входным gate разработки. Нужные baseline-проверки выполняются
+в паре с конкретной Rust-функцией; итоговая полнота M0 остаётся gate переключения.
 
-Рабочая детализация всех девяти этапов: **[193 задачи M0–M8](rust-migration-tasks.md)**.
-Для каждой указаны результат, статус и критерий завершения; зависимости и порядок
-исполнения собраны в начале документа. Он определяет текущую очередь, а
-контрольные точки ниже сохраняют историю и ссылки на доказательства.
-
-Принят **1 из 9 этапов — M1**, открыты **8 — M0 и M2–M8**. Экспериментальные
-результаты M2/M3 сохраняются, но не закрывают этапы целиком. После возобновления:
-M0.01 (завершить проверку текущего debug-startup) → остальные CLI-задачи →
-оставшиеся группы M0 → приёмка M2 → M3. Последние исправления startup-тестов
-ещё не проверены; итоговая приёмка этого профиля не выполнена.
-
-Это обновление планирования. Реализация остаётся на паузе. Значимые завершённые
-задачи фиксируются отдельными коммитами с сохранением незавершённой работы.
+Goal background остаётся на пользовательской паузе; этот запрос разрешает
+пересмотр очереди и работу над указанным subprocess-поведением. Принятые результаты
+и посторонние изменения сохраняются. Значимые поставки фиксируются коммитами.
 
 ## Цель
 
@@ -49,8 +47,8 @@ M0 остаётся открытым. Внутри M0-R1 закрыт фикси
 жизненного цикла CLI: 32 сценария, 130 CLI-процессов, 17/17 независимых проверок,
 ревью CLEAR. Акт: [lifecycle v1.5](rust-m0r1-lifecycle-v15-qualification.json).
 Это проверка поведения исходной версии; паритет Rust CLI ещё не принят.
-Следующая работа остаётся в [незакрытых требованиях CLI](rust-m0r1-cli-remaining.md),
-без начала новой функциональности M2/M3 до завершения M0.
+Незакрытые требования CLI сохранены в [backlog](rust-m0r1-cli-remaining.md).
+Текущая очередь теперь определена в [поставках](rust-delivery-plan.md).
 
 Также принят фиксированный reference-профиль plugin CLI v1.4: 36 сценариев,
 65 команд плагинов, 17 явных серверных запусков, 66 HTTP-запросов подготовки,
@@ -78,7 +76,8 @@ M1f — аварийный lifecycle supervisor/host, M1g — TUI-proof/bootstra
 M1h — надёжный захват Node-проб в тестовом стенде.
 **7 ноября 2026 M1 принят как готовность моста**, по акту
 `specs/rust-m1-closure.md`. Полный поведенческий baseline M0 остаётся открытым
-и обязательным до приёмки M2; это явное уточнение последовательности ниже.
+и проверяется по мере реализации соответствующих возможностей; полный реестр
+обязателен перед переключением продукта.
 Host ожидает успешной активации плагинов до ответа open. Готовность моста
 не означает готовность Rust Session Core или полного паритета плагинов.
 Независимый полный e2e-прогон M0/M1a прошёл: 16 tests. Host typecheck и Rust
@@ -220,29 +219,26 @@ Rust-разработка использует отдельный data directory
 | --- | --- | --- | --- |
 | M0 Контракты baseline | Полный SHA, API/CLI/provider/plugin/platform inventory, corpus, данные и benchmark baseline; отдельный список старых контрактов | Нет | Каждая возможность имеет ID, current/target owner, публичный сценарий и статус; расхождение OpenAPI/audit объяснено |
 | M1 Каркас и совместимость | Cargo/toolchain/lock/CI, Bun-host spike, sync transforms, scopes, reentrant SDK, AI SDK stream/cancel, plugin storage/RPC, TUI и legacy adapter proof; embedded/Workerd ADR | Принятый M0 declaration foundation; полный M0 отслеживается отдельно | Неизменённые sample plugins проходят; квалифицированные lifecycle/cancel/crash не зависают; неизвестные границы зарегистрированы как blockers |
-| M2 Автономный Rust агент | CLI/server, изолированная SQLite, create/prompt/stream/history/interrupt, один нативный протокол, один JS transform/tool | M1 для начала реализации; полный M0 и M2-specific baseline до приёмки | Prompt → stream → безопасный plugin tool → ответ → история после рестарта без TS SessionRunner; deterministic provider и отдельный live smoke |
+| M2 Автономный Rust агент | CLI/server, изолированная SQLite, create/prompt/stream/history/interrupt, один нативный протокол, один JS transform/tool | M1 и M2-specific paired baseline; полный M0 перед переключением | Prompt → stream → безопасный plugin tool → ответ → история после рестарта без TS SessionRunner; deterministic provider и отдельный live smoke |
 | M3 Session и recovery parity | Inbox, Steps/Attempts, Instructions, native compaction, claims/restart, pending controls, jobs и выбранные instance plugins | M2 | R3 scenarios и crash recovery с durable limits проходят; документированы пределы at-least-once |
 | M4 Инструменты и security | Files/edit/apply_patch/search, shell/background, permissions/forms, sandbox/restricted relay, env, output bounding, snapshot/revert | M3 | Реальное изменение проекта и проверки; fail-closed denial cases и process cleanup проходят |
 | M5 AI и расширения | Provider/media breadth, auth, MCP, все V2 domains, legacy plugin adapters, skills/commands, worktrees/workspaces, `/goal` | M3; финальная приёмка после M4 | Корпус текущих и старых плагинов без правок; metadata/protocol/media routes квалифицированы |
 | M6 API и потребители | Полный V2 HTTP/SSE/RPC/forms, PTY/persistent terminals, LSP/watchers, CLI/ACP/service, web/TUI/desktop, SDK/Workerd, Telegram | M4, M5 | Existing client/UI/SDK e2e и terminal lifecycle проходят; compatibility lane старых API квалифицирован |
-| M7 Пользовательские данные | Import/export, backup/dry-run, schema versions, claims/jobs migration и обратный экспорт | Read-only исследование после M0; приёмка после M6 | Миграция и возврат после новых записей сохраняют подтверждённые данные |
+| M7 Пользовательские данные | Import/export, backup/dry-run, schema versions, claims/jobs migration и обратный экспорт | Read-only исследование форматов данных; приёмка после M6 | Миграция и возврат после новых записей сохраняют подтверждённые данные |
 | M8 Релиз и переключение | Platform artifacts, Bun runtime/host, native addons, install/update/uninstall, canary, performance и docs | M6, M7 | Полный обязательный набор зелёный, rollback отрепетирован; Rust default, удаление TS backend отдельным PR |
 
 **Уточнение последовательности от 7 ноября 2026:** M1 feasibility/readiness
 опирается на принятый declaration foundation M0 и независимые proof-прогоны.
 Полный поведенческий/performance baseline M0 ведётся параллельно и остаётся
-обязательным до приёмки M2. Полный M0 не объявляется завершённым и не отменяется.
+обязательным перед переключением продукта. Старая зависимость полного M0 перед
+M2 заменена новым решением пользователя; M0 не объявляется завершённым.
 Это уточняет прежнюю зависимость M1→M0, сохраняя все обязательства совместимости.
 
-**Текущий порядок по решению пользователя:** завершить текущую проверку CLI,
-затем закрыть все оставшиеся критерии полного M0, после этого принять M2 и
-продолжать M3. Уже подготовленная работа сохраняется; новые возможности M3
-не добавляются до закрытия M0. Завершение подзадачи или коммит не означает
-приёмку соответствующего этапа M0–M8.
-
-M0 foundation/M1 идут первыми. M2 — полезный исполняемый результат; proxy CLI к старому TS backend и одиночный health endpoint не закрывают этот этап. M2 tool — детерминированная операция без shell, произвольной записи и внешних эффектов. Исполняемые tools/MCP допускаются после M4.
-
-После M3 можно параллельно разрабатывать security/tools и AI/plugin codecs. Запуск расширений с side effects и итоговая приёмка M5 зависят от M4. UI-аудит и исследование миграций могут начаться раньше, но не означают готовности переключить потребителей.
+**Текущий порядок:** [поставки Rust](rust-delivery-plan.md) с последующим сравнением
+каждой возможности с оригиналом. Полный M0 не блокирует новую реализацию.
+Для side effects необходимы конкретные permission/security границы этой поставки;
+разработка ведётся на отдельных данных. Итоговые этапы и compatibility/release
+обязательства сохраняются, отдельная подзадача не закрывает весь этап.
 
 ## Матрица паритета
 
@@ -475,7 +471,7 @@ PTY, formatter, LSP, backend networking и raw JS plugin API не объявля
 
 ### Команды будущей приёмки
 
-Rust из `rust/`: `cargo fmt --all -- --check`, `cargo check --workspace --all-targets --locked --offline`, `cargo clippy --workspace --all-targets --locked --offline -- -D warnings`, `cargo test --workspace --locked --offline`, release build. M0 начинался как std-only foundation; M1c закрепил serde_json1.0.145 и lockfile. Rust checks/build и Cargo test успешны (0 unit tests); поведенческие проверки находятся в независимых e2e-наборах. Host отдельно проходит typecheck из `rust/bridge-host`; root Bun check проходит 35 задач. M1 bridge readiness принято, полный M0 scenarios/benchmarks остаётся открытым до приёмки M2.
+Rust из `rust/`: `cargo fmt --all -- --check`, `cargo check --workspace --all-targets --locked --offline`, `cargo clippy --workspace --all-targets --locked --offline -- -D warnings`, `cargo test --workspace --locked --offline`, release build. M0 начинался как std-only foundation; M1c закрепил serde_json1.0.145 и lockfile. Rust checks/build и Cargo test успешны (0 unit tests); поведенческие проверки находятся в независимых e2e-наборах. Host отдельно проходит typecheck из `rust/bridge-host`; root Bun check проходит 35 задач. M1 bridge readiness принято, полный M0 scenarios/benchmarks остаётся открытым до финального переключения.
 
 Для V2 canonical lint/typecheck — `bun run check` из корня. Тесты запускаются из package directories: Core — через `bun run test` (его wrapper создаёт изолированную среду и фильтрует секреты), CLI/AI/Client/Plugin/SDK/TUI/Simulation — через соответствующие package scripts. Для App — `bun run test` и `bun run test:e2e`. Focused typecheck выполняется из пакетов; прямой `tsc` не используется. Требуемый Bun — `1.4.2`; он доступен по `/home/btnt51/.bun/bin/bun`. Зависимости установлены по frozen lockfile. Общий check и runtime-проверки восьми исправленных Core test files выполнены успешно; это не полный runtime-набор монорепозитория.
 
@@ -500,10 +496,10 @@ Rollout: отдельные тестовые данные → developer opt-in �
 | Транспорт Rust/Bun, snapshots/editors/handles, reentry и lifecycle | M1 proof принят; расширенные runtime-контракты M3/M5/M6 |
 | Native embedded bridge и поддерживаемая Workerd архитектура | M1 ADR выбран; квалификация прототипов до M6, TS hosts сохраняются |
 | MSRV, версии dependencies, runtime distribution и binary naming | M1 prototype pins/naming приняты; installable distribution и платформы M8 |
-| Exact import/reverse-export формат для выбранной V2 схемы | Дизайн после M0; проверка M7 |
+| Exact import/reverse-export формат для выбранной V2 схемы | Дизайн по baseline данных; проверка M7 |
 | Автоматические network calls и ограничения security audit | Классификация M0; изменения политики отдельным решением |
 
-После M0 оцениваются work items, после M1 — стоимость мостов и оставшийся объём. Календарная оценка до этих gates будет предположением. M2 — первый автономный результат, M8 — полная поставка с сохранёнными контрактами.
+Срок оценивается по фактическому темпу завершённых Rust-поставок и их сравнению с baseline; число reference-профилей не заменяет скорость реализации. M2 — первый автономный результат, M8 — полная поставка с сохранёнными контрактами.
 
 ## Организация работы и первый пакет задач
 
@@ -511,7 +507,7 @@ Rollout: отдельные тестовые данные → developer opt-in �
 
 Текущая рабочая ветка — `rust-foundation`, созданная от `v2-port-base@3c50f3a2c0`; изменения не сливаются в прежнюю `dev`. Указание `v2` как default в branch AGENTS не означает существование такого remote ref: при выборе базы `origin/v2` отсутствовал, а выбранная пользователем база имеет приоритет.
 
-2026-11-07: приняты M2A — автономный Rust JSONL-агент с изолированной SQLite, native provider HTTP/SSE и безопасным JS echo через существующий мост, без TS SessionRunner — и M2B, экспериментальный HTTP/SSE-адаптер с локальной токен-авторизацией. M2B прошёл 23 публичных HTTP e2e и 162 регрессионных проверки (129 моста/bootstrap и 33 JSONL). Подробности и ограничения: [M2A](rust-m2a-status.md), [M2B](rust-m2b-status.md). `/experimental/m2` пока не реализует существующий V2 wire-контракт. 2026-11-08 принят [M2C](rust-m2c-status.md): реальный OpenRouter через Rust прошёл поток текста, JS echo с продолжением и прерывание (четыре запроса на `mistralai/mistral-nemo`). Следующие обязательства — оставшийся baseline M0 и паритет V2 API; полный M0 остаётся обязательным до приёмки всего M2. Фактические проверки, открытые обязательства и ограничения фиксируются по каждому этапу; уменьшение паритета не считается завершением.
+2026-11-07: приняты M2A — автономный Rust JSONL-агент с изолированной SQLite, native provider HTTP/SSE и безопасным JS echo через существующий мост, без TS SessionRunner — и M2B, экспериментальный HTTP/SSE-адаптер с локальной токен-авторизацией. M2B прошёл 23 публичных HTTP e2e и 162 регрессионных проверки (129 моста/bootstrap и 33 JSONL). Подробности и ограничения: [M2A](rust-m2a-status.md), [M2B](rust-m2b-status.md). `/experimental/m2` пока не реализует существующий V2 wire-контракт. 2026-11-08 принят [M2C](rust-m2c-status.md): реальный OpenRouter через Rust прошёл поток текста, JS echo с продолжением и прерывание (четыре запроса на `mistralai/mistral-nemo`). Следующие обязательства — оставшийся baseline M0 и паритет V2 API; по новому порядку M2 требует собственного paired corpus, полный M0 — перед переключением. Фактические проверки, открытые обязательства и ограничения фиксируются по каждому этапу; уменьшение паритета не считается завершением.
 
 M2E расширяет экспериментальный Rust inbox командами `session.enqueue` и `session.inbox.cancel`: admit-only во время исполнения, долговечный FIFO, отмена pending и ограничение объёма. `resume` пока доставляет один элемент; автоматический drain, steering, параллельные сессии, полный M0 и V2 wire-паритет остаются открытыми. Контракт и фактические проверки: [M2E](rust-m2e-status.md).
 
