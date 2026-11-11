@@ -1,0 +1,110 @@
+{
+  "task": "M0.11",
+  "brief_version": "1.0.2",
+  "accepted": true,
+  "review": "CLEAR: final requirements/runtime/archive/matrix review",
+  "requirements": [
+    "SESSDELETE01",
+    "SESSDELETE02",
+    "SESSDELETE03",
+    "SESSDELETE04"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "reference_only": true,
+  "native_parity": false,
+  "suite": {
+    "passed": 1,
+    "total": 1,
+    "CLI_invocations": 2,
+    "seconds": 53.986,
+    "exit_code": 0
+  },
+  "fixture": {
+    "sessions": 4,
+    "deleted_sessions": 2,
+    "child_parent_verified": true,
+    "child_list_before_exact": true,
+    "user_messages_per_nonempty": 2,
+    "files_per_nonempty": 1,
+    "typed_histories_exact": true,
+    "target_child_detail_export404_after_each": true,
+    "template_sentinel_exports_unchanged_after_each": true,
+    "inventory_before": 3,
+    "inventory_after": 2,
+    "config_preserved": true,
+    "health_stable": true,
+    "active_empty": true
+  },
+  "cases": [
+    {
+      "label": "existing_with_child",
+      "exit": 0,
+      "stdout_sha256": "4390bf96e81a31ba67696e600fee7d4e97fb602415b0f39af9a3686cf4598acf",
+      "stdout_bytes": 38,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "elapsed_seconds": 4.048
+    },
+    {
+      "label": "repeat_absent",
+      "exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stderr_sha256": "4f02a1417b018353b2edc38f29e6cdecc130ee8136d5e90f3b43d3689993462a",
+      "stderr_bytes": 41,
+      "elapsed_seconds": 3.958
+    }
+  ],
+  "process_observer": {
+    "exit_code": 0,
+    "live_generations": 1,
+    "original_generations_nonrunning": 1,
+    "owned_root_absent": true,
+    "no_daemon_exit_code_claim": true
+  },
+  "canonical_bun": {
+    "passed": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.362
+  },
+  "test_sha256": "2506c135f2379f244c3547006891cb964444ac1cc00666d0b3bbba21ed9d5792",
+  "harness_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+  "accepted_harness_qualification": "specs/rust-m0r1-mcp-list-qualification.json",
+  "accepted_harness_qualification_sha256": "afb11c78cc64dc44f14dfbb24981cf9b9c033b7eea33405363010bf49240f623",
+  "archive_sha256": "f149cf984c311bea4e31bfb8686fc59015c4dd7677b9c52384134cccd2bb1c69",
+  "production_changes": false,
+  "shared_helpers_changed": false,
+  "limits": "Two finite explicit-ID managed-server CLI calls, one child. Three original standalone/server/sessionID parameter residuals remain partial M0.29. Other trees/session states, modes, platforms/fullCLI/nativeparity open.",
+  "matrix_source_commit": "d2b179aae05d89bd884b96703c927bd84c2dd984",
+  "matrix_before_sha256": "17ec1e9e89cbe86b489ed0b33a4ef37bc8ba1c591eb8af688d62bba21f2dd812",
+  "reused_parser_case_ids": [
+    "accepted:m0l:session-delete-missing-id",
+    "accepted:cli:help-session-delete"
+  ],
+  "handler_reference": {
+    "profile": "two source CLI calls: existing parent with one child, repeat now-absent ID",
+    "whole_handler_accepted": false
+  },
+  "parameter_usage": {
+    "standalone": {
+      "exact_uses": [
+        "omitted: managed service"
+      ],
+      "complete": false
+    },
+    "server": {
+      "exact_uses": [
+        "omitted: managed service"
+      ],
+      "complete": false
+    },
+    "sessionID": {
+      "exact_uses": [
+        "explicit existing parent ID",
+        "repeat explicit now-absent same ID"
+      ],
+      "complete": false
+    }
+  }
+}

@@ -173,6 +173,15 @@
       "sha256": "c38046a14c11794adde2ccf70a66d64930c7d0dba1e494fb27c9bc98f5e7e63e",
       "profile": "Finite source session-import reference; final review CLEAR",
       "claims": "Five cases only; four original parameter residuals missing/partial M0.29; no wholecommand/platform/native qualification."
+    },
+    {
+      "id": "session-delete",
+      "qualification": "specs/rust-m0r1-session-delete-qualification.json",
+      "artifact": "specs/rust-m0r1-session-delete-qualification.json",
+      "archive_member": null,
+      "sha256": "84ec55b7bb95b83aa6bf752547cab7b7159b3e85c8755de1d6bc075775106283",
+      "profile": "Finite source session-delete reference; final review CLEAR",
+      "claims": "Two cases only; three original parameter residuals missing/partial M0.29; no wholecommand/platform/native qualification."
     }
   ],
   "commands": [
@@ -1573,12 +1582,13 @@
         "accepted:m0l:session-delete-missing-id",
         "accepted:cli:help-session-delete"
       ],
-      "accepted_handler_cases": [],
-      "missing_cases": [
+      "accepted_handler_cases": [
         "remaining:cli:session/delete:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.11",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-session-delete-qualification.json"
     },
     {
       "id": "cli:session/export",
@@ -5221,12 +5231,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/95"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:session/delete:handler"
+      ],
       "missing_cases": [
         "remaining:cli:session/delete:param:standalone"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.11"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.11",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-delete-qualification.json",
+          "pointer": "/parameter_usage/standalone"
+        }
+      ]
     },
     {
       "id": "cli:session/delete:param:server",
@@ -5246,12 +5266,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/96"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:session/delete:handler"
+      ],
       "missing_cases": [
         "remaining:cli:session/delete:param:server"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.11"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.11",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-delete-qualification.json",
+          "pointer": "/parameter_usage/server"
+        }
+      ]
     },
     {
       "id": "cli:session/delete:param:sessionID",
@@ -5271,12 +5301,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/97"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:session/delete:handler"
+      ],
       "missing_cases": [
         "remaining:cli:session/delete:param:sessionID"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.11"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.11",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-delete-qualification.json",
+          "pointer": "/parameter_usage/sessionID"
+        }
+      ]
     },
     {
       "id": "cli:session/export:param:standalone",
@@ -31935,7 +31975,7 @@
     },
     {
       "id": "remaining:cli:session/delete:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:session/delete",
       "owner_task": "M0.11",
@@ -31951,8 +31991,22 @@
       "inventory_ids": [
         "cli:session/delete"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-delete-qualification.json",
+          "pointer": "/cases"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "session-delete",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-session-delete-qualification.json",
+          "pointer": "/handler_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false
     },
     {
       "id": "remaining:cli:session/export:handler",
@@ -34634,7 +34688,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:session/delete",
-      "owner_task": "M0.11",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode session delete --standalone",
         "input_variants": [
@@ -34653,14 +34707,23 @@
         "cli:session/delete:param:standalone"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.11",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-delete-qualification.json",
+          "pointer": "/parameter_usage/standalone"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
       "id": "remaining:cli:session/delete:param:server",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:session/delete",
-      "owner_task": "M0.11",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode session delete --server",
         "input_variants": [
@@ -34679,14 +34742,23 @@
         "cli:session/delete:param:server"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.11",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-delete-qualification.json",
+          "pointer": "/parameter_usage/server"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
       "id": "remaining:cli:session/delete:param:sessionID",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:session/delete",
-      "owner_task": "M0.11",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode session delete <sessionID>",
         "input_variants": [
@@ -34705,7 +34777,16 @@
         "cli:session/delete:param:sessionID"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.11",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-delete-qualification.json",
+          "pointer": "/parameter_usage/sessionID"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
       "id": "remaining:cli:session/export:param:standalone",
@@ -36126,8 +36207,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 796,
-    "missing_cases": 173,
+    "accepted_cases": 797,
+    "missing_cases": 172,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
