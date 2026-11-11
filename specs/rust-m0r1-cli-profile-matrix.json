@@ -110,6 +110,15 @@
       "sha256": "a7aa1d7c45e11d45a226e451bb2e4f4af00684c520e0591f02e49d07995ff1f3",
       "profile": "Accepted finite source-dev root/TUI A–J reference; H failure retained",
       "claims": "Exact child-qualified handler scenarios/parameter usages. Residual variants remain missing under M0.29; no exhaustive command/native/platform parity."
+    },
+    {
+      "id": "mcp-add",
+      "qualification": "specs/rust-m0r1-mcp-add-qualification.json",
+      "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+      "archive_member": null,
+      "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96",
+      "profile": "Accepted finite source-dev mcp add configuration-write reference",
+      "claims": "Five groups/12exact calls; six parameter residual cells remain missing/partial underM0.29; no wholecommand/native/transportauth qualification."
     }
   ],
   "commands": [
@@ -569,12 +578,13 @@
         "accepted:cli:mcp-add-invalid-header",
         "accepted:cli:mcp-add-invalid-env"
       ],
-      "accepted_handler_cases": [],
-      "missing_cases": [
+      "accepted_handler_cases": [
         "remaining:cli:mcp/add:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.04",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-mcp-add-qualification.json"
     },
     {
       "id": "cli:mcp/auth",
@@ -3065,12 +3075,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/42"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:mcp/add:handler"
+      ],
       "missing_cases": [
         "remaining:cli:mcp/add:param:name"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.04"
+      "owner_task": "M0.29",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/parameter_usage/name"
+        }
+      ],
+      "scope_status": "partial",
+      "handler_owner_task": "M0.04"
     },
     {
       "id": "cli:mcp/add:param:command",
@@ -3094,12 +3114,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/43"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:mcp/add:handler"
+      ],
       "missing_cases": [
         "remaining:cli:mcp/add:param:command"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.04"
+      "owner_task": "M0.29",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/parameter_usage/command"
+        }
+      ],
+      "scope_status": "partial",
+      "handler_owner_task": "M0.04"
     },
     {
       "id": "cli:mcp/add:param:url",
@@ -3119,12 +3149,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/38"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:mcp/add:handler"
+      ],
       "missing_cases": [
         "remaining:cli:mcp/add:param:url"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.04"
+      "owner_task": "M0.29",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/parameter_usage/url"
+        }
+      ],
+      "scope_status": "partial",
+      "handler_owner_task": "M0.04"
     },
     {
       "id": "cli:mcp/add:param:header",
@@ -3144,12 +3184,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/39"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:mcp/add:handler"
+      ],
       "missing_cases": [
         "remaining:cli:mcp/add:param:header"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.04"
+      "owner_task": "M0.29",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/parameter_usage/header"
+        }
+      ],
+      "scope_status": "partial",
+      "handler_owner_task": "M0.04"
     },
     {
       "id": "cli:mcp/add:param:env",
@@ -3169,12 +3219,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/40"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:mcp/add:handler"
+      ],
       "missing_cases": [
         "remaining:cli:mcp/add:param:env"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.04"
+      "owner_task": "M0.29",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/parameter_usage/env"
+        }
+      ],
+      "scope_status": "partial",
+      "handler_owner_task": "M0.04"
     },
     {
       "id": "cli:mcp/add:param:global",
@@ -3194,12 +3254,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/41"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:mcp/add:handler"
+      ],
       "missing_cases": [
         "remaining:cli:mcp/add:param:global"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.04"
+      "owner_task": "M0.29",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/parameter_usage/global"
+        }
+      ],
+      "scope_status": "partial",
+      "handler_owner_task": "M0.04"
     },
     {
       "id": "cli:mcp/auth:param:name",
@@ -31083,7 +31153,7 @@
     },
     {
       "id": "remaining:cli:mcp/add:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:mcp/add",
       "owner_task": "M0.04",
@@ -31099,8 +31169,22 @@
       "inventory_ids": [
         "cli:mcp/add"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/cases"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "mcp-add",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/handler_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false
     },
     {
       "id": "remaining:cli:mcp/auth:handler",
@@ -32726,7 +32810,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:mcp/add",
-      "owner_task": "M0.04",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode mcp add <name>",
         "input_variants": [
@@ -32745,14 +32829,23 @@
         "cli:mcp/add:param:name"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.04",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/parameter_usage/name"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract exact accepted invocation/parser evidence before choosing remaining generic option variants; no requirement to repeat accepted forms."
     },
     {
       "id": "remaining:cli:mcp/add:param:command",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:mcp/add",
-      "owner_task": "M0.04",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode mcp add <command>",
         "input_variants": [
@@ -32772,14 +32865,23 @@
         "cli:mcp/add:param:command"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.04",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/parameter_usage/command"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract exact accepted invocation/parser evidence before choosing remaining generic option variants; no requirement to repeat accepted forms."
     },
     {
       "id": "remaining:cli:mcp/add:param:url",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:mcp/add",
-      "owner_task": "M0.04",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode mcp add --url",
         "input_variants": [
@@ -32798,14 +32900,23 @@
         "cli:mcp/add:param:url"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.04",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/parameter_usage/url"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract exact accepted invocation/parser evidence before choosing remaining generic option variants; no requirement to repeat accepted forms."
     },
     {
       "id": "remaining:cli:mcp/add:param:header",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:mcp/add",
-      "owner_task": "M0.04",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode mcp add --header",
         "input_variants": [
@@ -32824,14 +32935,23 @@
         "cli:mcp/add:param:header"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.04",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/parameter_usage/header"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract exact accepted invocation/parser evidence before choosing remaining generic option variants; no requirement to repeat accepted forms."
     },
     {
       "id": "remaining:cli:mcp/add:param:env",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:mcp/add",
-      "owner_task": "M0.04",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode mcp add --env",
         "input_variants": [
@@ -32850,14 +32970,23 @@
         "cli:mcp/add:param:env"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.04",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/parameter_usage/env"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract exact accepted invocation/parser evidence before choosing remaining generic option variants; no requirement to repeat accepted forms."
     },
     {
       "id": "remaining:cli:mcp/add:param:global",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:mcp/add",
-      "owner_task": "M0.04",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode mcp add --global",
         "input_variants": [
@@ -32876,7 +33005,16 @@
         "cli:mcp/add:param:global"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.04",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-mcp-add-qualification.json",
+          "pointer": "/parameter_usage/global"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract exact accepted invocation/parser evidence before choosing remaining generic option variants; no requirement to repeat accepted forms."
     },
     {
       "id": "remaining:cli:mcp/auth:param:name",
@@ -35566,7 +35704,8 @@
     "Accepted observations cover only exact fixtures; parameter membership does not imply every argument variant was tested.",
     "Original archived producer provenance remains authoritative for historical reports.",
     "Root/TUI Rust experimental acceptance does not establish pinned TS reference startup.",
-    "M0.03 scoped root handler reference is reconciled separately; nine original parameter residuals remain missing under M0.29. H01 baseline failure remains failed; whole_handler_accepted stays false."
+    "M0.03 scoped root handler reference is reconciled separately; nine original parameter residuals remain missing under M0.29. H01 baseline failure remains failed; whole_handler_accepted stays false.",
+    "M0.04 scoped mcp add configuration-write result binds exact uses; all six original parameter residual IDs/input_variants remain missing underM0.29, native and transportauth remain open."
   ],
   "summary": {
     "commands": 45,
@@ -35577,8 +35716,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 789,
-    "missing_cases": 180,
+    "accepted_cases": 790,
+    "missing_cases": 179,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
