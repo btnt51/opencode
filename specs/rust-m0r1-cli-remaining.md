@@ -1,6 +1,6 @@
 # M0-R1 CLI remaining obligations
 
-**Current checkpoint, 2026-11-11:** retained text TUI MVP and historical repair are accepted. M0.01 debug-startup reference is now accepted; [M0.02 finite matrix](rust-m0r1-cli-matrix-status.md) is accepted; [M0.03.a explicit TUI reference](rust-m0r1-root-tui-a-status.md) is accepted; [M0.03.b configured managed startup/reuse](rust-m0r1-root-tui-b-status.md) is accepted; [M0.03.c version policy](rust-m0r1-root-tui-c-status.md) accepted in its declared source/compiled dev profile; [M0.03.d standalone lifecycle](rust-m0r1-root-tui-d-status.md) accepted in configured source-dev runtime; next M0.03.e explicit connection errors, parent M0.03 open. Full CLI/M0 and native parity remain open.
+**Current checkpoint, 2026-11-11:** retained text TUI MVP and historical repair are accepted. M0.01 debug-startup reference is now accepted; [M0.02 finite matrix](rust-m0r1-cli-matrix-status.md) is accepted; [M0.03.a explicit TUI reference](rust-m0r1-root-tui-a-status.md) is accepted; [M0.03.b configured managed startup/reuse](rust-m0r1-root-tui-b-status.md) is accepted; [M0.03.c version policy](rust-m0r1-root-tui-c-status.md) accepted in its declared source/compiled dev profile; [M0.03.d standalone lifecycle](rust-m0r1-root-tui-d-status.md) accepted in configured source-dev runtime; [M0.03.e explicit connection errors](rust-m0r1-root-tui-e-status.md) accepted for missing/wrong password and refused TCP; next M0.03.f existing session, parent M0.03 open. Full CLI/M0 and native parity remain open.
 
 Executable breakdown: [M0.01–M0.30](rust-migration-tasks.md).
 See [startup acceptance](rust-m0r1-debug-startup-status.md) for scope, hashes,
@@ -12,7 +12,7 @@ Only accepted scoped qualifications may establish behavior, not this worklist.
 
 | Nodes | Accepted handlers | Remaining profiles |
 | --- | --- | --- |
-| Root | fixed5case explicit reference M0.03.a plus configured source-dev startup/reuse M0.03.b and scoped version policy M0.03.c plus standalone lifecycle M0.03.d | Remaining version/standalone runtime profiles, session/continue/prompt, explicit errors, remaining flags/defaults and broader runtime/platform profiles |
+| Root | fixed5case explicit reference M0.03.a plus configured source-dev startup/reuse M0.03.b and scoped version policy M0.03.c plus standalone lifecycle M0.03.d and scoped explicit errors M0.03.e | Remaining version/standalone runtime profiles, session/continue/prompt, remaining error profiles, remaining flags/defaults and broader runtime/platform profiles |
 | auth and list/login/logout/switch | fixed88cases/93CLI source-local owned-fixture profile;86servers/397HTTP | Other auth/config/env/channel/platform/legacy profiles and native Rust parity |
 | debug and agents/config | fixed v1.1:21assertions/15groups/26CLI/13servers/66HTTP after explicit activation | Fixed early-startup profile now accepted separately; other profiles/channels/platforms; native Rust parity |
 | debug paths | fixed local10selectors/env/DB; eight channel DB filenames | Other selector/channel/env/platform combinations |

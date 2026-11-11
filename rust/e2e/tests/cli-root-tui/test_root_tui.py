@@ -164,6 +164,33 @@ class RootTUITests(unittest.TestCase):
                 item for item in required
                 if item not in self.evidence["observations"] and item not in self.evidence["missing_observations"]
             )
+        elif any(self.id().endswith(name) for name in (
+            "test_e01_missing_password_rejected_by_real_server",
+            "test_e02_wrong_password_rejected_by_real_server",
+            "test_e03_refused_endpoint_fails_cleanly",
+        )):
+            if self.id().endswith("test_e01_missing_password_rejected_by_real_server"):
+                required = (
+                    "root_error_preflight_source_status", "root_error_preflight_source_version",
+                    "http_info_before", "e01_no_auth_probe", "e01_client_process",
+                    "http_info_e01_http_info_after", "e01_service_status_after", "server_shutdown",
+                )
+            elif self.id().endswith("test_e02_wrong_password_rejected_by_real_server"):
+                required = (
+                    "root_error_preflight_source_status", "root_error_preflight_source_version",
+                    "http_info_before", "e02_wrong_auth_probe", "e02_client_process",
+                    "http_info_e02_http_info_after", "e02_service_status_after", "server_shutdown",
+                )
+            else:
+                required = (
+                    "root_error_preflight_source_status", "root_error_preflight_source_version",
+                    "e03_endpoint_reservation", "e03_transport_probe", "e03_transport_result",
+                    "e03_client_process", "e03_service_status_after",
+                )
+            self.evidence["missing_observations"].extend(
+                item for item in required
+                if item not in self.evidence["observations"] and item not in self.evidence["missing_observations"]
+            )
         else:
             success_case = any(self.id().endswith(name) for name in (
                 "test_a01_server_uses_client_cwd",
@@ -1340,6 +1367,244 @@ class RootTUITests(unittest.TestCase):
     def test_a03_server_uses_relative_project_argument(self):
         self._start_server()
         self._run_terminal(["--server", self.url, "../project"], self.project)
+
+    def _root_error_preflight(self):
+        self._install_runtime_fixture()
+        commands = (
+            ("root_error_preflight_source_status", json.loads(os.environ["ROOT_TUI_SOURCE_PREFLIGHT_COMMAND_JSON"]), "stopped\n"),
+            ("root_error_preflight_source_version", self.prefix + ["--version"], "opencode vlocal\n"),
+        )
+        for label, command, expected in commands:
+            started = time.monotonic()
+            process = subprocess.Popen(command, cwd=self.cwd, env=self.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            try:
+                stdout, stderr = process.communicate(timeout=10)
+                timed_out = False
+            except subprocess.TimeoutExpired:
+                process.kill()
+                stdout, stderr = process.communicate()
+                timed_out = True
+            observation = {
+                "argv": command,
+                "cwd": str(self.cwd),
+                "exit_code": process.returncode,
+                "signal": -process.returncode if process.returncode < 0 else None,
+                "timeout": timed_out,
+                "elapsed_seconds": round(time.monotonic() - started, 3),
+                "stdout": stdout.decode("utf-8", errors="replace"),
+                "stderr": stderr.decode("utf-8", errors="replace"),
+            }
+            self.evidence["observations"][label] = observation
+            self._save_evidence()
+            self.assertFalse(timed_out)
+            self.assertEqual(process.returncode, 0)
+            self.assertEqual(observation["stdout"], expected)
+            self.assertEqual(observation["stderr"], "")
+
+    def _root_error_service_status(self, label):
+        command = json.loads(os.environ["ROOT_TUI_SOURCE_PREFLIGHT_COMMAND_JSON"])
+        started = time.monotonic()
+        process = subprocess.Popen(command, cwd=self.cwd, env=self.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            stdout, stderr = process.communicate(timeout=10)
+            timed_out = False
+        except subprocess.TimeoutExpired:
+            process.kill()
+            stdout, stderr = process.communicate()
+            timed_out = True
+        stdout_text = stdout.decode("utf-8", errors="replace")
+        stderr_text = stderr.decode("utf-8", errors="replace")
+        self.evidence["observations"][label] = {
+            "argv": command,
+            "cwd": str(self.cwd),
+            "exit_code": process.returncode,
+            "signal": -process.returncode if process.returncode < 0 else None,
+            "timeout": timed_out,
+            "elapsed_seconds": round(time.monotonic() - started, 3),
+            "stdout": stdout_text,
+            "stderr": stderr_text,
+        }
+        self._save_evidence()
+        self.assertFalse(timed_out)
+        self.assertEqual(process.returncode, 0)
+        self.assertEqual(stdout_text, "stopped\n")
+        self.assertEqual(stderr_text, "")
+
+    def _root_error_authenticated_info(self, label, url):
+        self.url = url.rstrip("/")
+        info = self._get(label)
+        observation = self.evidence["observations"][f"http_info_{label}"]
+        observation["version"] = info["version"]
+        observation["pid"] = info["pid"]
+        observation["authentication"] = "correct synthetic Basic credential; independent HTTP probe"
+        self._save_evidence()
+        return info
+
+    def _root_error_client_auth_probe(self, label, password):
+        request = urllib.request.Request(self.url + "/api/info")
+        if password is not None:
+            token = base64.b64encode(f"opencode:{password}".encode()).decode()
+            request.add_header("Authorization", "Basic " + token)
+        observation = {
+            "url": self.url + "/api/info",
+            "authentication": "no client credentials" if password is None else "wrong synthetic Basic credential",
+            "status": None,
+            "body": None,
+            "independent_http_probe": True,
+        }
+        try:
+            with urllib.request.urlopen(request, timeout=10) as response:
+                body = response.read()
+                observation["status"] = response.status
+        except urllib.error.HTTPError as error:
+            body = error.read()
+            observation["status"] = error.code
+        except urllib.error.URLError as error:
+            body = b""
+            observation["transport_failure"] = str(error.reason)
+        observation["body_length"] = len(body)
+        observation["body_file"] = self._save_raw(f"{label}-http-body.bin", body)
+        self.evidence["observations"][label] = observation
+        self._save_evidence()
+        self.assertEqual(observation["status"], 401)
+        self.assertEqual(body, b"")
+
+    def _root_error_cli(self, label, client_env, expected):
+        command = self.prefix + ["--server", self.url]
+        safe_env = {
+            key: "<synthetic credential redacted>" if key in ("OPENCODE_PASSWORD", "OPENCODE_SERVER_PASSWORD") else value
+            for key, value in sorted(client_env.items())
+        }
+        credential_environment_changes = {
+            key: "removed" if key not in client_env else "set synthetic value redacted" if client_env.get(key) != self.env.get(key) else "unchanged"
+            for key in ("OPENCODE_PASSWORD", "OPENCODE_SERVER_PASSWORD")
+        }
+        started = time.monotonic()
+        process = subprocess.Popen(command, cwd=self.cwd, env=client_env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            stdout, stderr = process.communicate(timeout=STARTUP_TIMEOUT)
+            timed_out = False
+            fallback = False
+        except subprocess.TimeoutExpired:
+            process.kill()
+            stdout, stderr = process.communicate()
+            timed_out = True
+            fallback = True
+        stdout_text = stdout.decode("utf-8", errors="replace")
+        stderr_text = stderr.decode("utf-8", errors="replace")
+        wrong_password = client_env.get("OPENCODE_PASSWORD")
+        sanitized_stdout = stdout
+        redacted_stderr = stderr
+        for password in (self.password, wrong_password):
+            if not password:
+                continue
+            token = base64.b64encode(f"opencode:{password}".encode())
+            for secret in (password.encode(), token, b"Basic " + token):
+                sanitized_stdout = sanitized_stdout.replace(secret, b"<redacted>")
+                redacted_stderr = redacted_stderr.replace(secret, b"<redacted>")
+        self.evidence["observations"][label] = {
+            "argv": command,
+            "cwd": str(self.cwd),
+            "environment": safe_env,
+            "credential_environment_changes": credential_environment_changes,
+            "exit_code": process.returncode,
+            "signal": -process.returncode if process.returncode < 0 else None,
+            "timeout": timed_out,
+            "fallback_termination": fallback,
+            "elapsed_seconds": round(time.monotonic() - started, 3),
+            "stdout_file": self._save_raw(f"{label}-stdout.bin", sanitized_stdout),
+            "stderr_private_redacted_file": self._save_raw(f"{label}-stderr-private.txt", redacted_stderr),
+            "stdout_summary": stdout.decode("utf-8", errors="replace").replace(self.password, "<redacted>").replace(wrong_password, "<redacted>") if wrong_password else stdout.decode("utf-8", errors="replace").replace(self.password, "<redacted>"),
+            "logical_stderr_summary": expected if expected.lower() in stderr_text.lower() else "expected logical diagnostic absent",
+        }
+        self._save_evidence()
+        process.stdout.close()
+        process.stderr.close()
+        self.assertFalse(timed_out)
+        self.assertIsNone(self.evidence["observations"][label]["signal"])
+        self.assertEqual(process.returncode, 1)
+        self.assertEqual(stdout, b"")
+        self.assertIn(expected.lower(), stderr_text.lower())
+
+    def test_e01_missing_password_rejected_by_real_server(self):
+        try:
+            self._root_error_preflight()
+            initial = self._start_server()
+            self.evidence["observations"]["http_info_before"]["authentication"] = "correct synthetic Basic credential; independent HTTP probe"
+            self._save_evidence()
+            self._root_error_client_auth_probe("e01_no_auth_probe", None)
+            client_env = self.env.copy()
+            client_env.pop("OPENCODE_PASSWORD", None)
+            client_env.pop("OPENCODE_SERVER_PASSWORD", None)
+            self._root_error_cli("e01_client_process", client_env, f"Server at {self.url} did not provide a compatible V2 health response")
+            after = self._root_error_authenticated_info("e01_http_info_after", self.url)
+            self.assertEqual((after["version"], after["pid"]), (initial["version"], initial["pid"]))
+        finally:
+            self._root_error_service_status("e01_service_status_after")
+
+    def test_e02_wrong_password_rejected_by_real_server(self):
+        try:
+            self._root_error_preflight()
+            initial = self._start_server()
+            self.evidence["observations"]["http_info_before"]["authentication"] = "correct synthetic Basic credential; independent HTTP probe"
+            self._save_evidence()
+            wrong_password = "wrong-" + os.urandom(18).hex()
+            client_env = self.env.copy()
+            client_env["OPENCODE_PASSWORD"] = wrong_password
+            client_env.pop("OPENCODE_SERVER_PASSWORD", None)
+            self._root_error_client_auth_probe("e02_wrong_auth_probe", wrong_password)
+            self._root_error_cli("e02_client_process", client_env, f"Server at {self.url} did not provide a compatible V2 health response")
+            after = self._root_error_authenticated_info("e02_http_info_after", self.url)
+            self.assertEqual((after["version"], after["pid"]), (initial["version"], initial["pid"]))
+        finally:
+            self._root_error_service_status("e02_service_status_after")
+
+    def test_e03_refused_endpoint_fails_cleanly(self):
+        reservation = None
+        reservation_started = None
+        transport_result = None
+        url = None
+        try:
+            self._root_error_preflight()
+            reservation = socket.socket()
+            reservation.bind(("127.0.0.1", 0))
+            host, port = reservation.getsockname()
+            url = f"http://{host}:{port}"
+            reservation_started = time.monotonic()
+            client_env = self.env.copy()
+            client_env.pop("OPENCODE_PASSWORD", None)
+            client_env.pop("OPENCODE_SERVER_PASSWORD", None)
+            self.url = url
+            self.evidence["observations"]["e03_endpoint_reservation"] = {
+                "host": host,
+                "port": port,
+                "bound_but_not_listening": True,
+                "reservation_held_through_client": True,
+            }
+            probe = socket.socket()
+            probe.settimeout(2)
+            transport_result = probe.connect_ex((host, port))
+            probe.close()
+            # A socket bound without listen rejects connections while retaining the reservation.
+            self.evidence["observations"]["e03_transport_probe"] = {
+                "endpoint": url,
+                "connect_ex_result": transport_result,
+                "transport_failure_observed": transport_result != 0,
+            }
+            self._save_evidence()
+            self._root_error_cli("e03_client_process", client_env, f"Could not reach server at {url}")
+        finally:
+            if reservation is not None:
+                reservation_lifetime = round(time.monotonic() - reservation_started, 3) if reservation_started is not None else None
+                reservation.close()
+                self.evidence["observations"]["e03_transport_result"] = {
+                    "endpoint": url,
+                    "reservation_lifetime_seconds": reservation_lifetime,
+                    "connection_refused": transport_result is not None and transport_result != 0,
+                    "public_expectation": "transport failure; no HTTP status or body asserted",
+                }
+            self._save_evidence()
+            self._root_error_service_status("e03_service_status_after")
 
     def _start_trap(self):
         from http.server import BaseHTTPRequestHandler, HTTPServer
