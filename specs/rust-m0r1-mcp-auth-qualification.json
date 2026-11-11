@@ -1,0 +1,289 @@
+{
+  "task": "M0.05",
+  "brief_version": "1.0.4",
+  "accepted": true,
+  "review": "CLEAR: MCPAUTH01–04 final runtime/archive/source bindings and scoped matrix reconciliation",
+  "requirements": [
+    "MCPAUTH01",
+    "MCPAUTH02",
+    "MCPAUTH03",
+    "MCPAUTH04"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "reference_only": true,
+  "native_parity": false,
+  "suite": {
+    "passed": 3,
+    "total": 3,
+    "seconds": 205.349,
+    "exit_code": 0
+  },
+  "cases": [
+    {
+      "test": "test_accept_persist",
+      "auth": {
+        "argv": [
+          "/home/btnt51/.bun/bin/bun",
+          "--no-env-file",
+          "--preload",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+          "mcp",
+          "auth",
+          "owned"
+        ],
+        "authorization_url": "<REDACTED>",
+        "authorization_url_sha256": "73ac0905a3e814cc6f3ba001ea1052e8076d628f337525e876a50fb0b48bebab",
+        "classification": "process_completed",
+        "cwd": "/tmp/mcp-auth-h1_2abxw",
+        "duration_seconds": 5.681,
+        "exit_code": 0,
+        "fallback_termination": false,
+        "instructions_seen": true,
+        "name": "mcp_auth_owned",
+        "reaped": true,
+        "signal": null,
+        "started_monotonic": 229524.635084,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_lines": [
+          "Authorize owned in your browser. This window will close automatically.",
+          "<AUTHORIZATION_URL>",
+          "Authenticated with owned"
+        ],
+        "stdout_sha256": "6c8ded30f3dde0659f05283c49404ebe151594c1a63695d8387298146ba0e4f9",
+        "termination": "normal_completion",
+        "timed_out": false
+      },
+      "fixture_transcript": [
+        {
+          "initialize_method": true,
+          "method": "POST",
+          "path": "/mcp",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/metadata",
+          "status": 200
+        },
+        {
+          "client_id_valid": true,
+          "method": "GET",
+          "path": "/authorize",
+          "pkce_s256_valid": true,
+          "redirect_loopback": true,
+          "response_type_valid": true,
+          "state_present": true,
+          "status": 302
+        },
+        {
+          "client_id_valid": true,
+          "code_valid": true,
+          "grant_valid": true,
+          "method": "POST",
+          "path": "/token",
+          "redirect_uri_valid": true,
+          "status": 200,
+          "verifier_matches_challenge": true
+        }
+      ],
+      "cleanup": {
+        "callback_checked_monotonic": 229569.841705,
+        "callback_closed": true,
+        "config_sha256_after": "bec5b53392878ddc439da8eff18b6efbfaa6fd658a54c49cca5398ba9b80cc0c",
+        "failures": [],
+        "post_stop_deadline_seconds": 10,
+        "status_after_stop": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f247a76b2893208aae7751dbf51f4c495efacfb6d9e743802870300f31ac45c8",
+          "timestamp_monotonic": 229569.840983
+        },
+        "stop_exit_code": 0,
+        "stop_returned_monotonic": 229565.963391954
+      },
+      "config_unchanged": true
+    },
+    {
+      "test": "test_pending_sigint",
+      "auth": {
+        "argv": [
+          "/home/btnt51/.bun/bin/bun",
+          "--no-env-file",
+          "--preload",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+          "mcp",
+          "auth",
+          "owned"
+        ],
+        "authorization_url": "<REDACTED>",
+        "authorization_url_sha256": "63527ee94a8880a151105f53696341f03dc3a5dfeb89687cbe1cebe344f594b2",
+        "classification": "process_completed",
+        "cwd": "/tmp/mcp-auth-qwjwg5vi",
+        "duration_seconds": 4.65,
+        "exit_code": 130,
+        "fallback_termination": false,
+        "instructions_seen": true,
+        "name": "mcp_auth_owned",
+        "reaped": true,
+        "sigint_sent": true,
+        "signal": null,
+        "started_monotonic": 229672.696404,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_lines": [
+          "Authorize owned in your browser. This window will close automatically.",
+          "<AUTHORIZATION_URL>"
+        ],
+        "stdout_sha256": "95039ee07ff27308d854c3f09c7f1cc2af5bdf1e9b6da534bb7a3f90d9c83f80",
+        "termination": "normal_completion",
+        "timed_out": false
+      },
+      "fixture_transcript": [
+        {
+          "initialize_method": true,
+          "method": "POST",
+          "path": "/mcp",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/metadata",
+          "status": 200
+        }
+      ],
+      "cleanup": {
+        "callback_checked_monotonic": 229685.833252,
+        "callback_closed": true,
+        "config_sha256_after": "f439a28a4824e951d6ab3d261d68d18e0805057e09e8e39f9333296edcfa581f",
+        "failures": [],
+        "post_stop_deadline_seconds": 10,
+        "status_after_stop": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f247a76b2893208aae7751dbf51f4c495efacfb6d9e743802870300f31ac45c8",
+          "timestamp_monotonic": 229685.832555
+        },
+        "stop_exit_code": 0,
+        "stop_returned_monotonic": 229681.852213003
+      },
+      "config_unchanged": true
+    },
+    {
+      "test": "test_reject",
+      "auth": {
+        "argv": [
+          "/home/btnt51/.bun/bin/bun",
+          "--no-env-file",
+          "--preload",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+          "mcp",
+          "auth",
+          "owned"
+        ],
+        "authorization_url": "<REDACTED>",
+        "authorization_url_sha256": "93c2b7b9d625ca2585fe0459ced424b52001901200b68cf8d47befb44ccee6d4",
+        "classification": "process_completed",
+        "cwd": "/tmp/mcp-auth-nq7bf43t",
+        "duration_seconds": 5.505,
+        "exit_code": 1,
+        "fallback_termination": false,
+        "instructions_seen": true,
+        "logical_error_line": "Error: Authentication failed: MCPAUTH_REJECTED",
+        "name": "mcp_auth_owned",
+        "reaped": true,
+        "signal": null,
+        "started_monotonic": 229614.01728,
+        "stderr_sha256": "41283440635e272afe691086db791179d8fc8e112bac4cff25cc506dba10e405",
+        "stdout_lines": [
+          "Authorize owned in your browser. This window will close automatically.",
+          "<AUTHORIZATION_URL>"
+        ],
+        "stdout_sha256": "1a5fed8badd97a0f94f93d8fcb392c98620fa180ecbe258f528a30656d2244c0",
+        "termination": "normal_completion",
+        "timed_out": false
+      },
+      "fixture_transcript": [
+        {
+          "initialize_method": true,
+          "method": "POST",
+          "path": "/mcp",
+          "status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/metadata",
+          "status": 200
+        },
+        {
+          "client_id_valid": true,
+          "method": "GET",
+          "path": "/authorize",
+          "pkce_s256_valid": true,
+          "redirect_loopback": true,
+          "response_type_valid": true,
+          "state_present": true,
+          "status": 302
+        }
+      ],
+      "cleanup": {
+        "callback_checked_monotonic": 229628.31475,
+        "callback_closed": true,
+        "config_sha256_after": "11786fb4abf5872d2d19d44ec6ff02840ff2f5602c7c3353f5355925d29e6184",
+        "failures": [],
+        "post_stop_deadline_seconds": 10,
+        "status_after_stop": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f247a76b2893208aae7751dbf51f4c495efacfb6d9e743802870300f31ac45c8",
+          "timestamp_monotonic": 229628.314045
+        },
+        "stop_exit_code": 0,
+        "stop_returned_monotonic": 229624.321515453
+      },
+      "config_unchanged": true
+    }
+  ],
+  "managed_generations": {
+    "exit_code": 0,
+    "live_generations": 4,
+    "original_generations_nonrunning": 4,
+    "source": "public health + same PID/start identity/CWD OS witness; no daemon exit-code claim"
+  },
+  "canonical_bun": {
+    "passed": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.372
+  },
+  "test_sha256": "703dc3045bc92057a80bf5e38aae235f66c487c13ae1a81a8607ba87de129cfd",
+  "fixture_sha256": "48d44710a132fefe99e0e2db342d5358a854d4ae0a7000d608d0e4ddb32b5487",
+  "archive_sha256": "f108d775b92f3d1783d8b02e5329e0affb3e7d5aca54b04243d85a708b21a5e0",
+  "production_changes": false,
+  "shared_helpers_changed": false,
+  "limits": "SIGINT pending CLI only; pending callback remains until public service stop. No claim of server OAuth-attempt cancellation, real accounts, DCR/refresh, native parity or whole CLI acceptance. Broader HTTP/cancel M0.38, capability M0.37, MCP auth M5.16/transport M5.15 remain open.",
+  "matrix_source_commit": "4fa38396b4e3a53ef9435f37dc2ecc11ff40073e",
+  "matrix_before_sha256": "917cc384383e9c4bccaa07efbdae411da48434e2a77a4f7941bef9958588a364",
+  "reused_parser_case_ids": [
+    "accepted:cli:help-mcp-auth",
+    "accepted:cli:mcp-auth-missing-name"
+  ],
+  "handler_reference": {
+    "profile": "three isolated source CLI OAuth branches: accept/persist real restart, reject, pending SIGINT",
+    "whole_handler_accepted": false
+  },
+  "parameter_usage": {
+    "name": {
+      "exact_values": [
+        "owned"
+      ],
+      "parser_cases_reused": [
+        "accepted:cli:help-mcp-auth",
+        "accepted:cli:mcp-auth-missing-name"
+      ],
+      "remaining_variants_owner": "M0.29",
+      "complete": false
+    }
+  }
+}
