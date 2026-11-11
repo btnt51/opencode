@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **792**
-- missing_cases: **177**
+- accepted_cases: **793**
+- missing_cases: **176**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -41,7 +41,7 @@
 | `cli:mcp/add` | 4 | 5 scoped groups /12 calls | M0.29 parameter variants; M0.30/.36 platform completeness; M6.12 Rust parity |
 | `cli:mcp/auth` | 2 | 3 scoped OAuth branches | M0.29 name variants; M0.38 HTTP/cancel; M5.16 Rust parity |
 | `cli:mcp/list` | 1 | 3 settled local stdio profiles | Cold/auth/remote/platform profiles; native M5.15/M6.12 |
-| `cli:mcp/logout` | 2 | 0 | M0.07 |
+| `cli:mcp/logout` | 2 | 1 OAuth removal/repeat/durable absence profile | M0.29 name variants; broader M0.38/M5.16; native parity |
 | `cli:mini` | 2 | 0 | M0.13 |
 | `cli:models` | 1 | 0 | M0.17 |
 | `cli:pair` | 7 | 0 | M0.18 |
@@ -100,7 +100,7 @@ Missing-записи не задают придуманных ожидаемых
 
 ## Исторический snapshot M0.02
 
-Исходный принятый snapshot M0.02 содержал788 accepted/181 missing case. Его прежние evidence/hash сохранены в Git и историческом qualification. Сверка M0.03 дала789 accepted/180 missing; M0.04 дала790/179; M0.05 дала791/178; нынешние итоги792/177 включают также mcp list M0.06, те же969 IDs. Добавлен scoped handler result A–J; девять parameter residual cells остаются missing под M0.29. Сверки M0.03/M0.04/M0.05/M0.06 приняты; следующая задача — M0.07; текущая очередь всегда указана в rust-migration-tasks.md. Это не приёмка full CLI/M0 или Rust parity.
+Исходный принятый snapshot M0.02 содержал788 accepted/181 missing case. Его прежние evidence/hash сохранены в Git и историческом qualification. Сверка M0.03 дала789 accepted/180 missing; M0.04 дала790/179; M0.05 дала791/178; M0.06 дала792/177; нынешние итоги793/176 включают также mcp logout M0.07, те же969 IDs. Добавлен scoped handler result A–J; девять parameter residual cells остаются missing под M0.29. Сверки M0.03/M0.04/M0.05/M0.06/M0.07 приняты; следующая задача — M0.08; текущая очередь всегда указана в rust-migration-tasks.md. Это не приёмка full CLI/M0 или Rust parity.
 
 ## Сверка конечного root handler
 
@@ -116,4 +116,8 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 
 ## M0.06 scoped list reconciliation
 
-[Акт](rust-m0r1-mcp-list-status.md): три settled local stdio profiles; final review CLEAR, scoped reference принят. После M0.05 было791/178, теперь792/177; все969ID и input variants сохранены, один scoped handler, parameters/targets/cross-cutting прежние, whole commands0.
+[Акт](rust-m0r1-mcp-list-status.md): три settled local stdio profiles; final review CLEAR, scoped reference принят. После M0.05 было791/178; результат M0.06 —792/177; все969ID и input variants сохранены, один scoped handler, parameters/targets/cross-cutting прежние, whole commands0.
+
+## M0.07 scoped logout reconciliation
+
+[Акт](rust-m0r1-mcp-logout-status.md): один owned OAuth removal/repeat/durable absence профиль; final review CLEAR, scoped reference принят. После M0.06 было792/177, теперь793/176; все969ID и original name variants сохранены, name residual M0.29, whole commands0.
