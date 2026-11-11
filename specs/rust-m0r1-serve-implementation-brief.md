@@ -1,4 +1,4 @@
-# IMPLEMENTATION BRIEF v1.0.1 — M0.14 finite serve reference
+# IMPLEMENTATION BRIEF v1.0.4 — M0.14 finite serve reference
 
 SERVE01 foreground bind/shutdown; SERVE02 stdio/readiness/auth/CORS; SERVE03 service mode; SERVE04 occupied address; SERVE05 conflicting modes; SERVE06 evidence/cleanup.
 
@@ -19,3 +19,21 @@ Bothnegatives exit1/stdoutEMPTY/no readiness announcement. CONFLICT stderr conta
 Credentialselection: foreground/stdio set ONLY synthetic OPENCODE_PASSWORD; SERVICE removes BOTH OPENCODE_PASSWORD and OPENCODE_SERVER_PASSWORD to exercise publicly configured synthetic password. AllpositiveAPIpids match launchedprocess. Missing/wrong Basic401/bodyempty/exact WWW-Authenticate Basic realm="Secure Area". Emptyactive map/configunchanged/strictownedlistenerprocesscleanup/occupiedsocketpreserved remain required.
 
 STDIOCORS: allowed GET200/allow-origin EXACT origin; blocked GET200/NOallow-origin. ALLOPTIONS204/emptybody, allow-origin onlyallowed. Allow-methods GET, HEAD, PUT, PATCH, POST, DELETE; allow-headers authorization; max-age86400. Varytokens allowedGET {Origin,Accept-Encoding}, blockedGET {Accept-Encoding}, OPTIONSall {Access-Control-Request-Headers}. Compare headernames/tokens case-insensitively; do not impose token order. No newscenario/productionchange.
+
+## v1.0.2 — configuration preservation scope
+
+Unchangedconfiguration means declared OWNED bootstrap opencode.json BYTES unchanged acrossfivecases. Setting synthetic servicepassword viaPUBLICCLI is authorized fixture setup; do NOT require unchanged private service storage, inspect it or snapshot entire globalconfigdir. No password readback required; if used value stays PRIVATE. Fivecases/oracles/deadlines unchanged.
+
+## v1.0.3 — exact fixture credentials
+
+ALL authenticated requests use username EXACT opencode and correct password EXACT mcp-list-test-password, matching env/configured fixture. WRONG probe password EXACT wrong-owned-password; MISSING probe omits Authorization ENTIRELY. Syntheticpassword was descriptive, NOT literal string syntheticpassword. Do NOT publish Authorization headers. No case/oracle changes.
+
+## v1.0.4 — consolidated existing SERVE06 requirements
+
+One startup90s deadline from LAUNCH through announcement AND authenticated health200. Valid503 FULLhealth responses retry within SAME deadline; require typedfields/ownPID/URLmembership, allowadditionalfields/URLs, not lifecycle-code envelope. Persist EACHcompletepreflight immediately BEFOREanotheroperation/assert. Persist launchintent BEFOREPopen and failures; preserve top-level profiles.empty.cwd absolutebootstrap with inheritednamespaces.
+
+HTTPfailure retains knownstatus, elapsedtime, availablebytes, readerrorclassification BEFOREpropagation, INCLUDING IncompleteRead.partial; neverlabelpartialcomplete. Signal/EOF10s fromFIRSTaction, servicewitness10s fromPUBLICstopRETURN, negativeCLI30s. Deadlinebreach fails EVENiflater expectedexitcode.
+
+Exceptionalcleanup retains EVERY actual terminationattempt/result, partialstreams and reaped/unreapedoutcome; boundwaits/closeowneddescriptors/prove EACHpositive listenerUNREACHABLE. Cleanuperrorsremainvisible withoutpreventingothercleanupattempts. NegativeSTDOUTempty/no readiness; do NOTforbid http:// insidePRIVATEstderr; assertONLY approvedlogicaloccupiedmessage.
+
+Fivecases/captured outcomes unchanged, no production/helper changes/additionalfaultscenario. Existingauth/CORS/exits/config/publication strict. Affectedstaticreview before firstgate.

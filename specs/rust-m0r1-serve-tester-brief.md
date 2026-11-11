@@ -1,4 +1,4 @@
-# TESTER BRIEF v1.0.1 — M0.14 finite serve reference
+# TESTER BRIEF v1.0.4 — M0.14 finite serve reference
 
 Plan FIRST; own ONLY tests/cli-serve/test_serve.py. No production/helper implementation/private storage inspection. SERVE01–05 correspond to five cases below; SERVE06 evidence/cleanup applies throughout.
 
@@ -13,7 +13,7 @@ Five cases, exact P supplied prefix:
 
 Narrow Popen stdin/stdout/stderr orchestration allowed; no new framework. Exact exits/diagnostics/CORS oracles await coordinator capture BEFORE dependent writing/GO.
 
-HTTP: Basic username opencode/syntheticpassword, NEVER record authorization headers. Authenticated GET /api/info200 FLAT {version:"local",pid:POSITIVE_INT,urls:[...URL...],paths:{tmp:STRING}}; PID matches launched server. Early503 contains full health object; preserve while polling to200 within90s; malformed/unexpected failures fail. After ready missing/wrong credentials GET require401/emptybody/WWW-Authenticate: Basic realm="Secure Area". STDIO: authenticated GET and OPTIONS preflight EACH declared Origin exposes matching allow-origin; unlisted https://serve-blocked.invalid has NO allow-origin. Preflight requested method GET/header authorization. Capture settles statuses/otherheaders. GET /api/session/active => {data:{}}; NO session/model activity.
+HTTP: Basic username opencode, correct password mcp-list-test-password, NEVER record authorization headers. Authenticated GET /api/info200 FLAT {version:"local",pid:POSITIVE_INT,urls:[...URL...],paths:{tmp:STRING}}; PID matches launched server. Early503 contains full health object; preserve while polling to200 within90s; malformed/unexpected failures fail. After ready missing/wrong credentials GET require401/emptybody/WWW-Authenticate: Basic realm="Secure Area". STDIO: authenticated GET and OPTIONS preflight EACH declared Origin exposes matching allow-origin; unlisted https://serve-blocked.invalid has NO allow-origin. Preflight requested method GET/header authorization. Capture settles statuses/otherheaders. GET /api/session/active => {data:{}}; NO session/model activity.
 
 SERVE06: HTTP10s/startup90s; signal/EOF actual completion+reap10s FIRSTaction, service90s+postreturnwitness10s; fallback2s each never qualifies. Record before launch, retain ALL partial streams/knownHTTPstatus/bytes/readerrors BEFOREfailure, actual attempted actions/exit/reap/deadlines. Every owned process/listener gone and own service stopped after EACHcase. Full original JSON/provider/config/streams PRIVATE/hashbound; coordinator public projection. Five parameter residualsM0.29; no whole/native qualification. One focused stdlib unittest discover test_serve.py from C/rust/e2e; PYTHONPATH cli-mcp:cli-serve. Root executes apps/tests/audit/review; AST-only allowed to tester.
 
@@ -26,3 +26,21 @@ Bothnegatives exit1/stdoutEMPTY/no readiness announcement. CONFLICT stderr conta
 Credentialselection: foreground/stdio set ONLY synthetic OPENCODE_PASSWORD; SERVICE removes BOTH OPENCODE_PASSWORD and OPENCODE_SERVER_PASSWORD to exercise publicly configured synthetic password. AllpositiveAPIpids match launchedprocess. Missing/wrong Basic401/bodyempty/exact WWW-Authenticate Basic realm="Secure Area". Emptyactive map/configunchanged/strictownedlistenerprocesscleanup/occupiedsocketpreserved remain required.
 
 STDIOCORS: allowed GET200/allow-origin EXACT origin; blocked GET200/NOallow-origin. ALLOPTIONS204/emptybody, allow-origin onlyallowed. Allow-methods GET, HEAD, PUT, PATCH, POST, DELETE; allow-headers authorization; max-age86400. Varytokens allowedGET {Origin,Accept-Encoding}, blockedGET {Accept-Encoding}, OPTIONSall {Access-Control-Request-Headers}. Compare headernames/tokens case-insensitively; do not impose token order. No newscenario/productionchange.
+
+## v1.0.2 — configuration preservation scope
+
+Unchangedconfiguration means declared OWNED bootstrap opencode.json BYTES unchanged acrossfivecases. Setting synthetic servicepassword viaPUBLICCLI is authorized fixture setup; do NOT require unchanged private service storage, inspect it or snapshot entire globalconfigdir. No password readback required; if used value stays PRIVATE. Fivecases/oracles/deadlines unchanged.
+
+## v1.0.3 — exact fixture credentials
+
+ALL authenticated requests use username EXACT opencode and correct password EXACT mcp-list-test-password, matching env/configured fixture. WRONG probe password EXACT wrong-owned-password; MISSING probe omits Authorization ENTIRELY. Syntheticpassword was descriptive, NOT literal string syntheticpassword. Do NOT publish Authorization headers. No case/oracle changes.
+
+## v1.0.4 — consolidated existing SERVE06 requirements
+
+One startup90s deadline from LAUNCH through announcement AND authenticated health200. Valid503 FULLhealth responses retry within SAME deadline; require typedfields/ownPID/URLmembership, allowadditionalfields/URLs, not lifecycle-code envelope. Persist EACHcompletepreflight immediately BEFOREanotheroperation/assert. Persist launchintent BEFOREPopen and failures; preserve top-level profiles.empty.cwd absolutebootstrap with inheritednamespaces.
+
+HTTPfailure retains knownstatus, elapsedtime, availablebytes, readerrorclassification BEFOREpropagation, INCLUDING IncompleteRead.partial; neverlabelpartialcomplete. Signal/EOF10s fromFIRSTaction, servicewitness10s fromPUBLICstopRETURN, negativeCLI30s. Deadlinebreach fails EVENiflater expectedexitcode.
+
+Exceptionalcleanup retains EVERY actual terminationattempt/result, partialstreams and reaped/unreapedoutcome; boundwaits/closeowneddescriptors/prove EACHpositive listenerUNREACHABLE. Cleanuperrorsremainvisible withoutpreventingothercleanupattempts. NegativeSTDOUTempty/no readiness; do NOTforbid http:// insidePRIVATEstderr; assertONLY approvedlogicaloccupiedmessage.
+
+Fivecases/captured outcomes unchanged, no production/helper changes/additionalfaultscenario. Existingauth/CORS/exits/config/publication strict. Affectedstaticreview before firstgate.
