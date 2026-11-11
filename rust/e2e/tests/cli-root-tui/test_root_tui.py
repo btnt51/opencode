@@ -1,10 +1,12 @@
 import base64
 import codecs
+import hashlib
 import json
 import os
 import pty
 import re
 import select
+import socket
 import shutil
 import subprocess
 import tempfile
@@ -43,6 +45,8 @@ class RootTUITests(unittest.TestCase):
         self.env = self._environment()
         self.server = None
         self.trap = None
+        self.managed_test_started = False
+        self.managed_public_stop_succeeded = False
         self.case_id = self.id().replace(".", "_")
         self.evidence = {
             "case": self.id(),
@@ -52,6 +56,10 @@ class RootTUITests(unittest.TestCase):
         self._save_evidence()
 
     def tearDown(self):
+        if self.managed_test_started and not self.managed_public_stop_succeeded:
+            self._managed_command("failure_cleanup_public_stop", ["service", "stop"], timeout=90)
+        if hasattr(self, "runtime_fixture"):
+            self._record_runtime_fixture("final")
         server_acceptance = None
         if self.server is not None:
             shutdown = {"natural_eof": False, "fallback_termination": False, "timeout": False}
@@ -91,21 +99,36 @@ class RootTUITests(unittest.TestCase):
             self._save_evidence()
             self.trap.shutdown()
             self.trap.server_close()
-        success_case = any(self.id().endswith(name) for name in (
-            "test_a01_server_uses_client_cwd",
-            "test_a02_server_uses_absolute_project_argument",
-            "test_a03_server_uses_relative_project_argument",
-        ))
-        if success_case:
-            for label in ("before", "after"):
-                if f"http_info_{label}" not in self.evidence["observations"]:
-                    self.evidence["missing_observations"].append(f"http_info_{label}")
-            if "server_shutdown" not in self.evidence["observations"]:
-                self.evidence["missing_observations"].append("server_shutdown")
-        if "client_process" not in self.evidence["observations"]:
-            self.evidence["missing_observations"].append("client_process")
-        if not success_case and "trap" not in self.evidence["observations"]:
-            self.evidence["missing_observations"].append("trap")
+        if self.managed_test_started:
+            required = (
+                "service_set_hostname", "service_set_port", "service_set_password", "service_initial_status",
+                "service_password", "service_password_match",
+                "b01_client_process", "b01_service_status_open", "b01_service_status_after_quit",
+                "b01_http_info_open", "b01_http_info_after_quit",
+                "b02_client_process", "b02_service_status_open", "b02_service_status_after_quit",
+                "b02_http_info_open", "b02_http_info_after_quit",
+                "service_public_stop", "service_status_after_stop", "endpoint_after_stop", "b03_acceptance",
+            )
+            self.evidence["missing_observations"].extend(
+                item for item in required
+                if item not in self.evidence["observations"] and item not in self.evidence["missing_observations"]
+            )
+        else:
+            success_case = any(self.id().endswith(name) for name in (
+                "test_a01_server_uses_client_cwd",
+                "test_a02_server_uses_absolute_project_argument",
+                "test_a03_server_uses_relative_project_argument",
+            ))
+            if success_case:
+                for label in ("before", "after"):
+                    if f"http_info_{label}" not in self.evidence["observations"]:
+                        self.evidence["missing_observations"].append(f"http_info_{label}")
+                if "server_shutdown" not in self.evidence["observations"]:
+                    self.evidence["missing_observations"].append("server_shutdown")
+            if "client_process" not in self.evidence["observations"]:
+                self.evidence["missing_observations"].append("client_process")
+            if not success_case and "trap" not in self.evidence["observations"]:
+                self.evidence["missing_observations"].append("trap")
         self._save_evidence()
         shutil.rmtree(self.root, ignore_errors=True)
         if server_acceptance is False:
@@ -116,6 +139,53 @@ class RootTUITests(unittest.TestCase):
         (self.artifacts / f"{self.case_id}-evidence.json").write_text(
             json.dumps(self.evidence, indent=2, sort_keys=True), encoding="utf-8"
         )
+
+    def _install_runtime_fixture(self):
+        runtime = json.loads(os.environ["ROOT_TUI_SOURCE_RUNTIME_JSON"])
+        bunfig = Path(runtime["bunfig_path"]).read_bytes()
+        tsconfig = Path(runtime["tsconfig_path"]).read_bytes()
+        bunfig_hash = hashlib.sha256(bunfig).hexdigest()
+        tsconfig_hash = hashlib.sha256(tsconfig).hexdigest()
+        self.assertEqual(bunfig_hash, runtime["bunfig_sha256"])
+        self.assertEqual(tsconfig_hash, runtime["tsconfig_sha256"])
+        (self.cwd / "bunfig.toml").write_bytes(bunfig)
+        (self.cwd / "tsconfig.json").write_bytes(tsconfig)
+        os.symlink(runtime["node_modules_path"], self.cwd / "node_modules", target_is_directory=True)
+        self.runtime_fixture = {
+            "expected": {
+                "bunfig_sha256": runtime["bunfig_sha256"],
+                "tsconfig_sha256": runtime["tsconfig_sha256"],
+                "node_modules_target": runtime["node_modules_path"],
+            },
+            "source": {
+                "bunfig_sha256": bunfig_hash,
+                "tsconfig_sha256": tsconfig_hash,
+            },
+        }
+        self._record_runtime_fixture("before")
+        self.assertTrue(self.runtime_fixture["before"]["matches_expected"])
+
+    def _record_runtime_fixture(self, label):
+        bunfig_path = self.cwd / "bunfig.toml"
+        tsconfig_path = self.cwd / "tsconfig.json"
+        node_modules = self.cwd / "node_modules"
+        observation = {
+            "bunfig_sha256": hashlib.sha256(bunfig_path.read_bytes()).hexdigest() if bunfig_path.is_file() else None,
+            "tsconfig_sha256": hashlib.sha256(tsconfig_path.read_bytes()).hexdigest() if tsconfig_path.is_file() else None,
+            "node_modules_is_symlink": node_modules.is_symlink(),
+            "node_modules_target": os.readlink(node_modules) if node_modules.is_symlink() else None,
+        }
+        expected = self.runtime_fixture["expected"]
+        observation["matches_expected"] = (
+            observation["bunfig_sha256"] == expected["bunfig_sha256"]
+            and observation["tsconfig_sha256"] == expected["tsconfig_sha256"]
+            and observation["node_modules_is_symlink"]
+            and observation["node_modules_target"] == expected["node_modules_target"]
+        )
+        self.runtime_fixture[label] = observation
+        self.evidence["observations"]["source_runtime_fixture"] = self.runtime_fixture
+        self._save_evidence()
+        return observation
 
     def _save_raw(self, name, payload):
         path = self.artifacts / f"{self.case_id}-{name}"
@@ -356,6 +426,250 @@ class RootTUITests(unittest.TestCase):
             os.write(master, b"\x1b[1;1R")
         if "\x1b[c" in text or "\x1b[0c" in text:
             os.write(master, b"\x1b[?1;2c")
+
+    def _managed_command(self, label, args, timeout=10):
+        command = self.prefix + args
+        started = time.monotonic()
+        try:
+            process = subprocess.Popen(command, cwd=self.cwd, env=self.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            stdout, stderr = process.communicate(timeout=timeout)
+            timed_out = False
+        except subprocess.TimeoutExpired:
+            process.kill()
+            stdout, stderr = process.communicate()
+            timed_out = True
+        stdout_text = stdout.decode("utf-8", errors="replace")
+        stderr_text = stderr.decode("utf-8", errors="replace")
+        safe_stdout = stdout_text.replace(self.password, "<redacted>")
+        safe_stderr = stderr_text.replace(self.password, "<redacted>")
+        self.evidence["observations"][label] = {
+            "argv": [item.replace(self.password, "<redacted>") for item in command],
+            "exit_code": process.returncode,
+            "signal": -process.returncode if process.returncode < 0 else None,
+            "timeout": timed_out,
+            "elapsed_seconds": round(time.monotonic() - started, 3),
+            "stdout": safe_stdout,
+            "stderr": safe_stderr,
+            "stdout_raw_file": self._save_raw(f"{label}-stdout.bin", stdout),
+            "stderr_raw_file": self._save_raw(f"{label}-stderr.bin", stderr),
+        }
+        self._save_evidence()
+        return process.returncode, stdout_text, stderr_text, timed_out
+
+    def _managed_info(self, label, url):
+        self.url = url.rstrip("/")
+        token = base64.b64encode(f"opencode:{self.password}".encode()).decode()
+        request = urllib.request.Request(self.url + "/api/info")
+        request.add_header("Authorization", "Basic " + token)
+        observation = {"url": self.url + "/api/info", "status": None, "body": None}
+        try:
+            with urllib.request.urlopen(request, timeout=10) as response:
+                body = response.read().decode("utf-8", errors="replace")
+                observation["status"] = response.status
+        except urllib.error.HTTPError as error:
+            body = error.read().decode("utf-8", errors="replace")
+            observation["status"] = error.code
+        except urllib.error.URLError as error:
+            body = ""
+            observation["error"] = str(error.reason)
+        observation["body_file"] = self._save_raw(f"{label}-http-info.json", body)
+        self.evidence["observations"][label] = observation
+        self._save_evidence()
+        self.assertEqual(observation["status"], 200)
+        info = json.loads(body)
+        self.assertEqual(info["version"], "local")
+        self.assertIsInstance(info["pid"], int)
+        self.assertGreater(info["pid"], 0)
+        self.assertIsInstance(info["urls"], list)
+        self.assertIsInstance(info["paths"]["tmp"], str)
+        return info
+
+    def _managed_terminal(self, label, expected_url):
+        command = self.prefix
+        client = {
+            "argv": [item.replace(self.password, "<redacted>") for item in command],
+            "cwd": str(self.cwd),
+            "environment": self._environment_description(),
+            "exit_code": None,
+            "signal": None,
+            "timeout": False,
+            "fallback_termination": False,
+            "decoded_frame": None,
+        }
+        self.evidence["observations"][f"{label}_client_process"] = client
+        self._save_evidence()
+        master, slave = pty.openpty()
+        import fcntl
+        import termios
+        import struct
+
+        fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", FRAME_SIZE[1], FRAME_SIZE[0], 0, 0))
+        process = subprocess.Popen(command, cwd=self.cwd, env=self.env, stdin=slave, stdout=slave, stderr=subprocess.PIPE, close_fds=True, start_new_session=True)
+        os.close(slave)
+        screen = pyte.Screen(*FRAME_SIZE)
+        stream = pyte.Stream(screen)
+        decoder = codecs.getincrementaldecoder("utf-8")("replace")
+        transcript = bytearray()
+        deadline = time.monotonic() + STARTUP_TIMEOUT
+        started = time.monotonic()
+        quit_at = None
+        sent_quit = False
+        try:
+            while True:
+                now = time.monotonic()
+                if not sent_quit and now >= deadline:
+                    break
+                if sent_quit and now - quit_at >= SHUTDOWN_TIMEOUT:
+                    break
+                readable, _, _ = select.select([master], [], [], 0.1)
+                if readable:
+                    try:
+                        chunk = os.read(master, 65536)
+                    except OSError:
+                        chunk = b""
+                    if chunk:
+                        transcript.extend(chunk)
+                        decoded = decoder.decode(chunk)
+                        stream.feed(decoded)
+                        self._answer_terminal_queries(master, decoded)
+                frame = "\n".join(screen.display)
+                if not sent_quit and "Ask anything…" in frame and "commands" in frame and str(self.cwd) in frame:
+                    client["decoded_frame"] = frame
+                    self._managed_info(f"{label}_http_info_open", expected_url)
+                    code, status, _, timeout = self._managed_command(f"{label}_service_status_open", ["service", "status"])
+                    self.assertFalse(timeout)
+                    self.assertEqual(code, 0)
+                    self.assertEqual(status, expected_url.rstrip("/") + "\n")
+                    os.write(master, b"\x18")
+                    time.sleep(0.2)
+                    os.write(master, b"q")
+                    sent_quit = True
+                    quit_at = time.monotonic()
+                if process.poll() is not None:
+                    break
+            if not sent_quit:
+                client["decoded_frame"] = "\n".join(screen.display)
+                client["timeout"] = time.monotonic() >= deadline
+                self.fail(f"{label} required public UI frame was not rendered")
+            try:
+                code = process.wait(timeout=max(0, SHUTDOWN_TIMEOUT - (time.monotonic() - quit_at)))
+            except subprocess.TimeoutExpired:
+                client["timeout"] = True
+                self.fail(f"{label} TUI did not exit within shutdown limit")
+            stderr = process.stderr.read().decode("utf-8", errors="replace")
+            raw_text = bytes(transcript).decode("utf-8", errors="replace")
+            client.update({
+                "exit_code": code,
+                "signal": -code if code < 0 else None,
+                "startup_elapsed_seconds": round((quit_at or time.monotonic()) - started, 3),
+                "shutdown_elapsed_seconds": round(time.monotonic() - quit_at, 3),
+                "startup_announcement_seen": "Starting background server..." in raw_text or "Starting background server..." in stderr,
+                "restart_announcement_seen": "Starting background server..." in raw_text or "Starting background server..." in stderr,
+                "pty_stdout_file": self._save_raw(f"{label}-client-pty.bin", bytes(transcript)),
+                "stderr_file": self._save_raw(f"{label}-client-stderr.txt", stderr),
+            })
+            self._save_raw(f"{label}-client-frame.txt", client["decoded_frame"] or "")
+            self._save_evidence()
+            self.assertEqual(code, 0)
+            self.assertIsNone(client["signal"])
+        finally:
+            if process.poll() is None:
+                client["fallback_termination"] = True
+                process.terminate()
+                try:
+                    process.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+            if process.poll() is not None and "pty_stdout_file" not in client:
+                code = process.returncode
+                stderr = process.stderr.read().decode("utf-8", errors="replace")
+                client.update({"exit_code": code, "signal": -code if code < 0 else None,
+                    "pty_stdout_file": self._save_raw(f"{label}-client-pty.bin", bytes(transcript)),
+                    "stderr_file": self._save_raw(f"{label}-client-stderr.txt", stderr),
+                    "decoded_frame": "\n".join(screen.display)})
+                self._save_evidence()
+            process.stderr.close()
+            os.close(master)
+
+    def test_b01_b02_managed_service_and_public_stop(self):
+        self._install_runtime_fixture()
+        with socket.socket() as listener:
+            listener.bind(("127.0.0.1", 0))
+            port = listener.getsockname()[1]
+        self.password = "secret-" + os.urandom(18).hex()
+        self.env["OPENCODE_PASSWORD"] = self.password
+        self.url = f"http://127.0.0.1:{port}"
+        self.managed_test_started = True
+        for label, args in (
+            ("service_set_hostname", ["service", "set", "hostname", "127.0.0.1"]),
+            ("service_set_port", ["service", "set", "port", str(port)]),
+            ("service_set_password", ["service", "set", "password", self.password]),
+        ):
+            code, stdout, _, timeout = self._managed_command(label, args)
+            self.assertFalse(timeout)
+            self.assertEqual(code, 0)
+            self.assertEqual(stdout, "")
+        code, status, _, timeout = self._managed_command("service_initial_status", ["service", "status"])
+        self.assertFalse(timeout)
+        self.assertEqual(code, 0)
+        self.assertEqual(status, "stopped\n")
+        code, password_output, _, timeout = self._managed_command("service_password", ["service", "get", "password"])
+        self.assertFalse(timeout)
+        self.assertEqual(code, 0)
+        match = password_output == self.password + "\n"
+        self.evidence["observations"]["service_password_match"] = {"matches_synthetic_secret": match, "value": "<redacted>"}
+        self.assertTrue(match)
+
+        self._managed_terminal("b01", self.url)
+        code, status, _, timeout = self._managed_command("b01_service_status_after_quit", ["service", "status"])
+        self.assertFalse(timeout)
+        self.assertEqual(code, 0)
+        self.assertEqual(status, self.url + "\n")
+        b01_open = json.loads(Path(self.artifacts / self.evidence["observations"]["b01_http_info_open"]["body_file"]).read_text(encoding="utf-8"))
+        self.assertTrue(self.evidence["observations"]["b01_client_process"]["startup_announcement_seen"])
+        b01_after = self._managed_info("b01_http_info_after_quit", status.strip())
+
+        self._managed_terminal("b02", self.url)
+        self.assertFalse(self.evidence["observations"]["b02_client_process"]["restart_announcement_seen"])
+        code, status, _, timeout = self._managed_command("b02_service_status_after_quit", ["service", "status"])
+        self.assertFalse(timeout)
+        self.assertEqual(code, 0)
+        self.assertEqual(status, self.url + "\n")
+        b02_open = json.loads(Path(self.artifacts / self.evidence["observations"]["b02_http_info_open"]["body_file"]).read_text(encoding="utf-8"))
+        b02_after = self._managed_info("b02_http_info_after_quit", status.strip())
+        for info in (b02_open, b02_after, b01_after):
+            self.assertEqual((info["version"], info["pid"]), (b01_open["version"], b01_open["pid"]))
+
+        code, stdout, _, timeout = self._managed_command("service_public_stop", ["service", "stop"], timeout=90)
+        self.assertFalse(timeout)
+        self.assertEqual(code, 0)
+        self.assertEqual(stdout, "")
+        code, stopped, _, timeout = self._managed_command("service_status_after_stop", ["service", "status"], timeout=10)
+        self.assertFalse(timeout)
+        self.assertEqual(code, 0)
+        self.assertEqual(stopped, "stopped\n")
+        try:
+            urllib.request.urlopen(self.url + "/api/info", timeout=10)
+            endpoint_down = False
+        except urllib.error.HTTPError:
+            endpoint_down = False
+        except urllib.error.URLError:
+            endpoint_down = True
+        self.evidence["observations"]["endpoint_after_stop"] = {"unavailable": endpoint_down}
+        self.evidence["observations"]["b03_acceptance"] = {
+            "stop_exit_zero_and_empty_stdout": code == 0 and stdout == "",
+            "status_stopped": stopped == "stopped\n",
+            "endpoint_unavailable": endpoint_down,
+            "public_stop_postconditions_passed": code == 0 and stdout == "" and stopped == "stopped\n" and endpoint_down,
+            "external_generation_verification_pending": True,
+            "final_accepted": False,
+        }
+        self._save_evidence()
+        self.assertTrue(endpoint_down)
+        self.managed_public_stop_succeeded = True
+        final_fixture = self._record_runtime_fixture("after")
+        self.assertTrue(final_fixture["matches_expected"])
 
     def test_a01_server_uses_client_cwd(self):
         self._start_server()

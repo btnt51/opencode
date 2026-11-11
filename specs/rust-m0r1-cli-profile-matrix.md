@@ -100,4 +100,4 @@ Missing-записи не задают придуманных ожидаемых
 
 ## После приёмки snapshot M0.02
 
-[M0.03.a](rust-m0r1-root-tui-a-status.md) принят отдельно: explicit-server directory/early-error reference. Числа JSON выше относятся к исходному принятому snapshot M0.02; его evidence/hash не переписаны. Родитель M0.03 и remaining клетки не считаются закрытыми целиком. Текущая очередь — M0.03.b в основном плане.
+[M0.03.a](rust-m0r1-root-tui-a-status.md) принят отдельно: explicit-server directory/early-error reference. Числа JSON выше относятся к исходному принятому snapshot M0.02; его evidence/hash не переписаны. Родитель M0.03 и remaining клетки не считаются закрытыми целиком. [M0.03.b](rust-m0r1-root-tui-b-status.md) принят для настроенного dev-runtime; failed clean-runtime observation сохранён. Очередь — M0.03.c.
