@@ -1,0 +1,161 @@
+{
+  "task": "M0.18",
+  "brief_version": "1.0.7",
+  "accepted": true,
+  "review": "CLEAR: four finite source pair cases; printed Link and QR presentation verified",
+  "requirements": [
+    "PAIR01",
+    "PAIR02",
+    "PAIR03",
+    "PAIR04",
+    "PAIR05"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "reference_only": true,
+  "native_parity": false,
+  "suite": {
+    "passed": 1,
+    "total": 1,
+    "CLI_invocations": 4,
+    "seconds": 192.148,
+    "exit_code": 0
+  },
+  "cases": [
+    {
+      "id": "PAIR01",
+      "case": "default",
+      "exit": 0,
+      "reaped": true,
+      "signal": null,
+      "seconds": 4.407,
+      "stdout_bytes": 2976,
+      "stdout_sha256": "7fc762a0d3df180d13636c5e73f5c68d8d054ec49443fae2fd4a937c2eb33ffd",
+      "stderr_bytes": 79,
+      "stderr_sha256": "e63bd4a8c6ddb3572c97c201876f247eada07fd07207475a55d7a10cea5116f4",
+      "qr_rows": 23,
+      "qr_width": 47,
+      "qr_presentation_passed": true,
+      "printed_link_credentials_decoded": true,
+      "independent_QR_decoding": false
+    },
+    {
+      "id": "PAIR02",
+      "case": "http_override",
+      "exit": 0,
+      "reaped": true,
+      "signal": null,
+      "seconds": 3.863,
+      "stdout_bytes": 3090,
+      "stdout_sha256": "9c113a73f326d2cca3ed9e55e0829e799201a67570c3985e50de774b3ee3345f",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qr_rows": 23,
+      "qr_width": 47,
+      "qr_presentation_passed": true,
+      "printed_link_credentials_decoded": true,
+      "independent_QR_decoding": false
+    },
+    {
+      "id": "PAIR03",
+      "case": "https_override",
+      "exit": 0,
+      "reaped": true,
+      "signal": null,
+      "seconds": 4.043,
+      "stdout_bytes": 2973,
+      "stdout_sha256": "d9e87d700472874dd973f5a65f12a945e11aece382af69614583270331f39332",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qr_rows": 23,
+      "qr_width": 47,
+      "qr_presentation_passed": true,
+      "printed_link_credentials_decoded": true,
+      "independent_QR_decoding": false
+    },
+    {
+      "id": "PAIR04",
+      "case": "occupied_port",
+      "exit": 1,
+      "reaped": true,
+      "signal": null,
+      "seconds": 123.874,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 669,
+      "stderr_sha256": "f12d58c3c79ed0eb554b7678d5c77d62df2b6c359358f0cba2cdbc88024af803",
+      "logical_error": "Error: Timed out waiting for the background service to start"
+    }
+  ],
+  "fixture": {
+    "zero_advertised_endpoint_traffic": true,
+    "healthy_managed_identity_after_each_success": true,
+    "empty_sessions_active_before_after": true,
+    "actual_bootstrap_config_bytes_before_after": true,
+    "independent_printed_link_decoding": true,
+    "QR_presentation_only": true,
+    "owned_404_responder_operational_after_failure": true,
+    "natural_application_timeout_not_harness_timeout": true,
+    "frozen_helper_cleanup_passed": true,
+    "fixture_workers_stopped": true
+  },
+  "process_observer": {
+    "exit_code": 0,
+    "managed_generations": 1,
+    "standalone_CLI_generations": 0,
+    "private_server_generations": 0,
+    "all_original_nonrunning": true,
+    "owned_root_absent": true,
+    "no_daemon_exitcode_claim": true
+  },
+  "canonical_bun": {
+    "command": [
+      "/home/btnt51/.bun/bin/bun",
+      "run",
+      "check"
+    ],
+    "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree",
+    "exit_code": 0,
+    "successful": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.473,
+    "sha256": "efc3937aff5d461db63c4d1334c5e17ba847a63fd4c2ef21c59cfe71d89549de"
+  },
+  "brief_sha256": {
+    "implementation": "501a9a8585c6c6e32c60b292466e0ff62527b440909216da374ff66d678e5fc8",
+    "tester": "016cd2dab70b7504e0cde5204e4845f5810f3e8112488ac3063a3b0e7e4bcec6"
+  },
+  "test_sha256": "315e8902e2df21bb70f11a4499fe5ed5b248eb4bf8539df9770b97fe85e2a08d",
+  "harness_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+  "accepted_harness_qualification": "specs/rust-m0r1-mcp-list-qualification.json",
+  "accepted_harness_qualification_sha256": "afb11c78cc64dc44f14dfbb24981cf9b9c033b7eea33405363010bf49240f623",
+  "archive_sha256": "0f6ca0c1bdcd7687cde00cb5345e5ac54767c95e4074aa47e8bbc7269683abe2",
+  "production_changes": false,
+  "shared_helpers_changed": false,
+  "limits": "Four finite source pair cases; QR presentation, no independent decoding; url parameter residual M0.29. No whole/native/platform parity.",
+  "matrix_source_commit": "7c9d58ee7d10a530c3ad09555b469d7c2df48987",
+  "matrix_before_sha256": "5808491f334c3d22992324518a11be5d3ada383cde5d1efb2661186b9f6b3567",
+  "reused_parser_case_ids": [
+    "accepted:m0l:help-pair",
+    "accepted:m0l:pair-missing-url",
+    "accepted:m0l:pair-malformed-url",
+    "accepted:m0l:pair-invalid-scheme",
+    "accepted:m0l:pair-credentials",
+    "accepted:m0l:pair-query",
+    "accepted:m0l:pair-fragment"
+  ],
+  "handler_reference": {
+    "profile": "four finite source pair cases: default, HTTP path override, HTTPS advertisement, occupied responder managed-start timeout",
+    "whole_handler_accepted": false
+  },
+  "parameter_usage": {
+    "url": {
+      "exact_uses": [
+        "HTTP loopback percent-encoded path and trailing slashes",
+        "HTTPS loopback path with unavailable TLS"
+      ],
+      "complete": false
+    }
+  },
+  "acceptance_kind": "scoped_reference_characterization"
+}
