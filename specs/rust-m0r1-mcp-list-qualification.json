@@ -1,0 +1,199 @@
+{
+  "task": "M0.06",
+  "brief_version": "1.0.4",
+  "accepted": true,
+  "review": "CLEAR: MCPLIST01–04 final runtime/archive/source bindings and scoped matrix reconciliation",
+  "requirements": [
+    "MCPLIST01",
+    "MCPLIST02",
+    "MCPLIST03",
+    "MCPLIST04"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "reference_only": true,
+  "native_parity": false,
+  "suite": {
+    "passed": 1,
+    "total": 1,
+    "profiles": 3,
+    "seconds": 65.961,
+    "exit_code": 0
+  },
+  "cases": [
+    {
+      "profile": "empty",
+      "CLI": {
+        "argv": [
+          "/home/btnt51/.bun/bin/bun",
+          "--no-env-file",
+          "--preload",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+          "mcp",
+          "list"
+        ],
+        "cwd": "/tmp/mcp-list-x7ken_uz/empty",
+        "process_started": true,
+        "stdout": "No MCP servers configured\n",
+        "stderr": "",
+        "exit": 0,
+        "signal": null,
+        "elapsed_seconds": 3.933,
+        "completed_monotonic": 231701.122019776,
+        "completed_at_utc": "2026-11-11T07:59:08.566587+00:00",
+        "timed_out": false,
+        "reaped": true
+      },
+      "settled": {
+        "location": {
+          "directory": "/tmp/mcp-list-x7ken_uz/empty"
+        },
+        "data": []
+      },
+      "config_unchanged": true,
+      "fixtures": []
+    },
+    {
+      "profile": "connected",
+      "CLI": {
+        "argv": [
+          "/home/btnt51/.bun/bin/bun",
+          "--no-env-file",
+          "--preload",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+          "mcp",
+          "list"
+        ],
+        "cwd": "/tmp/mcp-list-x7ken_uz/connected",
+        "process_started": true,
+        "stdout": "✓ a     connected\n✓ zulu  connected\n",
+        "stderr": "",
+        "exit": 0,
+        "signal": null,
+        "elapsed_seconds": 4.126,
+        "completed_monotonic": 231707.939675428,
+        "completed_at_utc": "2026-11-11T07:59:15.384244+00:00",
+        "timed_out": false,
+        "reaped": true
+      },
+      "settled": {
+        "location": {
+          "directory": "/tmp/mcp-list-x7ken_uz/connected"
+        },
+        "data": [
+          {
+            "name": "a",
+            "status": {
+              "status": "connected"
+            }
+          },
+          {
+            "name": "zulu",
+            "status": {
+              "status": "connected"
+            }
+          }
+        ]
+      },
+      "config_unchanged": true,
+      "fixtures": [
+        {
+          "path": "/tmp/mcp-list-x7ken_uz/connected/a.jsonl",
+          "text": "{\"event\":\"startup\",\"pid\":827573,\"mode\":\"connected\",\"started_at\":\"2026-11-11T07:59:11.126380+00:00\"}\n{\"event\":\"request\",\"request\":{\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"elicitation\":{\"form\":{\"applyDefaults\":true},\"url\":{}},\"roots\":{}},\"clientInfo\":{\"name\":\"cli\",\"version\":\"local\"}},\"jsonrpc\":\"2.0\",\"id\":0}}\n{\"event\":\"request\",\"request\":{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}}\n{\"event\":\"request\",\"request\":{\"method\":\"tools/list\",\"jsonrpc\":\"2.0\",\"id\":1}}\n{\"event\":\"stdin_closed\",\"intended_exit\":0}\n"
+        },
+        {
+          "path": "/tmp/mcp-list-x7ken_uz/connected/zulu.jsonl",
+          "text": "{\"event\":\"startup\",\"pid\":827572,\"mode\":\"connected\",\"started_at\":\"2026-11-11T07:59:11.056510+00:00\"}\n{\"event\":\"request\",\"request\":{\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"elicitation\":{\"form\":{\"applyDefaults\":true},\"url\":{}},\"roots\":{}},\"clientInfo\":{\"name\":\"cli\",\"version\":\"local\"}},\"jsonrpc\":\"2.0\",\"id\":0}}\n{\"event\":\"request\",\"request\":{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}}\n{\"event\":\"request\",\"request\":{\"method\":\"tools/list\",\"jsonrpc\":\"2.0\",\"id\":1}}\n{\"event\":\"stdin_closed\",\"intended_exit\":0}\n"
+        }
+      ]
+    },
+    {
+      "profile": "failed",
+      "CLI": {
+        "argv": [
+          "/home/btnt51/.bun/bin/bun",
+          "--no-env-file",
+          "--preload",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+          "mcp",
+          "list"
+        ],
+        "cwd": "/tmp/mcp-list-x7ken_uz/failed",
+        "process_started": true,
+        "stdout": "✗ broken  failed: Connection closed\n",
+        "stderr": "",
+        "exit": 0,
+        "signal": null,
+        "elapsed_seconds": 4.071,
+        "completed_monotonic": 231713.998516515,
+        "completed_at_utc": "2026-11-11T07:59:21.443087+00:00",
+        "timed_out": false,
+        "reaped": true
+      },
+      "settled": {
+        "location": {
+          "directory": "/tmp/mcp-list-x7ken_uz/failed"
+        },
+        "data": [
+          {
+            "name": "broken",
+            "status": {
+              "status": "failed",
+              "error": "Connection closed"
+            }
+          }
+        ]
+      },
+      "config_unchanged": true,
+      "fixtures": [
+        {
+          "path": "/tmp/mcp-list-x7ken_uz/failed/broken.jsonl",
+          "text": "{\"event\":\"startup\",\"pid\":827613,\"mode\":\"failed\",\"started_at\":\"2026-11-11T07:59:17.179636+00:00\"}\n{\"event\":\"request\",\"request\":{\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"elicitation\":{\"form\":{\"applyDefaults\":true},\"url\":{}},\"roots\":{}},\"clientInfo\":{\"name\":\"cli\",\"version\":\"local\"}},\"jsonrpc\":\"2.0\",\"id\":0}}\n{\"event\":\"intentional_exit\",\"code\":23}\n"
+        }
+      ]
+    }
+  ],
+  "same_public_service_info": {
+    "version": "local",
+    "pid": 827493,
+    "urls": [
+      "http://127.0.0.1:50277"
+    ],
+    "paths": {
+      "tmp": "/tmp/mcp-list-x7ken_uz/env/tmp/opencode"
+    }
+  },
+  "process_observer": {
+    "exit_code": 0,
+    "service_live_witness": true,
+    "service_original_nonrunning": true,
+    "fixture_children_published": 3,
+    "connected_live_witnesses": 2,
+    "fixture_originals_reaped": 3,
+    "failed_live_witness_claimed": false,
+    "owned_root_absent": true
+  },
+  "canonical_bun": {
+    "passed": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.345
+  },
+  "test_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+  "fixture_sha256": "141399a65c9d6cf55e3410f4dc032e1f7afac9650a002adf0b6f3f6f0fdc8774",
+  "archive_sha256": "736387fd1689793cac0cb807dc23805078457d6814a9d558855757b44219373d",
+  "production_changes": false,
+  "shared_helpers_changed": false,
+  "limits": "Settled local stdio inventory only. Cold/pending timing, auth-status variants, remote transport, reconnect/tool execution, general/platform variants and full CLI/native Rust parity remain open. Fixture exit intent is not an OS exit-code observation.",
+  "matrix_source_commit": "e1db31a6d14765b6652798fef628475ed7695c01",
+  "matrix_before_sha256": "16d9fe0b6b648bb0d5115e2626c98440fd4f32ec7509003d7bebd7199a825fc5",
+  "reused_parser_case_ids": [
+    "accepted:cli:help-mcp-list"
+  ],
+  "handler_reference": {
+    "profile": "three settled source CLI local stdio inventory cases: empty, connected sorted names/padding, failed initialization",
+    "whole_handler_accepted": false
+  }
+}
