@@ -1,0 +1,129 @@
+{
+  "task": "M0.09",
+  "brief_version": "1.0.2",
+  "accepted": true,
+  "review": "CLEAR: SESSEXPORT01–05 final runtime/archive/source bindings and scoped matrix reconciliation",
+  "requirements": [
+    "SESSEXPORT01",
+    "SESSEXPORT02",
+    "SESSEXPORT03",
+    "SESSEXPORT04",
+    "SESSEXPORT05"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "reference_only": true,
+  "native_parity": false,
+  "suite": {
+    "passed": 1,
+    "total": 1,
+    "CLI_invocations": 4,
+    "seconds": 62.06,
+    "exit_code": 0
+  },
+  "fixture": {
+    "sessions": 2,
+    "user_messages": 2,
+    "files": 1,
+    "typed_seed_matches_canonical": true,
+    "sanitization_exact_replacements_and_unrelated_fields_preserved": true,
+    "stored_exports_and_details_unchanged": true,
+    "no_creation_twoIDs_before_after": true
+  },
+  "cases": [
+    {
+      "label": "raw_empty",
+      "exit": 0,
+      "stdout_bytes": 492,
+      "stdout_sha256": "907e5d4446add29ad4bf6e605b2c68895febb2365c30a0d8208c4b89fc8d3b30",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 4.033
+    },
+    {
+      "label": "raw_seed",
+      "exit": 0,
+      "stdout_bytes": 1328,
+      "stdout_sha256": "c861c71d90b664710646c64f6fc2f652644bb2987f056afc5acf78cd60479f32",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 4.044
+    },
+    {
+      "label": "sanitized_seed",
+      "exit": 0,
+      "stdout_bytes": 1451,
+      "stdout_sha256": "5f8b53e020b29979c6c75b2b1d3b5ad478342011c01a9d4353b979307d696669",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 3.931
+    },
+    {
+      "label": "missing",
+      "exit": 1,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 42,
+      "stderr_sha256": "d4456d5e35f710dc9a1ab46b29d08374b74e995fad75b5cf396ec4be40ce8fae",
+      "elapsed_seconds": 3.948
+    }
+  ],
+  "process_observer": {
+    "exit_code": 0,
+    "live_generations": 1,
+    "original_generations_nonrunning": 1,
+    "owned_root_absent": true,
+    "no_daemon_exit_code_claim": true
+  },
+  "canonical_bun": {
+    "passed": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.47
+  },
+  "test_sha256": "7394f2f9d2fc40ad4e41314d14018e81b68760ac400309aaa72bec27a1d1b454",
+  "harness_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+  "accepted_harness_qualification": "specs/rust-m0r1-mcp-list-qualification.json",
+  "accepted_harness_qualification_sha256": "afb11c78cc64dc44f14dfbb24981cf9b9c033b7eea33405363010bf49240f623",
+  "archive_sha256": "18124205aaf91336db4c5e36adc7643e97d67d4c1172118a2349f14b2180dd15",
+  "production_changes": false,
+  "shared_helpers_changed": false,
+  "limits": "Explicit IDs/non-TTY local managed server only. Interactive omitted ID/general parser/standalone/server/negation variants M0.29; other history/file types/platform/native parity open. Fixture import is not M0.10 qualification.",
+  "matrix_source_commit": "8c4ca72cb5f17a4798cfe26d6eb3881a974e4568",
+  "matrix_before_sha256": "58c91560f85c2992b20c50543aab61dd2793e0696d5d60e3a85c9ad08ce7bb28",
+  "reused_parser_case_ids": [
+    "accepted:cli:help-session-export"
+  ],
+  "handler_reference": {
+    "profile": "four piped source CLI calls: empty raw, typed two-user/file history raw/sanitized, absent ID",
+    "whole_handler_accepted": false
+  },
+  "parameter_usage": {
+    "standalone": {
+      "exact_uses": [
+        "omitted: managed service"
+      ],
+      "complete": false
+    },
+    "server": {
+      "exact_uses": [
+        "omitted: managed service"
+      ],
+      "complete": false
+    },
+    "session": {
+      "exact_uses": [
+        "explicit generated empty ID",
+        "explicit fixed nonempty ID",
+        "explicit absent valid-format ID"
+      ],
+      "complete": false
+    },
+    "sanitize": {
+      "exact_uses": [
+        "omitted raw",
+        "bare flag enabled"
+      ],
+      "complete": false
+    }
+  }
+}
