@@ -1,4 +1,4 @@
-# IMPLEMENTATION BRIEF v1.0.6 — M0.13 mini reference
+# IMPLEMENTATION BRIEF v1.0.8 — M0.13 mini reference
 
 MINI01 default/new input; MINI02 continue/limited replay; MINI03 explicit fork/model/agent/no-replay; MINI04 default replay; MINI05 demo; MINI06 interruption; MINI07 evidence/cleanup. Six ordered real-production PTY launches, one owned managed service/provider; no production changes.
 
@@ -49,3 +49,13 @@ R2 exercised an UNAPPROVED positive fixture hold and extra pre-interruption visi
 NEW/CONTINUE/FORK: send FIRST, LAST, finish-stop, DONE promptly in sequence, with NO wait for visible FIRST or controller release between chunks. ONLY INTERRUPT is held after its first flushed chunk. Gate first Escape on provider first-chunk FLUSH plus public active execution, NOT visible MINI_INTERRUPT_FIRST. Observe exact hint, second Escape within5s, exact durable interrupted state and active/inbox drain BEFORE releasing fixture. Fixture hold timeout is fixture failure; retain actual requests/errors, never classify truncated fixture response as approved app scenario.
 
 After observing process completion, nonblocking-drain all AVAILABLE PTY/stderr bytes, feed retained terminal bytes through existing decoder/VT parser, save final frames. EIO is EOF; retain other read failures. NO new waiting window. Evaluate any interrupt FIRST-marker assertion across COMPLETE phase frames INCLUDING post-exit output: captured FIRST appeared ONLY after exit, not before Escape/interrupted idle/quit. Durable text MINI_INTERRUPT_FIRST plus trailing space, aborted/Step interrupted, interrupted outcome, hint, drain-before-release, provider counts and normal /exit0 remain strict. No production change/additional scenario.
+
+## v1.0.7 — displayed replay versus model context
+
+R4 failed under its executed test; all6processes exited normally and cleanup passed. Extra context-truncation assertions were not approved behavior, no app defect established. No production change/additional scenario. --replay-limit/--no-replay govern DISPLAYED replay; they do NOT require removing conversation history from provider requests. Retain all UI replay assertions.
+
+Wire positive checks: CONTINUE has known HISTORY1..4 then MINI_CONTINUE_INPUT in order (full marker names MINI_HISTORY_N). FORK has HISTORY1..4, MINI_CONTINUE_INPUT, MINI_FORK_INPUT in order, copied assistant answer MINI_CONTINUE_FIRST MINI_CONTINUE_LAST present, last user text exact MINI_FORK_INPUT. NEW/INTERRUPT include current input without earlier fixture-conversation markers. Verify known occurrences/order/current prompt, NOT fixed total provider user-record count; other request content remains PRIVATE and is not an oracle. Keep full originals private; public marker summaries/hashes only. All durable history/final text/model/agent/four requests/normal exits/cleanup remain strict.
+
+## v1.0.8 — existing MINI07 failure retention and quit deadline
+
+Persist EACH complete source-status/version preflight result BEFORE assertions or propagation, including setup failures before main evidence object exists. Preserve available streams/errors/timing/lifecycle privately/hash-bound. Normalquit requires actual process completion AND reap within10s of FIRST quit input; exit0 after deadline is failure. A recorded quit-deadline breach fails EVERY phase INCLUDING INTERRUPT; later exit0 must not override it. Six scenarios/frozen helpers unchanged. R5 remains passing observation pending acceptance; perform affected correction/review and full R6 gate.
