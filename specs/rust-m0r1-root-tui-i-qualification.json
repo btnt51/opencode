@@ -1,0 +1,97 @@
+{
+  "task": "M0.03.i",
+  "brief_version": "1.0.2",
+  "accepted": true,
+  "review": "CLEAR: ROOTI01–04 affected static, runtime, final evidence/archive",
+  "requirements": [
+    "ROOTI01",
+    "ROOTI02",
+    "ROOTI03",
+    "ROOTI04"
+  ],
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "profile": "source-dev/local Linux; reference only",
+  "unittest": {
+    "passed": 1,
+    "total": 1,
+    "phases": 4,
+    "seconds": 100.573,
+    "exit_code": 0
+  },
+  "first_attempt": {
+    "verdict": "FAIL",
+    "seconds": 95.139,
+    "reason": "premature partial readiness assertion in yolo",
+    "fourth_phase": "not reached",
+    "observer": "failed no live generation witness; preserved"
+  },
+  "canonical_bun": {
+    "passed": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.383
+  },
+  "clients": {
+    "default": {
+      "exit_code": 0,
+      "shutdown_elapsed_seconds": 0.681,
+      "signal": null,
+      "timeout": false
+    },
+    "auto": {
+      "exit_code": 0,
+      "shutdown_elapsed_seconds": 0.703,
+      "signal": null,
+      "timeout": false
+    },
+    "yolo": {
+      "exit_code": 0,
+      "shutdown_elapsed_seconds": 0.776,
+      "signal": null,
+      "timeout": false
+    },
+    "dangerously_skip": {
+      "exit_code": 0,
+      "shutdown_elapsed_seconds": 0.718,
+      "signal": null,
+      "timeout": false
+    }
+  },
+  "server_shutdown": {
+    "attempted": true,
+    "elapsed_seconds": 0.423,
+    "exit_code": 0,
+    "fallback_termination": false,
+    "natural_eof": true,
+    "signal": null,
+    "start_monotonic": 220801.36567052,
+    "stdin_eof_error": null,
+    "stdin_eof_requested": true
+  },
+  "sse_lifecycle": {
+    "cleanup_completed_monotonic": 220801.789104969,
+    "close_bounded_wait_elapsed_seconds": 1.001,
+    "close_completed_monotonic": 220801.368957078,
+    "close_completed_within_bound": false,
+    "close_requested_monotonic": 220800.365086417,
+    "connect_completed_monotonic": 220720.192196093,
+    "connect_started_monotonic": 220720.141102892,
+    "connected_monotonic": 220720.192884551,
+    "disconnected_monotonic": 220801.368648469,
+    "failure": "'NoneType' object has no attribute 'close'",
+    "reader_join_elapsed_seconds": 0.0,
+    "reader_joined": true,
+    "reader_termination": "observer stopped"
+  },
+  "diagnostics": [
+    "intentional SSE stop: async response close exceeded first1s wait, server EOF proceeded independently; reader terminated after EOF with cancellation exception retained",
+    "unittest ResourceWarning: two unclosed BufferedReader handles; process terminal0, no live owned actors/root; absence of warnings not claimed"
+  ],
+  "missing_observations": [],
+  "test_sha256": "77950fa6ef3e9de3e65c951ddd2419b2a945b57142bea43e32413071baf9b7b9",
+  "archive_sha256": "6b10551bb5fc29a50eb479084917e8c54bf13899a2578bab8fd7f4d8fb9ec667",
+  "production_changes": false,
+  "shared_test_helpers_changed": false,
+  "full_M0_03": "open",
+  "native_parity": false
+}
