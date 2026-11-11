@@ -1,4 +1,4 @@
-# IMPLEMENTATION BRIEF v1.0.2 — M0.13 mini reference
+# IMPLEMENTATION BRIEF v1.0.6 — M0.13 mini reference
 
 MINI01 default/new input; MINI02 continue/limited replay; MINI03 explicit fork/model/agent/no-replay; MINI04 default replay; MINI05 demo; MINI06 interruption; MINI07 evidence/cleanup. Six ordered real-production PTY launches, one owned managed service/provider; no production changes.
 
@@ -29,3 +29,23 @@ Affected replay/demo follow-up waits bounded90s. No new scenario/model call; fin
 ## Captured public output oracles (v1.0.2)
 
 Ready header contains `oc mini vlocal` and owned project directory; input prompt accepts text, footer contains `rooth · local` and `ctrl+p menu`. Ignore terminal probe residue and dynamic duration. NEW answered frame shows `› MINI_NEW_INPUT` and `MINI_NEW_FIRST MINI_NEW_LAST`. CONTINUE before input shows only `MINI_HISTORY_3`, `MINI_HISTORY_4`; after input, `› MINI_CONTINUE_INPUT` and `MINI_CONTINUE_FIRST MINI_CONTINUE_LAST`. FORK shows prompt and `MINI_FORK_FIRST MINI_FORK_LAST`, footer `rooth-explicit · explicit`; no history markers. REPLAY shows, in order, MINI_HISTORY_1..4, MINI_CONTINUE_INPUT, then MINI_CONTINUE_FIRST MINI_CONTINUE_LAST. DEMO shows command echo `› /fmt text MINI_DEMO_MARKER` followed by standalone trimmed line `MINI_DEMO_MARKER`. No extra provider request in REPLAY/DEMO; demo new session has empty messages. All six normal quits exit0, empty separate stderr, no fallback. Interrupt exact hint and durable facts are specified above.
+
+## v1.0.3 — contract recheck after static corrections
+
+No application defect established, no production change/seventh scenario. Tester owns only test_mini.py. Discover distinct top-level fork by public inventory difference; verify fork.sessionID/boundary, never child discovery. Compare entire source message prefix with copied fork prefix modulo regenerated IDs; bookkeeping is legitimate; uniquely select newly appended user/assistant. Complete activation/plugin/catalog preflight, validating required fields and permitting extras. Successful admissions require completed assistant/succeeded outcome; interrupt requires completed error/interrupted outcome. Read-only replay/demo preserve earlier histories/identity. Distinguish PTY EOF from actual process completion; record every actual fallback action/result and partial evidence. HTTP preserves known status, partial bytes and read errors. Bounded cleanup proves listener and ALL handlers ended. One consolidated affected static review before existing six-phase runtime gate. Eleven residuals/privacy/RUN09 unchanged.
+
+## v1.0.4 — public activation/plugin schemas
+
+Both endpoints use encoded location%5Bdirectory%5D=ENCODED_BOOTSTRAP. GET /api/integration success200 {location:{directory:ABS_BOOTSTRAP,...},data:[...]}. GET /api/plugin success200 {location:{directory:ABS_BOOTSTRAP,...},data:[{id:STRING,state:{status:STRING,...}},...]}; require opencode.config.agent and opencode.config.provider entries state.status active; no entry state.status failed. Extra fields/entries allowed. Retry activation ONLY HTTP503 with COMPLETE top-level JSON object code service_starting or service_stopping (extra fields allowed, no location/data envelope). Max5 attempts,10s/request,200ms between eligible retries. First valid200 stops retries; other status/code/malformed body/transport failure/exhaustion fails setup and is recorded. Six scenarios/all other requirements unchanged.
+
+## v1.0.5 — fixture installation precondition
+
+Choose inner.root / "project" as bootstrap Path, but DO NOT create that directory before _install_runtime(): the documented installer creates/populates it. Set profile_roots/bootstrap, then _configure_environment() and _install_runtime() ONCE; preserve registered cleanup. No scenario/oracle changes. R1 setup failure completed zero mini scenarios and launched zero applications; no mini runtime conclusion is supported.
+
+## v1.0.6 — correct approved provider timing and complete phase evidence
+
+R2 exercised an UNAPPROVED positive fixture hold and extra pre-interruption visible-text predicate; it does not establish failure of approved positive-stream profile. Retain R2 FAIL, five later phases unexecuted. Six scenarios/four expected requests/exact final oracles unchanged.
+
+NEW/CONTINUE/FORK: send FIRST, LAST, finish-stop, DONE promptly in sequence, with NO wait for visible FIRST or controller release between chunks. ONLY INTERRUPT is held after its first flushed chunk. Gate first Escape on provider first-chunk FLUSH plus public active execution, NOT visible MINI_INTERRUPT_FIRST. Observe exact hint, second Escape within5s, exact durable interrupted state and active/inbox drain BEFORE releasing fixture. Fixture hold timeout is fixture failure; retain actual requests/errors, never classify truncated fixture response as approved app scenario.
+
+After observing process completion, nonblocking-drain all AVAILABLE PTY/stderr bytes, feed retained terminal bytes through existing decoder/VT parser, save final frames. EIO is EOF; retain other read failures. NO new waiting window. Evaluate any interrupt FIRST-marker assertion across COMPLETE phase frames INCLUDING post-exit output: captured FIRST appeared ONLY after exit, not before Escape/interrupted idle/quit. Durable text MINI_INTERRUPT_FIRST plus trailing space, aborted/Step interrupted, interrupted outcome, hint, drain-before-release, provider counts and normal /exit0 remain strict. No production change/additional scenario.
