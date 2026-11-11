@@ -236,6 +236,15 @@
       "sha256": "ebc953ab291676e5d997da335526fa2d1b4d2b20a584df5cc4900f82729b277e",
       "profile": "Finite source models reference; final review CLEAR",
       "claims": "Four cases; standalone source counterexample retained, MODELS06 open M6.12. Two original parameters missing/partial M0.29; no wholecommand/native/platform acceptance. RUN09 open."
+    },
+    {
+      "id": "pair",
+      "qualification": "specs/rust-m0r1-pair-qualification.json",
+      "artifact": "specs/rust-m0r1-pair-qualification.json",
+      "archive_member": null,
+      "sha256": "8b6e766cb3290aeeb455142d1f0d3390d52ee405ab487c5d1e39522205af76a8",
+      "profile": "Finite source pair reference; final review CLEAR",
+      "claims": "Four cases; independent printed Link decoding, QR presentation only. Original url variants missing/partial M0.29; no wholecommand/native/platform acceptance. RUN09/MODELS06 M6.12 remain open."
     }
   ],
   "commands": [
@@ -811,12 +820,13 @@
         "accepted:m0l:pair-query",
         "accepted:m0l:pair-fragment"
       ],
-      "accepted_handler_cases": [],
-      "missing_cases": [
+      "accepted_handler_cases": [
         "remaining:cli:pair:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.18",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-pair-qualification.json"
     },
     {
       "id": "cli:plugin",
@@ -4008,12 +4018,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/115"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:pair:handler"
+      ],
       "missing_cases": [
         "remaining:cli:pair:param:url"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.18"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.18",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-pair-qualification.json",
+          "pointer": "/parameter_usage/url"
+        }
+      ]
     },
     {
       "id": "cli:plugin/add:param:package",
@@ -32068,7 +32088,7 @@
     },
     {
       "id": "remaining:cli:pair:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:pair",
       "owner_task": "M0.18",
@@ -32084,8 +32104,22 @@
       "inventory_ids": [
         "cli:pair"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-pair-qualification.json",
+          "pointer": "/cases"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "pair",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-pair-qualification.json",
+          "pointer": "/handler_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false
     },
     {
       "id": "remaining:cli:plugin:handler",
@@ -34463,7 +34497,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:pair",
-      "owner_task": "M0.18",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode pair --url",
         "input_variants": [
@@ -34482,7 +34516,16 @@
         "cli:pair:param:url"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.18",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-pair-qualification.json",
+          "pointer": "/parameter_usage/url"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing variants. Do not repeat accepted forms."
     },
     {
       "id": "remaining:cli:plugin/add:param:package",
@@ -37080,8 +37123,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 803,
-    "missing_cases": 166,
+    "accepted_cases": 804,
+    "missing_cases": 165,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
