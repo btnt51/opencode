@@ -1,0 +1,187 @@
+{
+  "task": "M0.07",
+  "brief_version": "1.0.0",
+  "accepted": true,
+  "review": "CLEAR: MCPLOGOUT01–04 final runtime/archive/source bindings and scoped matrix reconciliation",
+  "requirements": [
+    "MCPLOGOUT01",
+    "MCPLOGOUT02",
+    "MCPLOGOUT03",
+    "MCPLOGOUT04"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "reference_only": true,
+  "native_parity": false,
+  "suite": {
+    "passed": 1,
+    "total": 1,
+    "logout_calls": 2,
+    "service_generations": 3,
+    "seconds": 130.657,
+    "exit_code": 0
+  },
+  "cases": {
+    "after_restart_connections": {
+      "count": 0,
+      "id_sha256": [],
+      "types": []
+    },
+    "config_sha256_after": "feb0e5ab1f143d0981da361662b57963205b7f1e022df5118f3cb5f3c16076f3",
+    "config_sha256_before": "feb0e5ab1f143d0981da361662b57963205b7f1e022df5118f3cb5f3c16076f3",
+    "first": {
+      "connections": {
+        "count": 0,
+        "id_sha256": [],
+        "types": []
+      },
+      "elapsed_seconds": 4.034797391999746,
+      "exit": 0,
+      "stderr_byte_count": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "Removed OAuth credentials for owned\n"
+    },
+    "restart_elapsed_seconds": 31.30826805200195,
+    "second": {
+      "connections": {
+        "count": 0,
+        "id_sha256": [],
+        "types": []
+      },
+      "elapsed_seconds": 3.963246079016244,
+      "exit": 0,
+      "stderr_byte_count": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "No stored credentials for owned\n"
+    },
+    "seed_credential_count": 1,
+    "seed_credential_id_sha256": "23987977429039a4ab2cfff5878ffee375ba751446272206cfa2da04e9944328",
+    "seed_credential_label_type": "str",
+    "seed_credential_method": "oauth",
+    "seed_credential_type": "credential",
+    "transcript_after": [
+      {
+        "initialize_method": true,
+        "method": "POST",
+        "path": "/mcp",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "path": "/metadata",
+        "status": 200
+      },
+      {
+        "client_id_valid": true,
+        "method": "GET",
+        "path": "/authorize",
+        "pkce_s256_valid": true,
+        "redirect_loopback": true,
+        "response_type_valid": true,
+        "state_present": true,
+        "status": 302
+      },
+      {
+        "client_id_valid": true,
+        "code_valid": true,
+        "grant_valid": true,
+        "method": "POST",
+        "path": "/token",
+        "redirect_uri_valid": true,
+        "status": 200,
+        "verifier_matches_challenge": true
+      }
+    ],
+    "transcript_before": [
+      {
+        "initialize_method": true,
+        "method": "POST",
+        "path": "/mcp",
+        "status": 401
+      },
+      {
+        "method": "GET",
+        "path": "/metadata",
+        "status": 200
+      },
+      {
+        "client_id_valid": true,
+        "method": "GET",
+        "path": "/authorize",
+        "pkce_s256_valid": true,
+        "redirect_loopback": true,
+        "response_type_valid": true,
+        "state_present": true,
+        "status": 302
+      },
+      {
+        "client_id_valid": true,
+        "code_valid": true,
+        "grant_valid": true,
+        "method": "POST",
+        "path": "/token",
+        "redirect_uri_valid": true,
+        "status": 200,
+        "verifier_matches_challenge": true
+      }
+    ]
+  },
+  "cleanup": {
+    "callback_checked_monotonic": 232779.833901,
+    "callback_closed": true,
+    "config_sha256_after": "feb0e5ab1f143d0981da361662b57963205b7f1e022df5118f3cb5f3c16076f3",
+    "failures": [],
+    "post_stop_deadline_seconds": 10,
+    "status_after_stop": {
+      "exit_code": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f247a76b2893208aae7751dbf51f4c495efacfb6d9e743802870300f31ac45c8",
+      "timestamp_monotonic": 232779.832882
+    },
+    "stop_exit_code": 0,
+    "stop_returned_monotonic": 232775.959541297
+  },
+  "process_observer": {
+    "exit_code": 0,
+    "live_generations": 3,
+    "original_generations_nonrunning": 3,
+    "source": "public health + same PID/start identity/CWD OS witness; no daemon exit-code claim"
+  },
+  "canonical_bun": {
+    "passed": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.395
+  },
+  "test_sha256": "6bc6ee427b271f92dd17418cc3eaf7848f067dccb1657c95c35c4ad1b9e90dfa",
+  "harness_sha256": "703dc3045bc92057a80bf5e38aae235f66c487c13ae1a81a8607ba87de129cfd",
+  "fixture_sha256": "48d44710a132fefe99e0e2db342d5358a854d4ae0a7000d608d0e4ddb32b5487",
+  "accepted_harness_qualification": "specs/rust-m0r1-mcp-auth-qualification.json",
+  "accepted_harness_qualification_sha256": "8abe7afcc39b35db799f2640933110c5f76649c9ce03ddfe5dfd8b68ae4ba621",
+  "archive_sha256": "1791068a0b47287ed3e2dfb871029b0b10dbf5f144410264f81f59c301598517",
+  "production_changes": false,
+  "shared_helpers_changed": false,
+  "limits": "One owned configured static OAuth integration/account. Unknown server, local/no integration, multiple credentials/accounts, refresh/provider logout/transport/native parity open; original name variants M0.29, broader HTTP/auth M0.38/M5.16. No full auth-suite rerun claim.",
+  "matrix_source_commit": "d74e9834b6e2cb787455cbc2a067782d20a2c827",
+  "matrix_before_sha256": "db8d2c34e8d4ca00061f5a463c123b91623511f4b4aca9783f60731975ecdbea",
+  "reused_parser_case_ids": [
+    "accepted:cli:help-mcp-logout",
+    "accepted:cli:mcp-logout-missing-name"
+  ],
+  "handler_reference": {
+    "profile": "one configured OAuth account: genuine seed, credential removal, absent repeat, durable absence restart",
+    "whole_handler_accepted": false
+  },
+  "parameter_usage": {
+    "name": {
+      "exact_values": [
+        "owned"
+      ],
+      "parser_cases_reused": [
+        "accepted:cli:help-mcp-logout",
+        "accepted:cli:mcp-logout-missing-name"
+      ],
+      "remaining_variants_owner": "M0.29",
+      "complete": false
+    }
+  }
+}
