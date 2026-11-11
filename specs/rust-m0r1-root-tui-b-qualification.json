@@ -1,0 +1,105 @@
+{
+  "task": "M0.03.b",
+  "accepted": true,
+  "verification_status": "accepted configured-runtime reference after final review CLEAR",
+  "contract_version": "1.1.1",
+  "scope": "Configured pinned source-development runtime only; clean runtime portability not accepted.",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "positive_run": {
+    "run": "m0r1-root-tui-b-v111-r4",
+    "unittests_passed": 1,
+    "unittests_total": 1,
+    "ordered_cases": [
+      "B01",
+      "B02"
+    ],
+    "seconds": 102.802,
+    "real_TUI_launches": 2,
+    "same_server_identity": true,
+    "public_stop_exit_code": 0,
+    "external_generation_nonrunning": true,
+    "external_post_stop_observation_seconds": 0.04602956771850586,
+    "post_stop_bound_seconds": 10,
+    "bound_satisfied": true
+  },
+  "preflight": {
+    "exit_code": 0,
+    "stdout": "stopped\n",
+    "stderr_empty": true,
+    "seconds": 5.429,
+    "explicit_preload_argument": false
+  },
+  "regression_reuse": {
+    "cases_passed": 5,
+    "source_run": "m0r1-root-tui-b-v11-r2",
+    "original_suite_status": "failed B setup; A01–05 passed",
+    "original_suite_seconds": 120.932,
+    "test_source_unchanged": true,
+    "A_inputs_unchanged": true,
+    "single_six_test_passing_run": false
+  },
+  "prior_attempts": [
+    {
+      "run": "m0r1-root-tui-b-v101-r1",
+      "original_public_run_status": "failed",
+      "accepted": false,
+      "reason": "clean runtime missing dev configuration",
+      "artifact_sha256": {
+        "rust/target/qualification/m0r1-root-tui-b-v101-r1/operation.json": "a294ad474c18a48ca67b1e4553efbedc086e33c1fe9415ecafbd1f97768d3dd4",
+        "rust/target/qualification/m0r1-root-tui-b-v101-r1/exit.json": "5cc319f54b05a38799195a491c303aa686eab7caccfdbbf1e8b8c07405cb7392",
+        "rust/target/qualification/m0r1-root-tui-b-v101-r1/unittest.log": "6cabf5687cce19d9d745374206952e3cda08962a730c3c8aea10892f17e3d272",
+        "rust/target/qualification/m0r1-root-tui-b-v101-r1/failed-run-cleanup.json": "a4b5cce103688f7d2998cf17fb6bf013dccb51df89b9f603819aefaf2f8432a1"
+      }
+    },
+    {
+      "run": "m0r1-root-tui-b-v11-r2",
+      "original_public_run_status": "failed",
+      "accepted": false,
+      "reason": "invalid dependency projection",
+      "artifact_sha256": {
+        "rust/target/qualification/m0r1-root-tui-b-v11-r2/operation.json": "8efae28fc5fa10ec4cda3c15f8d1b4dbd07beed4145fa28ad67041be45fb477f",
+        "rust/target/qualification/m0r1-root-tui-b-v11-r2/exit.json": "5cc319f54b05a38799195a491c303aa686eab7caccfdbbf1e8b8c07405cb7392",
+        "rust/target/qualification/m0r1-root-tui-b-v11-r2/unittest.log": "f1cb1261f4d9d65ead44f1de75fd7ae63aa611c049f8c6f9e59846cdfbbd32ae",
+        "rust/target/qualification/m0r1-root-tui-b-v11-r2/failed-run-cleanup.json": "dd1320c25b5e43b30e3a993a0483f6c6eaa9b3863cbbe4c072cdf3c6528a24a3"
+      }
+    },
+    {
+      "run": "m0r1-root-tui-b-v111-r3",
+      "original_public_run_status": "public_profile_passed",
+      "accepted": false,
+      "reason": "external shutdown observation was late; bounded gate unverified",
+      "artifact_sha256": {
+        "rust/target/qualification/m0r1-root-tui-b-v111-r3/operation.json": "97c356500c47e27ec139356aceca3647b526f71b888771d0bf5f470054a3f9e8",
+        "rust/target/qualification/m0r1-root-tui-b-v111-r3/exit.json": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17",
+        "rust/target/qualification/m0r1-root-tui-b-v111-r3/unittest.log": "74679ca6cdd44e9787aeedd1ab5a633dbd7dde5a76f45c313de59362d12e9aa8",
+        "rust/target/qualification/m0r1-root-tui-b-v111-r3/owned-daemon-before.json": "8a825d6178e8e0c6254cb13fd52da10a6a9f8416c6c4c77b7a4700f1323a19b8",
+        "rust/target/qualification/m0r1-root-tui-b-v111-r3/owned-daemon-after.json": "84eb4b5c8af78f1de3865f357f83531f8b71b9ace301894b9e0be9d94f6d0663"
+      }
+    }
+  ],
+  "checks": {
+    "python_AST": "PASS",
+    "canonical_Bun": "35/35 PASS",
+    "source_runtime_review": "CLEAR",
+    "root_observation_audit": "PASS including bounded external witness",
+    "baseline_source_unchanged": true,
+    "final_acceptance_review": "CLEAR including bounded external witness"
+  },
+  "sha256": {
+    "test_source": "2dce3ca720dd29a724b02e3bfc1fa79c858f1e25a78164b214aecb0efa91339e",
+    "public_archive": "d4ce37c507d870ef52b88f8c5dd324f00ed4876376de1c1fef07c940914451c5",
+    "root_audit": "36e1235b3cc87bc66eaf10f5026f1f6a93bcef62c221762faed1c52c5eaac311",
+    "operation": "f95e1aef9cf2531c4723dce881b2518c344b9b4d0153e342d4aaaa3204aa3106",
+    "preflight": "ba7ba37de52828bccd747b699b1b4a0997e52448a566c729dea10f99e7e8a0cf",
+    "stop_result_snapshot": "27d602fd75f979df604d83d102c04eee470a5b9347eb9fef954b84471816a331",
+    "canonical_bun_log": "74344ba8328ea7fdadc479f9d28ddb6443f6a293f1797cd14a3315b5b143f5f9"
+  },
+  "public_archive_members": 39,
+  "raw_artifacts_local_only": "rust/target/qualification/m0r1-root-tui-b-*; private raw streams excluded",
+  "producer_pending_flags_rewritten": false,
+  "daemon_exit_code_claimed": false,
+  "parent_M0_03_accepted": false,
+  "full_M0_accepted": false,
+  "native_parity": false,
+  "archived_pending_markers_preserved": true
+}
