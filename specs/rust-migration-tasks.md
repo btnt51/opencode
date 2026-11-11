@@ -1,6 +1,6 @@
 # Rust migration: исполняемый план M0–M8
 
-**Текущая контрольная точка:** [TUI-1–4](rust-mvp-tui.md) приняты: существующий TUI работает с Rust в текстовом профиле, включая сохранение истории. Исправление исторических профилей также принято. M0.01 принят по [акту](rust-m0r1-debug-startup-status.md). [M0.02 принят](rust-m0r1-cli-matrix-status.md): конечная матрица оставшихся CLI-профилей. M0.03.a принят по [акту](rust-m0r1-root-tui-a-status.md). [M0.03.b принят](rust-m0r1-root-tui-b-status.md) в объявленном source-dev runtime после bounded shutdown witness и CLEAR. Clean runtime failure сохранён. [M0.03.c принят](rust-m0r1-root-tui-c-status.md): explicit source warning и compiled dev version replacement. [M0.03.d принят](rust-m0r1-root-tui-d-status.md): standalone lifecycle с остановленным и работающим owned managed service. [M0.03.e принят](rust-m0r1-root-tui-e-status.md): missing/wrong password и refused endpoint. [M0.03.f принят](rust-m0r1-root-tui-f-status.md): явный выбор существующей сессии и её каталога в wide TUI. [M0.03.g принят](rust-m0r1-root-tui-g-status.md): latest matching session и Home для пустого каталога; metadata-only reconciliation и F reuse раскрыты. [M0.03.h принят](rust-m0r1-root-tui-h-status.md): reference Home failure сохранён, existing-session prompt и оба Rust-target startup профиля подтверждены. [M0.03.i принят](rust-m0r1-root-tui-i-status.md): четыре режима permissions через настоящий TUI/API, deny сохранён; CLEAR. Следующая задача — **M0.03.j**, ошибки выбора сессии; родитель M0.03 открыт. Затем выполнять открытые задачи по очереди ниже; изменение приоритета требует решения пользователя. Полный перенос остаётся открытым.
+**Текущая контрольная точка:** [TUI-1–4](rust-mvp-tui.md) приняты: существующий TUI работает с Rust в текстовом профиле, включая сохранение истории. Исправление исторических профилей также принято. M0.01 принят по [акту](rust-m0r1-debug-startup-status.md). [M0.02 принят](rust-m0r1-cli-matrix-status.md): конечная матрица оставшихся CLI-профилей. M0.03.a принят по [акту](rust-m0r1-root-tui-a-status.md). [M0.03.b принят](rust-m0r1-root-tui-b-status.md) в объявленном source-dev runtime после bounded shutdown witness и CLEAR. Clean runtime failure сохранён. [M0.03.c принят](rust-m0r1-root-tui-c-status.md): explicit source warning и compiled dev version replacement. [M0.03.d принят](rust-m0r1-root-tui-d-status.md): standalone lifecycle с остановленным и работающим owned managed service. [M0.03.e принят](rust-m0r1-root-tui-e-status.md): missing/wrong password и refused endpoint. [M0.03.f принят](rust-m0r1-root-tui-f-status.md): явный выбор существующей сессии и её каталога в wide TUI. [M0.03.g принят](rust-m0r1-root-tui-g-status.md): latest matching session и Home для пустого каталога; metadata-only reconciliation и F reuse раскрыты. [M0.03.h принят](rust-m0r1-root-tui-h-status.md): reference Home failure сохранён, existing-session prompt и оба Rust-target startup профиля подтверждены. [M0.03.i принят](rust-m0r1-root-tui-i-status.md): четыре режима permissions через настоящий TUI/API, deny сохранён; CLEAR. [M0.03.j принят](rust-m0r1-root-tui-j-status.md): unknown/invalid selection → Home, sentinel сохранён. [M0.03 принят](rust-m0r1-root-tui-status.md) как конечный reference handler; остатки option variants сохранены под M0.29. Следующая задача — **M0.04**, mcp add. Затем выполнять открытые задачи по очереди ниже; изменение приоритета требует решения пользователя. Полный перенос остаётся открытым.
 
 Перепроверен 11 ноября 2026 года. Это детализация [исходного плана](rust-migration.md),
 а не новый объём переноса. Baseline: `3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a`.
@@ -57,7 +57,7 @@ exit gate исходного плана. Число строк не являет
 | M7 | Открыто | Исследование данных после M0; приёмка после M6 | По умолчанию после M6 |
 | M8 | Открыто | Принятые M6 и M7 | Последний этап |
 
-Следующая задача — **M0.03.j** внутри M0.03. Затем закрываются CLI-задачи
+Следующая задача — **M0.04**; конечный reference handler M0.03 принят. Затем закрываются CLI-задачи
 M0.02–M0.30; далее остальные группы M0 по порядку ниже. Переход в другую группу
 возможен после закрытия текущей либо записи конкретного внешнего блокера и
 независимой следующей задачи. Незавершённая группа при этом остаётся открытой.
@@ -99,7 +99,7 @@ M0.02–M0.30; далее остальные группы M0 по порядку
 | --- | --- | --- | --- |
 | M0.01 | Принято | Закрыть текущий debug early-startup профиль v1.0.1 | Последняя версия независимых тестов проверена на сохранённом захвате 20 случаев/60 CLI/120 HTTP; устранены подтверждённые дефекты, выполнены требуемые проверки и итоговое ревью; акт, воспроизведение и значимый коммит сохранены. Ненаблюдавшиеся фазы не объявлены наблюдавшимися |
 | M0.02 | Принято | Составить конечную матрицу оставшихся CLI-профилей | Каждая из 45 команд, alias update, 121 local parameter и globals связаны с принятым либо конкретным отсутствующим случаем; обязательные сочетания config/env/channel/platform перечислены без требования полного декартова произведения |
-| M0.03 | Частично | Зафиксировать запуск root/TUI | Выбор сервера, directory/positionals и штатный запуск сохранённого TUI имеют наблюдения stdout/stderr/exit и подключения |
+| M0.03 | Принято | Зафиксировать запуск root/TUI | [Конечный reference A–J](rust-m0r1-root-tui-status.md): server/directory/startup/локальные параметры, errors и close/reopen зафиксированы; H baseline failure сохранён, unproven variants → M0.29 |
 | M0.04 | Открыто | Зафиксировать `mcp add` | Допустимые аргументы, cardinalities, запись конфигурации и ошибки воспроизводятся |
 | M0.05 | Открыто | Зафиксировать `mcp auth` | Авторизация, отказ и отмена проверены с контролируемым endpoint |
 | M0.06 | Открыто | Зафиксировать `mcp list` | Пустой/настроенный/ошибочный transport дают закреплённые публичные результаты |
@@ -125,7 +125,7 @@ M0.02–M0.30; далее остальные группы M0 по порядку
 | M0.26 | Частично | Зафиксировать удалённое разрешение plugin CLI | Controlled package/git sources, версии и ошибки разрешения имеют reference-результаты |
 | M0.27 | Частично | Закрыть оставшиеся debug-профили | Незаполненные selector/env/channel/platform клетки после M0.01 связаны с доказательствами |
 | M0.28 | Открыто | Зафиксировать framework globals | Version/completions/wizard/log-level/print-logs имеют отдельные случаи и ожидаемые side effects |
-| M0.29 | Частично | Зафиксировать общие правила CLI options | Inheritance, negation, defaults, permitted cardinalities и config/env precedence имеют конечную таблицу случаев |
+| M0.29 | Частично | Зафиксировать общие правила CLI options | Inheritance, aliases, negation, defaults, permitted cardinalities (включая quoted-empty/missing values) и config/env precedence имеют конечную таблицу случаев |
 | M0.30 | Частично | Сверить полноту CLI reference | Все клетки M0.02 закрыты доказательством или явно обоснованной неприменимостью; отсутствующие платформы остаются блокерами, а Rust-паритет отнесён к M6.12 |
 
 ### Дочерние результаты M0.03
@@ -143,9 +143,9 @@ M0.02–M0.30; далее остальные группы M0 по порядку
 | M0.03.g | Принято | Source-dev continue по каталогу и порядку updated/ID | [G01/G02](rust-m0r1-root-tui-g-status.md): подходящая latest-сессия/empty Home без создания; corrected G1/1, bound F reuse и metadata-only label fix; CLEAR |
 | M0.03.h | Принято | Начальный prompt: reference + Rust target delta | [H status](rust-m0r1-root-tui-h-status.md): H01 functional FAIL сохранён; исправленный H02 PASS и оба bare Rust startup PASS; cleanup limits раскрыты, CLEAR |
 | M0.03.i | Принято | Permission mode flags root/TUI | [Акт](rust-m0r1-root-tui-i-status.md): все четыре фазы PASS1/1,100.573с, ask/replied/pending и deny, нормальный quit/EOF, disclosed diagnostics; CLEAR |
-| M0.03.j | Открыто | Ошибки выбора сессии root/TUI | Конечные неизвестные/невалидные session selection случаи и ожидаемое публичное поведение фиксируются обоими brief до исполнения |
+| M0.03.j | Принято | Ошибки выбора сессии root/TUI | [Акт](rust-m0r1-root-tui-j-status.md): два случая PASS1/1,59.612с, error→Home, independent state/sentinel/normal quit/EOF, CLEAR |
 
-M0.03 остаётся открытым для остальных standalone/version/error/runtime profiles, прочих session/continue/prompt/reopen profiles и остальных root options. Их следующие дочерние briefs фиксируются отдельно; .a не закрывает родителя.
+M0.03 принят в конечном reference-профиле A–J. Девять original parameter residual cells остаются missing/partial под M0.29 (aliases/explicit true-false/negation/quoted-empty/missing values), с исходными IDs/вариантами. Cross-cutting config/globals/platform/completeness — M0.27/.28/.29/.30/.36; полный Rust parity — M6.12. H01 failure и runtime limitations сохранены; новых root runtime-подпунктов для этой строки не требуется.
 
 ### M0-R1: остальной инвентарь; после M0.30
 
@@ -446,4 +446,4 @@ Startup: исправленные независимые проверки про
 
 ## Правило запуска goal
 
-Продолжать перенос по этому плану, начиная с M0.03.j. За один цикл закрывать один проверяемый результат: конечный brief, реализация при необходимости, независимая проверка, ревью, акт и значимый коммит. После приёмки переходить к следующей открытой задаче с учётом зависимостей. Не расширять текущую задачу новым аудитом; обнаруженные пробелы относить к соответствующим ID. Сохранять текущую работу и совместимость плагинов. В отчёте указывать закрытый ID, проверяемое поведение, проверки, коммит и следующий ID. Полный goal завершать только после приёмки всех обязательных задач M0–M8.
+Продолжать перенос по этому плану, начиная с M0.04. За один цикл закрывать один проверяемый результат: конечный brief, реализация при необходимости, независимая проверка, ревью, акт и значимый коммит. После приёмки переходить к следующей открытой задаче с учётом зависимостей. Не расширять текущую задачу новым аудитом; обнаруженные пробелы относить к соответствующим ID. Сохранять текущую работу и совместимость плагинов. В отчёте указывать закрытый ID, проверяемое поведение, проверки, коммит и следующий ID. Полный goal завершать только после приёмки всех обязательных задач M0–M8.
