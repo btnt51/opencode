@@ -22,6 +22,7 @@ import pyte
 STARTUP_TIMEOUT = 90
 SHUTDOWN_TIMEOUT = 10
 FRAME_SIZE = (120, 30)
+ROOT_F_FRAME_SIZE = (160, 30)
 
 
 class RootTUITests(unittest.TestCase):
@@ -164,6 +165,18 @@ class RootTUITests(unittest.TestCase):
                 item for item in required
                 if item not in self.evidence["observations"] and item not in self.evidence["missing_observations"]
             )
+        elif self.id().endswith("test_f01_f02_explicit_session_selection_and_location"):
+            required = (
+                "rootf_preflight_source_status", "rootf_preflight_source_version", "server_process",
+                "rootf_create-target", "rootf_create-other", "rootf_session_ids",
+                "rootf_before_f01_snapshot", "rootf_f01_client_process", "rootf_after_f01_snapshot",
+                "rootf_f02_client_process", "rootf_after_f02_snapshot", "rootf_acceptance",
+                "server_shutdown",
+            )
+            self.evidence["missing_observations"].extend(
+                item for item in required
+                if item not in self.evidence["observations"] and item not in self.evidence["missing_observations"]
+            )
         elif any(self.id().endswith(name) for name in (
             "test_e01_missing_password_rejected_by_real_server",
             "test_e02_wrong_password_rejected_by_real_server",
@@ -196,6 +209,7 @@ class RootTUITests(unittest.TestCase):
                 "test_a01_server_uses_client_cwd",
                 "test_a02_server_uses_absolute_project_argument",
                 "test_a03_server_uses_relative_project_argument",
+                "test_f01_f02_explicit_session_selection_and_location",
             ))
             if success_case:
                 for label in ("before", "after"):
@@ -504,6 +518,296 @@ class RootTUITests(unittest.TestCase):
             os.write(master, b"\x1b[1;1R")
         if "\x1b[c" in text or "\x1b[0c" in text:
             os.write(master, b"\x1b[?1;2c")
+
+    def _root_f_request(self, label, method, path, payload=None):
+        token = base64.b64encode(f"opencode:{self.password}".encode()).decode()
+        data = json.dumps(payload).encode() if payload is not None else None
+        request = urllib.request.Request(self.url + path, data=data, method=method)
+        request.add_header("Authorization", "Basic " + token)
+        if payload is not None:
+            request.add_header("Content-Type", "application/json")
+        started = time.monotonic()
+        observation = {"method": method, "path": path, "status": None, "started_at_monotonic": started}
+        try:
+            with urllib.request.urlopen(request, timeout=10) as response:
+                observation["status"] = response.status
+                body = response.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as error:
+            observation["status"] = error.code
+            body = error.read().decode("utf-8", errors="replace")
+        except urllib.error.URLError as error:
+            observation["transport_error"] = str(error.reason)
+            body = ""
+        observation["elapsed_seconds"] = round(time.monotonic() - started, 3)
+        observation["completed_at_monotonic"] = time.monotonic()
+        self._save_raw(f"rootf-{label}.json", body)
+        observation["body_file"] = f"{self.case_id}-rootf-{label}.json"
+        self.evidence["observations"][f"rootf_{label}"] = observation
+        self._save_evidence()
+        self.assertEqual(observation["status"], 200, f"{method} {path} must succeed")
+        return json.loads(body)
+
+    def _root_f_snapshot(self, label, sessions):
+        observed = {}
+        for name, expected in sessions.items():
+            detail = self._root_f_request(f"{label}-{name}-detail", "GET", f"/api/session/{expected['id']}")["data"]
+            self.assertEqual(detail["id"], expected["id"])
+            self.assertEqual(detail["title"], expected["title"])
+            self.assertEqual(detail["location"]["directory"], expected["directory"])
+            message_response = self._root_f_request(f"{label}-{name}-messages", "GET", f"/api/session/{expected['id']}/message?limit=20")
+            messages = message_response["data"]
+            self.assertIn("cursor", message_response)
+            inbox = self._root_f_request(f"{label}-{name}-inbox", "GET", f"/api/session/{expected['id']}/inbox")["data"]
+            self.assertEqual(messages, [])
+            self.assertEqual(inbox, [])
+            observed[name] = {"id": detail["id"], "title": detail["title"], "location": detail["location"], "messages": messages, "inbox": inbox}
+        list_response = self._root_f_request(f"{label}-list", "GET", "/api/session?limit=20")
+        listing = list_response["data"]
+        self.assertIn("cursor", list_response)
+        self.assertTrue({item["id"] for item in listing}.issuperset(item["id"] for item in sessions.values()))
+        active = self._root_f_request(f"{label}-active", "GET", "/api/session/active")["data"]
+        self.assertEqual(active, {})
+        info = self._get(f"rootf-{label}")
+        self.assertEqual(info["version"], "local")
+        self.assertIsInstance(info["pid"], int)
+        self.assertGreater(info["pid"], 0)
+        self.assertIsInstance(info["urls"], list)
+        self.assertIn(self.url, info["urls"])
+        self.assertEqual({"version": info["version"], "pid": info["pid"], "urls": info["urls"]}, self.rootf_identity)
+        self.assertEqual(info["pid"], self.pid)
+        self.evidence["observations"][f"rootf_{label}_snapshot"] = {
+            "sessions": observed,
+            "listed_ids": [item["id"] for item in listing],
+            "active": active,
+            "pid": info["pid"],
+            "urls": info.get("urls"),
+        }
+        self._save_evidence()
+
+    def _root_f_terminal(self, phase, session, expected_directory):
+        command = self.prefix + ["--server", self.url, "--session", session["id"]]
+        observation = {
+            "argv": command,
+            "cwd": str(self.cwd),
+            "environment": self._environment_description(),
+            "exit_code": None,
+            "signal": None,
+            "timeout": False,
+            "fallback_termination": False,
+            "decoded_frame": None,
+            "frame_size": list(ROOT_F_FRAME_SIZE),
+            "started_at_monotonic": time.monotonic(),
+        }
+        self.evidence["observations"][f"rootf_{phase}_client_process"] = observation
+        self._save_evidence()
+        master, slave = pty.openpty()
+        import fcntl
+        import termios
+        import struct
+
+        fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", ROOT_F_FRAME_SIZE[1], ROOT_F_FRAME_SIZE[0], 0, 0))
+        try:
+            process = subprocess.Popen(command, cwd=self.cwd, env=self.env, stdin=slave, stdout=slave, stderr=subprocess.PIPE, close_fds=True, start_new_session=True)
+        except OSError as error:
+            observation.update({"launch_error": str(error), "launch_failed_at_monotonic": time.monotonic(), "exit_code": None, "signal": None})
+            observation["stdout_file"] = self._save_raw(f"rootf-{phase}-stdout.txt", "")
+            observation["stderr_file"] = self._save_raw(f"rootf-{phase}-stderr.txt", "")
+            self._save_evidence()
+            os.close(master)
+            os.close(slave)
+            raise
+        os.close(slave)
+        screen = pyte.Screen(*ROOT_F_FRAME_SIZE)
+        stream = pyte.Stream(screen)
+        decoder = codecs.getincrementaldecoder("utf-8")("replace")
+        transcript = bytearray()
+        deadline = time.monotonic() + STARTUP_TIMEOUT
+        started = time.monotonic()
+        sent_quit = False
+        quit_at = None
+        timed_out = True
+        try:
+            while True:
+                now = time.monotonic()
+                if not sent_quit and now >= deadline:
+                    break
+                if sent_quit and now - quit_at >= SHUTDOWN_TIMEOUT:
+                    break
+                readable, _, _ = select.select([master], [], [], 0.1)
+                if readable:
+                    try:
+                        chunk = os.read(master, 65536)
+                    except OSError:
+                        chunk = b""
+                    if chunk:
+                        transcript.extend(chunk)
+                        decoded = decoder.decode(chunk)
+                        stream.feed(decoded)
+                        self._answer_terminal_queries(master, decoded)
+                frame = "\n".join(screen.display)
+                lines = screen.display
+                footer = next((line[:118] for line in lines if "commands" in line[:118].lower()), "")
+                title_visible = any(session["title"] in line[-42:] for line in lines)
+                if not sent_quit and title_visible and expected_directory in footer:
+                    observation["decoded_frame"] = frame
+                    observation["selection_frame_found_at_monotonic"] = time.monotonic()
+                    observation["selected_title_rightmost_42_columns"] = True
+                    observation["footer_directory_and_commands_same_row"] = True
+                    self._save_evidence()
+                    observation["before_quit_at_monotonic"] = time.monotonic()
+                    self._save_evidence()
+                    os.write(master, b"\x18")
+                    time.sleep(0.2)
+                    os.write(master, b"q")
+                    sent_quit = True
+                    quit_at = time.monotonic()
+                if process.poll() is not None:
+                    timed_out = False
+                    break
+            if not sent_quit:
+                observation["decoded_frame"] = "\n".join(screen.display)
+                self.fail(f"{phase} public selection frame was not rendered")
+            try:
+                code = process.wait(timeout=max(0, SHUTDOWN_TIMEOUT - (time.monotonic() - quit_at)))
+            except subprocess.TimeoutExpired:
+                observation["shutdown_timeout_at_monotonic"] = time.monotonic()
+                self.fail(f"{phase} TUI did not exit normally within shutdown limit")
+            observation["client_exit_at_monotonic"] = time.monotonic()
+            observation["exit_code"] = code
+            observation["signal"] = -code if code < 0 else None
+            self._save_evidence()
+            stderr = process.stderr.read().decode("utf-8", errors="replace").replace(self.password, "<redacted>")
+            observation.update({
+                "exit_code": code,
+                "signal": -code if code < 0 else None,
+                "timeout": False,
+                "startup_elapsed_seconds": round((quit_at or time.monotonic()) - started, 3),
+                "shutdown_elapsed_seconds": round(time.monotonic() - quit_at, 3),
+                "stderr_fatal_diagnostic": bool(re.search(r"fatal|panic|uncaught exception", stderr, re.I)),
+                "pty_stdout_file": self._save_raw(f"rootf-{phase}-pty.bin", bytes(transcript)),
+                "stderr_file": self._save_raw(f"rootf-{phase}-stderr.txt", stderr),
+            })
+            self._save_raw(f"rootf-{phase}-frame.txt", observation["decoded_frame"] or "")
+            self.assertEqual(code, 0)
+            self.assertIsNone(observation["signal"])
+            self.assertFalse(observation["stderr_fatal_diagnostic"])
+        finally:
+            if process.poll() is None:
+                observation["timeout"] = timed_out
+                observation["fallback_termination"] = True
+                observation["fallback_termination_at_monotonic"] = time.monotonic()
+                process.terminate()
+                try:
+                    process.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+                observation["fallback_reaped_at_monotonic"] = time.monotonic()
+            if process.poll() is not None and observation["exit_code"] is None:
+                code = process.returncode
+                observation["client_exit_at_monotonic"] = time.monotonic()
+                stderr = process.stderr.read().decode("utf-8", errors="replace").replace(self.password, "<redacted>")
+                observation.update({"exit_code": code, "signal": -code if code < 0 else None, "pty_stdout_file": self._save_raw(f"rootf-{phase}-pty.bin", bytes(transcript)), "stderr_file": self._save_raw(f"rootf-{phase}-stderr.txt", stderr), "decoded_frame": "\n".join(screen.display)})
+                self._save_raw(f"rootf-{phase}-frame.txt", observation["decoded_frame"])
+            self._save_evidence()
+            process.stderr.close()
+            os.close(master)
+
+    def _root_f_preflight(self, label, command):
+        started = time.monotonic()
+        observation = {"argv": command, "started_at_monotonic": started, "timed_out": False, "launch_failed": False}
+        try:
+            process = subprocess.Popen(command, cwd=self.cwd, env=self.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        except OSError as error:
+            observation.update({"launch_failed": True, "failure": str(error), "completed_at_monotonic": time.monotonic(), "exit_code": None, "signal": None, "stdout": "", "stderr": "", "missing_process_output": True})
+            self.evidence["observations"][label] = observation
+            self._save_raw(f"{label}-stdout.txt", "")
+            self._save_raw(f"{label}-stderr.txt", "")
+            self._save_evidence()
+            return observation
+        try:
+            stdout, stderr = process.communicate(timeout=STARTUP_TIMEOUT)
+        except subprocess.TimeoutExpired as error:
+            observation["timed_out"] = True
+            partial_stdout = error.stdout or ""
+            partial_stderr = error.stderr or ""
+            if isinstance(partial_stdout, bytes):
+                partial_stdout = partial_stdout.decode("utf-8", errors="replace")
+            if isinstance(partial_stderr, bytes):
+                partial_stderr = partial_stderr.decode("utf-8", errors="replace")
+            observation.update({"timeout_at_monotonic": time.monotonic(), "partial_stdout": partial_stdout, "partial_stderr": partial_stderr})
+            process.kill()
+            stdout, stderr = process.communicate()
+            observation["killed_for_timeout"] = True
+            observation["reaped_after_timeout"] = process.poll() is not None
+        observation.update({
+            "exit_code": process.returncode,
+            "signal": -process.returncode if process.returncode is not None and process.returncode < 0 else None,
+            "stdout": stdout,
+            "stderr": stderr,
+            "completed_at_monotonic": time.monotonic(),
+            "elapsed_seconds": round(time.monotonic() - started, 3),
+        })
+        observation["stdout_file"] = self._save_raw(f"{label}-stdout.txt", stdout)
+        observation["stderr_file"] = self._save_raw(f"{label}-stderr.txt", stderr)
+        if observation["timed_out"]:
+            observation["failure"] = "command timed out; captured partial output and killed/reaped process"
+        self.evidence["observations"][label] = observation
+        self._save_evidence()
+        return observation
+
+    def test_f01_f02_explicit_session_selection_and_location(self):
+        self._install_runtime_fixture()
+        preflight = json.loads(os.environ["ROOT_TUI_SOURCE_PREFLIGHT_COMMAND_JSON"])
+        preflight_result = self._root_f_preflight("rootf_preflight_source_status", preflight)
+        self.assertEqual(preflight_result["exit_code"], 0)
+        self.assertEqual(preflight_result["stdout"], "stopped\n")
+        self.assertEqual(preflight_result["stderr"], "")
+        version_command = self.prefix + ["--version"]
+        version_result = self._root_f_preflight("rootf_preflight_source_version", version_command)
+        self.assertEqual(version_result["exit_code"], 0)
+        self.assertEqual(version_result["stdout"], "opencode vlocal\n")
+        self.assertEqual(version_result["stderr"], "")
+
+        initial_info = self._start_server()
+        self.assertEqual(initial_info["version"], "local")
+        self.assertIsInstance(initial_info["pid"], int)
+        self.assertGreater(initial_info["pid"], 0)
+        self.assertIsInstance(initial_info["urls"], list)
+        self.assertIn(self.url, initial_info["urls"])
+        self.rootf_identity = {"version": initial_info["version"], "pid": initial_info["pid"], "urls": initial_info["urls"]}
+        sessions = {}
+        for key, title, directory in (
+            ("target", "ROOTF_TARGET", self.project),
+            ("other", "ROOTF_OTHER", self.cwd),
+        ):
+            created = self._root_f_request(
+                f"create-{key}",
+                "POST",
+                "/api/session",
+                {"title": title, "location": {"directory": str(directory)}},
+            )["data"]
+            self.assertEqual(created["title"], title)
+            self.assertEqual(created["location"]["directory"], str(directory))
+            sessions[key] = {"id": created["id"], "title": title, "directory": str(directory)}
+        self.evidence["observations"]["rootf_session_ids"] = {key: value["id"] for key, value in sessions.items()}
+        self._root_f_snapshot("before_f01", sessions)
+        self.assertEqual(initial_info["pid"], self.pid)
+
+        self._root_f_terminal("f01", sessions["target"], str(self.project))
+        self._root_f_snapshot("after_f01", sessions)
+        self._root_f_terminal("f02", sessions["other"], str(self.cwd))
+        self._root_f_snapshot("after_f02", sessions)
+        self.evidence["observations"]["rootf_acceptance"] = {
+            "f01_selected_target": self.evidence["observations"].get("rootf_f01_client_process", {}).get("selected_title_rightmost_42_columns") is True,
+            "f02_selected_other": self.evidence["observations"].get("rootf_f02_client_process", {}).get("selected_title_rightmost_42_columns") is True,
+            "same_server_pid": self.evidence["observations"].get("rootf_after_f02_snapshot", {}).get("pid") == self.pid,
+            "session_ids": {key: value["id"] for key, value in sessions.items()},
+        }
+        self._save_evidence()
+        self.assertTrue(self.evidence["observations"]["rootf_acceptance"]["f01_selected_target"])
+        self.assertTrue(self.evidence["observations"]["rootf_acceptance"]["f02_selected_other"])
+        self.assertTrue(self.evidence["observations"]["rootf_acceptance"]["same_server_pid"])
 
     def _managed_command(self, label, args, timeout=10):
         command = self.prefix + args
