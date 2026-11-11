@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **789**
-- missing_cases: **180**
+- accepted_cases: **790**
+- missing_cases: **179**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -38,7 +38,7 @@
 | `cli:debug/config` | 1 | 34 | M0.27 |
 | `cli:debug/paths` | 2 | 31 | M0.27 |
 | `cli:mcp` | 1 | 0 | M0.29 |
-| `cli:mcp/add` | 4 | 0 | M0.04 |
+| `cli:mcp/add` | 4 | 5 scoped groups /12 calls | M0.29 parameter variants; M0.30/.36 platform completeness; M6.12 Rust parity |
 | `cli:mcp/auth` | 2 | 0 | M0.05 |
 | `cli:mcp/list` | 1 | 0 | M0.06 |
 | `cli:mcp/logout` | 2 | 0 | M0.07 |
@@ -71,7 +71,7 @@
 | `cli:uninstall` | 1 | 0 | M0.22 |
 | `cli:upgrade` | 5 | 0 | M0.21 |
 
-Namespace без собственных параметров также имеет строку dispatch/no-child. Итоги cases считают учётные записи матрицы. Root handler — одна агрегированная запись со ссылками на A–J, а не один CLI-вызов; остальные исторические observation records сохраняют свою исходную детализацию. Девять root parameter cells остаются missing/partial под M0.29: исходные варианты не удалены, точные accepted uses связаны отдельно. Ни одна команда целиком не объявлена принятой.
+Namespace без собственных параметров также имеет строку dispatch/no-child. Итоги cases считают учётные записи матрицы. Root и mcp add handlers — агрегированные записи со ссылками на свои конечные профили, а не отдельные CLI-вызовы; остальные исторические observation records сохраняют свою исходную детализацию. Девять root parameter cells остаются missing/partial под M0.29: исходные варианты не удалены, точные accepted uses связаны отдельно. Ни одна команда целиком не объявлена принятой.
 
 ## Конечные общие профили
 
@@ -100,8 +100,12 @@ Missing-записи не задают придуманных ожидаемых
 
 ## Исторический snapshot M0.02
 
-Исходный принятый snapshot M0.02 содержал788 accepted/181 missing case. Его прежние evidence/hash сохранены в Git и историческом qualification. Нынешние итоги выше относятся к сверке M0.03:789 accepted/180 missing, те же969 IDs. Добавлен scoped handler result A–J; девять parameter residual cells остаются missing под M0.29. Сверка принята; следующая задача — M0.04; текущая очередь всегда указана в rust-migration-tasks.md. Это не приёмка full CLI/M0 или Rust parity.
+Исходный принятый snapshot M0.02 содержал788 accepted/181 missing case. Его прежние evidence/hash сохранены в Git и историческом qualification. Сверка M0.03 дала789 accepted/180 missing; нынешние итоги790/179 включают также mcp add M0.04, те же969 IDs. Добавлен scoped handler result A–J; девять parameter residual cells остаются missing под M0.29. Сверки M0.03/M0.04 приняты; следующая задача — M0.05; текущая очередь всегда указана в rust-migration-tasks.md. Это не приёмка full CLI/M0 или Rust parity.
 
 ## Сверка конечного root handler
 
 M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r1-root-tui-status.md). Сверка принята после финального CLEAR. Handler cell закрывается только в конечном профиле A–J; H01 functional failure сохранён. Исходные IDs и описания всех девяти параметрических остатков сохранены, owner M0.29; aliases/true-false/negation/quoted-empty/missing values не объявлены проверенными. Cross-cutting profile rows не менялись. Full CLI, whole command и Rust parity открыты.
+
+## Сверка mcp add
+
+[M0.04 qualification](rust-m0r1-mcp-add-qualification.json) и [акт](rust-m0r1-mcp-add-status.md): пять групп/12config-write вызовов, no transport execution. Финальное ревью CLEAR, scoped reference принят. Закрывается только handler cell; шесть исходных parameter residual IDs и input_variants остаются missing/partial подM0.29 с отдельными exact-usage bindings. Framework/platform/native obligations не закрываются этим результатом.

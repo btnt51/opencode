@@ -1,0 +1,209 @@
+{
+  "task": "M0.04",
+  "brief_version": "1.0.1",
+  "accepted": true,
+  "review": "CLEAR: MCPADD01–06 runtime/archive/source bindings and scoped matrix reconciliation",
+  "requirements": [
+    "MCPADD01",
+    "MCPADD02",
+    "MCPADD03",
+    "MCPADD04",
+    "MCPADD05",
+    "MCPADD06"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "reference_only": true,
+  "native_parity": false,
+  "suite": {
+    "passed": 1,
+    "total": 1,
+    "seconds": 122.717,
+    "mcp_add_calls": 12,
+    "source_preflights": 2,
+    "JSONC_parser_tool_calls": 82,
+    "exit_code": 0
+  },
+  "cases": [
+    {
+      "label": "mcpadd01_local",
+      "exit_code": 0,
+      "elapsed_seconds": 3.862,
+      "stdout": "MCP server \"owned\" added to /tmp/op-mcp-add-asvdwawp/cwd/opencode.json\n",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mcpadd02_remote",
+      "exit_code": 0,
+      "elapsed_seconds": 3.83,
+      "stdout": "MCP server \"owned\" added to /tmp/op-mcp-add-asvdwawp/cwd/opencode.json\n",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mcpadd03_priority_0",
+      "exit_code": 0,
+      "elapsed_seconds": 3.813,
+      "stdout": "MCP server \"priority-owned\" added to /tmp/op-mcp-add-asvdwawp/cwd/opencode.json\n",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mcpadd03_priority_1",
+      "exit_code": 0,
+      "elapsed_seconds": 3.805,
+      "stdout": "MCP server \"priority-owned\" added to /tmp/op-mcp-add-asvdwawp/cwd/opencode.jsonc\n",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mcpadd03_priority_2",
+      "exit_code": 0,
+      "elapsed_seconds": 3.899,
+      "stdout": "MCP server \"priority-owned\" added to /tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.json\n",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mcpadd03_priority_3",
+      "exit_code": 0,
+      "elapsed_seconds": 3.843,
+      "stdout": "MCP server \"priority-owned\" added to /tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.jsonc\n",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mcpadd04_global",
+      "exit_code": 0,
+      "elapsed_seconds": 3.806,
+      "stdout": "MCP server \"global-owned\" added to /tmp/op-mcp-add-asvdwawp/config/opencode.json\n",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mcpadd05_nameonly",
+      "exit_code": 1,
+      "elapsed_seconds": 3.816,
+      "stdout": "",
+      "stderr_sha256": "8046b86cdddd5daa0ca68486debd833b1358e29151163790d2f8ea609e10564f"
+    },
+    {
+      "label": "mcpadd05_both",
+      "exit_code": 1,
+      "elapsed_seconds": 3.864,
+      "stdout": "",
+      "stderr_sha256": "fe29087af5f195c43706bb3ae25c1d3d72a55f3b4d2b2055c333077dd8874a37"
+    },
+    {
+      "label": "mcpadd05_badurl",
+      "exit_code": 1,
+      "elapsed_seconds": 3.835,
+      "stdout": "",
+      "stderr_sha256": "2caee0a2c44525dcd564ed01973c116f9e50dc46cc9e58bdbb3e9c2bb10b35c2"
+    },
+    {
+      "label": "mcpadd05_remoteenv",
+      "exit_code": 1,
+      "elapsed_seconds": 4.049,
+      "stdout": "",
+      "stderr_sha256": "0ad9aac1334ac51e2edc32e14c189061657224d1698332e568f508040d9559ba"
+    },
+    {
+      "label": "mcpadd05_localheader",
+      "exit_code": 1,
+      "elapsed_seconds": 3.818,
+      "stdout": "",
+      "stderr_sha256": "aba93a5906fbd5c942a5c1afd5d76811304505ad057287e1f0b47f05824e1853"
+    }
+  ],
+  "config_snapshot_sets": 24,
+  "raw_snapshot_hashes_verified": true,
+  "initial_capture": "9CLI including2preflights, not a unittest or acceptance; settled cardinality/error oracle",
+  "cleanup": "owned root absent; live owned candidates[]; no coordinator cleanup mutations",
+  "canonical_bun": {
+    "passed": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.369
+  },
+  "missing_observations": [],
+  "test_sha256": "41c1488c6a6f52574c5ec7b58ee414575f10de5add27237b214f8c852c1573da",
+  "archive_sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6",
+  "production_changes": false,
+  "shared_helpers_changed": false,
+  "parser_evidence_reuse": "Prior accepted help/missing-name/malformed-header/malformed-env cases unchanged; no fresh combined rerun claimed",
+  "residual_ownership": "Six original parameter residual cases remain missing/partial under M0.29; exact uses only accepted",
+  "full_cli": "open",
+  "matrix_source_commit": "584ceca5ac76cd5c493a922c80a80def1b3b1e4e",
+  "matrix_before_sha256": "8793631ebabfbacec3144697ea90a918e3b6ea915051fb27b4053a1a052e1406",
+  "handler_reference": {
+    "scope": "Finite direct configuration-write mcp add reference:five groups/12calls; no transport execution/auth/service/native parity",
+    "exact_groups": [
+      "MCPADD01",
+      "MCPADD02",
+      "MCPADD03",
+      "MCPADD04",
+      "MCPADD05"
+    ],
+    "evidence_requirement": "MCPADD06",
+    "whole_handler_accepted": false
+  },
+  "parameter_usage": {
+    "name": {
+      "parameter_id": "cli:mcp/add:param:name",
+      "accepted_invocation_labels": [
+        "mcpadd01_local",
+        "mcpadd02_remote",
+        "mcpadd04_global"
+      ],
+      "scope": "Only exact accepted fixture usages; not all original input_variants",
+      "residual_owner": "M0.29"
+    },
+    "command": {
+      "parameter_id": "cli:mcp/add:param:command",
+      "accepted_invocation_labels": [
+        "mcpadd01_local",
+        "mcpadd05_nameonly",
+        "mcpadd05_both"
+      ],
+      "scope": "Only exact accepted fixture usages; not all original input_variants",
+      "residual_owner": "M0.29"
+    },
+    "url": {
+      "parameter_id": "cli:mcp/add:param:url",
+      "accepted_invocation_labels": [
+        "mcpadd02_remote",
+        "mcpadd04_global",
+        "mcpadd05_badurl"
+      ],
+      "scope": "Only exact accepted fixture usages; not all original input_variants",
+      "residual_owner": "M0.29"
+    },
+    "header": {
+      "parameter_id": "cli:mcp/add:param:header",
+      "accepted_invocation_labels": [
+        "mcpadd02_remote",
+        "mcpadd05_localheader"
+      ],
+      "scope": "Only exact accepted fixture usages; not all original input_variants",
+      "residual_owner": "M0.29"
+    },
+    "env": {
+      "parameter_id": "cli:mcp/add:param:env",
+      "accepted_invocation_labels": [
+        "mcpadd01_local",
+        "mcpadd05_remoteenv"
+      ],
+      "scope": "Only exact accepted fixture usages; not all original input_variants",
+      "residual_owner": "M0.29"
+    },
+    "global": {
+      "parameter_id": "cli:mcp/add:param:global",
+      "accepted_invocation_labels": [
+        "mcpadd03_priority_0",
+        "mcpadd04_global"
+      ],
+      "scope": "Only exact accepted fixture usages; not all original input_variants",
+      "residual_owner": "M0.29"
+    }
+  },
+  "reused_parser_case_ids": [
+    "accepted:cli:help-mcp-add",
+    "accepted:cli:mcp-add-missing-name",
+    "accepted:cli:mcp-add-invalid-header",
+    "accepted:cli:mcp-add-invalid-env"
+  ]
+}
