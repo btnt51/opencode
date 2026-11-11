@@ -1,6 +1,6 @@
 # Rust migration: исполняемый план M0–M8
 
-**Текущая контрольная точка:** существующий TUI подключён к Rust в принятом текстовом профиле [TUI-1–4](rust-mvp-tui.md), включая сохранение истории. Приняты [M0.01](rust-m0r1-debug-startup-status.md), [M0.02](rust-m0r1-cli-matrix-status.md) и [конечный root/TUI reference M0.03](rust-m0r1-root-tui-status.md). Акты дочерних A–J перечислены ниже. Принят [M0.04: `mcp add`](rust-m0r1-mcp-add-status.md). Принят [M0.05: `mcp auth`](rust-m0r1-mcp-auth-status.md). Принят [M0.06: `mcp list`](rust-m0r1-mcp-list-status.md). Принят [M0.07: `mcp logout`](rust-m0r1-mcp-logout-status.md). Принят [M0.08: `session list`](rust-m0r1-session-list-status.md). Принят [M0.09: `session export`](rust-m0r1-session-export-status.md). Принят [M0.10: `session import`](rust-m0r1-session-import-status.md). Принят [M0.11: `session delete`](rust-m0r1-session-delete-status.md). **Следующий результат — M0.12: `run`.** Остатки option variants сохранены под M0.29; полный перенос остаётся открытым. Выполнять открытые задачи по порядку с учётом зависимостей; изменение приоритета требует решения пользователя.
+**Текущая контрольная точка:** существующий TUI подключён к Rust в принятом текстовом профиле [TUI-1–4](rust-mvp-tui.md), включая сохранение истории. Приняты [M0.01](rust-m0r1-debug-startup-status.md), [M0.02](rust-m0r1-cli-matrix-status.md) и [конечный root/TUI reference M0.03](rust-m0r1-root-tui-status.md). Акты дочерних A–J перечислены ниже. Принят [M0.04: `mcp add`](rust-m0r1-mcp-add-status.md). Принят [M0.05: `mcp auth`](rust-m0r1-mcp-auth-status.md). Принят [M0.06: `mcp list`](rust-m0r1-mcp-list-status.md). Принят [M0.07: `mcp logout`](rust-m0r1-mcp-logout-status.md). Принят [M0.08: `session list`](rust-m0r1-session-list-status.md). Принят [M0.09: `session export`](rust-m0r1-session-export-status.md). Принят [M0.10: `session import`](rust-m0r1-session-import-status.md). Принят [M0.11: `session delete`](rust-m0r1-session-delete-status.md). Принят [M0.12: `run` reference](rust-m0r1-run-status.md) с открытым RUN09. **Следующий результат — M0.13: `mini`.** Остатки option variants сохранены под M0.29; полный перенос остаётся открытым. Выполнять открытые задачи по порядку с учётом зависимостей; изменение приоритета требует решения пользователя.
 
 Перепроверен 11 ноября 2026 года. Это детализация [исходного плана](rust-migration.md),
 а не новый объём переноса. Baseline: `3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a`.
@@ -57,7 +57,7 @@ exit gate исходного плана. Число строк не являет
 | M7 | Открыто | Исследование данных после M0; приёмка после M6 | По умолчанию после M6 |
 | M8 | Открыто | Принятые M6 и M7 | Последний этап |
 
-Следующая задача — **M0.12**; M0.03/M0.04/M0.05/M0.06/M0.07/M0.08/M0.09/M0.10/M0.11 приняты в своих конечных reference-профилях. Затем закрываются CLI-задачи
+Следующая задача — **M0.13**; M0.03/M0.04/M0.05/M0.06/M0.07/M0.08/M0.09/M0.10/M0.11/M0.12 приняты в своих конечных reference-профилях. Затем закрываются CLI-задачи
 M0.02–M0.30; далее остальные группы M0 по порядку ниже. Переход в другую группу
 возможен после закрытия текущей либо записи конкретного внешнего блокера и
 независимой следующей задачи. Незавершённая группа при этом остаётся открытой.
@@ -108,7 +108,7 @@ M0.02–M0.30; далее остальные группы M0 по порядку
 | M0.09 | Принято | Зафиксировать `session export` | [Акт](rust-m0r1-session-export-status.md): PASS1/1, четыре raw/sanitize/missing CLI cases, typed two-user/file history, exact bytes/redaction/no-creation/preservation, bounded cleanup, scoped matrix и CLEAR; четыре parameter residuals → M0.29 |
 | M0.10 | Принято | Зафиксировать `session import` | [Пять local/repeat/URL-destination/syntax/schema cases](rust-m0r1-session-import-status.md): runtime1/1,74.544с, история/каталог/неизменность/cleanup; final review CLEAR; option residuals M0.29 |
 | M0.11 | Принято | Зафиксировать `session delete` | [Parent/child removal и repeat absent ID](rust-m0r1-session-delete-status.md): runtime1/1,53.986с, preserved exports/config/identity, OS cleanup; final review CLEAR; parameter residuals M0.29 |
-| M0.12 | Открыто | Зафиксировать `run` | Prompt, stream, завершение, прерывание и ошибки проверены с deterministic provider |
+| M0.12 | Принято | Зафиксировать `run` | [Семь localhost reference cases](rust-m0r1-run-status.md): characterization1/1,82.067с, final review CLEAR; функциональные потери JSON не PASS, RUN09 открыт M6.12;15parameterresidualsM0.29 |
 | M0.13 | Открыто | Зафиксировать `mini` | Ввод, вывод, выход и выбор подключения воспроизводятся |
 | M0.14 | Открыто | Зафиксировать `serve` | Bind, readiness, auth, остановка и ошибка занятого адреса имеют контракт |
 | M0.15 | Открыто | Зафиксировать `api` | Допустимые вызовы, форматы и ошибки проверены через публичный CLI |
@@ -367,7 +367,7 @@ declaration foundation M0. Нижеследующее разбиение отр�
 | M6.09 | Открыто | File watchers | Подписка, изменения, удаления/rename и cleanup совпадают с baseline |
 | M6.10 | Открыто | ACP adapter | Existing ACP client проходит handshake/session/prompt/cancel/errors |
 | M6.11 | Открыто | Service supervisor | Election/discovery/credentials/channel/update/replacement/stop совпадают с service reference |
-| M6.12 | Частично | Полный Rust CLI | Каждая команда/flag/env/default M0.02–30 проходит тот же corpus с эквивалентными outputs/exits; Rust запускает сохранённый TUI |
+| M6.12 | Частично | Полный Rust CLI | Каждая команда/flag/env/default M0.02–30 проходит тот же corpus с эквивалентными outputs/exits; Rust запускает сохранённый TUI. Открыт [RUN09: полное JSON-завершение](rust-m0r1-run-status.md#run09): каждая успешная JSON-ветвь выдаёт step_start/text/step_finish, provider failure — step_start/error; дефект исходного CLI не переносится в target |
 | M6.13 | Открыто | Web consumer | Существующий Solid app проходит M0.43 на Rust server, включая stream/forms/terminal |
 | M6.14 | Частично | TUI consumer/plugins | Production TUI и unchanged TUI plugins проходят запуск/session/render/actions/reconnect/dispose на Rust server |
 | M6.15 | Открыто | Desktop consumer | Существующий Electron app проходит startup/server lifecycle/session/terminal/update integration |
@@ -446,4 +446,4 @@ Startup: исправленные независимые проверки про
 
 ## Правило запуска goal
 
-Продолжать перенос по этому плану, начиная с M0.12. За один цикл закрывать один проверяемый результат: конечный brief, реализация при необходимости, независимая проверка, ревью, акт и значимый коммит. После приёмки переходить к следующей открытой задаче с учётом зависимостей. Не расширять текущую задачу новым аудитом; обнаруженные пробелы относить к соответствующим ID. Сохранять текущую работу и совместимость плагинов. В отчёте указывать закрытый ID, проверяемое поведение, проверки, коммит и следующий ID. Полный goal завершать только после приёмки всех обязательных задач M0–M8.
+Продолжать перенос по этому плану, начиная с M0.13. За один цикл закрывать один проверяемый результат: конечный brief, реализация при необходимости, независимая проверка, ревью, акт и значимый коммит. После приёмки переходить к следующей открытой задаче с учётом зависимостей. Не расширять текущую задачу новым аудитом; обнаруженные пробелы относить к соответствующим ID. Сохранять текущую работу и совместимость плагинов. В отчёте указывать закрытый ID, проверяемое поведение, проверки, коммит и следующий ID. Полный goal завершать только после приёмки всех обязательных задач M0–M8.

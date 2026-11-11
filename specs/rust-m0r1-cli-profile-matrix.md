@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **797**
-- missing_cases: **172**
+- accepted_cases: **798**
+- missing_cases: **171**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -52,7 +52,7 @@
 | `cli:plugin/remove` | 2 | 6 | M0.26 |
 | `cli:plugin/update` | 1 | 6 | M0.26 |
 | `cli:reload` | 1 | 0 | M0.19 |
-| `cli:run` | 3 | 0 | M0.12 |
+| `cli:run` | 3 | 1 finite reference; JSON functional failures RUN09 | M0.29 residuals; M6.12 RUN09/native parity |
 | `cli:serve` | 3 | 1 | M0.14 |
 | `cli:service` | 1 | 0 | M0.23 |
 | `cli:service/get` | 1 | 147 | M0.23 |
@@ -100,7 +100,7 @@ Missing-записи не задают придуманных ожидаемых
 
 ## Исторический snapshot M0.02
 
-Исходный принятый snapshot M0.02 содержал788 accepted/181 missing case. Его прежние evidence/hash сохранены в Git и историческом qualification. Сверка M0.03 дала789 accepted/180 missing; M0.04 дала790/179; M0.05 дала791/178; M0.06 дала792/177; M0.07 дала793/176; M0.08 дала794/175; M0.09 дала795/174; M0.10 дала796/173; нынешние итоги797/172 включают также session delete M0.11, те же969 IDs. Добавлен scoped handler result A–J; девять parameter residual cells остаются missing под M0.29. Сверки M0.03/M0.04/M0.05/M0.06/M0.07/M0.08/M0.09/M0.10/M0.11 приняты; следующая задача — M0.12; текущая очередь всегда указана в rust-migration-tasks.md. Это не приёмка full CLI/M0 или Rust parity.
+Исходный принятый snapshot M0.02 содержал788 accepted/181 missing case. Его прежние evidence/hash сохранены в Git и историческом qualification. Сверка M0.03 дала789 accepted/180 missing; M0.04 дала790/179; M0.05 дала791/178; M0.06 дала792/177; M0.07 дала793/176; M0.08 дала794/175; M0.09 дала795/174; M0.10 дала796/173; M0.11 дала797/172; нынешние итоги798/171 включают также run M0.12 (characterization с RUN09), те же969 IDs. Добавлен scoped handler result A–J; девять parameter residual cells остаются missing под M0.29. Сверки M0.03/M0.04/M0.05/M0.06/M0.07/M0.08/M0.09/M0.10/M0.11/M0.12 приняты как scoped reference; следующая задача — M0.13; текущая очередь всегда указана в rust-migration-tasks.md. Это не приёмка full CLI/M0 или Rust parity.
 
 ## Сверка конечного root handler
 
@@ -137,3 +137,7 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 ## M0.11 scoped session delete reconciliation
 
 [Акт](rust-m0r1-session-delete-status.md): existing parent/child delete and repeat absentID; runtime1/1,53.986с, final review CLEAR; scoped reference принят. Итоги797/172, all969 IDs and original operations/input_variants preserved; three parameter residuals M0.29, whole commands0.
+
+## M0.12 scoped run reconciliation
+
+[Акт](rust-m0r1-run-status.md): семь deterministic localhost source cases; characterization1/1,82.067с; final review CLEAR. Это НЕ all-functionalPASS: текущие JSON/FILE/FAILURE incomplete, CONTINUE/FORK complete; открытый RUN09M6.12 требует полных событий. Итоги798/171, все969ID/originaloperations/inputvariants сохранены;15parameterresidualsM0.29,wholecommands0.

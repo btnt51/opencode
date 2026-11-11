@@ -1,0 +1,348 @@
+{
+  "task": "M0.12",
+  "brief_version": "1.0.8",
+  "accepted": true,
+  "review": "CLEAR: finite reference characterization; functional JSON defect RUN09 remains open",
+  "requirements": [
+    "RUN01",
+    "RUN02",
+    "RUN03",
+    "RUN04",
+    "RUN05",
+    "RUN06",
+    "RUN07",
+    "RUN08"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "reference_only": true,
+  "native_parity": false,
+  "suite": {
+    "passed": 1,
+    "total": 1,
+    "CLI_invocations": 7,
+    "seconds": 82.067,
+    "exit_code": 0,
+    "meaning": "reference characterization, not all functional success"
+  },
+  "fixture": {
+    "sessions": 6,
+    "provider_requests": 7,
+    "provider_scope": "localhost only, synthetic key, no paid calls",
+    "continue_same_session": true,
+    "fork_top_level_source_unchanged_copy_exceptIDs": true,
+    "text_attachment_exact": true,
+    "interrupt_SIGINT_once_no_fallback_drained_before_fixture_release": true,
+    "failure400_no_retry": true,
+    "config_preserved": true,
+    "identity_stable": true
+  },
+  "cases": [
+    {
+      "case": "PLAIN",
+      "exit": 0,
+      "stdout_sha256": "f7b591fb01be1f9112c716b6dadd361ab7df9dc499c009fbbbdb4d6ccf8f2734",
+      "stdout_bytes": 31,
+      "stderr_sha256": "af5f5caf55fdb5faaa4c4ff69c6757ea8d368b7b45329d2af94bf4a166d365aa",
+      "stderr_bytes": 22,
+      "elapsed_seconds": 4.951,
+      "event_types": null
+    },
+    {
+      "case": "JSON",
+      "exit": 0,
+      "stdout_sha256": "8caeef673ca53835942fb317dca76adae93c717aaa9cb8af837cd0983f95501e",
+      "stdout_bytes": 584,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "elapsed_seconds": 4.806,
+      "event_types": [
+        "step_start",
+        "text"
+      ]
+    },
+    {
+      "case": "CONTINUE",
+      "exit": 0,
+      "stdout_sha256": "dd4e459f62bc79e4a68b57fcc8bb05249a80135c7f84dfd902592214b8c3a3b6",
+      "stdout_bytes": 938,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "elapsed_seconds": 4.542,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ]
+    },
+    {
+      "case": "FORK",
+      "exit": 0,
+      "stdout_sha256": "495fc6ad1847c2418aa5447b5898c41e0783501aecf956d2b90fa72f17cb83e8",
+      "stdout_bytes": 930,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "elapsed_seconds": 4.564,
+      "event_types": [
+        "step_start",
+        "text",
+        "step_finish"
+      ]
+    },
+    {
+      "case": "FILE",
+      "exit": 0,
+      "stdout_sha256": "ed65410cf528cb42624b24b9ff77a6735c55075ad2d2aebe428c6579f9c978ec",
+      "stdout_bytes": 334,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "elapsed_seconds": 4.458,
+      "event_types": [
+        "text"
+      ]
+    },
+    {
+      "case": "INTERRUPT",
+      "exit": 130,
+      "stdout_sha256": "0052809120add113186e15963a665f66db6108fa0b02e848e1057c9f09c6f6e7",
+      "stdout_bytes": 250,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "elapsed_seconds": 4.512981055973796,
+      "event_types": [
+        "step_start"
+      ]
+    },
+    {
+      "case": "FAILURE",
+      "exit": 1,
+      "stdout_sha256": "71aade37f75a92040165f8a36ff4ac98f93bc7dbdf934487ff168f689e7a5c19",
+      "stdout_bytes": 178,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "elapsed_seconds": 4.542,
+      "event_types": [
+        "error"
+      ]
+    }
+  ],
+  "functional_results": {
+    "current_run_JSON_completeness": [
+      {
+        "case": "JSON",
+        "verdict": "FAIL"
+      },
+      {
+        "case": "CONTINUE",
+        "verdict": "PASS"
+      },
+      {
+        "case": "FORK",
+        "verdict": "PASS"
+      },
+      {
+        "case": "FILE",
+        "verdict": "FAIL"
+      },
+      {
+        "case": "FAILURE",
+        "verdict": "FAIL"
+      }
+    ],
+    "known_source_counterexample_retained": true,
+    "all_reference_profiles_functionally_passed": false
+  },
+  "known_defects": [
+    {
+      "id": "RUN09",
+      "target_task": "M6.12",
+      "status": "open",
+      "required": "all successful JSON cases ordered step_start/text/step_finish; provider failure ordered step_start/error",
+      "observed": "held JSON step_start/text, R1 FILE text-only, R3 provider failure error-only",
+      "functional_verdict": "FAIL",
+      "counterexample_original_sha256": "bc146b92329923206a3e5c2abd4267f8c242930c3aabf160bf9f0d4067b58a80",
+      "counterexample_run": "m0r1-run-full-capture-v101-r1",
+      "source_binding": "source-defect-binding.json",
+      "additional_failed_attempts": [
+        {
+          "run": "m0r1-run-v105-r1",
+          "test_exit_code": 1,
+          "case": "FILE",
+          "event_types": [
+            "text"
+          ],
+          "functional_verdict": "FAIL",
+          "characterization_at_time": "FAIL under v1.0.5; RUN06\u201307 unexecuted"
+        },
+        {
+          "run": "m0r1-run-v107-r3",
+          "test_exit_code": 1,
+          "case": "FAILURE",
+          "event_types": [
+            "error"
+          ],
+          "functional_verdict": "FAIL",
+          "characterization_at_time": "FAIL under v1.0.7; latefailurehistorychecks unexecuted"
+        }
+      ]
+    }
+  ],
+  "process_observer": {
+    "exit_code": 0,
+    "live_generations": 1,
+    "original_generations_nonrunning": 1,
+    "owned_root_absent": true,
+    "no_daemon_exit_code_claim": true
+  },
+  "canonical_bun": {
+    "passed": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.459
+  },
+  "test_sha256": "821de2596e793fce9f457964e155fe32f976a0bd453c9a56cde2e07bff4f81c0",
+  "harness_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+  "provider_contract_sha256": "fb9e85b72b3320694198bda684382dd95232219d150eaf0b45baf8bdebc91898",
+  "accepted_harness_qualification": "specs/rust-m0r1-mcp-list-qualification.json",
+  "accepted_harness_qualification_sha256": "afb11c78cc64dc44f14dfbb24981cf9b9c033b7eea33405363010bf49240f623",
+  "archive_sha256": "8c8543812d073d4d6523b26498eeb3a5636334f38e865283c740246d3d760435",
+  "production_changes": false,
+  "shared_helpers_changed": false,
+  "limits": "Seven finite source cases with disclosed functional JSON defect; 15 original parameter residuals partial M0.29. No tool/reasoning/permission/media/retry/platform breadth or native parity.",
+  "matrix_source_commit": "513c8d48c405b905ce430e3f0b7dd151b9aa8583",
+  "matrix_before_sha256": "b6437800754360eee0450a592343cb86bb6438f077c25629135cd2b30294e9fd",
+  "reused_parser_case_ids": [
+    "accepted:m0l:help-run",
+    "accepted:m0l:run-invalid-format",
+    "accepted:cli:run-file-overflow"
+  ],
+  "handler_reference": {
+    "profile": "seven source CLI run cases: plain/JSON/continue/fork/file/SIGINT/provider400 with disclosed JSON completion defect",
+    "whole_handler_accepted": false
+  },
+  "parameter_usage": {
+    "standalone": {
+      "exact_uses": [
+        "omitted managed server"
+      ],
+      "complete": false
+    },
+    "server": {
+      "exact_uses": [
+        "omitted managed server"
+      ],
+      "complete": false
+    },
+    "message": {
+      "exact_uses": [
+        "one explicit deterministic prompt per case"
+      ],
+      "complete": false
+    },
+    "continue": {
+      "exact_uses": [
+        "omitted",
+        "bare --continue"
+      ],
+      "complete": false
+    },
+    "session": {
+      "exact_uses": [
+        "omitted",
+        "explicit source J with fork"
+      ],
+      "complete": false
+    },
+    "fork": {
+      "exact_uses": [
+        "omitted",
+        "bare --fork with source J"
+      ],
+      "complete": false
+    },
+    "model": {
+      "exact_uses": [
+        "explicit rooth/local"
+      ],
+      "complete": false
+    },
+    "agent": {
+      "exact_uses": [
+        "explicit rooth"
+      ],
+      "complete": false
+    },
+    "format": {
+      "exact_uses": [
+        "omitted plain",
+        "explicit json"
+      ],
+      "complete": false
+    },
+    "file": {
+      "exact_uses": [
+        "omitted",
+        "one absolute owned.txt textfile"
+      ],
+      "complete": false
+    },
+    "title": {
+      "exact_uses": [
+        "omitted continue/fork",
+        "explicit synthetic case title"
+      ],
+      "complete": false
+    },
+    "thinking": {
+      "exact_uses": [
+        "omitted"
+      ],
+      "complete": false
+    },
+    "auto": {
+      "exact_uses": [
+        "omitted"
+      ],
+      "complete": false
+    },
+    "yolo": {
+      "exact_uses": [
+        "omitted"
+      ],
+      "complete": false
+    },
+    "dangerouslySkipPermissions": {
+      "exact_uses": [
+        "omitted"
+      ],
+      "complete": false
+    }
+  },
+  "retained_attempts": [
+    {
+      "run": "m0r1-run-v105-r1",
+      "dynamic_verdict": "FAIL",
+      "seconds": 72.345,
+      "coverage": "five CLI; RUN06\u201307 unexecuted"
+    },
+    {
+      "run": "m0r1-run-v106-r2",
+      "dynamic_verdict": "FAIL",
+      "seconds": 97.331,
+      "coverage": "six CLI; RUN07 unexecuted; fixture bookkeeping failure"
+    },
+    {
+      "run": "m0r1-run-v107-r3",
+      "dynamic_verdict": "FAIL",
+      "seconds": 81.81,
+      "coverage": "seven CLI; late failure-history checks unexecuted"
+    },
+    {
+      "run": "m0r1-run-v108-r4",
+      "dynamic_verdict": "PASS characterization",
+      "seconds": 81.85,
+      "review_verdict": "RUN08 correction required; no acceptance"
+    }
+  ],
+  "baseline_tracked_clean_after": true,
+  "acceptance_kind": "reference_characterization_with_disclosed_functional_failures"
+}
