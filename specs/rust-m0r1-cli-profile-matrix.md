@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **794**
-- missing_cases: **175**
+- accepted_cases: **795**
+- missing_cases: **174**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -64,7 +64,7 @@
 | `cli:service/unset` | 2 | 20 | M0.23 |
 | `cli:session` | 1 | 0 | M0.29 |
 | `cli:session/delete` | 2 | 0 | M0.11 |
-| `cli:session/export` | 1 | 0 | M0.09 |
+| `cli:session/export` | 1 | 4 raw/sanitize/missing cases | Four parameter residuals M0.29; platform/native parity |
 | `cli:session/import` | 2 | 0 | M0.10 |
 | `cli:session/list` | 3 | 7 local non-TTY cases | Four parameter residuals M0.29; pager/platform/native parity |
 | `cli:stats` | 7 | 0 | M0.20 |
@@ -100,7 +100,7 @@ Missing-записи не задают придуманных ожидаемых
 
 ## Исторический snapshot M0.02
 
-Исходный принятый snapshot M0.02 содержал788 accepted/181 missing case. Его прежние evidence/hash сохранены в Git и историческом qualification. Сверка M0.03 дала789 accepted/180 missing; M0.04 дала790/179; M0.05 дала791/178; M0.06 дала792/177; M0.07 дала793/176; нынешние итоги794/175 включают также session list M0.08, те же969 IDs. Добавлен scoped handler result A–J; девять parameter residual cells остаются missing под M0.29. Сверки M0.03/M0.04/M0.05/M0.06/M0.07/M0.08 приняты; следующая задача — M0.09; текущая очередь всегда указана в rust-migration-tasks.md. Это не приёмка full CLI/M0 или Rust parity.
+Исходный принятый snapshot M0.02 содержал788 accepted/181 missing case. Его прежние evidence/hash сохранены в Git и историческом qualification. Сверка M0.03 дала789 accepted/180 missing; M0.04 дала790/179; M0.05 дала791/178; M0.06 дала792/177; M0.07 дала793/176; M0.08 дала794/175; нынешние итоги795/174 включают также session export M0.09, те же969 IDs. Добавлен scoped handler result A–J; девять parameter residual cells остаются missing под M0.29. Сверки M0.03/M0.04/M0.05/M0.06/M0.07/M0.08/M0.09 приняты; следующая задача — M0.10; текущая очередь всегда указана в rust-migration-tasks.md. Это не приёмка full CLI/M0 или Rust parity.
 
 ## Сверка конечного root handler
 
@@ -124,4 +124,8 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 
 ## M0.08 scoped session list reconciliation
 
-[Акт](rust-m0r1-session-list-status.md): семь non-TTY CLI cases; final review CLEAR, scoped reference принят. После M0.07 было793/176, теперь794/175; все969ID и четыре original parameter operations/variants сохранены, residuals M0.29, whole commands0.
+[Акт](rust-m0r1-session-list-status.md): семь non-TTY CLI cases; final review CLEAR, scoped reference принят. После M0.07 было793/176; результат M0.08 —794/175; все969ID и четыре original parameter operations/variants сохранены, residuals M0.29, whole commands0.
+
+## M0.09 scoped session export reconciliation
+
+[Акт](rust-m0r1-session-export-status.md): четыре raw/sanitize/missing cases; final review CLEAR, scoped reference принят. После M0.08 было794/175, теперь795/174; все969ID и четыре original parameter variants сохранены, residuals M0.29, whole commands0.

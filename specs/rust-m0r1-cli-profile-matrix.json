@@ -155,6 +155,15 @@
       "sha256": "afabf88e490cbcd3c5b1f57377541f282058feb5bb18668a458cfef249467ab3",
       "profile": "Accepted finite source session-list reference",
       "claims": "Seven cases only; four original parameter residual cells remain missing/partial M0.29; no wholecommand/pager/platform/native qualification."
+    },
+    {
+      "id": "session-export",
+      "qualification": "specs/rust-m0r1-session-export-qualification.json",
+      "artifact": "specs/rust-m0r1-session-export-qualification.json",
+      "archive_member": null,
+      "sha256": "746cd437f5ea68df4d3e54164807bc23880059ef952cac2e9253c154151a5743",
+      "profile": "Accepted finite source session-export reference",
+      "claims": "Four cases only; four original parameter residuals missing/partial M0.29; no wholecommand/import/platform/native qualification."
     }
   ],
   "commands": [
@@ -1572,12 +1581,13 @@
       "help_and_parser_cases": [
         "accepted:cli:help-session-export"
       ],
-      "accepted_handler_cases": [],
-      "missing_cases": [
+      "accepted_handler_cases": [
         "remaining:cli:session/export:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.09",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-session-export-qualification.json"
     },
     {
       "id": "cli:session/import",
@@ -5276,12 +5286,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/98"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:session/export:handler"
+      ],
       "missing_cases": [
         "remaining:cli:session/export:param:standalone"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.09"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.09",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-export-qualification.json",
+          "pointer": "/parameter_usage/standalone"
+        }
+      ]
     },
     {
       "id": "cli:session/export:param:server",
@@ -5301,12 +5321,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/99"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:session/export:handler"
+      ],
       "missing_cases": [
         "remaining:cli:session/export:param:server"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.09"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.09",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-export-qualification.json",
+          "pointer": "/parameter_usage/server"
+        }
+      ]
     },
     {
       "id": "cli:session/export:param:session",
@@ -5326,12 +5356,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/101"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:session/export:handler"
+      ],
       "missing_cases": [
         "remaining:cli:session/export:param:session"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.09"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.09",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-export-qualification.json",
+          "pointer": "/parameter_usage/session"
+        }
+      ]
     },
     {
       "id": "cli:session/export:param:sanitize",
@@ -5351,12 +5391,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/100"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:session/export:handler"
+      ],
       "missing_cases": [
         "remaining:cli:session/export:param:sanitize"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.09"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.09",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-export-qualification.json",
+          "pointer": "/parameter_usage/sanitize"
+        }
+      ]
     },
     {
       "id": "cli:session/import:param:standalone",
@@ -31856,7 +31906,7 @@
     },
     {
       "id": "remaining:cli:session/export:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:session/export",
       "owner_task": "M0.09",
@@ -31872,8 +31922,22 @@
       "inventory_ids": [
         "cli:session/export"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-export-qualification.json",
+          "pointer": "/cases"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "session-export",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-session-export-qualification.json",
+          "pointer": "/handler_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false
     },
     {
       "id": "remaining:cli:session/import:handler",
@@ -34584,7 +34648,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:session/export",
-      "owner_task": "M0.09",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode session export --standalone",
         "input_variants": [
@@ -34603,14 +34667,23 @@
         "cli:session/export:param:standalone"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.09",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-export-qualification.json",
+          "pointer": "/parameter_usage/standalone"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
       "id": "remaining:cli:session/export:param:server",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:session/export",
-      "owner_task": "M0.09",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode session export --server",
         "input_variants": [
@@ -34629,14 +34702,23 @@
         "cli:session/export:param:server"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.09",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-export-qualification.json",
+          "pointer": "/parameter_usage/server"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
       "id": "remaining:cli:session/export:param:session",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:session/export",
-      "owner_task": "M0.09",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode session export <session>",
         "input_variants": [
@@ -34655,14 +34737,23 @@
         "cli:session/export:param:session"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.09",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-export-qualification.json",
+          "pointer": "/parameter_usage/session"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
       "id": "remaining:cli:session/export:param:sanitize",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:session/export",
-      "owner_task": "M0.09",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode session export --sanitize",
         "input_variants": [
@@ -34681,7 +34772,16 @@
         "cli:session/export:param:sanitize"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.09",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-session-export-qualification.json",
+          "pointer": "/parameter_usage/sanitize"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
       "id": "remaining:cli:session/import:param:standalone",
@@ -35926,8 +36026,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 794,
-    "missing_cases": 175,
+    "accepted_cases": 795,
+    "missing_cases": 174,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
