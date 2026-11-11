@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **790**
-- missing_cases: **179**
+- accepted_cases: **791**
+- missing_cases: **178**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -39,7 +39,7 @@
 | `cli:debug/paths` | 2 | 31 | M0.27 |
 | `cli:mcp` | 1 | 0 | M0.29 |
 | `cli:mcp/add` | 4 | 5 scoped groups /12 calls | M0.29 parameter variants; M0.30/.36 platform completeness; M6.12 Rust parity |
-| `cli:mcp/auth` | 2 | 0 | M0.05 |
+| `cli:mcp/auth` | 2 | 3 scoped OAuth branches | M0.29 name variants; M0.38 HTTP/cancel; M5.16 Rust parity |
 | `cli:mcp/list` | 1 | 0 | M0.06 |
 | `cli:mcp/logout` | 2 | 0 | M0.07 |
 | `cli:mini` | 2 | 0 | M0.13 |
@@ -100,7 +100,7 @@ Missing-записи не задают придуманных ожидаемых
 
 ## Исторический snapshot M0.02
 
-Исходный принятый snapshot M0.02 содержал788 accepted/181 missing case. Его прежние evidence/hash сохранены в Git и историческом qualification. Сверка M0.03 дала789 accepted/180 missing; нынешние итоги790/179 включают также mcp add M0.04, те же969 IDs. Добавлен scoped handler result A–J; девять parameter residual cells остаются missing под M0.29. Сверки M0.03/M0.04 приняты; следующая задача — M0.05; текущая очередь всегда указана в rust-migration-tasks.md. Это не приёмка full CLI/M0 или Rust parity.
+Исходный принятый snapshot M0.02 содержал788 accepted/181 missing case. Его прежние evidence/hash сохранены в Git и историческом qualification. Сверка M0.03 дала789 accepted/180 missing; M0.04 дала790/179; нынешние итоги791/178 включают также mcp auth M0.05, те же969 IDs. Добавлен scoped handler result A–J; девять parameter residual cells остаются missing под M0.29. Сверки M0.03/M0.04/M0.05 приняты; следующая задача — M0.06; текущая очередь всегда указана в rust-migration-tasks.md. Это не приёмка full CLI/M0 или Rust parity.
 
 ## Сверка конечного root handler
 
@@ -109,3 +109,7 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 ## Сверка mcp add
 
 [M0.04 qualification](rust-m0r1-mcp-add-qualification.json) и [акт](rust-m0r1-mcp-add-status.md): пять групп/12config-write вызовов, no transport execution. Финальное ревью CLEAR, scoped reference принят. Закрывается только handler cell; шесть исходных parameter residual IDs и input_variants остаются missing/partial подM0.29 с отдельными exact-usage bindings. Framework/platform/native obligations не закрываются этим результатом.
+
+## M0.05 scoped auth reconciliation
+
+[Акт](rust-m0r1-mcp-auth-status.md): три конечные source OAuth ветки; final review CLEAR, scoped reference принят. После M0.04 было790/179, теперь791/178. Все969ID сохранены; исходные name variants остаются missing/partial M0.29, whole commands0. Приёмка handler не закрывает server-attempt cancellation и Rust parity.
