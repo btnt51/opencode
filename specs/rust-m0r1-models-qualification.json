@@ -1,0 +1,160 @@
+{
+  "task": "M0.17",
+  "brief_version": "1.0.5",
+  "accepted": true,
+  "review": "CLEAR: four finite source models cases; standalone counterexample retained",
+  "requirements": [
+    "MODELS01",
+    "MODELS02",
+    "MODELS03",
+    "MODELS04",
+    "MODELS05"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "reference_only": true,
+  "native_parity": false,
+  "suite": {
+    "passed": 1,
+    "total": 1,
+    "CLI_invocations": 4,
+    "provider_requests": 0,
+    "seconds": 71.42,
+    "exit_code": 0
+  },
+  "cases": [
+    {
+      "case": "EMPTY",
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "seconds": 3.803,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "SEEDED",
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "seconds": 3.902,
+      "stdout_bytes": 44,
+      "stdout_sha256": "74ebf5bf48402650abcc47e8b0bf383e4a4d807db6a761213dac930765d788e4",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "STANDALONE",
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "seconds": 11.49519331700867,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "REFUSED",
+      "exit": 1,
+      "signal": null,
+      "reaped": true,
+      "seconds": 4.067,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 1701,
+      "stderr_sha256": "7acc494deb861e07e60b8cd4f88dde526b494ec5150dd780e57fcd7f180eca40"
+    }
+  ],
+  "functional_verdicts": [
+    {
+      "case": "STANDALONE",
+      "reference_requirement": "MODELS03",
+      "functional_pass": false,
+      "target_requirement": "MODELS06",
+      "target_owner": "M6.12",
+      "target_status": "open",
+      "known_source_counterexample_preserved": true
+    }
+  ],
+  "target_obligations": {
+    "MODELS06": {
+      "owner_task": "M6.12",
+      "accepted": false,
+      "criterion": "Configured standalone always lists complete sorted catalog without private endpoint discovery",
+      "counterexample_preserved": true
+    }
+  },
+  "fixture": {
+    "two_CWDs_one_managed_server": true,
+    "three_declared_configs_actual_before_after_verified": true,
+    "zero_inference_requests": true,
+    "empty_sessions_active_map": true,
+    "stable_managed_identity": true,
+    "private_standalone_child_nonrunning_within10s": true,
+    "counter_listener_worker_stopped": true,
+    "functional_standalone_result_disclosed": true
+  },
+  "process_observer": {
+    "exit_code": 0,
+    "managed_generations": 1,
+    "standalone_CLI_generations": 1,
+    "private_server_generations": 1,
+    "all_original_nonrunning": true,
+    "owned_root_absent": true,
+    "no_daemon_exitcode_claim": true
+  },
+  "canonical_bun": {
+    "command": [
+      "/home/btnt51/.bun/bin/bun",
+      "run",
+      "check"
+    ],
+    "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree",
+    "exit_code": 0,
+    "passed": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.236,
+    "log_sha256": "8cb20731df05d36859c47578c481ee980e885c6259b69a0a6d2924aa3f4a7686",
+    "actual_tool_session": 87609
+  },
+  "brief_sha256": {
+    "implementation": "4d875d18b2e7f66249ec8252e52fa03f177e4f42d04a35622d4b37cbd6bc1a0d",
+    "tester": "8d93b2208545b7959df6cad22b8effc13a2f0c4636aafb57fa1c2510d2554649"
+  },
+  "test_sha256": "a95a16eea0387e2b7c96fbcc43bbdd332b689cb2e8a240766b44f15fddb77111",
+  "harness_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+  "accepted_harness_qualification": "specs/rust-m0r1-mcp-list-qualification.json",
+  "accepted_harness_qualification_sha256": "afb11c78cc64dc44f14dfbb24981cf9b9c033b7eea33405363010bf49240f623",
+  "archive_sha256": "a5cc8259e0a50926a7f59d264520144ad0b88d015a91d535ea65bf109995ec2e",
+  "production_changes": false,
+  "shared_helpers_changed": false,
+  "limits": "Four finite source models cases only; two local parameter residuals M0.29. Incomplete standalone is FUNCTIONAL FAIL; MODELS06 and RUN09 open M6.12. Whole/native/platform parity open.",
+  "matrix_source_commit": "a1ffe4e67e1ac6214e5bd956ecf806b6fa1046e9",
+  "matrix_before_sha256": "7fd22f5374388f29013c9b421a18735315c8dbe46b75a7490ecc3b8fefe2207b",
+  "reused_parser_case_ids": [
+    "accepted:cli:help-models"
+  ],
+  "handler_reference": {
+    "profile": "four finite models cases: warmed empty/configured explicit-server, configured standalone, refused explicit-server",
+    "whole_handler_accepted": false
+  },
+  "parameter_usage": {
+    "standalone": {
+      "exact_uses": [
+        "explicit true in configured cold process; empty is disclosed functional FAIL"
+      ],
+      "complete": false
+    },
+    "server": {
+      "exact_uses": [
+        "explicit owned URL for empty/configured cwd",
+        "explicit owned refused URL"
+      ],
+      "complete": false
+    }
+  },
+  "acceptance_kind": "scoped_reference_characterization"
+}
