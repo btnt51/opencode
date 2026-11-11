@@ -1,0 +1,488 @@
+{
+  "task": "M0.20",
+  "version": "1.0.2",
+  "purpose": "public formatting and field-level fixture oracle; numbers independently checked against literal fixture before publication",
+  "JSON_serialization": "unwrapped StatsInfo; two-space pretty indentation, final LF; semantic object fields, no object-key-order promise",
+  "tool_ties": "exact rows compared by name, nonincreasing calls; no secondary ordering promise for tied calls; actual order retained",
+  "placeholders": {
+    "{Y}": "execution UTC year",
+    "$D": "execution UTC date ISO",
+    "$D_MINUS_1": "previous UTC date ISO",
+    "$OLD_DATE": "previous-year December31 ISO",
+    "$J": "January1 currentyear epoch ms",
+    "$M": "current UTC midnight epoch ms",
+    "$OLD": "J-1",
+    "$JAN_PREVIOUS": "January1 previousyear epoch ms",
+    "$COMMAND_NOW_PLUS_1": "validate payload to-1 inside this command before/after wallclock interval",
+    "{REFUSED_URL}": "actual owned bound non-listening URL"
+  },
+  "cases": {
+    "EMPTY": {
+      "exit": 0,
+      "stderr_template": "",
+      "stdout_template": "opencode stats · {Y} so far · all projects\n\nno activity in this range\n\nopencode.ai\n"
+    },
+    "CURRENT": {
+      "exit": 0,
+      "stderr_template": "",
+      "json_template": {
+        "range": {
+          "from": "$J",
+          "to": "$COMMAND_NOW_PLUS_1"
+        },
+        "sessions": 4,
+        "subagents": 0,
+        "prompts": 4,
+        "steps": 4,
+        "tokens": {
+          "input": 160,
+          "output": 32,
+          "reasoning": 16,
+          "cache": {
+            "read": 48,
+            "write": 64
+          }
+        },
+        "cost": 16,
+        "tools": {
+          "mode": "detail",
+          "totals": {
+            "calls": 5,
+            "succeeded": 4,
+            "failed": 1,
+            "unfinished": 0
+          },
+          "usage": [
+            {
+              "name": "alpha",
+              "calls": 3,
+              "succeeded": 3,
+              "failed": 0,
+              "unfinished": 0,
+              "durationP50": 200
+            },
+            {
+              "name": "beta",
+              "calls": 2,
+              "succeeded": 1,
+              "failed": 1,
+              "unfinished": 0,
+              "durationP50": 400
+            }
+          ]
+        },
+        "activeDays": 2,
+        "streak": 2,
+        "activity": [
+          {
+            "date": "$D_MINUS_1",
+            "steps": 1
+          },
+          {
+            "date": "$D",
+            "steps": 3
+          }
+        ],
+        "models": [
+          {
+            "model": {
+              "id": "z",
+              "providerID": "stats"
+            },
+            "steps": 1,
+            "tokens": {
+              "input": 100,
+              "output": 20,
+              "reasoning": 10,
+              "cache": {
+                "read": 30,
+                "write": 40
+              }
+            },
+            "cost": 10
+          },
+          {
+            "model": {
+              "id": "a",
+              "providerID": "stats"
+            },
+            "steps": 2,
+            "tokens": {
+              "input": 40,
+              "output": 8,
+              "reasoning": 4,
+              "cache": {
+                "read": 12,
+                "write": 16
+              }
+            },
+            "cost": 4
+          },
+          {
+            "model": {
+              "id": "b",
+              "providerID": "stats"
+            },
+            "steps": 1,
+            "tokens": {
+              "input": 20,
+              "output": 4,
+              "reasoning": 2,
+              "cache": {
+                "read": 6,
+                "write": 8
+              }
+            },
+            "cost": 2
+          }
+        ]
+      }
+    },
+    "TODAY": {
+      "exit": 0,
+      "stderr_template": "",
+      "json_template": {
+        "range": {
+          "from": "$M",
+          "to": "$COMMAND_NOW_PLUS_1"
+        },
+        "sessions": 3,
+        "subagents": 0,
+        "prompts": 3,
+        "steps": 3,
+        "tokens": {
+          "input": 150,
+          "output": 30,
+          "reasoning": 15,
+          "cache": {
+            "read": 45,
+            "write": 60
+          }
+        },
+        "cost": 15,
+        "tools": {
+          "mode": "detail",
+          "totals": {
+            "calls": 4,
+            "succeeded": 3,
+            "failed": 1,
+            "unfinished": 0
+          },
+          "usage": [
+            {
+              "name": "alpha",
+              "calls": 2,
+              "succeeded": 2,
+              "failed": 0,
+              "unfinished": 0,
+              "durationP50": 300
+            },
+            {
+              "name": "beta",
+              "calls": 2,
+              "succeeded": 1,
+              "failed": 1,
+              "unfinished": 0,
+              "durationP50": 400
+            }
+          ]
+        },
+        "activeDays": 1,
+        "streak": 1,
+        "activity": [
+          {
+            "date": "$D",
+            "steps": 3
+          }
+        ],
+        "models": [
+          {
+            "model": {
+              "id": "z",
+              "providerID": "stats"
+            },
+            "steps": 1,
+            "tokens": {
+              "input": 100,
+              "output": 20,
+              "reasoning": 10,
+              "cache": {
+                "read": 30,
+                "write": 40
+              }
+            },
+            "cost": 10
+          },
+          {
+            "model": {
+              "id": "a",
+              "providerID": "stats"
+            },
+            "steps": 1,
+            "tokens": {
+              "input": 30,
+              "output": 6,
+              "reasoning": 3,
+              "cache": {
+                "read": 9,
+                "write": 12
+              }
+            },
+            "cost": 3
+          },
+          {
+            "model": {
+              "id": "b",
+              "providerID": "stats"
+            },
+            "steps": 1,
+            "tokens": {
+              "input": 20,
+              "output": 4,
+              "reasoning": 2,
+              "cache": {
+                "read": 6,
+                "write": 8
+              }
+            },
+            "cost": 2
+          }
+        ]
+      }
+    },
+    "YEAR_PROJECT": {
+      "exit": 0,
+      "stderr_template": "",
+      "json_template": {
+        "range": {
+          "from": "$JAN_PREVIOUS",
+          "to": "$J"
+        },
+        "sessions": 1,
+        "subagents": 0,
+        "prompts": 1,
+        "steps": 1,
+        "tokens": {
+          "input": 50,
+          "output": 10,
+          "reasoning": 5,
+          "cache": {
+            "read": 15,
+            "write": 20
+          }
+        },
+        "cost": 5,
+        "tools": {
+          "mode": "detail",
+          "totals": {
+            "calls": 1,
+            "succeeded": 0,
+            "failed": 0,
+            "unfinished": 1
+          },
+          "usage": [
+            {
+              "name": "gamma",
+              "calls": 1,
+              "succeeded": 0,
+              "failed": 0,
+              "unfinished": 1
+            }
+          ]
+        },
+        "activeDays": 1,
+        "streak": 1,
+        "activity": [
+          {
+            "date": "$OLD_DATE",
+            "steps": 1
+          }
+        ],
+        "models": [
+          {
+            "model": {
+              "id": "c",
+              "providerID": "stats"
+            },
+            "steps": 1,
+            "tokens": {
+              "input": 50,
+              "output": 10,
+              "reasoning": 5,
+              "cache": {
+                "read": 15,
+                "write": 20
+              }
+            },
+            "cost": 5
+          }
+        ]
+      }
+    },
+    "ALL_PROJECT": {
+      "exit": 0,
+      "stderr_template": "",
+      "json_template": {
+        "range": {
+          "from": "$OLD",
+          "to": "$COMMAND_NOW_PLUS_1"
+        },
+        "sessions": 4,
+        "subagents": 0,
+        "prompts": 4,
+        "steps": 4,
+        "tokens": {
+          "input": 110,
+          "output": 22,
+          "reasoning": 11,
+          "cache": {
+            "read": 33,
+            "write": 44
+          }
+        },
+        "cost": 11,
+        "tools": {
+          "mode": "detail",
+          "totals": {
+            "calls": 5,
+            "succeeded": 3,
+            "failed": 1,
+            "unfinished": 1
+          },
+          "usage": [
+            {
+              "name": "alpha",
+              "calls": 3,
+              "succeeded": 3,
+              "failed": 0,
+              "unfinished": 0,
+              "durationP50": 200
+            },
+            {
+              "name": "gamma",
+              "calls": 1,
+              "succeeded": 0,
+              "failed": 0,
+              "unfinished": 1
+            },
+            {
+              "name": "beta",
+              "calls": 1,
+              "succeeded": 0,
+              "failed": 1,
+              "unfinished": 0,
+              "durationP50": 300
+            }
+          ]
+        },
+        "activeDays": 3,
+        "streak": 2,
+        "activity": [
+          {
+            "date": "$OLD_DATE",
+            "steps": 1
+          },
+          {
+            "date": "$D_MINUS_1",
+            "steps": 1
+          },
+          {
+            "date": "$D",
+            "steps": 2
+          }
+        ],
+        "models": [
+          {
+            "model": {
+              "id": "c",
+              "providerID": "stats"
+            },
+            "steps": 1,
+            "tokens": {
+              "input": 50,
+              "output": 10,
+              "reasoning": 5,
+              "cache": {
+                "read": 15,
+                "write": 20
+              }
+            },
+            "cost": 5
+          },
+          {
+            "model": {
+              "id": "a",
+              "providerID": "stats"
+            },
+            "steps": 2,
+            "tokens": {
+              "input": 40,
+              "output": 8,
+              "reasoning": 4,
+              "cache": {
+                "read": 12,
+                "write": 16
+              }
+            },
+            "cost": 4
+          },
+          {
+            "model": {
+              "id": "b",
+              "providerID": "stats"
+            },
+            "steps": 1,
+            "tokens": {
+              "input": 20,
+              "output": 4,
+              "reasoning": 2,
+              "cache": {
+                "read": 6,
+                "write": 8
+              }
+            },
+            "cost": 2
+          }
+        ]
+      }
+    },
+    "MODELS": {
+      "exit": 0,
+      "stderr_template": "",
+      "stdout_template": "all time · all projects\n\nMODELS\nmodel                                 tokens       steps        cost\nstats/z                                  200           1      $10.00\nstats/c                                  100           1       $5.00\nstats/a                                   80           2       $4.00\nstats/b                                   40           1       $2.00\n"
+    },
+    "TOOLS": {
+      "exit": 0,
+      "stderr_template": "",
+      "stdout_template": "all time · all projects\n\nTOOL RELIABILITY\ntool                                   calls       error         p50\nalpha                                      3       0.00%       200ms\nbeta                                       2       50.0%       400ms\ngamma                                      1           -           -\n\n5 finished calls · 1 unfinished\n"
+    },
+    "COST": {
+      "exit": 0,
+      "stderr_template": "",
+      "stdout_template": "all time · all projects\n\nCOST & TOKENS\n  cost                $21.00\n  input               210\n  output              42\n  reasoning           21\n  cache read          63\n  cache write         84\n  cached input        17.6%\n"
+    },
+    "FULL_LIMIT": {
+      "exit": 0,
+      "stderr_template": "",
+      "stdout_template": "all time · all projects\n\nCOST & TOKENS\n  cost                $21.00\n  input               210\n  output              42\n  reasoning           21\n  cache read          63\n  cache write         84\n  cached input        17.6%\n\nMODELS\nmodel                                 tokens       steps        cost\nstats/z                                  200           1      $10.00\n\n+3 more models\n\nTOOL RELIABILITY\ntool                                   calls       error         p50\nalpha                                      3       0.00%       200ms\n\n5 finished calls · 1 unfinished\n+2 more tools\n"
+    },
+    "REFUSED": {
+      "exit": 1,
+      "stderr_template": "Could not reach server at {REFUSED_URL}\n",
+      "stdout_template": ""
+    }
+  },
+  "readback_rule": "match every submitted message and nested tool field by message ID, permitting extra normalized metadata; retain canonical full exports separately for unchanged-state comparison",
+  "operation_order": [
+    "helper setup and source/version preflights",
+    "owned Git project initialization",
+    "configure/start/HTTP health",
+    "distinct public location IDs",
+    "EMPTY before templates or imports",
+    "create/export two genuine templates",
+    "six imports with valid nonexisting literal IDs and complete usage readback",
+    "remaining nine exact CLI calls with nine preservation checkpoints",
+    "independent cleanup"
+  ],
+  "scope_limit": "Seeded default heatmap/calendar text is unproven under M0.29 and full M6.12 parity; JSON activity/date values are covered."
+}
