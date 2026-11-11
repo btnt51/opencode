@@ -245,6 +245,15 @@
       "sha256": "8b6e766cb3290aeeb455142d1f0d3390d52ee405ab487c5d1e39522205af76a8",
       "profile": "Finite source pair reference; final review CLEAR",
       "claims": "Four cases; independent printed Link decoding, QR presentation only. Original url variants missing/partial M0.29; no wholecommand/native/platform acceptance. RUN09/MODELS06 M6.12 remain open."
+    },
+    {
+      "id": "reload",
+      "qualification": "specs/rust-m0r1-reload-qualification.json",
+      "artifact": "specs/rust-m0r1-reload-qualification.json",
+      "archive_member": null,
+      "sha256": "f1218051fc49d6bfedde06ef8145cbf7cfc86018eb4ca0888325c8383d1e6cc6",
+      "profile": "Finite source reload reference; final review CLEAR",
+      "claims": "Three cases; explicit OLD-to-NEW after public activation, standalone selection/lifecycle, refused endpoint. Two original parameter residuals missing/partial M0.29; no wholecommand/native/platform acceptance. RUN09/MODELS06 M6.12 remain open."
     }
   ],
   "commands": [
@@ -1011,12 +1020,13 @@
       "help_and_parser_cases": [
         "accepted:cli:help-reload"
       ],
-      "accepted_handler_cases": [],
-      "missing_cases": [
+      "accepted_handler_cases": [
         "remaining:cli:reload:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.19",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-reload-qualification.json"
     },
     {
       "id": "cli:run",
@@ -4247,12 +4257,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/113"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:reload:handler"
+      ],
       "missing_cases": [
         "remaining:cli:reload:param:standalone"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.19"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.19",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-reload-qualification.json",
+          "pointer": "/parameter_usage/standalone"
+        }
+      ]
     },
     {
       "id": "cli:reload:param:server",
@@ -4272,12 +4292,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/114"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:reload:handler"
+      ],
       "missing_cases": [
         "remaining:cli:reload:param:server"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.19"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.19",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-reload-qualification.json",
+          "pointer": "/parameter_usage/server"
+        }
+      ]
     },
     {
       "id": "cli:run:param:standalone",
@@ -32249,7 +32279,7 @@
     },
     {
       "id": "remaining:cli:reload:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:reload",
       "owner_task": "M0.19",
@@ -32265,8 +32295,22 @@
       "inventory_ids": [
         "cli:reload"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-reload-qualification.json",
+          "pointer": "/cases"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "reload",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-reload-qualification.json",
+          "pointer": "/handler_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false
     },
     {
       "id": "remaining:cli:run:handler",
@@ -34662,7 +34706,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:reload",
-      "owner_task": "M0.19",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode reload --standalone",
         "input_variants": [
@@ -34681,14 +34725,23 @@
         "cli:reload:param:standalone"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.19",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-reload-qualification.json",
+          "pointer": "/parameter_usage/standalone"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing variants. Do not repeat accepted forms."
     },
     {
       "id": "remaining:cli:reload:param:server",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:reload",
-      "owner_task": "M0.19",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode reload --server",
         "input_variants": [
@@ -34707,7 +34760,16 @@
         "cli:reload:param:server"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.19",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-reload-qualification.json",
+          "pointer": "/parameter_usage/server"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained, not all accepted",
+      "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing variants. Do not repeat accepted forms."
     },
     {
       "id": "remaining:cli:run:param:standalone",
@@ -37123,8 +37185,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 804,
-    "missing_cases": 165,
+    "accepted_cases": 805,
+    "missing_cases": 164,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },

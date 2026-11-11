@@ -1,0 +1,151 @@
+{
+  "task": "M0.19",
+  "brief_version": "1.0.7",
+  "accepted": true,
+  "review": "CLEAR: three finite source reload cases and retained partial-stream contract",
+  "requirements": [
+    "RELOAD01",
+    "RELOAD02",
+    "RELOAD03",
+    "RELOAD04"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "reference_only": true,
+  "native_parity": false,
+  "suite": {
+    "passed": 1,
+    "total": 1,
+    "CLI_invocations": 3,
+    "seconds": 80.908,
+    "exit_code": 0
+  },
+  "cases": [
+    {
+      "id": "RELOAD01",
+      "case": "reload_managed",
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "seconds": 4.209,
+      "stdout_bytes": 23,
+      "stdout_sha256": "2822a9fc1f6eb8167a04599900337e042bcb565b058d82fc71a01edf0458b821",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "RELOAD02",
+      "case": "reload_standalone",
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "seconds": 11.026782782981172,
+      "stdout_bytes": 23,
+      "stdout_sha256": "2822a9fc1f6eb8167a04599900337e042bcb565b058d82fc71a01edf0458b821",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "RELOAD03",
+      "case": "reload_refused",
+      "exit": 1,
+      "signal": null,
+      "reaped": true,
+      "seconds": 4.014,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 1701,
+      "stderr_sha256": "861ef3b87a961fd2416ea43e79108cd27093ff2cd99852dc4a49e91f76e71de2"
+    }
+  ],
+  "fixture": {
+    "OLD_after_rewrite_before_command": true,
+    "NEW_after_public_activation": true,
+    "synthetic_session_export_inventory_active_preserved": true,
+    "managed_health_identity_preserved": true,
+    "actual_config_ORIGINAL_OLD_NEW_after_restored": true,
+    "original_restore_and_frozen_cleanup_passed": true,
+    "standalone_owned_child_nonrunning_without_endpoint_discovery": true,
+    "no_inference": true,
+    "config_evidence": {
+      "path": "/tmp/mcp-list-g9zmcg24/project/opencode.json",
+      "snapshots": {
+        "ORIGINAL": {
+          "bytes": 23,
+          "sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6"
+        },
+        "OLD": {
+          "bytes": 73,
+          "sha256": "700f1a80297709a53c3884ae465b6d92d7919b89353d4bc3fff7ec4481a20dfb"
+        },
+        "NEW": {
+          "bytes": 73,
+          "sha256": "f7da94c264413129501eb047e4025f10d5e4ec759feb0b52ff507fb23d8e560d"
+        },
+        "RESTORED": {
+          "bytes": 23,
+          "sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6"
+        }
+      }
+    }
+  },
+  "process_observer": {
+    "exit_code": 0,
+    "managed_generations": 1,
+    "standalone_CLI_generations": 1,
+    "private_server_generations": 1,
+    "all_original_nonrunning": true,
+    "owned_root_absent": true,
+    "no_daemon_exitcode_claim": true
+  },
+  "canonical_bun": {
+    "command": [
+      "/home/btnt51/.bun/bin/bun",
+      "run",
+      "check"
+    ],
+    "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree",
+    "exit_code": 0,
+    "successful": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.906,
+    "sha256": "cc55b0be8581a124f81d6a63a6e61142fd096e06195e90262d5a6034e02a0f68"
+  },
+  "brief_sha256": {
+    "implementation": "c7c5aaac5f5a6e434c74ea2d392387df228f5b8c0c7f0b5a63597d9138cbb3ec",
+    "tester": "d8854575902aae061bbd0c7c7496d72a28d5a0a76c71ae5a865722d04d3c8aec"
+  },
+  "test_sha256": "4ee6d34f17dee87f798f93286af74348efc4e9c4bc7866cc5da695158dfd7001",
+  "harness_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+  "accepted_harness_qualification": "specs/rust-m0r1-mcp-list-qualification.json",
+  "accepted_harness_qualification_sha256": "afb11c78cc64dc44f14dfbb24981cf9b9c033b7eea33405363010bf49240f623",
+  "archive_sha256": "93b199bfe55aefbc24a3c387a0e51f4e513c37fc906644976333be1e11293c51",
+  "production_changes": false,
+  "shared_helpers_changed": false,
+  "limits": "Three finite source reload cases; public agent OLD-to-NEW side effect, standalone selection and refused endpoint. Both local parameter residuals M0.29; no whole/native/platform parity.",
+  "matrix_source_commit": "ac97f137801b77b0bc4f2ec6517e01792c6921f4",
+  "matrix_before_sha256": "ea533d1f67fc3c5299d6d1073a5b003989c95dafc7f71f01fdfb2a072df49383",
+  "reused_parser_case_ids": [
+    "accepted:cli:help-reload"
+  ],
+  "handler_reference": {
+    "profile": "three finite source reload cases: explicit OLD-to-NEW, standalone, refused endpoint",
+    "whole_handler_accepted": false
+  },
+  "parameter_usage": {
+    "server": {
+      "exact_uses": [
+        "explicit owned managed URL with synthetic CLI auth",
+        "explicit owned refused URL"
+      ],
+      "complete": false
+    },
+    "standalone": {
+      "exact_uses": [
+        "explicit true in configured cold process, separate owned generation"
+      ],
+      "complete": false
+    }
+  },
+  "acceptance_kind": "scoped_reference_characterization"
+}
