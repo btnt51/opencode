@@ -13,6 +13,7 @@ import tempfile
 import time
 import unittest
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -71,6 +72,18 @@ class RootTUITests(unittest.TestCase):
             self._managed_command("root_d_failure_cleanup_public_stop", ["service", "stop"], timeout=90)
         if hasattr(self, "runtime_fixture"):
             self._record_runtime_fixture("final")
+            if self.id().endswith("test_g01_g02_continue_selects_latest_and_empty_location_home"):
+                final_fixtures = {}
+                for label, directory in (("cwd", self.cwd), ("empty", self.root / "empty")):
+                    node_modules = directory / "node_modules"
+                    final_fixtures[label] = {
+                        "path": str(directory),
+                        "bunfig_sha256": hashlib.sha256((directory / "bunfig.toml").read_bytes()).hexdigest() if (directory / "bunfig.toml").is_file() else None,
+                        "tsconfig_sha256": hashlib.sha256((directory / "tsconfig.json").read_bytes()).hexdigest() if (directory / "tsconfig.json").is_file() else None,
+                        "node_modules_is_symlink": node_modules.is_symlink(),
+                        "node_modules_target": os.readlink(node_modules) if node_modules.is_symlink() else None,
+                    }
+                self.evidence["observations"]["rootg_source_runtime_fixtures_final"] = final_fixtures
         server_acceptance = None
         if self.server is not None:
             shutdown = {"natural_eof": False, "fallback_termination": False, "timeout": False}
@@ -177,6 +190,25 @@ class RootTUITests(unittest.TestCase):
                 item for item in required
                 if item not in self.evidence["observations"] and item not in self.evidence["missing_observations"]
             )
+        elif self.id().endswith("test_g01_g02_continue_selects_latest_and_empty_location_home"):
+            required = (
+                "rootg_preflight_source_status", "rootg_preflight_source_version", "server_process",
+                "rootg_create-one", "rootg_create-two", "rootg_create-outside", "rootg_order_precondition",
+                "rootg_before_g01_snapshot", "rootg_g01_client_process", "rootg_after_g01_snapshot",
+                "rootg_empty-list", "rootg_empty-list-after", "rootg_g02_client_process", "rootg_after_g02_snapshot", "rootg_acceptance",
+                "rootg_source_runtime_fixtures", "rootg_source_runtime_fixtures_final",
+                "server_shutdown",
+            )
+            self.evidence["missing_observations"].extend(
+                item for item in required
+                if item not in self.evidence["observations"] and item not in self.evidence["missing_observations"]
+            )
+            for phase in ("g01", "g02"):
+                process = self.evidence["observations"].get(f"rootg_{phase}_client_process", {})
+                for key in ("spawn_started_at_monotonic", "spawn_completed_at_monotonic", "frame_found_at_monotonic",
+                            "quit_requested_at_monotonic", "reaped_at_monotonic", "exit_code", "signal"):
+                    if key not in process:
+                        self.evidence["missing_observations"].append(f"rootg_{phase}_client_process.{key}")
         elif any(self.id().endswith(name) for name in (
             "test_e01_missing_password_rejected_by_real_server",
             "test_e02_wrong_password_rejected_by_real_server",
@@ -755,6 +787,292 @@ class RootTUITests(unittest.TestCase):
         self.evidence["observations"][label] = observation
         self._save_evidence()
         return observation
+
+    def _root_g_request(self, label, method, path, payload=None):
+        token = base64.b64encode(f"opencode:{self.password}".encode()).decode()
+        data = json.dumps(payload).encode() if payload is not None else None
+        request = urllib.request.Request(self.url + path, data=data, method=method)
+        request.add_header("Authorization", "Basic " + token)
+        if payload is not None:
+            request.add_header("Content-Type", "application/json")
+        observation = {"method": method, "path": path, "status": None}
+        try:
+            with urllib.request.urlopen(request, timeout=10) as response:
+                observation["status"] = response.status
+                body = response.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as error:
+            observation["status"] = error.code
+            body = error.read().decode("utf-8", errors="replace")
+        except urllib.error.URLError as error:
+            observation["transport_error"] = str(error.reason)
+            body = ""
+        self._save_raw(f"rootg-{label}.json", body)
+        observation["body_file"] = f"{self.case_id}-rootg-{label}.json"
+        self.evidence["observations"][f"rootg_{label}"] = observation
+        self._save_evidence()
+        self.assertEqual(observation["status"], 200, f"{method} {path} must succeed")
+        return json.loads(body)
+
+    def _root_g_snapshot(self, label, sessions):
+        observed = {}
+        for name, expected in sessions.items():
+            detail = self._root_g_request(f"{label}-{name}-detail", "GET", f"/api/session/{expected['id']}")["data"]
+            self.assertEqual((detail["id"], detail["title"], detail["location"]["directory"]),
+                             (expected["id"], expected["title"], expected["directory"]))
+            messages = self._root_g_request(f"{label}-{name}-messages", "GET", f"/api/session/{expected['id']}/message?limit=20")
+            self.assertIn("cursor", messages)
+            self.assertEqual(messages["data"], [])
+            inbox = self._root_g_request(f"{label}-{name}-inbox", "GET", f"/api/session/{expected['id']}/inbox")["data"]
+            self.assertEqual(inbox, [])
+            observed[name] = {"id": detail["id"], "title": detail["title"], "location": detail["location"], "messages": messages["data"], "inbox": inbox}
+        listing = self._root_g_request(f"{label}-list", "GET", "/api/session?limit=20")
+        self.assertIn("cursor", listing)
+        listed_by_id = {item["id"]: item for item in listing["data"]}
+        for expected in sessions.values():
+            self.assertIn(expected["id"], listed_by_id)
+            self.assertEqual(listed_by_id[expected["id"]]["title"], expected["title"])
+            self.assertEqual(listed_by_id[expected["id"]]["location"]["directory"], expected["directory"])
+        active = self._root_g_request(f"{label}-active", "GET", "/api/session/active")["data"]
+        self.assertEqual(active, {})
+        info = self._get(f"rootg-{label}")
+        self.assertEqual(info["version"], "local")
+        self.assertIsInstance(info["pid"], int)
+        self.assertGreater(info["pid"], 0)
+        self.assertIsInstance(info["urls"], list)
+        self.assertIn(self.url, info["urls"])
+        self.assertEqual({"version": info["version"], "pid": info["pid"], "urls": info["urls"]}, self.rootg_identity)
+        observed["active"] = active
+        observed["listed_ids"] = list(listed_by_id)
+        observed["pid"] = info["pid"]
+        observed["urls"] = info["urls"]
+        self.evidence["observations"][f"rootg_{label}_snapshot"] = observed
+        self._save_evidence()
+
+    def _root_g_terminal(self, phase, cwd, args, expected_title=None, expected_directory=None, home=False):
+        command = self.prefix + ["--server", self.url] + args
+        observation = {"argv": command, "cwd": str(cwd), "environment": self._environment_description(), "exit_code": None,
+                       "signal": None, "timeout": False, "fallback_termination": False, "decoded_frame": None,
+                       "frame_size": [160, 30], "intermediate_frames": []}
+        self.evidence["observations"][f"rootg_{phase}_client_process"] = observation
+        observation["spawn_started_at_monotonic"] = time.monotonic()
+        self._save_evidence()
+        master, slave = pty.openpty()
+        import fcntl
+        import termios
+        import struct
+        fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 30, 160, 0, 0))
+        try:
+            process = subprocess.Popen(command, cwd=cwd, env=self.env, stdin=slave, stdout=slave, stderr=subprocess.PIPE,
+                                       close_fds=True, start_new_session=True)
+        except OSError as error:
+            observation.update({"launch_failed_at_monotonic": time.monotonic(), "launch_error": str(error), "exit_code": None, "signal": None})
+            observation["pty_stdout_file"] = self._save_raw(f"rootg-{phase}-pty.bin", b"")
+            observation["stderr_file"] = self._save_raw(f"rootg-{phase}-stderr.txt", "")
+            self._save_evidence()
+            os.close(master)
+            os.close(slave)
+            raise
+        observation["spawn_completed_at_monotonic"] = time.monotonic()
+        self._save_evidence()
+        os.close(slave)
+        screen = pyte.Screen(160, 30)
+        stream = pyte.Stream(screen)
+        decoder = codecs.getincrementaldecoder("utf-8")("replace")
+        transcript = bytearray()
+        started = time.monotonic()
+        deadline = started + STARTUP_TIMEOUT
+        sent_quit = False
+        quit_at = None
+        timed_out = True
+        previous_frame = ""
+        try:
+            while True:
+                now = time.monotonic()
+                if not sent_quit and now >= deadline:
+                    break
+                if sent_quit and now - quit_at >= SHUTDOWN_TIMEOUT:
+                    break
+                readable, _, _ = select.select([master], [], [], 0.1)
+                if readable:
+                    try:
+                        chunk = os.read(master, 65536)
+                    except OSError:
+                        chunk = b""
+                    if chunk:
+                        transcript.extend(chunk)
+                        decoded = decoder.decode(chunk)
+                        stream.feed(decoded)
+                        self._answer_terminal_queries(master, decoded)
+                frame = "\n".join(screen.display)
+                if frame != previous_frame and frame.strip():
+                    observation["intermediate_frames"].append({"frame": frame, "observed_at_monotonic": time.monotonic()})
+                    self._save_raw(f"rootg-{phase}-intermediate-{len(observation['intermediate_frames']):04d}.txt", frame)
+                    self._save_evidence()
+                previous_frame = frame
+                if not sent_quit:
+                    lines = screen.display
+                    footer = next((line for line in lines if "commands" in line.lower()), "")
+                    if home:
+                        accepted = "Ask anything…" in frame and "commands" in footer and expected_directory in footer
+                    else:
+                        accepted = (expected_title in "\n".join(line[-42:] for line in lines)
+                                    and expected_directory in footer and "commands" in footer)
+                    if accepted:
+                        observation["decoded_frame"] = frame
+                        observation["frame_found_at_monotonic"] = time.monotonic()
+                        observation["frame_acceptance"] = "home" if home else "selected_session"
+                        self._save_evidence()
+                        observation["quit_requested_at_monotonic"] = time.monotonic()
+                        self._save_evidence()
+                        os.write(master, b"\x18")
+                        time.sleep(0.2)
+                        os.write(master, b"q")
+                        observation["quit_sequence_completed_at_monotonic"] = time.monotonic()
+                        self._save_evidence()
+                        sent_quit = True
+                        quit_at = time.monotonic()
+                if process.poll() is not None:
+                    timed_out = False
+                    observation["reaped_at_monotonic"] = time.monotonic()
+                    observation["exit_code"] = process.returncode
+                    observation["signal"] = -process.returncode if process.returncode < 0 else None
+                    self._save_evidence()
+                    break
+            if not sent_quit:
+                observation["decoded_frame"] = "\n".join(screen.display)
+                observation["frame_not_found_at_monotonic"] = time.monotonic()
+                self._save_evidence()
+                self.fail(f"{phase} required public UI state was not rendered")
+            try:
+                code = process.wait(timeout=max(0, SHUTDOWN_TIMEOUT - (time.monotonic() - quit_at)))
+            except subprocess.TimeoutExpired:
+                self.fail(f"{phase} TUI did not exit within shutdown limit")
+            stderr = process.stderr.read().decode("utf-8", errors="replace").replace(self.password, "<redacted>")
+            observation.update({"exit_code": code, "signal": -code if code < 0 else None, "timeout": False,
+                                "reaped_at_monotonic": time.monotonic(),
+                                "startup_elapsed_seconds": round((quit_at or time.monotonic()) - started, 3),
+                                "shutdown_elapsed_seconds": round(time.monotonic() - quit_at, 3),
+                                "pty_stdout_file": self._save_raw(f"rootg-{phase}-pty.bin", bytes(transcript)),
+                                "stderr_file": self._save_raw(f"rootg-{phase}-stderr.txt", stderr)})
+            self._save_raw(f"rootg-{phase}-frame.txt", observation["decoded_frame"] or "")
+            self._save_evidence()
+            self.assertEqual(code, 0)
+            self.assertIsNone(observation["signal"])
+        finally:
+            if process.poll() is None:
+                observation["timeout"] = timed_out
+                observation["fallback_termination"] = True
+                observation["fallback_termination_at_monotonic"] = time.monotonic()
+                self._save_evidence()
+                process.terminate()
+                try:
+                    process.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+                observation["reaped_at_monotonic"] = time.monotonic()
+            if process.poll() is not None and "pty_stdout_file" not in observation:
+                code = process.returncode
+                stderr = process.stderr.read().decode("utf-8", errors="replace").replace(self.password, "<redacted>")
+                observation.update({"exit_code": code, "signal": -code if code < 0 else None,
+                                    "reaped_at_monotonic": observation.get("reaped_at_monotonic", time.monotonic()),
+                                    "pty_stdout_file": self._save_raw(f"rootg-{phase}-pty.bin", bytes(transcript)),
+                                    "stderr_file": self._save_raw(f"rootg-{phase}-stderr.txt", stderr)})
+                if observation["decoded_frame"] is None:
+                    observation["decoded_frame"] = "\n".join(screen.display)
+            self._save_evidence()
+            process.stderr.close()
+            os.close(master)
+
+    def test_g01_g02_continue_selects_latest_and_empty_location_home(self):
+        runtime = json.loads(os.environ["ROOT_TUI_SOURCE_RUNTIME_JSON"])
+        preflight = json.loads(os.environ["ROOT_TUI_SOURCE_PREFLIGHT_COMMAND_JSON"])
+        empty_cwd = self.root / "empty"
+        outside_directory = self.root / "other"
+        empty_cwd.mkdir()
+        outside_directory.mkdir()
+        for directory in (self.cwd, empty_cwd):
+            (directory / "bunfig.toml").write_bytes(Path(runtime["bunfig_path"]).read_bytes())
+            (directory / "tsconfig.json").write_bytes(Path(runtime["tsconfig_path"]).read_bytes())
+            os.symlink(runtime["node_modules_path"], directory / "node_modules", target_is_directory=True)
+        self.runtime_fixture = {"expected": {"bunfig_sha256": runtime["bunfig_sha256"], "tsconfig_sha256": runtime["tsconfig_sha256"], "node_modules_target": runtime["node_modules_path"]}, "launch_directories": {}}
+        for label, directory in (("cwd", self.cwd), ("empty", empty_cwd)):
+            self.runtime_fixture["launch_directories"][label] = {"path": str(directory), "bunfig_sha256": hashlib.sha256((directory / "bunfig.toml").read_bytes()).hexdigest(),
+                "tsconfig_sha256": hashlib.sha256((directory / "tsconfig.json").read_bytes()).hexdigest(), "node_modules_target": os.readlink(directory / "node_modules")}
+        self.evidence["observations"]["rootg_source_runtime_fixtures"] = self.runtime_fixture
+        self._save_evidence()
+        for fixture in self.runtime_fixture["launch_directories"].values():
+            self.assertEqual(fixture["bunfig_sha256"], runtime["bunfig_sha256"])
+            self.assertEqual(fixture["tsconfig_sha256"], runtime["tsconfig_sha256"])
+            self.assertEqual(fixture["node_modules_target"], runtime["node_modules_path"])
+        version = self.prefix + ["--version"]
+        status_result = self._root_f_preflight("rootg_preflight_source_status", preflight)
+        self.assertEqual((status_result["exit_code"], status_result["stdout"], status_result["stderr"]), (0, "stopped\n", ""))
+        version_result = self._root_f_preflight("rootg_preflight_source_version", version)
+        self.assertEqual((version_result["exit_code"], version_result["stdout"], version_result["stderr"]), (0, "opencode vlocal\n", ""))
+        initial = self._start_server()
+        self.rootg_identity = {"version": initial["version"], "pid": initial["pid"], "urls": initial["urls"]}
+        self.assertEqual(initial["version"], "local")
+        sessions = {}
+        for name, title, directory in (("one", "ROOTG_ONE", self.cwd), ("two", "ROOTG_TWO", self.cwd), ("outside", "ROOTG_OUTSIDE", outside_directory)):
+            created = self._root_g_request(f"create-{name}", "POST", "/api/session", {"title": title, "location": {"directory": str(directory)}})["data"]
+            self.assertEqual(created["title"], title)
+            self.assertEqual(created["location"]["directory"], str(directory))
+            sessions[name] = {"id": created["id"], "title": title, "directory": str(directory), "updated": created["time"]["updated"]}
+        latest = max((sessions["one"], sessions["two"]), key=lambda item: (item["updated"], item["id"]))
+        outside_is_newer = (sessions["outside"]["updated"], sessions["outside"]["id"]) > (latest["updated"], latest["id"])
+        self.evidence["observations"]["rootg_order_precondition"] = {"selected_cwd_id": latest["id"], "selected_cwd_updated": latest["updated"],
+            "outside_id": sessions["outside"]["id"], "outside_updated": sessions["outside"]["updated"], "outside_is_newer": outside_is_newer}
+        self._save_evidence()
+        self.assertTrue(outside_is_newer, "outside decoy must be newer than the expected cwd winner")
+        query = urllib.parse.urlencode({"directory": str(self.cwd), "parentID": "null", "order": "desc", "limit": "20"})
+        listed = self._root_g_request("cwd-list", "GET", "/api/session?" + query)
+        self.assertIn("cursor", listed)
+        self.assertEqual(listed["data"][0]["id"], latest["id"])
+        self.assertNotIn(sessions["outside"]["id"], [item["id"] for item in listed["data"]])
+        first_query = urllib.parse.urlencode({"directory": str(self.cwd), "parentID": "null", "order": "desc", "limit": "1"})
+        first = self._root_g_request("cwd-first", "GET", "/api/session?" + first_query)
+        self.assertEqual(first["data"][0]["id"], latest["id"])
+        self.root_g_snapshot = {key: {k: value[k] for k in ("id", "title", "directory")} for key, value in sessions.items()}
+        self._root_g_snapshot("before_g01", self.root_g_snapshot)
+        self._root_g_terminal("g01", self.cwd, ["--continue"], latest["title"], str(self.cwd))
+        self._root_g_snapshot("after_g01", self.root_g_snapshot)
+        empty_query = urllib.parse.urlencode({"directory": str(self.root / "empty"), "parentID": "null", "order": "desc", "limit": "20"})
+        empty = self._root_g_request("empty-list", "GET", "/api/session?" + empty_query)
+        self.assertIn("cursor", empty)
+        self.assertEqual(empty["data"], [])
+        session_ids_before_g02 = set(self.evidence["observations"]["rootg_after_g01_snapshot"]["listed_ids"])
+        self._root_g_terminal("g02", empty_cwd, ["--continue"], expected_directory=str(empty_cwd), home=True)
+        self._root_g_snapshot("after_g02", self.root_g_snapshot)
+        session_ids_after_g02 = set(self.evidence["observations"]["rootg_after_g02_snapshot"]["listed_ids"])
+        self.assertEqual(session_ids_after_g02, session_ids_before_g02, "G02 must not create or remove sessions")
+        empty_after = self._root_g_request("empty-list-after", "GET", "/api/session?" + empty_query)
+        self.assertIn("cursor", empty_after)
+        self.assertEqual(empty_after["data"], [])
+        self.evidence["observations"]["rootg_acceptance"] = {"selected_latest_cwd_id": latest["id"], "outside_decoy_newer": outside_is_newer,
+            "g01_frame": self.evidence["observations"]["rootg_g01_client_process"].get("frame_acceptance"),
+            "g02_frame": self.evidence["observations"]["rootg_g02_client_process"].get("frame_acceptance"), "empty_list_before": empty["data"],
+            "empty_list_after": empty_after["data"], "session_ids_before_g02": sorted(session_ids_before_g02),
+            "session_ids_after_g02": sorted(session_ids_after_g02), "g02_created_no_session": session_ids_after_g02 == session_ids_before_g02}
+        self._save_evidence()
+        self.assertEqual(self.evidence["observations"]["rootg_acceptance"]["g01_frame"], "selected_session")
+        self.assertEqual(self.evidence["observations"]["rootg_acceptance"]["g02_frame"], "home")
+        self.assertTrue(self.evidence["observations"]["rootg_acceptance"]["g02_created_no_session"])
+        final_fixtures = {}
+        for label, directory in (("cwd", self.cwd), ("empty", empty_cwd)):
+            node_modules = directory / "node_modules"
+            final_fixtures[label] = {"path": str(directory),
+                "bunfig_sha256": hashlib.sha256((directory / "bunfig.toml").read_bytes()).hexdigest(),
+                "tsconfig_sha256": hashlib.sha256((directory / "tsconfig.json").read_bytes()).hexdigest(),
+                "node_modules_is_symlink": node_modules.is_symlink(),
+                "node_modules_target": os.readlink(node_modules) if node_modules.is_symlink() else None}
+        self.evidence["observations"]["rootg_source_runtime_fixtures_final"] = final_fixtures
+        self._save_evidence()
+        for label, fixture in final_fixtures.items():
+            self.assertEqual(fixture["bunfig_sha256"], runtime["bunfig_sha256"])
+            self.assertEqual(fixture["tsconfig_sha256"], runtime["tsconfig_sha256"])
+            self.assertTrue(fixture["node_modules_is_symlink"])
+            self.assertEqual(fixture["node_modules_target"], runtime["node_modules_path"])
 
     def test_f01_f02_explicit_session_selection_and_location(self):
         self._install_runtime_fixture()
