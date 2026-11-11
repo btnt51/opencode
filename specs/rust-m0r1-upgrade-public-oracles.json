@@ -1,0 +1,253 @@
+{
+  "task": "M0.21",
+  "version": "1.0.2",
+  "cases": [
+    {
+      "id": "UPGRADE-CASE1",
+      "name": "SAME",
+      "argv_suffix": [
+        "upgrade",
+        "v9.8.7"
+      ],
+      "mode": "success",
+      "exit": 0,
+      "stderr": "",
+      "normalized_stdout": "┌  Upgrade\n│\n●  Using method: curl\n│\n▲  OpenCode upgrade skipped: 9.8.7 is already installed\n│\n└  Done\n\n",
+      "installed_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+      "version_stdout": "opencode v9.8.7\n",
+      "shim_sha256": null,
+      "http": []
+    },
+    {
+      "id": "UPGRADE-CASE2",
+      "name": "LATEST",
+      "argv_suffix": [
+        "upgrade"
+      ],
+      "mode": "success",
+      "exit": 0,
+      "stderr": "",
+      "normalized_stdout": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n◇  Upgrade complete\n│\n└  Done\n\n",
+      "installed_sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+      "version_stdout": "opencode v9.8.8\n",
+      "shim_sha256": "cd03022601e4848a957999a2a7b1c1ccf18b94f9a084a44719f62abaacebe83c",
+      "http": [
+        {
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/v2/install",
+          "status": 200,
+          "bytes": 14769,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/@opencode%2fcli-linux-arm64/9.8.8",
+          "status": 200,
+          "bytes": 2,
+          "authority": "registry.npmjs.org:443"
+        },
+        {
+          "method": "GET",
+          "path": "/@opencode/cli-linux-arm64/-/cli-linux-arm64-9.8.8.tgz",
+          "status": 200,
+          "bytes": 86550206,
+          "authority": "registry.npmjs.org:443"
+        }
+      ]
+    },
+    {
+      "id": "UPGRADE-CASE3",
+      "name": "EXPLICIT",
+      "argv_suffix": [
+        "upgrade",
+        "v9.8.8",
+        "--method",
+        "curl"
+      ],
+      "mode": "success",
+      "exit": 0,
+      "stderr": "",
+      "normalized_stdout": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n◇  Upgrade complete\n│\n└  Done\n\n",
+      "installed_sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+      "version_stdout": "opencode v9.8.8\n",
+      "shim_sha256": "cd03022601e4848a957999a2a7b1c1ccf18b94f9a084a44719f62abaacebe83c",
+      "http": [
+        {
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/v2/install",
+          "status": 200,
+          "bytes": 14769,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/@opencode%2fcli-linux-arm64/9.8.8",
+          "status": 200,
+          "bytes": 2,
+          "authority": "registry.npmjs.org:443"
+        },
+        {
+          "method": "GET",
+          "path": "/@opencode/cli-linux-arm64/-/cli-linux-arm64-9.8.8.tgz",
+          "status": 200,
+          "bytes": 86550206,
+          "authority": "registry.npmjs.org:443"
+        }
+      ]
+    },
+    {
+      "id": "UPGRADE-CASE4",
+      "name": "ALIAS",
+      "argv_suffix": [
+        "update",
+        "v9.8.8",
+        "--method",
+        "curl"
+      ],
+      "mode": "success",
+      "exit": 0,
+      "stderr": "",
+      "normalized_stdout": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n◇  Upgrade complete\n│\n└  Done\n\n",
+      "installed_sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+      "version_stdout": "opencode v9.8.8\n",
+      "shim_sha256": "cd03022601e4848a957999a2a7b1c1ccf18b94f9a084a44719f62abaacebe83c",
+      "http": [
+        {
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/v2/install",
+          "status": 200,
+          "bytes": 14769,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/@opencode%2fcli-linux-arm64/9.8.8",
+          "status": 200,
+          "bytes": 2,
+          "authority": "registry.npmjs.org:443"
+        },
+        {
+          "method": "GET",
+          "path": "/@opencode/cli-linux-arm64/-/cli-linux-arm64-9.8.8.tgz",
+          "status": 200,
+          "bytes": 86550206,
+          "authority": "registry.npmjs.org:443"
+        }
+      ]
+    },
+    {
+      "id": "UPGRADE-CASE5",
+      "name": "DOWNLOAD_FAILURE",
+      "argv_suffix": [
+        "upgrade",
+        "v9.8.8",
+        "--method",
+        "curl"
+      ],
+      "mode": "installer503",
+      "exit": 1,
+      "stderr": "",
+      "normalized_stdout": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n■  Upgrade failed\n│\n■  Could not download the OpenCode installer\n│\n│  curl: (22) The requested URL returned error: 503\n│\n│  Command  curl -fsSL https://opencode.ai/v2/install\n│  Retry    Check your network, then run opencode upgrade again.\n│\n└  Failed\n\n",
+      "installed_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+      "version_stdout": "opencode v9.8.7\n",
+      "shim_sha256": null,
+      "http": [
+        {
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/v2/install",
+          "status": 503,
+          "bytes": 28,
+          "authority": "opencode.ai:443"
+        }
+      ]
+    },
+    {
+      "id": "UPGRADE-CASE6",
+      "name": "INSTALL_FAILURE",
+      "argv_suffix": [
+        "upgrade",
+        "v9.8.8",
+        "--method",
+        "curl"
+      ],
+      "mode": "invalid_archive",
+      "exit": 1,
+      "stderr": "",
+      "normalized_stdout": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n■  Upgrade failed\n│\n■  The OpenCode installer failed\n│\n│  ########################################################################\n│  100.0%\n│  gzip: stdin: not in gzip format\n│  tar: Child returned status 1\n│  tar: Error is not recoverable: exiting now\n│\n│  Command  opencode upgrade 9.8.8 --method curl\n│  Retry    Fix the issue above, then run opencode upgrade again.\n│\n└  Failed\n\n",
+      "installed_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+      "version_stdout": "opencode v9.8.7\n",
+      "shim_sha256": null,
+      "http": [
+        {
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/v2/install",
+          "status": 200,
+          "bytes": 14769,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/@opencode%2fcli-linux-arm64/9.8.8",
+          "status": 200,
+          "bytes": 2,
+          "authority": "registry.npmjs.org:443"
+        },
+        {
+          "method": "GET",
+          "path": "/@opencode/cli-linux-arm64/-/cli-linux-arm64-9.8.8.tgz",
+          "status": 200,
+          "bytes": 20,
+          "authority": "registry.npmjs.org:443"
+        }
+      ]
+    }
+  ],
+  "limits": "Linux arm64 dev curl-install profile; no actual --dry-run, no full methods/platform/native parity; failure preservation before replacement, not arbitrary rollback",
+  "normalization_order": [
+    "Remove only raw spinner text: (?:(?<=\\n)|(?<=\\x1b\\[J))[◒◐◓◑]  Upgrading\\.{0,3}(?=\\x1b\\[999D\\x1b\\[J)",
+    "Remove ANSI CSI: \\x1b\\[[0-?]*[ -/]*[@-~]",
+    "Compare full remaining stdout exactly; preserve all other characters/order"
+  ]
+}

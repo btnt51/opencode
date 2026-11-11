@@ -263,6 +263,15 @@
       "sha256": "b2c4ca57f3d50ef5d31e591ff518e6ce5212d22183150b802ba168865d511ecd",
       "profile": "Finite source stats reference; final review CLEAR",
       "claims": "Ten cases; empty/four seeded JSON selections/four detail views/refused. Twelve original parameter residuals missing/partial M0.29; standalone and seeded default calendar text unproven. No wholecommand/native/platform acceptance. RUN09/MODELS06 M6.12 remain open."
+    },
+    {
+      "id": "upgrade",
+      "qualification": "specs/rust-m0r1-upgrade-qualification.json",
+      "artifact": "specs/rust-m0r1-upgrade-qualification.json",
+      "archive_member": null,
+      "sha256": "a39bd3c2d96a6298745f8b17a34c7c04e260bdabdab2b8884197b40a4ce682aa",
+      "profile": "Finite source upgrade/update reference; final review CLEAR",
+      "claims": "Six genuine pinned installer cases with exact A/B replacement and failure preservation; alias equality. Two original target/method parameter residuals missing/partial M0.29. No public dry-run exists. Other methods/platforms/whole/native M6.12 open. RUN09/MODELS06 remain open."
     }
   ],
   "commands": [
@@ -1788,12 +1797,13 @@
         "accepted:m0l:update-invalid-method",
         "accepted:m0l:upgrade-missing-method"
       ],
-      "accepted_handler_cases": [],
-      "missing_cases": [
+      "accepted_handler_cases": [
         "remaining:cli:upgrade:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.21",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-upgrade-qualification.json"
     }
   ],
   "aliases": [
@@ -6783,12 +6793,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/10"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:upgrade:handler"
+      ],
       "missing_cases": [
         "remaining:cli:upgrade:param:target"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.21"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.21",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-upgrade-qualification.json",
+          "pointer": "/parameter_usage/target"
+        }
+      ]
     },
     {
       "id": "cli:upgrade:param:method",
@@ -6818,12 +6838,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/9"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:upgrade:handler"
+      ],
       "missing_cases": [
         "remaining:cli:upgrade:param:method"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.21"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.21",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-upgrade-qualification.json",
+          "pointer": "/parameter_usage/method"
+        }
+      ]
     }
   ],
   "declared_global_ids": [
@@ -32899,7 +32929,7 @@
     },
     {
       "id": "remaining:cli:upgrade:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:upgrade",
       "owner_task": "M0.21",
@@ -32916,8 +32946,22 @@
       "inventory_ids": [
         "cli:upgrade"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-upgrade-qualification.json",
+          "pointer": "/cases"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "upgrade",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-upgrade-qualification.json",
+          "pointer": "/handler_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false
     },
     {
       "id": "remaining:cli:$:param:standalone",
@@ -36866,7 +36910,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:upgrade",
-      "owner_task": "M0.21",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode upgrade <target>",
         "input_variants": [
@@ -36885,14 +36929,23 @@
         "cli:upgrade:param:target"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.21",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-upgrade-qualification.json",
+          "pointer": "/parameter_usage/target"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; untested methods/target forms remain open",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:cli:upgrade:param:method",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:upgrade",
-      "owner_task": "M0.21",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode upgrade --method",
         "input_variants": [
@@ -36913,7 +36966,16 @@
         "cli:upgrade:param:method"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.21",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-upgrade-qualification.json",
+          "pointer": "/parameter_usage/method"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; untested methods/target forms remain open",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:global:version",
@@ -37435,8 +37497,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 806,
-    "missing_cases": 163,
+    "accepted_cases": 807,
+    "missing_cases": 162,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
