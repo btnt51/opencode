@@ -1,0 +1,230 @@
+{
+  "task": "M0.15",
+  "brief_version": "1.0.4",
+  "accepted": true,
+  "review": "CLEAR: nine finite source api calls",
+  "requirements": [
+    "API01",
+    "API02",
+    "API03",
+    "API04",
+    "API05",
+    "API06",
+    "API07"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "reference_only": true,
+  "native_parity": false,
+  "suite": {
+    "passed": 1,
+    "total": 1,
+    "CLI_invocations": 9,
+    "seconds": 87.585,
+    "exit_code": 0
+  },
+  "cases": [
+    {
+      "case": "API01_CREATE",
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "seconds": 4.146,
+      "stdout_bytes": 357,
+      "stdout_sha256": "dce0f53d70e1392639688a511e826e95ff4fc839912b62655998bf1859e91e3f",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "API02_GET",
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "seconds": 3.85,
+      "stdout_bytes": 357,
+      "stdout_sha256": "dce0f53d70e1392639688a511e826e95ff4fc839912b62655998bf1859e91e3f",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "API03_LIST",
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "seconds": 4.055,
+      "stdout_bytes": 848,
+      "stdout_sha256": "d3292c1ea614b61565305b4911f2c2973eeff625898861674479ae9f36ea6c29",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "API04_DELETE",
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "seconds": 5.582,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "API05_NOT_FOUND",
+      "exit": 1,
+      "signal": null,
+      "reaped": true,
+      "seconds": 5.287,
+      "stdout_bytes": 139,
+      "stdout_sha256": "d2a02f07512285df6d5746b982380448e83b3be17e9bddc386cae3f42df5f313",
+      "stderr_bytes": 19,
+      "stderr_sha256": "3c3973a1fbfe603975e00207c83a11431d8b739797b791f10bf8326af4efdead"
+    },
+    {
+      "case": "API06_UNAUTHORIZED",
+      "exit": 1,
+      "signal": null,
+      "reaped": true,
+      "seconds": 4.921,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 22,
+      "stderr_sha256": "34d705b5d4f745ea122c7709ce495bc3b8e5cfec85768f9613751cb8c2f80220"
+    },
+    {
+      "case": "API07_UNKNOWN_OPERATION",
+      "exit": 1,
+      "signal": null,
+      "reaped": true,
+      "seconds": 4.346,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 1050,
+      "stderr_sha256": "744f0b0940dce3a1741f7d84b968307321cd5315b69b78634d2434a5518be96e"
+    },
+    {
+      "case": "MISSING_PARAM",
+      "exit": 1,
+      "signal": null,
+      "reaped": true,
+      "seconds": 3.982,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 1306,
+      "stderr_sha256": "79cadd28ea2dd81f7075e27256ac668d93c21587dff017b66bbee4d1992aad1a"
+    },
+    {
+      "case": "BROKEN_HEADER",
+      "exit": 1,
+      "signal": null,
+      "reaped": true,
+      "seconds": 4.04,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 413,
+      "stderr_sha256": "d7d471502213710c6efd1140f1bd1d733dd32d1d838b10f642b3d3303936307e"
+    }
+  ],
+  "HTTP_summary": {
+    "total": 20,
+    "managed_server_generations": 1
+  },
+  "fixture": {
+    "owned_loopback_only": true,
+    "synthetic_credentials": true,
+    "model_calls": 0,
+    "three_sessions_prove_query_directory_and_limit": true,
+    "two_sentinels_preserved_after_delete_and_errors": true,
+    "full_create_get_list_envelopes_verified": true,
+    "deleted_detail_and_export_404": true,
+    "active_empty_stable_health_identity": true,
+    "bootstrap_config_preserved": true
+  },
+  "process_observer": {
+    "exit_code": 0,
+    "live_generations": 1,
+    "original_generations_nonrunning": 1,
+    "owned_root_absent": true,
+    "no_daemon_exit_code_claim": true
+  },
+  "canonical_bun": {
+    "passed": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.346,
+    "reused_qualification": "specs/rust-m0r1-serve-qualification.json",
+    "reused_qualification_sha256": "e45d6aa8e19947bf45f07ea078598571a1f97eddd059bdc6bdd914afd458f0bc",
+    "reason": "TS/Rust production and shared helper inputs unchanged"
+  },
+  "brief_sha256": {
+    "implementation": "21a3ebe30fec9c760a105338e3127d45a96d40217995458d25410a624fa26fb9",
+    "tester": "226aa75ef5041f9aad97c35e0d8c8b48f7fb50cb1efc3dc0bb72cae57a72b49b"
+  },
+  "test_sha256": "345b019e96609df5c920b97e890ff4f1dda0075dbfd1713c6cc210450584d001",
+  "harness_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+  "accepted_harness_qualification": "specs/rust-m0r1-mcp-list-qualification.json",
+  "accepted_harness_qualification_sha256": "afb11c78cc64dc44f14dfbb24981cf9b9c033b7eea33405363010bf49240f623",
+  "archive_sha256": "2e27fdceb7ddd3b989e43c8797a26efe1fca3becf3fb924c1bcbb6fff8ab1393",
+  "production_changes": false,
+  "shared_helpers_changed": false,
+  "limits": "Nine finite source api calls; six original local parameter residuals M0.29; whole command/platform/native parity open. RUN09 remains open M6.12.",
+  "matrix_source_commit": "309b4d78e3fca435fcab60415d60d1d8cd3574c2",
+  "matrix_before_sha256": "0531faa4ceef9fdb9532bd6cdadb93edc7d8b1dcfaa2ede7c5c12bbea02ba135",
+  "reused_parser_case_ids": [
+    "accepted:cli:help-api",
+    "accepted:cli:api-missing-request",
+    "accepted:cli:api-invalid-param",
+    "accepted:cli:api-header-overflow",
+    "accepted:cli:api-request-overflow"
+  ],
+  "handler_reference": {
+    "profile": "nine source api cases: named create/get/list, raw DELETE/404/401, request rejections",
+    "whole_handler_accepted": false
+  },
+  "parameter_usage": {
+    "standalone": {
+      "exact_uses": [
+        "omitted managed service"
+      ],
+      "complete": false
+    },
+    "server": {
+      "exact_uses": [
+        "omitted managed service",
+        "explicit owned URL with named get"
+      ],
+      "complete": false
+    },
+    "request": {
+      "exact_uses": [
+        "named create/get/list",
+        "raw DELETE/GET method and path",
+        "unknown operation/missing path parameter"
+      ],
+      "complete": false
+    },
+    "data": {
+      "exact_uses": [
+        "omitted",
+        "explicit owned JSON title/location/metadata"
+      ],
+      "complete": false
+    },
+    "header": {
+      "exact_uses": [
+        "omitted",
+        "two repeated content-type/fixture headers",
+        "Authorization override to wrong Basic credential",
+        "invalid BrokenHeader"
+      ],
+      "complete": false
+    },
+    "param": {
+      "exact_uses": [
+        "omitted",
+        "sessionID path parameter",
+        "four repeated directory/parentID/order/limit parameters"
+      ],
+      "complete": false
+    }
+  },
+  "acceptance_kind": "scoped_reference_characterization"
+}
