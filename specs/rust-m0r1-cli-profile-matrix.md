@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **788**
-- missing_cases: **181**
+- accepted_cases: **789**
+- missing_cases: **180**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -25,7 +25,7 @@
 
 | ID | Help/parser | Принятые handler observations | Остаток |
 | --- | ---: | ---: | --- |
-| `cli:$` | 4 | 0 | M0.03 |
+| `cli:$` | 4 | A–J scoped reference | M0.29 option variants; M0.27/.28/.30/.36 cross-cutting; M6.12 Rust parity |
 | `cli:acp` | 1 | 0 | M0.16 |
 | `cli:api` | 5 | 0 | M0.15 |
 | `cli:auth` | 1 | 1 | M0.24 |
@@ -71,7 +71,7 @@
 | `cli:uninstall` | 1 | 0 | M0.22 |
 | `cli:upgrade` | 5 | 0 | M0.21 |
 
-Namespace без собственных параметров также имеет строку dispatch/no-child. Число observations означает количество сохранённых CLI-вызовов в принятом профиле, а не количество функций. Ни одна команда целиком не объявлена принятой.
+Namespace без собственных параметров также имеет строку dispatch/no-child. Итоги cases считают учётные записи матрицы. Root handler — одна агрегированная запись со ссылками на A–J, а не один CLI-вызов; остальные исторические observation records сохраняют свою исходную детализацию. Девять root parameter cells остаются missing/partial под M0.29: исходные варианты не удалены, точные accepted uses связаны отдельно. Ни одна команда целиком не объявлена принятой.
 
 ## Конечные общие профили
 
@@ -96,8 +96,12 @@ Namespace без собственных параметров также имее
 
 Выбирать следующий ID задачи плана и связанные missing cases. Сначала вычесть уже принятые exact fixtures, затем зафиксировать конечный brief с конкретными валидными sibling arguments. Для параметров сравниваются перечисленные варианты omission/default, explicit values, choices и type/cardinality errors; неподдерживаемая negation должна фиксироваться как диагностика, а не становиться новым требованием. Конфликтующие параметры проверяются раздельно и в конкретных конфликтных случаях, не полным декартовым произведением.
 
-Missing-записи не задают придуманных ожидаемых outputs: их фиксирует baseline capture соответствующей задачи. Новые неизвестные границы относятся к существующему владельцу. Переход к M0.03 — после независимого аудита этой матрицы. Полные CLI/M0 и Rust parity остаются открытыми.
+Missing-записи не задают придуманных ожидаемых outputs: их фиксирует baseline capture соответствующей задачи. Новые неизвестные границы относятся к существующему владельцу. Первоначальный переход к M0.03 выполнялся после независимого аудита матрицы; дальнейшая очередь определяется актуальным планом. Полные CLI/M0 и Rust parity остаются открытыми.
 
-## После приёмки snapshot M0.02
+## Исторический snapshot M0.02
 
-[M0.03.a](rust-m0r1-root-tui-a-status.md) принят отдельно: explicit-server directory/early-error reference. Числа JSON выше относятся к исходному принятому snapshot M0.02; его evidence/hash не переписаны. Родитель M0.03 и remaining клетки не считаются закрытыми целиком. [M0.03.b](rust-m0r1-root-tui-b-status.md) принят для настроенного dev-runtime; failed clean-runtime observation сохранён. Очередь — M0.03.c.
+Исходный принятый snapshot M0.02 содержал788 accepted/181 missing case. Его прежние evidence/hash сохранены в Git и историческом qualification. Нынешние итоги выше относятся к сверке M0.03:789 accepted/180 missing, те же969 IDs. Добавлен scoped handler result A–J; девять parameter residual cells остаются missing под M0.29. Сверка принята; следующая задача — M0.04; текущая очередь всегда указана в rust-migration-tasks.md. Это не приёмка full CLI/M0 или Rust parity.
+
+## Сверка конечного root handler
+
+M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r1-root-tui-status.md). Сверка принята после финального CLEAR. Handler cell закрывается только в конечном профиле A–J; H01 functional failure сохранён. Исходные IDs и описания всех девяти параметрических остатков сохранены, owner M0.29; aliases/true-false/negation/quoted-empty/missing values не объявлены проверенными. Cross-cutting profile rows не менялись. Full CLI, whole command и Rust parity открыты.
