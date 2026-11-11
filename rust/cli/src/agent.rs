@@ -171,7 +171,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         })
         .transpose()?;
     let tool_policy = values.get("--tool-policy").copied().unwrap_or("auto");
-    if !["auto", "none", "echo-once"].contains(&tool_policy) {
+    if !["auto", "none", "echo-once", "shell"].contains(&tool_policy) {
         return Err("INVALID_ARGUMENTS");
     }
     let managed = match values.get("--restart-recovery").copied().unwrap_or("off") {
@@ -197,6 +197,9 @@ fn config(args: &[OsString]) -> Result<Config> {
         "logical" => true,
         _ => return Err("INVALID_ARGUMENTS"),
     };
+    if tool_policy == "shell" && !logical {
+        return Err("INVALID_ARGUMENTS");
+    }
     let instructions = instructions::Profile::resolve(
         values.get("--instructions").copied().unwrap_or("off"),
         values.get("--instruction-config").copied(),
@@ -928,6 +931,7 @@ async fn run(
 }
 mod execution;
 mod logical;
+mod shell;
 use execution::run_ready;
 
 fn tool() -> Value {

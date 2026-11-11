@@ -272,6 +272,7 @@ impl Native {
         span: (String, Vec<Value>),
         input: &AttemptInput,
         failed: Option<&str>,
+        cancel: &CancelSignal,
     ) -> Result<bool> {
         let (content, calls) = span;
         let final_allowance = self.epoch == self.c.max_steps;
@@ -300,8 +301,37 @@ impl Native {
         }
         self.messages.push(assistant);
         for call in &calls {
-            if call["function"]["name"] != "echo" || call["id"].as_str().is_none_or(str::is_empty) {
+            let name = if self.c.tool_policy == "shell" {
+                "shell"
+            } else {
+                "echo"
+            };
+            if call["function"]["name"] != name || call["id"].as_str().is_none_or(str::is_empty) {
                 return Err("PROVIDER_PROTOCOL");
+            }
+            if name == "shell" {
+                let args = call["function"]["arguments"]
+                    .as_str()
+                    .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
+                    .ok_or("TOOL_FAILED")?;
+                let output = super::shell::execute(&args, &self.c.directory, cancel, json!({"sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":"shell"})).await?;
+                self.messages.push(json!({"role":"tool","content":output.to_string(),"tool_call_id":call["id"],"name":"shell"}));
+                self.tool_completions.push(self.messages.len() - 1);
+                if cancel.is_cancelled() {
+                    // Cancelled callbacks bypass the step commit, so persist cleanup before acknowledging interruption.
+                    append(
+                        &self.db.lock().unwrap(),
+                        &self.session,
+                        self.messages.clone(),
+                    )?;
+                    emit(
+                        json!({"event":"tool.completed","sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":"shell","content":output.to_string()}),
+                    );
+                    self.messages.clear();
+                    self.tool_completions.clear();
+                    return Ok(false);
+                }
+                continue;
             }
             let args = call["function"]["arguments"]
                 .as_str()
@@ -385,7 +415,7 @@ impl Driver for Native {
                 "none" | "echo-once" => json!("none"),
                 _ => json!("auto"),
             };
-            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":[tool()],"tool_choice":choice});
+            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":[if self.c.tool_policy == "shell" { super::shell::tool() } else { tool() }],"tool_choice":choice});
             if let Some((prompt, completion)) = self.c.price_cap {
                 body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
             }
@@ -428,7 +458,7 @@ impl Driver for Native {
                 }
             };
             match result {
-                Ok(span) => match self.settle(span, &input, None).await {
+                Ok(span) => match self.settle(span, &input, None, &cancel).await {
                     Ok(needs_continuation) => Ok(AttemptResult::Completed { needs_continuation }),
                     Err(error) => {
                         if let Some(assistant) = self.messages.first_mut() {
@@ -449,7 +479,8 @@ impl Driver for Native {
                     let output_started = !partial.0.is_empty() || tool_started(&partial.1);
                     let typed = failure(&error, output_started);
                     let settled = if output_started {
-                        self.settle(partial, &input, Some(error.code)).await
+                        self.settle(partial, &input, Some(error.code), &cancel)
+                            .await
                     } else {
                         Ok(false)
                     };
@@ -585,7 +616,7 @@ impl Driver for Native {
                 for index in &self.tool_completions {
                     let message = &self.messages[*index];
                     emit(
-                        json!({"event":"tool.completed","sessionID":self.session,"itemID":self.item,"step":state.step,"callID":message["tool_call_id"],"name":"echo","content":message["content"]}),
+                        json!({"event":"tool.completed","sessionID":self.session,"itemID":self.item,"step":state.step,"callID":message["tool_call_id"],"name":message["name"],"content":message["content"]}),
                     );
                 }
                 self.messages.clear();

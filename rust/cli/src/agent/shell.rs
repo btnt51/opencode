@@ -1,0 +1,192 @@
+use super::{emit, Result};
+use opencode_rust::session_execution::CancelSignal;
+use serde_json::{json, Value};
+use std::io::Read;
+use std::os::fd::AsRawFd;
+use std::os::unix::process::{CommandExt, ExitStatusExt};
+use std::path::Path;
+use std::process::{Command, Stdio};
+use std::time::{Duration, Instant};
+const LIMIT: usize = 262144;
+pub(super) fn tool() -> Value {
+    json!({"type":"function","function":{"name":"shell","description":"Run a foreground bash command on the trusted host; stdin is closed. Timeout defaults to 120000 milliseconds.","parameters":{"type":"object","properties":{"command":{"type":"string"},"workdir":{"type":"string"},"timeout":{"type":"integer","minimum":1,"maximum":120000}},"required":["command"],"additionalProperties":false}}})
+}
+struct Pipe {
+    reader: Box<dyn Read + Send>,
+    bytes: Vec<u8>,
+    emitted: usize,
+    closed: bool,
+    truncated: bool,
+}
+impl Pipe {
+    fn new(reader: impl Read + AsRawFd + Send + 'static) -> Result<Self> {
+        if unsafe { libc::fcntl(reader.as_raw_fd(), libc::F_SETFL, libc::O_NONBLOCK) } == -1 {
+            return Err("TOOL_FAILED");
+        }
+        Ok(Self {
+            reader: Box::new(reader),
+            bytes: Vec::new(),
+            emitted: 0,
+            closed: false,
+            truncated: false,
+        })
+    }
+    fn output(&mut self, stream: &str, context: &Value, final_chunk: bool) {
+        let mut end = self.emitted;
+        // Keep an incomplete UTF-8 suffix until the next read; invalid complete sequences
+        // can already be decoded with the same replacement policy as the final result.
+        while end < self.bytes.len() {
+            match std::str::from_utf8(&self.bytes[end..]) {
+                Ok(_) => {
+                    end = self.bytes.len();
+                }
+                Err(error) => {
+                    end += error.valid_up_to();
+                    match error.error_len() {
+                        Some(length) => end += length,
+                        None if final_chunk => {
+                            end = self.bytes.len();
+                        }
+                        None => break,
+                    }
+                }
+            }
+        }
+        if end == self.emitted {
+            return;
+        }
+        let mut event = context.clone();
+        event["event"] = json!("tool.output");
+        event["stream"] = json!(stream);
+        event["text"] = json!(String::from_utf8_lossy(&self.bytes[self.emitted..end]));
+        emit(event);
+        self.emitted = end;
+    }
+    fn drain(&mut self, stream: &str, context: &Value) {
+        // Bound each pass so continuous output cannot starve cancellation.
+        for _ in 0..16 {
+            let mut chunk = [0; 8192];
+            match self.reader.read(&mut chunk) {
+                Ok(0) => {
+                    self.closed = true;
+                    self.output(stream, context, true);
+                    break;
+                }
+                Ok(count) => {
+                    let keep = count.min(LIMIT.saturating_sub(self.bytes.len()));
+                    self.bytes.extend_from_slice(&chunk[..keep]);
+                    self.truncated |= keep != count;
+                    self.output(stream, context, self.bytes.len() == LIMIT);
+                }
+                Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => break,
+                Err(error) if error.kind() == std::io::ErrorKind::Interrupted => continue,
+                Err(_) => {
+                    self.closed = true;
+                    self.output(stream, context, true);
+                    break;
+                }
+            }
+        }
+    }
+}
+pub(super) async fn execute(
+    args: &Value,
+    directory: &str,
+    cancel: &CancelSignal,
+    context: Value,
+) -> Result<Value> {
+    let object = args.as_object().ok_or("TOOL_FAILED")?;
+    if object
+        .keys()
+        .any(|key| !["command", "workdir", "timeout"].contains(&key.as_str()))
+    {
+        return Err("TOOL_FAILED");
+    }
+    let command = args["command"].as_str().ok_or("TOOL_FAILED")?;
+    let directory = match args.get("workdir") {
+        Some(value) => value.as_str().ok_or("TOOL_FAILED")?,
+        None => directory,
+    };
+    if !Path::new(directory).is_absolute() || !Path::new(directory).is_dir() {
+        return Err("TOOL_FAILED");
+    }
+    let timeout = match args.get("timeout") {
+        Some(value) => value
+            .as_u64()
+            .filter(|n| (1..=120000).contains(n))
+            .ok_or("TOOL_FAILED")?,
+        None => 120000,
+    };
+    if cancel.is_cancelled() {
+        return Err("INTERRUPTED");
+    }
+    let mut child = Command::new("/bin/bash")
+        .args(["--noprofile", "--norc", "-c", command])
+        .current_dir(directory)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .process_group(0)
+        .spawn()
+        .map_err(|_| "TOOL_FAILED")?;
+    drop(child.stdin.take());
+    let mut event = context.clone();
+    event["event"] = json!("tool.started");
+    event["pid"] = json!(child.id());
+    emit(event);
+    let pipes: Result<_> = (|| {
+        Ok((
+            Pipe::new(child.stdout.take().ok_or("TOOL_FAILED")?)?,
+            Pipe::new(child.stderr.take().ok_or("TOOL_FAILED")?)?,
+        ))
+    })();
+    let (mut stdout, mut stderr) = match pipes {
+        Ok(pipes) => pipes,
+        Err(error) => {
+            unsafe {
+                libc::kill(-(child.id() as i32), libc::SIGKILL);
+            }
+            let _ = child.wait();
+            return Err(error);
+        }
+    };
+    let started = Instant::now();
+    let mut termination = None;
+    let mut timed_out = false;
+    let mut cancelled = false;
+    let mut status = None;
+    loop {
+        stdout.drain("stdout", &context);
+        stderr.drain("stderr", &context);
+        if status.is_none() {
+            status = child.try_wait().map_err(|_| "TOOL_FAILED")?;
+        }
+        cancelled |= cancel.is_cancelled();
+        timed_out |= termination.is_none() && started.elapsed() >= Duration::from_millis(timeout);
+        if termination.is_none() && (cancelled || timed_out || status.is_some()) {
+            // Reap leftover descendants even after the foreground shell exits.
+            unsafe {
+                libc::kill(-(child.id() as i32), libc::SIGTERM);
+            }
+            termination = Some(Instant::now());
+        }
+        if termination.is_some_and(|at: Instant| at.elapsed() >= Duration::from_millis(200)) {
+            unsafe {
+                libc::kill(-(child.id() as i32), libc::SIGKILL);
+            }
+            if status.is_some() && stdout.closed && stderr.closed {
+                break;
+            }
+        }
+        if termination.is_some_and(|at| at.elapsed() >= Duration::from_millis(1000)) {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(10)).await;
+    }
+    stdout.output("stdout", &context, true);
+    stderr.output("stderr", &context, true);
+    let status = status.or_else(|| child.wait().ok());
+    Ok(
+        json!({"stdout":String::from_utf8_lossy(&stdout.bytes),"stderr":String::from_utf8_lossy(&stderr.bytes),"exit":status.and_then(|s| s.code()),"signal":status.and_then(|s| s.signal()),"timedOut":timed_out,"cancelled":cancelled,"truncated":stdout.truncated || stderr.truncated}),
+    )
+}

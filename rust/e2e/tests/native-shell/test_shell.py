@@ -1,0 +1,493 @@
+"""Public JSONL integration coverage for native shell tool execution.
+
+The coordinator supplies the built executable and bridge paths. This module
+uses only the public JSONL protocol and a deterministic loopback SSE provider.
+"""
+
+from __future__ import annotations
+
+import http.server
+import json
+import os
+import subprocess
+import tempfile
+import threading
+import time
+import unittest
+from pathlib import Path
+
+
+VALUE = "native-shell-fixture"
+CAP = 262144
+
+
+class Provider(http.server.ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(self, address):
+        super().__init__(address, ProviderHandler)
+        self.requests = []
+        self.lock = threading.Lock()
+
+
+class ProviderHandler(http.server.BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, *_args):
+        pass
+
+    def do_POST(self):
+        body = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+        request = json.loads(body)
+        with self.server.lock:
+            self.server.requests.append(request)
+        messages = request.get("messages", [])
+        continuation = any(message.get("role") == "tool" for message in messages)
+        latest_user = next((message.get("content") for message in reversed(messages) if message.get("role") == "user"), None)
+        next_root = latest_user == "continue"
+        if continuation or next_root:
+            text = "NEXT_DONE" if next_root else "CASE_DONE"
+            response = [
+                {"choices": [{"index": 0, "delta": {"content": text}, "finish_reason": None}]},
+                {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            ]
+        elif not next_root:
+            response = [
+                {"choices": [{"index": 0, "delta": {"tool_calls": [{"index": 0, "id": "shell-call", "type": "function", "function": {"name": "shell", "arguments": ""}}]}, "finish_reason": None}]},
+                {"choices": [{"index": 0, "delta": {"tool_calls": [{"index": 0, "function": {"arguments": json.dumps({"command": self.server.command, "workdir": self.server.workdir, "timeout": self.server.timeout})}}]}, "finish_reason": None}]},
+                {"choices": [{"index": 0, "delta": {}, "finish_reason": "tool_calls"}]},
+            ]
+        else:
+            response = [
+                {"choices": [{"index": 0, "delta": {"content": "CASE_DONE"}, "finish_reason": None}]},
+                {"choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]},
+            ]
+        data = b"".join(b"data: " + json.dumps(chunk).encode() + b"\r\n\r\n" for chunk in response) + b"data: [DONE]\r\n\r\n"
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        try:
+            self.wfile.write(data)
+            self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+
+class Agent:
+    def __init__(self, process):
+        self.process = process
+        self.next_id = 0
+        self.events = []
+        self.replies = []
+        self.operations = []
+        self.evidence_path = None
+        self.condition = threading.Condition()
+        self.pending = {}
+        self.stderr = []
+        self.event_times = []
+        self.write_lock = threading.Lock()
+        self.ready = None
+        self.ready_wait = None
+        self.dispatcher_error = None
+        self.eof = False
+        self.close_called = False
+        self.cleanup_done = False
+        self.close_outcome = {"attempted": False}
+        self.reader_thread = threading.Thread(target=self.read_lines, daemon=True)
+        self.stderr_thread = None
+        self.watch_output = None
+        self.live_progress = None
+        self.reader_thread.start()
+
+    def read_lines(self):
+        try:
+            for line in self.process.stdout:
+                received_at = time.monotonic()
+                value = json.loads(line)
+                with self.condition:
+                    if value.get("event") == "ready":
+                        self.ready = value
+                    elif "event" in value:
+                        self.events.append(value)
+                        self.event_times.append(received_at)
+                        if self.live_progress is None and self.watch_output and value.get("event") == "tool.output" and value.get("sessionID") == self.watch_output["sessionID"] and value.get("stream") == "stdout" and self.watch_output["text"] in value.get("text", ""):
+                            started = next((event for event in self.events if event.get("event") == "tool.started" and event.get("sessionID") == value.get("sessionID") and event.get("callID") == value.get("callID")), None)
+                            if started:
+                                self.live_progress = self.observe_owned_pid(started.get("pid"), received_at)
+                    elif "id" in value:
+                        self.replies.append(value)
+                        self.pending[value["id"]] = value
+                    self.save()
+                    self.condition.notify_all()
+        except (json.JSONDecodeError, OSError) as error:
+            with self.condition:
+                self.dispatcher_error = str(error)
+                self.condition.notify_all()
+        finally:
+            with self.condition:
+                self.eof = True
+                self.save()
+                self.condition.notify_all()
+
+    def wait_ready(self, timeout=75):
+        started_at = time.monotonic()
+        deadline = time.monotonic() + timeout
+        with self.condition:
+            while self.ready is None and self.dispatcher_error is None and not self.eof and time.monotonic() < deadline:
+                self.condition.wait(max(0.01, deadline - time.monotonic()))
+            if self.ready is None:
+                self.ready_wait = {"ok": False, "error": self.dispatcher_error or "stdout closed or readiness deadline expired", "elapsed_seconds": time.monotonic() - started_at}
+                self.save()
+                raise TimeoutError(f"agent did not become ready: {self.ready_wait['error']}")
+            self.ready_wait = {"ok": True, "elapsed_seconds": time.monotonic() - started_at}
+            self.save()
+            return self.ready
+
+    def save(self):
+        if self.evidence_path:
+            with self.condition:
+                self.evidence_path.write_text(json.dumps({"ready": self.ready, "ready_wait": self.ready_wait, "operations": self.operations, "replies": self.replies, "events": self.events, "event_arrival_seconds": self.event_times, "live_progress": self.live_progress, "exit_code": self.process.poll(), "stderr": "".join(self.stderr), "close_outcome": self.close_outcome}, indent=2) + "\n")
+
+    @staticmethod
+    def observe_owned_pid(pid, received_at):
+        observation = {"pid": pid, "received_at": received_at, "alive": False, "non_zombie": False}
+        if not isinstance(pid, int):
+            return observation
+        try:
+            os.kill(pid, 0)
+            state = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0]
+            observation["alive"] = True
+            observation["state"] = state
+            observation["non_zombie"] = state != "Z"
+        except (OSError, IndexError):
+            pass
+        return observation
+
+    def send(self, op, timeout=15, **fields):
+        with self.write_lock:
+            self.next_id += 1
+            request = {"id": self.next_id, "op": op, **fields}
+            with self.condition:
+                self.operations.append(request)
+                self.save()
+            self.process.stdin.write(json.dumps(request) + "\n")
+            self.process.stdin.flush()
+        deadline = time.monotonic() + timeout
+        with self.condition:
+            while request["id"] not in self.pending and time.monotonic() < deadline:
+                self.condition.wait(max(0.01, deadline - time.monotonic()))
+            if request["id"] not in self.pending:
+                raise TimeoutError(f"no public reply for operation {op}")
+            return self.pending.pop(request["id"])
+
+    def until_event(self, predicate, timeout=15):
+        deadline = time.monotonic() + timeout
+        with self.condition:
+            while time.monotonic() < deadline:
+                for event in self.events:
+                    if predicate(event):
+                        return event
+                self.condition.wait(max(0.01, deadline - time.monotonic()))
+        raise TimeoutError("public event was not observed")
+
+    def close(self):
+        if self.cleanup_done and self.process.poll() is not None:
+            self.save()
+            return
+        already_attempted = self.close_called
+        self.close_called = True
+        deadline = time.monotonic() + 10
+        started_at = time.monotonic()
+        self.close_outcome = {"attempted": True, "request_sent": False, "reply": None, "exit_code": self.process.poll(), "method": "already-exited" if self.process.poll() is not None else None, "reader_threads": {}, "handles": {}}
+        if self.process.poll() is None:
+            if not already_attempted:
+                try:
+                    self.close_outcome["request_sent"] = True
+                    self.close_outcome["reply"] = self.send("close", timeout=7.5)
+                except Exception:
+                    self.close_outcome["reply"] = "no public close reply"
+            try:
+                self.process.wait(timeout=max(0.01, deadline - time.monotonic() - 0.6))
+                if self.close_outcome["method"] is None:
+                    self.close_outcome["method"] = "public-close" if isinstance(self.close_outcome["reply"], dict) and self.close_outcome["reply"].get("ok") else "exited-after-close-attempt"
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                self.close_outcome["method"] = "killed-after-close-deadline"
+                try:
+                    self.process.wait(timeout=0.2)
+                except subprocess.TimeoutExpired:
+                    self.close_outcome["method"] = "kill-issued-reap-pending"
+        for name, thread in (("stdout_dispatcher", self.reader_thread), ("stderr_reader", self.stderr_thread)):
+            if thread:
+                thread.join(timeout=min(0.1, max(0, deadline - time.monotonic())))
+                self.close_outcome["reader_threads"][name] = {"alive_after_initial_join": thread.is_alive()}
+        for name in ("stdin", "stdout", "stderr"):
+            handle = getattr(self.process, name)
+            try:
+                handle.close()
+                self.close_outcome["handles"][name] = {"closed": handle.closed}
+            except (OSError, ValueError) as error:
+                self.close_outcome["handles"][name] = {"closed": handle.closed, "error": str(error)}
+        for name, thread in (("stdout_dispatcher", self.reader_thread), ("stderr_reader", self.stderr_thread)):
+            if thread and thread.is_alive():
+                thread.join(timeout=min(0.1, max(0, deadline - time.monotonic())))
+                self.close_outcome["reader_threads"][name]["alive_after_final_join"] = thread.is_alive()
+        for name in ("stdin", "stdout", "stderr"):
+            handle = getattr(self.process, name)
+            if not handle.closed:
+                try:
+                    handle.close()
+                    self.close_outcome["handles"][name]["closed_after_retry"] = handle.closed
+                except (OSError, ValueError) as error:
+                    self.close_outcome["handles"][name]["retry_error"] = str(error)
+        self.close_outcome["exit_code"] = self.process.poll()
+        self.close_outcome["elapsed_seconds"] = time.monotonic() - started_at
+        self.cleanup_done = True
+        self.save()
+
+
+class NativeShellTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.binary = os.environ["ROOT_SHELL_RUST_BIN"]
+        cls.bun = os.environ["ROOT_SHELL_BUN"]
+        cls.host = os.environ["ROOT_SHELL_HOST"]
+        cls.artifacts = Path(os.environ["ROOT_SHELL_ARTIFACT_DIR"])
+        cls.artifacts.mkdir(parents=True, exist_ok=True)
+        cls.comparison = cls.artifacts / "comparison-project"
+        cls.comparison.mkdir(parents=True, exist_ok=True)
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="native-shell-")
+        self.root = Path(self.temp.name)
+        self.project = self.comparison
+        self.server = Provider(("127.0.0.1", 0))
+        self.server.command = "printf 'NEXT_DONE\\n'"
+        self.server.cwd = str(self.project)
+        self.server.workdir = str(self.project)
+        self.server.timeout = 5000
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+        self.agent = None
+        self.agents = []
+        self.launch_count = 0
+        self.case_records = []
+
+    def tearDown(self):
+        for agent in self.agents:
+            agent.close()
+        self.server.shutdown()
+        self.server.server_close()
+        self.temp.cleanup()
+
+    def launch(self, policy="shell"):
+        self.launch_count += 1
+        argv = [self.binary, "agent", "--db", str(self.root / f"state-{self.launch_count}.sqlite"), "--directory", str(self.project), "--base-url", f"http://127.0.0.1:{self.server.server_port}/v1", "--model", "fixture", "--bun", self.bun, "--host", self.host, "--step-accounting", "logical", "--restart-recovery", "managed", "--tool-policy", policy, "--max-steps", "4", "--timeout-ms", "5000"]
+        process = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1, env={**os.environ, "BASH_TEST_VALUE": VALUE})
+        agent = Agent(process)
+        agent.evidence_path = self.artifacts / f"native-{id(process)}-operations.json"
+        self.agents.append(agent)
+        self.agent = agent
+        agent.stderr_thread = threading.Thread(target=lambda: [agent.stderr.append(line) for line in process.stderr], daemon=True)
+        agent.stderr_thread.start()
+        ready = agent.wait_ready(timeout=75)
+        self.assertEqual(ready, {"event": "ready", "protocol": "m2a/2"})
+        return agent
+
+    def scenario(self, case, command, expected, timeout=5000, cwd=None):
+        agent = self.agent
+        self.server.command = command
+        self.server.cwd = str(cwd or self.project)
+        self.server.workdir = self.server.cwd
+        self.server.timeout = timeout
+        requests_before = len(self.server.requests)
+        agent.send("session.create", sessionID=case)
+        agent.send("session.prompt", sessionID=case, itemID=f"{case}-input", text=case, resume=False)
+        resume = agent.send("session.resume", sessionID=case, timeout=10)
+        self.assertTrue(resume["ok"])
+        completed = agent.until_event(lambda e: e.get("event") == "tool.completed" and e.get("sessionID") == case, timeout=12)
+        self.assertEqual(completed.get("name"), "shell")
+        started = next((e for e in agent.events if e.get("event") == "tool.started" and e.get("sessionID") == case and e.get("callID") == completed.get("callID")), None)
+        self.assertIsNotNone(started)
+        self.assertIsInstance(started.get("pid"), int)
+        self.assertEqual(started.get("itemID"), f"{case}-input")
+        result = json.loads(completed["content"])
+        self.record_case({"case": case, "command": command, "cwd": self.server.cwd, "timeout": timeout, "expected_markers": [], "native": result})
+        outputs = [e for e in agent.events if e.get("event") == "tool.output" and e.get("sessionID") == case and e.get("callID") == completed.get("callID")]
+        self.assertEqual("".join(e.get("text", "") for e in outputs if e.get("stream") == "stdout"), result["stdout"])
+        self.assertEqual("".join(e.get("text", "") for e in outputs if e.get("stream") == "stderr"), result["stderr"])
+        self.assertTrue(all(e.get("itemID") == completed.get("itemID") and e.get("name") == "shell" for e in outputs))
+        for key, value in expected.items():
+            self.assertEqual(result.get(key), value, f"{case}: {key}")
+        followup = next((request for request in self.server.requests if any(message.get("role") == "tool" and message.get("tool_call_id") == completed.get("callID") for message in request.get("messages", []))), None)
+        self.assertIsNotNone(followup, f"{case}: continuation request omitted matching tool result")
+        self.assertEqual(len(self.server.requests) - requests_before, 2)
+        history = agent.send("session.history", sessionID=case)["result"]["messages"]
+        self.assertTrue(any(message.get("role") == "tool" and message.get("tool_call_id") == completed.get("callID") for message in history))
+        return completed, result
+
+    def record_case(self, case, current=None):
+        case.setdefault("expected_stdout", case.get("native", {}).get("stdout", ""))
+        case.setdefault("expected_stderr", case.get("native", {}).get("stderr", ""))
+        case["arguments"] = {"command": case["command"], "cwd": case["cwd"], "timeout": case["timeout"]}
+        case["environment"] = {"BASH_TEST_VALUE": VALUE}
+        prior = next((index for index, value in enumerate(self.case_records) if value["case"] == case["case"]), None)
+        if prior is None:
+            self.case_records.append(case)
+        else:
+            self.case_records[prior] = case
+        current = current or self.agent
+        payload = {"cases": self.case_records, "synthetic_environment": {"BASH_TEST_VALUE": VALUE}, "native_tool_observations": [e for e in current.events if e.get("event", "").startswith("tool.")], "native_operations": current.operations}
+        (self.artifacts / "original-comparison-inputs.json").write_text(json.dumps(payload, indent=2) + "\n")
+
+    def next_text(self, case):
+        self.server.command = "printf 'NEXT_DONE\\n'"
+        agent = self.agent
+        agent.send("session.prompt", sessionID=case, itemID=f"{case}-next", text="continue", resume=False)
+        before = len(self.server.requests)
+        resume = agent.send("session.resume", sessionID=case, timeout=10)
+        self.assertTrue(resume["ok"])
+        self.assertEqual(len(self.server.requests) - before, 1)
+        self.assertEqual(next((m.get("content") for m in reversed(self.server.requests[-1]["messages"]) if m.get("role") == "user"), None), "continue")
+        self.assertEqual(agent.process.poll(), None)
+        history = agent.send("session.history", sessionID=case)["result"]["messages"]
+        input_index = next(index for index, message in enumerate(history) if message.get("role") == "user" and message.get("itemID") == f"{case}-next")
+        self.assertTrue(any(message.get("role") == "assistant" and "NEXT_DONE" in message.get("content", "") for message in history[input_index + 1 :]))
+        self.assertTrue(any(message.get("role") == "tool" for message in history))
+
+    def test_native_shell_public_scenarios(self):
+        agent = self.launch()
+        cases = []
+        try:
+            work = self.comparison / "success-work"
+            work.mkdir(exist_ok=True)
+            success_cmd = "python3 -c \"import os,sys,time; sys.stderr.write('E'*131072); sys.stderr.flush(); print('OUT'); print(os.getcwd()); print(os.environ['BASH_TEST_VALUE']); print('EOF' if sys.stdin.read() == '' else 'NOT_EOF'); sys.stdout.flush(); os.write(1,bytes([0xD0])); time.sleep(.15); os.write(1,bytes([0xAF,0x0A])); time.sleep(.3); print('LAST')\""
+            agent.watch_output = {"sessionID": "success", "text": "OUT"}
+            completed, result = self.scenario("success", success_cmd, {"exit": 0, "signal": None, "timedOut": False, "cancelled": False, "truncated": False}, cwd=work)
+            self.assertEqual(result["stdout"], f"OUT\n{work}\n{VALUE}\nEOF\nЯ\nLAST\n")
+            self.assertEqual(result["stderr"], "E" * 131072)
+            output_events = [e for e in agent.events if e.get("event") == "tool.output" and e.get("sessionID") == "success"]
+            self.assertTrue(any(e.get("stream") == "stdout" for e in output_events))
+            self.assertTrue(any(e.get("stream") == "stderr" for e in output_events))
+            completion_index = agent.events.index(completed)
+            self.assertTrue(all(agent.events.index(event) < completion_index for event in output_events))
+            self.assertTrue(all(event.get("itemID") == completed.get("itemID") and event.get("callID") == completed.get("callID") for event in output_events))
+            out_index = next(index for index, event in enumerate(agent.events) if event.get("event") == "tool.output" and event.get("sessionID") == "success" and event.get("stream") == "stdout" and "OUT" in event.get("text", ""))
+            last_index = next(index for index, event in enumerate(agent.events) if event.get("event") == "tool.output" and event.get("sessionID") == "success" and event.get("stream") == "stdout" and "LAST" in event.get("text", ""))
+            self.assertLess(out_index, last_index)
+            started = next(event for event in agent.events if event.get("event") == "tool.started" and event.get("sessionID") == "success" and event.get("callID") == completed.get("callID"))
+            self.assertIsNotNone(agent.live_progress)
+            self.assertEqual(agent.live_progress["pid"], started["pid"])
+            self.assertTrue(agent.live_progress["alive"])
+            self.assertTrue(agent.live_progress["non_zombie"])
+            cases.append({"case": "success", "command": success_cmd, "cwd": str(work), "timeout": 5000, "expected_markers": ["OUT", "LAST", "EOF", "Я", VALUE], "native": result})
+            self.record_case(cases[-1])
+            self.next_text("success")
+
+            cmd = "printf 'BEFORE\\n'; printf 'ERR7\\n' >&2; exit 7"
+            _, result = self.scenario("exit7", cmd, {"stdout": "BEFORE\n", "stderr": "ERR7\n", "exit": 7, "signal": None, "timedOut": False, "cancelled": False, "truncated": False})
+            cases.append({"case": "exit7", "command": cmd, "cwd": str(self.project), "timeout": 5000, "expected_markers": ["BEFORE", "ERR7"], "native": result})
+            self.record_case(cases[-1])
+            self.next_text("exit7")
+
+            cmd = "ulimit -c 0; kill -SEGV $$"
+            _, result = self.scenario("crash", cmd, {"stdout": "", "stderr": "", "exit": None, "signal": 11, "timedOut": False, "cancelled": False, "truncated": False})
+            cases.append({"case": "crash", "command": cmd, "cwd": str(self.project), "timeout": 5000, "expected_markers": [], "native": result})
+            self.record_case(cases[-1])
+            self.next_text("crash")
+
+            marker = self.comparison / "timeout-leak"
+            marker.unlink(missing_ok=True)
+            cmd = f"printf 'READY\\n'; (sleep 2; printf 'LEAK\\n' > {marker}) & wait"
+            _, result = self.scenario("timeout", cmd, {"timedOut": True}, timeout=200)
+            cases.append({"case": "timeout", "command": cmd, "cwd": str(self.project), "timeout": 200, "marker": str(marker), "expected_markers": ["READY"], "native": result})
+            self.record_case(cases[-1])
+            time.sleep(3)
+            self.assertFalse(marker.exists())
+            self.next_text("timeout")
+
+            marker = self.comparison / "timeout-leak"
+            marker.unlink(missing_ok=True)
+            cmd = f"printf 'READY\\n'; (sleep 2; printf 'LEAK\\n' > {marker}) & wait"
+            self.server.command, self.server.cwd, self.server.timeout = cmd, str(self.project), 10000
+            self.server.workdir = self.server.cwd
+            requests_before_cancel = len(self.server.requests)
+            agent.send("session.create", sessionID="cancel")
+            agent.send("session.prompt", sessionID="cancel", itemID="cancel-input", text="cancel", resume=False)
+            resume_result = []
+            resume_worker = threading.Thread(target=lambda: resume_result.append(agent.send("session.resume", sessionID="cancel", timeout=10)))
+            resume_worker.start()
+            started = agent.until_event(lambda e: e.get("event") == "tool.started" and e.get("sessionID") == "cancel", timeout=10)
+            agent.until_event(lambda e: e.get("event") == "tool.output" and e.get("sessionID") == "cancel" and "READY" in e.get("text", ""), timeout=12)
+            interrupt_reply = agent.send("session.interrupt", sessionID="cancel", awaitSettlement=True, timeout=8)
+            self.assertTrue(interrupt_reply["ok"])
+            self.assertTrue(interrupt_reply["result"]["interrupted"])
+            resume_worker.join(timeout=2)
+            self.assertFalse(resume_worker.is_alive())
+            self.assertEqual(resume_result[0].get("ok"), False)
+            self.assertEqual(resume_result[0].get("error", {}).get("code"), "INTERRUPTED")
+            cancelled = agent.until_event(lambda e: e.get("event") == "tool.completed" and e.get("sessionID") == "cancel", timeout=10)
+            result = json.loads(cancelled["content"])
+            cases.append({"case": "cancel", "command": cmd, "cwd": str(self.project), "timeout": 10000, "marker": str(marker), "expected_markers": ["READY"], "native": result})
+            self.record_case(cases[-1])
+            outputs = [e for e in agent.events if e.get("event") == "tool.output" and e.get("sessionID") == "cancel" and e.get("callID") == cancelled.get("callID")]
+            self.assertEqual(started.get("callID"), cancelled.get("callID"))
+            self.assertIsInstance(started.get("pid"), int)
+            self.assertEqual(cancelled.get("name"), "shell")
+            self.assertEqual(cancelled.get("itemID"), "cancel-input")
+            self.assertEqual("".join(e.get("text", "") for e in outputs if e.get("stream") == "stdout"), result["stdout"])
+            self.assertEqual("".join(e.get("text", "") for e in outputs if e.get("stream") == "stderr"), result["stderr"])
+            self.assertTrue(all(e.get("itemID") == "cancel-input" and e.get("name") == "shell" for e in outputs))
+            history = agent.send("session.history", sessionID="cancel")["result"]["messages"]
+            self.assertTrue(any(message.get("role") == "tool" and message.get("tool_call_id") == cancelled.get("callID") for message in history))
+            self.assertEqual(len(self.server.requests) - requests_before_cancel, 1)
+            self.assertTrue(result["cancelled"])
+            time.sleep(3)
+            self.assertFalse(marker.exists())
+            self.next_text("cancel")
+
+            disabled = self.launch_disabled()
+            marker = self.comparison / "disabled-marker"
+            marker.unlink(missing_ok=True)
+            cmd = f"printf BAD > {marker}"
+            before_disabled = len(self.server.requests)
+            self.server.command, self.server.cwd, self.server.timeout = cmd, str(self.project), 5000
+            disabled.send("session.create", sessionID="disabled")
+            disabled.send("session.prompt", sessionID="disabled", itemID="disabled-input", text="disabled", resume=False)
+            disabled.send("session.resume", sessionID="disabled", timeout=10)
+            failed = disabled.until_event(lambda e: e.get("event") == "execution.failed" and e.get("sessionID") == "disabled", timeout=10)
+            disabled_requests = self.server.requests[before_disabled:]
+            cases.append({"case": "disabled", "command": cmd, "cwd": str(self.project), "timeout": 5000, "marker": str(marker), "expected_markers": [], "expected_stdout": "", "expected_stderr": "", "native": {"executionFailure": failed}})
+            self.record_case(cases[-1], disabled)
+            self.assertFalse(marker.exists())
+            self.assertFalse(any("shell" == tool.get("function", {}).get("name") for req in disabled_requests for tool in req.get("tools", [])))
+            self.next_text_with_agent(disabled, "disabled")
+            disabled_evidence = {"operations": disabled.operations, "events": disabled.events, "replies": disabled.replies}
+            disabled.close()
+            self.agent = agent
+
+            payload = {"cases": self.case_records, "synthetic_environment": {"BASH_TEST_VALUE": VALUE}, "native_tool_observations": [e for e in agent.events + disabled.events if e.get("event", "").startswith("tool.")], "native_operations": agent.operations, "disabled_evidence": disabled_evidence, "provider_request_count": len(self.server.requests)}
+            (self.artifacts / "original-comparison-inputs.json").write_text(json.dumps(payload, indent=2) + "\n")
+        finally:
+            self.agent = agent
+
+    def launch_disabled(self):
+        saved = self.agent
+        self.agent = None
+        agent = self.launch(policy="none")
+        self.agent = saved
+        return agent
+
+    def next_text_with_agent(self, agent, case):
+        self.server.command = "printf 'NEXT_DONE\\n'"
+        agent.send("session.prompt", sessionID=case, itemID=f"{case}-next", text="continue", resume=False)
+        agent.send("session.resume", sessionID=case, timeout=10)
+        self.assertEqual(agent.process.poll(), None)
+        history = agent.send("session.history", sessionID=case)["result"]["messages"]
+        input_index = next(index for index, message in enumerate(history) if message.get("role") == "user" and message.get("itemID") == f"{case}-next")
+        self.assertTrue(any(message.get("role") == "assistant" and "NEXT_DONE" in message.get("content", "") for message in history[input_index + 1 :]))
+
+
+if __name__ == "__main__":
+    unittest.main()
