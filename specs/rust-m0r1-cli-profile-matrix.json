@@ -218,6 +218,15 @@
       "sha256": "1f1b95d9101e066d653f5400cd759845c540fad13e08a65b7bd2f89264107cd8",
       "profile": "Finite source api reference; final review CLEAR",
       "claims": "Nine api calls; six original local parameter residuals missing/partialM0.29. No wholecommand/native/platform qualification; RUN09M6.12 remains open."
+    },
+    {
+      "id": "acp",
+      "qualification": "specs/rust-m0r1-acp-qualification.json",
+      "artifact": "specs/rust-m0r1-acp-qualification.json",
+      "archive_member": null,
+      "sha256": "1c36dc943b2bfe18fcf44aa440874b3da0208bbb204a56d78157bb2b7da19e4a",
+      "profile": "Finite source ACP reference; final review CLEAR",
+      "claims": "Two ACP process lifecycles/four local prompts; zero local parameter cells, globals separately owned. No wholecommand/native/platform qualification; RUN09M6.12 remains open."
     }
   ],
   "commands": [
@@ -248,12 +257,13 @@
       "help_and_parser_cases": [
         "accepted:cli:help-acp"
       ],
-      "accepted_handler_cases": [],
-      "missing_cases": [
+      "accepted_handler_cases": [
         "remaining:cli:acp:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.16",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-acp-qualification.json"
     },
     {
       "id": "cli:api",
@@ -31516,7 +31526,7 @@
     },
     {
       "id": "remaining:cli:acp:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:acp",
       "owner_task": "M0.16",
@@ -31532,8 +31542,22 @@
       "inventory_ids": [
         "cli:acp"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-acp-qualification.json",
+          "pointer": "/cases"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "acp",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-acp-qualification.json",
+          "pointer": "/handler_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false
     },
     {
       "id": "remaining:cli:api:handler",
@@ -36994,8 +37018,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 801,
-    "missing_cases": 168,
+    "accepted_cases": 802,
+    "missing_cases": 167,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },

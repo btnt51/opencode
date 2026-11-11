@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **801**
-- missing_cases: **168**
+- accepted_cases: **802**
+- missing_cases: **167**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -26,7 +26,7 @@
 | ID | Help/parser | Принятые handler observations | Остаток |
 | --- | ---: | ---: | --- |
 | `cli:$` | 4 | A–J scoped reference | M0.29 option variants; M0.27/.28/.30/.36 cross-cutting; M6.12 Rust parity |
-| `cli:acp` | 1 | 0 | M0.16 |
+| `cli:acp` | 1 | 1 finite reference | Globals separately owned; full/native parity open |
 | `cli:api` | 5 | 1 finite reference | M0.29 six parameter residuals |
 | `cli:auth` | 1 | 1 | M0.24 |
 | `cli:auth/list` | 2 | 13 | M0.24 |
@@ -100,7 +100,7 @@ Missing-записи не задают придуманных ожидаемых
 
 ## Исторический snapshot M0.02
 
-Исходный принятый snapshot M0.02 содержал788 accepted/181 missing case. Его прежние evidence/hash сохранены в Git и историческом qualification. Сверка M0.03 дала789 accepted/180 missing; M0.04 дала790/179; M0.05 дала791/178; M0.06 дала792/177; M0.07 дала793/176; M0.08 дала794/175; M0.09 дала795/174; M0.10 дала796/173; M0.11 дала797/172; до M0.13 итоги798/171 включали также run M0.12 (characterization с RUN09); M0.13 дала799/170; M0.14 дала800/169; нынешние итоги801/168 добавляют api M0.15, те же969 IDs. Добавлен scoped handler result A–J; девять parameter residual cells остаются missing под M0.29. Сверки M0.03/M0.04/M0.05/M0.06/M0.07/M0.08/M0.09/M0.10/M0.11/M0.12/M0.13/M0.14/M0.15 приняты как scoped reference; следующая задача — M0.16; текущая очередь всегда указана в rust-migration-tasks.md. Это не приёмка full CLI/M0 или Rust parity.
+Исходный принятый snapshot M0.02 содержал788 accepted/181 missing case. Его прежние evidence/hash сохранены в Git и историческом qualification. Сверка M0.03 дала789 accepted/180 missing; M0.04 дала790/179; M0.05 дала791/178; M0.06 дала792/177; M0.07 дала793/176; M0.08 дала794/175; M0.09 дала795/174; M0.10 дала796/173; M0.11 дала797/172; до M0.13 итоги798/171 включали также run M0.12 (characterization с RUN09); M0.13 дала799/170; M0.14 дала800/169; M0.15 дала801/168; нынешние итоги802/167 добавляют acp M0.16, те же969 IDs. Добавлен scoped handler result A–J; девять parameter residual cells остаются missing под M0.29. Сверки M0.03/M0.04/M0.05/M0.06/M0.07/M0.08/M0.09/M0.10/M0.11/M0.12/M0.13/M0.14/M0.15/M0.16 приняты как scoped reference; следующая задача — M0.17; текущая очередь всегда указана в rust-migration-tasks.md. Это не приёмка full CLI/M0 или Rust parity.
 
 ## Сверка конечного root handler
 
@@ -153,3 +153,7 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 ## M0.15 scoped api reconciliation
 
 [Акт](rust-m0r1-api-status.md): девять source CLI вызовов — named create/get/list, raw delete/404/401 и три ошибки запроса; runtime1/1,87.585с; final review CLEAR. Итоги801/168; все969IDs/original operations/variants сохранены;6parameterresidualsM0.29, wholecommands0. Full/native parity и RUN09M6.12 открыты.
+
+## M0.16 scoped ACP reconciliation
+
+[Акт](rust-m0r1-acp-status.md): два ACP process lifecycle — handshake, prompt, cancel/reuse/history, close/EOF и heldprompt disconnect; runtime1/1,37.000с; final review CLEAR. Итоги802/167; все969IDs/original operations/variants сохранены; zero local parameters, globals separately owned, wholecommands0. Full/native parity и RUN09M6.12 открыты.
