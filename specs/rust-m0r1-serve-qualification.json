@@ -1,0 +1,186 @@
+{
+  "task": "M0.14",
+  "brief_version": "1.0.4",
+  "accepted": true,
+  "review": "CLEAR: five finite source serve cases",
+  "requirements": [
+    "SERVE01",
+    "SERVE02",
+    "SERVE03",
+    "SERVE04",
+    "SERVE05",
+    "SERVE06"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "reference_only": true,
+  "native_parity": false,
+  "suite": {
+    "passed": 1,
+    "total": 1,
+    "CLI_invocations": 5,
+    "seconds": 82.596,
+    "exit_code": 0
+  },
+  "cases": [
+    {
+      "case": "foreground",
+      "exit": 130,
+      "signal": null,
+      "reaped": true,
+      "fallbacks": false,
+      "stdout_bytes": 43,
+      "stdout_sha256": "e6d051070ea8a1979e0967093b0ff74c7290b4a7c2fc6cd20ca2b063bf25ee0f",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 7.6128378009889275,
+      "URL": "http://127.0.0.1:40103"
+    },
+    {
+      "case": "stdio",
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "fallbacks": false,
+      "stdout_bytes": 33,
+      "stdout_sha256": "2a08d6141715000d6b45e87e10c345e1e250011f875b4b468811a0b5e0620e41",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 6.613868194021052,
+      "URL": "http://127.0.0.1:37583"
+    },
+    {
+      "case": "service",
+      "exit": 130,
+      "signal": null,
+      "reaped": true,
+      "fallbacks": false,
+      "stdout_bytes": 43,
+      "stdout_sha256": "0e979bcc17a7d1651c5e9b93ba75811ab5076a91e7b975d35840b42ceb535023",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 19.389964947011322,
+      "URL": "http://127.0.0.1:45485"
+    },
+    {
+      "case": "occupied_port",
+      "exit": 1,
+      "signal": null,
+      "reaped": true,
+      "fallbacks": false,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 785,
+      "stderr_sha256": "f770c000cdde3c7d7eb3a2186ee64a2b6661be4515d546558cd34d7aad427e78",
+      "seconds": 6.0642344469961245,
+      "diagnostic": "Failed to start server. Is port PORT in use?"
+    },
+    {
+      "case": "conflict",
+      "exit": 1,
+      "signal": null,
+      "reaped": true,
+      "fallbacks": false,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 167,
+      "stderr_sha256": "8ec9a1bb5dbbaa29494ddb76277026d825622a47746933b52029236e986d9dbe",
+      "seconds": 3.900420639984077,
+      "diagnostic": "Error: --service and --stdio cannot be combined"
+    }
+  ],
+  "HTTP_summary": {
+    "total": 18,
+    "credential_rejections": 6,
+    "CORS_requests": 6,
+    "positive_server_PIDs": 3
+  },
+  "fixture": {
+    "owned_loopback_only": true,
+    "synthetic_credentials": true,
+    "model_calls": 0,
+    "correct_bound_URL_and_health_PID": true,
+    "signal_EOF_service_stop": true,
+    "occupied_listener_preserved_and_closed": true,
+    "no_alternate_port_announcement": true,
+    "bootstrap_config_preserved": true,
+    "all_owned_processes_reaped_and_listeners_unreachable": true
+  },
+  "process_observer": {
+    "exit_code": 0,
+    "live_generations": 3,
+    "original_generations_nonrunning": 3,
+    "owned_root_absent": true,
+    "no_daemon_exit_code_claim": true
+  },
+  "canonical_bun": {
+    "passed": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.346,
+    "reused_qualification": "specs/rust-m0r1-mini-qualification.json",
+    "reused_qualification_sha256": "eefbef64c243504e3690095e654d6c0ee7ac95fb77aeffe21e6acc0e4554457c",
+    "reason": "TS/Rust production and shared helper inputs unchanged"
+  },
+  "brief_sha256": {
+    "implementation": "26507cb0df84a56c694d21b324b50b95b8fe1dd6321a7df618cabaeabd43da84",
+    "tester": "9386a37476dde43ecfa36384d7310b06cadf3d8d01df9ee6cda8a3262a6e669b"
+  },
+  "test_sha256": "f366577ac120a851b6b883879d8966013f2f1519e2aa335e481eb95d19eba62c",
+  "harness_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+  "accepted_harness_qualification": "specs/rust-m0r1-mcp-list-qualification.json",
+  "accepted_harness_qualification_sha256": "afb11c78cc64dc44f14dfbb24981cf9b9c033b7eea33405363010bf49240f623",
+  "archive_sha256": "1908208bedaef03bb2d3d8d5b9a0393875871b49aa0c7625d7326d0d3c8e2a6d",
+  "production_changes": false,
+  "shared_helpers_changed": false,
+  "limits": "Five finite source serve cases, five original local parameter residualsM0.29; generated password/default scan/broadplatform/authCORS/service replacement/native parity open. RUN09 remains openM6.12.",
+  "matrix_source_commit": "afac1e3b72fa4e48736bfd14f53363f8d1de5830",
+  "matrix_before_sha256": "b625dc6e9cea483e66fc1f2e7be580077cfac11c33b7c4648ed80f50b490f9fb",
+  "reused_parser_case_ids": [
+    "accepted:cli:help-serve",
+    "accepted:cli:serve-invalid-port",
+    "accepted:cli:serve-empty-cors"
+  ],
+  "handler_reference": {
+    "profile": "five source serve cases: foreground/stdinEOF/serviceStop/occupied/conflict",
+    "whole_handler_accepted": false
+  },
+  "parameter_usage": {
+    "hostname": {
+      "exact_uses": [
+        "explicit127.0.0.1"
+      ],
+      "complete": false
+    },
+    "port": {
+      "exact_uses": [
+        "explicit0 ephemeral",
+        "explicit nonzero held occupied port"
+      ],
+      "complete": false
+    },
+    "cors": {
+      "exact_uses": [
+        "omitted",
+        "two repeated declared origins"
+      ],
+      "complete": false
+    },
+    "service": {
+      "exact_uses": [
+        "omitted",
+        "bare --service",
+        "--service with --stdio conflict"
+      ],
+      "complete": false
+    },
+    "stdio": {
+      "exact_uses": [
+        "omitted",
+        "bare --stdio",
+        "--stdio with --service conflict"
+      ],
+      "complete": false
+    }
+  },
+  "acceptance_kind": "scoped_reference_characterization"
+}
