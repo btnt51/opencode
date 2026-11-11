@@ -50,6 +50,9 @@ class RootTUITests(unittest.TestCase):
         self.root_c_started = False
         self.root_c_service_may_be_running = False
         self.root_c_public_stop_succeeded = False
+        self.root_d_started = False
+        self.root_d_sentinel_may_be_running = False
+        self.root_d_public_stop_succeeded = False
         self.case_id = self.id().replace(".", "_")
         self.evidence = {
             "case": self.id(),
@@ -63,6 +66,8 @@ class RootTUITests(unittest.TestCase):
             self._managed_command("failure_cleanup_public_stop", ["service", "stop"], timeout=90)
         if self.root_c_service_may_be_running and not self.root_c_public_stop_succeeded:
             self._root_c_command("failure_cleanup_public_stop", os.environ.get("ROOT_TUI_DEV_B", ""), ["service", "stop"], timeout=90)
+        if self.root_d_sentinel_may_be_running and not self.root_d_public_stop_succeeded:
+            self._managed_command("root_d_failure_cleanup_public_stop", ["service", "stop"], timeout=90)
         if hasattr(self, "runtime_fixture"):
             self._record_runtime_fixture("final")
         server_acceptance = None
@@ -113,6 +118,22 @@ class RootTUITests(unittest.TestCase):
                 "b02_client_process", "b02_service_status_open", "b02_service_status_after_quit",
                 "b02_http_info_open", "b02_http_info_after_quit",
                 "service_public_stop", "service_status_after_stop", "endpoint_after_stop", "b03_acceptance",
+            )
+            self.evidence["missing_observations"].extend(
+                item for item in required
+                if item not in self.evidence["observations"] and item not in self.evidence["missing_observations"]
+            )
+        elif self.root_d_started:
+            required = (
+                "root_d_preflight_source_status", "root_d_preflight_source_version",
+                "root_d01_initial_status", "root_d01_client_process", "root_d01_lifecycle",
+                "root_d01_status_after_quit", "root_d_set_hostname", "root_d_set_port",
+                "root_d_set_password", "root_d_service_password", "root_d_service_password_match",
+                "root_d_service_start", "root_d02_initial_status",
+                "root_d02_http_info_initial", "root_d02_client_process", "root_d02_lifecycle",
+                "root_d02_status_after_quit", "root_d02_http_info_after_quit",
+                "root_d_public_stop", "root_d_status_after_stop", "root_d_endpoint_after_stop",
+                "root_d_acceptance",
             )
             self.evidence["missing_observations"].extend(
                 item for item in required
@@ -799,6 +820,157 @@ class RootTUITests(unittest.TestCase):
             process.stderr.close()
             os.close(master)
 
+    def _standalone_terminal(self, phase):
+        label = f"root_d{phase}"
+        command = self.prefix + ["--standalone"]
+        client = {
+            "argv": command,
+            "cwd": str(self.cwd),
+            "environment": self._environment_description(),
+            "exit_code": None,
+            "signal": None,
+            "timeout": False,
+            "fallback_termination": False,
+            "decoded_frame": None,
+        }
+        lifecycle = {"phase": phase, "cwd": str(self.cwd)}
+        self.evidence["observations"][f"{label}_client_process"] = client
+        self.evidence["observations"][f"{label}_lifecycle"] = lifecycle
+        self._save_evidence()
+        master, slave = pty.openpty()
+        import fcntl
+        import termios
+        import struct
+        fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", FRAME_SIZE[1], FRAME_SIZE[0], 0, 0))
+        try:
+            process = subprocess.Popen(command, cwd=self.cwd, env=self.env, stdin=slave, stdout=slave,
+                                       stderr=subprocess.PIPE, close_fds=True, start_new_session=True)
+        except OSError as error:
+            lifecycle.update({
+                "pid": None,
+                "spawn_unix": time.time(),
+                "client_exit_unix": None,
+                "exit_code": None,
+                "signal": None,
+                "client_exit_missing": True,
+                "missing_reason": "client process did not start",
+            })
+            client["launch_error"] = str(error)
+            self._save_evidence()
+            os.close(slave)
+            os.close(master)
+            self.fail(f"{label} client process did not start")
+        os.close(slave)
+        lifecycle.update({"pid": process.pid, "spawn_unix": time.time(), "client_exit_observation_pending": True})
+        self._save_evidence()
+        screen = pyte.Screen(*FRAME_SIZE)
+        stream = pyte.Stream(screen)
+        decoder = codecs.getincrementaldecoder("utf-8")("replace")
+        transcript = bytearray()
+        deadline = time.monotonic() + STARTUP_TIMEOUT
+        started = time.monotonic()
+        matched_frame = None
+        sent_quit = False
+        quit_at = None
+        try:
+            while True:
+                now = time.monotonic()
+                if not sent_quit and now >= deadline:
+                    client["timeout"] = True
+                    break
+                if sent_quit and now - quit_at >= SHUTDOWN_TIMEOUT:
+                    client["timeout"] = True
+                    break
+                readable, _, _ = select.select([master], [], [], 0.1)
+                if readable:
+                    try:
+                        chunk = os.read(master, 65536)
+                    except OSError:
+                        chunk = b""
+                    if chunk:
+                        transcript.extend(chunk)
+                        decoded = decoder.decode(chunk)
+                        stream.feed(decoded)
+                        self._answer_terminal_queries(master, decoded)
+                frame = "\n".join(screen.display)
+                if not sent_quit and "Ask anything…" in frame and "commands" in frame and str(self.cwd) in frame:
+                    matched_frame = frame
+                    client["decoded_frame"] = frame
+                    lifecycle["home_unix"] = time.time()
+                    self._save_evidence()
+                    time.sleep(0.25)
+                    lifecycle["before_quit_unix"] = time.time()
+                    self._save_evidence()
+                    os.write(master, b"\x18")
+                    time.sleep(0.2)
+                    os.write(master, b"q")
+                    sent_quit = True
+                    quit_at = time.monotonic()
+                if process.poll() is not None:
+                    break
+            client["decoded_frame"] = matched_frame or "\n".join(screen.display)
+            if not sent_quit:
+                self.fail(f"{label} required public Home frame was not rendered")
+            try:
+                code = process.wait(timeout=max(0, SHUTDOWN_TIMEOUT - (time.monotonic() - quit_at)))
+            except subprocess.TimeoutExpired:
+                client["timeout"] = True
+                self.fail(f"{label} TUI did not exit within shutdown limit")
+            stderr = process.stderr.read().decode("utf-8", errors="replace")
+            lifecycle.update({
+                "client_exit_unix": time.time(),
+                "exit_code": code,
+                "signal": -code if code < 0 else None,
+                "client_exit_missing": False,
+                "client_exit_observation_pending": False,
+            })
+            client.update({
+                "exit_code": code,
+                "signal": -code if code < 0 else None,
+                "startup_elapsed_seconds": round((quit_at or time.monotonic()) - started, 3),
+                "shutdown_elapsed_seconds": round(time.monotonic() - quit_at, 3),
+                "pty_stdout_file": self._save_raw(f"{label}-client-pty.bin", bytes(transcript)),
+                "stderr_file": self._save_raw(f"{label}-client-stderr.txt", stderr),
+            })
+            self._save_raw(f"{label}-client-frame.txt", client["decoded_frame"] or "")
+            self._save_evidence()
+            self.assertEqual(code, 0)
+            self.assertIsNone(client["signal"])
+            self.assertFalse(client["timeout"])
+            self.assertFalse(client["fallback_termination"])
+        finally:
+            if process.poll() is None:
+                client["fallback_termination"] = True
+                process.terminate()
+                try:
+                    process.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+            if lifecycle.get("client_exit_observation_pending"):
+                code = process.returncode
+                lifecycle.update({
+                    "client_exit_unix": time.time(),
+                    "exit_code": code,
+                    "signal": -code if code is not None and code < 0 else None,
+                    "client_exit_missing": False,
+                    "client_exit_observation_pending": False,
+                })
+                self._save_evidence()
+            if "pty_stdout_file" not in client:
+                code = process.returncode
+                stderr = process.stderr.read().decode("utf-8", errors="replace")
+                client.update({
+                    "exit_code": code,
+                    "signal": -code if code is not None and code < 0 else None,
+                    "pty_stdout_file": self._save_raw(f"{label}-client-pty.bin", bytes(transcript)),
+                    "stderr_file": self._save_raw(f"{label}-client-stderr.txt", stderr),
+                    "decoded_frame": matched_frame or "\n".join(screen.display),
+                })
+                self._save_evidence()
+            process.stderr.close()
+            os.close(master)
+
     def test_b01_b02_managed_service_and_public_stop(self):
         self._install_runtime_fixture()
         with socket.socket() as listener:
@@ -1033,6 +1205,129 @@ class RootTUITests(unittest.TestCase):
         self.assertTrue(endpoint_down)
         self.root_c_public_stop_succeeded = True
         self.root_c_service_may_be_running = False
+
+    def test_root_d01_d02_standalone_generations_leave_managed_sentinel_unchanged(self):
+        self.root_d_started = True
+        self._install_runtime_fixture()
+        source_preflight = json.loads(os.environ["ROOT_TUI_SOURCE_PREFLIGHT_COMMAND_JSON"])
+        preflights = (
+            ("root_d_preflight_source_status", source_preflight, "stopped\n"),
+            ("root_d_preflight_source_version", self.prefix + ["--version"], "opencode vlocal\n"),
+        )
+        for label, command, expected in preflights:
+            started = time.monotonic()
+            process = subprocess.Popen(command, cwd=self.cwd, env=self.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            try:
+                stdout, stderr = process.communicate(timeout=10)
+                timed_out = False
+            except subprocess.TimeoutExpired:
+                process.kill()
+                stdout, stderr = process.communicate()
+                timed_out = True
+            stdout_text = stdout.decode("utf-8", errors="replace")
+            stderr_text = stderr.decode("utf-8", errors="replace")
+            self.evidence["observations"][label] = {
+                "argv": command,
+                "cwd": str(self.cwd),
+                "exit_code": process.returncode,
+                "signal": -process.returncode if process.returncode < 0 else None,
+                "timeout": timed_out,
+                "elapsed_seconds": round(time.monotonic() - started, 3),
+                "stdout": stdout_text,
+                "stderr": stderr_text,
+            }
+            self._save_evidence()
+            self.assertFalse(timed_out)
+            self.assertEqual(process.returncode, 0)
+            self.assertEqual(stdout_text, expected)
+            self.assertEqual(stderr_text, "")
+
+        code, status, _, timeout = self._managed_command("root_d01_initial_status", ["service", "status"])
+        self.assertFalse(timeout)
+        self.assertEqual(code, 0)
+        self.assertEqual(status, "stopped\n")
+        self._standalone_terminal("01")
+        code, d01_status, _, timeout = self._managed_command("root_d01_status_after_quit", ["service", "status"])
+        self.assertFalse(timeout)
+        self.assertEqual(code, 0)
+        self.assertEqual(d01_status, "stopped\n")
+
+        with socket.socket() as listener:
+            listener.bind(("127.0.0.1", 0))
+            port = listener.getsockname()[1]
+        self.password = "secret-" + os.urandom(18).hex()
+        self.env["OPENCODE_PASSWORD"] = self.password
+        self.url = f"http://127.0.0.1:{port}"
+        for label, args in (
+            ("root_d_set_hostname", ["service", "set", "hostname", "127.0.0.1"]),
+            ("root_d_set_port", ["service", "set", "port", str(port)]),
+            ("root_d_set_password", ["service", "set", "password", self.password]),
+        ):
+            code, stdout, stderr, timeout = self._managed_command(label, args)
+            self.assertFalse(timeout)
+            self.assertEqual(code, 0)
+            self.assertEqual(stdout, "")
+            self.assertEqual(stderr, "")
+        code, status, _, timeout = self._managed_command("root_d02_initial_status", ["service", "status"])
+        self.assertFalse(timeout)
+        self.assertEqual(code, 0)
+        self.assertEqual(status, "stopped\n")
+        code, password_output, _, timeout = self._managed_command("root_d_service_password", ["service", "get", "password"])
+        self.assertFalse(timeout)
+        self.assertEqual(code, 0)
+        password_matches = password_output == self.password + "\n"
+        self.evidence["observations"]["root_d_service_password_match"] = {
+            "matches_synthetic_secret": password_matches,
+            "value": "<redacted>",
+        }
+        self._save_evidence()
+        self.assertTrue(password_matches)
+        self.root_d_sentinel_may_be_running = True
+        code, stdout, stderr, timeout = self._managed_command("root_d_service_start", ["service", "start"], timeout=90)
+        self.assertFalse(timeout)
+        self.assertEqual(code, 0)
+        self.assertEqual(stdout, self.url + "\n")
+        self.assertEqual(stderr, "")
+        initial = self._managed_info("root_d02_http_info_initial", self.url)
+
+        self._standalone_terminal("02")
+        code, status, _, timeout = self._managed_command("root_d02_status_after_quit", ["service", "status"])
+        self.assertFalse(timeout)
+        self.assertEqual(code, 0)
+        self.assertEqual(status, self.url + "\n")
+        after = self._managed_info("root_d02_http_info_after_quit", self.url)
+        self.assertEqual((after["version"], after["pid"], after["urls"]),
+                         (initial["version"], initial["pid"], initial["urls"]))
+
+        code, stdout, _, timeout = self._managed_command("root_d_public_stop", ["service", "stop"], timeout=90)
+        stop_ok = not timeout and code == 0 and stdout == ""
+        self.assertTrue(stop_ok)
+        code, stopped, _, timeout = self._managed_command("root_d_status_after_stop", ["service", "status"])
+        self.assertFalse(timeout)
+        self.assertEqual(code, 0)
+        self.assertEqual(stopped, "stopped\n")
+        try:
+            urllib.request.urlopen(self.url + "/api/info", timeout=10)
+            endpoint_down = False
+        except urllib.error.HTTPError:
+            endpoint_down = False
+        except urllib.error.URLError:
+            endpoint_down = True
+        self.evidence["observations"]["root_d_endpoint_after_stop"] = {"unavailable": endpoint_down}
+        self.evidence["observations"]["root_d_acceptance"] = {
+            "d01_status_stayed_stopped": d01_status == "stopped\n",
+            "d02_sentinel_identity_preserved": (after["version"], after["pid"], after["urls"])
+            == (initial["version"], initial["pid"], initial["urls"]),
+            "public_stop_postconditions_passed": stop_ok and stopped == "stopped\n" and endpoint_down,
+            "external_generation_verification_pending": True,
+            "final_accepted": False,
+        }
+        self._save_evidence()
+        self.assertTrue(endpoint_down)
+        self.root_d_public_stop_succeeded = True
+        self.root_d_sentinel_may_be_running = False
+        final_fixture = self._record_runtime_fixture("after")
+        self.assertTrue(final_fixture["matches_expected"])
 
     def test_a01_server_uses_client_cwd(self):
         self._start_server()
