@@ -1,0 +1,493 @@
+import base64
+import codecs
+import json
+import os
+import pty
+import re
+import select
+import shutil
+import subprocess
+import tempfile
+import time
+import unittest
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+import pyte
+
+
+STARTUP_TIMEOUT = 90
+SHUTDOWN_TIMEOUT = 10
+FRAME_SIZE = (120, 30)
+
+
+class RootTUITests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp(prefix="/tmp/op-"))
+        self.cwd = self.root / "cwd"
+        self.project = self.root / "project"
+        self.home = self.root / "home"
+        self.tmp = self.root / "tmp"
+        for path in (self.cwd, self.project, self.home, self.tmp):
+            path.mkdir(parents=True)
+        self.expected_paths = (self.root / "xdg", self.root / "config")
+        for path in self.expected_paths:
+            path.mkdir()
+        for name in ("config", "data", "state", "cache"):
+            (self.root / "xdg" / name).mkdir(parents=True, exist_ok=True)
+        self.artifacts = Path(os.environ["ROOT_TUI_ARTIFACT_DIR"])
+        self.artifacts.mkdir(parents=True, exist_ok=True)
+        self.prefix = json.loads(os.environ["ROOT_TUI_COMMAND_JSON"])
+        self.password = "test-" + os.urandom(18).hex()
+        self.env = self._environment()
+        self.server = None
+        self.trap = None
+        self.case_id = self.id().replace(".", "_")
+        self.evidence = {
+            "case": self.id(),
+            "observations": {},
+            "missing_observations": [],
+        }
+        self._save_evidence()
+
+    def tearDown(self):
+        server_acceptance = None
+        if self.server is not None:
+            shutdown = {"natural_eof": False, "fallback_termination": False, "timeout": False}
+            shutdown_started = time.monotonic()
+            if self.server.stdin:
+                self.server.stdin.close()
+            try:
+                shutdown["exit_code"] = self.server.wait(timeout=SHUTDOWN_TIMEOUT)
+                shutdown["natural_eof"] = True
+            except subprocess.TimeoutExpired:
+                shutdown["timeout"] = True
+                shutdown["fallback_termination"] = True
+                self.server.terminate()
+                try:
+                    shutdown["exit_code"] = self.server.wait(timeout=SHUTDOWN_TIMEOUT)
+                except subprocess.TimeoutExpired:
+                    self.server.kill()
+                    shutdown["exit_code"] = self.server.wait()
+            shutdown["signal"] = -shutdown["exit_code"] if shutdown["exit_code"] < 0 else None
+            shutdown["elapsed_seconds"] = round(time.monotonic() - shutdown_started, 3)
+            shutdown["stdout_remaining_file"] = self._save_raw(
+                "server-stdout-remaining.bin", self.server.stdout.read()
+            )
+            shutdown["stderr_file"] = self._save_raw("server-stderr.bin", self.server.stderr.read())
+            self.evidence["observations"]["server_shutdown"] = shutdown
+            server_acceptance = shutdown["natural_eof"] and shutdown["exit_code"] == 0 and shutdown["signal"] is None
+            self._save_evidence()
+            self.server.stdout.close()
+            self.server.stderr.close()
+        if self.trap is not None:
+            self.evidence["observations"]["trap"] = {
+                "host": self.trap.server_address[0],
+                "port": self.trap.server_address[1],
+                "requests": list(self.trap.RequestHandlerClass.request_list),
+                "count": len(self.trap.RequestHandlerClass.request_list),
+            }
+            self._save_evidence()
+            self.trap.shutdown()
+            self.trap.server_close()
+        success_case = any(self.id().endswith(name) for name in (
+            "test_a01_server_uses_client_cwd",
+            "test_a02_server_uses_absolute_project_argument",
+            "test_a03_server_uses_relative_project_argument",
+        ))
+        if success_case:
+            for label in ("before", "after"):
+                if f"http_info_{label}" not in self.evidence["observations"]:
+                    self.evidence["missing_observations"].append(f"http_info_{label}")
+            if "server_shutdown" not in self.evidence["observations"]:
+                self.evidence["missing_observations"].append("server_shutdown")
+        if "client_process" not in self.evidence["observations"]:
+            self.evidence["missing_observations"].append("client_process")
+        if not success_case and "trap" not in self.evidence["observations"]:
+            self.evidence["missing_observations"].append("trap")
+        self._save_evidence()
+        shutil.rmtree(self.root, ignore_errors=True)
+        if server_acceptance is False:
+            self.fail("server did not exit naturally with status 0 after stdin EOF")
+
+    def _save_evidence(self):
+        self.artifacts.mkdir(parents=True, exist_ok=True)
+        (self.artifacts / f"{self.case_id}-evidence.json").write_text(
+            json.dumps(self.evidence, indent=2, sort_keys=True), encoding="utf-8"
+        )
+
+    def _save_raw(self, name, payload):
+        path = self.artifacts / f"{self.case_id}-{name}"
+        if isinstance(payload, str):
+            path.write_text(payload, encoding="utf-8", errors="replace")
+        else:
+            path.write_bytes(payload)
+        return str(path)
+
+    def _environment_description(self):
+        return {
+            key: "<fresh synthetic value redacted>" if key == "OPENCODE_PASSWORD" else value
+            for key, value in sorted(self.env.items())
+        }
+
+    def _environment(self):
+        env = {"HOME": os.environ["HOME"], "PATH": os.environ["PATH"]}
+        env.update({
+            "LANG": "C.UTF-8",
+            "LC_ALL": "C.UTF-8",
+            "TZ": "UTC",
+            "TERM": "xterm-256color",
+            "TMPDIR": str(self.tmp),
+            "OPENCODE_TEST_HOME": str(self.home),
+            "XDG_CONFIG_HOME": str(self.root / "xdg" / "config"),
+            "XDG_DATA_HOME": str(self.root / "xdg" / "data"),
+            "XDG_STATE_HOME": str(self.root / "xdg" / "state"),
+            "XDG_CACHE_HOME": str(self.root / "xdg" / "cache"),
+            "OPENCODE_CONFIG_DIR": str(self.root / "config"),
+            "OPENCODE_DISABLE_AUTOUPDATE": "1",
+            "OPENCODE_DISABLE_MODELS_FETCH": "1",
+            "OPENCODE_PASSWORD": self.password,
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+        })
+        return env
+
+    def _start_server(self):
+        command = self.prefix + ["serve", "--stdio", "--hostname", "127.0.0.1", "--port", "0"]
+        self.evidence["observations"]["server_process"] = {
+            "argv": command,
+            "cwd": str(self.cwd),
+            "environment": self._environment_description(),
+        }
+        self.server = subprocess.Popen(
+            command,
+            cwd=self.cwd,
+            env=self.env,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        server_started = time.monotonic()
+        ready, _, _ = select.select([self.server.stdout], [], [], STARTUP_TIMEOUT)
+        if not ready:
+            self.evidence["observations"]["server_process"].update({
+                "startup_timeout": True,
+                "startup_elapsed_seconds": round(time.monotonic() - server_started, 3),
+            })
+            self._save_evidence()
+            self.fail("server did not publish its stdio URL within startup limit")
+        line = self.server.stdout.readline()
+        if not line:
+            self._save_raw("server-ready.jsonl", line)
+            self.evidence["observations"]["server_process"].update({
+                "startup_timeout": False,
+                "startup_elapsed_seconds": round(time.monotonic() - server_started, 3),
+                "startup_ready": False,
+            })
+            self._save_evidence()
+            self.fail("server exited before publishing its stdio URL")
+        self._save_raw("server-ready.jsonl", line)
+        self.evidence["observations"]["server_process"].update({
+            "stdout_ready_file": f"{self.case_id}-server-ready.jsonl",
+            "startup_timeout": False,
+            "startup_elapsed_seconds": round(time.monotonic() - server_started, 3),
+            "startup_ready": False,
+        })
+        ready_message = json.loads(line.decode("utf-8"))
+        self.evidence["observations"]["server_process"]["startup_ready"] = True
+        self.assertIn("url", ready_message)
+        self.url = ready_message["url"].rstrip("/")
+        info = self._get("before")
+        self.assertIn("pid", info)
+        self.pid = info["pid"]
+        self.assertIn("tmp", info["paths"])
+        return info
+
+    def _get(self, label):
+        request = urllib.request.Request(self.url + "/api/info")
+        token = base64.b64encode(f"opencode:{self.password}".encode()).decode()
+        request.add_header("Authorization", "Basic " + token)
+        observation = {"url": self.url + "/api/info", "status": None, "body": None}
+        try:
+            with urllib.request.urlopen(request, timeout=10) as response:
+                observation["status"] = response.status
+                observation["body"] = response.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as error:
+            observation["status"] = error.code
+            observation["body"] = error.read().decode("utf-8", errors="replace")
+        except urllib.error.URLError as error:
+            observation["error"] = str(error.reason)
+            self.evidence["missing_observations"].append(f"http_info_{label}.status_and_body")
+        body = observation["body"]
+        self.evidence["observations"][f"http_info_{label}"] = observation
+        self._save_raw(f"http-info-{label}.json", body or "")
+        observation["body_file"] = f"{self.case_id}-http-info-{label}.json"
+        observation["body"] = None
+        self._save_evidence()
+        self.assertEqual(observation["status"], 200)
+        return json.loads(body)
+
+    def _run_terminal(self, extra_args, expected_path):
+        command = self.prefix + extra_args
+        self.evidence["observations"]["client_process"] = {
+            "argv": command,
+            "cwd": str(self.cwd),
+            "environment": self._environment_description(),
+            "exit_code": None,
+            "signal": None,
+            "timeout": False,
+            "fallback_termination": False,
+            "decoded_frame": None,
+        }
+        self._save_evidence()
+        master, slave = pty.openpty()
+        self.assertTrue(os.isatty(slave))
+        import fcntl
+        import termios
+        import struct
+
+        fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", FRAME_SIZE[1], FRAME_SIZE[0], 0, 0))
+        process = subprocess.Popen(
+            command,
+            cwd=self.cwd,
+            env=self.env,
+            stdin=slave,
+            stdout=slave,
+            stderr=subprocess.PIPE,
+            close_fds=True,
+            start_new_session=True,
+        )
+        os.close(slave)
+        screen = pyte.Screen(*FRAME_SIZE)
+        stream = pyte.Stream(screen)
+        decoder = codecs.getincrementaldecoder("utf-8")("replace")
+        transcript = bytearray()
+        deadline = time.monotonic() + STARTUP_TIMEOUT
+        started_at = time.monotonic()
+        sent_quit = False
+        quit_at = None
+        timed_out = True
+        try:
+            while True:
+                now = time.monotonic()
+                if not sent_quit and now >= deadline:
+                    break
+                if sent_quit and now - quit_at >= SHUTDOWN_TIMEOUT:
+                    break
+                readable, _, _ = select.select([master], [], [], 0.1)
+                if readable:
+                    try:
+                        chunk = os.read(master, 65536)
+                    except OSError:
+                        chunk = b""
+                    if chunk:
+                        transcript.extend(chunk)
+                        decoded = decoder.decode(chunk)
+                        stream.feed(decoded)
+                        self._answer_terminal_queries(master, decoded)
+                frame = "\n".join(screen.display)
+                if not sent_quit and "Ask anything…" in frame and "commands" in frame and str(expected_path) in frame:
+                    self.evidence["observations"]["client_process"]["decoded_frame"] = frame
+                    os.write(master, b"\x18")
+                    time.sleep(0.2)
+                    os.write(master, b"q")
+                    sent_quit = True
+                    quit_at = time.monotonic()
+                if process.poll() is not None:
+                    timed_out = False
+                    break
+            if not sent_quit:
+                frame = "\n".join(screen.display)
+                self.evidence["observations"]["client_process"]["decoded_frame"] = frame
+                self.fail("required public UI frame was not rendered")
+            try:
+                remaining = max(0, SHUTDOWN_TIMEOUT - (time.monotonic() - quit_at))
+                code = process.wait(timeout=remaining)
+            except subprocess.TimeoutExpired:
+                self.fail("TUI did not exit normally within shutdown limit")
+            stderr = process.stderr.read().decode("utf-8", errors="replace")
+            self.evidence["observations"]["client_process"].update({
+                "exit_code": code,
+                "signal": -code if code < 0 else None,
+                "timeout": False,
+                "startup_elapsed_seconds": round((quit_at or time.monotonic()) - started_at, 3),
+                "shutdown_elapsed_seconds": round(time.monotonic() - quit_at, 3) if quit_at else None,
+                "stderr_fatal_diagnostic": bool(re.search(r"fatal|panic|uncaught exception", stderr, re.I)),
+                "pty_stdout_file": self._save_raw("client-pty.bin", bytes(transcript)),
+                "stderr_file": self._save_raw("client-stderr.txt", stderr),
+            })
+            self._save_raw("client-frame.txt", self.evidence["observations"]["client_process"]["decoded_frame"] or "")
+            self._save_evidence()
+            process.stderr.close()
+            self.assertEqual(code, 0, "TUI exit status must be zero")
+            self.assertNotRegex(stderr.lower(), r"fatal|panic|uncaught exception")
+        finally:
+            if process.poll() is None:
+                self.evidence["observations"]["client_process"]["timeout"] = timed_out
+                self.evidence["observations"]["client_process"]["fallback_termination"] = True
+                process.terminate()
+                try:
+                    process.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+            if process.poll() is not None and "pty_stdout_file" not in self.evidence["observations"]["client_process"]:
+                code = process.returncode
+                stderr = process.stderr.read().decode("utf-8", errors="replace")
+                client = self.evidence["observations"]["client_process"]
+                client.update({
+                    "exit_code": code,
+                    "signal": -code if code < 0 else None,
+                    "timeout": timed_out,
+                    "pty_stdout_file": self._save_raw("client-pty.bin", bytes(transcript)),
+                    "stderr_file": self._save_raw("client-stderr.txt", stderr),
+                    "decoded_frame": "\n".join(screen.display),
+                })
+                self._save_raw("client-frame.txt", client["decoded_frame"])
+                self._save_evidence()
+                process.stderr.close()
+            os.close(master)
+        info = self._get("after")
+        self.assertEqual(info["pid"], self.pid, "client must keep using the same server process")
+
+    def _answer_terminal_queries(self, master, text):
+        if "\x1b[6n" in text:
+            os.write(master, b"\x1b[1;1R")
+        if "\x1b[c" in text or "\x1b[0c" in text:
+            os.write(master, b"\x1b[?1;2c")
+
+    def test_a01_server_uses_client_cwd(self):
+        self._start_server()
+        self._run_terminal(["--server", self.url], self.cwd)
+
+    def test_a02_server_uses_absolute_project_argument(self):
+        self._start_server()
+        self._run_terminal(["--server", self.url, str(self.project)], self.project)
+
+    def test_a03_server_uses_relative_project_argument(self):
+        self._start_server()
+        self._run_terminal(["--server", self.url, "../project"], self.project)
+
+    def _start_trap(self):
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        from threading import Thread
+
+        class Handler(BaseHTTPRequestHandler):
+            request_list = []
+
+            def parse_request(self):
+                parsed = super().parse_request()
+                if parsed:
+                    Handler.request_list.append({"method": self.command, "path": self.path})
+                return parsed
+
+            def do_GET(self):
+                self.send_response(200)
+                self.end_headers()
+
+            def log_message(self, *args):
+                pass
+
+        self.trap = HTTPServer(("127.0.0.1", 0), Handler)
+        Thread(target=self.trap.serve_forever, daemon=True).start()
+        self.evidence["observations"]["trap"] = {
+            "url": f"http://127.0.0.1:{self.trap.server_port}",
+            "host": self.trap.server_address[0],
+            "port": self.trap.server_address[1],
+            "requests": [],
+            "count": 0,
+        }
+        return f"http://127.0.0.1:{self.trap.server_port}"
+
+    def _assert_early_error(self, args, expected_message):
+        trap_url = self._start_trap()
+        command = self.prefix + args(trap_url)
+        started = time.monotonic()
+        process = subprocess.Popen(
+            command,
+            cwd=self.cwd,
+            env=self.env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        try:
+            stdout, stderr = process.communicate(timeout=STARTUP_TIMEOUT)
+            timed_out = False
+            fallback = False
+        except subprocess.TimeoutExpired:
+            process.kill()
+            stdout, stderr = process.communicate()
+            timed_out = True
+            fallback = True
+        output = (stdout + stderr).decode("utf-8", errors="replace")
+        if timed_out:
+            observation = self.evidence["observations"].setdefault("client_process", {})
+            observation.update({
+                "argv": command,
+                "cwd": str(self.cwd),
+                "environment": self._environment_description(),
+                "exit_code": process.returncode,
+                "signal": -process.returncode if process.returncode < 0 else None,
+                "timeout": True,
+                "fallback_termination": fallback,
+                "elapsed_seconds": round(time.monotonic() - started, 3),
+                "decoded_frame": "not applicable: early non-PTY CLI, no terminal frame",
+                "stdout_file": self._save_raw("client-stdout.bin", stdout),
+                "stderr_file": self._save_raw("client-stderr.txt", stderr),
+            })
+            self.evidence["observations"]["trap"].update({
+                "requests": list(self.trap.RequestHandlerClass.request_list),
+                "count": len(self.trap.RequestHandlerClass.request_list),
+            })
+            self._save_evidence()
+            process.stdout.close()
+            process.stderr.close()
+            self.fail("early-error CLI exceeded startup timeout")
+        observation = self.evidence["observations"].setdefault("client_process", {})
+        observation.update({
+            "argv": command,
+            "cwd": str(self.cwd),
+            "environment": self._environment_description(),
+            "exit_code": process.returncode,
+            "signal": -process.returncode if process.returncode < 0 else None,
+            "timeout": timed_out,
+            "fallback_termination": fallback,
+            "elapsed_seconds": round(time.monotonic() - started, 3),
+            "decoded_frame": "not applicable: early non-PTY CLI, no terminal frame",
+            "stdout_file": self._save_raw("client-stdout.bin", stdout),
+            "stderr_file": self._save_raw("client-stderr.txt", stderr),
+        })
+        self.evidence["observations"]["trap"].update({
+            "requests": list(self.trap.RequestHandlerClass.request_list),
+            "count": len(self.trap.RequestHandlerClass.request_list),
+        })
+        self._save_evidence()
+        self.evidence["observations"]["client_process"]["stdout_diagnostic_contains_tui_marker"] = "Ask anything…" in output
+        process.stdout.close()
+        process.stderr.close()
+        self.assertEqual(process.returncode, 1)
+        if isinstance(expected_message, tuple):
+            self.assertTrue(any(message.lower() in output.lower() for message in expected_message))
+        else:
+            self.assertIn(expected_message.lower(), output.lower())
+        self.assertEqual(self.trap.RequestHandlerClass.request_list, [])
+        self.assertNotIn("Ask anything…", output)
+
+    def test_a04_missing_directory_fails_before_server_request_or_tui(self):
+        missing = self.root / "missing"
+        self.assertFalse(missing.exists())
+        self._assert_early_error(
+            lambda trap: ["--server", trap, str(missing)],
+            ("enoent", "directory not found"),
+        )
+
+    def test_a05_server_and_standalone_conflict_fails_early(self):
+        self._assert_early_error(
+            lambda trap: ["--server", trap, "--standalone"],
+            "--server and --standalone cannot be combined",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
