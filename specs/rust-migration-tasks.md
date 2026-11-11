@@ -1,6 +1,6 @@
 # Rust migration: исполняемый план M0–M8
 
-**Текущая контрольная точка:** существующий TUI подключён к Rust в принятом текстовом профиле [TUI-1–4](rust-mvp-tui.md), включая сохранение истории. Приняты [M0.01](rust-m0r1-debug-startup-status.md), [M0.02](rust-m0r1-cli-matrix-status.md) и [конечный root/TUI reference M0.03](rust-m0r1-root-tui-status.md). Акты дочерних A–J перечислены ниже. Принят [M0.04: `mcp add`](rust-m0r1-mcp-add-status.md). Принят [M0.05: `mcp auth`](rust-m0r1-mcp-auth-status.md). Принят [M0.06: `mcp list`](rust-m0r1-mcp-list-status.md). Принят [M0.07: `mcp logout`](rust-m0r1-mcp-logout-status.md). Принят [M0.08: `session list`](rust-m0r1-session-list-status.md). Принят [M0.09: `session export`](rust-m0r1-session-export-status.md). **Следующий результат — M0.10: `session import`.** Остатки option variants сохранены под M0.29; полный перенос остаётся открытым. Выполнять открытые задачи по порядку с учётом зависимостей; изменение приоритета требует решения пользователя.
+**Текущая контрольная точка:** существующий TUI подключён к Rust в принятом текстовом профиле [TUI-1–4](rust-mvp-tui.md), включая сохранение истории. Приняты [M0.01](rust-m0r1-debug-startup-status.md), [M0.02](rust-m0r1-cli-matrix-status.md) и [конечный root/TUI reference M0.03](rust-m0r1-root-tui-status.md). Акты дочерних A–J перечислены ниже. Принят [M0.04: `mcp add`](rust-m0r1-mcp-add-status.md). Принят [M0.05: `mcp auth`](rust-m0r1-mcp-auth-status.md). Принят [M0.06: `mcp list`](rust-m0r1-mcp-list-status.md). Принят [M0.07: `mcp logout`](rust-m0r1-mcp-logout-status.md). Принят [M0.08: `session list`](rust-m0r1-session-list-status.md). Принят [M0.09: `session export`](rust-m0r1-session-export-status.md). Принят [M0.10: `session import`](rust-m0r1-session-import-status.md). **Следующий результат — M0.11: `session delete`.** Остатки option variants сохранены под M0.29; полный перенос остаётся открытым. Выполнять открытые задачи по порядку с учётом зависимостей; изменение приоритета требует решения пользователя.
 
 Перепроверен 11 ноября 2026 года. Это детализация [исходного плана](rust-migration.md),
 а не новый объём переноса. Baseline: `3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a`.
@@ -57,7 +57,7 @@ exit gate исходного плана. Число строк не являет
 | M7 | Открыто | Исследование данных после M0; приёмка после M6 | По умолчанию после M6 |
 | M8 | Открыто | Принятые M6 и M7 | Последний этап |
 
-Следующая задача — **M0.10**; M0.03/M0.04/M0.05/M0.06/M0.07/M0.08/M0.09 приняты в своих конечных reference-профилях. Затем закрываются CLI-задачи
+Следующая задача — **M0.11**; M0.03/M0.04/M0.05/M0.06/M0.07/M0.08/M0.09/M0.10 приняты в своих конечных reference-профилях. Затем закрываются CLI-задачи
 M0.02–M0.30; далее остальные группы M0 по порядку ниже. Переход в другую группу
 возможен после закрытия текущей либо записи конкретного внешнего блокера и
 независимой следующей задачи. Незавершённая группа при этом остаётся открытой.
@@ -106,7 +106,7 @@ M0.02–M0.30; далее остальные группы M0 по порядку
 | M0.07 | Принято | Зафиксировать `mcp logout` | [Акт](rust-m0r1-mcp-logout-status.md): PASS1/1, genuine OAuth seed, exact removal/repeat outputs, durable absence после restart; frozen harness, три live generations/nonrunning, scoped matrix и CLEAR; name variants → M0.29, broader auth/native parity открыты |
 | M0.08 | Принято | Зафиксировать `session list` | [Акт](rust-m0r1-session-list-status.md): PASS1/1, семь CLI cases, default100/limits1 и101, project/newest-child filters, exact formats/refused error;103 snapshots unchanged, bounded cleanup, scoped matrix и CLEAR; четыре parameter residuals → M0.29 |
 | M0.09 | Принято | Зафиксировать `session export` | [Акт](rust-m0r1-session-export-status.md): PASS1/1, четыре raw/sanitize/missing CLI cases, typed two-user/file history, exact bytes/redaction/no-creation/preservation, bounded cleanup, scoped matrix и CLEAR; четыре parameter residuals → M0.29 |
-| M0.10 | Открыто | Зафиксировать `session import` | Корректный/повторный/некорректный импорт имеют закреплённые результаты |
+| M0.10 | Принято | Зафиксировать `session import` | [Пять local/repeat/URL-destination/syntax/schema cases](rust-m0r1-session-import-status.md): runtime1/1,74.544с, история/каталог/неизменность/cleanup; final review CLEAR; option residuals M0.29 |
 | M0.11 | Открыто | Зафиксировать `session delete` | Удаление и отсутствующий ID проверены без пользовательских данных |
 | M0.12 | Открыто | Зафиксировать `run` | Prompt, stream, завершение, прерывание и ошибки проверены с deterministic provider |
 | M0.13 | Открыто | Зафиксировать `mini` | Ввод, вывод, выход и выбор подключения воспроизводятся |
@@ -446,4 +446,4 @@ Startup: исправленные независимые проверки про
 
 ## Правило запуска goal
 
-Продолжать перенос по этому плану, начиная с M0.10. За один цикл закрывать один проверяемый результат: конечный brief, реализация при необходимости, независимая проверка, ревью, акт и значимый коммит. После приёмки переходить к следующей открытой задаче с учётом зависимостей. Не расширять текущую задачу новым аудитом; обнаруженные пробелы относить к соответствующим ID. Сохранять текущую работу и совместимость плагинов. В отчёте указывать закрытый ID, проверяемое поведение, проверки, коммит и следующий ID. Полный goal завершать только после приёмки всех обязательных задач M0–M8.
+Продолжать перенос по этому плану, начиная с M0.11. За один цикл закрывать один проверяемый результат: конечный brief, реализация при необходимости, независимая проверка, ревью, акт и значимый коммит. После приёмки переходить к следующей открытой задаче с учётом зависимостей. Не расширять текущую задачу новым аудитом; обнаруженные пробелы относить к соответствующим ID. Сохранять текущую работу и совместимость плагинов. В отчёте указывать закрытый ID, проверяемое поведение, проверки, коммит и следующий ID. Полный goal завершать только после приёмки всех обязательных задач M0–M8.

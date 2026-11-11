@@ -1,0 +1,143 @@
+{
+  "task": "M0.10",
+  "brief_version": "1.0.3",
+  "accepted": true,
+  "review": "CLEAR: final requirements/runtime/archive/matrix review",
+  "requirements": [
+    "SESSIMPORT01",
+    "SESSIMPORT02",
+    "SESSIMPORT03",
+    "SESSIMPORT04",
+    "SESSIMPORT05"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "reference_only": true,
+  "native_parity": false,
+  "suite": {
+    "passed": 1,
+    "total": 1,
+    "CLI_invocations": 5,
+    "seconds": 74.544,
+    "exit_code": 0
+  },
+  "fixture": {
+    "sessions": 3,
+    "imported_sessions": 2,
+    "user_messages_per_import": 2,
+    "files_per_import": 1,
+    "typed_history_exact": true,
+    "source_info_preserved_except_destination_and_updated": true,
+    "repeat_complete_export_unchanged": true,
+    "invalid_inputs_no_creation_or_change": true,
+    "URL_requests": [
+      {
+        "method": "GET",
+        "path": "/transfer.json"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "label": "local",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "exit": 0,
+      "stdout_sha256": "06423afb879b93b8d90ea5b99399bb7b8d8ddf84bca08dfcb980e28cb435a612",
+      "elapsed_seconds": 6.095
+    },
+    {
+      "label": "repeat",
+      "stderr_sha256": "006f6c2d1ce6786190ab9f6cca994183d5358eee10d1a50581f8cda0baf2032d",
+      "stderr_bytes": 23,
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 4.29
+    },
+    {
+      "label": "url",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 0,
+      "exit": 0,
+      "stdout_sha256": "4395ceecfdefb99052a01dd622ad2d590362ac4977450b596e6f75ff6f28502d",
+      "elapsed_seconds": 4.784
+    },
+    {
+      "label": "syntax",
+      "stderr_sha256": "e3fa785ed2b9b1830d8aa8dea489ed7f62501a033e99780aee956b89905b9ca8",
+      "stderr_bytes": 1631,
+      "exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 4.022
+    },
+    {
+      "label": "schema",
+      "stderr_sha256": "fe4f5bc48fd3f5c40687df591cbcf49ac30d694cd1086f166ad9c7d4ae20f681",
+      "stderr_bytes": 1642,
+      "exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsed_seconds": 4.086
+    }
+  ],
+  "process_observer": {
+    "exit_code": 0,
+    "live_generations": 1,
+    "original_generations_nonrunning": 1,
+    "owned_root_absent": true,
+    "no_daemon_exit_code_claim": true
+  },
+  "canonical_bun": {
+    "passed": 35,
+    "total": 35,
+    "cached": 35,
+    "seconds": 3.33
+  },
+  "test_sha256": "59d97be02895881ed6e5f8fbf4a8dba9daddf41cab28b26b9bccb74cea7a56b6",
+  "harness_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+  "accepted_harness_qualification": "specs/rust-m0r1-mcp-list-qualification.json",
+  "accepted_harness_qualification_sha256": "afb11c78cc64dc44f14dfbb24981cf9b9c033b7eea33405363010bf49240f623",
+  "archive_sha256": "0eaee928a0b8956c7baf5aec32eb0d6eb49ec09ea1962d2254298735551d6777",
+  "production_changes": false,
+  "shared_helpers_changed": false,
+  "limits": "Finite local/raw repeat/HTTP URL destination/syntax/schema reference only. Original standalone/server/file/directory variants remain partial M0.29. HTTPS, relative paths, read/fetch failures, other history types, platform/fullCLI/native parity open.",
+  "matrix_source_commit": "8148be3ecb5b2e78833c4dce9319b87363e0d4e8",
+  "matrix_before_sha256": "9cdf3fdef9d007ce45010095ae1c8a7100b70f2fa2bb7f54f8107805af92aa6b",
+  "reused_parser_case_ids": [
+    "accepted:m0l:session-import-missing-file",
+    "accepted:cli:help-session-import"
+  ],
+  "handler_reference": {
+    "profile": "five source CLI calls: local transfer, modified repeat, HTTP URL with destination, malformed JSON and invalid schema",
+    "whole_handler_accepted": false
+  },
+  "parameter_usage": {
+    "standalone": {
+      "exact_uses": [
+        "omitted: managed service"
+      ],
+      "complete": false
+    },
+    "server": {
+      "exact_uses": [
+        "omitted: managed service"
+      ],
+      "complete": false
+    },
+    "file": {
+      "exact_uses": [
+        "absolute valid raw JSON file",
+        "absolute modified duplicate file",
+        "loopback HTTP URL",
+        "absolute malformed JSON file",
+        "absolute schema-invalid file"
+      ],
+      "complete": false
+    },
+    "directory": {
+      "exact_uses": [
+        "omitted: cwd",
+        "explicit absolute owned destination"
+      ],
+      "complete": false
+    }
+  }
+}
