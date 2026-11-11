@@ -254,6 +254,15 @@
       "sha256": "f1218051fc49d6bfedde06ef8145cbf7cfc86018eb4ca0888325c8383d1e6cc6",
       "profile": "Finite source reload reference; final review CLEAR",
       "claims": "Three cases; explicit OLD-to-NEW after public activation, standalone selection/lifecycle, refused endpoint. Two original parameter residuals missing/partial M0.29; no wholecommand/native/platform acceptance. RUN09/MODELS06 M6.12 remain open."
+    },
+    {
+      "id": "stats",
+      "qualification": "specs/rust-m0r1-stats-qualification.json",
+      "artifact": "specs/rust-m0r1-stats-qualification.json",
+      "archive_member": null,
+      "sha256": "b2c4ca57f3d50ef5d31e591ff518e6ce5212d22183150b802ba168865d511ecd",
+      "profile": "Finite source stats reference; final review CLEAR",
+      "claims": "Ten cases; empty/four seeded JSON selections/four detail views/refused. Twelve original parameter residuals missing/partial M0.29; standalone and seeded default calendar text unproven. No wholecommand/native/platform acceptance. RUN09/MODELS06 M6.12 remain open."
     }
   ],
   "commands": [
@@ -1740,12 +1749,13 @@
         "accepted:m0l:stats-noninteger-limit",
         "accepted:cli:stats-inline-negative-days"
       ],
-      "accepted_handler_cases": [],
-      "missing_cases": [
+      "accepted_handler_cases": [
         "remaining:cli:stats:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.20",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-stats-qualification.json"
     },
     {
       "id": "cli:uninstall",
@@ -6254,7 +6264,15 @@
         "remaining:cli:stats:param:standalone"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.20"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.20",
+      "scope_status": "unproven",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/standalone"
+        }
+      ]
     },
     {
       "id": "cli:stats:param:server",
@@ -6274,12 +6292,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/54"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:stats:handler"
+      ],
       "missing_cases": [
         "remaining:cli:stats:param:server"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.20"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.20",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/server"
+        }
+      ]
     },
     {
       "id": "cli:stats:param:days",
@@ -6299,12 +6327,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/55"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:stats:handler"
+      ],
       "missing_cases": [
         "remaining:cli:stats:param:days"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.20"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.20",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/days"
+        }
+      ]
     },
     {
       "id": "cli:stats:param:year",
@@ -6324,12 +6362,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/56"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:stats:handler"
+      ],
       "missing_cases": [
         "remaining:cli:stats:param:year"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.20"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.20",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/year"
+        }
+      ]
     },
     {
       "id": "cli:stats:param:all",
@@ -6349,12 +6397,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/57"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:stats:handler"
+      ],
       "missing_cases": [
         "remaining:cli:stats:param:all"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.20"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.20",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/all"
+        }
+      ]
     },
     {
       "id": "cli:stats:param:project",
@@ -6374,12 +6432,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/58"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:stats:handler"
+      ],
       "missing_cases": [
         "remaining:cli:stats:param:project"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.20"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.20",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/project"
+        }
+      ]
     },
     {
       "id": "cli:stats:param:models",
@@ -6399,12 +6467,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/59"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:stats:handler"
+      ],
       "missing_cases": [
         "remaining:cli:stats:param:models"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.20"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.20",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/models"
+        }
+      ]
     },
     {
       "id": "cli:stats:param:tools",
@@ -6424,12 +6502,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/60"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:stats:handler"
+      ],
       "missing_cases": [
         "remaining:cli:stats:param:tools"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.20"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.20",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/tools"
+        }
+      ]
     },
     {
       "id": "cli:stats:param:cost",
@@ -6449,12 +6537,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/61"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:stats:handler"
+      ],
       "missing_cases": [
         "remaining:cli:stats:param:cost"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.20"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.20",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/cost"
+        }
+      ]
     },
     {
       "id": "cli:stats:param:full",
@@ -6474,12 +6572,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/62"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:stats:handler"
+      ],
       "missing_cases": [
         "remaining:cli:stats:param:full"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.20"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.20",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/full"
+        }
+      ]
     },
     {
       "id": "cli:stats:param:limit",
@@ -6499,12 +6607,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/63"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:stats:handler"
+      ],
       "missing_cases": [
         "remaining:cli:stats:param:limit"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.20"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.20",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/limit"
+        }
+      ]
     },
     {
       "id": "cli:stats:param:json",
@@ -6524,12 +6642,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/64"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:stats:handler"
+      ],
       "missing_cases": [
         "remaining:cli:stats:param:json"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.20"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.20",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/json"
+        }
+      ]
     },
     {
       "id": "cli:uninstall:param:keepConfig",
@@ -32715,7 +32843,7 @@
     },
     {
       "id": "remaining:cli:stats:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:stats",
       "owner_task": "M0.20",
@@ -32731,8 +32859,22 @@
       "inventory_ids": [
         "cli:stats"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/cases"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "stats",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/handler_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false
     },
     {
       "id": "remaining:cli:uninstall:handler",
@@ -36194,7 +36336,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:stats",
-      "owner_task": "M0.20",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode stats --standalone",
         "input_variants": [
@@ -36213,14 +36355,23 @@
         "cli:stats:param:standalone"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.20",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/standalone"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; standalone and seeded default calendar unproven",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:cli:stats:param:server",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:stats",
-      "owner_task": "M0.20",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode stats --server",
         "input_variants": [
@@ -36239,14 +36390,23 @@
         "cli:stats:param:server"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.20",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/server"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; standalone and seeded default calendar unproven",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:cli:stats:param:days",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:stats",
-      "owner_task": "M0.20",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode stats --days",
         "input_variants": [
@@ -36266,14 +36426,23 @@
         "cli:stats:param:days"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.20",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/days"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; standalone and seeded default calendar unproven",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:cli:stats:param:year",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:stats",
-      "owner_task": "M0.20",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode stats --year",
         "input_variants": [
@@ -36293,14 +36462,23 @@
         "cli:stats:param:year"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.20",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/year"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; standalone and seeded default calendar unproven",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:cli:stats:param:all",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:stats",
-      "owner_task": "M0.20",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode stats --all",
         "input_variants": [
@@ -36319,14 +36497,23 @@
         "cli:stats:param:all"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.20",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/all"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; standalone and seeded default calendar unproven",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:cli:stats:param:project",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:stats",
-      "owner_task": "M0.20",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode stats --project",
         "input_variants": [
@@ -36345,14 +36532,23 @@
         "cli:stats:param:project"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.20",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/project"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; standalone and seeded default calendar unproven",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:cli:stats:param:models",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:stats",
-      "owner_task": "M0.20",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode stats --models",
         "input_variants": [
@@ -36371,14 +36567,23 @@
         "cli:stats:param:models"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.20",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/models"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; standalone and seeded default calendar unproven",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:cli:stats:param:tools",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:stats",
-      "owner_task": "M0.20",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode stats --tools",
         "input_variants": [
@@ -36397,14 +36602,23 @@
         "cli:stats:param:tools"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.20",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/tools"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; standalone and seeded default calendar unproven",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:cli:stats:param:cost",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:stats",
-      "owner_task": "M0.20",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode stats --cost",
         "input_variants": [
@@ -36423,14 +36637,23 @@
         "cli:stats:param:cost"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.20",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/cost"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; standalone and seeded default calendar unproven",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:cli:stats:param:full",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:stats",
-      "owner_task": "M0.20",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode stats --full",
         "input_variants": [
@@ -36449,14 +36672,23 @@
         "cli:stats:param:full"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.20",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/full"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; standalone and seeded default calendar unproven",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:cli:stats:param:limit",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:stats",
-      "owner_task": "M0.20",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode stats --limit",
         "input_variants": [
@@ -36476,14 +36708,23 @@
         "cli:stats:param:limit"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.20",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/limit"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; standalone and seeded default calendar unproven",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:cli:stats:param:json",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:stats",
-      "owner_task": "M0.20",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode stats --json",
         "input_variants": [
@@ -36502,7 +36743,16 @@
         "cli:stats:param:json"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.20",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-stats-qualification.json",
+          "pointer": "/parameter_usage/json"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; standalone and seeded default calendar unproven",
+      "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
       "id": "remaining:cli:uninstall:param:keepConfig",
@@ -37185,8 +37435,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 805,
-    "missing_cases": 164,
+    "accepted_cases": 806,
+    "missing_cases": 163,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
