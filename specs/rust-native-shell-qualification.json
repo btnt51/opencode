@@ -1,0 +1,251 @@
+{
+  "task": "M4.05.a/b",
+  "task_ids": [
+    "M4.05.a",
+    "M4.05.b"
+  ],
+  "accepted": true,
+  "review": "CLEAR: BASH01–06, incremental UTF8 and original comparison; M4.05.a/b accepted",
+  "requirements": [
+    "BASH01",
+    "BASH02",
+    "BASH03",
+    "BASH04",
+    "BASH05",
+    "BASH06"
+  ],
+  "brief_version": "1.0.4",
+  "native": {
+    "unittest_passed": 1,
+    "unittest_total": 1,
+    "scenarios": 6,
+    "seconds": 41.206,
+    "provider_requests": 16,
+    "warning_free": true,
+    "split_UTF8_stream_matches_final_result": true,
+    "first_OUT_child_live_non_zombie": true,
+    "public_close_handles_and_readers_clean": true,
+    "cases": [
+      {
+        "case": "success",
+        "exit": 0,
+        "signal": null,
+        "timedOut": false,
+        "cancelled": false,
+        "truncated": false,
+        "stdout_bytes": 154,
+        "stdout_sha256": "6a3acf5345df333656a56f1e7e5ccf65b07c91981cc0222e4334b6d672ccbdb2",
+        "stderr_bytes": 131072,
+        "stderr_sha256": "8ba4c23e7330e251794950863926eb4f4ea97de92b24867f0150d961cc5503df",
+        "command_sha256": "65ee999c66aeaa5f3b9a645f6697c2a2a3105bf70493b26abf1887a1618deb74"
+      },
+      {
+        "case": "exit7",
+        "exit": 7,
+        "signal": null,
+        "timedOut": false,
+        "cancelled": false,
+        "truncated": false,
+        "stdout_bytes": 7,
+        "stdout_sha256": "be9351741a8155d01fd028d158546f1005e73ceeb0bb2d093335feac4144e450",
+        "stderr_bytes": 5,
+        "stderr_sha256": "51492d852679d7173ba2566254ed45ef8629aee91d6703dfc1226a4b9c042119",
+        "command_sha256": "1d454c26dbdfed3837d8565d251157766aba54b94b5a1e93d0c3d3e5c5d90f08"
+      },
+      {
+        "case": "crash",
+        "exit": null,
+        "signal": 11,
+        "timedOut": false,
+        "cancelled": false,
+        "truncated": false,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "command_sha256": "b45d70ffa6672f049872561a10339ac7b0895f09e8b7b881cd9a05f5a3c3ee0e"
+      },
+      {
+        "case": "timeout",
+        "exit": null,
+        "signal": 15,
+        "timedOut": true,
+        "cancelled": false,
+        "truncated": false,
+        "stdout_bytes": 6,
+        "stdout_sha256": "3dfa3fb239f56c778a1e9b33eb31328349edd155a95806dac4378904e88527e5",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "command_sha256": "f1b06166454b148d0fd78a9c6594a72d7e3b291da8f08a16ae9d3fcf3ab5213b"
+      },
+      {
+        "case": "cancel",
+        "exit": null,
+        "signal": 15,
+        "timedOut": false,
+        "cancelled": true,
+        "truncated": false,
+        "stdout_bytes": 6,
+        "stdout_sha256": "3dfa3fb239f56c778a1e9b33eb31328349edd155a95806dac4378904e88527e5",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "command_sha256": "f1b06166454b148d0fd78a9c6594a72d7e3b291da8f08a16ae9d3fcf3ab5213b"
+      },
+      {
+        "case": "disabled",
+        "policy": "none",
+        "shell_not_executed": true,
+        "next_text_succeeded": true
+      }
+    ]
+  },
+  "original": {
+    "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "paired_native_run": "native-shell-v104-r5",
+    "cases": [
+      {
+        "case": "success",
+        "passed": true,
+        "status": "exited",
+        "exit": 0,
+        "shell": "/usr/bin/bash",
+        "combined_bytes": 131226,
+        "combined_sha256": "d3f29e62e1ea49c4bba68d7330c2ec32b8deade48b86c463788dda63fd7333f9",
+        "combined_output_matches_native_components": true,
+        "marker_absent_after_3s": null,
+        "cancel_delete_status": null
+      },
+      {
+        "case": "exit7",
+        "passed": true,
+        "status": "exited",
+        "exit": 7,
+        "shell": "/usr/bin/bash",
+        "combined_bytes": 12,
+        "combined_sha256": "4f0efb45ef7f95bc0e1d1bb5deab8d374a9f1331d6f410c3ca4759c4603e6c84",
+        "combined_output_matches_native_components": true,
+        "marker_absent_after_3s": null,
+        "cancel_delete_status": null
+      },
+      {
+        "case": "crash",
+        "passed": true,
+        "status": "exited",
+        "exit": null,
+        "shell": "/usr/bin/bash",
+        "combined_bytes": 0,
+        "combined_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "combined_output_matches_native_components": true,
+        "marker_absent_after_3s": null,
+        "cancel_delete_status": null
+      },
+      {
+        "case": "timeout",
+        "passed": true,
+        "status": "timeout",
+        "exit": null,
+        "shell": "/usr/bin/bash",
+        "combined_bytes": 6,
+        "combined_sha256": "3dfa3fb239f56c778a1e9b33eb31328349edd155a95806dac4378904e88527e5",
+        "combined_output_matches_native_components": true,
+        "marker_absent_after_3s": true,
+        "cancel_delete_status": null
+      },
+      {
+        "case": "cancel",
+        "passed": true,
+        "status": null,
+        "exit": null,
+        "shell": "/usr/bin/bash",
+        "combined_bytes": 6,
+        "combined_sha256": "3dfa3fb239f56c778a1e9b33eb31328349edd155a95806dac4378904e88527e5",
+        "combined_output_matches_native_components": true,
+        "marker_absent_after_3s": true,
+        "cancel_delete_status": 204
+      }
+    ],
+    "helper_cleanup": true,
+    "owned_root_absent": true,
+    "health_identity_preserved": true,
+    "same_commands_and_environment": true,
+    "stream_difference": "Original captures combined stdout/stderr; Rust retains separate fields. Components and status semantics compared.",
+    "signal_difference": "Original Shell.Info has no exit value for SIGSEGV; native tool reports exit:null,signal:11.",
+    "same_final_native_run": "Original comparison uses identical commands/cwd/environment emitted by this final native run, with no root substitution."
+  },
+  "checks": {
+    "rust": [
+      {
+        "name": "cargo-fmt",
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 0.8785080810193904
+      },
+      {
+        "name": "cargo-clippy",
+        "argv": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--locked",
+          "--offline",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit": 0,
+        "seconds": 7.031724741042126
+      },
+      {
+        "name": "cargo-test",
+        "argv": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--offline"
+        ],
+        "exit": 0,
+        "seconds": 6.146401448990218
+      }
+    ],
+    "cargo_tests_passed": 36,
+    "existing_echo_cancel_coordinator_tests": 6,
+    "bun_tasks_passed": 35
+  },
+  "observer": {
+    "exit_code": 0,
+    "observed_generations": 12,
+    "all_observed_original_nonrunning": true,
+    "owned_native_temp_roots_absent": true,
+    "owned_root": "/home/btnt51/ai/opencode/rust/target/qualification/native-shell-v104-r5/tmp",
+    "observed_service_processes": 0,
+    "no_daemon_exitcode_claim": true
+  },
+  "binary_sha256": "72ec5ac7af5ca3a3b928f498a50f61a918b146d2dde31acbc6e93db9e341c5e7",
+  "sources": {
+    "rust/cli/src/agent.rs": "00287786f4c18105578272989603d2cab4350a72a6bc51ebeee59c8e4ceb568a",
+    "rust/cli/src/agent/logical.rs": "430541167cec321a9eaaa49c7c7032d209bf9039e40489acb9c688b0274e280a",
+    "rust/cli/src/agent/shell.rs": "1128089ead801da12982d8ccd12e6355a8111831b3aa3ae6e3a6981e3d98e543"
+  },
+  "test_sha256": "0b148e7dd9dfb590bfa82db3784e0a8edf82ecc74273ecf4eaf3ae0ecd360ca4",
+  "brief_sha256": {
+    "implementation": "4e195f9b5a9c92ad1ab2484fa446b721578f338c6b27aee8059cf63bc409ce5b",
+    "tester": "08e7ec5307ec63936bc3360021ecd8cddf33738e5c2374f8fdf146cc7fb3972a"
+  },
+  "evidence_policy": "Full runtime/provider/history/output/private snapshots retained under rust/target/qualification. Public report contains outcome fields/counts/hashes, not raw diagnostic or provider bodies.",
+  "limits": [
+    "Opt-in shell policy with logical accounting only; existing auto/none/echo policies and text-only TUI are preserved.",
+    "Foreground waits for command, valid Bash child syntax supported; separate background-job API unavailable.",
+    "stdin EOF, no interactive input.",
+    "Trusted-host subprocess/I/O boundary, not sandbox or protection against intentional parent signaling/global OOM.",
+    "M4.05 parent, full permission/TUI integration and remaining shell/resource/encoding variants remain open."
+  ],
+  "platform": "Linux arm64/glibc"
+}
