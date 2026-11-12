@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "task": "M0.24",
+  "accepted": false,
+  "status": "Consolidated public contract checked after rejected R1/R2; corrected independent test authoring underway",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "matrix_input_sha256": "83068b66a84396912cf33d1411f43bcb90c4ded29ce437b9eb16c87ff7605666",
+  "fixed_new_observations": 17,
+  "reuse_case": "accepted v1.5 A01 bare auth;88 accepted cases unchanged",
+  "new_observation_groups": {
+    "unknown_child": 1,
+    "password_contrasts": 3,
+    "env_account_mutations": 3,
+    "configuration_roots": 2,
+    "genuine_compiled_channels": 8
+  },
+  "proposed_acceptance_case_ids": [
+    "remaining:cli:auth:handler",
+    "remaining:cli:auth/list:handler",
+    "remaining:cli:auth/login:handler",
+    "remaining:cli:auth/logout:handler",
+    "remaining:cli:auth/switch:handler",
+    "profile:auth-config"
+  ],
+  "parameter_residuals": {
+    "case_ids": [
+      "remaining:cli:auth/list:param:standalone",
+      "remaining:cli:auth/list:param:server",
+      "remaining:cli:auth/list:param:format",
+      "remaining:cli:auth/login:param:standalone",
+      "remaining:cli:auth/login:param:server",
+      "remaining:cli:auth/login:param:target",
+      "remaining:cli:auth/login:param:method",
+      "remaining:cli:auth/login:param:answer",
+      "remaining:cli:auth/logout:param:standalone",
+      "remaining:cli:auth/logout:param:server",
+      "remaining:cli:auth/logout:param:target",
+      "remaining:cli:auth/logout:param:credential",
+      "remaining:cli:auth/switch:param:standalone",
+      "remaining:cli:auth/switch:param:server",
+      "remaining:cli:auth/switch:param:target",
+      "remaining:cli:auth/switch:param:credential"
+    ],
+    "proposed_owner_task": "M0.29",
+    "original_owner_task": "M0.24",
+    "status": "missing;all operations and input variants preserved"
+  },
+  "forbidden_claims": [
+    "native parity",
+    "whole CLI command acceptance",
+    "other platforms",
+    "provider protocol completion"
+  ],
+  "order": "Finish ALL M0, then M2, M3, M4; deferred M4 work preserved",
+  "contract_version": "1.0.3",
+  "rejected_runs": [
+    {
+      "run": "m0r1-auth-residual-v102-r1",
+      "reason": "Incorrect public location query",
+      "accepted": false,
+      "operator_cleanup_complete": true
+    },
+    {
+      "run": "m0r1-auth-residual-v102-r2",
+      "reason": "Coordinator public document used incorrect password aliases and conflicting projection example",
+      "accepted": false,
+      "operator_cleanup_complete": true
+    }
+  ]
+}
