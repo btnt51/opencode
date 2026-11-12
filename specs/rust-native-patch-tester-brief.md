@@ -1,0 +1,26 @@
+# M4.04 public tester brief v1.0.2
+
+PATCH01–06: twenty-one Native calls, twenty Original comparisons plus native-only none guard in rust-native-patch-public-corpus.md. Own ONLY /home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/e2e/tests/native-patch/test_patch.py. Plan first, await GO; runnable unittest, AST/static only. Root runs apps. No production/helper/other-test/source/diff/DB/private evidence inspection.
+
+Approved IMPORT/CALL ONLY Agent API documented in rust-native-jsonl-agent-api.md; never open/search/introspect its implementation. Public operation companion plus M2A02/04/07 and M3C03–04. Inputs ROOT_PATCH_RUST_BIN/BUN/HOST/PROJECT_DIR/ARTIFACT_DIR are absolute. Launch RUST_BIN agent --db FRESH_ABS_DB --directory PROJECT_DIR --base-url LOCAL/v1 --model gpt-native-patch --bun BUN --host HOST --step-accounting logical --restart-recovery managed --tool-policy patch --formatter-config ABS_CONFIG --max-steps 4 --timeout-ms 5000. Separate none agent/fresh DB WITHOUT formatter flag.
+
+Pooled patch agent/fresh sessions. Register cleanup on ACTUAL instance before start. Save actual close reply/exit/reap/elapsed/fallback/errors/pipes/readers; require natural close≤10s. Independent cleanup and finally evidence on failure; no EOF/disappearance acceptance. Invocation≤15s. Trusted owned project, no sandbox claim.
+
+Tool name patch, schema object properties patchText:string, required patchText, additionalProperties:false; execution ignores excess fields. Completion tool.completed has sessionID/itemID/callID/name/content/output/isError/metadata. Success output {applied:[{type:add|update|delete,resource,target:absolute}],files:[{file,patch,status:added|modified|deleted,additions,deletions}]}; move is update with destination resource/target. Preserve order/duplicates. metadata.files equals output.files. Content `Success. Updated the following files:` then LF-separated `A RESOURCE`, `M RESOURCE`, `D RESOURCE`, no final LF.
+
+Errors output {type:error,code,message}, content=message,isError:true. Codes INVALID_ARGUMENTS shape, INVALID_PATCH syntax, EMPTY_PATCH, PREPARATION_FAILED, APPLY_FAILED. Preparation leaves all unchanged; application can preserve declared earlier effects. Stable parser/context messages and failed operation/resource/completed suffix must match; OS detail retained and may differ.
+
+Diff BOM-free, four context lines/no-final-LF markers; headers absolute original source; file final resource. Common indentation may be removed from displayed payload; do not universally apply it to indented original. Verify independently expected bytes/counts/metadata. Root compares complete patches with original.
+
+Local OpenAI provider returns one exact patch call then PATCH_DONE/stop on matching tool continuation: exactly two requests. After errors fresh NEXT_DONE same session/process; choose latest user before retained tool history. Durable history and provider tool content/callID equal completion, no output/isError/metadata in provider messages. None guard follows documented PROVIDER_PROTOCOL behavior then fresh text succeeds. No keys/dotenv/external models.
+
+Incremental manifest original-comparison-inputs.json {version,resources,cases,cleanup}. Resources project/script/config/log/SHAs/inheritedEnvironment/configMap. Cases caseID/tool/arguments/resetRecipe {scopeRoot,files:{relative:UTF8text},directories:[relative],logReset}/expected/beforeScope/sessionID/itemID/actual {projectScope,logRows,toolResult,history,providerRequests,frames,events}. Snapshot ALL relative files/types/bytes(hex)/SHA incl unexpected children; log empty each case. Record observations BEFORE assertions and finally after exceptions; preserve original failure, mark unavailable data. Script/config outside reset root unchanged. Keep project for root comparison. Root independently resets original and drives registered session workflow, tools model gpt-native-patch/steps2/title disabled/owned permissions.
+
+
+Public execution details (same v1.0.2 contract): [local fixture operation](rust-native-patch-test-operation.md). Tester authors runnable Agent tests; only root executes applications.
+
+
+PATCH06 clarification v1.0.2 (unchanged contract): runnable21 required; AST-only limits tester execution. Recoverable patch errors persist correlated tool errors and continue PATCH_DONE then fresh NEXT_DONE. Case19 none PROVIDER_PROTOCOL is execution rejection: no tool completion/durable tool result/leaked content; NEXT_DONE has no invented tool result. Capture filesystem/log/result/history/frames independently and immediately, retaining unavailable facts without masking the first failure. Independently attempt and record actual Agent, provider/thread, environment and owned DB cleanup; earlier errors never skip later outcomes.
+
+
+PATCH01/PATCH04 amendment v1.0.2: existing shared normalization already matches Original; reuse it, no duplicate helper or production change unless runtime demonstrates mismatch. Post-apply reread includes deduplicated non-delete applied targets even if later removed; absence is APPLY_FAILED after mutation, preserving effects/completed suffix. Add exactly public cases20/21:21 Native/20 paired total, case19 remains native-only. Preserve correlated completions independently of resume success, including finally recovery from the current public event window.

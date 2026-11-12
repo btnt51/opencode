@@ -183,6 +183,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         "read",
         "search",
         "write",
+        "patch",
     ]
     .contains(&tool_policy)
     {
@@ -221,13 +222,13 @@ fn config(args: &[OsString]) -> Result<Config> {
         "logical" => true,
         _ => return Err("INVALID_ARGUMENTS"),
     };
-    if ["shell", "read", "search", "write"].contains(&tool_policy) && !logical {
+    if ["shell", "read", "search", "write", "patch"].contains(&tool_policy) && !logical {
         return Err("INVALID_ARGUMENTS");
     }
     let formatter = values
         .get("--formatter-config")
         .map(|path| {
-            if !logical || tool_policy != "write" {
+            if !logical || !["write", "patch"].contains(&tool_policy) {
                 return Err("INVALID_ARGUMENTS");
             }
             formatter::Profile::load(path)
@@ -994,6 +995,7 @@ async fn run(
 mod execution;
 mod formatter;
 mod logical;
+mod patch;
 mod read;
 mod search;
 mod shell;

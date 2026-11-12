@@ -35,22 +35,7 @@ pub(super) async fn execute(
         return Ok(mutate(name, args, directory));
     };
     let path = normalize(&Path::new(directory).join(input));
-    // Hold the same cooperating transaction through formatter execution and final reread.
-    type MutationLock = tokio::sync::Mutex<()>;
-    static LOCKS: OnceLock<Mutex<HashMap<PathBuf, Weak<MutationLock>>>> = OnceLock::new();
-    let lock = {
-        let mut locks = LOCKS.get_or_init(Mutex::default).lock().unwrap();
-        locks.retain(|_, lock| lock.strong_count() > 0);
-        match locks.get(&path).and_then(Weak::upgrade) {
-            Some(lock) => lock,
-            None => {
-                let lock = Arc::new(MutationLock::new(()));
-                locks.insert(path.clone(), Arc::downgrade(&lock));
-                lock
-            }
-        }
-    };
-    let _guard = lock.lock().await;
+    let _guards = lock_paths(std::slice::from_ref(&path)).await;
     let before = if formatter && name == "edit" {
         fs::read(&path).ok()
     } else {
@@ -91,6 +76,34 @@ pub(super) async fn execute(
         }
     }
     Ok(result)
+}
+
+pub(super) async fn lock_paths(paths: &[PathBuf]) -> Vec<tokio::sync::OwnedMutexGuard<()>> {
+    type MutationLock = tokio::sync::Mutex<()>;
+    static LOCKS: OnceLock<Mutex<HashMap<PathBuf, Weak<MutationLock>>>> = OnceLock::new();
+    let mut paths = paths.to_vec();
+    paths.sort();
+    paths.dedup();
+    let locks = {
+        let mut registry = LOCKS.get_or_init(Mutex::default).lock().unwrap();
+        registry.retain(|_, lock| lock.strong_count() > 0);
+        paths
+            .into_iter()
+            .map(|path| match registry.get(&path).and_then(Weak::upgrade) {
+                Some(lock) => lock,
+                None => {
+                    let lock = Arc::new(MutationLock::new(()));
+                    registry.insert(path, Arc::downgrade(&lock));
+                    lock
+                }
+            })
+            .collect::<Vec<_>>()
+    };
+    let mut guards = Vec::new();
+    for lock in locks {
+        guards.push(lock.lock_owned().await);
+    }
+    guards
 }
 
 fn mutate(name: &str, args: &Value, directory: &str) -> WriteResult {
@@ -227,7 +240,7 @@ fn mutate(name: &str, args: &Value, directory: &str) -> WriteResult {
     }
 }
 
-fn normalize(path: &Path) -> PathBuf {
+pub(super) fn normalize(path: &Path) -> PathBuf {
     let mut result = PathBuf::new();
     for part in path.components() {
         match part {
@@ -240,7 +253,7 @@ fn normalize(path: &Path) -> PathBuf {
     }
     result
 }
-fn with_bom(text: &str, bom: bool) -> String {
+pub(super) fn with_bom(text: &str, bom: bool) -> String {
     format!(
         "{}{}",
         if bom { "\u{feff}" } else { "" },
@@ -253,7 +266,7 @@ fn occurrences(source: &str, old: &str) -> Vec<(usize, usize)> {
         .map(|(start, value)| (start, start + value.len()))
         .collect()
 }
-fn normalize_char(value: char) -> char {
+pub(super) fn normalize_char(value: char) -> char {
     match value {
         '‘' | '’' | '‚' | '‛' => '\'',
         '“' | '”' | '„' | '‟' => '"',
@@ -471,7 +484,7 @@ fn diff_lines<'a>(before: &[&'a str], after: &[&'a str]) -> Vec<(char, &'a str)>
     }
     rows
 }
-fn file_diff(resource: &str, before: &str, after: &str) -> Value {
+pub(super) fn file_diff(resource: &str, before: &str, after: &str) -> Value {
     let before = before.split_inclusive('\n').collect::<Vec<_>>();
     let after = after.split_inclusive('\n').collect::<Vec<_>>();
     let rows = diff_lines(&before, &after);
