@@ -1,0 +1,453 @@
+{
+  "version": "1.0.0",
+  "requirements": [
+    "SHELLPERM01",
+    "SHELLPERM02",
+    "SHELLPERM03",
+    "SHELLPERM04",
+    "SHELLPERM05",
+    "SHELLPERM06"
+  ],
+  "counts": {
+    "tool_calls": 20,
+    "paired_original": 18,
+    "native_only_guards": 2
+  },
+  "fixture": {
+    "project_directories": [
+      "markers",
+      "sub dir"
+    ],
+    "external_directory": "ABS_EXTERNAL",
+    "symlinks": {
+      "outside-link": "ABS_EXTERNAL"
+    },
+    "reset": "Root resets declared marker files before each side; snapshots include unexpected additions"
+  },
+  "default_agent_rules": [
+    {
+      "action": "*",
+      "resource": "*",
+      "effect": "ask"
+    }
+  ],
+  "request": {
+    "action": "shell",
+    "metadata": "ABSENT",
+    "source": {
+      "type": "tool",
+      "messageID": "separate assistant opaque ID",
+      "id": "case.callID"
+    },
+    "order_and_duplicates": "preserved resources/save"
+  },
+  "cases": [
+    {
+      "case": 1,
+      "callID": "shperm01",
+      "arguments": {
+        "command": "printf 'A\\n' && printf 'B\\n' | cat; printf 'C\\n'"
+      },
+      "resources": [
+        "printf 'A\\n'",
+        "printf 'B\\n'",
+        "cat",
+        "printf 'C\\n'"
+      ],
+      "save": [
+        "printf *",
+        "printf *",
+        "cat *",
+        "printf *"
+      ],
+      "decision": "once",
+      "stdout": "A\nB\nC\n"
+    },
+    {
+      "case": 2,
+      "callID": "shperm02",
+      "arguments": {
+        "command": "printf '%s\\n' \"$(printf nested)\""
+      },
+      "resources": [
+        "printf '%s\\n' \"$(printf nested)\"",
+        "printf nested"
+      ],
+      "save": [
+        "printf *",
+        "printf *"
+      ],
+      "decision": "once",
+      "stdout": "nested\n"
+    },
+    {
+      "case": 3,
+      "callID": "shperm03",
+      "arguments": {
+        "command": "printf 'REDIR\\n' > markers/redirect.txt"
+      },
+      "resources": [
+        "printf 'REDIR\\n' > markers/redirect.txt"
+      ],
+      "save": [
+        "printf *"
+      ],
+      "decision": "once",
+      "stdout": "",
+      "file_after": {
+        "markers/redirect.txt": "REDIR\n"
+      }
+    },
+    {
+      "case": 4,
+      "callID": "shperm04",
+      "arguments": {
+        "command": "cat <<'EOF'\n$(not_a_command)\nEOF"
+      },
+      "resources": [
+        "cat <<'EOF'\n$(not_a_command)\nEOF"
+      ],
+      "save": [
+        "cat *"
+      ],
+      "decision": "once",
+      "stdout": "$(not_a_command)\n"
+    },
+    {
+      "case": 5,
+      "callID": "shperm05",
+      "arguments": {
+        "command": "export X=$(printf value); printf '%s\\n' \"$X\""
+      },
+      "resources": [
+        "printf value",
+        "printf '%s\\n' \"$X\""
+      ],
+      "save": [
+        "printf *",
+        "printf *"
+      ],
+      "decision": "once",
+      "stdout": "value\n"
+    },
+    {
+      "case": 6,
+      "callID": "shperm06",
+      "arguments": {
+        "command": "cd 'sub dir' && pwd"
+      },
+      "resources": [
+        "pwd"
+      ],
+      "save": [
+        "pwd *"
+      ],
+      "decision": "once",
+      "stdout_template": "ABS_PROJECT/sub dir\n"
+    },
+    {
+      "case": 7,
+      "callID": "shperm07",
+      "arguments": {
+        "command": "git --version"
+      },
+      "resources": [
+        "git --version"
+      ],
+      "save": [
+        "git --version *"
+      ],
+      "decision": "once",
+      "stdout_kind": "one git version line"
+    },
+    {
+      "case": 8,
+      "callID": "shperm08",
+      "arguments": {
+        "command": "printf 'REDIR\\n' > markers/redirect.txt"
+      },
+      "resources": [
+        "printf 'REDIR\\n' > markers/redirect.txt"
+      ],
+      "save": [
+        "printf *"
+      ],
+      "agentRules": [
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ],
+      "outcome": "unavailable",
+      "fresh_followup": true,
+      "no_child_or_effect": true
+    },
+    {
+      "case": 9,
+      "callID": "shperm09",
+      "arguments": {
+        "command": "printf 'DENY\\n' > markers/deny.txt; printf 'TAIL\\n'"
+      },
+      "resources": [
+        "printf 'DENY\\n' > markers/deny.txt",
+        "printf 'TAIL\\n'"
+      ],
+      "save": [
+        "printf *",
+        "printf *"
+      ],
+      "agentRules": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "allow"
+        }
+      ],
+      "sessionRules": [
+        {
+          "action": "shell",
+          "resource": "printf 'DENY\\n' > markers/deny.txt",
+          "effect": "deny"
+        }
+      ],
+      "outcome": "runtime_deny",
+      "no_child_or_effect": true
+    },
+    {
+      "case": 10,
+      "callID": "shperm10",
+      "arguments": {
+        "command": "printf 'A\\n' && printf 'B\\n' | cat; printf 'C\\n'"
+      },
+      "resources": [
+        "printf 'A\\n'",
+        "printf 'B\\n'",
+        "cat",
+        "printf 'C\\n'"
+      ],
+      "save": [
+        "printf *",
+        "printf *",
+        "cat *",
+        "printf *"
+      ],
+      "decision": "once",
+      "same_session_as": 1,
+      "stdout": "A\nB\nC\n",
+      "saved": []
+    },
+    {
+      "case": 11,
+      "callID": "shperm11",
+      "arguments": {
+        "command": "git --version"
+      },
+      "resources": [
+        "git --version"
+      ],
+      "save": [
+        "git --version *"
+      ],
+      "decision": "always",
+      "saved": [
+        {
+          "action": "shell",
+          "resource": "git --version *"
+        }
+      ],
+      "stdout_kind": "one git version line"
+    },
+    {
+      "case": 12,
+      "callID": "shperm12",
+      "arguments": {
+        "command": "git --version"
+      },
+      "resources": [
+        "git --version"
+      ],
+      "save": [
+        "git --version *"
+      ],
+      "restart_after": 11,
+      "new_session": true,
+      "no_ask": true,
+      "saved": [
+        {
+          "action": "shell",
+          "resource": "git --version *"
+        }
+      ],
+      "stdout_kind": "one git version line"
+    },
+    {
+      "case": 13,
+      "callID": "shperm13",
+      "arguments": {
+        "command": "printf 'FEEDBACK\\n' > markers/feedback.txt"
+      },
+      "resources": [
+        "printf 'FEEDBACK\\n' > markers/feedback.txt"
+      ],
+      "save": [
+        "printf *"
+      ],
+      "outcome": "feedback",
+      "no_child_or_effect": true,
+      "fresh_followup": true,
+      "feedback": "Use a narrower command"
+    },
+    {
+      "case": 14,
+      "callID": "shperm14",
+      "arguments": {
+        "command": "printf 'REJECT\\n' > markers/reject.txt"
+      },
+      "resources": [
+        "printf 'REJECT\\n' > markers/reject.txt"
+      ],
+      "save": [
+        "printf *"
+      ],
+      "outcome": "plain_reject",
+      "no_child_or_effect": true,
+      "fresh_followup": true
+    },
+    {
+      "case": 15,
+      "callID": "shperm15",
+      "arguments": {
+        "command": "printf 'WAIT\\n' > markers/wait.txt"
+      },
+      "resources": [
+        "printf 'WAIT\\n' > markers/wait.txt"
+      ],
+      "save": [
+        "printf *"
+      ],
+      "outcome": "interrupt_pending",
+      "no_child_or_effect": true,
+      "fresh_followup": true
+    },
+    {
+      "case": 16,
+      "callID": "shperm16",
+      "arguments": {
+        "command": "printf 'READY\\n'; (sleep 2; printf 'LATE\\n' > markers/late.txt) & wait"
+      },
+      "resources": [
+        "printf 'READY\\n'",
+        "sleep 2",
+        "printf 'LATE\\n' > markers/late.txt",
+        "wait"
+      ],
+      "save": [
+        "printf *",
+        "sleep *",
+        "printf *",
+        "wait *"
+      ],
+      "decision": "once",
+      "outcome": "interrupt_running",
+      "fresh_followup": true,
+      "late_marker_absent_after_seconds": 3
+    },
+    {
+      "case": 17,
+      "callID": "shperm17",
+      "arguments": {
+        "command": "printf 'AFTER_APPROVAL\\n'",
+        "timeout": 1000
+      },
+      "resources": [
+        "printf 'AFTER_APPROVAL\\n'"
+      ],
+      "save": [
+        "printf *"
+      ],
+      "decision": "once",
+      "hold_pending_seconds": 1.2,
+      "stdout": "AFTER_APPROVAL\n"
+    },
+    {
+      "case": 18,
+      "callID": "shperm18",
+      "arguments": {
+        "command": "printf 'CLOSE\\n' > markers/close.txt"
+      },
+      "resources": [
+        "printf 'CLOSE\\n' > markers/close.txt"
+      ],
+      "save": [
+        "printf *"
+      ],
+      "outcome": "close_pending",
+      "no_child_or_effect": true
+    },
+    {
+      "case": 19,
+      "callID": "shperm19",
+      "arguments": {
+        "command": "printf 'OUTSIDE\\n'",
+        "workdir": "ABS_EXTERNAL"
+      },
+      "resources": [],
+      "save": [],
+      "outcome": "external_guard",
+      "native_only": true,
+      "no_child_or_effect": true
+    },
+    {
+      "case": 20,
+      "callID": "shperm20",
+      "arguments": {
+        "command": "cd outside-link && printf 'OUTSIDE\\n'"
+      },
+      "resources": [],
+      "save": [],
+      "outcome": "external_guard",
+      "native_only": true,
+      "no_child_or_effect": true
+    }
+  ],
+  "errors": {
+    "unavailable": {
+      "native_code": "TOOL_UNAVAILABLE",
+      "model_type": "tool.execution",
+      "message": "No tool named \"shell\" is currently available. Please use a tool from the available tool list."
+    },
+    "runtime_deny": {
+      "native_code": "PERMISSION_DENIED",
+      "model_type": "permission.rejected",
+      "message": "Permission denied: shell",
+      "native_message": "Unable to execute command: COMPLETE_LITERAL_COMMAND"
+    },
+    "feedback": {
+      "native_code": "PERMISSION_CORRECTED",
+      "model_type": "tool.execution",
+      "message": "Unable to execute command: COMPLETE_LITERAL_COMMAND"
+    },
+    "plain_reject": {
+      "future_model_type": "aborted",
+      "message": "The user declined this tool call"
+    },
+    "interrupt_pending": {
+      "future_model_type": "aborted",
+      "message": "Tool execution interrupted"
+    },
+    "external_guard": {
+      "native_code": "EXTERNAL_DIRECTORY_UNSUPPORTED",
+      "model_type": "tool.execution",
+      "message": "External-directory shell execution is not supported by this permission profile"
+    }
+  },
+  "model_errors": "compact JSON STRING: {error:{type:TYPE,message:MESSAGE},content:[]}; compare exact completion/history/provider, except aborted have no ordinary continuation",
+  "native_error_output": "{type:error,code:CODE,message:MESSAGE}, isError:true; native denial/feedback leaf message includes complete command",
+  "limits": [
+    "c3 external_directory/worktree approval remains open",
+    "c2 guards cover supplied workdir/static directory targets only; no arbitrary file argument or dynamic directory detector",
+    "not sandbox; M4.08 separate",
+    "Source success combines streams; Native separate pipes retained"
+  ]
+}
