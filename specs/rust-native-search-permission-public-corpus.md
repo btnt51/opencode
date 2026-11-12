@@ -1,4 +1,4 @@
-# M4.07.c1 public corpus v1.0.1
+# M4.07.c1 public corpus v1.0.2
 
 SPERM01–06; exactly12flows/25toolcalls,23internal Original comparisons and2Native-only
 guards. No observed response may become an expected value. Root supplies persistent
@@ -125,3 +125,15 @@ model, baseURL and other recovery-bound configuration identities. Keep the same
 owned provider server/endpoint alive across Agent close/restart; update declared
 response routes as necessary. Changed-endpoint restart does not satisfy the flow.
 Preserve recovery mismatch protection, all12flows/25calls, cleanup and prior checks.
+
+
+## Amendment v1.0.2 — flow11 idle boundary
+
+After same-DB restart verifies no pending/saved request, call
+session.awaitIdle {sessionID:S} with one15s deadline; require {ok:true,result:null}
+before admitting fresh NEXT. Persist reply/timing. Then verify fresh item identity,
+its new provider request and NEXT_DONE. Original counterpart uses authenticated
+POST /api/experimental/session/S/wait ->204 before fresh admission.
+This synchronizes the fixture with existing managed recovery/default-steer semantics;
+it does not add recovery coverage, change root accounting or expand deadlines.
+All12flows/25calls and prior v101 assertions remain unchanged.

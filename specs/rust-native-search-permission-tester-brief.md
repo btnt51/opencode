@@ -1,4 +1,4 @@
-# M4.07.c1 public tester brief v1.0.1
+# M4.07.c1 public tester brief v1.0.3
 
 SPERM01–06: permission-aware search, whole-tool availability, exact pattern-based
 requests, decisions/persistence/lifecycle, provisional external guards. Mandatory
@@ -65,3 +65,28 @@ model, baseURL and other recovery-bound configuration identities. Keep the same
 owned provider server/endpoint alive across Agent close/restart; update declared
 response routes as necessary. Changed-endpoint restart does not satisfy the flow.
 Preserve recovery mismatch protection, all12flows/25calls, cleanup and prior checks.
+
+
+## Amendment v1.0.2 — flow11 idle boundary
+
+After same-DB restart verifies no pending/saved request, call
+session.awaitIdle {sessionID:S} with one15s deadline; require {ok:true,result:null}
+before admitting fresh NEXT. Persist reply/timing. Then verify fresh item identity,
+its new provider request and NEXT_DONE. Original counterpart uses authenticated
+POST /api/experimental/session/S/wait ->204 before fresh admission.
+This synchronizes the fixture with existing managed recovery/default-steer semantics;
+it does not add recovery coverage, change root accounting or expand deadlines.
+All12flows/25calls and prior v101 assertions remain unchanged.
+
+
+## Amendment v1.0.3 — Original observation transport
+
+Native expectations and tests remain unchanged. G omits path; its exact pending
+metadata is {"root":".","hidden":false,"limit":10}, with valid list/get responses.
+Coordinator-owned Original comparison may use authenticated permission.asked SSE
+when its list endpoint returns the recorded400 for omitted optional metadata.
+Subscribe and await server.connected before admission, match data by Session and
+source.id, then reply using data.id (not outer event ID) via real HTTP. Require
+empty pending list after settlement. Retain400 and event evidence separately;
+missing/disconnected event evidence cannot qualify. No arguments, counts, Native
+assertions, deadlines or ownership change.

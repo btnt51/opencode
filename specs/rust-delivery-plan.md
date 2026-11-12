@@ -63,7 +63,7 @@
 
 ## Текущая поставка и ближайшие атомарные задачи
 
-Родитель M4.07 частично выполнен: дочерние M4.07.a/b приняты.
+Родитель M4.07 частично выполнен: дочерние M4.07.a/b/c1 приняты.
 Следующий результат — M4.07.c: оставшиеся tool permission-границы.
 
 | ID | Результат | Условие приёмки |
@@ -88,8 +88,8 @@ M4.07.c выполняется тремя последовательными д�
 
 | ID | Конечный результат |
 | --- | --- |
-| M4.07.c1 — текущее | Permission pattern gates glob/grep: объявление доступных tools, allow/deny/ask до поиска, решения и lifecycle в пределах проекта |
-| M4.07.c2 | Parsed shell resources и permission gate до запуска команды; сохранить subprocess/process group/pipe isolation |
+| M4.07.c1 — принято | Permission pattern gates glob/grep: объявление доступных tools, allow/deny/ask до поиска, решения и lifecycle в пределах проекта |
+| M4.07.c2 — текущее | Parsed shell resources и permission gate до запуска команды; сохранить subprocess/process group/pipe isolation |
 | M4.07.c3 | external_directory и внешние пути native tools, соответствующие порядок запросов и эффекты на Original |
 
 Перед записью кода analyst фиксирует отдельные конечные briefs/corpus текущей
@@ -132,3 +132,10 @@ multi-file patch и проверенные partial effects.
 permission decisions для file tools и реальный pending/saved API. [M4.07.b](rust-native-form-status.md) принят:18 Native tests/14 paired groups,
 HTTP/SSE и реальная retention, финальные regression/checks/review CLEAR.
 Следующий атомарный результат — M4.07.c; родитель M4.07 частичный.
+
+
+[M4.07.c1 принят](rust-native-search-permission-status.md): Native14/14 tests,
+25 фактических calls, Original23 internal calls; два Native-only external guards.
+HTTP/SSE, affected regressions, Cargo36/Bun35 и final review CLEAR. Original
+pending-list serialization400 явно сохранён; authentic SSE observation не
+объявляет исправленной его HTTP schema. Следующая атомарная задача M4.07.c2.

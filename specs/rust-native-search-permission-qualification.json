@@ -1,0 +1,290 @@
+{
+  "task": "M4.07.c1",
+  "accepted": true,
+  "contract_version": "1.0.3",
+  "requirements": [
+    "SPERM01",
+    "SPERM02",
+    "SPERM03",
+    "SPERM04",
+    "SPERM05",
+    "SPERM06"
+  ],
+  "production_files": [
+    "rust/cli/src/agent.rs",
+    "rust/cli/src/agent/logical.rs",
+    "rust/cli/src/agent/search.rs"
+  ],
+  "checks": [
+    {
+      "name": "cargo-build",
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "opencode-rust",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 34.19145700702211
+    },
+    {
+      "name": "cargo-fmt",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 1.3815638920059428
+    },
+    {
+      "name": "cargo-clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 13.287882738979533
+    },
+    {
+      "name": "cargo-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 13.771001367014833
+    },
+    {
+      "name": "bridge-typecheck",
+      "argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "typecheck"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/bridge-host",
+      "exit": 0,
+      "seconds": 70.37627867999254
+    },
+    {
+      "name": "bun-check",
+      "argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "run",
+        "check"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree",
+      "exit": 0,
+      "seconds": 5.393865716003347
+    }
+  ],
+  "evidence": {
+    "native_http": {
+      "artifact": "native-search-permission-v100-r1/http-witness",
+      "passed": true,
+      "scope": "Declared R ask/once via normalserveHTTP/SSE"
+    },
+    "original_http": {
+      "artifact": "native-search-permission-v100-r1/http-witness/original",
+      "passed": true,
+      "comparisons": {
+        "pattern_request_exact": true,
+        "metadata_exact": true,
+        "no_search_before_once": true,
+        "successful_model_content_exact": true,
+        "output_metadata_exact_projection": true,
+        "model_tool_content_exact": true,
+        "filesystem_unchanged": true
+      },
+      "helper_cleanup": true,
+      "owned_root_absent": true
+    },
+    "trusted_search_regression": {
+      "artifact": "native-search-permission-v100-r1/search-regression",
+      "tests": 2,
+      "tool_invocations": 19,
+      "passed": true
+    },
+    "form_regression": {
+      "artifact": "native-search-permission-v100-r1/form-regression",
+      "tests": 2,
+      "passed": true
+    },
+    "main_r1": {
+      "artifact": "native-search-permission-v100-r1",
+      "tests": 14,
+      "failures": 4,
+      "errors": 2,
+      "accepted": false,
+      "notes": [
+        "Native leaf output vs model error content clarified v101",
+        "flow08 provider marker mismatch",
+        "interrupt15s ordinarySession, testused2s",
+        "restart changedURL correctlyrejected RECOVERY_CONFIG_MISMATCH",
+        "coverage/cleanup assertions requirecorrection"
+      ],
+      "observed_processes": 30,
+      "remaining_processes": []
+    },
+    "affected_v101": {
+      "artifact": "native-search-permission-v101-r2-focused",
+      "tests": 5,
+      "passed_flows": [
+        5,
+        7,
+        8,
+        10
+      ],
+      "failed_flow": 11,
+      "classification": "Fresh input steered ongoing managed recovery; clarified idle boundaryv102"
+    },
+    "affected_v102": {
+      "artifact": "native-search-permission-v102-r3-focused",
+      "tests": 1,
+      "passed": true
+    },
+    "permission_regression": {
+      "artifact": "native-search-permission-v100-r1/permission-regression",
+      "tests": 4,
+      "passed": true
+    },
+    "main_final_native": {
+      "artifact": "native-search-permission-v102-r4-final",
+      "tests": 14,
+      "seconds": 159.052,
+      "passed": true,
+      "unique_actual_tool_calls": 25,
+      "completion_event_calls": 22,
+      "interrupted_or_closed_calls": [
+        "c081",
+        "c101",
+        "c111"
+      ],
+      "provider_tool_message_observations": 56,
+      "provider_internal_field_leaks": [],
+      "strict_agent_close_receipts": 14,
+      "fixtures_identical": true,
+      "remaining_observed_processes": []
+    },
+    "original_main_r1": {
+      "artifact": "native-search-permission-v102-r4-final/original-main",
+      "passed": false,
+      "passed_flows": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "stop": "Original pending-list400 for omitted optional metadata; authentic SSE request matches Native; amendmentv103",
+      "helper_cleanup": true,
+      "owned_root_absent": true
+    },
+    "original_main_final": {
+      "artifact": "native-search-permission-v102-r4-final/original-main-r2",
+      "passed": true,
+      "internal_calls": 23,
+      "flows": 11,
+      "helper_cleanup": true,
+      "owned_root_absent": true,
+      "event_reader_stopped": true,
+      "original_list_serialization_limitation": true,
+      "sse_fallback_call_ids": [
+        "c061",
+        "c062",
+        "c071",
+        "c081",
+        "c090",
+        "c091",
+        "c092",
+        "c101"
+      ]
+    }
+  },
+  "next_after_c1": "M4.07.c2 parsed shell permissions",
+  "limits": [
+    "c3 external_directory/worktree parity",
+    "M4.08 sandbox",
+    "InteractivetoolTUI/fullplugincompat separate"
+  ],
+  "production_commit": "7a17009c48",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "native_executed_contract_version": "1.0.2",
+  "v103_scope": "Original event observation only; unchanged Native public requirements and test",
+  "provenance": {
+    "task": "M4.07.c1",
+    "brief_version": "1.0.2",
+    "binary_sha256": "af92bf6af6bc05275b2fc5d4f2eb2718ae55fdb0edac62ca8fd90456fefd69e3",
+    "test_sha256": "377b0bf89d37e6d4a29271bb4a4391977590ca03a3cdf44fd059d4500ee642af",
+    "test_transport_sha256": "ae98b48c53f3645ced56ee024f6b71e2f749ac98427414b6995f9b7b1081fa12",
+    "sources": {
+      "rust/cli/src/agent.rs": "928a3f5b56de4a6b4db539ea86608b0407c1bfd009c407296ac89a447afda5a9",
+      "rust/cli/src/agent/logical.rs": "6443b89d91140be3ba877eb8a4f40ed6e6d6f6776697b0dad21296e2ae103626",
+      "rust/cli/src/agent/search.rs": "21555ece44c84e42c0451592191bfce70eb32705e25868282652243e96376e16",
+      "rust/cli/src/agent/permission.rs": "c533e916d06e00da772249d9995fb0b544b86414a9897f9d74b7de63ae25e085"
+    },
+    "brief_sha256": {
+      "implementation": "38cb2a0bc304906abd19aa9aeb533fffb0723f1856ca8e97d86d179bcdccbd8e",
+      "tester": "6050fec7826a8dfb6a8078032f09612cda1f8a3af696582d4985d8ac4a8306b4"
+    },
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests/native-search-permission",
+      "-p",
+      "test_search_permission.py",
+      "-v"
+    ]
+  },
+  "evidence_sha256": {
+    "exit.json": "f57a855debaa744006006f03ddd3c612b464944f3eb88bc14bb8489c047bdf2e",
+    "unittest.log": "1430d974cccd2d764fda5ddebafcdc16096071fcce34836b1869301c95b11bdc",
+    "operation.json": "5379440e0f80e29b212dd0930d359378430a403c0247bef1a9c6e3cb9805bba8",
+    "coordinator-runtime-audit.json": "98dd4f7278aa2f5c44396b852d8318840a62c4c324e421e9d800e946f9e8aaf4",
+    "os-process-observations.json": "5e964963c439e73c68f3c5fd38e8b5e7554267869e8d4a2400c310ca4e1d7da5",
+    "observations/original-comparison-inputs.json": "ce853e0793317cb3e997b52004c2f1e3f9d2441cb8ba6c68fd04565c39486b69",
+    "original-main-r2/observations-private.json": "a2331817f458a941a59be59bcf305bab5deea07c057e1d313f06dd771714421f",
+    "original-main-r2/coordinator-operator.py": "73eb60843a2b78c6538ebecc2f6ee0e51fe7162c035c459dd8f724daa0407236",
+    "final-review.json": "4ded128296248f7647d367a73619cde770b80b42397d11763a6aedbcb9a412b6",
+    "owned-project-cleanup.json": "29ee5a9ecf83fdb35ba52a3aafaf4362890dbd9b0c19f6e660bb6dcdabc0f539"
+  },
+  "review": {
+    "result": "CLEAR",
+    "requirements": [
+      "SPERM01",
+      "SPERM02",
+      "SPERM03",
+      "SPERM04",
+      "SPERM05",
+      "SPERM06"
+    ],
+    "scope": "c1 only; final source/test/runtime evidence, Original SSE limitation disclosure",
+    "confirmed_blockers": [],
+    "reviewer": "formatter_review",
+    "applications_rerun": false
+  },
+  "owned_project_containers_removed": 4
+}

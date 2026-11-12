@@ -1,4 +1,4 @@
-# M4.07.c1 implementation brief v1.0.1
+# M4.07.c1 implementation brief v1.0.3
 
 SPERM01–06: genuine permission gates for native glob/grep. C HEAD6ef4059cfe;
 Original B pinned3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a. Parent M4.07 PARTIAL;
@@ -61,3 +61,28 @@ model, baseURL and other recovery-bound configuration identities. Keep the same
 owned provider server/endpoint alive across Agent close/restart; update declared
 response routes as necessary. Changed-endpoint restart does not satisfy the flow.
 Preserve recovery mismatch protection, all12flows/25calls, cleanup and prior checks.
+
+
+## Amendment v1.0.2 — flow11 idle boundary
+
+After same-DB restart verifies no pending/saved request, call
+session.awaitIdle {sessionID:S} with one15s deadline; require {ok:true,result:null}
+before admitting fresh NEXT. Persist reply/timing. Then verify fresh item identity,
+its new provider request and NEXT_DONE. Original counterpart uses authenticated
+POST /api/experimental/session/S/wait ->204 before fresh admission.
+This synchronizes the fixture with existing managed recovery/default-steer semantics;
+it does not add recovery coverage, change root accounting or expand deadlines.
+All12flows/25calls and prior v101 assertions remain unchanged.
+
+
+## Amendment v1.0.3 — Original pending-list serialization limitation
+
+Original comparison may obtain pending requests from authenticated permission.asked
+SSE only when the pending-list endpoint returns the recorded400 InvalidRequestError
+for omitted optional metadata. Preserve exact arguments; do not patch Original or
+add path. Subscribe GET /api/event, await server.connected before admission, match
+data by Session and source.id call ID, and reply using data.id through the real HTTP
+reply endpoint. After settlement require the valid empty pending list. Preserve400
+and event evidence separately. No Native change: list/get must return valid omitted
+optional fields. All23 internal calls remain; Original pending-list API parity is
+not established by this fallback. Missing/disconnected event evidence cannot qualify.
