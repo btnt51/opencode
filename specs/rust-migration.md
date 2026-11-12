@@ -7,10 +7,11 @@ Rust, затем сравнить тот же сценарий с оригина
 не завершает Rust-агента. [M4.01.a](rust-native-read-status.md) принят: native text/directory read;
 M4.01.b–e открыты. [M4.02](rust-native-search-status.md) принят: native glob/grep. [M4.03.a](rust-native-write-status.md) принят: native write/edit без форматтера.
 [M4.03.b](rust-native-formatter-status.md) принят: реальный formatter hook,10 Native/10 Original; родитель M4.03 закрыт.
-Следующий результат — M4.04 patch.
+[M4.04](rust-native-patch-status.md) принят:21 Native/20 Original, native multi-file patch.
+Следующий результат — M4.07 permission decisions/forms.
 
 [193 задачи M0–M8](rust-migration-tasks.md) сохраняют свои ID, статусы и полный
-объём обязательств. 33 принято, 63 частично, 97 открыты. Принят один крупный
+объём обязательств. 34 принято, 63 частично, 96 открыты. Принят один крупный
 этап M1; текстовый MVP не закрывает весь перенос. Серийный reference-аудит M0
 больше не является входным gate разработки. Нужные baseline-проверки выполняются
 в паре с конкретной Rust-функцией; итоговая полнота M0 остаётся gate переключения.
