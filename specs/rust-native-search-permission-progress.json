@@ -1,0 +1,170 @@
+{
+  "task": "M4.07.c1",
+  "accepted": false,
+  "contract_version": "1.0.1",
+  "requirements": [
+    "SPERM01",
+    "SPERM02",
+    "SPERM03",
+    "SPERM04",
+    "SPERM05",
+    "SPERM06"
+  ],
+  "implementation_parent": "6ef4059cfe",
+  "production_files": [
+    "rust/cli/src/agent.rs",
+    "rust/cli/src/agent/logical.rs",
+    "rust/cli/src/agent/search.rs"
+  ],
+  "expected_main_flows": 12,
+  "expected_main_tool_calls": 25,
+  "expected_original_internal_calls": 23,
+  "expected_native_only_external_guards": 2,
+  "checks": [
+    {
+      "name": "cargo-build",
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "opencode-rust",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 34.19145700702211
+    },
+    {
+      "name": "cargo-fmt",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 1.3815638920059428
+    },
+    {
+      "name": "cargo-clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 13.287882738979533
+    },
+    {
+      "name": "cargo-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 13.771001367014833
+    },
+    {
+      "name": "bridge-typecheck",
+      "argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "typecheck"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/bridge-host",
+      "exit": 0,
+      "seconds": 70.37627867999254
+    },
+    {
+      "name": "bun-check",
+      "argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "run",
+        "check"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree",
+      "exit": 0,
+      "seconds": 5.393865716003347
+    }
+  ],
+  "evidence": {
+    "native_http": {
+      "artifact": "native-search-permission-v100-r1/http-witness",
+      "passed": true,
+      "scope": "Declared R ask/once via normalserveHTTP/SSE"
+    },
+    "original_http": {
+      "artifact": "native-search-permission-v100-r1/http-witness/original",
+      "passed": true,
+      "comparisons": {
+        "pattern_request_exact": true,
+        "metadata_exact": true,
+        "no_search_before_once": true,
+        "successful_model_content_exact": true,
+        "output_metadata_exact_projection": true,
+        "model_tool_content_exact": true,
+        "filesystem_unchanged": true
+      },
+      "helper_cleanup": true,
+      "owned_root_absent": true
+    },
+    "trusted_search_regression": {
+      "artifact": "native-search-permission-v100-r1/search-regression",
+      "tests": 2,
+      "tool_invocations": 19,
+      "passed": true
+    },
+    "form_regression": {
+      "artifact": "native-search-permission-v100-r1/form-regression",
+      "tests": 2,
+      "passed": true
+    },
+    "main_r1": {
+      "artifact": "native-search-permission-v100-r1",
+      "tests": 14,
+      "failures": 4,
+      "errors": 2,
+      "accepted": false,
+      "notes": [
+        "Native leaf output vs model error content clarified v101",
+        "flow08 provider marker mismatch",
+        "interrupt15s ordinarySession, testused2s",
+        "restart changedURL correctlyrejected RECOVERY_CONFIG_MISMATCH",
+        "coverage/cleanup assertions requirecorrection"
+      ],
+      "observed_processes": 30,
+      "remaining_processes": []
+    }
+  },
+  "pending": [
+    "v101 tester correction: exactrequests/results/cleanup/unchangedrestartendpoint",
+    "Affected05/07/08/10/11 thenfull25Native",
+    "23Originalinternal calls",
+    "Permissionregression andfinalreview/acceptance"
+  ],
+  "next_after_c1": "M4.07.c2 parsed shell permissions",
+  "limits": [
+    "c3 external_directory/worktree parity",
+    "M4.08 sandbox",
+    "InteractivetoolTUI/fullplugincompat separate"
+  ],
+  "review": {
+    "production": "No confirmed defects in initial read-only review",
+    "test": "Consolidated blockers routed for correction; main not accepted"
+  }
+}
