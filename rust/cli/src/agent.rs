@@ -32,6 +32,7 @@ struct Config {
     tool_policy: String,
     search_binary: Option<String>,
     formatter: Option<formatter::Profile>,
+    permission: Option<permission::Profile>,
     managed: bool,
     recovery_max: u64,
     logical: bool,
@@ -97,6 +98,7 @@ fn config(args: &[OsString]) -> Result<Config> {
             "--tool-policy",
             "--search-binary",
             "--formatter-config",
+            "--permission-config",
             "--restart-recovery",
             "--recovery-max-attempts",
             "--step-accounting",
@@ -225,6 +227,15 @@ fn config(args: &[OsString]) -> Result<Config> {
     if ["shell", "read", "search", "write", "patch"].contains(&tool_policy) && !logical {
         return Err("INVALID_ARGUMENTS");
     }
+    let permission = values
+        .get("--permission-config")
+        .map(|path| {
+            if !logical || !["read", "write", "patch", "none"].contains(&tool_policy) {
+                return Err("INVALID_ARGUMENTS");
+            }
+            permission::Profile::load(path)
+        })
+        .transpose()?;
     let formatter = values
         .get("--formatter-config")
         .map(|path| {
@@ -268,6 +279,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         tool_policy: tool_policy.to_owned(),
         search_binary,
         formatter,
+        permission,
         managed,
         recovery_max,
         logical,
@@ -351,6 +363,9 @@ fn database(c: &Config) -> Result<Connection> {
     db.execute_batch("PRAGMA locking_mode=EXCLUSIVE; BEGIN EXCLUSIVE;")
         .map_err(|_| "DB_BUSY")?;
     db.execute_batch("CREATE TABLE IF NOT EXISTS plugin_selections(session TEXT PRIMARY KEY, selection TEXT NOT NULL); CREATE TABLE IF NOT EXISTS claims(session TEXT PRIMARY KEY, state TEXT NOT NULL); CREATE TABLE IF NOT EXISTS identity(directory TEXT NOT NULL); CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, history TEXT NOT NULL DEFAULT '[]', execution TEXT); CREATE TABLE IF NOT EXISTS items(id TEXT PRIMARY KEY, session TEXT NOT NULL, text TEXT NOT NULL, pending INTEGER NOT NULL); PRAGMA application_id=1295139121; PRAGMA user_version=1;").map_err(|_|"STORAGE_FAILED")?;
+    if c.permission.is_some() {
+        permission::initialize(&db)?;
+    }
     if c.instructions.is_some() {
         instructions::initialize(&db)?;
     }
@@ -469,6 +484,9 @@ fn policy(c: &Config) -> Value {
     }
     if let Some(profile) = &c.formatter {
         value["formatterConfig"] = profile.config.clone();
+    }
+    if let Some(profile) = &c.permission {
+        value["permissionConfig"] = json!({"projectID":profile.project,"agentRules":profile.rules});
     }
     value
 }
@@ -667,6 +685,7 @@ fn provider_messages(db: &Connection, session: &str, logical: bool) -> Result<Ve
                 "output",
                 "isError",
                 "metadata",
+                "status",
             ] {
                 message.remove(key);
             }
@@ -996,6 +1015,7 @@ mod execution;
 mod formatter;
 mod logical;
 mod patch;
+mod permission;
 mod read;
 mod search;
 mod shell;

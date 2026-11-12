@@ -65,6 +65,7 @@ pub(super) async fn execute(
     directory: &str,
     formatter: bool,
     bridge: &Arc<tokio::sync::Mutex<Bridge>>,
+    gate: &super::permission::Gate,
 ) -> Result<PatchResult> {
     let Some(text) = args
         .get("patchText")
@@ -102,11 +103,28 @@ pub(super) async fn execute(
             paths
         })
         .collect::<Vec<_>>();
+    for path in &locks {
+        gate.resource(path)?;
+    }
     let _guards = write::lock_paths(&locks).await;
     let prepared = match prepare(hunks, directory) {
         Ok(value) => value,
         Err(message) => return Ok(error("PREPARATION_FAILED", message)),
     };
+    let files = prepared
+        .iter()
+        .map(|change| patch_file(change, None))
+        .collect::<Vec<_>>();
+    let mut resources = Vec::new();
+    for change in &prepared {
+        for target in std::iter::once(&change.target).chain(change.destination.iter()) {
+            let resource = gate.resource(&target.path)?;
+            if !resources.contains(&resource) {
+                resources.push(resource);
+            }
+        }
+    }
+    gate.authorize("edit", resources.clone(), json!({"filepath":resources.join(", "),"files":files,"diff":files.iter().fold(String::new(), |mut diff, file| { diff.push_str(file["patch"].as_str().unwrap()); diff.push('\n'); diff })})).await?;
     let mut applied = Vec::new();
     for change in &prepared {
         let destination = change.final_target();

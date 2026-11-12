@@ -66,6 +66,7 @@ struct Subscriber {
 }
 struct State {
     token: String,
+    directory: String,
     tui: Option<tui_api::Api>,
     input: std::sync::mpsc::SyncSender<Vec<u8>>,
     pending: Mutex<HashMap<u64, Pending>>,
@@ -121,6 +122,12 @@ pub fn main(args: &[OsString]) -> ExitCode {
     {
         return invalid();
     }
+    let directory = agent_args
+        .chunks_exact(2)
+        .find(|pair| pair[0] == "--directory")
+        .unwrap()[1]
+        .to_string_lossy()
+        .into_owned();
     let tui = if tui {
         if !agent_args
             .chunks_exact(2)
@@ -203,7 +210,7 @@ pub fn main(args: &[OsString]) -> ExitCode {
                 let Ok(address) = listener.local_addr() else { return false };
                 let tui = match tui { Some(args) => match tui_api::Api::new(&args) { Ok(api) => Some(api), Err(_) => return false }, None => None };
                 let state = Arc::new(State {
-                    token, tui, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
+                    token, directory, tui, input: input.clone(), pending: Mutex::new(HashMap::new()), subscribers: Mutex::new(Vec::new()),
                     dispatch: Arc::new(Semaphore::new(10)), commands: Arc::new(Semaphore::new(16)),
                     stopping: std::sync::atomic::AtomicBool::new(false), failed: std::sync::atomic::AtomicBool::new(false), sequence: std::sync::atomic::AtomicU64::new(1),
                 });
@@ -312,7 +319,9 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
                 )
                 || matches!(
                     event.as_str(),
-                    "attempt.started"
+                    "permission.asked"
+                        | "permission.replied"
+                        | "attempt.started"
                         | "retry.scheduled"
                         | "text.delta"
                         | "tool.completed"

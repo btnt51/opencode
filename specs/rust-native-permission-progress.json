@@ -1,0 +1,241 @@
+{
+  "task": "M4.07.a",
+  "accepted": false,
+  "brief_version": "1.0.7",
+  "production_sha256": {
+    "rust/cli/src/agent.rs": "bee8b3603e472bf812ccc4b25b70fbbc2c2a615074841f024ae98e2b31074b50",
+    "rust/cli/src/agent/execution.rs": "9a19a69b6283a401ebf49a156fb684d4b4e23aec8de46631302eb29535fe58fe",
+    "rust/cli/src/agent/logical.rs": "261d90dac10fb6f3027303bd062d9b17aca7105b638a7c085d9a86a4d0032b23",
+    "rust/cli/src/agent/read.rs": "dedb1d2b3a0f7cd607abf4a142089b881b74a9bd7da665073bbf7d9b721fe1aa",
+    "rust/cli/src/agent/write.rs": "f423af0311e8bef753d4725db7f0233bb7b1e5d8bb69c9b2cb649bb34f30ac4c",
+    "rust/cli/src/agent/patch.rs": "725cdf0d77ee784be44ba216c4b918f6b5085201a768dd82bd1d7d1078a37db4",
+    "rust/cli/src/agent/permission.rs": "a21c6ed28d7d19c81fa7356d7d7b73f5e1accac0a342de5bf316b46e2381d9c4",
+    "rust/cli/src/serve.rs": "d0831b091d2a5afb6f53b3c83b29a26eca90f3d0e89d1d959040dca5be4e974e",
+    "rust/cli/src/tui_api.rs": "08a32fca5beab20cd42d04ae4f6e97b9cf2df2d378a761f2c6c5cd4df4f4ff76"
+  },
+  "binary_sha256": "0ff28a2833173fa2bda54f531809a5e39f95f7f8aefcf4bf282375924d8c2954",
+  "test_sha256": "57a0f95636b8b091d9a5f32c74b8f28f2121aa21857511bbbfe14e5561edc920",
+  "native_corpus": {
+    "tests": 16,
+    "exit": 0,
+    "qualification": "native-permission-v105-r6",
+    "binary_sha256": "30534045b602a54a6aab8f813a295bdc87962f1c58626a9c4c084d9a253403b8",
+    "reuse_scope": "Full16 atv105; later HTTP session-validation change covered TUI/HTTP; v107 only declined tool modelcontent changed and flow05 retested"
+  },
+  "final_http": {
+    "native": true,
+    "original": true,
+    "events_correlated": true,
+    "model_content_exact": true,
+    "qualification": "native-permission-v106-r7/http-flow16",
+    "tested_binary_sha256": "91ab8e92cf68807d81e6f61af55eb3b6aaa3aa4a8e9d44eab7611992489bb5d6",
+    "reuse_scope": "v107 only configured plain-reject durable modelcontent changed; unchanged routes/trusted tools/TUI branches retained with focused reject recheck"
+  },
+  "final_tui": {
+    "tests": 10,
+    "exit": 0,
+    "cleanup_proxy_exception_logged": true,
+    "tested_binary_sha256": "91ab8e92cf68807d81e6f61af55eb3b6aaa3aa4a8e9d44eab7611992489bb5d6",
+    "reuse_scope": "v107 only configured plain-reject durable modelcontent changed; unchanged routes/trusted tools/TUI branches retained with focused reject recheck"
+  },
+  "file_regressions": {
+    "binary_sha256": "91ab8e92cf68807d81e6f61af55eb3b6aaa3aa4a8e9d44eab7611992489bb5d6",
+    "suites": [
+      {
+        "suite": "read",
+        "argv": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests/native-read",
+          "-p",
+          "test_read.py",
+          "-v"
+        ],
+        "owned_container": "/tmp/opencode-permission-regress-read-2e6vybiu",
+        "project_directory": "/tmp/opencode-permission-regress-read-2e6vybiu/project",
+        "test_sha256": "04a384643cd63f5c50d4ebc7e08d431d438b707ceef560daabec0d2d905d3a37",
+        "pid": 1047044,
+        "exit": 0,
+        "seconds": 237.30492947500898,
+        "owned_container_removed": true
+      },
+      {
+        "suite": "write",
+        "argv": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests/native-write",
+          "-p",
+          "test_write.py",
+          "-v"
+        ],
+        "owned_container": "/tmp/opencode-permission-regress-write-8p87kf96",
+        "project_directory": "/tmp/opencode-permission-regress-write-8p87kf96/project",
+        "test_sha256": "b3df06a7cafa64c5930f260c58d77f0471564ec1e49e7e86b0d8eeeb1128cb6f",
+        "pid": 1047760,
+        "exit": 0,
+        "seconds": 32.71552538400283,
+        "owned_container_removed": true
+      },
+      {
+        "suite": "patch",
+        "argv": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests/native-patch",
+          "-p",
+          "test_patch.py",
+          "-v"
+        ],
+        "owned_container": "/tmp/opencode-permission-regress-patch-gr44t65c",
+        "project_directory": "/tmp/opencode-permission-regress-patch-gr44t65c/project",
+        "test_sha256": "7f7b9c4ee0accee29cb13a750b9526967b11a4601e37eacd34770b9751928af7",
+        "pid": 1047956,
+        "exit": 0,
+        "seconds": 46.787497776036616,
+        "owned_container_removed": true
+      },
+      {
+        "suite": "formatter",
+        "argv": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests/native-formatter",
+          "-p",
+          "test_formatter.py",
+          "-v"
+        ],
+        "owned_container": "/tmp/opencode-permission-regress-formatter-2md7ey96",
+        "project_directory": "/tmp/opencode-permission-regress-formatter-2md7ey96/project",
+        "test_sha256": "a16bc5d45535a2fdc5df0ca1054610cd8aa2110f9bd8cb25a1236dacfb268a31",
+        "pid": 1048241,
+        "exit": 0,
+        "seconds": 14.203341189015191,
+        "owned_container_removed": true
+      }
+    ],
+    "tested_binary_sha256": "91ab8e92cf68807d81e6f61af55eb3b6aaa3aa4a8e9d44eab7611992489bb5d6",
+    "reuse_scope": "v107 only configured plain-reject durable modelcontent changed; unchanged routes/trusted tools/TUI branches retained with focused reject recheck"
+  },
+  "rust_checks": [
+    {
+      "name": "cargo-fmt",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 1.0782651709741913
+    },
+    {
+      "name": "cargo-clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "seconds": 11.603573442029301
+    },
+    {
+      "name": "cargo-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline"
+      ],
+      "exit": 0,
+      "seconds": 9.333655556023587
+    }
+  ],
+  "bun_check": {
+    "argv": [
+      "/home/btnt51/.bun/bin/bun",
+      "run",
+      "check"
+    ],
+    "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree",
+    "exit": 0,
+    "seconds": 14.091263911977876
+  },
+  "review": {
+    "v105": "CLEAR",
+    "v106": "CLEAR",
+    "scope": "Affected canonical errors and session validation; previous full permission review retained",
+    "v107": "CLEAR"
+  },
+  "original_compared_ids": [
+    "PERM01",
+    "PERM02",
+    "PERM03",
+    "PERM04",
+    "PERM05",
+    "PERM06",
+    "PERM14",
+    "PERM16",
+    "PERM17"
+  ],
+  "original_comparison_limit": "core interactions of1/2/3/6/14 plus read/edit/plain-reject+NEXT and HTTP; not full17flow acceptance",
+  "remaining_original_ids": [
+    "PERM07",
+    "PERM08",
+    "PERM09",
+    "PERM10",
+    "PERM11",
+    "PERM12",
+    "PERM13",
+    "PERM15"
+  ],
+  "remaining_followups": [
+    "PERM06 NEXT and applicable supplementary controls"
+  ],
+  "retained_failure": "First read regression READY10s timedout with concurrent apps; isolated retry passed unchanged test/deadline",
+  "parent_status": "open; no accepted child yet",
+  "affected_native_retest": {
+    "case": "PERM05",
+    "tests": 1,
+    "exit": 0,
+    "qualification": "native-permission-v107-r8",
+    "binary_sha256": "0ff28a2833173fa2bda54f531809a5e39f95f7f8aefcf4bf282375924d8c2954"
+  },
+  "affected_original_retest": {
+    "case": "PERM05",
+    "passed": true,
+    "qualification": "native-permission-v107-original-reject-r2",
+    "checks": {
+      "aborted": true,
+      "no_ordinary_continuation": true,
+      "pending_empty": true,
+      "unchanged_after_reject": true,
+      "next_done": true,
+      "next_model_tool_content_exact": true
+    }
+  }
+}

@@ -642,6 +642,10 @@ impl Engine {
     }
     async fn command(&mut self, r: &Value, id: Value, public_id: Value) -> Result<Option<Value>> {
         let op = r["op"].as_str().ok_or("INVALID_REQUEST")?;
+        if op.starts_with("permission.") || op.starts_with("session.permission.") {
+            return permission::control(&self.adapter.c, &self.adapter.db.lock().unwrap(), r)
+                .map(Some);
+        }
         if op == "session.execution.active" {
             return Ok(Some(json!(self.coordinator.active().await)));
         }
@@ -650,6 +654,14 @@ impl Engine {
         }
         let s = r["sessionID"].as_str().unwrap();
         if op == "session.create" {
+            if let Some(rules) = r.get("permissions") {
+                if self.adapter.c.permission.is_none() {
+                    return Err("PERMISSION_DISABLED");
+                }
+                if !permission::valid_rules(rules) {
+                    return Err("INVALID_REQUEST");
+                }
+            }
             let selected = match r.get("plugins") {
                 Some(value) => validate_selection(value)?,
                 None => self.adapter.c.plugins.clone(),
@@ -683,6 +695,19 @@ impl Engine {
                         params![s, selected.to_string()],
                     )
                     .map_err(|_| "STORAGE_FAILED")?;
+                    if self.adapter.c.permission.is_some() {
+                        db.execute(
+                            "INSERT INTO session_permission VALUES (?,?)",
+                            params![
+                                s,
+                                r.get("permissions")
+                                    .cloned()
+                                    .unwrap_or(json!([]))
+                                    .to_string()
+                            ],
+                        )
+                        .map_err(|_| "STORAGE_FAILED")?;
+                    }
                     db.execute_batch("RELEASE create_session;")
                         .map_err(|_| "STORAGE_FAILED")
                 })();
@@ -1001,6 +1026,9 @@ impl Engine {
         Ok(Some(Value::Null))
     }
     async fn shutdown(&mut self) -> Result<()> {
+        if let Some(profile) = &self.adapter.c.permission {
+            profile.close();
+        }
         // A run refused by a stopping owner has not yet registered a new period.
         // Relinquish those waiters before shutdown so they cannot start fresh work.
         for wait in self

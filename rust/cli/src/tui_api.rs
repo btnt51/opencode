@@ -217,7 +217,7 @@ fn reply(status: u16, value: Value) -> Response<Body> {
 fn failure(status: u16, message: &str) -> Response<Body> {
     reply(status, json!({"message":message}))
 }
-async fn rpc(state: &Arc<State>, mut value: Value) -> Result<Value, u16> {
+async fn rpc_frame(state: &Arc<State>, mut value: Value) -> Result<Value, u16> {
     let private = state.sequence.fetch_add(1, Ordering::SeqCst);
     value["id"] = json!(private);
     let permit = state
@@ -252,15 +252,21 @@ async fn rpc(state: &Arc<State>, mut value: Value) -> Result<Value, u16> {
         .map_err(|_| 503u16)?;
     let result = receive.await.map_err(|_| 503u16)?;
     let result: Value = serde_json::from_str(&result.compact()).map_err(|_| 503u16)?;
+    Ok(result)
+}
+async fn rpc(state: &Arc<State>, value: Value) -> Result<Value, u16> {
+    let result = rpc_frame(state, value).await?;
     if result["ok"] == true {
         return Ok(result["result"].clone());
     }
     Err(match result["error"]["code"].as_str().unwrap_or("") {
-        "NOT_FOUND" => 404,
+        "NOT_FOUND" | "PERMISSION_NOT_FOUND" => 404,
+        "PERMISSION_DISABLED" => 501,
         "CONFLICT" | "BUSY" => 409,
         _ => 400,
     })
 }
+
 fn projection_rows(db: &Connection, sql: &str, sid: &str) -> Result<Vec<Value>, ()> {
     let mut statement = db.prepare(sql).map_err(|_| ())?;
     let rows = statement
@@ -425,7 +431,7 @@ pub(super) async fn handle(state: Arc<State>, request: Request<Incoming>) -> Res
 
 async fn handle_request(state: Arc<State>, request: Request<Incoming>) -> Response<Body> {
     let Some(api) = &state.tui else {
-        return failure(404, "Not found");
+        return normal_permissions(state.clone(), request).await;
     };
     if request.headers().get_all("authorization").iter().count() != 1
         || request
@@ -487,8 +493,149 @@ async fn handle_request(state: Arc<State>, request: Request<Incoming>) -> Respon
     } else {
         Value::Null
     };
+    if permission_path(&path) {
+        return permission_route(&state, &method, &path, &query, body).await;
+    }
     route_api(&state, api, &method, &path, &query, body).await
 }
+fn permission_path(path: &str) -> bool {
+    path.starts_with("/api/permission/")
+        || path
+            .strip_prefix("/api/session/")
+            .is_some_and(|path| path.split('/').nth(1) == Some("permission"))
+}
+async fn normal_permissions(state: Arc<State>, request: Request<Incoming>) -> Response<Body> {
+    let path = request.uri().path().to_owned();
+    if !permission_path(&path) {
+        return failure(404, "Not found");
+    }
+    if request.headers().get_all("authorization").iter().count() != 1
+        || request
+            .headers()
+            .get("authorization")
+            .and_then(|value| value.to_str().ok())
+            != Some(format!("Bearer {}", state.token).as_str())
+    {
+        return failure(401, "Unauthorized");
+    }
+    if request.headers().contains_key("origin") {
+        return failure(403, "Forbidden");
+    }
+    let query = request.uri().query().unwrap_or("").to_owned();
+    let method = request.method().as_str().to_owned();
+    let body = if method == "POST" {
+        match request.into_body().collect().await {
+            Ok(body) => {
+                let bytes = body.to_bytes();
+                if bytes.len() > 1048576 {
+                    return failure(400, "Invalid input");
+                }
+                match serde_json::from_slice::<Value>(&bytes) {
+                    Ok(value) if value.is_object() => value,
+                    _ => return failure(400, "Invalid input"),
+                }
+            }
+            _ => return failure(400, "Invalid input"),
+        }
+    } else {
+        Value::Null
+    };
+    permission_route(&state, &method, &path, &query, body).await
+}
+async fn permission_route(
+    state: &Arc<State>,
+    method: &str,
+    path: &str,
+    query: &str,
+    body: Value,
+) -> Response<Body> {
+    let query = reqwest::Url::parse(&format!("http://localhost/?{query}")).unwrap();
+    if query
+        .query_pairs()
+        .any(|(key, value)| key == "location[directory]" && value != state.directory)
+    {
+        return failure(400, "Unsupported location");
+    }
+    let mut operation = if path == "/api/permission/request" && method == "GET" {
+        json!({"op":"permission.request.list"})
+    } else if path == "/api/permission/saved" && method == "GET" {
+        let mut operation = json!({"op":"permission.saved.list"});
+        if let Some((_, value)) = query.query_pairs().find(|(key, _)| key == "projectID") {
+            operation["projectID"] = json!(value);
+        }
+        operation
+    } else if let Some(id) = path
+        .strip_prefix("/api/permission/saved/")
+        .filter(|_| method == "DELETE")
+    {
+        json!({"op":"permission.saved.remove","savedID":id})
+    } else if let Some(path) = path.strip_prefix("/api/session/") {
+        let parts = path.split('/').collect::<Vec<_>>();
+        let op = match (method, parts.as_slice()) {
+            ("GET", [_, "permission"]) => "session.permission.list",
+            ("POST", [_, "permission"]) => "session.permission.create",
+            ("GET", [_, "permission", _]) => "session.permission.get",
+            ("POST", [_, "permission", _, "reply"]) => "session.permission.reply",
+            _ => return failure(404, "Not found"),
+        };
+        if op == "session.permission.list" {
+            if let Err(status) =
+                rpc(state, json!({"op":"session.history","sessionID":parts[0]})).await
+            {
+                return failure(status, "Unknown session");
+            }
+        }
+        let mut operation = if body.is_object() { body } else { json!({}) };
+        operation["op"] = json!(op);
+        operation["sessionID"] = json!(parts[0]);
+        if let Some(id) = parts.get(2) {
+            operation["requestID"] = json!(id);
+        }
+        operation
+    } else {
+        return failure(404, "Not found");
+    };
+    let no_content = operation["op"] == "permission.saved.remove"
+        || operation["op"] == "session.permission.reply";
+    operation.as_object_mut().unwrap().remove("id");
+    match rpc_frame(state, operation).await {
+        Ok(result) if result["ok"] == true => {
+            if no_content {
+                return reply(204, Value::Null);
+            }
+            if path == "/api/permission/request" {
+                return reply(
+                    200,
+                    json!({"location":{"directory":state.directory},"data":result["result"]}),
+                );
+            }
+            reply(200, json!({"data":result["result"]}))
+        }
+        Ok(result) => {
+            let code = result["error"]["code"]
+                .as_str()
+                .unwrap_or("INVALID_REQUEST");
+            if code == "PERMISSION_NOT_FOUND" {
+                return reply(
+                    404,
+                    json!({"_tag":"PermissionNotFoundError","requestID":path.split('/').rev().find(|part| *part != "reply").unwrap_or(""),"message":format!("Permission request not found: {}", path.split('/').rev().find(|part| *part != "reply").unwrap_or(""))}),
+                );
+            }
+            reply(
+                if code == "PERMISSION_DISABLED" {
+                    501
+                } else if code == "NOT_FOUND" {
+                    404
+                } else {
+                    400
+                },
+                json!({"error":{"code":code,"message":code}}),
+            )
+        }
+        Err(status) => failure(status, "Permission service unavailable"),
+    }
+}
+
 async fn route_api(
     state: &Arc<State>,
     api: &Api,
@@ -528,8 +675,7 @@ async fn route_api(
             | "/api/skill"
             | "/api/shell"
             | "/api/websearch/provider"
-            | "/api/form"
-            | "/api/permission/request" => Some(json!({"location":location,"data":[]})),
+            | "/api/form" => Some(json!({"location":location,"data":[]})),
             _ => None,
         };
         if let Some(value) = value {
@@ -584,11 +730,21 @@ async fn session_route(
             Some(_) => return failure(400, "Invalid session ID"),
             None => api.id("ses"),
         };
+        let mut request = json!({"op":"session.create","sessionID":sid});
+        if let Some(rules) = body.get("permissions") {
+            request["permissions"] = rules.clone();
+        }
+        if let Err(status) = rpc(state, request).await {
+            if status == 501 {
+                return reply(
+                    501,
+                    json!({"error":{"code":"PERMISSION_DISABLED","message":"PERMISSION_DISABLED"}}),
+                );
+            }
+            return failure(status, "Session creation failed");
+        }
         if let Some(session) = api.session(&sid) {
             return reply(200, json!({"data":session}));
-        }
-        if let Err(status) = rpc(state, json!({"op":"session.create","sessionID":sid})).await {
-            return failure(status, "Session creation failed");
         }
         let mut session = json!({"id":sid,"projectID":"prj_rust","agent":"rust","model":api.model(),"cost":0,"tokens":tokens(),"time":{"created":now(),"updated":now()},"location":{"directory":api.directory},"title":body["title"]});
         if body.get("title").is_none() {
@@ -677,9 +833,7 @@ async fn session_route(
             reply(204, Value::Null)
         }
         ("POST", "view") => reply(204, Value::Null),
-        ("GET", "form") | ("GET", "terminal") | ("GET", "permission") => {
-            reply(200, json!({"data":[]}))
-        }
+        ("GET", "form") | ("GET", "terminal") => reply(200, json!({"data":[]})),
         ("GET", "message") => {
             let params = reqwest::Url::parse(&format!("http://localhost/?{query}")).unwrap();
             let order = params.query_pairs().find(|(key, _)| key == "order");

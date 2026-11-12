@@ -267,6 +267,86 @@ fn restore(saved: &Value, c: &Config, s: &str, step: u64, physical: u64, resume:
     }
 }
 impl Native {
+    fn model_error(&self, kind: &str, message: String) -> String {
+        if self.c.permission.is_none() {
+            return message;
+        }
+        // Keep this model-facing error string in the source's canonical key order.
+        format!(
+            r#"{{"error":{{"type":{},"message":{}}},"content":[]}}"#,
+            json!(kind),
+            json!(message)
+        )
+    }
+    fn permission_failure(
+        &mut self,
+        code: &'static str,
+        name: &str,
+        args: &Value,
+        call: &Value,
+        input: &AttemptInput,
+    ) -> Result<bool> {
+        if ["PERMISSION_DECLINED", "INTERRUPTED"].contains(&code) {
+            let message = if code == "PERMISSION_DECLINED" {
+                "The user declined this tool call"
+            } else {
+                "The tool call was interrupted"
+            };
+            let content = if code == "PERMISSION_DECLINED" {
+                self.model_error("aborted", message.to_owned())
+            } else {
+                message.to_owned()
+            };
+            self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"status":"aborted","error":{"type":"aborted","code":code,"message":message}}));
+            let calls = self
+                .messages
+                .first()
+                .and_then(|message| message["tool_calls"].as_array())
+                .cloned()
+                .unwrap_or_default();
+            for call in calls {
+                if self.messages.iter().any(|message| {
+                    message["role"] == "tool" && message["tool_call_id"] == call["id"]
+                }) {
+                    continue;
+                }
+                self.messages.push(json!({"role":"tool","name":call["function"]["name"],"tool_call_id":call["id"],"content":content,"status":"aborted","error":{"type":"aborted","code":code,"message":message}}));
+            }
+            append(
+                &self.db.lock().unwrap(),
+                &self.session,
+                self.messages.clone(),
+            )?;
+            emit(
+                json!({"event":"tool.aborted","sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":name,"message":message}),
+            );
+            self.messages.clear();
+            self.tool_completions.clear();
+            return Err("INTERRUPTED");
+        }
+        if !["PERMISSION_DENIED", "PERMISSION_CORRECTED"].contains(&code) {
+            return Ok(false);
+        }
+        let message = if name == "patch" {
+            "Unable to apply patch".to_owned()
+        } else {
+            format!("Unable to {name} {}", args["path"].as_str().unwrap_or(""))
+        };
+        let content = if code == "PERMISSION_DENIED" {
+            self.model_error(
+                "permission.rejected",
+                format!(
+                    "Permission denied: {}",
+                    if name == "read" { "read" } else { "edit" }
+                ),
+            )
+        } else {
+            self.model_error("tool.execution", message.clone())
+        };
+        self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"output":{"type":"error","code":code,"message":message},"isError":true}));
+        self.tool_completions.push(self.messages.len() - 1);
+        Ok(true)
+    }
     async fn settle(
         &mut self,
         span: (String, Vec<Value>),
@@ -318,6 +398,13 @@ impl Native {
             if call["function"]["name"] != name || call["id"].as_str().is_none_or(str::is_empty) {
                 return Err("PROVIDER_PROTOCOL");
             }
+            let gate = super::permission::Gate {
+                config: self.c.clone(),
+                db: self.db.clone(),
+                session: self.session.clone(),
+                source: json!({"type":"tool","messageID":input.assistant_id,"id":call["id"]}),
+                cancel: cancel.clone(),
+            };
             if name == "patch" {
                 let args = call["function"]["arguments"]
                     .as_str()
@@ -328,9 +415,24 @@ impl Native {
                     &self.c.directory,
                     self.c.formatter.is_some(),
                     &self.bridge,
+                    &gate,
                 )
-                .await?;
-                self.messages.push(json!({"role":"tool","content":result.content,"tool_call_id":call["id"],"name":name,"output":result.output,"isError":result.is_error,"metadata":result.metadata}));
+                .await;
+                let result = match result {
+                    Ok(result) => result,
+                    Err(code) => {
+                        if self.permission_failure(code, name, &args, call, input)? {
+                            continue;
+                        }
+                        return Err(code);
+                    }
+                };
+                let content = if result.is_error {
+                    self.model_error("tool.execution", result.content)
+                } else {
+                    result.content
+                };
+                self.messages.push(json!({"role":"tool","content":content,"tool_call_id":call["id"],"name":name,"output":result.output,"isError":result.is_error,"metadata":result.metadata}));
                 self.tool_completions.push(self.messages.len() - 1);
                 continue;
             }
@@ -345,9 +447,24 @@ impl Native {
                     &self.c.directory,
                     self.c.formatter.is_some(),
                     &self.bridge,
+                    &gate,
                 )
-                .await?;
-                self.messages.push(json!({"role":"tool","content":result.content,"tool_call_id":call["id"],"name":name,"output":result.output,"isError":result.is_error,"metadata":result.metadata}));
+                .await;
+                let result = match result {
+                    Ok(result) => result,
+                    Err(code) => {
+                        if self.permission_failure(code, name, &args, call, input)? {
+                            continue;
+                        }
+                        return Err(code);
+                    }
+                };
+                let content = if result.is_error {
+                    self.model_error("tool.execution", result.content)
+                } else {
+                    result.content
+                };
+                self.messages.push(json!({"role":"tool","content":content,"tool_call_id":call["id"],"name":name,"output":result.output,"isError":result.is_error,"metadata":result.metadata}));
                 self.tool_completions.push(self.messages.len() - 1);
                 continue;
             }
@@ -373,8 +490,22 @@ impl Native {
                     .as_str()
                     .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
                     .unwrap_or(Value::Null);
-                let result = super::read::execute(&args, &self.c.directory);
-                self.messages.push(json!({"role":"tool","content":result.content,"tool_call_id":call["id"],"name":"read","output":result.output,"isError":result.is_error}));
+                let result = super::read::execute(&args, &self.c.directory, &gate).await;
+                let result = match result {
+                    Ok(result) => result,
+                    Err(code) => {
+                        if self.permission_failure(code, name, &args, call, input)? {
+                            continue;
+                        }
+                        return Err(code);
+                    }
+                };
+                let content = if result.is_error {
+                    self.model_error("tool.execution", result.content)
+                } else {
+                    result.content
+                };
+                self.messages.push(json!({"role":"tool","content":content,"tool_call_id":call["id"],"name":"read","output":result.output,"isError":result.is_error}));
                 self.tool_completions.push(self.messages.len() - 1);
                 continue;
             }
@@ -529,6 +660,7 @@ impl Driver for Native {
             match result {
                 Ok(span) => match self.settle(span, &input, None, &cancel).await {
                     Ok(needs_continuation) => Ok(AttemptResult::Completed { needs_continuation }),
+                    Err("INTERRUPTED") => Err("INTERRUPTED"),
                     Err(error) => {
                         if let Some(assistant) = self.messages.first_mut() {
                             assistant["finish"] = json!("error");

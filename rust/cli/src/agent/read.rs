@@ -13,19 +13,29 @@ pub(super) fn tool() -> Value {
     json!({"type":"function","function":{"name":"read","description":"Read a text file or directory. Lines and entries are 1-based. Use offset and limit to read a page.","parameters":{"type":"object","properties":{"path":{"type":"string"},"offset":{"type":"integer","minimum":0},"limit":{"type":"integer","minimum":0}},"required":["path"],"additionalProperties":false}}})
 }
 
-pub(super) fn execute(args: &Value, directory: &str) -> ReadResult {
-    let Some(object) = args.as_object() else {
-        return error("INVALID_ARGUMENTS", "Invalid read arguments".into());
-    };
-    if args["path"].as_str().is_none()
-        || ["offset", "limit"].iter().any(|key| {
-            object
-                .get(*key)
-                .is_some_and(|value| value.as_u64().is_none())
-        })
-    {
-        return error("INVALID_ARGUMENTS", "Invalid read arguments".into());
+pub(super) async fn execute(
+    args: &Value,
+    directory: &str,
+    gate: &super::permission::Gate,
+) -> super::Result<ReadResult> {
+    if args.as_object().is_none_or(|object| {
+        args["path"].as_str().is_none()
+            || ["offset", "limit"].iter().any(|key| {
+                object
+                    .get(*key)
+                    .is_some_and(|value| value.as_u64().is_none())
+            })
+    }) {
+        return Ok(error("INVALID_ARGUMENTS", "Invalid read arguments".into()));
     }
+    let path = normalize(&Path::new(directory).join(args["path"].as_str().unwrap()));
+    gate.authorize("read", vec![gate.resource(&path)?], Value::Null)
+        .await?;
+    Ok(read(args, directory))
+}
+
+fn read(args: &Value, directory: &str) -> ReadResult {
+    let object = args.as_object().unwrap();
     let input = args["path"].as_str().unwrap();
     let path = normalize(&Path::new(directory).join(input));
     let root = normalize(Path::new(directory));

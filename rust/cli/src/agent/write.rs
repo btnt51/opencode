@@ -30,18 +30,34 @@ pub(super) async fn execute(
     directory: &str,
     formatter: bool,
     bridge: &Arc<tokio::sync::Mutex<super::Bridge>>,
+    gate: &super::permission::Gate,
 ) -> super::Result<WriteResult> {
-    let Some(input) = args["path"].as_str() else {
-        return Ok(mutate(name, args, directory));
-    };
+    if let Some(error) = validation(name, args) {
+        return Ok(error);
+    }
+    let input = args["path"].as_str().unwrap();
     let path = normalize(&Path::new(directory).join(input));
+    let resource = gate.resource(&path)?;
     let _guards = lock_paths(std::slice::from_ref(&path)).await;
+    let preview = mutate(name, args, directory, false);
+    if preview.is_error
+        && !["NO_MATCH", "MULTIPLE_MATCHES"]
+            .iter()
+            .any(|code| preview.output["code"] == *code)
+    {
+        return Ok(preview);
+    }
+    gate.authorize("edit", vec![resource], preview.metadata.clone())
+        .await?;
+    if preview.is_error {
+        return Ok(preview);
+    }
     let before = if formatter && name == "edit" {
         fs::read(&path).ok()
     } else {
         None
     };
-    let mut result = mutate(name, args, directory);
+    let mut result = mutate(name, args, directory, true);
     if result.is_error || !formatter {
         return Ok(result);
     }
@@ -106,7 +122,7 @@ pub(super) async fn lock_paths(paths: &[PathBuf]) -> Vec<tokio::sync::OwnedMutex
     guards
 }
 
-fn mutate(name: &str, args: &Value, directory: &str) -> WriteResult {
+fn validation(name: &str, args: &Value) -> Option<WriteResult> {
     if !args.is_object()
         || args["path"].as_str().is_none()
         || (if name == "write" {
@@ -121,21 +137,24 @@ fn mutate(name: &str, args: &Value, directory: &str) -> WriteResult {
                 .get("replaceAll")
                 .is_some_and(|value| !value.is_boolean())
     {
-        return error("INVALID_ARGUMENTS", "Invalid write arguments".into());
+        return Some(error("INVALID_ARGUMENTS", "Invalid write arguments".into()));
     }
-    let input = args["path"].as_str().unwrap();
     if name == "edit" && args["oldString"] == args["newString"] {
-        return error(
+        return Some(error(
             "NO_CHANGES",
             "No changes to apply: oldString and newString are identical.".into(),
-        );
+        ));
     }
     if name == "edit" && args["oldString"] == "" {
-        return error(
+        return Some(error(
             "EMPTY_OLD_STRING",
             "oldString must not be empty. Use write to create or overwrite a file.".into(),
-        );
+        ));
     }
+    None
+}
+fn mutate(name: &str, args: &Value, directory: &str, commit: bool) -> WriteResult {
+    let input = args["path"].as_str().unwrap();
     let path = normalize(&Path::new(directory).join(input));
     let root = normalize(Path::new(directory));
     let resource = path
@@ -158,8 +177,9 @@ fn mutate(name: &str, args: &Value, directory: &str) -> WriteResult {
             .as_ref()
             .is_some_and(|bytes| bytes.starts_with(b"\xef\xbb\xbf"))
             || content.starts_with('\u{feff}');
-        if fs::create_dir_all(path.parent().unwrap()).is_err()
-            || fs::write(&path, with_bom(content, bom)).is_err()
+        if commit
+            && (fs::create_dir_all(path.parent().unwrap()).is_err()
+                || fs::write(&path, with_bom(content, bom)).is_err())
         {
             return io_error(name, input);
         }
@@ -174,7 +194,26 @@ fn mutate(name: &str, args: &Value, directory: &str) -> WriteResult {
                 }
             ),
             is_error: false,
-            metadata: Value::Null,
+            metadata: if commit {
+                Value::Null
+            } else {
+                let before = current
+                    .as_ref()
+                    .map(|bytes| {
+                        String::from_utf8_lossy(bytes)
+                            .trim_start_matches('\u{feff}')
+                            .to_owned()
+                    })
+                    .unwrap_or_default();
+                let mut file =
+                    file_diff(&resource, &before, content.trim_start_matches('\u{feff}'));
+                file["status"] = json!(if current.is_some() {
+                    "modified"
+                } else {
+                    "added"
+                });
+                json!({"files":[file]})
+            },
         };
     }
     let Some(current) = current else {
@@ -225,7 +264,7 @@ fn mutate(name: &str, args: &Value, directory: &str) -> WriteResult {
     let bom = decoded.starts_with('\u{feff}') || replaced.starts_with('\u{feff}');
     let formatted = replaced.trim_start_matches('\u{feff}');
     let file = file_diff(&resource, source, formatted);
-    if fs::write(&path, with_bom(formatted, bom)).is_err() {
+    if commit && fs::write(&path, with_bom(formatted, bom)).is_err() {
         return io_error(name, input);
     }
     WriteResult {
