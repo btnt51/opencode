@@ -33,3 +33,18 @@ Every displayed flag and value is a separate argv element. The fixture only bind
 ## Public peer transcript schema
 
 Each JSONL row has exactly method:string, path:string, status:integer, authenticated:boolean, monotonic:number. `monotonic` is time.monotonic() seconds on the same host. Require an authenticated GET /api/info status404 between the explicit before-start monotonic boundary and the actual CLI result completed_monotonic. Earlier fixture-control or initial-status requests do not prove the replacement command observed the compatibility boundary. Root separately witnesses child exec/exit; the public unittest does not read private OS traces.
+
+
+## Analyst amendment v1.0.2 — C02 registration after denial
+
+After the denied setter, the selected registration may be absent or a parseable stale registration retaining the pre-mutation id, version, url, pid and password. Record actual presence/contents; reject any replacement identity. Do not require registration bytes to remain on disk. Configuration bytes still must remain exactly unchanged. Stopped status and TCP connection refusal are independently required; Root separately confirms the old process is nonrunning. Neither missing nor stale registration alone proves shutdown. No scenario, production or bound change.
+
+
+## Analyst amendment v1.0.3 — legacy peer methods
+
+Correct only the owned protocol fixture. Explicitly authenticate/record/respond to GET /api/info, POST /api/experimental/persistent-pty/handoff, and POST /api/experimental/persistent-pty/shutdown. Correct synthetic credentials ->404, empty body; missing/wrong ->401, empty body. Content-Length:0, close response. Transcript actual method/path/status/authenticated/monotonic. Default501 is not this fixture. Version9.8.9, seeded registration and successful replacement expectation unchanged; no pinned-source change. Retain failedR1 natural timeout as unaccepted. Before repeat, preflight all3 endpoints with correct auth404/empty and wrongauth401. During actual start require authenticated404 handoff/shutdown (and /api/info) within start interval, then unforced peer termination/reap and real healthy replacement. No fake positivehealth/versionmismatch/timeout-as-success. Full3independent validation, bounds and cleanup unchanged.
+
+
+## Public runner optional fallback fields
+
+Natural shared-runner records may omit fallback_termination and fallback_cleanup_exhausted entirely. Preserve absence; reject a nonempty actual fallback_termination or true fallback_cleanup_exhausted. Do not require these supplemental keys and do not use an invented actualfallback_termination alias. CLI launch/reap/exit/signal/timed_out facts remain mandatory as documented.

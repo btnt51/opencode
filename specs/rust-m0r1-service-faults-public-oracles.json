@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.6",
   "task": "M0.23.c",
   "source": "Root actual C02/C03 formatting capability; C01 healthy formats reused from accepted profiles; independentfull3 stillrequired",
   "source_capture_sha256": "ca9cb96f212e06decded531a351816625c36322fe556bf9e7afebd140adbe0d1",
@@ -39,6 +39,11 @@
       "exit": 0,
       "stdout": "",
       "stderr": ""
+    },
+    "legacy_replace": {
+      "exit": 0,
+      "stdout": "{URL}\n",
+      "stderr": "Background service cannot hand off persistent terminals; shutting them down before replacement\n"
     }
   },
   "faults": {
@@ -59,8 +64,6 @@
     "C03": {
       "exit": 1,
       "stdout": "",
-      "stderr_sha256": "870308732287f48994f66550a5a92b21d6b0e27d7d4ca0c371c0247b20633f63",
-      "stderr_utf8_bytes_after_substitution": 673,
       "literal_substitution": {
         "source": "supplied baseline_root",
         "replacement": "{BASELINE_ROOT}"
@@ -68,9 +71,27 @@
       "required_logical_fragments": [
         "Error: Server process exited with code 1\n",
         "error: Cannot find module 'react/jsx-dev-runtime' from "
+      ],
+      "stderr_variants": [
+        {
+          "sha256": "870308732287f48994f66550a5a92b21d6b0e27d7d4ca0c371c0247b20633f63",
+          "utf8_bytes": 673
+        },
+        {
+          "sha256": "26b30608b430953dd9d9dca3989439a6917872a22b0c57214813737d4611463b",
+          "utf8_bytes": 676
+        }
       ]
     }
   },
   "privacy": "Opaque complete-stderr hashes avoid disclosing implementation frames to public tester. Raw Original streams retained privately/hash-bound.",
-  "normalization": "Only declared exact literal byte path substitutions; no trim/ANSI/otherpath/whitespace normalization."
+  "normalization": "Only declared exact literal byte path substitutions; no trim/ANSI/otherpath/whitespace normalization.",
+  "legacy_replace_capture": "Actual successful C01 of v103-r2; fixed3 independent acceptance pending",
+  "legacy_peer_terminal": {
+    "exit": -15,
+    "signal": 15,
+    "reaped": true,
+    "forced_by_test": false,
+    "test_kill_fallback": false
+  }
 }

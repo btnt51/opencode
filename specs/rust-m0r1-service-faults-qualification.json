@@ -1,0 +1,122 @@
+{
+  "task": "M0.23.c",
+  "accepted": true,
+  "review": "CLEAR",
+  "contract_version": "1.0.6",
+  "requirements": [
+    "SERVICEC01",
+    "SERVICEC02",
+    "SERVICEC03",
+    "SERVICEC04"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "scope": "Finite Original compiled latest legacy replacement/permission failure and source-local detached-child dependency failure; no native/platform/whole-command parity",
+  "artifact_manifest": "specs/fixtures/rust-m0r1-service-channels/artifacts.json",
+  "public_oracles": "specs/rust-m0r1-service-faults-public-oracles.json",
+  "independent_test": {
+    "successful": true,
+    "tests_run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 78.57559555396438
+  },
+  "independent_artifact": "rust/target/qualification/m0r1-service-faults-v106-r7",
+  "test_source_sha256": "eaa2cfdff7ec6c69fa4ee98daa04f5a9217efa1412f2e2dacfbacc9e6c5d6eb3",
+  "helper_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+  "legacy_fixture_sha256": "96b5600d225d22c139a4cb06c4e96c4bb8e40d1585a80ecb5274e9c1f1b9286d",
+  "handler_reference": {
+    "scenarios": 3,
+    "semantic_cli_calls": 17,
+    "all_cli_calls_including_preflights_cleanup": 29,
+    "real_healthy_generations": 3,
+    "legacy_peer": "Authenticated GET+POST404, same-version protocol compatibility boundary, actual CLI SIGTERM15/reap and real replacement health",
+    "permission_failure": "nonroot ownedconfigparent0555 stops old service, fails write, preserves bytes; restoredmode and real CLI recovery",
+    "source_child_failure": "Separate actual source serve--service exec, natural child and parent exit1, no shortened timeout",
+    "os_audit": {
+      "task": "M0.23.c",
+      "passed": true,
+      "scope": "Root independent actual-process/profile/transcript/source-exec/config audit; Original finite reference only",
+      "raw_evidence_sha256": "6d3326b9370409c111564b8df76d0f1952b4f8db75bc657d04499bb738c6f02b",
+      "scenarios": 3,
+      "cli_calls_including_preflights_cleanup": 29,
+      "healthy_generations": [
+        {
+          "case": "C01",
+          "phase": "live_health",
+          "pid": 1181391,
+          "artifact_sha256": "cc76b6c3fcbe5d61937632483902cdfea7d7ecce77c93aa8414cc49e580d71cb",
+          "first_nonrunning_seconds_from_boundary": -0.06378391903126612
+        },
+        {
+          "case": "C02",
+          "phase": "health_initial",
+          "pid": 1181520,
+          "artifact_sha256": "cc76b6c3fcbe5d61937632483902cdfea7d7ecce77c93aa8414cc49e580d71cb",
+          "first_nonrunning_seconds_from_boundary": 0.054265025013592094
+        },
+        {
+          "case": "C02",
+          "phase": "health_recovered",
+          "pid": 1181586,
+          "artifact_sha256": "cc76b6c3fcbe5d61937632483902cdfea7d7ecce77c93aa8414cc49e580d71cb",
+          "first_nonrunning_seconds_from_boundary": 0.04353861801791936
+        }
+      ],
+      "legacy_peer": {
+        "pid": 1181358,
+        "CLI_SIGTERM_observed": true,
+        "exit": -15,
+        "signal": 15,
+        "reaped": true,
+        "test_forced": false,
+        "three_authenticated404_routes_in_start": true
+      },
+      "source_child": {
+        "pid": 1182835,
+        "actual_exec_serve_service": true,
+        "cwd_clean": true,
+        "natural_exit": 1,
+        "parent_natural_exit": 1,
+        "harness_timeout_used": false
+      },
+      "C02_nonroot_permission_denied_and_recovery": true,
+      "runtime_input_hashes": {
+        "bunfig_path": "a2d7f9a1a4cf00535c67be545ba87351ba98fc50c122a058aba2d021749331ca",
+        "tsconfig_path": "9d9f145c6fc36c3c470760f2456e05fc25728718e8a8416bc0bf82554da05f92"
+      },
+      "baseline_clean_after": true,
+      "actual_helper_cleanup": true,
+      "owned_root_absent": true,
+      "remaining_observed_running": []
+    }
+  },
+  "canonical_check": {
+    "command": [
+      "bun",
+      "run",
+      "check"
+    ],
+    "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree",
+    "exit": 0,
+    "elapsed_seconds": 5.884839845006354,
+    "typecheck": "35/35 cached",
+    "lint": "0 errors/0 warnings",
+    "log": "rust/target/qualification/m0r1-service-faults-v106-r7/canonical-check.log",
+    "log_sha256": "839bf082a18bf11f6c4db6635267c3837530612935e537f841e223e5c2a2f013"
+  },
+  "evidence_manifests": [
+    "specs/evidence/rust-m0r1-service-faults/capability-manifest.json",
+    "specs/evidence/rust-m0r1-service-faults/independent-manifest.json"
+  ],
+  "prior_runs_accepted": false,
+  "parent_accepted": true,
+  "production_changed": false,
+  "limits": [
+    "Seven original parameter residuals stay missing M0.29",
+    "FullM0 and native/platform/global/whole-command remain open"
+  ],
+  "delivered_test_source_sha256": "a74ac9b8edefe7573b6349670e74609489388faa452eb9f2dd8f010cf84144cb",
+  "post_runtime_whitespace_finalization": "specs/evidence/rust-m0r1-service-faults/whitespace-finalization.json",
+  "parent_qualification": "specs/rust-m0r1-service-residual-qualification.json"
+}
