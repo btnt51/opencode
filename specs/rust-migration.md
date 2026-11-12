@@ -10,8 +10,9 @@ M4.01.b–e открыты. [M4.02](rust-native-search-status.md) принят: 
 [M4.04](rust-native-patch-status.md) принят:21 Native/20 Original, native multi-file patch.
 [M4.07.a](rust-native-permission-status.md) принят: permission decisions для
 read/write/edit/patch,17 Native/17 Original flow IDs, checks и ревью CLEAR.
-Следующий результат — M4.07.b (question/forms), затем M4.07.c (остальные tool
-permission-границы). Родитель M4.07 остаётся частичным.
+[M4.07.b](rust-native-form-status.md) принят: native question/Form,18 Native tests,
+14 paired groups, permission16/TUI10 и checks/review CLEAR. Следующий результат —
+M4.07.c (остальные tool permission-границы). Родитель M4.07 остаётся частичным.
 
 [193 задачи M0–M8](rust-migration-tasks.md) сохраняют свои ID, статусы и полный
 объём обязательств. 34 принято, 64 частично, 95 открыты. Принят один крупный
