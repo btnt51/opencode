@@ -57,6 +57,7 @@ EXPECTED_TOOL_ERROR_CONTENT = {
 }
 
 EXPECTED_ABORTED_TOOL_CONTENT = '{"error":{"type":"aborted","message":"The user declined this tool call"},"content":[]}'
+EXPECTED_INTERRUPTED_TOOL_CONTENT = '{"error":{"type":"aborted","message":"Tool execution interrupted"},"content":[]}'
 
 
 def _env(name: str) -> str:
@@ -657,7 +658,7 @@ class NativePermission(unittest.TestCase):
 
     def test_perm06_reject_feedback_is_recoverable_wrapped_error(self):
         files = {"cases/write.txt": "old\n"}
-        agent, session, _ = self._begin("perm06", files=files, policy="write", calls={"P06": ("write", {"path": "cases/write.txt", "content": "new\n"}, "call-p06")})
+        agent, session, project_id = self._begin("perm06", files=files, policy="write", calls={"P06": ("write", {"path": "cases/write.txt", "content": "new\n"}, "call-p06")})
         item = "item-p06"
         start = len(self.provider.requests)
         self._prompt(agent, session, "P06", item)
@@ -669,7 +670,20 @@ class NativePermission(unittest.TestCase):
         self.assertIn("PERMISSION_CORRECTED", encoded)
         self.assertIn("Unable to write cases/write.txt", encoded)
         self.assertEqual((self.project_root / "cases/write.txt").read_text(), "old\n")
-        self._capture("PERM06", agent, session, item, files, {"bytes": {"cases/write.txt": "old\n"}, "classification": "PERMISSION_CORRECTED", "terminal": "completed"}, {"prompt": "P06", "feedback": "please leave the file unchanged"}, start)
+        self._prompt(agent, session, "P06NEXT", "item-p06-next")
+        next_history = self._await(agent, session, "item-p06-next")
+        self.assertEqual(next_history["lastExecution"]["status"], "completed")
+        next_window = next(request for request in self.provider.requests[self.prompt_baselines[(session, "item-p06-next")]["providerStart"]:] if _latest_user_marker(request) == "P06NEXT")
+        followup_tools = [message for message in next_window.get("messages", []) if message.get("role") == "tool" and message.get("tool_call_id") == "call-p06"]
+        self.assertEqual(len(followup_tools), 1)
+        self.assertEqual(followup_tools[0].get("content"), EXPECTED_TOOL_ERROR_CONTENT["P06"])
+        durable_tools = [message for message in next_history.get("messages", []) if message.get("role") == "tool" and message.get("tool_call_id") == "call-p06"]
+        self.assertEqual(len(durable_tools), 1)
+        self.assertEqual(durable_tools[0].get("content"), EXPECTED_TOOL_ERROR_CONTENT["P06"])
+        self.assertEqual((self.project_root / "cases/write.txt").read_text(), "old\n")
+        self.assertEqual(self._request(agent, "permission.request.list")["result"], [])
+        self.assertEqual(self._request(agent, "permission.saved.list", projectID=project_id)["result"], [])
+        self._capture("PERM06", agent, session, item, files, {"bytes": {"cases/write.txt": "old\n"}, "classification": "PERMISSION_CORRECTED", "terminal": "completed"}, {"prompt": "P06", "feedback": "please leave the file unchanged", "followupPrompt": "P06NEXT", "followupTerminal": next_history["lastExecution"], "followupToolCallID": "call-p06", "followupToolContent": followup_tools[0]["content"], "pendingAfterFollowup": [], "savedAfterFollowup": []}, start)
 
     def test_perm07_always_releases_waiters_saves_and_stale_reply_fails(self):
         files = {"edit/a.txt": "a0\n", "edit/b.txt": "b0\n", "edit/c.txt": "c0\n"}
@@ -814,23 +828,43 @@ class NativePermission(unittest.TestCase):
 
     def test_perm11_interrupt_waiting_read_clears_pending_and_allows_fresh_request(self):
         files = {"cases/read.txt": "fresh fixture\n"}
-        agent, session, _ = self._begin("perm11", files=files, policy="read", calls={"P11A": ("read", {"path": "cases/read.txt"}, "call-p11a"), "P11B": ("read", {"path": "cases/read.txt"}, "call-p11b")})
+        agent, session, project_id = self._begin("perm11", files=files, policy="read", calls={"P11A": ("read", {"path": "cases/read.txt"}, "call-p11a"), "P11B": ("read", {"path": "cases/read.txt"}, "call-p11b")})
         start = len(self.provider.requests)
         self._prompt(agent, session, "P11A", "item-p11a")
         pending = self._pending(agent, session)[0]
+        interrupted_window = next(value for value in self.prompt_windows if value["marker"] == "P11A")
         interrupted = self._request(agent, "session.interrupt", sessionID=session, awaitSettlement=True)
         self.assertTrue(interrupted.get("ok"), interrupted)
+        self.assertTrue(interrupted["result"]["interrupted"])
         history = self._await(agent, session, "item-p11a")
         self.assertEqual(history["lastExecution"]["status"], "interrupted")
+        self.assertNotIn("fresh fixture", json.dumps(history))
         self.assertEqual(self._request(agent, "session.permission.list", sessionID=session)["result"], [])
         stale = self._reply(agent, session, pending, "once")
         self.assertFalse(stale.get("ok"))
         self.assertEqual(stale["error"]["code"], "PERMISSION_NOT_FOUND")
+        self.assertEqual(len(self.provider.requests[start:]), 1)
+        self.assertFalse(any(event.get("frame", {}).get("event") == "tool.completed" and event.get("frame", {}).get("callID") == "call-p11a" for event in agent.events[interrupted_window["eventStart"]:]))
         self._prompt(agent, session, "P11B", "item-p11b")
         pending2 = self._pending(agent, session)[0]
+        self.assertEqual(pending2["action"], "read")
+        p11b_start = self.prompt_baselines[(session, "item-p11b")]["providerStart"]
+        p11b_requests = [request for request in self.provider.requests[p11b_start:] if _latest_user_marker(request) == "P11B"]
+        self.assertEqual(len(p11b_requests), 1)
+        self.assertNotIn("fresh fixture", json.dumps(p11b_requests[0]))
+        prior_tool = [message for message in p11b_requests[0].get("messages", []) if message.get("role") == "tool" and message.get("tool_call_id") == "call-p11a"]
+        self.assertEqual(len(prior_tool), 1)
+        self.assertEqual(prior_tool[0].get("content"), EXPECTED_INTERRUPTED_TOOL_CONTENT)
+        durable_interrupted = [message for message in history.get("messages", []) if message.get("role") == "tool" and message.get("tool_call_id") == "call-p11a"]
+        self.assertEqual(len(durable_interrupted), 1)
+        self.assertEqual(durable_interrupted[0].get("content"), EXPECTED_INTERRUPTED_TOOL_CONTENT)
         self._reply(agent, session, pending2, "once")
-        self._await(agent, session, "item-p11b")
-        self._capture("PERM11", agent, session, "item-p11b", files, {"pendingAfterInterrupt": [], "staleReply": "PERMISSION_NOT_FOUND", "freshRequest": True}, {"interrupt": {"awaitSettlement": True}, "staleReply": "once", "freshDecision": "once"}, start)
+        next_history = self._await(agent, session, "item-p11b")
+        self.assertEqual(next_history["lastExecution"]["status"], "completed")
+        self.assertEqual((self.project_root / "cases/read.txt").read_text(), "fresh fixture\n")
+        self.assertEqual(self._request(agent, "permission.request.list")["result"], [])
+        self.assertEqual(self._request(agent, "permission.saved.list", projectID=project_id)["result"], [])
+        self._capture("PERM11", agent, session, "item-p11b", files, {"pendingAfterInterrupt": [], "staleReply": "PERMISSION_NOT_FOUND", "freshRequest": True, "bytes": {"cases/read.txt": "fresh fixture\n"}, "saved": [], "priorToolContent": EXPECTED_INTERRUPTED_TOOL_CONTENT}, {"interrupt": {"awaitSettlement": True}, "staleReply": "once", "freshDecision": "once", "priorCallID": "call-p11a", "priorToolContent": EXPECTED_INTERRUPTED_TOOL_CONTENT}, start)
 
     def test_perm12_close_while_write_waits_joins_without_mutation(self):
         files = {"cases/close.txt": "old\n"}

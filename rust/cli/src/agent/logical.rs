@@ -294,6 +294,8 @@ impl Native {
             };
             let content = if code == "PERMISSION_DECLINED" {
                 self.model_error("aborted", message.to_owned())
+            } else if self.c.permission.is_some() {
+                self.model_error("aborted", "Tool execution interrupted".to_owned())
             } else {
                 message.to_owned()
             };

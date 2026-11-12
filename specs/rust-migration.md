@@ -8,12 +8,13 @@ Rust, затем сравнить тот же сценарий с оригина
 M4.01.b–e открыты. [M4.02](rust-native-search-status.md) принят: native glob/grep. [M4.03.a](rust-native-write-status.md) принят: native write/edit без форматтера.
 [M4.03.b](rust-native-formatter-status.md) принят: реальный formatter hook,10 Native/10 Original; родитель M4.03 закрыт.
 [M4.04](rust-native-patch-status.md) принят:21 Native/20 Original, native multi-file patch.
-Текущий результат — M4.07.a: permission decisions для read/write/edit/patch.
-После его приёмки последовательно M4.07.b (question/forms), M4.07.c (остальные
-tool permission-границы). Реализация a ещё не принята; полный paired-прогон обязателен.
+[M4.07.a](rust-native-permission-status.md) принят: permission decisions для
+read/write/edit/patch,17 Native/17 Original flow IDs, checks и ревью CLEAR.
+Следующий результат — M4.07.b (question/forms), затем M4.07.c (остальные tool
+permission-границы). Родитель M4.07 остаётся частичным.
 
 [193 задачи M0–M8](rust-migration-tasks.md) сохраняют свои ID, статусы и полный
-объём обязательств. 34 принято, 63 частично, 96 открыты. Принят один крупный
+объём обязательств. 34 принято, 64 частично, 95 открыты. Принят один крупный
 этап M1; текстовый MVP не закрывает весь перенос. Серийный reference-аудит M0
 больше не является входным gate разработки. Нужные baseline-проверки выполняются
 в паре с конкретной Rust-функцией; итоговая полнота M0 остаётся gate переключения.
