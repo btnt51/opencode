@@ -31,9 +31,15 @@ def main():
         protocol_version = "HTTP/1.1"
 
         def do_GET(self):
+            self.respond_legacy()
+
+        def do_POST(self):
+            self.respond_legacy()
+
+        def respond_legacy(self):
             authenticated = hmac.compare_digest(self.headers.get("Authorization", ""), expected)
             status = 404 if authenticated else 401
-            entry = {"method": "GET", "path": self.path, "status": status,
+            entry = {"method": self.command, "path": self.path, "status": status,
                      "authenticated": authenticated, "monotonic": time.monotonic()}
             with lock:
                 os.write(descriptor, (json.dumps(entry, sort_keys=True) + "\n").encode())

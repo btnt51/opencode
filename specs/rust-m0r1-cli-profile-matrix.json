@@ -290,6 +290,15 @@
       "sha256": "94a3e064a81e069357a96532be04c714096e35584aed5c30f13820ddf1893afa",
       "profile": "Finite Original source-local three-call dispatch reference",
       "claims": "Exact bare/status/unknown behavior and owned path preservation only; M0.23 remains partial."
+    },
+    {
+      "id": "service-residual",
+      "qualification": "specs/rust-m0r1-service-residual-qualification.json",
+      "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+      "archive_member": null,
+      "sha256": "3bf9a4d1f020c8278ffcbd0d636a4f00f28767e4bd873aa63c9222d3d3672226",
+      "profile": "Finite Original service dispatch/configuration/channel/lifecycle/legacy/host-failure reference",
+      "claims": "Exact accepted scopes bound in parent; seven parameter residuals remain M0.29, whole/global/platform/native unaccepted."
     }
   ],
   "commands": [
@@ -1275,13 +1284,13 @@
         "accepted:service:E04:1",
         "accepted:service:E04:2",
         "accepted:service:E04:3",
-        "accepted:service:E04:4"
-      ],
-      "missing_cases": [
+        "accepted:service:E04:4",
         "remaining:cli:service/get:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.23",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-service-residual-qualification.json"
     },
     {
       "id": "cli:service/restart",
@@ -1297,13 +1306,13 @@
         "accepted:lifecycle:L01:L01:cli:07",
         "accepted:lifecycle:L04:L04:cli:02",
         "accepted:lifecycle:P02:P02:cli:02",
-        "accepted:lifecycle:C02:C02:cli:04"
-      ],
-      "missing_cases": [
+        "accepted:lifecycle:C02:C02:cli:04",
         "remaining:cli:service/restart:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.23",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-service-residual-qualification.json"
     },
     {
       "id": "cli:service/set",
@@ -1368,13 +1377,13 @@
         "accepted:lifecycle:N02:N02:cli:02",
         "accepted:lifecycle:N03:N03:cli:02",
         "accepted:lifecycle:N04:N04:cli:02",
-        "accepted:lifecycle:N06:N06:cli:02"
-      ],
-      "missing_cases": [
+        "accepted:lifecycle:N06:N06:cli:02",
         "remaining:cli:service/set:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.23",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-service-residual-qualification.json"
     },
     {
       "id": "cli:service/start",
@@ -1437,13 +1446,13 @@
         "accepted:lifecycle:C03:C03:cli:01",
         "accepted:lifecycle:C03:C03:cli:02",
         "accepted:lifecycle:C04:C04:cli:01",
-        "accepted:lifecycle:C04:C04:cli:02"
-      ],
-      "missing_cases": [
+        "accepted:lifecycle:C04:C04:cli:02",
         "remaining:cli:service/start:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.23",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-service-residual-qualification.json"
     },
     {
       "id": "cli:service/status",
@@ -1553,13 +1562,13 @@
         "accepted:lifecycle:P01:P01:cli:03",
         "accepted:lifecycle:C01:C01:cli:02",
         "accepted:lifecycle:C02:C02:cli:03",
-        "accepted:lifecycle:C04:C04:cli:04"
-      ],
-      "missing_cases": [
+        "accepted:lifecycle:C04:C04:cli:04",
         "remaining:cli:service/status:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.23",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-service-residual-qualification.json"
     },
     {
       "id": "cli:service/stop",
@@ -1622,13 +1631,13 @@
         "accepted:lifecycle:C02:C02:cli:05",
         "accepted:lifecycle:C03:C03:cli:03",
         "accepted:lifecycle:C04:C04:cli:03",
-        "accepted:lifecycle:C04:C04:cli:05"
-      ],
-      "missing_cases": [
+        "accepted:lifecycle:C04:C04:cli:05",
         "remaining:cli:service/stop:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.23",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-service-residual-qualification.json"
     },
     {
       "id": "cli:service/unset",
@@ -1661,13 +1670,13 @@
         "accepted:lifecycle:M08:M08:cli:02",
         "accepted:lifecycle:M09:M09:cli:02",
         "accepted:lifecycle:M10:M10:cli:02",
-        "accepted:lifecycle:N05:N05:cli:02"
-      ],
-      "missing_cases": [
+        "accepted:lifecycle:N05:N05:cli:02",
         "remaining:cli:service/unset:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.23",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-service-residual-qualification.json"
     },
     {
       "id": "cli:session",
@@ -5242,7 +5251,8 @@
         "remaining:cli:service/get:param:key"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.23"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.23"
     },
     {
       "id": "cli:service/get:param:name",
@@ -5415,7 +5425,8 @@
         "remaining:cli:service/get:param:name"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.23"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.23"
     },
     {
       "id": "cli:service/set:param:key",
@@ -5492,7 +5503,8 @@
         "remaining:cli:service/set:param:key"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.23"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.23"
     },
     {
       "id": "cli:service/set:param:value",
@@ -5569,7 +5581,8 @@
         "remaining:cli:service/set:param:value"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.23"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.23"
     },
     {
       "id": "cli:service/set:param:nestedValue",
@@ -5646,7 +5659,8 @@
         "remaining:cli:service/set:param:nestedValue"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.23"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.23"
     },
     {
       "id": "cli:service/unset:param:key",
@@ -5692,7 +5706,8 @@
         "remaining:cli:service/unset:param:key"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.23"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.23"
     },
     {
       "id": "cli:service/unset:param:name",
@@ -5738,7 +5753,8 @@
         "remaining:cli:service/unset:param:name"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.23"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.23"
     },
     {
       "id": "cli:session/delete:param:standalone",
@@ -7338,9 +7354,11 @@
       "accepted_evidence_ids": [
         "state",
         "service",
-        "lifecycle"
+        "lifecycle",
+        "service-residual"
       ],
-      "missing_case": "profile:service-channels"
+      "accepted_reference_case": "profile:service-channels",
+      "scope_note": "Eight declared channel configuration/sharing/collision/migration plus local/dev accepted lifecycle and six additional genuine live artifacts, finite legacy/host-failure profiles; whole/global/platform/native breadth not accepted."
     },
     {
       "id": "profile:plugin-cold",
@@ -32653,7 +32671,7 @@
     },
     {
       "id": "remaining:cli:service/get:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:service/get",
       "owner_task": "M0.23",
@@ -32669,7 +32687,12 @@
       "inventory_ids": [
         "cli:service/get"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/get"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "accepted_reuse_references": [
         {
@@ -32684,11 +32707,21 @@
           "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
           "pointer": "/bindings/2"
         }
-      ]
+      ],
+      "evidence_id": "service-residual",
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/get"
+        }
+      ],
+      "scope_note": "Finite accepted service profiles only. Seven original parameter residuals remain missing under M0.29; no whole-command/native/platform claim."
     },
     {
       "id": "remaining:cli:service/restart:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:service/restart",
       "owner_task": "M0.23",
@@ -32704,7 +32737,12 @@
       "inventory_ids": [
         "cli:service/restart"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/restart"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "accepted_reuse_references": [
         {
@@ -32719,11 +32757,21 @@
           "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
           "pointer": "/bindings/2"
         }
-      ]
+      ],
+      "evidence_id": "service-residual",
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/restart"
+        }
+      ],
+      "scope_note": "Finite accepted service profiles only. Seven original parameter residuals remain missing under M0.29; no whole-command/native/platform claim."
     },
     {
       "id": "remaining:cli:service/set:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:service/set",
       "owner_task": "M0.23",
@@ -32739,7 +32787,12 @@
       "inventory_ids": [
         "cli:service/set"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/set"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "accepted_reuse_references": [
         {
@@ -32754,11 +32807,21 @@
           "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
           "pointer": "/bindings/2"
         }
-      ]
+      ],
+      "evidence_id": "service-residual",
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/set"
+        }
+      ],
+      "scope_note": "Finite accepted service profiles only. Seven original parameter residuals remain missing under M0.29; no whole-command/native/platform claim."
     },
     {
       "id": "remaining:cli:service/start:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:service/start",
       "owner_task": "M0.23",
@@ -32774,7 +32837,12 @@
       "inventory_ids": [
         "cli:service/start"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/start"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "accepted_reuse_references": [
         {
@@ -32789,11 +32857,21 @@
           "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
           "pointer": "/bindings/2"
         }
-      ]
+      ],
+      "evidence_id": "service-residual",
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/start"
+        }
+      ],
+      "scope_note": "Finite accepted service profiles only. Seven original parameter residuals remain missing under M0.29; no whole-command/native/platform claim."
     },
     {
       "id": "remaining:cli:service/status:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:service/status",
       "owner_task": "M0.23",
@@ -32809,7 +32887,12 @@
       "inventory_ids": [
         "cli:service/status"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/status"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "accepted_reuse_references": [
         {
@@ -32824,11 +32907,21 @@
           "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
           "pointer": "/bindings/2"
         }
-      ]
+      ],
+      "evidence_id": "service-residual",
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/status"
+        }
+      ],
+      "scope_note": "Finite accepted service profiles only. Seven original parameter residuals remain missing under M0.29; no whole-command/native/platform claim."
     },
     {
       "id": "remaining:cli:service/stop:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:service/stop",
       "owner_task": "M0.23",
@@ -32844,7 +32937,12 @@
       "inventory_ids": [
         "cli:service/stop"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/stop"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "accepted_reuse_references": [
         {
@@ -32859,11 +32957,21 @@
           "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
           "pointer": "/bindings/2"
         }
-      ]
+      ],
+      "evidence_id": "service-residual",
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/stop"
+        }
+      ],
+      "scope_note": "Finite accepted service profiles only. Seven original parameter residuals remain missing under M0.29; no whole-command/native/platform claim."
     },
     {
       "id": "remaining:cli:service/unset:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:service/unset",
       "owner_task": "M0.23",
@@ -32879,7 +32987,12 @@
       "inventory_ids": [
         "cli:service/unset"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/unset"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "accepted_reuse_references": [
         {
@@ -32894,7 +33007,17 @@
           "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
           "pointer": "/bindings/2"
         }
-      ]
+      ],
+      "evidence_id": "service-residual",
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/handler_reference/unset"
+        }
+      ],
+      "scope_note": "Finite accepted service profiles only. Seven original parameter residuals remain missing under M0.29; no whole-command/native/platform claim."
     },
     {
       "id": "remaining:cli:session:handler",
@@ -37589,7 +37712,7 @@
     },
     {
       "id": "profile:service-channels",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "cross_cutting_profile",
       "command_id": null,
       "owner_task": "M0.23",
@@ -37612,7 +37735,12 @@
         "cli:service/stop",
         "cli:service/unset"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/channel_reference"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "accepted_reuse_references": [
         {
@@ -37627,7 +37755,17 @@
           "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
           "pointer": "/bindings/2"
         }
-      ]
+      ],
+      "evidence_id": "service-residual",
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-qualification.json",
+          "pointer": "/channel_reference"
+        }
+      ],
+      "scope_note": "Finite accepted service profiles only. Seven original parameter residuals remain missing under M0.29; no whole-command/native/platform claim."
     },
     {
       "id": "profile:plugin-cold",
@@ -37859,8 +37997,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 809,
-    "missing_cases": 160,
+    "accepted_cases": 817,
+    "missing_cases": 152,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },

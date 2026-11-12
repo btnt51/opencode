@@ -1,0 +1,141 @@
+{
+  "task": "M0.23",
+  "accepted": true,
+  "review": "CLEAR",
+  "contract_version": "1.0.0+accounting-clarification",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "scope": "Finite Original service reference profiles only; parameter/platform/global/whole-command/native breadth remains separate",
+  "accepted_bindings": [
+    {
+      "id": "STATE",
+      "qualification": "specs/rust-m0r1-state-qualification.json",
+      "sha256": "68d3a5ced53b19acb7ca0d99ca4629fe5fb050cf9444fff3e8a188743c482e80",
+      "scope": "Service55scenarios/94children inside78/117localstate/path reference; fieldpositive/errors only"
+    },
+    {
+      "id": "SERVICE",
+      "qualification": "specs/rust-m0r1-service-qualification.json",
+      "sha256": "0f8fe3b60c9669962f10a618a0d46a5899449feb5f18ad4f1d23f6f618535b2c",
+      "scope": "Eightchannelconfiguration/registration/status-only/migration scope"
+    },
+    {
+      "id": "LIFECYCLE15",
+      "qualification": "specs/rust-m0r1-lifecycle-v15-qualification.json",
+      "sha256": "2de1b3cc86c634e67284b2fc69bf1455375f0b9d3eb6b424c242ac19c45fbbd4",
+      "scope": "Genuine source-local/dev-compiled healthy/failure/reconfiguration reference only"
+    },
+    {
+      "id": "dispatch",
+      "qualification": "specs/rust-m0r1-service-dispatch-qualification.json",
+      "sha256": "94a3e064a81e069357a96532be04c714096e35584aed5c30f13820ddf1893afa",
+      "scope": "Three exact source-local dispatch calls"
+    },
+    {
+      "id": "channels",
+      "qualification": "specs/rust-m0r1-service-channels-qualification.json",
+      "sha256": "71889de9bb9e7b112a54e19f0d3f2f1849018f6260635679cc2db62d9166e767",
+      "scope": "Eight live scenarios from six genuine compiled channels"
+    },
+    {
+      "id": "faults",
+      "qualification": "specs/rust-m0r1-service-faults-qualification.json",
+      "sha256": "9df3d79678827213b3d1b8e49b8e303a9ffb2bcc812e56d51c0b681f3b0455c1",
+      "scope": "Three legacy/host-failure scenarios"
+    }
+  ],
+  "children": {
+    "a": "specs/rust-m0r1-service-dispatch-qualification.json",
+    "b": "specs/rust-m0r1-service-channels-qualification.json",
+    "c": "specs/rust-m0r1-service-faults-qualification.json"
+  },
+  "handler_reference": {
+    "get": {
+      "scope": "Accepted fixed five-field/error/configuration profiles plus selected env getter across six live channels; parameter breadth remains M0.29.",
+      "evidence": [
+        "specs/rust-m0r1-state-qualification.json",
+        "specs/rust-m0r1-service-qualification.json",
+        "specs/rust-m0r1-service-channels-qualification.json"
+      ],
+      "whole_handler_accepted": false
+    },
+    "set": {
+      "scope": "Accepted field mutation/errors and real local/dev reconfiguration, plus config-parent EACCES stop-before-write failure/recovery; parameter breadth remains M0.29.",
+      "evidence": [
+        "specs/rust-m0r1-state-qualification.json",
+        "specs/rust-m0r1-lifecycle-v15-qualification.json",
+        "specs/rust-m0r1-service-faults-qualification.json"
+      ],
+      "whole_handler_accepted": false
+    },
+    "unset": {
+      "scope": "Accepted fixed field/default/error and healthy local/dev reconfiguration; parameter breadth remains M0.29.",
+      "evidence": [
+        "specs/rust-m0r1-state-qualification.json",
+        "specs/rust-m0r1-lifecycle-v15-qualification.json"
+      ],
+      "whole_handler_accepted": false
+    },
+    "start": {
+      "scope": "Accepted local/dev plus six remaining genuine channels, sharing/collision, legacy404 replacement and natural source detached-child dependency failure.",
+      "evidence": [
+        "specs/rust-m0r1-service-qualification.json",
+        "specs/rust-m0r1-lifecycle-v15-qualification.json",
+        "specs/rust-m0r1-service-channels-qualification.json",
+        "specs/rust-m0r1-service-faults-qualification.json"
+      ],
+      "whole_handler_accepted": false
+    },
+    "status": {
+      "scope": "Accepted eight-channel configuration/nonspawning profiles, local/dev and six other live channels, incompatible peer and post-error stopped observations.",
+      "evidence": [
+        "specs/rust-m0r1-state-qualification.json",
+        "specs/rust-m0r1-service-qualification.json",
+        "specs/rust-m0r1-lifecycle-v15-qualification.json",
+        "specs/rust-m0r1-service-dispatch-qualification.json",
+        "specs/rust-m0r1-service-channels-qualification.json",
+        "specs/rust-m0r1-service-faults-qualification.json"
+      ],
+      "whole_handler_accepted": false
+    },
+    "restart": {
+      "scope": "Accepted real local/dev plus six remaining channels and cross-channel/collision replacement generations.",
+      "evidence": [
+        "specs/rust-m0r1-lifecycle-v15-qualification.json",
+        "specs/rust-m0r1-service-channels-qualification.json"
+      ],
+      "whole_handler_accepted": false
+    },
+    "stop": {
+      "scope": "Accepted local/dev plus six other channels, sharing/collision, legacy replacement and host-failure cleanup with independent shutdown evidence.",
+      "evidence": [
+        "specs/rust-m0r1-service-qualification.json",
+        "specs/rust-m0r1-lifecycle-v15-qualification.json",
+        "specs/rust-m0r1-service-channels-qualification.json",
+        "specs/rust-m0r1-service-faults-qualification.json"
+      ],
+      "whole_handler_accepted": false
+    }
+  },
+  "channel_reference": {
+    "scope": "Eight declared channel configuration/sharing/collision/migration plus local/dev accepted lifecycle and six additional genuine live artifacts, finite legacy/host-failure profiles",
+    "evidence": [
+      "specs/rust-m0r1-state-qualification.json",
+      "specs/rust-m0r1-service-qualification.json",
+      "specs/rust-m0r1-lifecycle-v15-qualification.json",
+      "specs/rust-m0r1-service-dispatch-qualification.json",
+      "specs/rust-m0r1-service-channels-qualification.json",
+      "specs/rust-m0r1-service-faults-qualification.json"
+    ],
+    "whole_profile_accepted": false
+  },
+  "parameter_residuals": {
+    "count": 7,
+    "status": "missing",
+    "owner_task": "M0.29",
+    "original_owner_task": "M0.23",
+    "all_original_variants_preserved": true
+  },
+  "full_cli_qualified": false,
+  "full_m0_accepted": false,
+  "native_parity": false
+}

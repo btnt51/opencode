@@ -1,6 +1,6 @@
 {
   "task": "M0.23",
-  "accepted": false,
+  "accepted": true,
   "contract_version": "1.0.0",
   "children": {
     "M0.23.a": {
@@ -25,19 +25,25 @@
       "qualification": "specs/rust-m0r1-service-channels-qualification.json"
     },
     "M0.23.c": {
-      "status": "C02/C03 genuine capability captured; final3 test authoring",
+      "status": "accepted",
       "semantic_scenarios": 3,
-      "contract_version": "1.0.1",
-      "format_capability": "specs/evidence/rust-m0r1-service-faults/capability-manifest.json"
+      "contract_version": "1.0.6",
+      "format_capability": "specs/evidence/rust-m0r1-service-faults/capability-manifest.json",
+      "independent_candidate_run": "rust/target/qualification/m0r1-service-faults-v106-r7",
+      "independent_tests_passed": 1,
+      "seconds": 78.57559555396438,
+      "qualification": "specs/rust-m0r1-service-faults-qualification.json"
     }
   },
   "accepted_reuse": "specs/rust-m0r1-service-residual-accepted-bindings.json",
   "matrix_cells": 16,
   "parent_exit_gate": "All3children plusbindings andconservativecellreconciliation; original7parameter variants remainM0.29",
-  "next": "M0.23.c: three legacy/host failures, then full16cell parent reconciliation",
+  "next": "M0.24 remaining auth CLI reference profiles",
   "limits": [
     "No newfield sweep",
     "NoRust/fullservicecrossproduct/platformclaim",
     "NoM2/M3/M4 work untilfullM0 accepted"
-  ]
+  ],
+  "review": "CLEAR",
+  "qualification": "specs/rust-m0r1-service-residual-qualification.json"
 }

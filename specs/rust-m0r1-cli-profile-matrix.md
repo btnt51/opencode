@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **809**
-- missing_cases: **160**
+- accepted_cases: **817**
+- missing_cases: **152**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -55,13 +55,13 @@
 | `cli:run` | 3 | 1 finite reference; JSON functional failures RUN09 | M0.29 residuals; M6.12 RUN09/native parity |
 | `cli:serve` | 3 | 1 finite reference | M0.29 five parameter residuals |
 | `cli:service` | 1 | 1 | M0.23 |
-| `cli:service/get` | 1 | 147 | M0.23 |
-| `cli:service/restart` | 1 | 4 | M0.23 |
-| `cli:service/set` | 3 | 51 | M0.23 |
-| `cli:service/start` | 1 | 51 | M0.23 |
-| `cli:service/status` | 1 | 98 | M0.23 |
-| `cli:service/stop` | 1 | 51 | M0.23 |
-| `cli:service/unset` | 2 | 20 | M0.23 |
+| `cli:service/get` | 1 | 148 | M0.23 |
+| `cli:service/restart` | 1 | 5 | M0.23 |
+| `cli:service/set` | 3 | 52 | M0.23 |
+| `cli:service/start` | 1 | 52 | M0.23 |
+| `cli:service/status` | 1 | 99 | M0.23 |
+| `cli:service/stop` | 1 | 52 | M0.23 |
+| `cli:service/unset` | 2 | 21 | M0.23 |
 | `cli:session` | 1 | 0 | M0.29 |
 | `cli:session/delete` | 2 | 1 finite reference | M0.29 parameter residuals; M6.12 Rust parity |
 | `cli:session/export` | 1 | 4 raw/sanitize/missing cases | Four parameter residuals M0.29; platform/native parity |
@@ -181,3 +181,7 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 ## M0.23.a — service dispatch
 
 [Акт](rust-m0r1-service-dispatch-status.md): три source-local вызова; точные stdout/stderr/exit и сохранение owned state. Матрица 809/160; все 969 ID, operations и input_variants сохранены. Семь parameter residuals остаются missing под M0.29. M0.23 остаётся частично выполненным до b/c; whole-command и native parity не заявлены.
+
+## M0.23 — complete finite service reference
+
+[Акт](rust-m0r1-service-residual-status.md) связывает принятые STATE/SERVICE/LIFECYCLE-v1.5 и дочерние a/b/c. Матрица 817/152; все969 IDs/operations/input_variants сохранены. Семь parameter residuals остаются missing под M0.29, включая container ownership. Channel profile принят только в указанном конечном reference-scope; whole-command/native/platform/global breadth не заявлена.

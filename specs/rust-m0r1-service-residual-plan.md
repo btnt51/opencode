@@ -49,3 +49,8 @@ Otherbounds declaredperbrief. Exacterrstreams Rootcapturegate.
 Globaloption/platform/generalcardinality remain existingIDs. No child claims
 Rustparity/fullservicecrossproduct/fullM0. Fullparentclosure uses allbindingevidence,
 all3children and conservativepreservation of originalvariants, not sumofoverlappingIDs.
+
+
+## Analyst accounting clarification — parent reconciliation
+
+After c acceptance, accept the seven remaining handler cells and channel-profile cell: matrix817 accepted/152 missing; all969 IDs/operations/input_variants preserved; whole-command acceptance0. Seven parameter containers adopt owner_task M0.29 and original_owner_task M0.23, matching their still-missing case records and retaining accepted-use references. For profile:service-channels remove active missing_case, add accepted_reference_case with the same stableID, preserve old evidenceIDs and append aggregate service-residual qualification plus precise finite scope_note. Historical missing state remains in prior immutable evidence/Git. Parent binds STATE/SERVICE/LIFECYCLE-v1.5 and a/b/c only within their accepted scopes. Parameter/global/platform/whole-command/native breadth remains unaccepted. Final review mechanically reconciles all969 records.
