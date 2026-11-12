@@ -21,7 +21,8 @@
 
 **Текущая задача: M0.23 — оставшиеся service reference-профили.**
 M0.23.a принят: три dispatch-сценария, независимый тест 1/1 и review CLEAR.
-Далее M0.23.b: живые каналы; затем M0.23.c: legacy/host failures.
+M0.23.b принят: шесть подлинных сборок, B01–B08 PASS и review CLEAR.
+Далее M0.23.c: три legacy/host-failure сценария и полная сверка parent.
 M0.01–22 уже приняты и повторно не реализуются;
 [M0.22](rust-m0r1-uninstall-status.md):8 Original calls,1/1 test и review CLEAR.
 После M0.23 — незакрытые M0.24–65 с учётом зависимостей. Полный перечень и критерии:

@@ -1,6 +1,6 @@
 {
   "task": "M0.23.b",
-  "status": "build gate captured; live qualification pending",
+  "status": "Build gate captured; live qualification accepted separately",
   "accepted": false,
   "genuine_official_builds": 6,
   "version_controls": 6,
@@ -13,8 +13,11 @@
     },
     {
       "path": "version-controls.json",
-      "sha256": "4edc027f87a0cdb5fb5b5e402a7ae4286597ec3e670dad435fd7d63e17046d71",
-      "bytes": 1877
+      "bytes": 1877,
+      "private": true,
+      "original_sha256": "4edc027f87a0cdb5fb5b5e402a7ae4286597ec3e670dad435fd7d63e17046d71",
+      "public_projection": "projections/version-controls.json",
+      "projection_sha256": "46ba2d7d95b2719f4ab0682c3953957f3bc2327c17547275dfd2811bacf47427"
     },
     {
       "path": "build-service-channel-artifacts.py",
@@ -57,6 +60,8 @@
       "bytes": 575
     }
   ],
-  "archive_sha256": "0a504eb7eedc708cfb80af5a033cd4fe4b6e85a8bc315cf7e909e13dd5a31466",
-  "scope": "Public build receipts/operators only; no runtime credential evidence, binaries remain local immutable fixtures"
+  "archive_sha256": "90c5b66397f783f6fd8ef37fd26a2aebff91a2c7399cb4befd53fa2a81654e99",
+  "scope": "Public build receipts/operators only; no runtime credential evidence, binaries remain local immutable fixtures",
+  "privacy": "Build metadata/operators/logs public; runtime Original version-control JSON private/hash-bound with recursive public projection.",
+  "live_qualification": "specs/rust-m0r1-service-channels-qualification.json"
 }
