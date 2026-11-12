@@ -1,0 +1,425 @@
+{
+  "task": "M0.23.b",
+  "accepted": true,
+  "review": "CLEAR",
+  "contract_version": "1.0.3",
+  "requirements": [
+    "SERVICEB01",
+    "SERVICEB02",
+    "SERVICEB03",
+    "SERVICEB04",
+    "SERVICEB05"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "scope": "Finite genuine Original Linuxarm64/glibc compiled service channel lifecycle; no Rust/fullcommand/platform/web/TUI acceptance",
+  "artifact_manifest": "specs/fixtures/rust-m0r1-service-channels/artifacts.json",
+  "artifact_manifest_sha256": "c6cdc12ca4640c7d8b2f3b25ae80d2e7edd887c8fed9ae2b0609e5db5a9f2d7c",
+  "public_corpus": "specs/rust-m0r1-service-channels-public-corpus.json",
+  "public_oracles": "specs/rust-m0r1-service-channels-public-oracles.json",
+  "independent_test": {
+    "successful": true,
+    "tests_run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 114.60253408097196
+  },
+  "independent_artifact": "rust/target/qualification/m0r1-service-channels-v103-r2",
+  "test_source_sha256": "0384888c9d1e6902cb5211a56daf53eac0ba844f7624f04d225e40fe4f8fe96c",
+  "helper_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+  "handler_reference": {
+    "scenarios": 8,
+    "semantic_cli_calls": 52,
+    "compiled_cli_calls_including_setup_cleanup": 79,
+    "source_controls": 8,
+    "authenticated_HTTP200": 24,
+    "actual_service_generations": 16,
+    "profiles": [
+      "latest",
+      "beta",
+      "next",
+      "prod",
+      "feature/a",
+      "feature?a"
+    ],
+    "sharing": "latest start/beta reuse/next restart/latest stop",
+    "collision": "feature/a start/feature?a reuse/restart/stop",
+    "root_os_audit": {
+      "task": "M0.23.b",
+      "passed": true,
+      "scope": "Coordinator independent OS/profile/marker/generation and exact actual process/lifecycle audit; not Rust/platform/whole-command acceptance",
+      "raw_evidence_sha256": "d59cc877a0f02d0f016888240086a081ce720f36ac3dcd1cc98ecbb320b50c4e",
+      "cases": [
+        {
+          "id": "B01",
+          "semantic_cli_calls": 7,
+          "healthy_generation_observations": [
+            {
+              "selected_profile": "c1",
+              "actual_compiled_profile": "c1",
+              "pid": 1155905,
+              "marker": "latest",
+              "artifact_sha256": "cc76b6c3fcbe5d61937632483902cdfea7d7ecce77c93aa8414cc49e580d71cb"
+            },
+            {
+              "selected_profile": "c1",
+              "actual_compiled_profile": "c1",
+              "pid": 1155905,
+              "marker": "latest",
+              "artifact_sha256": "cc76b6c3fcbe5d61937632483902cdfea7d7ecce77c93aa8414cc49e580d71cb"
+            },
+            {
+              "selected_profile": "c1",
+              "actual_compiled_profile": "c1",
+              "pid": 1155954,
+              "marker": "latest",
+              "artifact_sha256": "cc76b6c3fcbe5d61937632483902cdfea7d7ecce77c93aa8414cc49e580d71cb"
+            }
+          ],
+          "generation_deadlines": [
+            {
+              "pid": 1155905,
+              "boundary": "restart",
+              "first_observed_nonrunning_seconds_from_completion": -1.503668215998914
+            },
+            {
+              "pid": 1155954,
+              "boundary": "stop",
+              "first_observed_nonrunning_seconds_from_completion": 0.04982461698818952
+            }
+          ],
+          "post_stop_listener_closed": true,
+          "config_unchanged": true
+        },
+        {
+          "id": "B02",
+          "semantic_cli_calls": 7,
+          "healthy_generation_observations": [
+            {
+              "selected_profile": "c2",
+              "actual_compiled_profile": "c2",
+              "pid": 1156017,
+              "marker": "beta",
+              "artifact_sha256": "67a50150f677e0dfc643afb0f12158715e1911d21265b5d141185d03dd963103"
+            },
+            {
+              "selected_profile": "c2",
+              "actual_compiled_profile": "c2",
+              "pid": 1156017,
+              "marker": "beta",
+              "artifact_sha256": "67a50150f677e0dfc643afb0f12158715e1911d21265b5d141185d03dd963103"
+            },
+            {
+              "selected_profile": "c2",
+              "actual_compiled_profile": "c2",
+              "pid": 1156063,
+              "marker": "beta",
+              "artifact_sha256": "67a50150f677e0dfc643afb0f12158715e1911d21265b5d141185d03dd963103"
+            }
+          ],
+          "generation_deadlines": [
+            {
+              "pid": 1156017,
+              "boundary": "restart",
+              "first_observed_nonrunning_seconds_from_completion": -1.5179293859982863
+            },
+            {
+              "pid": 1156063,
+              "boundary": "stop",
+              "first_observed_nonrunning_seconds_from_completion": 0.040675673983059824
+            }
+          ],
+          "post_stop_listener_closed": true,
+          "config_unchanged": true
+        },
+        {
+          "id": "B03",
+          "semantic_cli_calls": 7,
+          "healthy_generation_observations": [
+            {
+              "selected_profile": "c3",
+              "actual_compiled_profile": "c3",
+              "pid": 1156126,
+              "marker": "next",
+              "artifact_sha256": "b40cae1a3cb3192db4fb748244b88e4e87e6bc3aa3d35483d89af9d1f3ef5c40"
+            },
+            {
+              "selected_profile": "c3",
+              "actual_compiled_profile": "c3",
+              "pid": 1156126,
+              "marker": "next",
+              "artifact_sha256": "b40cae1a3cb3192db4fb748244b88e4e87e6bc3aa3d35483d89af9d1f3ef5c40"
+            },
+            {
+              "selected_profile": "c3",
+              "actual_compiled_profile": "c3",
+              "pid": 1156173,
+              "marker": "next",
+              "artifact_sha256": "b40cae1a3cb3192db4fb748244b88e4e87e6bc3aa3d35483d89af9d1f3ef5c40"
+            }
+          ],
+          "generation_deadlines": [
+            {
+              "pid": 1156126,
+              "boundary": "restart",
+              "first_observed_nonrunning_seconds_from_completion": -1.458300644007977
+            },
+            {
+              "pid": 1156173,
+              "boundary": "stop",
+              "first_observed_nonrunning_seconds_from_completion": 0.08450485300272703
+            }
+          ],
+          "post_stop_listener_closed": true,
+          "config_unchanged": true
+        },
+        {
+          "id": "B04",
+          "semantic_cli_calls": 7,
+          "healthy_generation_observations": [
+            {
+              "selected_profile": "c4",
+              "actual_compiled_profile": "c4",
+              "pid": 1156235,
+              "marker": "prod",
+              "artifact_sha256": "199b097e269778ee41751cdd23575303a8610f99d0a88e9e59c55d52dcd64b8e"
+            },
+            {
+              "selected_profile": "c4",
+              "actual_compiled_profile": "c4",
+              "pid": 1156235,
+              "marker": "prod",
+              "artifact_sha256": "199b097e269778ee41751cdd23575303a8610f99d0a88e9e59c55d52dcd64b8e"
+            },
+            {
+              "selected_profile": "c4",
+              "actual_compiled_profile": "c4",
+              "pid": 1156282,
+              "marker": "prod",
+              "artifact_sha256": "199b097e269778ee41751cdd23575303a8610f99d0a88e9e59c55d52dcd64b8e"
+            }
+          ],
+          "generation_deadlines": [
+            {
+              "pid": 1156235,
+              "boundary": "restart",
+              "first_observed_nonrunning_seconds_from_completion": -1.5728113370132633
+            },
+            {
+              "pid": 1156282,
+              "boundary": "stop",
+              "first_observed_nonrunning_seconds_from_completion": -0.045363794022705406
+            }
+          ],
+          "post_stop_listener_closed": true,
+          "config_unchanged": true
+        },
+        {
+          "id": "B05",
+          "semantic_cli_calls": 7,
+          "healthy_generation_observations": [
+            {
+              "selected_profile": "c5",
+              "actual_compiled_profile": "c5",
+              "pid": 1156343,
+              "marker": "feature/a",
+              "artifact_sha256": "58d1d5c2e796bece5013f7f3cc589b8c7050726b61ba867726ef97ceb272d725"
+            },
+            {
+              "selected_profile": "c5",
+              "actual_compiled_profile": "c5",
+              "pid": 1156343,
+              "marker": "feature/a",
+              "artifact_sha256": "58d1d5c2e796bece5013f7f3cc589b8c7050726b61ba867726ef97ceb272d725"
+            },
+            {
+              "selected_profile": "c5",
+              "actual_compiled_profile": "c5",
+              "pid": 1156389,
+              "marker": "feature/a",
+              "artifact_sha256": "58d1d5c2e796bece5013f7f3cc589b8c7050726b61ba867726ef97ceb272d725"
+            }
+          ],
+          "generation_deadlines": [
+            {
+              "pid": 1156343,
+              "boundary": "restart",
+              "first_observed_nonrunning_seconds_from_completion": -1.3352246910217218
+            },
+            {
+              "pid": 1156389,
+              "boundary": "stop",
+              "first_observed_nonrunning_seconds_from_completion": -0.06482393096666783
+            }
+          ],
+          "post_stop_listener_closed": true,
+          "config_unchanged": true
+        },
+        {
+          "id": "B06",
+          "semantic_cli_calls": 7,
+          "healthy_generation_observations": [
+            {
+              "selected_profile": "c6",
+              "actual_compiled_profile": "c6",
+              "pid": 1156458,
+              "marker": "feature?a",
+              "artifact_sha256": "f33cdd3b4109d2cbf1b2c2a2aa92f517571c157d251fb654e9896d73eef278ab"
+            },
+            {
+              "selected_profile": "c6",
+              "actual_compiled_profile": "c6",
+              "pid": 1156458,
+              "marker": "feature?a",
+              "artifact_sha256": "f33cdd3b4109d2cbf1b2c2a2aa92f517571c157d251fb654e9896d73eef278ab"
+            },
+            {
+              "selected_profile": "c6",
+              "actual_compiled_profile": "c6",
+              "pid": 1156503,
+              "marker": "feature?a",
+              "artifact_sha256": "f33cdd3b4109d2cbf1b2c2a2aa92f517571c157d251fb654e9896d73eef278ab"
+            }
+          ],
+          "generation_deadlines": [
+            {
+              "pid": 1156458,
+              "boundary": "restart",
+              "first_observed_nonrunning_seconds_from_completion": -1.8327256480115466
+            },
+            {
+              "pid": 1156503,
+              "boundary": "stop",
+              "first_observed_nonrunning_seconds_from_completion": 0.04000267799710855
+            }
+          ],
+          "post_stop_listener_closed": true,
+          "config_unchanged": true
+        },
+        {
+          "id": "B07",
+          "semantic_cli_calls": 5,
+          "healthy_generation_observations": [
+            {
+              "selected_profile": "c1",
+              "actual_compiled_profile": "c1",
+              "pid": 1156566,
+              "marker": "shared",
+              "artifact_sha256": "cc76b6c3fcbe5d61937632483902cdfea7d7ecce77c93aa8414cc49e580d71cb"
+            },
+            {
+              "selected_profile": "c2",
+              "actual_compiled_profile": "c1",
+              "pid": 1156566,
+              "marker": "shared",
+              "artifact_sha256": "cc76b6c3fcbe5d61937632483902cdfea7d7ecce77c93aa8414cc49e580d71cb"
+            },
+            {
+              "selected_profile": "c3",
+              "actual_compiled_profile": "c3",
+              "pid": 1156601,
+              "marker": "shared",
+              "artifact_sha256": "b40cae1a3cb3192db4fb748244b88e4e87e6bc3aa3d35483d89af9d1f3ef5c40"
+            }
+          ],
+          "generation_deadlines": [
+            {
+              "pid": 1156566,
+              "boundary": "restart",
+              "first_observed_nonrunning_seconds_from_completion": -1.497343925992027
+            },
+            {
+              "pid": 1156601,
+              "boundary": "stop",
+              "first_observed_nonrunning_seconds_from_completion": -0.005201053048949689
+            }
+          ],
+          "post_stop_listener_closed": true,
+          "config_unchanged": true
+        },
+        {
+          "id": "B08",
+          "semantic_cli_calls": 5,
+          "healthy_generation_observations": [
+            {
+              "selected_profile": "c5",
+              "actual_compiled_profile": "c5",
+              "pid": 1156671,
+              "marker": "collision",
+              "artifact_sha256": "58d1d5c2e796bece5013f7f3cc589b8c7050726b61ba867726ef97ceb272d725"
+            },
+            {
+              "selected_profile": "c6",
+              "actual_compiled_profile": "c5",
+              "pid": 1156671,
+              "marker": "collision",
+              "artifact_sha256": "58d1d5c2e796bece5013f7f3cc589b8c7050726b61ba867726ef97ceb272d725"
+            },
+            {
+              "selected_profile": "c6",
+              "actual_compiled_profile": "c6",
+              "pid": 1156709,
+              "marker": "collision",
+              "artifact_sha256": "f33cdd3b4109d2cbf1b2c2a2aa92f517571c157d251fb654e9896d73eef278ab"
+            }
+          ],
+          "generation_deadlines": [
+            {
+              "pid": 1156671,
+              "boundary": "restart",
+              "first_observed_nonrunning_seconds_from_completion": -1.5156230999855325
+            },
+            {
+              "pid": 1156709,
+              "boundary": "stop",
+              "first_observed_nonrunning_seconds_from_completion": -0.08397432597121224
+            }
+          ],
+          "post_stop_listener_closed": true,
+          "config_unchanged": true
+        }
+      ],
+      "observed_service_generations": 16,
+      "semantic_cli_calls": 52,
+      "compiled_cli_calls_including_setup_cleanup": 79,
+      "source_preflights": 8,
+      "http200": 24,
+      "all_artifacts_unchanged": true,
+      "helper_cleanup_result": true,
+      "owned_root_absent": true,
+      "remaining_observed_running": []
+    }
+  },
+  "canonical_check": {
+    "command": [
+      "bun",
+      "run",
+      "check"
+    ],
+    "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree",
+    "exit": 0,
+    "elapsed_seconds": 6.1114280259935185,
+    "typecheck": "35/35 cached",
+    "lint": "0 errors,0 warnings",
+    "log": "rust/target/qualification/m0r1-service-channels-v103-r2/canonical-check.log",
+    "log_sha256": "8e8e6e934cd4eb3fcdb0bfa2a3dab3a6ed834b901f2019773a7fd1f3495c0ed6"
+  },
+  "evidence_manifests": [
+    "specs/evidence/rust-m0r1-service-channels/build-manifest.json",
+    "specs/evidence/rust-m0r1-service-channels/format-manifest.json",
+    "specs/evidence/rust-m0r1-service-channels/independent-manifest.json"
+  ],
+  "parent_accepted": false,
+  "remaining": [
+    "M0.23.c3legacy/hostfailures",
+    "Completeparent16cellreconciliation",
+    "Original7parametervariantsM0.29"
+  ],
+  "production_changed": false,
+  "prior_run": {
+    "artifact": "rust/target/qualification/m0r1-service-channels-v103-r1",
+    "accepted": false,
+    "reason": "Actual8scenario outputs passed; four public test gaps required correction/rerun",
+    "manifest": "specs/evidence/rust-m0r1-service-channels/first-run-manifest.json"
+  }
+}
