@@ -1,0 +1,161 @@
+{
+  "version": "1.0.3",
+  "task": "M0.23.b",
+  "requirements": [
+    "SERVICEB01",
+    "SERVICEB02",
+    "SERVICEB03",
+    "SERVICEB04",
+    "SERVICEB05"
+  ],
+  "artifact_version": "9.8.9",
+  "profiles": {
+    "c1": "latest",
+    "c2": "beta",
+    "c3": "next",
+    "c4": "prod",
+    "c5": "feature/a",
+    "c6": "feature?a"
+  },
+  "cases": [
+    {
+      "id": "B01",
+      "profile": "c1",
+      "operations": [
+        "get env M023_CHANNEL_MARKER",
+        "start",
+        "status",
+        "start",
+        "restart",
+        "stop",
+        "status"
+      ]
+    },
+    {
+      "id": "B02",
+      "profile": "c2",
+      "operations": [
+        "get env M023_CHANNEL_MARKER",
+        "start",
+        "status",
+        "start",
+        "restart",
+        "stop",
+        "status"
+      ]
+    },
+    {
+      "id": "B03",
+      "profile": "c3",
+      "operations": [
+        "get env M023_CHANNEL_MARKER",
+        "start",
+        "status",
+        "start",
+        "restart",
+        "stop",
+        "status"
+      ]
+    },
+    {
+      "id": "B04",
+      "profile": "c4",
+      "operations": [
+        "get env M023_CHANNEL_MARKER",
+        "start",
+        "status",
+        "start",
+        "restart",
+        "stop",
+        "status"
+      ]
+    },
+    {
+      "id": "B05",
+      "profile": "c5",
+      "operations": [
+        "get env M023_CHANNEL_MARKER",
+        "start",
+        "status",
+        "start",
+        "restart",
+        "stop",
+        "status"
+      ]
+    },
+    {
+      "id": "B06",
+      "profile": "c6",
+      "operations": [
+        "get env M023_CHANNEL_MARKER",
+        "start",
+        "status",
+        "start",
+        "restart",
+        "stop",
+        "status"
+      ]
+    },
+    {
+      "id": "B07",
+      "operations": [
+        [
+          "c1",
+          "start"
+        ],
+        [
+          "c2",
+          "start"
+        ],
+        [
+          "c3",
+          "restart"
+        ],
+        [
+          "c1",
+          "stop"
+        ],
+        [
+          "c1",
+          "status"
+        ]
+      ]
+    },
+    {
+      "id": "B08",
+      "operations": [
+        [
+          "c5",
+          "start"
+        ],
+        [
+          "c6",
+          "start"
+        ],
+        [
+          "c6",
+          "restart"
+        ],
+        [
+          "c6",
+          "stop"
+        ],
+        [
+          "c5",
+          "status"
+        ]
+      ]
+    }
+  ],
+  "bounds_seconds": {
+    "start_restart": 150,
+    "stop": 90,
+    "other_cli": 30,
+    "ready": 15,
+    "http": 5,
+    "post_stop": 10
+  },
+  "oracle_status": "frozen; final8test pending",
+  "scope": "Original compiled live channels only; no new fieldsweep/native/platform/whole-command acceptance",
+  "oracle_file": "rust-m0r1-service-channels-public-oracles.json"
+}
