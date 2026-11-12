@@ -1,6 +1,6 @@
 # Rust migration: исполняемый план M0–M8
 
-**Текущая контрольная точка:** существующий TUI подключён к Rust в принятом текстовом профиле [TUI-1–4](rust-mvp-tui.md), включая сохранение истории. Приняты [M0.01](rust-m0r1-debug-startup-status.md), [M0.02](rust-m0r1-cli-matrix-status.md) и [конечный root/TUI reference M0.03](rust-m0r1-root-tui-status.md). Акты дочерних A–J перечислены ниже. Принят [M0.04: `mcp add`](rust-m0r1-mcp-add-status.md). Принят [M0.05: `mcp auth`](rust-m0r1-mcp-auth-status.md). Принят [M0.06: `mcp list`](rust-m0r1-mcp-list-status.md). Принят [M0.07: `mcp logout`](rust-m0r1-mcp-logout-status.md). Принят [M0.08: `session list`](rust-m0r1-session-list-status.md). Принят [M0.09: `session export`](rust-m0r1-session-export-status.md). Принят [M0.10: `session import`](rust-m0r1-session-import-status.md). Принят [M0.11: `session delete`](rust-m0r1-session-delete-status.md). Принят [M0.12: `run` reference](rust-m0r1-run-status.md) с открытым RUN09. Принят [M0.13: `mini`](rust-m0r1-mini-status.md). Принят [M0.14: `serve`](rust-m0r1-serve-status.md). Принят [M0.15: `api`](rust-m0r1-api-status.md). Принят [M0.16: `acp`](rust-m0r1-acp-status.md). Принят [M0.17: `models`](rust-m0r1-models-status.md) как reference с открытым MODELS06. Принят [M0.18: `pair`](rust-m0r1-pair-status.md) как конечный reference. Принят [M0.19: `reload`](rust-m0r1-reload-status.md) как конечный reference. Принят [M0.20: `stats`](rust-m0r1-stats-status.md) как конечный reference. Принят [M0.21: `upgrade`/`update`](rust-m0r1-upgrade-status.md) как конечный reference. **Новый порядок по решению пользователя: Rust-реализация → сравнение того же сценария с оригинальным OpenCode → проверки, ревью и коммит. M4.05.a/b приняты: native bash/process isolation и обычные timeout/cancel. Следующий результат — M4.01: native file read/list.** M0.22 и остальные reference-задачи сохранены в backlog; отдельная последовательная кампания M0 больше не блокирует Rust. [Текущая очередь поставок](rust-delivery-plan.md).
+**Текущая контрольная точка:** существующий TUI подключён к Rust в принятом текстовом профиле [TUI-1–4](rust-mvp-tui.md), включая сохранение истории. Приняты [M0.01](rust-m0r1-debug-startup-status.md), [M0.02](rust-m0r1-cli-matrix-status.md) и [конечный root/TUI reference M0.03](rust-m0r1-root-tui-status.md). Акты дочерних A–J перечислены ниже. Принят [M0.04: `mcp add`](rust-m0r1-mcp-add-status.md). Принят [M0.05: `mcp auth`](rust-m0r1-mcp-auth-status.md). Принят [M0.06: `mcp list`](rust-m0r1-mcp-list-status.md). Принят [M0.07: `mcp logout`](rust-m0r1-mcp-logout-status.md). Принят [M0.08: `session list`](rust-m0r1-session-list-status.md). Принят [M0.09: `session export`](rust-m0r1-session-export-status.md). Принят [M0.10: `session import`](rust-m0r1-session-import-status.md). Принят [M0.11: `session delete`](rust-m0r1-session-delete-status.md). Принят [M0.12: `run` reference](rust-m0r1-run-status.md) с открытым RUN09. Принят [M0.13: `mini`](rust-m0r1-mini-status.md). Принят [M0.14: `serve`](rust-m0r1-serve-status.md). Принят [M0.15: `api`](rust-m0r1-api-status.md). Принят [M0.16: `acp`](rust-m0r1-acp-status.md). Принят [M0.17: `models`](rust-m0r1-models-status.md) как reference с открытым MODELS06. Принят [M0.18: `pair`](rust-m0r1-pair-status.md) как конечный reference. Принят [M0.19: `reload`](rust-m0r1-reload-status.md) как конечный reference. Принят [M0.20: `stats`](rust-m0r1-stats-status.md) как конечный reference. Принят [M0.21: `upgrade`/`update`](rust-m0r1-upgrade-status.md) как конечный reference. **Новый порядок по решению пользователя: Rust-реализация → сравнение того же сценария с оригинальным OpenCode → проверки, ревью и коммит. M4.05.a/b приняты: native bash/process isolation и обычные timeout/cancel. M4.01.a принят: native text/directory read,20 paired-сравнений. Следующий результат — M4.02 native search; M4.01.b–e остаются открытыми.** M0.22 и остальные reference-задачи сохранены в backlog; отдельная последовательная кампания M0 больше не блокирует Rust. [Текущая очередь поставок](rust-delivery-plan.md).
 
 Перепроверен 11 ноября 2026 года. Это детализация [исходного плана](rust-migration.md),
 а не новый объём переноса. Baseline: `3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a`.
@@ -303,7 +303,7 @@ declaration foundation M0. Нижеследующее разбиение отр�
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M4.01 | Открыто | File read/list | Пути, кодировки, отсутствующие файлы и ограничения вывода совпадают с baseline |
+| M4.01 | Частично | File read/list | Пути, кодировки, отсутствующие файлы и ограничения вывода совпадают с baseline |
 | M4.02 | Открыто | Search | Glob/text search, порядок, exclusions и truncation проходят фиксированные project fixtures |
 | M4.03 | Открыто | Edit/write | Изменение файла, конфликты и ошибки сохраняют baseline контракт |
 | M4.04 | Открыто | Apply patch | Multi-file patch, неверный контекст и частичные ошибки имеют проверенный атомарный/неатомарный baseline результат |
@@ -319,6 +319,16 @@ declaration foundation M0. Нижеследующее разбиение отр�
 | M4.14 | Открыто | Revert | Подтверждённый revert восстанавливает files/session state и Instructions согласно M3 |
 | M4.15 | Открыто | Реальная задача изменения проекта | Rust-агент читает, меняет и проверяет тестовый проект; отдельно проходит denial и cleanup |
 | M4.16 | Открыто | Принять M4 | Положительные/отрицательные M0-R6 cases и M4.15 проходят; ограничения arbitrary JS и owned processes явно сохранены |
+
+### Чтение файлов — дочерние задачи M4.01
+
+| ID | Статус | Конечный результат | Условие приёмки |
+| --- | --- | --- | --- |
+| M4.01.a | Принято | Native read обычного текста и каталогов | [Результат](rust-native-read-status.md):22 native cases,20 original comparisons, FILE01–06 review CLEAR; родитель M4.01 частично |
+| M4.01.b | Открыто | Изображения и PDF | Те же типы attachments, MIME и ошибки через native provider request и оригинальный read |
+| M4.01.c | Открыто | Поиск альтернативных имён | Совпадающий выбор и ошибки при опечатках/неоднозначности, сравнение с оригиналом |
+| M4.01.d | Открыто | Инструкции, обнаруживаемые при чтении | Инструкции попадают в следующий model request с исходной областью и порядком; paired-сценарии |
+| M4.01.e | Открыто | Остальные filesystem/encoding/MIME границы | Полный agreed corpus, ограничения больших файлов и поддерживаемые платформы; после этого принимается родитель M4.01 |
 
 ### Первая поставка shell — дочерние задачи M4.05
 
@@ -457,4 +467,4 @@ Startup: исправленные независимые проверки про
 
 ## Правило запуска goal
 
-При возобновлении goal использовать очередь [Rust-поставок](rust-delivery-plan.md), начиная с M4.01. За один цикл закрывать один проверяемый результат: конечные briefs, Rust-реализация, тот же сценарий на оригинальном OpenCode, независимая проверка, ревью и значимый коммит. После приёмки переходить к следующей открытой задаче с учётом зависимостей. Не расширять текущую задачу новым аудитом; обнаруженные пробелы относить к соответствующим ID. Сохранять текущую работу и совместимость плагинов. В отчёте указывать закрытый ID, проверяемое поведение, проверки, коммит и следующий ID. Полный goal завершать только после приёмки всех обязательных задач M0–M8.
+При возобновлении goal использовать очередь [Rust-поставок](rust-delivery-plan.md), начиная с M4.02. За один цикл закрывать один проверяемый результат: конечные briefs, Rust-реализация, тот же сценарий на оригинальном OpenCode, независимая проверка, ревью и значимый коммит. После приёмки переходить к следующей открытой задаче с учётом зависимостей. Не расширять текущую задачу новым аудитом; обнаруженные пробелы относить к соответствующим ID. Сохранять текущую работу и совместимость плагинов. В отчёте указывать закрытый ID, проверяемое поведение, проверки, коммит и следующий ID. Полный goal завершать только после приёмки всех обязательных задач M0–M8.

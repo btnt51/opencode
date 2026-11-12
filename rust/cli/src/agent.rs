@@ -171,7 +171,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         })
         .transpose()?;
     let tool_policy = values.get("--tool-policy").copied().unwrap_or("auto");
-    if !["auto", "none", "echo-once", "shell"].contains(&tool_policy) {
+    if !["auto", "none", "echo-once", "shell", "read"].contains(&tool_policy) {
         return Err("INVALID_ARGUMENTS");
     }
     let managed = match values.get("--restart-recovery").copied().unwrap_or("off") {
@@ -197,7 +197,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         "logical" => true,
         _ => return Err("INVALID_ARGUMENTS"),
     };
-    if tool_policy == "shell" && !logical {
+    if ["shell", "read"].contains(&tool_policy) && !logical {
         return Err("INVALID_ARGUMENTS");
     }
     let instructions = instructions::Profile::resolve(
@@ -615,7 +615,15 @@ fn provider_messages(db: &Connection, session: &str, logical: bool) -> Result<Ve
             message.remove(key);
         }
         if logical || instructions {
-            for key in ["id", "finish", "error", "type", "instructionRevision"] {
+            for key in [
+                "id",
+                "finish",
+                "error",
+                "type",
+                "instructionRevision",
+                "output",
+                "isError",
+            ] {
                 message.remove(key);
             }
         }
@@ -931,6 +939,7 @@ async fn run(
 }
 mod execution;
 mod logical;
+mod read;
 mod shell;
 use execution::run_ready;
 
