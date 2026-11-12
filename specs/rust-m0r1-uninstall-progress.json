@@ -1,0 +1,89 @@
+{
+  "task": "M0.22",
+  "accepted": true,
+  "contract_version": "1.0.3",
+  "expected_original_calls": 8,
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "artifact_preflight": "rust/target/qualification/m0r1-uninstall-inputs-v1/artifact-preflight.json",
+  "artifact_hashes_verified": true,
+  "effective_uid": 1000,
+  "nonroot_prerequisite_satisfied": true,
+  "status": "M0.22 accepted; finalreview CLEAR",
+  "pending": [],
+  "limits": [
+    "Finite curl/Linux reference only; no Rust or whole-command parity",
+    "Four flag residuals remain M0.29"
+  ],
+  "active_goal": "complete M0.01–65; do not continue M2/M3/M4 until M0 accepted",
+  "capture_r1": {
+    "artifact": "m0r1-uninstall-capture-v100-r1",
+    "application_calls": 8,
+    "natural_exit_codes": [
+      0,
+      1,
+      null,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "failed_case": "03 PTY30s timeout,SIGKILL,prompt/enterfalse; fixturewindowmissing",
+    "independent_acceptance": false,
+    "owned_root_absent": true,
+    "remaining_running": []
+  },
+  "capture_r2": {
+    "artifact": "m0r1-uninstall-capture-v101-r2",
+    "calls": 8,
+    "natural_exits": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "stderr_empty": true,
+    "complete_session_export_retained": true,
+    "helper_cleanup": true,
+    "owned_root_absent": true,
+    "remaining_running": []
+  },
+  "independent_r1": {
+    "artifact": "m0r1-uninstall-v102-r1",
+    "tests": 1,
+    "failures": 1,
+    "reason": "Unsupported fallback_used assumption on natural shared-helper records; lifecycle ABI clarifiedv103",
+    "accepted": false,
+    "owned_root_absent": true,
+    "remaining_running": []
+  },
+  "independent_final": {
+    "artifact": "m0r1-uninstall-v103-r2",
+    "tests": 1,
+    "calls": 8,
+    "seconds": 52.62,
+    "passed": true
+  },
+  "review": {
+    "result": "CLEAR",
+    "requirements": [
+      "UNINSTALL01",
+      "UNINSTALL02",
+      "UNINSTALL03",
+      "UNINSTALL04",
+      "UNINSTALL05",
+      "UNINSTALL06"
+    ],
+    "reviewer": "formatter_review",
+    "scope": "Finite Original curl/Linux reference, code/runtime/evidence/publication",
+    "archive_bindings": 73,
+    "public_members": 69,
+    "json_projections_verified": 41,
+    "confirmed_blockers": [],
+    "applications_run_by_reviewer": false
+  }
+}

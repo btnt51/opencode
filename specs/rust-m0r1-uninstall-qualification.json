@@ -1,0 +1,336 @@
+{
+  "task": "M0.22",
+  "accepted": true,
+  "contract_version": "1.0.3",
+  "requirements": [
+    "UNINSTALL01",
+    "UNINSTALL02",
+    "UNINSTALL03",
+    "UNINSTALL04",
+    "UNINSTALL05",
+    "UNINSTALL06"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "scope": "Finite Original compiled curl/Linux uninstall reference; no Rust/whole-command/platform parity",
+  "handler_reference": {
+    "expected_uninstall_calls": 8,
+    "public_corpus": "specs/rust-m0r1-uninstall-public-corpus.json",
+    "public_oracles": "specs/rust-m0r1-uninstall-public-oracles.json"
+  },
+  "capability_capture": {
+    "artifact": "rust/target/qualification/m0r1-uninstall-capture-v101-r2",
+    "audit": {
+      "scope": "Capability capture audit, NOT independent unittest acceptance",
+      "passed": true,
+      "raw_evidence_sha256": "2a2d79afe5db17167d324f9ec9796a2a05c1ae48d0cb0ddff227e0a5e031d695",
+      "calls": 8,
+      "checks": {
+        "UNINSTALL-C01": "declared before/after facts identical",
+        "UNINSTALL-C02": "declared before/after facts identical",
+        "UNINSTALL-C03": "declared before/after facts identical",
+        "UNINSTALL-C04": "data/config retained; cache/state removed; PATH cleaned",
+        "UNINSTALL-C05": "all appdirs absent; correct shell preservation",
+        "UNINSTALL-C06": "all appdirs absent; correct shell preservation",
+        "UNINSTALL-C07": "all appdirs absent; correct shell preservation",
+        "UNINSTALL-C08": "locked sentinel remains; later cleanup succeeded"
+      },
+      "complete_session_export_retained": true,
+      "service_pid_deadline_audits": [
+        {
+          "case": 4,
+          "pid": 1135477,
+          "start_identity": "35446426",
+          "first_observed_nonrunning_seconds_from_command_completion": -0.04691899899626151,
+          "listener_closed_within_seconds": 1.3918726799893193
+        },
+        {
+          "case": 5,
+          "pid": 1135628,
+          "start_identity": "35448121",
+          "first_observed_nonrunning_seconds_from_command_completion": -0.028671692998614162,
+          "listener_closed_within_seconds": 1.3900256140041165
+        }
+      ],
+      "helper_cleanup": true,
+      "owned_root_absent": true,
+      "remaining_observed_running": []
+    },
+    "independent_acceptance": false
+  },
+  "failed_capture_r1": {
+    "artifact": "rust/target/qualification/m0r1-uninstall-capture-v100-r1",
+    "reason": "PTY zero dimensions caused prompt not observed,30s timeout/SIGKILL; invalid C03 retained",
+    "accepted": false
+  },
+  "independent_test": {
+    "status": "PASS",
+    "artifact": "rust/target/qualification/m0r1-uninstall-v103-r2",
+    "tests": 1,
+    "seconds": 52.62,
+    "original_uninstall_calls": 8,
+    "source_sha256": "1d7755005a641508e41146640761ab016866caafbf5f9bdfd66cb9e4f391c55a",
+    "operation": {
+      "task": "M0.22",
+      "mode": "independent-unittest",
+      "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "test_source_sha256": "1d7755005a641508e41146640761ab016866caafbf5f9bdfd66cb9e4f391c55a",
+      "helper_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+      "public_oracles_sha256": "71402b3e9b6250d81702ac01bce16ecc467e3762c1ae421ad6ba544bee2f1d3a",
+      "driver_sha256": "4ad9c0bbe521271f0fc4c7a63e2916d76e377b529c5eee20159d3a88f93a7cbb",
+      "runtime": {
+        "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+        "command_prefix": [
+          "/home/btnt51/.bun/bin/bun",
+          "--no-env-file",
+          "--preload",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+        ],
+        "source_preflight_argv": [
+          "/home/btnt51/.bun/bin/bun",
+          "--no-env-file",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+          "service",
+          "status"
+        ],
+        "source_runtime": {
+          "bunfig_path": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/specs/fixtures/rust-m0r1-root-tui-b/bunfig.toml",
+          "bunfig_sha256": "a2d7f9a1a4cf00535c67be545ba87351ba98fc50c122a058aba2d021749331ca",
+          "tsconfig_path": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/specs/fixtures/rust-m0r1-root-tui-b/tsconfig.json",
+          "tsconfig_sha256": "9d9f145c6fc36c3c470760f2456e05fc25728718e8a8416bc0bf82554da05f92",
+          "node_modules_path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/node_modules"
+        }
+      },
+      "env": {
+        "HOME": "/home/btnt51",
+        "PATH": "/home/btnt51/.bun/bin:/home/btnt51/.nvm/versions/node/v24.21.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "TZ": "UTC",
+        "ROOT_TUI_COMMAND_JSON": "[\"/home/btnt51/.bun/bin/bun\", \"--no-env-file\", \"--preload\", \"/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js\", \"/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts\"]",
+        "ROOT_TUI_SOURCE_PREFLIGHT_COMMAND_JSON": "[\"/home/btnt51/.bun/bin/bun\", \"--no-env-file\", \"/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts\", \"service\", \"status\"]",
+        "ROOT_TUI_SOURCE_RUNTIME_JSON": "{\"bunfig_path\": \"/home/btnt51/ai/opencode/rust/target/continuation-worktree/specs/fixtures/rust-m0r1-root-tui-b/bunfig.toml\", \"bunfig_sha256\": \"a2d7f9a1a4cf00535c67be545ba87351ba98fc50c122a058aba2d021749331ca\", \"tsconfig_path\": \"/home/btnt51/ai/opencode/rust/target/continuation-worktree/specs/fixtures/rust-m0r1-root-tui-b/tsconfig.json\", \"tsconfig_sha256\": \"9d9f145c6fc36c3c470760f2456e05fc25728718e8a8416bc0bf82554da05f92\", \"node_modules_path\": \"/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/node_modules\"}",
+        "ROOT_TUI_ARTIFACT_DIR": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-uninstall-v103-r2/observations",
+        "OPENCODE_BUN": "/home/btnt51/.bun/bin/bun",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    "receipt": {
+      "success": true,
+      "tests_run": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "runtime_audit": {
+      "scope": "Coordinator effects/PID audit; independent unittest result is in independent-exit.json",
+      "passed": true,
+      "raw_evidence_sha256": "a9103628268a386cd2cf5d08702751ee09563640489da45f75ea7d084ce77c07",
+      "calls": 8,
+      "checks": {
+        "UNINSTALL-C01": "declared before/after facts identical",
+        "UNINSTALL-C02": "declared before/after facts identical",
+        "UNINSTALL-C03": "declared before/after facts identical",
+        "UNINSTALL-C04": "data/config retained; cache/state removed; PATH cleaned",
+        "UNINSTALL-C05": "all appdirs absent; correct shell preservation",
+        "UNINSTALL-C06": "all appdirs absent; correct shell preservation",
+        "UNINSTALL-C07": "all appdirs absent; correct shell preservation",
+        "UNINSTALL-C08": "locked sentinel remains; later cleanup succeeded"
+      },
+      "complete_session_export_retained": true,
+      "service_pid_deadline_audits": [
+        {
+          "case": 4,
+          "pid": 1140658,
+          "start_identity": "35619803",
+          "first_observed_nonrunning_seconds_from_command_completion": -0.059458055009599775,
+          "listener_closed_within_seconds": 1.4077020129770972
+        },
+        {
+          "case": 5,
+          "pid": 1140810,
+          "start_identity": "35621485",
+          "first_observed_nonrunning_seconds_from_command_completion": 0.001988282019738108,
+          "listener_closed_within_seconds": 1.4069503900245763
+        }
+      ],
+      "helper_cleanup": true,
+      "owned_root_absent": true,
+      "remaining_observed_running": []
+    }
+  },
+  "checks": {
+    "bun_check": {
+      "exit": 0,
+      "tasks": 35,
+      "cached": 35,
+      "artifact": "rust/target/qualification/m0r1-uninstall-capture-v101-r2/bun-check.log"
+    },
+    "diff_check": "PASS"
+  },
+  "review": {
+    "result": "CLEAR",
+    "requirements": [
+      "UNINSTALL01",
+      "UNINSTALL02",
+      "UNINSTALL03",
+      "UNINSTALL04",
+      "UNINSTALL05",
+      "UNINSTALL06"
+    ],
+    "reviewer": "formatter_review",
+    "scope": "Finite Original curl/Linux reference, code/runtime/evidence/publication",
+    "archive_bindings": 73,
+    "public_members": 69,
+    "json_projections_verified": 41,
+    "confirmed_blockers": [],
+    "applications_run_by_reviewer": false
+  },
+  "parameter_usage": {
+    "keepConfig": {
+      "accepted_scope": "Exact uses in finite8calls only",
+      "residual_owner": "M0.29",
+      "unproven": "Original input_variants and aliases/explicitBoolean/negation remain preserved"
+    },
+    "keepData": {
+      "accepted_scope": "Exact uses in finite8calls only",
+      "residual_owner": "M0.29",
+      "unproven": "Original input_variants and aliases/explicitBoolean/negation remain preserved"
+    },
+    "dryRun": {
+      "accepted_scope": "Exact uses in finite8calls only",
+      "residual_owner": "M0.29",
+      "unproven": "Original input_variants and aliases/explicitBoolean/negation remain preserved"
+    },
+    "force": {
+      "accepted_scope": "Exact uses in finite8calls only",
+      "residual_owner": "M0.29",
+      "unproven": "Original input_variants and aliases/explicitBoolean/negation remain preserved"
+    }
+  },
+  "limits": [
+    "Other installation methods/platforms/full native remain unproven",
+    "M0.29 local flag variants open",
+    "No binary self-deletion claim; manual rm instruction never executed"
+  ],
+  "capture_artifact_sha256": {
+    "operation.json": "b392acae7ce8050b01706dee35e527fd5e618a130f8332dc5c4af7ba990e14d0",
+    "capture-exit.json": "b05398372a17a533fe3bb85a813c405aebbd2c7023960710e1eeaf7b10d588f8",
+    "exit.json": "779a700e2beb1c1e73cd00d0394197175522bdf016ed371e3d1e84dbf7e7ea98",
+    "coordinator-capture-audit.json": "0689e81dde5dbdf13d4610489bcedff15d33696c9c94b49e749e1e812060f5ff",
+    "os-process-observations.json": "b32cb60dc9ef91407d30b0287ccafbb4c4c20a15f6075ab74dfbe930fd00cde7",
+    "observations/uninstall-public-evidence.json": "2a2d79afe5db17167d324f9ec9796a2a05c1ae48d0cb0ddff227e0a5e031d695",
+    "bun-check.log": "063d87fa3b4be90ae9122141b4670c335fe719bfff53e1519ce34f5eb77dcb93"
+  },
+  "cases": [
+    {
+      "id": "UNINSTALL-C01",
+      "argv_tail": [
+        "uninstall",
+        "--dry-run"
+      ],
+      "profile": "main",
+      "exit": 0,
+      "seconds": 0.387,
+      "public_oracle": "specs/rust-m0r1-uninstall-public-oracles.json#/cases/0"
+    },
+    {
+      "id": "UNINSTALL-C02",
+      "argv_tail": [
+        "uninstall"
+      ],
+      "profile": "main",
+      "exit": 1,
+      "seconds": 0.379,
+      "public_oracle": "specs/rust-m0r1-uninstall-public-oracles.json#/cases/1"
+    },
+    {
+      "id": "UNINSTALL-C03",
+      "argv_tail": [
+        "uninstall"
+      ],
+      "profile": "main",
+      "exit": 0,
+      "seconds": 0.4051525820395909,
+      "public_oracle": "specs/rust-m0r1-uninstall-public-oracles.json#/cases/2"
+    },
+    {
+      "id": "UNINSTALL-C04",
+      "argv_tail": [
+        "uninstall",
+        "--force",
+        "--keep-data",
+        "--keep-config"
+      ],
+      "profile": "main",
+      "exit": 0,
+      "seconds": 0.602,
+      "public_oracle": "specs/rust-m0r1-uninstall-public-oracles.json#/cases/3"
+    },
+    {
+      "id": "UNINSTALL-C05",
+      "argv_tail": [
+        "uninstall",
+        "--force"
+      ],
+      "profile": "main",
+      "exit": 0,
+      "seconds": 0.555,
+      "public_oracle": "specs/rust-m0r1-uninstall-public-oracles.json#/cases/4"
+    },
+    {
+      "id": "UNINSTALL-C06",
+      "argv_tail": [
+        "uninstall",
+        "--force"
+      ],
+      "profile": "main",
+      "exit": 0,
+      "seconds": 0.446,
+      "public_oracle": "specs/rust-m0r1-uninstall-public-oracles.json#/cases/5"
+    },
+    {
+      "id": "UNINSTALL-C07",
+      "argv_tail": [
+        "uninstall",
+        "--force"
+      ],
+      "profile": "sibling",
+      "exit": 0,
+      "seconds": 0.435,
+      "public_oracle": "specs/rust-m0r1-uninstall-public-oracles.json#/cases/6"
+    },
+    {
+      "id": "UNINSTALL-C08",
+      "argv_tail": [
+        "uninstall",
+        "--force"
+      ],
+      "profile": "removal-error",
+      "exit": 1,
+      "seconds": 0.435,
+      "public_oracle": "specs/rust-m0r1-uninstall-public-oracles.json#/cases/7"
+    }
+  ],
+  "failed_independent_r1": {
+    "artifact": "rust/target/qualification/m0r1-uninstall-v102-r1",
+    "accepted": false,
+    "reason": "Expected undocumented fallback_used on sharedrunner; noSourcebehaviorchange"
+  },
+  "final_artifact_sha256": {
+    "operation.json": "a8632bfc0378c9ebfea1af2aabbb8beef85485447a11952043fa1f7ac37fff4f",
+    "independent-exit.json": "39de47253fd695d8d2730e595b143855e95f52f735cc5ab67a2d2fcbaeaa8436",
+    "exit.json": "a1eaf00c20969920e74698cc33e291678ca99975b83a411cf62940aa977f8a4a",
+    "coordinator-capture-audit.json": "967b0cba93ef3a7e31b70f18482a76afd884e15dd5ee96bb8898e72b996e6d50",
+    "os-process-observations.json": "126e60c339134965231548ca5a0fba7e77f5a1d7a85ded15a106b5cf023649c0",
+    "original-artifacts-after.json": "479d9eb006a2c196d5b4035ea8cc0038669a53d0fc8bb190a00043e89ab0660d",
+    "observations/uninstall-public-evidence.json": "a9103628268a386cd2cf5d08702751ee09563640489da45f75ea7d084ce77c07"
+  },
+  "original_artifacts_unchanged": true,
+  "publication": {
+    "archive": "specs/evidence/rust-m0r1-uninstall/public-observations.tar.gz",
+    "sha256": "59e0748ba732a25d60c1d910162c6d8637a17e08cbbe9cc28491b400078b2923",
+    "manifest_sha256": "3702db90df036445cb22a819f512b71edfe23326bfaf65816186352daccd8edc",
+    "review_sha256": "060eb1d32df6383882a6118d34aadc547467a41595fd37dbfc4b34de974ba9b9"
+  }
+}

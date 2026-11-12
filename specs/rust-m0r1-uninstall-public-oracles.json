@@ -1,0 +1,127 @@
+{
+  "version": "1.0.2",
+  "task": "M0.22",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "scope": "Finite Original compiled curl/Linux8-call reference; exact oracles from capability capture, independent test pending",
+  "normalization": {
+    "order": [
+      "Remove only specified raw spinner-frame text",
+      "Remove ANSI CSI",
+      "Replace exact current profile root (parent3 of copiedbinary) with <PROFILE>; no other replacements"
+    ],
+    "raw_spinner_regex": "(?:(?<=\\n)|(?<=\\x1b\\[J))[◒◐◓◑]  (?:Stopping background services|Removing (?:Data|Cache|Config|State))\\.{0,3}(?=\\x1b\\[999D\\x1b\\[J)",
+    "ansi_csi_regex": "\\x1b\\[[0-?]*[ -/]*[@-~]",
+    "preserve": "all other whitespace/text/order; no broad progress/diagnostic filtering"
+  },
+  "cases": [
+    {
+      "id": "UNINSTALL-C01",
+      "argv_tail": [
+        "uninstall",
+        "--dry-run"
+      ],
+      "profile": "main",
+      "exit": 0,
+      "stdout": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Shell PATH: <PROFILE>/home/.bashrc\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n▲  Dry run - no changes made\n│\n└  Done\n\n",
+      "stderr": "",
+      "pty_combined_streams": false
+    },
+    {
+      "id": "UNINSTALL-C02",
+      "argv_tail": [
+        "uninstall"
+      ],
+      "profile": "main",
+      "exit": 1,
+      "stdout": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Shell PATH: <PROFILE>/home/.bashrc\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n■  Use --force to uninstall without an interactive terminal, or --dry-run to preview.\n│\n└  Failed\n\n",
+      "stderr": "",
+      "pty_combined_streams": false
+    },
+    {
+      "id": "UNINSTALL-C03",
+      "argv_tail": [
+        "uninstall"
+      ],
+      "profile": "main",
+      "exit": 0,
+      "stdout": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Shell PATH: <PROFILE>/home/.bashrc\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◆  Are you sure you want to uninstall?\n│  ○ Yes / ● No\n└\n◇  Are you sure you want to uninstall?\n│  No\n│\n└  Cancelled\n\n",
+      "stderr": "",
+      "pty_combined_streams": true
+    },
+    {
+      "id": "UNINSTALL-C04",
+      "argv_tail": [
+        "uninstall",
+        "--force",
+        "--keep-data",
+        "--keep-config"
+      ],
+      "profile": "main",
+      "exit": 0,
+      "stdout": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode (keeping)\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode (keeping)\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Shell PATH: <PROFILE>/home/.bashrc\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Cache\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+      "stderr": "",
+      "pty_combined_streams": false
+    },
+    {
+      "id": "UNINSTALL-C05",
+      "argv_tail": [
+        "uninstall",
+        "--force"
+      ],
+      "profile": "main",
+      "exit": 0,
+      "stdout": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Data\n│\n◇  Removed Cache\n│\n◇  Removed Config\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+      "stderr": "",
+      "pty_combined_streams": false
+    },
+    {
+      "id": "UNINSTALL-C06",
+      "argv_tail": [
+        "uninstall",
+        "--force"
+      ],
+      "profile": "main",
+      "exit": 0,
+      "stdout": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Removed Data\n│\n◇  Removed Cache\n│\n◇  Removed Config\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+      "stderr": "",
+      "pty_combined_streams": false
+    },
+    {
+      "id": "UNINSTALL-C07",
+      "argv_tail": [
+        "uninstall",
+        "--force"
+      ],
+      "profile": "sibling",
+      "exit": 0,
+      "stdout": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Removed Data\n│\n◇  Removed Cache\n│\n◇  Removed Config\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+      "stderr": "",
+      "pty_combined_streams": false
+    },
+    {
+      "id": "UNINSTALL-C08",
+      "argv_tail": [
+        "uninstall",
+        "--force"
+      ],
+      "profile": "removal-error",
+      "exit": 1,
+      "stdout": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Shell PATH: <PROFILE>/home/.bashrc\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n■  Failed to remove Data\n│\n◇  Removed Cache\n│\n◇  Removed Config\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n■  Data: PermissionDenied: FileSystem.remove (<PROFILE>/xdg-data/opencode)\n│\n└  Failed\n\n",
+      "stderr": "",
+      "pty_combined_streams": false
+    }
+  ],
+  "lifecycle": {
+    "cli_seconds": 30,
+    "service_seconds": 90,
+    "http_seconds": 10,
+    "shutdown_seconds": 10,
+    "process_started": true,
+    "reaped": true,
+    "timed_out": false,
+    "signal": null,
+    "fallback_used": false
+  },
+  "side_effects": "All non-UI side effects remain as normative public operation/corpus, including complete Session export equality and per-call snapshots",
+  "capture_evidence_sha256": "2a2d79afe5db17167d324f9ec9796a2a05c1ae48d0cb0ddff227e0a5e031d695"
+}
