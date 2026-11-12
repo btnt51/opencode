@@ -1,0 +1,96 @@
+{
+  "task": "M0.23.a",
+  "accepted": true,
+  "review": "CLEAR",
+  "contract_version": "1.0.1",
+  "requirements": [
+    "SERVICE23-01",
+    "SERVICE23-02",
+    "SERVICE23-03",
+    "SERVICE23-04",
+    "SERVICE23-05"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "scope": "Finite Original source-local service dispatch reference; parent M0.23 partial; no Rust/full-command/platform parity",
+  "handler_reference": {
+    "semantic_calls": 3,
+    "public_oracles": "specs/rust-m0r1-service-dispatch-public-oracles.json",
+    "cases": [
+      {
+        "id": "source_status_preflight",
+        "oracle_key": "source_status_preflight",
+        "exit": 0,
+        "elapsed_seconds": 5.198,
+        "exact_oracle_comparison": "PASS",
+        "nine_nodes_absent_and_fixture_preserved": true
+      },
+      {
+        "id": "version",
+        "oracle_key": "version",
+        "exit": 0,
+        "elapsed_seconds": 4.214,
+        "exact_oracle_comparison": "PASS",
+        "nine_nodes_absent_and_fixture_preserved": true
+      },
+      {
+        "id": "S23A-C01",
+        "oracle_key": "service_bare",
+        "exit": 0,
+        "elapsed_seconds": 4.263,
+        "exact_oracle_comparison": "PASS",
+        "nine_nodes_absent_and_fixture_preserved": true
+      },
+      {
+        "id": "S23A-C02",
+        "oracle_key": "service_status",
+        "exit": 0,
+        "elapsed_seconds": 4.122,
+        "exact_oracle_comparison": "PASS",
+        "nine_nodes_absent_and_fixture_preserved": true
+      },
+      {
+        "id": "S23A-C03",
+        "oracle_key": "service_unknown_child",
+        "exit": 1,
+        "elapsed_seconds": 4.153,
+        "exact_oracle_comparison": "PASS",
+        "nine_nodes_absent_and_fixture_preserved": true
+      }
+    ]
+  },
+  "independent_test": {
+    "successful": true,
+    "tests_run": 1,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_seconds": 21.99445469904458
+  },
+  "test_source_sha256": "809e90c8b105543ee8e04fad283f5c023255e68135f2b3e1fa7342aa95cf1a09",
+  "helper_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+  "runtime_cleanup": {
+    "actual_helper_cleanup_result": true,
+    "owned_root_absent": true,
+    "remaining_observed_running": [],
+    "os_scope": "Sampled exact descendant identities and owned fixture cwd; no daemon exit-code claim",
+    "no_elected_service_evidence": "All status reads stopped; service config/registration/db absent before/after; no owned observed descendants remain. No listener endpoint was advertised or probed."
+  },
+  "canonical_check": {
+    "command": "bun run check",
+    "cwd": "continuation-worktree",
+    "exit": 0,
+    "lint": "0 warnings/0 errors",
+    "typecheck": "35/35 successful, cached",
+    "artifact": "rust/target/qualification/m0r1-service-dispatch-v101-r1/canonical-check.log",
+    "sha256": "5c8b7b73246316da451c236015dfcadb0832f1116a04b00e5c0abdc3ea2c729f",
+    "exit_artifact": "rust/target/qualification/m0r1-service-dispatch-v101-r1/canonical-check-exit.json",
+    "elapsed_seconds": 5.014597297005821,
+    "turbo_seconds": 3.297
+  },
+  "accepted_reuse": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+  "evidence_manifest": "specs/evidence/rust-m0r1-service-dispatch/manifest.json",
+  "limitations": [
+    "Child a only; b/c and complete parent reconciliation remain open",
+    "No production changes",
+    "Original parameter input variants preserved; broad global/platform/native checks remain separate"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "task": "M0.23",
+  "public_metadata_only": true,
+  "bindings": [
+    {
+      "id": "STATE",
+      "qualification": "specs/rust-m0r1-state-qualification.json",
+      "sha256": "68d3a5ced53b19acb7ca0d99ca4629fe5fb050cf9444fff3e8a188743c482e80",
+      "accepted": true,
+      "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "scope": "fixed local-channel service configuration and debug paths reference profile only",
+      "counts": {
+        "scenarios": 78,
+        "children": 117,
+        "service_scenarios": 55,
+        "service_children": 94,
+        "path_scenarios": 23,
+        "path_children": 23
+      },
+      "review": "CLEAR",
+      "allowed_reuse": "Service55scenarios/94children inside78/117localstate/path reference; fieldpositive/errors only",
+      "new_service23_acceptance": false
+    },
+    {
+      "id": "SERVICE",
+      "qualification": "specs/rust-m0r1-service-qualification.json",
+      "sha256": "0f8fe3b60c9669962f10a618a0d46a5899449feb5f18ad4f1d23f6f618535b2c",
+      "accepted": true,
+      "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "scope": "fixed channel configuration/registration migration and nonspawning service reference profile only",
+      "counts": {
+        "scenarios": 165,
+        "children": 207,
+        "profiles": 8,
+        "snapshot_boundaries": 414,
+        "status_pid_attestations": 64
+      },
+      "review": "CLEAR",
+      "allowed_reuse": "Eightchannelconfiguration/registration/status-only/migration scope",
+      "new_service23_acceptance": false
+    },
+    {
+      "id": "LIFECYCLE15",
+      "qualification": "specs/rust-m0r1-lifecycle-v15-qualification.json",
+      "sha256": "2de1b3cc86c634e67284b2fc69bf1455375f0b9d3eb6b424c242ac19c45fbbd4",
+      "accepted": true,
+      "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "scope": "fixed Linux aarch64 source-local and dev-compiled API-only lifecycle reference profile",
+      "counts": {
+        "scenarios": 32,
+        "cli_children": 130,
+        "http": 100,
+        "cli_profiles": {
+          "s": 117,
+          "a": 7,
+          "b": 6
+        },
+        "http_statuses": {
+          "200": 95,
+          "401": 4,
+          "500": 1
+        },
+        "independent_tests": 17,
+        "skipped": 0
+      },
+      "review": "CLEAR",
+      "allowed_reuse": "Genuine source-local/dev-compiled healthy/failure/reconfiguration reference only",
+      "new_service23_acceptance": false
+    }
+  ],
+  "scope": "Reuse exactacceptedscopes only; no recapture; newdispatch/livechannel/legacy-host residuals notyetaccepted",
+  "raw_qualifications_private": "Tester must not inspect embedded original observations; Root/reviewer validate binding digests"
+}

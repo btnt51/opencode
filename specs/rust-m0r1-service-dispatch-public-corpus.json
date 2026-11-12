@@ -1,0 +1,45 @@
+{
+  "version": "1.0.1",
+  "task": "M0.23.a",
+  "requirements": [
+    "SERVICE23-01",
+    "SERVICE23-02",
+    "SERVICE23-03",
+    "SERVICE23-04",
+    "SERVICE23-05"
+  ],
+  "calls": [
+    {
+      "id": "S23A-C01",
+      "argv_tail": [
+        "service"
+      ],
+      "oracle_id": "service_bare"
+    },
+    {
+      "id": "S23A-C02",
+      "argv_tail": [
+        "service",
+        "status"
+      ],
+      "exit": 0,
+      "stdout": "stopped\n",
+      "stderr": "",
+      "oracle_id": "service_status"
+    },
+    {
+      "id": "S23A-C03",
+      "argv_tail": [
+        "service",
+        "m0r1-unknown-child"
+      ],
+      "oracle_id": "service_unknown_child"
+    }
+  ],
+  "bounds": {
+    "cli_seconds": 30,
+    "cleanup_seconds": 10
+  },
+  "scope": "Source-local dispatch only; parentb/c remainopen, noRust/whole/platform acceptance",
+  "oracle_file": "rust-m0r1-service-dispatch-public-oracles.json"
+}
