@@ -1,0 +1,59 @@
+{
+  "version": "1.0.1",
+  "task": "M0.23.c",
+  "requirements": [
+    "SERVICEC01",
+    "SERVICEC02",
+    "SERVICEC03",
+    "SERVICEC04"
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "name": "authenticated legacy404 replacement",
+      "commands": [
+        "status",
+        "start",
+        "status",
+        "stop",
+        "status"
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "config-parent0555 writefailure + recovery",
+      "failure_command": [
+        "set",
+        "hostname",
+        "127.0.0.2"
+      ],
+      "recovery": [
+        "set hostname127.0.0.1",
+        "start",
+        "status",
+        "stop",
+        "status"
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "source detachedchild failure from clean cwd",
+      "commands": [
+        "start@clean-cwd",
+        "status@bootstrap",
+        "stop@bootstrap",
+        "status@bootstrap"
+      ]
+    }
+  ],
+  "bounds_seconds": {
+    "start_failure": 150,
+    "cli": 30,
+    "stop": 90,
+    "http": 10,
+    "shutdown": 10
+  },
+  "oracles": "frozen; final3 pending",
+  "scope": "FiniteOriginallegacy/hostfaults; no native/platform/whole-command acceptance",
+  "oracle_file": "rust-m0r1-service-faults-public-oracles.json"
+}

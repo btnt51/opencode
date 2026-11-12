@@ -1,0 +1,76 @@
+{
+  "version": "1.0.1",
+  "task": "M0.23.c",
+  "source": "Root actual C02/C03 formatting capability; C01 healthy formats reused from accepted profiles; independentfull3 stillrequired",
+  "source_capture_sha256": "ca9cb96f212e06decded531a351816625c36322fe556bf9e7afebd140adbe0d1",
+  "baseline_root": "/home/btnt51/ai/opencode/rust/target/v2-baseline",
+  "healthy": {
+    "source_preflight": {
+      "exit": 0,
+      "stdout": "stopped\n",
+      "stderr": ""
+    },
+    "latest_version": {
+      "exit": 0,
+      "stdout": "opencode v9.8.9\n",
+      "stderr": ""
+    },
+    "source_version": {
+      "exit": 0,
+      "stdout": "opencode vlocal\n",
+      "stderr": ""
+    },
+    "live": {
+      "exit": 0,
+      "stdout": "{URL}\n",
+      "stderr": ""
+    },
+    "stopped": {
+      "exit": 0,
+      "stdout": "stopped\n",
+      "stderr": ""
+    },
+    "stop": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "set": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "faults": {
+    "C02": {
+      "exit": 1,
+      "stdout": "",
+      "stderr_sha256": "74de83f35bf6ca662cc63e2b314a7a6d29d3f3ad6886ff08f2ba59e74c563f94",
+      "stderr_utf8_bytes_after_substitution": 780,
+      "literal_substitution": {
+        "source": "owned config pathname plus .tmp",
+        "replacement": "{CONFIG_TMP}"
+      },
+      "required_logical_fragments": [
+        "PlatformError: PermissionDenied: FileSystem.writeFile (",
+        "[cause]: Error: EACCES: permission denied, open "
+      ]
+    },
+    "C03": {
+      "exit": 1,
+      "stdout": "",
+      "stderr_sha256": "870308732287f48994f66550a5a92b21d6b0e27d7d4ca0c371c0247b20633f63",
+      "stderr_utf8_bytes_after_substitution": 673,
+      "literal_substitution": {
+        "source": "supplied baseline_root",
+        "replacement": "{BASELINE_ROOT}"
+      },
+      "required_logical_fragments": [
+        "Error: Server process exited with code 1\n",
+        "error: Cannot find module 'react/jsx-dev-runtime' from "
+      ]
+    }
+  },
+  "privacy": "Opaque complete-stderr hashes avoid disclosing implementation frames to public tester. Raw Original streams retained privately/hash-bound.",
+  "normalization": "Only declared exact literal byte path substitutions; no trim/ANSI/otherpath/whitespace normalization."
+}
