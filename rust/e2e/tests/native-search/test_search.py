@@ -299,6 +299,9 @@ class _Agent:
         return {"reply": result, "exit": self.process.returncode if self.process else None, "elapsed": time.monotonic() - began, "fallback": fallback, "errors": errors, "reaped": self.process is None or self.process.returncode is not None, "readerStopped": reader_stopped, "stdinClosed": stdin is None or attempt("stdin final status", lambda: stdin.closed) is True, "stdoutClosed": stdout is None or attempt("stdout final status", lambda: stdout.closed) is True}
 
 
+Agent = _Agent
+
+
 class NativeSearchPublicTests(unittest.TestCase):
     maxDiff = None
 

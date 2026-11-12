@@ -173,7 +173,17 @@ fn config(args: &[OsString]) -> Result<Config> {
         })
         .transpose()?;
     let tool_policy = values.get("--tool-policy").copied().unwrap_or("auto");
-    if !["auto", "none", "echo-once", "shell", "read", "search"].contains(&tool_policy) {
+    if ![
+        "auto",
+        "none",
+        "echo-once",
+        "shell",
+        "read",
+        "search",
+        "write",
+    ]
+    .contains(&tool_policy)
+    {
         return Err("INVALID_ARGUMENTS");
     }
     let search_binary = values
@@ -209,7 +219,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         "logical" => true,
         _ => return Err("INVALID_ARGUMENTS"),
     };
-    if ["shell", "read", "search"].contains(&tool_policy) && !logical {
+    if ["shell", "read", "search", "write"].contains(&tool_policy) && !logical {
         return Err("INVALID_ARGUMENTS");
     }
     let instructions = instructions::Profile::resolve(
@@ -960,6 +970,7 @@ mod logical;
 mod read;
 mod search;
 mod shell;
+mod write;
 use execution::run_ready;
 
 fn tool() -> Value {
