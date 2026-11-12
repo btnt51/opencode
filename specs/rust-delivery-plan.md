@@ -36,7 +36,7 @@
 | --- | --- | --- |
 | 1 | M4.05.a/b — принято | Bash в Rust subprocess, отдельные pipe, exit/signal/timeout/cancel, следующий запрос работает; оригинал сравнён |
 | 2 | M4.01.a — принято | Native text/directory read:22 случая,20 сравнений с оригиналом; M4.01.b–e открыты |
-| 3 | M4.02–04 и M4.07.a — принято; M4.07.b — следующее | Native glob/grep, write/edit с formatter и multi-file patch приняты; далее M4.07.b → c, затем filesystem sandbox M4.08 |
+| 3 | M4.02–04 и M4.07.a/b — принято; M4.07.c — следующее | Native glob/grep, write/edit с formatter и multi-file patch приняты; question/Form принят; далее M4.07.c, затем filesystem sandbox M4.08 |
 | 4 | M3, M4.05.c, M6.13 | Сквозной coding-сценарий через существующий TUI, tool results/history/restart |
 | 5 | M5.08–16, M5.03–04 | Неизменённые существующие плагины и MCP поверх готовых Rust tool/security границ |
 | 6 | M2–M3, M4.06/.09–14, M5–M6 | Остальные Session/provider/API/CLI/background/resource операции по одной поставке с paired-проверкой |
@@ -63,13 +63,13 @@
 
 ## Текущая поставка и ближайшие атомарные задачи
 
-Родитель M4.07 частично выполнен: дочерняя M4.07.a принята.
-Question/Form и остальные tool permission-границы остаются M4.07.b/c.
+Родитель M4.07 частично выполнен: дочерние M4.07.a/b приняты.
+Следующий результат — M4.07.c: оставшиеся tool permission-границы.
 
 | ID | Результат | Условие приёмки |
 | --- | --- | --- |
 | M4.07.a — принято | Allow/deny/ask для read/write/edit/patch, pending API, once/always/reject, сохранение решений и отмена ожидания | Конечный corpus из 17 потоков: реальные tools, отсутствие эффектов до разрешения, история/продолжение модели, restart и HTTP/SSE; Rust и оригинал, проверки, ревью и коммит |
-| M4.07.b | Отдельный question/Form API и ответы пользователя | Ответ, отказ и отмена формы проверены через публичный API на Rust и оригинале; формы не подменяются permission-запросами |
+| M4.07.b — принято | Отдельный question/Form API и ответы пользователя | Ответ, отказ и отмена формы проверены через публичный API на Rust и оригинале; формы не подменяются permission-запросами |
 | M4.07.c | Permission-границы shell/search и остальных инструментов | Ресурсы shell-команд, внутренние/внешние пути и отрицательные случаи совпадают с оригиналом; неподдерживаемые операции явно запрещены |
 
 [M4.07.a принят](rust-native-permission-status.md):16/16 Native unittest и отдельный
@@ -77,20 +77,16 @@ HTTP flow,17/17 paired Original flow IDs, финальное ревью CLEAR. �
 file tools, canonical model errors, pending/saved API, restart/cancel/close и SSE.
 [Промежуточные checkpoint](rust-native-permission-progress.md) сохранены как история.
 
-Текущая поставка M4.07.b: конечные briefs → настоящий Rust question/Form API →
-те же формы/ответы/отмена на Original → затронутые проверки → ревью и коммит.
-Permission requests не используются вместо Form entries. К M4.07.c переходить
-после приёмки b; полный родитель M4.07 принимается после обеих оставшихся частей.
+[M4.07.b принят](rust-native-form-status.md):18/18 Native tests в13 группах плюс
+Root HTTP14, все14 групп подтверждены на Original, реальная10минутная retention
+на обеих реализациях, permission16/16, TUI10/10, Cargo36/Bun35 и review CLEAR.
+Найденное whole-tool deny отличие исправлено; предыдущие сбои сохранены как история.
 
-Текущее состояние **M4.07.b — реализация готова, приёмка не завершена**.
-Контракт v1.0.4 и конечные 14 групп сохранены в отдельных briefs/corpus.
-Rust build/fmt/clippy, 36 Rust tests и canonical Bun35 прошли. Реальные
-десятиминутные проверки хранения форм прошли на Rust и Original; отдельный
-HTTP/SSE-сценарий прошёл на Rust и Original. Полный основной прогон требует исправления обнаруженных
-ошибок тестового запуска и ожиданий; парное сравнение остальных сценариев и
-финальное ревью остаются обязательными. Эти частичные результаты не закрывают b.
-[Текущая проверка и реальные различия](rust-native-form-progress.md): найденное
-отличие whole-tool deny исправляется по Original; финальная приёмка ещё открыта.
+Следующая поставка M4.07.c: конечные briefs для ближайшей атомарной tool boundary →
+Rust-реализация → те же ресурсы/разрешения на Original → проверки → ревью и коммит.
+Search, parsed shell resources и внешние пути остаются открытыми; перед записью кода
+analyst фиксирует конечный scope текущего результата. Полный M4.07 принимается
+после c. M6.05 interactive question TUI и M4.08 sandbox не закрываются приёмкой b.
 
 ## Требование пользователя к bash
 
@@ -125,5 +121,6 @@ checks/review CLEAR. [M4.03.b](rust-native-formatter-status.md) принят:10 
 [M4.04](rust-native-patch-status.md) принят:21 Native/20 Original,
 multi-file patch и проверенные partial effects.
 [M4.07.a](rust-native-permission-status.md) принят:17 Native/17 Original flow IDs,
-permission decisions для file tools и реальный pending/saved API. Следующий
-атомарный результат — M4.07.b question/Form; родитель M4.07 частичный.
+permission decisions для file tools и реальный pending/saved API. [M4.07.b](rust-native-form-status.md) принят:18 Native tests/14 paired groups,
+HTTP/SSE и реальная retention, финальные regression/checks/review CLEAR.
+Следующий атомарный результат — M4.07.c; родитель M4.07 частичный.

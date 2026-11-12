@@ -1,0 +1,231 @@
+{
+  "task": "M4.07.b",
+  "accepted": true,
+  "runtime_gates_passed": true,
+  "contract_version": "1.0.4",
+  "fixture_metadata_label": "1.0.3",
+  "executed_brief_sha256": {
+    "implementation": "1668780835f91b20239c932a20c4ce18f0f29ea07627acca5aaa8dae280cc128",
+    "tester": "fd3264a6d9bc75546addc66137a095dd52a013f0f538f4b630b0f375bff0f322"
+  },
+  "fixture_label_note": "Fixture label retained as executed; normative v104 is proven by executed brief hashes and exact executed/current test SHA, not this stale metadata label",
+  "implementation_commit": "827d323a7d",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "native": {
+    "artifact": "native-form-v104-r7-final",
+    "tests": 18,
+    "seconds": 185.119,
+    "binary_sha256": "338c3787e1f0665ed8c87a2c4da685a45e398b34361fdad12aa2c11a0a143f8f",
+    "test_sha256": "a35a356bea3dab89c269d896efd1fa26d30cd2bbdc8f73cb026e482f7e3459d0"
+  },
+  "affected": {
+    "artifact": "native-form-v104-r6-focused",
+    "tests": 1,
+    "seconds": 9.406,
+    "binary_sha256": "338c3787e1f0665ed8c87a2c4da685a45e398b34361fdad12aa2c11a0a143f8f",
+    "test_sha256": "a35a356bea3dab89c269d896efd1fa26d30cd2bbdc8f73cb026e482f7e3459d0"
+  },
+  "permission": {
+    "artifact": "native-form-v103-r5/permission-full",
+    "tests": 16,
+    "seconds": 225.93,
+    "binary_sha256": "338c3787e1f0665ed8c87a2c4da685a45e398b34361fdad12aa2c11a0a143f8f",
+    "test_sha256": "ea3eb37d35b8f8054fbcc2608df68a113a0c62a9a9ea6a3abd19f8f61133b2b2"
+  },
+  "permission_focused": {
+    "artifact": "native-form-v103-r5/permission-focused",
+    "tests": 2,
+    "seconds": 17.827,
+    "binary_sha256": "338c3787e1f0665ed8c87a2c4da685a45e398b34361fdad12aa2c11a0a143f8f",
+    "test_sha256": "ea3eb37d35b8f8054fbcc2608df68a113a0c62a9a9ea6a3abd19f8f61133b2b2"
+  },
+  "tui": {
+    "artifact": "native-form-v104-r7-final/tui-regression",
+    "tests": 10,
+    "seconds": 204.15,
+    "binary_sha256": "338c3787e1f0665ed8c87a2c4da685a45e398b34361fdad12aa2c11a0a143f8f",
+    "test_sha256": "fa128ce24f31a1d44887507a8a4386f32c83de59aa172d110edaea55c970c125"
+  },
+  "checks": [
+    {
+      "name": "cargo-build",
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "opencode-rust",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 34.18992841098225
+    },
+    {
+      "name": "cargo-fmt",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 1.33611012698384
+    },
+    {
+      "name": "cargo-clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 10.69387120596366
+    },
+    {
+      "name": "cargo-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 16.528629156993702
+    },
+    {
+      "name": "bridge-typecheck",
+      "argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "typecheck"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/bridge-host",
+      "exit": 0,
+      "seconds": 63.18472236802336
+    },
+    {
+      "name": "bun-check",
+      "argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "run",
+        "check"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree",
+      "exit": 0,
+      "seconds": 5.076509416045155
+    }
+  ],
+  "production_sources": {
+    "rust/cli/src/agent.rs": "f366d4d9aafc51efe85ede1df693560fb7e094cae91971dd673a4258b01614e0",
+    "rust/cli/src/agent/logical.rs": "457a07d25b9ffe104b65b96091a5768e594af2aaa5be5922ca701d6f8fd8cf0d",
+    "rust/cli/src/agent/execution.rs": "f0ef617e543d3491c50a7fa1c3d25aed69b2b5c387ea95f2f91807c2fc717d2a",
+    "rust/cli/src/agent/permission.rs": "c533e916d06e00da772249d9995fb0b544b86414a9897f9d74b7de63ae25e085",
+    "rust/cli/src/agent/form.rs": "1c94f06d37a739ab562b74508ec477d6140e42809684012c9214f1a8050a870a",
+    "rust/cli/src/serve.rs": "50b80805671e663fde18f0002c6d6059537e503c6c3f905ae543fcb71af76f4e",
+    "rust/cli/src/tui_api.rs": "4e6bd4c7ba344d82cc767972b4defb42092ddd7963ebd3035d0b7c591f3be8c2",
+    "rust/bridge-host/main.ts": "da7170660ba91853894d3710d74d930c439cde9b7f3859b3c20dad45c713c89e",
+    "rust/bridge-host/form-validation.ts": "7049ba0e76c2d74ee9957506e9a01c1dcc7386b4f1ecccfe36b7eca5ebfab9fa"
+  },
+  "observed_processes": 40,
+  "remaining_processes": [],
+  "original_groups_confirmed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "original_artifacts": [
+    "native-form-v102-r2/original-question",
+    "native-form-v102-r2/original-generic",
+    "native-form-v102-r2/original-generic-scalars-r2",
+    "native-form-v102-r2/original-restart",
+    "native-form-v104-r7-final/original-deny",
+    "native-form-v101-r1/http-group14/original"
+  ],
+  "paired_checks": "Exact generic fixture inputs, question answer projection/model content, canonical cancellation/interruption and final configured deny recovery verified",
+  "retention": {
+    "native": {
+      "artifact": "native-form-v101-r1/retention/native",
+      "seconds_before": 599.0127649359638,
+      "seconds_after": 601.0068011120311
+    },
+    "original": {
+      "artifact": "native-form-v101-r1/retention/original",
+      "seconds_before": 599.0858274070197,
+      "seconds_after": 601.0434333699523
+    }
+  },
+  "reused_http_retention_components_unchanged": [
+    "rust/cli/src/agent/form.rs",
+    "rust/cli/src/tui_api.rs",
+    "rust/cli/src/serve.rs",
+    "rust/bridge-host/main.ts",
+    "rust/bridge-host/form-validation.ts"
+  ],
+  "review": {
+    "verdict": "CLEAR",
+    "scope": "M4.07.b FORM01–06 including final runtime gates",
+    "agent": "formatter_review",
+    "read_only": true,
+    "applications_rerun": false,
+    "remaining_confirmed_defects": [],
+    "excluded": [
+      "M4.07.c",
+      "M6.05 interactive question TUI",
+      "M4.08 sandbox",
+      "M5 broader plugin/config/MCP integration"
+    ]
+  },
+  "history": [
+    "Q1 launch lacked agent; stopped receipt preserved",
+    "Q2 full14/18:four reviewed test defects; fixed",
+    "Q2 Original exposed whole-tool deny difference; Rust correctedv103",
+    "Q2 Original scalar operator wrong manifest key; correctedscope13passed",
+    "Q4 full17/18:test prompt-arrival race; fixed",
+    "Q5 full17/18:unsupported2s ordinaryhistorydeadline; clarifiedv104",
+    "Earlier permission14/16 two2s timeouts; focused2/2 and full16/16 now passed with same deadlines, no causal performance claim"
+  ],
+  "declared_mappings": [
+    "Opaque IDs, timestamps, separate DB/project namespaces and Basic/Bearer auth profiles",
+    "Native JSONL result / Original HTTP data and SSE envelope mapping",
+    "Original question tool metadata adds generic truncated:false; answer/content projection compared exactly",
+    "Malformed question errors compared by rejection class; Native sanitized INVALID_ARGUMENTS retained"
+  ],
+  "limits": [
+    "M4.07.c remaining tool permission gates",
+    "M6.05 interactive question TUI",
+    "M4.08 sandbox",
+    "M5 full plugin/config/MCP integration"
+  ],
+  "parent_status": "M4.07 partial; parentcounts34 accepted/64 partial/95open unchanged",
+  "next": "M4.07.c",
+  "qualified_at_unix": 1794493999.7075129,
+  "fixture_cleanup": {
+    "registered_containers_removed": 7,
+    "artifact": "native-form-v104-r7-final/fixture-cleanup.json",
+    "captures_and_sqlite_evidence_retained": true
+  }
+}
