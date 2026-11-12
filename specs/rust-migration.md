@@ -1,28 +1,14 @@
 # План переноса OpenCode V2 на Rust
 
-**Новый порядок по решению пользователя:** реализовать конкретную возможность на
-Rust, затем сравнить тот же сценарий с оригинальным OpenCode и закрыть результат
-проверками, ревью и коммитом. [Исполняемая очередь](rust-delivery-plan.md).
-Существующий текстовый TUI MVP принят; M4.05.a/b приняты: bash в отдельном subprocess с pipe, где сбой команды
-не завершает Rust-агента. [M4.01.a](rust-native-read-status.md) принят: native text/directory read;
-M4.01.b–e открыты. [M4.02](rust-native-search-status.md) принят: native glob/grep. [M4.03.a](rust-native-write-status.md) принят: native write/edit без форматтера.
-[M4.03.b](rust-native-formatter-status.md) принят: реальный formatter hook,10 Native/10 Original; родитель M4.03 закрыт.
-[M4.04](rust-native-patch-status.md) принят:21 Native/20 Original, native multi-file patch.
-[M4.07.a](rust-native-permission-status.md) принят: permission decisions для
-read/write/edit/patch,17 Native/17 Original flow IDs, checks и ревью CLEAR.
-[M4.07.b](rust-native-form-status.md) принят: native question/Form,18 Native tests,
-14 paired groups, permission16/TUI10 и checks/review CLEAR. Следующий результат —
-M4.07.c (остальные tool permission-границы). Родитель M4.07 остаётся частичным.
+**Действующий порядок пользователя: закончить полностью M0, затем M2, M3, M4.**
+M1 уже принят; после M4 сохраняются M5–M8. [Активная очередь](rust-delivery-plan.md)
+заменяет прежний приоритет инструментов. Следующая задача — M0.22 (`uninstall`).
 
-[193 задачи M0–M8](rust-migration-tasks.md) сохраняют свои ID, статусы и полный
-объём обязательств. 34 принято, 64 частично, 95 открыты. Принят один крупный
-этап M1; текстовый MVP не закрывает весь перенос. Серийный reference-аудит M0
-больше не является входным gate разработки. Нужные baseline-проверки выполняются
-в паре с конкретной Rust-функцией; итоговая полнота M0 остаётся gate переключения.
-
-Goal возобновлён пользователем. Работа продолжается по очереди Rust-поставок.
-Принятые результаты и посторонние изменения сохраняются; значимые поставки
-фиксируются коммитами.
+[193 задачи](rust-migration-tasks.md):34 принято,64 частично,95 открыты.
+Принятые Rust/TUI и M4 результаты сохраняются. Незавершённый M4.07.c2 отложен
+на checkpoint9a1844e885; незакоммиченные тесты и контракты не удаляются.
+M0 закрывается по всему обязательному reference corpus, затем M2/M3/M4 по полным
+критериям этапов. Реализация по-прежнему проверяется тем же сценарием на Original.
 
 ## Цель
 
@@ -227,7 +213,7 @@ Rust-разработка использует отдельный data directory
 | --- | --- | --- | --- |
 | M0 Контракты baseline | Полный SHA, API/CLI/provider/plugin/platform inventory, corpus, данные и benchmark baseline; отдельный список старых контрактов | Нет | Каждая возможность имеет ID, current/target owner, публичный сценарий и статус; расхождение OpenAPI/audit объяснено |
 | M1 Каркас и совместимость | Cargo/toolchain/lock/CI, Bun-host spike, sync transforms, scopes, reentrant SDK, AI SDK stream/cancel, plugin storage/RPC, TUI и legacy adapter proof; embedded/Workerd ADR | Принятый M0 declaration foundation; полный M0 отслеживается отдельно | Неизменённые sample plugins проходят; квалифицированные lifecycle/cancel/crash не зависают; неизвестные границы зарегистрированы как blockers |
-| M2 Автономный Rust агент | CLI/server, изолированная SQLite, create/prompt/stream/history/interrupt, один нативный протокол, один JS transform/tool | M1 и M2-specific paired baseline; полный M0 перед переключением | Prompt → stream → безопасный plugin tool → ответ → история после рестарта без TS SessionRunner; deterministic provider и отдельный live smoke |
+| M2 Автономный Rust агент | CLI/server, изолированная SQLite, create/prompt/stream/history/interrupt, один нативный протокол, один JS transform/tool | Полный M0, M1 и M2-specific paired baseline | Prompt → stream → безопасный plugin tool → ответ → история после рестарта без TS SessionRunner; deterministic provider и отдельный live smoke |
 | M3 Session и recovery parity | Inbox, Steps/Attempts, Instructions, native compaction, claims/restart, pending controls, jobs и выбранные instance plugins | M2 | R3 scenarios и crash recovery с durable limits проходят; документированы пределы at-least-once |
 | M4 Инструменты и security | Files/edit/apply_patch/search, shell/background, permissions/forms, sandbox/restricted relay, env, output bounding, snapshot/revert | M3 | Реальное изменение проекта и проверки; fail-closed denial cases и process cleanup проходят |
 | M5 AI и расширения | Provider/media breadth, auth, MCP, все V2 domains, legacy plugin adapters, skills/commands, worktrees/workspaces, `/goal` | M3; финальная приёмка после M4 | Корпус текущих и старых плагинов без правок; metadata/protocol/media routes квалифицированы |
@@ -237,16 +223,9 @@ Rust-разработка использует отдельный data directory
 
 **Уточнение последовательности от 7 ноября 2026:** M1 feasibility/readiness
 опирается на принятый declaration foundation M0 и независимые proof-прогоны.
-Полный поведенческий/performance baseline M0 ведётся параллельно и остаётся
-обязательным перед переключением продукта. Старая зависимость полного M0 перед
-M2 заменена новым решением пользователя; M0 не объявляется завершённым.
-Это уточняет прежнюю зависимость M1→M0, сохраняя все обязательства совместимости.
-
-**Текущий порядок:** [поставки Rust](rust-delivery-plan.md) с последующим сравнением
-каждой возможности с оригиналом. Полный M0 не блокирует новую реализацию.
-Для side effects необходимы конкретные permission/security границы этой поставки;
-разработка ведётся на отдельных данных. Итоговые этапы и compatibility/release
-обязательства сохраняются, отдельная подзадача не закрывает весь этап.
+Полный M0 является текущим этапом. После его приёмки последовательно закрываются
+M2, M3, M4. Прежнее разрешение разрабатывать возможности до полного M0 заменено
+последним указанием пользователя. Метод paired comparison и полный scope сохранены.
 
 ## Матрица паритета
 
