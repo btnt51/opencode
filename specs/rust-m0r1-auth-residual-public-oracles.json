@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "task": "M0.24",
+  "scope": "exact public CLI output oracles; no runtime acceptance",
+  "source_capture_sha256": "40c94eb2d122a8e518f94227f9d6f9daa5e2bcf08019e816875b571eae23bd0e",
+  "unknown": {
+    "exit": 1,
+    "stdout": "DESCRIPTION\n  manage AI providers and credentials\n\nUSAGE\n  opencode auth <subcommand> [flags]\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n  --print-logs                                                        Print logs to stderr (server logs require --standalone)\n\nSUBCOMMANDS\n  list      list providers and credentials\n  login     log in to a provider\n  logout    log out of a saved account\n  switch    switch the active account for an integration\n",
+    "stderr": "\nERROR\n  Unknown subcommand \"m0r1-unknown-child\" for \"opencode auth\"\n"
+  },
+  "wrong_password": {
+    "exit": 1,
+    "stdout": "",
+    "stderr_template": "Server at {OWN_URL} did not provide a compatible V2 health response\n"
+  },
+  "switch": {
+    "exit": 0,
+    "stdout": "\u250c  Switch account\n\u001b[?25l\u2502\n\u25c7  Switched account for Owned Auth\n\u001b[?25h\u2502\n\u2514  Done\n\n",
+    "stderr": ""
+  },
+  "logout": {
+    "exit": 0,
+    "stdout": "\u250c  Log out of an account\n\u001b[?25l\u2502\n\u25c7  Removed account from Owned Auth\n\u001b[?25h\u2502\n\u2514  Done\n\n",
+    "stderr": ""
+  },
+  "login_pty": {
+    "exit": 0,
+    "stderr": "",
+    "logical_stdout": [
+      "Enter your Owned Auth API key",
+      "Connected to Owned Auth",
+      "Done"
+    ],
+    "send": {
+      "after": "Enter your Owned Auth API key",
+      "text": "owned-key-b\r"
+    },
+    "rows": 24,
+    "columns": 80,
+    "term": "xterm-256color",
+    "echo": false,
+    "raw_bytes_retained": true,
+    "capability_pending": false,
+    "capability_report_sha256": "12e4e8a8faee4e6d93de4096eb1317db988fb6d10abb06d780ee4b9f5e4b4102"
+  },
+  "list": {
+    "exit": 0,
+    "stderr": "",
+    "format": "two-space indent JSON plus LF",
+    "integration_order": [
+      "owned-other",
+      "owned-auth"
+    ]
+  }
+}
