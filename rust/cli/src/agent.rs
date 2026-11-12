@@ -31,6 +31,7 @@ struct Config {
     price_cap: Option<(f64, f64)>,
     tool_policy: String,
     search_binary: Option<String>,
+    formatter: Option<formatter::Profile>,
     managed: bool,
     recovery_max: u64,
     logical: bool,
@@ -95,6 +96,7 @@ fn config(args: &[OsString]) -> Result<Config> {
             "--openrouter-price-cap",
             "--tool-policy",
             "--search-binary",
+            "--formatter-config",
             "--restart-recovery",
             "--recovery-max-attempts",
             "--step-accounting",
@@ -222,6 +224,15 @@ fn config(args: &[OsString]) -> Result<Config> {
     if ["shell", "read", "search", "write"].contains(&tool_policy) && !logical {
         return Err("INVALID_ARGUMENTS");
     }
+    let formatter = values
+        .get("--formatter-config")
+        .map(|path| {
+            if !logical || tool_policy != "write" {
+                return Err("INVALID_ARGUMENTS");
+            }
+            formatter::Profile::load(path)
+        })
+        .transpose()?;
     let instructions = instructions::Profile::resolve(
         values.get("--instructions").copied().unwrap_or("off"),
         values.get("--instruction-config").copied(),
@@ -255,6 +266,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         price_cap,
         tool_policy: tool_policy.to_owned(),
         search_binary,
+        formatter,
         managed,
         recovery_max,
         logical,
@@ -453,6 +465,9 @@ fn policy(c: &Config) -> Value {
     let mut value = json!({"model":c.model,"url":c.url.as_str(),"maxSteps":c.max_steps,"toolPolicy":c.tool_policy,"stepAccounting":if c.logical {"logical"} else {"physical"},"instructions":if c.instructions.is_some() {"v2"} else {"off"},"instructionConfig":c.instructions.as_ref().map(|profile| &profile.config)});
     if c.tool_policy == "search" {
         value["searchBinary"] = json!(c.search_binary);
+    }
+    if let Some(profile) = &c.formatter {
+        value["formatterConfig"] = profile.config.clone();
     }
     value
 }
@@ -682,6 +697,7 @@ struct Bridge {
     state: super::State,
     seq: u64,
     instances: Vec<(Value, String)>,
+    formatter_instance: Option<String>,
 }
 impl Bridge {
     fn spawn(c: &Config) -> Result<Self> {
@@ -709,6 +725,7 @@ impl Bridge {
             state: super::State::default(),
             seq: 0,
             instances: Vec::new(),
+            formatter_instance: None,
         })
     }
     async fn instance(&mut self, c: &Config, selection: &Value) -> Result<Option<String>> {
@@ -962,10 +979,20 @@ async fn run(
             }
         }
     }
+    if let Some(profile) = &c.formatter {
+        match bridge.call(json!({"op":"instance.open","mode":"effect","directory":c.directory,"plugins":[],"formatter":profile.config})).await {
+            Ok(result) => match result["instance"].as_str() {
+                Some(instance) => bridge.formatter_instance = Some(instance.to_owned()),
+                None => { eprintln!("error: BRIDGE_FAILED"); return ExitCode::FAILURE; }
+            },
+            Err(_) => { eprintln!("error: BRIDGE_FAILED"); return ExitCode::FAILURE; }
+        }
+    }
     // Release the pinned startup borrow before sharing the owned host.
     run_ready(c, db, bridge, input, early, transport).await
 }
 mod execution;
+mod formatter;
 mod logical;
 mod read;
 mod search;

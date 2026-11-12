@@ -24,7 +24,76 @@ pub(super) fn tools() -> Vec<Value> {
     }).to_vec()
 }
 
-pub(super) fn execute(name: &str, args: &Value, directory: &str) -> WriteResult {
+pub(super) async fn execute(
+    name: &str,
+    args: &Value,
+    directory: &str,
+    formatter: bool,
+    bridge: &Arc<tokio::sync::Mutex<super::Bridge>>,
+) -> super::Result<WriteResult> {
+    let Some(input) = args["path"].as_str() else {
+        return Ok(mutate(name, args, directory));
+    };
+    let path = normalize(&Path::new(directory).join(input));
+    // Hold the same cooperating transaction through formatter execution and final reread.
+    type MutationLock = tokio::sync::Mutex<()>;
+    static LOCKS: OnceLock<Mutex<HashMap<PathBuf, Weak<MutationLock>>>> = OnceLock::new();
+    let lock = {
+        let mut locks = LOCKS.get_or_init(Mutex::default).lock().unwrap();
+        locks.retain(|_, lock| lock.strong_count() > 0);
+        match locks.get(&path).and_then(Weak::upgrade) {
+            Some(lock) => lock,
+            None => {
+                let lock = Arc::new(MutationLock::new(()));
+                locks.insert(path.clone(), Arc::downgrade(&lock));
+                lock
+            }
+        }
+    };
+    let _guard = lock.lock().await;
+    let before = if formatter && name == "edit" {
+        fs::read(&path).ok()
+    } else {
+        None
+    };
+    let mut result = mutate(name, args, directory);
+    if result.is_error || !formatter {
+        return Ok(result);
+    }
+    let current = match fs::read(&path) {
+        Ok(value) => value,
+        Err(_) => return Ok(io_error(name, input)),
+    };
+    let required_bom = current.starts_with(b"\xef\xbb\xbf");
+    let formatted = super::formatter::file(bridge, &path).await?;
+    if formatted || name == "edit" {
+        let final_bytes = match fs::read(&path) {
+            Ok(value) => value,
+            Err(_) => return Ok(io_error(name, input)),
+        };
+        let decoded = String::from_utf8_lossy(&final_bytes);
+        if formatted {
+            let repaired = with_bom(&decoded, required_bom);
+            if repaired.as_bytes() != final_bytes && fs::write(&path, repaired).is_err() {
+                return Ok(io_error(name, input));
+            }
+        }
+        if let Some(before) = before {
+            let before = String::from_utf8_lossy(&before);
+            let resource = result.output["files"][0]["file"].as_str().unwrap();
+            let file = file_diff(
+                resource,
+                before.trim_start_matches('\u{feff}'),
+                decoded.trim_start_matches('\u{feff}'),
+            );
+            result.output["files"] = json!([file]);
+            result.metadata = json!({"files":[file]});
+        }
+    }
+    Ok(result)
+}
+
+fn mutate(name: &str, args: &Value, directory: &str) -> WriteResult {
     if !args.is_object()
         || args["path"].as_str().is_none()
         || (if name == "write" {
@@ -61,21 +130,6 @@ pub(super) fn execute(name: &str, args: &Value, directory: &str) -> WriteResult 
         .unwrap_or(&path)
         .to_string_lossy()
         .into_owned();
-    // Cooperating mutations share a process-local transaction lock for the entire read/replace/write.
-    static LOCKS: OnceLock<Mutex<HashMap<PathBuf, Weak<Mutex<()>>>>> = OnceLock::new();
-    let lock = {
-        let mut locks = LOCKS.get_or_init(Mutex::default).lock().unwrap();
-        locks.retain(|_, lock| lock.strong_count() > 0);
-        match locks.get(&path).and_then(Weak::upgrade) {
-            Some(lock) => lock,
-            None => {
-                let lock = Arc::new(Mutex::new(()));
-                locks.insert(path.clone(), Arc::downgrade(&lock));
-                lock
-            }
-        }
-    };
-    let _guard = lock.lock().unwrap();
     let current = match fs::metadata(&path) {
         Ok(metadata) if metadata.is_file() => match fs::read(&path) {
             Ok(value) => Some(value),

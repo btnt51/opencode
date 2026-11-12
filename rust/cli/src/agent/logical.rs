@@ -322,7 +322,14 @@ impl Native {
                     .as_str()
                     .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
                     .unwrap_or(Value::Null);
-                let result = super::write::execute(name, &args, &self.c.directory);
+                let result = super::write::execute(
+                    name,
+                    &args,
+                    &self.c.directory,
+                    self.c.formatter.is_some(),
+                    &self.bridge,
+                )
+                .await?;
                 self.messages.push(json!({"role":"tool","content":result.content,"tool_call_id":call["id"],"name":name,"output":result.output,"isError":result.is_error,"metadata":result.metadata}));
                 self.tool_completions.push(self.messages.len() - 1);
                 continue;

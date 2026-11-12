@@ -10,6 +10,7 @@ import { Console } from "node:console"
 // Capture the protocol writer before routing plugin and application logging.
 const output = process.stdout.write.bind(process.stdout)
 Object.assign(console, new Console(process.stderr, process.stderr))
+const formatterEnvironment = Object.fromEntries(Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined))
 const temporary = await mkdtemp(join(tmpdir(), "opencode-rust-bridge-"))
 // Configuration and credentials from the invoking shell are not bridge inputs.
 const inherited = new Set([
@@ -38,7 +39,7 @@ import { createSDK, type Active } from "./sdk"
 let active: Active | undefined
 const instances = new Map<
   string,
-  { active: Active; mode: "promise" | "effect" | "legacy"; directory: string; plugins: string[] }
+  { active: Active; mode: "promise" | "effect" | "legacy"; directory: string; plugins: string[]; formatter?: unknown }
 >()
 let sequence = 0
 const pending = new Map<
@@ -109,13 +110,14 @@ async function construct(
   directory: string,
   plugins: string[],
   instance?: string,
+  formatter?: unknown,
 ) {
   const abort = new AbortController()
   constructions.add(abort)
   let dispose: (() => Promise<void>) | undefined
   const work = createSDK(mode, directory, plugins, temporary, instance, reverse, abort.signal, (close) => {
     dispose = close
-  })
+  }, formatter === undefined ? undefined : { config: formatter, environment: formatterEnvironment })
   try {
     return await bounded(work, 60000)
   } catch (error) {
@@ -139,7 +141,7 @@ async function cleanup() {
       const closing = [streams.close(), ...(active ? [active.close()] : [])]
       active = undefined
       for (const [instance, entry] of instances) {
-        closing.push(entry.active.close().finally(() => reverse("instance.release", instance).then(() => {})))
+        closing.push(entry.active.close().finally(() => entry.formatter === undefined ? reverse("instance.release", instance).then(() => {}) : Promise.resolve()))
         instances.delete(instance)
       }
       const results = await Promise.allSettled(closing)
@@ -183,7 +185,8 @@ function validOpen(request: Envelope) {
     typeof request.directory !== "string" ||
     !isAbsolute(request.directory) ||
     !Array.isArray(request.plugins) ||
-    !request.plugins.every((path) => typeof path === "string" && isAbsolute(path))
+    !request.plugins.every((path) => typeof path === "string" && isAbsolute(path)) ||
+    (request.formatter !== undefined && (request.op !== "instance.open" || request.mode !== "effect" || request.plugins.length !== 0))
   )
     return false
   try {
@@ -202,18 +205,20 @@ async function dispatch(request: Envelope, job: Job) {
     if (request.op === "open" || request.op === "instance.open") {
       if (!validOpen(request)) throw new BridgeError("INVALID_REQUEST")
       if (request.op === "open" && active) throw new BridgeError("INVALID_STATE")
-      if (request.op === "instance.open" && instances.size >= 4) throw new BridgeError("LIMIT_EXCEEDED")
+      if (request.op === "instance.open" && (request.formatter === undefined
+        ? [...instances.values()].filter((entry) => entry.formatter === undefined).length >= 4
+        : [...instances.values()].some((entry) => entry.formatter !== undefined))) throw new BridgeError("LIMIT_EXCEEDED")
       const mode = request.mode as "promise" | "effect" | "legacy"
       const directory = request.directory as string
       const plugins = request.plugins as string[]
-      const instance = request.op === "instance.open" ? await handle("instance.create") : undefined
+      const instance = request.op === "instance.open" ? request.formatter === undefined ? await handle("instance.create") : `formatter-${++sequence}` : undefined
       try {
-        const sdk = await construct(mode, directory, plugins, instance)
-        if (instance) instances.set(instance, { active: sdk, mode, directory, plugins })
+        const sdk = await construct(mode, directory, plugins, instance, request.formatter)
+        if (instance) instances.set(instance, { active: sdk, mode, directory, plugins, formatter: request.formatter })
         else active = sdk
         await reply(instance ? { instance } : { mode })
       } catch {
-        if (instance) await reverse("instance.release", instance)
+        if (instance && request.formatter === undefined) await reverse("instance.release", instance)
         throw new BridgeError(instance ? "INSTANCE_FAILED" : "OPEN_FAILED")
       }
       return
@@ -327,21 +332,21 @@ async function control(request: Envelope, eof = false) {
       await bounded(Promise.all([entry.active.close(), cancelled?.done]))
       clearTimeout(deadline)
       if (request.op === "instance.dispose") {
-        await reverse("instance.release", instance)
+        if (entry.formatter === undefined) await reverse("instance.release", instance)
         await success(request.id, null)
         return
       }
-      const replacement = await handle("instance.replace", instance)
+      const replacement = entry.formatter === undefined ? await handle("instance.replace", instance) : `formatter-${++sequence}`
       try {
-        const sdk = await construct(entry.mode, entry.directory, entry.plugins, replacement)
+        const sdk = await construct(entry.mode, entry.directory, entry.plugins, replacement, entry.formatter)
         instances.set(replacement, { ...entry, active: sdk })
         await success(request.id, { instance: replacement })
       } catch {
-        await reverse("instance.release", replacement)
+        if (entry.formatter === undefined) await reverse("instance.release", replacement)
         throw new BridgeError("INSTANCE_FAILED")
       }
     } catch (error) {
-      await reverse("instance.release", instance).catch(() => {})
+      if (entry.formatter === undefined) await reverse("instance.release", instance).catch(() => {})
       if (error instanceof BridgeError && error.code === "TIMEOUT") {
         await failure(request.id, "INSTANCE_FAILED", "Instance cleanup failed")
         await respond({ bridge: "m1c", kind: "terminal" })

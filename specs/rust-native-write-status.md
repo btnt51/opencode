@@ -45,9 +45,9 @@ rust/target/qualification/native-write-v101-r1…r5; ранние сбои ст�
 
 ## Следующий атомарный результат
 
-M4.03 остаётся **частично выполненным**: M4.03.b — реальный formatter hook —
-выполняется следующим, перед M4.04. Нельзя считать отсутствие форматтера проверкой
-включённого форматтера. LSP/snapshot/undo/watch notifications уже отложены в исходных
+[M4.03.b принят](rust-native-formatter-status.md): реальный formatter hook прошёл
+10 Native/10 Original. Родитель M4.03 закрыт; следующий результат — M4.04 patch.
+Приведённые выше20 случаев относятся именно к профилю без форматтера. LSP/snapshot/undo/watch notifications уже отложены в исходных
 write/edit leaves и не объявляются реализованным исходным поведением.
 
 Режим trusted-host, включая явно разрешённые внешние пути; permission UI/sandbox

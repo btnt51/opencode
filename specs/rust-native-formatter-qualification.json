@@ -1,0 +1,191 @@
+{
+  "task": "M4.03.b",
+  "parent": "M4.03",
+  "accepted": true,
+  "review": "CLEAR: FMT01–06 production, public tests and final runtime evidence",
+  "brief_version": "1.0.1",
+  "requirements": [
+    "FMT01",
+    "FMT02",
+    "FMT03",
+    "FMT04",
+    "FMT05",
+    "FMT06"
+  ],
+  "native": {
+    "cases_passed": 10,
+    "unittest_passed": 1,
+    "provider_requests": 21,
+    "cases": [
+      {
+        "case": "01-write-create",
+        "tool": "write",
+        "passed": true,
+        "formatter_modes": [
+          "upper"
+        ],
+        "final_bytes_sha256": "be9351741a8155d01fd028d158546f1005e73ceeb0bb2d093335feac4144e450",
+        "provider_requests": 2,
+        "content_sha256": "774680743ef9a944563eaf2f4f609f11e3b0226f7c940b968d87fd26a2a19f53"
+      },
+      {
+        "case": "02-write-bom-crlf",
+        "tool": "write",
+        "passed": true,
+        "formatter_modes": [
+          "upper"
+        ],
+        "final_bytes_sha256": "4d8681508cf8a2b711efe225d2519112daf73a53c82a268e006d119e823501a1",
+        "provider_requests": 2,
+        "content_sha256": "d562146e406ceb7a2356e991961539cdbbb41e046dfdc0b08494f6ff63ef2c2d"
+      },
+      {
+        "case": "03-edit-two-lines",
+        "tool": "edit",
+        "passed": true,
+        "formatter_modes": [
+          "upper"
+        ],
+        "final_bytes_sha256": "6232afbe0349dfb89f80de7e3ae84bd1ef134d7f3e2f5a6869e176e64f63b6f7",
+        "provider_requests": 2,
+        "content_sha256": "c6aebdbc8ad1747cb588bd1b04378f1dff9f2bc2b43f54d8dc5650e870c5fc16"
+      },
+      {
+        "case": "04-edit-bom-crlf",
+        "tool": "edit",
+        "passed": true,
+        "formatter_modes": [
+          "upper"
+        ],
+        "final_bytes_sha256": "5dde4452492eca66c59c68bd520cf4cc6ad0896f8e44ddbf64aa9fdf963f0e0d",
+        "provider_requests": 2,
+        "content_sha256": "4960ebf078b1102c8716b8d83b4eacc7b0a331357d9622acb54ac8b10da1f3b1"
+      },
+      {
+        "case": "05-disabled",
+        "tool": "write",
+        "passed": true,
+        "formatter_modes": [],
+        "final_bytes_sha256": "8e5ceeca3a438135cfd1372eafe969ccc4440798e378d8b8ed24242f026a704f",
+        "provider_requests": 2,
+        "content_sha256": "adc25c8313a06b8c326b81cec6afb63b6f4cfd87f45a8561a343fa667a237f11"
+      },
+      {
+        "case": "06-no-match-extension",
+        "tool": "write",
+        "passed": true,
+        "formatter_modes": [],
+        "final_bytes_sha256": "8e5ceeca3a438135cfd1372eafe969ccc4440798e378d8b8ed24242f026a704f",
+        "provider_requests": 2,
+        "content_sha256": "f4a0dc688ecf2110dc62b613e6b940a567c3d820add3f14f6ca9a1bef533636d"
+      },
+      {
+        "case": "07-first-zero-exit",
+        "tool": "write",
+        "passed": true,
+        "formatter_modes": [
+          "first"
+        ],
+        "final_bytes_sha256": "769de7aa90420fc20b613b9dba39e234821b286f19d63b9298583750d6359335",
+        "provider_requests": 2,
+        "content_sha256": "4cd891e33f6b23752a302b937c585aa64a5b6aacceb14baf396e25e6c1cd22c4"
+      },
+      {
+        "case": "08-reject-then-upper",
+        "tool": "edit",
+        "passed": true,
+        "formatter_modes": [
+          "reject",
+          "upper"
+        ],
+        "final_bytes_sha256": "34cd4b2b763ac5fdeb63102b7d7375eb1647ba3b4c52b7b61e9566138d3f6f25",
+        "provider_requests": 2,
+        "content_sha256": "49a65fb1367cc7bf51230fa20c4ee43b5b8383c4a2675dfde81f05817461daed"
+      },
+      {
+        "case": "09-partial-no-repair",
+        "tool": "write",
+        "passed": true,
+        "formatter_modes": [
+          "partial"
+        ],
+        "final_bytes_sha256": "440ec0b3694e1fb7903efe625f793963598e9a5a577bf8717f444407bde85edd",
+        "provider_requests": 2,
+        "content_sha256": "45fb2da7dc19c481145df39ea5eb9916b92ac4da7929f0aa44d4b71ae485778e"
+      },
+      {
+        "case": "10-no-match-then-next",
+        "tool": "edit",
+        "passed": true,
+        "formatter_modes": [],
+        "final_bytes_sha256": "f660a7996deacfbc7560e4240054a8ad82eb02fe25a95064257e07084bcacb85",
+        "provider_requests": 3,
+        "content_sha256": "05fe7a95f9bfa2cd801ddd8f81361b7fd99eceecec41a40941cb28f5ec9ef74a"
+      }
+    ],
+    "natural_close_seconds": 0.6705394810414873,
+    "natural_close_verified": true
+  },
+  "original": {
+    "comparisons_passed": 10,
+    "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "independent_reset_each_case": true,
+    "exact_before_after_scope": true,
+    "exact_model_content": true,
+    "exact_edit_patch_status_additions_deletions": true,
+    "exact_formatter_order_cwd_target_environment": true,
+    "source_helper_cleaned": true,
+    "server_health_identity_preserved": true
+  },
+  "checks": {
+    "cargo_tests_passed": 36,
+    "cargo_fmt_clippy": true,
+    "bridge_typecheck": true,
+    "bun_tasks_passed": 35,
+    "retained_write_cases": 20,
+    "read_cases": 3,
+    "search_cases": 19,
+    "shell_cases": 6,
+    "echo_cancel_coordinator_tests": 6,
+    "bridge_effect_promise_capacity_cleanup_tests": 3,
+    "all_same_binary": true
+  },
+  "observer": {
+    "exit_code": 0,
+    "observed_generations": 3,
+    "all_observed_original_nonrunning": true,
+    "owned_native_temp_roots_absent": true,
+    "owned_root": "/home/btnt51/ai/opencode/rust/target/qualification/native-formatter-v101-r3/tmp",
+    "observed_service_processes": 0,
+    "no_daemon_exitcode_claim": true
+  },
+  "binary_sha256": "2f56c2f3da41b7283461fc4fd2d538b39a64d46a047f153718577bd97a4a3839",
+  "sources": {
+    "rust/cli/src/agent.rs": "09452ca1e52fa38757fb335a4e6a3791da671435c43b4ca480e436f553a4af11",
+    "rust/cli/src/agent/logical.rs": "9c5160b73b6008b093d85b96acda5b0bd17387eb1796ac267a6ec3ab4642c6f1",
+    "rust/cli/src/agent/write.rs": "eabedabff5baab43852d0eafaa96758acfaee92b0974c0bd7571619fe0771f60",
+    "rust/cli/src/agent/formatter.rs": "c7928456656db657100bfec9b7dbe857b1fcae4ac573ac8b7e81d06c1ba30b6d",
+    "rust/bridge-host/main.ts": "0bea514046cb30ed090bc91c2cd95148853869050244c4ad958a851dbfab56fd",
+    "rust/bridge-host/sdk.ts": "853fa3646a7912e000bcb6fd0896a221ba847e8892f03ebc01ea3b7426a4dcd8",
+    "rust/bridge-host/formatter.ts": "87ef44aa961a6ed610865b4f55b6f193ff3b285b15810ab98d0d1199d94043f9",
+    "rust/bridge-host/tsconfig.json": "14407d59cd5f1cddf94bd749b1f644122e52e20e955b56c646e51e5e97bfb278"
+  },
+  "test_sha256": "a16bc5d45535a2fdc5df0ca1054610cd8aa2110f9bd8cb25a1236dacfb268a31",
+  "test_transport_sha256": "ae98b48c53f3645ced56ee024f6b71e2f749ac98427414b6995f9b7b1081fa12",
+  "brief_sha256": {
+    "implementation": "d87282c2dbe450b93a84a5bb40cc9b14ea4ac14f787c1607b916e4afa0508363",
+    "tester": "dbd2a7497b9dc4dc38d78517cae92c413ee708c361b7e8d31ec17cbfdaeda39f"
+  },
+  "evidence": {
+    "final_native_original": "native-formatter-v101-r3",
+    "regressions": "native-formatter-v101-r2",
+    "checks": "native-formatter-v101-r1"
+  },
+  "limits": [
+    "Explicit formatter configuration only; ambient config discovery remains M6.",
+    "Registered original formatter service executes configured commands; file mutation/diff/locking remain native Rust.",
+    "Permission UI and filesystem sandbox remain M4.07/.08.",
+    "Combined coding tools in existing TUI remain separate; no full migration or plugin compatibility acceptance."
+  ],
+  "evidence_policy": "Full private observations and earlier failed fixture runs retained under ignored rust/target/qualification."
+}

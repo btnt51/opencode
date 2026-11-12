@@ -46,7 +46,12 @@ export async function createSDK(
   reverse: Reverse,
   signal: AbortSignal,
   own: (close: () => Promise<void>) => void,
+  formatter?: { config: unknown; environment: Record<string, string> },
 ): Promise<Active> {
+  if (formatter) {
+    const { createFormatter } = await import("./formatter")
+    return createFormatter(directory, temporary, formatter.config, formatter.environment, signal, own)
+  }
   const options = {
     database: { path: ":memory:" },
     config: { directory: temporary, project: false, content: "{}" },
