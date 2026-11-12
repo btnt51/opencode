@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **808**
-- missing_cases: **161**
+- accepted_cases: **809**
+- missing_cases: **160**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -54,7 +54,7 @@
 | `cli:reload` | 1 | 1 finite reference | M0.29 two parameter residuals |
 | `cli:run` | 3 | 1 finite reference; JSON functional failures RUN09 | M0.29 residuals; M6.12 RUN09/native parity |
 | `cli:serve` | 3 | 1 finite reference | M0.29 five parameter residuals |
-| `cli:service` | 1 | 0 | M0.23 |
+| `cli:service` | 1 | 1 | M0.23 |
 | `cli:service/get` | 1 | 147 | M0.23 |
 | `cli:service/restart` | 1 | 4 | M0.23 |
 | `cli:service/set` | 3 | 51 | M0.23 |
@@ -177,3 +177,7 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 ## M0.21 scoped upgrade reconciliation
 
 [Акт](rust-m0r1-upgrade-status.md): six isolated genuine curl-installer cases, pinned A/B replacement/failure preservation and alias; runtime1/1,59.899с; review CLEAR. Итоги807/162,969IDs/original operations/variants preserved; five help/parser IDs reused, two parameter residuals M0.29, othermethods/platforms/wholecommands0/native unaccepted. No public dry-run flag exists.
+
+## M0.23.a — service dispatch
+
+[Акт](rust-m0r1-service-dispatch-status.md): три source-local вызова; точные stdout/stderr/exit и сохранение owned state. Матрица 809/160; все 969 ID, operations и input_variants сохранены. Семь parameter residuals остаются missing под M0.29. M0.23 остаётся частично выполненным до b/c; whole-command и native parity не заявлены.

@@ -281,6 +281,15 @@
       "sha256": "742a46f3bd9c4f8ce10114980df41bf0f5ae60a2da125872f3e51112dfe6085a",
       "profile": "Finite Original curl/Linux8call uninstall reference; finalreview CLEAR",
       "claims": "Dryrun/refusal/defaultNo, keepdata/config+Sessionreadback, full/repeat, siblingPATH, realremovalerror; fouroriginalflagresiduals remainM0.29; whole/native/platform/methodbreadth unproven."
+    },
+    {
+      "id": "service-dispatch",
+      "qualification": "specs/rust-m0r1-service-dispatch-qualification.json",
+      "artifact": "specs/rust-m0r1-service-dispatch-qualification.json",
+      "archive_member": null,
+      "sha256": "94a3e064a81e069357a96532be04c714096e35584aed5c30f13820ddf1893afa",
+      "profile": "Finite Original source-local three-call dispatch reference",
+      "claims": "Exact bare/status/unknown behavior and owned path preservation only; M0.23 remains partial."
     }
   ],
   "commands": [
@@ -1102,10 +1111,10 @@
       "help_and_parser_cases": [
         "accepted:cli:help-service"
       ],
-      "accepted_handler_cases": [],
-      "missing_cases": [
+      "accepted_handler_cases": [
         "remaining:cli:service:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.23",
       "whole_handler_accepted": false
     },
@@ -32594,7 +32603,7 @@
     },
     {
       "id": "remaining:cli:service:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:service",
       "owner_task": "M0.23",
@@ -32610,8 +32619,37 @@
       "inventory_ids": [
         "cli:service"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-dispatch-qualification.json",
+          "pointer": "/handler_reference"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ],
+      "evidence_id": "service-dispatch",
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-service-dispatch-qualification.json",
+          "pointer": "/handler_reference"
+        }
+      ],
+      "scope_note": "Only source-local bare/valid/unknown dispatch; live and legacy/host residuals remain other service cells."
     },
     {
       "id": "remaining:cli:service/get:handler",
@@ -32632,7 +32670,21 @@
         "cli:service/get"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ]
     },
     {
       "id": "remaining:cli:service/restart:handler",
@@ -32653,7 +32705,21 @@
         "cli:service/restart"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ]
     },
     {
       "id": "remaining:cli:service/set:handler",
@@ -32674,7 +32740,21 @@
         "cli:service/set"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ]
     },
     {
       "id": "remaining:cli:service/start:handler",
@@ -32695,7 +32775,21 @@
         "cli:service/start"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ]
     },
     {
       "id": "remaining:cli:service/status:handler",
@@ -32716,7 +32810,21 @@
         "cli:service/status"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ]
     },
     {
       "id": "remaining:cli:service/stop:handler",
@@ -32737,7 +32845,21 @@
         "cli:service/stop"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ]
     },
     {
       "id": "remaining:cli:service/unset:handler",
@@ -32758,7 +32880,21 @@
         "cli:service/unset"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ]
     },
     {
       "id": "remaining:cli:session:handler",
@@ -35734,7 +35870,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:service/get",
-      "owner_task": "M0.23",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode service get <key>",
         "input_variants": [
@@ -35753,14 +35889,30 @@
         "cli:service/get:param:key"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ],
+      "original_owner_task": "M0.23",
+      "scope_note": "Accepted exact field uses remain bound; original input_variants/cardinality stay unaccepted under M0.29."
     },
     {
       "id": "remaining:cli:service/get:param:name",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:service/get",
-      "owner_task": "M0.23",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode service get <name>",
         "input_variants": [
@@ -35779,14 +35931,30 @@
         "cli:service/get:param:name"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ],
+      "original_owner_task": "M0.23",
+      "scope_note": "Accepted exact field uses remain bound; original input_variants/cardinality stay unaccepted under M0.29."
     },
     {
       "id": "remaining:cli:service/set:param:key",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:service/set",
-      "owner_task": "M0.23",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode service set <key>",
         "input_variants": [
@@ -35805,14 +35973,30 @@
         "cli:service/set:param:key"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ],
+      "original_owner_task": "M0.23",
+      "scope_note": "Accepted exact field uses remain bound; original input_variants/cardinality stay unaccepted under M0.29."
     },
     {
       "id": "remaining:cli:service/set:param:value",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:service/set",
-      "owner_task": "M0.23",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode service set <value>",
         "input_variants": [
@@ -35831,14 +36015,30 @@
         "cli:service/set:param:value"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ],
+      "original_owner_task": "M0.23",
+      "scope_note": "Accepted exact field uses remain bound; original input_variants/cardinality stay unaccepted under M0.29."
     },
     {
       "id": "remaining:cli:service/set:param:nestedValue",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:service/set",
-      "owner_task": "M0.23",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode service set <env-value>",
         "input_variants": [
@@ -35857,14 +36057,30 @@
         "cli:service/set:param:nestedValue"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ],
+      "original_owner_task": "M0.23",
+      "scope_note": "Accepted exact field uses remain bound; original input_variants/cardinality stay unaccepted under M0.29."
     },
     {
       "id": "remaining:cli:service/unset:param:key",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:service/unset",
-      "owner_task": "M0.23",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode service unset <key>",
         "input_variants": [
@@ -35883,14 +36099,30 @@
         "cli:service/unset:param:key"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ],
+      "original_owner_task": "M0.23",
+      "scope_note": "Accepted exact field uses remain bound; original input_variants/cardinality stay unaccepted under M0.29."
     },
     {
       "id": "remaining:cli:service/unset:param:name",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:service/unset",
-      "owner_task": "M0.23",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode service unset <name>",
         "input_variants": [
@@ -35909,7 +36141,23 @@
         "cli:service/unset:param:name"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ],
+      "original_owner_task": "M0.23",
+      "scope_note": "Accepted exact field uses remain bound; original input_variants/cardinality stay unaccepted under M0.29."
     },
     {
       "id": "remaining:cli:session/delete:param:standalone",
@@ -37365,7 +37613,21 @@
         "cli:service/unset"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/0"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/1"
+        },
+        {
+          "artifact": "specs/rust-m0r1-service-residual-accepted-bindings.json",
+          "pointer": "/bindings/2"
+        }
+      ]
     },
     {
       "id": "profile:plugin-cold",
@@ -37597,8 +37859,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 808,
-    "missing_cases": 161,
+    "accepted_cases": 809,
+    "missing_cases": 160,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
