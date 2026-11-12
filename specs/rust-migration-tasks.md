@@ -326,13 +326,13 @@ declaration foundation M0. Нижеследующее разбиение отр�
 | --- | --- | --- | --- |
 | M4.07.a | Принято | Permission decisions для read/write/edit/patch и публичный pending/saved API | [Результат](rust-native-permission-status.md):17 Native/17 Original flow IDs, restart/cancel/close, canonical model content, HTTP/SSE, checks и review CLEAR |
 | M4.07.b | Принято | Question/Form API | [Результат](rust-native-form-status.md):18 Native tests/14 paired groups, ответы/отмена/history/restart, HTTP/SSE и реальная retention, permission16/TUI10, checks/review CLEAR |
-| M4.07.c | Открыто | Permission-границы остальных tools | Parsed shell resources, search и внешние пути проверены на Rust и оригинале; неподдерживаемые операции явно запрещены |
+| M4.07.c | Частично | Permission-границы остальных tools | Parsed shell resources, search и внешние пути проверены на Rust и оригинале; неподдерживаемые операции явно запрещены |
 
 Последовательные атомарные поставки внутри M4.07.c (не новые родительские задачи):
 
 | ID | Статус | Результат |
 | --- | --- | --- |
-| M4.07.c1 | Открыто | Pattern permissions glob/grep в пределах проекта, whole-tool availability, решения и lifecycle; paired Original после Rust |
+| M4.07.c1 | Принято | [Результат](rust-native-search-permission-status.md):14 Native tests/25 calls,23 Original internal calls, HTTP/SSE, lifecycle, checks и review CLEAR; external guard cases Native-only |
 | M4.07.c2 | Открыто | Parsed shell permissions до subprocess; pipe/process group isolation сохраняется; paired Original |
 | M4.07.c3 | Открыто | external_directory/внешние пути native tools; порядок разрешений и эффекты совпадают с Original |
 
@@ -494,4 +494,4 @@ Startup: исправленные независимые проверки про
 
 ## Правило запуска goal
 
-При возобновлении goal использовать очередь [Rust-поставок](rust-delivery-plan.md), начиная с M4.07.c1: pattern permissions glob/grep. За один цикл закрывать один проверяемый результат: конечные briefs, Rust-реализация, тот же сценарий на оригинальном OpenCode, независимая проверка, ревью и значимый коммит. После приёмки переходить к следующей открытой задаче с учётом зависимостей. Не расширять текущую задачу новым аудитом; обнаруженные пробелы относить к соответствующим ID. Сохранять текущую работу и совместимость плагинов. В отчёте указывать закрытый ID, проверяемое поведение, проверки, коммит и следующий ID. Полный goal завершать только после приёмки всех обязательных задач M0–M8.
+При возобновлении goal использовать очередь [Rust-поставок](rust-delivery-plan.md), начиная с M4.07.c2: parsed shell permissions с сохранением pipe/process-group isolation. За один цикл закрывать один проверяемый результат: конечные briefs, Rust-реализация, тот же сценарий на оригинальном OpenCode, независимая проверка, ревью и значимый коммит. После приёмки переходить к следующей открытой задаче с учётом зависимостей. Не расширять текущую задачу новым аудитом; обнаруженные пробелы относить к соответствующим ID. Сохранять текущую работу и совместимость плагинов. В отчёте указывать закрытый ID, проверяемое поведение, проверки, коммит и следующий ID. Полный goal завершать только после приёмки всех обязательных задач M0–M8.

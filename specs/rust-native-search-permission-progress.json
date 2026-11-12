@@ -1,7 +1,7 @@
 {
   "task": "M4.07.c1",
-  "accepted": false,
-  "contract_version": "1.0.1",
+  "accepted": true,
+  "contract_version": "1.0.3",
   "requirements": [
     "SPERM01",
     "SPERM02",
@@ -149,14 +149,83 @@
       ],
       "observed_processes": 30,
       "remaining_processes": []
+    },
+    "affected_v101": {
+      "artifact": "native-search-permission-v101-r2-focused",
+      "tests": 5,
+      "passed_flows": [
+        5,
+        7,
+        8,
+        10
+      ],
+      "failed_flow": 11,
+      "classification": "Fresh input steered ongoing managed recovery; clarified idle boundaryv102"
+    },
+    "affected_v102": {
+      "artifact": "native-search-permission-v102-r3-focused",
+      "tests": 1,
+      "passed": true
+    },
+    "permission_regression": {
+      "artifact": "native-search-permission-v100-r1/permission-regression",
+      "tests": 4,
+      "passed": true
+    },
+    "main_final_native": {
+      "artifact": "native-search-permission-v102-r4-final",
+      "tests": 14,
+      "seconds": 159.052,
+      "passed": true,
+      "unique_actual_tool_calls": 25,
+      "completion_event_calls": 22,
+      "interrupted_or_closed_calls": [
+        "c081",
+        "c101",
+        "c111"
+      ],
+      "provider_tool_message_observations": 56,
+      "provider_internal_field_leaks": [],
+      "strict_agent_close_receipts": 14,
+      "fixtures_identical": true,
+      "remaining_observed_processes": []
+    },
+    "original_main_r1": {
+      "artifact": "native-search-permission-v102-r4-final/original-main",
+      "passed": false,
+      "passed_flows": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "stop": "Original pending-list400 for omitted optional metadata; authentic SSE request matches Native; amendmentv103",
+      "helper_cleanup": true,
+      "owned_root_absent": true
+    },
+    "original_main_final": {
+      "artifact": "native-search-permission-v102-r4-final/original-main-r2",
+      "passed": true,
+      "internal_calls": 23,
+      "flows": 11,
+      "helper_cleanup": true,
+      "owned_root_absent": true,
+      "event_reader_stopped": true,
+      "original_list_serialization_limitation": true,
+      "sse_fallback_call_ids": [
+        "c061",
+        "c062",
+        "c071",
+        "c081",
+        "c090",
+        "c091",
+        "c092",
+        "c101"
+      ]
     }
   },
-  "pending": [
-    "v101 tester correction: exactrequests/results/cleanup/unchangedrestartendpoint",
-    "Affected05/07/08/10/11 thenfull25Native",
-    "23Originalinternal calls",
-    "Permissionregression andfinalreview/acceptance"
-  ],
+  "pending": [],
   "next_after_c1": "M4.07.c2 parsed shell permissions",
   "limits": [
     "c3 external_directory/worktree parity",
@@ -164,7 +233,18 @@
     "InteractivetoolTUI/fullplugincompat separate"
   ],
   "review": {
-    "production": "No confirmed defects in initial read-only review",
-    "test": "Consolidated blockers routed for correction; main not accepted"
+    "result": "CLEAR",
+    "requirements": [
+      "SPERM01",
+      "SPERM02",
+      "SPERM03",
+      "SPERM04",
+      "SPERM05",
+      "SPERM06"
+    ],
+    "scope": "c1 only; final source/test/runtime evidence, Original SSE limitation disclosure",
+    "confirmed_blockers": [],
+    "reviewer": "formatter_review",
+    "applications_rerun": false
   }
 }

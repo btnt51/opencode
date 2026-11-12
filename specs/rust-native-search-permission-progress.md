@@ -1,6 +1,6 @@
 # M4.07.c1 — промежуточный checkpoint search permissions
 
-**Не принято.** Конечный контракт SPERM01–06 v1.0.1:12 потоков/25toolcalls,
+**Исторические checkpoint; финальный результат принят ниже.** Конечный контракт SPERM01–06 v1.0.1:12 потоков/25toolcalls,
 23 внутренних Original counterparts и2Native-only guard cases. Полный M4.07.c
 и родитель M4.07 остаются частичными; c2 shell и c3 external_directory открыты.
 
@@ -30,3 +30,28 @@ Native leaf output.message отдельно от canonical modelcontent. Исп�
 Production review не нашло подтверждённых дефектов; unchanged hashes совпадают
 со сборкой. Affected Form1/4 прошли2/2. Тестер исправляет только свой файл;
 исходные ошибки/захваты сохраняются. Следующий прогон affected, затемfull25.
+
+
+Уточнение v1.0.2: fresh item после pending-claimrestart требует явной
+session.awaitIdle перед admission, иначе корректно становится steer старогоroot.
+Affected05/07/08/10 прошлиv101;11 прошёлv102 сidle boundary. Existingfile-permission
+deny/reject/feedback/interrupt regression4/4 прошёл. Финальный Native corpus
+запущен отдельно; его результат и Original23 ещё не объявляются принятыми.
+
+
+Final Native v1.0.2:14/14 за159.052s, фактические25 уникальных toolcalls,
+22tool.completed;3 прерваны reject/interrupt/close по контракту. Проверены56
+provider tool-message observations: output/metadata/isError не утекли в provider.
+14 строгих natural-close receipts; DB/provider cleanup без ошибок, файловые
+snapshots идентичны, все наблюдавшиеся процессы завершились. Runtime audit сохранён.
+Original попытка1 прошла flows1–5, затем обнаружила подтверждённый HTTP400
+сериализации необязательного metadata.path в pending-list. Реальный SSE
+permission.asked соответствует Native. Amendmentv103 сохраняет exact arguments и
+400, разрешает coordinator получить запрос через authenticated SSE до work и
+ответить через настоящий HTTPreply; это не приёмка Original pending-list parity.
+Повтор Original23 запущен; результат пока не принят. Native tests неизменны.
+
+
+Финал: Original23/23 PASS, final review SPERM01–06 CLEAR. M4.07.c1 принято.
+[Конечный акт](rust-native-search-permission-status.md); c2/c3 и родитель M4.07
+не закрыты. Ранние ошибки выше сохранены как история, не текущий статус.
