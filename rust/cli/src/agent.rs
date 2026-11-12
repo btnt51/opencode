@@ -233,7 +233,9 @@ fn config(args: &[OsString]) -> Result<Config> {
     let permission = values
         .get("--permission-config")
         .map(|path| {
-            if !logical || !["read", "write", "patch", "none", "question"].contains(&tool_policy) {
+            if !logical
+                || !["read", "write", "patch", "none", "question", "search"].contains(&tool_policy)
+            {
                 return Err("INVALID_ARGUMENTS");
             }
             permission::Profile::load(path)

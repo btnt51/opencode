@@ -31,6 +31,8 @@ struct Native {
     tool_completions: Vec<usize>,
     instance: Option<String>,
     question_available: bool,
+    glob_available: bool,
+    grep_available: bool,
 }
 fn identity() -> String {
     static IDS: AtomicU64 = AtomicU64::new(0);
@@ -336,6 +338,16 @@ impl Native {
             "Unable to apply patch".to_owned()
         } else if name == "question" {
             "Permission denied: question".to_owned()
+        } else if name == "glob" {
+            format!(
+                "Unable to find files matching {}",
+                args["pattern"].as_str().unwrap_or("")
+            )
+        } else if name == "grep" {
+            format!(
+                "Unable to grep for {}",
+                args["pattern"].as_str().unwrap_or("")
+            )
         } else {
             format!("Unable to {name} {}", args["path"].as_str().unwrap_or(""))
         };
@@ -346,8 +358,8 @@ impl Native {
                     "Permission denied: {}",
                     if name == "read" {
                         "read"
-                    } else if name == "question" {
-                        "question"
+                    } else if ["question", "glob", "grep"].contains(&name) {
+                        name
                     } else {
                         "edit"
                     }
@@ -412,9 +424,15 @@ impl Native {
             if call["function"]["name"] != name || call["id"].as_str().is_none_or(str::is_empty) {
                 return Err("PROVIDER_PROTOCOL");
             }
-            if name == "question" && !self.question_available {
-                let message = "No tool named \"question\" is currently available. Please use a tool from the available tool list.";
-                let content = self.model_error("tool.execution", message.to_owned());
+            let available = match name {
+                "question" => self.question_available,
+                "glob" => self.glob_available,
+                "grep" => self.grep_available,
+                _ => true,
+            };
+            if !available {
+                let message = format!("No tool named \"{name}\" is currently available. Please use a tool from the available tool list.");
+                let content = self.model_error("tool.execution", message.clone());
                 self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"output":{"type":"error","code":"TOOL_UNAVAILABLE","message":message},"isError":true}));
                 self.tool_completions.push(self.messages.len() - 1);
                 continue;
@@ -518,9 +536,26 @@ impl Native {
                     &self.c.directory,
                     self.c.search_binary.as_deref().ok_or("INVALID_ARGUMENTS")?,
                     cancel,
+                    &gate,
                 )
-                .await?;
-                self.messages.push(json!({"role":"tool","content":result.content,"tool_call_id":call["id"],"name":name,"output":result.output,"isError":result.is_error,"metadata":result.metadata}));
+                .await;
+                let result = match result {
+                    Ok(result) => result,
+                    Err(code) => {
+                        if self.c.permission.is_some()
+                            && self.permission_failure(code, name, &args, call, input)?
+                        {
+                            continue;
+                        }
+                        return Err(code);
+                    }
+                };
+                let content = if result.is_error {
+                    self.model_error("tool.execution", result.content)
+                } else {
+                    result.content
+                };
+                self.messages.push(json!({"role":"tool","content":content,"tool_call_id":call["id"],"name":name,"output":result.output,"isError":result.is_error,"metadata":result.metadata}));
                 self.tool_completions.push(self.messages.len() - 1);
                 continue;
             }
@@ -649,6 +684,13 @@ impl Driver for Native {
                     "question",
                 )?;
             }
+            if self.c.tool_policy == "search" {
+                let db = self.db.lock().unwrap();
+                self.glob_available =
+                    super::permission::available(&self.c, &db, &self.session, "glob")?;
+                self.grep_available =
+                    super::permission::available(&self.c, &db, &self.session, "grep")?;
+            }
             let final_allowance = self.epoch == self.c.max_steps;
             if final_allowance {
                 messages.push(super::Json::from_value(
@@ -662,7 +704,7 @@ impl Driver for Native {
                 "none" | "echo-once" => json!("none"),
                 _ => json!("auto"),
             };
-            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":match self.c.tool_policy.as_str() { "search" => super::search::tools(), "write" => super::write::tools(), "patch" => vec![super::patch::tool()], "question" if self.question_available => vec![super::form::tool()], "question" => Vec::new(), "shell" => vec![super::shell::tool()], "read" => vec![super::read::tool()], _ => vec![tool()] },"tool_choice":choice});
+            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":match self.c.tool_policy.as_str() { "search" => super::search::tools().into_iter().filter(|tool| if tool["function"]["name"] == "glob" { self.glob_available } else { self.grep_available }).collect::<Vec<_>>(), "write" => super::write::tools(), "patch" => vec![super::patch::tool()], "question" if self.question_available => vec![super::form::tool()], "question" => Vec::new(), "shell" => vec![super::shell::tool()], "read" => vec![super::read::tool()], _ => vec![tool()] },"tool_choice":choice});
             if let Some((prompt, completion)) = self.c.price_cap {
                 body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
             }
@@ -929,6 +971,8 @@ pub(super) async fn execute(
         tool_completions: Vec::new(),
         instance: None,
         question_available: true,
+        glob_available: true,
+        grep_available: true,
     };
     for step in first..=128 {
         if !resume && epoch >= c.max_steps {

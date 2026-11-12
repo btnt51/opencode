@@ -84,9 +84,17 @@ Root HTTP14, все14 групп подтверждены на Original, реа�
 
 Следующая поставка M4.07.c: конечные briefs для ближайшей атомарной tool boundary →
 Rust-реализация → те же ресурсы/разрешения на Original → проверки → ревью и коммит.
-Search, parsed shell resources и внешние пути остаются открытыми; перед записью кода
-analyst фиксирует конечный scope текущего результата. Полный M4.07 принимается
-после c. M6.05 interactive question TUI и M4.08 sandbox не закрываются приёмкой b.
+M4.07.c выполняется тремя последовательными дочерними поставками:
+
+| ID | Конечный результат |
+| --- | --- |
+| M4.07.c1 — текущее | Permission pattern gates glob/grep: объявление доступных tools, allow/deny/ask до поиска, решения и lifecycle в пределах проекта |
+| M4.07.c2 | Parsed shell resources и permission gate до запуска команды; сохранить subprocess/process group/pipe isolation |
+| M4.07.c3 | external_directory и внешние пути native tools, соответствующие порядок запросов и эффекты на Original |
+
+Перед записью кода analyst фиксирует отдельные конечные briefs/corpus текущей
+части. Пока c3 не принят, c1 не объявляет полноту внешних путей или sandbox.
+Полный M4.07 принимается после всех трёх частей c. M6.05 interactive question TUI и M4.08 sandbox не закрываются приёмкой b.
 
 ## Требование пользователя к bash
 

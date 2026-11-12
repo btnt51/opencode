@@ -33,6 +33,7 @@ pub(super) async fn execute(
     directory: &str,
     binary: &str,
     cancel: &CancelSignal,
+    gate: &super::permission::Gate,
 ) -> Result<SearchResult> {
     let Some(object) = args.as_object() else {
         return Ok(invalid());
@@ -59,11 +60,33 @@ pub(super) async fn execute(
     {
         return Ok(invalid());
     }
-    let input = args["path"]
+    let requested = args["path"]
         .as_str()
-        .filter(|path| name != "glob" || !["undefined", "null"].contains(path))
-        .unwrap_or(".");
+        .filter(|path| name != "glob" || !["undefined", "null"].contains(path));
+    let input = requested.unwrap_or(".");
     let root = normalize(&Path::new(directory).join(input));
+    if gate.config.permission.is_some() && !internal_target(&root, Path::new(directory)) {
+        return Ok(error(
+            "EXTERNAL_DIRECTORY_UNSUPPORTED",
+            "External-directory search is not supported by this permission profile".into(),
+        ));
+    }
+    let mut permission_metadata = json!({"root":if name == "glob" { input } else { "." }});
+    if let Some(path) = requested {
+        permission_metadata["path"] = json!(path);
+    }
+    let options = if name == "glob" {
+        &["hidden", "limit"][..]
+    } else {
+        &["include", "literal", "caseSensitive", "limit"][..]
+    };
+    for key in options {
+        if let Some(value) = object.get(*key) {
+            permission_metadata[*key] = value.clone();
+        }
+    }
+    gate.authorize(name, vec![pattern.to_owned()], permission_metadata)
+        .await?;
     let metadata = match std::fs::metadata(&root) {
         Ok(value) => value,
         Err(value) if value.kind() == std::io::ErrorKind::NotFound => {
@@ -259,6 +282,35 @@ pub(super) async fn execute(
         is_error: false,
         metadata,
     })
+}
+
+// Provisional placement guard only: checking existing ancestors does not make
+// filesystem access race-resistant or implement external-directory permissions.
+fn internal_target(target: &Path, directory: &Path) -> bool {
+    if !target.starts_with(normalize(directory)) {
+        return false;
+    }
+    let Ok(root) = std::fs::canonicalize(directory) else {
+        return false;
+    };
+    let mut ancestor = target;
+    loop {
+        match std::fs::canonicalize(ancestor) {
+            Ok(path) => return path.starts_with(&root),
+            Err(error)
+                if matches!(
+                    error.kind(),
+                    std::io::ErrorKind::NotFound | std::io::ErrorKind::NotADirectory
+                ) =>
+            {
+                let Some(parent) = ancestor.parent() else {
+                    return false;
+                };
+                ancestor = parent;
+            }
+            Err(_) => return false,
+        }
+    }
 }
 
 struct Pipe {
