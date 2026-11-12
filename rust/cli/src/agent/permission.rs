@@ -214,6 +214,25 @@ impl Gate {
         resources: Vec<String>,
         metadata: Value,
     ) -> Result<()> {
+        self.authorize_with_save(
+            action,
+            resources,
+            metadata,
+            if action == "question" {
+                None
+            } else {
+                Some(vec!["*".into()])
+            },
+        )
+        .await
+    }
+    pub async fn authorize_with_save(
+        &self,
+        action: &str,
+        resources: Vec<String>,
+        metadata: Value,
+        save: Option<Vec<String>>,
+    ) -> Result<()> {
         let Some(profile) = &self.config.permission else {
             return Ok(());
         };
@@ -224,8 +243,8 @@ impl Gate {
             return Err("INTERRUPTED");
         }
         let mut input = json!({"sessionID":self.session,"action":action,"resources":resources,"source":self.source});
-        if action != "question" {
-            input["save"] = json!(["*"]);
+        if let Some(save) = save {
+            input["save"] = json!(save);
         }
         if metadata.is_object() {
             input["metadata"] = metadata;

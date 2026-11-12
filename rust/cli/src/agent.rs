@@ -234,7 +234,10 @@ fn config(args: &[OsString]) -> Result<Config> {
         .get("--permission-config")
         .map(|path| {
             if !logical
-                || !["read", "write", "patch", "none", "question", "search"].contains(&tool_policy)
+                || ![
+                    "read", "write", "patch", "none", "question", "search", "shell",
+                ]
+                .contains(&tool_policy)
             {
                 return Err("INVALID_ARGUMENTS");
             }
@@ -1026,6 +1029,7 @@ mod permission;
 mod read;
 mod search;
 mod shell;
+mod shell_parse;
 mod write;
 use execution::run_ready;
 

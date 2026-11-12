@@ -94,6 +94,7 @@ pub(super) async fn execute(
     directory: &str,
     cancel: &CancelSignal,
     context: Value,
+    gate: &super::permission::Gate,
 ) -> Result<Value> {
     let object = args.as_object().ok_or("TOOL_FAILED")?;
     if object
@@ -103,11 +104,17 @@ pub(super) async fn execute(
         return Err("TOOL_FAILED");
     }
     let command = args["command"].as_str().ok_or("TOOL_FAILED")?;
-    let directory = match args.get("workdir") {
+    let requested = match args.get("workdir") {
         Some(value) => value.as_str().ok_or("TOOL_FAILED")?,
         None => directory,
     };
-    if !Path::new(directory).is_absolute() || !Path::new(directory).is_dir() {
+    let configured = gate.config.permission.is_some();
+    let workdir = if configured {
+        super::write::normalize(&Path::new(directory).join(requested))
+    } else {
+        Path::new(requested).to_path_buf()
+    };
+    if !configured && (!workdir.is_absolute() || !workdir.is_dir()) {
         return Err("TOOL_FAILED");
     }
     let timeout = match args.get("timeout") {
@@ -117,12 +124,49 @@ pub(super) async fn execute(
             .ok_or("TOOL_FAILED")?,
         None => 120000,
     };
+    if configured {
+        let parsed = super::shell_parse::scan(command)?;
+        if !super::shell_parse::internal(&workdir, Path::new(directory))
+            || parsed.directories.iter().any(|target| {
+                !super::shell_parse::internal(
+                    &super::write::normalize(&workdir.join(target)),
+                    Path::new(directory),
+                )
+            })
+        {
+            return Err("EXTERNAL_DIRECTORY_UNSUPPORTED");
+        }
+        if !parsed.commands.is_empty() {
+            gate.authorize_with_save(
+                "shell",
+                parsed
+                    .commands
+                    .iter()
+                    .map(|command| command.resource.clone())
+                    .collect(),
+                Value::Null,
+                Some(
+                    parsed
+                        .commands
+                        .iter()
+                        .map(|command| command.save.clone())
+                        .collect(),
+                ),
+            )
+            .await?;
+        }
+        // A decision can outlive the target directory. Validate after approval,
+        // immediately before launch, rather than starting the command's timeout while waiting.
+        if !workdir.is_dir() {
+            return Err("TOOL_FAILED");
+        }
+    }
     if cancel.is_cancelled() {
         return Err("INTERRUPTED");
     }
     let mut child = Command::new("/bin/bash")
         .args(["--noprofile", "--norc", "-c", command])
-        .current_dir(directory)
+        .current_dir(&workdir)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())

@@ -33,6 +33,7 @@ struct Native {
     question_available: bool,
     glob_available: bool,
     grep_available: bool,
+    shell_available: bool,
 }
 fn identity() -> String {
     static IDS: AtomicU64 = AtomicU64::new(0);
@@ -288,6 +289,7 @@ impl Native {
         args: &Value,
         call: &Value,
         input: &AttemptInput,
+        output: Option<&Value>,
     ) -> Result<bool> {
         if ["PERMISSION_DECLINED", "INTERRUPTED", "QUESTION_DISMISSED"].contains(&code) {
             let message = if code == "PERMISSION_DECLINED" {
@@ -304,7 +306,12 @@ impl Native {
             } else {
                 message.to_owned()
             };
-            self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"status":"aborted","error":{"type":"aborted","code":code,"message":message}}));
+            let mut aborted = json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"status":"aborted","error":{"type":"aborted","code":code,"message":message}});
+            if let Some(output) = output {
+                aborted["output"] = output.clone();
+                aborted["isError"] = json!(true);
+            }
+            self.messages.push(aborted);
             let calls = self
                 .messages
                 .first()
@@ -324,9 +331,11 @@ impl Native {
                 &self.session,
                 self.messages.clone(),
             )?;
-            emit(
-                json!({"event":"tool.aborted","sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":name,"message":message}),
-            );
+            let mut event = json!({"event":"tool.aborted","sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":name,"message":message});
+            if let Some(output) = output {
+                event["output"] = output.clone();
+            }
+            emit(event);
             self.messages.clear();
             self.tool_completions.clear();
             return Err("INTERRUPTED");
@@ -338,6 +347,11 @@ impl Native {
             "Unable to apply patch".to_owned()
         } else if name == "question" {
             "Permission denied: question".to_owned()
+        } else if name == "shell" {
+            format!(
+                "Unable to execute command: {}",
+                args["command"].as_str().unwrap_or("")
+            )
         } else if name == "glob" {
             format!(
                 "Unable to find files matching {}",
@@ -358,7 +372,7 @@ impl Native {
                     "Permission denied: {}",
                     if name == "read" {
                         "read"
-                    } else if ["question", "glob", "grep"].contains(&name) {
+                    } else if ["question", "glob", "grep", "shell"].contains(&name) {
                         name
                     } else {
                         "edit"
@@ -428,6 +442,7 @@ impl Native {
                 "question" => self.question_available,
                 "glob" => self.glob_available,
                 "grep" => self.grep_available,
+                "shell" => self.shell_available,
                 _ => true,
             };
             if !available {
@@ -452,7 +467,7 @@ impl Native {
                 let result = match super::form::question(&args, &gate).await {
                     Ok(result) => result,
                     Err(code) => {
-                        if self.permission_failure(code, name, &args, call, input)? {
+                        if self.permission_failure(code, name, &args, call, input, None)? {
                             continue;
                         }
                         return Err(code);
@@ -478,7 +493,7 @@ impl Native {
                 let result = match result {
                     Ok(result) => result,
                     Err(code) => {
-                        if self.permission_failure(code, name, &args, call, input)? {
+                        if self.permission_failure(code, name, &args, call, input, None)? {
                             continue;
                         }
                         return Err(code);
@@ -510,7 +525,7 @@ impl Native {
                 let result = match result {
                     Ok(result) => result,
                     Err(code) => {
-                        if self.permission_failure(code, name, &args, call, input)? {
+                        if self.permission_failure(code, name, &args, call, input, None)? {
                             continue;
                         }
                         return Err(code);
@@ -543,7 +558,7 @@ impl Native {
                     Ok(result) => result,
                     Err(code) => {
                         if self.c.permission.is_some()
-                            && self.permission_failure(code, name, &args, call, input)?
+                            && self.permission_failure(code, name, &args, call, input, None)?
                         {
                             continue;
                         }
@@ -568,7 +583,7 @@ impl Native {
                 let result = match result {
                     Ok(result) => result,
                     Err(code) => {
-                        if self.permission_failure(code, name, &args, call, input)? {
+                        if self.permission_failure(code, name, &args, call, input, None)? {
                             continue;
                         }
                         return Err(code);
@@ -587,12 +602,49 @@ impl Native {
                 let args = call["function"]["arguments"]
                     .as_str()
                     .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
-                    .ok_or("TOOL_FAILED")?;
-                let output = super::shell::execute(&args, &self.c.directory, cancel, json!({"sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":"shell"})).await?;
+                    .unwrap_or(Value::Null);
+                if self.c.permission.is_none() && args.is_null() {
+                    return Err("TOOL_FAILED");
+                }
+                let output = super::shell::execute(&args, &self.c.directory, cancel, json!({"sessionID":self.session,"itemID":self.item,"step":input.step,"callID":call["id"],"name":"shell"}), &gate).await;
+                let output = match output {
+                    Ok(output) => output,
+                    Err(code) => {
+                        if self.c.permission.is_none() {
+                            return Err(code);
+                        }
+                        if self.permission_failure(code, name, &args, call, input, None)? {
+                            continue;
+                        }
+                        let message = if code == "EXTERNAL_DIRECTORY_UNSUPPORTED" {
+                            "External-directory shell execution is not supported by this permission profile".to_owned()
+                        } else {
+                            format!(
+                                "Unable to execute command: {}",
+                                args["command"].as_str().unwrap_or("")
+                            )
+                        };
+                        let content = self.model_error("tool.execution", message.clone());
+                        self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"output":{"type":"error","code":code,"message":message},"isError":true}));
+                        self.tool_completions.push(self.messages.len() - 1);
+                        continue;
+                    }
+                };
+                if self.c.permission.is_some() && cancel.is_cancelled() {
+                    self.permission_failure(
+                        "INTERRUPTED",
+                        name,
+                        &args,
+                        call,
+                        input,
+                        Some(&output),
+                    )?;
+                    return Err("INTERRUPTED");
+                }
                 self.messages.push(json!({"role":"tool","content":output.to_string(),"tool_call_id":call["id"],"name":"shell"}));
                 self.tool_completions.push(self.messages.len() - 1);
                 if cancel.is_cancelled() {
-                    // Cancelled callbacks bypass the step commit, so persist cleanup before acknowledging interruption.
+                    // Preserve the trusted shell's accepted cleanup/result encoding.
                     append(
                         &self.db.lock().unwrap(),
                         &self.session,
@@ -691,6 +743,14 @@ impl Driver for Native {
                 self.grep_available =
                     super::permission::available(&self.c, &db, &self.session, "grep")?;
             }
+            if self.c.tool_policy == "shell" {
+                self.shell_available = super::permission::available(
+                    &self.c,
+                    &self.db.lock().unwrap(),
+                    &self.session,
+                    "shell",
+                )?;
+            }
             let final_allowance = self.epoch == self.c.max_steps;
             if final_allowance {
                 messages.push(super::Json::from_value(
@@ -704,7 +764,7 @@ impl Driver for Native {
                 "none" | "echo-once" => json!("none"),
                 _ => json!("auto"),
             };
-            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":match self.c.tool_policy.as_str() { "search" => super::search::tools().into_iter().filter(|tool| if tool["function"]["name"] == "glob" { self.glob_available } else { self.grep_available }).collect::<Vec<_>>(), "write" => super::write::tools(), "patch" => vec![super::patch::tool()], "question" if self.question_available => vec![super::form::tool()], "question" => Vec::new(), "shell" => vec![super::shell::tool()], "read" => vec![super::read::tool()], _ => vec![tool()] },"tool_choice":choice});
+            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":match self.c.tool_policy.as_str() { "search" => super::search::tools().into_iter().filter(|tool| if tool["function"]["name"] == "glob" { self.glob_available } else { self.grep_available }).collect::<Vec<_>>(), "write" => super::write::tools(), "patch" => vec![super::patch::tool()], "question" if self.question_available => vec![super::form::tool()], "question" => Vec::new(), "shell" if self.shell_available => vec![super::shell::tool()], "shell" => Vec::new(), "read" => vec![super::read::tool()], _ => vec![tool()] },"tool_choice":choice});
             if let Some((prompt, completion)) = self.c.price_cap {
                 body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
             }
@@ -909,6 +969,7 @@ impl Driver for Native {
                     if ["read", "glob", "grep", "write", "edit", "patch", "question"]
                         .iter()
                         .any(|name| message["name"] == *name)
+                        || message["name"] == "shell" && message.get("output").is_some()
                     {
                         event["output"] = message["output"].clone();
                         event["isError"] = message["isError"].clone();
@@ -973,6 +1034,7 @@ pub(super) async fn execute(
         question_available: true,
         glob_available: true,
         grep_available: true,
+        shell_available: true,
     };
     for step in first..=128 {
         if !resume && epoch >= c.max_steps {

@@ -1,0 +1,129 @@
+{
+  "task": "M4.07.c2",
+  "accepted": false,
+  "contract_version": "1.0.1",
+  "corpus_version": "1.0.0",
+  "implementation_parent": "6f9d50b77a",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "production_files": [
+    "rust/cli/Cargo.toml",
+    "rust/Cargo.lock",
+    "rust/cli/src/agent.rs",
+    "rust/cli/src/agent/logical.rs",
+    "rust/cli/src/agent/shell.rs",
+    "rust/cli/src/agent/permission.rs",
+    "rust/cli/src/agent/shell_parse.rs"
+  ],
+  "source_hashes": {
+    "rust/cli/Cargo.toml": "e71cd58d257c405367c1d7a9836b4785afde5e33ccd9ad24d2969e0fb4419ac9",
+    "rust/Cargo.lock": "c3324f3f1528a907b223741fe91322fffc4129fee60fd9d463c231f2d80dc9fc",
+    "rust/cli/src/agent.rs": "50a34a73f45d0dceb86647707fb53463fc8c5b88bf7f0feb8d217ba37948d110",
+    "rust/cli/src/agent/logical.rs": "8075f9dd2d968598f68bd9cb79301c91f1f819c6a90a35fafdeebcf5870fbc88",
+    "rust/cli/src/agent/shell.rs": "47e5a0b8f08439771e41fc3b4f2b27bd89bf4fb3041908806216c9e5ed97e3ff",
+    "rust/cli/src/agent/permission.rs": "b8e45f796ee2e565a29edcd1e6da18ad0afb703d04d038aa137a4c7ea5203142",
+    "rust/cli/src/agent/shell_parse.rs": "21fc09a63e7a8ad973e312f795ccbbce2cdf7cedde239b4fd2f58a5dc916c699"
+  },
+  "checks": [
+    {
+      "name": "cargo-build",
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "opencode-rust",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 89.97767146496335
+    },
+    {
+      "name": "cargo-fmt",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 1.3903957870206796
+    },
+    {
+      "name": "cargo-clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 54.32695819903165
+    },
+    {
+      "name": "cargo-test",
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust",
+      "exit": 0,
+      "seconds": 31.64757578703575
+    },
+    {
+      "name": "bridge-typecheck",
+      "argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "typecheck"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/bridge-host",
+      "exit": 0,
+      "seconds": 65.812480115972
+    },
+    {
+      "name": "bun-check",
+      "argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "run",
+        "check"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree",
+      "exit": 0,
+      "seconds": 6.833592184004374
+    }
+  ],
+  "expected_counts": {
+    "native_tool_calls": 20,
+    "original_internal_calls": 18,
+    "native_only_guards": 2
+  },
+  "review": {
+    "production": "No confirmed defects; all137ARITY entries match Original",
+    "test": "Public timing/expected-bytes/count/cleanup gaps routed to tester; main not run"
+  },
+  "pending": [
+    "Correct independent public tests",
+    "Native20",
+    "Original18 after Native",
+    "Affected regressions incl full file-permission suite",
+    "Final review and acceptance commit"
+  ],
+  "limits": [
+    "M4.07.c3 external_directory/worktree authorization open",
+    "M4.08 sandbox open",
+    "c2 guards limited to workdir/static directory-changing targets"
+  ]
+}
