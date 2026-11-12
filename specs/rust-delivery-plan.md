@@ -30,7 +30,7 @@
 | --- | --- | --- |
 | 1 | M4.05.a/b — принято | Bash в Rust subprocess, отдельные pipe, exit/signal/timeout/cancel, следующий запрос работает; оригинал сравнён |
 | 2 | M4.01.a — принято | Native text/directory read:22 случая,20 сравнений с оригиналом; M4.01.b–e открыты |
-| 3 | M4.02 — принято; M4.03 — следующее | Native glob/grep принят:19 случаев/17 сравнений; далее edit/write, patch и разрешения (M4.04/.07–08) |
+| 3 | M4.02 и M4.03.a — принято; M4.03.b — следующее | Native glob/grep и write/edit без форматтера приняты; сначала formatter hook (полный M4.03), затем patch/permissions M4.04/.07–08 |
 | 4 | M3, M4.05.c, M6.13 | Сквозной coding-сценарий через существующий TUI, tool results/history/restart |
 | 5 | M5.08–16, M5.03–04 | Неизменённые существующие плагины и MCP поверх готовых Rust tool/security границ |
 | 6 | M2–M3, M4.06/.09–14, M5–M6 | Остальные Session/provider/API/CLI/background/resource операции по одной поставке с paired-проверкой |
@@ -54,7 +54,7 @@ Timeout/cancel должны затрагивать принадлежащую к
 
 ## Учёт завершения
 
-Сохранены все193 родительских ID. Текущие статусы:32 принято,63 частично,98 открыты;
+Сохранены все193 родительских ID. Текущие статусы:32 принято,64 частично,97 открыты;
 M4.05 и M4.01 частично выполнены благодаря принятым Rust-результатам.
 Дочерние M4.05.a–c и M4.01.a–e считаются отдельно; полный M4.05
 принимается после всех обязательных shell-cases и интеграции. Текстовый TUI MVP
@@ -68,4 +68,6 @@ security/data/release gates и все непроверенные огранич�
 [M4.01.a](rust-native-read-status.md) принят:22 native cases,20 original comparisons,
 Rust/регрессии/Bun и review CLEAR. Полный M4.01 остаётся частичным.
 [M4.02](rust-native-search-status.md) принят: native glob/grep,19 случаев/17 сравнений,
-полный заявленный corpus, checks и review CLEAR. Следующий результат M4.03 — edit/write.
+полный заявленный corpus, checks и review CLEAR. [M4.03.a](rust-native-write-status.md) принят:20 Native/18 Original, точные bytes/patches/counts,
+checks/review CLEAR. Родитель M4.03 частичный; следующий результат M4.03.b —
+formatter integration. К M4.04 переходить после него.
