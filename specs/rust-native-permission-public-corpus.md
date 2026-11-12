@@ -1,4 +1,4 @@
-# M4.07.a public operations/corpus v1.0.7
+# M4.07.a public operations/corpus v1.0.9
 
 Scope:17 finite flows, genuinely permission-gated native read/write/edit/patch. Parent remains partial through b question/Form and c shell parsing/remaining gates. All paths below are synthetic owned internal fixtures. Do not read user .env/keys. Root drives native HTTP and Original after Native succeeds.
 
@@ -100,3 +100,17 @@ Amendment v1.0.7 — existing flow05 plain reject keeps interruption, unchanged 
 {"error":{"type":"aborted","message":"The user declined this tool call"},"content":[]}
 ```
 Require exact matching rejected call ID and final NEXT_DONE. Preserve execution interruption and Native structured classification independently. Aborted semantics do not require a status field literally named aborted across different public APIs. Trusted opt-out unchanged. This extends the existing flow05 future-request assertion; all17 flows, nine production write paths, deadlines and cleanup remain unchanged.
+
+
+Amendment v1.0.8 — restore existing flow06 follow-up coverage: after feedback recoverable result and PERM_DONE, submit P06NEXT in the same Session and agent process; require NEXT_DONE. Its provider request must retain exactly one correlated call-p06 tool message with compact JSON content:
+```json
+{"error":{"type":"tool.execution","message":"Unable to write cases/write.txt"},"content":[]}
+```
+Keep bytes unchanged, no new pending request and no saved choice. Persist the follow-up observations before assertions. This completes an existing requirement, not an added flow;17 flows, ownership and deadlines unchanged. No production change expected.
+
+
+Amendment v1.0.9 — existing flow11 permission-enabled interrupted call-p11a durable model content and its projection in the fresh P11B provider request must equal this compact JSON STRING:
+```json
+{"error":{"type":"aborted","message":"Tool execution interrupted"},"content":[]}
+```
+Preserve Native interruption codes, execution status and control messages separately. Require no ordinary continuation, no leaked read bytes, pending cleanup and stale-reply404. Extend the existing P11B assertion with this exact correlated previous-tool payload; P11B still asks again, succeeds after once and preserves bytes. Trusted opt-out,17 flows, nine production paths, deadlines and cleanup unchanged.

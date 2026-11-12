@@ -1,0 +1,870 @@
+{
+  "task": "M4.07.a",
+  "accepted": true,
+  "review": "CLEAR: PERM01–06, all17 finite flows, final code/test/brief bindings and runtime evidence",
+  "brief_version": "1.0.9",
+  "requirements": [
+    "PERM01",
+    "PERM02",
+    "PERM03",
+    "PERM04",
+    "PERM05",
+    "PERM06"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "production_sha256": {
+    "rust/cli/src/agent.rs": "bee8b3603e472bf812ccc4b25b70fbbc2c2a615074841f024ae98e2b31074b50",
+    "rust/cli/src/agent/execution.rs": "9a19a69b6283a401ebf49a156fb684d4b4e23aec8de46631302eb29535fe58fe",
+    "rust/cli/src/agent/logical.rs": "bad683c9ddc7a67b70a7e9a04b6d472e0bd348c393549f7a1c8ff8a5ed43f422",
+    "rust/cli/src/agent/read.rs": "dedb1d2b3a0f7cd607abf4a142089b881b74a9bd7da665073bbf7d9b721fe1aa",
+    "rust/cli/src/agent/write.rs": "f423af0311e8bef753d4725db7f0233bb7b1e5d8bb69c9b2cb649bb34f30ac4c",
+    "rust/cli/src/agent/patch.rs": "725cdf0d77ee784be44ba216c4b918f6b5085201a768dd82bd1d7d1078a37db4",
+    "rust/cli/src/agent/permission.rs": "a21c6ed28d7d19c81fa7356d7d7b73f5e1accac0a342de5bf316b46e2381d9c4",
+    "rust/cli/src/serve.rs": "d0831b091d2a5afb6f53b3c83b29a26eca90f3d0e89d1d959040dca5be4e974e",
+    "rust/cli/src/tui_api.rs": "08a32fca5beab20cd42d04ae4f6e97b9cf2df2d378a761f2c6c5cd4df4f4ff76"
+  },
+  "binary_sha256": "c89572dadd0b8769930443254089d59bd3193cec722348824d56a02f4263f966",
+  "test_sha256": "ea3eb37d35b8f8054fbcc2608df68a113a0c62a9a9ea6a3abd19f8f61133b2b2",
+  "brief_sha256": {
+    "implementation": "48eda2b48a07b2b4b99904f9b29fcba54a83142a92cba32b7eab45501eaf1ae1",
+    "tester": "a44a25103d7a65ef056e13513d2700115528c21439755de75fd13a87004355c4"
+  },
+  "native": {
+    "unittest_passed": 16,
+    "root_http_flows_passed": 1,
+    "finite_flow_ids": 17,
+    "duration_seconds": 240.077,
+    "manifest_sha256": "bb21501973c473bc41917a6251c53a13ee7b5ac91cb19e9b73cceeea4293efe9",
+    "artifact": "native-permission-v109-final-r11",
+    "observer": {
+      "exit_code": 0,
+      "observed_generations": 40,
+      "all_observed_original_nonrunning": true,
+      "owned_native_temp_roots_absent": true,
+      "owned_root": "/home/btnt51/ai/opencode/rust/target/qualification/native-permission-v109-final-r11/observations",
+      "observed_service_processes": 0,
+      "no_daemon_exitcode_claim": true
+    },
+    "extra_native_only_controls": "Optional CLI permission flag, trusted opt-out, disabled API and unsupported-policy startup guards have no identical Original CLI flag; not counted as additional paired flows"
+  },
+  "original": {
+    "paired_flow_ids": 17,
+    "cases": [
+      {
+        "case": "PERM01",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v105-original-core-r2/observations-private.json",
+        "artifact_sha256": "912ad1eea3340da2480c6df691ed6fb8d6eda4c960e3b4d47878ad7a4d14c980",
+        "source_batch_passed": true,
+        "checks": {
+          "content_exact": true,
+          "terminal_and_continuation": true,
+          "no_permission_ask": true,
+          "independent_expected_bytes": true
+        },
+        "exact_model_content_checks": [
+          {
+            "marker": "P01",
+            "exact": true,
+            "sha256": "4725fd039426de4963a674550594dfa9ec54ffdcc74f6b914ace6006c67fe2ae"
+          }
+        ],
+        "steps": []
+      },
+      {
+        "case": "PERM02",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v105-original-core-r2/observations-private.json",
+        "artifact_sha256": "912ad1eea3340da2480c6df691ed6fb8d6eda4c960e3b4d47878ad7a4d14c980",
+        "source_batch_passed": true,
+        "checks": {
+          "content_exact": true,
+          "terminal_and_continuation": true,
+          "no_permission_ask": true,
+          "independent_expected_bytes": true
+        },
+        "exact_model_content_checks": [
+          {
+            "marker": "P02",
+            "exact": true,
+            "sha256": "c96c2f138f0fad827dffe2d8128d1c3fdd425184136bde53704f982ba3322b53"
+          }
+        ],
+        "steps": []
+      },
+      {
+        "case": "PERM03",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v105-original-core-r2/observations-private.json",
+        "artifact_sha256": "912ad1eea3340da2480c6df691ed6fb8d6eda4c960e3b4d47878ad7a4d14c980",
+        "source_batch_passed": true,
+        "checks": {
+          "content_exact": true,
+          "terminal_and_continuation": true,
+          "no_permission_ask": true,
+          "independent_expected_bytes": true
+        },
+        "exact_model_content_checks": [
+          {
+            "marker": "P03",
+            "exact": true,
+            "sha256": "ca10a914eb12257afd8761ce72f85072e2b430f826742fa36376e05c7c9360b7"
+          }
+        ],
+        "steps": []
+      },
+      {
+        "case": "PERM04",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v106-original-read-edit-r1/observations-private.json",
+        "artifact_sha256": "ac40254bd6b505977240b9633c2d8c68f086a119fbe3c753f663e876ab62d2f0",
+        "source_batch_passed": true,
+        "checks": {},
+        "exact_model_content_checks": [
+          {
+            "marker": "P04A",
+            "exact": true,
+            "sha256": "f48ff3d21253677e0a97f1ba2e965f8b2b0bede66fde496c07df19e655cb873f"
+          },
+          {
+            "marker": "P04B",
+            "exact": true,
+            "sha256": "f48ff3d21253677e0a97f1ba2e965f8b2b0bede66fde496c07df19e655cb873f"
+          }
+        ],
+        "steps": [
+          {
+            "comparisons": {
+              "unchanged_until_once": true,
+              "one_provider_before_decision": true,
+              "request_exact": true,
+              "source_call_id": true,
+              "model_content_exact": true,
+              "two_provider_and_completed": true,
+              "expected_bytes": true,
+              "pending_empty": true,
+              "nothing_saved": true
+            },
+            "passed": true
+          },
+          {
+            "comparisons": {
+              "unchanged_until_once": true,
+              "one_provider_before_decision": true,
+              "request_exact": true,
+              "source_call_id": true,
+              "model_content_exact": true,
+              "two_provider_and_completed": true,
+              "expected_bytes": true,
+              "pending_empty": true,
+              "nothing_saved": true
+            },
+            "passed": true
+          }
+        ]
+      },
+      {
+        "case": "PERM05",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v107-original-reject-r2/observations-private.json",
+        "artifact_sha256": "91d64582f0ea0bbf6e565c63ee250cf5c7a1d846d481132eca1b8dd6f1d48975",
+        "source_batch_passed": true,
+        "checks": {
+          "aborted": true,
+          "no_ordinary_continuation": true,
+          "pending_empty": true,
+          "unchanged_after_reject": true,
+          "next_done": true,
+          "next_model_tool_content_exact": true
+        },
+        "exact_model_content_checks": [
+          {
+            "phase": "NEXT",
+            "exact": true
+          }
+        ],
+        "steps": []
+      },
+      {
+        "case": "PERM06",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v108-original-remainder-r1/observations-private.json",
+        "artifact_sha256": "3e0fe8d1257400803439dfa2a4969f7fd916cc9bc179c4d6c344867c68842a48",
+        "source_batch_passed": false,
+        "checks": {
+          "P06-preview": true,
+          "P06-unchanged-before-decision": true,
+          "P06-one-provider-before-decision": true,
+          "P06-completed": true,
+          "P06-two-provider-requests": true,
+          "P06-one-correlated-tool": true,
+          "P06-model-content-exact": true,
+          "P06-pending-empty": true,
+          "fresh-next-completed-one-request": true,
+          "next-history-tool-content-exact": true,
+          "no-new-permission": true,
+          "no-saved-choice": true,
+          "unchanged-after-feedback-and-next": true
+        },
+        "exact_model_content_checks": [
+          {
+            "marker": "P06",
+            "exact": true,
+            "sha256": "c1862dde442a697ea8d32a11d1849f5d4460308a1fab6e73d7963cbee199bfac"
+          },
+          {
+            "phase": "fresh-request",
+            "exact": true
+          }
+        ],
+        "steps": []
+      },
+      {
+        "case": "PERM07",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v109-original-grant-fresh-session-r2/observations-private.json",
+        "artifact_sha256": "910286da9bd7d6d8d13af077b62d0686df6ac0bc12f710935cdd8f73342a67d1",
+        "source_batch_passed": true,
+        "checks": {
+          "P07A-preview": true,
+          "P07A-unchanged-before-decision": true,
+          "P07A-one-provider-before-decision": true,
+          "P07B-preview": true,
+          "P07B-unchanged-before-decision": true,
+          "P07B-one-provider-before-decision": true,
+          "distinct-pending": true,
+          "P07A-completed": true,
+          "P07A-two-provider-requests": true,
+          "P07A-one-correlated-tool": true,
+          "P07A-model-content-exact": true,
+          "P07A-pending-empty": true,
+          "P07B-completed": true,
+          "P07B-two-provider-requests": true,
+          "P07B-one-correlated-tool": true,
+          "P07B-model-content-exact": true,
+          "P07B-pending-empty": true,
+          "stale-other-reply404": true,
+          "grant-one-edit-star": true,
+          "grant-default-location-project": true,
+          "P07C-completed": true,
+          "P07C-two-provider-requests": true,
+          "P07C-one-correlated-tool": true,
+          "P07C-model-content-exact": true,
+          "P07C-pending-empty": true,
+          "all-three-write-bytes": true,
+          "no-extra-grant": true
+        },
+        "exact_model_content_checks": [
+          {
+            "marker": "P07A",
+            "exact": true,
+            "sha256": "f858b91d7e90fe5be4d44498f5f09fac7701c495596c77d1dcacaaa662540d3b"
+          },
+          {
+            "marker": "P07B",
+            "exact": true,
+            "sha256": "6efd797879adb17e2347e600818b73ce919ea17fab5cdf993a495d68ad4c8848"
+          },
+          {
+            "marker": "P07C",
+            "exact": true,
+            "sha256": "a6ba88f7b483aba889f774dba4a4c73cd7ceb684e75f054608c72990b043c494"
+          }
+        ],
+        "steps": []
+      },
+      {
+        "case": "PERM08",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v107-original-grants-r1/observations-private.json",
+        "artifact_sha256": "21f243f0190967324232d9fd7d96017bf24ea636ff472e2958ad618b373f60e0",
+        "source_batch_passed": true,
+        "checks": {
+          "P08SEED-preview": true,
+          "P08SEED-unchanged-before-decision": true,
+          "P08SEED-one-provider-before-decision": true,
+          "P08SEED-completed": true,
+          "P08SEED-two-provider-requests": true,
+          "P08SEED-one-correlated-tool": true,
+          "P08SEED-model-content-exact": true,
+          "P08SEED-pending-empty": true,
+          "grant-one-edit-star": true,
+          "grant-default-location-project": true,
+          "P08-completed": true,
+          "P08-two-provider-requests": true,
+          "P08-one-correlated-tool": true,
+          "P08-model-content-exact": true,
+          "P08-pending-empty": true,
+          "deny-before-saved-no-locked-mutation": true,
+          "grant-retained-but-not-overridden-deny": true
+        },
+        "exact_model_content_checks": [
+          {
+            "marker": "P08SEED",
+            "exact": true,
+            "sha256": "78040101829721b9713b9a07509ad9f7abbd3613cd1eaa32ce6f99f1a6fa70b4"
+          },
+          {
+            "marker": "P08",
+            "exact": true,
+            "sha256": "c96c2f138f0fad827dffe2d8128d1c3fdd425184136bde53704f982ba3322b53"
+          }
+        ],
+        "steps": []
+      },
+      {
+        "case": "PERM09",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v107-original-grants-r1/observations-private.json",
+        "artifact_sha256": "21f243f0190967324232d9fd7d96017bf24ea636ff472e2958ad618b373f60e0",
+        "source_batch_passed": true,
+        "checks": {
+          "P09A-preview": true,
+          "P09A-unchanged-before-decision": true,
+          "P09A-one-provider-before-decision": true,
+          "P09A-completed": true,
+          "P09A-two-provider-requests": true,
+          "P09A-one-correlated-tool": true,
+          "P09A-model-content-exact": true,
+          "P09A-pending-empty": true,
+          "grant-one-edit-star": true,
+          "grant-default-location-project": true,
+          "saved-empty-after-remove": true,
+          "mid-reset-input-before": true,
+          "P09B-preview": true,
+          "P09B-unchanged-before-decision": true,
+          "P09B-one-provider-before-decision": true,
+          "P09B-completed": true,
+          "P09B-two-provider-requests": true,
+          "P09B-one-correlated-tool": true,
+          "P09B-model-content-exact": true,
+          "P09B-pending-empty": true,
+          "write-after-remove-and-once": true,
+          "once-not-saved": true
+        },
+        "exact_model_content_checks": [
+          {
+            "marker": "P09A",
+            "exact": true,
+            "sha256": "10a437b66541236ebb00dcd94c501e5e2ee4bc1e09b3fbfb8416ee0be531936b"
+          },
+          {
+            "marker": "P09B",
+            "exact": true,
+            "sha256": "10a437b66541236ebb00dcd94c501e5e2ee4bc1e09b3fbfb8416ee0be531936b"
+          }
+        ],
+        "steps": []
+      },
+      {
+        "case": "PERM10",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v107-original-grants-r1/observations-private.json",
+        "artifact_sha256": "21f243f0190967324232d9fd7d96017bf24ea636ff472e2958ad618b373f60e0",
+        "source_batch_passed": true,
+        "checks": {
+          "P10SAVE-preview": true,
+          "P10SAVE-unchanged-before-decision": true,
+          "P10SAVE-one-provider-before-decision": true,
+          "P10SAVE-completed": true,
+          "P10SAVE-two-provider-requests": true,
+          "P10SAVE-one-correlated-tool": true,
+          "P10SAVE-model-content-exact": true,
+          "P10SAVE-pending-empty": true,
+          "before_restart_grant-one-edit-star": true,
+          "before_restart_grant-default-location-project": true,
+          "grant-id-and-value-persisted": true,
+          "session-adopted-after-restart": true,
+          "P10SESSION-completed": true,
+          "P10SESSION-two-provider-requests": true,
+          "P10SESSION-one-correlated-tool": true,
+          "P10SESSION-model-content-exact": true,
+          "P10SESSION-pending-empty": true,
+          "persisted-session-rule-overrides-agent-deny": true,
+          "distinct-project-namespaces": true,
+          "A-grant-remains-visible": true,
+          "B-default-no-grant": true,
+          "P10OTHER-preview": true,
+          "P10OTHER-unchanged-before-decision": true,
+          "P10OTHER-one-provider-before-decision": true,
+          "B-pending-cleared-after-reject": true,
+          "B-no-mutation-after-reject": true,
+          "B-does-not-inherit-A-grant": true
+        },
+        "exact_model_content_checks": [
+          {
+            "marker": "P10SAVE",
+            "exact": true,
+            "sha256": "8128ad6a6cee0749912b181b2253cb450e440a43a79f8a38d82a9d95cc3dfbf5"
+          },
+          {
+            "marker": "P10SESSION",
+            "exact": true,
+            "sha256": "6311ee520fcd42aac456efe1d12f1b39d7e4148dcbd6265bdf475f100c7c87a0"
+          }
+        ],
+        "steps": []
+      },
+      {
+        "case": "PERM11",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v109-original-interrupt-cascade-r2/observations-private.json",
+        "artifact_sha256": "e96949262b970270957c91d7505922b6593b399f1bc86ca137e51cc7e79525bd",
+        "source_batch_passed": true,
+        "checks": {
+          "P11A-preview": true,
+          "P11A-unchanged-before-decision": true,
+          "P11A-one-provider-before-decision": true,
+          "interrupt-accepted": true,
+          "interrupted-pending-cleared": true,
+          "P11A-aborted": true,
+          "P11A-foreground-drain-idle": true,
+          "P11A-wait204": true,
+          "P11A-no-ordinary-continuation": true,
+          "no-read-content-leak-before-approval": true,
+          "stale-interrupted-reply404": true,
+          "P11B-preview": true,
+          "P11B-unchanged-before-decision": true,
+          "P11B-one-provider-before-decision": true,
+          "next-history-tool-content-exact": true,
+          "P11B-completed": true,
+          "P11B-two-provider-requests": true,
+          "P11B-one-correlated-tool": true,
+          "P11B-model-content-exact": true,
+          "P11B-pending-empty": true,
+          "no-read-mutation": true
+        },
+        "exact_model_content_checks": [
+          {
+            "marker": "P11B",
+            "exact": true,
+            "sha256": "84e01f773c44213effd579b38645276fb5d8f4049e173ac56137e3496afefc85"
+          },
+          {
+            "phase": "fresh-request",
+            "exact": true
+          }
+        ],
+        "steps": []
+      },
+      {
+        "case": "PERM12",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v108-original-remainder-r1/observations-private.json",
+        "artifact_sha256": "3e0fe8d1257400803439dfa2a4969f7fd916cc9bc179c4d6c344867c68842a48",
+        "source_batch_passed": false,
+        "checks": {
+          "P12-preview": true,
+          "P12-unchanged-before-decision": true,
+          "P12-one-provider-before-decision": true,
+          "ordinary-stop-within10": true,
+          "service-reports-stopped": true,
+          "observed-server-no-longer-running": true,
+          "no-late-write-after-close": true,
+          "no-provider-continuation-after-close": true
+        },
+        "exact_model_content_checks": [],
+        "steps": []
+      },
+      {
+        "case": "PERM13",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v108-original-remainder-r1/observations-private.json",
+        "artifact_sha256": "3e0fe8d1257400803439dfa2a4969f7fd916cc9bc179c4d6c344867c68842a48",
+        "source_batch_passed": false,
+        "checks": {
+          "P13-preview": true,
+          "P13-unchanged-before-decision": true,
+          "P13-one-provider-before-decision": true,
+          "one-request-two-resources": true,
+          "P13-completed": true,
+          "P13-two-provider-requests": true,
+          "P13-one-correlated-tool": true,
+          "P13-model-content-exact": true,
+          "P13-pending-empty": true,
+          "both-patch-targets": true,
+          "once-not-saved": true
+        },
+        "exact_model_content_checks": [
+          {
+            "marker": "P13",
+            "exact": true,
+            "sha256": "4cd5076c10443208a61d03ea86d385b20b48a2905191b3180f4e5dedee93ecd4"
+          }
+        ],
+        "steps": []
+      },
+      {
+        "case": "PERM14",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v105-original-core-r2/observations-private.json",
+        "artifact_sha256": "912ad1eea3340da2480c6df691ed6fb8d6eda4c960e3b4d47878ad7a4d14c980",
+        "source_batch_passed": true,
+        "checks": {
+          "content_exact": true,
+          "terminal_and_continuation": true,
+          "no_permission_ask": true,
+          "independent_expected_bytes": true
+        },
+        "exact_model_content_checks": [
+          {
+            "marker": "P14",
+            "exact": true,
+            "sha256": "a90428cae04bd0e96a31bc7c45aa00042c3d5d96177626d22b4460cdf5f3cb33"
+          }
+        ],
+        "steps": []
+      },
+      {
+        "case": "PERM15",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v109-original-interrupt-cascade-r2/observations-private.json",
+        "artifact_sha256": "e96949262b970270957c91d7505922b6593b399f1bc86ca137e51cc7e79525bd",
+        "source_batch_passed": true,
+        "checks": {
+          "P15A-preview": true,
+          "P15A-unchanged-before-decision": true,
+          "P15A-one-provider-before-decision": true,
+          "manual-effect-ask": true,
+          "manual-request-parameters": true,
+          "P15C-preview": true,
+          "P15C-unchanged-before-decision": true,
+          "P15C-one-provider-before-decision": true,
+          "same-session-all-requests-cleared": true,
+          "P15A-aborted": true,
+          "P15A-foreground-drain-idle": true,
+          "P15A-wait204": true,
+          "P15A-no-ordinary-continuation": true,
+          "other-session-still-owned-pending": true,
+          "no-effect-after-first-reject": true,
+          "P15C-completed": true,
+          "P15C-two-provider-requests": true,
+          "P15C-one-correlated-tool": true,
+          "P15C-model-content-exact": true,
+          "P15C-pending-empty": true,
+          "only-other-session-file-written": true,
+          "manual-stale-reply404": true
+        },
+        "exact_model_content_checks": [
+          {
+            "marker": "P15C",
+            "exact": true,
+            "sha256": "0c9b65ed6ea00c0355ce40446fb0f1adcfeac9149b173ed0879e8c58d70ff7b9"
+          }
+        ],
+        "steps": []
+      },
+      {
+        "case": "PERM16",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v109-final-r11/http-flow16/original/observations-private.json",
+        "artifact_sha256": "8ecbde4f354f89435e0970a8fe78faf08ab4955573b854099107c4b33ab4c308",
+        "checks": {
+          "same_metadata": true,
+          "same_action_resources_save": true,
+          "same_source_call_id": true,
+          "same_tool_content": true,
+          "same_bytes": true,
+          "unchanged_until_once": true,
+          "wrong_session_invalid_reply_preserved_pending": true,
+          "source_asked_event_correlated": true,
+          "source_reply_event_correlated": true
+        },
+        "manual_http_create_saved_filter_remove": true,
+        "model_content_exact": true,
+        "native_close_seconds": 0.3860060209990479
+      },
+      {
+        "case": "PERM17",
+        "paired": true,
+        "passed": true,
+        "artifact": "native-permission-v106-original-read-edit-r1/observations-private.json",
+        "artifact_sha256": "ac40254bd6b505977240b9633c2d8c68f086a119fbe3c753f663e876ab62d2f0",
+        "source_batch_passed": true,
+        "checks": {},
+        "exact_model_content_checks": [
+          {
+            "marker": "P17A",
+            "exact": true,
+            "sha256": "2f9222d0a5762b1c2976f9937a4192d8ccc37bd154a4dbba321001b8ca90b133"
+          },
+          {
+            "marker": "P17B",
+            "exact": true,
+            "sha256": "08ae8cedc1288af49f3228b6b05fb184b6d5c848afd5376aaa3d55399c961cca"
+          }
+        ],
+        "steps": [
+          {
+            "comparisons": {
+              "unchanged_until_once": true,
+              "one_provider_before_decision": true,
+              "request_exact": true,
+              "source_call_id": true,
+              "model_content_exact": true,
+              "two_provider_and_completed": true,
+              "expected_bytes": true,
+              "pending_empty": true,
+              "nothing_saved": true
+            },
+            "passed": true
+          },
+          {
+            "comparisons": {
+              "unchanged_until_once": true,
+              "one_provider_before_decision": true,
+              "request_exact": true,
+              "source_call_id": true,
+              "model_content_exact": true,
+              "two_provider_and_completed": true,
+              "expected_bytes": true,
+              "pending_empty": true,
+              "nothing_saved": true
+            },
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "namespace_mapping": "Native explicit project namespaces map to two owned Source Git projects; full placement remains M3/M7",
+    "fresh_native_db_mapping": "Source saved rows removed through public API and fresh Sessions created between independent native DB flows; same Source DB preserved across flow10 restarts",
+    "flow7_order": "Two pending Sessions; always; stale reply; saved row; only then create third fresh Session and write without ask"
+  },
+  "checks": {
+    "rust": [
+      {
+        "name": "cargo-fmt",
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 1.0786308689857833
+      },
+      {
+        "name": "cargo-clippy",
+        "argv": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--locked",
+          "--offline",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit": 0,
+        "seconds": 11.141324044030625
+      },
+      {
+        "name": "cargo-test",
+        "argv": [
+          "cargo",
+          "test",
+          "--workspace",
+          "--locked",
+          "--offline"
+        ],
+        "exit": 0,
+        "seconds": 8.293870693014469
+      }
+    ],
+    "bridge_typecheck_reused_from": "native-permission-v106-r7/bridge-typecheck.json; no bridge changes",
+    "tui": {
+      "tests": 10,
+      "exit": 0,
+      "artifact": "native-permission-v106-r7/tui-regression",
+      "reuse_scope": "Later logical.rs changes only configured interrupted tool modelcontent; default text-only TUI branch unchanged",
+      "known_test_proxy_cleanup_exception": true
+    },
+    "files": {
+      "binary_sha256": "91ab8e92cf68807d81e6f61af55eb3b6aaa3aa4a8e9d44eab7611992489bb5d6",
+      "suites": [
+        {
+          "suite": "read",
+          "argv": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/native-read",
+            "-p",
+            "test_read.py",
+            "-v"
+          ],
+          "owned_container": "/tmp/opencode-permission-regress-read-2e6vybiu",
+          "project_directory": "/tmp/opencode-permission-regress-read-2e6vybiu/project",
+          "test_sha256": "04a384643cd63f5c50d4ebc7e08d431d438b707ceef560daabec0d2d905d3a37",
+          "pid": 1047044,
+          "exit": 0,
+          "seconds": 237.30492947500898,
+          "owned_container_removed": true
+        },
+        {
+          "suite": "write",
+          "argv": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/native-write",
+            "-p",
+            "test_write.py",
+            "-v"
+          ],
+          "owned_container": "/tmp/opencode-permission-regress-write-8p87kf96",
+          "project_directory": "/tmp/opencode-permission-regress-write-8p87kf96/project",
+          "test_sha256": "b3df06a7cafa64c5930f260c58d77f0471564ec1e49e7e86b0d8eeeb1128cb6f",
+          "pid": 1047760,
+          "exit": 0,
+          "seconds": 32.71552538400283,
+          "owned_container_removed": true
+        },
+        {
+          "suite": "patch",
+          "argv": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/native-patch",
+            "-p",
+            "test_patch.py",
+            "-v"
+          ],
+          "owned_container": "/tmp/opencode-permission-regress-patch-gr44t65c",
+          "project_directory": "/tmp/opencode-permission-regress-patch-gr44t65c/project",
+          "test_sha256": "7f7b9c4ee0accee29cb13a750b9526967b11a4601e37eacd34770b9751928af7",
+          "pid": 1047956,
+          "exit": 0,
+          "seconds": 46.787497776036616,
+          "owned_container_removed": true
+        },
+        {
+          "suite": "formatter",
+          "argv": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests/native-formatter",
+            "-p",
+            "test_formatter.py",
+            "-v"
+          ],
+          "owned_container": "/tmp/opencode-permission-regress-formatter-2md7ey96",
+          "project_directory": "/tmp/opencode-permission-regress-formatter-2md7ey96/project",
+          "test_sha256": "a16bc5d45535a2fdc5df0ca1054610cd8aa2110f9bd8cb25a1236dacfb268a31",
+          "pid": 1048241,
+          "exit": 0,
+          "seconds": 14.203341189015191,
+          "owned_container_removed": true
+        }
+      ]
+    },
+    "earlier_full_m2a_m2b": "33/33 and23/23 before local error-format fixes; not substituted for final permission corpus",
+    "bun_final": {
+      "argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "run",
+        "check"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/continuation-worktree",
+      "exit": 0,
+      "seconds": 4.602207592979539
+    }
+  },
+  "remaining_scope": [
+    "M4.07.b question/Form",
+    "M4.07.c shell parsing/search/external gate coverage",
+    "M4.08 sandbox",
+    "M5 plugin permission hooks",
+    "M6 full API/config/TUI integration",
+    "M3/M7 placement/data migration"
+  ],
+  "retained_failed_runs": [
+    "native-permission-v102-r1",
+    "native-permission-v102-r2",
+    "native-permission-v102-r3",
+    "native-permission-v103-r4",
+    "native-permission-v104-original-flows01-03-r1",
+    "native-permission-v104-original-flows03-06-r1",
+    "native-permission-v104-original-flow14-r1",
+    "native-permission-v106-original-reject-r1",
+    "native-permission-v108-original-remainder-r1",
+    "native-permission-v106-r7/file-regressions"
+  ],
+  "provenance_note": "runtime-inputs.json preserves fixture-creation metadata v1.0.2; exact executed-brief hashes and operation.brief_version bind final v1.0.9 without rewriting historical inputs",
+  "parent_status": "M4.07 PARTIAL; child a accepted, children b/c open",
+  "fixture_cleanup": {
+    "owned_path_process_scan_empty": true,
+    "scope": "Only registered /tmp fixture containers; not a global descendant census",
+    "containers": [
+      {
+        "root": "/tmp/opencode-permission-comparison-khl48ji0",
+        "existed": true,
+        "removed": true
+      },
+      {
+        "root": "/tmp/opencode-permission-http-46tl5aw3",
+        "existed": true,
+        "removed": true
+      },
+      {
+        "root": "/tmp/opencode-permission-http-5zbyi4hx",
+        "existed": true,
+        "removed": true
+      },
+      {
+        "root": "/tmp/opencode-permission-http-aui7wyoe",
+        "existed": true,
+        "removed": true
+      },
+      {
+        "root": "/tmp/opencode-permission-http-vl34twti",
+        "existed": true,
+        "removed": true
+      },
+      {
+        "root": "/tmp/opencode-permission-other-wtozasq7",
+        "existed": true,
+        "removed": true
+      },
+      {
+        "root": "/tmp/opencode-permission-regress-read-a_t3_ff8",
+        "existed": true,
+        "removed": true
+      }
+    ],
+    "completed_at": 1794487553.222571
+  }
+}
