@@ -30,6 +30,7 @@ struct Config {
     max_active_sessions: usize,
     price_cap: Option<(f64, f64)>,
     tool_policy: String,
+    search_binary: Option<String>,
     managed: bool,
     recovery_max: u64,
     logical: bool,
@@ -93,6 +94,7 @@ fn config(args: &[OsString]) -> Result<Config> {
             "--max-active-sessions",
             "--openrouter-price-cap",
             "--tool-policy",
+            "--search-binary",
             "--restart-recovery",
             "--recovery-max-attempts",
             "--step-accounting",
@@ -171,7 +173,17 @@ fn config(args: &[OsString]) -> Result<Config> {
         })
         .transpose()?;
     let tool_policy = values.get("--tool-policy").copied().unwrap_or("auto");
-    if !["auto", "none", "echo-once", "shell", "read"].contains(&tool_policy) {
+    if !["auto", "none", "echo-once", "shell", "read", "search"].contains(&tool_policy) {
+        return Err("INVALID_ARGUMENTS");
+    }
+    let search_binary = values
+        .get("--search-binary")
+        .map(|value| (*value).to_owned());
+    if tool_policy == "search"
+        && search_binary
+            .as_ref()
+            .is_none_or(|path| !Path::new(path).is_absolute() || !Path::new(path).is_file())
+    {
         return Err("INVALID_ARGUMENTS");
     }
     let managed = match values.get("--restart-recovery").copied().unwrap_or("off") {
@@ -197,7 +209,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         "logical" => true,
         _ => return Err("INVALID_ARGUMENTS"),
     };
-    if ["shell", "read"].contains(&tool_policy) && !logical {
+    if ["shell", "read", "search"].contains(&tool_policy) && !logical {
         return Err("INVALID_ARGUMENTS");
     }
     let instructions = instructions::Profile::resolve(
@@ -232,6 +244,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         max_active_sessions,
         price_cap,
         tool_policy: tool_policy.to_owned(),
+        search_binary,
         managed,
         recovery_max,
         logical,
@@ -427,7 +440,11 @@ fn save_execution(db: &Connection, id: &str, value: &Value) -> Result<()> {
     Ok(())
 }
 fn policy(c: &Config) -> Value {
-    json!({"model":c.model,"url":c.url.as_str(),"maxSteps":c.max_steps,"toolPolicy":c.tool_policy,"stepAccounting":if c.logical {"logical"} else {"physical"},"instructions":if c.instructions.is_some() {"v2"} else {"off"},"instructionConfig":c.instructions.as_ref().map(|profile| &profile.config)})
+    let mut value = json!({"model":c.model,"url":c.url.as_str(),"maxSteps":c.max_steps,"toolPolicy":c.tool_policy,"stepAccounting":if c.logical {"logical"} else {"physical"},"instructions":if c.instructions.is_some() {"v2"} else {"off"},"instructionConfig":c.instructions.as_ref().map(|profile| &profile.config)});
+    if c.tool_policy == "search" {
+        value["searchBinary"] = json!(c.search_binary);
+    }
+    value
 }
 fn claims(db: &Connection) -> Result<Vec<(String, Value)>> {
     let mut stmt = db
@@ -623,6 +640,7 @@ fn provider_messages(db: &Connection, session: &str, logical: bool) -> Result<Ve
                 "instructionRevision",
                 "output",
                 "isError",
+                "metadata",
             ] {
                 message.remove(key);
             }
@@ -940,6 +958,7 @@ async fn run(
 mod execution;
 mod logical;
 mod read;
+mod search;
 mod shell;
 use execution::run_ready;
 

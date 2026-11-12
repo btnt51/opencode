@@ -302,12 +302,33 @@ impl Native {
         self.messages.push(assistant);
         for call in &calls {
             let name = match self.c.tool_policy.as_str() {
+                "search" => call["function"]["name"]
+                    .as_str()
+                    .filter(|name| ["glob", "grep"].contains(name))
+                    .ok_or("PROVIDER_PROTOCOL")?,
                 "shell" => "shell",
                 "read" => "read",
                 _ => "echo",
             };
             if call["function"]["name"] != name || call["id"].as_str().is_none_or(str::is_empty) {
                 return Err("PROVIDER_PROTOCOL");
+            }
+            if self.c.tool_policy == "search" {
+                let args = call["function"]["arguments"]
+                    .as_str()
+                    .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
+                    .unwrap_or(Value::Null);
+                let result = super::search::execute(
+                    name,
+                    &args,
+                    &self.c.directory,
+                    self.c.search_binary.as_deref().ok_or("INVALID_ARGUMENTS")?,
+                    cancel,
+                )
+                .await?;
+                self.messages.push(json!({"role":"tool","content":result.content,"tool_call_id":call["id"],"name":name,"output":result.output,"isError":result.is_error,"metadata":result.metadata}));
+                self.tool_completions.push(self.messages.len() - 1);
+                continue;
             }
             if name == "read" {
                 let args = call["function"]["arguments"]
@@ -425,7 +446,7 @@ impl Driver for Native {
                 "none" | "echo-once" => json!("none"),
                 _ => json!("auto"),
             };
-            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":[match self.c.tool_policy.as_str() { "shell" => super::shell::tool(), "read" => super::read::tool(), _ => tool() }],"tool_choice":choice});
+            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":match self.c.tool_policy.as_str() { "search" => super::search::tools(), "shell" => vec![super::shell::tool()], "read" => vec![super::read::tool()], _ => vec![tool()] },"tool_choice":choice});
             if let Some((prompt, completion)) = self.c.price_cap {
                 body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
             }
@@ -626,9 +647,15 @@ impl Driver for Native {
                 for index in &self.tool_completions {
                     let message = &self.messages[*index];
                     let mut event = json!({"event":"tool.completed","sessionID":self.session,"itemID":self.item,"step":state.step,"callID":message["tool_call_id"],"name":message["name"],"content":message["content"]});
-                    if message["name"] == "read" {
+                    if ["read", "glob", "grep"]
+                        .iter()
+                        .any(|name| message["name"] == *name)
+                    {
                         event["output"] = message["output"].clone();
                         event["isError"] = message["isError"].clone();
+                    }
+                    if let Some(metadata) = message.get("metadata") {
+                        event["metadata"] = metadata.clone();
                     }
                     emit(event);
                 }
