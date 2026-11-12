@@ -1,0 +1,115 @@
+{
+  "version": "1.0.0",
+  "task": "M0.22",
+  "requirements": [
+    "UNINSTALL01",
+    "UNINSTALL02",
+    "UNINSTALL03",
+    "UNINSTALL04",
+    "UNINSTALL05",
+    "UNINSTALL06"
+  ],
+  "case_count": 8,
+  "cases": [
+    {
+      "id": "UNINSTALL-C01",
+      "call": 1,
+      "argv_tail": [
+        "uninstall",
+        "--dry-run"
+      ],
+      "profile": "main",
+      "interactive": false,
+      "capture_pending_exact_oracle": true
+    },
+    {
+      "id": "UNINSTALL-C02",
+      "call": 2,
+      "argv_tail": [
+        "uninstall"
+      ],
+      "profile": "main",
+      "interactive": false,
+      "capture_pending_exact_oracle": true
+    },
+    {
+      "id": "UNINSTALL-C03",
+      "call": 3,
+      "argv_tail": [
+        "uninstall"
+      ],
+      "profile": "main",
+      "interactive": true,
+      "capture_pending_exact_oracle": true
+    },
+    {
+      "id": "UNINSTALL-C04",
+      "call": 4,
+      "argv_tail": [
+        "uninstall",
+        "--force",
+        "--keep-data",
+        "--keep-config"
+      ],
+      "profile": "main",
+      "interactive": false,
+      "capture_pending_exact_oracle": true
+    },
+    {
+      "id": "UNINSTALL-C05",
+      "call": 5,
+      "argv_tail": [
+        "uninstall",
+        "--force"
+      ],
+      "profile": "main",
+      "interactive": false,
+      "capture_pending_exact_oracle": true
+    },
+    {
+      "id": "UNINSTALL-C06",
+      "call": 6,
+      "argv_tail": [
+        "uninstall",
+        "--force"
+      ],
+      "profile": "main",
+      "interactive": false,
+      "capture_pending_exact_oracle": true
+    },
+    {
+      "id": "UNINSTALL-C07",
+      "call": 7,
+      "argv_tail": [
+        "uninstall",
+        "--force"
+      ],
+      "profile": "sibling",
+      "interactive": false,
+      "capture_pending_exact_oracle": true
+    },
+    {
+      "id": "UNINSTALL-C08",
+      "call": 8,
+      "argv_tail": [
+        "uninstall",
+        "--force"
+      ],
+      "profile": "removal-error",
+      "interactive": false,
+      "capture_pending_exact_oracle": true
+    }
+  ],
+  "binary_behavior": "curl uninstall retains executable and prints manual rm; do not execute displayed instruction",
+  "scope": "compiled curl/Linux reference only, no Rust/whole-command/platform parity",
+  "residuals": {
+    "M0.29": [
+      "keep-data",
+      "keep-config",
+      "force",
+      "dry-run"
+    ],
+    "M6.12": "Rust parity"
+  },
+  "operations_document": "rust-m0r1-uninstall-test-operation.md"
+}

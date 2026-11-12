@@ -272,6 +272,15 @@
       "sha256": "a39bd3c2d96a6298745f8b17a34c7c04e260bdabdab2b8884197b40a4ce682aa",
       "profile": "Finite source upgrade/update reference; final review CLEAR",
       "claims": "Six genuine pinned installer cases with exact A/B replacement and failure preservation; alias equality. Two original target/method parameter residuals missing/partial M0.29. No public dry-run exists. Other methods/platforms/whole/native M6.12 open. RUN09/MODELS06 remain open."
+    },
+    {
+      "id": "uninstall",
+      "qualification": "specs/rust-m0r1-uninstall-qualification.json",
+      "artifact": "specs/rust-m0r1-uninstall-qualification.json",
+      "archive_member": null,
+      "sha256": "742a46f3bd9c4f8ce10114980df41bf0f5ae60a2da125872f3e51112dfe6085a",
+      "profile": "Finite Original curl/Linux8call uninstall reference; finalreview CLEAR",
+      "claims": "Dryrun/refusal/defaultNo, keepdata/config+Sessionreadback, full/repeat, siblingPATH, realremovalerror; fouroriginalflagresiduals remainM0.29; whole/native/platform/methodbreadth unproven."
     }
   ],
   "commands": [
@@ -1775,12 +1784,13 @@
       "help_and_parser_cases": [
         "accepted:cli:help-uninstall"
       ],
-      "accepted_handler_cases": [],
-      "missing_cases": [
+      "accepted_handler_cases": [
         "remaining:cli:uninstall:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.22",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-uninstall-qualification.json"
     },
     {
       "id": "cli:upgrade",
@@ -6689,12 +6699,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/11"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:uninstall:handler"
+      ],
       "missing_cases": [
         "remaining:cli:uninstall:param:keepConfig"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.22"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.22",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-uninstall-qualification.json",
+          "pointer": "/parameter_usage/keepConfig"
+        }
+      ]
     },
     {
       "id": "cli:uninstall:param:keepData",
@@ -6716,12 +6736,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/12"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:uninstall:handler"
+      ],
       "missing_cases": [
         "remaining:cli:uninstall:param:keepData"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.22"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.22",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-uninstall-qualification.json",
+          "pointer": "/parameter_usage/keepData"
+        }
+      ]
     },
     {
       "id": "cli:uninstall:param:dryRun",
@@ -6741,12 +6771,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/13"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:uninstall:handler"
+      ],
       "missing_cases": [
         "remaining:cli:uninstall:param:dryRun"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.22"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.22",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-uninstall-qualification.json",
+          "pointer": "/parameter_usage/dryRun"
+        }
+      ]
     },
     {
       "id": "cli:uninstall:param:force",
@@ -6768,12 +6808,22 @@
         "artifact": "specs/rust-m0r1-cli-qualification.json",
         "pointer": "/parameter_help_accounting/14"
       },
-      "accepted_owner_cases": [],
+      "accepted_owner_cases": [
+        "remaining:cli:uninstall:handler"
+      ],
       "missing_cases": [
         "remaining:cli:uninstall:param:force"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.22"
+      "owner_task": "M0.29",
+      "handler_owner_task": "M0.22",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-uninstall-qualification.json",
+          "pointer": "/parameter_usage/force"
+        }
+      ]
     },
     {
       "id": "cli:upgrade:param:target",
@@ -32908,7 +32958,7 @@
     },
     {
       "id": "remaining:cli:uninstall:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:uninstall",
       "owner_task": "M0.22",
@@ -32924,8 +32974,22 @@
       "inventory_ids": [
         "cli:uninstall"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-uninstall-qualification.json",
+          "pointer": "/cases"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "uninstall",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-uninstall-qualification.json",
+          "pointer": "/handler_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false
     },
     {
       "id": "remaining:cli:upgrade:handler",
@@ -36803,7 +36867,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:uninstall",
-      "owner_task": "M0.22",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode uninstall --keep-config",
         "input_variants": [
@@ -36823,14 +36887,23 @@
         "cli:uninstall:param:keepConfig"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.22",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-uninstall-qualification.json",
+          "pointer": "/parameter_usage/keepConfig"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; aliases/explicitBoolean/negation remain open",
+      "residual_selection_rule": "Subtract exact accepted uses only; preserve all original variants and IDs."
     },
     {
       "id": "remaining:cli:uninstall:param:keepData",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:uninstall",
-      "owner_task": "M0.22",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode uninstall --keep-data",
         "input_variants": [
@@ -36850,14 +36923,23 @@
         "cli:uninstall:param:keepData"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.22",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-uninstall-qualification.json",
+          "pointer": "/parameter_usage/keepData"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; aliases/explicitBoolean/negation remain open",
+      "residual_selection_rule": "Subtract exact accepted uses only; preserve all original variants and IDs."
     },
     {
       "id": "remaining:cli:uninstall:param:dryRun",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:uninstall",
-      "owner_task": "M0.22",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode uninstall --dry-run",
         "input_variants": [
@@ -36876,14 +36958,23 @@
         "cli:uninstall:param:dryRun"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.22",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-uninstall-qualification.json",
+          "pointer": "/parameter_usage/dryRun"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; aliases/explicitBoolean/negation remain open",
+      "residual_selection_rule": "Subtract exact accepted uses only; preserve all original variants and IDs."
     },
     {
       "id": "remaining:cli:uninstall:param:force",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:uninstall",
-      "owner_task": "M0.22",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode uninstall --force",
         "input_variants": [
@@ -36903,7 +36994,16 @@
         "cli:uninstall:param:force"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.22",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-uninstall-qualification.json",
+          "pointer": "/parameter_usage/force"
+        }
+      ],
+      "scope_status": "partial; original input_variants retained; aliases/explicitBoolean/negation remain open",
+      "residual_selection_rule": "Subtract exact accepted uses only; preserve all original variants and IDs."
     },
     {
       "id": "remaining:cli:upgrade:param:target",
@@ -37497,8 +37597,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 807,
-    "missing_cases": 162,
+    "accepted_cases": 808,
+    "missing_cases": 161,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },

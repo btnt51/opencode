@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **807**
-- missing_cases: **162**
+- accepted_cases: **808**
+- missing_cases: **161**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -68,7 +68,7 @@
 | `cli:session/import` | 2 | 1 finite reference | M0.29 parameter residuals; M6.12 Rust parity |
 | `cli:session/list` | 3 | 7 local non-TTY cases | Four parameter residuals M0.29; pager/platform/native parity |
 | `cli:stats` | 7 | 1 finite reference | M0.29 twelve parameter residuals |
-| `cli:uninstall` | 1 | 0 | M0.22 |
+| `cli:uninstall` | 1 | 1 finite reference | M0.29 four flag variants; other methods/platforms M0.30/.36; Rust M6.12 |
 | `cli:upgrade` | 5 | 1 finite reference | M0.29 two parameter residuals |
 
 Namespace без собственных параметров также имеет строку dispatch/no-child. Итоги cases считают учётные записи матрицы. Root и mcp add handlers — агрегированные записи со ссылками на свои конечные профили, а не отдельные CLI-вызовы; остальные исторические observation records сохраняют свою исходную детализацию. Девять root parameter cells остаются missing/partial под M0.29: исходные варианты не удалены, точные accepted uses связаны отдельно. Ни одна команда целиком не объявлена принятой.
