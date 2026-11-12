@@ -1,0 +1,127 @@
+{
+  "task": "M4.07.b",
+  "accepted": false,
+  "contract_version": "1.0.4",
+  "parent": "M4.07",
+  "parent_remains_partial": true,
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence": {
+    "native_v102_full": {
+      "path": "native-form-v102-r2",
+      "tests": 18,
+      "passed": 14,
+      "failed": 4,
+      "failure_class": "four confirmed tester defects",
+      "os_observed_processes": 41,
+      "os_remaining": 0
+    },
+    "native_v102_corrected_focused": {
+      "path": "native-form-v102-r3-focused",
+      "tests": 3,
+      "passed": 3,
+      "groups": [
+        2,
+        3,
+        6
+      ]
+    },
+    "tui_v102": {
+      "path": "native-form-v102-r2/tui-regression",
+      "tests": 10,
+      "passed": 10
+    },
+    "original_question": {
+      "path": "native-form-v102-r2/original-question",
+      "confirmed_groups": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "whole_action_deny_difference": true,
+      "assessment": "parity-assessment.json"
+    },
+    "original_generic": {
+      "path": "native-form-v102-r2/original-generic",
+      "confirmed_groups": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "operator_error": "group13 wrong manifest key; separate corrected scalar run follows"
+    },
+    "original_scalar": {
+      "path": "native-form-v102-r2/original-generic-scalars-r2",
+      "confirmed_groups": [
+        13
+      ]
+    },
+    "original_restart": {
+      "path": "native-form-v102-r2/original-restart",
+      "confirmed_groups": [
+        7
+      ]
+    },
+    "native_original_http14": {
+      "path": "native-form-v101-r1/http-group14",
+      "passed": true
+    },
+    "native_original_retention": {
+      "path": "native-form-v101-r1/retention",
+      "passed": true,
+      "actual_wall_clock": true
+    },
+    "permission_v102_regression": {
+      "path": "native-form-v102-r2/permission-regression",
+      "tests": 16,
+      "passed": 14,
+      "errors": 2,
+      "errors_require_recheck": [
+        "PERM09 permission.saved.remove 2s reply timeout",
+        "PERM17 session.permission.list 2s reply timeout"
+      ]
+    },
+    "v103_build_checks": {
+      "path": "native-form-v103-r4/checks.json",
+      "all_passed": true,
+      "checks": [
+        "build",
+        "fmt",
+        "clippy -D warnings",
+        "Cargo36",
+        "bridge typecheck",
+        "canonical Bun35"
+      ]
+    },
+    "native_v103_full_r4": {
+      "path": "native-form-v103-r4",
+      "tests": 18,
+      "passed": 17,
+      "errors": 1,
+      "classification": "review-confirmed ask-advertisement test race; corrected"
+    },
+    "native_v103_full_r5": {
+      "path": "native-form-v103-r5",
+      "tests": 18,
+      "passed": 17,
+      "errors": 1,
+      "classification": "test imposed2s on ordinary session.history instead of normative15s; analyst recheck complete v104",
+      "deny_checks_before_fresh_poll": "advertisement omission/canonical TOOL_UNAVAILABLE/FORM_DONE verified"
+    }
+  },
+  "pending": [
+    "v104 test-operation deadline correction, affected4 thenfull18",
+    "final Original group04 comparison with final Native future content",
+    "permission focused2 thenfull16",
+    "final review/runtime acceptance; checkpoint does not acceptb"
+  ],
+  "limits": [
+    "M4.07.c remaining tool permission gates",
+    "M6.05 interactive TUI forms",
+    "M4.08 filesystem sandbox",
+    "M5 full plugin/config/MCP integration"
+  ]
+}

@@ -223,6 +223,11 @@ async function dispatch(request: Envelope, job: Job) {
       }
       return
     }
+    if (request.op === "form.scalar") {
+      const { scalar } = await import("./form-validation")
+      try { await reply(scalar(request.input)) } catch { throw new BridgeError("INVALID_REQUEST") }
+      return
+    }
     const selected = request.instance === undefined ? active : instances.get(request.instance as string)?.active
     if (!selected) throw new BridgeError(request.instance === undefined ? "INVALID_STATE" : "INVALID_HANDLE")
     const invoke = async (work: Promise<unknown>) => {
@@ -398,7 +403,7 @@ async function drain() {
 async function execute(request: Envelope, explicit: boolean) {
   const model = ["model.create", "model.release", "stream.start", "stream.cancel"].includes(request.op)
   if (
-    !["open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "rpc.call", "session.retry", "close"].includes(
+    !["open", "instance.open", "instance.reload", "instance.dispose", "agents.list", "rpc.call", "session.retry", "form.scalar", "close"].includes(
       request.op,
     ) &&
     !model

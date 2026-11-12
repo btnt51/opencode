@@ -33,6 +33,7 @@ struct Config {
     search_binary: Option<String>,
     formatter: Option<formatter::Profile>,
     permission: Option<permission::Profile>,
+    forms: form::Service,
     managed: bool,
     recovery_max: u64,
     logical: bool,
@@ -186,6 +187,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         "search",
         "write",
         "patch",
+        "question",
     ]
     .contains(&tool_policy)
     {
@@ -224,13 +226,14 @@ fn config(args: &[OsString]) -> Result<Config> {
         "logical" => true,
         _ => return Err("INVALID_ARGUMENTS"),
     };
-    if ["shell", "read", "search", "write", "patch"].contains(&tool_policy) && !logical {
+    if ["shell", "read", "search", "write", "patch", "question"].contains(&tool_policy) && !logical
+    {
         return Err("INVALID_ARGUMENTS");
     }
     let permission = values
         .get("--permission-config")
         .map(|path| {
-            if !logical || !["read", "write", "patch", "none"].contains(&tool_policy) {
+            if !logical || !["read", "write", "patch", "none", "question"].contains(&tool_policy) {
                 return Err("INVALID_ARGUMENTS");
             }
             permission::Profile::load(path)
@@ -280,6 +283,7 @@ fn config(args: &[OsString]) -> Result<Config> {
         search_binary,
         formatter,
         permission,
+        forms: form::Service::new(),
         managed,
         recovery_max,
         logical,
@@ -1012,6 +1016,7 @@ async fn run(
     run_ready(c, db, bridge, input, early, transport).await
 }
 mod execution;
+mod form;
 mod formatter;
 mod logical;
 mod patch;

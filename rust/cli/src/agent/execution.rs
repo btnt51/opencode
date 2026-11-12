@@ -642,6 +642,22 @@ impl Engine {
     }
     async fn command(&mut self, r: &Value, id: Value, public_id: Value) -> Result<Option<Value>> {
         let op = r["op"].as_str().ok_or("INVALID_REQUEST")?;
+        if op == "form.list" || op.starts_with("session.form.") {
+            match form::control(
+                &self.adapter.c.forms,
+                &self.adapter.db,
+                &self.adapter.bridge,
+                r,
+            )
+            .await
+            {
+                Ok(value) => return Ok(Some(value)),
+                Err(error) => {
+                    emit(json!({"id":id,"ok":false,"error":error.value()}));
+                    return Ok(None);
+                }
+            }
+        }
         if op.starts_with("permission.") || op.starts_with("session.permission.") {
             return permission::control(&self.adapter.c, &self.adapter.db.lock().unwrap(), r)
                 .map(Some);
@@ -1026,6 +1042,7 @@ impl Engine {
         Ok(Some(Value::Null))
     }
     async fn shutdown(&mut self) -> Result<()> {
+        self.adapter.c.forms.close();
         if let Some(profile) = &self.adapter.c.permission {
             profile.close();
         }

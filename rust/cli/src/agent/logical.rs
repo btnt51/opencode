@@ -30,6 +30,7 @@ struct Native {
     messages: Vec<Value>,
     tool_completions: Vec<usize>,
     instance: Option<String>,
+    question_available: bool,
 }
 fn identity() -> String {
     static IDS: AtomicU64 = AtomicU64::new(0);
@@ -268,7 +269,7 @@ fn restore(saved: &Value, c: &Config, s: &str, step: u64, physical: u64, resume:
 }
 impl Native {
     fn model_error(&self, kind: &str, message: String) -> String {
-        if self.c.permission.is_none() {
+        if self.c.permission.is_none() && self.c.tool_policy != "question" {
             return message;
         }
         // Keep this model-facing error string in the source's canonical key order.
@@ -286,15 +287,17 @@ impl Native {
         call: &Value,
         input: &AttemptInput,
     ) -> Result<bool> {
-        if ["PERMISSION_DECLINED", "INTERRUPTED"].contains(&code) {
+        if ["PERMISSION_DECLINED", "INTERRUPTED", "QUESTION_DISMISSED"].contains(&code) {
             let message = if code == "PERMISSION_DECLINED" {
                 "The user declined this tool call"
+            } else if code == "QUESTION_DISMISSED" {
+                "The user dismissed this question"
             } else {
                 "The tool call was interrupted"
             };
-            let content = if code == "PERMISSION_DECLINED" {
+            let content = if ["PERMISSION_DECLINED", "QUESTION_DISMISSED"].contains(&code) {
                 self.model_error("aborted", message.to_owned())
-            } else if self.c.permission.is_some() {
+            } else if self.c.permission.is_some() || self.c.tool_policy == "question" {
                 self.model_error("aborted", "Tool execution interrupted".to_owned())
             } else {
                 message.to_owned()
@@ -331,6 +334,8 @@ impl Native {
         }
         let message = if name == "patch" {
             "Unable to apply patch".to_owned()
+        } else if name == "question" {
+            "Permission denied: question".to_owned()
         } else {
             format!("Unable to {name} {}", args["path"].as_str().unwrap_or(""))
         };
@@ -339,7 +344,13 @@ impl Native {
                 "permission.rejected",
                 format!(
                     "Permission denied: {}",
-                    if name == "read" { "read" } else { "edit" }
+                    if name == "read" {
+                        "read"
+                    } else if name == "question" {
+                        "question"
+                    } else {
+                        "edit"
+                    }
                 ),
             )
         } else {
@@ -392,6 +403,7 @@ impl Native {
                     .as_str()
                     .filter(|name| ["glob", "grep"].contains(name))
                     .ok_or("PROVIDER_PROTOCOL")?,
+                "question" => "question",
                 "patch" => "patch",
                 "shell" => "shell",
                 "read" => "read",
@@ -400,6 +412,13 @@ impl Native {
             if call["function"]["name"] != name || call["id"].as_str().is_none_or(str::is_empty) {
                 return Err("PROVIDER_PROTOCOL");
             }
+            if name == "question" && !self.question_available {
+                let message = "No tool named \"question\" is currently available. Please use a tool from the available tool list.";
+                let content = self.model_error("tool.execution", message.to_owned());
+                self.messages.push(json!({"role":"tool","name":name,"tool_call_id":call["id"],"content":content,"output":{"type":"error","code":"TOOL_UNAVAILABLE","message":message},"isError":true}));
+                self.tool_completions.push(self.messages.len() - 1);
+                continue;
+            }
             let gate = super::permission::Gate {
                 config: self.c.clone(),
                 db: self.db.clone(),
@@ -407,6 +426,24 @@ impl Native {
                 source: json!({"type":"tool","messageID":input.assistant_id,"id":call["id"]}),
                 cancel: cancel.clone(),
             };
+            if name == "question" {
+                let args = call["function"]["arguments"]
+                    .as_str()
+                    .and_then(|raw| serde_json::from_str::<Value>(raw).ok())
+                    .unwrap_or(Value::Null);
+                let result = match super::form::question(&args, &gate).await {
+                    Ok(result) => result,
+                    Err(code) => {
+                        if self.permission_failure(code, name, &args, call, input)? {
+                            continue;
+                        }
+                        return Err(code);
+                    }
+                };
+                self.messages.push(json!({"role":"tool","content":result.content,"tool_call_id":call["id"],"name":name,"output":result.output,"isError":result.is_error,"metadata":result.metadata}));
+                self.tool_completions.push(self.messages.len() - 1);
+                continue;
+            }
             if name == "patch" {
                 let args = call["function"]["arguments"]
                     .as_str()
@@ -604,6 +641,14 @@ impl Driver for Native {
                     messages.insert(0, baseline);
                 }
             }
+            if self.c.tool_policy == "question" {
+                self.question_available = super::permission::available(
+                    &self.c,
+                    &self.db.lock().unwrap(),
+                    &self.session,
+                    "question",
+                )?;
+            }
             let final_allowance = self.epoch == self.c.max_steps;
             if final_allowance {
                 messages.push(super::Json::from_value(
@@ -617,7 +662,7 @@ impl Driver for Native {
                 "none" | "echo-once" => json!("none"),
                 _ => json!("auto"),
             };
-            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":match self.c.tool_policy.as_str() { "search" => super::search::tools(), "write" => super::write::tools(), "patch" => vec![super::patch::tool()], "shell" => vec![super::shell::tool()], "read" => vec![super::read::tool()], _ => vec![tool()] },"tool_choice":choice});
+            let mut body = json!({"model":self.c.model,"stream":true,"max_tokens":256,"messages":[],"tools":match self.c.tool_policy.as_str() { "search" => super::search::tools(), "write" => super::write::tools(), "patch" => vec![super::patch::tool()], "question" if self.question_available => vec![super::form::tool()], "question" => Vec::new(), "shell" => vec![super::shell::tool()], "read" => vec![super::read::tool()], _ => vec![tool()] },"tool_choice":choice});
             if let Some((prompt, completion)) = self.c.price_cap {
                 body["provider"] = json!({"sort":"price","require_parameters":true,"allow_fallbacks":false,"max_price":{"prompt":prompt,"completion":completion,"request":0}});
             }
@@ -819,7 +864,7 @@ impl Driver for Native {
                 for index in &self.tool_completions {
                     let message = &self.messages[*index];
                     let mut event = json!({"event":"tool.completed","sessionID":self.session,"itemID":self.item,"step":state.step,"callID":message["tool_call_id"],"name":message["name"],"content":message["content"]});
-                    if ["read", "glob", "grep", "write", "edit", "patch"]
+                    if ["read", "glob", "grep", "write", "edit", "patch", "question"]
                         .iter()
                         .any(|name| message["name"] == *name)
                     {
@@ -883,6 +928,7 @@ pub(super) async fn execute(
         messages: Vec::new(),
         tool_completions: Vec::new(),
         instance: None,
+        question_available: true,
     };
     for step in first..=128 {
         if !resume && epoch >= c.max_steps {

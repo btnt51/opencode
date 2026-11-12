@@ -108,12 +108,12 @@ fn evaluate(action: &str, resource: &str, rules: &[Value]) -> &'static str {
             _ => "ask",
         })
 }
-fn effect(profile: &Profile, db: &Connection, request: &Value) -> Result<&'static str> {
+fn configured(profile: &Profile, db: &Connection, session_id: &str) -> Result<Vec<Value>> {
     let mut rules = profile.rules.as_array().unwrap().clone();
     let session: Option<String> = db
         .query_row(
             "SELECT rules FROM session_permission WHERE session=?",
-            [request["sessionID"].as_str().unwrap()],
+            [session_id],
             |row| row.get(0),
         )
         .optional()
@@ -128,6 +128,26 @@ fn effect(profile: &Profile, db: &Connection, request: &Value) -> Result<&'stati
                 .cloned(),
         );
     }
+    Ok(rules)
+}
+pub(super) fn available(
+    config: &Config,
+    db: &Connection,
+    session: &str,
+    action: &str,
+) -> Result<bool> {
+    let Some(profile) = &config.permission else {
+        return Ok(true);
+    };
+    let rules = configured(profile, db, session)?;
+    Ok(!rules
+        .iter()
+        .rev()
+        .find(|rule| matches(action, rule["action"].as_str().unwrap()))
+        .is_some_and(|rule| rule["resource"] == "*" && rule["effect"] == "deny"))
+}
+fn effect(profile: &Profile, db: &Connection, request: &Value) -> Result<&'static str> {
+    let mut rules = configured(profile, db, request["sessionID"].as_str().unwrap())?;
     let action = request["action"].as_str().unwrap();
     let resources = request["resources"].as_array().unwrap();
     if resources
@@ -203,7 +223,10 @@ impl Gate {
         if self.cancel.is_cancelled() {
             return Err("INTERRUPTED");
         }
-        let mut input = json!({"sessionID":self.session,"action":action,"resources":resources,"save":["*"],"source":self.source});
+        let mut input = json!({"sessionID":self.session,"action":action,"resources":resources,"source":self.source});
+        if action != "question" {
+            input["save"] = json!(["*"]);
+        }
         if metadata.is_object() {
             input["metadata"] = metadata;
         }

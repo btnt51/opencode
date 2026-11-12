@@ -319,7 +319,10 @@ async fn route(state: Arc<State>, mut frames: mpsc::Receiver<Vec<u8>>) {
                 )
                 || matches!(
                     event.as_str(),
-                    "permission.asked"
+                    "form.created"
+                        | "form.replied"
+                        | "form.cancelled"
+                        | "permission.asked"
                         | "permission.replied"
                         | "attempt.started"
                         | "retry.scheduled"

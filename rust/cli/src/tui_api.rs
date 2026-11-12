@@ -493,6 +493,9 @@ async fn handle_request(state: Arc<State>, request: Request<Incoming>) -> Respon
     } else {
         Value::Null
     };
+    if form_path(&path) {
+        return form_route(&state, &method, &path, &query, body).await;
+    }
     if permission_path(&path) {
         return permission_route(&state, &method, &path, &query, body).await;
     }
@@ -506,7 +509,7 @@ fn permission_path(path: &str) -> bool {
 }
 async fn normal_permissions(state: Arc<State>, request: Request<Incoming>) -> Response<Body> {
     let path = request.uri().path().to_owned();
-    if !permission_path(&path) {
+    if !permission_path(&path) && !form_path(&path) {
         return failure(404, "Not found");
     }
     if request.headers().get_all("authorization").iter().count() != 1
@@ -540,8 +543,115 @@ async fn normal_permissions(state: Arc<State>, request: Request<Incoming>) -> Re
     } else {
         Value::Null
     };
+    if form_path(&path) {
+        return form_route(&state, &method, &path, &query, body).await;
+    }
     permission_route(&state, &method, &path, &query, body).await
 }
+fn form_path(path: &str) -> bool {
+    path == "/api/form"
+        || path
+            .strip_prefix("/api/session/")
+            .is_some_and(|path| path.split('/').nth(1) == Some("form"))
+}
+async fn form_route(
+    state: &Arc<State>,
+    method: &str,
+    path: &str,
+    query: &str,
+    body: Value,
+) -> Response<Body> {
+    let query = reqwest::Url::parse(&format!("http://localhost/?{query}")).unwrap();
+    if query
+        .query_pairs()
+        .any(|(key, value)| key == "location[directory]" && value != state.directory)
+    {
+        return failure(400, "Unsupported location");
+    }
+    let mut operation = if method == "GET" && path == "/api/form" {
+        json!({"op":"form.list"})
+    } else if let Some(path) = path.strip_prefix("/api/session/") {
+        let parts = path.split('/').collect::<Vec<_>>();
+        let op = match (method, parts.as_slice()) {
+            ("GET", [_, "form"]) => "session.form.list",
+            ("POST", [_, "form"]) => "session.form.create",
+            ("GET", [_, "form", _]) => "session.form.get",
+            ("POST", [_, "form", _, "reply"]) => "session.form.reply",
+            ("DELETE", [_, "form", _]) => "session.form.cancel",
+            _ => return failure(404, "Not found"),
+        };
+        let mut operation = if body.is_object() { body } else { json!({}) };
+        if op == "session.form.create" {
+            if let Some(id) = operation.as_object_mut().unwrap().remove("id") {
+                operation["formID"] = id;
+            }
+        }
+        operation["op"] = json!(op);
+        operation["sessionID"] = json!(parts[0]);
+        if let Some(id) = parts.get(2) {
+            operation["formID"] = json!(id);
+        }
+        operation
+    } else {
+        return failure(404, "Not found");
+    };
+    let no_content =
+        operation["op"] == "session.form.reply" || operation["op"] == "session.form.cancel";
+    operation.as_object_mut().unwrap().remove("id");
+    let session = operation["sessionID"].clone();
+    match rpc_frame(state, operation).await {
+        Ok(result) if result["ok"] == true => {
+            if no_content {
+                return reply(204, Value::Null);
+            }
+            if path == "/api/form" {
+                return reply(
+                    200,
+                    json!({"location":{"directory":state.directory},"data":result["result"]}),
+                );
+            }
+            reply(200, json!({"data":result["result"]}))
+        }
+        Ok(result) => {
+            let error = &result["error"];
+            let (status, mut body) = match error["code"].as_str().unwrap_or("") {
+                "FORM_NOT_FOUND" => (
+                    404,
+                    json!({"_tag":"FormNotFoundError","id":error["id"],"message":error["message"]}),
+                ),
+                "FORM_ALREADY_SETTLED" => (
+                    409,
+                    json!({"_tag":"FormAlreadySettledError","id":error["id"],"message":error["message"]}),
+                ),
+                "FORM_ALREADY_EXISTS" => (
+                    409,
+                    json!({"_tag":"ConflictError","resource":error["id"],"message":error["message"]}),
+                ),
+                "INVALID_ANSWER" => (
+                    400,
+                    json!({"_tag":"FormInvalidAnswerError","id":error["id"],"message":error["message"]}),
+                ),
+                "NOT_FOUND" => (
+                    404,
+                    json!({"_tag":"SessionNotFoundError","sessionID":session,"message":error["message"]}),
+                ),
+                "INVALID_FORM" | "INVALID_REQUEST" => (
+                    400,
+                    json!({"_tag":"InvalidRequestError","message":error["message"]}),
+                ),
+                _ => (503, json!({"error":error})),
+            };
+            if body["_tag"] == "InvalidRequestError" {
+                if let Some(field) = error.get("field") {
+                    body["field"] = field.clone();
+                }
+            }
+            reply(status, body)
+        }
+        Err(status) => failure(status, "Form service unavailable"),
+    }
+}
+
 async fn permission_route(
     state: &Arc<State>,
     method: &str,
@@ -674,8 +784,7 @@ async fn route_api(
             | "/api/reference"
             | "/api/skill"
             | "/api/shell"
-            | "/api/websearch/provider"
-            | "/api/form" => Some(json!({"location":location,"data":[]})),
+            | "/api/websearch/provider" => Some(json!({"location":location,"data":[]})),
             _ => None,
         };
         if let Some(value) = value {
@@ -833,7 +942,7 @@ async fn session_route(
             reply(204, Value::Null)
         }
         ("POST", "view") => reply(204, Value::Null),
-        ("GET", "form") | ("GET", "terminal") => reply(200, json!({"data":[]})),
+        ("GET", "terminal") => reply(200, json!({"data":[]})),
         ("GET", "message") => {
             let params = reqwest::Url::parse(&format!("http://localhost/?{query}")).unwrap();
             let order = params.query_pairs().find(|(key, _)| key == "order");
