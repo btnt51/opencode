@@ -1,0 +1,66 @@
+{
+  "task": "M0.29.r02.Q-route.observe.login-V",
+  "status": "accepted",
+  "accepted": true,
+  "acceptance_attempt": 4,
+  "actual_capture_attempt": 2,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "public_record": {
+    "path": "specs/evidence/rust-m0r1-option-auth-mcp/login-v/observation-v2.json",
+    "sha256": "34b8f7c1a2615aa34bfbb490001b4db6653ddcd26e83f07b71e7fb68a901dc61"
+  },
+  "public_validation": {
+    "path": "specs/evidence/rust-m0r1-option-auth-mcp/login-v/public-validation3.json",
+    "sha256": "5d2678dc4a039d2805122cd5886cc6cbab5724ce3a1c281fbdd9a207dd014521"
+  },
+  "private_capture_archive": {
+    "path": "specs/evidence/rust-m0r1-option-auth-mcp/login-v/capture-history-v1.tar.gz",
+    "sha256": "a4acb0c043fd0223ed6e5a46d6c44c8796f12f86ce6704190069e51b458d94c0"
+  },
+  "archive_manifest": {
+    "path": "specs/evidence/rust-m0r1-option-auth-mcp/login-v/capture-history-manifest-v1.json",
+    "sha256": "621b9a2b98c95e04e4dc9369d9cebed84cf6630dfb88b02039198b24f2199aab"
+  },
+  "source_contract": {
+    "path": "specs/rust-m0r1-option-auth-mcp-route-resolution.json",
+    "sha256": "81d8ccc83208bdf6e9fa286fd58ba40d70569e6a11c707c775d6b08e59c4b514"
+  },
+  "covered_case_ids": [
+    "auth-login-connection-omitted",
+    "auth-login-method-omitted",
+    "auth-login-method-empty"
+  ],
+  "exact_target_case": "auth-login-connection-omitted",
+  "related_source_equivalent_cases": [
+    "auth-login-method-omitted",
+    "auth-login-method-empty"
+  ],
+  "equivalence": "Sole loaded OAuth form: explicit form, omitted method and empty method choose same form/auth flow. Related evidence under structural profile/path/port/credential binding; no claim of exact method-omitted/empty executions.",
+  "observed": [
+    "managed V endpoint51001 from actualnetwork/process trace",
+    "one new V owned-form OAuth credential; marker v=x",
+    "all otherVaccounts/order/env/sentinel unchanged",
+    "fullU/privateaccountprojections unchanged",
+    "35protectedfiles byte-preserved",
+    "17/17independently observed processes nonrunning;6ownedportsfree;rootremoved"
+  ],
+  "setup_adaptation": "Fresh v3 profile files/env/cwd; foreground owned serve --service creates genuine managed registrations instead of replaying service start wrapper. The observed target argv is unchanged; setup is not claimed byte-identical to every frozen historical recipe action.",
+  "attempt_history": {
+    "1": "setupfailed;0target;cleanupverified",
+    "2": "targetsuccessful;publictestercontextstoppedafterencodedfixtureexposure",
+    "3": "Publicvalidation21/21PASS; reviewrequestedmissingindexwitness link",
+    "4": "Traceability corrected afteranalystrecheck; finalreviewCLEAR; allbindingsverified"
+  },
+  "limits": {
+    "new_Original_target_executions": 1,
+    "whole_commands_qualified": 0,
+    "profiles_qualified": 0,
+    "parameter_promotions": 0,
+    "full_m0": false,
+    "matrix": "877/92/969",
+    "m0": "28/65",
+    "support_server_launches": 4,
+    "support_server_launches_note": "attempt1failedsetup1 + attempt2successful3; counted separately from1target"
+  },
+  "final_review_path": "specs/evidence/rust-m0r1-option-auth-mcp/login-v/review4.json"
+}
