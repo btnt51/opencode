@@ -19,3 +19,5 @@
 Q-form [принят на1/14](rust-m0r1-option-auth-mcp-form-resolution.md):100ответов и last-value c099 установлены по parser/form source с related F08. Ревью CLEAR, новых запусков0. Текущий индекс:31контракт +8exactreuse +41случай с runtime-вопросами в6группах. Далее Q-prefix: --server перед подкомандой.
 
 Q-prefix [принят на2/14](rust-m0r1-option-auth-mcp-prefix-resolution.md):3случая --server передauth разрешены как parser rejection доauth-handler по фактически экспортируемому JS Effect. Exit/output нового запуска не заявлены. Итоговый индекс:34контракта +8exactreuse +38случаев с runtime-вопросами,5групп. Далее Q-mcp-config/Q-mcp-empty по исходникам writer и принятому MCPADD архиву12вызовов.
+
+MCP writer [принят на1/14](rust-m0r1-option-auth-mcp-mcp-write-resolution.md):13случаев Q-mcp-config/Q-mcp-empty разрешены по source и принятому архиву12MCPADD-вызовов. Механическая сверка PASS, ревью CLEAR. Текущий индекс:47контрактов +8exactreuse +25runtime-вопросов в3группах. Следом сверка полноты6MCPadd-параметров перед их приёмкой; затем Q-mcp-name/Q-connect-error/Q-route. Новых запусков0, M0:28/65.
