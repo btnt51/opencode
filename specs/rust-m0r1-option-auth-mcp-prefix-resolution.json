@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "task": "M0.29.r02.Q-prefix",
+  "attempt": 2,
+  "status": "ready_for_review",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "source_map": {
+    "path": "specs/rust-m0r1-option-auth-mcp-source-map.json",
+    "sha256": "9f82d4dfb9140b7d682beaff6df292125e34c6002d7b9f1768f805fa9ea4a324"
+  },
+  "case_plan": {
+    "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/case-plan.json",
+    "sha256": "2ed77f96b18e81cb42aacd8ea887e39ae4d76defb9d967c2c50d20c296f98986"
+  },
+  "package": {
+    "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/package.json",
+    "sha256": "0ad20c73dfbe482996f046a0c1170b1a08d6fea7effeb6767fd247cdad53a56d",
+    "version": "4.0.0-rc.112",
+    "cli_export": "./dist/unstable/cli/index.js"
+  },
+  "sources": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "ServerParams lines15–24, Root params lines38–44, auth declarations lines144–199"
+    },
+    "spec": {
+      "path": "rust/target/v2-baseline/packages/cli/src/framework/spec.ts",
+      "sha256": "6e891b8ab209dacea1a173654e71abf15323de70449a79b861b27e3c8a1efab1",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "make lines29–40; Command.make(name,params)"
+    },
+    "runtime": {
+      "path": "rust/target/v2-baseline/packages/cli/src/framework/runtime.ts",
+      "sha256": "a67639b44ccd5e895528d5b99cd46504fa757ea493f71a2189cd27114969504c",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "run lines84–86; provide lines93–116"
+    },
+    "parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "version": "4.0.0-rc.112",
+      "location": "parseArgs/localFlagNames lines46–62; resolveFirstValue lines514–552"
+    },
+    "command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "version": "4.0.0-rc.112",
+      "location": "make; withSubcommands line307; runWith error guard line1068"
+    },
+    "internal_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/command.js",
+      "sha256": "8ba49784ae04604648ddf8388091903094f9881863e0571d0dfb85d284d1cef3",
+      "version": "4.0.0-rc.112",
+      "location": "makeCommand contextConfig default line49"
+    }
+  },
+  "proof_chain": [
+    "ServerParams.server is optional local root parameter; same named auth parameters are separate declarations.",
+    "Spec.make uses Command.make(params), which starts with empty contextConfig.",
+    "Runtime.provide attaches subcommands; runtime adds only PrintLogs as a custom global setting, not server as shared/context flag.",
+    "parseArgs computes localFlagNames from config flags minus context flags; root server is local.",
+    "resolveFirstValue finds auth subcommand and records UnrecognizedOption(--server) for already supplied root local flag.",
+    "runWith handles parse errors before constructing/executing auth handler; specified invocations contain no action flag that would bypass ordinary parse-error handling."
+  ],
+  "cases": [
+    {
+      "case_id": "auth-login-connection-pre-command",
+      "argv_prefix": [
+        "--server",
+        "http://127.0.0.1:51028",
+        "auth",
+        "login"
+      ],
+      "kind": "K",
+      "expected_error": {
+        "type": "UnrecognizedOption",
+        "option": "--server",
+        "selected_scope": "root/auth"
+      },
+      "auth_handler_invoked": false,
+      "endpoint_selection_established": false,
+      "exact_exit_code": null,
+      "exact_rendered_bytes": null,
+      "question_id": "Q-prefix",
+      "resolution": "resolved_source_rejection",
+      "remaining_obligations_for_this_question": []
+    },
+    {
+      "case_id": "auth-logout-connection-pre-command",
+      "argv_prefix": [
+        "--server",
+        "http://127.0.0.1:51068",
+        "auth",
+        "logout"
+      ],
+      "kind": "K",
+      "expected_error": {
+        "type": "UnrecognizedOption",
+        "option": "--server",
+        "selected_scope": "root/auth"
+      },
+      "auth_handler_invoked": false,
+      "endpoint_selection_established": false,
+      "exact_exit_code": null,
+      "exact_rendered_bytes": null,
+      "question_id": "Q-prefix",
+      "resolution": "resolved_source_rejection",
+      "remaining_obligations_for_this_question": []
+    },
+    {
+      "case_id": "auth-switch-connection-pre-command",
+      "argv_prefix": [
+        "--server",
+        "http://127.0.0.1:51108",
+        "auth",
+        "switch"
+      ],
+      "kind": "K",
+      "expected_error": {
+        "type": "UnrecognizedOption",
+        "option": "--server",
+        "selected_scope": "root/auth"
+      },
+      "auth_handler_invoked": false,
+      "endpoint_selection_established": false,
+      "exact_exit_code": null,
+      "exact_rendered_bytes": null,
+      "question_id": "Q-prefix",
+      "resolution": "resolved_source_rejection",
+      "remaining_obligations_for_this_question": []
+    }
+  ],
+  "limits": [
+    "Source-established contract, not runtime capture.",
+    "No assertion of zero startup/network/process effects for the whole CLI process.",
+    "No new selected/unselected-server state observation.",
+    "No action flags in scoped invocations; behavior with help/version outside scope."
+  ],
+  "new_Original_executions": 0,
+  "parameter_promotions": 0,
+  "exact_reuse_count_unchanged": 8
+}
