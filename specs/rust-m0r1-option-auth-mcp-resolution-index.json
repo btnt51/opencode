@@ -75,12 +75,26 @@
         "sha256": "c300cdb3b3887c56efba8cd23f3a1e0443c45a1ffdc65f4c5e1f8745eda8d7ba"
       },
       "scope": "research_with_gaps; no full case removed"
+    },
+    {
+      "resolution": {
+        "path": "specs/rust-m0r1-auth-route-login-v-qualification.json",
+        "sha256": "1c9d71ffc79e36acc2458ae75ef071061cf5df036ac2ce1cec3d9d0217a6dc06"
+      },
+      "review": {
+        "path": "specs/evidence/rust-m0r1-option-auth-mcp/login-v/review4.json",
+        "sha256": "c977a61f1cb78401d6f47efa2bdb64bf2f194d6e486e80208e055cd184cf80a9"
+      },
+      "covered_case_ids": [
+        "auth-login-connection-omitted",
+        "auth-login-method-omitted",
+        "auth-login-method-empty"
+      ],
+      "scope": "Accepted runtime login-V + two source-equivalent sole-method variants; no parameterpromotion"
     }
   ],
   "effective_open_questions": {
-    "auth-login-connection-omitted": [
-      "Q-route"
-    ],
+    "auth-login-connection-omitted": [],
     "auth-login-connection-standalone": [
       "Q-route"
     ],
@@ -134,12 +148,8 @@
     "auth-switch-connection-unauthorized": [],
     "auth-login-target-omitted": [],
     "auth-login-target-empty": [],
-    "auth-login-method-omitted": [
-      "Q-route"
-    ],
-    "auth-login-method-empty": [
-      "Q-route"
-    ],
+    "auth-login-method-omitted": [],
+    "auth-login-method-empty": [],
     "auth-login-method-missing": [],
     "auth-login-answer-omitted": [],
     "auth-login-answer-single": [],
@@ -191,13 +201,18 @@
     "cases": 80,
     "source_contract_no_new_run_proposed": 58,
     "accepted_exact_reuse": 8,
-    "runtime_question_cases": 14,
+    "runtime_question_cases": 11,
     "remaining_question_groups": 1,
-    "new_Original_executions": 0,
+    "new_Original_executions": 1,
     "parameter_promotions": 8,
-    "route_mutation_observation_groups": 9
+    "route_mutation_observation_groups": 8,
+    "accepted_new_observation_cases": 3,
+    "actual_new_target_cases": 1,
+    "source_equivalent_related_cases": 2,
+    "execution_count_unit": "target CLI invocations; support server launches counted separately",
+    "support_original_server_launches": 4
   },
-  "next": "Observe9mutation-isolation groups(login/logout/switch × managedV/explicitU/private) with fullselected/unselectedreadbacks/files andcleanup; apply established false/negated and sole-method equivalence to14caseIDs. Research alone does not close them. Then audit13authparameterrecords40variants.",
+  "next": "Observe login-U (explicit serverU with false/negated equivalence), then remaining7mutationgroups;11casequestions remain. Preserve successful login-V capture; no repeatOriginal for its methodvariants. No parameterpromotion until dedicated coverage audit.",
   "accepted_parameter_groups": [
     {
       "qualification": {
@@ -225,15 +240,6 @@
     }
   ],
   "remaining_observation_groups": [
-    {
-      "id": "mutation-isolation-login-V",
-      "covers": [
-        "auth-login-connection-omitted",
-        "auth-login-method-omitted",
-        "auth-login-method-empty"
-      ],
-      "representative": "auth-login-connection-omitted"
-    },
     {
       "id": "mutation-isolation-login-private",
       "covers": [
