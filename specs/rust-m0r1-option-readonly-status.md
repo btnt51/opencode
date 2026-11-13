@@ -1,6 +1,6 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: исправление проверки после review. Все 96/96 новых CLI-запусков сохранены (MO9/RE9/SL17/AU10/ST51); также сохранены 9 точных reuse и 105 плановых строк. Предыдущая версия checker прошла 30/30 тестов, но review нашёл 6 замечаний к полноте проверки. Дополнительные публичные доказательства v1.0.7 опубликованы, tester исправляет проверку. Принято 0 из 23 parameter records; M0 — 28/65.
+Статус: исправление shared checker после review. Все 96 новых CLI-наблюдений сохранены. Модуль семантики принимает полный позитивный набор через документированный API; общий checker пока останавливается до тестов на различиях исторических схем доказательств. Фактические r6–r9 сохранены. После обязательной перепроверки аналитика v1.0.11 исправляется discriminator для четырёх legacy owner refusals. Принято 0 из 23 parameter records; M0 — 28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
@@ -112,3 +112,14 @@ Tester обнаружил ошибку публикации: 115 GET `/api/healt
 Проверки разделены по двум disjoint test paths: основной `test_readonly_options.py` владеет joins/lifecycle/archive/negative orchestration; `readonly_semantics.py` — actual data/render semantics через pure API `check_public_semantics(bundle)->list[str]`. [Paired helper contract](rust-m0r1-option-readonly-semantics-tester-brief-v100.md), [public main v1.0.9 / helper v1.0.1 amendment](rust-m0r1-option-readonly-tester-amendment-v109.md) задают точные policy-negative diagnostics и независимые UTC calendar/month/glyph/partial-week правила, auth text projection и session table. Frozen данные/briefs не переписаны; operation-v4 не потребовался.
 
 Основной checker передан fresh-context owner после обнаружения контекстной утечки tool-списка агентов; работа сохранена, Source-контекст к тестировщику не передаётся. Неверный Root write path восстановлен автором; корректный C checkpoint сохранён. Main final AST PASS: 78970 bytes, SHA f45fabedec2525a1786f81ba41e3915d626867a3f7a56410d793c103b7f743a1. Semantic helper ещё завершает full ST scope; actual r6 не запускался. Root ждёт оба stable handoff, затем общий replay/negative suite и affected review. M0 28/65, matrix846/969, принятие23records ещё не выполнено.
+
+
+## Actual checker r6–r9 / clarified legacy schemas
+
+Root выполнил общий checker четыре раза, каждый раз связав точные hashes обоих test sources и неизменённых входов. r6 завершился exit5/0tests из-за обработки допустимого public_base64:null; r7 — support-server labels; r8 — planned-ID против actual binding-ID; r9 — modern leaf fields, ошибочно требовавшиеся у original owner refusals. Логи и результаты сохранены без перезаписи; raw traces не передавались clean testers. Повторных Original CLI-запусков не было. Эти failed setup проверки не являются PASS негативного набора.
+
+После r6/r7 аналитик выполнил обязательную root-problem recheck: [public v1.0.10 / helper v1.0.2](rust-m0r1-option-readonly-tester-amendment-v110.md). [SL clock provenance](evidence/rust-m0r1-option-readonly/session-clock-provenance-v1.json) проверяет все 100 строк таблицы по независимым canonical epochs и Europe/Moscow +03; ST остаётся явно UTC. Текущий host zone-file hash не объявлен prelaunch hash; сохранены provenance/limitations.
+
+После r8/r9 обязательная recheck повторена: [public v1.0.11](rust-m0r1-option-readonly-tester-amendment-v111.md) разделяет execute, nine planned reuses, four modern additional uses и four legacy owner refusals. У старых leaves сохраняется собственная схема без выдуманных полей; aggregate disposition/false-new-U проверяются на своих уровнях. Owner scopes/purpose/оригинальные result/argv/cwd/env и точные Ref/pointer обязательны.
+
+Отдельный Root вызов документированного pure helper на полном исходном позитивном bundle реально PASS: failures=[], no exception, Source SHA4019804c322d1d830386cf26c1cd2380091d7ef17fa7f00817d13bc22818f51b. Это не PASS общего checker/негативов и не qualification. Следующий общий запуск — r10 после stable handoff основного автора; затем affected review только при PASS. Matrix846/969, M0 28/65, final23promotions не применены.
