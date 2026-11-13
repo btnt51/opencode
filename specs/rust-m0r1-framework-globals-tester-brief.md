@@ -1,0 +1,21 @@
+# M0.28 public tester brief v1.0.1
+
+Plan first; own only `rust/e2e/tests/cli-framework-globals/test_framework_globals.py`, one dedicated stdlib file/shared validate_model(report,bindings,fixture,oracles,audit). Several unittest methods allowed; Root reports actual RanN. AST/static only by tester; Root executes all apps/tests. Never inspect application/operator/helper/other-test source. Legacy qualifications, binaries, raw/operator/sampler refs stay opaque; only named public artifacts/expressly public metadata/archive may be read.
+
+**GLOB01:** exact source/compiled-v outputs opencode vlocalLF/opencode v9.8.9LF, exit0/emptyerr, equal corresponding accepted long-version controls. Verify exact reused source/eight genuine artifact/channel filename scope;9.8.9 declared build fixture, no channel imitation/rebuild/crossproduct.
+
+**GLOB02:** four genuine generated completion scripts and invalid __invalid__; sh/bash bytes equal, scripts describe opencode/models/options. Exact frozen oracles; invalid validation error/no handler effects. Never execute scripts, do not require every global flag in generators.
+
+**GLOB03:** genuine wizard complete/cancel PTYs. Prompt-bound recorded inputs, introduction/current command/command-ready; semantic false/include-server true/URL then actual Run this command? default-yes CR. Actual model request after confirmation required. Cancel Ctrl-C at first prompt=>cancelled text/exit0/no request/service/fallback. Geometry80x24/ECHO disabled; timing bound90s/cancel10s anchored to recorded actual origin/actions.
+
+**GLOB04:** nine levels/identical refused operation. Frozen exact outcomes/log projections and permitted dynamic fields. Source observations include INFO/ERROR file and ERROR+operational diagnostic stderr even none; do not claim differentiated thresholds. warn/warning semantic equality.
+
+**GLOB05:** four print-logs contrasts. P01/P02 client stderr0, stable separately captured backend/env; P03 stderr0, P04 combined parent/inherited-child stream with true role/run/argv corroboration. Verify genuine standalone child parentage/independent samples/nonrunning snapshot. Keep empty producer selector and exact wait status unknown(nulls), not fake0/no-signal. Derived cleanup uses recorded order/full10s minimum observer-wait/scalar/common origin with conservative allowance and public attestation; unknown snapshot/kernel exit time remains unknown. Mandatory bound<=10; original helper scalar is not latency. No independent child stderr pipe/exhaustive internal HTTP claim.
+
+**GLOB06:** exactly22 ordered captures; exact argv/cwd/env/lifecycle/fixture preservation, all endpoint records/identities/launch instances+cleanup, audit canonical payload and mirrors. Proxy49378 forwards W01/P01/P02 traffic to real49375; metadata/auth genuine, support goes directbackend, health URLs refer backend. Empty model fixture/no inference. CLI30s; Source preflights exact supplied status/version output before targets. Raw private; public archive exact sanitized leaf/script/frame whitelist, regular files/contents/hash. No broad frame/timestamp/ANSI stripping; no native/platform/whole-command parity.
+
+Concrete schemas/oracles in same-prefix observation-schema.md/public-schema.md. Public_archive Ref points index then index.archive tar. Cwd belongs profile recipe; oracle stream requires bytes/SHA, not base64. Log.source is pipe origin(client_stderr/shared_file/managed_server_stderr), role_annotation logicalcli/server. TargetCLI argv_matched true, other mappings nullable. Fixed order applies corpus/captures/profiles, not keyed oracle map. Wizard env TERM/NO_COLOR differs as declared.
+
+SAME validator for positive/coherent semantic negatives targeting all declared guards. First require positive passes. Repair unrelated canonical/hash/archive mirrors, assert intended predicate; existing/stale-hash errors prove nothing. Diagnostics only case/predicate/hash/length. FINAL stable SHA then stop editing until follow-up.
+
+Inputs ROOT_FRAMEWORK_GLOBALS_{REPORT_PATH,BINDINGS_PATH,FIXTURE_PATH,ORACLES_PATH}; missing fails. Root from rust/e2e runs `python3 -m unittest discover -s tests/cli-framework-globals -p test_framework_globals.py`. Full22 coverage/requirements unchanged.
