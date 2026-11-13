@@ -1,6 +1,6 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: исправление shared checker после review. Все 96 новых CLI-наблюдений сохранены. Модуль семантики принимает полный позитивный набор через документированный API; общий checker пока останавливается до тестов на различиях исторических схем доказательств. Фактические r6–r9 сохранены. После обязательной перепроверки аналитика v1.0.11 исправляется discriminator для четырёх legacy owner refusals. Принято 0 из 23 parameter records; M0 — 28/65.
+Статус: позитивный набор общего checker принят; фактический r13 выполнил43tests/35failures/5errors, 98.151s. Основной общий сбой негативов — несогласованные public Ref mirrors; policy negatives также вызывали semantic-only API вместо полного validator. После обязательной аналитической перепроверки v1.0.13 автор исправляет виртуальные негативы. Принято 0 из 23 parameter records; M0 — 28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
@@ -123,3 +123,12 @@ Root выполнил общий checker четыре раза, каждый р�
 После r8/r9 обязательная recheck повторена: [public v1.0.11](rust-m0r1-option-readonly-tester-amendment-v111.md) разделяет execute, nine planned reuses, four modern additional uses и four legacy owner refusals. У старых leaves сохраняется собственная схема без выдуманных полей; aggregate disposition/false-new-U проверяются на своих уровнях. Owner scopes/purpose/оригинальные result/argv/cwd/env и точные Ref/pointer обязательны.
 
 Отдельный Root вызов документированного pure helper на полном исходном позитивном bundle реально PASS: failures=[], no exception, Source SHA4019804c322d1d830386cf26c1cd2380091d7ef17fa7f00817d13bc22818f51b. Это не PASS общего checker/негативов и не qualification. Следующий общий запуск — r10 после stable handoff основного автора; затем affected review только при PASS. Matrix846/969, M0 28/65, final23promotions не применены.
+
+
+## Typed references and sanitized unit execution v1.0.12–13
+
+[Public v1.0.12](rust-m0r1-option-readonly-tester-amendment-v112.md) различает readable public artifacts и opaque provenance: Original source_cli_ref/source_environment_ref не открываются и не обязаны входить в public-readable allowlist. Дескрипторы и логические связи проверяются по публичным проекциям. [Fixed unit operator](rust-m0r1-option-readonly-unit-operation-v1.md) разрешён только main tester: hash-bound fixed paths, JSON-only sanitized output, закрытые raw logs, максимум два неуспешных запуска до аналитика. Apps/Original CLI/builds/Git остаются Root-only. Это не OS-level изоляция.
+
+r12 завершился0tests/NameError локального lookup. [Фактический r13](evidence/rust-m0r1-option-readonly/public-unit-r13-result.json) впервые принял общий positive setup и выполнил43tests, но35negative assertions остановились на SUPPLEMENT:OPTB01.INPUT_REF,5policy checks получили пустой результат semantic-only helper. Оператор завершился; повторный запуск по одному лишь observation timeout не выполнялся. После двух failures автор HOLD, аналитик перепроверил контракт.
+
+[Public v1.0.13](rust-m0r1-option-readonly-tester-amendment-v113.md) сохраняет INPUT_REF и все43checks: в copied virtual negatives восстанавливаются non-target public Ref mirrors до current virtual bytes/hash, при неизменных независимых expected values/private Source tuples. Все негативы вызывают один полный validate_model; output helper не получает lifecycle responsibility. Root повторно разрешил bounded operator начиная сround14. Ожидаются actualPASS иaffectedreview; live969case matrix и23parameterverdicts не повышены.
