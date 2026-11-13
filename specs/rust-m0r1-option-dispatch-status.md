@@ -1,0 +1,9 @@
+# M0.29.a — residual group dispatch
+
+Статус:4 Original captures завершены один раз; итоговая приёмка ожидает artifact replay и review. M0.29 остаётся частичной, M0:28/65.
+
+A01 mcp:exit0/6.859s; A02 mcp unknown child:exit1/6.548s; A03 session:exit0/5.997s; A04 session unknown child:exit1/6.053s. Все завершились без timeout/signal/fallback. Строгие stdout/stderr frozen; новые параметры не приняты.
+
+Первая подготовка остановилась до приложений из-за неверного формата source manifest в coordinator; исправлено с сохранением attempt. Во второй попытке четыре приложения завершились, затем producer finalizer выбросил KeyError artifact_manifest после cleanup. Исходный producer остаётся failed; его неизвестный cleanup status не превращён в success. Отдельный recovered report использует неизменные partial/observations/trace evidence и независимый read-only audit22nonrunning generations,11mandatory mappings,owned root absence/private namespace absence. Первое чтение namespace audit увидело временный holder; сохранено отдельно, последующий свежий audit подтверждён. Никаких повторных targets.
+
+[Ledger](fixtures/rust-m0r1-option-rules/ledger.json):126 исходных rows,124 residuals,120parameters/391variants. Полный объём M0.29 сохранён. Parent partial; только два handler records допускаются к приёмке этой группы после PASS/CLEAR. [Public schema](rust-m0r1-option-dispatch-public-schema.md), [evidence](evidence/rust-m0r1-option-dispatch/report.json). Canonical bun run check PASS35/35. Native/fullcommand parity не заявляются.
