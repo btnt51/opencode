@@ -65,3 +65,5 @@ M4.07.c3, sandbox и прочие незавершённые пункты ост
 Сохранить OS subprocess, отдельные stdin/stdout/stderr pipes и принадлежащую
 команде process group. Exit/signal/timeout/cancel не должны завершать Rust-агента;
 следующий запрос в том же агенте обязан работать. Pipe не объявляется sandbox.
+
+M0.29.a: [dispatch принят](rust-m0r1-option-dispatch-status.md), ровно2handlerresiduals; родитель M0.29 partial,120parameters/391variants и2profiles остаются. Следующая атомарная группа — M0.29.b; M0:28/65, порядок M0→M2→M3→M4 неизменен.
