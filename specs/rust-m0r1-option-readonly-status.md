@@ -1,6 +1,6 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: actual43/43PASS сохранён, но affected review2 вернул5P2 к полноте проверки. Archive privacy finding закрыт; остальные группы исправляются по парному v1.0.14. Main и helper имеют disjoint paths, оба плана одобрены; исполнения ждут новую стабильную пару Source. Принято 0 из23parameter records; M0 — 28/65.
+Статус: historical43/43PASS сохранён; новая56-test версия пока не прошла setup. Unit16 и17 завершилисьFAIL с0tests на identity joins accepted reuse. Обязательный recheck завершён: парный v1.0.15 допускает одновременно planned-case и historical-binding ID при точной qualified mapping. План исправления одобрен; main пишет, helper стабилен. Новое окно18 ещё не активировано. Принято0из23parameter records; M0—28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
@@ -156,3 +156,10 @@ Raw review/line numbers сохранены только у Root/аналитик
 - Main correction in progress; first saved evidence-join changes AST PASS. Unit window16 remains on HOLD until final main source and explicit Root execution GO.
 - [Frozen input/archive audit v1.0.14](evidence/rust-m0r1-option-readonly/final-input-audit-v114.json): PASS, 58 unique Ref artifacts, 3424 Ref claims, 25 exact regular-file archive members, 115 failed setup overrides preserved without readiness credit.
 - No 23-record promotion; M0 remains28/65, matrix846 accepted/123 missing/969 total. Full M0 precedes M2, M3 and M4.
+
+
+### v1.0.15 mandatory reuse-identity recheck
+
+[Unit16](evidence/rust-m0r1-option-readonly/public-unit-r16-result.json) and [unit17](evidence/rust-m0r1-option-readonly/public-unit-r17-result.json) both failed before test execution (0tests). Sources were unchanged during each run. After the second failure, edits/reruns were held for analyst recheck.
+
+[Implementation amendment](rust-m0r1-option-readonly-implementation-amendment-v115.md) and [public tester amendment](rust-m0r1-option-readonly-tester-amendment-v115.md) preserve all56tests,150predicates and frozen105/96/9/23/76 inputs. Planned reuse may carry both exact IDs; all five published legacy/modern binding families retain their original schemas and qualified owner/purpose/Ref/pointer/scope checks. The public correction plan is approved for main-only writes and AST checks. Unit window18 requires a new stable handoff and explicit Root GO; no third attempt in the failed window16.
