@@ -1,6 +1,6 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: shared checker дважды прошёл43/43 — авторский unit14 и независимый Root r15. Источники неизменны в обоих запусках. Следующий gate — affected review. Frozen CLI-наблюдения/артефакты сохранены; 0 из23parameter records повышены до завершения review. M0 — 28/65.
+Статус: actual43/43PASS сохранён, но affected review2 вернул5P2 к полноте проверки. Archive privacy finding закрыт; остальные группы исправляются по парному v1.0.14. Main и helper имеют disjoint paths, оба плана одобрены; исполнения ждут новую стабильную пару Source. Принято 0 из23parameter records; M0 — 28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
@@ -141,3 +141,10 @@ r12 завершился0tests/NameError локального lookup. [Факт�
 Оба запуска связаны с одинаковой парой Source: main dc1a6048d7ed68ca7606404b1acb8b5b93014822de245a60d981bd12fa6f9d37 (97573bytes), helper4019804c322d1d830386cf26c1cd2380091d7ef17fa7f00817d13bc22818f51b (25642bytes). Root лишь byte-mirrored проверенные Cфайлы в Root; логика принадлежит соответствующим clean testers. Input/archive audit и canonicalBun ранее PASS, новых TS/Protocol изменений нет.
 
 Исправление v1.0.13 сохраняет независимые expected values и INPUT_REF, перестраивая только non-target Ref mirrors virtual negative copies; policy negatives вызывают полный sharedvalidator. Все43checks/105rows/96captures/9reuses/23records/76variants сохранены. Affected review ещё не CLEAR, финальная qualification и23rowpromotions не применены. M0.29/profiles/native/wholecommands остаются partial.
+
+
+## Affected review2 / public correction v1.0.14
+
+Reviewer подтвердил хеши проверенной пары и r15 log, но вернул5P2: полное связывание atom evidence/predicate evaluation; exact table/repeated-scalar/summary semantics; полный учёт U receipts/query keys и private exec generation; temporal import/probe ordering; target timing/signals и normal support HTTP/readiness. Archive byte/type/privacy замечание устранено. Нового Root-artifact defect не подтверждено. Reviewer ничего не запускал и не изменял.
+
+Raw review/line numbers сохранены только у Root/аналитика, clean authors получили [парный public v1.0.14](rust-m0r1-option-readonly-tester-amendment-v114.md) с observable counterexamples/guards. Main и helper вернули планы, Root одобрил запись в disjoint C main/helper files. Все43 исходных diagnostics обязательны, добавляются новые содержательные негативы. Helper остаётся AST-only; main execution HOLD до Root stable-helper-SHA/GO. Sanitized operator window16 будет активирован после готовности обоих. Actual43PASS не объявляется полной qualification; final23rowpromotions и M0.29 acceptance не выполнены.
