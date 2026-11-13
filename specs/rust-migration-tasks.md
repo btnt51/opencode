@@ -1,8 +1,8 @@
 # Rust migration: исполняемый план M0–M8
 
 **Действующий порядок пользователя: полностью M0 → M2 → M3 → M4.** M1 принят.
-Следующий ID — M0.24 (оставшиеся auth CLI reference-профили).
-Принятые M0.01–23 и результаты M4 сохраняются; M4.07.c2 отложен, не принят.
+Следующий ID — M0.25 (холодная инвентаризация plugin CLI).
+Принятые M0.01–24 и результаты M4 сохраняются; M4.07.c2 отложен, не принят.
 [Очередь и gate перехода между этапами](rust-delivery-plan.md).
 
 Перепроверен 11 ноября 2026 года. Это детализация [исходного плана](rust-migration.md),
@@ -56,7 +56,7 @@ M0 фиксирует Original reference; Rust-паритет принимает
 
 | Этап | Состояние | Порядок завершения |
 | --- | --- | --- |
-| M0 | Частично | Сейчас: M0.24, затем незакрытые M0.25–65 по зависимостям |
+| M0 | Частично | Сейчас: M0.25, затем незакрытые M0.26–65 по зависимостям |
 | M1 | Принято | Переиспользовать, повторно не делать |
 | M2 | Частично | Следующий этап только после принятия полного M0 |
 | M3 | Частично | После принятия полного M2 |
@@ -117,7 +117,7 @@ M0 фиксирует Original reference; Rust-паритет принимает
 | M0.21 | Принято | Зафиксировать `upgrade`/alias `update` | [Шесть isolated-install source случаев](rust-m0r1-upgrade-status.md): detection/same-version/latest/explicit/alias/refusals,1/1,59.899с; --dry-run отсутствует, version skip отдельно; ревью CLEAR |
 | M0.22 | Принято | Зафиксировать `uninstall` | [Акт](rust-m0r1-uninstall-status.md):8 isolated Original calls,1/1 test, keep/export/restart/removal/sibling/error, checks/review CLEAR;4 flag residuals M0.29 |
 | M0.23 | Принято | Закрыть недостающие service-профили | [Акт](rust-m0r1-service-residual-status.md): accepted STATE/SERVICE/lifecycle+a/b/c, genuine channels/legacy/host failures,16cell reconciliation,7param residuals M0.29, review CLEAR |
-| M0.24 | Частично | Закрыть недостающие auth-профили CLI | Пробелы config/env/channel/platform относительно принятого v1.5 закрыты; provider auth описывается также в M0.32 |
+| M0.24 | Принято | Закрыть недостающие auth-профили CLI | [Акт](rust-m0r1-auth-residual-status.md):17 новых наблюдений и v1.5 reuse, config/env/eight genuine channels;16 parameters → M0.29, provider/platform → M0.32/.36, review CLEAR |
 | M0.25 | Частично | Зафиксировать холодную инвентаризацию plugin CLI | Результат до активации, порядок переходов и граница готовности проверены отдельно от settled-профиля |
 | M0.26 | Частично | Зафиксировать удалённое разрешение plugin CLI | Controlled package/git sources, версии и ошибки разрешения имеют reference-результаты |
 | M0.27 | Частично | Закрыть оставшиеся debug-профили | Незаполненные selector/env/channel/platform клетки после M0.01 связаны с доказательствами |

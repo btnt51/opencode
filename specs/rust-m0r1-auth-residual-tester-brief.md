@@ -86,3 +86,7 @@ Public stdlib operation clarification for Mini-B: use `response.read1(4096)` whe
 Retain each returned chunk before the next read. On failure, preserve prior chunks and any `exception.partial`, merging them without duplication. Record exact received bytes, known status/headers, timing and the error; enforce the existing total deadline and reject incomplete responses.
 
 Do not fall back to an all-or-nothing buffered read that can hide a received prefix on timeout. No new scenario, framework or scope is introduced.
+
+Public Mini-C clarification: after a PTY exception, independently attempt a bounded drain of available terminal stdout after child stop/reap and before closing the descriptor. Preserve queued bytes plus EOF, read-error and elapsed-time facts alongside collected stderr.
+
+Treat PTY `EIO` as EOF where applicable. Drain failure must not skip remaining cleanup or replace the original exception. Existing deadlines, 17 observations and scope remain unchanged; no new scenario or framework is required.
