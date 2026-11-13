@@ -91,6 +91,21 @@
         "auth-login-method-empty"
       ],
       "scope": "Accepted runtime login-V + two source-equivalent sole-method variants; no parameterpromotion"
+    },
+    {
+      "resolution": {
+        "path": "specs/rust-m0r1-auth-route-login-u-qualification.json",
+        "sha256": "44e8c530165415aa88126c67b0236d1b868a020458f2527e9c9d5425931c468a"
+      },
+      "review": {
+        "path": "specs/evidence/rust-m0r1-option-auth-mcp/login-u/review1.json",
+        "sha256": "45d1cee3a06c39640f355bd653f3c5d249fe8fb92c5cd984482457a0199c52c3"
+      },
+      "covered_case_ids": [
+        "auth-login-connection-explicit-false",
+        "auth-login-connection-negated"
+      ],
+      "scope": "Accepted actualexplicitfalse Ulogin; relatednegation via establishedbranch equivalence"
     }
   ],
   "effective_open_questions": {
@@ -98,12 +113,8 @@
     "auth-login-connection-standalone": [
       "Q-route"
     ],
-    "auth-login-connection-explicit-false": [
-      "Q-route"
-    ],
-    "auth-login-connection-negated": [
-      "Q-route"
-    ],
+    "auth-login-connection-explicit-false": [],
+    "auth-login-connection-negated": [],
     "auth-login-connection-empty-server": [],
     "auth-login-connection-missing-server": [],
     "auth-login-connection-conflict": [],
@@ -201,18 +212,18 @@
     "cases": 80,
     "source_contract_no_new_run_proposed": 58,
     "accepted_exact_reuse": 8,
-    "runtime_question_cases": 11,
+    "runtime_question_cases": 9,
     "remaining_question_groups": 1,
-    "new_Original_executions": 1,
+    "new_Original_executions": 2,
     "parameter_promotions": 8,
-    "route_mutation_observation_groups": 8,
-    "accepted_new_observation_cases": 3,
-    "actual_new_target_cases": 1,
-    "source_equivalent_related_cases": 2,
+    "route_mutation_observation_groups": 7,
+    "accepted_new_observation_cases": 5,
+    "actual_new_target_cases": 2,
+    "source_equivalent_related_cases": 3,
     "execution_count_unit": "target CLI invocations; support server launches counted separately",
-    "support_original_server_launches": 4
+    "support_original_server_launches": 7
   },
-  "next": "Observe login-U (explicit serverU with false/negated equivalence), then remaining7mutationgroups;11casequestions remain. Preserve successful login-V capture; no repeatOriginal for its methodvariants. No parameterpromotion until dedicated coverage audit.",
+  "next": "Observe login-private, then logout/switch eachV/U/private;9casequestions in7groups. Preserve accepted loginV/U observations; no automatic parameterpromotion.",
   "accepted_parameter_groups": [
     {
       "qualification": {
@@ -246,14 +257,6 @@
         "auth-login-connection-standalone"
       ],
       "representative": "auth-login-connection-standalone"
-    },
-    {
-      "id": "mutation-isolation-login-U",
-      "covers": [
-        "auth-login-connection-explicit-false",
-        "auth-login-connection-negated"
-      ],
-      "representative": "auth-login-connection-explicit-false"
     },
     {
       "id": "mutation-isolation-logout-V",
