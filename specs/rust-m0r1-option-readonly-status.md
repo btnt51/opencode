@@ -79,3 +79,11 @@ Canonical `bun run check` изcontinuationroot реально завершилс
 Всеfailedr1–r4logs/sourcehashes сохранены. После двухfailedcorrectionrounds аналитик перепроверилpubliccontract: exact IDs сcolons иdisposition-specificprovenance. Данные/CLIне перезапускались иfrozenbundleне менялся. r5принялpositiveпервым, затемsharedvalidatorотклонилcoherentlyreboundnegativecopies поintendedguards.
 
 Следующийgate — readonly reviewer пообоимbriefsv1.0.5/clarifications/finaldiff. Пока23parameterverdicts/active969casematrix не повышены, M0:28/65/matrix846accepted123missing. БолееширокийM0.29/обаprofiles/native/wholecommands остаютсяpartial.
+
+## First affected review — CHANGES_REQUIRED
+
+Reviewer проверил именноsourceSHA c3098f5fa05b942c44ddfd33035b66b9e90b1cbad2990e8a260f9a7606830632 иactual30/30PASS, но вернул6P2 к test-owned validator: полные atom/crossconstraint привязки, реальные semantic/rendered outputs, полнота selection proof, независимые preservation/phase baselines, lifecycle/ownership и archive bytes/types/allowlist. Rootartifact defect не подтверждён. Предыдущий30PASS остаётся историческим фактом, не достаточной qualification. Никакие23records не повышены.
+
+Analyst преобразовал review в pairedPUBLICbriefv1.0.6 с observablecounterexamples/intendedguards; rawreviewdiagnosis/linenumbers/privatehelpercontext не передавались cleanTester. OneconsolidatedAST-only correction: revisedplan/public-inputquestions first, Rootapproval thenwriter. Если нужного public baseline/provenanceнет, вопрос передаётся analyst/Rootcuration; privateSources testerне открывает. Приложения/CLI не перезапускаются, frozenv1не переписывается. СледующийactualRootsuite/review толькопослеownerready. CanonicalBun ужеPASS, productionTSне менялся.
+
+Analyst подтвердил final phase-separated qualification: immutable aggregate-v1 со старым partialcapture-verdict остаётся неизменным; новыйfinalacceptance report обязан связать exactv1hash/coverage/oracles/актуальныеchecks/reviewCLEAR, затем разрешено ровно23live rowpromotions. Покаэтоусловныйнеприменённыйcandidate846→869,123→100,total969; M0:28/65, broaderparent/profiles/nativepartial.

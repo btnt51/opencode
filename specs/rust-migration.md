@@ -598,3 +598,5 @@ M0.29.b: завершены все96новыхOriginalcaptures(MO9/RE9/SL17/AU10
 M0.29.b: frozenaggregate105rows/76variants/127atoms готов, publicarchive25members проверен, cleanAST-onlytester пишетsharedvalidator; formaltests/reviewer ещёpending. CanonicalBuncheckexit0/35cachedtypechecks. [Gate status](rust-m0r1-option-readonly-status.md). Acceptanceпока0; M0:28/65/matrix846/969не изменены.
 
 M0.29.b: Rootsharedvalidator30/30PASS (exactsourcehash+frozenbundlebindings), canonicalBunPASS. [Gate status](rust-m0r1-option-readonly-status.md). Readonlyreviewerещёpending; no23recordpromotionyet, M0:28/65/matrix846/969.
+
+M0.29.b: firstreviewCHANGES_REQUIRED(6P2test-owned semanticcoverage), несмотрянаhistorical30/30PASS; pairedpublicv1.0.6correctionstarted, no23recordpromotion. [Gate](rust-m0r1-option-readonly-status.md). M0:28/65/matrix846/969 сохраняются.
