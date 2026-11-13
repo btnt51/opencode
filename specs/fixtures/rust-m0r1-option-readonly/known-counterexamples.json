@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "task": "M0.29.b",
+  "source": {
+    "path": "/home/btnt51/ai/opencode/specs/rust-m0r1-models-qualification.json",
+    "bytes": 5359,
+    "sha256": "ebc953ab291676e5d997da335526fa2d1b4d2b20a584df5cc4900f82729b277e",
+    "opaque": true
+  },
+  "functional_verdicts": [
+    {
+      "case": "STANDALONE",
+      "reference_requirement": "MODELS03",
+      "functional_pass": false,
+      "target_requirement": "MODELS06",
+      "target_owner": "M6.12",
+      "target_status": "open",
+      "known_source_counterexample_preserved": true
+    }
+  ],
+  "target_obligations": {
+    "MODELS06": {
+      "owner_task": "M6.12",
+      "accepted": false,
+      "criterion": "Configured standalone always lists complete sorted catalog without private endpoint discovery",
+      "counterexample_preserved": true
+    }
+  },
+  "scope": "Retain qualified MODELS06/M6.12 cold-standalone counterexample; never claim native or whole-command parity"
+}

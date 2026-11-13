@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "task": "M0.29.b",
+  "contract_version": "1.0.3",
+  "phase": "after_all_base104_rows",
+  "setup_kind": "explicit public import, never read-side-effect",
+  "base_records_preserved": 6,
+  "additional_records": [
+    {
+      "name": "probe_d",
+      "project": "A",
+      "at": "PROBE_TODAY",
+      "model": "d",
+      "K": 6,
+      "tools": [
+        {
+          "name": "delta",
+          "status": "completed",
+          "duration": 100
+        },
+        {
+          "name": "delta",
+          "status": "completed",
+          "duration": 100
+        },
+        {
+          "name": "delta",
+          "status": "completed",
+          "duration": 100
+        },
+        {
+          "name": "delta",
+          "status": "completed",
+          "duration": 100
+        }
+      ]
+    },
+    {
+      "name": "probe_e",
+      "project": "A",
+      "at": "PROBE_TODAY",
+      "model": "e",
+      "K": 7,
+      "tools": [
+        {
+          "name": "epsilon",
+          "status": "completed",
+          "duration": 200
+        },
+        {
+          "name": "epsilon",
+          "status": "completed",
+          "duration": 200
+        },
+        {
+          "name": "epsilon",
+          "status": "completed",
+          "duration": 200
+        },
+        {
+          "name": "epsilon",
+          "status": "completed",
+          "duration": 200
+        },
+        {
+          "name": "epsilon",
+          "status": "completed",
+          "duration": 200
+        }
+      ]
+    },
+    {
+      "name": "probe_f",
+      "project": "A",
+      "at": "PROBE_TODAY",
+      "model": "f",
+      "K": 8,
+      "tools": [
+        {
+          "name": "zeta",
+          "status": "completed",
+          "duration": 300
+        },
+        {
+          "name": "zeta",
+          "status": "completed",
+          "duration": 300
+        },
+        {
+          "name": "zeta",
+          "status": "completed",
+          "duration": 300
+        },
+        {
+          "name": "zeta",
+          "status": "completed",
+          "duration": 300
+        },
+        {
+          "name": "zeta",
+          "status": "completed",
+          "duration": 300
+        },
+        {
+          "name": "zeta",
+          "status": "completed",
+          "duration": 300
+        }
+      ]
+    }
+  ],
+  "total_records_after_setup": 9,
+  "unique_ids": "ses_stats_probe_d/e/f",
+  "time_rule": "PROBE_TODAY=M+2ms, same frozen UTC D; assistant/tool offsets from unchanged declared templates",
+  "case": {
+    "id": "ST-LIMIT-DEFAULT-PROBE",
+    "argv_template": [
+      "stats",
+      "--server",
+      "$U",
+      "--all",
+      "--full"
+    ]
+  },
+  "expected": {
+    "model_ranking": [
+      "z",
+      "f",
+      "e",
+      "d",
+      "c",
+      "a",
+      "b"
+    ],
+    "tool_ranking": [
+      "zeta",
+      "epsilon",
+      "delta",
+      "alpha",
+      "beta",
+      "gamma"
+    ],
+    "shown_models": 5,
+    "shown_tools": 5,
+    "omitted_models": 2,
+    "omitted_tools": 1,
+    "all_eligible_model_K_sum": 42,
+    "tool_totals": {
+      "calls": 21,
+      "succeeded": 19,
+      "failed": 1,
+      "unfinished": 1
+    }
+  },
+  "literal_payloads_and_canonical_identities_frozen": false,
+  "runtime_executions": 0
+}

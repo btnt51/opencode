@@ -1,0 +1,777 @@
+{
+  "schema_version": 1,
+  "task": "M0.29.b",
+  "source": {
+    "archive": {
+      "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-stats/public-observations.tar.gz",
+      "bytes": 194252,
+      "sha256": "706b3b8d08addf85043160656cd34d4ca61dbab9d08d372612672c8acefde895"
+    },
+    "manifest": {
+      "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-stats/manifest.json",
+      "bytes": 42347,
+      "sha256": "49918e07f406645932efc50ea20632c5b639b900224c271932e7e73782a747ec"
+    },
+    "qualification": {
+      "path": "/home/btnt51/ai/opencode/specs/rust-m0r1-stats-qualification.json",
+      "bytes": 9474,
+      "sha256": "b2c4ca57f3d50ef5d31e591ff518e6ce5212d22183150b802ba168865d511ecd"
+    },
+    "qualification_opaque": true,
+    "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "member": "m0r1-stats-v107-r4/public-projections/executed-public-fixture.json",
+    "member_sha256": "04fe0a5dcb264e433a473f15a72bb862a97b5d288f5cb5795f4ff9b48648b572",
+    "member_bytes": 15820,
+    "member_policy": "Only this public observation JSON member, never code/private archive members"
+  },
+  "recipe": {
+    "task": "M0.20",
+    "version": "1.0.1",
+    "calendar": {
+      "timezone": "UTC",
+      "D": "one recorded current UTC day",
+      "Y": "D year",
+      "M": "D UTC midnight epoch milliseconds",
+      "J": "January 1 of Y UTC milliseconds",
+      "preconditions": [
+        "D later than January 2",
+        "same UTC day before and after entire execution"
+      ],
+      "times": {
+        "OLD": "J-1",
+        "EDGE": "M-1",
+        "TODAY": "M",
+        "LATE": "M+1",
+        "FUTURE": "January 1 of Y+1 UTC milliseconds"
+      },
+      "range_rules": {
+        "default": [
+          "J",
+          "command N+1"
+        ],
+        "days_0": [
+          "M",
+          "command N+1"
+        ],
+        "year_previous": [
+          "January 1 of Y-1 UTC",
+          "J"
+        ],
+        "all": [
+          "earliest eligible message time (OLD for seeded corpus)",
+          "command N+1"
+        ]
+      },
+      "range_semantics": "inclusive from, exclusive to; filter message time.created, not assistant completion; bound dynamic N+1 against actual command before/after wall-clock observations"
+    },
+    "projects": [
+      {
+        "key": "A",
+        "directory": "inner.bootstrap",
+        "marker": "STATS_PROJECT_A"
+      },
+      {
+        "key": "B",
+        "directory": "inner.root/outside",
+        "marker": "STATS_PROJECT_B"
+      }
+    ],
+    "git_setup": {
+      "branch": "v2",
+      "identity": {
+        "name": "StatsFixture",
+        "email": "stats@example.invalid"
+      },
+      "operations": [
+        "git init -b v2",
+        "write distinct marker file",
+        "git add only owned marker",
+        "git -c user.name=StatsFixture -c user.email=stats@example.invalid -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -m STATS_PROJECT_NAME"
+      ],
+      "global_changes": false,
+      "public_location_get": "/api/location?location[directory]=ABS_DESTINATION",
+      "response": "unwrapped {directory,project:{id,...},...}; A/B project.id must differ"
+    },
+    "import": {
+      "template_create": {
+        "path": "/api/session",
+        "method": "POST",
+        "body": {
+          "private_bytes": 81,
+          "private_sha256": "9f12f87e57473ff687b815afd504bdbf89f10e4f5fb7181b37c93cd73fc4a996"
+        }
+      },
+      "export_get": "/api/experimental/session/ID/export",
+      "template_export": "{data:{info:COMPLETE_SESSION_INFO,messages:[]}}",
+      "info_rule": "clone complete genuine project template info unchanged except id=ses_stats_NAME and title=STATS_NAME; do not align info timestamps to message times",
+      "id_template": "ses_stats_{name}",
+      "assert_ids_absent_before_import": true,
+      "path": "/api/experimental/session/import",
+      "method": "POST",
+      "body_template": {
+        "info": "COMPLETE_CLONED_INFO_OBJECT",
+        "messages": {
+          "private_bytes": 20,
+          "private_sha256": "7b4dc67efc05d3c301b697918e697697f1df77bc0aa1ad2178c4bbe349df18b6"
+        },
+        "location": {
+          "directory": "ABS_DESTINATION"
+        }
+      },
+      "success_status": 200,
+      "readback_rule": "export every imported session; retain all submitted message/tool fields including usage/model/tokens/cost/time; fail if normalization changes usage, never adjust numeric oracle opportunistically"
+    },
+    "message_templates": {
+      "user": {
+        "id": "msg_stats_NAME_u",
+        "type": "user",
+        "time": {
+          "created": "T"
+        },
+        "text": "STATS_NAME"
+      },
+      "assistant": {
+        "id": "msg_stats_NAME_a",
+        "type": "assistant",
+        "agent": "stats-fixture",
+        "model": {
+          "providerID": "stats",
+          "id": "MODEL"
+        },
+        "time": {
+          "created": "T",
+          "completed": "T+1000"
+        },
+        "content": "TOOLS_ARRAY",
+        "finish": "stop",
+        "tokens": {
+          "input": "10*K",
+          "output": "2*K",
+          "reasoning": "K",
+          "cache": {
+            "read": "3*K",
+            "write": "4*K"
+          }
+        },
+        "cost": "K"
+      }
+    },
+    "tool_templates": {
+      "completed": {
+        "type": "tool",
+        "id": "tool_NAME_N",
+        "name": "TOOL_NAME",
+        "state": {
+          "status": "completed",
+          "input": {},
+          "content": [
+            {
+              "type": "text",
+              "text": "fixture"
+            }
+          ]
+        },
+        "time": {
+          "created": "T",
+          "ran": "T",
+          "completed": "T+DURATION"
+        }
+      },
+      "error": {
+        "type": "tool",
+        "id": "tool_NAME_N",
+        "name": "TOOL_NAME",
+        "state": {
+          "status": "error",
+          "input": {},
+          "error": {
+            "type": "fixture",
+            "message": "STATS_ERROR"
+          }
+        },
+        "time": {
+          "created": "T",
+          "ran": "T",
+          "completed": "T+DURATION"
+        }
+      },
+      "running": {
+        "type": "tool",
+        "id": "tool_NAME_N",
+        "name": "TOOL_NAME",
+        "state": {
+          "status": "running",
+          "input": {},
+          "metadata": {}
+        },
+        "time": {
+          "created": "T",
+          "ran": "T"
+        }
+      }
+    },
+    "records": [
+      {
+        "name": "old",
+        "project": "A",
+        "at": "OLD",
+        "model": "c",
+        "K": 5,
+        "tools": [
+          {
+            "name": "gamma",
+            "status": "running"
+          }
+        ]
+      },
+      {
+        "name": "edge",
+        "project": "A",
+        "at": "EDGE",
+        "model": "a",
+        "K": 1,
+        "tools": [
+          {
+            "name": "alpha",
+            "status": "completed",
+            "duration": 100
+          }
+        ]
+      },
+      {
+        "name": "today",
+        "project": "A",
+        "at": "TODAY",
+        "model": "b",
+        "K": 2,
+        "tools": [
+          {
+            "name": "alpha",
+            "status": "completed",
+            "duration": 200
+          },
+          {
+            "name": "beta",
+            "status": "error",
+            "duration": 300
+          }
+        ]
+      },
+      {
+        "name": "late",
+        "project": "A",
+        "at": "LATE",
+        "model": "a",
+        "K": 3,
+        "tools": [
+          {
+            "name": "alpha",
+            "status": "completed",
+            "duration": 400
+          }
+        ]
+      },
+      {
+        "name": "outside",
+        "project": "B",
+        "at": "TODAY",
+        "model": "z",
+        "K": 10,
+        "tools": [
+          {
+            "name": "beta",
+            "status": "completed",
+            "duration": 500
+          }
+        ]
+      },
+      {
+        "name": "future",
+        "project": "A",
+        "at": "FUTURE",
+        "model": "future",
+        "K": 100,
+        "tools": [
+          {
+            "name": "alpha",
+            "status": "completed",
+            "duration": 999
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "name": "EMPTY",
+        "argv_suffix": [
+          "stats",
+          "--server",
+          "$U"
+        ],
+        "selection": "empty",
+        "json": false,
+        "cwd": "A",
+        "phase": "before imports",
+        "extra_env": {
+          "OPENCODE_PASSWORD": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        }
+      },
+      {
+        "name": "CURRENT",
+        "argv_suffix": [
+          "stats",
+          "--server",
+          "$U",
+          "--json"
+        ],
+        "selection": "current",
+        "json": true,
+        "cwd": "A",
+        "phase": "after verified imports",
+        "extra_env": {
+          "OPENCODE_PASSWORD": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        }
+      },
+      {
+        "name": "TODAY",
+        "argv_suffix": [
+          "stats",
+          "--server",
+          "$U",
+          "--days",
+          "0",
+          "--json"
+        ],
+        "selection": "today",
+        "json": true,
+        "cwd": "A",
+        "phase": "after verified imports",
+        "extra_env": {
+          "OPENCODE_PASSWORD": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        }
+      },
+      {
+        "name": "YEAR_PROJECT",
+        "argv_suffix": [
+          "stats",
+          "--server",
+          "$U",
+          "--year",
+          "$Y_MINUS_1",
+          "--project",
+          ".",
+          "--json"
+        ],
+        "selection": "previous_A",
+        "json": true,
+        "cwd": "A",
+        "phase": "after verified imports",
+        "extra_env": {
+          "OPENCODE_PASSWORD": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        }
+      },
+      {
+        "name": "ALL_PROJECT",
+        "argv_suffix": [
+          "stats",
+          "--server",
+          "$U",
+          "--all",
+          "--project",
+          "$A_ID",
+          "--json"
+        ],
+        "selection": "all_A",
+        "json": true,
+        "cwd": "A",
+        "phase": "after verified imports",
+        "extra_env": {
+          "OPENCODE_PASSWORD": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        }
+      },
+      {
+        "name": "MODELS",
+        "argv_suffix": [
+          "stats",
+          "--server",
+          "$U",
+          "--all",
+          "--models"
+        ],
+        "selection": "all_both",
+        "json": false,
+        "cwd": "A",
+        "phase": "after verified imports",
+        "extra_env": {
+          "OPENCODE_PASSWORD": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        }
+      },
+      {
+        "name": "TOOLS",
+        "argv_suffix": [
+          "stats",
+          "--server",
+          "$U",
+          "--all",
+          "--tools"
+        ],
+        "selection": "all_both",
+        "json": false,
+        "cwd": "A",
+        "phase": "after verified imports",
+        "extra_env": {
+          "OPENCODE_PASSWORD": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        }
+      },
+      {
+        "name": "COST",
+        "argv_suffix": [
+          "stats",
+          "--server",
+          "$U",
+          "--all",
+          "--cost"
+        ],
+        "selection": "all_both",
+        "json": false,
+        "cwd": "A",
+        "phase": "after verified imports",
+        "extra_env": {
+          "OPENCODE_PASSWORD": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        }
+      },
+      {
+        "name": "FULL_LIMIT",
+        "argv_suffix": [
+          "stats",
+          "--server",
+          "$U",
+          "--all",
+          "--full",
+          "--limit",
+          "1"
+        ],
+        "selection": "all_both",
+        "json": false,
+        "cwd": "A",
+        "phase": "after verified imports",
+        "extra_env": {
+          "OPENCODE_PASSWORD": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        }
+      },
+      {
+        "name": "REFUSED",
+        "argv_suffix": [
+          "stats",
+          "--server",
+          "$REFUSED_URL"
+        ],
+        "selection": null,
+        "json": false,
+        "cwd": "A",
+        "phase": "after verified imports",
+        "extra_env": {
+          "OPENCODE_PASSWORD": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "current": {
+        "sessions": 4,
+        "prompts": 4,
+        "steps": 4,
+        "subagents": 0,
+        "cost": 16,
+        "tokens": {
+          "input": 160,
+          "output": 32,
+          "reasoning": 16,
+          "cache": {
+            "read": 48,
+            "write": 64
+          }
+        },
+        "token_sum": 320,
+        "activeDays": 2,
+        "streak": 2
+      },
+      "today": {
+        "sessions": 3,
+        "prompts": 3,
+        "steps": 3,
+        "subagents": 0,
+        "cost": 15,
+        "tokens": {
+          "input": 150,
+          "output": 30,
+          "reasoning": 15,
+          "cache": {
+            "read": 45,
+            "write": 60
+          }
+        },
+        "token_sum": 300,
+        "activeDays": 1,
+        "streak": 1
+      },
+      "previous_A": {
+        "sessions": 1,
+        "prompts": 1,
+        "steps": 1,
+        "subagents": 0,
+        "cost": 5,
+        "tokens": {
+          "input": 50,
+          "output": 10,
+          "reasoning": 5,
+          "cache": {
+            "read": 15,
+            "write": 20
+          }
+        },
+        "token_sum": 100,
+        "activeDays": 1,
+        "streak": 1
+      },
+      "all_A": {
+        "sessions": 4,
+        "prompts": 4,
+        "steps": 4,
+        "subagents": 0,
+        "cost": 11,
+        "tokens": {
+          "input": 110,
+          "output": 22,
+          "reasoning": 11,
+          "cache": {
+            "read": 33,
+            "write": 44
+          }
+        },
+        "token_sum": 220,
+        "activeDays": 3,
+        "streak": 2
+      },
+      "all_both": {
+        "sessions": 5,
+        "prompts": 5,
+        "steps": 5,
+        "subagents": 0,
+        "cost": 21,
+        "tokens": {
+          "input": 210,
+          "output": 42,
+          "reasoning": 21,
+          "cache": {
+            "read": 63,
+            "write": 84
+          }
+        },
+        "token_sum": 420,
+        "activeDays": 3,
+        "streak": 2
+      }
+    },
+    "empty": {
+      "sessions": 0,
+      "subagents": 0,
+      "prompts": 0,
+      "steps": 0,
+      "cost": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    "all_models_order": [
+      {
+        "id": "z",
+        "token_sum": 200
+      },
+      {
+        "id": "c",
+        "token_sum": 100
+      },
+      {
+        "id": "a",
+        "token_sum": 80
+      },
+      {
+        "id": "b",
+        "token_sum": 40
+      }
+    ],
+    "tools_schema": {
+      "none": {
+        "mode": "none"
+      },
+      "summary": {
+        "mode": "summary",
+        "totals": "COUNTS"
+      },
+      "detail": {
+        "mode": "detail",
+        "totals": "COUNTS",
+        "usage": "ORDERED_USAGE_ARRAY"
+      },
+      "usage_fields": [
+        "name",
+        "calls",
+        "succeeded",
+        "failed",
+        "unfinished",
+        "durationP50?"
+      ],
+      "json_mode": "detail",
+      "models_cost_text": "tool totals optional",
+      "tools_full_text": "detail required"
+    },
+    "all_tools": {
+      "totals": {
+        "calls": 6,
+        "succeeded": 4,
+        "failed": 1,
+        "unfinished": 1
+      },
+      "usage": [
+        {
+          "name": "alpha",
+          "calls": 3,
+          "succeeded": 3,
+          "failed": 0,
+          "unfinished": 0,
+          "durationP50": 200
+        },
+        {
+          "name": "beta",
+          "calls": 2,
+          "succeeded": 1,
+          "failed": 1,
+          "unfinished": 0,
+          "durationP50": 400
+        },
+        {
+          "name": "gamma",
+          "calls": 1,
+          "succeeded": 0,
+          "failed": 0,
+          "unfinished": 1
+        }
+      ]
+    },
+    "today_tools": {
+      "calls": 4,
+      "succeeded": 3,
+      "failed": 1,
+      "unfinished": 0
+    },
+    "full_limit": {
+      "limit": 1,
+      "model": "z",
+      "tool": "alpha",
+      "omitted_models": 3,
+      "omitted_tools": 2
+    },
+    "activity": {
+      "current": [
+        {
+          "date": "yesterday UTC",
+          "steps": 1
+        },
+        {
+          "date": "D",
+          "steps": 3
+        }
+      ],
+      "today": [
+        {
+          "date": "D",
+          "steps": 3
+        }
+      ],
+      "all_both": [
+        {
+          "date": "OLD UTC day",
+          "steps": 1
+        },
+        {
+          "date": "yesterday UTC",
+          "steps": 1
+        },
+        {
+          "date": "D",
+          "steps": 3
+        }
+      ],
+      "all_A": [
+        {
+          "date": "OLD UTC day",
+          "steps": 1
+        },
+        {
+          "date": "yesterday UTC",
+          "steps": 1
+        },
+        {
+          "date": "D",
+          "steps": 2
+        }
+      ],
+      "previous_A": [
+        {
+          "date": "OLD UTC day",
+          "steps": 1
+        }
+      ]
+    },
+    "scope": {
+      "inference": false,
+      "external_endpoints": false,
+      "private_DB_or_schema_access": false,
+      "standalone_accepted": false,
+      "parameter_residual_owner": "M0.29",
+      "capture_pending": [
+        "exact JSON serialization",
+        "calendar/details text",
+        "refused streams"
+      ]
+    }
+  },
+  "scope": "Accepted public six-record/two-project arithmetic recipe; new own identities/canonical import metadata still require runtime qualification",
+  "runtime_executions": 0
+}
