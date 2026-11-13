@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **831**
-- missing_cases: **138**
+- accepted_cases: **838**
+- missing_cases: **131**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -33,10 +33,10 @@
 | `cli:auth/login` | 2 | 54 scoped references | M0.29 parameters; M0.32/.36 provider/platform; native open |
 | `cli:auth/logout` | 1 | 12 scoped references | M0.29 parameters; M0.32/.36 provider/platform; native open |
 | `cli:auth/switch` | 1 | 16 scoped references | M0.29 parameters; M0.32/.36 provider/platform; native open |
-| `cli:debug` | 1 | 1 | M0.27 |
-| `cli:debug/agents` | 1 | 51 | M0.27 |
-| `cli:debug/config` | 1 | 34 | M0.27 |
-| `cli:debug/paths` | 2 | 31 | M0.27 |
+| `cli:debug` | 0 |1 + residual reference | channel/platform/native breadth outside this reference |
+| `cli:debug/agents` | 0 |51 + residual reference | channel/platform/native breadth outside this reference |
+| `cli:debug/config` | 0 |34 + residual reference | channel/platform/native breadth outside this reference |
+| `cli:debug/paths` | 0 |31 + residual reference | channel/platform/native breadth outside this reference |
 | `cli:mcp` | 1 | 0 | M0.29 |
 | `cli:mcp/add` | 4 | 5 scoped groups /12 calls | M0.29 parameter variants; M0.30/.36 platform completeness; M6.12 Rust parity |
 | `cli:mcp/auth` | 2 | 3 scoped OAuth branches | M0.29 name variants; M0.38 HTTP/cancel; M5.16 Rust parity |
@@ -196,3 +196,7 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 ## M0.26 — remote plugin reference
 
 [Акт](rust-m0r1-plugin-remote-status.md):20 Original captures,42APIHTTP,81registry/GitHTTP,6transitions;26mandatory independent identities и70physicalchecks. Четыре handler residuals и remote profile приняты; три parameter residuals остаются missing M0.29 с original_owner_task:M0.26. Все969 IDs/operations/variants сохранены, матрица831/138. 503 сохраняет прежний CLI current-status;404 missingadd даётexit1. Whole/native/platform/TLS/auth compatibility не заявлена.
+
+## M0.27 — debug/config/environment residual reference
+
+[Акт](rust-m0r1-debug-residual-status.md):6 selected Original captures, accepted state/debug/startup/root scope bindings. D02 сохраняет exact literal __invalid__; F01/F02 фактически читают XDG; T01/T02 показывают upward/explicit агентов в настоящем TUI. Семь residual records приняты, все969 IDs/operations/variants сохранены;838/131. Channel M0.28, platform M0.36 и whole/native flags не расширены. Первые T failures сохранены и исключены.
