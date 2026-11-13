@@ -590,3 +590,5 @@ M0.29.b runtime checkpoint:9/96новых Original CLI captures (`models`) вы�
 M0.29.b: добавлены9Original `reload` captures с повторной активацией U/V после каждого target. Всего18/96новых executions,78остаются; acceptance0/M0:28/65. [Capture ledger](rust-m0r1-option-readonly-status.md).
 
 M0.29.b: добавлены17Original `session list` captures, подтвержденыdefault100/n1/first-value repeat и сохранность106сессий. Всего35/96новых executions,61остаются; acceptance0/M0:28/65. [Ledger](rust-m0r1-option-readonly-status.md).
+
+M0.29.b: добавлены10Original `auth list` captures с U2/V1/S1credential fixtures, actual401 и сохранностьюcanonicalaccounts. Setup-onlypairedv1.0.4развёл fixture/proxy ports; неудачные0targetattempts сохранены. Всего45/96новых executions; осталось51(`stats`), acceptance0/M0:28/65. [Ledger](rust-m0r1-option-readonly-status.md).

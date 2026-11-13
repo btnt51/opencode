@@ -36,3 +36,11 @@ Add ST-LIMIT-DEFAULT-PROBE afterP: stats --server U --all --full (nolimit).105pl
 ## Paired admission clarification v1.0.3 — fixed reuse classification
 
 Analyst admitted9exact-purpose reuse rows: CON-AU-REFUSED,AU-F-json,AU-C07,SL-N-maxCount-zero,ST-N-limit-zero,ST-N-days-negative,SL-F-json,SL-N-maxCount-one,ST-N-days-zero. Remaining96execute,105IDs/76variants preserved. Actualreuseoriginalargv/env/cwd/provenance retained; legacyunknowncwd null+qualifiednamespaceRef. AU-C07 mutualexclusiononly; JSONexplicitchoice; maxCount1 under>1sessions; days0originalUTCtoday—notnewU/date. All5proxy401/newU-V/seededboolean-calendar execute. Classificationfrozen;runtime_readyfalse until literalfixture/supportschema freeze.
+
+## Paired setup clarification v1.0.4 — derived auth fixture ports
+
+Analyst root-problem recheck: failed AU preparations r1/r2 performed0targetCLI calls; preserve both failed attempts and complete cleanup evidence. These are fixture setup failures, not parameter results. Full105plannedrows/23records/76variants,10newAUtargets and9accepted reuse remain unchanged. Existing frozen1.0.3mask and captures retain their historical versions/bytes.
+
+Only copied opaque owned-auth fixture port literals may be remapped: U49710,V49711,standalone49712. Target endpoints remain U49375/proxy49378/V49376. Preserve original fixture bytes. Before any application, freeze each copy's originalSHA, exact literal-port substitution rule, replacement count, resulting bytes/SHA; do not describe derived copies as byte-identical accepted fixtures. Apply only to declared private fixture files. Account/method semantics, CLIargv and expected public projections stay unchanged.
+
+Stop standalone seed fixture before private child; prove old listener released and new child's ownership. Tester receives only public derived-manifest descriptors and setup contract; private fixture code/payloads stay opaque. Root owns operator/setup/evidence. No Original production or test edits are authorized by this clarification.
