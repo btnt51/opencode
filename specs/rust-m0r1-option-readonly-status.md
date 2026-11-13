@@ -1,6 +1,6 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: historical43/43PASS сохранён; текущий57-test checkpoint149134bytes не прошёл setup (unit21FAIL/0tests). Mandatory recheck v1.0.18 установил cross-parameter fact-source error и уточнил qualified descriptor-only reuse. Исправление ещё впереди; старое окно20 HOLD, новое22 не активировано. Принято0из23parameter records; M0—28/65.
+Статус: source checkpoint57741c00dc не прошёл setup (unit21FAIL/0tests). Independent v118 fixes сохранены в C:63метода/ASTPASS. Историческое101→100доказательство найдено, опубликовано отдельно по парному v1.0.19; Root input/archive auditPASS. Main интегрирует proof/negativecases, общее исполнение/review ещёpending. Новое окно22 не активировано. Принято0из23parameter records; M0—28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
@@ -177,3 +177,12 @@ Raw review/line numbers сохранены только у Root/аналитик
 The omitted-json predicate already designates ST-B-all-T, stats-captures-v1.json#/captures/8; [paired public v117 clarification](rust-m0r1-option-readonly-tester-amendment-v117.md) required no frozen-data changes or new captures. [Unit20](evidence/rust-m0r1-option-readonly/public-unit-r20-result.json) failed before tests on auth default-format facts; declared public_stdout/stream decoding was corrected. [Unit21](evidence/rust-m0r1-option-readonly/public-unit-r21-result.json) again failed before tests on omitted max-count. Both actual runs recorded0tests and stable source pairs.
 
 The [v118 implementation](rust-m0r1-option-readonly-implementation-amendment-v118.md) and [public tester clarification](rust-m0r1-option-readonly-tester-amendment-v118.md) fix the precise issue: each option fact uses its OWN declaration, and historical eligibility uses its ORIGINAL qualified fixture. Approved descriptor-only parser/stats evidence retains its original proof form. All57checks/150predicates remain; checker correction, execution and review are still pending. This source checkpoint is unqualified, not a record promotion.
+
+
+### v1.0.19 historical default-limit proof publication
+
+[Public proof](fixtures/rust-m0r1-option-readonly/qualified-session-default-proof-v1.json) carries exact historical HTTP body and explicit101 stdout; omitted100 stdout remains the original accepted binding literal. IDs are independently derivable from source bytes. Original archive/member hashes, successful lifecycle, selected-project query and order relations were verified; no new application execution occurred.
+
+[Additive input amendment](fixtures/rust-m0r1-option-readonly/public-input-amendment-v1.json) and [operationv4](fixtures/rust-m0r1-option-readonly/public-bundle-operation-v4.json) bind the subset without rewriting any oldv1/v3 input. [Root curation audit](evidence/rust-m0r1-option-readonly/historical-session-default-curation-v119.json) and [input/archive audit](evidence/rust-m0r1-option-readonly/final-input-audit-v119.json) PASS:63uniqueRef artifacts/3436claims/25unchangedarchive members, historicalinventory101/explicit101/omitted100. These are byte/input gates, not behavioral-validator acceptance.
+
+Paired [implementation](rust-m0r1-option-readonly-implementation-amendment-v119.md) and [public tester](rust-m0r1-option-readonly-tester-amendment-v119.md) describe exact schema, byte-derived relationships and coherent negative cases. Main integration plan approved for owned writes/AST, preserving all63currentmethods/150predicates/helperboundary. Window22 requires a final stable handoff and Root GO; qualification/23recordpromotion stillpending.
