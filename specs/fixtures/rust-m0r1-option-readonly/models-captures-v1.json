@@ -1,0 +1,2251 @@
+{
+  "schema_version": 1,
+  "task": "M0.29.b",
+  "contract_version": "1.0.3",
+  "owner": "models",
+  "parent_plan": {
+    "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/execution-mask.json",
+    "bytes": 74130,
+    "sha256": "c090ac69ab1649b400e972de977fdec43836da8c4237f048c584476e40d68147",
+    "opaque": false
+  },
+  "frozen_slice": {
+    "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-readonly-models-v103-r2/runtime-fixture.json",
+    "bytes": 18944,
+    "sha256": "33c7c371c15a217cb9828742c32ade01db426b1e33626e49b8f8bfc6a2586e06",
+    "opaque": true
+  },
+  "expected_capture_ids": [
+    "MO-C01",
+    "MO-C02",
+    "MO-C03",
+    "MO-C04",
+    "MO-C05",
+    "MO-C06",
+    "MO-C07",
+    "MO-C08",
+    "CON-MO-401"
+  ],
+  "attempts": [
+    {
+      "id": "models-r1",
+      "status": "failed",
+      "target_executions": 0,
+      "reason": "Root readiness used nonexistent /api/health; controlled interrupt, cleanup complete",
+      "report": {
+        "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-readonly-models-v103-r1/raw-report.json",
+        "bytes": 1691621,
+        "sha256": "c66f5f0b39966b786f00e5b2c338916530c7983c1daab5db78c870d20f3fe086",
+        "opaque": true
+      }
+    },
+    {
+      "id": "models-r2",
+      "status": "complete",
+      "target_executions": 9,
+      "report": {
+        "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-readonly-models-v103-r2/raw-report.json",
+        "bytes": 1775242,
+        "sha256": "8e44ee9440d18ab830d83d00b04d2b928b4c7de5b002d8e9776d9cc388da3341",
+        "opaque": true
+      }
+    }
+  ],
+  "captures": [
+    {
+      "id": "MO-C01",
+      "attempt_id": "models-r2",
+      "plan_row_id": "MO-C01",
+      "complete_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+        "models"
+      ],
+      "cwd": "/sandbox/cwd",
+      "environment_descriptor": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/client/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/models.json",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_PASSWORD": {
+          "private_bytes": 22,
+          "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+        }
+      },
+      "process_identity": {
+        "namespace_pid": 42,
+        "host_pid": 1256010,
+        "start_identity": "40795551",
+        "exec_argv_verified_by": "successful execve syscall",
+        "observer_empty_arguments_lossy": false,
+        "exec_line_sha256": "81b9207e561d7d688ce08b41fb5345aae6553efb5526ce8ccc90f298efd5f16f"
+      },
+      "result": {
+        "process_started": true,
+        "exit": 0,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed_seconds": 8.883,
+        "fallback_actions": [],
+        "stdout": {
+          "text": "models-a/alpha\nmodels-a/beta\nmodels-z/omega\n",
+          "bytes": 44,
+          "sha256": "74ebf5bf48402650abcc47e8b0bf383e4a4d807db6a761213dac930765d788e4"
+        },
+        "stderr": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public_diagnostic": ""
+        }
+      },
+      "selection_evidence": {
+        "connections": [
+          {
+            "namespace_pid": 60,
+            "port": 49376,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "e8afcfdfcb8d437c101cf8e86195661446547043cc2a08183872a442283c6ff3"
+          }
+        ],
+        "exec_events": [
+          {
+            "raw_line_sha256": "81b9207e561d7d688ce08b41fb5345aae6553efb5526ce8ccc90f298efd5f16f",
+            "namespace_pid": 42,
+            "complete": true,
+            "private_child_stdio": false
+          }
+        ],
+        "proxy_receipts": [],
+        "trace": {
+          "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-readonly-models-v103-r2/observations/trace-MO-C01",
+          "bytes": 7866,
+          "sha256": "090b9973833e6fcc7e1450fd1cf8f3be031771dc649e493fbad10fb5dd0903e5",
+          "opaque": true
+        }
+      },
+      "before_snapshot": {
+        "at": 407955.387194572,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "after_snapshot": {
+        "at": 407964.491649961,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "capture_complete": true,
+      "missing_observations": []
+    },
+    {
+      "id": "MO-C02",
+      "attempt_id": "models-r2",
+      "plan_row_id": "MO-C02",
+      "complete_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+        "models",
+        "--standalone=true"
+      ],
+      "cwd": "/sandbox/cwd",
+      "environment_descriptor": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config-standalone",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/standalone/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/standalone/data",
+        "XDG_STATE_HOME": "/sandbox/standalone/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/models.json",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_PASSWORD": {
+          "private_bytes": 22,
+          "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+        }
+      },
+      "process_identity": {
+        "namespace_pid": 61,
+        "host_pid": 1256052,
+        "start_identity": "40796490",
+        "exec_argv_verified_by": "successful execve syscall",
+        "observer_empty_arguments_lossy": false,
+        "exec_line_sha256": "6ab9e77cb5f73a91d907958f4e0cb2bdcdda41749652ce987944b2158b81cdf7"
+      },
+      "result": {
+        "process_started": true,
+        "exit": 0,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed_seconds": 24.708,
+        "fallback_actions": [],
+        "stdout": {
+          "text": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public_diagnostic": ""
+        }
+      },
+      "selection_evidence": {
+        "connections": [
+          {
+            "namespace_pid": 102,
+            "port": 46421,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "7ae58bba9fd48b8f3397311a436acebdb80944d8e21e06ea0444736cdeea1944"
+          }
+        ],
+        "exec_events": [
+          {
+            "raw_line_sha256": "6ab9e77cb5f73a91d907958f4e0cb2bdcdda41749652ce987944b2158b81cdf7",
+            "namespace_pid": 61,
+            "complete": true,
+            "private_child_stdio": false
+          },
+          {
+            "raw_line_sha256": "14ba495145d2bf851c0bf82896213f6efaa8426493d0d2ebe64f5cc572cb493e",
+            "namespace_pid": 82,
+            "complete": false,
+            "private_child_stdio": true
+          }
+        ],
+        "proxy_receipts": [],
+        "trace": {
+          "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-readonly-models-v103-r2/observations/trace-MO-C02",
+          "bytes": 13702,
+          "sha256": "015ebb378824df4dd447b06338b3ab5bb55c53fb9d60de6f199a74abde0324ff",
+          "opaque": true
+        }
+      },
+      "before_snapshot": {
+        "at": 407964.723115843,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "after_snapshot": {
+        "at": 407989.763415397,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "capture_complete": true,
+      "missing_observations": []
+    },
+    {
+      "id": "MO-C03",
+      "attempt_id": "models-r2",
+      "plan_row_id": "MO-C03",
+      "complete_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+        "models",
+        "--server",
+        "http://127.0.0.1:49378",
+        "--standalone=false"
+      ],
+      "cwd": "/sandbox/cwd",
+      "environment_descriptor": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/client/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/models.json",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_PASSWORD": {
+          "private_bytes": 22,
+          "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+        }
+      },
+      "process_identity": {
+        "namespace_pid": 103,
+        "host_pid": 1256112,
+        "start_identity": "40799013",
+        "exec_argv_verified_by": "successful execve syscall",
+        "observer_empty_arguments_lossy": false,
+        "exec_line_sha256": "6aadb891651708338498a22719e2c08b8abc4fd522aa0358c3507304a0c6a23a"
+      },
+      "result": {
+        "process_started": true,
+        "exit": 0,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed_seconds": 7.403,
+        "fallback_actions": [],
+        "stdout": {
+          "text": "models-a/alpha\nmodels-a/beta\nmodels-z/omega\n",
+          "bytes": 44,
+          "sha256": "74ebf5bf48402650abcc47e8b0bf383e4a4d807db6a761213dac930765d788e4"
+        },
+        "stderr": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public_diagnostic": ""
+        }
+      },
+      "selection_evidence": {
+        "connections": [
+          {
+            "namespace_pid": 122,
+            "port": 49378,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "0ea93d03c2e3bd351ce3809919bb1d7d53307404b5a5ceceac29f3ac089fa5de"
+          },
+          {
+            "namespace_pid": 122,
+            "port": 49378,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "0ea93d03c2e3bd351ce3809919bb1d7d53307404b5a5ceceac29f3ac089fa5de"
+          }
+        ],
+        "exec_events": [
+          {
+            "raw_line_sha256": "6aadb891651708338498a22719e2c08b8abc4fd522aa0358c3507304a0c6a23a",
+            "namespace_pid": 103,
+            "complete": true,
+            "private_child_stdio": false
+          }
+        ],
+        "proxy_receipts": [
+          {
+            "at": 407997.395493659,
+            "kind": "proxy",
+            "method": "GET",
+            "path": "/api/info",
+            "status": 200,
+            "request_body_bytes": 0,
+            "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "authorization": {
+              "private_bytes": 50,
+              "private_sha256": "4b923871ed4d81499289a64e40029804829cace6b98a483152a97dda61dcd2d2"
+            },
+            "response_bytes": 93,
+            "response_sha256": "e3438640fb1e17c092f8f7209c23836585a0ac699614dff26cfdd94d40976a73"
+          },
+          {
+            "at": 407997.435202099,
+            "kind": "proxy",
+            "method": "GET",
+            "path": "/api/model?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+            "status": 200,
+            "request_body_bytes": 0,
+            "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "authorization": {
+              "private_bytes": 50,
+              "private_sha256": "4b923871ed4d81499289a64e40029804829cace6b98a483152a97dda61dcd2d2"
+            },
+            "response_bytes": 369,
+            "response_sha256": "d37da07b7c35329df91e9d8c2c9810ea3e2c7e7646d3f7ba9085b7df2b0ff470"
+          }
+        ],
+        "trace": {
+          "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-readonly-models-v103-r2/observations/trace-MO-C03",
+          "bytes": 8228,
+          "sha256": "16b72bfa20961036862a95581173ae62b108665271536711aa0ad73f9ececbd9",
+          "opaque": true
+        }
+      },
+      "before_snapshot": {
+        "at": 407989.99954776,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "after_snapshot": {
+        "at": 407997.61538269,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "capture_complete": true,
+      "missing_observations": []
+    },
+    {
+      "id": "MO-C04",
+      "attempt_id": "models-r2",
+      "plan_row_id": "MO-C04",
+      "complete_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+        "models",
+        "--server",
+        "http://127.0.0.1:49378",
+        "--no-standalone"
+      ],
+      "cwd": "/sandbox/cwd",
+      "environment_descriptor": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/client/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/models.json",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_PASSWORD": {
+          "private_bytes": 22,
+          "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+        }
+      },
+      "process_identity": {
+        "namespace_pid": 127,
+        "host_pid": 1256150,
+        "start_identity": "40799801",
+        "exec_argv_verified_by": "successful execve syscall",
+        "observer_empty_arguments_lossy": false,
+        "exec_line_sha256": "cabe2dc92aca32ad315d7e47f74f7ea110c793d1d3ab3a05686de37a2e42b57e"
+      },
+      "result": {
+        "process_started": true,
+        "exit": 0,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed_seconds": 7.244,
+        "fallback_actions": [],
+        "stdout": {
+          "text": "models-a/alpha\nmodels-a/beta\nmodels-z/omega\n",
+          "bytes": 44,
+          "sha256": "74ebf5bf48402650abcc47e8b0bf383e4a4d807db6a761213dac930765d788e4"
+        },
+        "stderr": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "public_diagnostic": ""
+        }
+      },
+      "selection_evidence": {
+        "connections": [
+          {
+            "namespace_pid": 146,
+            "port": 49378,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "5fcf508d60b0a89bb0200859a7d94e72d19a3880dc2c251033637efc38f587a4"
+          },
+          {
+            "namespace_pid": 146,
+            "port": 49378,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "5fcf508d60b0a89bb0200859a7d94e72d19a3880dc2c251033637efc38f587a4"
+          }
+        ],
+        "exec_events": [
+          {
+            "raw_line_sha256": "cabe2dc92aca32ad315d7e47f74f7ea110c793d1d3ab3a05686de37a2e42b57e",
+            "namespace_pid": 127,
+            "complete": true,
+            "private_child_stdio": false
+          }
+        ],
+        "proxy_receipts": [
+          {
+            "at": 408005.115856531,
+            "kind": "proxy",
+            "method": "GET",
+            "path": "/api/info",
+            "status": 200,
+            "request_body_bytes": 0,
+            "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "authorization": {
+              "private_bytes": 50,
+              "private_sha256": "4b923871ed4d81499289a64e40029804829cace6b98a483152a97dda61dcd2d2"
+            },
+            "response_bytes": 93,
+            "response_sha256": "e3438640fb1e17c092f8f7209c23836585a0ac699614dff26cfdd94d40976a73"
+          },
+          {
+            "at": 408005.168703384,
+            "kind": "proxy",
+            "method": "GET",
+            "path": "/api/model?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+            "status": 200,
+            "request_body_bytes": 0,
+            "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "authorization": {
+              "private_bytes": 50,
+              "private_sha256": "4b923871ed4d81499289a64e40029804829cace6b98a483152a97dda61dcd2d2"
+            },
+            "response_bytes": 369,
+            "response_sha256": "d37da07b7c35329df91e9d8c2c9810ea3e2c7e7646d3f7ba9085b7df2b0ff470"
+          }
+        ],
+        "trace": {
+          "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-readonly-models-v103-r2/observations/trace-MO-C04",
+          "bytes": 8225,
+          "sha256": "fcf8aafe1229508c004e004489f8d1a7ad893a4bf94a7109bde96bd45cfd6f52",
+          "opaque": true
+        }
+      },
+      "before_snapshot": {
+        "at": 407997.879865938,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "after_snapshot": {
+        "at": 408005.343509315,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "capture_complete": true,
+      "missing_observations": []
+    },
+    {
+      "id": "MO-C05",
+      "attempt_id": "models-r2",
+      "plan_row_id": "MO-C05",
+      "complete_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+        "models",
+        "--server",
+        ""
+      ],
+      "cwd": "/sandbox/cwd",
+      "environment_descriptor": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/client/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/models.json",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_PASSWORD": {
+          "private_bytes": 22,
+          "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+        }
+      },
+      "process_identity": {
+        "namespace_pid": 149,
+        "host_pid": 1256174,
+        "start_identity": "40800596",
+        "exec_argv_verified_by": "successful execve syscall",
+        "observer_empty_arguments_lossy": true,
+        "exec_line_sha256": "48202038f7054cf8e9b1b3a0137184e2fa559d0d2095a98df7b490d46457142c"
+      },
+      "result": {
+        "process_started": true,
+        "exit": 1,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed_seconds": 7.316,
+        "fallback_actions": [],
+        "stdout": {
+          "text": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "private_bytes": 2336,
+          "private_sha256": "248fd0422dd284d3ce0a005e11a18785926184722348666630b713057f4415d1",
+          "public_diagnostic": "Error: Could not reach server at \n  [cause]: ClientError: Transport: Invalid URL\n  }"
+        }
+      },
+      "selection_evidence": {
+        "connections": [],
+        "exec_events": [
+          {
+            "raw_line_sha256": "48202038f7054cf8e9b1b3a0137184e2fa559d0d2095a98df7b490d46457142c",
+            "namespace_pid": 149,
+            "complete": true,
+            "private_child_stdio": false
+          }
+        ],
+        "proxy_receipts": [],
+        "trace": {
+          "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-readonly-models-v103-r2/observations/trace-MO-C05",
+          "bytes": 4357,
+          "sha256": "7460da31e534724e726c9cda83960ab184193053bd817c9e2b0b30db0329a412",
+          "opaque": true
+        }
+      },
+      "before_snapshot": {
+        "at": 408005.837969457,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "after_snapshot": {
+        "at": 408013.351982341,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "capture_complete": true,
+      "missing_observations": []
+    },
+    {
+      "id": "MO-C06",
+      "attempt_id": "models-r2",
+      "plan_row_id": "MO-C06",
+      "complete_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+        "models",
+        "--server"
+      ],
+      "cwd": "/sandbox/cwd",
+      "environment_descriptor": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/client/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/models.json",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_PASSWORD": {
+          "private_bytes": 22,
+          "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+        }
+      },
+      "process_identity": {
+        "namespace_pid": 169,
+        "host_pid": 1256213,
+        "start_identity": "40801371",
+        "exec_argv_verified_by": "successful execve syscall",
+        "observer_empty_arguments_lossy": false,
+        "exec_line_sha256": "5c35f9ed7d6803310df27393528e7fb5175496e408dc8082fb5f0a13ac05ff23"
+      },
+      "result": {
+        "process_started": true,
+        "exit": 1,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed_seconds": 7.179,
+        "fallback_actions": [],
+        "stdout": {
+          "text": "DESCRIPTION\n  List all available models\n\nUSAGE\n  opencode models [flags]\n\nFLAGS\n  --standalone       Run with a private server instead of the background service\n  --server string    Connect to a server URL instead of the background service\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n  --print-logs                                                        Print logs to stderr (server logs require --standalone)\n",
+          "bytes": 967,
+          "sha256": "0a1b5487d60536345703d15cacd4027e16ae101fe6bccc2ae2f420e829869a57"
+        },
+        "stderr": {
+          "private_bytes": 59,
+          "private_sha256": "0d8686d80d14c36d866275b4c07a30c447365d92aaf7828916c940dbf8f362c7",
+          "public_diagnostic": "Missing value for flag --server. Expected: string"
+        }
+      },
+      "selection_evidence": {
+        "connections": [],
+        "exec_events": [
+          {
+            "raw_line_sha256": "5c35f9ed7d6803310df27393528e7fb5175496e408dc8082fb5f0a13ac05ff23",
+            "namespace_pid": 169,
+            "complete": true,
+            "private_child_stdio": false
+          }
+        ],
+        "proxy_receipts": [],
+        "trace": {
+          "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-readonly-models-v103-r2/observations/trace-MO-C06",
+          "bytes": 4051,
+          "sha256": "7100cf5d61b06e0fc6df757bb298f65571b1b772b72cb0f0f0dced723a7a27f0",
+          "opaque": true
+        }
+      },
+      "before_snapshot": {
+        "at": 408013.587120269,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "after_snapshot": {
+        "at": 408020.96465651,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "capture_complete": true,
+      "missing_observations": []
+    },
+    {
+      "id": "MO-C07",
+      "attempt_id": "models-r2",
+      "plan_row_id": "MO-C07",
+      "complete_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+        "models",
+        "--server",
+        "http://127.0.0.1:49378",
+        "--standalone"
+      ],
+      "cwd": "/sandbox/cwd",
+      "environment_descriptor": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/client/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/models.json",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_PASSWORD": {
+          "private_bytes": 22,
+          "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+        }
+      },
+      "process_identity": {
+        "namespace_pid": 187,
+        "host_pid": 1256234,
+        "start_identity": "40802139",
+        "exec_argv_verified_by": "successful execve syscall",
+        "observer_empty_arguments_lossy": false,
+        "exec_line_sha256": "043400360873471df9d2485b81daa3f43b983203d4b4589c83005b8903791a4e"
+      },
+      "result": {
+        "process_started": true,
+        "exit": 1,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed_seconds": 7.383,
+        "fallback_actions": [],
+        "stdout": {
+          "text": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "private_bytes": 715,
+          "private_sha256": "7fd3f6a0cdb45650cb70099b01b9f0d6e4a5cf0bc909f95ce8bc57bc792276a5",
+          "public_diagnostic": "Error: --server and --standalone cannot be combined"
+        }
+      },
+      "selection_evidence": {
+        "connections": [],
+        "exec_events": [
+          {
+            "raw_line_sha256": "043400360873471df9d2485b81daa3f43b983203d4b4589c83005b8903791a4e",
+            "namespace_pid": 187,
+            "complete": true,
+            "private_child_stdio": false
+          }
+        ],
+        "proxy_receipts": [],
+        "trace": {
+          "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-readonly-models-v103-r2/observations/trace-MO-C07",
+          "bytes": 4093,
+          "sha256": "a6938fb99475df3bc3e4a3d173385f041650053ef2d6acbc5b626cd604b043b9",
+          "opaque": true
+        }
+      },
+      "before_snapshot": {
+        "at": 408021.229772438,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "after_snapshot": {
+        "at": 408028.859610713,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "capture_complete": true,
+      "missing_observations": []
+    },
+    {
+      "id": "MO-C08",
+      "attempt_id": "models-r2",
+      "plan_row_id": "MO-C08",
+      "complete_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+        "--server",
+        "http://127.0.0.1:49378",
+        "models"
+      ],
+      "cwd": "/sandbox/cwd",
+      "environment_descriptor": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/client/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/models.json",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_PASSWORD": {
+          "private_bytes": 22,
+          "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+        }
+      },
+      "process_identity": {
+        "namespace_pid": 205,
+        "host_pid": 1256266,
+        "start_identity": "40802923",
+        "exec_argv_verified_by": "successful execve syscall",
+        "observer_empty_arguments_lossy": false,
+        "exec_line_sha256": "c4f7dedb98f44398e9ef63c7f5ac970a7765f6680340f1f9c39d05247fd659e8"
+      },
+      "result": {
+        "process_started": true,
+        "exit": 1,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed_seconds": 7.115,
+        "fallback_actions": [],
+        "stdout": {
+          "text": "DESCRIPTION\n  List all available models\n\nUSAGE\n  opencode models [flags]\n\nFLAGS\n  --standalone       Run with a private server instead of the background service\n  --server string    Connect to a server URL instead of the background service\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n  --print-logs                                                        Print logs to stderr (server logs require --standalone)\n",
+          "bytes": 967,
+          "sha256": "0a1b5487d60536345703d15cacd4027e16ae101fe6bccc2ae2f420e829869a57"
+        },
+        "stderr": {
+          "private_bytes": 64,
+          "private_sha256": "fb9cc01e74fd081726d830490f1c178be331ae9228b3ca8de0958c9b50a7a4af",
+          "public_diagnostic": "Unrecognized flag: --server in command opencode models"
+        }
+      },
+      "selection_evidence": {
+        "connections": [],
+        "exec_events": [
+          {
+            "raw_line_sha256": "c4f7dedb98f44398e9ef63c7f5ac970a7765f6680340f1f9c39d05247fd659e8",
+            "namespace_pid": 205,
+            "complete": true,
+            "private_child_stdio": false
+          }
+        ],
+        "proxy_receipts": [],
+        "trace": {
+          "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-readonly-models-v103-r2/observations/trace-MO-C08",
+          "bytes": 4077,
+          "sha256": "23d3e49623719e7835d2342486755d8e7ff5102856f9df1b8c66e35a7e89082e",
+          "opaque": true
+        }
+      },
+      "before_snapshot": {
+        "at": 408029.100365467,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "after_snapshot": {
+        "at": 408036.415317087,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "capture_complete": true,
+      "missing_observations": []
+    },
+    {
+      "id": "CON-MO-401",
+      "attempt_id": "models-r2",
+      "plan_row_id": "CON-MO-401",
+      "complete_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+        "models",
+        "--server",
+        "http://127.0.0.1:49378"
+      ],
+      "cwd": "/sandbox/cwd",
+      "environment_descriptor": {
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "NO_COLOR": "1",
+        "OPENCODE_CONFIG_DIR": "/sandbox/config",
+        "OPENCODE_TEST_HOME": "/sandbox/test-home",
+        "OPENCODE_DISABLE_FFF": "1",
+        "OPENCODE_DISABLE_FILEWATCHER": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+        "PATH": "/usr/bin:/bin",
+        "PWD": "/sandbox/cwd",
+        "TEMP": "/tmp",
+        "TERM": "dumb",
+        "TMP": "/tmp",
+        "TMPDIR": "/tmp",
+        "XDG_CACHE_HOME": "/sandbox/xdg/cache",
+        "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+        "XDG_DATA_HOME": "/sandbox/client/data",
+        "XDG_STATE_HOME": "/sandbox/xdg/state",
+        "OPENCODE_MODELS_PATH": "/sandbox/models.json",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_PASSWORD": {
+          "private_bytes": 20,
+          "private_sha256": "e31685875c86800996c1a84c24f28e7d2bc2a84ef8c37672b9d7a91c6681234a"
+        }
+      },
+      "process_identity": {
+        "namespace_pid": 223,
+        "host_pid": 1256285,
+        "start_identity": "40803677",
+        "exec_argv_verified_by": "successful execve syscall",
+        "observer_empty_arguments_lossy": false,
+        "exec_line_sha256": "23520d2e4f1a89fc97721a99d6283a47663119f0dcabd5f94241aa8741afbac8"
+      },
+      "result": {
+        "process_started": true,
+        "exit": 1,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true,
+        "elapsed_seconds": 7.18,
+        "fallback_actions": [],
+        "stdout": {
+          "text": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "private_bytes": 1333,
+          "private_sha256": "43243eeeec79395047754465e85fecb10c67c730547e4fff6d6537327d509a60",
+          "public_diagnostic": "Error: Server at http://127.0.0.1:49378 did not provide a compatible V2 health response\n  [cause]: ClientError: UnsupportedContentType"
+        }
+      },
+      "selection_evidence": {
+        "connections": [
+          {
+            "namespace_pid": 243,
+            "port": 49378,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "a9e622905a13ab5a65dc0a854def1b320b873f632d72da85b4dce569918019b9"
+          }
+        ],
+        "exec_events": [
+          {
+            "raw_line_sha256": "23520d2e4f1a89fc97721a99d6283a47663119f0dcabd5f94241aa8741afbac8",
+            "namespace_pid": 223,
+            "complete": true,
+            "private_child_stdio": false
+          }
+        ],
+        "proxy_receipts": [
+          {
+            "at": 408043.832176892,
+            "kind": "proxy",
+            "method": "GET",
+            "path": "/api/info",
+            "status": 401,
+            "request_body_bytes": 0,
+            "request_body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "authorization": {
+              "private_bytes": 46,
+              "private_sha256": "6bf517c371851c16935310f15da977bf4b876e75b3ba8a23a7fd9d95fa268089"
+            },
+            "response_bytes": 0,
+            "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "trace": {
+          "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-readonly-models-v103-r2/observations/trace-CON-MO-401",
+          "bytes": 5562,
+          "sha256": "b8a634668a990a76e4780a936281766452a3d1093bb289490c8708ee9478c864",
+          "opaque": true
+        }
+      },
+      "before_snapshot": {
+        "at": 408036.647541316,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "after_snapshot": {
+        "at": 408044.040196964,
+        "fixed_files": [
+          {
+            "path": "/sandbox/config/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-u/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config-standalone/opencode.json",
+            "bytes": 743,
+            "sha256": "9580d96d147f4d01b497dc97617c545651627303e360a67e300c69eaaed48dbd",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/models.json",
+            "bytes": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/readonly-sentinel",
+            "bytes": 31,
+            "sha256": "0997003c3b9abf99868d0397dbcc8dac030c9a3936306dd538492c8a9fd2a9d0",
+            "mode": 384
+          },
+          {
+            "path": "/sandbox/config/service-local.json",
+            "bytes": 74,
+            "sha256": "249fbeeb634cd4e9284fb8a9a4c3ed0ceafc3a2bdc51449c8f4eb62b44200079",
+            "mode": 384
+          }
+        ],
+        "registration": {
+          "id": "074110f6-cd53-4705-966c-53b23dcbf851",
+          "version": "local",
+          "url": "http://127.0.0.1:49376",
+          "pid": 21,
+          "password": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        },
+        "server_status": {
+          "U": {
+            "pid": 5,
+            "code": null
+          },
+          "V": {
+            "pid": 21,
+            "code": null
+          }
+        }
+      },
+      "capture_complete": true,
+      "missing_observations": []
+    }
+  ],
+  "supporting_operations": {
+    "servers": {
+      "U": {
+        "namespace_pid": 5,
+        "host_pid": 1255938,
+        "start_identity": "40792907",
+        "complete_argv": [
+          "/home/btnt51/.bun/bin/bun",
+          "--no-env-file",
+          "--preload",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+          "serve",
+          "--port",
+          "49375"
+        ],
+        "cwd": "/sandbox/cwd",
+        "environment_descriptor": {
+          "HOME": "/home/btnt51",
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "NO_COLOR": "1",
+          "OPENCODE_CONFIG_DIR": "/sandbox/config-u",
+          "OPENCODE_TEST_HOME": "/sandbox/test-home",
+          "OPENCODE_DISABLE_FFF": "1",
+          "OPENCODE_DISABLE_FILEWATCHER": "1",
+          "OPENCODE_DISABLE_MODELS_FETCH": "1",
+          "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+          "PATH": "/usr/bin:/bin",
+          "PWD": "/sandbox/cwd",
+          "TEMP": "/tmp",
+          "TERM": "dumb",
+          "TMP": "/tmp",
+          "TMPDIR": "/tmp",
+          "XDG_CACHE_HOME": "/sandbox/u/cache",
+          "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+          "XDG_DATA_HOME": "/sandbox/u/data",
+          "XDG_STATE_HOME": "/sandbox/u/state",
+          "OPENCODE_MODELS_PATH": "/sandbox/models.json",
+          "OPENCODE_DISABLE_AUTOUPDATE": "1",
+          "OPENCODE_PASSWORD": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        }
+      },
+      "V": {
+        "namespace_pid": 21,
+        "host_pid": 1255976,
+        "start_identity": "40793971",
+        "complete_argv": [
+          "/home/btnt51/.bun/bin/bun",
+          "--no-env-file",
+          "--preload",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+          "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+          "serve",
+          "--service"
+        ],
+        "cwd": "/sandbox/cwd",
+        "environment_descriptor": {
+          "HOME": "/home/btnt51",
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "NO_COLOR": "1",
+          "OPENCODE_CONFIG_DIR": "/sandbox/config",
+          "OPENCODE_TEST_HOME": "/sandbox/test-home",
+          "OPENCODE_DISABLE_FFF": "1",
+          "OPENCODE_DISABLE_FILEWATCHER": "1",
+          "OPENCODE_DISABLE_MODELS_FETCH": "1",
+          "OPENCODE_DISABLE_PROJECT_CONFIG": "1",
+          "PATH": "/usr/bin:/bin",
+          "PWD": "/sandbox/cwd",
+          "TEMP": "/tmp",
+          "TERM": "dumb",
+          "TMP": "/tmp",
+          "TMPDIR": "/tmp",
+          "XDG_CACHE_HOME": "/sandbox/v/cache",
+          "XDG_CONFIG_HOME": "/sandbox/xdg/config",
+          "XDG_DATA_HOME": "/sandbox/v/data",
+          "XDG_STATE_HOME": "/sandbox/xdg/state",
+          "OPENCODE_MODELS_PATH": "/sandbox/models.json",
+          "OPENCODE_DISABLE_AUTOUPDATE": "1",
+          "OPENCODE_PASSWORD": {
+            "private_bytes": 22,
+            "private_sha256": "59b9edfc1c80abce97c7bc8980efab52ad017da4832e4a283363f3c36a4b2964"
+          }
+        }
+      }
+    },
+    "server_info": {
+      "U": {
+        "version": "local",
+        "pid": 5,
+        "urls": [
+          "http://127.0.0.1:49375"
+        ],
+        "paths": {
+          "tmp": "/tmp/opencode"
+        }
+      },
+      "V": {
+        "version": "local",
+        "pid": 21,
+        "urls": [
+          "http://127.0.0.1:49376"
+        ],
+        "paths": {
+          "tmp": "/tmp/opencode"
+        }
+      }
+    },
+    "canonical_models_before": [
+      "models-a/alpha",
+      "models-a/beta",
+      "models-z/omega"
+    ],
+    "canonical_models_after": [
+      "models-a/alpha",
+      "models-a/beta",
+      "models-z/omega"
+    ],
+    "provider_request_count": 0,
+    "fixed_input_preservation": true
+  },
+  "cleanup_audit": {
+    "supervisor_complete": true,
+    "independent_observed": 33,
+    "independent_nonrunning": 33,
+    "observer": {
+      "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-readonly-models-v103-r2/independent-processes.json",
+      "bytes": 142686,
+      "sha256": "1fd7745d0f5f91008f52118719fcc686da233cda2a5b0c4ac3094bcadb73ab2b",
+      "opaque": true
+    }
+  },
+  "capture_status": "complete",
+  "parameter_acceptance": "not_evaluated",
+  "remaining_execute_rows": 87,
+  "known_counterexamples": [
+    {
+      "id": "MODELS06",
+      "capture_id": "MO-C02",
+      "observed": "cold isolated standalone empty model snapshot, exit0",
+      "status": "retained original behavior"
+    }
+  ],
+  "privacy": "Private raw reports/runtime fixtures/traces are opaque. Public stderr exposes only diagnostic; exact full private stream hashes retained. No strict source isolation claimed."
+}
