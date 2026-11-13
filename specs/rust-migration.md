@@ -586,3 +586,5 @@ Rust-переноса и не входит в критерии приёмки M0
 M0.29.a: [dispatch принят](rust-m0r1-option-dispatch-status.md), ровно2handlerresiduals; родитель M0.29 partial,120parameters/391variants и2profiles остаются. Следующая атомарная группа — M0.29.b; M0:28/65, порядок M0→M2→M3→M4 неизменен.
 
 M0.29.b runtime checkpoint:9/96новых Original CLI captures (`models`) выполнены;87executeостаются,9exact reuseсохранены. [Статус и фактические наблюдения](rust-m0r1-option-readonly-status.md). Root auditPASS,33/33ownedprocessesnonrunning,modelrequests0. Publicchecker/reviewerещё не выполнены; acceptance0, M0:28/65без изменений.
+
+M0.29.b: добавлены9Original `reload` captures с повторной активацией U/V после каждого target. Всего18/96новых executions,78остаются; acceptance0/M0:28/65. [Capture ledger](rust-m0r1-option-readonly-status.md).
