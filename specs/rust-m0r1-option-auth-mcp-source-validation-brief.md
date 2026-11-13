@@ -1,0 +1,7 @@
+# M0.29.r01 public validation brief v1.1
+Documentation validation only, attempt11/14. Artifacts: source-triage.md and source-map.json under specs/rust-m0r1-option-auth-mcp-*; any independent public validator receives sanitized view excluding source internals plus frozen public case-plan/execution-mask/reuse-bindings only.
+TRIAGE01: exactly80 unique case IDs, unchanged historical72execute/8accepted_reuse,21records/65variants. Missing/extra/duplicate fails.
+TRIAGE02: K claims have expected public behavior, pinned reference identity and limits or unresolved status. Baseline3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a. Validate metadata; Root/reviewer separately check source sufficiency. Test expectations never executed PASS.
+TRIAGE03:8 exact reuse resolve to frozen bindings, purposes/limits retained. Related observations do not increase exact reuse count or imply execution.
+TRIAGE04: each unresolved obligation links shared question, affected cases and minimal future action. Mixed K/N is allowed; classification proves neither parity nor future execution count.
+TRIAGE05: Markdown/JSON agree; references resolve, questions deduplicated, frozen inputs/status unchanged. No new execution, promotion or checker fix claimed. Root read-only standard-library checks plus reviewer suffice; no new test writer/files/app/suite runs. No public API schema applies. Allowed validation writes none; coordinator records results. Both briefs share requirements; public brief contains no source excerpts/internal diagnosis.
