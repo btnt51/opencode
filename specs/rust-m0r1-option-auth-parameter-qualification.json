@@ -1,0 +1,3204 @@
+{
+  "schema_version": 1,
+  "task": "M0.29.r03.auth-parameters",
+  "attempt": 4,
+  "status": "accepted",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "policy": "specs/rust-original-evidence-policy.md",
+  "inputs": {
+    "obligations": {
+      "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/obligations.json",
+      "sha256": "b198ce8b0a60ad011ea6b975721a589c8d4af0a0cf882e08cba7299bb06bbab3",
+      "pointer": ""
+    },
+    "case_plan": {
+      "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/case-plan.json",
+      "sha256": "2ed77f96b18e81cb42aacd8ea887e39ae4d76defb9d967c2c50d20c296f98986",
+      "pointer": ""
+    },
+    "resolution_index_before": {
+      "path": "specs/evidence/rust-m0r1-option-auth-mcp/auth-parameter-acceptance/resolution-index-before.json",
+      "sha256": "9d2e325025f8d3a8c9e2813dba5879d9ea164a55a021a26e5e894d5c43f2e8bc",
+      "pointer": ""
+    },
+    "source_map": {
+      "path": "specs/rust-m0r1-option-auth-mcp-source-map.json",
+      "sha256": "9f82d4dfb9140b7d682beaff6df292125e34c6002d7b9f1768f805fa9ea4a324",
+      "pointer": ""
+    },
+    "reuse_bindings": {
+      "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/reuse-bindings.json",
+      "sha256": "4b2fde5508b0b5bd644438eff77ff4525fb1040562a03d976a6008c3979b8197",
+      "pointer": ""
+    },
+    "route_qualifications": [
+      {
+        "path": "specs/rust-m0r1-auth-route-login-v-qualification.json",
+        "sha256": "1c9d71ffc79e36acc2458ae75ef071061cf5df036ac2ce1cec3d9d0217a6dc06",
+        "pointer": ""
+      },
+      {
+        "path": "specs/rust-m0r1-auth-route-login-u-qualification.json",
+        "sha256": "44e8c530165415aa88126c67b0236d1b868a020458f2527e9c9d5425931c468a",
+        "pointer": ""
+      },
+      {
+        "path": "specs/rust-m0r1-auth-route-login-private-qualification.json",
+        "sha256": "03d8163468a21e5f30423ca9e04bf488dfee429bf431ea5537e7ab82c0aa2ad7",
+        "pointer": ""
+      },
+      {
+        "path": "specs/rust-m0r1-auth-route-logout-v-qualification.json",
+        "sha256": "f95d65f815802f4d05d753fcc9d8ede441b4286a22f57cc8770431aad49bd2ee",
+        "pointer": ""
+      },
+      {
+        "path": "specs/rust-m0r1-auth-route-logout-u-qualification.json",
+        "sha256": "cdf484e3266ee83ac533b98776f9a248c41bad89f54328537306f531bb487a9b",
+        "pointer": ""
+      },
+      {
+        "path": "specs/rust-m0r1-auth-route-logout-private-qualification.json",
+        "sha256": "4ba5b56a789685f1e44d38140692d2681991be8b2afacd6c51b07d42d57509a4",
+        "pointer": ""
+      },
+      {
+        "path": "specs/rust-m0r1-auth-route-switch-v-qualification.json",
+        "sha256": "156b3604a8fae4ab24943bc19e70cdf88b7d544ce8be3553b625dbb502abb6ee",
+        "pointer": ""
+      },
+      {
+        "path": "specs/rust-m0r1-auth-route-switch-u-qualification.json",
+        "sha256": "7aa5b697603b812db28d481a0dfefa044e40538b761fd7c1f67bd996c3bf1e7a",
+        "pointer": ""
+      },
+      {
+        "path": "specs/rust-m0r1-auth-route-switch-private-qualification.json",
+        "sha256": "8a3c09a033223d1622fbe88a6175b64a142dca94abac43bd211ceb8dcec27592",
+        "pointer": ""
+      }
+    ]
+  },
+  "sources": {
+    "decl": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "baseline_path": "packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "ServerParams lines15–24; auth lines144–199; MCP lines200–239"
+    },
+    "mcp_add": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/mcp/add.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/mcp/add.ts",
+      "sha256": "bab05b00a985c8a6aa2adddec4fec1fcc2d4556d585b917bb7f4dd4026c46c91",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "handler lines10–37; resolveConfigPath lines40–56; write lines59–70"
+    },
+    "mcp_resolve": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/mcp/resolve.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/mcp/resolve.ts",
+      "sha256": "4b05d2c7d77685bbbe1a94f6c359af66637f5e1ff2674bff162df5dd16419b58",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "resolveIntegration lines8–19"
+    },
+    "mcp_auth": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/mcp/auth.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/mcp/auth.ts",
+      "sha256": "3444541a8accd3fd975dadd80481c36dcfa403678d74af7b45186cb324fe6e09",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "default Runtime.handler"
+    },
+    "mcp_logout": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/mcp/logout.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/mcp/logout.ts",
+      "sha256": "7d35e49d434ad6dfc219c105d1307e8dd59a2311ee23375f44cef9a790ca7ca0",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "default Runtime.handler lines12–37"
+    },
+    "auth_login": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/login.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/auth/login.ts",
+      "sha256": "2ea8b51eb7057c862cef55b10fe0e76f2dc6dfc477c06fc0bccf8626d726b95b",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "method selection lines43–60,102–116"
+    },
+    "auth_account": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/account.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/auth/account.ts",
+      "sha256": "9ac5a36e78aa5473597a8c9d2e90aea5357ac94ee3fef4150d3bc371451973a2",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "chooseCredential lines33–73"
+    },
+    "auth_shared": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/shared.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/auth/shared.ts",
+      "sha256": "aae33650526ac8b2442f99a7a3fb2eeb9c06da3a945fb3122cf545d90b6cf064",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "createClient and resolveMethod lines10–65"
+    },
+    "auth_form": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/form.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/auth/form.ts",
+      "sha256": "2f9ef1aa41f5f7c98f53d49d8b7ca10e97103f68ac3962d5b34e90de1ffc9007",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "answerForm lines12–52"
+    },
+    "auth_logout": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/logout.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/auth/logout.ts",
+      "sha256": "2e98e96f288a31c49353fb031d5f36b5273b11e3a08912defd3efd8cdec58e6e",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "default Runtime.handler"
+    },
+    "auth_switch": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/switch.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/auth/switch.ts",
+      "sha256": "c5d66400471f6e3385554454a737412b876e817b35bd314879c0b2a9f9fdf475",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "default Runtime.handler"
+    },
+    "connection": {
+      "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+      "baseline_path": "packages/cli/src/services/server-connection.ts",
+      "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "resolve lines21–50"
+    },
+    "test_form": {
+      "path": "rust/target/v2-baseline/packages/cli/test/auth-form.test.ts",
+      "baseline_path": "packages/cli/test/auth-form.test.ts",
+      "sha256": "d5cfa20aa5646d8ab476287d75bf21717db37a46eb924952d65f693ed297e399",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "test_expectations_not_run",
+      "location": "tests lines6–105 (expectations only)"
+    },
+    "test_auth": {
+      "path": "rust/target/v2-baseline/packages/cli/test/auth.test.ts",
+      "baseline_path": "packages/cli/test/auth.test.ts",
+      "sha256": "7248cde68be4727b9513bfdd3bb64945ad51dfaa64d0acdd6252b47d3e66e77d",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "test_expectations_not_run",
+      "location": "logout by ID test lines260–286 (expectations only)"
+    },
+    "test_connection": {
+      "path": "rust/target/v2-baseline/packages/cli/test/server-connection.test.ts",
+      "baseline_path": "packages/cli/test/server-connection.test.ts",
+      "sha256": "dac9a74bb273fba1a129910a38fe4b17f5960884359311126f66497021a63262",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "test_expectations_not_run",
+      "location": "server resolution tests (expectations only)"
+    },
+    "parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/src/unstable/cli/internal/parser.ts",
+      "sha256": "c9b85207c5df40cc6ac1242b3278bbc5c2e354bf6fc924e4d01ec9f3be8f71f0",
+      "version": "effect@4.0.0-rc.112",
+      "kind": "resolved_dependency_source",
+      "location": "resolve flag negation lines350–370; consumeFlagValue lines419–515"
+    },
+    "param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/src/unstable/cli/Param.ts",
+      "sha256": "f22a6ff080b0eb0b08005fab67e37c89c87f2833c009bb9f7f71badcda270fef",
+      "version": "effect@4.0.0-rc.112",
+      "kind": "resolved_dependency_source",
+      "location": "keyValuePair lines873–887; parseOptionVariadic lines2968–3003"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/src/unstable/cli/Primitive.ts",
+      "sha256": "ac68b37a80117b7fd7369173c0619ab59801809c55c5d9dff2190c1dfd03c909",
+      "version": "effect@4.0.0-rc.112",
+      "kind": "resolved_dependency_source",
+      "location": "string line349; keyValuePair lines861–880"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "location": "showHelp lines843–853; parsing failures before handler lines1068–1098"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "location": "MissingArgument.message; InvalidValue.message"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "location": "defaultFormatter colors/fromTTY; formatErrors lines138–146"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "location": "success exitCode??0 line133; failure stderr Cause.pretty lines137–143; NodeRuntime.runMain"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "location": "defaultTeardown lines60–64; getErrorExitCode lines211–219"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "location": "runMain teardown process.exit(code) lines10–23"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "version": "4.0.0-rc.112",
+      "location": "parsePositional lines1337–1349; keyValuePair variadic Record mapping"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "version": "4.0.0-rc.112",
+      "location": "boolean inline false/negation resolution"
+    },
+    "prompt_renderer": {
+      "path": "rust/target/v2-baseline/packages/cli/src/ui/prompt.ts",
+      "sha256": "6c5834399da6984642f7fc32df11cd219bb73e15522d36a691bb48f792b34e1c",
+      "location": "requireInteractive and handlePromptErrors",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "public_coverage": {
+    "path": "specs/rust-m0r1-option-auth-parameter-public-coverage.json",
+    "sha256": "473c3c2f13a2500e0ce2d67627fbcdfd8851dacfb480ce825b8d9c917dc7bfa7",
+    "pointer": ""
+  },
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:auth/login:param:standalone",
+      "parameter_id": "cli:auth/login:param:standalone",
+      "variants": [
+        {
+          "id": "remaining:cli:auth/login:param:standalone#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "auth-login-connection-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/login:param:standalone#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "auth-login-connection-standalone",
+            "auth-login-connection-conflict"
+          ],
+          "case_pointers": [
+            "/case_contracts/1",
+            "/case_contracts/6"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/1/dimensions/stdout",
+                "/case_contracts/6/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/1/dimensions/stderr",
+                "/case_contracts/6/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/1/dimensions/exit",
+                "/case_contracts/6/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/1/dimensions/selected_value",
+                "/case_contracts/6/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/1/dimensions/effects",
+                "/case_contracts/6/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/login:param:standalone#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "case_ids": [
+            "auth-login-connection-standalone",
+            "auth-login-connection-explicit-false",
+            "auth-login-connection-negated"
+          ],
+          "case_pointers": [
+            "/case_contracts/1",
+            "/case_contracts/2",
+            "/case_contracts/3"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/1/dimensions/stdout",
+                "/case_contracts/2/dimensions/stdout",
+                "/case_contracts/3/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/1/dimensions/stderr",
+                "/case_contracts/2/dimensions/stderr",
+                "/case_contracts/3/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/1/dimensions/exit",
+                "/case_contracts/2/dimensions/exit",
+                "/case_contracts/3/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/1/dimensions/selected_value",
+                "/case_contracts/2/dimensions/selected_value",
+                "/case_contracts/3/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/1/dimensions/effects",
+                "/case_contracts/2/dimensions/effects",
+                "/case_contracts/3/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted"
+    },
+    {
+      "id": "remaining:cli:auth/login:param:server",
+      "parameter_id": "cli:auth/login:param:server",
+      "variants": [
+        {
+          "id": "remaining:cli:auth/login:param:server#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "auth-login-connection-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/login:param:server#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "auth-login-connection-explicit-false",
+            "auth-login-connection-conflict",
+            "auth-login-connection-pre-command",
+            "auth-login-connection-refused",
+            "auth-login-connection-unauthorized"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/6",
+            "/case_contracts/7",
+            "/case_contracts/8",
+            "/case_contracts/9"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/2/dimensions/stdout",
+                "/case_contracts/6/dimensions/stdout",
+                "/case_contracts/7/dimensions/stdout",
+                "/case_contracts/8/dimensions/stdout",
+                "/case_contracts/9/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/2/dimensions/stderr",
+                "/case_contracts/6/dimensions/stderr",
+                "/case_contracts/7/dimensions/stderr",
+                "/case_contracts/8/dimensions/stderr",
+                "/case_contracts/9/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/2/dimensions/exit",
+                "/case_contracts/6/dimensions/exit",
+                "/case_contracts/7/dimensions/exit",
+                "/case_contracts/8/dimensions/exit",
+                "/case_contracts/9/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/2/dimensions/selected_value",
+                "/case_contracts/6/dimensions/selected_value",
+                "/case_contracts/7/dimensions/selected_value",
+                "/case_contracts/8/dimensions/selected_value",
+                "/case_contracts/9/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/2/dimensions/effects",
+                "/case_contracts/6/dimensions/effects",
+                "/case_contracts/7/dimensions/effects",
+                "/case_contracts/8/dimensions/effects",
+                "/case_contracts/9/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/login:param:server#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "auth-login-connection-empty-server",
+            "auth-login-connection-missing-server"
+          ],
+          "case_pointers": [
+            "/case_contracts/4",
+            "/case_contracts/5"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/4/dimensions/stdout",
+                "/case_contracts/5/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/4/dimensions/stderr",
+                "/case_contracts/5/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/4/dimensions/exit",
+                "/case_contracts/5/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/4/dimensions/selected_value",
+                "/case_contracts/5/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/4/dimensions/effects",
+                "/case_contracts/5/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted"
+    },
+    {
+      "id": "remaining:cli:auth/login:param:target",
+      "parameter_id": "cli:auth/login:param:target",
+      "variants": [
+        {
+          "id": "remaining:cli:auth/login:param:target#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "auth-login-target-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/30"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/30/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/30/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/30/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/30/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/30/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/login:param:target#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "auth-login-connection-omitted",
+            "auth-login-connection-standalone",
+            "auth-login-connection-explicit-false",
+            "auth-login-connection-negated",
+            "auth-login-connection-empty-server",
+            "auth-login-connection-missing-server",
+            "auth-login-connection-conflict",
+            "auth-login-connection-refused",
+            "auth-login-connection-unauthorized",
+            "auth-login-method-omitted",
+            "auth-login-method-empty",
+            "auth-login-method-missing",
+            "auth-login-answer-omitted",
+            "auth-login-answer-single",
+            "auth-login-answer-empty",
+            "auth-login-answer-missing",
+            "auth-login-answer-repeated",
+            "auth-login-answer-100",
+            "auth-login-answer-101",
+            "auth-login-answer-malformed"
+          ],
+          "case_pointers": [
+            "/case_contracts/0",
+            "/case_contracts/1",
+            "/case_contracts/2",
+            "/case_contracts/3",
+            "/case_contracts/4",
+            "/case_contracts/5",
+            "/case_contracts/6",
+            "/case_contracts/8",
+            "/case_contracts/9",
+            "/case_contracts/32",
+            "/case_contracts/33",
+            "/case_contracts/34",
+            "/case_contracts/35",
+            "/case_contracts/36",
+            "/case_contracts/37",
+            "/case_contracts/38",
+            "/case_contracts/39",
+            "/case_contracts/40",
+            "/case_contracts/41",
+            "/case_contracts/42"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/stdout",
+                "/case_contracts/1/dimensions/stdout",
+                "/case_contracts/2/dimensions/stdout",
+                "/case_contracts/3/dimensions/stdout",
+                "/case_contracts/4/dimensions/stdout",
+                "/case_contracts/5/dimensions/stdout",
+                "/case_contracts/6/dimensions/stdout",
+                "/case_contracts/8/dimensions/stdout",
+                "/case_contracts/9/dimensions/stdout",
+                "/case_contracts/32/dimensions/stdout",
+                "/case_contracts/33/dimensions/stdout",
+                "/case_contracts/34/dimensions/stdout",
+                "/case_contracts/35/dimensions/stdout",
+                "/case_contracts/36/dimensions/stdout",
+                "/case_contracts/37/dimensions/stdout",
+                "/case_contracts/38/dimensions/stdout",
+                "/case_contracts/39/dimensions/stdout",
+                "/case_contracts/40/dimensions/stdout",
+                "/case_contracts/41/dimensions/stdout",
+                "/case_contracts/42/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/stderr",
+                "/case_contracts/1/dimensions/stderr",
+                "/case_contracts/2/dimensions/stderr",
+                "/case_contracts/3/dimensions/stderr",
+                "/case_contracts/4/dimensions/stderr",
+                "/case_contracts/5/dimensions/stderr",
+                "/case_contracts/6/dimensions/stderr",
+                "/case_contracts/8/dimensions/stderr",
+                "/case_contracts/9/dimensions/stderr",
+                "/case_contracts/32/dimensions/stderr",
+                "/case_contracts/33/dimensions/stderr",
+                "/case_contracts/34/dimensions/stderr",
+                "/case_contracts/35/dimensions/stderr",
+                "/case_contracts/36/dimensions/stderr",
+                "/case_contracts/37/dimensions/stderr",
+                "/case_contracts/38/dimensions/stderr",
+                "/case_contracts/39/dimensions/stderr",
+                "/case_contracts/40/dimensions/stderr",
+                "/case_contracts/41/dimensions/stderr",
+                "/case_contracts/42/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/exit",
+                "/case_contracts/1/dimensions/exit",
+                "/case_contracts/2/dimensions/exit",
+                "/case_contracts/3/dimensions/exit",
+                "/case_contracts/4/dimensions/exit",
+                "/case_contracts/5/dimensions/exit",
+                "/case_contracts/6/dimensions/exit",
+                "/case_contracts/8/dimensions/exit",
+                "/case_contracts/9/dimensions/exit",
+                "/case_contracts/32/dimensions/exit",
+                "/case_contracts/33/dimensions/exit",
+                "/case_contracts/34/dimensions/exit",
+                "/case_contracts/35/dimensions/exit",
+                "/case_contracts/36/dimensions/exit",
+                "/case_contracts/37/dimensions/exit",
+                "/case_contracts/38/dimensions/exit",
+                "/case_contracts/39/dimensions/exit",
+                "/case_contracts/40/dimensions/exit",
+                "/case_contracts/41/dimensions/exit",
+                "/case_contracts/42/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/selected_value",
+                "/case_contracts/1/dimensions/selected_value",
+                "/case_contracts/2/dimensions/selected_value",
+                "/case_contracts/3/dimensions/selected_value",
+                "/case_contracts/4/dimensions/selected_value",
+                "/case_contracts/5/dimensions/selected_value",
+                "/case_contracts/6/dimensions/selected_value",
+                "/case_contracts/8/dimensions/selected_value",
+                "/case_contracts/9/dimensions/selected_value",
+                "/case_contracts/32/dimensions/selected_value",
+                "/case_contracts/33/dimensions/selected_value",
+                "/case_contracts/34/dimensions/selected_value",
+                "/case_contracts/35/dimensions/selected_value",
+                "/case_contracts/36/dimensions/selected_value",
+                "/case_contracts/37/dimensions/selected_value",
+                "/case_contracts/38/dimensions/selected_value",
+                "/case_contracts/39/dimensions/selected_value",
+                "/case_contracts/40/dimensions/selected_value",
+                "/case_contracts/41/dimensions/selected_value",
+                "/case_contracts/42/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/effects",
+                "/case_contracts/1/dimensions/effects",
+                "/case_contracts/2/dimensions/effects",
+                "/case_contracts/3/dimensions/effects",
+                "/case_contracts/4/dimensions/effects",
+                "/case_contracts/5/dimensions/effects",
+                "/case_contracts/6/dimensions/effects",
+                "/case_contracts/8/dimensions/effects",
+                "/case_contracts/9/dimensions/effects",
+                "/case_contracts/32/dimensions/effects",
+                "/case_contracts/33/dimensions/effects",
+                "/case_contracts/34/dimensions/effects",
+                "/case_contracts/35/dimensions/effects",
+                "/case_contracts/36/dimensions/effects",
+                "/case_contracts/37/dimensions/effects",
+                "/case_contracts/38/dimensions/effects",
+                "/case_contracts/39/dimensions/effects",
+                "/case_contracts/40/dimensions/effects",
+                "/case_contracts/41/dimensions/effects",
+                "/case_contracts/42/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/login:param:target#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "auth-login-target-omitted",
+            "auth-login-target-empty"
+          ],
+          "case_pointers": [
+            "/case_contracts/30",
+            "/case_contracts/31"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/30/dimensions/stdout",
+                "/case_contracts/31/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/30/dimensions/stderr",
+                "/case_contracts/31/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/30/dimensions/exit",
+                "/case_contracts/31/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/30/dimensions/selected_value",
+                "/case_contracts/31/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/30/dimensions/effects",
+                "/case_contracts/31/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted"
+    },
+    {
+      "id": "remaining:cli:auth/login:param:method",
+      "parameter_id": "cli:auth/login:param:method",
+      "variants": [
+        {
+          "id": "remaining:cli:auth/login:param:method#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "auth-login-method-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/32"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/32/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/32/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/32/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/32/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/32/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/login:param:method#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "auth-login-connection-omitted",
+            "auth-login-connection-standalone",
+            "auth-login-connection-explicit-false",
+            "auth-login-connection-negated",
+            "auth-login-connection-empty-server",
+            "auth-login-connection-missing-server",
+            "auth-login-connection-conflict",
+            "auth-login-connection-refused",
+            "auth-login-connection-unauthorized",
+            "auth-login-target-omitted",
+            "auth-login-target-empty",
+            "auth-login-answer-omitted",
+            "auth-login-answer-single",
+            "auth-login-answer-empty",
+            "auth-login-answer-missing",
+            "auth-login-answer-repeated",
+            "auth-login-answer-100",
+            "auth-login-answer-101",
+            "auth-login-answer-malformed"
+          ],
+          "case_pointers": [
+            "/case_contracts/0",
+            "/case_contracts/1",
+            "/case_contracts/2",
+            "/case_contracts/3",
+            "/case_contracts/4",
+            "/case_contracts/5",
+            "/case_contracts/6",
+            "/case_contracts/8",
+            "/case_contracts/9",
+            "/case_contracts/30",
+            "/case_contracts/31",
+            "/case_contracts/35",
+            "/case_contracts/36",
+            "/case_contracts/37",
+            "/case_contracts/38",
+            "/case_contracts/39",
+            "/case_contracts/40",
+            "/case_contracts/41",
+            "/case_contracts/42"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/stdout",
+                "/case_contracts/1/dimensions/stdout",
+                "/case_contracts/2/dimensions/stdout",
+                "/case_contracts/3/dimensions/stdout",
+                "/case_contracts/4/dimensions/stdout",
+                "/case_contracts/5/dimensions/stdout",
+                "/case_contracts/6/dimensions/stdout",
+                "/case_contracts/8/dimensions/stdout",
+                "/case_contracts/9/dimensions/stdout",
+                "/case_contracts/30/dimensions/stdout",
+                "/case_contracts/31/dimensions/stdout",
+                "/case_contracts/35/dimensions/stdout",
+                "/case_contracts/36/dimensions/stdout",
+                "/case_contracts/37/dimensions/stdout",
+                "/case_contracts/38/dimensions/stdout",
+                "/case_contracts/39/dimensions/stdout",
+                "/case_contracts/40/dimensions/stdout",
+                "/case_contracts/41/dimensions/stdout",
+                "/case_contracts/42/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/stderr",
+                "/case_contracts/1/dimensions/stderr",
+                "/case_contracts/2/dimensions/stderr",
+                "/case_contracts/3/dimensions/stderr",
+                "/case_contracts/4/dimensions/stderr",
+                "/case_contracts/5/dimensions/stderr",
+                "/case_contracts/6/dimensions/stderr",
+                "/case_contracts/8/dimensions/stderr",
+                "/case_contracts/9/dimensions/stderr",
+                "/case_contracts/30/dimensions/stderr",
+                "/case_contracts/31/dimensions/stderr",
+                "/case_contracts/35/dimensions/stderr",
+                "/case_contracts/36/dimensions/stderr",
+                "/case_contracts/37/dimensions/stderr",
+                "/case_contracts/38/dimensions/stderr",
+                "/case_contracts/39/dimensions/stderr",
+                "/case_contracts/40/dimensions/stderr",
+                "/case_contracts/41/dimensions/stderr",
+                "/case_contracts/42/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/exit",
+                "/case_contracts/1/dimensions/exit",
+                "/case_contracts/2/dimensions/exit",
+                "/case_contracts/3/dimensions/exit",
+                "/case_contracts/4/dimensions/exit",
+                "/case_contracts/5/dimensions/exit",
+                "/case_contracts/6/dimensions/exit",
+                "/case_contracts/8/dimensions/exit",
+                "/case_contracts/9/dimensions/exit",
+                "/case_contracts/30/dimensions/exit",
+                "/case_contracts/31/dimensions/exit",
+                "/case_contracts/35/dimensions/exit",
+                "/case_contracts/36/dimensions/exit",
+                "/case_contracts/37/dimensions/exit",
+                "/case_contracts/38/dimensions/exit",
+                "/case_contracts/39/dimensions/exit",
+                "/case_contracts/40/dimensions/exit",
+                "/case_contracts/41/dimensions/exit",
+                "/case_contracts/42/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/selected_value",
+                "/case_contracts/1/dimensions/selected_value",
+                "/case_contracts/2/dimensions/selected_value",
+                "/case_contracts/3/dimensions/selected_value",
+                "/case_contracts/4/dimensions/selected_value",
+                "/case_contracts/5/dimensions/selected_value",
+                "/case_contracts/6/dimensions/selected_value",
+                "/case_contracts/8/dimensions/selected_value",
+                "/case_contracts/9/dimensions/selected_value",
+                "/case_contracts/30/dimensions/selected_value",
+                "/case_contracts/31/dimensions/selected_value",
+                "/case_contracts/35/dimensions/selected_value",
+                "/case_contracts/36/dimensions/selected_value",
+                "/case_contracts/37/dimensions/selected_value",
+                "/case_contracts/38/dimensions/selected_value",
+                "/case_contracts/39/dimensions/selected_value",
+                "/case_contracts/40/dimensions/selected_value",
+                "/case_contracts/41/dimensions/selected_value",
+                "/case_contracts/42/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/0/dimensions/effects",
+                "/case_contracts/1/dimensions/effects",
+                "/case_contracts/2/dimensions/effects",
+                "/case_contracts/3/dimensions/effects",
+                "/case_contracts/4/dimensions/effects",
+                "/case_contracts/5/dimensions/effects",
+                "/case_contracts/6/dimensions/effects",
+                "/case_contracts/8/dimensions/effects",
+                "/case_contracts/9/dimensions/effects",
+                "/case_contracts/30/dimensions/effects",
+                "/case_contracts/31/dimensions/effects",
+                "/case_contracts/35/dimensions/effects",
+                "/case_contracts/36/dimensions/effects",
+                "/case_contracts/37/dimensions/effects",
+                "/case_contracts/38/dimensions/effects",
+                "/case_contracts/39/dimensions/effects",
+                "/case_contracts/40/dimensions/effects",
+                "/case_contracts/41/dimensions/effects",
+                "/case_contracts/42/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/login:param:method#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "auth-login-method-empty",
+            "auth-login-method-missing"
+          ],
+          "case_pointers": [
+            "/case_contracts/33",
+            "/case_contracts/34"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/33/dimensions/stdout",
+                "/case_contracts/34/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/33/dimensions/stderr",
+                "/case_contracts/34/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/33/dimensions/exit",
+                "/case_contracts/34/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/33/dimensions/selected_value",
+                "/case_contracts/34/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/33/dimensions/effects",
+                "/case_contracts/34/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted"
+    },
+    {
+      "id": "remaining:cli:auth/login:param:answer",
+      "parameter_id": "cli:auth/login:param:answer",
+      "variants": [
+        {
+          "id": "remaining:cli:auth/login:param:answer#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "auth-login-answer-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/35"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/35/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/35/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/35/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/35/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/35/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/login:param:answer#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "auth-login-answer-single"
+          ],
+          "case_pointers": [
+            "/case_contracts/36"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/36/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/36/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/36/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/36/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/36/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/login:param:answer#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "auth-login-answer-single",
+            "auth-login-answer-empty",
+            "auth-login-answer-missing",
+            "auth-login-answer-malformed"
+          ],
+          "case_pointers": [
+            "/case_contracts/36",
+            "/case_contracts/37",
+            "/case_contracts/38",
+            "/case_contracts/42"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/36/dimensions/stdout",
+                "/case_contracts/37/dimensions/stdout",
+                "/case_contracts/38/dimensions/stdout",
+                "/case_contracts/42/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/36/dimensions/stderr",
+                "/case_contracts/37/dimensions/stderr",
+                "/case_contracts/38/dimensions/stderr",
+                "/case_contracts/42/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/36/dimensions/exit",
+                "/case_contracts/37/dimensions/exit",
+                "/case_contracts/38/dimensions/exit",
+                "/case_contracts/42/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/36/dimensions/selected_value",
+                "/case_contracts/37/dimensions/selected_value",
+                "/case_contracts/38/dimensions/selected_value",
+                "/case_contracts/42/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/36/dimensions/effects",
+                "/case_contracts/37/dimensions/effects",
+                "/case_contracts/38/dimensions/effects",
+                "/case_contracts/42/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/login:param:answer#variant-3",
+          "literal_variant": "declared repeated/cardinality forms and one boundary violation; do not infer variadic status from name",
+          "case_ids": [
+            "auth-login-answer-repeated",
+            "auth-login-answer-100",
+            "auth-login-answer-101"
+          ],
+          "case_pointers": [
+            "/case_contracts/39",
+            "/case_contracts/40",
+            "/case_contracts/41"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/39/dimensions/stdout",
+                "/case_contracts/40/dimensions/stdout",
+                "/case_contracts/41/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/39/dimensions/stderr",
+                "/case_contracts/40/dimensions/stderr",
+                "/case_contracts/41/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/39/dimensions/exit",
+                "/case_contracts/40/dimensions/exit",
+                "/case_contracts/41/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/39/dimensions/selected_value",
+                "/case_contracts/40/dimensions/selected_value",
+                "/case_contracts/41/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/39/dimensions/effects",
+                "/case_contracts/40/dimensions/effects",
+                "/case_contracts/41/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted"
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:standalone",
+      "parameter_id": "cli:auth/logout:param:standalone",
+      "variants": [
+        {
+          "id": "remaining:cli:auth/logout:param:standalone#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "auth-logout-connection-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/10"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/logout:param:standalone#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "auth-logout-connection-standalone",
+            "auth-logout-connection-conflict"
+          ],
+          "case_pointers": [
+            "/case_contracts/11",
+            "/case_contracts/16"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/11/dimensions/stdout",
+                "/case_contracts/16/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/11/dimensions/stderr",
+                "/case_contracts/16/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/11/dimensions/exit",
+                "/case_contracts/16/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/11/dimensions/selected_value",
+                "/case_contracts/16/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/11/dimensions/effects",
+                "/case_contracts/16/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/logout:param:standalone#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "case_ids": [
+            "auth-logout-connection-standalone",
+            "auth-logout-connection-explicit-false",
+            "auth-logout-connection-negated"
+          ],
+          "case_pointers": [
+            "/case_contracts/11",
+            "/case_contracts/12",
+            "/case_contracts/13"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/11/dimensions/stdout",
+                "/case_contracts/12/dimensions/stdout",
+                "/case_contracts/13/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/11/dimensions/stderr",
+                "/case_contracts/12/dimensions/stderr",
+                "/case_contracts/13/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/11/dimensions/exit",
+                "/case_contracts/12/dimensions/exit",
+                "/case_contracts/13/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/11/dimensions/selected_value",
+                "/case_contracts/12/dimensions/selected_value",
+                "/case_contracts/13/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/11/dimensions/effects",
+                "/case_contracts/12/dimensions/effects",
+                "/case_contracts/13/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted"
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:server",
+      "parameter_id": "cli:auth/logout:param:server",
+      "variants": [
+        {
+          "id": "remaining:cli:auth/logout:param:server#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "auth-logout-connection-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/10"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/logout:param:server#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "auth-logout-connection-explicit-false",
+            "auth-logout-connection-conflict",
+            "auth-logout-connection-pre-command",
+            "auth-logout-connection-refused",
+            "auth-logout-connection-unauthorized"
+          ],
+          "case_pointers": [
+            "/case_contracts/12",
+            "/case_contracts/16",
+            "/case_contracts/17",
+            "/case_contracts/18",
+            "/case_contracts/19"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/12/dimensions/stdout",
+                "/case_contracts/16/dimensions/stdout",
+                "/case_contracts/17/dimensions/stdout",
+                "/case_contracts/18/dimensions/stdout",
+                "/case_contracts/19/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/12/dimensions/stderr",
+                "/case_contracts/16/dimensions/stderr",
+                "/case_contracts/17/dimensions/stderr",
+                "/case_contracts/18/dimensions/stderr",
+                "/case_contracts/19/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/12/dimensions/exit",
+                "/case_contracts/16/dimensions/exit",
+                "/case_contracts/17/dimensions/exit",
+                "/case_contracts/18/dimensions/exit",
+                "/case_contracts/19/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/12/dimensions/selected_value",
+                "/case_contracts/16/dimensions/selected_value",
+                "/case_contracts/17/dimensions/selected_value",
+                "/case_contracts/18/dimensions/selected_value",
+                "/case_contracts/19/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/12/dimensions/effects",
+                "/case_contracts/16/dimensions/effects",
+                "/case_contracts/17/dimensions/effects",
+                "/case_contracts/18/dimensions/effects",
+                "/case_contracts/19/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/logout:param:server#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "auth-logout-connection-empty-server",
+            "auth-logout-connection-missing-server"
+          ],
+          "case_pointers": [
+            "/case_contracts/14",
+            "/case_contracts/15"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/14/dimensions/stdout",
+                "/case_contracts/15/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/14/dimensions/stderr",
+                "/case_contracts/15/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/14/dimensions/exit",
+                "/case_contracts/15/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/14/dimensions/selected_value",
+                "/case_contracts/15/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/14/dimensions/effects",
+                "/case_contracts/15/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted"
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:target",
+      "parameter_id": "cli:auth/logout:param:target",
+      "variants": [
+        {
+          "id": "remaining:cli:auth/logout:param:target#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "auth-logout-target-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/43"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/43/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/43/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/43/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/43/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/43/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/logout:param:target#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "auth-logout-connection-omitted",
+            "auth-logout-connection-standalone",
+            "auth-logout-connection-explicit-false",
+            "auth-logout-connection-negated",
+            "auth-logout-connection-empty-server",
+            "auth-logout-connection-missing-server",
+            "auth-logout-connection-conflict",
+            "auth-logout-connection-refused",
+            "auth-logout-connection-unauthorized",
+            "auth-logout-credential-omitted",
+            "auth-logout-credential-empty"
+          ],
+          "case_pointers": [
+            "/case_contracts/10",
+            "/case_contracts/11",
+            "/case_contracts/12",
+            "/case_contracts/13",
+            "/case_contracts/14",
+            "/case_contracts/15",
+            "/case_contracts/16",
+            "/case_contracts/18",
+            "/case_contracts/19",
+            "/case_contracts/45",
+            "/case_contracts/46"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/stdout",
+                "/case_contracts/11/dimensions/stdout",
+                "/case_contracts/12/dimensions/stdout",
+                "/case_contracts/13/dimensions/stdout",
+                "/case_contracts/14/dimensions/stdout",
+                "/case_contracts/15/dimensions/stdout",
+                "/case_contracts/16/dimensions/stdout",
+                "/case_contracts/18/dimensions/stdout",
+                "/case_contracts/19/dimensions/stdout",
+                "/case_contracts/45/dimensions/stdout",
+                "/case_contracts/46/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/stderr",
+                "/case_contracts/11/dimensions/stderr",
+                "/case_contracts/12/dimensions/stderr",
+                "/case_contracts/13/dimensions/stderr",
+                "/case_contracts/14/dimensions/stderr",
+                "/case_contracts/15/dimensions/stderr",
+                "/case_contracts/16/dimensions/stderr",
+                "/case_contracts/18/dimensions/stderr",
+                "/case_contracts/19/dimensions/stderr",
+                "/case_contracts/45/dimensions/stderr",
+                "/case_contracts/46/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/exit",
+                "/case_contracts/11/dimensions/exit",
+                "/case_contracts/12/dimensions/exit",
+                "/case_contracts/13/dimensions/exit",
+                "/case_contracts/14/dimensions/exit",
+                "/case_contracts/15/dimensions/exit",
+                "/case_contracts/16/dimensions/exit",
+                "/case_contracts/18/dimensions/exit",
+                "/case_contracts/19/dimensions/exit",
+                "/case_contracts/45/dimensions/exit",
+                "/case_contracts/46/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/selected_value",
+                "/case_contracts/11/dimensions/selected_value",
+                "/case_contracts/12/dimensions/selected_value",
+                "/case_contracts/13/dimensions/selected_value",
+                "/case_contracts/14/dimensions/selected_value",
+                "/case_contracts/15/dimensions/selected_value",
+                "/case_contracts/16/dimensions/selected_value",
+                "/case_contracts/18/dimensions/selected_value",
+                "/case_contracts/19/dimensions/selected_value",
+                "/case_contracts/45/dimensions/selected_value",
+                "/case_contracts/46/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/effects",
+                "/case_contracts/11/dimensions/effects",
+                "/case_contracts/12/dimensions/effects",
+                "/case_contracts/13/dimensions/effects",
+                "/case_contracts/14/dimensions/effects",
+                "/case_contracts/15/dimensions/effects",
+                "/case_contracts/16/dimensions/effects",
+                "/case_contracts/18/dimensions/effects",
+                "/case_contracts/19/dimensions/effects",
+                "/case_contracts/45/dimensions/effects",
+                "/case_contracts/46/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/logout:param:target#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "auth-logout-target-omitted",
+            "auth-logout-target-empty"
+          ],
+          "case_pointers": [
+            "/case_contracts/43",
+            "/case_contracts/44"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/43/dimensions/stdout",
+                "/case_contracts/44/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/43/dimensions/stderr",
+                "/case_contracts/44/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/43/dimensions/exit",
+                "/case_contracts/44/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/43/dimensions/selected_value",
+                "/case_contracts/44/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/43/dimensions/effects",
+                "/case_contracts/44/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted"
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:credential",
+      "parameter_id": "cli:auth/logout:param:credential",
+      "variants": [
+        {
+          "id": "remaining:cli:auth/logout:param:credential#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "auth-logout-credential-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/45"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/45/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/45/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/45/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/45/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/45/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/logout:param:credential#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "auth-logout-connection-omitted",
+            "auth-logout-connection-standalone",
+            "auth-logout-connection-explicit-false",
+            "auth-logout-connection-negated",
+            "auth-logout-connection-empty-server",
+            "auth-logout-connection-missing-server",
+            "auth-logout-connection-conflict",
+            "auth-logout-connection-refused",
+            "auth-logout-connection-unauthorized"
+          ],
+          "case_pointers": [
+            "/case_contracts/10",
+            "/case_contracts/11",
+            "/case_contracts/12",
+            "/case_contracts/13",
+            "/case_contracts/14",
+            "/case_contracts/15",
+            "/case_contracts/16",
+            "/case_contracts/18",
+            "/case_contracts/19"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/stdout",
+                "/case_contracts/11/dimensions/stdout",
+                "/case_contracts/12/dimensions/stdout",
+                "/case_contracts/13/dimensions/stdout",
+                "/case_contracts/14/dimensions/stdout",
+                "/case_contracts/15/dimensions/stdout",
+                "/case_contracts/16/dimensions/stdout",
+                "/case_contracts/18/dimensions/stdout",
+                "/case_contracts/19/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/stderr",
+                "/case_contracts/11/dimensions/stderr",
+                "/case_contracts/12/dimensions/stderr",
+                "/case_contracts/13/dimensions/stderr",
+                "/case_contracts/14/dimensions/stderr",
+                "/case_contracts/15/dimensions/stderr",
+                "/case_contracts/16/dimensions/stderr",
+                "/case_contracts/18/dimensions/stderr",
+                "/case_contracts/19/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/exit",
+                "/case_contracts/11/dimensions/exit",
+                "/case_contracts/12/dimensions/exit",
+                "/case_contracts/13/dimensions/exit",
+                "/case_contracts/14/dimensions/exit",
+                "/case_contracts/15/dimensions/exit",
+                "/case_contracts/16/dimensions/exit",
+                "/case_contracts/18/dimensions/exit",
+                "/case_contracts/19/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/selected_value",
+                "/case_contracts/11/dimensions/selected_value",
+                "/case_contracts/12/dimensions/selected_value",
+                "/case_contracts/13/dimensions/selected_value",
+                "/case_contracts/14/dimensions/selected_value",
+                "/case_contracts/15/dimensions/selected_value",
+                "/case_contracts/16/dimensions/selected_value",
+                "/case_contracts/18/dimensions/selected_value",
+                "/case_contracts/19/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/10/dimensions/effects",
+                "/case_contracts/11/dimensions/effects",
+                "/case_contracts/12/dimensions/effects",
+                "/case_contracts/13/dimensions/effects",
+                "/case_contracts/14/dimensions/effects",
+                "/case_contracts/15/dimensions/effects",
+                "/case_contracts/16/dimensions/effects",
+                "/case_contracts/18/dimensions/effects",
+                "/case_contracts/19/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/logout:param:credential#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "auth-logout-credential-omitted",
+            "auth-logout-credential-empty"
+          ],
+          "case_pointers": [
+            "/case_contracts/45",
+            "/case_contracts/46"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/45/dimensions/stdout",
+                "/case_contracts/46/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/45/dimensions/stderr",
+                "/case_contracts/46/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/45/dimensions/exit",
+                "/case_contracts/46/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/45/dimensions/selected_value",
+                "/case_contracts/46/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/45/dimensions/effects",
+                "/case_contracts/46/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted"
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:standalone",
+      "parameter_id": "cli:auth/switch:param:standalone",
+      "variants": [
+        {
+          "id": "remaining:cli:auth/switch:param:standalone#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "auth-switch-connection-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/20"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/switch:param:standalone#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "auth-switch-connection-standalone",
+            "auth-switch-connection-conflict"
+          ],
+          "case_pointers": [
+            "/case_contracts/21",
+            "/case_contracts/26"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/21/dimensions/stdout",
+                "/case_contracts/26/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/21/dimensions/stderr",
+                "/case_contracts/26/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/21/dimensions/exit",
+                "/case_contracts/26/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/21/dimensions/selected_value",
+                "/case_contracts/26/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/21/dimensions/effects",
+                "/case_contracts/26/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/switch:param:standalone#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "case_ids": [
+            "auth-switch-connection-standalone",
+            "auth-switch-connection-explicit-false",
+            "auth-switch-connection-negated"
+          ],
+          "case_pointers": [
+            "/case_contracts/21",
+            "/case_contracts/22",
+            "/case_contracts/23"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/21/dimensions/stdout",
+                "/case_contracts/22/dimensions/stdout",
+                "/case_contracts/23/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/21/dimensions/stderr",
+                "/case_contracts/22/dimensions/stderr",
+                "/case_contracts/23/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/21/dimensions/exit",
+                "/case_contracts/22/dimensions/exit",
+                "/case_contracts/23/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/21/dimensions/selected_value",
+                "/case_contracts/22/dimensions/selected_value",
+                "/case_contracts/23/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/21/dimensions/effects",
+                "/case_contracts/22/dimensions/effects",
+                "/case_contracts/23/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted"
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:server",
+      "parameter_id": "cli:auth/switch:param:server",
+      "variants": [
+        {
+          "id": "remaining:cli:auth/switch:param:server#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "auth-switch-connection-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/20"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/switch:param:server#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "auth-switch-connection-explicit-false",
+            "auth-switch-connection-conflict",
+            "auth-switch-connection-pre-command",
+            "auth-switch-connection-refused",
+            "auth-switch-connection-unauthorized"
+          ],
+          "case_pointers": [
+            "/case_contracts/22",
+            "/case_contracts/26",
+            "/case_contracts/27",
+            "/case_contracts/28",
+            "/case_contracts/29"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/22/dimensions/stdout",
+                "/case_contracts/26/dimensions/stdout",
+                "/case_contracts/27/dimensions/stdout",
+                "/case_contracts/28/dimensions/stdout",
+                "/case_contracts/29/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/22/dimensions/stderr",
+                "/case_contracts/26/dimensions/stderr",
+                "/case_contracts/27/dimensions/stderr",
+                "/case_contracts/28/dimensions/stderr",
+                "/case_contracts/29/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/22/dimensions/exit",
+                "/case_contracts/26/dimensions/exit",
+                "/case_contracts/27/dimensions/exit",
+                "/case_contracts/28/dimensions/exit",
+                "/case_contracts/29/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/22/dimensions/selected_value",
+                "/case_contracts/26/dimensions/selected_value",
+                "/case_contracts/27/dimensions/selected_value",
+                "/case_contracts/28/dimensions/selected_value",
+                "/case_contracts/29/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/22/dimensions/effects",
+                "/case_contracts/26/dimensions/effects",
+                "/case_contracts/27/dimensions/effects",
+                "/case_contracts/28/dimensions/effects",
+                "/case_contracts/29/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/switch:param:server#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "auth-switch-connection-empty-server",
+            "auth-switch-connection-missing-server"
+          ],
+          "case_pointers": [
+            "/case_contracts/24",
+            "/case_contracts/25"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/24/dimensions/stdout",
+                "/case_contracts/25/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/24/dimensions/stderr",
+                "/case_contracts/25/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/24/dimensions/exit",
+                "/case_contracts/25/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/24/dimensions/selected_value",
+                "/case_contracts/25/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/24/dimensions/effects",
+                "/case_contracts/25/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted"
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:target",
+      "parameter_id": "cli:auth/switch:param:target",
+      "variants": [
+        {
+          "id": "remaining:cli:auth/switch:param:target#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "auth-switch-target-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/47"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/47/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/47/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/47/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/47/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/47/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/switch:param:target#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "auth-switch-connection-omitted",
+            "auth-switch-connection-standalone",
+            "auth-switch-connection-explicit-false",
+            "auth-switch-connection-negated",
+            "auth-switch-connection-empty-server",
+            "auth-switch-connection-missing-server",
+            "auth-switch-connection-conflict",
+            "auth-switch-connection-refused",
+            "auth-switch-connection-unauthorized",
+            "auth-switch-credential-omitted",
+            "auth-switch-credential-empty"
+          ],
+          "case_pointers": [
+            "/case_contracts/20",
+            "/case_contracts/21",
+            "/case_contracts/22",
+            "/case_contracts/23",
+            "/case_contracts/24",
+            "/case_contracts/25",
+            "/case_contracts/26",
+            "/case_contracts/28",
+            "/case_contracts/29",
+            "/case_contracts/49",
+            "/case_contracts/50"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/stdout",
+                "/case_contracts/21/dimensions/stdout",
+                "/case_contracts/22/dimensions/stdout",
+                "/case_contracts/23/dimensions/stdout",
+                "/case_contracts/24/dimensions/stdout",
+                "/case_contracts/25/dimensions/stdout",
+                "/case_contracts/26/dimensions/stdout",
+                "/case_contracts/28/dimensions/stdout",
+                "/case_contracts/29/dimensions/stdout",
+                "/case_contracts/49/dimensions/stdout",
+                "/case_contracts/50/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/stderr",
+                "/case_contracts/21/dimensions/stderr",
+                "/case_contracts/22/dimensions/stderr",
+                "/case_contracts/23/dimensions/stderr",
+                "/case_contracts/24/dimensions/stderr",
+                "/case_contracts/25/dimensions/stderr",
+                "/case_contracts/26/dimensions/stderr",
+                "/case_contracts/28/dimensions/stderr",
+                "/case_contracts/29/dimensions/stderr",
+                "/case_contracts/49/dimensions/stderr",
+                "/case_contracts/50/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/exit",
+                "/case_contracts/21/dimensions/exit",
+                "/case_contracts/22/dimensions/exit",
+                "/case_contracts/23/dimensions/exit",
+                "/case_contracts/24/dimensions/exit",
+                "/case_contracts/25/dimensions/exit",
+                "/case_contracts/26/dimensions/exit",
+                "/case_contracts/28/dimensions/exit",
+                "/case_contracts/29/dimensions/exit",
+                "/case_contracts/49/dimensions/exit",
+                "/case_contracts/50/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/selected_value",
+                "/case_contracts/21/dimensions/selected_value",
+                "/case_contracts/22/dimensions/selected_value",
+                "/case_contracts/23/dimensions/selected_value",
+                "/case_contracts/24/dimensions/selected_value",
+                "/case_contracts/25/dimensions/selected_value",
+                "/case_contracts/26/dimensions/selected_value",
+                "/case_contracts/28/dimensions/selected_value",
+                "/case_contracts/29/dimensions/selected_value",
+                "/case_contracts/49/dimensions/selected_value",
+                "/case_contracts/50/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/effects",
+                "/case_contracts/21/dimensions/effects",
+                "/case_contracts/22/dimensions/effects",
+                "/case_contracts/23/dimensions/effects",
+                "/case_contracts/24/dimensions/effects",
+                "/case_contracts/25/dimensions/effects",
+                "/case_contracts/26/dimensions/effects",
+                "/case_contracts/28/dimensions/effects",
+                "/case_contracts/29/dimensions/effects",
+                "/case_contracts/49/dimensions/effects",
+                "/case_contracts/50/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/switch:param:target#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "auth-switch-target-omitted",
+            "auth-switch-target-empty"
+          ],
+          "case_pointers": [
+            "/case_contracts/47",
+            "/case_contracts/48"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/47/dimensions/stdout",
+                "/case_contracts/48/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/47/dimensions/stderr",
+                "/case_contracts/48/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/47/dimensions/exit",
+                "/case_contracts/48/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/47/dimensions/selected_value",
+                "/case_contracts/48/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/47/dimensions/effects",
+                "/case_contracts/48/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted"
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:credential",
+      "parameter_id": "cli:auth/switch:param:credential",
+      "variants": [
+        {
+          "id": "remaining:cli:auth/switch:param:credential#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "auth-switch-credential-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/49"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/49/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/49/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/49/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/49/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/49/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/switch:param:credential#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "auth-switch-connection-omitted",
+            "auth-switch-connection-standalone",
+            "auth-switch-connection-explicit-false",
+            "auth-switch-connection-negated",
+            "auth-switch-connection-empty-server",
+            "auth-switch-connection-missing-server",
+            "auth-switch-connection-conflict",
+            "auth-switch-connection-refused",
+            "auth-switch-connection-unauthorized"
+          ],
+          "case_pointers": [
+            "/case_contracts/20",
+            "/case_contracts/21",
+            "/case_contracts/22",
+            "/case_contracts/23",
+            "/case_contracts/24",
+            "/case_contracts/25",
+            "/case_contracts/26",
+            "/case_contracts/28",
+            "/case_contracts/29"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/stdout",
+                "/case_contracts/21/dimensions/stdout",
+                "/case_contracts/22/dimensions/stdout",
+                "/case_contracts/23/dimensions/stdout",
+                "/case_contracts/24/dimensions/stdout",
+                "/case_contracts/25/dimensions/stdout",
+                "/case_contracts/26/dimensions/stdout",
+                "/case_contracts/28/dimensions/stdout",
+                "/case_contracts/29/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/stderr",
+                "/case_contracts/21/dimensions/stderr",
+                "/case_contracts/22/dimensions/stderr",
+                "/case_contracts/23/dimensions/stderr",
+                "/case_contracts/24/dimensions/stderr",
+                "/case_contracts/25/dimensions/stderr",
+                "/case_contracts/26/dimensions/stderr",
+                "/case_contracts/28/dimensions/stderr",
+                "/case_contracts/29/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/exit",
+                "/case_contracts/21/dimensions/exit",
+                "/case_contracts/22/dimensions/exit",
+                "/case_contracts/23/dimensions/exit",
+                "/case_contracts/24/dimensions/exit",
+                "/case_contracts/25/dimensions/exit",
+                "/case_contracts/26/dimensions/exit",
+                "/case_contracts/28/dimensions/exit",
+                "/case_contracts/29/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/selected_value",
+                "/case_contracts/21/dimensions/selected_value",
+                "/case_contracts/22/dimensions/selected_value",
+                "/case_contracts/23/dimensions/selected_value",
+                "/case_contracts/24/dimensions/selected_value",
+                "/case_contracts/25/dimensions/selected_value",
+                "/case_contracts/26/dimensions/selected_value",
+                "/case_contracts/28/dimensions/selected_value",
+                "/case_contracts/29/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/20/dimensions/effects",
+                "/case_contracts/21/dimensions/effects",
+                "/case_contracts/22/dimensions/effects",
+                "/case_contracts/23/dimensions/effects",
+                "/case_contracts/24/dimensions/effects",
+                "/case_contracts/25/dimensions/effects",
+                "/case_contracts/26/dimensions/effects",
+                "/case_contracts/28/dimensions/effects",
+                "/case_contracts/29/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:auth/switch:param:credential#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "auth-switch-credential-omitted",
+            "auth-switch-credential-empty"
+          ],
+          "case_pointers": [
+            "/case_contracts/49",
+            "/case_contracts/50"
+          ],
+          "covered_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value",
+            "effects"
+          ],
+          "dimension_verdicts": {
+            "stdout": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/49/dimensions/stdout",
+                "/case_contracts/50/dimensions/stdout"
+              ]
+            },
+            "stderr": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/49/dimensions/stderr",
+                "/case_contracts/50/dimensions/stderr"
+              ]
+            },
+            "exit": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/49/dimensions/exit",
+                "/case_contracts/50/dimensions/exit"
+              ]
+            },
+            "selected_value": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/49/dimensions/selected_value",
+                "/case_contracts/50/dimensions/selected_value"
+              ]
+            },
+            "effects": {
+              "verdict": "supported",
+              "case_pointers": [
+                "/case_contracts/49/dimensions/effects",
+                "/case_contracts/50/dimensions/effects"
+              ]
+            }
+          },
+          "remaining_gaps": [],
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted"
+    }
+  ],
+  "counts": {
+    "parameter_records": 13,
+    "original_variants": 40,
+    "mapped_case_contracts": 51,
+    "new_Original_target_executions": 0,
+    "accepted_route_target_executions_reused": 9,
+    "accepted_route_cases": 14,
+    "source_equivalent_route_cases": 5,
+    "historical_exact_auth_reuses": 4,
+    "remaining_gaps": 0,
+    "proposed_promotions": 13,
+    "accepted_promotions": 13
+  },
+  "scope_limits": [
+    "Source path references are opaque to public tester: do not open production/operator/resolution/archive/fixture contents. Reviewer verifies source correctness.",
+    "Semantic contracts do not turn into recorded exact-byte outcomes. Historical frozen mask, per-case snapshot predicates and accepted observations remain unchanged.",
+    "This is parameter-semantic qualification, not full CLI/profile/whole-command or M0 acceptance.",
+    "Actual runtime facts are supported by accepted observations; deterministic nonexecution of handler/mutation is a source-derived control-flow contract, not a new preservation/cleanup observation."
+  ],
+  "review": {
+    "status": "CLEAR",
+    "path": "specs/evidence/rust-m0r1-option-auth-mcp/auth-parameter-acceptance/review4.json",
+    "sha256": "830109e8a1f7b434b3cacac84c5ab5ce657d15dc944d76e32a181ff48da66f5c"
+  },
+  "accepted": true,
+  "final_review_path": "specs/evidence/rust-m0r1-option-auth-mcp/auth-parameter-acceptance/final-review4.json",
+  "public_validation": {
+    "path": "specs/evidence/rust-m0r1-option-auth-mcp/auth-parameter-acceptance/public-validation4.json",
+    "sha256": "8a69f986bd00b64710d1a49f5163f66eaa7df1d33c589ebb1066113fe1d549bd"
+  },
+  "promotion": {
+    "matrix_before_sha256": "96dc12ab187f6f64c132654cb002112824d85354ceda66c29a5b29823177ce73",
+    "ledger_before_sha256": "185f97384e9c1a8046d5f28c953353848be03c75c47d9e43e3ec76dcf2bfd000",
+    "matrix_after_sha256": "0bd4cd39f7c61822df3173956b2e92d3dc8e6df445cfe1d59e2ff7f1a7f9a9fa",
+    "ledger_after_sha256": "b6578ccafaabd707277280f51286ef63cc3c72066908e46ef00016193ec22c21",
+    "scope": "Exactly13authresiduals, no parent/profile/wholecommand changes."
+  }
+}

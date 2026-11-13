@@ -1,0 +1,2398 @@
+{
+  "task": "M0.29.r03.auth-parameters",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "records": [
+    {
+      "id": "remaining:cli:auth/login:param:standalone",
+      "original_input_variants": [
+        "omitted/default or required-argument diagnostic",
+        "one valid explicit value with fixture-valid sibling arguments",
+        "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:server",
+      "original_input_variants": [
+        "omitted/default or required-argument diagnostic",
+        "one valid explicit value with fixture-valid sibling arguments",
+        "empty quoted token and missing value where syntax distinguishes them"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:target",
+      "original_input_variants": [
+        "omitted/default or required-argument diagnostic",
+        "one valid explicit value with fixture-valid sibling arguments",
+        "empty quoted token and missing value where syntax distinguishes them"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:method",
+      "original_input_variants": [
+        "omitted/default or required-argument diagnostic",
+        "one valid explicit value with fixture-valid sibling arguments",
+        "empty quoted token and missing value where syntax distinguishes them"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:answer",
+      "original_input_variants": [
+        "omitted/default or required-argument diagnostic",
+        "one valid explicit value with fixture-valid sibling arguments",
+        "empty quoted token and missing value where syntax distinguishes them",
+        "declared repeated/cardinality forms and one boundary violation; do not infer variadic status from name"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:standalone",
+      "original_input_variants": [
+        "omitted/default or required-argument diagnostic",
+        "one valid explicit value with fixture-valid sibling arguments",
+        "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:server",
+      "original_input_variants": [
+        "omitted/default or required-argument diagnostic",
+        "one valid explicit value with fixture-valid sibling arguments",
+        "empty quoted token and missing value where syntax distinguishes them"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:target",
+      "original_input_variants": [
+        "omitted/default or required-argument diagnostic",
+        "one valid explicit value with fixture-valid sibling arguments",
+        "empty quoted token and missing value where syntax distinguishes them"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:credential",
+      "original_input_variants": [
+        "omitted/default or required-argument diagnostic",
+        "one valid explicit value with fixture-valid sibling arguments",
+        "empty quoted token and missing value where syntax distinguishes them"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:standalone",
+      "original_input_variants": [
+        "omitted/default or required-argument diagnostic",
+        "one valid explicit value with fixture-valid sibling arguments",
+        "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:server",
+      "original_input_variants": [
+        "omitted/default or required-argument diagnostic",
+        "one valid explicit value with fixture-valid sibling arguments",
+        "empty quoted token and missing value where syntax distinguishes them"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:target",
+      "original_input_variants": [
+        "omitted/default or required-argument diagnostic",
+        "one valid explicit value with fixture-valid sibling arguments",
+        "empty quoted token and missing value where syntax distinguishes them"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:credential",
+      "original_input_variants": [
+        "omitted/default or required-argument diagnostic",
+        "one valid explicit value with fixture-valid sibling arguments",
+        "empty quoted token and missing value where syntax distinguishes them"
+      ]
+    }
+  ],
+  "variant_bindings": [
+    {
+      "id": "remaining:cli:auth/login:param:standalone#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "case_ids": [
+        "auth-login-connection-omitted"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:standalone#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "case_ids": [
+        "auth-login-connection-standalone",
+        "auth-login-connection-conflict"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:standalone#variant-2",
+      "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+      "case_ids": [
+        "auth-login-connection-standalone",
+        "auth-login-connection-explicit-false",
+        "auth-login-connection-negated"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:server#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "case_ids": [
+        "auth-login-connection-omitted"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:server#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "case_ids": [
+        "auth-login-connection-explicit-false",
+        "auth-login-connection-conflict",
+        "auth-login-connection-pre-command",
+        "auth-login-connection-refused",
+        "auth-login-connection-unauthorized"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:server#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "case_ids": [
+        "auth-login-connection-empty-server",
+        "auth-login-connection-missing-server"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:target#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "case_ids": [
+        "auth-login-target-omitted"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:target#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "case_ids": [
+        "auth-login-connection-omitted",
+        "auth-login-connection-standalone",
+        "auth-login-connection-explicit-false",
+        "auth-login-connection-negated",
+        "auth-login-connection-empty-server",
+        "auth-login-connection-missing-server",
+        "auth-login-connection-conflict",
+        "auth-login-connection-refused",
+        "auth-login-connection-unauthorized",
+        "auth-login-method-omitted",
+        "auth-login-method-empty",
+        "auth-login-method-missing",
+        "auth-login-answer-omitted",
+        "auth-login-answer-single",
+        "auth-login-answer-empty",
+        "auth-login-answer-missing",
+        "auth-login-answer-repeated",
+        "auth-login-answer-100",
+        "auth-login-answer-101",
+        "auth-login-answer-malformed"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:target#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "case_ids": [
+        "auth-login-target-omitted",
+        "auth-login-target-empty"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:method#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "case_ids": [
+        "auth-login-method-omitted"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:method#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "case_ids": [
+        "auth-login-connection-omitted",
+        "auth-login-connection-standalone",
+        "auth-login-connection-explicit-false",
+        "auth-login-connection-negated",
+        "auth-login-connection-empty-server",
+        "auth-login-connection-missing-server",
+        "auth-login-connection-conflict",
+        "auth-login-connection-refused",
+        "auth-login-connection-unauthorized",
+        "auth-login-target-omitted",
+        "auth-login-target-empty",
+        "auth-login-answer-omitted",
+        "auth-login-answer-single",
+        "auth-login-answer-empty",
+        "auth-login-answer-missing",
+        "auth-login-answer-repeated",
+        "auth-login-answer-100",
+        "auth-login-answer-101",
+        "auth-login-answer-malformed"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:method#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "case_ids": [
+        "auth-login-method-empty",
+        "auth-login-method-missing"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:answer#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "case_ids": [
+        "auth-login-answer-omitted"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:answer#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "case_ids": [
+        "auth-login-answer-single"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:answer#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "case_ids": [
+        "auth-login-answer-single",
+        "auth-login-answer-empty",
+        "auth-login-answer-missing",
+        "auth-login-answer-malformed"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/login:param:answer#variant-3",
+      "literal_variant": "declared repeated/cardinality forms and one boundary violation; do not infer variadic status from name",
+      "case_ids": [
+        "auth-login-answer-repeated",
+        "auth-login-answer-100",
+        "auth-login-answer-101"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:standalone#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "case_ids": [
+        "auth-logout-connection-omitted"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:standalone#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "case_ids": [
+        "auth-logout-connection-standalone",
+        "auth-logout-connection-conflict"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:standalone#variant-2",
+      "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+      "case_ids": [
+        "auth-logout-connection-standalone",
+        "auth-logout-connection-explicit-false",
+        "auth-logout-connection-negated"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:server#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "case_ids": [
+        "auth-logout-connection-omitted"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:server#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "case_ids": [
+        "auth-logout-connection-explicit-false",
+        "auth-logout-connection-conflict",
+        "auth-logout-connection-pre-command",
+        "auth-logout-connection-refused",
+        "auth-logout-connection-unauthorized"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:server#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "case_ids": [
+        "auth-logout-connection-empty-server",
+        "auth-logout-connection-missing-server"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:target#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "case_ids": [
+        "auth-logout-target-omitted"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:target#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "case_ids": [
+        "auth-logout-connection-omitted",
+        "auth-logout-connection-standalone",
+        "auth-logout-connection-explicit-false",
+        "auth-logout-connection-negated",
+        "auth-logout-connection-empty-server",
+        "auth-logout-connection-missing-server",
+        "auth-logout-connection-conflict",
+        "auth-logout-connection-refused",
+        "auth-logout-connection-unauthorized",
+        "auth-logout-credential-omitted",
+        "auth-logout-credential-empty"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:target#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "case_ids": [
+        "auth-logout-target-omitted",
+        "auth-logout-target-empty"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:credential#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "case_ids": [
+        "auth-logout-credential-omitted"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:credential#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "case_ids": [
+        "auth-logout-connection-omitted",
+        "auth-logout-connection-standalone",
+        "auth-logout-connection-explicit-false",
+        "auth-logout-connection-negated",
+        "auth-logout-connection-empty-server",
+        "auth-logout-connection-missing-server",
+        "auth-logout-connection-conflict",
+        "auth-logout-connection-refused",
+        "auth-logout-connection-unauthorized"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/logout:param:credential#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "case_ids": [
+        "auth-logout-credential-omitted",
+        "auth-logout-credential-empty"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:standalone#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "case_ids": [
+        "auth-switch-connection-omitted"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:standalone#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "case_ids": [
+        "auth-switch-connection-standalone",
+        "auth-switch-connection-conflict"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:standalone#variant-2",
+      "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+      "case_ids": [
+        "auth-switch-connection-standalone",
+        "auth-switch-connection-explicit-false",
+        "auth-switch-connection-negated"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:server#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "case_ids": [
+        "auth-switch-connection-omitted"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:server#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "case_ids": [
+        "auth-switch-connection-explicit-false",
+        "auth-switch-connection-conflict",
+        "auth-switch-connection-pre-command",
+        "auth-switch-connection-refused",
+        "auth-switch-connection-unauthorized"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:server#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "case_ids": [
+        "auth-switch-connection-empty-server",
+        "auth-switch-connection-missing-server"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:target#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "case_ids": [
+        "auth-switch-target-omitted"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:target#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "case_ids": [
+        "auth-switch-connection-omitted",
+        "auth-switch-connection-standalone",
+        "auth-switch-connection-explicit-false",
+        "auth-switch-connection-negated",
+        "auth-switch-connection-empty-server",
+        "auth-switch-connection-missing-server",
+        "auth-switch-connection-conflict",
+        "auth-switch-connection-refused",
+        "auth-switch-connection-unauthorized",
+        "auth-switch-credential-omitted",
+        "auth-switch-credential-empty"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:target#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "case_ids": [
+        "auth-switch-target-omitted",
+        "auth-switch-target-empty"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:credential#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "case_ids": [
+        "auth-switch-credential-omitted"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:credential#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "case_ids": [
+        "auth-switch-connection-omitted",
+        "auth-switch-connection-standalone",
+        "auth-switch-connection-explicit-false",
+        "auth-switch-connection-negated",
+        "auth-switch-connection-empty-server",
+        "auth-switch-connection-missing-server",
+        "auth-switch-connection-conflict",
+        "auth-switch-connection-refused",
+        "auth-switch-connection-unauthorized"
+      ]
+    },
+    {
+      "id": "remaining:cli:auth/switch:param:credential#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "case_ids": [
+        "auth-switch-credential-omitted",
+        "auth-switch-credential-empty"
+      ]
+    }
+  ],
+  "case_inputs": [
+    {
+      "case_id": "auth-login-connection-omitted",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=x"
+      ],
+      "cwd": "/sandbox/cases/auth-login-connection-omitted/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-connection-omitted/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-connection-omitted/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-connection-omitted/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-connection-omitted/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-connection-omitted/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-connection-omitted/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-connection-omitted/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-connection-omitted/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-connection-omitted/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-login-connection-standalone",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=x",
+        "--standalone"
+      ],
+      "cwd": "/sandbox/cases/auth-login-connection-standalone/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-connection-standalone/private/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-connection-standalone/private/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-connection-standalone/private/tmp",
+        "TMP": "/sandbox/cases/auth-login-connection-standalone/private/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-connection-standalone/private/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-connection-standalone/private/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-connection-standalone/private/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-connection-standalone/private/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-connection-standalone/private/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-login-connection-explicit-false",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=x",
+        "--server",
+        "http://127.0.0.1:51008",
+        "--standalone=false"
+      ],
+      "cwd": "/sandbox/cases/auth-login-connection-explicit-false/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-connection-explicit-false/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-connection-explicit-false/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-connection-explicit-false/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-connection-explicit-false/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-connection-explicit-false/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-connection-explicit-false/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-connection-explicit-false/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-connection-explicit-false/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-connection-explicit-false/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-login-connection-negated",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=x",
+        "--server",
+        "http://127.0.0.1:51012",
+        "--no-standalone"
+      ],
+      "cwd": "/sandbox/cases/auth-login-connection-negated/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-connection-negated/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-connection-negated/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-connection-negated/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-connection-negated/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-connection-negated/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-connection-negated/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-connection-negated/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-connection-negated/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-connection-negated/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-login-connection-empty-server",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=x",
+        "--server",
+        ""
+      ],
+      "cwd": "/sandbox/cases/auth-login-connection-empty-server/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-connection-empty-server/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-connection-empty-server/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-connection-empty-server/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-connection-empty-server/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-connection-empty-server/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-connection-empty-server/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-connection-empty-server/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-connection-empty-server/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-connection-empty-server/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-login-connection-missing-server",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=x",
+        "--server"
+      ],
+      "cwd": "/sandbox/cases/auth-login-connection-missing-server/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-connection-missing-server/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-connection-missing-server/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-connection-missing-server/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-connection-missing-server/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-connection-missing-server/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-connection-missing-server/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-connection-missing-server/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-connection-missing-server/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-connection-missing-server/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-login-connection-conflict",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=x",
+        "--server",
+        "http://127.0.0.1:51024",
+        "--standalone"
+      ],
+      "cwd": "/sandbox/cases/auth-login-connection-conflict/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-connection-conflict/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-connection-conflict/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-connection-conflict/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-connection-conflict/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-connection-conflict/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-connection-conflict/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-connection-conflict/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-connection-conflict/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-connection-conflict/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-login-connection-pre-command",
+      "argv": [
+        "--server",
+        "http://127.0.0.1:51028",
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=x"
+      ],
+      "cwd": "/sandbox/cases/auth-login-connection-pre-command/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-connection-pre-command/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-connection-pre-command/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-connection-pre-command/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-connection-pre-command/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-connection-pre-command/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-connection-pre-command/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-connection-pre-command/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-connection-pre-command/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-connection-pre-command/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-login-connection-refused",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=x",
+        "--server",
+        "http://127.0.0.1:51035"
+      ],
+      "cwd": "/sandbox/cases/auth-login-connection-refused/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-connection-refused/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-connection-refused/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-connection-refused/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-connection-refused/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-connection-refused/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-connection-refused/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-connection-refused/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-connection-refused/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-connection-refused/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-login-connection-unauthorized",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=x",
+        "--server",
+        "http://127.0.0.1:51036"
+      ],
+      "cwd": "/sandbox/cases/auth-login-connection-unauthorized/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-connection-unauthorized/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "wrong-owned-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-connection-unauthorized/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-connection-unauthorized/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-connection-unauthorized/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-connection-unauthorized/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-connection-unauthorized/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-connection-unauthorized/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-connection-unauthorized/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-connection-unauthorized/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-logout-connection-omitted",
+      "argv": [
+        "auth",
+        "logout",
+        "owned-auth",
+        {
+          "binding": "auth-logout-connection-omitted.V.A_ID"
+        }
+      ],
+      "cwd": "/sandbox/cases/auth-logout-connection-omitted/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-connection-omitted/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-connection-omitted/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-connection-omitted/V/tmp",
+        "TMP": "/sandbox/cases/auth-logout-connection-omitted/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-connection-omitted/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-connection-omitted/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-connection-omitted/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-connection-omitted/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-connection-omitted/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-logout-connection-standalone",
+      "argv": [
+        "auth",
+        "logout",
+        "owned-auth",
+        {
+          "binding": "auth-logout-connection-standalone.private.A_ID"
+        },
+        "--standalone"
+      ],
+      "cwd": "/sandbox/cases/auth-logout-connection-standalone/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-connection-standalone/private/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-connection-standalone/private/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-connection-standalone/private/tmp",
+        "TMP": "/sandbox/cases/auth-logout-connection-standalone/private/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-connection-standalone/private/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-connection-standalone/private/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-connection-standalone/private/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-connection-standalone/private/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-connection-standalone/private/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-logout-connection-explicit-false",
+      "argv": [
+        "auth",
+        "logout",
+        "owned-auth",
+        {
+          "binding": "auth-logout-connection-explicit-false.U.A_ID"
+        },
+        "--server",
+        "http://127.0.0.1:51048",
+        "--standalone=false"
+      ],
+      "cwd": "/sandbox/cases/auth-logout-connection-explicit-false/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-connection-explicit-false/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-connection-explicit-false/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-connection-explicit-false/V/tmp",
+        "TMP": "/sandbox/cases/auth-logout-connection-explicit-false/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-connection-explicit-false/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-connection-explicit-false/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-connection-explicit-false/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-connection-explicit-false/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-connection-explicit-false/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-logout-connection-negated",
+      "argv": [
+        "auth",
+        "logout",
+        "owned-auth",
+        {
+          "binding": "auth-logout-connection-negated.U.A_ID"
+        },
+        "--server",
+        "http://127.0.0.1:51052",
+        "--no-standalone"
+      ],
+      "cwd": "/sandbox/cases/auth-logout-connection-negated/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-connection-negated/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-connection-negated/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-connection-negated/V/tmp",
+        "TMP": "/sandbox/cases/auth-logout-connection-negated/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-connection-negated/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-connection-negated/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-connection-negated/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-connection-negated/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-connection-negated/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-logout-connection-empty-server",
+      "argv": [
+        "auth",
+        "logout",
+        "owned-auth",
+        {
+          "binding": "auth-logout-connection-empty-server.U.A_ID"
+        },
+        "--server",
+        ""
+      ],
+      "cwd": "/sandbox/cases/auth-logout-connection-empty-server/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-connection-empty-server/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-connection-empty-server/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-connection-empty-server/V/tmp",
+        "TMP": "/sandbox/cases/auth-logout-connection-empty-server/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-connection-empty-server/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-connection-empty-server/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-connection-empty-server/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-connection-empty-server/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-connection-empty-server/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-logout-connection-missing-server",
+      "argv": [
+        "auth",
+        "logout",
+        "owned-auth",
+        {
+          "binding": "auth-logout-connection-missing-server.U.A_ID"
+        },
+        "--server"
+      ],
+      "cwd": "/sandbox/cases/auth-logout-connection-missing-server/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-connection-missing-server/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-connection-missing-server/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-connection-missing-server/V/tmp",
+        "TMP": "/sandbox/cases/auth-logout-connection-missing-server/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-connection-missing-server/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-connection-missing-server/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-connection-missing-server/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-connection-missing-server/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-connection-missing-server/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-logout-connection-conflict",
+      "argv": [
+        "auth",
+        "logout",
+        "owned-auth",
+        {
+          "binding": "auth-logout-connection-conflict.U.A_ID"
+        },
+        "--server",
+        "http://127.0.0.1:51064",
+        "--standalone"
+      ],
+      "cwd": "/sandbox/cases/auth-logout-connection-conflict/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-connection-conflict/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-connection-conflict/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-connection-conflict/V/tmp",
+        "TMP": "/sandbox/cases/auth-logout-connection-conflict/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-connection-conflict/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-connection-conflict/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-connection-conflict/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-connection-conflict/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-connection-conflict/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-logout-connection-pre-command",
+      "argv": [
+        "--server",
+        "http://127.0.0.1:51068",
+        "auth",
+        "logout",
+        "owned-auth",
+        {
+          "binding": "auth-logout-connection-pre-command.U.A_ID"
+        }
+      ],
+      "cwd": "/sandbox/cases/auth-logout-connection-pre-command/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-connection-pre-command/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-connection-pre-command/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-connection-pre-command/V/tmp",
+        "TMP": "/sandbox/cases/auth-logout-connection-pre-command/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-connection-pre-command/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-connection-pre-command/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-connection-pre-command/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-connection-pre-command/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-connection-pre-command/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-logout-connection-refused",
+      "argv": [
+        "auth",
+        "logout",
+        "owned-auth",
+        {
+          "binding": "auth-logout-connection-refused.U.A_ID"
+        },
+        "--server",
+        "http://127.0.0.1:51075"
+      ],
+      "cwd": "/sandbox/cases/auth-logout-connection-refused/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-connection-refused/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-connection-refused/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-connection-refused/V/tmp",
+        "TMP": "/sandbox/cases/auth-logout-connection-refused/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-connection-refused/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-connection-refused/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-connection-refused/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-connection-refused/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-connection-refused/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-logout-connection-unauthorized",
+      "argv": [
+        "auth",
+        "logout",
+        "owned-auth",
+        {
+          "binding": "auth-logout-connection-unauthorized.U.A_ID"
+        },
+        "--server",
+        "http://127.0.0.1:51076"
+      ],
+      "cwd": "/sandbox/cases/auth-logout-connection-unauthorized/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-connection-unauthorized/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "wrong-owned-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-connection-unauthorized/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-connection-unauthorized/V/tmp",
+        "TMP": "/sandbox/cases/auth-logout-connection-unauthorized/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-connection-unauthorized/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-connection-unauthorized/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-connection-unauthorized/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-connection-unauthorized/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-connection-unauthorized/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-switch-connection-omitted",
+      "argv": [
+        "auth",
+        "switch",
+        "owned-auth",
+        {
+          "binding": "auth-switch-connection-omitted.V.B_ID"
+        }
+      ],
+      "cwd": "/sandbox/cases/auth-switch-connection-omitted/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-connection-omitted/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-connection-omitted/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-connection-omitted/V/tmp",
+        "TMP": "/sandbox/cases/auth-switch-connection-omitted/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-connection-omitted/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-connection-omitted/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-connection-omitted/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-connection-omitted/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-connection-omitted/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-switch-connection-standalone",
+      "argv": [
+        "auth",
+        "switch",
+        "owned-auth",
+        {
+          "binding": "auth-switch-connection-standalone.private.B_ID"
+        },
+        "--standalone"
+      ],
+      "cwd": "/sandbox/cases/auth-switch-connection-standalone/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-connection-standalone/private/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-connection-standalone/private/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-connection-standalone/private/tmp",
+        "TMP": "/sandbox/cases/auth-switch-connection-standalone/private/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-connection-standalone/private/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-connection-standalone/private/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-connection-standalone/private/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-connection-standalone/private/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-connection-standalone/private/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-switch-connection-explicit-false",
+      "argv": [
+        "auth",
+        "switch",
+        "owned-auth",
+        {
+          "binding": "auth-switch-connection-explicit-false.U.B_ID"
+        },
+        "--server",
+        "http://127.0.0.1:51088",
+        "--standalone=false"
+      ],
+      "cwd": "/sandbox/cases/auth-switch-connection-explicit-false/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-connection-explicit-false/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-connection-explicit-false/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-connection-explicit-false/V/tmp",
+        "TMP": "/sandbox/cases/auth-switch-connection-explicit-false/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-connection-explicit-false/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-connection-explicit-false/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-connection-explicit-false/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-connection-explicit-false/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-connection-explicit-false/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-switch-connection-negated",
+      "argv": [
+        "auth",
+        "switch",
+        "owned-auth",
+        {
+          "binding": "auth-switch-connection-negated.U.B_ID"
+        },
+        "--server",
+        "http://127.0.0.1:51092",
+        "--no-standalone"
+      ],
+      "cwd": "/sandbox/cases/auth-switch-connection-negated/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-connection-negated/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-connection-negated/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-connection-negated/V/tmp",
+        "TMP": "/sandbox/cases/auth-switch-connection-negated/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-connection-negated/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-connection-negated/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-connection-negated/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-connection-negated/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-connection-negated/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-switch-connection-empty-server",
+      "argv": [
+        "auth",
+        "switch",
+        "owned-auth",
+        {
+          "binding": "auth-switch-connection-empty-server.U.B_ID"
+        },
+        "--server",
+        ""
+      ],
+      "cwd": "/sandbox/cases/auth-switch-connection-empty-server/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-connection-empty-server/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-connection-empty-server/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-connection-empty-server/V/tmp",
+        "TMP": "/sandbox/cases/auth-switch-connection-empty-server/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-connection-empty-server/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-connection-empty-server/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-connection-empty-server/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-connection-empty-server/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-connection-empty-server/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-switch-connection-missing-server",
+      "argv": [
+        "auth",
+        "switch",
+        "owned-auth",
+        {
+          "binding": "auth-switch-connection-missing-server.U.B_ID"
+        },
+        "--server"
+      ],
+      "cwd": "/sandbox/cases/auth-switch-connection-missing-server/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-connection-missing-server/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-connection-missing-server/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-connection-missing-server/V/tmp",
+        "TMP": "/sandbox/cases/auth-switch-connection-missing-server/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-connection-missing-server/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-connection-missing-server/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-connection-missing-server/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-connection-missing-server/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-connection-missing-server/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-switch-connection-conflict",
+      "argv": [
+        "auth",
+        "switch",
+        "owned-auth",
+        {
+          "binding": "auth-switch-connection-conflict.U.B_ID"
+        },
+        "--server",
+        "http://127.0.0.1:51104",
+        "--standalone"
+      ],
+      "cwd": "/sandbox/cases/auth-switch-connection-conflict/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-connection-conflict/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-connection-conflict/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-connection-conflict/V/tmp",
+        "TMP": "/sandbox/cases/auth-switch-connection-conflict/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-connection-conflict/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-connection-conflict/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-connection-conflict/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-connection-conflict/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-connection-conflict/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-switch-connection-pre-command",
+      "argv": [
+        "--server",
+        "http://127.0.0.1:51108",
+        "auth",
+        "switch",
+        "owned-auth",
+        {
+          "binding": "auth-switch-connection-pre-command.U.B_ID"
+        }
+      ],
+      "cwd": "/sandbox/cases/auth-switch-connection-pre-command/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-connection-pre-command/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-connection-pre-command/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-connection-pre-command/V/tmp",
+        "TMP": "/sandbox/cases/auth-switch-connection-pre-command/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-connection-pre-command/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-connection-pre-command/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-connection-pre-command/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-connection-pre-command/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-connection-pre-command/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-switch-connection-refused",
+      "argv": [
+        "auth",
+        "switch",
+        "owned-auth",
+        {
+          "binding": "auth-switch-connection-refused.U.B_ID"
+        },
+        "--server",
+        "http://127.0.0.1:51115"
+      ],
+      "cwd": "/sandbox/cases/auth-switch-connection-refused/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-connection-refused/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-connection-refused/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-connection-refused/V/tmp",
+        "TMP": "/sandbox/cases/auth-switch-connection-refused/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-connection-refused/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-connection-refused/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-connection-refused/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-connection-refused/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-connection-refused/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-switch-connection-unauthorized",
+      "argv": [
+        "auth",
+        "switch",
+        "owned-auth",
+        {
+          "binding": "auth-switch-connection-unauthorized.U.B_ID"
+        },
+        "--server",
+        "http://127.0.0.1:51116"
+      ],
+      "cwd": "/sandbox/cases/auth-switch-connection-unauthorized/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-connection-unauthorized/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_PASSWORD": "wrong-owned-password",
+        "OPENCODE_SERVER_PASSWORD": "auth-residual-test-password",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-connection-unauthorized/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-connection-unauthorized/V/tmp",
+        "TMP": "/sandbox/cases/auth-switch-connection-unauthorized/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-connection-unauthorized/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-connection-unauthorized/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-connection-unauthorized/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-connection-unauthorized/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-connection-unauthorized/V/state"
+      },
+      "environment_unset": []
+    },
+    {
+      "case_id": "auth-login-target-omitted",
+      "argv": [
+        "auth",
+        "login",
+        "--method",
+        "form",
+        "--answer",
+        "v=x"
+      ],
+      "cwd": "/sandbox/cases/auth-login-target-omitted/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-target-omitted/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-target-omitted/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-target-omitted/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-target-omitted/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-target-omitted/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-target-omitted/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-target-omitted/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-target-omitted/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-target-omitted/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-login-target-empty",
+      "argv": [
+        "auth",
+        "login",
+        "",
+        "--method",
+        "form",
+        "--answer",
+        "v=x"
+      ],
+      "cwd": "/sandbox/cases/auth-login-target-empty/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-target-empty/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-target-empty/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-target-empty/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-target-empty/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-target-empty/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-target-empty/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-target-empty/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-target-empty/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-target-empty/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-login-method-omitted",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--answer",
+        "v=x"
+      ],
+      "cwd": "/sandbox/cases/auth-login-method-omitted/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-method-omitted/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-method-omitted/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-method-omitted/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-method-omitted/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-method-omitted/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-method-omitted/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-method-omitted/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-method-omitted/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-method-omitted/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-login-method-empty",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "",
+        "--answer",
+        "v=x"
+      ],
+      "cwd": "/sandbox/cases/auth-login-method-empty/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-method-empty/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-method-empty/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-method-empty/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-method-empty/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-method-empty/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-method-empty/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-method-empty/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-method-empty/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-method-empty/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-login-method-missing",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method"
+      ],
+      "cwd": "/sandbox/cases/auth-login-method-missing/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-method-missing/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-method-missing/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-method-missing/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-method-missing/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-method-missing/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-method-missing/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-method-missing/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-method-missing/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-method-missing/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-login-answer-omitted",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form"
+      ],
+      "cwd": null,
+      "environment_overlay": {},
+      "environment_unset": null
+    },
+    {
+      "case_id": "auth-login-answer-single",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=a=b"
+      ],
+      "cwd": null,
+      "environment_overlay": {},
+      "environment_unset": null
+    },
+    {
+      "case_id": "auth-login-answer-empty",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        ""
+      ],
+      "cwd": "/sandbox/cases/auth-login-answer-empty/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-answer-empty/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-answer-empty/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-answer-empty/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-answer-empty/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-answer-empty/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-answer-empty/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-answer-empty/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-answer-empty/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-answer-empty/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-login-answer-missing",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer"
+      ],
+      "cwd": "/sandbox/cases/auth-login-answer-missing/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-answer-missing/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-answer-missing/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-answer-missing/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-answer-missing/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-answer-missing/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-answer-missing/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-answer-missing/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-answer-missing/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-answer-missing/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-login-answer-repeated",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=first",
+        "--answer",
+        "v=last"
+      ],
+      "cwd": null,
+      "environment_overlay": {},
+      "environment_unset": null
+    },
+    {
+      "case_id": "auth-login-answer-100",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=c000",
+        "--answer",
+        "v=c001",
+        "--answer",
+        "v=c002",
+        "--answer",
+        "v=c003",
+        "--answer",
+        "v=c004",
+        "--answer",
+        "v=c005",
+        "--answer",
+        "v=c006",
+        "--answer",
+        "v=c007",
+        "--answer",
+        "v=c008",
+        "--answer",
+        "v=c009",
+        "--answer",
+        "v=c010",
+        "--answer",
+        "v=c011",
+        "--answer",
+        "v=c012",
+        "--answer",
+        "v=c013",
+        "--answer",
+        "v=c014",
+        "--answer",
+        "v=c015",
+        "--answer",
+        "v=c016",
+        "--answer",
+        "v=c017",
+        "--answer",
+        "v=c018",
+        "--answer",
+        "v=c019",
+        "--answer",
+        "v=c020",
+        "--answer",
+        "v=c021",
+        "--answer",
+        "v=c022",
+        "--answer",
+        "v=c023",
+        "--answer",
+        "v=c024",
+        "--answer",
+        "v=c025",
+        "--answer",
+        "v=c026",
+        "--answer",
+        "v=c027",
+        "--answer",
+        "v=c028",
+        "--answer",
+        "v=c029",
+        "--answer",
+        "v=c030",
+        "--answer",
+        "v=c031",
+        "--answer",
+        "v=c032",
+        "--answer",
+        "v=c033",
+        "--answer",
+        "v=c034",
+        "--answer",
+        "v=c035",
+        "--answer",
+        "v=c036",
+        "--answer",
+        "v=c037",
+        "--answer",
+        "v=c038",
+        "--answer",
+        "v=c039",
+        "--answer",
+        "v=c040",
+        "--answer",
+        "v=c041",
+        "--answer",
+        "v=c042",
+        "--answer",
+        "v=c043",
+        "--answer",
+        "v=c044",
+        "--answer",
+        "v=c045",
+        "--answer",
+        "v=c046",
+        "--answer",
+        "v=c047",
+        "--answer",
+        "v=c048",
+        "--answer",
+        "v=c049",
+        "--answer",
+        "v=c050",
+        "--answer",
+        "v=c051",
+        "--answer",
+        "v=c052",
+        "--answer",
+        "v=c053",
+        "--answer",
+        "v=c054",
+        "--answer",
+        "v=c055",
+        "--answer",
+        "v=c056",
+        "--answer",
+        "v=c057",
+        "--answer",
+        "v=c058",
+        "--answer",
+        "v=c059",
+        "--answer",
+        "v=c060",
+        "--answer",
+        "v=c061",
+        "--answer",
+        "v=c062",
+        "--answer",
+        "v=c063",
+        "--answer",
+        "v=c064",
+        "--answer",
+        "v=c065",
+        "--answer",
+        "v=c066",
+        "--answer",
+        "v=c067",
+        "--answer",
+        "v=c068",
+        "--answer",
+        "v=c069",
+        "--answer",
+        "v=c070",
+        "--answer",
+        "v=c071",
+        "--answer",
+        "v=c072",
+        "--answer",
+        "v=c073",
+        "--answer",
+        "v=c074",
+        "--answer",
+        "v=c075",
+        "--answer",
+        "v=c076",
+        "--answer",
+        "v=c077",
+        "--answer",
+        "v=c078",
+        "--answer",
+        "v=c079",
+        "--answer",
+        "v=c080",
+        "--answer",
+        "v=c081",
+        "--answer",
+        "v=c082",
+        "--answer",
+        "v=c083",
+        "--answer",
+        "v=c084",
+        "--answer",
+        "v=c085",
+        "--answer",
+        "v=c086",
+        "--answer",
+        "v=c087",
+        "--answer",
+        "v=c088",
+        "--answer",
+        "v=c089",
+        "--answer",
+        "v=c090",
+        "--answer",
+        "v=c091",
+        "--answer",
+        "v=c092",
+        "--answer",
+        "v=c093",
+        "--answer",
+        "v=c094",
+        "--answer",
+        "v=c095",
+        "--answer",
+        "v=c096",
+        "--answer",
+        "v=c097",
+        "--answer",
+        "v=c098",
+        "--answer",
+        "v=c099"
+      ],
+      "cwd": "/sandbox/cases/auth-login-answer-100/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-answer-100/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-answer-100/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-answer-100/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-answer-100/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-answer-100/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-answer-100/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-answer-100/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-answer-100/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-answer-100/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-login-answer-101",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=c000",
+        "--answer",
+        "v=c001",
+        "--answer",
+        "v=c002",
+        "--answer",
+        "v=c003",
+        "--answer",
+        "v=c004",
+        "--answer",
+        "v=c005",
+        "--answer",
+        "v=c006",
+        "--answer",
+        "v=c007",
+        "--answer",
+        "v=c008",
+        "--answer",
+        "v=c009",
+        "--answer",
+        "v=c010",
+        "--answer",
+        "v=c011",
+        "--answer",
+        "v=c012",
+        "--answer",
+        "v=c013",
+        "--answer",
+        "v=c014",
+        "--answer",
+        "v=c015",
+        "--answer",
+        "v=c016",
+        "--answer",
+        "v=c017",
+        "--answer",
+        "v=c018",
+        "--answer",
+        "v=c019",
+        "--answer",
+        "v=c020",
+        "--answer",
+        "v=c021",
+        "--answer",
+        "v=c022",
+        "--answer",
+        "v=c023",
+        "--answer",
+        "v=c024",
+        "--answer",
+        "v=c025",
+        "--answer",
+        "v=c026",
+        "--answer",
+        "v=c027",
+        "--answer",
+        "v=c028",
+        "--answer",
+        "v=c029",
+        "--answer",
+        "v=c030",
+        "--answer",
+        "v=c031",
+        "--answer",
+        "v=c032",
+        "--answer",
+        "v=c033",
+        "--answer",
+        "v=c034",
+        "--answer",
+        "v=c035",
+        "--answer",
+        "v=c036",
+        "--answer",
+        "v=c037",
+        "--answer",
+        "v=c038",
+        "--answer",
+        "v=c039",
+        "--answer",
+        "v=c040",
+        "--answer",
+        "v=c041",
+        "--answer",
+        "v=c042",
+        "--answer",
+        "v=c043",
+        "--answer",
+        "v=c044",
+        "--answer",
+        "v=c045",
+        "--answer",
+        "v=c046",
+        "--answer",
+        "v=c047",
+        "--answer",
+        "v=c048",
+        "--answer",
+        "v=c049",
+        "--answer",
+        "v=c050",
+        "--answer",
+        "v=c051",
+        "--answer",
+        "v=c052",
+        "--answer",
+        "v=c053",
+        "--answer",
+        "v=c054",
+        "--answer",
+        "v=c055",
+        "--answer",
+        "v=c056",
+        "--answer",
+        "v=c057",
+        "--answer",
+        "v=c058",
+        "--answer",
+        "v=c059",
+        "--answer",
+        "v=c060",
+        "--answer",
+        "v=c061",
+        "--answer",
+        "v=c062",
+        "--answer",
+        "v=c063",
+        "--answer",
+        "v=c064",
+        "--answer",
+        "v=c065",
+        "--answer",
+        "v=c066",
+        "--answer",
+        "v=c067",
+        "--answer",
+        "v=c068",
+        "--answer",
+        "v=c069",
+        "--answer",
+        "v=c070",
+        "--answer",
+        "v=c071",
+        "--answer",
+        "v=c072",
+        "--answer",
+        "v=c073",
+        "--answer",
+        "v=c074",
+        "--answer",
+        "v=c075",
+        "--answer",
+        "v=c076",
+        "--answer",
+        "v=c077",
+        "--answer",
+        "v=c078",
+        "--answer",
+        "v=c079",
+        "--answer",
+        "v=c080",
+        "--answer",
+        "v=c081",
+        "--answer",
+        "v=c082",
+        "--answer",
+        "v=c083",
+        "--answer",
+        "v=c084",
+        "--answer",
+        "v=c085",
+        "--answer",
+        "v=c086",
+        "--answer",
+        "v=c087",
+        "--answer",
+        "v=c088",
+        "--answer",
+        "v=c089",
+        "--answer",
+        "v=c090",
+        "--answer",
+        "v=c091",
+        "--answer",
+        "v=c092",
+        "--answer",
+        "v=c093",
+        "--answer",
+        "v=c094",
+        "--answer",
+        "v=c095",
+        "--answer",
+        "v=c096",
+        "--answer",
+        "v=c097",
+        "--answer",
+        "v=c098",
+        "--answer",
+        "v=c099",
+        "--answer",
+        "v=c100"
+      ],
+      "cwd": "/sandbox/cases/auth-login-answer-101/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-login-answer-101/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-login-answer-101/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-login-answer-101/V/tmp",
+        "TMP": "/sandbox/cases/auth-login-answer-101/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-login-answer-101/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-login-answer-101/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-login-answer-101/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-login-answer-101/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-login-answer-101/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-login-answer-malformed",
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "broken"
+      ],
+      "cwd": null,
+      "environment_overlay": {},
+      "environment_unset": null
+    },
+    {
+      "case_id": "auth-logout-target-omitted",
+      "argv": [
+        "auth",
+        "logout"
+      ],
+      "cwd": "/sandbox/cases/auth-logout-target-omitted/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-target-omitted/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-target-omitted/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-target-omitted/V/tmp",
+        "TMP": "/sandbox/cases/auth-logout-target-omitted/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-target-omitted/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-target-omitted/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-target-omitted/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-target-omitted/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-target-omitted/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-logout-target-empty",
+      "argv": [
+        "auth",
+        "logout",
+        ""
+      ],
+      "cwd": "/sandbox/cases/auth-logout-target-empty/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-target-empty/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-target-empty/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-target-empty/V/tmp",
+        "TMP": "/sandbox/cases/auth-logout-target-empty/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-target-empty/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-target-empty/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-target-empty/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-target-empty/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-target-empty/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-logout-credential-omitted",
+      "argv": [
+        "auth",
+        "logout",
+        "owned-auth"
+      ],
+      "cwd": "/sandbox/cases/auth-logout-credential-omitted/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-credential-omitted/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-credential-omitted/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-credential-omitted/V/tmp",
+        "TMP": "/sandbox/cases/auth-logout-credential-omitted/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-credential-omitted/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-credential-omitted/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-credential-omitted/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-credential-omitted/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-credential-omitted/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-logout-credential-empty",
+      "argv": [
+        "auth",
+        "logout",
+        "owned-auth",
+        ""
+      ],
+      "cwd": "/sandbox/cases/auth-logout-credential-empty/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-logout-credential-empty/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-logout-credential-empty/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-logout-credential-empty/V/tmp",
+        "TMP": "/sandbox/cases/auth-logout-credential-empty/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-logout-credential-empty/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-logout-credential-empty/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-logout-credential-empty/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-logout-credential-empty/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-logout-credential-empty/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-switch-target-omitted",
+      "argv": [
+        "auth",
+        "switch"
+      ],
+      "cwd": "/sandbox/cases/auth-switch-target-omitted/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-target-omitted/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-target-omitted/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-target-omitted/V/tmp",
+        "TMP": "/sandbox/cases/auth-switch-target-omitted/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-target-omitted/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-target-omitted/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-target-omitted/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-target-omitted/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-target-omitted/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-switch-target-empty",
+      "argv": [
+        "auth",
+        "switch",
+        ""
+      ],
+      "cwd": "/sandbox/cases/auth-switch-target-empty/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-target-empty/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-target-empty/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-target-empty/V/tmp",
+        "TMP": "/sandbox/cases/auth-switch-target-empty/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-target-empty/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-target-empty/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-target-empty/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-target-empty/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-target-empty/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-switch-credential-omitted",
+      "argv": [
+        "auth",
+        "switch",
+        "owned-auth"
+      ],
+      "cwd": "/sandbox/cases/auth-switch-credential-omitted/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-credential-omitted/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-credential-omitted/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-credential-omitted/V/tmp",
+        "TMP": "/sandbox/cases/auth-switch-credential-omitted/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-credential-omitted/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-credential-omitted/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-credential-omitted/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-credential-omitted/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-credential-omitted/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    },
+    {
+      "case_id": "auth-switch-credential-empty",
+      "argv": [
+        "auth",
+        "switch",
+        "owned-auth",
+        ""
+      ],
+      "cwd": "/sandbox/cases/auth-switch-credential-empty/cwd",
+      "environment_overlay": {
+        "OPENCODE_CONFIG_DIR": "/sandbox/cases/auth-switch-credential-empty/V/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/sandbox/cases/auth-switch-credential-empty/V/home",
+        "OWNED_AUTH_TOKEN": "owned-environment-token",
+        "TEMP": "/sandbox/cases/auth-switch-credential-empty/V/tmp",
+        "TMP": "/sandbox/cases/auth-switch-credential-empty/V/tmp",
+        "TMPDIR": "/sandbox/cases/auth-switch-credential-empty/V/tmp",
+        "XDG_CACHE_HOME": "/sandbox/cases/auth-switch-credential-empty/V/cache",
+        "XDG_CONFIG_HOME": "/sandbox/cases/auth-switch-credential-empty/V/xdg-config",
+        "XDG_DATA_HOME": "/sandbox/cases/auth-switch-credential-empty/V/data",
+        "XDG_STATE_HOME": "/sandbox/cases/auth-switch-credential-empty/V/state"
+      },
+      "environment_unset": [
+        "OPENCODE_PASSWORD",
+        "OPENCODE_SERVER_PASSWORD"
+      ]
+    }
+  ],
+  "provenance": {
+    "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/obligations.json",
+    "sha256": "b198ce8b0a60ad011ea6b975721a589c8d4af0a0cf882e08cba7299bb06bbab3",
+    "pointer": ""
+  },
+  "frozen_inputs_unchanged": true
+}
