@@ -1,6 +1,6 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: сбор runtime-наблюдений. Выполнены9/96новых CLI-запусков (`models`),87ещё предстоят. Ни одна из23parameter records пока не принята; M0 остаётся28/65.
+Статус: сбор runtime-наблюдений. Выполнены18/96новых CLI-запусков (`models`, `reload`),78ещё предстоят. Ни одна из23parameter records пока не принята; M0 остаётся28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
@@ -25,3 +25,9 @@ Admission gate пройден:9accepted_reuse/96execute из105плановых 
 Сохранены особенности оригинала: MO-C02 coldstandalone exit0/empty catalog (MODELS06); MO-C08 rejects --server перед подкомандой. Неудачная попытка r1 (ошибка Root readiness URL) сохранена, targetexecutions0, cleanup complete; исправленная r2содержит9targetexecutions. Full raw stderr со stack traces остаётся opaque; публичный projection содержит diagnostic и точные byte/SHA descriptors.
 
 Следующее:87оставшихся execute в группах session/list,reload,auth/list,stats; после полного capture — публичный checker, независимая проверка и reviewer. Тестер пока WAIT GO. До общего gate ни параметры, ни M0.29не закрываются. Порядок M0→M2→M3→M4 неизменен.
+
+## Runtime checkpoint: reload
+
+Выполнены ещё9execute RE-C01…08/CON-RE-401. [Публичные наблюдения](fixtures/rust-m0r1-option-readonly/reload-captures-v1.json), [Root audit](fixtures/rust-m0r1-option-readonly/reload-capture-audit-v1.json). Успешные implicit/standalone/explicit вызовы вернули `Configuration reloaded\n`; explicit Uproxy содержит GET `/api/info`200 и POST `/api/location/reload`204. Wrong password дал фактический401. Все target результаты сохранены без подмены поведения до-child/empty/missing/conflict flags. После **каждого** target заново проверены direct U/V info и восстановление исходного трёхмодельного каталога, с прежними PID/URL. Fixed inputs не менялись, providerrequests0. Supervisor cleanup complete, independent33/33nonrunning.
+
+Совокупно18/96новых executions;78ещё требуются. НачатSL17стенд с публично создаваемыми101U/3V/2standaloneсессиями; его pending результаты в эти18не включены. Полный SL canonical readback необходим до принятия capture slice. Public checker/reviewer ещё не запускались, parameteracceptance0, M0:28/65.
