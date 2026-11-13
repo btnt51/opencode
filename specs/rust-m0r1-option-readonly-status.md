@@ -1,6 +1,6 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: позитивный набор общего checker принят; фактический r13 выполнил43tests/35failures/5errors, 98.151s. Основной общий сбой негативов — несогласованные public Ref mirrors; policy negatives также вызывали semantic-only API вместо полного validator. После обязательной аналитической перепроверки v1.0.13 автор исправляет виртуальные негативы. Принято 0 из 23 parameter records; M0 — 28/65.
+Статус: shared checker дважды прошёл43/43 — авторский unit14 и независимый Root r15. Источники неизменны в обоих запусках. Следующий gate — affected review. Frozen CLI-наблюдения/артефакты сохранены; 0 из23parameter records повышены до завершения review. M0 — 28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
@@ -132,3 +132,12 @@ Root выполнил общий checker четыре раза, каждый р�
 r12 завершился0tests/NameError локального lookup. [Фактический r13](evidence/rust-m0r1-option-readonly/public-unit-r13-result.json) впервые принял общий positive setup и выполнил43tests, но35negative assertions остановились на SUPPLEMENT:OPTB01.INPUT_REF,5policy checks получили пустой результат semantic-only helper. Оператор завершился; повторный запуск по одному лишь observation timeout не выполнялся. После двух failures автор HOLD, аналитик перепроверил контракт.
 
 [Public v1.0.13](rust-m0r1-option-readonly-tester-amendment-v113.md) сохраняет INPUT_REF и все43checks: в copied virtual negatives восстанавливаются non-target public Ref mirrors до current virtual bytes/hash, при неизменных независимых expected values/private Source tuples. Все негативы вызывают один полный validate_model; output helper не получает lifecycle responsibility. Root повторно разрешил bounded operator начиная сround14. Ожидаются actualPASS иaffectedreview; live969case matrix и23parameterverdicts не повышены.
+
+
+## Actual 43/43 PASS / independent Root verification
+
+[Sanitized unit14](evidence/rust-m0r1-option-readonly/public-unit-r14-result.json) завершился exit0,43tests,153.704s wrapper. Автор остановил изменения. Root независимо повторил тот же designated suite: [actual r15 result](evidence/rust-m0r1-option-readonly/public-check-r15-result.json), [exact public log](evidence/rust-m0r1-option-readonly/public-check-r15.log) — exit0,43tests,150.521s unittest/151.023s wrapper. Никаких новых OriginalCLI/apps.
+
+Оба запуска связаны с одинаковой парой Source: main dc1a6048d7ed68ca7606404b1acb8b5b93014822de245a60d981bd12fa6f9d37 (97573bytes), helper4019804c322d1d830386cf26c1cd2380091d7ef17fa7f00817d13bc22818f51b (25642bytes). Root лишь byte-mirrored проверенные Cфайлы в Root; логика принадлежит соответствующим clean testers. Input/archive audit и canonicalBun ранее PASS, новых TS/Protocol изменений нет.
+
+Исправление v1.0.13 сохраняет независимые expected values и INPUT_REF, перестраивая только non-target Ref mirrors virtual negative copies; policy negatives вызывают полный sharedvalidator. Все43checks/105rows/96captures/9reuses/23records/76variants сохранены. Affected review ещё не CLEAR, финальная qualification и23rowpromotions не применены. M0.29/profiles/native/wholecommands остаются partial.
