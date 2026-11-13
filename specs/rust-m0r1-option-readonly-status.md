@@ -1,6 +1,6 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: historical43/43PASS сохранён; новая56-test версия пока не прошла setup. Unit16 и17 завершилисьFAIL с0tests на identity joins accepted reuse. Обязательный recheck завершён: парный v1.0.15 допускает одновременно planned-case и historical-binding ID при точной qualified mapping. План исправления одобрен; main пишет, helper стабилен. Новое окно18 ещё не активировано. Принято0из23parameter records; M0—28/65.
+Статус: historical43/43PASS сохранён; текущий57-test checkpoint149134bytes не прошёл setup (unit21FAIL/0tests). Mandatory recheck v1.0.18 установил cross-parameter fact-source error и уточнил qualified descriptor-only reuse. Исправление ещё впереди; старое окно20 HOLD, новое22 не активировано. Принято0из23parameter records; M0—28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
@@ -163,3 +163,17 @@ Raw review/line numbers сохранены только у Root/аналитик
 [Unit16](evidence/rust-m0r1-option-readonly/public-unit-r16-result.json) and [unit17](evidence/rust-m0r1-option-readonly/public-unit-r17-result.json) both failed before test execution (0tests). Sources were unchanged during each run. After the second failure, edits/reruns were held for analyst recheck.
 
 [Implementation amendment](rust-m0r1-option-readonly-implementation-amendment-v115.md) and [public tester amendment](rust-m0r1-option-readonly-tester-amendment-v115.md) preserve all56tests,150predicates and frozen105/96/9/23/76 inputs. Planned reuse may carry both exact IDs; all five published legacy/modern binding families retain their original schemas and qualified owner/purpose/Ref/pointer/scope checks. The public correction plan is approved for main-only writes and AST checks. Unit window18 requires a new stable handoff and explicit Root GO; no third attempt in the failed window16.
+
+
+### v1.0.16 mandatory predicate-fact recheck
+
+[Unit18](evidence/rust-m0r1-option-readonly/public-unit-r18-result.json) and [unit19](evidence/rust-m0r1-option-readonly/public-unit-r19-result.json) failed before test execution (0tests). Source pairs were stable during both runs. The undeclared launch-environment requirement was corrected without changing published records; the second failure triggered analyst HOLD.
+
+[Implementation amendment](rust-m0r1-option-readonly-implementation-amendment-v116.md) and [public tester amendment](rust-m0r1-option-readonly-tester-amendment-v116.md) distinguish declared, supplied, effective, descriptive and qualified-reuse facts across all150contracts. Omitted max-count preserves absent declaration but proves effective100 through the qualified101-session/100-result fixture; missing project has its own rejection; historical current-year semantics use captured UTC calendar. Main correction plan approved for owned writes/AST only; all57checks and frozen inputs preserved. Unit20 requires a stable final handoff and explicit Root GO.
+
+
+### v1.0.17–18 current failed checkpoint and precise recheck
+
+The omitted-json predicate already designates ST-B-all-T, stats-captures-v1.json#/captures/8; [paired public v117 clarification](rust-m0r1-option-readonly-tester-amendment-v117.md) required no frozen-data changes or new captures. [Unit20](evidence/rust-m0r1-option-readonly/public-unit-r20-result.json) failed before tests on auth default-format facts; declared public_stdout/stream decoding was corrected. [Unit21](evidence/rust-m0r1-option-readonly/public-unit-r21-result.json) again failed before tests on omitted max-count. Both actual runs recorded0tests and stable source pairs.
+
+The [v118 implementation](rust-m0r1-option-readonly-implementation-amendment-v118.md) and [public tester clarification](rust-m0r1-option-readonly-tester-amendment-v118.md) fix the precise issue: each option fact uses its OWN declaration, and historical eligibility uses its ORIGINAL qualified fixture. Approved descriptor-only parser/stats evidence retains its original proof form. All57checks/150predicates remain; checker correction, execution and review are still pending. This source checkpoint is unqualified, not a record promotion.
