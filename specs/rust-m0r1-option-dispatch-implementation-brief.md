@@ -53,3 +53,7 @@ Samevalidator positive and isolated coherent negatives: declaration/nullpresence
 ## Paired amendment v1.0.4 — exact-byte matrix snapshot repair
 
 Preserve old Q/public byte-for-byte as public-before-exact-matrix-v103. Correct matrix-source.json to original SHA46619ef24b996914b3d4f54e54fa350ffd4c50e49de7ab790c18396a2fcb8de3/1327639bytes; rebind ledger.matrix→ledgerRef→reportledgerRef→archive/index→bindings with correctionprovenance. Verify exact bytes and mirrors. Existing canonical capture-payload audit,4captures,oracles/rawsources remain unchanged; no runtime. Historicalhash/length requirement remains strict, no semantic/canonical substitute. Artifact contract1.0.2 remains, artifact_binding_revision1.0.4 records the repair. Additional public correction metadata at evidence/matrix-projection-correction.json; bindings Ref hash-bound, without cycles.
+
+## Paired clarification v1.0.4 — legacy reuse stream schema
+
+New captures require full declared Stream schema. Acceptedreuse bindings retain owner-specific legacy schema: session-list has only {bytes,sha256}. Validate exact UTF8 bytes from permitted accepted_observation.observation.result.stdout/stderr and its declared safe archive member; both actualtexts empty, length0/emptySHA mandatory. Do not invent missing public_base64/private_original or derive expectedbytes fromnewcapture. Other reuse schemas remain as published. Hash/provenance checks and frozeninputs unchanged; no runtime.

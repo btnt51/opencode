@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **844**
-- missing_cases: **125**
+- accepted_cases: **846**
+- missing_cases: **123**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -37,7 +37,7 @@
 | `cli:debug/agents` | 0 |51 + residual reference | channel/platform/native breadth outside this reference |
 | `cli:debug/config` | 0 |34 + residual reference | channel/platform/native breadth outside this reference |
 | `cli:debug/paths` | 0 |31 + residual reference | channel/platform/native breadth outside this reference |
-| `cli:mcp` | 1 | 0 | M0.29 |
+| `cli:mcp` | 1 | bare + unknown dispatch, accepted valid-child reuse | M0.29 parameter/profile breadth |
 | `cli:mcp/add` | 4 | 5 scoped groups /12 calls | M0.29 parameter variants; M0.30/.36 platform completeness; M6.12 Rust parity |
 | `cli:mcp/auth` | 2 | 3 scoped OAuth branches | M0.29 name variants; M0.38 HTTP/cancel; M5.16 Rust parity |
 | `cli:mcp/list` | 1 | 3 settled local stdio profiles | Cold/auth/remote/platform profiles; native M5.15/M6.12 |
@@ -62,7 +62,7 @@
 | `cli:service/status` | 1 | 99 | M0.23 |
 | `cli:service/stop` | 1 | 52 | M0.23 |
 | `cli:service/unset` | 2 | 21 | M0.23 |
-| `cli:session` | 1 | 0 | M0.29 |
+| `cli:session` | 1 | bare + unknown dispatch, accepted valid-child reuse | M0.29 parameter/profile breadth |
 | `cli:session/delete` | 2 | 1 finite reference | M0.29 parameter residuals; M6.12 Rust parity |
 | `cli:session/export` | 1 | 4 raw/sanitize/missing cases | Four parameter residuals M0.29; platform/native parity |
 | `cli:session/import` | 2 | 1 finite reference | M0.29 parameter residuals; M6.12 Rust parity |
@@ -204,3 +204,7 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 ## M0.28 — framework globals reference
 
 [Акт](rust-m0r1-framework-globals-status.md):22 first-attempt Original captures, exact source/compiled versions,4shellscripts+invalid,wizard complete/cancel,9levels,4print-logs contrasts. Reuse8 genuine artifact identities and exact channel filename/long-version controls. Six residual IDs accepted; all969IDs/operations/variants unchanged,844/125. No differentiated-filtering/exact-child-wait/native/whole-command/crossproduct claim. Standalone cleanup uses independently identified child and explicit audited upper-bound derivation; incomplete producer selector retained.
+
+## M0.29.a — residual group dispatch
+
+[Акт](rust-m0r1-option-dispatch-status.md): four authentic source targets, exact usage/errors, private network/process tracing, accepted child/help reuse, independently audited recovered evidence. Only two handler cells accepted;846/123, all969 IDs/operations/variants preserved. Parent M0.29 partial;120parameter records/391variants and2profiles remain.

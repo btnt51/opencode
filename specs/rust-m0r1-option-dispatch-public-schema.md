@@ -21,3 +21,5 @@ Bindings schema1/task with report/fixture/oracles/ledger/accepted_bindings/audit
 One validate_model returns None or raises assertion with case/predicate only. All coherent semantic negatives use it; baseline first, repair unrelated mirrors/canonical/Refs/archive as needed. Do not pass by stale hash failures. GO requires immutable artifact set; any public contract change goes through coordinator/analyst.
 
 Artifact binding revision1.0.4 repairs matrix snapshot exact bytes, with public metadata Ref bindings.matrix_projection_correction (safe public JSON). Oldset preserved. No change to captures/oracles/canonicalaudit.
+
+Accepted session-list stdout/stderr reuse descriptors have only bytes/SHA. Verify against exact UTF8 sourceobservation.result.stdout/stderr+declaredsafe archive member; do not require missingbase64. Newcapturestreams remain fullschema.

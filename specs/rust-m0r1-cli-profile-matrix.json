@@ -767,10 +767,10 @@
       "help_and_parser_cases": [
         "accepted:cli:help-mcp"
       ],
-      "accepted_handler_cases": [],
-      "missing_cases": [
+      "accepted_handler_cases": [
         "remaining:cli:mcp:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.29",
       "whole_handler_accepted": false
     },
@@ -1714,10 +1714,10 @@
       "help_and_parser_cases": [
         "accepted:cli:help-session"
       ],
-      "accepted_handler_cases": [],
-      "missing_cases": [
+      "accepted_handler_cases": [
         "remaining:cli:session:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.29",
       "whole_handler_accepted": false
     },
@@ -32372,7 +32372,7 @@
     },
     {
       "id": "remaining:cli:mcp:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:mcp",
       "owner_task": "M0.29",
@@ -32388,7 +32388,12 @@
       "inventory_ids": [
         "cli:mcp"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-option-dispatch-qualification.json",
+          "pointer": "/dispatch/mcp"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
     },
     {
@@ -33360,7 +33365,7 @@
     },
     {
       "id": "remaining:cli:session:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:session",
       "owner_task": "M0.29",
@@ -33376,7 +33381,12 @@
       "inventory_ids": [
         "cli:session"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-option-dispatch-qualification.json",
+          "pointer": "/dispatch/session"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
     },
     {
@@ -38630,8 +38640,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 844,
-    "missing_cases": 125,
+    "accepted_cases": 846,
+    "missing_cases": 123,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
