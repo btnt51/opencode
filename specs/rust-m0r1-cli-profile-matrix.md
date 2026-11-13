@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **838**
-- missing_cases: **131**
+- accepted_cases: **844**
+- missing_cases: **125**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -200,3 +200,7 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 ## M0.27 — debug/config/environment residual reference
 
 [Акт](rust-m0r1-debug-residual-status.md):6 selected Original captures, accepted state/debug/startup/root scope bindings. D02 сохраняет exact literal __invalid__; F01/F02 фактически читают XDG; T01/T02 показывают upward/explicit агентов в настоящем TUI. Семь residual records приняты, все969 IDs/operations/variants сохранены;838/131. Channel M0.28, platform M0.36 и whole/native flags не расширены. Первые T failures сохранены и исключены.
+
+## M0.28 — framework globals reference
+
+[Акт](rust-m0r1-framework-globals-status.md):22 first-attempt Original captures, exact source/compiled versions,4shellscripts+invalid,wizard complete/cancel,9levels,4print-logs contrasts. Reuse8 genuine artifact identities and exact channel filename/long-version controls. Six residual IDs accepted; all969IDs/operations/variants unchanged,844/125. No differentiated-filtering/exact-child-wait/native/whole-command/crossproduct claim. Standalone cleanup uses independently identified child and explicit audited upper-bound derivation; incomplete producer selector retained.
