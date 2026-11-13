@@ -1,0 +1,6 @@
+# Connection error public validation brief v1
+Task M0.29.r02.Q-connect-error attempt2/14;readonlydocs.
+CONN01:exact9cases3authcommands×empty/refused/wrongpassword,versions/hash/conclusionsagree.
+CONN02:empty/refusedreachabilitydiagnostic. Managedempty401profilewrongpassword givesincompatibleV2health,notfriendlyrejection;structuredUnauthorizedoutsideprofile.
+CONN03:requestedauth/remove/activate notinvokedafterclientfailure. Intro mayprecede,stdoutError/Failedexit1;oldliststderrnotidenticaloutput. E01–03relatednotexactinvocations. EmptyURLnohealthfetchKnotnewN;no blanketstartup/networkabsence.
+CONN04:unprovedrequirementsremain;0execution/promotions,frozeninputs8reuseunchanged. No app/testwriting/sourceinspectionrequiredpublicvalidator. JSON/hash/case/ref/docchecks+review,validationwritesnone.
