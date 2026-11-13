@@ -106,13 +106,25 @@
         "auth-login-connection-negated"
       ],
       "scope": "Accepted actualexplicitfalse Ulogin; relatednegation via establishedbranch equivalence"
+    },
+    {
+      "resolution": {
+        "path": "specs/rust-m0r1-auth-route-login-private-qualification.json",
+        "sha256": "03d8163468a21e5f30423ca9e04bf488dfee429bf431ea5537e7ab82c0aa2ad7"
+      },
+      "review": {
+        "path": "specs/evidence/rust-m0r1-option-auth-mcp/login-private/review2.json",
+        "sha256": "eb29a2b5fbc416c04a511ade22f7df0ec62a4d4f6fd91720e1ecaf920f7d2d42"
+      },
+      "covered_case_ids": [
+        "auth-login-connection-standalone"
+      ],
+      "scope": "One actual genuine standalone login with sameprivate datasetreopen"
     }
   ],
   "effective_open_questions": {
     "auth-login-connection-omitted": [],
-    "auth-login-connection-standalone": [
-      "Q-route"
-    ],
+    "auth-login-connection-standalone": [],
     "auth-login-connection-explicit-false": [],
     "auth-login-connection-negated": [],
     "auth-login-connection-empty-server": [],
@@ -212,18 +224,18 @@
     "cases": 80,
     "source_contract_no_new_run_proposed": 58,
     "accepted_exact_reuse": 8,
-    "runtime_question_cases": 9,
+    "runtime_question_cases": 8,
     "remaining_question_groups": 1,
-    "new_Original_executions": 2,
+    "new_Original_executions": 3,
     "parameter_promotions": 8,
-    "route_mutation_observation_groups": 7,
-    "accepted_new_observation_cases": 5,
-    "actual_new_target_cases": 2,
+    "route_mutation_observation_groups": 6,
+    "accepted_new_observation_cases": 6,
+    "actual_new_target_cases": 3,
     "source_equivalent_related_cases": 3,
     "execution_count_unit": "target CLI invocations; support server launches counted separately",
-    "support_original_server_launches": 7
+    "support_original_server_launches": 11
   },
-  "next": "Observe login-private, then logout/switch eachV/U/private;9casequestions in7groups. Preserve accepted loginV/U observations; no automatic parameterpromotion.",
+  "next": "Observe logout-V, then remaining logout/switch V/U/private;8casequestions in6groups. Allloginroutes established; no automaticparameterpromotion.",
   "accepted_parameter_groups": [
     {
       "qualification": {
@@ -251,13 +263,6 @@
     }
   ],
   "remaining_observation_groups": [
-    {
-      "id": "mutation-isolation-login-private",
-      "covers": [
-        "auth-login-connection-standalone"
-      ],
-      "representative": "auth-login-connection-standalone"
-    },
     {
       "id": "mutation-isolation-logout-V",
       "covers": [
