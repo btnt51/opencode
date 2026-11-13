@@ -1,14 +1,16 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: сбор runtime-наблюдений. Выполнены45/96новых CLI-запусков (`models`, `reload`, `session list`, `auth list`),51ещё предстоит (`stats`). Ни одна из23parameter records пока не принята; M0 остаётся28/65.
+Статус: сбор runtime-наблюдений. Выполнены96/96новых CLI-запусков: MO9/RE9/SL17/AU10/ST51. Сохранены9точных reuse и105плановых строк. Root capture audits PASS; automated checker/reviewer ещё требуются. Ни одна из23parameter records пока не принята; M0 остаётся28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
 Объём: session/list4,models2,reload2,auth/list3,stats12 —23records и76исходных compound variants. [Implementation brief](rust-m0r1-option-readonly-implementation-brief.md), [public tester brief](rust-m0r1-option-readonly-tester-brief.md), [105 planned rows](rust-m0r1-option-readonly-public-corpus.md).105 — план рецептов, не счётчик выполненных или обязательных новых запусков.
 
-Следующий gate: зафиксировать exact accepted-use bindings/reuse mask и все per-owner refused/auth-rejected contrasts; затем concrete fixtures/schema и capability captures. Непокрытый contrast остаётся явным blocker соответствующей записи; новые обязательные cases добавляются только парной revision corpus. No borrowed representative behavior, no silent scope transfer.
+Следующий gate: aggregate105rows, независимые oracles и76variant→atom→evidence bindings по парному контрактуv1.0.5; затем clean public testerGO, Root execution sharedpositive/coherent-negatives, полный requiredcheck/archiveaudit/reviewer. Capture completion не равно parameter acceptance.
 
 M0:28/65; матрица846/969. Родитель M0.29 partial. M2→M3→M4 только после полного M0. Deferred native work сохраняется.
+
+История подготовки (ниже приведены состояния до runtime, не текущие счётчики):
 
 Подготовлены exact-byte matrix/parent-ledger snapshots,23rows/76variants и104 prospective recipes. Qualification+archive+member+stream hashes подтверждают4public refused-owner records; inheritedauthv1.5 добавляет auth/list refusal,JSON/conflict/standalone/wrongprimary facts. Исходный legacyreport opaque; неизвестный per-step cwd не выдуман. Исходный statsrecipe6records/2projects извлечён с точным SHA; nonemptyownedAuthfixture из10files hash-verified. Execution/reuse mask и конкретный runtimefixture ещё не frozen; приложений0, никаких parameter acceptance.
 
@@ -49,3 +51,15 @@ Supervisor cleanup complete; independent51/51nonrunning, ownedprovider34475reque
 Observed implicit/standalone/explicit JSON, explicit default text, format rejection, empty/missing/pre-childserver и фактический401с исходным wrongBasic. Дополнительные подключения к127.0.0.1:1234/11434/8000сохранены как отдельные local discovery attempts; Sourceзадаёт эти default origins для LMStudio/Ollama/vLLM. Выбор private API доказан childgetsockname, а не равенством stdout. Inference не выполнялся. Supervisor cleanup complete, independent37/37nonrunning, fixedinputs/canonicalobjects сохранены.
 
 Всего45/96новых targets;51STexecuteещё не выполнялись. После полного capture нужны sharedpublicchecker,negativeguardchecks,archiveaudit иreviewer. Parameteracceptance0, M0:28/65; порядок M0→M2→M3→M4 сохранён.
+
+## Runtime checkpoint: stats / all96captures complete
+
+Выполнены51новыйSTexecute. [Публичные наблюдения](fixtures/rust-m0r1-option-readonly/stats-captures-v1.json), [Root audit](fixtures/rust-m0r1-option-readonly/stats-capture-audit-v1.json). Два genuineownedGitпроекта имеют разныеprojectIDs. КаждыйU/V/standaloneпрофиль получил6публичных импортов с literal message/tool/time/token/costданными из accepted recipe. Полные genuine templateinfo сначала экспортированы и связаны с конкретными payloads до imports; менялись толькоid/title. Пустые helper templates удалены доtargets. Все три canonical6-recordистории сохранены; отдельный Sourceprivatechild прочитал seededusage.
+
+После50STbasecaptures (и завершённых45MO/RE/SL/AUcaptures;9старыхreuseуже qualified) U получил только3объявленныхprobeimports. До них исходные6exports повторно совпали; затемзафиксированы9canonicalrecords до последнего target. ST-LIMIT-DEFAULT-PROBE показал5из7models(z,f,e,d,c; omitteda,b) и5из6tools(zeta,epsilon,delta,alpha,beta; omittedgamma), стоимость42,840tokens,20finished/1unfinishedcalls. Все21полных postsetupexports(U9/V6/S6) совпали с каноническими history snapshots.
+
+Rootарифметика независимо пересчиталаJSONtotals/models/tools/activity и текстовые sections/rows/median/errorrates/calendarcells из публичногоfixture. Range.to связан с actualwallclockbounds; весьrunостался в одномUTCдне. Повторные days/year/limit сохранили observedfirstvalue; emptyprojectaccepted и далemptyJSONrangefrom=to. Все исходные argv/emptystrings/exit/stdout/stderr/HTTPstatus сохраняются. Исходныйstartup r1завершился доsupervisor/Sourceapps (Roottools-pathshadow);0targets, observer1/1nonrunning, failureсохранён. Исправленныйr2выполнил51targets; supervisorcleanupcomplete, independent119/119nonrunning; providerrequests0.
+
+Общий сбор:96selectedcaptures+9exactreuse=105rows. Additional4exactaccepteduses ([bindings](fixtures/rust-m0r1-option-readonly/additional-accepted-uses-v1.json)) покрывают omittedauthformat, omittedsessionformat/default100, statsyear/projectdot иprojectID в ИСХОДНЫХqualifiedfixtures; это0новыхrows/0executions, не prospectiveUclaims. Старые private stream schemas/unknown metadata сохранены; historicstatsopaquecontents не выдаются за заново прочитанный текст.
+
+Парноеschemaуточнениеv1.0.5: [annex](rust-m0r1-option-readonly-aggregate-schema.md). Исторические1.0.3/1.0.4inputs/captures не переименованы. Tester остаётсяWAITGO доfrozenaggregate/oracles/coverage. Параметров принято0; M0:28/65. M0.29родитель/обаprofiles и весьM0не закрыты.
