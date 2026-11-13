@@ -1,0 +1,789 @@
+{
+  "version": 1,
+  "task": "M0.29.r02.Q-mcp-config",
+  "attempt": 1,
+  "status": "ready_for_review",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "source_map": {
+    "path": "specs/rust-m0r1-option-auth-mcp-source-map.json",
+    "sha256": "9f82d4dfb9140b7d682beaff6df292125e34c6002d7b9f1768f805fa9ea4a324"
+  },
+  "case_plan": {
+    "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/case-plan.json",
+    "sha256": "2ed77f96b18e81cb42aacd8ea887e39ae4d76defb9d967c2c50d20c296f98986"
+  },
+  "fixtures": {
+    "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/fixtures.json",
+    "sha256": "bc43f7874f01f9b399c29b737497d32dcf76574cae83ac201ab156dc4cdfa943"
+  },
+  "sources": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "mcp params lines202–228"
+    },
+    "writer": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/mcp/add.ts",
+      "sha256": "bab05b00a985c8a6aa2adddec4fec1fcc2d4556d585b917bb7f4dd4026c46c91",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "handler lines10–37; resolveConfigPath lines40–57; write lines59–70"
+    },
+    "global": {
+      "path": "rust/target/v2-baseline/packages/util/src/global.ts",
+      "sha256": "56929986af9096e499e028d4f9090341ddbfb3e3b28e4d6039787f5f685fab15",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "layer config override line79"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "version": "4.0.0-rc.112",
+      "location": "parsePositional lines1337–1349; keyValuePair variadic Record mapping"
+    },
+    "effect_primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Primitive.js",
+      "sha256": "e405f0bc33e7646d7331df43aba1306eb78a8b947661f93416b61f9686411f9b",
+      "version": "4.0.0-rc.112",
+      "location": "string identity; keyValuePair separator/nonempty validation"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "version": "4.0.0-rc.112",
+      "location": "boolean inline false/negation resolution"
+    },
+    "jsonc_esm_edit": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/jsonc-parser@3.3.1/node_modules/jsonc-parser/lib/esm/impl/edit.js",
+      "sha256": "7e7bf98e740f560026df079056d3b0f5f34628124a8d34e2765fb101dde12911",
+      "version": "3.3.1",
+      "location": "setProperty string-path create/update via JSON.stringify"
+    },
+    "jsonc_umd_edit": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/jsonc-parser@3.3.1/node_modules/jsonc-parser/lib/umd/impl/edit.js",
+      "sha256": "9ecd115039cf7a478f223e4a9649170c7f5e8fd8016df1b267723b57553f9483",
+      "version": "3.3.1",
+      "location": "same setProperty string-path behavior in main entrypoint"
+    }
+  },
+  "dependencies": {
+    "effect": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/package.json",
+      "sha256": "0ad20c73dfbe482996f046a0c1170b1a08d6fea7effeb6767fd247cdad53a56d",
+      "version": "4.0.0-rc.112",
+      "cli_export": "./dist/unstable/cli/index.js"
+    },
+    "jsonc_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/jsonc-parser@3.3.1/node_modules/jsonc-parser/package.json",
+      "sha256": "a7a9192caaac00d9330592f4fd572908bee037518128a0fc3db96d2cd652e2b5",
+      "version": "3.3.1",
+      "main": "./lib/umd/main.js",
+      "module": "./lib/esm/main.js",
+      "scope": "Both declared entrypoint implementations checked; resolver preference not assumed."
+    }
+  },
+  "writer_contract": {
+    "priority": [
+      "opencode.json",
+      "opencode.jsonc",
+      ".opencode/opencode.json",
+      ".opencode/opencode.jsonc"
+    ],
+    "fallback": "opencode.json if no candidate file",
+    "empty_name": "Argument presence uses count; Primitive.string preserves empty; JSONC string path accepts empty key and JSON.stringify renders it.",
+    "empty_command": "argv after -- contains one empty token, command.length1 so local node command:[empty string] is stored.",
+    "value_rules": "valid repeated key=value becomes record; remote headers/local environment only",
+    "preservation": "Target property update preserves other JSON values; formatting of selected file need not be byte-identical. Unselected paths are not written.",
+    "execution_limit": "Handler stores command and does not execute it; no claim that entire CLI process creates no other startup resources."
+  },
+  "archive": {
+    "path": "specs/evidence/rust-m0r1-mcp-add/public-observations.tar.gz",
+    "sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6",
+    "member": "m0r1-mcp-add-v101-r1/observations/test_mcp_add_McpAddTests_test_mcp_add_public_contract-evidence.json",
+    "member_sha256": "6b37f6423d20d31b682df2bbd3aaf096d3f8c0395b6f9baa979371fc9214de1c",
+    "qualification": {
+      "path": "specs/rust-m0r1-mcp-add-qualification.json",
+      "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96"
+    },
+    "cleanup_complete": true,
+    "scope": "Original12invocations and their actualsnapshots only"
+  },
+  "observations": [
+    {
+      "label": "mcpadd01_local",
+      "pointer": "/invocations/0",
+      "argv_suffix": [
+        "mcp",
+        "add",
+        "owned",
+        "--env",
+        "FIRST=one",
+        "--env",
+        "SECOND=two",
+        "--",
+        "rooti-command",
+        "--own-flag",
+        "operand"
+      ],
+      "exit_code": 0,
+      "snapshot_before": "/config_snapshots/mcpadd01_before",
+      "snapshot_after": "/config_snapshots/mcpadd01_after",
+      "changed_paths": [
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.json"
+      ],
+      "unchanged_paths": [
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.jsonc",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.jsonc"
+      ],
+      "unrelated_values_preserved_in_priority_case": null,
+      "scope": "Actual archived invocation; changed literals/env/cwd of v3 are source-derived, not a new capture."
+    },
+    {
+      "label": "mcpadd02_remote",
+      "pointer": "/invocations/1",
+      "argv_suffix": [
+        "mcp",
+        "add",
+        "owned",
+        "--url",
+        "http://127.0.0.1:48731/mcp",
+        "--header",
+        "X-First=one",
+        "--header",
+        "X-Second=two"
+      ],
+      "exit_code": 0,
+      "snapshot_before": "/config_snapshots/mcpadd02_before",
+      "snapshot_after": "/config_snapshots/mcpadd02_after",
+      "changed_paths": [
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.json"
+      ],
+      "unchanged_paths": [
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.jsonc",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.jsonc"
+      ],
+      "unrelated_values_preserved_in_priority_case": null,
+      "scope": "Actual archived invocation; changed literals/env/cwd of v3 are source-derived, not a new capture."
+    },
+    {
+      "label": "mcpadd03_priority_0",
+      "pointer": "/invocations/2",
+      "argv_suffix": [
+        "mcp",
+        "add",
+        "priority-owned",
+        "--url",
+        "http://127.0.0.1:48731/mcp"
+      ],
+      "exit_code": 0,
+      "snapshot_before": "/config_snapshots/priority_0_before",
+      "snapshot_after": "/config_snapshots/priority_0_after",
+      "changed_paths": [
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.json"
+      ],
+      "unchanged_paths": [
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.jsonc",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.jsonc"
+      ],
+      "unrelated_values_preserved_in_priority_case": true,
+      "scope": "Actual archived invocation; changed literals/env/cwd of v3 are source-derived, not a new capture."
+    },
+    {
+      "label": "mcpadd03_priority_1",
+      "pointer": "/invocations/3",
+      "argv_suffix": [
+        "mcp",
+        "add",
+        "priority-owned",
+        "--url",
+        "http://127.0.0.1:48731/mcp"
+      ],
+      "exit_code": 0,
+      "snapshot_before": "/config_snapshots/priority_1_before",
+      "snapshot_after": "/config_snapshots/priority_1_after",
+      "changed_paths": [
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.jsonc"
+      ],
+      "unchanged_paths": [
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.jsonc",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.json"
+      ],
+      "unrelated_values_preserved_in_priority_case": true,
+      "scope": "Actual archived invocation; changed literals/env/cwd of v3 are source-derived, not a new capture."
+    },
+    {
+      "label": "mcpadd03_priority_2",
+      "pointer": "/invocations/4",
+      "argv_suffix": [
+        "mcp",
+        "add",
+        "priority-owned",
+        "--url",
+        "http://127.0.0.1:48731/mcp"
+      ],
+      "exit_code": 0,
+      "snapshot_before": "/config_snapshots/priority_2_before",
+      "snapshot_after": "/config_snapshots/priority_2_after",
+      "changed_paths": [
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.json"
+      ],
+      "unchanged_paths": [
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.jsonc",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.jsonc"
+      ],
+      "unrelated_values_preserved_in_priority_case": true,
+      "scope": "Actual archived invocation; changed literals/env/cwd of v3 are source-derived, not a new capture."
+    },
+    {
+      "label": "mcpadd03_priority_3",
+      "pointer": "/invocations/5",
+      "argv_suffix": [
+        "mcp",
+        "add",
+        "priority-owned",
+        "--url",
+        "http://127.0.0.1:48731/mcp"
+      ],
+      "exit_code": 0,
+      "snapshot_before": "/config_snapshots/priority_3_before",
+      "snapshot_after": "/config_snapshots/priority_3_after",
+      "changed_paths": [
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.jsonc"
+      ],
+      "unchanged_paths": [
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.jsonc"
+      ],
+      "unrelated_values_preserved_in_priority_case": true,
+      "scope": "Actual archived invocation; changed literals/env/cwd of v3 are source-derived, not a new capture."
+    },
+    {
+      "label": "mcpadd04_global",
+      "pointer": "/invocations/6",
+      "argv_suffix": [
+        "mcp",
+        "add",
+        "global-owned",
+        "--global",
+        "--url",
+        "http://127.0.0.1:48731/mcp"
+      ],
+      "exit_code": 0,
+      "snapshot_before": "/config_snapshots/mcpadd04_before",
+      "snapshot_after": "/config_snapshots/mcpadd04_after",
+      "changed_paths": [
+        "/tmp/op-mcp-add-asvdwawp/config/opencode.json"
+      ],
+      "unchanged_paths": [
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.jsonc",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.jsonc"
+      ],
+      "unrelated_values_preserved_in_priority_case": null,
+      "scope": "Actual archived invocation; changed literals/env/cwd of v3 are source-derived, not a new capture."
+    },
+    {
+      "label": "mcpadd05_nameonly",
+      "pointer": "/invocations/7",
+      "argv_suffix": [
+        "mcp",
+        "add",
+        "missing-mode"
+      ],
+      "exit_code": 1,
+      "snapshot_before": "/config_snapshots/mcpadd05_nameonly_before",
+      "snapshot_after": "/config_snapshots/mcpadd05_nameonly_after",
+      "changed_paths": [],
+      "unchanged_paths": [
+        "/tmp/op-mcp-add-asvdwawp/config/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.jsonc",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.jsonc"
+      ],
+      "unrelated_values_preserved_in_priority_case": null,
+      "scope": "Actual archived invocation; changed literals/env/cwd of v3 are source-derived, not a new capture."
+    },
+    {
+      "label": "mcpadd05_both",
+      "pointer": "/invocations/8",
+      "argv_suffix": [
+        "mcp",
+        "add",
+        "both-modes",
+        "--url",
+        "http://127.0.0.1:48731/mcp",
+        "--",
+        "command"
+      ],
+      "exit_code": 1,
+      "snapshot_before": "/config_snapshots/mcpadd05_both_before",
+      "snapshot_after": "/config_snapshots/mcpadd05_both_after",
+      "changed_paths": [],
+      "unchanged_paths": [
+        "/tmp/op-mcp-add-asvdwawp/config/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.jsonc",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.jsonc"
+      ],
+      "unrelated_values_preserved_in_priority_case": null,
+      "scope": "Actual archived invocation; changed literals/env/cwd of v3 are source-derived, not a new capture."
+    },
+    {
+      "label": "mcpadd05_badurl",
+      "pointer": "/invocations/9",
+      "argv_suffix": [
+        "mcp",
+        "add",
+        "bad-url",
+        "--url",
+        "not-a-url"
+      ],
+      "exit_code": 1,
+      "snapshot_before": "/config_snapshots/mcpadd05_badurl_before",
+      "snapshot_after": "/config_snapshots/mcpadd05_badurl_after",
+      "changed_paths": [],
+      "unchanged_paths": [
+        "/tmp/op-mcp-add-asvdwawp/config/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.jsonc",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.jsonc"
+      ],
+      "unrelated_values_preserved_in_priority_case": null,
+      "scope": "Actual archived invocation; changed literals/env/cwd of v3 are source-derived, not a new capture."
+    },
+    {
+      "label": "mcpadd05_remoteenv",
+      "pointer": "/invocations/10",
+      "argv_suffix": [
+        "mcp",
+        "add",
+        "remote-env",
+        "--url",
+        "http://127.0.0.1:48731/mcp",
+        "--env",
+        "K=V"
+      ],
+      "exit_code": 1,
+      "snapshot_before": "/config_snapshots/mcpadd05_remoteenv_before",
+      "snapshot_after": "/config_snapshots/mcpadd05_remoteenv_after",
+      "changed_paths": [],
+      "unchanged_paths": [
+        "/tmp/op-mcp-add-asvdwawp/config/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.jsonc",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.jsonc"
+      ],
+      "unrelated_values_preserved_in_priority_case": null,
+      "scope": "Actual archived invocation; changed literals/env/cwd of v3 are source-derived, not a new capture."
+    },
+    {
+      "label": "mcpadd05_localheader",
+      "pointer": "/invocations/11",
+      "argv_suffix": [
+        "mcp",
+        "add",
+        "local-header",
+        "--header",
+        "X-Test=one",
+        "--",
+        "command"
+      ],
+      "exit_code": 1,
+      "snapshot_before": "/config_snapshots/mcpadd05_localheader_before",
+      "snapshot_after": "/config_snapshots/mcpadd05_localheader_after",
+      "changed_paths": [],
+      "unchanged_paths": [
+        "/tmp/op-mcp-add-asvdwawp/config/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/.opencode/opencode.jsonc",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.json",
+        "/tmp/op-mcp-add-asvdwawp/cwd/opencode.jsonc"
+      ],
+      "unrelated_values_preserved_in_priority_case": null,
+      "scope": "Actual archived invocation; changed literals/env/cwd of v3 are source-derived, not a new capture."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "mcp-add-name-empty",
+      "questions": [
+        "Q-mcp-empty"
+      ],
+      "kind": "K+related_N",
+      "name": "",
+      "derived_server_node": {
+        "type": "remote",
+        "url": "http://127.0.0.1:49378/mcp"
+      },
+      "selected_directory": "process.cwd()",
+      "fixture_pointer": "/reset_recipes/48/config_baselines",
+      "fixture_config_hashes": [
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3",
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3"
+      ],
+      "contract": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+      "related_observations": [
+        "mcpadd02_remote",
+        "mcpadd03_priority_0"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "exact_new_capture": false,
+      "limits": "Expected patch/value contract, not newv3file observation. Empty-name/empty-command persistence does not prove usable MCP server or valid later configuration loading."
+    },
+    {
+      "case_id": "mcp-add-command-zero-remote",
+      "questions": [
+        "Q-mcp-config"
+      ],
+      "kind": "K+related_N",
+      "name": "owned",
+      "derived_server_node": {
+        "type": "remote",
+        "url": "http://127.0.0.1:49378/mcp"
+      },
+      "selected_directory": "process.cwd()",
+      "fixture_pointer": "/reset_recipes/49/config_baselines",
+      "fixture_config_hashes": [
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3",
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3"
+      ],
+      "contract": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+      "related_observations": [
+        "mcpadd02_remote",
+        "mcpadd03_priority_0"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "exact_new_capture": false,
+      "limits": "Expected patch/value contract, not newv3file observation. Empty-name/empty-command persistence does not prove usable MCP server or valid later configuration loading."
+    },
+    {
+      "case_id": "mcp-add-command-zero",
+      "questions": [
+        "Q-mcp-config"
+      ],
+      "kind": "K+related_N",
+      "name": "owned",
+      "derived_server_node": null,
+      "selected_directory": "process.cwd()",
+      "fixture_pointer": "/reset_recipes/50/config_baselines",
+      "fixture_config_hashes": [
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3",
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3"
+      ],
+      "contract": "Mode error before resolveConfigPath/write; no writer call.",
+      "related_observations": [
+        "mcpadd05_nameonly"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "exact_new_capture": false,
+      "limits": "Expected patch/value contract, not newv3file observation. Empty-name/empty-command persistence does not prove usable MCP server or valid later configuration loading."
+    },
+    {
+      "case_id": "mcp-add-command-one",
+      "questions": [
+        "Q-mcp-config"
+      ],
+      "kind": "K+related_N",
+      "name": "owned",
+      "derived_server_node": {
+        "type": "local",
+        "command": [
+          "owned-command"
+        ]
+      },
+      "selected_directory": "process.cwd()",
+      "fixture_pointer": "/reset_recipes/51/config_baselines",
+      "fixture_config_hashes": [
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3",
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3"
+      ],
+      "contract": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+      "related_observations": [
+        "mcpadd01_local",
+        "mcpadd03_priority_0"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "exact_new_capture": false,
+      "limits": "Expected patch/value contract, not newv3file observation. Empty-name/empty-command persistence does not prove usable MCP server or valid later configuration loading."
+    },
+    {
+      "case_id": "mcp-add-command-many",
+      "questions": [
+        "Q-mcp-config"
+      ],
+      "kind": "K+related_N",
+      "name": "owned",
+      "derived_server_node": {
+        "type": "local",
+        "command": [
+          "owned-command",
+          "-y",
+          "arg"
+        ]
+      },
+      "selected_directory": "process.cwd()",
+      "fixture_pointer": "/reset_recipes/52/config_baselines",
+      "fixture_config_hashes": [
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3",
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3"
+      ],
+      "contract": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+      "related_observations": [
+        "mcpadd01_local",
+        "mcpadd03_priority_0"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "exact_new_capture": false,
+      "limits": "Expected patch/value contract, not newv3file observation. Empty-name/empty-command persistence does not prove usable MCP server or valid later configuration loading."
+    },
+    {
+      "case_id": "mcp-add-command-empty",
+      "questions": [
+        "Q-mcp-empty"
+      ],
+      "kind": "K+related_N",
+      "name": "owned",
+      "derived_server_node": {
+        "type": "local",
+        "command": [
+          ""
+        ]
+      },
+      "selected_directory": "process.cwd()",
+      "fixture_pointer": "/reset_recipes/53/config_baselines",
+      "fixture_config_hashes": [
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3",
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3"
+      ],
+      "contract": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+      "related_observations": [
+        "mcpadd01_local",
+        "mcpadd03_priority_0"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "exact_new_capture": false,
+      "limits": "Expected patch/value contract, not newv3file observation. Empty-name/empty-command persistence does not prove usable MCP server or valid later configuration loading."
+    },
+    {
+      "case_id": "mcp-add-header-single",
+      "questions": [
+        "Q-mcp-config"
+      ],
+      "kind": "K+related_N",
+      "name": "owned",
+      "derived_server_node": {
+        "type": "remote",
+        "url": "http://127.0.0.1:49378/mcp",
+        "headers": {
+          "K": "V"
+        }
+      },
+      "selected_directory": "process.cwd()",
+      "fixture_pointer": "/reset_recipes/57/config_baselines",
+      "fixture_config_hashes": [
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3",
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3"
+      ],
+      "contract": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+      "related_observations": [
+        "mcpadd02_remote",
+        "mcpadd03_priority_0"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "exact_new_capture": false,
+      "limits": "Expected patch/value contract, not newv3file observation. Empty-name/empty-command persistence does not prove usable MCP server or valid later configuration loading."
+    },
+    {
+      "case_id": "mcp-add-header-repeated",
+      "questions": [
+        "Q-mcp-config"
+      ],
+      "kind": "K+related_N",
+      "name": "owned",
+      "derived_server_node": {
+        "type": "remote",
+        "url": "http://127.0.0.1:49378/mcp",
+        "headers": {
+          "K": "V",
+          "L": "W"
+        }
+      },
+      "selected_directory": "process.cwd()",
+      "fixture_pointer": "/reset_recipes/58/config_baselines",
+      "fixture_config_hashes": [
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3",
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3"
+      ],
+      "contract": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+      "related_observations": [
+        "mcpadd02_remote",
+        "mcpadd03_priority_0"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "exact_new_capture": false,
+      "limits": "Expected patch/value contract, not newv3file observation. Empty-name/empty-command persistence does not prove usable MCP server or valid later configuration loading."
+    },
+    {
+      "case_id": "mcp-add-env-single",
+      "questions": [
+        "Q-mcp-config"
+      ],
+      "kind": "K+related_N",
+      "name": "owned",
+      "derived_server_node": {
+        "type": "local",
+        "command": [
+          "owned-command"
+        ],
+        "environment": {
+          "K": "V"
+        }
+      },
+      "selected_directory": "process.cwd()",
+      "fixture_pointer": "/reset_recipes/62/config_baselines",
+      "fixture_config_hashes": [
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3",
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3"
+      ],
+      "contract": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+      "related_observations": [
+        "mcpadd01_local",
+        "mcpadd03_priority_0"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "exact_new_capture": false,
+      "limits": "Expected patch/value contract, not newv3file observation. Empty-name/empty-command persistence does not prove usable MCP server or valid later configuration loading."
+    },
+    {
+      "case_id": "mcp-add-env-repeated",
+      "questions": [
+        "Q-mcp-config"
+      ],
+      "kind": "K+related_N",
+      "name": "owned",
+      "derived_server_node": {
+        "type": "local",
+        "command": [
+          "owned-command"
+        ],
+        "environment": {
+          "K": "V",
+          "L": "W"
+        }
+      },
+      "selected_directory": "process.cwd()",
+      "fixture_pointer": "/reset_recipes/63/config_baselines",
+      "fixture_config_hashes": [
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3",
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3"
+      ],
+      "contract": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+      "related_observations": [
+        "mcpadd01_local",
+        "mcpadd03_priority_0"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "exact_new_capture": false,
+      "limits": "Expected patch/value contract, not newv3file observation. Empty-name/empty-command persistence does not prove usable MCP server or valid later configuration loading."
+    },
+    {
+      "case_id": "mcp-add-global-true",
+      "questions": [
+        "Q-mcp-config"
+      ],
+      "kind": "K+related_N",
+      "name": "owned",
+      "derived_server_node": {
+        "type": "remote",
+        "url": "http://127.0.0.1:49378/mcp"
+      },
+      "selected_directory": "global.config",
+      "fixture_pointer": "/reset_recipes/67/config_baselines",
+      "fixture_config_hashes": [
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3",
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3"
+      ],
+      "contract": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+      "related_observations": [
+        "mcpadd02_remote",
+        "mcpadd04_global"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "exact_new_capture": false,
+      "limits": "Expected patch/value contract, not newv3file observation. Empty-name/empty-command persistence does not prove usable MCP server or valid later configuration loading."
+    },
+    {
+      "case_id": "mcp-add-global-false",
+      "questions": [
+        "Q-mcp-config"
+      ],
+      "kind": "K+related_N",
+      "name": "owned",
+      "derived_server_node": {
+        "type": "remote",
+        "url": "http://127.0.0.1:49378/mcp"
+      },
+      "selected_directory": "process.cwd()",
+      "fixture_pointer": "/reset_recipes/68/config_baselines",
+      "fixture_config_hashes": [
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3",
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3"
+      ],
+      "contract": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+      "related_observations": [
+        "mcpadd02_remote",
+        "mcpadd03_priority_0"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "exact_new_capture": false,
+      "limits": "Expected patch/value contract, not newv3file observation. Empty-name/empty-command persistence does not prove usable MCP server or valid later configuration loading."
+    },
+    {
+      "case_id": "mcp-add-global-negated",
+      "questions": [
+        "Q-mcp-config"
+      ],
+      "kind": "K+related_N",
+      "name": "owned",
+      "derived_server_node": {
+        "type": "remote",
+        "url": "http://127.0.0.1:49378/mcp"
+      },
+      "selected_directory": "process.cwd()",
+      "fixture_pointer": "/reset_recipes/69/config_baselines",
+      "fixture_config_hashes": [
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3",
+        "0d2e6bc6e54537747c570c6d4e3ea74b0be2a78ce40200f5f53c3f7bffaa7fb3"
+      ],
+      "contract": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+      "related_observations": [
+        "mcpadd02_remote",
+        "mcpadd03_priority_0"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "exact_new_capture": false,
+      "limits": "Expected patch/value contract, not newv3file observation. Empty-name/empty-command persistence does not prove usable MCP server or valid later configuration loading."
+    }
+  ],
+  "summary": {
+    "case_ids": 13,
+    "Q_mcp_config": 11,
+    "Q_mcp_empty": 2,
+    "new_Original_executions": 0,
+    "parameter_promotions": 0,
+    "exact_reuse_count_unchanged": 8,
+    "remaining_runtime_cases_after_overlay": 25,
+    "remaining_groups_after_overlay": 3
+  }
+}
