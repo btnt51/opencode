@@ -96,3 +96,10 @@ Analyst подтвердил final phase-separated qualification: immutable aggr
 Root перепроверил хеши сохранённых исходных файлов, соответствие обоих снимков всех 96 запусков независимым эталонам, ожидаемые U HTTP-запросы и точные привязки 127 atoms. Это аудит опубликованных доказательств, не итоговая приёмка checker. Paired v1.0.7 сохранён; уточнённый plan одобрен, clean tester получил GO только на свой testfile, AST-only. Новых приложений/CLI не запускалось. Canonical Bun уже PASS, повтор без изменения TS не требуется.
 
 Порядок работ: полностью M0 → M2 → M3 → M4. Текущие показатели неизменны: M0 28/65, матрица 846/969, 123 missing. Отложенная работа M4 сохранена.
+
+
+## Retained failed setup classification v1.0.8
+
+Tester обнаружил ошибку публикации: 115 GET `/api/health` из failed `models-r1` получили generic successful setup policy. Эта попытка имела 0 target executions: 28 transport/status-null и 87 HTTP404/error-null. Наблюдения сохранены как неудачная подготовка, не readiness/target/parameter proof.
+
+Парные отдельные [implementation amendment](rust-m0r1-option-readonly-implementation-amendment-v108.md) и [public tester amendment](rust-m0r1-option-readonly-tester-amendment-v108.md) сохранены без изменения прежних briefs/hashes. [Additive amendment](fixtures/rust-m0r1-option-readonly/public-supplement-amendment-v1.json), связанный [operation v3](fixtures/rust-m0r1-option-readonly/public-bundle-operation-v3.json), исправляет policy ровно 115 перечисленных IDs. Cleanup/ownership не ослаблены. Успешный models-r2 `/api/info` и 9 captures проверяются отдельно. Исходный supplement/все CLI-артефакты неизменны, новых запусков 0. Tester получил зависимое GO; actual r6 и affected review ещё ожидаются.
