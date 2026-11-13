@@ -67,3 +67,5 @@ M4.07.c3, sandbox и прочие незавершённые пункты ост
 следующий запрос в том же агенте обязан работать. Pipe не объявляется sandbox.
 
 M0.29.a: [dispatch принят](rust-m0r1-option-dispatch-status.md), ровно2handlerresiduals; родитель M0.29 partial,120parameters/391variants и2profiles остаются. Следующая атомарная группа — M0.29.b; M0:28/65, порядок M0→M2→M3→M4 неизменен.
+
+Текущая группа M0.29: [M0.29.b — read-only CLI options](rust-m0r1-option-readonly-status.md). Предшественник a принят и закоммичен; готовится reuse/fixture freeze, runtime b ещё не запускался.
