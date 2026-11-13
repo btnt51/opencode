@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import base64
+import binascii
 from collections import defaultdict
 import hashlib
 import io
@@ -23,12 +24,14 @@ from urllib.parse import parse_qsl, urlsplit
 from readonly_semantics import check_public_semantics
 
 
-OPERATION = Path("/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/public-bundle-operation-v3.json")
+OPERATION = Path("/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/public-bundle-operation-v4.json")
+OPERATION_V3_PATH = "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/public-bundle-operation-v3.json"
 OWNER_KEYS = ("MO", "RE", "SL", "AU", "ST")
 PUBLIC_ARCHIVE = "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-option-readonly/public-bundle-v1.tar.gz"
 FIXTURE_ROOT = "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/"
 BRIEF_PATH = "/home/btnt51/ai/opencode/specs/rust-m0r1-option-readonly-tester-brief.md"
 TESTER_AMENDMENT_PATH = "/home/btnt51/ai/opencode/specs/rust-m0r1-option-readonly-tester-amendment-v108.md"
+TESTER_AMENDMENT_V119_PATH = "/home/btnt51/ai/opencode/specs/rust-m0r1-option-readonly-tester-amendment-v119.md"
 SUPPLEMENT_AMENDMENT_PATH = FIXTURE_ROOT + "public-supplement-amendment-v1.json"
 PREDECESSOR_OPERATION_PATH = FIXTURE_ROOT + "public-bundle-operation-v2.json"
 
@@ -224,7 +227,7 @@ def _repair_bundle(bundle: dict, changed_paths: set[str]) -> None:
     binding_bytes = _canonical_bytes(bundle["bindings"])
     _replace_refs(operation, {bindings_path: {"path": bindings_path, "bytes": len(binding_bytes), "sha256": _sha(binding_bytes)}})
 
-    for path in (bundle["_supplement_path"], operation["supplement_amendment"]["path"], report_path, bindings_path):
+    for path in (bundle["_supplement_path"], operation["supplement_amendment"]["path"], bundle["_input_manifest_path"], report_path, bindings_path):
         payload = _canonical_bytes(documents[path])
         bundle["_document_bytes"][path] = payload
         replacement = {"path": path, "bytes": len(payload), "sha256": _sha(payload)}
@@ -233,23 +236,39 @@ def _repair_bundle(bundle: dict, changed_paths: set[str]) -> None:
 
 
 def _bundle() -> dict:
-    operation = json.loads(OPERATION.read_text())
+    operation_bytes = OPERATION.read_bytes()
+    if len(operation_bytes) != 7207 or _sha(operation_bytes) != "e15aa9826ca1e79671e5d518ae7ca89031e6a46774486fef9087193058daf4a5":
+        raise ValueError("INPUT:OPERATION")
+    operation = json.loads(operation_bytes)
     allowed = set(operation["allowed_public_files"])
+    predecessor_ref = operation["predecessor"]
+    if predecessor_ref["path"] != OPERATION_V3_PATH or predecessor_ref["path"] not in allowed:
+        raise ValueError("INPUT:PREDECESSOR")
+    predecessor = _json_ref(predecessor_ref)
+    changed_keys = {"contract_version", "predecessor", "allowed_public_files", "decoded_bundle_additions", "public_tester_amendment", "input_manifest_amendment", "qualified_session_default_proof"}
+    if predecessor["contract_version"] != "1.0.8" or set(operation) - set(predecessor) != {"input_manifest_amendment", "qualified_session_default_proof"} or any(operation[key] != predecessor[key] for key in set(predecessor) - changed_keys):
+        raise ValueError("INPUT:PREDECESSOR")
+    if set(allowed) != set(predecessor["allowed_public_files"]) | {str(OPERATION), TESTER_AMENDMENT_V119_PATH, operation["input_manifest_amendment"]["path"], operation["qualified_session_default_proof"]["path"]}:
+        raise ValueError("INPUT:PREDECESSOR")
     aggregate_ref = operation["unchanged_entry"]
     binding_ref = operation["unchanged_bindings"]
     supplement_ref = operation["supplement"]
     supplement_amendment_ref = operation["supplement_amendment"]
-    nonfixture_paths = {str(OPERATION), BRIEF_PATH, TESTER_AMENDMENT_PATH, PREDECESSOR_OPERATION_PATH}
+    input_manifest_ref = operation["input_manifest_amendment"]
+    proof_ref = operation["qualified_session_default_proof"]
+    nonfixture_paths = {str(OPERATION), BRIEF_PATH, TESTER_AMENDMENT_PATH, TESTER_AMENDMENT_V119_PATH, PREDECESSOR_OPERATION_PATH}
     if (
         operation["schema_version"] != 1
         or operation["task"] != "M0.29.b"
-        or operation["contract_version"] != "1.0.8"
+        or operation["contract_version"] != "1.0.19"
         or operation["opaque_never_open"] is not True
         or operation["allowed_public_archive"] != PUBLIC_ARCHIVE
         or aggregate_ref["path"] not in allowed
         or binding_ref["path"] not in allowed
         or supplement_ref["path"] not in allowed
         or supplement_amendment_ref["path"] not in allowed
+        or input_manifest_ref["path"] not in allowed
+        or proof_ref["path"] not in allowed
         or any(not path.startswith(FIXTURE_ROOT) and path not in nonfixture_paths for path in allowed)
     ):
         raise ValueError("INPUT:ALLOWLIST")
@@ -276,6 +295,8 @@ def _bundle() -> dict:
         return documents[ref["path"]]
 
     inputs = aggregate["inputs"]
+    input_manifest = get_ref(input_manifest_ref)
+    qualified_session_default_proof = get_ref(proof_ref)
     archive_index = get_ref(aggregate["archive_index"])
     public_archive = archive_index["archive"]
     if public_archive["path"] != operation["allowed_public_archive"] or public_archive["path"] != PUBLIC_ARCHIVE:
@@ -299,15 +320,21 @@ def _bundle() -> dict:
         "bindings": bindings,
         "supplement": supplement,
         "supplement_amendment": supplement_amendment,
+        "input_manifest_amendment": input_manifest,
+        "qualified_session_default_proof": qualified_session_default_proof,
         "public_archive": public_archive,
         "public_archive_data": archive_data,
         "_documents": documents,
         "_document_bytes": document_bytes,
         "_allowed": allowed,
         "_operation": operation,
+        "_predecessor_ref": predecessor_ref,
+        "_predecessor_operation": predecessor,
         "_report_path": aggregate_ref["path"],
         "_bindings_path": binding_ref["path"],
         "_supplement_path": supplement_ref["path"],
+        "_input_manifest_path": input_manifest_ref["path"],
+        "_qualified_session_default_proof_path": proof_ref["path"],
     }
     return bundle
 
@@ -326,6 +353,13 @@ def validate_model(bundle: dict) -> None:
     supplement = bundle["supplement"]
     amendment = bundle["supplement_amendment"]
     operation = bundle["_operation"]
+    predecessor = bundle["_predecessor_operation"]
+    predecessor_ref = operation.get("predecessor")
+    v4_changed_keys = {"contract_version", "predecessor", "allowed_public_files", "decoded_bundle_additions", "public_tester_amendment", "input_manifest_amendment", "qualified_session_default_proof"}
+    require(predecessor_ref == bundle["_predecessor_ref"] and predecessor_ref["path"] == OPERATION_V3_PATH and predecessor_ref["bytes"] == 6132 and predecessor_ref["sha256"] == "c06b9bcb36213addf55291a031ef09c0a4b5653367e6daddb665b16ed738d380" and predecessor["contract_version"] == "1.0.8", "OPERATION", "OPTB01.INPUT_REF")
+    require(operation["contract_version"] == "1.0.19" and set(operation) - set(predecessor) == {"input_manifest_amendment", "qualified_session_default_proof"} and all(operation[key] == predecessor[key] for key in set(predecessor) - v4_changed_keys), "OPERATION", "OPTB01.INPUT_REF")
+    require(set(operation["allowed_public_files"]) == set(predecessor["allowed_public_files"]) | {str(OPERATION), TESTER_AMENDMENT_V119_PATH, operation["input_manifest_amendment"]["path"], operation["qualified_session_default_proof"]["path"]}, "OPERATION", "OPTB01.INPUT_REF")
+    require(operation["public_tester_amendment"] == {"path": TESTER_AMENDMENT_V119_PATH, "bytes": 2584, "sha256": "29cd04e439cbad7224a127736e93673264f0b1b422ce9df0f67c9f842277acd5"} and predecessor["public_tester_amendment"] == {"path": TESTER_AMENDMENT_PATH, "bytes": 1396, "sha256": "52fb9f7d6ba4254e1e00e3176867b48a2d1bf4e2edff8826f1ed894aa6097e81"}, "OPERATION", "OPTB01.INPUT_REF")
     supplement_ref = operation["supplement"]
     amendment_ref = operation["supplement_amendment"]
     require(supplement["schema_version"] == 1 and supplement["task"] == "M0.29.b" and supplement["contract_version"] == "1.0.7", "SUPPLEMENT", "OPTB01.INPUT_REF")
@@ -341,6 +375,105 @@ def validate_model(bundle: dict) -> None:
     require(tester_amendment["path"] in bundle["_allowed"], "AMENDMENT", "OPTB01.INPUT_REF")
     tester_amendment_bytes = _read_ref(tester_amendment)
     require(tester_amendment["path"] == TESTER_AMENDMENT_PATH and tester_amendment_bytes, "AMENDMENT", "OPTB01.INPUT_REF")
+    manifest = bundle["input_manifest_amendment"]
+    proof = bundle["qualified_session_default_proof"]
+    require(operation["decoded_bundle_additions"] == {"supplement": "public-supplement-v1.json", "supplement_amendment": "public-supplement-amendment-v1.json", "qualified_session_default_proof": "qualified-session-default-proof-v1.json", "input_manifest_amendment": "public-input-amendment-v1.json"}, "INPUT_MANIFEST", "OPTB01.INPUT_REF")
+    require(manifest["schema_version"] == 1 and manifest["task"] == "M0.29.b" and manifest["contract_version"] == "1.0.19" and manifest["predecessor_operation"] == operation["predecessor"], "INPUT_MANIFEST", "OPTB01.INPUT_REF")
+    require(manifest["unchanged_bindings"] == operation["unchanged_bindings"] and manifest["unchanged_supplement"] == operation["supplement"], "INPUT_MANIFEST", "OPTB01.INPUT_REF")
+    require(manifest["artifacts"]["qualified_session_default_proof"] == operation["qualified_session_default_proof"], "INPUT_MANIFEST", "OPTB01.INPUT_REF")
+    require(manifest["new_application_executions"] == 0, "INPUT_MANIFEST", "OPTB01.INPUT_REF")
+    public_v119_brief = operation["public_tester_amendment"]
+    require(public_v119_brief == {"path": TESTER_AMENDMENT_V119_PATH, "bytes": 2584, "sha256": "29cd04e439cbad7224a127736e93673264f0b1b422ce9df0f67c9f842277acd5"} and public_v119_brief["path"] in bundle["_allowed"] and len(_read_ref(public_v119_brief)) == public_v119_brief["bytes"], "INPUT_MANIFEST", "OPTB01.INPUT_REF")
+    qualified_binding = manifest["qualified_binding"]
+    additional_ref = next(ref for ref in report["inputs"]["additional_accepted_uses"] if ref["path"] == qualified_binding["artifact"]["path"])
+    require(qualified_binding["artifact"] == additional_ref and qualified_binding["artifact"]["path"] == FIXTURE_ROOT + "additional-accepted-uses-v1.json" and qualified_binding["pointer"] == "/bindings/0" and qualified_binding["id"] == "additional-session-format-omitted" and proof["binding_id"] == qualified_binding["id"], "INPUT_MANIFEST", "OPTB01.VARIANT_MAP")
+    require(proof["schema_version"] == 1 and proof["task"] == "M0.29.b" and proof["contract_version"] == "1.0.19", "SESSION_DEFAULT_PROOF", "OPTB01.INPUT_REF")
+
+    def validate_historical_session_default():
+        proof_source = proof["source"]
+        normative_source = manifest["normative_source"]
+        for key in ("archive", "qualification"):
+            expected_source = normative_source[key]
+            actual_source = proof_source[key]
+            require(expected_source["opaque"] is True and {name: actual_source[name] for name in ("path", "bytes", "sha256")} == {name: expected_source[name] for name in ("path", "bytes", "sha256")}, "SESSION_DEFAULT_PROOF", "OPTB05.PRIVACY")
+        expected_member = normative_source["member"]
+        actual_member = proof_source["member"]
+        require(expected_member["opaque"] is True and {name: actual_member[name] for name in ("name", "bytes", "sha256")} == {name: expected_member[name] for name in ("name", "bytes", "sha256")}, "SESSION_DEFAULT_PROOF", "OPTB05.PRIVACY")
+        expected_pointers = {
+            "inventory": "/session_list/http/110",
+            "inventory_body": "/session_list/http/110/body_bytes_base64",
+            "reference": "/session_list/sessions/reference",
+            "explicit_101": "/session_list/steps/14/result",
+            "explicit_stdout": "/session_list/steps/14/result/stdout",
+            "omitted": "/session_list/steps/11/result",
+            "omitted_stdout": "/session_list/steps/11/result/stdout",
+        }
+        require(proof_source["baseline_commit"] == normative_source["baseline_commit"] and proof_source["pointers"] == normative_source["pointers"] == expected_pointers, "SESSION_DEFAULT_PROOF", "OPTB01.VARIANT_MAP")
+
+        inventory = proof.get("inventory")
+        inventory_fields = {"method", "path", "query", "status", "body", "body_base64", "selected_project_id", "ordered_session_ids", "count"}
+        require(isinstance(inventory, dict) and inventory_fields.issubset(inventory), "SESSION_DEFAULT_PROOF", "OPTB06.ACCEPTANCE")
+        expected_observations = manifest["expected_observations"]
+        selected_project_id = expected_observations["selected_project_id"]
+        query = {"project": [selected_project_id], "parentID": ["null"], "order": ["desc"], "limit": ["101"]}
+        query_observation = inventory.get("query")
+        require(inventory.get("method") == "GET" and inventory.get("path") == "/api/session" and isinstance(query_observation, dict) and query_observation == query and all(isinstance(values, list) and len(values) == 1 for values in query_observation.values()) and inventory.get("status") == 200 and inventory.get("selected_project_id") == selected_project_id, "SESSION_DEFAULT_PROOF", "OPTB02.CONNECTION_STATUS")
+        inventory_descriptor = inventory["body"]
+        require(isinstance(inventory_descriptor, dict) and set(inventory_descriptor) == {"bytes", "sha256"} and isinstance(inventory_descriptor["bytes"], int) and isinstance(inventory_descriptor["sha256"], str) and isinstance(inventory["body_base64"], str), "SESSION_DEFAULT_PROOF", "OPTB05.PRIVACY")
+        try:
+            inventory_bytes = base64.b64decode(inventory["body_base64"], validate=True)
+        except (ValueError, binascii.Error):
+            require(False, "SESSION_DEFAULT_PROOF", "OPTB05.PRIVACY")
+            inventory_bytes = b""
+        expected_inventory_descriptor = expected_observations["inventory_body"]
+        require(len(inventory_bytes) == inventory_descriptor["bytes"] == expected_inventory_descriptor["bytes"] and _sha(inventory_bytes) == inventory_descriptor["sha256"] == expected_inventory_descriptor["sha256"], "SESSION_DEFAULT_PROOF", "OPTB05.PRIVACY")
+        try:
+            inventory_document = json.loads(inventory_bytes)
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            require(False, "SESSION_DEFAULT_PROOF", "OPTB06.ACCEPTANCE")
+            inventory_document = {}
+        inventory_rows = inventory_document.get("data") if isinstance(inventory_document, dict) else None
+        require(isinstance(inventory_rows, list) and len(inventory_rows) == 101 and all(isinstance(row, dict) and isinstance(row.get("id"), str) and isinstance(row.get("projectID"), str) for row in inventory_rows), "SESSION_DEFAULT_PROOF", "OPTB06.ACCEPTANCE")
+        inventory_ids = [row["id"] for row in inventory_rows]
+        require(len(inventory_ids) == len(set(inventory_ids)) == 101 and all(row["projectID"] == selected_project_id for row in inventory_rows), "SESSION_DEFAULT_PROOF", "OPTB06.ACCEPTANCE")
+        require(inventory["count"] == len(inventory_ids) and inventory["ordered_session_ids"] == inventory_ids, "SESSION_DEFAULT_PROOF", "OPTB06.ACCEPTANCE")
+
+        explicit = proof["explicit_101"]
+        explicit_bytes = explicit["stdout_text"].encode("utf-8")
+        explicit_descriptor = explicit["stdout"]
+        expected_explicit_descriptor = expected_observations["explicit_stdout"]
+        explicit_result = explicit["result"]
+        require(len(explicit_bytes) == explicit_descriptor["bytes"] == expected_explicit_descriptor["bytes"] and _sha(explicit_bytes) == explicit_descriptor["sha256"] == expected_explicit_descriptor["sha256"], "SESSION_DEFAULT_PROOF", "OPTB05.PRIVACY")
+        explicit_ids = [line.split("\t", 1)[0] for line in explicit["stdout_text"].splitlines() if "\t" in line]
+        require(explicit["argv_suffix"] == ["session", "list", "--max-count", "101"] and explicit["cwd"] == proof["omitted"]["cwd"], "SESSION_DEFAULT_PROOF", "OPTB02.ARGV_ENV")
+        require(explicit_result["process_started"] is True and explicit_result["exit"] == 0 and explicit_result["signal"] is None and explicit_result["timed_out"] is False and explicit_result["reaped"] is True and isinstance(explicit_result["elapsed_seconds"], (int, float)) and not isinstance(explicit_result["elapsed_seconds"], bool) and math.isfinite(explicit_result["elapsed_seconds"]) and explicit_result["elapsed_seconds"] >= 0, "SESSION_DEFAULT_PROOF", "OPTB05.LIFECYCLE")
+        require(len(explicit_ids) == len(explicit["stdout_text"].splitlines()) == 101 and len(set(explicit_ids)) == 101 and explicit_ids == inventory_ids == explicit["ordered_row_ids"], "SESSION_DEFAULT_PROOF", "OPTB04.SESSION_RESULT")
+
+        omitted = proof["omitted"]
+        binding_ref = qualified_binding
+        require(omitted["binding"] == binding_ref, "SESSION_DEFAULT_PROOF", "OPTB01.VARIANT_MAP")
+        binding_document = bundle["_documents"][binding_ref["artifact"]["path"]]
+        binding = _pointer(binding_document, binding_ref["pointer"])
+        omitted_result = omitted["result"]
+        binding_result = binding["result"]
+        original_argv = binding["original"]["argv"]
+        require(binding["id"] == binding_ref["id"] == omitted["binding"]["id"] and original_argv[-2:] == omitted["argv_suffix"] == ["session", "list"] and not any(token == "--format" or token.startswith("--format=") or token == "--max-count" or token.startswith("--max-count=") for token in original_argv), "SESSION_DEFAULT_PROOF", "OPTB01.REUSE_SCOPE")
+        require(binding["original"]["cwd"] == omitted["cwd"] == explicit["cwd"] and binding["independent_expected"]["format"] == "table" and binding["independent_expected"]["rows"] == 100 and binding["independent_expected"]["default_max_count"] == 100, "SESSION_DEFAULT_PROOF", "OPTB06.ACCEPTANCE")
+        lifecycle_keys = ("process_started", "exit", "signal", "timed_out", "reaped", "elapsed_seconds", "completed_monotonic", "completed_at_utc")
+        require(all(omitted_result[key] == binding_result[key] for key in lifecycle_keys) and omitted_result["process_started"] is True and omitted_result["exit"] == 0 and omitted_result["signal"] is None and omitted_result["timed_out"] is False and omitted_result["reaped"] is True and isinstance(omitted_result["elapsed_seconds"], (int, float)) and not isinstance(omitted_result["elapsed_seconds"], bool) and math.isfinite(omitted_result["elapsed_seconds"]) and omitted_result["elapsed_seconds"] >= 0, "SESSION_DEFAULT_PROOF", "OPTB05.LIFECYCLE")
+        omitted_stdout = binding_result["stdout"]
+        omitted_bytes = omitted_stdout.encode("utf-8")
+        omitted_descriptor = omitted["stdout"]
+        expected_omitted_descriptor = expected_observations["omitted_stdout"]
+        require(len(omitted_bytes) == omitted_descriptor["bytes"] == expected_omitted_descriptor["bytes"] and _sha(omitted_bytes) == omitted_descriptor["sha256"] == expected_omitted_descriptor["sha256"], "SESSION_DEFAULT_PROOF", "OPTB05.PRIVACY")
+        omitted_ids = [line.split("\t", 1)[0] for line in omitted_stdout.splitlines() if "\t" in line]
+        require(len(omitted_ids) == len(omitted_stdout.splitlines()) == 100 and len(set(omitted_ids)) == 100 and omitted_ids == inventory_ids[:100] == omitted["ordered_row_ids"], "SESSION_DEFAULT_PROOF", "OPTB04.SESSION_RESULT")
+        require(omitted_result["exit"] == 0 and omitted["argv_suffix"] == ["session", "list"] and proof["verification"]["observed_eligible_inventory_count"] == len(inventory_ids), "SESSION_DEFAULT_PROOF", "OPTB06.ACCEPTANCE")
+        verification = proof["verification"]
+        require(verification["source_bytes_verified"] is True and verification["inventory_equals_reference"] is True and verification["explicit_ids_equal_inventory"] is True and verification["omitted_ids_equal_first_100"] is True and verification["omitted_result_equals_existing_binding"] is True, "SESSION_DEFAULT_PROOF", "OPTB06.ACCEPTANCE")
+        return len(inventory_ids)
+
+    historical_session_eligible_count = validate_historical_session_default()
     require(report["schema_version"] == 1 and report["task"] == "M0.29.b", "INPUT", "OPTB01.INPUT_REF")
     require(report["contract_version"] == "1.0.5", "INPUT", "OPTB01.INPUT_REF")
     require(all(item["opaque"] is True and item["root_verified"] is True for item in report["private_sources"]), "INPUT", "OPTB05.PRIVACY")
@@ -659,13 +792,13 @@ def validate_model(bundle: dict) -> None:
     base_stats = oracles["cases"]["ST-C01"]
     base_stats_forms = next(assertion["expected"]["forms"] for assertion in base_stats["assertions"] if assertion["kind"] == "semantic")
     require(base_stats_forms == {}, "ST-C01", "OPTB03.VALUE")
-    _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, oracles)
+    _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, oracles, historical_session_eligible_count)
     semantic_errors = check_public_semantics(bundle)
     if semantic_errors:
         raise ValueError(semantic_errors[0])
 
 
-def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, oracles) -> None:
+def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, oracles, historical_session_eligible_count) -> None:
     supplement = bundle["supplement"]
     amendment = bundle["supplement_amendment"]
     owners = bundle["owners"]
@@ -692,7 +825,7 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
     require(len(supplement["predicate_contracts"]) == 150, "SUPPLEMENT", "OPTB06.ACCEPTANCE")
     require(supplement["missing_facts"] == [], "SUPPLEMENT", "OPTB01.INPUT_REF")
     require(amendment["base_supplement"] == operation["supplement"], "AMENDMENT", "OPTB01.INPUT_REF")
-    require(amendment["public_tester_amendment"] == operation["public_tester_amendment"], "AMENDMENT", "OPTB01.INPUT_REF")
+    require(amendment["public_tester_amendment"] == bundle["_predecessor_operation"]["public_tester_amendment"] == {"path": TESTER_AMENDMENT_PATH, "bytes": 1396, "sha256": "52fb9f7d6ba4254e1e00e3176867b48a2d1bf4e2edff8826f1ed894aa6097e81"}, "AMENDMENT", "OPTB01.INPUT_REF")
 
     baselines_by_capture = {}
     for baseline in supplement["fixed_baselines"]:
@@ -949,6 +1082,51 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
 
     def cli_flag(param):
         return "--" + re.sub(r"(?<!^)([A-Z])", r"-\1", param).lower()
+
+    parser_reuse_contracts = {
+        "session-zero-max": {
+            "owner": "session/list",
+            "flag": "--max-count",
+            "candidate": 0,
+            "domain": "positive integer",
+            "argv_suffix": ["session", "list", "--max-count", "0"],
+            "qualification": {"path": "/home/btnt51/ai/opencode/specs/rust-m0l-phase2-qualification.json", "bytes": 191550, "sha256": "42faa1c59fbae919054b66949990241667803160755b53bc4e92733a394e8483"},
+            "pointer": "/capture_observation/cases/18",
+        },
+        "stats-zero-limit": {
+            "owner": "stats",
+            "flag": "--limit",
+            "candidate": 0,
+            "domain": "positive integer",
+            "argv_suffix": ["stats", "--limit", "0"],
+            "qualification": {"path": "/home/btnt51/ai/opencode/specs/rust-m0l-phase2-qualification.json", "bytes": 191550, "sha256": "42faa1c59fbae919054b66949990241667803160755b53bc4e92733a394e8483"},
+            "pointer": "/capture_observation/cases/14",
+        },
+        "stats-inline-negative-days": {
+            "owner": "stats",
+            "flag": "--days",
+            "candidate": -1,
+            "domain": "nonnegative integer",
+            "argv_suffix": ["stats", "--days=-1"],
+            "qualification": {"path": "/home/btnt51/ai/opencode/specs/rust-m0r1-cli-qualification.json", "bytes": 663651, "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d"},
+            "pointer": "/capture_observation/cases/52",
+        },
+    }
+
+    for binding_id, contract in parser_reuse_contracts.items():
+        binding = binding_by_id[binding_id]
+        accepted_expected = oracles["accepted_use_assertions"][binding_id]["assertions"][0]["expected"]
+        source = binding["source"]
+        result = binding["result"]
+        row_id, reused = reused_by_binding_id[binding_id]
+        require(set(binding) == {"id", "accepted", "eligible_planned_case_ids", "original", "result", "scope", "source"} and "owner" not in binding, binding_id, "OPTB01.REUSE_SCOPE")
+        require(binding["accepted"] is True and binding["scope"] == accepted_expected["original_scope"] and row_id in binding["eligible_planned_case_ids"] and reused["binding_id"] == binding_id, binding_id, "OPTB01.REUSE_SCOPE")
+        require(binding["original"]["argv_suffix"] == contract["argv_suffix"] and retained_argv(binding) == contract["argv_suffix"], binding_id, "OPTB01.REUSE_SCOPE")
+        require(accepted_expected["owner"] == contract["owner"] and accepted_expected["semantic"].get("exit") == 1 and accepted_expected["semantic"].get("domain") == contract["domain"] and accepted_expected["semantic"].get({"--max-count": "max_count", "--limit": "limit", "--days": "days"}[contract["flag"]]) == contract["candidate"], binding_id, "OPTB01.REUSE_SCOPE")
+        require(set(source) == {"qualification", "qualification_opaque", "pointer", "baseline_commit"} and source["qualification"] == contract["qualification"] and source["qualification_opaque"] is True and source["pointer"] == contract["pointer"] and source["baseline_commit"] == "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a", binding_id, "OPTB01.REUSE_SCOPE")
+        original_streams = accepted_expected["original_streams"]
+        require(result["exit"] == original_streams["exit"] == 1 and result["signal"] == original_streams["signal"] is None and result["timed_out"] == original_streams["timed_out"] is False and result["stdout"] == original_streams["stdout"] and result["stderr"] == original_streams["stderr"], binding_id, "OPTB01.REUSE_SCOPE")
+
     for predicate in predicate_contracts:
         require(predicate["owner"] in owners and predicate["expected"] is not None and predicate["purpose"], predicate["id"], predicate["guard_id"])
         require(predicate["required_observations"], predicate["id"], predicate["guard_id"])
@@ -1015,6 +1193,8 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
                     require(accepted_use["observation"] == {"artifact": observation["observation_ref"], "pointer": observation["observation_pointer"]} and binding_id not in reused_by_binding_id, predicate["id"], "OPTB01.REUSE_SCOPE")
                 else:
                     require(binding.get("disposition") == "additional_accepted_use" and binding.get("planned_case_id") is None and binding.get("owner") == owner_label[predicate["owner"]] and binding.get("new_u_execution_claimed") is False, predicate["id"], "OPTB01.REUSE_SCOPE")
+                    accepted_expected = oracles["accepted_use_assertions"][binding_id]["assertions"][0]["expected"]
+                    require(binding.get("scope") == accepted_expected["original_scope"] and accepted_expected["owner"] == owner_label[predicate["owner"]] and binding["result"] == accepted_expected["original_streams"], predicate["id"], "OPTB01.REUSE_SCOPE")
 
     request_contracts = supplement["request_contracts"]
     require(len(request_contracts) == 147 and len({item["id"] for item in request_contracts}) == 147, "REQUESTS", "OPTB02.SELECTION")
@@ -1273,6 +1453,11 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
         option_present = bool(option and any(token == option or token.startswith(option + "=") or token == "--no-" + option[2:] for token in argv))
         declared_default = declaration.get("default", {}).get("value")
         effective = None
+        parser_contract = parser_reuse_contracts.get(binding_id)
+        if parser_contract is not None:
+            semantic_field = {"--max-count": "max_count", "--limit": "limit", "--days": "days"}[parser_contract["flag"]]
+            if param in ("maxCount", "limit", "days") and values == [parser_contract["candidate"]] and semantic_expected.get(semantic_field) == parser_contract["candidate"] and semantic_expected.get("domain") == parser_contract["domain"] and actual_exit == 1:
+                effective = values[0]
 
         format_values = _option_values(argv, "--format")
         declared_format = declaration.get("default", {}).get("value")
@@ -1317,10 +1502,9 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
 
         if param == "maxCount":
             if binding is not None and binding.get("id") == "additional-session-format-omitted":
-                fixture_eligible = len(bundle["literal_fixtures"]["SL"]["expected_list_projection"]["U"])
                 default_limit = independent_expected.get("default_max_count")
                 actual_rows = len(stdout_text.splitlines())
-                require(declared_default is None and not raw_values and fixture_eligible == 101 and actual_rows == default_limit == independent_expected.get("rows") == 100, predicate["id"], "OPTB06.ACCEPTANCE")
+                require(declared_default is None and not raw_values and not format_values and historical_session_eligible_count == 101 and actual_rows == default_limit == independent_expected.get("rows") == 100, predicate["id"], "OPTB06.ACCEPTANCE")
                 observed_rows = actual_rows
                 effective = actual_rows
             elif observed_rows is not None:
@@ -1437,7 +1621,7 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
             reason = None
 
         rows = observed_rows
-        eligible = len(bundle["literal_fixtures"]["SL"]["expected_list_projection"]["U"]) if predicate["owner"] == "SL" else None
+        eligible = historical_session_eligible_count if binding is not None and binding.get("id") == "additional-session-format-omitted" else independent_expected.get("eligible")
 
         independent_totals = semantic_expected.get("independent_totals", {})
         metrics = semantic_expected.get("metrics", {})
@@ -2109,6 +2293,128 @@ class ReadonlyOptionBundleTests(unittest.TestCase):
         _mark_semantic_failure(changed)
         _repair_bundle(changed, {row["observation"]["artifact"]["path"]})
         with self.assertRaisesRegex(ValueError, r"^ST-C01:OPTB03\.VALUE$"):
+            validate_model(changed)
+
+    def test_negative_historical_session_default_proof_relationships(self):
+        def wrong_project(proof):
+            proof["inventory"]["query"]["project"][0] = "unrelated-project"
+
+        def wrong_projected_identity(proof):
+            proof["inventory"]["selected_project_id"] = "unrelated-project"
+
+        def wrong_filter(proof):
+            proof["inventory"]["query"]["order"][0] = "asc"
+
+        def false_inventory_eligibility(proof):
+            proof["inventory"]["ordered_session_ids"].pop()
+
+        def wrong_explicit_order(proof):
+            ids = proof["explicit_101"]["ordered_row_ids"]
+            ids[0], ids[1] = ids[1], ids[0]
+
+        def wrong_omitted_prefix(proof):
+            ids = proof["omitted"]["ordered_row_ids"]
+            ids[0], ids[1] = ids[1], ids[0]
+
+        def wrong_source_pointer(proof):
+            proof["source"]["pointers"]["omitted_stdout"] = "/unrelated/result/stdout"
+
+        def wrong_qualification_descriptor(proof):
+            proof["source"]["qualification"]["sha256"] = "0" * 64
+
+        def wrong_body_descriptor(proof):
+            proof["inventory"]["body"]["sha256"] = "0" * 64
+
+        def altered_body_bytes(proof):
+            body = proof["inventory"]["body_base64"]
+            proof["inventory"]["body_base64"] = ("A" if body[0] != "A" else "B") + body[1:]
+
+        for mutation, expected_guard in (
+            (wrong_project, "OPTB02.CONNECTION_STATUS"),
+            (wrong_projected_identity, "OPTB02.CONNECTION_STATUS"),
+            (wrong_filter, "OPTB02.CONNECTION_STATUS"),
+            (false_inventory_eligibility, "OPTB06.ACCEPTANCE"),
+            (wrong_explicit_order, "OPTB04.SESSION_RESULT"),
+            (wrong_omitted_prefix, "OPTB04.SESSION_RESULT"),
+            (wrong_source_pointer, "OPTB01.VARIANT_MAP"),
+            (wrong_qualification_descriptor, "OPTB05.PRIVACY"),
+            (wrong_body_descriptor, "OPTB05.PRIVACY"),
+            (altered_body_bytes, "OPTB05.PRIVACY"),
+        ):
+            with self.subTest(guard=expected_guard, mutation=mutation.__name__):
+                changed = copy.deepcopy(self.bundle)
+                mutation(changed["qualified_session_default_proof"])
+                _repair_bundle(changed, {changed["_qualified_session_default_proof_path"]})
+                with self.assertRaisesRegex(ValueError, rf"^SESSION_DEFAULT_PROOF:{expected_guard}$"):
+                    validate_model(changed)
+
+        changed = copy.deepcopy(self.bundle)
+        changed["_operation"]["public_tester_amendment"] = {"path": TESTER_AMENDMENT_PATH, "bytes": 1396, "sha256": "52fb9f7d6ba4254e1e00e3176867b48a2d1bf4e2edff8826f1ed894aa6097e81"}
+        with self.assertRaisesRegex(ValueError, r"^OPERATION:OPTB01\.INPUT_REF$"):
+            validate_model(changed)
+
+        changed = copy.deepcopy(self.bundle)
+        changed["_operation"]["predecessor"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, r"^OPERATION:OPTB01\.INPUT_REF$"):
+            validate_model(changed)
+
+        changed = copy.deepcopy(self.bundle)
+        changed["supplement_amendment"]["public_tester_amendment"] = {"path": TESTER_AMENDMENT_V119_PATH, "bytes": 2584, "sha256": "29cd04e439cbad7224a127736e93673264f0b1b422ce9df0f67c9f842277acd5"}
+        with self.assertRaisesRegex(ValueError, r"^AMENDMENT:OPTB01\.INPUT_REF$"):
+            validate_model(changed)
+
+    def test_negative_additional_auth_format_expectation_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        ref = next(item for item in changed["report"]["inputs"]["additional_accepted_uses"] if any(binding["id"] == "additional-auth-format-omitted" for binding in changed["_documents"][item["path"]]["bindings"]))
+        binding = next(item for item in changed["_documents"][ref["path"]]["bindings"] if item["id"] == "additional-auth-format-omitted")
+        binding["independent_expected"]["format"] = "table"
+        _repair_bundle(changed, {ref["path"]})
+        with self.assertRaisesRegex(ValueError, r"^remaining:cli:auth/list:param:format#variant-0#atom-0:OPTB06\.ACCEPTANCE$"):
+            validate_model(changed)
+
+    def test_negative_parser_reuse_candidate_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        ref = next(item for item in changed["report"]["inputs"]["reuse_bindings"] if any(binding["id"] == "stats-inline-negative-days" for binding in changed["_documents"][item["path"]]["bindings"]))
+        binding = next(item for item in changed["_documents"][ref["path"]]["bindings"] if item["id"] == "stats-inline-negative-days")
+        binding["original"]["argv_suffix"][-1] = "--days=-2"
+        _repair_bundle(changed, {ref["path"]})
+        with self.assertRaisesRegex(ValueError, r"^stats-inline-negative-days:OPTB01\.REUSE_SCOPE$"):
+            validate_model(changed)
+
+    def test_negative_parser_reuse_qualification_descriptor_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        ref = next(item for item in changed["report"]["inputs"]["reuse_bindings"] if any(binding["id"] == "stats-inline-negative-days" for binding in changed["_documents"][item["path"]]["bindings"]))
+        binding = next(item for item in changed["_documents"][ref["path"]]["bindings"] if item["id"] == "stats-inline-negative-days")
+        binding["source"]["qualification"]["sha256"] = "0" * 64
+        _repair_bundle(changed, {ref["path"]})
+        with self.assertRaisesRegex(ValueError, r"^stats-inline-negative-days:OPTB01\.REUSE_SCOPE$"):
+            validate_model(changed)
+
+    def test_negative_additional_accepted_stream_descriptor_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        ref = next(item for item in changed["report"]["inputs"]["additional_accepted_uses"] if any(binding["id"] == "additional-auth-format-omitted" for binding in changed["_documents"][item["path"]]["bindings"]))
+        binding = next(item for item in changed["_documents"][ref["path"]]["bindings"] if item["id"] == "additional-auth-format-omitted")
+        binding["result"]["stdout"]["sha256"] = "0" * 64
+        _repair_bundle(changed, {ref["path"]})
+        with self.assertRaisesRegex(ValueError, r"^remaining:cli:auth/list:param:format#variant-0#atom-0:OPTB01\.REUSE_SCOPE$"):
+            validate_model(changed)
+
+    def test_negative_additional_accepted_owner_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        ref = next(item for item in changed["report"]["inputs"]["additional_accepted_uses"] if any(binding["id"] == "additional-auth-format-omitted" for binding in changed["_documents"][item["path"]]["bindings"]))
+        binding = next(item for item in changed["_documents"][ref["path"]]["bindings"] if item["id"] == "additional-auth-format-omitted")
+        binding["owner"] = "stats"
+        _repair_bundle(changed, {ref["path"]})
+        with self.assertRaisesRegex(ValueError, r"^remaining:cli:auth/list:param:format#variant-0#atom-0:OPTB01\.REUSE_SCOPE$"):
+            validate_model(changed)
+
+    def test_negative_additional_accepted_purpose_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        ref = next(item for item in changed["report"]["inputs"]["additional_accepted_uses"] if any(binding["id"] == "additional-auth-format-omitted" for binding in changed["_documents"][item["path"]]["bindings"]))
+        binding = next(item for item in changed["_documents"][ref["path"]]["bindings"] if item["id"] == "additional-auth-format-omitted")
+        binding["scope"] = "default format across all auth forms"
+        _repair_bundle(changed, {ref["path"]})
+        with self.assertRaisesRegex(ValueError, r"^remaining:cli:auth/list:param:format#variant-0#atom-0:OPTB01\.REUSE_SCOPE$"):
             validate_model(changed)
 
 

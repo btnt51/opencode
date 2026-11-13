@@ -1,6 +1,6 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: source checkpoint57741c00dc не прошёл setup (unit21FAIL/0tests). Independent v118 fixes сохранены в C:63метода/ASTPASS. Историческое101→100доказательство найдено, опубликовано отдельно по парному v1.0.19; Root input/archive auditPASS. Main интегрирует proof/negativecases, общее исполнение/review ещёpending. Новое окно22 не активировано. Принято0из23parameter records; M0—28/65.
+Статус: текущий64-method checker checkpoint176926bytes завершилсяunit27FAIL/0tests на legacyparser owner schema. Root исторический101/101/100byteproof и inputauditPASS сохранены; общаяприёмкаpending. Mandatoryv122recheck подтверждает absentbindingowner/nullassertionowner у3approvedparserbindings; publicplanисправленияещёнужен. Староеокно26HOLD, новое28неактивировано. Принято0из23parameterrecords; M0—28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
@@ -186,3 +186,10 @@ The [v118 implementation](rust-m0r1-option-readonly-implementation-amendment-v11
 [Additive input amendment](fixtures/rust-m0r1-option-readonly/public-input-amendment-v1.json) and [operationv4](fixtures/rust-m0r1-option-readonly/public-bundle-operation-v4.json) bind the subset without rewriting any oldv1/v3 input. [Root curation audit](evidence/rust-m0r1-option-readonly/historical-session-default-curation-v119.json) and [input/archive audit](evidence/rust-m0r1-option-readonly/final-input-audit-v119.json) PASS:63uniqueRef artifacts/3436claims/25unchangedarchive members, historicalinventory101/explicit101/omitted100. These are byte/input gates, not behavioral-validator acceptance.
 
 Paired [implementation](rust-m0r1-option-readonly-implementation-amendment-v119.md) and [public tester](rust-m0r1-option-readonly-tester-amendment-v119.md) describe exact schema, byte-derived relationships and coherent negative cases. Main integration plan approved for owned writes/AST, preserving all63currentmethods/150predicates/helperboundary. Window22 requires a final stable handoff and Root GO; qualification/23recordpromotion stillpending.
+
+
+### v1.0.20–22 current checker checkpoint
+
+[Unit22](evidence/rust-m0r1-option-readonly/public-unit-r22-result.json) through [unit27](evidence/rust-m0r1-option-readonly/public-unit-r27-result.json) all failed before test execution (0tests), with unchanged source pairs during each actual run. Bounded fixes corrected v4 predecessor metadata, HTTP projectID casing, loaded-document lookup and distinct v108/v119 amendment provenance. An OWN-source static name audit found no remaining unresolved globals.
+
+All64 methods/150predicates remain. The latest [public v122 clarification](rust-m0r1-option-readonly-tester-amendment-v122.md) preserves absent/null owner fields for exactly three approved parser reuses while requiring the exact owner/ID/argv/qualification/pointer/baseline/result/purpose mapping. That correction is pending. This checkpoint remains unqualified; no matrix/ledger promotion and no new application execution occurred.
