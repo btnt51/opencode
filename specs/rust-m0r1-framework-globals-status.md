@@ -1,6 +1,6 @@
 # M0.28 — framework globals reference
 
-Статус:22 selected Original captures завершены; artifact replay/review ожидаются. M0.28 пока не принят, M0:27/65,38 остаётся.
+Статус: принят конечный Original framework-global reference, replay PASS и review CLEAR. M0:28/65 принято,37 остаётся; следующая задача — M0.29.
 
 [Report](evidence/rust-m0r1-framework-globals/report.json), [bindings](evidence/rust-m0r1-framework-globals/bindings.json), [oracles](evidence/rust-m0r1-framework-globals/oracles.json), [audit](evidence/rust-m0r1-framework-globals/cleanup-audit.json).
 
@@ -15,3 +15,5 @@ Explicit-server клиент stderr пуст с флагом и без; backend 
 ## Paired v1.0.1 public interface and stable test handoff clarification
 
 Archive Ref points to index, whose archive Ref is tar. Cwd comes from profile recipe, corpus may omit it. Oracle stream requires bytes/SHA256; public_base64 optional. Log source is pipe origin client_stderr/shared_file/managed_server_stderr; logical role in role_annotation. argv_matched true mandatory for target CLI mappings, nullable other roles. Semantic negatives require passing positive base, coherent non-target canonical/hash/archive mirrors and intended semantic rejection (never any pre-existing/stale hash error). Several unittest methods allowed in the one dedicated file; report actual RanN. Tester finishes edits, FINAL stable SHA handoff then stops writing until follow-up; changes require newSHA. No application rerun/version/scope change.
+
+[Qualification](rust-m0r1-framework-globals-qualification.json), [replay](evidence/rust-m0r1-framework-globals/replay-result.json), [review](evidence/rust-m0r1-framework-globals/final-review.md). Шесть matrix residuals приняты;844/125; все969 IDs/operations/variants сохранены.

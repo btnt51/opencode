@@ -1,4 +1,4 @@
-# M0.28 concrete public observation schema v1.0.1
+# M0.28 concrete public observation schema v1.0.2
 
 This completes the paired public brief. Use only four environment inputs and declared PUBLIC JSON/archive references. Legacy qualification refs, raw stream/log refs, executed_operator refs, source_evidence_refs, producer/sampler refs and compiled binaries are OPAQUE: never open their files. They may contain embedded other-test/helper source. Root verified them; do not inspect code or execute scripts/apps. All six families/fixed22 cases remain unchanged.
 
@@ -40,3 +40,21 @@ One shared validate_model for positive and coherent negatives. Required negative
 ## Paired v1.0.1 public interface and stable test handoff clarification
 
 Archive Ref points to index, whose archive Ref is tar. Cwd comes from profile recipe, corpus may omit it. Oracle stream requires bytes/SHA256; public_base64 optional. Log source is pipe origin client_stderr/shared_file/managed_server_stderr; logical role in role_annotation. argv_matched true mandatory for target CLI mappings, nullable other roles. Semantic negatives require passing positive base, coherent non-target canonical/hash/archive mirrors and intended semantic rejection (never any pre-existing/stale hash error). Several unittest methods allowed in the one dedicated file; report actual RanN. Tester finishes edits, FINAL stable SHA handoff then stops writing until follow-up; changes require newSHA. No application rerun/version/scope change.
+
+## Paired amendment v1.0.2 — complete public validator coverage
+
+No new targets/applications/production changes. Brief version1.0.2; immutable capture/artifact version1.0.1 remains valid. All22 output oracles unchanged. Root adds only actual supporting-operation metadata; tester strengthens shared validator.
+
+GLOB01: verify accepted-bindings contents/exact four scopes, all8 genuine artifact identities/version/channel/build metadata against expressly public safe manifests, and new short-version captures against accepted source/compiled long controls and supplied version-control projection/build-manifest hash. Legacy qualifications and binary payloads remain opaque; mirror shape alone insufficient.
+
+GLOB03: validate actual prompt-before-answer order, all action/frame durations nonnegative, W02 terminal setup, run confirmation before actual proxy requests. Known terminal absolute_origin binds relative timestamps to outer interval; never infer unknown clocks. Add answer-before-prompt/request-before-run/negative-duration negatives.
+
+GLOB05: verify public cleanup-derivation Ref integrity and per-child generation/parent/attestation matching before trusting bounds. parent_clock.observed_completion=request_epoch+ended_ms/1000; outer_capture_completed matches capture; conservative allowance/formula/source refs/order facts must bind. Add wrong-parent/clock/Ref negatives; private source payloads never read.
+
+GLOB06: validate all16 preflight operations,2server launches,20supportHTTP operations and profile/target chronology. Preflight `clock_origin_monotonic` is the ACTUAL recorded request epoch; Root verified executor computes started_ms/ended_ms from that same monotonic origin, no time namespace. `absolute_started_monotonic=origin+started_ms/1000`, `absolute_ended_monotonic=origin+ended_ms/1000`; allowance0.001s. Public operation-clock-attestation.json schema1/task/brief_version1.0.2/status pass/provenance recorded_namespace_executor_request/executor+operator+raw_source opaqueRefs/clock_formula_verified:true/time_namespace_unshared:false/precision_allowance_seconds0.001/operations[{id,profile,clock_origin_monotonic,request_pointer,root_verified:true}]. Matching Refs at report/bindings/audit.operation_clock_attestation and preflight.clock_attestation. No inferred origin. Check preflights end before corresponding targets. Server lifetime elapsed_ms is not CLI duration; validate real argv/environment/ns PID/result and observed expected shutdown130, no timeout/limit. SupportHTTP query/auth/method/path/body shape and before→targets→after chronological bracketing. Correlate every launch/mapping controller/target/parent/nonrunning identity; counts/booleans alone insufficient.
+
+GLOB04/05: P04 role labels require run_id_sha256 and cli-start argv correlation with target/independently identified standalone child. P01/P02 must share stable backend namespacePID/env; cumulative snapshots/proxy ledgers preserve prefix. IMPORTANT: live managed-server snapshots are collected-reader buffers; read(65536) can defer partial bytes until EOF. Do not call empty live buffers proof of no server logging. Final EOF-drained separate server stderr is preserved in server_launch.stderr plus sanitized stderr_records and stream_observation_semantics. For this corpus live buffers are unchanged empty prefixes; final logs prove configured server role. No raw private bytes published.
+
+GLOB06 archive: exact names AND bytes against allowed public leaf JSON, genuine generated C01-C04 scripts and W01/W02 rendered frame text+LF. No links/path traversal/extra private content. A coherently rebound private replacement keeping count17/index/hash consistent must fail. Append-only/count-only negative insufficient.
+
+All targeted negatives use same positive validator, require positive passes first, repair non-target mirrors/canonical/archive/hash dependencies and assert intended semantic guard. No weakening tests/new runtime. Actual method count/source stability recorded at final handoff; finish edits/AST, FINAL hash, then stop editing.
