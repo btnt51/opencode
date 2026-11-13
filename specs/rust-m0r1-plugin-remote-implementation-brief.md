@@ -56,3 +56,53 @@ Failure phases: registry resolution requests →503; HTTP Git requests →503; �
 Сохраняются standalone schema v1.0.1, различие resolved `version`/`package_version`, private `.npmrc`, Git environment, removal reload/readiness recipe и20 captures. `Report.contract_version:"1.0.2"`.
 
 Scratch Git clone допустим отдельно в preparation namespace/cache и не заменяет доказательство fetch во время target capture. Root замораживает fixture archive до приложений. Дальнейших переключений протокола без фактического capability failure не требуется. Production writes NONE.
+
+# IMPLEMENTATION oracle amendment — M0.26 v1.0.2
+
+REMOTE01–06 и20 captures сохраняются. Нормативные результаты фиксированного профиля:
+01 addA exit0;02 omitted check currentA exit0;03 explicit check update available exit0, installedA неизменна;04 explicit R/omitted G update exit0, installedB;05 explicit currentB exit0;06 omitted check при реальных503 exit0/currentB/empty stderr;07 explicit update при реальных503 exit0/No plugin updates available/empty stderr;08 missing404 exit1/empty stdout/private hash-bound stderr;09 remove0→reload204→activeplan/J+remoteabsent;10 repeatremove0 с неизменными configuration bytes.
+
+06/07 характеризуют сохранённый current-status после недоступного refresh. Они не доказывают CLI error propagation и не объявляются дефектом или native parity. Transport failure и CLI outcome проверяются независимо.
+После09/10 cacheB и markerB сохраняются: remove не означает uninstall. Sentinel сохраняется во всех checkpoints. Natural lifecycle≤180s, без timeout/fallback.
+Installed permission projection использует independently attested0077; R sampled directly, G inherited common launcher proof, no direct G sample claimed.
+
+# Уточнение к ОБОИМ briefs — M0.26 v1.0.2, REMOTE04
+
+Сохранять archive member mode `0644` как самостоятельный integrity invariant. Для обычных non-executable файлов этого corpus ожидаемый installed mode вычисляется независимо:
+
+```text
+expected_installed_mode = archive_member_mode & ~namespace_umask & 0777
+0644 & ~0077 = 0600
+```
+
+`namespace_umask=0077` должен иметь отдельное runtime/environment attestation; нельзя выводить его из observed installed mode. Bytes и SHA256 остаются точными. Marker проверяется отдельно по объявленному mode `0600`.
+Правило не распространяется автоматически на directories, executable files или файлы с явной последующей сменой permissions. Фактические modes сохраняются без исправления; несоответствие ожидаемой проекции остаётся failure.
+После capture Root добавляет bound umask attestation и эту permission projection в публичный oracle. Scope,20 targets и artifact version не меняются.
+
+# Единое PUBLIC уточнение к ОБОИМ briefs — M0.26 v1.0.2
+
+1. Initial installation: initial_snapshot.installed содержит ровно одну запись выбранного target: `{target:TARGET,version:null,package_version:null,active_generation_path:null,files:[]}`. Это отсутствие установки, не требовать installed:[]; перед01 запись совпадает с initial.
+2. 81transport/42HTTP/1180paths — фактические counts, не general constants; uniqueIDs/links/auditcoverage доказывают полноту. exact_request_count_required:false; дополнительные actual installer requests сохраняются.
+3. Initial metadata/tarball/Gitobject GET требуют status200, exactbytes/hash и capture binding; один nonempty body не доказывает успешныйfetch.
+4. remote_absent проверяется среди всех inventory entries по target/plugin identity, включая inactive/failed. Plan и sentinel одновременно active с requiredsourcefields.
+5. Semantic negative install-during-check заменяет existingA на coherentfixtureB после02/03, сохраняя одинtarget и validshape. Appendingmalformedsecondrecord проверяет другойguard.
+6. Mandatory host generations independent; namespaceidentity capturebinding отдельно. DirectR samples nonempty/bound/0077; G inheritedcommonlauncher без directsample.
+Остальные snapshotcontinuity/configtemplates/streamdescriptors согласованы; scope20captures/frozenoracles не меняются.
+
+# PUBLIC validator clarification — BOTH M0.26 briefs v1.0.2
+
+Use one test-owned entry point, for example `validate_model(report,bindings,fixture,oracles,audit)->None`, raising private-safe validation failure. Positive replay and every semantic negative invoke the same validator, not separate simplified predicates. Mutations preserve unrelated schema, mirroredcapture/opresults and recomputed non-targethashes.
+
+- Transport: initialGit proof GET/status200/nonemptyBODY and exactfrozenobjectbytes/hash. Eachrequest checked against fixture.routes/opaqueGitfilemap/phase: healthyexisting200,unavailable503,missing404; optionalhealthy404onlylisted (noneactual).
+- Transitions: declaredbefore/afterfields and placement publication/ref02→03,failure05→06,restore08→09. GrefA→B; don'twhole-dict-equalunrelatedtransitionkinds.
+- Readiness: consecutiveorderedcompletepairs, shared90swallbudget, request≤30/remaining, stopfirstjointready. Capture→reload204where09→readiness→nextcapture chronology; snapshotinventoryref isthatcheckpoint's finalreadypluginGET.
+- Privacy: failurescase/predicate/hash/lengthonly; no operanddiffsrawstreams/config/protocol/privateDescriptors.
+
+Oneboundedtest-ownedrefactor; artifacts/20captures/oracles/versionunchanged, noapplicationrerun.
+
+# PUBLIC clarification — existing REMOTE02/04/05/06
+
+Wrong-version/ref negatives preserve selectedR04/G04 BEFORE and all earlier checkpoints. Change selectedAFTER installation to wrongversion/ref and propagate coherentlaterbefore/after/mirroredrecords asneeded, recomputingnon-targethashes. Reachversion/refguard without firstbreaking03.after→04.before continuity.
+
+InitialR01 metadata ANDtarball proof eachrequires actualGET,status200 andexactexpectedbytes/hash.
+Artifacts/version20captures/runtime unchanged.

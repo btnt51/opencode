@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **826**
-- missing_cases: **143**
+- accepted_cases: **831**
+- missing_cases: **138**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -46,11 +46,11 @@
 | `cli:models` | 1 | 1 finite reference | M0.29 two parameter residuals; MODELS06 M6.12 |
 | `cli:pair` | 7 | 1 finite reference | M0.29 url residual |
 | `cli:plugin` | 1 | bare + unknown dispatch reference | M0.29 parameter breadth |
-| `cli:plugin/add` | 2 | 25 | M0.26 |
-| `cli:plugin/check` | 1 | 13 + cold reference | M0.26 check/update; M0.29 target variants |
+| `cli:plugin/add` | 2 | 25 + remote reference | M0.29 package variants |
+| `cli:plugin/check` | 1 | 13 + cold/remote reference | M0.29 target variants |
 | `cli:plugin/list` | 1 | 14 + cold/settled reference | M0.29 builtin variants |
-| `cli:plugin/remove` | 2 | 6 | M0.26 |
-| `cli:plugin/update` | 1 | 6 | M0.26 |
+| `cli:plugin/remove` | 2 | 6 + remote reference | M0.29 package variants |
+| `cli:plugin/update` | 1 | 6 + remote reference | M0.29 target variants |
 | `cli:reload` | 1 | 1 finite reference | M0.29 two parameter residuals |
 | `cli:run` | 3 | 1 finite reference; JSON functional failures RUN09 | M0.29 residuals; M6.12 RUN09/native parity |
 | `cli:serve` | 3 | 1 finite reference | M0.29 five parameter residuals |
@@ -192,3 +192,7 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 ## M0.25 — cold plugin reference
 
 [Акт](rust-m0r1-plugin-cold-status.md):7 новых captures,6 activation HTTP,17 независимо наблюдавшихся обязательных identities,62 physical cleanup checks; accepted v1.4 reused. Три residual IDs приняты; два parameter residuals остаются missing M0.29 с original_owner_task:M0.25 и неизменёнными operations/variants. Check/update handler остаётся M0.26. Матрица826/143, все969 IDs сохранены; cold empty функционально неполон, whole/native/platform/remote не принимаются.
+
+## M0.26 — remote plugin reference
+
+[Акт](rust-m0r1-plugin-remote-status.md):20 Original captures,42APIHTTP,81registry/GitHTTP,6transitions;26mandatory independent identities и70physicalchecks. Четыре handler residuals и remote profile приняты; три parameter residuals остаются missing M0.29 с original_owner_task:M0.26. Все969 IDs/operations/variants сохранены, матрица831/138. 503 сохраняет прежний CLI current-status;404 missingadd даётexit1. Whole/native/platform/TLS/auth compatibility не заявлена.
