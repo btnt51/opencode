@@ -35,3 +35,25 @@ P stats --server U --json --year 1970 --all
 Fixtures/reuse: accepted session-list/models/reload/auth-residual/stats publicrecipes exacthash/scope. Stats six usage records/two genuineownedprojects, independent arithmetic. Imported info.time.updated mayrefresh: canonical postimportexports thenpreserve readoperations; otherusage/tool/message timestamps/values exact. Auth ownedfixture/accountbindings, no ambientkeys/accounts; models frozenownedcatalog. U/V selection actualreceipt/generationproof. Reload reactivationbeforesubsequentqueries.
 
 Acyclic report/bindings/audit pattern from a, taskM0.29.b/version1.0.0 with case/reuse rows,selectedbackend, supportingops and23rowledger. Rootpublishes concrete publicschema beforecheckerwriting. Capturegated diagnosticbytes/repeat/empty/placement/dynamicdate; hashboundoriginals, exactsanitizedpublicarchive. Required contrastsoutside98orqualifiedreuse stayuncovered. No parent/profile/native/fullcommandclosure.
+
+## Paired amendment v1.0.1 — owner-specific rejection coverage
+
+Full23records/76variants retained; planned98→104rows. U backend127.0.0.1:49375,targetproxy49378;Vmanaged49376,independentconfig/XDG/data. Uproxy preservesmethod/path/query/body/Basic; readinessdirectbackend;health.info.urls referencebackendnotproxy. Vselection usesownedconnecttrace+registration+health/data; standaloneownstatedoesnotconsumeV.
+
+Exact sixplannedrows afterP: CON-AU-REFUSED auth list --format json --server REFUSED_URL (correctpassword); CON-SL-401 session list --format json --server U; CON-MO-401 models --server U; CON-RE-401 reload --server U; CON-AU-401 auth list --format json --server U; CON-ST-401 stats --json --server U. For401rows OPENCODE_PASSWORD=wrong-owned-password,OPENCODE_SERVER_PASSWORD absent; U configuredmcp-list-test-password. Actualproxy401receipt/unchangedwrongBasic required for execute rows; CLIexit/diagnosticcapturegated independentlyperowner. No fallback/config/datachanges. RefusedURLownedboundsocketheldnonlisteningwholecall. NormalexplicitUusescorrectsyntheticpassword.
+
+Fourqualifiedrefusedownerrecords reuse exactarchivemember/pointers in accepted-refusals.json; stats exactsix-record/two-project recipehashboundbeforeapps. No newmodelcalls.
+
+## Paired clarification v1.0.2 — exact-purpose reuse and inherited auth v1.5
+
+accepted_reuse covers exacttargetform/obligation in ORIGINAL qualifiedfixture, retaining argv/env/cwd descriptors/owner/evidence/scope. It does not claim prospective new-U execution/selection. Purposes requiringnewU/Vrouting,seededdata,booleanfalse/calendar or othernewobservable remainexecute despiteknownflags. No siblingowner/flag or spellingequivalence inference. Prospective recipe and actualreusedrecord storedseparately. Legacy stream schemas(str,private_bytes/private_sha256,oldbase64descriptors) retainownertypes; never inventFullStreamfields.
+
+Qualifiedauthv1.5report SHAa61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37: /cases/84/steps/0 refusal eligibleCON-AU-REFUSED; /cases/2/steps/0 or /cases/83/steps/1 successfulJSON; /cases/85/steps/0 conflict eligibleAU-C07 mutualexclusiononly,no neworderingclaim; /cases/81/steps/1 barestandalonetrue only,not=truespelling/newrouting. /cases/83/steps/0 wrongprimaryrejection parameterfact; CON-AU-401 stays execute untilqualifiedactual401receipt+proxypurpose proven. Otherfour401rows unchanged.
+
+Rawlegacyreport/fixturecode/secrets remainopaque; Rootprojects onlysafe selectedrecords andhash-bound qualification/reportrefs. Missingserializedmetadata stays explicitunknown, not guessed asprospectivevalues.104IDs/76variants retained; no newcapturesbeyondplan.
+
+## Paired amendment v1.0.3 — observable default-limit probe
+
+Base6records and104plannedrows remain unchanged. Afterbasephase, declared publicimports append3ownedprojectA records today withsame token/costtemplates anduniqueIDs: modeld/K6/delta4completedcalls100ms each; modele/K7/epsilon5completed200ms; modelf/K8/zeta6completed300ms. Freezefullliteralpayloads/canonicalreadbacks beforeprobe; setupmutationnotreadsideeffect.
+
+Add ST-LIMIT-DEFAULT-PROBE afterP: stats --server U --all --full (nolimit).105plannedrows total. Expected models z,f,e,d,c,a,b; tools zeta,epsilon,delta,alpha,beta,gamma. Omittedlimitmustshowfirst5each,2models/1toolomitted; exactwordingformattingoraclecapturedseparately. Independentselectedvalues/ranks fixedbyfixture, notresult. Check base→probeimports→canonicalbaseline→probe chronology andfullnew9record preservation. Six-rendered-rows negative mustreject defaultlimitguard. No modelcalls/external/productionchanges;23records76variants retained.
