@@ -59,3 +59,17 @@ Publish one immutable aggregate linking five concrete owner schemas, exact plan/
 Use the [aggregate/schema annex](rust-m0r1-option-readonly-aggregate-schema.md) and one shared validator with stable guards. Positive passes before coherent semantic negatives. Repair unrelated mirrors/bindings; reject through intended guard. No atom is covered without exact evidence/assertions; accept a record only when all atoms pass. Parent/profiles remain partial.
 
 Keep concrete stdout `{text,bytes,sha256}` and stderr `{private_bytes,private_sha256,public_diagnostic}`; legacy reuse stream schemas stay unchanged. Publish safe literal slices; private runtime/helper/trace sources remain opaque. Historical1.0.3mask/MO/RE/SL and1.0.4AUartifacts are compatible only via explicit hashes/provenance/amendment map. Historical preparation runtime_ready:false is not a later execution verdict. Never rewrite frozen inputs to force version equality. No additional application runtime or broader source investigation is authorized by this schema-only amendment.
+
+## Paired diagnostic/reuse clarification — v1.0.5 root-problem recheck
+
+Requirements and all frozen public inputs remain unchanged. Preserve original case/obligation/atom IDs completely, including colons,slashes,hash characters and case. Diagnostic is `EXACT_SUBJECT_ID:EXACT_GUARD_ID`; compare exact strings, or split guard at the LASTcolon. Do not reject internal subject colons; apply any normalization identically to actual/expected.
+
+Before execute-only literalfixture lookup/cardinality, compare row disposition/provenance/new-U claim to frozen execution mask. Reuse masquerade must reject at `CASE_ID:OPTB01.REUSE_SCOPE`. In particular, AU-C07 keeps its approved mutual-exclusion-only reuse scope. A coherent negative leaves frozenmask/non-targetbindings unchanged and changes the target row execution/provenance claim; it must reject `AU-C07:OPTB01.REUSE_SCOPE`, not a missing fictitious literal slice. A separate negative may set new_u_execution_claimed:true while retaining accepted-reuse observation.
+
+Positive remains the mandatory starting point. No new CLIcases/reruns/guardweakening. Oracle cases96newcaptures and accepted_use_assertions owner-specificlegacy/additional/refusal registries are consistent; oldstreamschemas stayunchanged. Analyst rechecked after two failed correction rounds; next correction is limited to these public interface issues.
+
+## Paired provenance-field clarification — v1.0.5
+
+For accepted_reuse, original_scope exactly equals mask.actual_reused_observation.scope. For execute, original_scope describes the actual owned literal slice and its observation/provenance. The generic mask.entry.scope_note is historical/prospective; equality to row.original_scope is NOT required.
+
+new_u_execution_claimed is false for every reuse. For execute it is true only with proven actualUproxycommunication (including401), false for V/private selection, parser-only rejection and emptyURL outcomes without Utraffic. Check concrete provenance/selection proofs rather than lexically different fields with different purposes. Requirements/cardinalities/frozenhashes unchanged; no runtime/data changes.
