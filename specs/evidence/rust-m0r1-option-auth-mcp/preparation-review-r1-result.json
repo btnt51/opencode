@@ -1,0 +1,53 @@
+{
+  "task": "M0.29.c-preparation",
+  "contract_version": "1.1.4",
+  "decision": "CHANGES_REQUIRED",
+  "severity": "P2",
+  "scope": "Public input checker only; no confirmed current fixture defect; no runtime execution",
+  "reviewed_test_sha256": "116affa487a4d74e209e05f27dad7bd786953f64c3fc5269a610558221d9803d",
+  "findings": [
+    {
+      "id": "PREP-R1-01",
+      "requirements": [
+        "OPTC02"
+      ],
+      "public_failure": "Changed actual selection overlay or typed selector/consumer profile is accepted."
+    },
+    {
+      "id": "PREP-R1-02",
+      "requirements": [
+        "OPTC04",
+        "OPTC05"
+      ],
+      "public_failure": "Changed reset seed method/body, fixture integrity/transformation, or absent cleanup stages is accepted."
+    },
+    {
+      "id": "PREP-R1-03",
+      "requirements": [
+        "OPTC03",
+        "OPTC04",
+        "OPTC05"
+      ],
+      "public_failure": "Changed concrete answer/state/preservation/lifecycle predicate contents is accepted."
+    },
+    {
+      "id": "PREP-R1-04",
+      "requirements": [
+        "OPTC05",
+        "OPTC06"
+      ],
+      "public_failure": "Missing required HTTP/process/stream/cleanup schema or nonempty unresolved requirements is accepted."
+    },
+    {
+      "id": "PREP-R1-05",
+      "requirements": [
+        "OPTC06"
+      ],
+      "public_failure": "Decoded mutable documents and their bytes/reference mirrors are inconsistent in semantic negatives."
+    }
+  ],
+  "actual_prior_check": "r9 PASS8; does not override review findings",
+  "preparation_accepted": false,
+  "runtime_GO": false,
+  "parameters_promoted": 0
+}
