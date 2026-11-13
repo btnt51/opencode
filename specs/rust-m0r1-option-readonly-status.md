@@ -1,6 +1,6 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: подготовка, runtime ещё не запускался; ни одна из23 parameter records не принята этой группой.
+Статус: сбор runtime-наблюдений. Выполнены9/96новых CLI-запусков (`models`),87ещё предстоят. Ни одна из23parameter records пока не принята; M0 остаётся28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
@@ -15,3 +15,13 @@ M0:28/65; матрица846/969. Родитель M0.29 partial. M2→M3→M4 т
 Prerequisite audit: exactsnapshot/source/archive/qualifiedstream bindings проверены;9 reuse candidates и5ownerrefusal proofs выделены. Полный план105rows: прежние104+отдельныйdefault-limit probe. Base6records/2projects неизменны,probeдобавляет3recordsдля7models/6tools. Никаких новых targetexecutions/parameteracceptance; nextgate execution/reuse mask+literalruntimefixture freeze.
 
 Admission gate пройден:9accepted_reuse/96execute из105плановых строк. Это классификация reuse, не выполненные новые вызовы. Новых executions0; параметров принято0. Полные literalfixtures/supportschema/outputoracles ещё требуются до runtime/checkerGO.
+
+## Runtime checkpoint: models
+
+Первая группа9/96execute выполнена на immutable Original Source P. [Публичные наблюдения](fixtures/rust-m0r1-option-readonly/models-captures-v1.json), [Root audit](fixtures/rust-m0r1-option-readonly/models-capture-audit-v1.json). Это завершённый capture slice, не acceptance отдельной поставки или параметров. Полный объём105rows/23records/76variants сохранён;9accepted reuse не пересчитываются как новые вызовы.
+
+Проверены: неявный V49376, явный U через proxy49378→49375, отдельный холодный child, пустое/отсутствующее server-значение, конфликт flags, server перед подкомандой и фактический401с неизменённым неправильным Basic. Конфиги/sentinel и каталоги U/V сохранены. Провайдерных запросов0. Независимый observer подтвердил остановку33/33процессов; supervisor cleanup complete. Точные argv, включая пустую строку MO-C05, связаны с успешными execve и PID generation. Observer отдельно помечен как теряющий пустые argv elements; этот факт не скрыт.
+
+Сохранены особенности оригинала: MO-C02 coldstandalone exit0/empty catalog (MODELS06); MO-C08 rejects --server перед подкомандой. Неудачная попытка r1 (ошибка Root readiness URL) сохранена, targetexecutions0, cleanup complete; исправленная r2содержит9targetexecutions. Full raw stderr со stack traces остаётся opaque; публичный projection содержит diagnostic и точные byte/SHA descriptors.
+
+Следующее:87оставшихся execute в группах session/list,reload,auth/list,stats; после полного capture — публичный checker, независимая проверка и reviewer. Тестер пока WAIT GO. До общего gate ни параметры, ни M0.29не закрываются. Порядок M0→M2→M3→M4 неизменен.
