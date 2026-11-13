@@ -57,3 +57,11 @@ Rawlegacyreport/fixturecode/secrets remainopaque; Rootprojects onlysafe selected
 Base6records and104plannedrows remain unchanged. Afterbasephase, declared publicimports append3ownedprojectA records today withsame token/costtemplates anduniqueIDs: modeld/K6/delta4completedcalls100ms each; modele/K7/epsilon5completed200ms; modelf/K8/zeta6completed300ms. Freezefullliteralpayloads/canonicalreadbacks beforeprobe; setupmutationnotreadsideeffect.
 
 Add ST-LIMIT-DEFAULT-PROBE afterP: stats --server U --all --full (nolimit).105plannedrows total. Expected models z,f,e,d,c,a,b; tools zeta,epsilon,delta,alpha,beta,gamma. Omittedlimitmustshowfirst5each,2models/1toolomitted; exactwordingformattingoraclecapturedseparately. Independentselectedvalues/ranks fixedbyfixture, notresult. Check base→probeimports→canonicalbaseline→probe chronology andfullnew9record preservation. Six-rendered-rows negative mustreject defaultlimitguard. No modelcalls/external/productionchanges;23records76variants retained.
+
+## Paired setup clarification v1.0.4 — derived auth fixture ports
+
+Analyst root-problem recheck: failed AU preparations r1/r2 performed0targetCLI calls; preserve both failed attempts and complete cleanup evidence. These are fixture setup failures, not parameter results. Full105plannedrows/23records/76variants,10newAUtargets and9accepted reuse remain unchanged. Existing frozen1.0.3mask and captures retain their historical versions/bytes.
+
+Only copied opaque owned-auth fixture port literals may be remapped: U49710,V49711,standalone49712. Target endpoints remain U49375/proxy49378/V49376. Preserve original fixture bytes. Before any application, freeze each copy's originalSHA, exact literal-port substitution rule, replacement count, resulting bytes/SHA; do not describe derived copies as byte-identical accepted fixtures. Apply only to declared private fixture files. Account/method semantics, CLIargv and expected public projections stay unchanged.
+
+Stop standalone seed fixture before private child; prove old listener released and new child's ownership. Tester receives only public derived-manifest descriptors and setup contract; private fixture code/payloads stay opaque. Root owns operator/setup/evidence. No Original production or test edits are authorized by this clarification.

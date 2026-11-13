@@ -1,6 +1,6 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: сбор runtime-наблюдений. Выполнены35/96новых CLI-запусков (`models`, `reload`, `session list`),61ещё предстоит. Ни одна из23parameter records пока не принята; M0 остаётся28/65.
+Статус: сбор runtime-наблюдений. Выполнены45/96новых CLI-запусков (`models`, `reload`, `session list`, `auth list`),51ещё предстоит (`stats`). Ни одна из23parameter records пока не принята; M0 остаётся28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
@@ -39,3 +39,13 @@ Admission gate пройден:9accepted_reuse/96execute из105плановых 
 Наблюдены default100из101, `-n 1`, явный tableформат100строк, точные numeric/format/empty/missing/conflict diagnostics и actualproxy401. Повтор `--max-count 1 --max-count 2` вернул1сессию: сохранено первое значение. Для standalone выбранный endpoint связан с успешным `getsockname` именно stdio-child; дополнительная попытка подключения к127.0.0.1:1234 сохранена отдельно. Source `core/plugin/provider/lmstudio.ts` определяет этот адрес как built-in discovery; фактический HTTP path не захвачен. Его нельзя выдавать за выбор Session server или модельный inference.
 
 Supervisor cleanup complete; independent51/51nonrunning, ownedprovider34475requests0, fixedfiles/catalogs сохранены. Всего35/96новых targets,61ещё требуются; запущен AU10стенд, pending не включены. Automated public checker/reviewer по всему105rowcorpusещё требуются; acceptance0, M0:28/65.
+
+## Runtime checkpoint: auth list
+
+Выполнены10новых execute AU;3точных AU reuse по исходному ledger не повторялись. [Публичные наблюдения](fixtures/rust-m0r1-option-readonly/auth-list-captures-v1.json), [Root audit](fixtures/rust-m0r1-option-readonly/auth-list-capture-audit-v1.json). Публичный API создал U2/V1/standalone1owned credential connections; до/после сохраняется полный canonical provider object каждого профиля. Публичная projection содержит безопасные id/name/connections и digest полного объекта; helpers/ключи остаются opaque.
+
+Подготовительныеr1/r2провалились с0targets: private wellknownfixture listener49378конфликтовал с целевымproxy. После recheck аналитика сохранено парное уточнениеv1.0.4: только derived fixture listeners U49710/V49711/S49712, target endpoints и105rowcorpus неизменны. Ровно3literal replacements в каждой объявленной server.jsкопии связаны с originalSHA/resultSHA/bytes до приложения. Original fixture не менялась; новые копии не объявлены byte-identical reuse. Standalone seedserver завершён, probe подтвердил свободный49712доtargets, успешныйbind49712привязан к новому stdiochild. Все неудачные попытки/cleanup сохранены.
+
+Observed implicit/standalone/explicit JSON, explicit default text, format rejection, empty/missing/pre-childserver и фактический401с исходным wrongBasic. Дополнительные подключения к127.0.0.1:1234/11434/8000сохранены как отдельные local discovery attempts; Sourceзадаёт эти default origins для LMStudio/Ollama/vLLM. Выбор private API доказан childgetsockname, а не равенством stdout. Inference не выполнялся. Supervisor cleanup complete, independent37/37nonrunning, fixedinputs/canonicalobjects сохранены.
+
+Всего45/96новых targets;51STexecuteещё не выполнялись. После полного capture нужны sharedpublicchecker,negativeguardchecks,archiveaudit иreviewer. Parameteracceptance0, M0:28/65; порядок M0→M2→M3→M4 сохранён.
