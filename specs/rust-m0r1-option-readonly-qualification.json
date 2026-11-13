@@ -1,0 +1,882 @@
+{
+  "schema_version": 1,
+  "task": "M0.29.b",
+  "contract_version": "1.0.22",
+  "status": "accepted",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "parent_task": "M0.29",
+  "parent_status": "partial",
+  "native_parity": false,
+  "whole_commands_qualified": false,
+  "profiles_qualified": false,
+  "counts": {
+    "planned_rows": 105,
+    "executed": 96,
+    "planned_reuses": 9,
+    "parameters": 23,
+    "variants": 76,
+    "atoms": 127,
+    "cross_constraints": 23,
+    "evaluated_predicate_contracts": 150
+  },
+  "inputs": {
+    "aggregate-v1.json": {
+      "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/aggregate-v1.json",
+      "bytes": 119517,
+      "sha256": "13a22cbc2c7f0a72a60a544be880a0f7c3df4bf3d23e95f112175a9056409e6b"
+    },
+    "bindings-v1.json": {
+      "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/bindings-v1.json",
+      "bytes": 6700,
+      "sha256": "91a2397e06b285edb241ec72001b8277c723fab4c710d4a1dbb436018edfd2ce"
+    },
+    "obligations.json": {
+      "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+      "bytes": 130102,
+      "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+    },
+    "variant-coverage-v1.json": {
+      "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+      "bytes": 236018,
+      "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+    },
+    "semantic-oracles-v1.json": {
+      "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/semantic-oracles-v1.json",
+      "bytes": 883430,
+      "sha256": "965c306852ab337375a77ce00999def7bea2344c84514651c7eac546a024b1d1"
+    },
+    "public-supplement-v1.json": {
+      "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/public-supplement-v1.json",
+      "bytes": 5647346,
+      "sha256": "fbc1dd00d437d4535edae229afc515a1a4b9cb0c377fcc567dc2cd1cd72bdbe6"
+    },
+    "public-supplement-amendment-v1.json": {
+      "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/public-supplement-amendment-v1.json",
+      "bytes": 103694,
+      "sha256": "3dccc53ef1d0a1877500f21bb984024167740d39d41a49f55d59fdad6a461a95"
+    },
+    "public-input-amendment-v1.json": {
+      "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/public-input-amendment-v1.json",
+      "bytes": 3515,
+      "sha256": "758167175e041a77447aba8d69d1ed9acd4bc312927037f42eb55800318770da"
+    },
+    "qualified-session-default-proof-v1.json": {
+      "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/qualified-session-default-proof-v1.json",
+      "bytes": 71388,
+      "sha256": "e03c6ad565421c87db36345f1abb743dc2fdad54701c9b7638938d59e9928e58"
+    },
+    "public-bundle-operation-v4.json": {
+      "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/public-bundle-operation-v4.json",
+      "bytes": 7207,
+      "sha256": "e15aa9826ca1e79671e5d518ae7ca89031e6a46774486fef9087193058daf4a5"
+    },
+    "archive-index-v1.json": {
+      "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/archive-index-v1.json",
+      "bytes": 34641,
+      "sha256": "2bb5fd55b5691a623016bd691dfb053261b41170a2162456aee019e819858573"
+    }
+  },
+  "archive": {
+    "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-option-readonly/public-bundle-v1.tar.gz",
+    "bytes": 196112,
+    "sha256": "d4c26a1212247dc0c353b8fb4cc0e8d722312b176838f20c4b14cef064477509"
+  },
+  "checks": {
+    "public-unit-r36-result.json": {
+      "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-option-readonly/public-unit-r36-result.json",
+      "bytes": 437,
+      "sha256": "6dd43ae5f82815e4b6b0e6cc673decb271ae496398f5fee5490bc3865d92c7e3"
+    },
+    "public-check-r37-result.json": {
+      "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-option-readonly/public-check-r37-result.json",
+      "bytes": 6633,
+      "sha256": "1deec0aa97c3f091d02b3f61925f2a88d5ec38fdb6a2df6e2d93de6c026d2d95"
+    },
+    "public-check-r37.log": {
+      "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-option-readonly/public-check-r37.log",
+      "bytes": 165,
+      "sha256": "aec9ef90a046f34ea2a6260ed3aef0a9956fec309249f5faa09d627e6f63241c"
+    },
+    "canonical-bun-v1.json": {
+      "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-option-readonly/canonical-bun-v1.json",
+      "bytes": 574,
+      "sha256": "17ab1c90bfe618b25e633d357a6dca4029a05390a6f536c749f01670c687cd83"
+    },
+    "final-input-audit-final-r37.json": {
+      "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-option-readonly/final-input-audit-final-r37.json",
+      "bytes": 2239,
+      "sha256": "4d4b9f71bc14b633bf7bf5c4ba440440393266f3a813d0c9ff8d6942415977ff"
+    },
+    "affected-review-r3.json": {
+      "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-option-readonly/affected-review-r3.json",
+      "bytes": 982,
+      "sha256": "07b2f7b828e441027f3fc0e63c588d59e1754eae9aefae7ec1be02ff8913b70d"
+    }
+  },
+  "tested_commits": {
+    "root": "41889e07879940c491207b43efee1d172018f7bf",
+    "continuation": "22704deb20037972d11d7026b7fcc7d1d38392cb"
+  },
+  "tested_sources": {
+    "main": {
+      "path": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/e2e/tests/cli-option-readonly/test_readonly_options.py",
+      "bytes": 189778,
+      "sha256": "2de3a17ca513080097f126e4a1e450d7caf54dfb8f8f70a8273f8ffd4920595f"
+    },
+    "helper": {
+      "path": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/rust/e2e/tests/cli-option-readonly/readonly_semantics.py",
+      "bytes": 26322,
+      "sha256": "54abbd406381dbab1e7f3cd74d44548ad0d117047a9e2f021df20ad3cf21738c"
+    }
+  },
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:auth/list:param:standalone",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/0"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/0"
+      },
+      "predicate_ids": [
+        "remaining:cli:auth/list:param:standalone#variant-0#atom-0",
+        "remaining:cli:auth/list:param:standalone#variant-1#atom-0",
+        "remaining:cli:auth/list:param:standalone#variant-2#atom-0",
+        "remaining:cli:auth/list:param:standalone#variant-2#atom-1",
+        "remaining:cli:auth/list:param:standalone#variant-2#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:auth/list:param:server",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/1"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/1"
+      },
+      "predicate_ids": [
+        "remaining:cli:auth/list:param:server#variant-0#atom-0",
+        "remaining:cli:auth/list:param:server#variant-1#atom-0",
+        "remaining:cli:auth/list:param:server#variant-2#atom-0",
+        "remaining:cli:auth/list:param:server#variant-2#atom-1"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:auth/list:param:format",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/2"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/2"
+      },
+      "predicate_ids": [
+        "remaining:cli:auth/list:param:format#variant-0#atom-0",
+        "remaining:cli:auth/list:param:format#variant-1#atom-0",
+        "remaining:cli:auth/list:param:format#variant-2#atom-0",
+        "remaining:cli:auth/list:param:format#variant-2#atom-1",
+        "remaining:cli:auth/list:param:format#variant-3#atom-0"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:models:param:standalone",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/3"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/3"
+      },
+      "predicate_ids": [
+        "remaining:cli:models:param:standalone#variant-0#atom-0",
+        "remaining:cli:models:param:standalone#variant-1#atom-0",
+        "remaining:cli:models:param:standalone#variant-2#atom-0",
+        "remaining:cli:models:param:standalone#variant-2#atom-1",
+        "remaining:cli:models:param:standalone#variant-2#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:models:param:server",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/4"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/4"
+      },
+      "predicate_ids": [
+        "remaining:cli:models:param:server#variant-0#atom-0",
+        "remaining:cli:models:param:server#variant-1#atom-0",
+        "remaining:cli:models:param:server#variant-2#atom-0",
+        "remaining:cli:models:param:server#variant-2#atom-1"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:reload:param:standalone",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/5"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/5"
+      },
+      "predicate_ids": [
+        "remaining:cli:reload:param:standalone#variant-0#atom-0",
+        "remaining:cli:reload:param:standalone#variant-1#atom-0",
+        "remaining:cli:reload:param:standalone#variant-2#atom-0",
+        "remaining:cli:reload:param:standalone#variant-2#atom-1",
+        "remaining:cli:reload:param:standalone#variant-2#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:reload:param:server",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/6"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/6"
+      },
+      "predicate_ids": [
+        "remaining:cli:reload:param:server#variant-0#atom-0",
+        "remaining:cli:reload:param:server#variant-1#atom-0",
+        "remaining:cli:reload:param:server#variant-2#atom-0",
+        "remaining:cli:reload:param:server#variant-2#atom-1"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:session/list:param:standalone",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/7"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/7"
+      },
+      "predicate_ids": [
+        "remaining:cli:session/list:param:standalone#variant-0#atom-0",
+        "remaining:cli:session/list:param:standalone#variant-1#atom-0",
+        "remaining:cli:session/list:param:standalone#variant-2#atom-0",
+        "remaining:cli:session/list:param:standalone#variant-2#atom-1",
+        "remaining:cli:session/list:param:standalone#variant-2#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:session/list:param:server",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/8"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/8"
+      },
+      "predicate_ids": [
+        "remaining:cli:session/list:param:server#variant-0#atom-0",
+        "remaining:cli:session/list:param:server#variant-1#atom-0",
+        "remaining:cli:session/list:param:server#variant-2#atom-0",
+        "remaining:cli:session/list:param:server#variant-2#atom-1"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:session/list:param:maxCount",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/9"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/9"
+      },
+      "predicate_ids": [
+        "remaining:cli:session/list:param:maxCount#variant-0#atom-0",
+        "remaining:cli:session/list:param:maxCount#variant-1#atom-0",
+        "remaining:cli:session/list:param:maxCount#variant-2#atom-0",
+        "remaining:cli:session/list:param:maxCount#variant-2#atom-1",
+        "remaining:cli:session/list:param:maxCount#variant-2#atom-2",
+        "remaining:cli:session/list:param:maxCount#variant-2#atom-3",
+        "remaining:cli:session/list:param:maxCount#variant-3#atom-0",
+        "remaining:cli:session/list:param:maxCount#variant-4#atom-0",
+        "remaining:cli:session/list:param:maxCount#variant-4#atom-1",
+        "remaining:cli:session/list:param:maxCount#variant-4#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:session/list:param:format",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/10"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/10"
+      },
+      "predicate_ids": [
+        "remaining:cli:session/list:param:format#variant-0#atom-0",
+        "remaining:cli:session/list:param:format#variant-1#atom-0",
+        "remaining:cli:session/list:param:format#variant-2#atom-0",
+        "remaining:cli:session/list:param:format#variant-2#atom-1",
+        "remaining:cli:session/list:param:format#variant-3#atom-0"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:stats:param:standalone",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/11"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/11"
+      },
+      "predicate_ids": [
+        "remaining:cli:stats:param:standalone#variant-0#atom-0",
+        "remaining:cli:stats:param:standalone#variant-1#atom-0",
+        "remaining:cli:stats:param:standalone#variant-2#atom-0",
+        "remaining:cli:stats:param:standalone#variant-2#atom-1",
+        "remaining:cli:stats:param:standalone#variant-2#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:stats:param:server",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/12"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/12"
+      },
+      "predicate_ids": [
+        "remaining:cli:stats:param:server#variant-0#atom-0",
+        "remaining:cli:stats:param:server#variant-1#atom-0",
+        "remaining:cli:stats:param:server#variant-2#atom-0",
+        "remaining:cli:stats:param:server#variant-2#atom-1"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:stats:param:days",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/13"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/13"
+      },
+      "predicate_ids": [
+        "remaining:cli:stats:param:days#variant-0#atom-0",
+        "remaining:cli:stats:param:days#variant-1#atom-0",
+        "remaining:cli:stats:param:days#variant-2#atom-0",
+        "remaining:cli:stats:param:days#variant-2#atom-1",
+        "remaining:cli:stats:param:days#variant-2#atom-2",
+        "remaining:cli:stats:param:days#variant-2#atom-3",
+        "remaining:cli:stats:param:days#variant-3#atom-0",
+        "remaining:cli:stats:param:days#variant-3#atom-1",
+        "remaining:cli:stats:param:days#variant-3#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:stats:param:year",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/14"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/14"
+      },
+      "predicate_ids": [
+        "remaining:cli:stats:param:year#variant-0#atom-0",
+        "remaining:cli:stats:param:year#variant-1#atom-0",
+        "remaining:cli:stats:param:year#variant-2#atom-0",
+        "remaining:cli:stats:param:year#variant-2#atom-1",
+        "remaining:cli:stats:param:year#variant-2#atom-2",
+        "remaining:cli:stats:param:year#variant-2#atom-3",
+        "remaining:cli:stats:param:year#variant-3#atom-0",
+        "remaining:cli:stats:param:year#variant-3#atom-1",
+        "remaining:cli:stats:param:year#variant-3#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:stats:param:all",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/15"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/15"
+      },
+      "predicate_ids": [
+        "remaining:cli:stats:param:all#variant-0#atom-0",
+        "remaining:cli:stats:param:all#variant-1#atom-0",
+        "remaining:cli:stats:param:all#variant-2#atom-0",
+        "remaining:cli:stats:param:all#variant-2#atom-1",
+        "remaining:cli:stats:param:all#variant-2#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:stats:param:project",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/16"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/16"
+      },
+      "predicate_ids": [
+        "remaining:cli:stats:param:project#variant-0#atom-0",
+        "remaining:cli:stats:param:project#variant-1#atom-0",
+        "remaining:cli:stats:param:project#variant-1#atom-1",
+        "remaining:cli:stats:param:project#variant-2#atom-0",
+        "remaining:cli:stats:param:project#variant-2#atom-1"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:stats:param:models",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/17"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/17"
+      },
+      "predicate_ids": [
+        "remaining:cli:stats:param:models#variant-0#atom-0",
+        "remaining:cli:stats:param:models#variant-1#atom-0",
+        "remaining:cli:stats:param:models#variant-2#atom-0",
+        "remaining:cli:stats:param:models#variant-2#atom-1",
+        "remaining:cli:stats:param:models#variant-2#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:stats:param:tools",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/18"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/18"
+      },
+      "predicate_ids": [
+        "remaining:cli:stats:param:tools#variant-0#atom-0",
+        "remaining:cli:stats:param:tools#variant-1#atom-0",
+        "remaining:cli:stats:param:tools#variant-2#atom-0",
+        "remaining:cli:stats:param:tools#variant-2#atom-1",
+        "remaining:cli:stats:param:tools#variant-2#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:stats:param:cost",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/19"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/19"
+      },
+      "predicate_ids": [
+        "remaining:cli:stats:param:cost#variant-0#atom-0",
+        "remaining:cli:stats:param:cost#variant-1#atom-0",
+        "remaining:cli:stats:param:cost#variant-2#atom-0",
+        "remaining:cli:stats:param:cost#variant-2#atom-1",
+        "remaining:cli:stats:param:cost#variant-2#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:stats:param:full",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/20"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/20"
+      },
+      "predicate_ids": [
+        "remaining:cli:stats:param:full#variant-0#atom-0",
+        "remaining:cli:stats:param:full#variant-1#atom-0",
+        "remaining:cli:stats:param:full#variant-2#atom-0",
+        "remaining:cli:stats:param:full#variant-2#atom-1",
+        "remaining:cli:stats:param:full#variant-2#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:stats:param:limit",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/21"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/21"
+      },
+      "predicate_ids": [
+        "remaining:cli:stats:param:limit#variant-0#atom-0",
+        "remaining:cli:stats:param:limit#variant-1#atom-0",
+        "remaining:cli:stats:param:limit#variant-2#atom-0",
+        "remaining:cli:stats:param:limit#variant-2#atom-1",
+        "remaining:cli:stats:param:limit#variant-2#atom-2",
+        "remaining:cli:stats:param:limit#variant-2#atom-3",
+        "remaining:cli:stats:param:limit#variant-3#atom-0",
+        "remaining:cli:stats:param:limit#variant-3#atom-1",
+        "remaining:cli:stats:param:limit#variant-3#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    },
+    {
+      "id": "remaining:cli:stats:param:json",
+      "status": "accepted",
+      "obligation_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/obligations.json",
+          "bytes": 130102,
+          "sha256": "bbb8867f3cade86b64081ab2ad3fdba3ba93bf1f6b138d3d670b6494b21ecdcf"
+        },
+        "pointer": "/rows/22"
+      },
+      "coverage_ref": {
+        "artifact": {
+          "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+          "bytes": 236018,
+          "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+        },
+        "pointer": "/records/22"
+      },
+      "predicate_ids": [
+        "remaining:cli:stats:param:json#variant-0#atom-0",
+        "remaining:cli:stats:param:json#variant-1#atom-0",
+        "remaining:cli:stats:param:json#variant-2#atom-0",
+        "remaining:cli:stats:param:json#variant-2#atom-1",
+        "remaining:cli:stats:param:json#variant-2#atom-2"
+      ],
+      "uncovered_atoms": [],
+      "pending_gates": []
+    }
+  ],
+  "cross_constraints": {
+    "evidence_ref": {
+      "artifact": {
+        "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/variant-coverage-v1.json",
+        "bytes": 236018,
+        "sha256": "dc4c70c11f22620b7a9724b69adc2bfcd5f43588918cd13ef8a9757c58100e6f"
+      },
+      "pointer": "/cross_constraints"
+    },
+    "ids": [
+      "MO#server-standalone-conflict",
+      "MO#pre-child-placement-vs-explicitpostchild",
+      "MO#actualproxy401",
+      "MO#refused",
+      "RE#server-standalone-conflict",
+      "RE#pre-child-placement-vs-explicitpostchild",
+      "RE#actualproxy401",
+      "RE#refused",
+      "SL#server-standalone-conflict",
+      "SL#pre-child-placement-vs-explicitpostchild",
+      "SL#actualproxy401",
+      "SL#refused",
+      "AU#server-standalone-conflict",
+      "AU#pre-child-placement-vs-explicitpostchild",
+      "AU#actualproxy401",
+      "AU#refused",
+      "ST#server-standalone-conflict",
+      "ST#pre-child-placement-vs-explicitpostchild",
+      "ST#actualproxy401",
+      "ST#refused",
+      "ST-R-days-year#ranges",
+      "ST-R-days-all#ranges",
+      "ST-R-year-all#ranges"
+    ],
+    "status": "accepted"
+  },
+  "predicate_contracts": {
+    "evidence_ref": {
+      "artifact": {
+        "path": "/home/btnt51/ai/opencode/specs/fixtures/rust-m0r1-option-readonly/public-supplement-v1.json",
+        "bytes": 5647346,
+        "sha256": "fbc1dd00d437d4535edae229afc515a1a4b9cb0c377fcc567dc2cd1cd72bdbe6"
+      },
+      "pointer": "/predicate_contracts"
+    },
+    "evaluated": 150,
+    "status": "accepted"
+  },
+  "capture_phase_immutable": true,
+  "m0": {
+    "accepted": 28,
+    "total": 65
+  },
+  "matrix": {
+    "accepted": 869,
+    "missing": 100,
+    "total": 969
+  },
+  "remaining_parent": {
+    "parameters": 97,
+    "profiles": 2,
+    "status": "partial"
+  },
+  "next_batch": "M0.29.c",
+  "limitations": [
+    "Finite pinned Original reference only; Rust/native parity remains unaccepted.",
+    "Historical capture-phase partial records remain immutable; gates close only in this final qualification.",
+    "Unrelated profiles, remaining parameters and whole-command breadth remain open."
+  ]
+}
