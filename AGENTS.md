@@ -6,6 +6,20 @@
 - Default new branches and worktrees to `v2`, or `origin/v2` when the local `v2` ref is unavailable, and default pull requests to target `v2`. Use another base or target branch when the requester explicitly instructs it.
 - Local `main` ref may not exist; use `v2` or `origin/v2` for diffs.
 
+## Original behavior analysis
+
+- For every migration/backlog task that needs Original behavior, follow
+  `specs/rust-original-evidence-policy.md`: documentation, pinned source, existing
+  tests and accepted observations first; run Original only for a specific unresolved
+  question or contradiction. Record why the new run is necessary.
+- Distinguish source-derived contracts from observed execution. Reuse matching
+  accepted runtime evidence for effects/restart/cleanup/platforms/performance;
+  source inspection alone cannot establish those runtime facts.
+- Validate Rust against the established reference. Do not require a new Original
+  run for every Rust change, or rebuild generic capture infrastructure before
+  assessing existing evidence. Preserve unchanged-plugin/client runtime checks.
+- Changed research strategy does not reset task attempt budgets.
+
 ## Migration task attempt limit
 
 - Atomic migration tasks and the linked future backlog have **14 attempts per
