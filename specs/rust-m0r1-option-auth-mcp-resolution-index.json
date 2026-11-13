@@ -64,6 +64,17 @@
         "path": "specs/evidence/rust-m0r1-option-auth-mcp/connect-error-resolution/review2.json",
         "sha256": "785fe5d0cef1c6e3b5340582521d8d74821491b36d3d673f917216bd48e50046"
       }
+    },
+    {
+      "resolution": {
+        "path": "specs/rust-m0r1-option-auth-mcp-route-resolution.json",
+        "sha256": "81d8ccc83208bdf6e9fa286fd58ba40d70569e6a11c707c775d6b08e59c4b514"
+      },
+      "review": {
+        "path": "specs/evidence/rust-m0r1-option-auth-mcp/route-resolution/review2.json",
+        "sha256": "c300cdb3b3887c56efba8cd23f3a1e0443c45a1ffdc65f4c5e1f8745eda8d7ba"
+      },
+      "scope": "research_with_gaps; no full case removed"
     }
   ],
   "effective_open_questions": {
@@ -183,9 +194,10 @@
     "runtime_question_cases": 14,
     "remaining_question_groups": 1,
     "new_Original_executions": 0,
-    "parameter_promotions": 8
+    "parameter_promotions": 8,
+    "route_mutation_observation_groups": 9
   },
-  "next": "Resolve Q-route14 by explicit/default/standalone source dispatch + accepted auth-list U/V/private observations and oldauthF01/F08/S01/S11/I07 method/state evidence; then audit13authparameterrecords40variants.",
+  "next": "Observe9mutation-isolation groups(login/logout/switch × managedV/explicitU/private) with fullselected/unselectedreadbacks/files andcleanup; apply established false/negated and sole-method equivalence to14caseIDs. Research alone does not close them. Then audit13authparameterrecords40variants.",
   "accepted_parameter_groups": [
     {
       "qualification": {
@@ -210,6 +222,76 @@
         "remaining:cli:mcp/auth:param:name",
         "remaining:cli:mcp/logout:param:name"
       ]
+    }
+  ],
+  "remaining_observation_groups": [
+    {
+      "id": "mutation-isolation-login-V",
+      "covers": [
+        "auth-login-connection-omitted",
+        "auth-login-method-omitted",
+        "auth-login-method-empty"
+      ],
+      "representative": "auth-login-connection-omitted"
+    },
+    {
+      "id": "mutation-isolation-login-private",
+      "covers": [
+        "auth-login-connection-standalone"
+      ],
+      "representative": "auth-login-connection-standalone"
+    },
+    {
+      "id": "mutation-isolation-login-U",
+      "covers": [
+        "auth-login-connection-explicit-false",
+        "auth-login-connection-negated"
+      ],
+      "representative": "auth-login-connection-explicit-false"
+    },
+    {
+      "id": "mutation-isolation-logout-V",
+      "covers": [
+        "auth-logout-connection-omitted"
+      ],
+      "representative": "auth-logout-connection-omitted"
+    },
+    {
+      "id": "mutation-isolation-logout-private",
+      "covers": [
+        "auth-logout-connection-standalone"
+      ],
+      "representative": "auth-logout-connection-standalone"
+    },
+    {
+      "id": "mutation-isolation-logout-U",
+      "covers": [
+        "auth-logout-connection-explicit-false",
+        "auth-logout-connection-negated"
+      ],
+      "representative": "auth-logout-connection-explicit-false"
+    },
+    {
+      "id": "mutation-isolation-switch-V",
+      "covers": [
+        "auth-switch-connection-omitted"
+      ],
+      "representative": "auth-switch-connection-omitted"
+    },
+    {
+      "id": "mutation-isolation-switch-private",
+      "covers": [
+        "auth-switch-connection-standalone"
+      ],
+      "representative": "auth-switch-connection-standalone"
+    },
+    {
+      "id": "mutation-isolation-switch-U",
+      "covers": [
+        "auth-switch-connection-explicit-false",
+        "auth-switch-connection-negated"
+      ],
+      "representative": "auth-switch-connection-explicit-false"
     }
   ]
 }
