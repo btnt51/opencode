@@ -108,7 +108,7 @@
       "artifact": "specs/rust-m0r1-root-tui-qualification.json",
       "archive_member": null,
       "sha256": "a7aa1d7c45e11d45a226e451bb2e4f4af00684c520e0591f02e49d07995ff1f3",
-      "profile": "Accepted finite source-dev root/TUI A–J reference; H failure retained",
+      "profile": "Accepted finite source-dev root/TUI A\u2013J reference; H failure retained",
       "claims": "Exact child-qualified handler scenarios/parameter usages. Residual variants remain missing under M0.29; no exhaustive command/native/platform parity."
     },
     {
@@ -299,6 +299,15 @@
       "sha256": "3bf9a4d1f020c8278ffcbd0d636a4f00f28767e4bd873aa63c9222d3d3672226",
       "profile": "Finite Original service dispatch/configuration/channel/lifecycle/legacy/host-failure reference",
       "claims": "Exact accepted scopes bound in parent; seven parameter residuals remain M0.29, whole/global/platform/native unaccepted."
+    },
+    {
+      "id": "auth-residual",
+      "qualification": "specs/rust-m0r1-auth-residual-qualification.json",
+      "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+      "archive_member": null,
+      "sha256": "aaf874a09a728a6b96a4b5b05b267a4954fc58c30966e9c2e587ccdb15a69163",
+      "profile": "Finite Original auth residual reference plus unchanged accepted v1.5",
+      "claims": "17 new observations;16 parameter cells remain missing M0.29; provider/platform/native/whole-command remain open."
     }
   ],
   "commands": [
@@ -368,13 +377,13 @@
         "accepted:cli:help-auth"
       ],
       "accepted_handler_cases": [
-        "accepted:auth:A01:A01-001"
-      ],
-      "missing_cases": [
+        "accepted:auth:A01:A01-001",
         "remaining:cli:auth:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.24",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-auth-residual-qualification.json"
     },
     {
       "id": "cli:auth/list",
@@ -400,13 +409,13 @@
         "accepted:auth:E02:E02-006",
         "accepted:auth:E02:E02-008",
         "accepted:auth:E03:E03-004",
-        "accepted:auth:E04:E04-004"
-      ],
-      "missing_cases": [
+        "accepted:auth:E04:E04-004",
         "remaining:cli:auth/list:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.24",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-auth-residual-qualification.json"
     },
     {
       "id": "cli:auth/login",
@@ -472,13 +481,13 @@
         "accepted:auth:I05:I05-004",
         "accepted:auth:I07:I07-001",
         "accepted:auth:D01:D01-004",
-        "accepted:auth:D02:D02-004"
-      ],
-      "missing_cases": [
+        "accepted:auth:D02:D02-004",
         "remaining:cli:auth/login:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.24",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-auth-residual-qualification.json"
     },
     {
       "id": "cli:auth/logout",
@@ -501,13 +510,13 @@
         "accepted:auth:S16:S16-006",
         "accepted:auth:N02:N02-004",
         "accepted:auth:N04:N04-004",
-        "accepted:auth:I03:I03-008"
-      ],
-      "missing_cases": [
+        "accepted:auth:I03:I03-008",
         "remaining:cli:auth/logout:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.24",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-auth-residual-qualification.json"
     },
     {
       "id": "cli:auth/switch",
@@ -534,13 +543,13 @@
         "accepted:auth:N05:N05-004",
         "accepted:auth:K06:K06-008",
         "accepted:auth:I04:I04-008",
-        "accepted:auth:I06:I06-008"
-      ],
-      "missing_cases": [
+        "accepted:auth:I06:I06-008",
         "remaining:cli:auth/switch:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.24",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-auth-residual-qualification.json"
     },
     {
       "id": "cli:debug",
@@ -2451,7 +2460,8 @@
         "remaining:cli:auth/list:param:standalone"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/list:param:server",
@@ -2490,7 +2500,8 @@
         "remaining:cli:auth/list:param:server"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/list:param:format",
@@ -2532,7 +2543,8 @@
         "remaining:cli:auth/list:param:format"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/login:param:standalone",
@@ -2611,7 +2623,8 @@
         "remaining:cli:auth/login:param:standalone"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/login:param:server",
@@ -2690,7 +2703,8 @@
         "remaining:cli:auth/login:param:server"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/login:param:target",
@@ -2769,7 +2783,8 @@
         "remaining:cli:auth/login:param:target"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/login:param:method",
@@ -2848,7 +2863,8 @@
         "remaining:cli:auth/login:param:method"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/login:param:answer",
@@ -2931,7 +2947,8 @@
         "remaining:cli:auth/login:param:answer"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/logout:param:standalone",
@@ -2968,7 +2985,8 @@
         "remaining:cli:auth/logout:param:standalone"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/logout:param:server",
@@ -3005,7 +3023,8 @@
         "remaining:cli:auth/logout:param:server"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/logout:param:target",
@@ -3042,7 +3061,8 @@
         "remaining:cli:auth/logout:param:target"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/logout:param:credential",
@@ -3079,7 +3099,8 @@
         "remaining:cli:auth/logout:param:credential"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/switch:param:standalone",
@@ -3120,7 +3141,8 @@
         "remaining:cli:auth/switch:param:standalone"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/switch:param:server",
@@ -3161,7 +3183,8 @@
         "remaining:cli:auth/switch:param:server"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/switch:param:target",
@@ -3202,7 +3225,8 @@
         "remaining:cli:auth/switch:param:target"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:auth/switch:param:credential",
@@ -3243,7 +3267,8 @@
         "remaining:cli:auth/switch:param:credential"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.24"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.24"
     },
     {
       "id": "cli:debug/paths:param:name",
@@ -7329,14 +7354,15 @@
       "accepted_evidence_ids": [
         "auth"
       ],
-      "missing_case": "profile:auth-config",
       "finite_observation_count": 16,
       "included_handler_case_ids": [
         "remaining:cli:auth/list:handler",
         "remaining:cli:auth/login:handler",
         "remaining:cli:auth/switch:handler",
         "remaining:cli:auth/logout:handler"
-      ]
+      ],
+      "accepted_reference_case": "profile:auth-config",
+      "finite_reference_qualification": "specs/rust-m0r1-auth-residual-qualification.json"
     },
     {
       "id": "profile:service-channels",
@@ -31911,7 +31937,7 @@
     },
     {
       "id": "remaining:cli:auth:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:auth",
       "owner_task": "M0.24",
@@ -31927,12 +31953,33 @@
       "inventory_ids": [
         "cli:auth"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/auth"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "auth-residual",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/auth"
+        }
+      ],
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/fixtures/rust-m0r1-auth-residual/accepted-bindings.json",
+          "pointer": "/accepted_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "Finite17 observations plus exact accepted v1.5 reuse. Sixteen parameter residuals remain M0.29; provider/platform/global/native and whole-command breadth remain open."
     },
     {
       "id": "remaining:cli:auth/list:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:auth/list",
       "owner_task": "M0.24",
@@ -31962,12 +32009,33 @@
       "inventory_ids": [
         "cli:auth/list"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/list"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "auth-residual",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/list"
+        }
+      ],
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/fixtures/rust-m0r1-auth-residual/accepted-bindings.json",
+          "pointer": "/accepted_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "Finite17 observations plus exact accepted v1.5 reuse. Sixteen parameter residuals remain M0.29; provider/platform/global/native and whole-command breadth remain open."
     },
     {
       "id": "remaining:cli:auth/login:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:auth/login",
       "owner_task": "M0.24",
@@ -31986,12 +32054,33 @@
       "inventory_ids": [
         "cli:auth/login"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/login"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "auth-residual",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/login"
+        }
+      ],
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/fixtures/rust-m0r1-auth-residual/accepted-bindings.json",
+          "pointer": "/accepted_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "Finite17 observations plus exact accepted v1.5 reuse. Sixteen parameter residuals remain M0.29; provider/platform/global/native and whole-command breadth remain open."
     },
     {
       "id": "remaining:cli:auth/logout:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:auth/logout",
       "owner_task": "M0.24",
@@ -32010,12 +32099,33 @@
       "inventory_ids": [
         "cli:auth/logout"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/logout"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "auth-residual",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/logout"
+        }
+      ],
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/fixtures/rust-m0r1-auth-residual/accepted-bindings.json",
+          "pointer": "/accepted_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "Finite17 observations plus exact accepted v1.5 reuse. Sixteen parameter residuals remain M0.29; provider/platform/global/native and whole-command breadth remain open."
     },
     {
       "id": "remaining:cli:auth/switch:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:auth/switch",
       "owner_task": "M0.24",
@@ -32034,8 +32144,29 @@
       "inventory_ids": [
         "cli:auth/switch"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/switch"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "auth-residual",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/switch"
+        }
+      ],
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/fixtures/rust-m0r1-auth-residual/accepted-bindings.json",
+          "pointer": "/accepted_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "Finite17 observations plus exact accepted v1.5 reuse. Sixteen parameter residuals remain M0.29; provider/platform/global/native and whole-command breadth remain open."
     },
     {
       "id": "remaining:cli:debug:handler",
@@ -33866,7 +33997,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/list",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth list --standalone",
         "input_variants": [
@@ -33885,14 +34016,21 @@
         "cli:auth/list:param:standalone"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/list"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/list:param:server",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/list",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth list --server",
         "input_variants": [
@@ -33911,14 +34049,21 @@
         "cli:auth/list:param:server"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/list"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/list:param:format",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/list",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth list --format",
         "input_variants": [
@@ -33938,14 +34083,21 @@
         "cli:auth/list:param:format"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/list"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/login:param:standalone",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/login",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth login --standalone",
         "input_variants": [
@@ -33964,14 +34116,21 @@
         "cli:auth/login:param:standalone"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/login"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/login:param:server",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/login",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth login --server",
         "input_variants": [
@@ -33990,14 +34149,21 @@
         "cli:auth/login:param:server"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/login"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/login:param:target",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/login",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth login <target>",
         "input_variants": [
@@ -34016,14 +34182,21 @@
         "cli:auth/login:param:target"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/login"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/login:param:method",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/login",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth login --method",
         "input_variants": [
@@ -34042,14 +34215,21 @@
         "cli:auth/login:param:method"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/login"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/login:param:answer",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/login",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth login --answer",
         "input_variants": [
@@ -34069,14 +34249,21 @@
         "cli:auth/login:param:answer"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/login"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/logout:param:standalone",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/logout",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth logout --standalone",
         "input_variants": [
@@ -34095,14 +34282,21 @@
         "cli:auth/logout:param:standalone"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/logout"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/logout:param:server",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/logout",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth logout --server",
         "input_variants": [
@@ -34121,14 +34315,21 @@
         "cli:auth/logout:param:server"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/logout"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/logout:param:target",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/logout",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth logout <target>",
         "input_variants": [
@@ -34147,14 +34348,21 @@
         "cli:auth/logout:param:target"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/logout"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/logout:param:credential",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/logout",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth logout <credential>",
         "input_variants": [
@@ -34173,14 +34381,21 @@
         "cli:auth/logout:param:credential"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/logout"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/switch:param:standalone",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/switch",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth switch --standalone",
         "input_variants": [
@@ -34199,14 +34414,21 @@
         "cli:auth/switch:param:standalone"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/switch"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/switch:param:server",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/switch",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth switch --server",
         "input_variants": [
@@ -34225,14 +34447,21 @@
         "cli:auth/switch:param:server"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/switch"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/switch:param:target",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/switch",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth switch <target>",
         "input_variants": [
@@ -34251,14 +34480,21 @@
         "cli:auth/switch:param:target"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/switch"
+        }
+      ]
     },
     {
       "id": "remaining:cli:auth/switch:param:credential",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:auth/switch",
-      "owner_task": "M0.24",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode auth switch <credential>",
         "input_variants": [
@@ -34277,7 +34513,14 @@
         "cli:auth/switch:param:credential"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.24",
+      "accepted_use_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/handler_reference/switch"
+        }
+      ]
     },
     {
       "id": "remaining:cli:debug/paths:param:name",
@@ -37661,7 +37904,7 @@
     },
     {
       "id": "profile:auth-config",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "cross_cutting_profile",
       "command_id": null,
       "owner_task": "M0.24",
@@ -37703,12 +37946,33 @@
         "cli:auth/logout",
         "cli:auth/switch"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/profile_reference"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "finite_observation_count": 16,
       "own_operation_observation_count": 10,
       "linked_handler_observation_count": 6,
-      "aggregation_rule": "16 total = 10 root/channel observations defined here + 6 observations in related_missing_cases (list3,login1,switch1,logout1); linked cases are counted once, not duplicated."
+      "aggregation_rule": "16 total = 10 root/channel observations defined here + 6 observations in related_missing_cases (list3,login1,switch1,logout1); linked cases are counted once, not duplicated.",
+      "evidence_id": "auth-residual",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-auth-residual-qualification.json",
+          "pointer": "/profile_reference"
+        }
+      ],
+      "accepted_reuse_references": [
+        {
+          "artifact": "specs/fixtures/rust-m0r1-auth-residual/accepted-bindings.json",
+          "pointer": "/accepted_reference"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "Finite17 observations plus exact accepted v1.5 reuse. Sixteen parameter residuals remain M0.29; provider/platform/global/native and whole-command breadth remain open."
     },
     {
       "id": "profile:service-channels",
@@ -37819,7 +38083,7 @@
       "command_id": null,
       "owner_task": "M0.29",
       "operation": {
-        "public_operation": "For commands declaring --server/--standalone: valid explicit server vs unreachable/auth rejected, implicit discovery vs private server in owned environment; no command×platform multiplication.",
+        "public_operation": "For commands declaring --server/--standalone: valid explicit server vs unreachable/auth rejected, implicit discovery vs private server in owned environment; no command\u00d7platform multiplication.",
         "fixture_conditions": "Finite listed contrasts only, subtract exact accepted fixtures first."
       },
       "observable_dimensions": [
@@ -37997,8 +38261,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 817,
-    "missing_cases": 152,
+    "accepted_cases": 823,
+    "missing_cases": 146,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },

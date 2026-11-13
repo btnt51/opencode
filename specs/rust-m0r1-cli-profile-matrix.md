@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **817**
-- missing_cases: **152**
+- accepted_cases: **823**
+- missing_cases: **146**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -28,11 +28,11 @@
 | `cli:$` | 4 | A–J scoped reference | M0.29 option variants; M0.27/.28/.30/.36 cross-cutting; M6.12 Rust parity |
 | `cli:acp` | 1 | 1 finite reference | Globals separately owned; full/native parity open |
 | `cli:api` | 5 | 1 finite reference | M0.29 six parameter residuals |
-| `cli:auth` | 1 | 1 | M0.24 |
-| `cli:auth/list` | 2 | 13 | M0.24 |
-| `cli:auth/login` | 2 | 53 | M0.24 |
-| `cli:auth/logout` | 1 | 11 | M0.24 |
-| `cli:auth/switch` | 1 | 15 | M0.24 |
+| `cli:auth` | 1 | 2 scoped references | M0.29 parameters; M0.32/.36 provider/platform; native open |
+| `cli:auth/list` | 2 | 14 scoped references | M0.29 parameters; M0.32/.36 provider/platform; native open |
+| `cli:auth/login` | 2 | 54 scoped references | M0.29 parameters; M0.32/.36 provider/platform; native open |
+| `cli:auth/logout` | 1 | 12 scoped references | M0.29 parameters; M0.32/.36 provider/platform; native open |
+| `cli:auth/switch` | 1 | 16 scoped references | M0.29 parameters; M0.32/.36 provider/platform; native open |
 | `cli:debug` | 1 | 1 | M0.27 |
 | `cli:debug/agents` | 1 | 51 | M0.27 |
 | `cli:debug/config` | 1 | 34 | M0.27 |
@@ -80,7 +80,6 @@ Namespace без собственных параметров также имее
 | `profile:option-rules` | M0.29 | Compare inherited root/global options before/after subcommand; boolean default/explicit/negation, optional vs required and repeated options using owner-specific declarations. |
 | `profile:config-location` | M0.27 | Run debug config/agents and root with no config, global config, upward project config and explicit config path; compare config-dir override vs XDG fallback. |
 | `profile:env-paths` | M0.27 | debug paths each declared selector with HOME/test-home and XDG fallback; OPENCODE_DB relative/absolute/:memory:/empty and DISABLE_CHANNEL_DB 0/1/false/true. |
-| `profile:auth-config` | M0.24 | 16 observations: 3 password fallback/precedence, 3 stored+environment mutations, 2 config-root JSON lists, 8 compiled-channel JSON lists; no Cartesian multiplication. |
 | `profile:service-channels` | M0.23 | service get/set/unset/status/start/restart/stop under eight declared build-channel fixture profiles; preserve accepted channel-specific sharing/collision/migration cases and fill only remaining lifecycle/field combinations. |
 | `profile:plugin-cold` | M0.25 | plugin list/check before activation vs settled with owned package; retain existing settled fixtures. |
 | `profile:plugin-remote` | M0.26 | plugin add/check/update/remove with controlled registry version, controlled Git ref and resolution failure; remote endpoints served locally. |
@@ -185,3 +184,7 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 ## M0.23 — complete finite service reference
 
 [Акт](rust-m0r1-service-residual-status.md) связывает принятые STATE/SERVICE/LIFECYCLE-v1.5 и дочерние a/b/c. Матрица 817/152; все969 IDs/operations/input_variants сохранены. Семь parameter residuals остаются missing под M0.29, включая container ownership. Channel profile принят только в указанном конечном reference-scope; whole-command/native/platform/global breadth не заявлена.
+
+## M0.24 — конечный auth reference принят
+
+[Акт](rust-m0r1-auth-residual-status.md) связывает17 новых наблюдений и неизменённый принятый v1.5. Пять handler residuals и profile:auth-config приняты в указанном scope. Матрица823/146; все969 IDs/operations/input_variants сохранены.16 parameter residuals остаются missing M0.29 с original_owner_task:M0.24. Whole-command/native/platform/provider breadth не заявлена.

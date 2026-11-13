@@ -1,7 +1,7 @@
 {
   "task": "M0.24",
-  "accepted": false,
-  "review": "changes required for AUTHR05 exceptional paths; atomic A/B/C corrections pending",
+  "accepted": true,
+  "review": "CLEAR",
   "contract_version": "1.0.4",
   "requirements": [
     "AUTHR01",
@@ -26,10 +26,10 @@
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "elapsed_seconds": 517.9065107190399
+    "elapsed_seconds": 830.6330873910338
   },
-  "independent_artifact": "rust/target/qualification/m0r1-auth-residual-v104-r5",
-  "test_source_sha256": "7640d11bc9ffcc3ad3ab5875bb7216e537c19c60b6548846f58136e70c9515f7",
+  "independent_artifact": "rust/target/qualification/m0r1-auth-residual-v104-r6",
+  "test_source_sha256": "94c2ded1821ca78815198435f2748aaca9fcfdf9468fa8733086b7af1c62b764",
   "helper_sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
   "root_os_audit": {
     "task": "M0.24",
@@ -57,133 +57,134 @@
     "observations": 17,
     "semantic_cli_calls": 17,
     "cli_calls_including_preflights_and_service_operations": 67,
+    "complete_process_fact_records": 68,
     "http_operations": 198,
     "owned_server_bindings": [
       {
         "observation": "02",
-        "port": 48465,
+        "port": 57691,
         "matching_owned_server_pids": [
-          1198951
+          1203481
         ],
         "registration_observed": true
       },
       {
         "observation": "03",
-        "port": 60549,
+        "port": 58845,
         "matching_owned_server_pids": [
-          1199071
+          1203613
         ],
         "registration_observed": true
       },
       {
         "observation": "04",
-        "port": 56043,
+        "port": 59889,
         "matching_owned_server_pids": [
-          1199283
+          1203734
         ],
         "registration_observed": true
       },
       {
         "observation": "05",
-        "port": 39311,
+        "port": 55633,
         "matching_owned_server_pids": [
-          1199414
+          1203868
         ],
         "registration_observed": true
       },
       {
         "observation": "06",
-        "port": 59441,
+        "port": 38689,
         "matching_owned_server_pids": [
-          1199553
+          1204028
         ],
         "registration_observed": true
       },
       {
         "observation": "07",
-        "port": 40533,
+        "port": 42907,
         "matching_owned_server_pids": [
-          1199689
+          1204182
         ],
         "registration_observed": true
       },
       {
         "observation": "08",
-        "port": 58875,
+        "port": 35671,
         "matching_owned_server_pids": [
-          1199811
+          1204324
         ],
         "registration_observed": true
       },
       {
         "observation": "09",
-        "port": 56111,
+        "port": 47357,
         "matching_owned_server_pids": [
-          1199963
+          1204470
         ],
         "registration_observed": true
       },
       {
         "observation": "10",
-        "port": 32979,
+        "port": 54489,
         "matching_owned_server_pids": [
-          1200111
+          1204620
         ],
         "registration_observed": true
       },
       {
         "observation": "11",
-        "port": 55859,
+        "port": 32889,
         "matching_owned_server_pids": [
-          1200221
+          1204715
         ],
         "registration_observed": true
       },
       {
         "observation": "12",
-        "port": 48947,
+        "port": 34395,
         "matching_owned_server_pids": [
-          1200295
+          1204832
         ],
         "registration_observed": true
       },
       {
         "observation": "13",
-        "port": 43961,
+        "port": 48015,
         "matching_owned_server_pids": [
-          1200384
+          1204926
         ],
         "registration_observed": true
       },
       {
         "observation": "14",
-        "port": 49759,
+        "port": 52567,
         "matching_owned_server_pids": [
-          1200460
+          1205027
         ],
         "registration_observed": true
       },
       {
         "observation": "15",
-        "port": 33571,
+        "port": 54779,
         "matching_owned_server_pids": [
-          1200546
+          1205151
         ],
         "registration_observed": true
       },
       {
         "observation": "16",
-        "port": 52713,
+        "port": 54457,
         "matching_owned_server_pids": [
-          1200645
+          1205251
         ],
         "registration_observed": true
       },
       {
         "observation": "17",
-        "port": 48455,
+        "port": 48801,
         "matching_owned_server_pids": [
-          1200742
+          1205366
         ],
         "registration_observed": true
       }
@@ -201,7 +202,7 @@
     ],
     "registration_cases_observed": 16,
     "input_observer_scope": "Declared own config, opaque fixture and public registration files; no database reads",
-    "test_source_sha256": "7640d11bc9ffcc3ad3ab5875bb7216e537c19c60b6548846f58136e70c9515f7"
+    "test_source_sha256": "94c2ded1821ca78815198435f2748aaca9fcfdf9468fa8733086b7af1c62b764"
   },
   "canonical_check": {
     "task": "M0.24",
@@ -308,9 +309,10 @@
     "linked_handler_environment_observations": 6,
     "no_cartesian_product": true
   },
-  "remaining_review_areas": [
-    "setup/service/final persistence",
-    "global inventory and all HTTP read failures",
-    "PTY configuration/timeout/cleanup"
-  ]
+  "atomic_static_reviews": [
+    "specs/evidence/rust-m0r1-auth-residual/atomic-a-review.json",
+    "specs/evidence/rust-m0r1-auth-residual/atomic-b-review.json",
+    "specs/evidence/rust-m0r1-auth-residual/atomic-c-review.json"
+  ],
+  "final_review": "specs/evidence/rust-m0r1-auth-residual/final-review.json"
 }
