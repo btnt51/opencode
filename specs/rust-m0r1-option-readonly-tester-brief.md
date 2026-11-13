@@ -96,3 +96,18 @@ Public counterexamples/intendedguards:
 | Coherentlyreplaceallowedarchivemember withprivatebytes/rebuildhashes, oraddnon-filemember | OPTB05.ARCHIVE / OPTB05.PRIVACY |
 
 One shared positive-first validator serves every coherentnegative. OriginalScope/diagnosticclarifications stillapply. Tester alone owns testcode/ASTonly; Rootexecutes. If essential publicbaseline/provenance input is missing, report precise public-schema question to analyst before dependent coding; never open privatehelpers/source or invent evidence. Root owns artifacts/publication. Finalqualification onlyafter allgates; parentprofiles/native remainpartial.
+
+
+## Paired public-input completion v1.0.7
+
+Scope and guards unchanged: 23 records, 76 variants, 105 planned rows, 96 executions, 9 exact reuses. Full stage order is M0 → M2 → M3 → M4. M0 is incomplete; later stages remain deferred. No Original reruns or frozen-v1 rewrites are authorized by this evidence completion.
+
+A separately bound `public-supplement-v1.json` supplies independent prelaunch file descriptors, canonical semantic baselines, support operation outcomes, independently observed process generations/parentage, normative predicate contracts and request contracts. `public-bundle-operation-v2.json` binds it together with unchanged aggregate-v1/bindings-v1. Opaque source references are provenance only and MUST NOT be opened by tester. Unknown facts remain explicit; never manufacture wait results, successful exits, times or parents.
+
+Fixed baselines preserve path/presence/type/mode/byte length/SHA, without private bytes. Canonical baselines include SL full exports, AU safe exact account projection and credential/provider bindings, ST base6/probe9 and independent usage inputs. Initial import may refresh info.time.updated before canonical freeze; afterward compare the complete baseline except explicitly declared changes. Base→probe imports and baseline freeze must precede probe execution.
+
+Each of 127 atoms and 23 cross constraints resolves to exact owner/case/accepted use/observation/purpose and an evaluated normative predicate. Existence of an assertion ID is insufficient. Request expectations derive from frozen CLI inputs and public protocol, not from the receipt being checked. Basic descriptor hashes UTF8("Basic ")+Base64(UTF8("opencode:"+synthetic_password)); wrong-password401 uses its separate descriptor. Raw Authorization stays private. UTC calendar formulas and wall-clock bounds are explicit. Stats limit is rendering selection, not a required HTTP query parameter.
+
+U wire proof checks method/path/query/auth/status/backend identity; V uses registration/health/data/connection; private mode uses observed child identity/parentage/cleanup/data. Do not label derived metadata as captured wire evidence. Preserve limitations where private headers/exact waits were not recorded. Auxiliary cleanup may use declared bounded nonrunning proof rather than invented reaped=true. Clock values retain source clock/origin/precision; post-RPC observation is not request start.
+
+Shared positive-first validation must reject equal-pair baseline corruption, wrong-phase baseline, unsupported support success, wrong-generation/child-parent correlation, changed supplemental source binding, and earlier v1.0.6 counterexamples through intended guards. Root owns supplementary artifacts and actual execution; tester owns tests, AST-only until Root runs. Final acceptance requires passing checks and affected review CLEAR; frozen capture-phase partial verdicts remain immutable.
