@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "task": "M0.25",
+  "contract_version": "1.1.3",
+  "status": "accepted",
+  "scope": "Finite Linux source/local Original cold plugin reference; exact accepted plugin-v1.4 reuse",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "capture_case_ids": [
+    "D01",
+    "C01-cold",
+    "C01-settled",
+    "C02-cold",
+    "C02-settled",
+    "C03-cold",
+    "C03-settled"
+  ],
+  "target_count": 7,
+  "http_preparation_count": 6,
+  "mandatory_independently_observed_identities": 17,
+  "physical_process_checks": 62,
+  "accepted_reuse": {
+    "cases": 36,
+    "bare_plugin": true,
+    "qualification": "specs/rust-m0r1-plugin-v14-qualification.json"
+  },
+  "cold_characterization": {
+    "empty_profiles": [
+      "C01",
+      "C02",
+      "C03"
+    ],
+    "functional_complete": false,
+    "missing": [
+      "fixture.server"
+    ]
+  },
+  "settled_functional_complete": true,
+  "reference_report": {
+    "artifact": "specs/evidence/rust-m0r1-plugin-cold/report.json",
+    "pointer": ""
+  },
+  "bindings": {
+    "artifact": "specs/evidence/rust-m0r1-plugin-cold/bindings.json",
+    "pointer": ""
+  },
+  "cleanup_audit": {
+    "artifact": "specs/evidence/rust-m0r1-plugin-cold/cleanup-audit.json",
+    "pointer": ""
+  },
+  "test_result": {
+    "artifact": "specs/evidence/rust-m0r1-plugin-cold/replay-result.json",
+    "pointer": ""
+  },
+  "canonical_check": {
+    "artifact": "specs/evidence/rust-m0r1-plugin-cold/canonical-check.json",
+    "pointer": ""
+  },
+  "review_gate": {
+    "required": "CLEAR",
+    "record": "specs/evidence/rust-m0r1-plugin-cold/final-review.md"
+  },
+  "residual_references": {
+    "dispatch": {
+      "artifact": "specs/evidence/rust-m0r1-plugin-cold/report.json",
+      "pointer": "/captures/0"
+    },
+    "list": {
+      "artifact": "specs/evidence/rust-m0r1-plugin-cold/report.json",
+      "pointer": "/captures"
+    },
+    "cold": {
+      "artifact": "specs/evidence/rust-m0r1-plugin-cold/report.json",
+      "pointer": "/profiles"
+    }
+  },
+  "remaining": {
+    "check_update_handler": "M0.26",
+    "parameter_variants": "M0.29",
+    "whole_commands_accepted": 0,
+    "native_parity": false,
+    "platform_remote_parity": false
+  },
+  "limitations": [
+    "Independent artifact replay is not independent application execution; Root owns actual runtime and OS audit",
+    "10ms /proc sampling is not exhaustive; all17 mandatory generations independently observed",
+    "Cold empty output is a source functional counterexample, not complete inventory",
+    "No production code changes or Rust/plugin-native compatibility claim"
+  ]
+}
