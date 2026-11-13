@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import base64
+from collections import defaultdict
 import hashlib
 import io
 import json
@@ -368,6 +369,55 @@ def validate_model(bundle: dict) -> None:
     plan_by_id = {row["id"]: row for row in plan["cases"]}
     mask_by_id = {row["id"]: row for row in mask["entries"]}
     rows_by_id = {row["id"]: row for row in report["rows"]}
+    predicate_by_id = {item["id"]: item for item in bundle["supplement"]["predicate_contracts"]}
+
+    def validate_predicate_evidence(predicate_id, evidence):
+        predicate = predicate_by_id.get(predicate_id)
+        require(predicate is not None, predicate_id, "OPTB06.ACCEPTANCE")
+        evidence_case_id = evidence["planned_case_id"]
+        evidence_row = rows_by_id.get(evidence_case_id) if evidence_case_id is not None else None
+        reused_binding_id = None
+        if evidence_row is not None and evidence_row["disposition"] == "accepted_reuse":
+            reused_binding_id = mask_by_id[evidence_case_id]["actual_reused_observation"]["binding_id"]
+        matches = [
+            observation
+            for observation in predicate["required_observations"]
+            if (
+                observation["planned_case_id"] == evidence_case_id
+                or (
+                    reused_binding_id is not None
+                    and observation["planned_case_id"] is None
+                    and observation["accepted_binding_id"] == reused_binding_id
+                )
+            )
+            and observation["observation_ref"] == evidence["observation"]["artifact"]
+            and observation["observation_pointer"] == evidence["observation"]["pointer"]
+        ]
+        require(len(matches) == 1, predicate_id, "OPTB01.VARIANT_MAP")
+        observation = matches[0]
+        require(evidence["assertion_ids"] == observation["required_assertion_ids"], predicate_id, "OPTB06.ACCEPTANCE")
+        if evidence_case_id is not None:
+            require(evidence_case_id in plan_by_id and plan_by_id[evidence_case_id]["owner"] == predicate["owner"], predicate_id, "OPTB01.VARIANT_MAP")
+            row = evidence_row
+            require(row is not None and evidence["disposition"] == row["disposition"], predicate_id, "OPTB01.VARIANT_MAP")
+            if row["disposition"] == "accepted_reuse":
+                require(
+                    (
+                        observation["planned_case_id"] == evidence_case_id
+                        and observation["accepted_binding_id"] == reused_binding_id
+                    )
+                    or (
+                        observation["planned_case_id"] is None
+                        and observation["accepted_binding_id"] == reused_binding_id
+                    ),
+                    predicate_id,
+                    "OPTB01.REUSE_SCOPE",
+                )
+            else:
+                require(observation["accepted_binding_id"] is None, predicate_id, "OPTB01.VARIANT_MAP")
+        else:
+            require(evidence["disposition"] == "additional_accepted_use" and observation["accepted_binding_id"] is not None, predicate_id, "OPTB01.REUSE_SCOPE")
+
     literal_slice_by_owner = {item["owner"]: item["source_slice"] for item in bundle["literal_slices"]["slices"]}
     for row_id, row in rows_by_id.items():
         require(row_id in plan_by_id and row_id in mask_by_id, row_id, "OPTB01.PLAN_MASK")
@@ -418,11 +468,14 @@ def validate_model(bundle: dict) -> None:
                 require(not any(flag in capture["complete_argv"] for flag in ("--all", "--models", "--tools", "--cost", "--full", "--limit")), row_id, "OPTB03.VALUE")
             if "-repeat" in row_id:
                 argv = capture["complete_argv"]
-                require(sum(argv.count(flag) for flag in ("--max-count", "--days", "--year", "--limit")) == 2, row_id, "OPTB03.CARDINALITY")
+                repeated = next(flag for flag in ("--max-count", "--days", "--year", "--limit") if argv.count(flag) == 2)
+                require(sum(argv.count(flag) for flag in ("--max-count", "--days", "--year", "--limit")) == 2 and _option_values(argv, repeated) == _option_values(literal_by_id[row_id]["complete_argv"], repeated), row_id, "OPTB03.CARDINALITY")
             require(capture["result"]["exit"] == expected["exit"], row_id, "OPTB03.VALUE")
             require(capture["result"]["process_started"] is True, row_id, "OPTB05.LIFECYCLE")
-            require(capture["result"]["timed_out"] is False and capture["result"]["reaped"] is True, row_id, "OPTB05.LIFECYCLE")
-            require(capture["result"]["elapsed_seconds"] <= (90 if literal_by_id[row_id]["expected_selection"] == "private" else 30), row_id, "OPTB05.CLOCK")
+            require(capture["result"]["signal"] is None and capture["result"]["timed_out"] is False and capture["result"]["reaped"] is True, row_id, "OPTB05.LIFECYCLE")
+            duration = capture["result"]["elapsed_seconds"]
+            require(isinstance(duration, (int, float)) and not isinstance(duration, bool) and math.isfinite(duration) and duration >= 0, row_id, "OPTB05.CLOCK")
+            require(duration <= (90 if literal_by_id[row_id]["expected_selection"] == "private" else 30), row_id, "OPTB05.CLOCK")
             require(capture["result"]["fallback_actions"] == [], row_id, "OPTB02.SELECTION")
             output_guard = {"ST": "OPTB04.STATS_ARITHMETIC", "SL": "OPTB04.SESSION_RESULT", "AU": "OPTB04.AUTH_RESULT"}.get(row["owner"], "OPTB05.STREAM")
             require(capture["result"]["stdout"]["text"] == expected["stdout"]["text"], row_id, output_guard)
@@ -497,6 +550,7 @@ def validate_model(bundle: dict) -> None:
                 require(atom["status"] == "covered", atom["id"], "OPTB06.ACCEPTANCE")
                 require(bool(atom["evidence"]) if atom["status"] == "covered" else bool(atom["missing_reason"]), atom["id"], "OPTB06.ACCEPTANCE")
                 for evidence in atom["evidence"]:
+                    validate_predicate_evidence(atom["id"], evidence)
                     case_id = evidence["planned_case_id"]
                     require(evidence["disposition"] in ("execute", "accepted_reuse", "additional_accepted_use"), atom["id"], "OPTB01.REUSE_SCOPE")
                     if case_id is not None:
@@ -506,6 +560,11 @@ def validate_model(bundle: dict) -> None:
                     assertion_ids.update(item["id"] for item in oracles["accepted_use_assertions"].values() for item in item["assertions"])
                     require(set(evidence["assertion_ids"]).issubset(assertion_ids), atom["id"], "OPTB06.ACCEPTANCE")
                     require(bool(evidence["assertion_ids"]), atom["id"], "OPTB06.ACCEPTANCE")
+
+    for constraint in coverage["cross_constraints"]:
+        require(constraint["id"] in predicate_by_id, constraint["id"], "OPTB06.ACCEPTANCE")
+        for evidence in constraint["evidence"]:
+            validate_predicate_evidence(constraint["id"], evidence)
 
     verdicts = report["parameter_verdicts"]
     require(len(verdicts) == 23, "VERDICTS", "OPTB06.ACCEPTANCE")
@@ -698,6 +757,12 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
     require(supplement["phase_contract"]["added"] == stats_owner["probe_setup"]["added"], "ST", "OPTB04.PHASE_ORDER")
     require(supplement["phase_contract"]["initial_import_refresh"]["path"] == "info.time.updated" and supplement["phase_contract"]["initial_import_refresh"]["allowed"] == "before canonical freeze only", "ST", "OPTB04.PRESERVATION")
     require(supplement["phase_contract"]["after_freeze_allowed_changes"] == [], "ST", "OPTB04.PRESERVATION")
+    phase_import = supplement["phase_contract"]["probe_import_completed"]
+    base_after = [capture_by_id[case_id][1]["after_snapshot"]["at"] for case_id in supplement["phase_contract"]["base_capture_ids"]]
+    probe_before = [capture_by_id[case_id][1]["before_snapshot"]["at"] for case_id in supplement["phase_contract"]["probe_capture_ids"]]
+    phase_values = base_after + [phase_import["value"]] + probe_before
+    require(phase_import["clock"] == "host_monotonic_seconds" and phase_import["origin"] == "host boot monotonic clock" and all(isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0 for value in phase_values), "ST", "OPTB04.PHASE_ORDER")
+    require(bool(base_after) and bool(probe_before) and max(base_after) <= phase_import["value"] <= min(probe_before), "ST", "OPTB04.PHASE_ORDER")
 
     # Join every retained support operation to the separately bound failed
     # readiness amendment. The retained failed attempt cannot establish the
@@ -751,7 +816,13 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
             require(correlation["first_observed"]["clock"] == correlation["last_observed"]["clock"] == "host_monotonic_seconds" and correlation["first_observed"]["origin"] == correlation["last_observed"]["origin"], correlation["capture_id"], "OPTB05.AUDIT")
             require(correlation["first_observed"]["value"] <= correlation["last_observed"]["value"], correlation["capture_id"], "OPTB05.AUDIT")
         if correlation["role"] == "private_child":
-            require(correlation["capture_id"] in process_by_capture and correlation["parent_host"]["pid"] == process_by_capture[correlation["capture_id"]]["host"]["pid"], correlation["capture_id"], "OPTB05.AUDIT")
+            require(correlation["capture_id"] in process_by_capture and correlation["capture_id"] in capture_by_id, correlation["capture_id"], "OPTB02.SELECTION")
+            capture_correlation = process_by_capture[correlation["capture_id"]]
+            capture = capture_by_id[correlation["capture_id"]][1]
+            private_events = [item for item in capture["selection_evidence"]["exec_events"] if item["private_child_stdio"] is True]
+            require(len(private_events) == 1 and private_events[0]["namespace_pid"] == correlation["namespace"]["pid"], correlation["capture_id"], "OPTB02.SELECTION")
+            require(correlation["owner"] == capture_correlation["owner"] and correlation["attempt_id"] == capture_correlation["attempt_id"] and correlation["host"]["pid"] > 0 and correlation["namespace"]["pid"] > 0, correlation["capture_id"], "OPTB02.SELECTION")
+            require(correlation["host"]["start_identity"] == correlation["namespace"]["start_identity"] and correlation["parent_host"]["pid"] == capture_correlation["host"]["pid"] and correlation["parent_host"]["start_identity"] == capture_correlation["host"]["start_identity"], correlation["capture_id"], "OPTB02.SELECTION")
         if correlation["role"] == "support_server":
             launch = operation_by_id.get(correlation["support_operation_id"])
             require(launch is not None and launch["kind"] == "server_launch" and launch["owner"] == correlation["owner"] and launch["attempt_id"] == correlation["attempt_id"], correlation["owner"], "OPTB05.LIFECYCLE")
@@ -763,6 +834,13 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
             require(len(finishes) == 1 and operations.index(launch) < operations.index(finishes[0]), correlation["owner"], "OPTB04.PHASE_ORDER")
             require(all(item["result"]["exit"] in item["outcome_policy"]["allowed_exit"] and item["result"]["signal"] in item["outcome_policy"]["allowed_signal"] and item["result"]["timed_out"] is False for item in finishes), correlation["owner"], "OPTB05.LIFECYCLE")
 
+    for capture_id, (owner, capture) in capture_by_id.items():
+        if literal_by_id[capture_id]["expected_selection"] != "private":
+            continue
+        private_events = [item for item in capture["selection_evidence"]["exec_events"] if item["private_child_stdio"] is True]
+        private_children = [item for item in correlations if item["role"] == "private_child" and item["capture_id"] == capture_id]
+        require(len(private_events) == 1 and len(private_children) == 1 and private_events[0]["namespace_pid"] == private_children[0]["namespace"]["pid"], capture_id, "OPTB02.SELECTION")
+
     standalone = {
         item["server_name"]: item
         for item in operations
@@ -773,6 +851,56 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
     readback_finish = [item for item in operations if item["kind"] == "server_finish" and item["owner"] == "SL" and item["attempt_id"] == "sessions-r1" and item["namespace_pid"] == standalone["StandaloneReadback"]["namespace_pid"]]
     require(len(seed_finish) == 1 and len(readback_finish) == 1, "SL#sessions-r1", "OPTB05.LIFECYCLE")
     require(operations.index(standalone["StandaloneSeed"]) < operations.index(seed_finish[0]) < operations.index(standalone["StandaloneReadback"]) < operations.index(readback_finish[0]), "SL#sessions-r1", "OPTB04.PHASE_ORDER")
+
+    operation_index = {item["id"]: index for index, item in enumerate(operations)}
+    support_correlations = {item["support_operation_id"]: item for item in correlations if item["role"] == "support_server"}
+    episodes = {}
+    http_episodes = defaultdict(list)
+    for launch in (item for item in operations if item["kind"] == "server_launch"):
+        correlation = support_correlations.get(launch["id"])
+        require(correlation is not None, launch["id"], "OPTB05.AUDIT")
+        if "--port" in launch["complete_argv"]:
+            port = int(launch["complete_argv"][launch["complete_argv"].index("--port") + 1])
+        else:
+            identity = supplement["target_identities"].get(launch["owner"] + "#V")
+            require(launch["server_name"] == "V" and identity is not None, launch["id"], "OPTB05.LIFECYCLE")
+            port = identity["service_port"]
+        finish = [item for item in operations if item["kind"] == "server_finish" and item["owner"] == launch["owner"] and item["attempt_id"] == launch["attempt_id"] and item["namespace_pid"] == launch["namespace_pid"]]
+        require(len(finish) == 1 and operation_index[launch["id"]] < operation_index[finish[0]["id"]], launch["id"], "OPTB05.LIFECYCLE")
+        first_index, last_index = operation_index[launch["id"]], operation_index[finish[0]["id"]]
+        episode_http = [
+            (index, item)
+            for index, item in enumerate(operations)
+            if first_index < index < last_index
+            and item["kind"] == "support_http"
+            and item["owner"] == launch["owner"]
+            and item["attempt_id"] == launch["attempt_id"]
+            and urlsplit(item["request"]["origin"]).port == port
+        ]
+        for _, item in episode_http:
+            http_episodes[item["id"]].append(launch["id"])
+        valid_ready = [(index, item) for index, item in episode_http if item["request"]["method"] == "GET" and item["request"]["path"] == "/api/info" and item["response"]["status"] == 200 and item["response"]["error"] is None]
+        readiness_policies = [item for _, item in episode_http if item["outcome_policy"]["kind"] == "bounded startup readiness" and item["outcome_policy"]["must_reach_200_before_target"] is True]
+        ready = min(valid_ready, key=lambda item: item[0]) if valid_ready else None
+        if readiness_policies:
+            require(ready is not None, launch["id"], "OPTB05.LIFECYCLE")
+            first_ready_index = ready[0]
+            setup_indexes = [index for index, item in episode_http if item["outcome_policy"]["kind"] == "fixture setup/readback"]
+            require(not setup_indexes or first_ready_index < min(setup_indexes), launch["id"], "OPTB05.LIFECYCLE")
+            require(ready[1]["completed"]["clock"] == "host_monotonic_seconds" and ready[1]["completed"]["origin"] == correlation["first_observed"]["origin"] and ready[1]["completed"]["value"] <= correlation["last_observed"]["value"], launch["id"], "OPTB05.AUDIT")
+        for index, item in episode_http:
+            if item["id"] in override_by_id:
+                continue
+            policy = item["outcome_policy"]
+            status = item["response"]["status"]
+            if status is None:
+                require(item["response"]["error"] == "transport" and policy["transport_failure_allowed_only_before_readiness"] is True and ready is not None and index < ready[0], item["id"], "OPTB05.LIFECYCLE")
+            else:
+                require(status in policy["allowed_status"] and item["response"]["error"] is None, item["id"], "OPTB05.LIFECYCLE")
+            if status == 503:
+                require(policy["kind"] == "bounded startup readiness" and ready is not None and index < ready[0], item["id"], "OPTB05.LIFECYCLE")
+        episodes[launch["id"]] = {"launch": launch, "correlation": correlation, "port": port, "ready": ready}
+    require(all(len(matches) == 1 for matches in http_episodes.values()) and {item["id"] for item in operations if item["kind"] == "support_http"} == set(http_episodes), "SUPPORT_HTTP", "OPTB05.AUDIT")
 
     predicate_contracts = supplement["predicate_contracts"]
     expected_predicate_ids = {
@@ -797,6 +925,30 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
             values = document["bindings"] if isinstance(document.get("bindings"), list) else [document]
             for index, item in enumerate(values):
                 binding_locations.setdefault(item["id"], []).append((ref, f"/bindings/{index}" if values is not document else ""))
+
+    def retained_argv(binding):
+        if "argv" in binding:
+            return binding["argv"]
+        if isinstance(binding.get("original"), dict):
+            if "argv" in binding["original"]:
+                return binding["original"]["argv"]
+            if "argv_suffix" in binding["original"]:
+                return binding["original"]["argv_suffix"]
+        return binding.get("result", {}).get("argv", [])
+
+    def scalar(value):
+        if value is None or value == "":
+            return value
+        try:
+            return int(value)
+        except (TypeError, ValueError):
+            try:
+                return float(value)
+            except (TypeError, ValueError):
+                return value
+
+    def cli_flag(param):
+        return "--" + re.sub(r"(?<!^)([A-Z])", r"-\1", param).lower()
     for predicate in predicate_contracts:
         require(predicate["owner"] in owners and predicate["expected"] is not None and predicate["purpose"], predicate["id"], predicate["guard_id"])
         require(predicate["required_observations"], predicate["id"], predicate["guard_id"])
@@ -868,6 +1020,7 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
     require(len(request_contracts) == 147 and len({item["id"] for item in request_contracts}) == 147, "REQUESTS", "OPTB02.SELECTION")
     request_pointer_by_case = {}
     case_by_source_pointer = {}
+    used_u_receipts = defaultdict(set)
     for request in request_contracts:
         require(request["owner"] in owners and set(request["capture_ids"]).issubset(capture_by_id), request["id"], "OPTB02.SELECTION")
         require(request["selection"] in ("U", "V", "private", "none"), request["id"], "OPTB02.SELECTION")
@@ -898,16 +1051,42 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
             require(owner == request["owner"], request["id"], "OPTB02.SELECTION")
             evidence = capture["selection_evidence"]
             receipts = evidence["proxy_receipts"]
+            if request["selection"] in ("U", "V"):
+                identity = supplement["target_identities"][request["target_identity_ref"]]
+                server = identity["server"]
+                server_matches = [
+                    item
+                    for item in correlations
+                    if item["role"] == "support_server"
+                    and item["owner"] == owner
+                    and item["attempt_id"] == capture["attempt_id"]
+                    and item["host"]["pid"] == server["host_pid"]
+                    and item["host"]["start_identity"] == server["start_identity"]
+                    and item["namespace"]["pid"] == server["namespace_pid"]
+                    and item["namespace"]["start_identity"] == server["start_identity"]
+                ]
+                require(identity["owner"] == owner and identity["selection"] == request["selection"] and len(server_matches) == 1, request["id"], "OPTB02.SELECTION")
+                episode = episodes[server_matches[0]["support_operation_id"]]
+                require(episode["port"] == identity["service_port"] and episode["ready"] is not None and episode["launch"]["complete_argv"] == server["complete_argv"] and episode["launch"]["cwd"] == server["cwd"], request["id"], "OPTB02.SELECTION")
+                capture_correlation = process_by_capture[capture_id]
+                ready_completed = episode["ready"][1]["completed"]
+                capture_first = capture_correlation["first_observed"]
+                require(ready_completed["clock"] == capture_first["clock"] == "host_monotonic_seconds" and ready_completed["origin"] == capture_first["origin"] and math.isfinite(ready_completed["value"]) and ready_completed["value"] <= capture_first["value"], request["id"], "OPTB05.LIFECYCLE")
             if request["selection"] == "U" and request["evidence_mode"] == "wire_receipts":
                 matched = []
-                for receipt in receipts:
+                expected = request["query_expectation"]
+                query_keys = set(expected["exact"]) | set(expected.get("bounded_numeric", {}))
+                for index, receipt in enumerate(receipts):
+                    if index in used_u_receipts[capture_id]:
+                        continue
                     if receipt["method"] != request["method"]:
                         continue
                     parsed = urlsplit(receipt["path"])
                     if parsed.path != request["path"]:
                         continue
                     actual_query = _query_multimap(receipt["path"])
-                    expected = request["query_expectation"]
+                    if set(actual_query) != query_keys:
+                        continue
                     if any(actual_query.get(key) != value for key, value in expected["exact"].items()):
                         continue
                     if any(key in actual_query for key in expected.get("absent", [])):
@@ -919,12 +1098,15 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
                         for key, bounds in expected.get("bounded_numeric", {}).items()
                     )
                     if numeric_ok:
-                        matched.append(receipt)
-                require(len(matched) == 1, request["id"], "OPTB02.SELECTION")
-                receipt = matched[0]
+                        matched.append((index, receipt))
+                require(len(matched) == 1, request["id"], "OPTB02.CONNECTION_STATUS")
+                receipt_index, receipt = matched[0]
+                used_u_receipts[capture_id].add(receipt_index)
                 authentication = request["authentication"]
-                require(receipt["status"] == request["expected_status"], request["id"], "OPTB02.SELECTION")
-                require(receipt["authorization"]["private_bytes"] == authentication["authorization_bytes"] and receipt["authorization"]["private_sha256"] == authentication["authorization_sha256"], request["id"], "OPTB02.SELECTION")
+                identity = supplement["target_identities"][request["target_identity_ref"]]
+                require(receipt["kind"] == "proxy" and receipt["status"] == request["expected_status"], request["id"], "OPTB02.CONNECTION_STATUS")
+                require(receipt["authorization"]["private_bytes"] == authentication["authorization_bytes"] and receipt["authorization"]["private_sha256"] == authentication["authorization_sha256"], request["id"], "OPTB02.CONNECTION_STATUS")
+                require(any(item["port"] == identity["proxy_port"] for item in evidence["connections"]), request["id"], "OPTB02.SELECTION")
             elif request["selection"] == "none":
                 require(request["path"] == "" and request["method"] == "NONE" and not receipts and not evidence["connections"], request["id"], "OPTB02.SELECTION")
             elif request["selection"] in ("V", "private"):
@@ -934,6 +1116,413 @@ def _validate_public_supplement(bundle, require, rows_by_id, literal_by_id, orac
                     require(identity["owner"] == owner and identity["selection"] == "V" and any(item["port"] == identity["service_port"] for item in evidence["connections"]), request["id"], "OPTB02.SELECTION")
                 if request["selection"] == "private":
                     require(any(item["private_child_stdio"] is True for item in evidence["exec_events"]), request["id"], "OPTB02.SELECTION")
+
+    for capture_id, (owner, capture) in capture_by_id.items():
+        selected = literal_by_id[capture_id]["expected_selection"]
+        receipts = capture["selection_evidence"]["proxy_receipts"]
+        if selected == "U":
+            require(len(used_u_receipts[capture_id]) == len(receipts), capture_id, "OPTB02.CONNECTION_STATUS")
+        else:
+            require(not receipts, capture_id, "OPTB02.CONNECTION_STATUS")
+
+    predicate_keys = {
+        "accepted_use": {"effective", "eligible", "rows", "exit", "inference", "reason", "format", "omitted", "project", "scope", "sessions"},
+        "boolean": {"flag", "effective", "spelling"},
+        "connection": {"credential", "exit", "fallback", "selection", "status", "server", "spelling"},
+        "format": {"format"},
+        "numeric": {"alias", "effective", "rows", "model_rows", "tool_rows", "models_omitted", "tools_omitted", "supplied", "selection_rule", "value", "range"},
+        "rejection": {"exit", "effective", "value", "reason", "selection", "successful_stats_request"},
+        "stats": {"project", "scope", "sessions"},
+    }
+    declarations = {record["id"]: record["declaration"] for record in bundle["coverage"]["records"]}
+    capture_requests = defaultdict(list)
+    for request in request_contracts:
+        for capture_id in request["capture_ids"]:
+            capture_requests[capture_id].append(request)
+
+    def decode_stdout(text):
+        try:
+            return json.loads(text)
+        except (TypeError, ValueError):
+            return None
+
+    def stats_text_counts(text):
+        lines = text.splitlines()
+
+        def section(title, row_pattern, more_pattern):
+            try:
+                start = lines.index(title)
+            except ValueError:
+                return None, None
+            rows = 0
+            more = 0
+            for line in lines[start + 1 :]:
+                if not line.strip():
+                    continue
+                if line.startswith("+"):
+                    match = re.match(more_pattern, line)
+                    if match:
+                        more = int(match.group(1))
+                    break
+                if line in ("TOOL RELIABILITY", "COST & TOKENS", "MODELS") and line != title:
+                    break
+                if re.match(row_pattern, line):
+                    rows += 1
+            return rows, more
+
+        model_rows, models_omitted = section("MODELS", r"^\S+\s+\d+\s+", r"^\+(\d+) more models$")
+        tool_rows, tools_omitted = section("TOOL RELIABILITY", r"^\S+\s+\d+\s+", r"^\+(\d+) more tools$")
+        return model_rows, tool_rows, models_omitted, tools_omitted
+
+    def predicate_actuals(predicate, observation):
+        case_id = observation["planned_case_id"]
+        binding_id = observation["accepted_binding_id"]
+        capture = None
+        binding = None
+        semantic_expected = {}
+        selection_expected = {}
+        forms = {}
+        if case_id is not None and rows_by_id[case_id]["disposition"] == "execute":
+            capture = capture_by_id[case_id][1]
+            case = oracles["cases"][case_id]
+            assertion = next(item for item in case["assertions"] if item["kind"] == "semantic")
+            selection_expected = next(item["expected"] for item in case["assertions"] if item["kind"] == "selection")
+            semantic_expected = assertion["expected"].get("semantic", {})
+            forms = assertion["expected"].get("forms", {})
+            argv = capture["complete_argv"]
+            actual_exit = capture["result"]["exit"]
+            actual_selection = literal_by_id[case_id]["expected_selection"]
+            fallback = bool(capture["result"]["fallback_actions"])
+        else:
+            if binding_id is None and case_id is not None:
+                binding_id = mask_by_id[case_id]["actual_reused_observation"]["binding_id"]
+            binding = binding_by_id[binding_id]
+            accepted = oracles["accepted_use_assertions"][binding_id]["assertions"][0]["expected"]
+            semantic_expected = accepted.get("semantic", {})
+            argv = retained_argv(binding)
+            actual_exit = binding.get("result", {}).get("exit", accepted.get("original_streams", {}).get("exit"))
+            actual_selection = semantic_expected.get("selection", "none" if semantic_expected.get("connection") == "owned_bound_nonlistener" else None)
+            fallback = None
+
+        if capture is not None:
+            raw_stdout = capture["result"]["stdout"]["text"]
+        elif isinstance(binding.get("public_stdout"), str):
+            raw_stdout = binding["public_stdout"]
+            public_stdout_bytes = raw_stdout.encode("utf-8")
+            public_stdout_descriptor = binding.get("result", {}).get("stdout", {})
+            require(len(public_stdout_bytes) == public_stdout_descriptor.get("bytes") and _sha(public_stdout_bytes) == public_stdout_descriptor.get("sha256"), predicate["id"], "OPTB05.PRIVACY")
+        else:
+            raw_stdout = binding.get("result", {}).get("stdout", "")
+        if isinstance(raw_stdout, dict):
+            raw_stdout = raw_stdout.get("text", "")
+        stdout_text = raw_stdout if isinstance(raw_stdout, str) else ""
+        if capture is not None:
+            public_diagnostic = capture["result"]["stderr"].get("public_diagnostic", "")
+        else:
+            raw_stderr = binding.get("result", {}).get("stderr", "")
+            public_diagnostic = raw_stderr.get("public_diagnostic", raw_stderr.get("text", "")) if isinstance(raw_stderr, dict) else raw_stderr
+        public_diagnostic = public_diagnostic if isinstance(public_diagnostic, str) else ""
+        observed_output = decode_stdout(stdout_text)
+        captured_calendar = {}
+        if binding is not None:
+            captured_calendar = binding.get("independent_expected", {}).get("calendar", {})
+            completed_at_utc = binding.get("result", {}).get("completed_at_utc")
+            if not captured_calendar and isinstance(completed_at_utc, str):
+                completed = datetime.fromisoformat(completed_at_utc).astimezone(timezone.utc)
+                captured_calendar = {
+                    "date": completed.date().isoformat(),
+                    "year": completed.year,
+                    "midnight_ms": int(datetime(completed.year, completed.month, completed.day, tzinfo=timezone.utc).timestamp() * 1000),
+                }
+        elif predicate["owner"] == "ST":
+            captured_calendar = bundle["literal_fixtures"]["ST"]["canonical"]["calendar"]
+        if predicate["owner"] == "ST" and "year" not in captured_calendar and "Y" in captured_calendar:
+            captured_calendar = {**captured_calendar, "year": captured_calendar["Y"]}
+        if predicate["owner"] == "ST" and "date" not in captured_calendar and "D" in captured_calendar:
+            captured_calendar = {**captured_calendar, "date": captured_calendar["D"]}
+        if predicate["owner"] == "ST" and "midnight_ms" not in captured_calendar and "M" in captured_calendar:
+            captured_calendar = {**captured_calendar, "midnight_ms": captured_calendar["M"]}
+        model_rows_from_output = tool_rows_from_output = None
+        models_omitted_from_output = tools_omitted_from_output = None
+        if isinstance(observed_output, dict):
+            if isinstance(observed_output.get("models"), list):
+                model_rows_from_output = len(observed_output["models"])
+            tools_output = observed_output.get("tools")
+            if isinstance(tools_output, dict) and isinstance(tools_output.get("usage"), list):
+                tool_rows_from_output = len(tools_output["usage"])
+            observed_range = observed_output.get("range")
+        else:
+            model_rows_from_output, tool_rows_from_output, models_omitted_from_output, tools_omitted_from_output = stats_text_counts(stdout_text)
+            observed_range = None
+        if not isinstance(observed_range, dict):
+            observed_range = {}
+        independent_expected = binding.get("independent_expected", {}) if binding is not None else {}
+
+        obligation_id = predicate.get("obligation_id") or ""
+        record_id = obligation_id.split("#variant", 1)[0]
+        param = record_id.split("param:", 1)[1] if "param:" in record_id else predicate["expected"].get("flag")
+        if param:
+            param = param.split("#", 1)[0]
+        option = cli_flag(param) if param else None
+        declaration = declarations.get(record_id, {})
+        alias = predicate["expected"].get("alias")
+        if alias is None and declaration.get("aliases"):
+            alias = "-" + declaration["aliases"][0]
+        raw_values = _option_values(argv, option, alias) if option else []
+        values = [scalar(value) for value in raw_values]
+        option_present = bool(option and any(token == option or token.startswith(option + "=") or token == "--no-" + option[2:] for token in argv))
+        declared_default = declaration.get("default", {}).get("value")
+        effective = None
+
+        format_values = _option_values(argv, "--format")
+        declared_format = declaration.get("default", {}).get("value")
+        if format_values:
+            format_value = "json" if isinstance(observed_output, (dict, list)) else ("default text" if format_values[0] == "default" else format_values[0])
+        elif isinstance(observed_output, (dict, list)):
+            format_value = "json"
+        elif declared_format == "default":
+            format_value = "default text"
+        else:
+            format_value = declared_format
+        if binding is not None and "format" in independent_expected:
+            independent_format = independent_expected["format"]
+            if independent_format == "default":
+                independent_format = "default text" if independent_expected.get("nonempty_owned_account_text") is True and "Owned Auth" in stdout_text and "stored" in stdout_text else None
+            require(format_value == independent_format, predicate["id"], "OPTB06.ACCEPTANCE")
+        project_values = _option_values(argv, "--project")
+        project_value = project_values[0] if project_values else None
+        project_independent_literal = independent_expected.get("project_literal")
+        project_tag = None
+        scope_tag = None
+        observed_sessions = observed_output.get("sessions") if isinstance(observed_output, dict) else None
+        if not project_values:
+            fixture_records = bundle["literal_fixtures"]["ST"]["canonical"]["base_records"] + bundle["literal_fixtures"]["ST"]["canonical"]["probe_records"] if predicate["owner"] == "ST" else []
+            fixture_projects = {item.get("project") for item in fixture_records if item.get("project") is not None}
+            if "all projects" in stdout_text or (isinstance(observed_output, dict) and len(fixture_projects) > 1 and isinstance(observed_sessions, int) and not isinstance(observed_sessions, bool)):
+                project_tag, scope_tag = "omitted", "all projects"
+        elif project_value == "" and isinstance(observed_output, dict) and observed_sessions == 0:
+            project_tag, scope_tag = "", "no matching project"
+        elif project_value == "." and project_independent_literal == "." and isinstance(observed_output, dict) and observed_sessions == independent_expected.get("metrics", {}).get("sessions"):
+            project_tag, scope_tag = ".", "current project/year"
+        elif project_value and project_value == project_independent_literal and isinstance(observed_output, dict) and observed_sessions == independent_expected.get("metrics", {}).get("sessions"):
+            project_tag, scope_tag = "explicit ID", "original exact project filter"
+
+        observed_rows = None
+        if isinstance(observed_output, list):
+            observed_rows = len(observed_output)
+        elif predicate["owner"] == "SL" and stdout_text and actual_exit == 0:
+            observed_rows = len(stdout_text.splitlines())
+        elif binding is not None and binding.get("id") == "additional-session-format-omitted":
+            observed_rows = len(stdout_text.splitlines())
+
+        if param == "maxCount":
+            if binding is not None and binding.get("id") == "additional-session-format-omitted":
+                fixture_eligible = len(bundle["literal_fixtures"]["SL"]["expected_list_projection"]["U"])
+                default_limit = independent_expected.get("default_max_count")
+                actual_rows = len(stdout_text.splitlines())
+                require(declared_default is None and not raw_values and fixture_eligible == 101 and actual_rows == default_limit == independent_expected.get("rows") == 100, predicate["id"], "OPTB06.ACCEPTANCE")
+                observed_rows = actual_rows
+                effective = actual_rows
+            elif observed_rows is not None:
+                effective = observed_rows
+            elif raw_values and actual_exit != 0:
+                if str(values[0]) in public_diagnostic:
+                    effective = values[0]
+        elif param == "limit":
+            if model_rows_from_output is not None and tool_rows_from_output is not None and model_rows_from_output == tool_rows_from_output:
+                effective = model_rows_from_output
+        elif param in ("days", "year"):
+            range_from = observed_range.get("from")
+            expected_effective = predicate["expected"].get("effective")
+            today_range_proven = False
+            explicit_year_proven = False
+            calendar_date = captured_calendar.get("date")
+            calendar_midnight = captured_calendar.get("midnight_ms")
+            if calendar_midnight is None and isinstance(calendar_date, str):
+                calendar_midnight = int(datetime.fromisoformat(calendar_date).replace(tzinfo=timezone.utc).timestamp() * 1000)
+            if param == "days" and range_from is not None and calendar_midnight is not None and values:
+                if values[0] in (0, 1) and range_from == calendar_midnight:
+                    today_range_proven = True
+                elif len(values) == 1 and actual_exit != 0 and str(values[0]) in public_diagnostic:
+                    effective = values[0]
+            elif param == "days" and binding is not None and values and values[0] == 0 and actual_exit == 0 and semantic_expected.get("selection") == "today in original UTC fixture" and captured_calendar.get("date"):
+                today_range_proven = True
+            elif param == "year" and values and range_from is not None:
+                if binding is not None:
+                    year_literal = independent_expected.get("year_literal")
+                    year_calendar = independent_expected.get("calendar", {})
+                    selected_start = year_calendar.get("jan_previous_ms") if year_literal is not None and scalar(year_literal) == values[0] else None
+                    if selected_start is not None and range_from == selected_start:
+                        explicit_year_proven = 1970 <= values[0] <= 9999
+                if effective is None and isinstance(values[0], int) and not isinstance(values[0], bool) and values[0] >= 1970 and range_from == _year_start_ms(values[0]):
+                    effective = values[0]
+                if effective is None and actual_exit != 0 and str(values[0]) in public_diagnostic:
+                    effective = values[0]
+            if param == "days" and today_range_proven:
+                effective = "today" if expected_effective == "today" else values[0]
+            if param == "year" and explicit_year_proven and expected_effective == "original explicit valid year":
+                effective = "original explicit valid year"
+        elif param in ("all", "models", "tools", "cost", "full", "json"):
+            if not option_present:
+                effective = declared_default if isinstance(declared_default, bool) and stdout_text else None
+                if param == "all" and isinstance(observed_range, dict) and isinstance(captured_calendar.get("year"), int):
+                    effective = observed_range.get("from", 0) < _year_start_ms(captured_calendar["year"])
+            elif param == "json":
+                effective = isinstance(observed_output, (dict, list))
+            elif param == "all":
+                effective = "all time" in stdout_text
+            elif param == "models":
+                effective = "MODELS" in stdout_text
+            elif param == "tools":
+                effective = "TOOL RELIABILITY" in stdout_text
+            elif param == "cost":
+                effective = "COST & TOKENS" in stdout_text
+            elif param == "full":
+                effective = "COST & TOKENS" in stdout_text and "MODELS" in stdout_text and "TOOL RELIABILITY" in stdout_text
+        elif param == "standalone":
+            effective = actual_selection == "private"
+
+        if effective is None and raw_values and actual_exit != 0:
+            if str(values[0]) in public_diagnostic:
+                effective = values[0]
+
+        actual_spelling = None
+        if option:
+            negative = "--no-" + option[2:]
+            if negative in argv:
+                actual_spelling = "negated"
+            elif not option_present:
+                actual_spelling = "omitted"
+            elif values:
+                actual_spelling = values[0]
+            else:
+                actual_spelling = "true"
+        explicit_token = predicate["expected"].get("spelling")
+        if isinstance(explicit_token, str) and explicit_token.startswith("--"):
+            actual_spelling = explicit_token if explicit_token in argv else None
+
+        request = next((item for item in capture_requests.get(case_id, []) if item["selection"] in ("U", "V")), None) if case_id is not None else None
+        request_status = None
+        credential = None
+        if request is not None:
+            request_status = request["expected_status"]
+            authentication = request["authentication"]
+            if authentication["scheme"] == "Basic" and authentication["credential_kind"] == "wrong":
+                credential = "wrong Basic"
+        server_values = _option_values(argv, "--server")
+        server_tag = "omitted" if not server_values else "explicit valid U" if actual_selection == "U" and server_values[0] else None
+
+        if semantic_expected.get("connection") == "owned_bound_nonlistener" and actual_exit == 1 and (public_diagnostic or (binding is not None and binding.get("accepted") is True)):
+            reason = "owned bound nonlistener"
+        elif predicate["id"].endswith("pre-child-placement-vs-explicitpostchild") and case_id and case_id.endswith("-C08"):
+            command = "stats" if "stats" in argv else "models" if "models" in argv else "reload" if "reload" in argv else "auth" if "auth" in argv else "session"
+            reason = "unrecognized pre-child server; accepted explicit post-command comparator" if actual_exit == 1 and public_diagnostic and "--server" in argv and argv.index("--server") < argv.index(command) else None
+        elif actual_exit == 1 and public_diagnostic and server_values and server_values[0] == "":
+            reason = "empty server URL"
+        elif actual_exit == 1 and public_diagnostic and "--server" in argv and (not server_values or server_values[0] is None):
+            reason = "missing server value"
+        elif actual_exit == 1 and public_diagnostic and param == "project" and option in argv and (not raw_values or raw_values[0] is None):
+            reason = "missing project value"
+        elif actual_exit == 1 and public_diagnostic and format_values and format_values[0] == "__invalid__":
+            reason = "invalid format choice"
+        elif actual_exit == 1 and public_diagnostic and option and values and values[0] == "":
+            reason = "empty numeric value"
+        elif actual_exit == 1 and public_diagnostic and option and option in argv and (not raw_values or raw_values[0] is None):
+            reason = "missing numeric value"
+        elif actual_exit == 1 and public_diagnostic and sum(bool(_option_values(argv, flag)) or flag in argv for flag in ("--days", "--year", "--all")) > 1:
+            reason = "mutually exclusive range selectors"
+        elif actual_exit == 1 and public_diagnostic and "--server" in argv and ("--standalone" in argv or "--no-standalone" in argv or any(token.startswith("--standalone=") for token in argv)):
+            reason = "mutually exclusive server/standalone"
+        else:
+            reason = None
+
+        rows = observed_rows
+        eligible = len(bundle["literal_fixtures"]["SL"]["expected_list_projection"]["U"]) if predicate["owner"] == "SL" else None
+
+        independent_totals = semantic_expected.get("independent_totals", {})
+        metrics = semantic_expected.get("metrics", {})
+        sessions = observed_output.get("sessions") if isinstance(observed_output, dict) else None
+        model_rows = model_rows_from_output
+        tool_rows = tool_rows_from_output
+        if model_rows is None and isinstance(observed_output, dict) and isinstance(observed_output.get("models"), list):
+            model_rows = len(observed_output["models"])
+        if tool_rows is None and isinstance(observed_output, dict) and isinstance(observed_output.get("tools"), dict) and isinstance(observed_output["tools"].get("usage"), list):
+            tool_rows = len(observed_output["tools"]["usage"])
+        model_omitted = models_omitted_from_output
+        tool_omitted = tools_omitted_from_output
+        semantic_range = observed_range
+        captured_year = captured_calendar.get("year")
+        current_year_range = "current UTC year" if isinstance(captured_year, int) and not isinstance(captured_year, bool) and semantic_range.get("from") == _year_start_ms(captured_year) else None
+        request_success = any(item["selection"] == "U" and item["owner"] == predicate["owner"] and item["expected_status"] == 200 and any(cid == case_id for cid in item["capture_ids"]) for item in request_contracts) if case_id is not None else False
+        refusal_owner_matches = binding is not None and binding.get("accepted") is True and (binding.get("owner") is None or binding.get("owner") == owner_label[predicate["owner"]])
+        inference = "same owner/purpose only" if refusal_owner_matches and actual_exit == 1 and predicate["purpose"] == "owner-specific refused endpoint" and semantic_expected.get("connection") == "owned_bound_nonlistener" else None
+        facts = {
+            "accepted_use": True if binding is not None and binding.get("accepted") is True else None,
+            "alias": alias if alias in argv else None,
+            "credential": credential,
+            "effective": effective,
+            "eligible": eligible,
+            "exit": actual_exit,
+            "fallback": fallback,
+            "flag": param,
+            "format": format_value,
+            "inference": inference,
+            "model_rows": model_rows,
+            "models_omitted": model_omitted,
+            "omitted": not bool(format_values),
+            "project": project_tag,
+            "range": current_year_range,
+            "reason": reason,
+            "rows": rows,
+            "selection": actual_selection,
+            "selection_rule": "first supplied scalar" if len(values) > 1 and effective == values[0] else None,
+            "server": server_tag,
+            "sessions": sessions,
+            "spelling": actual_spelling,
+            "status": request_status,
+            "successful_stats_request": request_success,
+            "supplied": values if len(values) > 1 else None,
+            "scope": scope_tag,
+            "tool_rows": tool_rows,
+            "tools_omitted": tool_omitted,
+            "value": values[0] if values else None,
+        }
+        return facts
+
+    for predicate in predicate_contracts:
+        expected = predicate["expected"]
+        require(predicate["predicate_kind"] in predicate_keys and set(expected).issubset(predicate_keys[predicate["predicate_kind"]]), predicate["id"], "OPTB06.ACCEPTANCE")
+        for source_ref in predicate["expected_source_refs"]:
+            require(source_ref["path"] in bundle["_allowed"], predicate["id"], "OPTB01.INPUT_REF")
+            if source_ref["path"] in bundle["_document_bytes"]:
+                source_bytes = bundle["_document_bytes"][source_ref["path"]]
+                require(len(source_bytes) == source_ref["bytes"] and _sha(source_bytes) == source_ref["sha256"], predicate["id"], "OPTB01.INPUT_REF")
+        observations = predicate["required_observations"]
+        if len(observations) > 1:
+            require(predicate["id"].endswith("pre-child-placement-vs-explicitpostchild") and observations[0]["planned_case_id"].endswith("-C08") and observations[1]["planned_case_id"].endswith("-C03"), predicate["id"], "OPTB06.ACCEPTANCE")
+            comparator = predicate_actuals(predicate, observations[1])
+            require(comparator["selection"] == "U" and comparator["exit"] == 0, predicate["id"], "OPTB06.ACCEPTANCE")
+            observations = observations[:1]
+        for observation in observations:
+            facts = predicate_actuals(predicate, observation)
+            for key, value in expected.items():
+                if key == "effective":
+                    if isinstance(value, str):
+                        require(value in ("today", "original explicit valid year"), predicate["id"], "OPTB06.ACCEPTANCE")
+                    elif isinstance(value, bool):
+                        require(predicate["predicate_kind"] == "boolean", predicate["id"], "OPTB06.ACCEPTANCE")
+                    else:
+                        require(isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value), predicate["id"], "OPTB06.ACCEPTANCE")
+                if key in ("rows", "eligible", "sessions", "model_rows", "tool_rows", "models_omitted", "tools_omitted") and value is not None:
+                    require(isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value), predicate["id"], "OPTB06.ACCEPTANCE")
+                if key == "value" and value is not None:
+                    if isinstance(value, str):
+                        require(predicate["predicate_kind"] == "rejection" and predicate["id"].endswith("param:format#variant-3#atom-0") and value == "__invalid__", predicate["id"], "OPTB06.ACCEPTANCE")
+                    else:
+                        require(isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value), predicate["id"], "OPTB06.ACCEPTANCE")
+                if key == "supplied":
+                    require(isinstance(value, list) and all(isinstance(item, (int, float)) and not isinstance(item, bool) and math.isfinite(item) for item in value), predicate["id"], "OPTB06.ACCEPTANCE")
+                require(key in facts and facts[key] == value, predicate["id"], "OPTB06.ACCEPTANCE")
 
 
 
@@ -1071,6 +1660,19 @@ class ReadonlyOptionBundleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, rf"^{row['id']}:OPTB03\.CARDINALITY$"):
             validate_model(changed)
 
+    def test_negative_repeated_scalar_value_change_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        row = next(item for item in changed["report"]["rows"] if "-repeat" in item["id"] and item["disposition"] == "execute")
+        capture = _pointer(changed["owners"][row["owner"]], row["observation"]["pointer"])
+        argv = capture["complete_argv"]
+        flag = next(flag for flag in ("--max-count", "--days", "--year", "--limit") if argv.count(flag) == 2)
+        positions = [index for index, token in enumerate(argv) if token == flag]
+        argv[positions[1] + 1] = str(int(argv[positions[1] + 1]) + 1)
+        _mark_semantic_failure(changed)
+        _repair_bundle(changed, {row["observation"]["artifact"]["path"]})
+        with self.assertRaisesRegex(ValueError, rf"^{row['id']}:OPTB03\.CARDINALITY$"):
+            validate_model(changed)
+
     def test_negative_alias_claim_is_rejected(self):
         changed = copy.deepcopy(self.bundle)
         row = next(item for item in changed["report"]["rows"] if item["id"] == "SL-A-n")
@@ -1099,6 +1701,71 @@ class ReadonlyOptionBundleTests(unittest.TestCase):
                 _repair_bundle(changed, {row["observation"]["artifact"]["path"]})
                 with self.assertRaisesRegex(ValueError, rf"^{case_id}:{expected_guard}$"):
                     validate_model(changed)
+
+    def test_negative_extra_session_output_row_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        row = next(item for item in changed["report"]["rows"] if item["id"] == "SL-C01")
+        capture = _pointer(changed["owners"]["SL"], row["observation"]["pointer"])
+        output = json.loads(capture["result"]["stdout"]["text"])
+
+        def add_duplicate_rows(value):
+            if isinstance(value, list) and value and all(isinstance(item, dict) for item in value):
+                value.append(copy.deepcopy(value[0]))
+                return True
+            if isinstance(value, dict):
+                return any(add_duplicate_rows(item) for item in value.values())
+            return False
+
+        self.assertTrue(add_duplicate_rows(output))
+        capture["result"]["stdout"]["text"] = json.dumps(output, ensure_ascii=False, separators=(",", ":"))
+        data = capture["result"]["stdout"]["text"].encode("utf-8")
+        capture["result"]["stdout"]["bytes"] = len(data)
+        capture["result"]["stdout"]["sha256"] = _sha(data)
+        _mark_semantic_failure(changed)
+        _repair_bundle(changed, {row["observation"]["artifact"]["path"]})
+        with self.assertRaisesRegex(ValueError, r"^SL-C01:OPTB04\.SESSION_RESULT$"):
+            validate_model(changed)
+
+    def test_negative_reordered_auth_output_rows_are_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        row = next(item for item in changed["report"]["rows"] if item["id"] == "AU-C01")
+        capture = _pointer(changed["owners"]["AU"], row["observation"]["pointer"])
+        output = json.loads(capture["result"]["stdout"]["text"])
+
+        def reverse_rows(value):
+            if isinstance(value, list) and len(value) >= 2 and all(isinstance(item, dict) for item in value):
+                value[0], value[-1] = value[-1], value[0]
+                return True
+            if isinstance(value, dict):
+                return any(reverse_rows(item) for item in value.values())
+            return False
+
+        self.assertTrue(reverse_rows(output))
+        capture["result"]["stdout"]["text"] = json.dumps(output, ensure_ascii=False, separators=(",", ":"))
+        data = capture["result"]["stdout"]["text"].encode("utf-8")
+        capture["result"]["stdout"]["bytes"] = len(data)
+        capture["result"]["stdout"]["sha256"] = _sha(data)
+        _mark_semantic_failure(changed)
+        _repair_bundle(changed, {row["observation"]["artifact"]["path"]})
+        with self.assertRaisesRegex(ValueError, r"^AU-C01:OPTB04\.AUTH_RESULT$"):
+            validate_model(changed)
+
+    def test_negative_stats_summary_value_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        row = next(item for item in changed["report"]["rows"] if item["id"] == "ST-LIMIT-DEFAULT-PROBE")
+        capture = _pointer(changed["owners"]["ST"], row["observation"]["pointer"])
+        output = capture["result"]["stdout"]["text"]
+        number = re.search(r"\b\d+\b", output)
+        self.assertIsNotNone(number)
+        replacement = str(int(number.group()) + 1)
+        capture["result"]["stdout"]["text"] = output[: number.start()] + replacement + output[number.end() :]
+        data = capture["result"]["stdout"]["text"].encode("utf-8")
+        capture["result"]["stdout"]["bytes"] = len(data)
+        capture["result"]["stdout"]["sha256"] = _sha(data)
+        _mark_semantic_failure(changed)
+        _repair_bundle(changed, {row["observation"]["artifact"]["path"]})
+        with self.assertRaisesRegex(ValueError, r"^ST-LIMIT-DEFAULT-PROBE:OPTB04\.STATS_ARITHMETIC$"):
+            validate_model(changed)
 
     def test_negative_default_limit_change_is_rejected(self):
         changed = copy.deepcopy(self.bundle)
@@ -1281,6 +1948,14 @@ class ReadonlyOptionBundleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, r"^SL:OPTB05\.AUDIT$"):
             validate_model(changed)
 
+    def test_negative_false_support_readiness_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        operation = next(item for item in changed["supplement"]["supporting_operations"] if item["kind"] == "support_http" and item["request"]["method"] == "GET" and item["request"]["path"] == "/api/info" and item["response"]["status"] == 200 and item["outcome_policy"]["kind"] == "bounded startup readiness")
+        operation["response"]["status"] = 503
+        _repair_bundle(changed, {changed["_supplement_path"]})
+        with self.assertRaisesRegex(ValueError, r"^.+:OPTB05\.LIFECYCLE$"):
+            validate_model(changed)
+
     def test_negative_standalone_support_server_phase_order_is_rejected(self):
         changed = copy.deepcopy(self.bundle)
         operations = changed["supplement"]["supporting_operations"]
@@ -1300,11 +1975,101 @@ class ReadonlyOptionBundleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, r"^MO#actualproxy401:OPTB06\.ACCEPTANCE$"):
             validate_model(changed)
 
+    def test_negative_atom_evidence_pointer_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        atom = next(atom for record in changed["coverage"]["records"] for variant in record["variants"] for atom in variant["atoms"] if atom["evidence"] and atom["evidence"][0]["planned_case_id"] is not None)
+        atom["evidence"][0]["observation"]["pointer"] = "/captures/invalid"
+        _repair_bundle(changed, {changed["report"]["inputs"]["coverage"]["path"]})
+        with self.assertRaisesRegex(ValueError, rf"^{atom['id']}:OPTB01\.VARIANT_MAP$"):
+            validate_model(changed)
+
+    def test_negative_atom_unrelated_valid_observation_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        atom = next(atom for record in changed["coverage"]["records"] for variant in record["variants"] for atom in variant["atoms"] if atom["evidence"] and atom["evidence"][0]["planned_case_id"] is not None)
+        evidence = atom["evidence"][0]
+        current = evidence["planned_case_id"]
+        owner = next(row["owner"] for row in changed["plan"]["cases"] if row["id"] == current)
+        evidence["planned_case_id"] = next(row["id"] for row in changed["plan"]["cases"] if row["owner"] == owner and row["id"] != current)
+        _repair_bundle(changed, {changed["report"]["inputs"]["coverage"]["path"]})
+        with self.assertRaisesRegex(ValueError, rf"^{atom['id']}:OPTB01\.VARIANT_MAP$"):
+            validate_model(changed)
+
     def test_negative_predicate_reuse_binding_mismatch_is_rejected(self):
         changed = copy.deepcopy(self.bundle)
         predicate = next(item for item in changed["supplement"]["predicate_contracts"] if item["id"] == "remaining:cli:auth/list:param:format#variant-1#atom-0")
         predicate["required_observations"][0]["accepted_binding_id"] = "auth-list-conflict"
         with self.assertRaisesRegex(ValueError, r"^remaining:cli:auth/list:param:format#variant-1#atom-0:OPTB01\.REUSE_SCOPE$"):
+            validate_model(changed)
+
+    def test_negative_planned_reuse_dual_binding_mismatch_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        predicate = next(item for item in changed["supplement"]["predicate_contracts"] if any(observation["planned_case_id"] is not None and observation["accepted_binding_id"] is not None for observation in item["required_observations"]))
+        observation = next(item for item in predicate["required_observations"] if item["planned_case_id"] is not None and item["accepted_binding_id"] is not None)
+        observation["accepted_binding_id"] = "unrelated-binding-id"
+        _repair_bundle(changed, {changed["_supplement_path"]})
+        with self.assertRaisesRegex(ValueError, rf"^{re.escape(predicate['id'])}:OPTB01\.REUSE_SCOPE$"):
+            validate_model(changed)
+
+    def test_negative_predicate_expected_fact_mismatch_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        predicate = next(item for item in changed["supplement"]["predicate_contracts"] if item["id"] == "MO#actualproxy401")
+        key = next(iter(predicate["expected"]))
+        predicate["expected"][key] = "not the observed public fact"
+        _repair_bundle(changed, {changed["_supplement_path"]})
+        with self.assertRaisesRegex(ValueError, r"^MO#actualproxy401:OPTB06\.ACCEPTANCE$"):
+            validate_model(changed)
+
+    def test_negative_unmatched_u_receipt_query_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        literal_by_id = {case["id"]: case for slice_record in changed["literal_slices"]["slices"] for case in slice_record["cases"]}
+        row = next(item for item in changed["report"]["rows"] if item["disposition"] == "execute" and literal_by_id[item["id"]]["expected_selection"] == "U")
+        request = next(item for item in changed["supplement"]["request_contracts"] if item["selection"] == "U" and item["evidence_mode"] == "wire_receipts" and row["id"] in item["capture_ids"])
+        capture = _pointer(changed["owners"][row["owner"]], row["observation"]["pointer"])
+        receipt = capture["selection_evidence"]["proxy_receipts"][0]
+        receipt["path"] += "&uncontracted=1"
+        _mark_semantic_failure(changed)
+        _repair_bundle(changed, {row["observation"]["artifact"]["path"]})
+        with self.assertRaisesRegex(ValueError, rf"^{request['id']}:OPTB02\.CONNECTION_STATUS$"):
+            validate_model(changed)
+
+    def test_negative_target_signal_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        row = next(item for item in changed["report"]["rows"] if item["disposition"] == "execute")
+        capture = _pointer(changed["owners"][row["owner"]], row["observation"]["pointer"])
+        capture["result"]["signal"] = 15
+        _mark_semantic_failure(changed)
+        _repair_bundle(changed, {row["observation"]["artifact"]["path"]})
+        with self.assertRaisesRegex(ValueError, rf"^{row['id']}:OPTB05\.LIFECYCLE$"):
+            validate_model(changed)
+
+    def test_negative_target_duration_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        row = next(item for item in changed["report"]["rows"] if item["disposition"] == "execute")
+        capture = _pointer(changed["owners"][row["owner"]], row["observation"]["pointer"])
+        capture["result"]["elapsed_seconds"] = -1
+        _mark_semantic_failure(changed)
+        _repair_bundle(changed, {row["observation"]["artifact"]["path"]})
+        with self.assertRaisesRegex(ValueError, rf"^{row['id']}:OPTB05\.CLOCK$"):
+            validate_model(changed)
+
+    def test_negative_stats_clock_reversal_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        phase = changed["supplement"]["phase_contract"]
+        base_after = [
+            _pointer(changed["owners"]["ST"], next(row for row in changed["report"]["rows"] if row["id"] == case_id)["observation"]["pointer"])["after_snapshot"]["at"]
+            for case_id in phase["base_capture_ids"]
+        ]
+        phase["probe_import_completed"]["value"] = min(base_after) - 1
+        _repair_bundle(changed, {changed["_supplement_path"]})
+        with self.assertRaisesRegex(ValueError, r"^ST:OPTB04\.PHASE_ORDER$"):
+            validate_model(changed)
+
+    def test_negative_private_child_parent_generation_is_rejected(self):
+        changed = copy.deepcopy(self.bundle)
+        correlation = next(item for item in changed["supplement"]["process_correlations"] if item["role"] == "private_child" and item["capture_id"] == "SL-C02")
+        correlation["parent_host"]["start_identity"] = "unrelated-parent-generation"
+        _repair_bundle(changed, {changed["_supplement_path"]})
+        with self.assertRaisesRegex(ValueError, r"^SL-C02:OPTB02\.SELECTION$"):
             validate_model(changed)
 
     def test_negative_refused_reuse_scope_mutation_is_rejected(self):

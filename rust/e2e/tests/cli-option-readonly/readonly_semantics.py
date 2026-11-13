@@ -85,13 +85,9 @@ def _check_sessions(case_id, text, capture, slices, projections, oracles, failed
     if not isinstance(text, str):
         failed(case_id, "OPTB04.SESSION_RESULT")
         return
-    for row in expected:
-        title = _normalized_title(row.get("title"))
-        updated = _format_updated(row.get("updated"))
-        line = "\t".join((row.get("id", ""), title, updated))
-        if line not in text.splitlines():
-            failed(case_id, "OPTB04.SESSION_RESULT")
-            return
+    expected_text = "".join("\t".join((row.get("id", ""), _normalized_title(row.get("title")), _format_updated(row.get("updated")))) + "\n" for row in expected)
+    if text != expected_text:
+        failed(case_id, "OPTB04.SESSION_RESULT")
 
 
 def _check_auth(case_id, text, capture, slices, projections, failed):
@@ -128,8 +124,6 @@ def _check_stats(case_id, text, capture, slices, canonical, failed):
         return
     argv = slices.get(case_id, {}).get("complete_argv", [])
     options = _options(argv)
-    if _repeated_option(argv, "days") or _repeated_option(argv, "limit"):
-        return
     exit_code = capture.get("result", {}).get("exit")
     if exit_code != 0:
         return
@@ -305,6 +299,8 @@ def _check_stats_text(case_id, text, expected, options, failed):
         calendar = _render_calendar(expected["activity"], expected["_from_ms"], expected["_to_ms"])
         if calendar not in text:
             failed(case_id, "OPTB04.STATS_ARITHMETIC")
+        if not _stats_summary_matches(text, expected):
+            failed(case_id, "OPTB04.STATS_ARITHMETIC")
         return
     expected_sections = []
     if options.get("cost") or options.get("full"):
@@ -336,6 +332,10 @@ def _check_stats_text(case_id, text, expected, options, failed):
         expected_rows = expected["tools"]["usage"][:expected["_limit"]]
         if section is None or not _tool_rows_match(section, expected_rows):
             failed(case_id, "OPTB04.STATS_ARITHMETIC")
+        finished = expected["tools"]["totals"]["succeeded"] + expected["tools"]["totals"]["failed"]
+        unfinished = expected["tools"]["totals"]["unfinished"]
+        if f"{finished} finished calls · {unfinished} unfinished" not in text:
+            failed(case_id, "OPTB04.STATS_ARITHMETIC")
         remainder = len(expected["tools"]["usage"]) - len(expected_rows)
         if remainder and f"+{remainder} more tool" not in text:
             failed(case_id, "OPTB04.DEFAULT_LIMIT")
@@ -359,27 +359,44 @@ def _text_field_matches(section, label, expected):
 
 
 def _model_rows_match(section, expected):
-    lines = {line.split()[0]: line.split() for line in section.splitlines() if line.split() and line.split()[0].startswith("stats/")}
+    actual_rows = [line.split() for line in section.splitlines() if line.split() and line.split()[0].startswith("stats/")]
+    expected_rows = []
     for row in expected:
         model = "stats/" + row["model"]["id"]
-        fields = lines.get(model)
         tokens = row["tokens"]
         total_tokens = sum(tokens[key] for key in ("input", "output", "reasoning")) + tokens["cache"]["read"] + tokens["cache"]["write"]
-        if fields is None or fields[1:] != [str(total_tokens), str(row["steps"]), f"${row['cost']:.2f}"]:
-            return False
-    return len(lines) == len(expected)
+        expected_rows.append([model, str(total_tokens), str(row["steps"]), f"${row['cost']:.2f}"])
+    return actual_rows == expected_rows
 
 
 def _tool_rows_match(section, expected):
-    lines = {line.split()[0]: line.split() for line in section.splitlines() if line.split() and line.split()[0][0].isalpha() and not line.split()[0].startswith("tool")}
+    actual_rows = []
+    for line in section.splitlines():
+        fields = line.split()
+        if not fields or fields[0] == "tool" or fields[0].startswith("+") or fields[0][0].isdigit():
+            continue
+        actual_rows.append(fields)
+    expected_rows = []
     for row in expected:
-        fields = lines.get(row["name"])
         finished = row["succeeded"] + row["failed"]
         percent = "-" if finished == 0 else "0.00%" if row["failed"] == 0 else f"{row['failed'] * 100 / finished:.1f}%"
         duration = "-" if row.get("durationP50") is None else f"{row['durationP50']:g}ms"
-        if fields is None or fields[1:] != [str(row["calls"]), percent, duration]:
-            return False
-    return len(lines) == len(expected)
+        expected_rows.append([row["name"], str(row["calls"]), percent, duration])
+    return actual_rows == expected_rows
+
+
+def _stats_summary_matches(text, expected):
+    tokens = expected["tokens"]
+    total_tokens = sum(tokens[key] for key in ("input", "output", "reasoning")) + tokens["cache"]["read"] + tokens["cache"]["write"]
+    finished = expected["tools"]["totals"]["succeeded"] + expected["tools"]["totals"]["failed"]
+    success = 0 if not finished else expected["tools"]["totals"]["succeeded"] * 100 / finished
+    expected_lines = (
+        f"{expected['sessions']} sessions",
+        f"{expected['prompts']} prompts · {expected['steps']} steps · {total_tokens} tokens",
+        f"{success:.1f}% tool success · {expected['activeDays']} active days · best streak {expected['streak']} days",
+    )
+    actual_lines = text.splitlines()
+    return all(line in actual_lines for line in expected_lines)
 
 
 def _render_calendar(activity, from_ms, to_ms):
@@ -434,17 +451,6 @@ def _render_calendar(activity, from_ms, to_ms):
     return "\n".join(lines)
 
 
-def _repeated_option(argv, option):
-    if not isinstance(argv, list):
-        return False
-    try:
-        start = argv.index("stats") + 1
-    except ValueError:
-        start = 0
-    count = sum(word == "--" + option or word.startswith("--" + option + "=") for word in argv[start:])
-    return count > 1
-
-
 def _options(argv):
     options = {}
     if not isinstance(argv, list):
@@ -476,7 +482,7 @@ def _options(argv):
             elif word.startswith("--" + key + "="):
                 values.append(word.split("=", 1)[1])
             index += 1
-        if len(values) == 1 or key == "year" and values:
+        if values:
             if key in ("days", "year", "limit") and values[0] is not None:
                 try:
                     options[key] = int(values[0])
