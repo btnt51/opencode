@@ -148,3 +148,11 @@ r12 завершился0tests/NameError локального lookup. [Факт�
 Reviewer подтвердил хеши проверенной пары и r15 log, но вернул5P2: полное связывание atom evidence/predicate evaluation; exact table/repeated-scalar/summary semantics; полный учёт U receipts/query keys и private exec generation; temporal import/probe ordering; target timing/signals и normal support HTTP/readiness. Archive byte/type/privacy замечание устранено. Нового Root-artifact defect не подтверждено. Reviewer ничего не запускал и не изменял.
 
 Raw review/line numbers сохранены только у Root/аналитика, clean authors получили [парный public v1.0.14](rust-m0r1-option-readonly-tester-amendment-v114.md) с observable counterexamples/guards. Main и helper вернули планы, Root одобрил запись в disjoint C main/helper files. Все43 исходных diagnostics обязательны, добавляются новые содержательные негативы. Helper остаётся AST-only; main execution HOLD до Root stable-helper-SHA/GO. Sanitized operator window16 будет активирован после готовности обоих. Actual43PASS не объявляется полной qualification; final23rowpromotions и M0.29 acceptance не выполнены.
+
+
+### v1.0.14 preparation checkpoint
+
+- Helper correction complete, AST PASS, SHA256 `54abbd406381dbab1e7f3cd74d44548ad0d117047a9e2f021df20ad3cf21738c`; no behavioral execution against this revision yet.
+- Main correction in progress; first saved evidence-join changes AST PASS. Unit window16 remains on HOLD until final main source and explicit Root execution GO.
+- [Frozen input/archive audit v1.0.14](evidence/rust-m0r1-option-readonly/final-input-audit-v114.json): PASS, 58 unique Ref artifacts, 3424 Ref claims, 25 exact regular-file archive members, 115 failed setup overrides preserved without readiness credit.
+- No 23-record promotion; M0 remains28/65, matrix846 accepted/123 missing/969 total. Full M0 precedes M2, M3 and M4.
