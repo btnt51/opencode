@@ -1,0 +1,659 @@
+{
+  "version": 1,
+  "task": "M0.29.r02.Q-connect-error",
+  "attempt": 2,
+  "status": "ready_for_review",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "input_source_map": {
+    "path": "specs/rust-m0r1-option-auth-mcp-source-map.json",
+    "sha256": "9f82d4dfb9140b7d682beaff6df292125e34c6002d7b9f1768f805fa9ea4a324"
+  },
+  "case_plan": {
+    "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/case-plan.json",
+    "sha256": "2ed77f96b18e81cb42aacd8ea887e39ae4d76defb9d967c2c50d20c296f98986"
+  },
+  "fixtures": {
+    "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/fixtures.json",
+    "sha256": "bc43f7874f01f9b399c29b737497d32dcf76574cae83ac201ab156dc4cdfa943"
+  },
+  "sources": {
+    "env": {
+      "path": "rust/target/v2-baseline/packages/cli/src/env.ts",
+      "sha256": "04055e533068daff42c6373266042de7b30831e367e5617837c474828fac53db",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "password lines10–13 primary then Config.orElse fallback"
+    },
+    "connection": {
+      "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+      "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "resolve lines21–50; connectError lines86–100"
+    },
+    "client": {
+      "path": "rust/target/v2-baseline/packages/client/src/promise/generated/client.ts",
+      "sha256": "728ce2636cf0a64f2dd24167dc94a934c43266f4181b832a63f811e7da156987",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "prepare/execute/responseError/request lines291–352; json/declared lines2183–2220"
+    },
+    "client_error": {
+      "path": "rust/target/v2-baseline/packages/client/src/promise/generated/client-error.ts",
+      "sha256": "1c02bcfc01072693c43e71cc53c8dcca5d8d75327e09099cac9b37a0317ace2d",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "ClientError.reason"
+    },
+    "client_types": {
+      "path": "rust/target/v2-baseline/packages/client/src/promise/generated/types.ts",
+      "sha256": "738e6b6a7064aa1badfcca41a5692df21bfdd6a46701cc18113117c39cca51e1",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "isUnauthorizedError lines2477–2480"
+    },
+    "server_process": {
+      "path": "rust/target/v2-baseline/packages/server/src/process.ts",
+      "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "dispatch lines178–194; unauthorized lines198–203"
+    },
+    "service_config": {
+      "path": "rust/target/v2-baseline/packages/cli/src/services/service-config.ts",
+      "sha256": "9fc7e6cf6541b030846db5f3a215ff320835dcae107deea8236e0f7f1f7dc2be",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "options command serve --service lines103–116"
+    },
+    "cli_server_process": {
+      "path": "rust/target/v2-baseline/packages/cli/src/server-process.ts",
+      "sha256": "4d6cfc459c379010eef4e6d01ac819a3db22333f0e13487aabe42fc7d436f017",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "import @opencode/server/process and start lines71–98"
+    },
+    "login": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/login.ts",
+      "sha256": "2ea8b51eb7057c862cef55b10fe0e76f2dc6dfc477c06fc0bccf8626d726b95b",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "intro before createClient lines48–60"
+    },
+    "logout": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/logout.ts",
+      "sha256": "2e98e96f288a31c49353fb031d5f36b5273b11e3a08912defd3efd8cdec58e6e",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "intro before createClient; remove afterwards"
+    },
+    "switch": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/switch.ts",
+      "sha256": "c5d66400471f6e3385554454a737412b876e817b35bd314879c0b2a9f9fdf475",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "intro before createClient; activate afterwards"
+    },
+    "prompt": {
+      "path": "rust/target/v2-baseline/packages/cli/src/ui/prompt.ts",
+      "sha256": "6c5834399da6984642f7fc32df11cd219bb73e15522d36a691bb48f792b34e1c",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "handlePromptErrors catches, logs error/outro, exitCode1"
+    },
+    "error_message": {
+      "path": "rust/target/v2-baseline/packages/cli/src/util/error.ts",
+      "sha256": "88bc380f129d7f24e198aaf67337de7cee2e55e978b7efce7e1cc34bb6819deb",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "errorMessage extracts Error.message"
+    },
+    "shared": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/shared.ts",
+      "sha256": "aae33650526ac8b2442f99a7a3fb2eeb9c06da3a945fb3122cf545d90b6cf064",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "createClient awaits ServerConnection.resolve"
+    }
+  },
+  "archive": {
+    "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+    "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+    "member": "m0r1-auth-runtime-v15-r4.report.json",
+    "member_sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+    "qualification": {
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+    }
+  },
+  "historical_observations": [
+    {
+      "case_id": "E01",
+      "pointer": "/cases/82/steps/0",
+      "argv": [
+        "auth",
+        "list",
+        "--server",
+        "http://127.0.0.1:49375",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "signal": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "50bb07f055a6170876f9c32e4e9240c23ee5161615761797e49c448b1ac4e007",
+      "recorded_error_text": "Server at http://127.0.0.1:49375 did not provide a compatible V2 health response\n",
+      "captured_files_unchanged": true,
+      "scope": "Actual historical auth-list connection outcome; its stderr rendering is NOT login/logout/switch stdout rendering."
+    },
+    {
+      "case_id": "E02",
+      "pointer": "/cases/83/steps/0",
+      "argv": [
+        "auth",
+        "list",
+        "--server",
+        "http://127.0.0.1:49375",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "signal": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "50bb07f055a6170876f9c32e4e9240c23ee5161615761797e49c448b1ac4e007",
+      "recorded_error_text": "Server at http://127.0.0.1:49375 did not provide a compatible V2 health response\n",
+      "captured_files_unchanged": true,
+      "scope": "Actual historical auth-list connection outcome; its stderr rendering is NOT login/logout/switch stdout rendering."
+    },
+    {
+      "case_id": "E02",
+      "pointer": "/cases/83/steps/1",
+      "argv": [
+        "auth",
+        "list",
+        "--server",
+        "http://127.0.0.1:49375",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "signal": null,
+      "stdout_sha256": "ad3115b7351fc3ab55bf425c04d8228fa310632c9557a45a42f7c4d170d1978e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "recorded_error_text": null,
+      "captured_files_unchanged": true,
+      "scope": "Actual historical auth-list connection outcome; its stderr rendering is NOT login/logout/switch stdout rendering."
+    },
+    {
+      "case_id": "E03",
+      "pointer": "/cases/84/steps/0",
+      "argv": [
+        "auth",
+        "list",
+        "--server",
+        "http://127.0.0.1:49379",
+        "--format",
+        "json"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "signal": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "fb29021ebf9b514978221f7aaccc80953185ad48bc38c294faa94f6f3d4185d2",
+      "recorded_error_text": "Could not reach server at http://127.0.0.1:49379\n",
+      "captured_files_unchanged": true,
+      "scope": "Actual historical auth-list connection outcome; its stderr rendering is NOT login/logout/switch stdout rendering."
+    }
+  ],
+  "renderer_observation": {
+    "case_id": "N01",
+    "pointer": "/cases/24/steps/0",
+    "exit_code": 1,
+    "stdout_error_and_Failed": true,
+    "stderr_empty": true,
+    "scope": "Related handlePromptErrors path only; different trigger and no exactnewoutput claim."
+  },
+  "case_contracts": [
+    {
+      "case_id": "auth-login-connection-empty-server",
+      "kind": "K+related_N",
+      "source_refs": [
+        "env",
+        "connection",
+        "client",
+        "client_error",
+        "client_types",
+        "server_process",
+        "service_config",
+        "cli_server_process",
+        "login",
+        "logout",
+        "switch",
+        "prompt",
+        "error_message",
+        "shared"
+      ],
+      "server_value": "",
+      "connection_profile": "empty_url",
+      "condition": {
+        "fixture_pointer": "/reset_recipes/4",
+        "source_precondition": "Explicit empty string retained, so resolve takes explicit branch rather than managed fallback"
+      },
+      "chain": [
+        "prepare new URL(empty) throws before health fetch",
+        "execute wraps failure as ClientError Transport",
+        "connectError returns reachability diagnostic"
+      ],
+      "expected_message": "Could not reach server at ",
+      "stdout": {
+        "intro": "Connect an integration",
+        "error": "Could not reach server at ",
+        "outro": "Failed",
+        "format": "handlePromptErrors/@clack rendering; semantic text, no new exactbytecapture"
+      },
+      "stderr": "No fatal cause from caught auth error; controlled profile expects empty stderr. Not a claim about arbitrary startup failures.",
+      "exit": 1,
+      "effects": "createClient fails before later integration/authentication/credential mutation; selected/unselected account mutation is not invoked by this action. Service/HTTP/startup activities are not globally denied.",
+      "historical_support": [
+        "E03:related Transport branch only",
+        "N01:related renderer only"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "new_runtime_observed": false
+    },
+    {
+      "case_id": "auth-login-connection-refused",
+      "kind": "K+related_N",
+      "source_refs": [
+        "env",
+        "connection",
+        "client",
+        "client_error",
+        "client_types",
+        "server_process",
+        "service_config",
+        "cli_server_process",
+        "login",
+        "logout",
+        "switch",
+        "prompt",
+        "error_message",
+        "shared"
+      ],
+      "server_value": "http://127.0.0.1:51035",
+      "connection_profile": "refused",
+      "condition": {
+        "fixture_pointer": "/reset_recipes/8",
+        "precondition": "Declared refused endpoint/no listener must hold; no new verification of this literal port is claimed."
+      },
+      "chain": [
+        "under refused-endpoint precondition fetch rejects",
+        "execute wraps as ClientError Transport",
+        "connectError returns reachability diagnostic"
+      ],
+      "expected_message": "Could not reach server at http://127.0.0.1:51035",
+      "stdout": {
+        "intro": "Connect an integration",
+        "error": "Could not reach server at http://127.0.0.1:51035",
+        "outro": "Failed",
+        "format": "handlePromptErrors/@clack rendering; semantic text, no new exactbytecapture"
+      },
+      "stderr": "No fatal cause from caught auth error; controlled profile expects empty stderr. Not a claim about arbitrary startup failures.",
+      "exit": 1,
+      "effects": "createClient fails before later integration/authentication/credential mutation; selected/unselected account mutation is not invoked by this action. Service/HTTP/startup activities are not globally denied.",
+      "historical_support": [
+        "E03"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "new_runtime_observed": false
+    },
+    {
+      "case_id": "auth-login-connection-unauthorized",
+      "kind": "K+related_N",
+      "source_refs": [
+        "env",
+        "connection",
+        "client",
+        "client_error",
+        "client_types",
+        "server_process",
+        "service_config",
+        "cli_server_process",
+        "login",
+        "logout",
+        "switch",
+        "prompt",
+        "error_message",
+        "shared"
+      ],
+      "server_value": "http://127.0.0.1:51036",
+      "connection_profile": "wrong_password",
+      "condition": {
+        "fixture_pointer": "/reset_recipes/9",
+        "server_launch": "service start -> selfCommand serve --service -> server/process.start",
+        "primary_password_differs_from_fixture_password": true,
+        "fallback_password_matches_fixture_password": true,
+        "password_precedence": "Env.password chooses present OPENCODE_PASSWORD; Config.orElse fallback is not used for a present nonempty string",
+        "credential_values_published": false,
+        "profile": "managed process-server empty nonJSON401, not arbitrary structuredJSONUnauthorized responder"
+      },
+      "chain": [
+        "managed dispatch denies incorrect Basic credential with empty401",
+        "declared401 responseError attempts JSON decode",
+        "json rejects nonJSON body as ClientError UnsupportedContentType",
+        "connectError falls through to incompatible V2 health diagnostic"
+      ],
+      "expected_message": "Server at http://127.0.0.1:51036 did not provide a compatible V2 health response",
+      "stdout": {
+        "intro": "Connect an integration",
+        "error": "Server at http://127.0.0.1:51036 did not provide a compatible V2 health response",
+        "outro": "Failed",
+        "format": "handlePromptErrors/@clack rendering; semantic text, no new exactbytecapture"
+      },
+      "stderr": "No fatal cause from caught auth error; controlled profile expects empty stderr. Not a claim about arbitrary startup failures.",
+      "exit": 1,
+      "effects": "createClient fails before later integration/authentication/credential mutation; selected/unselected account mutation is not invoked by this action. Service/HTTP/startup activities are not globally denied.",
+      "historical_support": [
+        "E01",
+        "E02"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "new_runtime_observed": false
+    },
+    {
+      "case_id": "auth-logout-connection-empty-server",
+      "kind": "K+related_N",
+      "source_refs": [
+        "env",
+        "connection",
+        "client",
+        "client_error",
+        "client_types",
+        "server_process",
+        "service_config",
+        "cli_server_process",
+        "login",
+        "logout",
+        "switch",
+        "prompt",
+        "error_message",
+        "shared"
+      ],
+      "server_value": "",
+      "connection_profile": "empty_url",
+      "condition": {
+        "fixture_pointer": "/reset_recipes/14",
+        "source_precondition": "Explicit empty string retained, so resolve takes explicit branch rather than managed fallback"
+      },
+      "chain": [
+        "prepare new URL(empty) throws before health fetch",
+        "execute wraps failure as ClientError Transport",
+        "connectError returns reachability diagnostic"
+      ],
+      "expected_message": "Could not reach server at ",
+      "stdout": {
+        "intro": "Log out of an account",
+        "error": "Could not reach server at ",
+        "outro": "Failed",
+        "format": "handlePromptErrors/@clack rendering; semantic text, no new exactbytecapture"
+      },
+      "stderr": "No fatal cause from caught auth error; controlled profile expects empty stderr. Not a claim about arbitrary startup failures.",
+      "exit": 1,
+      "effects": "createClient fails before later integration/authentication/credential mutation; selected/unselected account mutation is not invoked by this action. Service/HTTP/startup activities are not globally denied.",
+      "historical_support": [
+        "E03:related Transport branch only",
+        "N01:related renderer only"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "new_runtime_observed": false
+    },
+    {
+      "case_id": "auth-logout-connection-refused",
+      "kind": "K+related_N",
+      "source_refs": [
+        "env",
+        "connection",
+        "client",
+        "client_error",
+        "client_types",
+        "server_process",
+        "service_config",
+        "cli_server_process",
+        "login",
+        "logout",
+        "switch",
+        "prompt",
+        "error_message",
+        "shared"
+      ],
+      "server_value": "http://127.0.0.1:51075",
+      "connection_profile": "refused",
+      "condition": {
+        "fixture_pointer": "/reset_recipes/18",
+        "precondition": "Declared refused endpoint/no listener must hold; no new verification of this literal port is claimed."
+      },
+      "chain": [
+        "under refused-endpoint precondition fetch rejects",
+        "execute wraps as ClientError Transport",
+        "connectError returns reachability diagnostic"
+      ],
+      "expected_message": "Could not reach server at http://127.0.0.1:51075",
+      "stdout": {
+        "intro": "Log out of an account",
+        "error": "Could not reach server at http://127.0.0.1:51075",
+        "outro": "Failed",
+        "format": "handlePromptErrors/@clack rendering; semantic text, no new exactbytecapture"
+      },
+      "stderr": "No fatal cause from caught auth error; controlled profile expects empty stderr. Not a claim about arbitrary startup failures.",
+      "exit": 1,
+      "effects": "createClient fails before later integration/authentication/credential mutation; selected/unselected account mutation is not invoked by this action. Service/HTTP/startup activities are not globally denied.",
+      "historical_support": [
+        "E03"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "new_runtime_observed": false
+    },
+    {
+      "case_id": "auth-logout-connection-unauthorized",
+      "kind": "K+related_N",
+      "source_refs": [
+        "env",
+        "connection",
+        "client",
+        "client_error",
+        "client_types",
+        "server_process",
+        "service_config",
+        "cli_server_process",
+        "login",
+        "logout",
+        "switch",
+        "prompt",
+        "error_message",
+        "shared"
+      ],
+      "server_value": "http://127.0.0.1:51076",
+      "connection_profile": "wrong_password",
+      "condition": {
+        "fixture_pointer": "/reset_recipes/19",
+        "server_launch": "service start -> selfCommand serve --service -> server/process.start",
+        "primary_password_differs_from_fixture_password": true,
+        "fallback_password_matches_fixture_password": true,
+        "password_precedence": "Env.password chooses present OPENCODE_PASSWORD; Config.orElse fallback is not used for a present nonempty string",
+        "credential_values_published": false,
+        "profile": "managed process-server empty nonJSON401, not arbitrary structuredJSONUnauthorized responder"
+      },
+      "chain": [
+        "managed dispatch denies incorrect Basic credential with empty401",
+        "declared401 responseError attempts JSON decode",
+        "json rejects nonJSON body as ClientError UnsupportedContentType",
+        "connectError falls through to incompatible V2 health diagnostic"
+      ],
+      "expected_message": "Server at http://127.0.0.1:51076 did not provide a compatible V2 health response",
+      "stdout": {
+        "intro": "Log out of an account",
+        "error": "Server at http://127.0.0.1:51076 did not provide a compatible V2 health response",
+        "outro": "Failed",
+        "format": "handlePromptErrors/@clack rendering; semantic text, no new exactbytecapture"
+      },
+      "stderr": "No fatal cause from caught auth error; controlled profile expects empty stderr. Not a claim about arbitrary startup failures.",
+      "exit": 1,
+      "effects": "createClient fails before later integration/authentication/credential mutation; selected/unselected account mutation is not invoked by this action. Service/HTTP/startup activities are not globally denied.",
+      "historical_support": [
+        "E01",
+        "E02"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "new_runtime_observed": false
+    },
+    {
+      "case_id": "auth-switch-connection-empty-server",
+      "kind": "K+related_N",
+      "source_refs": [
+        "env",
+        "connection",
+        "client",
+        "client_error",
+        "client_types",
+        "server_process",
+        "service_config",
+        "cli_server_process",
+        "login",
+        "logout",
+        "switch",
+        "prompt",
+        "error_message",
+        "shared"
+      ],
+      "server_value": "",
+      "connection_profile": "empty_url",
+      "condition": {
+        "fixture_pointer": "/reset_recipes/24",
+        "source_precondition": "Explicit empty string retained, so resolve takes explicit branch rather than managed fallback"
+      },
+      "chain": [
+        "prepare new URL(empty) throws before health fetch",
+        "execute wraps failure as ClientError Transport",
+        "connectError returns reachability diagnostic"
+      ],
+      "expected_message": "Could not reach server at ",
+      "stdout": {
+        "intro": "Switch account",
+        "error": "Could not reach server at ",
+        "outro": "Failed",
+        "format": "handlePromptErrors/@clack rendering; semantic text, no new exactbytecapture"
+      },
+      "stderr": "No fatal cause from caught auth error; controlled profile expects empty stderr. Not a claim about arbitrary startup failures.",
+      "exit": 1,
+      "effects": "createClient fails before later integration/authentication/credential mutation; selected/unselected account mutation is not invoked by this action. Service/HTTP/startup activities are not globally denied.",
+      "historical_support": [
+        "E03:related Transport branch only",
+        "N01:related renderer only"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "new_runtime_observed": false
+    },
+    {
+      "case_id": "auth-switch-connection-refused",
+      "kind": "K+related_N",
+      "source_refs": [
+        "env",
+        "connection",
+        "client",
+        "client_error",
+        "client_types",
+        "server_process",
+        "service_config",
+        "cli_server_process",
+        "login",
+        "logout",
+        "switch",
+        "prompt",
+        "error_message",
+        "shared"
+      ],
+      "server_value": "http://127.0.0.1:51115",
+      "connection_profile": "refused",
+      "condition": {
+        "fixture_pointer": "/reset_recipes/28",
+        "precondition": "Declared refused endpoint/no listener must hold; no new verification of this literal port is claimed."
+      },
+      "chain": [
+        "under refused-endpoint precondition fetch rejects",
+        "execute wraps as ClientError Transport",
+        "connectError returns reachability diagnostic"
+      ],
+      "expected_message": "Could not reach server at http://127.0.0.1:51115",
+      "stdout": {
+        "intro": "Switch account",
+        "error": "Could not reach server at http://127.0.0.1:51115",
+        "outro": "Failed",
+        "format": "handlePromptErrors/@clack rendering; semantic text, no new exactbytecapture"
+      },
+      "stderr": "No fatal cause from caught auth error; controlled profile expects empty stderr. Not a claim about arbitrary startup failures.",
+      "exit": 1,
+      "effects": "createClient fails before later integration/authentication/credential mutation; selected/unselected account mutation is not invoked by this action. Service/HTTP/startup activities are not globally denied.",
+      "historical_support": [
+        "E03"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "new_runtime_observed": false
+    },
+    {
+      "case_id": "auth-switch-connection-unauthorized",
+      "kind": "K+related_N",
+      "source_refs": [
+        "env",
+        "connection",
+        "client",
+        "client_error",
+        "client_types",
+        "server_process",
+        "service_config",
+        "cli_server_process",
+        "login",
+        "logout",
+        "switch",
+        "prompt",
+        "error_message",
+        "shared"
+      ],
+      "server_value": "http://127.0.0.1:51116",
+      "connection_profile": "wrong_password",
+      "condition": {
+        "fixture_pointer": "/reset_recipes/29",
+        "server_launch": "service start -> selfCommand serve --service -> server/process.start",
+        "primary_password_differs_from_fixture_password": true,
+        "fallback_password_matches_fixture_password": true,
+        "password_precedence": "Env.password chooses present OPENCODE_PASSWORD; Config.orElse fallback is not used for a present nonempty string",
+        "credential_values_published": false,
+        "profile": "managed process-server empty nonJSON401, not arbitrary structuredJSONUnauthorized responder"
+      },
+      "chain": [
+        "managed dispatch denies incorrect Basic credential with empty401",
+        "declared401 responseError attempts JSON decode",
+        "json rejects nonJSON body as ClientError UnsupportedContentType",
+        "connectError falls through to incompatible V2 health diagnostic"
+      ],
+      "expected_message": "Server at http://127.0.0.1:51116 did not provide a compatible V2 health response",
+      "stdout": {
+        "intro": "Switch account",
+        "error": "Server at http://127.0.0.1:51116 did not provide a compatible V2 health response",
+        "outro": "Failed",
+        "format": "handlePromptErrors/@clack rendering; semantic text, no new exactbytecapture"
+      },
+      "stderr": "No fatal cause from caught auth error; controlled profile expects empty stderr. Not a claim about arbitrary startup failures.",
+      "exit": 1,
+      "effects": "createClient fails before later integration/authentication/credential mutation; selected/unselected account mutation is not invoked by this action. Service/HTTP/startup activities are not globally denied.",
+      "historical_support": [
+        "E01",
+        "E02"
+      ],
+      "remaining_obligations_for_this_question": [],
+      "new_runtime_observed": false
+    }
+  ],
+  "limits": [
+    "Wire401 for current fixture is source-derived process response, not a newly captured wire status.",
+    "Structured JSON Unauthorized response has separate password-specific mapping, outside scoped managedprocess response profile.",
+    "Historical auth-list stderr is not reused as byte-identical auth mutation command output.",
+    "No claim that all CLI startup or network activity is absent; only specified health and mutation boundaries."
+  ],
+  "summary": {
+    "cases_resolved": 9,
+    "remaining_runtime_cases_after_overlay": 14,
+    "remaining_groups_after_overlay": 1,
+    "new_Original_executions": 0,
+    "parameter_promotions": 0,
+    "exact_reuse_count_unchanged": 8
+  }
+}

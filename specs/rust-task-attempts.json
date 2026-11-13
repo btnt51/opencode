@@ -414,6 +414,53 @@
           "ended_at": "2026-11-13T21:25:42.211030+00:00"
         }
       ]
+    },
+    "M0.29.r02.Q-connect-error": {
+      "budget_id": "M0.29.r02.Q-connect-error",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Independent nine connection-error outcomes after source triage and acceptedprompt/prefix/name; no previous resolution cycle.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-13T21:26:20.264440+00:00",
+          "scope": "Source+acceptedN for auth login/logout/switch emptyserver/refused/unauthorized. Preserve actual E01/E02 incompatibleV2health output; no guessed401 or newapp unlessconcretegap.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r1-option-auth-mcp/connect-error-resolution/mechanical-check1.json",
+              "sha256": "d8a6626b4eb266ef33af80edec5e02da914a507ac7358a12656df0997532f9bd"
+            }
+          ],
+          "ended_at": "2026-11-13T21:33:18.593619+00:00",
+          "reason": "fixture_password_precedence_check_failed",
+          "details": "Reader assumed both password variables wrong; actual primary OPENCODE_PASSWORD wrong, fallback OPENCODE_SERVER_PASSWORD matches server. Env.password uses primary then Config.orElse fallback. Original input unchanged."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-13T21:33:18.593711+00:00",
+          "scope": "Same9errorcases, account for actual primary-wrong/fallback-correct password precedence",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r1-option-auth-mcp/connect-error-resolution/mechanical-check2.json",
+              "sha256": "ffb3fee3a395b2005c28616d1fb599ce64e3214cf7ee391779038f0ee91d2e7e"
+            },
+            {
+              "path": "specs/evidence/rust-m0r1-option-auth-mcp/connect-error-resolution/review2.json",
+              "sha256": "785fe5d0cef1c6e3b5340582521d8d74821491b36d3d673f917216bd48e50046"
+            },
+            {
+              "path": "specs/rust-m0r1-option-auth-mcp-connect-error-resolution.json",
+              "sha256": "7fad65955c5042e1e493a86734e21a45855a36bb34ef3c55fdbe7b8c85b9604d"
+            }
+          ],
+          "ended_at": "2026-11-13T21:36:56.011091+00:00"
+        }
+      ]
     }
   }
 }
