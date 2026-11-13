@@ -177,6 +177,21 @@
         "auth-switch-connection-omitted"
       ],
       "scope": "ActualmanagedVswitchB withfullcredentialmembership preserved"
+    },
+    {
+      "resolution": {
+        "path": "specs/rust-m0r1-auth-route-switch-u-qualification.json",
+        "sha256": "7aa5b697603b812db28d481a0dfefa044e40538b761fd7c1f67bd996c3bf1e7a"
+      },
+      "review": {
+        "path": "specs/evidence/rust-m0r1-option-auth-mcp/switch-u/review1.json",
+        "sha256": "9dd2ace54e4b46d6bd8ff308392ae8d70d7f94dc14c6716604e793e373ca5a43"
+      },
+      "covered_case_ids": [
+        "auth-switch-connection-explicit-false",
+        "auth-switch-connection-negated"
+      ],
+      "scope": "Actualexplicitfalse UswitchB plusrelatednegation via establishedsourceequivalence"
     }
   ],
   "effective_open_questions": {
@@ -204,12 +219,8 @@
     "auth-switch-connection-standalone": [
       "Q-route"
     ],
-    "auth-switch-connection-explicit-false": [
-      "Q-route"
-    ],
-    "auth-switch-connection-negated": [
-      "Q-route"
-    ],
+    "auth-switch-connection-explicit-false": [],
+    "auth-switch-connection-negated": [],
     "auth-switch-connection-empty-server": [],
     "auth-switch-connection-missing-server": [],
     "auth-switch-connection-conflict": [],
@@ -271,18 +282,18 @@
     "cases": 80,
     "source_contract_no_new_run_proposed": 58,
     "accepted_exact_reuse": 8,
-    "runtime_question_cases": 3,
+    "runtime_question_cases": 1,
     "remaining_question_groups": 1,
-    "new_Original_executions": 7,
+    "new_Original_executions": 8,
     "parameter_promotions": 8,
-    "route_mutation_observation_groups": 2,
-    "accepted_new_observation_cases": 11,
-    "actual_new_target_cases": 7,
-    "source_equivalent_related_cases": 4,
+    "route_mutation_observation_groups": 1,
+    "accepted_new_observation_cases": 13,
+    "actual_new_target_cases": 8,
+    "source_equivalent_related_cases": 5,
     "execution_count_unit": "target CLI invocations; support server launches counted separately",
-    "support_original_server_launches": 24
+    "support_original_server_launches": 27
   },
-  "next": "Observe switch-U/private;3casequestions in2groups. No automaticparameterpromotion.",
+  "next": "Observe switch-private;1casequestion in1group remains. Then dedicated13authparametercoverage audit; no automaticpromotion.",
   "accepted_parameter_groups": [
     {
       "qualification": {
@@ -316,14 +327,6 @@
         "auth-switch-connection-standalone"
       ],
       "representative": "auth-switch-connection-standalone"
-    },
-    {
-      "id": "mutation-isolation-switch-U",
-      "covers": [
-        "auth-switch-connection-explicit-false",
-        "auth-switch-connection-negated"
-      ],
-      "representative": "auth-switch-connection-explicit-false"
     }
   ]
 }
