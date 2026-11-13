@@ -1,6 +1,6 @@
 # M0.27 — residual debug/config/environment reference
 
-Статус: шесть выбранных source-reference captures прошли; artifact replay и итоговое review ожидаются. M0.27 пока частично; M0:26/65 принято,39 остаётся.
+Статус: принят конечный source-reference профиль M0.27; replay PASS и итоговое review CLEAR. M0:27/65 принято,38 остаётся; следующая задача — M0.28.
 
 [Report](evidence/rust-m0r1-debug-residual/report.json), [bindings](evidence/rust-m0r1-debug-residual/bindings.json), [oracles](evidence/rust-m0r1-debug-residual/oracles.json), [cleanup audit](evidence/rust-m0r1-debug-residual/cleanup-audit.json).
 
@@ -10,4 +10,4 @@ D01/D02/F01/F02 принятые наблюдения сохранены из v1
 
 49 supporting operations,26 обязательных process mappings,70 independently sampled generations,2332 удалённых пути,7 отдельных launch instances с3 distinct повторно используемыми kernel network IDs. Service shutdown Original возвращает130 после SIGTERM; TUI shutdown0 в пределах0.54s. Sampling не исчерпывающий; строгая изоляция исходников от роли тестировщика не заявлена.
 
-Повторное исполнение принятых state P01–P23/debug reference/startup/root A/B/H02 не выполнялось: точные qualifications связаны в accepted-bindings. H01 failure не переименован в успех. Полный command/native/platform/crossproduct parity не заявлен; channel breadth остаётся M0.28, platform M0.36. После replay/review требуется согласовать семь matrix residuals, сохранив все969 IDs/operations/variants.
+Повторное исполнение принятых state P01–P23/debug reference/startup/root A/B/H02 не выполнялось: точные qualifications связаны в accepted-bindings. H01 failure не переименован в успех. Полный command/native/platform/crossproduct parity не заявлен; channel breadth остаётся M0.28, platform M0.36. Семь matrix residuals приняты; сохранены все969 IDs/operations/variants. Матрица838/131. [Qualification](rust-m0r1-debug-residual-qualification.json), [replay](evidence/rust-m0r1-debug-residual/replay-result.json), [review](evidence/rust-m0r1-debug-residual/final-review.md).
