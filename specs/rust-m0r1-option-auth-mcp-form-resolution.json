@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "task": "M0.29.r02.Q-form",
+  "attempt": 1,
+  "status": "ready_for_review",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "input_source_map": {
+    "path": "specs/rust-m0r1-option-auth-mcp-source-map.json",
+    "sha256": "9f82d4dfb9140b7d682beaff6df292125e34c6002d7b9f1768f805fa9ea4a324"
+  },
+  "case_id": "auth-login-answer-100",
+  "question_id": "Q-form",
+  "sources": {
+    "decl": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "baseline_path": "packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "ServerParams lines15–24; auth lines144–199; MCP lines200–239"
+    },
+    "param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/src/unstable/cli/Param.ts",
+      "sha256": "f22a6ff080b0eb0b08005fab67e37c89c87f2833c009bb9f7f71badcda270fef",
+      "version": "effect@4.0.0-rc.112",
+      "kind": "resolved_dependency_source",
+      "location": "keyValuePair lines873–887; parseOptionVariadic lines2968–3003"
+    },
+    "auth_form": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/form.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/auth/form.ts",
+      "sha256": "2f9ef1aa41f5f7c98f53d49d8b7ca10e97103f68ac3962d5b34e90de1ffc9007",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "answerForm lines12–52"
+    },
+    "form_validate": {
+      "path": "rust/target/v2-baseline/packages/tui/src/util/form.ts",
+      "sha256": "0c7f5e775338fb7c34eb3528994d748b64524af840d4ead564bf5eaedc95bb16",
+      "location": "formValidateValue lines72–100",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "input": {
+    "case_plan": {
+      "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/case-plan.json",
+      "sha256": "2ed77f96b18e81cb42aacd8ea887e39ae4d76defb9d967c2c50d20c296f98986"
+    },
+    "answer_occurrences": 100,
+    "first": "v=c000",
+    "last": "v=c099",
+    "fixture": {
+      "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/fixtures.json",
+      "sha256": "bc43f7874f01f9b399c29b737497d32dcf76574cae83ac201ab156dc4cdfa943"
+    },
+    "field_pointer": "/reset_recipes/37/profiles/1/files/3",
+    "field_file_sha256": "25931611cd6a043c5686d10088e6a91a4f0628184c8154c73eb380a05b958d53",
+    "fields": [
+      {
+        "key": "v",
+        "type": "string",
+        "required": true
+      }
+    ]
+  },
+  "contract": {
+    "count": "Flag.atMost(100), Param.parseOptionVariadic rejects count>100 before parsing handler input",
+    "order": "Ordered values are parsed in sequence; answerForm uses Map.set on each key then suppliedAnswer returns string unchanged",
+    "validation": "Required unconstrained string v accepts nonempty c099",
+    "derived_answer": {
+      "v": "c099"
+    },
+    "boundary101": "Reject count101; no new101run claimed"
+  },
+  "related_observation": {
+    "qualification": {
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+    },
+    "archive": {
+      "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+      "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3"
+    },
+    "member": "m0r1-auth-runtime-v15-r4.report.json",
+    "member_sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+    "case_pointer": "/cases/45/steps/0",
+    "case_id": "F08",
+    "argv": [
+      "auth",
+      "login",
+      "owned-form",
+      "--method",
+      "form",
+      "--answer",
+      "v=first",
+      "--answer",
+      "v=last"
+    ],
+    "actual_answer_occurrences": 2,
+    "exit_code": 0,
+    "timed_out": false,
+    "marker": {
+      "value": {
+        "v": "last"
+      },
+      "sha256": "8152a3303336b68cece24577b33a9581200db6b0c404a3e4eb2aee85f96d0591",
+      "pointer": "/cases/45/steps/0/after/files"
+    },
+    "credential_readback": {
+      "pointer": "/cases/45/operations/3",
+      "body_sha256": "10691263a0437da06aa72913e7de1683315d7d2b83f9780dd0b085e71a3e59ea",
+      "status": 200,
+      "integration_id": "owned-form",
+      "credential_count": 1,
+      "credential_method": "oauth"
+    },
+    "scope": "Related accepted last-value/form-effect witness; NOT an exact100-answer invocation or newv3 endpoint observation"
+  },
+  "resolution": "Q-form resolved by deterministic source contract plus qualified related form effects",
+  "remaining_obligations_for_this_question": [],
+  "limits": "Count admission is not proof of successful live authentication. No exact100call/marker c099 capture/output-byte-equivalence claimed. Other routing cases stay open; no new question is invented solely from changing occurrence count.",
+  "new_Original_executions": 0,
+  "parameter_promotions": 0,
+  "exact_reuse_count_unchanged": 8
+}
