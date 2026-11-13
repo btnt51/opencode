@@ -134,6 +134,21 @@
         "auth-logout-connection-omitted"
       ],
       "scope": "Accepted actual managedVlogout withAPI-boundA_ID"
+    },
+    {
+      "resolution": {
+        "path": "specs/rust-m0r1-auth-route-logout-u-qualification.json",
+        "sha256": "cdf484e3266ee83ac533b98776f9a248c41bad89f54328537306f531bb487a9b"
+      },
+      "review": {
+        "path": "specs/evidence/rust-m0r1-option-auth-mcp/logout-u/review1.json",
+        "sha256": "03077a9561c0cf391e1145ef8327df70c5b56c7f63b724d1ff1e9ccb8ed8750e"
+      },
+      "covered_case_ids": [
+        "auth-logout-connection-explicit-false",
+        "auth-logout-connection-negated"
+      ],
+      "scope": "Actualexplicitfalse Ulogout plusrelatednegation via establishedsourceequivalence"
     }
   ],
   "effective_open_questions": {
@@ -151,12 +166,8 @@
     "auth-logout-connection-standalone": [
       "Q-route"
     ],
-    "auth-logout-connection-explicit-false": [
-      "Q-route"
-    ],
-    "auth-logout-connection-negated": [
-      "Q-route"
-    ],
+    "auth-logout-connection-explicit-false": [],
+    "auth-logout-connection-negated": [],
     "auth-logout-connection-empty-server": [],
     "auth-logout-connection-missing-server": [],
     "auth-logout-connection-conflict": [],
@@ -236,18 +247,18 @@
     "cases": 80,
     "source_contract_no_new_run_proposed": 58,
     "accepted_exact_reuse": 8,
-    "runtime_question_cases": 7,
+    "runtime_question_cases": 5,
     "remaining_question_groups": 1,
-    "new_Original_executions": 4,
+    "new_Original_executions": 5,
     "parameter_promotions": 8,
-    "route_mutation_observation_groups": 5,
-    "accepted_new_observation_cases": 7,
-    "actual_new_target_cases": 4,
-    "source_equivalent_related_cases": 3,
+    "route_mutation_observation_groups": 4,
+    "accepted_new_observation_cases": 9,
+    "actual_new_target_cases": 5,
+    "source_equivalent_related_cases": 4,
     "execution_count_unit": "target CLI invocations; support server launches counted separately",
-    "support_original_server_launches": 14
+    "support_original_server_launches": 17
   },
-  "next": "Observe logout-U, then logout-private andswitchV/U/private;7casequestions in5groups. No automaticparameterpromotion.",
+  "next": "Observe logout-private, thenswitchV/U/private;5casequestions in4groups. No automaticparameterpromotion.",
   "accepted_parameter_groups": [
     {
       "qualification": {
@@ -281,14 +292,6 @@
         "auth-logout-connection-standalone"
       ],
       "representative": "auth-logout-connection-standalone"
-    },
-    {
-      "id": "mutation-isolation-logout-U",
-      "covers": [
-        "auth-logout-connection-explicit-false",
-        "auth-logout-connection-negated"
-      ],
-      "representative": "auth-logout-connection-explicit-false"
     },
     {
       "id": "mutation-isolation-switch-V",
