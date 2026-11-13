@@ -6,6 +6,24 @@
 - Default new branches and worktrees to `v2`, or `origin/v2` when the local `v2` ref is unavailable, and default pull requests to target `v2`. Use another base or target branch when the requester explicitly instructs it.
 - Local `main` ref may not exist; use `v2` or `origin/v2` for diffs.
 
+## Migration task attempt limit
+
+- Atomic migration tasks and the linked future backlog have **14 attempts per
+  task budget**. Read `specs/rust-task-attempts.json` before work and follow the
+  accounting rules in `specs/rust-atomic-plan.md`.
+- The coordinator reserves an attempt before each work/correction cycle and
+  records its outcome/evidence before another cycle. All agents/worktrees share
+  one counter. A first failed check, setup failure, review requesting corrections,
+  or 60-minute checkpoint without a reviewable result ends that attempt.
+- At 14 used attempts, finish only the already reserved attempt and cleanup.
+  If unaccepted, record `exhausted`, report the cause and stop. Never start attempt
+  15 or bypass unresolved dependencies. Raising/resetting the budget requires an
+  explicit user instruction; ordinary "continue" does not grant it.
+- Keep `budget_id` across renames, splitting the same unfinished result, new agents,
+  models, worktrees and brief versions. User pause preserves the active attempt.
+  Reconcile prior history before adopting existing work; missing history is not zero.
+- This workflow counter does not change OpenCode Session Step/Attempt accounting.
+
 ## Live V2 TUI Testing
 
 - Run `bun run dev:live` from a development worktree to test its TUI against the currently elected `opencode` background server and live sessions.

@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "default_attempt_limit": 14,
+  "scope": "Atomic Rust migration tasks and post-migration AC/GW/AIR backlog",
+  "policy": "specs/rust-atomic-plan.md",
+  "authority": "Coordinator reserves and finalizes attempts; all agents/worktrees share one logical ledger",
+  "missing_task_policy": "Register a genuinely new task at zero; reconcile existing history first, otherwise history_unreconciled and no start",
+  "tasks": {
+    "M0.29.r01": {
+      "budget_id": "M0.29.c-preparation",
+      "aliases": [
+        "M0.29.c-preparation"
+      ],
+      "limit": 14,
+      "attempts_used": 9,
+      "active_attempt": null,
+      "state": "paused",
+      "accepted": false,
+      "history_basis": "Nine recorded preparation check cycles r1-r9 imported at policy introduction; not a count of all M0.29 activity. Pending correction has no new run or reserved attempt under this policy.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r1-option-auth-mcp/public-unit-r1-result.json",
+              "sha256": "425467088d2cf340dd746ce83a2c578b2b7f5c7aa5feba8e824cd7e2c06da898"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r1-option-auth-mcp/public-unit-r2-result.json",
+              "sha256": "c693be69fa63e46f0d462471f6612ede51f9001cee7532d18ec82b3a1e46d249"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r1-option-auth-mcp/public-unit-r3-result.json",
+              "sha256": "e8f7acaa3a3d2b5bdc5390571b68e2f58e2def6eb0d581efe0bcc94b48cdf4bd"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r1-option-auth-mcp/public-unit-r4-result.json",
+              "sha256": "8472dabbdc36e2481dc532ae2d08ea55a61b31c4b2fc501df902a1c9fc6891dd"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r1-option-auth-mcp/public-unit-r5-result.json",
+              "sha256": "525a735ed4e5c313acefba0f2cf108a53e2d1f6852705c163384515e1bbb476d"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r1-option-auth-mcp/public-unit-r6-result.json",
+              "sha256": "0caf3acbb19721402a12f245a003b1da06d04fa0b4197895d6966d36c19d71ce"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r1-option-auth-mcp/public-unit-r7-result.json",
+              "sha256": "0a42f7ad1a927fb46ef3cca2db78849dd5a92710e16f3193e0f9a05f678c3c2d"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 8,
+          "status": "unsuccessful",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r1-option-auth-mcp/public-unit-r8-result.json",
+              "sha256": "2f7baedae397adf6cef72491bb02a28e0be7843a6172630e5a94f5babd416af8"
+            }
+          ],
+          "imported": true
+        },
+        {
+          "number": 9,
+          "status": "unsuccessful",
+          "reason": "checks_passed_review_requested_corrections",
+          "check_result": "PASS",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r1-option-auth-mcp/public-unit-r9-result.json",
+              "sha256": "2337a7a39bb77dd4750b797896617e061be25ed759a581e83dbbda92f106d6df"
+            },
+            {
+              "path": "specs/evidence/rust-m0r1-option-auth-mcp/preparation-review-r1-result.json",
+              "sha256": "c5f9d4dca9db03608331562e761ccd256095e384556a8a6a504092fd4f23975c"
+            }
+          ],
+          "imported": true
+        }
+      ]
+    }
+  }
+}
