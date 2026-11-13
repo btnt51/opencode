@@ -1,0 +1,483 @@
+{
+  "version": 1,
+  "task": "M0.29.r02.Q-prompt",
+  "attempt": 1,
+  "status": "ready_for_review",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "input_source_map": {
+    "path": "specs/rust-m0r1-option-auth-mcp-source-map.json",
+    "sha256": "9f82d4dfb9140b7d682beaff6df292125e34c6002d7b9f1768f805fa9ea4a324"
+  },
+  "evidence_policy": "specs/rust-original-evidence-policy.md",
+  "sources": {
+    "login": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/login.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/auth/login.ts",
+      "sha256": "2ea8b51eb7057c862cef55b10fe0e76f2dc6dfc477c06fc0bccf8626d726b95b",
+      "location": "login lines43–60; chooseMethod lines102–116"
+    },
+    "logout": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/logout.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/auth/logout.ts",
+      "sha256": "2e98e96f288a31c49353fb031d5f36b5273b11e3a08912defd3efd8cdec58e6e",
+      "location": "logout lines21–42"
+    },
+    "switch": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/switch.ts",
+      "baseline_path": "packages/cli/src/commands/handlers/auth/switch.ts",
+      "sha256": "c5d66400471f6e3385554454a737412b876e817b35bd314879c0b2a9f9fdf475",
+      "location": "switchAccount lines21–42"
+    },
+    "prompt": {
+      "path": "rust/target/v2-baseline/packages/cli/src/ui/prompt.ts",
+      "baseline_path": "packages/cli/src/ui/prompt.ts",
+      "sha256": "6c5834399da6984642f7fc32df11cd219bb73e15522d36a691bb48f792b34e1c",
+      "location": "requireInteractive lines13–16; handlePromptErrors lines23–41"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/src/unstable/cli/Primitive.ts",
+      "sha256": "ac68b37a80117b7fd7369173c0619ab59801809c55c5d9dff2190c1dfd03c909",
+      "version": "effect@4.0.0-rc.112",
+      "kind": "resolved_dependency_source",
+      "location": "string line349; keyValuePair lines861–880"
+    },
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "baseline_path": "packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "kind": "source",
+      "location": "ServerParams lines15–24; auth lines144–199; MCP lines200–239"
+    }
+  },
+  "historical_archive": {
+    "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+    "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+    "member": "m0r1-auth-runtime-v15-r4.report.json",
+    "member_sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+    "qualification": {
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+    },
+    "recorded_cleanup_complete": true,
+    "limits": "Cleanup of original archived run only, not evidence that v3 was executed."
+  },
+  "observations": {
+    "N01": {
+      "pointer": "/cases/24/steps/0",
+      "argv": [
+        "auth",
+        "login"
+      ],
+      "stream_mode": "pipe",
+      "pty": null,
+      "exit_code": 1,
+      "signal": null,
+      "timed_out": false,
+      "output_limited": false,
+      "diagnostic": "Pass an integration ID or name when running without an interactive terminal",
+      "stdout_sha256": "dbc7c92cbfff40eca072fa172a4eec7c9023eebe6bfcf80751d79f2b903b8fe2",
+      "stderr_bytes": 0,
+      "captured_files_equal": true,
+      "captured_file_count": 7,
+      "original_server_url": "http://127.0.0.1:49375",
+      "scope": "Recorded omitted-input invocation only. Not a capture of the new v3 argv/environment or an empty variant."
+    },
+    "N02": {
+      "pointer": "/cases/25/steps/0",
+      "argv": [
+        "auth",
+        "logout"
+      ],
+      "stream_mode": "pipe",
+      "pty": null,
+      "exit_code": 1,
+      "signal": null,
+      "timed_out": false,
+      "output_limited": false,
+      "diagnostic": "Pass an integration ID or name when running without an interactive terminal",
+      "stdout_sha256": "dbc7c92cbfff40eca072fa172a4eec7c9023eebe6bfcf80751d79f2b903b8fe2",
+      "stderr_bytes": 0,
+      "captured_files_equal": true,
+      "captured_file_count": 7,
+      "original_server_url": "http://127.0.0.1:49375",
+      "scope": "Recorded omitted-input invocation only. Not a capture of the new v3 argv/environment or an empty variant."
+    },
+    "N03": {
+      "pointer": "/cases/26/steps/0",
+      "argv": [
+        "auth",
+        "switch"
+      ],
+      "stream_mode": "pipe",
+      "pty": null,
+      "exit_code": 1,
+      "signal": null,
+      "timed_out": false,
+      "output_limited": false,
+      "diagnostic": "Pass an integration ID or name when running without an interactive terminal",
+      "stdout_sha256": "dbc7c92cbfff40eca072fa172a4eec7c9023eebe6bfcf80751d79f2b903b8fe2",
+      "stderr_bytes": 0,
+      "captured_files_equal": true,
+      "captured_file_count": 7,
+      "original_server_url": "http://127.0.0.1:49375",
+      "scope": "Recorded omitted-input invocation only. Not a capture of the new v3 argv/environment or an empty variant."
+    },
+    "N04": {
+      "pointer": "/cases/27/steps/0",
+      "argv": [
+        "auth",
+        "logout",
+        "owned-auth"
+      ],
+      "stream_mode": "pipe",
+      "pty": null,
+      "exit_code": 1,
+      "signal": null,
+      "timed_out": false,
+      "output_limited": false,
+      "diagnostic": "Pass a credential ID or label when running without an interactive terminal",
+      "stdout_sha256": "cf27c9c86273bfe3782f1b78b958689144fb3b170d0b2e078e9454ac74a21e9d",
+      "stderr_bytes": 0,
+      "captured_files_equal": true,
+      "captured_file_count": 7,
+      "original_server_url": "http://127.0.0.1:49375",
+      "scope": "Recorded omitted-input invocation only. Not a capture of the new v3 argv/environment or an empty variant."
+    },
+    "N05": {
+      "pointer": "/cases/28/steps/0",
+      "argv": [
+        "auth",
+        "switch",
+        "owned-auth"
+      ],
+      "stream_mode": "pipe",
+      "pty": null,
+      "exit_code": 1,
+      "signal": null,
+      "timed_out": false,
+      "output_limited": false,
+      "diagnostic": "Pass a credential ID or label when running without an interactive terminal",
+      "stdout_sha256": "cf27c9c86273bfe3782f1b78b958689144fb3b170d0b2e078e9454ac74a21e9d",
+      "stderr_bytes": 0,
+      "captured_files_equal": true,
+      "captured_file_count": 7,
+      "original_server_url": "http://127.0.0.1:49375",
+      "scope": "Recorded omitted-input invocation only. Not a capture of the new v3 argv/environment or an empty variant."
+    }
+  },
+  "fixtures_ref": {
+    "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/fixtures.json",
+    "sha256": "bc43f7874f01f9b399c29b737497d32dcf76574cae83ac201ab156dc4cdfa943"
+  },
+  "cases": [
+    {
+      "case_id": "auth-login-target-omitted",
+      "question": "Q-prompt",
+      "selection_contract_resolved": true,
+      "contract": "Falsy target fails first; otherwise falsy credential fails for logout/switch. In pipes requireInteractive fails before intro/createClient/any account mutation; handlePromptErrors emits diagnostic and sets exit1.",
+      "source_refs": [
+        "login",
+        "prompt",
+        "primitive",
+        "declarations"
+      ],
+      "expected_exit": 1,
+      "expected_diagnostic": "Pass an integration ID or name when running without an interactive terminal",
+      "related_observations": [
+        "N01"
+      ],
+      "resolution": "prompt_obligation_resolved_by_source_and_related_observation",
+      "remaining_obligations": [],
+      "exact_historical_reuse": false,
+      "empty_case_basis": null,
+      "new_runtime_required_now": false
+    },
+    {
+      "case_id": "auth-login-target-empty",
+      "question": "Q-prompt",
+      "selection_contract_resolved": true,
+      "contract": "Falsy target fails first; otherwise falsy credential fails for logout/switch. In pipes requireInteractive fails before intro/createClient/any account mutation; handlePromptErrors emits diagnostic and sets exit1.",
+      "source_refs": [
+        "login",
+        "prompt",
+        "primitive",
+        "declarations"
+      ],
+      "expected_exit": 1,
+      "expected_diagnostic": "Pass an integration ID or name when running without an interactive terminal",
+      "related_observations": [
+        "N01"
+      ],
+      "resolution": "prompt_obligation_resolved_by_source_and_related_observation",
+      "remaining_obligations": [],
+      "exact_historical_reuse": false,
+      "empty_case_basis": "Primitive String preserves empty input and the pinned handler tests truthiness; no new empty-case observation is claimed.",
+      "new_runtime_required_now": false
+    },
+    {
+      "case_id": "auth-login-method-omitted",
+      "question": "Q-prompt",
+      "selection_contract_resolved": true,
+      "contract": "Absent or empty method is falsy. If loaded connectMethods has one method, select it; multiple methods require both stdin/stdout TTY; zero methods fails earlier.",
+      "source_refs": [
+        "login",
+        "prompt",
+        "primitive",
+        "declarations"
+      ],
+      "fixture_declaration": {
+        "pointer": "/reset_recipes/32/profiles/1/files/2",
+        "sha256": "d0da66dc49caa733a01315a3b209c1eff3719b9801740eed858352d51164ab12",
+        "declared_owned_form_method_updates": 1
+      },
+      "related_observations": [
+        {
+          "id": "F01",
+          "pointer": "/cases/38/steps/0",
+          "scope": "Accepted form method success with explicit method; not evidence that the omitted/empty-method v3 invocation succeeded or its loaded catalogue contained exactly one method."
+        }
+      ],
+      "resolution": "selection_semantics_resolved_runtime_obligation_retained",
+      "remaining_obligations": [
+        "Q-route: actual loaded method catalogue and selected-server routing",
+        "Selected/unselected account effects and lifecycle in materially different conditions, unless existing qualified evidence suffices"
+      ],
+      "exact_historical_reuse": false,
+      "new_runtime_required_now": false
+    },
+    {
+      "case_id": "auth-login-method-empty",
+      "question": "Q-prompt",
+      "selection_contract_resolved": true,
+      "contract": "Absent or empty method is falsy. If loaded connectMethods has one method, select it; multiple methods require both stdin/stdout TTY; zero methods fails earlier.",
+      "source_refs": [
+        "login",
+        "prompt",
+        "primitive",
+        "declarations"
+      ],
+      "fixture_declaration": {
+        "pointer": "/reset_recipes/33/profiles/1/files/2",
+        "sha256": "0fa5e591a329e92f909ec2bdf7b13bfa2eeb808b2917555e5f42d82a45ea6c3c",
+        "declared_owned_form_method_updates": 1
+      },
+      "related_observations": [
+        {
+          "id": "F01",
+          "pointer": "/cases/38/steps/0",
+          "scope": "Accepted form method success with explicit method; not evidence that the omitted/empty-method v3 invocation succeeded or its loaded catalogue contained exactly one method."
+        }
+      ],
+      "resolution": "selection_semantics_resolved_runtime_obligation_retained",
+      "remaining_obligations": [
+        "Q-route: actual loaded method catalogue and selected-server routing",
+        "Selected/unselected account effects and lifecycle in materially different conditions, unless existing qualified evidence suffices"
+      ],
+      "exact_historical_reuse": false,
+      "new_runtime_required_now": false
+    },
+    {
+      "case_id": "auth-logout-target-omitted",
+      "question": "Q-prompt",
+      "selection_contract_resolved": true,
+      "contract": "Falsy target fails first; otherwise falsy credential fails for logout/switch. In pipes requireInteractive fails before intro/createClient/any account mutation; handlePromptErrors emits diagnostic and sets exit1.",
+      "source_refs": [
+        "logout",
+        "prompt",
+        "primitive",
+        "declarations"
+      ],
+      "expected_exit": 1,
+      "expected_diagnostic": "Pass an integration ID or name when running without an interactive terminal",
+      "related_observations": [
+        "N02"
+      ],
+      "resolution": "prompt_obligation_resolved_by_source_and_related_observation",
+      "remaining_obligations": [],
+      "exact_historical_reuse": false,
+      "empty_case_basis": null,
+      "new_runtime_required_now": false
+    },
+    {
+      "case_id": "auth-logout-target-empty",
+      "question": "Q-prompt",
+      "selection_contract_resolved": true,
+      "contract": "Falsy target fails first; otherwise falsy credential fails for logout/switch. In pipes requireInteractive fails before intro/createClient/any account mutation; handlePromptErrors emits diagnostic and sets exit1.",
+      "source_refs": [
+        "logout",
+        "prompt",
+        "primitive",
+        "declarations"
+      ],
+      "expected_exit": 1,
+      "expected_diagnostic": "Pass an integration ID or name when running without an interactive terminal",
+      "related_observations": [
+        "N02"
+      ],
+      "resolution": "prompt_obligation_resolved_by_source_and_related_observation",
+      "remaining_obligations": [],
+      "exact_historical_reuse": false,
+      "empty_case_basis": "Primitive String preserves empty input and the pinned handler tests truthiness; no new empty-case observation is claimed.",
+      "new_runtime_required_now": false
+    },
+    {
+      "case_id": "auth-logout-credential-omitted",
+      "question": "Q-prompt",
+      "selection_contract_resolved": true,
+      "contract": "Falsy target fails first; otherwise falsy credential fails for logout/switch. In pipes requireInteractive fails before intro/createClient/any account mutation; handlePromptErrors emits diagnostic and sets exit1.",
+      "source_refs": [
+        "logout",
+        "prompt",
+        "primitive",
+        "declarations"
+      ],
+      "expected_exit": 1,
+      "expected_diagnostic": "Pass a credential ID or label when running without an interactive terminal",
+      "related_observations": [
+        "N04"
+      ],
+      "resolution": "prompt_obligation_resolved_by_source_and_related_observation",
+      "remaining_obligations": [],
+      "exact_historical_reuse": false,
+      "empty_case_basis": null,
+      "new_runtime_required_now": false
+    },
+    {
+      "case_id": "auth-logout-credential-empty",
+      "question": "Q-prompt",
+      "selection_contract_resolved": true,
+      "contract": "Falsy target fails first; otherwise falsy credential fails for logout/switch. In pipes requireInteractive fails before intro/createClient/any account mutation; handlePromptErrors emits diagnostic and sets exit1.",
+      "source_refs": [
+        "logout",
+        "prompt",
+        "primitive",
+        "declarations"
+      ],
+      "expected_exit": 1,
+      "expected_diagnostic": "Pass a credential ID or label when running without an interactive terminal",
+      "related_observations": [
+        "N04"
+      ],
+      "resolution": "prompt_obligation_resolved_by_source_and_related_observation",
+      "remaining_obligations": [],
+      "exact_historical_reuse": false,
+      "empty_case_basis": "Primitive String preserves empty input and the pinned handler tests truthiness; no new empty-case observation is claimed.",
+      "new_runtime_required_now": false
+    },
+    {
+      "case_id": "auth-switch-target-omitted",
+      "question": "Q-prompt",
+      "selection_contract_resolved": true,
+      "contract": "Falsy target fails first; otherwise falsy credential fails for logout/switch. In pipes requireInteractive fails before intro/createClient/any account mutation; handlePromptErrors emits diagnostic and sets exit1.",
+      "source_refs": [
+        "switch",
+        "prompt",
+        "primitive",
+        "declarations"
+      ],
+      "expected_exit": 1,
+      "expected_diagnostic": "Pass an integration ID or name when running without an interactive terminal",
+      "related_observations": [
+        "N03"
+      ],
+      "resolution": "prompt_obligation_resolved_by_source_and_related_observation",
+      "remaining_obligations": [],
+      "exact_historical_reuse": false,
+      "empty_case_basis": null,
+      "new_runtime_required_now": false
+    },
+    {
+      "case_id": "auth-switch-target-empty",
+      "question": "Q-prompt",
+      "selection_contract_resolved": true,
+      "contract": "Falsy target fails first; otherwise falsy credential fails for logout/switch. In pipes requireInteractive fails before intro/createClient/any account mutation; handlePromptErrors emits diagnostic and sets exit1.",
+      "source_refs": [
+        "switch",
+        "prompt",
+        "primitive",
+        "declarations"
+      ],
+      "expected_exit": 1,
+      "expected_diagnostic": "Pass an integration ID or name when running without an interactive terminal",
+      "related_observations": [
+        "N03"
+      ],
+      "resolution": "prompt_obligation_resolved_by_source_and_related_observation",
+      "remaining_obligations": [],
+      "exact_historical_reuse": false,
+      "empty_case_basis": "Primitive String preserves empty input and the pinned handler tests truthiness; no new empty-case observation is claimed.",
+      "new_runtime_required_now": false
+    },
+    {
+      "case_id": "auth-switch-credential-omitted",
+      "question": "Q-prompt",
+      "selection_contract_resolved": true,
+      "contract": "Falsy target fails first; otherwise falsy credential fails for logout/switch. In pipes requireInteractive fails before intro/createClient/any account mutation; handlePromptErrors emits diagnostic and sets exit1.",
+      "source_refs": [
+        "switch",
+        "prompt",
+        "primitive",
+        "declarations"
+      ],
+      "expected_exit": 1,
+      "expected_diagnostic": "Pass a credential ID or label when running without an interactive terminal",
+      "related_observations": [
+        "N05"
+      ],
+      "resolution": "prompt_obligation_resolved_by_source_and_related_observation",
+      "remaining_obligations": [],
+      "exact_historical_reuse": false,
+      "empty_case_basis": null,
+      "new_runtime_required_now": false
+    },
+    {
+      "case_id": "auth-switch-credential-empty",
+      "question": "Q-prompt",
+      "selection_contract_resolved": true,
+      "contract": "Falsy target fails first; otherwise falsy credential fails for logout/switch. In pipes requireInteractive fails before intro/createClient/any account mutation; handlePromptErrors emits diagnostic and sets exit1.",
+      "source_refs": [
+        "switch",
+        "prompt",
+        "primitive",
+        "declarations"
+      ],
+      "expected_exit": 1,
+      "expected_diagnostic": "Pass a credential ID or label when running without an interactive terminal",
+      "related_observations": [
+        "N05"
+      ],
+      "resolution": "prompt_obligation_resolved_by_source_and_related_observation",
+      "remaining_obligations": [],
+      "exact_historical_reuse": false,
+      "empty_case_basis": "Primitive String preserves empty input and the pinned handler tests truthiness; no new empty-case observation is claimed.",
+      "new_runtime_required_now": false
+    }
+  ],
+  "summary": {
+    "questions_resolved": 12,
+    "cases_without_remaining_prompt_runtime_obligation": 10,
+    "method_cases_retaining_runtime_catalogue_and_state": 2,
+    "remaining_runtime_case_questions": 42,
+    "existing_exact_reuse_unchanged": 8,
+    "new_Original_executions": 0,
+    "parameter_promotions": 0
+  },
+  "limits": "This overlays Q-prompt only; unrelated source-map questions remain open. No byte-identical v3 output, full c acceptance or checker correction is claimed.",
+  "form_support": {
+    "id": "F01",
+    "pointer": "/cases/38/steps/0",
+    "argv": [
+      "auth",
+      "login",
+      "owned-form",
+      "--method",
+      "form",
+      "--answer",
+      "v=a=b"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "scope": "Explicit method=form invocation in original environment only"
+  }
+}
