@@ -3645,18 +3645,23 @@
       "accepted_owner_cases": [
         "remaining:cli:mcp/auth:handler"
       ],
-      "missing_cases": [
-        "remaining:cli:mcp/auth:param:name"
-      ],
+      "missing_cases": [],
       "cross_cutting_case": "profile:option-rules",
       "owner_task": "M0.29",
       "handler_owner_task": "M0.05",
-      "scope_status": "partial",
+      "scope_status": "qualifiednamevariants by exactreuse and scopedK+relatedN; nativefalse",
       "accepted_usage_references": [
         {
           "artifact": "specs/rust-m0r1-mcp-auth-qualification.json",
           "pointer": "/parameter_usage/name"
+        },
+        {
+          "artifact": "specs/rust-m0r1-option-mcp-name-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
         }
+      ],
+      "accepted_parameter_cases": [
+        "remaining:cli:mcp/auth:param:name"
       ]
     },
     {
@@ -3680,18 +3685,23 @@
       "accepted_owner_cases": [
         "remaining:cli:mcp/logout:handler"
       ],
-      "missing_cases": [
-        "remaining:cli:mcp/logout:param:name"
-      ],
+      "missing_cases": [],
       "cross_cutting_case": "profile:option-rules",
       "owner_task": "M0.29",
       "handler_owner_task": "M0.07",
-      "scope_status": "partial",
+      "scope_status": "qualifiednamevariants by exactreuse and scopedK+relatedN; nativefalse",
       "accepted_usage_references": [
         {
           "artifact": "specs/rust-m0r1-mcp-logout-qualification.json",
           "pointer": "/parameter_usage/name"
+        },
+        {
+          "artifact": "specs/rust-m0r1-option-mcp-name-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/1"
         }
+      ],
+      "accepted_parameter_cases": [
+        "remaining:cli:mcp/logout:param:name"
       ]
     },
     {
@@ -35196,7 +35206,7 @@
     },
     {
       "id": "remaining:cli:mcp/auth:param:name",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:mcp/auth",
       "owner_task": "M0.29",
@@ -35217,7 +35227,12 @@
       "inventory_ids": [
         "cli:mcp/auth:param:name"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-option-mcp-name-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "original_owner_task": "M0.05",
       "accepted_usage_references": [
@@ -35226,12 +35241,12 @@
           "pointer": "/parameter_usage/name"
         }
       ],
-      "scope_status": "partial; original input_variants retained, not all accepted",
+      "scope_status": "qualifiednamevariants by exactreuse and scopedK+relatedN; nativefalse",
       "residual_selection_rule": "Subtract exact accepted invocation/parser evidence before choosing remaining generic option variants; no requirement to repeat accepted forms."
     },
     {
       "id": "remaining:cli:mcp/logout:param:name",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:mcp/logout",
       "owner_task": "M0.29",
@@ -35252,7 +35267,12 @@
       "inventory_ids": [
         "cli:mcp/logout:param:name"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-option-mcp-name-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/1"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "original_owner_task": "M0.07",
       "accepted_usage_references": [
@@ -35261,7 +35281,7 @@
           "pointer": "/parameter_usage/name"
         }
       ],
-      "scope_status": "partial; original input_variants retained, not all accepted",
+      "scope_status": "qualifiednamevariants by exactreuse and scopedK+relatedN; nativefalse",
       "residual_selection_rule": "Subtract exact accepted invocation/parser evidence before choosing remaining generic option variants; no requirement to repeat accepted forms."
     },
     {
@@ -38942,8 +38962,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 875,
-    "missing_cases": 94,
+    "accepted_cases": 877,
+    "missing_cases": 92,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },

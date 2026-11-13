@@ -1,0 +1,654 @@
+{
+  "schema_version": 1,
+  "task": "M0.29.r03.mcp-name",
+  "attempt": 2,
+  "status": "accepted",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "inputs": {
+    "source_map": {
+      "path": "specs/rust-m0r1-option-auth-mcp-source-map.json",
+      "sha256": "9f82d4dfb9140b7d682beaff6df292125e34c6002d7b9f1768f805fa9ea4a324"
+    },
+    "bindings": {
+      "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/reuse-bindings.json",
+      "sha256": "4b2fde5508b0b5bd644438eff77ff4525fb1040562a03d976a6008c3979b8197"
+    },
+    "fixtures": {
+      "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/fixtures.json",
+      "sha256": "bc43f7874f01f9b399c29b737497d32dcf76574cae83ac201ab156dc4cdfa943"
+    },
+    "obligations": {
+      "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/obligations.json",
+      "sha256": "b198ce8b0a60ad011ea6b975721a589c8d4af0a0cf882e08cba7299bb06bbab3"
+    },
+    "formatting_exit_basis": {
+      "path": "specs/rust-m0r1-option-mcp-add-parameter-qualification.json",
+      "sha256": "52c507ceab91fa7708135794e3eaf67750587bd44d0fa20c554123798b1a9a47"
+    }
+  },
+  "sources": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "mcp params lines202–228"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "version": "4.0.0-rc.112",
+      "location": "parsePositional lines1337–1349; keyValuePair variadic Record mapping"
+    },
+    "effect_primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Primitive.js",
+      "sha256": "e405f0bc33e7646d7331df43aba1306eb78a8b947661f93416b61f9686411f9b",
+      "version": "4.0.0-rc.112",
+      "location": "string identity; keyValuePair separator/nonempty validation"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "location": "showHelp lines843–853; parsing failures before handler lines1068–1098"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "location": "MissingArgument.message; InvalidValue.message"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "location": "defaultFormatter colors/fromTTY; formatErrors lines138–146"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "location": "success exitCode??0 line133; failure stderr Cause.pretty lines137–143; NodeRuntime.runMain"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "location": "defaultTeardown lines60–64; getErrorExitCode lines211–219"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "location": "runMain teardown process.exit(code) lines10–23"
+    },
+    "resolve": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/mcp/resolve.ts",
+      "sha256": "4b05d2c7d77685bbbe1a94f6c359af66637f5e1ff2674bff162df5dd16419b58",
+      "location": "resolveIntegration lines8–19",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "auth": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/mcp/auth.ts",
+      "sha256": "3444541a8accd3fd975dadd80481c36dcfa403678d74af7b45186cb324fe6e09",
+      "location": "handler lines17–48",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "logout": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/mcp/logout.ts",
+      "sha256": "7d35e49d434ad6dfc219c105d1307e8dd59a2311ee23375f44cef9a790ca7ca0",
+      "location": "handler lines12–37",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "config_mcp": {
+      "path": "rust/target/v2-baseline/packages/core/src/config/plugin/mcp.ts",
+      "sha256": "2fd0e2066de447a45e67e747ff746b1df98933b2dc50fe832abda044239fb744",
+      "location": "register config document keys to editor.set",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "mcp_core": {
+      "path": "rust/target/v2-baseline/packages/core/src/mcp/index.ts",
+      "sha256": "47c5794e73bbdc543caeccb933209838c0a408d8ce1bb7f1313513fbbd0fae58",
+      "location": "reconcile lines540–578; servers lines634–639; ServerName Schema.String",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "mcp_api": {
+      "path": "rust/target/v2-baseline/packages/server/src/handlers/mcp.ts",
+      "sha256": "b17b0d1613d61afe138aeae3d6fefee173ed89f51106259937ce193f790cb156",
+      "location": "mcp.list maps exact service server names lines15–25",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "observations": {
+    "qualified-mcp-auth-8": {
+      "binding_pointer": "/bindings/18",
+      "eligible_row": "mcp-auth-name-valid",
+      "qualification": {
+        "path": "specs/rust-m0r1-mcp-auth-qualification.json",
+        "sha256": "8abe7afcc39b35db799f2640933110c5f76649c9ce03ddfe5dfd8b68ae4ba621"
+      },
+      "archive": {
+        "path": "specs/evidence/rust-m0r1-mcp-auth/public-observations.tar.gz",
+        "sha256": "f108d775b92f3d1783d8b02e5329e0affb3e7d5aca54b04243d85a708b21a5e0"
+      },
+      "member": {
+        "bytes": 24298,
+        "path": "m0r1-mcp-auth-v104-r1/observations/mcp-auth-test_accept_persist-818347-1794381727956070137.json",
+        "sha256": "c80e4b9ca6456e66cafa906be66d4a692cb48e4ce89819a011fff3d2ca34ef7d"
+      },
+      "call_pointer": "/commands/8",
+      "original_cwd": "/tmp/mcp-auth-h1_2abxw",
+      "argv_suffix": [
+        "mcp",
+        "auth",
+        "owned"
+      ],
+      "exit_code": 0,
+      "normal_completion": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6c8ded30f3dde0659f05283c49404ebe151594c1a63695d8387298146ba0e4f9",
+      "stdout_lines": [
+        "Authorize owned in your browser. This window will close automatically.",
+        "<AUTHORIZATION_URL>",
+        "Authenticated with owned"
+      ],
+      "state": {
+        "before": "/readbacks/1",
+        "after": "/readbacks/2",
+        "restart": "/readbacks/6",
+        "persistence_proof": "/readbacks/7",
+        "credential_persisted_after_restart": true
+      },
+      "scope": "Approved original exact-purpose reuse only, not newv3cwd/emptycase observation; authURL remains redacted descriptor."
+    },
+    "mcp-auth-missing-name": {
+      "binding_pointer": "/bindings/4",
+      "eligible_row": "mcp-auth-name-omitted",
+      "qualification": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d"
+      },
+      "capture_pointer": "/capture_observation/cases/41",
+      "judgment_pointer": "/judgments/48",
+      "historical_capture_qualification": "unproven",
+      "reference_qualified": true,
+      "argv": [
+        "mcp",
+        "auth"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "56a3e3189e6e9ec4cca3b614b70b5bd2c90a1d567c674647b5d16b6c0ccb9096",
+      "stderr_sha256": "0131f6d496c9bb004a2f557ed03d9a31eefe8e025391fea65fa5b078ab313479",
+      "stderr_message": "Missing required argument: name",
+      "scope": "Exact approved omitted-name purpose; rawunproven leaf preserved, approval comesfromjudgment."
+    },
+    "qualified-mcp-logout-14": {
+      "binding_pointer": "/bindings/19",
+      "eligible_row": "mcp-logout-name-valid",
+      "qualification": {
+        "path": "specs/rust-m0r1-mcp-logout-qualification.json",
+        "sha256": "29f206e0d823d59fc8c28f041c77336e2f818c0aa01e2a0d9b294c0de1715dd5"
+      },
+      "archive": {
+        "path": "specs/evidence/rust-m0r1-mcp-logout/public-observations.tar.gz",
+        "sha256": "1791068a0b47287ed3e2dfb871029b0b10dbf5f144410264f81f59c301598517"
+      },
+      "member": {
+        "bytes": 39927,
+        "path": "observations/mcp-auth-test_accept_persist-830286-1794384896647777455.json",
+        "sha256": "e97732b8afc9aca703c966e47f30ea04eda77bd93e0586bc38d77b1b67b7da37"
+      },
+      "call_pointer": "/commands/14",
+      "original_cwd": "/tmp/mcp-auth-2o36j4n1",
+      "argv_suffix": [
+        "mcp",
+        "logout",
+        "owned"
+      ],
+      "exit_code": 0,
+      "normal_completion": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "cfcd31c16122955280f6951b720d0245c458d3ac54776a2bdfc11ac9a6cd5c32",
+      "stdout_lines": null,
+      "state": {
+        "before": "/readbacks/8",
+        "after": "/readbacks/9",
+        "restart": "/mcp_logout/after_restart_connections",
+        "durable_absence": true
+      },
+      "scope": "Approved original exact-purpose reuse only, not newv3cwd/emptycase observation; authURL remains redacted descriptor."
+    },
+    "mcp-logout-missing-name": {
+      "binding_pointer": "/bindings/5",
+      "eligible_row": "mcp-logout-name-omitted",
+      "qualification": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d"
+      },
+      "capture_pointer": "/capture_observation/cases/42",
+      "judgment_pointer": "/judgments/49",
+      "historical_capture_qualification": "unproven",
+      "reference_qualified": true,
+      "argv": [
+        "mcp",
+        "logout"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "244a30d3d7fc29929f0a9952c4faf345765d9bc99bb9a5bdcefbaa8c5838c466",
+      "stderr_sha256": "0131f6d496c9bb004a2f557ed03d9a31eefe8e025391fea65fa5b078ab313479",
+      "stderr_message": "Missing required argument: name",
+      "scope": "Exact approved omitted-name purpose; rawunproven leaf preserved, approval comesfromjudgment."
+    }
+  },
+  "case_contracts": [
+    {
+      "case_id": "mcp-auth-name-omitted",
+      "argv": [
+        "mcp",
+        "auth"
+      ],
+      "selected_value": null,
+      "dimensions": {
+        "stdout": "Selected command help (archived bytes/hash + Command.showHelp)",
+        "stderr": "Missing required argument: name via formatter, archived bytes/hash",
+        "exit": 1,
+        "effects": "Parser rejects before MCP handler; no claim of zero wholeprocess startup."
+      },
+      "evidence_kind": "exact_accepted_reuse",
+      "reuse_binding_id": "mcp-auth-missing-name",
+      "source_refs": [
+        "resolve",
+        "auth",
+        "config_mcp",
+        "mcp_core",
+        "mcp_api",
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "cli_command",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "unresolved": []
+    },
+    {
+      "case_id": "mcp-auth-name-valid",
+      "argv": [
+        "mcp",
+        "auth",
+        "owned"
+      ],
+      "selected_value": "owned",
+      "dimensions": {
+        "stdout": "attempt.instructions+LF+attempt.url+LF then Authenticated with owned+LF; actual URL opaque/hash-bound",
+        "stderr": "empty in approved observation",
+        "exit": 0,
+        "effects": "Recorded OAuth credential creation/persistence after restart"
+      },
+      "evidence_kind": "exact_accepted_reuse",
+      "reuse_binding_id": "qualified-mcp-auth-8",
+      "source_refs": [
+        "resolve",
+        "auth",
+        "config_mcp",
+        "mcp_core",
+        "mcp_api",
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "cli_command",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "unresolved": []
+    },
+    {
+      "case_id": "mcp-auth-name-empty",
+      "argv": [
+        "mcp",
+        "auth",
+        ""
+      ],
+      "selected_value": "",
+      "dimensions": {
+        "stdout": "No MCP auth/logout handler stdout before lookup failure, with controlled already-ready service; not globalzerooutput claim outside profile",
+        "stderr": "Cause.pretty(Error(\"MCP server not found: \"))+LF through pinned CLIindex, includes unknown-server message; stack/path bytes not fabricated",
+        "exit": 1,
+        "effects": "Service.ensure and mcp.list precede failure; no OAuth connect or credential.remove invoked after failed lookup. Does not assert empty universallyinvalid or absence of all startup/network effects."
+      },
+      "evidence_kind": "source_contract_with_related_catalogue_observation",
+      "catalogue_condition": {
+        "fixture_pointer": "/reset_recipes/70",
+        "config_files": [
+          {
+            "path": "/sandbox/cases/mcp-auth-name-empty/cwd/opencode.json",
+            "sha256": "54c42f282ab168d5e4b790f414faf34e09337072d9dc0d481d711ddfa202195a",
+            "names": [
+              "owned",
+              "unrelated"
+            ]
+          },
+          {
+            "path": "/sandbox/cases/mcp-auth-name-empty/config/opencode.json",
+            "sha256": "54c42f282ab168d5e4b790f414faf34e09337072d9dc0d481d711ddfa202195a",
+            "names": [
+              "owned",
+              "unrelated"
+            ]
+          }
+        ],
+        "environment_policy": {
+          "clear_unrelated_credentials_and_service_overrides": true,
+          "dynamic_values": "typed-bindings-only",
+          "launch_environment": "independent-clean-environment-plus-declared-overlay",
+          "preserve_HOME": true
+        },
+        "condition": "Controlled fresh configuration sources contain owned/unrelated only; no additional dynamic MCP registrations/overrides supplied. Config plugin preserves keys; MCP list projects registered names without inventing names.",
+        "scope": "This establishes the fixture condition by configuration+source; oldowned readback is related, not an observed complete v3 catalogue."
+      },
+      "related_observation": "qualified-mcp-auth-8",
+      "source_refs": [
+        "resolve",
+        "auth",
+        "config_mcp",
+        "mcp_core",
+        "mcp_api",
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "cli_command",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "unresolved": []
+    },
+    {
+      "case_id": "mcp-logout-name-omitted",
+      "argv": [
+        "mcp",
+        "logout"
+      ],
+      "selected_value": null,
+      "dimensions": {
+        "stdout": "Selected command help (archived bytes/hash + Command.showHelp)",
+        "stderr": "Missing required argument: name via formatter, archived bytes/hash",
+        "exit": 1,
+        "effects": "Parser rejects before MCP handler; no claim of zero wholeprocess startup."
+      },
+      "evidence_kind": "exact_accepted_reuse",
+      "reuse_binding_id": "mcp-logout-missing-name",
+      "source_refs": [
+        "resolve",
+        "logout",
+        "config_mcp",
+        "mcp_core",
+        "mcp_api",
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "cli_command",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "unresolved": []
+    },
+    {
+      "case_id": "mcp-logout-name-valid",
+      "argv": [
+        "mcp",
+        "logout",
+        "owned"
+      ],
+      "selected_value": "owned",
+      "dimensions": {
+        "stdout": "Removed OAuth credentials for owned+LF",
+        "stderr": "empty in approved observation",
+        "exit": 0,
+        "effects": "Recorded removal of genuine seeded credential and absence after restart"
+      },
+      "evidence_kind": "exact_accepted_reuse",
+      "reuse_binding_id": "qualified-mcp-logout-14",
+      "source_refs": [
+        "resolve",
+        "logout",
+        "config_mcp",
+        "mcp_core",
+        "mcp_api",
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "cli_command",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "unresolved": []
+    },
+    {
+      "case_id": "mcp-logout-name-empty",
+      "argv": [
+        "mcp",
+        "logout",
+        ""
+      ],
+      "selected_value": "",
+      "dimensions": {
+        "stdout": "No MCP auth/logout handler stdout before lookup failure, with controlled already-ready service; not globalzerooutput claim outside profile",
+        "stderr": "Cause.pretty(Error(\"MCP server not found: \"))+LF through pinned CLIindex, includes unknown-server message; stack/path bytes not fabricated",
+        "exit": 1,
+        "effects": "Service.ensure and mcp.list precede failure; no OAuth connect or credential.remove invoked after failed lookup. Does not assert empty universallyinvalid or absence of all startup/network effects."
+      },
+      "evidence_kind": "source_contract_with_related_catalogue_observation",
+      "catalogue_condition": {
+        "fixture_pointer": "/reset_recipes/71",
+        "config_files": [
+          {
+            "path": "/sandbox/cases/mcp-logout-name-empty/cwd/opencode.json",
+            "sha256": "3b4a572506643925725d61305b9f12260cb382273382cd6ef46a4c4f2e361d08",
+            "names": [
+              "owned",
+              "unrelated"
+            ]
+          },
+          {
+            "path": "/sandbox/cases/mcp-logout-name-empty/config/opencode.json",
+            "sha256": "3b4a572506643925725d61305b9f12260cb382273382cd6ef46a4c4f2e361d08",
+            "names": [
+              "owned",
+              "unrelated"
+            ]
+          }
+        ],
+        "environment_policy": {
+          "clear_unrelated_credentials_and_service_overrides": true,
+          "dynamic_values": "typed-bindings-only",
+          "launch_environment": "independent-clean-environment-plus-declared-overlay",
+          "preserve_HOME": true
+        },
+        "condition": "Controlled fresh configuration sources contain owned/unrelated only; no additional dynamic MCP registrations/overrides supplied. Config plugin preserves keys; MCP list projects registered names without inventing names.",
+        "scope": "This establishes the fixture condition by configuration+source; oldowned readback is related, not an observed complete v3 catalogue."
+      },
+      "related_observation": "qualified-mcp-logout-14",
+      "source_refs": [
+        "resolve",
+        "logout",
+        "config_mcp",
+        "mcp_core",
+        "mcp_api",
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "cli_command",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "unresolved": []
+    }
+  ],
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:mcp/auth:param:name",
+      "parameter_id": "cli:mcp/auth:param:name",
+      "variants": [
+        {
+          "id": "remaining:cli:mcp/auth:param:name#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "mcp-auth-name-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "covered_dimensions": [
+            "selected_value",
+            "stdout",
+            "stderr",
+            "exit",
+            "effects"
+          ],
+          "verdict": "proposed_accept"
+        },
+        {
+          "id": "remaining:cli:mcp/auth:param:name#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "mcp-auth-name-valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "covered_dimensions": [
+            "selected_value",
+            "stdout",
+            "stderr",
+            "exit",
+            "effects"
+          ],
+          "verdict": "proposed_accept"
+        },
+        {
+          "id": "remaining:cli:mcp/auth:param:name#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "mcp-auth-name-omitted",
+            "mcp-auth-name-empty"
+          ],
+          "case_pointers": [
+            "/case_contracts/0",
+            "/case_contracts/2"
+          ],
+          "covered_dimensions": [
+            "selected_value",
+            "stdout",
+            "stderr",
+            "exit",
+            "effects"
+          ],
+          "verdict": "proposed_accept"
+        }
+      ],
+      "verdict": "accepted"
+    },
+    {
+      "id": "remaining:cli:mcp/logout:param:name",
+      "parameter_id": "cli:mcp/logout:param:name",
+      "variants": [
+        {
+          "id": "remaining:cli:mcp/logout:param:name#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "mcp-logout-name-omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/3"
+          ],
+          "covered_dimensions": [
+            "selected_value",
+            "stdout",
+            "stderr",
+            "exit",
+            "effects"
+          ],
+          "verdict": "proposed_accept"
+        },
+        {
+          "id": "remaining:cli:mcp/logout:param:name#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "mcp-logout-name-valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/4"
+          ],
+          "covered_dimensions": [
+            "selected_value",
+            "stdout",
+            "stderr",
+            "exit",
+            "effects"
+          ],
+          "verdict": "proposed_accept"
+        },
+        {
+          "id": "remaining:cli:mcp/logout:param:name#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "mcp-logout-name-omitted",
+            "mcp-logout-name-empty"
+          ],
+          "case_pointers": [
+            "/case_contracts/3",
+            "/case_contracts/5"
+          ],
+          "covered_dimensions": [
+            "selected_value",
+            "stdout",
+            "stderr",
+            "exit",
+            "effects"
+          ],
+          "verdict": "proposed_accept"
+        }
+      ],
+      "verdict": "accepted"
+    }
+  ],
+  "counts": {
+    "records": 2,
+    "original_variants": 6,
+    "cases": 6,
+    "preserved_exact_reuse_bindings": 4,
+    "new_Original_executions": 0,
+    "whole_commands_promoted": 0,
+    "profiles_promoted": 0
+  },
+  "limitations": [
+    "Empty token is parsed; unknown-server depends on catalogue lacking empty-nameentry.",
+    "Service/list activity allowed; only later OAuth/removal blocked.",
+    "Historical exactpurpose/relatedN notnewemptycaptures or completev3catalogue observation.",
+    "No fullcommand/profile/native/M0closure."
+  ],
+  "review": {
+    "path": "specs/evidence/rust-m0r1-option-auth-mcp/mcp-name-parameter-acceptance/review2.json",
+    "sha256": "f98e1c65131ad97071a51346d52aa53fe23e10122e478f458b29f2162668f37f"
+  },
+  "promotion": {
+    "case_ids": [
+      "remaining:cli:mcp/auth:param:name",
+      "remaining:cli:mcp/logout:param:name"
+    ],
+    "before": {
+      "accepted": 875,
+      "missing": 94,
+      "total": 969
+    },
+    "after": {
+      "accepted": 877,
+      "missing": 92,
+      "total": 969
+    },
+    "remaining_parent_parameters": 89,
+    "parent_profiles": 2,
+    "parent_status": "partial",
+    "M0": "28/65",
+    "applied": true
+  }
+}
