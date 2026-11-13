@@ -71,3 +71,11 @@ Rootарифметика независимо пересчиталаJSONtotals/m
 Clean public tester получил толькоbrief/schema/operation-allowlist, вернул обновлённыйplan1.0.5 иGO на единственныйdedicatedtestfile. Writer AST/staticonly, тесты ещё НЕ запускались. Общий `validate_model` обязан сначала принятьpositivebundle, затем отклонитьcoherentlyreboundsemanticnegatives черезожидаемыеguardIDs. Rootне редактируетtestlogic. Все23parameterverdicts покаpartial/pendingchecker+reviewer; this is not acceptance.
 
 Canonical `bun run check` изcontinuationroot реально завершилсяexit0: lint4485files/0warnings/0errors; typecheck35/35successful,35cached(41packagesinscope). Источник результата — toolcompletion session30000; повтор безновогооснованияне требуется. ProductionProtocol/HttpApiне менялись, generateне требуется. M0остаётся28/65, matrix846/969.
+
+## Shared validator actual PASS — reviewer pending
+
+Исправленный AST-only tester file реально выполнен Root из continuation/rust/e2e:30/30PASS,37.806s unittest/38.109swrapper,exit0. [Actual result](evidence/rust-m0r1-option-readonly/public-check-result-v1.json), [actual log](evidence/rust-m0r1-option-readonly/public-check-r5.log), [canonicalBun](evidence/rust-m0r1-option-readonly/canonical-bun-v1.json). TestsourceSHA c3098f5fa05b942c44ddfd33035b66b9e90b1cbad2990e8a260f9a7606830632 связан с тем же frozenbindingsSHA91a2397e06b285edb241ec72001b8277c723fab4c710d4a1dbb436018edfd2ce. Root лишь byte-mirrored проверенныйtestfileC→R; testlogic менял толькоtester.
+
+Всеfailedr1–r4logs/sourcehashes сохранены. После двухfailedcorrectionrounds аналитик перепроверилpubliccontract: exact IDs сcolons иdisposition-specificprovenance. Данные/CLIне перезапускались иfrozenbundleне менялся. r5принялpositiveпервым, затемsharedvalidatorотклонилcoherentlyreboundnegativecopies поintendedguards.
+
+Следующийgate — readonly reviewer пообоимbriefsv1.0.5/clarifications/finaldiff. Пока23parameterverdicts/active969casematrix не повышены, M0:28/65/matrix846accepted123missing. БолееширокийM0.29/обаprofiles/native/wholecommands остаютсяpartial.
