@@ -1,8 +1,9 @@
 # Rust migration: исполняемый план M0–M8
 
-Актуально после приёмки MCP add: **875 принятых / 94 открытых / 969 CLI-записей**;
-6 параметров приняты по [акту](rust-m0r1-option-mcp-add-parameter-status.md).
-M0.29 остаётся partial: 91 параметр и 2 профиля; M0 — 28/65.
+Актуально после приёмки MCP add: **877 принятых / 92 открытых / 969 CLI-записей**;
+6 параметров MCP add приняты по [акту](rust-m0r1-option-mcp-add-parameter-status.md),
+ещё2MCP auth/logout:name — по [акту](rust-m0r1-option-mcp-name-parameter-status.md).
+M0.29 остаётся partial: 89 параметров и 2 профиля; M0 — 28/65.
 Числа 869/100 и 97 ниже относятся к предыдущему checkpoint M0.29.b.
 
 **Детализация от 13 ноября:** [атомарная очередь всех оставшихся задач](rust-atomic-plan.md).

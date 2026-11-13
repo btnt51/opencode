@@ -44,6 +44,16 @@
         "path": "specs/evidence/rust-m0r1-option-auth-mcp/mcp-write-resolution/review1.json",
         "sha256": "c264a729545f7a201d80a4b72d4206ba608d313504e67c2f93f3e27e9a9e56b3"
       }
+    },
+    {
+      "resolution": {
+        "path": "specs/rust-m0r1-option-mcp-name-parameter-qualification.json",
+        "sha256": "8496b485e1c88f4809f7e94638122d4a5cf83996c4bebfa30ae5946d2078a409"
+      },
+      "review": {
+        "path": "specs/evidence/rust-m0r1-option-auth-mcp/mcp-name-parameter-acceptance/review2.json",
+        "sha256": "f98e1c65131ad97071a51346d52aa53fe23e10122e478f458b29f2162668f37f"
+      }
     }
   ],
   "effective_open_questions": {
@@ -168,26 +178,22 @@
     "mcp-add-global-false": [],
     "mcp-add-global-negated": [],
     "mcp-auth-name-omitted": [],
-    "mcp-auth-name-empty": [
-      "Q-mcp-name"
-    ],
+    "mcp-auth-name-empty": [],
     "mcp-auth-name-valid": [],
     "mcp-logout-name-omitted": [],
-    "mcp-logout-name-empty": [
-      "Q-mcp-name"
-    ],
+    "mcp-logout-name-empty": [],
     "mcp-logout-name-valid": []
   },
   "summary": {
     "cases": 80,
-    "source_contract_no_new_run_proposed": 47,
+    "source_contract_no_new_run_proposed": 49,
     "accepted_exact_reuse": 8,
-    "runtime_question_cases": 25,
-    "remaining_question_groups": 3,
+    "runtime_question_cases": 23,
+    "remaining_question_groups": 2,
     "new_Original_executions": 0,
-    "parameter_promotions": 6
+    "parameter_promotions": 8
   },
-  "next": "Resolve Q-mcp-name2, Q-connect-error9, Q-route14; c remainspartial15parameterrecords. No unnecessaryliteralreplays.",
+  "next": "Q-connect-error9 thenQ-route14; remainingc13authparameters. Preserve oldE01/E02 incompatibleV2health actualoutcomes, do not callthem401.",
   "accepted_parameter_groups": [
     {
       "qualification": {
@@ -201,6 +207,16 @@
         "remaining:cli:mcp/add:param:header",
         "remaining:cli:mcp/add:param:env",
         "remaining:cli:mcp/add:param:global"
+      ]
+    },
+    {
+      "qualification": {
+        "path": "specs/rust-m0r1-option-mcp-name-parameter-qualification.json",
+        "sha256": "8496b485e1c88f4809f7e94638122d4a5cf83996c4bebfa30ae5946d2078a409"
+      },
+      "records": [
+        "remaining:cli:mcp/auth:param:name",
+        "remaining:cli:mcp/logout:param:name"
       ]
     }
   ]
