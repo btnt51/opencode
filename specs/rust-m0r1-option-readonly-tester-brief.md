@@ -70,3 +70,29 @@ Positive remains the mandatory starting point. No new CLIcases/reruns/guardweake
 For accepted_reuse, original_scope exactly equals mask.actual_reused_observation.scope. For execute, original_scope describes the actual owned literal slice and its observation/provenance. The generic mask.entry.scope_note is historical/prospective; equality to row.original_scope is NOT required.
 
 new_u_execution_claimed is false for every reuse. For execute it is true only with proven actualUproxycommunication (including401), false for V/private selection, parser-only rejection and emptyURL outcomes without Utraffic. Check concrete provenance/selection proofs rather than lexically different fields with different purposes. Requirements/cardinalities/frozenhashes unchanged; no runtime/data changes.
+
+## Public contracts v1.0.6 — affected review clarification
+
+OPTB01–06 and105rows/96executions/9reuses/23records/76variants unchanged. The earlier30/30PASS is historical, insufficient for finalacceptance until the following existing contracts are enforced and affectedreviewCLEAR. Frozenruntime/data/inputs need no rewrite/rerun.
+
+1. Resolve every atom observation pointer. Evaluate referenced assertions and cross-constraints; bind exact owner/subject/purpose. Valid unrelated assertionIDs do not prove the atom.
+2. Inspect actual selected values/rendered/data outputs against independent fixture expectations: defaults/calendar/ranges/session/auth/defaultlimit5. Streamhash or oraclecount alone is insufficient.
+3. Validate complete declared selection proof: Uproxy method/query/auth/status/backendidentity; V registration/health/data/connection; privatechildexec,parentage,cleanup. Reject contradictorybackends. Use published auditedderivation where exactwire/wait evidence was not recorded; do not invent it.
+4. Bothsnapshots match independentfrozenfile/export/sentinelbaselines; enforce setup→base→probe chronology. Equality of two corrupted snapshots is insufficient.
+5. Enforce nonnegative clocks/durations, allowed signal/timeout/fallback, supportoperation outcomes, capture↔hostgeneration↔parent/privatechildownership/cleanup. Nonempty alltruebooleans is not completeownership.
+6. Actualarchivemembers must have allowednames/types/artifactpaths andexactbytes matching publicleaves. Indexclaims alone insufficient; do notignore unexpectednon-filemembers.
+
+Public counterexamples/intendedguards:
+
+| Counterexample | Guard |
+| --- | --- |
+| Nonexistentatom observationpointer or validunrelatedowner assertion | OPTB01.VARIANT_MAP / OPTB06.ACCEPTANCE |
+| Keepcrossconstraintcount butfalsify referencedcondition | OPTB06.ACCEPTANCE |
+| Keepdefaultlimitmetadata5 while actualstdoutcontains6model/toolrows; changeselecteddefault/range/session/authvalues coherently | OPTB04.DEFAULT_LIMIT / correspondingsemanticguard |
+| Correctport/privateboolean butwrongreceiptmethod/query/auth/status or unrelatedchildparent | OPTB02.SELECTION / OPTB02.CONNECTION_STATUS |
+| Identicalcorruption ofbefore/aftersnapshots with equalitypreserved | OPTB04.PRESERVATION |
+| Probe-statedata duringbase withoutdeclaredimports | OPTB04.PHASE_ORDER |
+| Negativeduration, unexpectedsignal, badsupportoutcome, cleanupofanothergeneration | OPTB05.CLOCK / OPTB05.LIFECYCLE / OPTB05.AUDIT |
+| Coherentlyreplaceallowedarchivemember withprivatebytes/rebuildhashes, oraddnon-filemember | OPTB05.ARCHIVE / OPTB05.PRIVACY |
+
+One shared positive-first validator serves every coherentnegative. OriginalScope/diagnosticclarifications stillapply. Tester alone owns testcode/ASTonly; Rootexecutes. If essential publicbaseline/provenance input is missing, report precise public-schema question to analyst before dependent coding; never open privatehelpers/source or invent evidence. Root owns artifacts/publication. Finalqualification onlyafter allgates; parentprofiles/native remainpartial.
