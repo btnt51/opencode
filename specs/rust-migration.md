@@ -16,7 +16,9 @@ M1 уже принят; после M4 сохраняются M5–M8. [Акти�
 Принятые Rust/TUI и M4 результаты сохраняются. Незавершённый M4.07.c2 отложен
 на checkpoint9a1844e885; незакоммиченные тесты и контракты не удаляются.
 M0 закрывается по всему обязательному reference corpus, затем M2/M3/M4 по полным
-критериям этапов. Реализация по-прежнему проверяется тем же сценарием на Original.
+критериям этапов. Rust проверяется по установленному эталону Original. Для каждого вопроса сначала
+используются документация, закреплённый код, существующие тесты и принятые результаты;
+новый Original-запуск нужен только для конкретного пробела.
 
 ## Цель
 
@@ -221,7 +223,7 @@ Rust-разработка использует отдельный data directory
 | --- | --- | --- | --- |
 | M0 Контракты baseline | Полный SHA, API/CLI/provider/plugin/platform inventory, corpus, данные и benchmark baseline; отдельный список старых контрактов | Нет | Каждая возможность имеет ID, current/target owner, публичный сценарий и статус; расхождение OpenAPI/audit объяснено |
 | M1 Каркас и совместимость | Cargo/toolchain/lock/CI, Bun-host spike, sync transforms, scopes, reentrant SDK, AI SDK stream/cancel, plugin storage/RPC, TUI и legacy adapter proof; embedded/Workerd ADR | Принятый M0 declaration foundation; полный M0 отслеживается отдельно | Неизменённые sample plugins проходят; квалифицированные lifecycle/cancel/crash не зависают; неизвестные границы зарегистрированы как blockers |
-| M2 Автономный Rust агент | CLI/server, изолированная SQLite, create/prompt/stream/history/interrupt, один нативный протокол, один JS transform/tool | Полный M0, M1 и M2-specific paired baseline | Prompt → stream → безопасный plugin tool → ответ → история после рестарта без TS SessionRunner; deterministic provider и отдельный live smoke |
+| M2 Автономный Rust агент | CLI/server, изолированная SQLite, create/prompt/stream/history/interrupt, один нативный протокол, один JS transform/tool | Полный M0, M1 и M2-specific эталон К/Н | Prompt → stream → безопасный plugin tool → ответ → история после рестарта без TS SessionRunner; deterministic provider и отдельный live smoke |
 | M3 Session и recovery parity | Inbox, Steps/Attempts, Instructions, native compaction, claims/restart, pending controls, jobs и выбранные instance plugins | M2 | R3 scenarios и crash recovery с durable limits проходят; документированы пределы at-least-once |
 | M4 Инструменты и security | Files/edit/apply_patch/search, shell/background, permissions/forms, sandbox/restricted relay, env, output bounding, snapshot/revert | M3 | Реальное изменение проекта и проверки; fail-closed denial cases и process cleanup проходят |
 | M5 AI и расширения | Provider/media breadth, auth, MCP, все V2 domains, legacy plugin adapters, skills/commands, worktrees/workspaces, `/goal` | M3; финальная приёмка после M4 | Корпус текущих и старых плагинов без правок; metadata/protocol/media routes квалифицированы |
@@ -233,7 +235,8 @@ Rust-разработка использует отдельный data directory
 опирается на принятый declaration foundation M0 и независимые proof-прогоны.
 Полный M0 является текущим этапом. После его приёмки последовательно закрываются
 M2, M3, M4. Прежнее разрешение разрабатывать возможности до полного M0 заменено
-последним указанием пользователя. Метод paired comparison и полный scope сохранены.
+последним указанием пользователя. Полный scope сохранён. Paired comparison — сопоставление соответствующих случаев
+Rust с установленным эталоном; это не требование нового прогона Original для каждого изменения.
 
 ## Матрица паритета
 

@@ -56,7 +56,9 @@ exit gate исходного плана. Число строк не являет
 трудоёмкость различается. Успешный reference-прогон TS не означает Rust-паритет;
 проверка деклараций не заменяет выполнение поведения. Неуспешные прогоны остаются
 неуспешными. Уже принятые доказательства повторно используются, если их исходники
-и контракт не изменились; полный обязательный набор выполняется перед приёмкой.
+и контракт не изменились. Перед приёмкой проверяется полнота обязательного эталона К/Н;
+новые Original-прогоны закрывают только пробелы. Полный обязательный набор проверок
+Rust-кандидата выполняется перед его приёмкой.
 
 ## Очередь и зависимости
 
@@ -135,8 +137,8 @@ M0 фиксирует Original reference; Rust-паритет принимает
 | M0.26 | Принято | Зафиксировать удалённое разрешение plugin CLI | [Remote plugin reference](rust-m0r1-plugin-remote-status.md):20 Original captures, genuine registry/HTTP Git, versions/errors/removal, replay PASS, CLEAR |
 | M0.27 | Принято | Закрыть оставшиеся debug-профили | [Debug residual reference](rust-m0r1-debug-residual-status.md):6 captures, XDG config/agents, upward/explicit TUI, stable selector/env scopes; replay PASS, CLEAR |
 | M0.28 | Принято | Зафиксировать framework globals | [Framework reference](rust-m0r1-framework-globals-status.md):22 captures, versions/scripts/wizard/levels/log routing,8genuine artifact identities; replay PASS,CLEAR |
-| M0.29 | Частично | Зафиксировать общие правила CLI options | Inheritance, aliases, negation, defaults, permitted cardinalities (включая quoted-empty/missing values) и config/env precedence имеют конечную таблицу случаев |
-| M0.30 | Частично | Сверить полноту CLI reference | Все клетки M0.02 закрыты доказательством или явно обоснованной неприменимостью; отсутствующие платформы остаются блокерами, а Rust-паритет отнесён к M6.12 |
+| M0.29 | Частично | Зафиксировать общие правила CLI options | Inheritance, aliases, negation, defaults, permitted cardinalities (включая quoted-empty/missing values) и config/env precedence имеют конечную таблицу случаев Эталон: [источники и условие запуска — CLI и полнота](rust-original-evidence-policy.md#cli). |
+| M0.30 | Частично | Сверить полноту CLI reference | Все клетки M0.02 закрыты доказательством или явно обоснованной неприменимостью; отсутствующие платформы остаются блокерами, а Rust-паритет отнесён к M6.12 Эталон: [источники и условие запуска — CLI и полнота](rust-original-evidence-policy.md#cli). |
 
 ### Дочерние результаты M0.03
 
@@ -161,76 +163,76 @@ M0.03 принят в конечном reference-профиле A–J. Девя�
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M0.31 | Частично | Закрыть публичный provider/media inventory | Помимо 43 exports/23 declarations перечислены wildcard subpaths, dynamic boundaries и отдельные IDs всех публичных операций |
-| M0.32 | Открыто | Зафиксировать provider configuration/auth/model selection | Defaults, credentials/refresh, model metadata и ошибки разрешения имеют публичные reference-случаи |
-| M0.33 | Открыто | Зафиксировать LLM wire-профили | Для каждого baseline-протокола есть text/tools/usage/cache/error/continuation/stream-cancel fixtures без скрытой нормализации |
-| M0.34 | Открыто | Зафиксировать media-профили | Для inline/stream/queued протоколов перечислены body/decoder/model-specific варианты и подтверждены submit/poll/resume/cancel/errors |
-| M0.35 | Частично | Выделить legacy-контракты | Зафиксирован источник прежней `dev`, отдельные IDs API/plugin/import/auth/shell контрактов и целевые адаптеры; V2 и legacy не смешаны |
-| M0.36 | Открыто | Зафиксировать платформенную матрицу | Для каждого поддерживаемого OS/arch/runtime указаны требуемые возможности, средства проверки и известные ограничения |
-| M0.37 | Частично | Завершить каталог возможностей | У каждого capability ID есть точная операция, current/target owner, этап и публичный сценарий; 4 773 unresolved записи разобраны, enumeration_complete подтверждён полнотой, а не сменой флага |
+| M0.31 | Частично | Закрыть публичный provider/media inventory | Помимо 43 exports/23 declarations перечислены wildcard subpaths, dynamic boundaries и отдельные IDs всех публичных операций Эталон: [источники и условие запуска — Provider и media](rust-original-evidence-policy.md#provider). |
+| M0.32 | Открыто | Зафиксировать provider configuration/auth/model selection | Defaults, credentials/refresh, model metadata и ошибки разрешения имеют публичные reference-случаи Эталон: [источники и условие запуска — Provider и media](rust-original-evidence-policy.md#provider). |
+| M0.33 | Открыто | Зафиксировать LLM wire-профили | Для каждого baseline-протокола есть text/tools/usage/cache/error/continuation/stream-cancel fixtures без скрытой нормализации Эталон: [источники и условие запуска — Provider и media](rust-original-evidence-policy.md#provider). |
+| M0.34 | Открыто | Зафиксировать media-профили | Для inline/stream/queued протоколов перечислены body/decoder/model-specific варианты и подтверждены submit/poll/resume/cancel/errors Эталон: [источники и условие запуска — Provider и media](rust-original-evidence-policy.md#provider). |
+| M0.35 | Частично | Выделить legacy-контракты | Зафиксирован источник прежней `dev`, отдельные IDs API/plugin/import/auth/shell контрактов и целевые адаптеры; V2 и legacy не смешаны Эталон: [источники и условие запуска — Legacy](rust-original-evidence-policy.md#legacy). |
+| M0.36 | Открыто | Зафиксировать платформенную матрицу | Для каждого поддерживаемого OS/arch/runtime указаны требуемые возможности, средства проверки и известные ограничения Эталон: [источники и условие запуска — Платформы](rust-original-evidence-policy.md#platform). |
+| M0.37 | Частично | Завершить каталог возможностей | У каждого capability ID есть точная операция, current/target owner, этап и публичный сценарий; 4 773 unresolved записи разобраны, enumeration_complete подтверждён полнотой, а не сменой флага Эталон: [источники и условие запуска — Сверка покрытия](rust-original-evidence-policy.md#inventory). |
 
 ### M0-R2: публичные транспорты; после инвентаря
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M0.38 | Частично | Дополнить HTTP reference результатами доменов | Каждая операция связана с success/error/defaults, auth/CORS/Location; расхождения OpenAPI и исходников объяснены |
-| M0.39 | Частично | Зафиксировать SSE/replay | Cursor, порядок, replay→live, Unicode/framing, disconnect/cancel/backpressure наблюдаются через публичный transport |
-| M0.40 | Открыто | Зафиксировать WebSocket/RPC | Handshake, запрос/ответ/ошибка, correlation и закрытие соединения закреплены |
-| M0.41 | Открыто | Зафиксировать forms | Создание, ответ, отклонение, отмена и исчезновение потребителя имеют reference-контракт |
-| M0.42 | Открыто | Зафиксировать PTY/persistent PTY | Create/read/write/resize/attach/detach/restart/exit проверены отдельно для обоих lifecycle |
-| M0.43 | Открыто | Зафиксировать потребительские протоколы | Конечные сценарии существующих web/TUI/desktop/SDK/ACP потребителей связаны с реальными вызовами; декларации клиента не заменяют запуск |
+| M0.38 | Частично | Дополнить HTTP reference результатами доменов | Каждая операция связана с success/error/defaults, auth/CORS/Location; расхождения OpenAPI и исходников объяснены Эталон: [источники и условие запуска — HTTP, transports и потребители](rust-original-evidence-policy.md#transport). |
+| M0.39 | Частично | Зафиксировать SSE/replay | Cursor, порядок, replay→live, Unicode/framing, disconnect/cancel/backpressure наблюдаются через публичный transport Эталон: [источники и условие запуска — HTTP, transports и потребители](rust-original-evidence-policy.md#transport). |
+| M0.40 | Открыто | Зафиксировать WebSocket/RPC | Handshake, запрос/ответ/ошибка, correlation и закрытие соединения закреплены Эталон: [источники и условие запуска — HTTP, transports и потребители](rust-original-evidence-policy.md#transport). |
+| M0.41 | Открыто | Зафиксировать forms | Создание, ответ, отклонение, отмена и исчезновение потребителя имеют reference-контракт Эталон: [источники и условие запуска — HTTP, transports и потребители](rust-original-evidence-policy.md#transport). |
+| M0.42 | Открыто | Зафиксировать PTY/persistent PTY | Create/read/write/resize/attach/detach/restart/exit проверены отдельно для обоих lifecycle Эталон: [источники и условие запуска — HTTP, transports и потребители](rust-original-evidence-policy.md#transport). |
+| M0.43 | Открыто | Зафиксировать потребительские протоколы | Конечные сценарии существующих web/TUI/desktop/SDK/ACP потребителей связаны с реальными вызовами; декларации клиента не заменяют запуск Эталон: [источники и условие запуска — HTTP, transports и потребители](rust-original-evidence-policy.md#transport). |
 
 ### M0-R3: сессии; после транспортных контрактов
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M0.44 | Частично | Завершить admission/delivery reference | Принятые 34 clauses дополнены отсутствующими control/conflict/cancel/steer случаями; закреплены атомарность доставки и first-admission semantics |
-| M0.45 | Частично | Завершить execution/retry/restart reference | Дополнены существующие 10 clauses: Step/Attempt, allowance, continuation, interrupt, claims, crash boundaries и durable limit accounting |
-| M0.46 | Частично | Завершить Instructions reference | К принятым 30 clauses добавлены недостающие producers и fork/move/revert/epoch/unavailable-source профили |
-| M0.47 | Открыто | Зафиксировать compaction | Plugin strategy selection, prepared request, replacement window, overflow/rejection, usage и checkpoint имеют случаи |
-| M0.48 | Открыто | Зафиксировать controls/jobs | Pending move/compaction, порядок controls, background jobs и их восстановление имеют публичные сценарии |
+| M0.44 | Частично | Завершить admission/delivery reference | Принятые 34 clauses дополнены отсутствующими control/conflict/cancel/steer случаями; закреплены атомарность доставки и first-admission semantics Эталон: [источники и условие запуска — Session и Instructions](rust-original-evidence-policy.md#session). |
+| M0.45 | Частично | Завершить execution/retry/restart reference | Дополнены существующие 10 clauses: Step/Attempt, allowance, continuation, interrupt, claims, crash boundaries и durable limit accounting Эталон: [источники и условие запуска — Session и Instructions](rust-original-evidence-policy.md#session). |
+| M0.46 | Частично | Завершить Instructions reference | К принятым 30 clauses добавлены недостающие producers и fork/move/revert/epoch/unavailable-source профили Эталон: [источники и условие запуска — Session и Instructions](rust-original-evidence-policy.md#session). |
+| M0.47 | Открыто | Зафиксировать compaction | Plugin strategy selection, prepared request, replacement window, overflow/rejection, usage и checkpoint имеют случаи Эталон: [источники и условие запуска — Session и Instructions](rust-original-evidence-policy.md#session). |
+| M0.48 | Открыто | Зафиксировать controls/jobs | Pending move/compaction, порядок controls, background jobs и их восстановление имеют публичные сценарии Эталон: [источники и условие запуска — Session и Instructions](rust-original-evidence-policy.md#session). |
 
 ### M0-R4: данные; reference, без реализации Rust-мигратора
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M0.49 | Частично | Подготовить versioned datasets | Поддерживаемые schema versions представлены обезличенными данными с sessions/events/instructions/plugin state/claims/jobs и ожидаемыми связями |
-| M0.50 | Открыто | Зафиксировать import/export и отказ схем | Форматы и поведение unknown/corrupt schema подтверждены на копиях |
-| M0.51 | Открыто | Зафиксировать WAL-consistent backup | Полученная согласованная копия открывается и проходит сверку IDs/relationships/event order |
-| M0.52 | Открыто | Определить проверяемый rollback-контракт | На TS fixtures зафиксирован набор подтверждённых записей и проверка их сохранения после обратного импорта; Rust reverse export принимается только в M7 |
+| M0.49 | Частично | Подготовить versioned datasets | Поддерживаемые schema versions представлены обезличенными данными с sessions/events/instructions/plugin state/claims/jobs и ожидаемыми связями Эталон: [источники и условие запуска — Данные и rollback](rust-original-evidence-policy.md#data). |
+| M0.50 | Открыто | Зафиксировать import/export и отказ схем | Форматы и поведение unknown/corrupt schema подтверждены на копиях Эталон: [источники и условие запуска — Данные и rollback](rust-original-evidence-policy.md#data). |
+| M0.51 | Открыто | Зафиксировать WAL-consistent backup | Полученная согласованная копия открывается и проходит сверку IDs/relationships/event order Эталон: [источники и условие запуска — Данные и rollback](rust-original-evidence-policy.md#data). |
+| M0.52 | Открыто | Определить проверяемый rollback-контракт | На TS fixtures зафиксирован набор подтверждённых записей и проверка их сохранения после обратного импорта; Rust reverse export принимается только в M7 Эталон: [источники и условие запуска — Данные и rollback](rust-original-evidence-policy.md#data). |
 
 ### M0-R5: плагины и SDK
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M0.53 | Частично | Собрать corpus текущих плагинов | Каждый публичный V2 domain/method связан с unchanged fixture, ошибками, ordering и side effects; пользовательские плагины включены при наличии, недоступные отмечены блокерами |
-| M0.54 | Частично | Собрать corpus legacy-плагинов | Старые package entrypoints/hooks/options/tools/auth/shell/SDK/TUI имеют неизменённые fixtures, отдельно от V2 |
-| M0.55 | Частично | Зафиксировать instance/scope lifecycle | Setup, selected instances, reload, dispose/finalizers, reentrant SDK, storage и RPC наблюдаются вне ограниченного M1 proof |
-| M0.56 | Частично | Зафиксировать embedding/Workerd baseline | Existing Promise/Effect embedded apps и Workerd entrypoints имеют повторяемые runtime-сценарии и явно перечисленные ограничения |
+| M0.53 | Частично | Собрать corpus текущих плагинов | Каждый публичный V2 domain/method связан с unchanged fixture, ошибками, ordering и side effects; пользовательские плагины включены при наличии, недоступные отмечены блокерами Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
+| M0.54 | Частично | Собрать corpus legacy-плагинов | Старые package entrypoints/hooks/options/tools/auth/shell/SDK/TUI имеют неизменённые fixtures, отдельно от V2 Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
+| M0.55 | Частично | Зафиксировать instance/scope lifecycle | Setup, selected instances, reload, dispose/finalizers, reentrant SDK, storage и RPC наблюдаются вне ограниченного M1 proof Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
+| M0.56 | Частично | Зафиксировать embedding/Workerd baseline | Existing Promise/Effect embedded apps и Workerd entrypoints имеют повторяемые runtime-сценарии и явно перечисленные ограничения Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
 
 ### M0-R6: security и доработки форка
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M0.57 | Открыто | Зафиксировать sandbox/files/process policy | Allow/deny, symlinks, cwd, env, output bounds и owned-process cleanup имеют отрицательные и положительные случаи |
-| M0.58 | Открыто | Зафиксировать network policy | Restricted relay и provider/MCP networking дают ожидаемые allow/deny/proxy результаты на controlled endpoints |
-| M0.59 | Открыто | Зафиксировать `/goal` | Complete и sandbox-blocked fixtures воспроизводят статус и инструкции; общий бесконечный scheduler не обещается |
-| M0.60 | Открыто | Зафиксировать Telegram/proxy | Уведомления, ошибки доставки и per-destination proxy проверены с изолированным endpoint |
+| M0.57 | Открыто | Зафиксировать sandbox/files/process policy | Allow/deny, symlinks, cwd, env, output bounds и owned-process cleanup имеют отрицательные и положительные случаи Эталон: [источники и условие запуска — Policy, goal и уведомления](rust-original-evidence-policy.md#policy). |
+| M0.58 | Открыто | Зафиксировать network policy | Restricted relay и provider/MCP networking дают ожидаемые allow/deny/proxy результаты на controlled endpoints Эталон: [источники и условие запуска — Policy, goal и уведомления](rust-original-evidence-policy.md#policy). |
+| M0.59 | Открыто | Зафиксировать `/goal` | Complete и sandbox-blocked fixtures воспроизводят статус и инструкции; общий бесконечный scheduler не обещается Эталон: [источники и условие запуска — Policy, goal и уведомления](rust-original-evidence-policy.md#policy). |
+| M0.60 | Открыто | Зафиксировать Telegram/proxy | Уведомления, ошибки доставки и per-destination proxy проверены с изолированным endpoint Эталон: [источники и условие запуска — Policy, goal и уведомления](rust-original-evidence-policy.md#policy). |
 
 ### M0-R7: измерения и поставка
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M0.61 | Частично | Записать baseline производительности | К четырём basic lanes добавлены latency/throughput/cancel/recovery/memory с фиксированными входами, окружением и статистикой |
-| M0.62 | Открыто | Установить численные performance gates | Для каждой метрики задан предел и метод сравнения до измерения Rust-кандидата; нет произвольного «достаточно быстро» |
-| M0.63 | Открыто | Зафиксировать жизненный цикл поставки | Install/update/start/stop/uninstall/rollback покрывают M0.36 на отдельных установках; CLI-результаты M0.21–22 переиспользованы |
+| M0.61 | Частично | Записать baseline производительности | К четырём basic lanes добавлены latency/throughput/cancel/recovery/memory с фиксированными входами, окружением и статистикой Эталон: [источники и условие запуска — Производительность](rust-original-evidence-policy.md#performance). |
+| M0.62 | Открыто | Установить численные performance gates | Для каждой метрики задан предел и метод сравнения до измерения Rust-кандидата; нет произвольного «достаточно быстро» Эталон: [источники и условие запуска — Производительность](rust-original-evidence-policy.md#performance). |
+| M0.63 | Открыто | Зафиксировать жизненный цикл поставки | Install/update/start/stop/uninstall/rollback покрывают M0.36 на отдельных установках; CLI-результаты M0.21–22 переиспользованы Эталон: [источники и условие запуска — Поставка](rust-original-evidence-policy.md#delivery). |
 
 ### M0-R8: трассировка и приёмка
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M0.64 | Частично | Связать capability → scenario → evidence | Дополнены текущие 314 mapped/34 unmapped claims и 136 linked/818 unlinked features; relation-only links не повышают статус возможности |
-| M0.65 | Частично | Принять полный M0 | M0.01–64 закрыты, обязательный reference corpus воспроизводим, все R1–R8 и численные gates проверены, итоговый акт перечисляет доказательства без неизвестных обязательных границ |
+| M0.64 | Частично | Связать capability → scenario → evidence | Дополнены текущие 314 mapped/34 unmapped claims и 136 linked/818 unlinked features; relation-only links не повышают статус возможности Эталон: [источники и условие запуска — Сверка покрытия](rust-original-evidence-policy.md#inventory). |
+| M0.65 | Частично | Принять полный M0 | M0.01–64 закрыты, обязательный reference corpus воспроизводим, все R1–R8 и численные gates проверены, итоговый акт перечисляет доказательства без неизвестных обязательных границ Эталон: [источники и условие запуска — Сверка покрытия](rust-original-evidence-policy.md#inventory). |
 
 ## M1 — каркас и проверка совместимости
 
@@ -254,23 +256,24 @@ declaration foundation M0. Нижеследующее разбиение отр�
 ## M2 — автономный Rust-агент
 
 Вход: принятые полный M0 и M1, существующий native runtime. Для приёмки M2
-также нужен M2-specific paired corpus. По текущему порядку M2 начинается после M0.
+также нужен M2-specific corpus: фактические проверки Rust по установленному эталону,
+с новым Original-запуском только для конкретного пробела. По текущему порядку M2 начинается после M0.
 Имеющиеся доказательства: [M2A](rust-m2a-status.md), [M2B](rust-m2b-status.md),
 [M2C](rust-m2c-status.md). Экспериментальный `/experimental/m2` не выдаётся за V2 API.
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M2.01 | Открыто | Сопоставить экспериментальный агент с baseline его операций | Составлен конечный список расхождений минимального агента и M0; full V2 consumers оставлены в M6 |
-| M2.02 | Частично | Изолированное durable-хранилище агента | Create/open, atomic writes, schema ошибок и повторное открытие проходят M2-specific corpus; нет TS writer |
-| M2.03 | Частично | Native model request/stream | Один нативный протокол проходит text/tool/error/usage/cancel fixtures без TS SessionRunner |
-| M2.04 | Частично | Prompt → assistant response | Создание сессии, prompt, stream и terminal state связаны одним публичным ID и сохраняются |
-| M2.05 | Частично | JS transform в native запросе | Неизменённый plugin изменяет подготовленный запрос в ожидаемой фазе через принятый мост |
-| M2.06 | Частично | Безопасный JS tool → continuation | Детерминированный tool без shell/произвольной записи возвращает связанный результат, модель продолжает ответ |
-| M2.07 | Частично | Interrupt автономного агента | Публичная отмена останавливает stream/tool в границах M2 и не оставляет активную работу |
-| M2.08 | Частично | Reopen history | После рестарта видны подтверждённые сообщения и tool results; нет неявного запуска TS runner |
-| M2.09 | Частично | CLI и HTTP/SSE входы агента | Одинаковые M2 операции проходят через оба входа с auth/errors/закрытием соединения |
-| M2.10 | Частично | Финальный M2 deterministic и live smoke | Замороженный кандидат проходит обязательный corpus и отдельный OpenRouter stream/tool/cancel smoke; выбор самой дешёвой пригодной модели проверяется на момент запуска, секреты не логируются |
-| M2.11 | Открыто | Принять M2 | M1 и M2-specific baseline приняты; M2.01–10 выполнены на согласованном кандидате, exit gate prompt→tool→answer→reopen подтверждён актом |
+| M2.01 | Открыто | Сопоставить экспериментальный агент с baseline его операций | Составлен конечный список расхождений минимального агента и M0; full V2 consumers оставлены в M6 Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M2.02 | Частично | Изолированное durable-хранилище агента | Create/open, atomic writes, schema ошибок и повторное открытие проходят M2-specific corpus; нет TS writer Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M2.03 | Частично | Native model request/stream | Один нативный протокол проходит text/tool/error/usage/cancel fixtures без TS SessionRunner Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M2.04 | Частично | Prompt → assistant response | Создание сессии, prompt, stream и terminal state связаны одним публичным ID и сохраняются Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M2.05 | Частично | JS transform в native запросе | Неизменённый plugin изменяет подготовленный запрос в ожидаемой фазе через принятый мост Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M2.06 | Частично | Безопасный JS tool → continuation | Детерминированный tool без shell/произвольной записи возвращает связанный результат, модель продолжает ответ Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M2.07 | Частично | Interrupt автономного агента | Публичная отмена останавливает stream/tool в границах M2 и не оставляет активную работу Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M2.08 | Частично | Reopen history | После рестарта видны подтверждённые сообщения и tool results; нет неявного запуска TS runner Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M2.09 | Частично | CLI и HTTP/SSE входы агента | Одинаковые M2 операции проходят через оба входа с auth/errors/закрытием соединения Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M2.10 | Частично | Финальный M2 deterministic и live smoke | Замороженный кандидат проходит обязательный corpus и отдельный OpenRouter stream/tool/cancel smoke; выбор самой дешёвой пригодной модели проверяется на момент запуска, секреты не логируются Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M2.11 | Открыто | Принять M2 | M1 и M2-specific baseline приняты; M2.01–10 выполнены на согласованном кандидате, exit gate prompt→tool→answer→reopen подтверждён актом Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
 
 ## M3 — Session Core и восстановление
 
@@ -282,27 +285,27 @@ declaration foundation M0. Нижеследующее разбиение отр�
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M3.01 | Частично | Durable admission/delivery | Enqueue публикуется до wake; consume inbox и visible message атомарны, resume:false остаётся admit-only |
-| M3.02 | Частично | Idempotency ID | Pending/delivered user и synthetic соблюдают first admission wins; cross-Session/type конфликтуют |
-| M3.03 | Частично | Pending cancel/update | До доставки можно отменять и менять queue/steer; публичные результаты совпадают с M0 |
-| M3.04 | Частично | Порядок queue/steer | Safe/idle boundaries, compaction priority до move, FIFO и один queued item дают baseline порядок |
-| M3.05 | Частично | Process-local coordinator | Same-Session join/coalesced wake и параллельные разные Sessions проходят corpus; coordinator принимает Session ID без Location layer |
-| M3.06 | Частично | Logical Step/Physical Attempt accounting | Один stream на Attempt, pre-output retry не расходует новый Step; allowances сбрасываются при продвижении нового ввода по baseline |
-| M3.07 | Частично | Durable continuation | Перед продолжением перечитывается история; incomplete stream и один full-context retry после rejection сохраняют counters и checkpoints |
-| M3.08 | Частично | Claims lifecycle | Completion/failure/user interrupt снимают claim, shutdown/death сохраняют; takeover живого владельца запрещён |
-| M3.09 | Частично | Managed restart | Claimed top-level Sessions восстанавливаются с точным durable attempt accounting/limit и terminalization; нет обещания exactly-once |
-| M3.10 | Частично | Session interruption | Active local chain отменяется; known idle/unowned — no-op, unknown Session — публичная ошибка |
-| M3.11 | Частично | Location и selected plugin instance | Runner/model/tools/permissions привязаны к Location; выбранный instance сохраняет cache key, isolation и cleanup |
-| M3.12 | Частично | Instructions assembly/persistence | Built-ins/discovery/guidance/entries и blobs/state/changed hashes формируют запрос и хронологические updates; guidance/skills/MCP/reference/plugin producers из NI07 подключены по baseline |
-| M3.13 | Частично | Instructions unavailable sources | Сохраняется последнее значение; только initial complete delta блокируется по baseline; отказ и восстановление проверены публичным corpus |
-| M3.14 | Открыто | Instructions epochs | Compaction/move/revert/fork интеграции NI07 дают правильные baseline/current значения и chronological text, включая ранний fork cutoff |
-| M3.15 | Открыто | Native compaction strategy bridge | Plugin registry выбирает последнюю стратегию и преобразует prepared request в replacement window; Core сохраняет policy/accounting |
-| M3.16 | Открыто | Overflow-compaction recovery | Единственный rebuild, rejection/interruption/usage и durable checkpoint проходят reference cases |
-| M3.17 | Открыто | Move/compaction controls | Control conflicts, pending delivery и порядок выполняются по M0, без подмены user idempotency |
-| M3.18 | Открыто | Background jobs persistence | Состояние, отмена, restart и связь с Session сохраняются по baseline |
-| M3.19 | Открыто | Event projections/replay | Durable events содержат новые факты; производное состояние строится проекциями, replay ownership отделено от execution |
-| M3.20 | Частично | Crash-boundary qualification | Матрица до/после admission/delivery/claim/provider/tool/job/host crash проходит; допустимые повторные эффекты явно записаны |
-| M3.21 | Открыто | Принять M3 | Все R3 reference cases, оставшиеся Instructions/compaction/controls/jobs, physical/default profiles и включение по умолчанию квалифицированы; обязательный regression и итоговое ревью пройдены |
+| M3.01 | Частично | Durable admission/delivery | Enqueue публикуется до wake; consume inbox и visible message атомарны, resume:false остаётся admit-only Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.02 | Частично | Idempotency ID | Pending/delivered user и synthetic соблюдают first admission wins; cross-Session/type конфликтуют Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.03 | Частично | Pending cancel/update | До доставки можно отменять и менять queue/steer; публичные результаты совпадают с M0 Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.04 | Частично | Порядок queue/steer | Safe/idle boundaries, compaction priority до move, FIFO и один queued item дают baseline порядок Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.05 | Частично | Process-local coordinator | Same-Session join/coalesced wake и параллельные разные Sessions проходят corpus; coordinator принимает Session ID без Location layer Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.06 | Частично | Logical Step/Physical Attempt accounting | Один stream на Attempt, pre-output retry не расходует новый Step; allowances сбрасываются при продвижении нового ввода по baseline Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.07 | Частично | Durable continuation | Перед продолжением перечитывается история; incomplete stream и один full-context retry после rejection сохраняют counters и checkpoints Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.08 | Частично | Claims lifecycle | Completion/failure/user interrupt снимают claim, shutdown/death сохраняют; takeover живого владельца запрещён Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.09 | Частично | Managed restart | Claimed top-level Sessions восстанавливаются с точным durable attempt accounting/limit и terminalization; нет обещания exactly-once Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.10 | Частично | Session interruption | Active local chain отменяется; known idle/unowned — no-op, unknown Session — публичная ошибка Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.11 | Частично | Location и selected plugin instance | Runner/model/tools/permissions привязаны к Location; выбранный instance сохраняет cache key, isolation и cleanup Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.12 | Частично | Instructions assembly/persistence | Built-ins/discovery/guidance/entries и blobs/state/changed hashes формируют запрос и хронологические updates; guidance/skills/MCP/reference/plugin producers из NI07 подключены по baseline Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.13 | Частично | Instructions unavailable sources | Сохраняется последнее значение; только initial complete delta блокируется по baseline; отказ и восстановление проверены публичным corpus Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.14 | Открыто | Instructions epochs | Compaction/move/revert/fork интеграции NI07 дают правильные baseline/current значения и chronological text, включая ранний fork cutoff Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.15 | Открыто | Native compaction strategy bridge | Plugin registry выбирает последнюю стратегию и преобразует prepared request в replacement window; Core сохраняет policy/accounting Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.16 | Открыто | Overflow-compaction recovery | Единственный rebuild, rejection/interruption/usage и durable checkpoint проходят reference cases Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.17 | Открыто | Move/compaction controls | Control conflicts, pending delivery и порядок выполняются по M0, без подмены user idempotency Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.18 | Открыто | Background jobs persistence | Состояние, отмена, restart и связь с Session сохраняются по baseline Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.19 | Открыто | Event projections/replay | Durable events содержат новые факты; производное состояние строится проекциями, replay ownership отделено от execution Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.20 | Частично | Crash-boundary qualification | Матрица до/после admission/delivery/claim/provider/tool/job/host crash проходит; допустимые повторные эффекты явно записаны Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M3.21 | Открыто | Принять M3 | Все R3 reference cases, оставшиеся Instructions/compaction/controls/jobs, physical/default profiles и включение по умолчанию квалифицированы; обязательный regression и итоговое ревью пройдены Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
 
 ## M4 — инструменты и security
 
@@ -311,22 +314,22 @@ declaration foundation M0. Нижеследующее разбиение отр�
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M4.01 | Частично | File read/list | Пути, кодировки, отсутствующие файлы и ограничения вывода совпадают с baseline |
+| M4.01 | Частично | File read/list | Пути, кодировки, отсутствующие файлы и ограничения вывода совпадают с baseline Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
 | M4.02 | Принято | Search | [Native glob/grep](rust-native-search-status.md):19 случаев,17 registered-original comparisons, порядок/exclusions/truncation, checks и SEARCH01–06 review CLEAR |
 | M4.03 | Принято | Edit/write | [M4.03.a](rust-native-write-status.md):20 Native/18 Original; [M4.03.b](rust-native-formatter-status.md):10 Native/10 Original с реальным formatter, checks/review CLEAR |
 | M4.04 | Принято | Apply patch | [Native patch](rust-native-patch-status.md):21 Native/20 Original, multi-file/move/context/BOM/format, preparation-atomic и application/post-read partial effects, checks/review CLEAR |
-| M4.05 | Частично | Shell execution | Cwd/env/stdin/stdout/stderr/exit, timeout/cancel и streaming проверены |
-| M4.06 | Открыто | Background process tools | Spawn/status/read/stop и cleanup descendants соблюдают документированную границу владения |
-| M4.07 | Частично | Permission decisions/forms | [M4.07.a](rust-native-permission-status.md) принят: file-tool decisions, saved/pending API,17 paired flows; [M4.07.b](rust-native-form-status.md) принят: question/Form,18 Native tests/14 paired groups; остальные tool gates остаются c |
-| M4.08 | Открыто | Filesystem sandbox | Allowed roots, traversal/symlink и deny cases проверены реальными файловыми операциями |
-| M4.09 | Открыто | Restricted networking/relay | Разрешённые endpoints доступны, запрещённые недоступны; proxy и relay не обходят policy |
-| M4.10 | Открыто | Provider/MCP network policy | Оба транспорта применяют baseline policy; отказы и отмена не оставляют соединения |
-| M4.11 | Открыто | Environment/credential boundary | Передаваемые env и redaction соответствуют M0; secrets не попадают в публичный output |
-| M4.12 | Открыто | Resource/output limits | Process/time/output limits и truncation/cancel воспроизводят baseline без зависаний |
-| M4.13 | Открыто | Snapshot | Снимок рабочего состояния пригоден для baseline diff/revert и не захватывает лишние данные |
-| M4.14 | Открыто | Revert | Подтверждённый revert восстанавливает files/session state и Instructions согласно M3 |
-| M4.15 | Открыто | Реальная задача изменения проекта | Rust-агент читает, меняет и проверяет тестовый проект; отдельно проходит denial и cleanup |
-| M4.16 | Открыто | Принять M4 | Положительные/отрицательные M0-R6 cases и M4.15 проходят; ограничения arbitrary JS и owned processes явно сохранены |
+| M4.05 | Частично | Shell execution | Cwd/env/stdin/stdout/stderr/exit, timeout/cancel и streaming проверены Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M4.06 | Открыто | Background process tools | Spawn/status/read/stop и cleanup descendants соблюдают документированную границу владения Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M4.07 | Частично | Permission decisions/forms | [M4.07.a](rust-native-permission-status.md) принят: file-tool decisions, saved/pending API,17 paired flows; [M4.07.b](rust-native-form-status.md) принят: question/Form,18 Native tests/14 paired groups; остальные tool gates остаются c Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M4.08 | Открыто | Filesystem sandbox | Allowed roots, traversal/symlink и deny cases проверены реальными файловыми операциями Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M4.09 | Открыто | Restricted networking/relay | Разрешённые endpoints доступны, запрещённые недоступны; proxy и relay не обходят policy Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M4.10 | Открыто | Provider/MCP network policy | Оба транспорта применяют baseline policy; отказы и отмена не оставляют соединения Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M4.11 | Открыто | Environment/credential boundary | Передаваемые env и redaction соответствуют M0; secrets не попадают в публичный output Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M4.12 | Открыто | Resource/output limits | Process/time/output limits и truncation/cancel воспроизводят baseline без зависаний Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M4.13 | Открыто | Snapshot | Снимок рабочего состояния пригоден для baseline diff/revert и не захватывает лишние данные Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M4.14 | Открыто | Revert | Подтверждённый revert восстанавливает files/session state и Instructions согласно M3 Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M4.15 | Открыто | Реальная задача изменения проекта | Rust-агент читает, меняет и проверяет тестовый проект; отдельно проходит denial и cleanup Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M4.16 | Открыто | Принять M4 | Положительные/отрицательные M0-R6 cases и M4.15 проходят; ограничения arbitrary JS и owned processes явно сохранены Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
 
 ### Разрешения и формы — дочерние задачи M4.07
 
@@ -381,28 +384,28 @@ declaration foundation M0. Нижеследующее разбиение отр�
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M5.01 | Открыто | Provider config/catalog/model resolution | Metadata, defaults, model selection и ошибки совпадают с M0.32 |
-| M5.02 | Открыто | Provider credentials/auth refresh | Login/token/refresh/logout hooks сохраняют существующие контракты и policy M4 |
-| M5.03 | Частично | Native LLM protocol adapters | Все протоколы M0.33 проходят text/tools/usage/cache/reasoning/continuation/error cases; один M2 adapter не закрывает семейство |
-| M5.04 | Частично | JS AI SDK providers | Models/streams/abort/resources исполняются в Bun; Rust получает совместимые frames и явные ошибки |
-| M5.05 | Открыто | Inline media protocols | Все inline маршруты M0.34 проходят body/result/model-specific/error corpus |
-| M5.06 | Открыто | Streaming media protocols | Stream framing/decoder/termination/cancel проходят corpus для каждого маршрута |
-| M5.07 | Открыто | Queued media protocols | Submit/poll/resume/cancel и terminal errors совпадают с baseline |
-| M5.08 | Частично | Plugin source/options loading | Package/local/git sources, dependency resolution, options и ошибки проходят unchanged fixtures |
-| M5.09 | Частично | Promise plugin domains | Каждый Promise domain/method M0.53 проходит transforms/hooks/order/errors без изменения плагина |
-| M5.10 | Частично | Effect plugin domains | Каждый Effect domain/method и scopes/finalizers проходит unchanged corpus |
-| M5.11 | Частично | Public host API/lifecycle | Source/open/reload/dispose, registration cleanup и failure имеют baseline результат |
-| M5.12 | Частично | Durable plugin storage | Read/write/scan/revision и restart используют Rust storage через RPC, без прямого доступа host к продуктовой БД |
-| M5.13 | Частично | Plugin RPC/reentrant SDK | Callback/отмена/error/correlation и обратные SDK вызовы проходят без lock deadlock |
-| M5.14 | Частично | Legacy plugin adapters | Старые entrypoints, hooks/options/tools/BunShell/auth/SDK callbacks работают на неизменённых M0.54 fixtures |
-| M5.15 | Открыто | MCP transport lifecycle | Baseline transports выполняют connect/list/call/cancel/disconnect по M4 policy |
-| M5.16 | Открыто | MCP authentication | Auth/refresh/logout/reconnect и отказ проходят controlled provider corpus |
-| M5.17 | Открыто | Skills/commands | Discovery, parameters, rendering/invocation и priority совпадают с baseline |
-| M5.18 | Открыто | VCS/worktree callbacks | Creation/selection/diff/cleanup и plugin callbacks проходят на отдельных Git fixtures |
-| M5.19 | Открыто | Workspace/instance operations | Existing placement, move и cleanup соблюдают M3; omitted workspaceID остаётся implicit-local, новая кластеризация не добавляется |
-| M5.20 | Открыто | Websearch/codemode/reference extensions | Публичные операции и ошибки этих доменов проходят corpus и ограничения M4 |
-| M5.21 | Открыто | `/goal` | Регистрация, инструкции, complete и blocked поведение совпадают с M0.59 |
-| M5.22 | Открыто | Принять M5 | Все V2 и legacy domain IDs закрыты unchanged corpus, включая реальные доступные плагины; отсутствующий обязательный corpus остаётся блокером |
+| M5.01 | Открыто | Provider config/catalog/model resolution | Metadata, defaults, model selection и ошибки совпадают с M0.32 Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.02 | Открыто | Provider credentials/auth refresh | Login/token/refresh/logout hooks сохраняют существующие контракты и policy M4 Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.03 | Частично | Native LLM protocol adapters | Все протоколы M0.33 проходят text/tools/usage/cache/reasoning/continuation/error cases; один M2 adapter не закрывает семейство Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.04 | Частично | JS AI SDK providers | Models/streams/abort/resources исполняются в Bun; Rust получает совместимые frames и явные ошибки Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.05 | Открыто | Inline media protocols | Все inline маршруты M0.34 проходят body/result/model-specific/error corpus Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.06 | Открыто | Streaming media protocols | Stream framing/decoder/termination/cancel проходят corpus для каждого маршрута Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.07 | Открыто | Queued media protocols | Submit/poll/resume/cancel и terminal errors совпадают с baseline Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.08 | Частично | Plugin source/options loading | Package/local/git sources, dependency resolution, options и ошибки проходят unchanged fixtures Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.09 | Частично | Promise plugin domains | Каждый Promise domain/method M0.53 проходит transforms/hooks/order/errors без изменения плагина Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.10 | Частично | Effect plugin domains | Каждый Effect domain/method и scopes/finalizers проходит unchanged corpus Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.11 | Частично | Public host API/lifecycle | Source/open/reload/dispose, registration cleanup и failure имеют baseline результат Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.12 | Частично | Durable plugin storage | Read/write/scan/revision и restart используют Rust storage через RPC, без прямого доступа host к продуктовой БД Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.13 | Частично | Plugin RPC/reentrant SDK | Callback/отмена/error/correlation и обратные SDK вызовы проходят без lock deadlock Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.14 | Частично | Legacy plugin adapters | Старые entrypoints, hooks/options/tools/BunShell/auth/SDK callbacks работают на неизменённых M0.54 fixtures Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.15 | Открыто | MCP transport lifecycle | Baseline transports выполняют connect/list/call/cancel/disconnect по M4 policy Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.16 | Открыто | MCP authentication | Auth/refresh/logout/reconnect и отказ проходят controlled provider corpus Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.17 | Открыто | Skills/commands | Discovery, parameters, rendering/invocation и priority совпадают с baseline Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.18 | Открыто | VCS/worktree callbacks | Creation/selection/diff/cleanup и plugin callbacks проходят на отдельных Git fixtures Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.19 | Открыто | Workspace/instance operations | Existing placement, move и cleanup соблюдают M3; omitted workspaceID остаётся implicit-local, новая кластеризация не добавляется Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.20 | Открыто | Websearch/codemode/reference extensions | Публичные операции и ошибки этих доменов проходят corpus и ограничения M4 Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.21 | Открыто | `/goal` | Регистрация, инструкции, complete и blocked поведение совпадают с M0.59 Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M5.22 | Открыто | Принять M5 | Все V2 и legacy domain IDs закрыты unchanged corpus, включая реальные доступные плагины; отсутствующий обязательный corpus остаётся блокером Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
 
 ## M6 — API, CLI и существующие потребители
 
@@ -412,28 +415,28 @@ declaration foundation M0. Нижеследующее разбиение отр�
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M6.01 | Частично | V2 HTTP schemas/routes | Все M0.38 success/errors/defaults и OpenAPI tuples совпадают, включая config/migration/generate |
-| M6.02 | Частично | HTTP auth/CORS/Location | Вся матрица доступа и routing проходит существующим клиентом |
-| M6.03 | Частично | SSE/replay/live | Cursor/order/framing/reconnect/backpressure/cancel проходят M0.39 без скрытых retries |
-| M6.04 | Открыто | WebSocket/RPC transport | Existing clients проходят M0.40, включая disconnect и pending operations |
-| M6.05 | Открыто | Forms API | Existing consumer проходит M0.41 совместно с M4.07 |
-| M6.06 | Открыто | Обычный PTY | Create/read/write/resize/exit/cleanup совпадают с M0.42 |
-| M6.07 | Открыто | Persistent terminals | Attach/detach/reconnect/restart, retention и exit проходят baseline lifecycle |
-| M6.08 | Открыто | LSP | Startup, diagnostics, запросы, cancellation и shutdown проходят через публичные операции |
-| M6.09 | Открыто | File watchers | Подписка, изменения, удаления/rename и cleanup совпадают с baseline |
-| M6.10 | Открыто | ACP adapter | Existing ACP client проходит handshake/session/prompt/cancel/errors |
-| M6.11 | Открыто | Service supervisor | Election/discovery/credentials/channel/update/replacement/stop совпадают с service reference |
-| M6.12 | Частично | Полный Rust CLI | Каждая команда/flag/env/default M0.02–30 проходит тот же corpus с эквивалентными outputs/exits; Rust запускает сохранённый TUI. Открыт [RUN09: полное JSON-завершение](rust-m0r1-run-status.md#run09): каждая успешная JSON-ветвь выдаёт step_start/text/step_finish, provider failure — step_start/error; дефект исходного CLI не переносится в target  Также открыт [MODELS06](rust-m0r1-models-status.md#models06): configured standalone всегда выдаёт полный отсортированный каталог после инициализации без private endpoint discovery. |
-| M6.13 | Открыто | Web consumer | Существующий Solid app проходит M0.43 на Rust server, включая stream/forms/terminal |
-| M6.14 | Частично | TUI consumer/plugins | Production TUI и unchanged TUI plugins проходят запуск/session/render/actions/reconnect/dispose на Rust server |
-| M6.15 | Открыто | Desktop consumer | Существующий Electron app проходит startup/server lifecycle/session/terminal/update integration |
-| M6.16 | Частично | Promise/Effect client SDK | Публичные clients проходят V2 corpus; runtime dependencies не тянут Core/Server в Client |
-| M6.17 | Открыто | Same-process embedded SDK | Existing embedding app проходит router/callbacks/plugin registration/asyncDispose с выбранным native bridge, без скрытой HTTP-подмены |
-| M6.18 | Открыто | Workerd runtime | Подготовленный для Workerd артефакт проходит existing entrypoints без локального Bun subprocess; переходный TS host сохраняется до этого gate |
-| M6.19 | Открыто | Legacy API lane | Старые client calls M0.35 проходят выделенные адаптеры отдельно от V2 |
-| M6.20 | Открыто | Telegram/per-destination proxy | Уведомления, failure и маршрутизация совпадают с M0.60 и network policy |
-| M6.21 | Открыто | Остальные integration consumers | Simulation/plugin-browser/util/theme/codemode и обращения console/billing/stats/sites/infra к заменяемым API проверены; сами продукты не переписываются |
-| M6.22 | Открыто | Принять M6 | HTTP/SSE/RPC/CLI/UI/SDK/ACP/terminal/legacy обязательный corpus и итоговое ревью проходят на одном согласованном кандидате |
+| M6.01 | Частично | V2 HTTP schemas/routes | Все M0.38 success/errors/defaults и OpenAPI tuples совпадают, включая config/migration/generate Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.02 | Частично | HTTP auth/CORS/Location | Вся матрица доступа и routing проходит существующим клиентом Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.03 | Частично | SSE/replay/live | Cursor/order/framing/reconnect/backpressure/cancel проходят M0.39 без скрытых retries Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.04 | Открыто | WebSocket/RPC transport | Existing clients проходят M0.40, включая disconnect и pending operations Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.05 | Открыто | Forms API | Existing consumer проходит M0.41 совместно с M4.07 Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.06 | Открыто | Обычный PTY | Create/read/write/resize/exit/cleanup совпадают с M0.42 Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.07 | Открыто | Persistent terminals | Attach/detach/reconnect/restart, retention и exit проходят baseline lifecycle Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.08 | Открыто | LSP | Startup, diagnostics, запросы, cancellation и shutdown проходят через публичные операции Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.09 | Открыто | File watchers | Подписка, изменения, удаления/rename и cleanup совпадают с baseline Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.10 | Открыто | ACP adapter | Existing ACP client проходит handshake/session/prompt/cancel/errors Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.11 | Открыто | Service supervisor | Election/discovery/credentials/channel/update/replacement/stop совпадают с service reference Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.12 | Частично | Полный Rust CLI | Каждая команда/flag/env/default M0.02–30 проходит тот же corpus с эквивалентными outputs/exits; Rust запускает сохранённый TUI. Открыт [RUN09: полное JSON-завершение](rust-m0r1-run-status.md#run09): каждая успешная JSON-ветвь выдаёт step_start/text/step_finish, provider failure — step_start/error; дефект исходного CLI не переносится в target  Также открыт [MODELS06](rust-m0r1-models-status.md#models06): configured standalone всегда выдаёт полный отсортированный каталог после инициализации без private endpoint discovery. Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.13 | Открыто | Web consumer | Существующий Solid app проходит M0.43 на Rust server, включая stream/forms/terminal Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.14 | Частично | TUI consumer/plugins | Production TUI и unchanged TUI plugins проходят запуск/session/render/actions/reconnect/dispose на Rust server Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.15 | Открыто | Desktop consumer | Существующий Electron app проходит startup/server lifecycle/session/terminal/update integration Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.16 | Частично | Promise/Effect client SDK | Публичные clients проходят V2 corpus; runtime dependencies не тянут Core/Server в Client Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.17 | Открыто | Same-process embedded SDK | Existing embedding app проходит router/callbacks/plugin registration/asyncDispose с выбранным native bridge, без скрытой HTTP-подмены Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.18 | Открыто | Workerd runtime | Подготовленный для Workerd артефакт проходит existing entrypoints без локального Bun subprocess; переходный TS host сохраняется до этого gate Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.19 | Открыто | Legacy API lane | Старые client calls M0.35 проходят выделенные адаптеры отдельно от V2 Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.20 | Открыто | Telegram/per-destination proxy | Уведомления, failure и маршрутизация совпадают с M0.60 и network policy Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.21 | Открыто | Остальные integration consumers | Simulation/plugin-browser/util/theme/codemode и обращения console/billing/stats/sites/infra к заменяемым API проверены; сами продукты не переписываются Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M6.22 | Открыто | Принять M6 | HTTP/SSE/RPC/CLI/UI/SDK/ACP/terminal/legacy обязательный corpus и итоговое ревью проходят на одном согласованном кандидате Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
 
 ## M7 — пользовательские данные и обратный переход
 
@@ -443,19 +446,19 @@ declaration foundation M0. Нижеследующее разбиение отр�
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M7.01 | Открыто | Migration manifest/version routing | Каждая поддерживаемая source schema M0.49 имеет target mapping, version и reproducible manifest |
-| M7.02 | Открыто | Backup перед миграцией | Остановка старого writer и WAL-consistent backup подтверждены проверкой целостности, оригинал сохранён |
-| M7.03 | Открыто | Dry-run validator | Не меняя источник, показывает совместимость/объём/ошибки и отклоняет unknown/corrupt schema |
-| M7.04 | Открыто | Sessions/messages/events importer | IDs, relations, order и подтверждённые сообщения совпадают после импорта |
-| M7.05 | Открыто | Instructions importer | Blobs/state/entries/epochs и history rendering совпадают |
-| M7.06 | Открыто | Plugin state importer | Durable storage/options/связи instance переносятся без потери |
-| M7.07 | Открыто | Pending inbox/controls importer | Недоставленные элементы, conflicts/delivery mode и controls сохраняют семантику |
-| M7.08 | Открыто | Claims/jobs importer | Recovery markers, attempts и jobs переносятся без двойного выполнения при переключении |
-| M7.09 | Открыто | Проверка результата миграции | Публичные запросы TS/Rust к эквивалентным копиям подтверждают весь dataset manifest |
-| M7.10 | Открыто | Forward export | Rust выгружает документированный переносимый результат с проверкой полноты |
-| M7.11 | Открыто | Reverse export в TS schema | После новых Rust-записей TS читает результат и видит все подтверждённые записи |
-| M7.12 | Открыто | Rehearsal миграции и возврата | Backup→dry-run→import→Rust writes→reverse export→TS запуск проходит на versioned datasets; неопределённые внешние эффекты явно учитываются |
-| M7.13 | Открыто | Принять M7 | Весь data corpus и failure/rollback cases зелёные; возврат старого backup с потерей новых записей не засчитывается |
+| M7.01 | Открыто | Migration manifest/version routing | Каждая поддерживаемая source schema M0.49 имеет target mapping, version и reproducible manifest Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M7.02 | Открыто | Backup перед миграцией | Остановка старого writer и WAL-consistent backup подтверждены проверкой целостности, оригинал сохранён Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M7.03 | Открыто | Dry-run validator | Не меняя источник, показывает совместимость/объём/ошибки и отклоняет unknown/corrupt schema Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M7.04 | Открыто | Sessions/messages/events importer | IDs, relations, order и подтверждённые сообщения совпадают после импорта Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M7.05 | Открыто | Instructions importer | Blobs/state/entries/epochs и history rendering совпадают Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M7.06 | Открыто | Plugin state importer | Durable storage/options/связи instance переносятся без потери Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M7.07 | Открыто | Pending inbox/controls importer | Недоставленные элементы, conflicts/delivery mode и controls сохраняют семантику Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M7.08 | Открыто | Claims/jobs importer | Recovery markers, attempts и jobs переносятся без двойного выполнения при переключении Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M7.09 | Открыто | Проверка результата миграции | Публичные запросы TS/Rust к эквивалентным копиям подтверждают весь dataset manifest Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M7.10 | Открыто | Forward export | Rust выгружает документированный переносимый результат с проверкой полноты Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M7.11 | Открыто | Reverse export в TS schema | После новых Rust-записей TS читает результат и видит все подтверждённые записи Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M7.12 | Открыто | Rehearsal миграции и возврата | Backup→dry-run→import→Rust writes→reverse export→TS запуск проходит на versioned datasets; неопределённые внешние эффекты явно учитываются Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M7.13 | Открыто | Принять M7 | Весь data corpus и failure/rollback cases зелёные; возврат старого backup с потерей новых записей не засчитывается Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
 
 ## M8 — поставка и переключение
 
@@ -464,19 +467,19 @@ declaration foundation M0. Нижеследующее разбиение отр�
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M8.01 | Открыто | Platform build matrix | Для каждого OS/arch из M0.36 собраны артефакты и выполнены runtime checks на целевой среде |
-| M8.02 | Открыто | Bun host/runtime packaging | Установка получает совместимый Bun и JS assets; запуск не зависит от dev checkout |
-| M8.03 | Открыто | Native addons/UI assets packaging | OpenTUI/Electron/native dependencies и retained assets присутствуют и запускаются |
-| M8.04 | Открыто | Install | Чистая установка, пути/права/channels и offline installed start проходят delivery corpus |
-| M8.05 | Открыто | Update | Обновление бинарника/host/assets согласовано с service lifecycle и schema policy; сбой оставляет рабочий путь возврата |
-| M8.06 | Открыто | Uninstall | Сервис и собственные артефакты удаляются, пользовательские данные сохраняются согласно baseline |
-| M8.07 | Открыто | Release rollback | Артефакты и данные возвращаются по M7 после новых записей; процедура воспроизводима из установленного пакета |
-| M8.08 | Открыто | Performance qualification | Все метрики проходят заранее заданные M0.62 пределы в сравнимом окружении; результаты сохранены |
-| M8.09 | Открыто | Полный release regression/CI | Обязательные deterministic, plugin, transport, consumer, migration и platform suites проходят; отдельный live smoke записан. Устранено сохранённое в M4.07.a cleanup-исключение тестового TUI HTTP proxy |
-| M8.10 | Открыто | Документация установки/эксплуатации | Описаны запуск, плагины, миграция, возврат, ограничения, диагностика и сохранённый Bun runtime |
-| M8.11 | Открыто | Canary | Ограниченный rollout по готовому manifest проходит заранее заданные success/stop критерии и проверку возврата |
-| M8.12 | Открыто | Rust default и акт M8 | Все M0–M7 приняты, M8.01–11 закрыты, переключение и rollback подтверждены; статус всего переноса обновлён |
-| M8.13 | Открыто | Отдельный PR удаления TS backend | После M8.12 выявлены и удалены только заменённые backend paths; сохраняются UI/Bun и ещё нужные совместимые компоненты; regression пройден |
+| M8.01 | Открыто | Platform build matrix | Для каждого OS/arch из M0.36 собраны артефакты и выполнены runtime checks на целевой среде Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M8.02 | Открыто | Bun host/runtime packaging | Установка получает совместимый Bun и JS assets; запуск не зависит от dev checkout Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M8.03 | Открыто | Native addons/UI assets packaging | OpenTUI/Electron/native dependencies и retained assets присутствуют и запускаются Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M8.04 | Открыто | Install | Чистая установка, пути/права/channels и offline installed start проходят delivery corpus Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M8.05 | Открыто | Update | Обновление бинарника/host/assets согласовано с service lifecycle и schema policy; сбой оставляет рабочий путь возврата Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M8.06 | Открыто | Uninstall | Сервис и собственные артефакты удаляются, пользовательские данные сохраняются согласно baseline Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M8.07 | Открыто | Release rollback | Артефакты и данные возвращаются по M7 после новых записей; процедура воспроизводима из установленного пакета Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M8.08 | Открыто | Performance qualification | Все метрики проходят заранее заданные M0.62 пределы в сравнимом окружении; результаты сохранены Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M8.09 | Открыто | Полный release regression/CI | Обязательные deterministic, plugin, transport, consumer, migration и platform suites проходят; отдельный live smoke записан. Устранено сохранённое в M4.07.a cleanup-исключение тестового TUI HTTP proxy Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M8.10 | Открыто | Документация установки/эксплуатации | Описаны запуск, плагины, миграция, возврат, ограничения, диагностика и сохранённый Bun runtime Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M8.11 | Открыто | Canary | Ограниченный rollout по готовому manifest проходит заранее заданные success/stop критерии и проверку возврата Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M8.12 | Открыто | Rust default и акт M8 | Все M0–M7 приняты, M8.01–11 закрыты, переключение и rollback подтверждены; статус всего переноса обновлён Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
+| M8.13 | Открыто | Отдельный PR удаления TS backend | После M8.12 выявлены и удалены только заменённые backend paths; сохраняются UI/Bun и ещё нужные совместимые компоненты; regression пройден Эталон и исполнение: [проверка Rust; новый Original только для пробела](rust-original-evidence-policy.md#rust-parity). |
 
 M8.13 — отдельная завершающая работа исходного плана после переключения.
 Акт переключения M8.12 не выдаётся за факт удаления TS backend; завершение всего
