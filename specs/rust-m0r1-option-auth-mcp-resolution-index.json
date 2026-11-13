@@ -149,6 +149,20 @@
         "auth-logout-connection-negated"
       ],
       "scope": "Actualexplicitfalse Ulogout plusrelatednegation via establishedsourceequivalence"
+    },
+    {
+      "resolution": {
+        "path": "specs/rust-m0r1-auth-route-logout-private-qualification.json",
+        "sha256": "4ba5b56a789685f1e44d38140692d2681991be8b2afacd6c51b07d42d57509a4"
+      },
+      "review": {
+        "path": "specs/evidence/rust-m0r1-option-auth-mcp/logout-private/review1.json",
+        "sha256": "058dabb2694a4e2b732968977020f0b358a9dc88204a52b28be225a8c4181fbc"
+      },
+      "covered_case_ids": [
+        "auth-logout-connection-standalone"
+      ],
+      "scope": "Actualgenuine standalone private logout withsame-dataset reopen"
     }
   ],
   "effective_open_questions": {
@@ -163,9 +177,7 @@
     "auth-login-connection-refused": [],
     "auth-login-connection-unauthorized": [],
     "auth-logout-connection-omitted": [],
-    "auth-logout-connection-standalone": [
-      "Q-route"
-    ],
+    "auth-logout-connection-standalone": [],
     "auth-logout-connection-explicit-false": [],
     "auth-logout-connection-negated": [],
     "auth-logout-connection-empty-server": [],
@@ -247,18 +259,18 @@
     "cases": 80,
     "source_contract_no_new_run_proposed": 58,
     "accepted_exact_reuse": 8,
-    "runtime_question_cases": 5,
+    "runtime_question_cases": 4,
     "remaining_question_groups": 1,
-    "new_Original_executions": 5,
+    "new_Original_executions": 6,
     "parameter_promotions": 8,
-    "route_mutation_observation_groups": 4,
-    "accepted_new_observation_cases": 9,
-    "actual_new_target_cases": 5,
+    "route_mutation_observation_groups": 3,
+    "accepted_new_observation_cases": 10,
+    "actual_new_target_cases": 6,
     "source_equivalent_related_cases": 4,
     "execution_count_unit": "target CLI invocations; support server launches counted separately",
-    "support_original_server_launches": 17
+    "support_original_server_launches": 21
   },
-  "next": "Observe logout-private, thenswitchV/U/private;5casequestions in4groups. No automaticparameterpromotion.",
+  "next": "Observe switch-V, then switch-U/private;4casequestions in3groups. Alllogin/logout routes established; no automaticparameterpromotion.",
   "accepted_parameter_groups": [
     {
       "qualification": {
@@ -286,13 +298,6 @@
     }
   ],
   "remaining_observation_groups": [
-    {
-      "id": "mutation-isolation-logout-private",
-      "covers": [
-        "auth-logout-connection-standalone"
-      ],
-      "representative": "auth-logout-connection-standalone"
-    },
     {
       "id": "mutation-isolation-switch-V",
       "covers": [
