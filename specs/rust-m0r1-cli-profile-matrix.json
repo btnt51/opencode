@@ -108,7 +108,7 @@
       "artifact": "specs/rust-m0r1-root-tui-qualification.json",
       "archive_member": null,
       "sha256": "a7aa1d7c45e11d45a226e451bb2e4f4af00684c520e0591f02e49d07995ff1f3",
-      "profile": "Accepted finite source-dev root/TUI A\u2013J reference; H failure retained",
+      "profile": "Accepted finite source-dev root/TUI A–J reference; H failure retained",
       "claims": "Exact child-qualified handler scenarios/parameter usages. Residual variants remain missing under M0.29; no exhaustive command/native/platform parity."
     },
     {
@@ -308,6 +308,15 @@
       "sha256": "aaf874a09a728a6b96a4b5b05b267a4954fc58c30966e9c2e587ccdb15a69163",
       "profile": "Finite Original auth residual reference plus unchanged accepted v1.5",
       "claims": "17 new observations;16 parameter cells remain missing M0.29; provider/platform/native/whole-command remain open."
+    },
+    {
+      "id": "plugin-cold",
+      "qualification": "specs/rust-m0r1-plugin-cold-qualification.json",
+      "artifact": "specs/rust-m0r1-plugin-cold-qualification.json",
+      "archive_member": null,
+      "sha256": "467a429467a72ee5cf80c3567f46b1a90729d4e4048316979d8cfbdcbb73f789",
+      "profile": "Finite Original cold/settled plugin reference plus unchanged accepted v1.4",
+      "claims": "Seven new captures; cold missing inventory retained as functional counterexample. Parameters M0.29/check-update M0.26/whole/native/platform/remote remain open."
     }
   ],
   "commands": [
@@ -901,13 +910,13 @@
         "accepted:cli:help-plugin"
       ],
       "accepted_handler_cases": [
-        "accepted:plugin:P01:P01-01"
-      ],
-      "missing_cases": [
+        "accepted:plugin:P01:P01-01",
         "remaining:cli:plugin:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.25",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-plugin-cold-qualification.json"
     },
     {
       "id": "cli:plugin/add",
@@ -981,7 +990,7 @@
       "missing_cases": [
         "remaining:cli:plugin/check:handler"
       ],
-      "owner_task": "M0.25",
+      "owner_task": "M0.26",
       "whole_handler_accepted": false
     },
     {
@@ -1008,13 +1017,13 @@
         "accepted:plugin:L04:L04-02",
         "accepted:plugin:U01:U01-06",
         "accepted:plugin:U02:U02-06",
-        "accepted:plugin:E01:E01-02"
-      ],
-      "missing_cases": [
+        "accepted:plugin:E01:E01-02",
         "remaining:cli:plugin/list:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.25",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-plugin-cold-qualification.json"
     },
     {
       "id": "cli:plugin/remove",
@@ -4206,7 +4215,15 @@
         "remaining:cli:plugin/check:param:target"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.25"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.25",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-cold-qualification.json",
+          "pointer": ""
+        }
+      ]
     },
     {
       "id": "cli:plugin/list:param:builtin",
@@ -4246,7 +4263,15 @@
         "remaining:cli:plugin/list:param:builtin"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.25"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.25",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-cold-qualification.json",
+          "pointer": ""
+        }
+      ]
     },
     {
       "id": "cli:plugin/remove:param:package",
@@ -7394,9 +7419,11 @@
         "cli:plugin/check"
       ],
       "accepted_evidence_ids": [
-        "plugin"
+        "plugin",
+        "plugin-cold"
       ],
-      "missing_case": "profile:plugin-cold"
+      "accepted_reference_case": "profile:plugin-cold",
+      "finite_reference_qualification": "specs/rust-m0r1-plugin-cold-qualification.json"
     },
     {
       "id": "profile:plugin-remote",
@@ -32519,7 +32546,7 @@
     },
     {
       "id": "remaining:cli:plugin:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:plugin",
       "owner_task": "M0.25",
@@ -32535,8 +32562,23 @@
       "inventory_ids": [
         "cli:plugin"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-cold-qualification.json",
+          "pointer": "/residual_references/dispatch"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "plugin-cold",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-cold-qualification.json",
+          "pointer": "/residual_references/dispatch"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "Seven new Original captures plus unchanged accepted36-case plugin v1.4. Cold empty remains functionally incomplete; parameter/remote/platform/native/whole-command breadth remains open."
     },
     {
       "id": "remaining:cli:plugin/add:handler",
@@ -32582,7 +32624,7 @@
     },
     {
       "id": "remaining:cli:plugin/list:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:plugin/list",
       "owner_task": "M0.25",
@@ -32598,8 +32640,23 @@
       "inventory_ids": [
         "cli:plugin/list"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-cold-qualification.json",
+          "pointer": "/residual_references/list"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "plugin-cold",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-cold-qualification.json",
+          "pointer": "/residual_references/list"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "Seven new Original captures plus unchanged accepted36-case plugin v1.4. Cold empty remains functionally incomplete; parameter/remote/platform/native/whole-command breadth remains open."
     },
     {
       "id": "remaining:cli:plugin/remove:handler",
@@ -35354,7 +35411,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:plugin/check",
-      "owner_task": "M0.25",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode plugin check <target>",
         "input_variants": [
@@ -35373,14 +35430,15 @@
         "cli:plugin/check:param:target"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.25"
     },
     {
       "id": "remaining:cli:plugin/list:param:builtin",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:plugin/list",
-      "owner_task": "M0.25",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode plugin list --builtin",
         "input_variants": [
@@ -35399,7 +35457,8 @@
         "cli:plugin/list:param:builtin"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.25"
     },
     {
       "id": "remaining:cli:plugin/remove:param:package",
@@ -38033,7 +38092,7 @@
     },
     {
       "id": "profile:plugin-cold",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "cross_cutting_profile",
       "command_id": null,
       "owner_task": "M0.25",
@@ -38049,8 +38108,23 @@
         "cli:plugin/list",
         "cli:plugin/check"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-cold-qualification.json",
+          "pointer": "/residual_references/cold"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "plugin-cold",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-cold-qualification.json",
+          "pointer": "/residual_references/cold"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "Seven new Original captures plus unchanged accepted36-case plugin v1.4. Cold empty remains functionally incomplete; parameter/remote/platform/native/whole-command breadth remains open."
     },
     {
       "id": "profile:plugin-remote",
@@ -38083,7 +38157,7 @@
       "command_id": null,
       "owner_task": "M0.29",
       "operation": {
-        "public_operation": "For commands declaring --server/--standalone: valid explicit server vs unreachable/auth rejected, implicit discovery vs private server in owned environment; no command\u00d7platform multiplication.",
+        "public_operation": "For commands declaring --server/--standalone: valid explicit server vs unreachable/auth rejected, implicit discovery vs private server in owned environment; no command×platform multiplication.",
         "fixture_conditions": "Finite listed contrasts only, subtract exact accepted fixtures first."
       },
       "observable_dimensions": [
@@ -38261,8 +38335,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 823,
-    "missing_cases": 146,
+    "accepted_cases": 826,
+    "missing_cases": 143,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },

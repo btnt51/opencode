@@ -14,8 +14,8 @@
 - declared_globals: **1**
 - advertised_globals: **6**
 - release_targets: **12**
-- accepted_cases: **823**
-- missing_cases: **146**
+- accepted_cases: **826**
+- missing_cases: **143**
 - cross_cutting_profiles: **10**
 - whole_commands_accepted: **0**
 
@@ -45,10 +45,10 @@
 | `cli:mini` | 2 | 1 finite reference | M0.29 eleven parameter residuals |
 | `cli:models` | 1 | 1 finite reference | M0.29 two parameter residuals; MODELS06 M6.12 |
 | `cli:pair` | 7 | 1 finite reference | M0.29 url residual |
-| `cli:plugin` | 1 | 1 | M0.25 |
+| `cli:plugin` | 1 | bare + unknown dispatch reference | M0.29 parameter breadth |
 | `cli:plugin/add` | 2 | 25 | M0.26 |
-| `cli:plugin/check` | 1 | 13 | M0.25 |
-| `cli:plugin/list` | 1 | 14 | M0.25 |
+| `cli:plugin/check` | 1 | 13 + cold reference | M0.26 check/update; M0.29 target variants |
+| `cli:plugin/list` | 1 | 14 + cold/settled reference | M0.29 builtin variants |
 | `cli:plugin/remove` | 2 | 6 | M0.26 |
 | `cli:plugin/update` | 1 | 6 | M0.26 |
 | `cli:reload` | 1 | 1 finite reference | M0.29 two parameter residuals |
@@ -187,4 +187,8 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 
 ## M0.24 — конечный auth reference принят
 
-[Акт](rust-m0r1-auth-residual-status.md) связывает17 новых наблюдений и неизменённый принятый v1.5. Пять handler residuals и profile:auth-config приняты в указанном scope. Матрица823/146; все969 IDs/operations/input_variants сохранены.16 parameter residuals остаются missing M0.29 с original_owner_task:M0.24. Whole-command/native/platform/provider breadth не заявлена.
+[Акт](rust-m0r1-auth-residual-status.md) связывает17 новых наблюдений и неизменённый принятый v1.5. Пять handler residuals и profile:auth-config приняты в указанном scope. На приёмке M0.24 матрица823/146; все969 IDs/operations/input_variants сохранены.16 parameter residuals остаются missing M0.29 с original_owner_task:M0.24. Whole-command/native/platform/provider breadth не заявлена.
+
+## M0.25 — cold plugin reference
+
+[Акт](rust-m0r1-plugin-cold-status.md):7 новых captures,6 activation HTTP,17 независимо наблюдавшихся обязательных identities,62 physical cleanup checks; accepted v1.4 reused. Три residual IDs приняты; два parameter residuals остаются missing M0.29 с original_owner_task:M0.25 и неизменёнными operations/variants. Check/update handler остаётся M0.26. Матрица826/143, все969 IDs сохранены; cold empty функционально неполон, whole/native/platform/remote не принимаются.
