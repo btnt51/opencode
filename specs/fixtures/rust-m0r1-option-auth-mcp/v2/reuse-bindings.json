@@ -1,0 +1,3078 @@
+{
+  "accepted_reuse_count": 6,
+  "bindings": [
+    {
+      "account_observations": [
+        {
+          "body": {
+            "bytes": 32445,
+            "sha256": "8343a3ebd3e9aed7d97a33c1dbe9c4f3d812ca7d4c98f16128a61995334ea12c"
+          },
+          "id": "F01-003",
+          "location": {
+            "directory": "/sandbox/cwd"
+          },
+          "method": "GET",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "projection": [
+            {
+              "connections": [],
+              "id": "owned-other",
+              "name": "Other Auth"
+            },
+            {
+              "connections": [],
+              "id": "owned-auth",
+              "name": "Owned Auth"
+            },
+            {
+              "connections": [],
+              "id": "owned-form",
+              "name": "Owned Form"
+            }
+          ],
+          "source_pointer": "/cases/38/operations/2",
+          "status": 200
+        },
+        {
+          "body": {
+            "bytes": 318,
+            "sha256": "12f46c53ada6b286074fe954387123f1e4bc27c389dffae2f7a336c39e254010"
+          },
+          "id": "F01-005",
+          "location": {
+            "directory": "/sandbox/cwd"
+          },
+          "method": "GET",
+          "path": "/api/integration/owned-form?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "projection": [
+            {
+              "connections": [
+                {
+                  "id": "cred_1c6401b5e00137jQ12bSvA8NMX",
+                  "label": "Owned Form",
+                  "method": "oauth",
+                  "type": "credential"
+                }
+              ],
+              "id": "owned-form",
+              "name": "Owned Form"
+            }
+          ],
+          "source_pointer": "/cases/38/operations/3",
+          "status": 200
+        },
+        {
+          "body": {
+            "bytes": 32543,
+            "sha256": "44e2e8fff0e18f532627b00ee6e7151af7dc8f38de8d89eb888215482a60fbf6"
+          },
+          "id": "F01-006",
+          "location": {
+            "directory": "/sandbox/cwd"
+          },
+          "method": "GET",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "projection": [
+            {
+              "connections": [],
+              "id": "owned-other",
+              "name": "Other Auth"
+            },
+            {
+              "connections": [],
+              "id": "owned-auth",
+              "name": "Owned Auth"
+            },
+            {
+              "connections": [
+                {
+                  "id": "cred_1c6401b5e00137jQ12bSvA8NMX",
+                  "label": "Owned Form",
+                  "method": "oauth",
+                  "type": "credential"
+                }
+              ],
+              "id": "owned-form",
+              "name": "Owned Form"
+            }
+          ],
+          "source_pointer": "/cases/38/operations/4",
+          "status": 200
+        }
+      ],
+      "approval": {
+        "scope": "exact historical qualified observation and purpose only; independent normative anchors remain Root-owned",
+        "source_path": "specs/rust-m0r1-option-auth-mcp-implementation-amendment-v113.md"
+      },
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=a=b"
+      ],
+      "artifact": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+      "cli_method_id": "form",
+      "credential_method": "oauth",
+      "cwd": null,
+      "eligible_row": "auth-login-answer-single",
+      "environment_overlay": {},
+      "id": "F01",
+      "marker": {
+        "bytes_base64": "eyJ2IjoiYT1iIn0K",
+        "mode": 384,
+        "path": "/sandbox/markers/form-answer.json",
+        "sha256": "3c547cb2e2526c96896d04d96cf6249edea0e56da9e6ce848778c6545c703f1c"
+      },
+      "marker_snapshots": {
+        "after": {
+          "body": {
+            "bytes": 12,
+            "sha256": "3c547cb2e2526c96896d04d96cf6249edea0e56da9e6ce848778c6545c703f1c"
+          },
+          "mode": 384,
+          "path": "/sandbox/markers/form-answer.json",
+          "source_pointer": "/cases/38/steps/0/after/files/6",
+          "state": "present",
+          "value": {
+            "v": "a=b"
+          }
+        },
+        "before": {
+          "body": null,
+          "mode": null,
+          "path": "/sandbox/markers/form-answer.json",
+          "source_pointer": "/cases/38/steps/0/before/files/6",
+          "state": "absent",
+          "value": null
+        }
+      },
+      "member": "m0r1-auth-runtime-v15-r4.report.json",
+      "member_sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+      "new_execution_claimed": false,
+      "new_u_execution_claimed": false,
+      "original_environment": {
+        "case_overlay": {
+          "BROWSER": "/sandbox/config/owned-browser",
+          "XDG_CURRENT_DESKTOP": "X-Generic"
+        },
+        "inherited_names": [
+          "HOME",
+          "LANG",
+          "LC_ALL",
+          "NO_COLOR",
+          "OPENCODE_CONFIG_DIR",
+          "OPENCODE_DISABLE_FFF",
+          "OPENCODE_DISABLE_FILEWATCHER",
+          "OPENCODE_DISABLE_MODELS_FETCH",
+          "OPENCODE_DISABLE_PROJECT_CONFIG",
+          "OPENCODE_TEST_HOME",
+          "PATH",
+          "PWD",
+          "TEMP",
+          "TERM",
+          "TMP",
+          "TMPDIR",
+          "XDG_CACHE_HOME",
+          "XDG_CONFIG_HOME",
+          "XDG_DATA_HOME",
+          "XDG_STATE_HOME"
+        ],
+        "inherited_values": null,
+        "step_overlay": {}
+      },
+      "pointer": "/cases/38/steps/0",
+      "purpose": "single answer v=a=b consumed as a=b, exit0",
+      "qualification": {
+        "accepted": true,
+        "report_sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "scope": "fixed offline Linux source/local owned-fixture auth reference; no native Rust/full CLI/full M0 acceptance",
+        "source": {
+          "bytes": 3565,
+          "path": "specs/rust-m0r1-auth-v15-qualification.json",
+          "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 0,
+        "kind": "process",
+        "output_limited": false,
+        "signal": null,
+        "timed_out": false
+      },
+      "source_witness": {
+        "account_observations": [
+          {
+            "body": {
+              "bytes": 32445,
+              "sha256": "8343a3ebd3e9aed7d97a33c1dbe9c4f3d812ca7d4c98f16128a61995334ea12c"
+            },
+            "id": "F01-003",
+            "location": {
+              "directory": "/sandbox/cwd"
+            },
+            "method": "GET",
+            "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+            "projection": [
+              {
+                "connections": [],
+                "id": "owned-other",
+                "name": "Other Auth"
+              },
+              {
+                "connections": [],
+                "id": "owned-auth",
+                "name": "Owned Auth"
+              },
+              {
+                "connections": [],
+                "id": "owned-form",
+                "name": "Owned Form"
+              }
+            ],
+            "source_pointer": "/cases/38/operations/2",
+            "status": 200
+          },
+          {
+            "body": {
+              "bytes": 318,
+              "sha256": "12f46c53ada6b286074fe954387123f1e4bc27c389dffae2f7a336c39e254010"
+            },
+            "id": "F01-005",
+            "location": {
+              "directory": "/sandbox/cwd"
+            },
+            "method": "GET",
+            "path": "/api/integration/owned-form?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+            "projection": [
+              {
+                "connections": [
+                  {
+                    "id": "cred_1c6401b5e00137jQ12bSvA8NMX",
+                    "label": "Owned Form",
+                    "method": "oauth",
+                    "type": "credential"
+                  }
+                ],
+                "id": "owned-form",
+                "name": "Owned Form"
+              }
+            ],
+            "source_pointer": "/cases/38/operations/3",
+            "status": 200
+          },
+          {
+            "body": {
+              "bytes": 32543,
+              "sha256": "44e2e8fff0e18f532627b00ee6e7151af7dc8f38de8d89eb888215482a60fbf6"
+            },
+            "id": "F01-006",
+            "location": {
+              "directory": "/sandbox/cwd"
+            },
+            "method": "GET",
+            "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+            "projection": [
+              {
+                "connections": [],
+                "id": "owned-other",
+                "name": "Other Auth"
+              },
+              {
+                "connections": [],
+                "id": "owned-auth",
+                "name": "Owned Auth"
+              },
+              {
+                "connections": [
+                  {
+                    "id": "cred_1c6401b5e00137jQ12bSvA8NMX",
+                    "label": "Owned Form",
+                    "method": "oauth",
+                    "type": "credential"
+                  }
+                ],
+                "id": "owned-form",
+                "name": "Owned Form"
+              }
+            ],
+            "source_pointer": "/cases/38/operations/4",
+            "status": 200
+          }
+        ],
+        "argv": [
+          "auth",
+          "login",
+          "owned-form",
+          "--method",
+          "form",
+          "--answer",
+          "v=a=b"
+        ],
+        "binding_id": "F01",
+        "case_id": "auth-login-answer-single",
+        "cwd": null,
+        "cwd_policy": "not-serialized-per-step",
+        "environment": {
+          "case_overlay": {
+            "BROWSER": "/sandbox/config/owned-browser",
+            "XDG_CURRENT_DESKTOP": "X-Generic"
+          },
+          "inherited_names": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "NO_COLOR",
+            "OPENCODE_CONFIG_DIR",
+            "OPENCODE_DISABLE_FFF",
+            "OPENCODE_DISABLE_FILEWATCHER",
+            "OPENCODE_DISABLE_MODELS_FETCH",
+            "OPENCODE_DISABLE_PROJECT_CONFIG",
+            "OPENCODE_TEST_HOME",
+            "PATH",
+            "PWD",
+            "TEMP",
+            "TERM",
+            "TMP",
+            "TMPDIR",
+            "XDG_CACHE_HOME",
+            "XDG_CONFIG_HOME",
+            "XDG_DATA_HOME",
+            "XDG_STATE_HOME"
+          ],
+          "inherited_values": null,
+          "step_overlay": {}
+        },
+        "marker": {
+          "after": {
+            "body": {
+              "bytes": 12,
+              "sha256": "3c547cb2e2526c96896d04d96cf6249edea0e56da9e6ce848778c6545c703f1c"
+            },
+            "mode": 384,
+            "path": "/sandbox/markers/form-answer.json",
+            "source_pointer": "/cases/38/steps/0/after/files/6",
+            "state": "present",
+            "value": {
+              "v": "a=b"
+            }
+          },
+          "before": {
+            "body": null,
+            "mode": null,
+            "path": "/sandbox/markers/form-answer.json",
+            "source_pointer": "/cases/38/steps/0/before/files/6",
+            "state": "absent",
+            "value": null
+          }
+        },
+        "new_u_execution_claimed": false,
+        "observation_pointer": "/cases/38/steps/0",
+        "purpose": {
+          "expected_answer": {
+            "v": "a=b"
+          },
+          "kind": "answer-consumption",
+          "marker_unchanged": false
+        },
+        "qualification": {
+          "bytes": 3565,
+          "path": "/home/btnt51/ai/opencode/specs/rust-m0r1-auth-v15-qualification.json",
+          "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+        },
+        "qualification_accepted": true,
+        "report_archive": {
+          "bytes": 2770363,
+          "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+          "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3"
+        },
+        "report_member": {
+          "bytes": 11616186,
+          "name": "m0r1-auth-runtime-v15-r4.report.json",
+          "sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37"
+        },
+        "result": {
+          "exit_code": 0,
+          "output_limited": false,
+          "signal": null,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 201,
+            "sha256": "bc0613324f4b6375bf20d2a031b6ed6bfdf0f953fd958711c7af7ecfe72c0021"
+          },
+          "stream_mode": "pipe",
+          "timed_out": false
+        },
+        "schema": "qualified-form-process-step",
+        "source_step_id": "F01-004"
+      },
+      "source_witness_ref": {
+        "bytes": 27268,
+        "path": "rust/target/qualification/m0r1-option-auth-mcp-preparation-v110/root-reuse-source-anchors-v1.json",
+        "sha256": "0ca3bce9e03384795fb55eb71234e6ee6421ede6583368aa410c426be70cd58f"
+      },
+      "status": "accepted_reuse",
+      "stream_descriptors": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 201,
+          "sha256": "bc0613324f4b6375bf20d2a031b6ed6bfdf0f953fd958711c7af7ecfe72c0021"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "account_observations": [
+        {
+          "body": {
+            "bytes": 32460,
+            "sha256": "ed6d33050a4fd09138402244ee02a892cf209c9f62ec030a279e6afef031338c"
+          },
+          "id": "F06-003",
+          "location": {
+            "directory": "/sandbox/cwd"
+          },
+          "method": "GET",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "projection": [
+            {
+              "connections": [],
+              "id": "owned-other",
+              "name": "Other Auth"
+            },
+            {
+              "connections": [],
+              "id": "owned-auth",
+              "name": "Owned Auth"
+            },
+            {
+              "connections": [],
+              "id": "owned-form",
+              "name": "Owned Form"
+            }
+          ],
+          "source_pointer": "/cases/43/operations/2",
+          "status": 200
+        },
+        {
+          "body": {
+            "bytes": 333,
+            "sha256": "d8b4d69c4e451d4514cf20ed21ce2e40b43e42cf3682a12195343734c9297929"
+          },
+          "id": "F06-005",
+          "location": {
+            "directory": "/sandbox/cwd"
+          },
+          "method": "GET",
+          "path": "/api/integration/owned-form?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "projection": [
+            {
+              "connections": [
+                {
+                  "id": "cred_1c641ab53001sDdgdm1rcdav7y",
+                  "label": "Owned Form",
+                  "method": "oauth",
+                  "type": "credential"
+                }
+              ],
+              "id": "owned-form",
+              "name": "Owned Form"
+            }
+          ],
+          "source_pointer": "/cases/43/operations/3",
+          "status": 200
+        },
+        {
+          "body": {
+            "bytes": 32558,
+            "sha256": "d87c0782bca7378a52dd61154711467214687ba7a7670b8d5aa6a65daa5c340a"
+          },
+          "id": "F06-006",
+          "location": {
+            "directory": "/sandbox/cwd"
+          },
+          "method": "GET",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "projection": [
+            {
+              "connections": [],
+              "id": "owned-other",
+              "name": "Other Auth"
+            },
+            {
+              "connections": [],
+              "id": "owned-auth",
+              "name": "Owned Auth"
+            },
+            {
+              "connections": [
+                {
+                  "id": "cred_1c641ab53001sDdgdm1rcdav7y",
+                  "label": "Owned Form",
+                  "method": "oauth",
+                  "type": "credential"
+                }
+              ],
+              "id": "owned-form",
+              "name": "Owned Form"
+            }
+          ],
+          "source_pointer": "/cases/43/operations/4",
+          "status": 200
+        }
+      ],
+      "approval": {
+        "scope": "exact historical qualified observation and purpose only; independent normative anchors remain Root-owned",
+        "source_path": "specs/rust-m0r1-option-auth-mcp-implementation-amendment-v113.md"
+      },
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form"
+      ],
+      "artifact": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+      "cli_method_id": "form",
+      "credential_method": "oauth",
+      "cwd": null,
+      "eligible_row": "auth-login-answer-omitted",
+      "environment_overlay": {},
+      "id": "F06",
+      "marker": {
+        "bytes_base64": "eyJ2IjoiYmFzZSJ9Cg==",
+        "mode": 384,
+        "path": "/sandbox/markers/form-answer.json",
+        "sha256": "51caff4f3c6e4e90e543186b6d6311a0ef3b2f2f54760aaeb92ed351c0306934"
+      },
+      "marker_snapshots": {
+        "after": {
+          "body": {
+            "bytes": 13,
+            "sha256": "51caff4f3c6e4e90e543186b6d6311a0ef3b2f2f54760aaeb92ed351c0306934"
+          },
+          "mode": 384,
+          "path": "/sandbox/markers/form-answer.json",
+          "source_pointer": "/cases/43/steps/0/after/files/6",
+          "state": "present",
+          "value": {
+            "v": "base"
+          }
+        },
+        "before": {
+          "body": null,
+          "mode": null,
+          "path": "/sandbox/markers/form-answer.json",
+          "source_pointer": "/cases/43/steps/0/before/files/6",
+          "state": "absent",
+          "value": null
+        }
+      },
+      "member": "m0r1-auth-runtime-v15-r4.report.json",
+      "member_sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+      "new_execution_claimed": false,
+      "new_u_execution_claimed": false,
+      "original_environment": {
+        "case_overlay": {
+          "BROWSER": "/sandbox/config/owned-browser",
+          "XDG_CURRENT_DESKTOP": "X-Generic"
+        },
+        "inherited_names": [
+          "HOME",
+          "LANG",
+          "LC_ALL",
+          "NO_COLOR",
+          "OPENCODE_CONFIG_DIR",
+          "OPENCODE_DISABLE_FFF",
+          "OPENCODE_DISABLE_FILEWATCHER",
+          "OPENCODE_DISABLE_MODELS_FETCH",
+          "OPENCODE_DISABLE_PROJECT_CONFIG",
+          "OPENCODE_TEST_HOME",
+          "PATH",
+          "PWD",
+          "TEMP",
+          "TERM",
+          "TMP",
+          "TMPDIR",
+          "XDG_CACHE_HOME",
+          "XDG_CONFIG_HOME",
+          "XDG_DATA_HOME",
+          "XDG_STATE_HOME"
+        ],
+        "inherited_values": null,
+        "step_overlay": {}
+      },
+      "pointer": "/cases/43/steps/0",
+      "purpose": "omitted answer uses hidden default base",
+      "qualification": {
+        "accepted": true,
+        "report_sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "scope": "fixed offline Linux source/local owned-fixture auth reference; no native Rust/full CLI/full M0 acceptance",
+        "source": {
+          "bytes": 3565,
+          "path": "specs/rust-m0r1-auth-v15-qualification.json",
+          "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 0,
+        "kind": "process",
+        "output_limited": false,
+        "signal": null,
+        "timed_out": false
+      },
+      "source_witness": {
+        "account_observations": [
+          {
+            "body": {
+              "bytes": 32460,
+              "sha256": "ed6d33050a4fd09138402244ee02a892cf209c9f62ec030a279e6afef031338c"
+            },
+            "id": "F06-003",
+            "location": {
+              "directory": "/sandbox/cwd"
+            },
+            "method": "GET",
+            "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+            "projection": [
+              {
+                "connections": [],
+                "id": "owned-other",
+                "name": "Other Auth"
+              },
+              {
+                "connections": [],
+                "id": "owned-auth",
+                "name": "Owned Auth"
+              },
+              {
+                "connections": [],
+                "id": "owned-form",
+                "name": "Owned Form"
+              }
+            ],
+            "source_pointer": "/cases/43/operations/2",
+            "status": 200
+          },
+          {
+            "body": {
+              "bytes": 333,
+              "sha256": "d8b4d69c4e451d4514cf20ed21ce2e40b43e42cf3682a12195343734c9297929"
+            },
+            "id": "F06-005",
+            "location": {
+              "directory": "/sandbox/cwd"
+            },
+            "method": "GET",
+            "path": "/api/integration/owned-form?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+            "projection": [
+              {
+                "connections": [
+                  {
+                    "id": "cred_1c641ab53001sDdgdm1rcdav7y",
+                    "label": "Owned Form",
+                    "method": "oauth",
+                    "type": "credential"
+                  }
+                ],
+                "id": "owned-form",
+                "name": "Owned Form"
+              }
+            ],
+            "source_pointer": "/cases/43/operations/3",
+            "status": 200
+          },
+          {
+            "body": {
+              "bytes": 32558,
+              "sha256": "d87c0782bca7378a52dd61154711467214687ba7a7670b8d5aa6a65daa5c340a"
+            },
+            "id": "F06-006",
+            "location": {
+              "directory": "/sandbox/cwd"
+            },
+            "method": "GET",
+            "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+            "projection": [
+              {
+                "connections": [],
+                "id": "owned-other",
+                "name": "Other Auth"
+              },
+              {
+                "connections": [],
+                "id": "owned-auth",
+                "name": "Owned Auth"
+              },
+              {
+                "connections": [
+                  {
+                    "id": "cred_1c641ab53001sDdgdm1rcdav7y",
+                    "label": "Owned Form",
+                    "method": "oauth",
+                    "type": "credential"
+                  }
+                ],
+                "id": "owned-form",
+                "name": "Owned Form"
+              }
+            ],
+            "source_pointer": "/cases/43/operations/4",
+            "status": 200
+          }
+        ],
+        "argv": [
+          "auth",
+          "login",
+          "owned-form",
+          "--method",
+          "form"
+        ],
+        "binding_id": "F06",
+        "case_id": "auth-login-answer-omitted",
+        "cwd": null,
+        "cwd_policy": "not-serialized-per-step",
+        "environment": {
+          "case_overlay": {
+            "BROWSER": "/sandbox/config/owned-browser",
+            "XDG_CURRENT_DESKTOP": "X-Generic"
+          },
+          "inherited_names": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "NO_COLOR",
+            "OPENCODE_CONFIG_DIR",
+            "OPENCODE_DISABLE_FFF",
+            "OPENCODE_DISABLE_FILEWATCHER",
+            "OPENCODE_DISABLE_MODELS_FETCH",
+            "OPENCODE_DISABLE_PROJECT_CONFIG",
+            "OPENCODE_TEST_HOME",
+            "PATH",
+            "PWD",
+            "TEMP",
+            "TERM",
+            "TMP",
+            "TMPDIR",
+            "XDG_CACHE_HOME",
+            "XDG_CONFIG_HOME",
+            "XDG_DATA_HOME",
+            "XDG_STATE_HOME"
+          ],
+          "inherited_values": null,
+          "step_overlay": {}
+        },
+        "marker": {
+          "after": {
+            "body": {
+              "bytes": 13,
+              "sha256": "51caff4f3c6e4e90e543186b6d6311a0ef3b2f2f54760aaeb92ed351c0306934"
+            },
+            "mode": 384,
+            "path": "/sandbox/markers/form-answer.json",
+            "source_pointer": "/cases/43/steps/0/after/files/6",
+            "state": "present",
+            "value": {
+              "v": "base"
+            }
+          },
+          "before": {
+            "body": null,
+            "mode": null,
+            "path": "/sandbox/markers/form-answer.json",
+            "source_pointer": "/cases/43/steps/0/before/files/6",
+            "state": "absent",
+            "value": null
+          }
+        },
+        "new_u_execution_claimed": false,
+        "observation_pointer": "/cases/43/steps/0",
+        "purpose": {
+          "expected_answer": {
+            "v": "base"
+          },
+          "kind": "answer-consumption",
+          "marker_unchanged": false
+        },
+        "qualification": {
+          "bytes": 3565,
+          "path": "/home/btnt51/ai/opencode/specs/rust-m0r1-auth-v15-qualification.json",
+          "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+        },
+        "qualification_accepted": true,
+        "report_archive": {
+          "bytes": 2770363,
+          "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+          "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3"
+        },
+        "report_member": {
+          "bytes": 11616186,
+          "name": "m0r1-auth-runtime-v15-r4.report.json",
+          "sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37"
+        },
+        "result": {
+          "exit_code": 0,
+          "output_limited": false,
+          "signal": null,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 201,
+            "sha256": "bc0613324f4b6375bf20d2a031b6ed6bfdf0f953fd958711c7af7ecfe72c0021"
+          },
+          "stream_mode": "pipe",
+          "timed_out": false
+        },
+        "schema": "qualified-form-process-step",
+        "source_step_id": "F06-004"
+      },
+      "source_witness_ref": {
+        "bytes": 27268,
+        "path": "rust/target/qualification/m0r1-option-auth-mcp-preparation-v110/root-reuse-source-anchors-v1.json",
+        "sha256": "0ca3bce9e03384795fb55eb71234e6ee6421ede6583368aa410c426be70cd58f"
+      },
+      "status": "accepted_reuse",
+      "stream_descriptors": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 201,
+          "sha256": "bc0613324f4b6375bf20d2a031b6ed6bfdf0f953fd958711c7af7ecfe72c0021"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "account_observations": [
+        {
+          "body": {
+            "bytes": 32445,
+            "sha256": "8343a3ebd3e9aed7d97a33c1dbe9c4f3d812ca7d4c98f16128a61995334ea12c"
+          },
+          "id": "F08-003",
+          "location": {
+            "directory": "/sandbox/cwd"
+          },
+          "method": "GET",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "projection": [
+            {
+              "connections": [],
+              "id": "owned-other",
+              "name": "Other Auth"
+            },
+            {
+              "connections": [],
+              "id": "owned-auth",
+              "name": "Owned Auth"
+            },
+            {
+              "connections": [],
+              "id": "owned-form",
+              "name": "Owned Form"
+            }
+          ],
+          "source_pointer": "/cases/45/operations/2",
+          "status": 200
+        },
+        {
+          "body": {
+            "bytes": 318,
+            "sha256": "10691263a0437da06aa72913e7de1683315d7d2b83f9780dd0b085e71a3e59ea"
+          },
+          "id": "F08-005",
+          "location": {
+            "directory": "/sandbox/cwd"
+          },
+          "method": "GET",
+          "path": "/api/integration/owned-form?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "projection": [
+            {
+              "connections": [
+                {
+                  "id": "cred_1c6424aa700108wznMdAmZKvmu",
+                  "label": "Owned Form",
+                  "method": "oauth",
+                  "type": "credential"
+                }
+              ],
+              "id": "owned-form",
+              "name": "Owned Form"
+            }
+          ],
+          "source_pointer": "/cases/45/operations/3",
+          "status": 200
+        },
+        {
+          "body": {
+            "bytes": 32543,
+            "sha256": "d1c192e0a38686e06ad2c0750ddaef7348f628f4ff6f7c1d746d8b536ace66ac"
+          },
+          "id": "F08-006",
+          "location": {
+            "directory": "/sandbox/cwd"
+          },
+          "method": "GET",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "projection": [
+            {
+              "connections": [],
+              "id": "owned-other",
+              "name": "Other Auth"
+            },
+            {
+              "connections": [],
+              "id": "owned-auth",
+              "name": "Owned Auth"
+            },
+            {
+              "connections": [
+                {
+                  "id": "cred_1c6424aa700108wznMdAmZKvmu",
+                  "label": "Owned Form",
+                  "method": "oauth",
+                  "type": "credential"
+                }
+              ],
+              "id": "owned-form",
+              "name": "Owned Form"
+            }
+          ],
+          "source_pointer": "/cases/45/operations/4",
+          "status": 200
+        }
+      ],
+      "approval": {
+        "scope": "exact historical qualified observation and purpose only; independent normative anchors remain Root-owned",
+        "source_path": "specs/rust-m0r1-option-auth-mcp-implementation-amendment-v113.md"
+      },
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "v=first",
+        "--answer",
+        "v=last"
+      ],
+      "artifact": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+      "cli_method_id": "form",
+      "credential_method": "oauth",
+      "cwd": null,
+      "eligible_row": "auth-login-answer-repeated",
+      "environment_overlay": {},
+      "id": "F08",
+      "marker": {
+        "bytes_base64": "eyJ2IjoibGFzdCJ9Cg==",
+        "mode": 384,
+        "path": "/sandbox/markers/form-answer.json",
+        "sha256": "8152a3303336b68cece24577b33a9581200db6b0c404a3e4eb2aee85f96d0591"
+      },
+      "marker_snapshots": {
+        "after": {
+          "body": {
+            "bytes": 13,
+            "sha256": "8152a3303336b68cece24577b33a9581200db6b0c404a3e4eb2aee85f96d0591"
+          },
+          "mode": 384,
+          "path": "/sandbox/markers/form-answer.json",
+          "source_pointer": "/cases/45/steps/0/after/files/6",
+          "state": "present",
+          "value": {
+            "v": "last"
+          }
+        },
+        "before": {
+          "body": null,
+          "mode": null,
+          "path": "/sandbox/markers/form-answer.json",
+          "source_pointer": "/cases/45/steps/0/before/files/6",
+          "state": "absent",
+          "value": null
+        }
+      },
+      "member": "m0r1-auth-runtime-v15-r4.report.json",
+      "member_sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+      "new_execution_claimed": false,
+      "new_u_execution_claimed": false,
+      "original_environment": {
+        "case_overlay": {
+          "BROWSER": "/sandbox/config/owned-browser",
+          "XDG_CURRENT_DESKTOP": "X-Generic"
+        },
+        "inherited_names": [
+          "HOME",
+          "LANG",
+          "LC_ALL",
+          "NO_COLOR",
+          "OPENCODE_CONFIG_DIR",
+          "OPENCODE_DISABLE_FFF",
+          "OPENCODE_DISABLE_FILEWATCHER",
+          "OPENCODE_DISABLE_MODELS_FETCH",
+          "OPENCODE_DISABLE_PROJECT_CONFIG",
+          "OPENCODE_TEST_HOME",
+          "PATH",
+          "PWD",
+          "TEMP",
+          "TERM",
+          "TMP",
+          "TMPDIR",
+          "XDG_CACHE_HOME",
+          "XDG_CONFIG_HOME",
+          "XDG_DATA_HOME",
+          "XDG_STATE_HOME"
+        ],
+        "inherited_values": null,
+        "step_overlay": {}
+      },
+      "pointer": "/cases/45/steps/0",
+      "purpose": "repeated v selects last value, exit0",
+      "qualification": {
+        "accepted": true,
+        "report_sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "scope": "fixed offline Linux source/local owned-fixture auth reference; no native Rust/full CLI/full M0 acceptance",
+        "source": {
+          "bytes": 3565,
+          "path": "specs/rust-m0r1-auth-v15-qualification.json",
+          "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 0,
+        "kind": "process",
+        "output_limited": false,
+        "signal": null,
+        "timed_out": false
+      },
+      "source_witness": {
+        "account_observations": [
+          {
+            "body": {
+              "bytes": 32445,
+              "sha256": "8343a3ebd3e9aed7d97a33c1dbe9c4f3d812ca7d4c98f16128a61995334ea12c"
+            },
+            "id": "F08-003",
+            "location": {
+              "directory": "/sandbox/cwd"
+            },
+            "method": "GET",
+            "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+            "projection": [
+              {
+                "connections": [],
+                "id": "owned-other",
+                "name": "Other Auth"
+              },
+              {
+                "connections": [],
+                "id": "owned-auth",
+                "name": "Owned Auth"
+              },
+              {
+                "connections": [],
+                "id": "owned-form",
+                "name": "Owned Form"
+              }
+            ],
+            "source_pointer": "/cases/45/operations/2",
+            "status": 200
+          },
+          {
+            "body": {
+              "bytes": 318,
+              "sha256": "10691263a0437da06aa72913e7de1683315d7d2b83f9780dd0b085e71a3e59ea"
+            },
+            "id": "F08-005",
+            "location": {
+              "directory": "/sandbox/cwd"
+            },
+            "method": "GET",
+            "path": "/api/integration/owned-form?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+            "projection": [
+              {
+                "connections": [
+                  {
+                    "id": "cred_1c6424aa700108wznMdAmZKvmu",
+                    "label": "Owned Form",
+                    "method": "oauth",
+                    "type": "credential"
+                  }
+                ],
+                "id": "owned-form",
+                "name": "Owned Form"
+              }
+            ],
+            "source_pointer": "/cases/45/operations/3",
+            "status": 200
+          },
+          {
+            "body": {
+              "bytes": 32543,
+              "sha256": "d1c192e0a38686e06ad2c0750ddaef7348f628f4ff6f7c1d746d8b536ace66ac"
+            },
+            "id": "F08-006",
+            "location": {
+              "directory": "/sandbox/cwd"
+            },
+            "method": "GET",
+            "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+            "projection": [
+              {
+                "connections": [],
+                "id": "owned-other",
+                "name": "Other Auth"
+              },
+              {
+                "connections": [],
+                "id": "owned-auth",
+                "name": "Owned Auth"
+              },
+              {
+                "connections": [
+                  {
+                    "id": "cred_1c6424aa700108wznMdAmZKvmu",
+                    "label": "Owned Form",
+                    "method": "oauth",
+                    "type": "credential"
+                  }
+                ],
+                "id": "owned-form",
+                "name": "Owned Form"
+              }
+            ],
+            "source_pointer": "/cases/45/operations/4",
+            "status": 200
+          }
+        ],
+        "argv": [
+          "auth",
+          "login",
+          "owned-form",
+          "--method",
+          "form",
+          "--answer",
+          "v=first",
+          "--answer",
+          "v=last"
+        ],
+        "binding_id": "F08",
+        "case_id": "auth-login-answer-repeated",
+        "cwd": null,
+        "cwd_policy": "not-serialized-per-step",
+        "environment": {
+          "case_overlay": {
+            "BROWSER": "/sandbox/config/owned-browser",
+            "XDG_CURRENT_DESKTOP": "X-Generic"
+          },
+          "inherited_names": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "NO_COLOR",
+            "OPENCODE_CONFIG_DIR",
+            "OPENCODE_DISABLE_FFF",
+            "OPENCODE_DISABLE_FILEWATCHER",
+            "OPENCODE_DISABLE_MODELS_FETCH",
+            "OPENCODE_DISABLE_PROJECT_CONFIG",
+            "OPENCODE_TEST_HOME",
+            "PATH",
+            "PWD",
+            "TEMP",
+            "TERM",
+            "TMP",
+            "TMPDIR",
+            "XDG_CACHE_HOME",
+            "XDG_CONFIG_HOME",
+            "XDG_DATA_HOME",
+            "XDG_STATE_HOME"
+          ],
+          "inherited_values": null,
+          "step_overlay": {}
+        },
+        "marker": {
+          "after": {
+            "body": {
+              "bytes": 13,
+              "sha256": "8152a3303336b68cece24577b33a9581200db6b0c404a3e4eb2aee85f96d0591"
+            },
+            "mode": 384,
+            "path": "/sandbox/markers/form-answer.json",
+            "source_pointer": "/cases/45/steps/0/after/files/6",
+            "state": "present",
+            "value": {
+              "v": "last"
+            }
+          },
+          "before": {
+            "body": null,
+            "mode": null,
+            "path": "/sandbox/markers/form-answer.json",
+            "source_pointer": "/cases/45/steps/0/before/files/6",
+            "state": "absent",
+            "value": null
+          }
+        },
+        "new_u_execution_claimed": false,
+        "observation_pointer": "/cases/45/steps/0",
+        "purpose": {
+          "expected_answer": {
+            "v": "last"
+          },
+          "kind": "answer-consumption",
+          "marker_unchanged": false
+        },
+        "qualification": {
+          "bytes": 3565,
+          "path": "/home/btnt51/ai/opencode/specs/rust-m0r1-auth-v15-qualification.json",
+          "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+        },
+        "qualification_accepted": true,
+        "report_archive": {
+          "bytes": 2770363,
+          "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+          "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3"
+        },
+        "report_member": {
+          "bytes": 11616186,
+          "name": "m0r1-auth-runtime-v15-r4.report.json",
+          "sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37"
+        },
+        "result": {
+          "exit_code": 0,
+          "output_limited": false,
+          "signal": null,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 201,
+            "sha256": "bc0613324f4b6375bf20d2a031b6ed6bfdf0f953fd958711c7af7ecfe72c0021"
+          },
+          "stream_mode": "pipe",
+          "timed_out": false
+        },
+        "schema": "qualified-form-process-step",
+        "source_step_id": "F08-004"
+      },
+      "source_witness_ref": {
+        "bytes": 27268,
+        "path": "rust/target/qualification/m0r1-option-auth-mcp-preparation-v110/root-reuse-source-anchors-v1.json",
+        "sha256": "0ca3bce9e03384795fb55eb71234e6ee6421ede6583368aa410c426be70cd58f"
+      },
+      "status": "accepted_reuse",
+      "stream_descriptors": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 201,
+          "sha256": "bc0613324f4b6375bf20d2a031b6ed6bfdf0f953fd958711c7af7ecfe72c0021"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "account_observations": [
+        {
+          "body": {
+            "bytes": 32429,
+            "sha256": "f70b8500f659ce7c5db2c562e84bdd7b49ef905efc862dd79976166cb7e12bcf"
+          },
+          "id": "F09-003",
+          "location": {
+            "directory": "/sandbox/cwd"
+          },
+          "method": "GET",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "projection": [
+            {
+              "connections": [],
+              "id": "owned-other",
+              "name": "Other Auth"
+            },
+            {
+              "connections": [],
+              "id": "owned-auth",
+              "name": "Owned Auth"
+            },
+            {
+              "connections": [],
+              "id": "owned-form",
+              "name": "Owned Form"
+            }
+          ],
+          "source_pointer": "/cases/46/operations/2",
+          "status": 200
+        },
+        {
+          "body": {
+            "bytes": 32429,
+            "sha256": "f70b8500f659ce7c5db2c562e84bdd7b49ef905efc862dd79976166cb7e12bcf"
+          },
+          "id": "F09-005",
+          "location": {
+            "directory": "/sandbox/cwd"
+          },
+          "method": "GET",
+          "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+          "projection": [
+            {
+              "connections": [],
+              "id": "owned-other",
+              "name": "Other Auth"
+            },
+            {
+              "connections": [],
+              "id": "owned-auth",
+              "name": "Owned Auth"
+            },
+            {
+              "connections": [],
+              "id": "owned-form",
+              "name": "Owned Form"
+            }
+          ],
+          "source_pointer": "/cases/46/operations/3",
+          "status": 200
+        }
+      ],
+      "approval": {
+        "scope": "exact historical qualified observation and purpose only; independent normative anchors remain Root-owned",
+        "source_path": "specs/rust-m0r1-option-auth-mcp-implementation-amendment-v113.md"
+      },
+      "argv": [
+        "auth",
+        "login",
+        "owned-form",
+        "--method",
+        "form",
+        "--answer",
+        "broken"
+      ],
+      "artifact": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+      "cli_method_id": "form",
+      "credential_method": "oauth",
+      "cwd": null,
+      "eligible_row": "auth-login-answer-malformed",
+      "environment_overlay": {},
+      "id": "F09",
+      "marker": {
+        "bytes_base64": null,
+        "mode": null,
+        "path": "/sandbox/markers/form-answer.json",
+        "sha256": null
+      },
+      "marker_snapshots": {
+        "after": {
+          "body": null,
+          "mode": null,
+          "path": "/sandbox/markers/form-answer.json",
+          "source_pointer": "/cases/46/steps/0/after/files/6",
+          "state": "absent",
+          "value": null
+        },
+        "before": {
+          "body": null,
+          "mode": null,
+          "path": "/sandbox/markers/form-answer.json",
+          "source_pointer": "/cases/46/steps/0/before/files/6",
+          "state": "absent",
+          "value": null
+        }
+      },
+      "member": "m0r1-auth-runtime-v15-r4.report.json",
+      "member_sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+      "new_execution_claimed": false,
+      "new_u_execution_claimed": false,
+      "original_environment": {
+        "case_overlay": {
+          "BROWSER": "/sandbox/config/owned-browser",
+          "XDG_CURRENT_DESKTOP": "X-Generic"
+        },
+        "inherited_names": [
+          "HOME",
+          "LANG",
+          "LC_ALL",
+          "NO_COLOR",
+          "OPENCODE_CONFIG_DIR",
+          "OPENCODE_DISABLE_FFF",
+          "OPENCODE_DISABLE_FILEWATCHER",
+          "OPENCODE_DISABLE_MODELS_FETCH",
+          "OPENCODE_DISABLE_PROJECT_CONFIG",
+          "OPENCODE_TEST_HOME",
+          "PATH",
+          "PWD",
+          "TEMP",
+          "TERM",
+          "TMP",
+          "TMPDIR",
+          "XDG_CACHE_HOME",
+          "XDG_CONFIG_HOME",
+          "XDG_DATA_HOME",
+          "XDG_STATE_HOME"
+        ],
+        "inherited_values": null,
+        "step_overlay": {}
+      },
+      "pointer": "/cases/46/steps/0",
+      "purpose": "malformed answer rejected",
+      "qualification": {
+        "accepted": true,
+        "report_sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "scope": "fixed offline Linux source/local owned-fixture auth reference; no native Rust/full CLI/full M0 acceptance",
+        "source": {
+          "bytes": 3565,
+          "path": "specs/rust-m0r1-auth-v15-qualification.json",
+          "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 1,
+        "kind": "process",
+        "output_limited": false,
+        "signal": null,
+        "timed_out": false
+      },
+      "source_witness": {
+        "account_observations": [
+          {
+            "body": {
+              "bytes": 32429,
+              "sha256": "f70b8500f659ce7c5db2c562e84bdd7b49ef905efc862dd79976166cb7e12bcf"
+            },
+            "id": "F09-003",
+            "location": {
+              "directory": "/sandbox/cwd"
+            },
+            "method": "GET",
+            "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+            "projection": [
+              {
+                "connections": [],
+                "id": "owned-other",
+                "name": "Other Auth"
+              },
+              {
+                "connections": [],
+                "id": "owned-auth",
+                "name": "Owned Auth"
+              },
+              {
+                "connections": [],
+                "id": "owned-form",
+                "name": "Owned Form"
+              }
+            ],
+            "source_pointer": "/cases/46/operations/2",
+            "status": 200
+          },
+          {
+            "body": {
+              "bytes": 32429,
+              "sha256": "f70b8500f659ce7c5db2c562e84bdd7b49ef905efc862dd79976166cb7e12bcf"
+            },
+            "id": "F09-005",
+            "location": {
+              "directory": "/sandbox/cwd"
+            },
+            "method": "GET",
+            "path": "/api/integration?location%5Bdirectory%5D=%2Fsandbox%2Fcwd",
+            "projection": [
+              {
+                "connections": [],
+                "id": "owned-other",
+                "name": "Other Auth"
+              },
+              {
+                "connections": [],
+                "id": "owned-auth",
+                "name": "Owned Auth"
+              },
+              {
+                "connections": [],
+                "id": "owned-form",
+                "name": "Owned Form"
+              }
+            ],
+            "source_pointer": "/cases/46/operations/3",
+            "status": 200
+          }
+        ],
+        "argv": [
+          "auth",
+          "login",
+          "owned-form",
+          "--method",
+          "form",
+          "--answer",
+          "broken"
+        ],
+        "binding_id": "F09",
+        "case_id": "auth-login-answer-malformed",
+        "cwd": null,
+        "cwd_policy": "not-serialized-per-step",
+        "environment": {
+          "case_overlay": {
+            "BROWSER": "/sandbox/config/owned-browser",
+            "XDG_CURRENT_DESKTOP": "X-Generic"
+          },
+          "inherited_names": [
+            "HOME",
+            "LANG",
+            "LC_ALL",
+            "NO_COLOR",
+            "OPENCODE_CONFIG_DIR",
+            "OPENCODE_DISABLE_FFF",
+            "OPENCODE_DISABLE_FILEWATCHER",
+            "OPENCODE_DISABLE_MODELS_FETCH",
+            "OPENCODE_DISABLE_PROJECT_CONFIG",
+            "OPENCODE_TEST_HOME",
+            "PATH",
+            "PWD",
+            "TEMP",
+            "TERM",
+            "TMP",
+            "TMPDIR",
+            "XDG_CACHE_HOME",
+            "XDG_CONFIG_HOME",
+            "XDG_DATA_HOME",
+            "XDG_STATE_HOME"
+          ],
+          "inherited_values": null,
+          "step_overlay": {}
+        },
+        "marker": {
+          "after": {
+            "body": null,
+            "mode": null,
+            "path": "/sandbox/markers/form-answer.json",
+            "source_pointer": "/cases/46/steps/0/after/files/6",
+            "state": "absent",
+            "value": null
+          },
+          "before": {
+            "body": null,
+            "mode": null,
+            "path": "/sandbox/markers/form-answer.json",
+            "source_pointer": "/cases/46/steps/0/before/files/6",
+            "state": "absent",
+            "value": null
+          }
+        },
+        "new_u_execution_claimed": false,
+        "observation_pointer": "/cases/46/steps/0",
+        "purpose": {
+          "expected_answer": null,
+          "kind": "malformed-answer-rejection",
+          "marker_unchanged": true
+        },
+        "qualification": {
+          "bytes": 3565,
+          "path": "/home/btnt51/ai/opencode/specs/rust-m0r1-auth-v15-qualification.json",
+          "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+        },
+        "qualification_accepted": true,
+        "report_archive": {
+          "bytes": 2770363,
+          "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+          "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3"
+        },
+        "report_member": {
+          "bytes": 11616186,
+          "name": "m0r1-auth-runtime-v15-r4.report.json",
+          "sha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37"
+        },
+        "result": {
+          "exit_code": 1,
+          "output_limited": false,
+          "signal": null,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 82,
+            "sha256": "8f7892c3ed0bd594a113906c7b76624abb6f4ea1191604dfacae8951591ec4ad"
+          },
+          "stream_mode": "pipe",
+          "timed_out": false
+        },
+        "schema": "qualified-form-process-step",
+        "source_step_id": "F09-004"
+      },
+      "source_witness_ref": {
+        "bytes": 27268,
+        "path": "rust/target/qualification/m0r1-option-auth-mcp-preparation-v110/root-reuse-source-anchors-v1.json",
+        "sha256": "0ca3bce9e03384795fb55eb71234e6ee6421ede6583368aa410c426be70cd58f"
+      },
+      "status": "accepted_reuse",
+      "stream_descriptors": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 82,
+          "sha256": "8f7892c3ed0bd594a113906c7b76624abb6f4ea1191604dfacae8951591ec4ad"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "approval": {
+        "scope": "exact historical qualified observation and purpose only; independent normative anchors remain Root-owned",
+        "source_path": "specs/rust-m0r1-option-auth-mcp-implementation-amendment-v113.md"
+      },
+      "argv": [
+        "mcp",
+        "auth"
+      ],
+      "cwd": null,
+      "eligible_row": "mcp-auth-name-omitted",
+      "environment_overlay": null,
+      "id": "mcp-auth-missing-name",
+      "new_execution_claimed": false,
+      "new_u_execution_claimed": false,
+      "pointer": "/capture_observation/cases/41",
+      "purpose": "required-positional-name-omission-only",
+      "qualification": {
+        "capture_case_qualification": "unproven",
+        "source": {
+          "bytes": 663651,
+          "path": "specs/rust-m0r1-cli-qualification.json",
+          "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d"
+        },
+        "status": "accepted"
+      },
+      "qualification_judgment": {
+        "pointer": "/judgments/48",
+        "value": {
+          "id": "mcp-auth-missing-name",
+          "kind": "invalid_arguments",
+          "owner": "cli:mcp/auth",
+          "reference_qualified": true,
+          "rust_qualified": false,
+          "source": "new_capture"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 1,
+        "kind": "legacy-process-descriptor",
+        "output_limited": false,
+        "signal": null,
+        "timed_out": false
+      },
+      "source_witness": {
+        "argv": [
+          "mcp",
+          "auth"
+        ],
+        "binding_id": "mcp-auth-missing-name",
+        "case_id": "mcp-auth-name-omitted",
+        "context_policy": "not-serialized",
+        "cwd": null,
+        "environment": null,
+        "historical_capture_qualification": "unproven",
+        "new_u_execution_claimed": false,
+        "observation_pointer": "/capture_observation/cases/41",
+        "purpose": {
+          "kind": "required-positional-name-omission-only"
+        },
+        "qualification": {
+          "bytes": 663651,
+          "path": "/home/btnt51/ai/opencode/specs/rust-m0r1-cli-qualification.json",
+          "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d"
+        },
+        "qualification_judgment": {
+          "pointer": "/judgments/48",
+          "value": {
+            "id": "mcp-auth-missing-name",
+            "kind": "invalid_arguments",
+            "owner": "cli:mcp/auth",
+            "reference_qualified": true,
+            "rust_qualified": false,
+            "source": "new_capture"
+          }
+        },
+        "qualification_status": "accepted",
+        "result": {
+          "exit_code": 1,
+          "output_limited": false,
+          "signal": null,
+          "stderr": {
+            "bytes": 41,
+            "sha256": "0131f6d496c9bb004a2f557ed03d9a31eefe8e025391fea65fa5b078ab313479"
+          },
+          "stdout": {
+            "bytes": 887,
+            "sha256": "56a3e3189e6e9ec4cca3b614b70b5bd2c90a1d567c674647b5d16b6c0ccb9096"
+          },
+          "timed_out": false
+        },
+        "schema": "legacy-cli-parser-process-descriptor"
+      },
+      "source_witness_ref": {
+        "bytes": 27268,
+        "path": "rust/target/qualification/m0r1-option-auth-mcp-preparation-v110/root-reuse-source-anchors-v1.json",
+        "sha256": "0ca3bce9e03384795fb55eb71234e6ee6421ede6583368aa410c426be70cd58f"
+      },
+      "status": "accepted_reuse",
+      "stream_descriptors": {
+        "stderr": {
+          "bytes": 41,
+          "sha256": "0131f6d496c9bb004a2f557ed03d9a31eefe8e025391fea65fa5b078ab313479"
+        },
+        "stdout": {
+          "bytes": 887,
+          "sha256": "56a3e3189e6e9ec4cca3b614b70b5bd2c90a1d567c674647b5d16b6c0ccb9096"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "approval": {
+        "scope": "exact historical qualified observation and purpose only; independent normative anchors remain Root-owned",
+        "source_path": "specs/rust-m0r1-option-auth-mcp-implementation-amendment-v113.md"
+      },
+      "argv": [
+        "mcp",
+        "logout"
+      ],
+      "cwd": null,
+      "eligible_row": "mcp-logout-name-omitted",
+      "environment_overlay": null,
+      "id": "mcp-logout-missing-name",
+      "new_execution_claimed": false,
+      "new_u_execution_claimed": false,
+      "pointer": "/capture_observation/cases/42",
+      "purpose": "required-positional-name-omission-only",
+      "qualification": {
+        "capture_case_qualification": "unproven",
+        "source": {
+          "bytes": 663651,
+          "path": "specs/rust-m0r1-cli-qualification.json",
+          "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d"
+        },
+        "status": "accepted"
+      },
+      "qualification_judgment": {
+        "pointer": "/judgments/49",
+        "value": {
+          "id": "mcp-logout-missing-name",
+          "kind": "invalid_arguments",
+          "owner": "cli:mcp/logout",
+          "reference_qualified": true,
+          "rust_qualified": false,
+          "source": "new_capture"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 1,
+        "kind": "legacy-process-descriptor",
+        "output_limited": false,
+        "signal": null,
+        "timed_out": false
+      },
+      "source_witness": {
+        "argv": [
+          "mcp",
+          "logout"
+        ],
+        "binding_id": "mcp-logout-missing-name",
+        "case_id": "mcp-logout-name-omitted",
+        "context_policy": "not-serialized",
+        "cwd": null,
+        "environment": null,
+        "historical_capture_qualification": "unproven",
+        "new_u_execution_claimed": false,
+        "observation_pointer": "/capture_observation/cases/42",
+        "purpose": {
+          "kind": "required-positional-name-omission-only"
+        },
+        "qualification": {
+          "bytes": 663651,
+          "path": "/home/btnt51/ai/opencode/specs/rust-m0r1-cli-qualification.json",
+          "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d"
+        },
+        "qualification_judgment": {
+          "pointer": "/judgments/49",
+          "value": {
+            "id": "mcp-logout-missing-name",
+            "kind": "invalid_arguments",
+            "owner": "cli:mcp/logout",
+            "reference_qualified": true,
+            "rust_qualified": false,
+            "source": "new_capture"
+          }
+        },
+        "qualification_status": "accepted",
+        "result": {
+          "exit_code": 1,
+          "output_limited": false,
+          "signal": null,
+          "stderr": {
+            "bytes": 41,
+            "sha256": "0131f6d496c9bb004a2f557ed03d9a31eefe8e025391fea65fa5b078ab313479"
+          },
+          "stdout": {
+            "bytes": 886,
+            "sha256": "244a30d3d7fc29929f0a9952c4faf345765d9bc99bb9a5bdcefbaa8c5838c466"
+          },
+          "timed_out": false
+        },
+        "schema": "legacy-cli-parser-process-descriptor"
+      },
+      "source_witness_ref": {
+        "bytes": 27268,
+        "path": "rust/target/qualification/m0r1-option-auth-mcp-preparation-v110/root-reuse-source-anchors-v1.json",
+        "sha256": "0ca3bce9e03384795fb55eb71234e6ee6421ede6583368aa410c426be70cd58f"
+      },
+      "status": "accepted_reuse",
+      "stream_descriptors": {
+        "stderr": {
+          "bytes": 41,
+          "sha256": "0131f6d496c9bb004a2f557ed03d9a31eefe8e025391fea65fa5b078ab313479"
+        },
+        "stdout": {
+          "bytes": 886,
+          "sha256": "244a30d3d7fc29929f0a9952c4faf345765d9bc99bb9a5bdcefbaa8c5838c466"
+        }
+      },
+      "unresolved": []
+    },
+    {
+      "archive": {
+        "bytes": 28575,
+        "path": "specs/evidence/rust-m0r1-mcp-add/public-observations.tar.gz",
+        "sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6"
+      },
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--env",
+        "FIRST=one",
+        "--env",
+        "SECOND=two",
+        "--",
+        "rooti-command",
+        "--own-flag",
+        "operand"
+      ],
+      "cwd": "/tmp/op-mcp-add-asvdwawp/cwd",
+      "environment_overlay": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "OPENCODE_CONFIG_DIR": "/tmp/op-mcp-add-asvdwawp/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/tmp/op-mcp-add-asvdwawp/home",
+        "PATH": "/home/btnt51/.bun/bin:/home/btnt51/.nvm/versions/node/v24.21.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/tmp/op-mcp-add-asvdwawp/tmp",
+        "TZ": "UTC",
+        "XDG_CACHE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/cache",
+        "XDG_CONFIG_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/config",
+        "XDG_DATA_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/data",
+        "XDG_STATE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/state"
+      },
+      "id": "qualified-mcp-add-0",
+      "member": {
+        "bytes": 172581,
+        "path": "m0r1-mcp-add-v101-r1/observations/test_mcp_add_McpAddTests_test_mcp_add_public_contract-evidence.json",
+        "sha256": "6b37f6423d20d31b682df2bbd3aaf096d3f8c0395b6f9baa979371fc9214de1c"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/invocations/0",
+      "purpose": "mcpadd01_local",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "evidence_requirement": "MCPADD06",
+          "exact_groups": [
+            "MCPADD01",
+            "MCPADD02",
+            "MCPADD03",
+            "MCPADD04",
+            "MCPADD05"
+          ],
+          "scope": "Finite direct configuration-write mcp add reference:five groups/12calls; no transport execution/auth/service/native parity",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 7251,
+          "path": "specs/rust-m0r1-mcp-add-qualification.json",
+          "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 0,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "config_snapshots": {
+          "canonical_sha256": "c31ffb68657db6fd092d31ed99df53004783d42d77ffb3be9f3ad7283f923748",
+          "pointer": "/config_snapshots"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 28575,
+        "path": "specs/evidence/rust-m0r1-mcp-add/public-observations.tar.gz",
+        "sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6"
+      },
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--url",
+        "http://127.0.0.1:48731/mcp",
+        "--header",
+        "X-First=one",
+        "--header",
+        "X-Second=two"
+      ],
+      "cwd": "/tmp/op-mcp-add-asvdwawp/cwd",
+      "environment_overlay": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "OPENCODE_CONFIG_DIR": "/tmp/op-mcp-add-asvdwawp/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/tmp/op-mcp-add-asvdwawp/home",
+        "PATH": "/home/btnt51/.bun/bin:/home/btnt51/.nvm/versions/node/v24.21.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/tmp/op-mcp-add-asvdwawp/tmp",
+        "TZ": "UTC",
+        "XDG_CACHE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/cache",
+        "XDG_CONFIG_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/config",
+        "XDG_DATA_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/data",
+        "XDG_STATE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/state"
+      },
+      "id": "qualified-mcp-add-1",
+      "member": {
+        "bytes": 172581,
+        "path": "m0r1-mcp-add-v101-r1/observations/test_mcp_add_McpAddTests_test_mcp_add_public_contract-evidence.json",
+        "sha256": "6b37f6423d20d31b682df2bbd3aaf096d3f8c0395b6f9baa979371fc9214de1c"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/invocations/1",
+      "purpose": "mcpadd02_remote",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "evidence_requirement": "MCPADD06",
+          "exact_groups": [
+            "MCPADD01",
+            "MCPADD02",
+            "MCPADD03",
+            "MCPADD04",
+            "MCPADD05"
+          ],
+          "scope": "Finite direct configuration-write mcp add reference:five groups/12calls; no transport execution/auth/service/native parity",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 7251,
+          "path": "specs/rust-m0r1-mcp-add-qualification.json",
+          "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 0,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "config_snapshots": {
+          "canonical_sha256": "c31ffb68657db6fd092d31ed99df53004783d42d77ffb3be9f3ad7283f923748",
+          "pointer": "/config_snapshots"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 28575,
+        "path": "specs/evidence/rust-m0r1-mcp-add/public-observations.tar.gz",
+        "sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6"
+      },
+      "argv": [
+        "mcp",
+        "add",
+        "priority-owned",
+        "--url",
+        "http://127.0.0.1:48731/mcp"
+      ],
+      "cwd": "/tmp/op-mcp-add-asvdwawp/cwd",
+      "environment_overlay": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "OPENCODE_CONFIG_DIR": "/tmp/op-mcp-add-asvdwawp/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/tmp/op-mcp-add-asvdwawp/home",
+        "PATH": "/home/btnt51/.bun/bin:/home/btnt51/.nvm/versions/node/v24.21.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/tmp/op-mcp-add-asvdwawp/tmp",
+        "TZ": "UTC",
+        "XDG_CACHE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/cache",
+        "XDG_CONFIG_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/config",
+        "XDG_DATA_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/data",
+        "XDG_STATE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/state"
+      },
+      "id": "qualified-mcp-add-2",
+      "member": {
+        "bytes": 172581,
+        "path": "m0r1-mcp-add-v101-r1/observations/test_mcp_add_McpAddTests_test_mcp_add_public_contract-evidence.json",
+        "sha256": "6b37f6423d20d31b682df2bbd3aaf096d3f8c0395b6f9baa979371fc9214de1c"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/invocations/2",
+      "purpose": "mcpadd03_priority_0",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "evidence_requirement": "MCPADD06",
+          "exact_groups": [
+            "MCPADD01",
+            "MCPADD02",
+            "MCPADD03",
+            "MCPADD04",
+            "MCPADD05"
+          ],
+          "scope": "Finite direct configuration-write mcp add reference:five groups/12calls; no transport execution/auth/service/native parity",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 7251,
+          "path": "specs/rust-m0r1-mcp-add-qualification.json",
+          "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 0,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "config_snapshots": {
+          "canonical_sha256": "c31ffb68657db6fd092d31ed99df53004783d42d77ffb3be9f3ad7283f923748",
+          "pointer": "/config_snapshots"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 28575,
+        "path": "specs/evidence/rust-m0r1-mcp-add/public-observations.tar.gz",
+        "sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6"
+      },
+      "argv": [
+        "mcp",
+        "add",
+        "priority-owned",
+        "--url",
+        "http://127.0.0.1:48731/mcp"
+      ],
+      "cwd": "/tmp/op-mcp-add-asvdwawp/cwd",
+      "environment_overlay": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "OPENCODE_CONFIG_DIR": "/tmp/op-mcp-add-asvdwawp/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/tmp/op-mcp-add-asvdwawp/home",
+        "PATH": "/home/btnt51/.bun/bin:/home/btnt51/.nvm/versions/node/v24.21.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/tmp/op-mcp-add-asvdwawp/tmp",
+        "TZ": "UTC",
+        "XDG_CACHE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/cache",
+        "XDG_CONFIG_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/config",
+        "XDG_DATA_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/data",
+        "XDG_STATE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/state"
+      },
+      "id": "qualified-mcp-add-3",
+      "member": {
+        "bytes": 172581,
+        "path": "m0r1-mcp-add-v101-r1/observations/test_mcp_add_McpAddTests_test_mcp_add_public_contract-evidence.json",
+        "sha256": "6b37f6423d20d31b682df2bbd3aaf096d3f8c0395b6f9baa979371fc9214de1c"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/invocations/3",
+      "purpose": "mcpadd03_priority_1",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "evidence_requirement": "MCPADD06",
+          "exact_groups": [
+            "MCPADD01",
+            "MCPADD02",
+            "MCPADD03",
+            "MCPADD04",
+            "MCPADD05"
+          ],
+          "scope": "Finite direct configuration-write mcp add reference:five groups/12calls; no transport execution/auth/service/native parity",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 7251,
+          "path": "specs/rust-m0r1-mcp-add-qualification.json",
+          "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 0,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "config_snapshots": {
+          "canonical_sha256": "c31ffb68657db6fd092d31ed99df53004783d42d77ffb3be9f3ad7283f923748",
+          "pointer": "/config_snapshots"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 28575,
+        "path": "specs/evidence/rust-m0r1-mcp-add/public-observations.tar.gz",
+        "sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6"
+      },
+      "argv": [
+        "mcp",
+        "add",
+        "priority-owned",
+        "--url",
+        "http://127.0.0.1:48731/mcp"
+      ],
+      "cwd": "/tmp/op-mcp-add-asvdwawp/cwd",
+      "environment_overlay": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "OPENCODE_CONFIG_DIR": "/tmp/op-mcp-add-asvdwawp/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/tmp/op-mcp-add-asvdwawp/home",
+        "PATH": "/home/btnt51/.bun/bin:/home/btnt51/.nvm/versions/node/v24.21.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/tmp/op-mcp-add-asvdwawp/tmp",
+        "TZ": "UTC",
+        "XDG_CACHE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/cache",
+        "XDG_CONFIG_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/config",
+        "XDG_DATA_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/data",
+        "XDG_STATE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/state"
+      },
+      "id": "qualified-mcp-add-4",
+      "member": {
+        "bytes": 172581,
+        "path": "m0r1-mcp-add-v101-r1/observations/test_mcp_add_McpAddTests_test_mcp_add_public_contract-evidence.json",
+        "sha256": "6b37f6423d20d31b682df2bbd3aaf096d3f8c0395b6f9baa979371fc9214de1c"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/invocations/4",
+      "purpose": "mcpadd03_priority_2",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "evidence_requirement": "MCPADD06",
+          "exact_groups": [
+            "MCPADD01",
+            "MCPADD02",
+            "MCPADD03",
+            "MCPADD04",
+            "MCPADD05"
+          ],
+          "scope": "Finite direct configuration-write mcp add reference:five groups/12calls; no transport execution/auth/service/native parity",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 7251,
+          "path": "specs/rust-m0r1-mcp-add-qualification.json",
+          "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 0,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "config_snapshots": {
+          "canonical_sha256": "c31ffb68657db6fd092d31ed99df53004783d42d77ffb3be9f3ad7283f923748",
+          "pointer": "/config_snapshots"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 28575,
+        "path": "specs/evidence/rust-m0r1-mcp-add/public-observations.tar.gz",
+        "sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6"
+      },
+      "argv": [
+        "mcp",
+        "add",
+        "priority-owned",
+        "--url",
+        "http://127.0.0.1:48731/mcp"
+      ],
+      "cwd": "/tmp/op-mcp-add-asvdwawp/cwd",
+      "environment_overlay": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "OPENCODE_CONFIG_DIR": "/tmp/op-mcp-add-asvdwawp/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/tmp/op-mcp-add-asvdwawp/home",
+        "PATH": "/home/btnt51/.bun/bin:/home/btnt51/.nvm/versions/node/v24.21.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/tmp/op-mcp-add-asvdwawp/tmp",
+        "TZ": "UTC",
+        "XDG_CACHE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/cache",
+        "XDG_CONFIG_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/config",
+        "XDG_DATA_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/data",
+        "XDG_STATE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/state"
+      },
+      "id": "qualified-mcp-add-5",
+      "member": {
+        "bytes": 172581,
+        "path": "m0r1-mcp-add-v101-r1/observations/test_mcp_add_McpAddTests_test_mcp_add_public_contract-evidence.json",
+        "sha256": "6b37f6423d20d31b682df2bbd3aaf096d3f8c0395b6f9baa979371fc9214de1c"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/invocations/5",
+      "purpose": "mcpadd03_priority_3",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "evidence_requirement": "MCPADD06",
+          "exact_groups": [
+            "MCPADD01",
+            "MCPADD02",
+            "MCPADD03",
+            "MCPADD04",
+            "MCPADD05"
+          ],
+          "scope": "Finite direct configuration-write mcp add reference:five groups/12calls; no transport execution/auth/service/native parity",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 7251,
+          "path": "specs/rust-m0r1-mcp-add-qualification.json",
+          "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 0,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "config_snapshots": {
+          "canonical_sha256": "c31ffb68657db6fd092d31ed99df53004783d42d77ffb3be9f3ad7283f923748",
+          "pointer": "/config_snapshots"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 28575,
+        "path": "specs/evidence/rust-m0r1-mcp-add/public-observations.tar.gz",
+        "sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6"
+      },
+      "argv": [
+        "mcp",
+        "add",
+        "global-owned",
+        "--global",
+        "--url",
+        "http://127.0.0.1:48731/mcp"
+      ],
+      "cwd": "/tmp/op-mcp-add-asvdwawp/cwd",
+      "environment_overlay": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "OPENCODE_CONFIG_DIR": "/tmp/op-mcp-add-asvdwawp/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/tmp/op-mcp-add-asvdwawp/home",
+        "PATH": "/home/btnt51/.bun/bin:/home/btnt51/.nvm/versions/node/v24.21.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/tmp/op-mcp-add-asvdwawp/tmp",
+        "TZ": "UTC",
+        "XDG_CACHE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/cache",
+        "XDG_CONFIG_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/config",
+        "XDG_DATA_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/data",
+        "XDG_STATE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/state"
+      },
+      "id": "qualified-mcp-add-6",
+      "member": {
+        "bytes": 172581,
+        "path": "m0r1-mcp-add-v101-r1/observations/test_mcp_add_McpAddTests_test_mcp_add_public_contract-evidence.json",
+        "sha256": "6b37f6423d20d31b682df2bbd3aaf096d3f8c0395b6f9baa979371fc9214de1c"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/invocations/6",
+      "purpose": "mcpadd04_global",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "evidence_requirement": "MCPADD06",
+          "exact_groups": [
+            "MCPADD01",
+            "MCPADD02",
+            "MCPADD03",
+            "MCPADD04",
+            "MCPADD05"
+          ],
+          "scope": "Finite direct configuration-write mcp add reference:five groups/12calls; no transport execution/auth/service/native parity",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 7251,
+          "path": "specs/rust-m0r1-mcp-add-qualification.json",
+          "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 0,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "config_snapshots": {
+          "canonical_sha256": "c31ffb68657db6fd092d31ed99df53004783d42d77ffb3be9f3ad7283f923748",
+          "pointer": "/config_snapshots"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 28575,
+        "path": "specs/evidence/rust-m0r1-mcp-add/public-observations.tar.gz",
+        "sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6"
+      },
+      "argv": [
+        "mcp",
+        "add",
+        "missing-mode"
+      ],
+      "cwd": "/tmp/op-mcp-add-asvdwawp/cwd",
+      "environment_overlay": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "OPENCODE_CONFIG_DIR": "/tmp/op-mcp-add-asvdwawp/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/tmp/op-mcp-add-asvdwawp/home",
+        "PATH": "/home/btnt51/.bun/bin:/home/btnt51/.nvm/versions/node/v24.21.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/tmp/op-mcp-add-asvdwawp/tmp",
+        "TZ": "UTC",
+        "XDG_CACHE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/cache",
+        "XDG_CONFIG_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/config",
+        "XDG_DATA_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/data",
+        "XDG_STATE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/state"
+      },
+      "id": "qualified-mcp-add-7",
+      "member": {
+        "bytes": 172581,
+        "path": "m0r1-mcp-add-v101-r1/observations/test_mcp_add_McpAddTests_test_mcp_add_public_contract-evidence.json",
+        "sha256": "6b37f6423d20d31b682df2bbd3aaf096d3f8c0395b6f9baa979371fc9214de1c"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/invocations/7",
+      "purpose": "mcpadd05_nameonly",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "evidence_requirement": "MCPADD06",
+          "exact_groups": [
+            "MCPADD01",
+            "MCPADD02",
+            "MCPADD03",
+            "MCPADD04",
+            "MCPADD05"
+          ],
+          "scope": "Finite direct configuration-write mcp add reference:five groups/12calls; no transport execution/auth/service/native parity",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 7251,
+          "path": "specs/rust-m0r1-mcp-add-qualification.json",
+          "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 1,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "8046b86cdddd5daa0ca68486debd833b1358e29151163790d2f8ea609e10564f",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "config_snapshots": {
+          "canonical_sha256": "c31ffb68657db6fd092d31ed99df53004783d42d77ffb3be9f3ad7283f923748",
+          "pointer": "/config_snapshots"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 28575,
+        "path": "specs/evidence/rust-m0r1-mcp-add/public-observations.tar.gz",
+        "sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6"
+      },
+      "argv": [
+        "mcp",
+        "add",
+        "both-modes",
+        "--url",
+        "http://127.0.0.1:48731/mcp",
+        "--",
+        "command"
+      ],
+      "cwd": "/tmp/op-mcp-add-asvdwawp/cwd",
+      "environment_overlay": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "OPENCODE_CONFIG_DIR": "/tmp/op-mcp-add-asvdwawp/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/tmp/op-mcp-add-asvdwawp/home",
+        "PATH": "/home/btnt51/.bun/bin:/home/btnt51/.nvm/versions/node/v24.21.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/tmp/op-mcp-add-asvdwawp/tmp",
+        "TZ": "UTC",
+        "XDG_CACHE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/cache",
+        "XDG_CONFIG_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/config",
+        "XDG_DATA_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/data",
+        "XDG_STATE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/state"
+      },
+      "id": "qualified-mcp-add-8",
+      "member": {
+        "bytes": 172581,
+        "path": "m0r1-mcp-add-v101-r1/observations/test_mcp_add_McpAddTests_test_mcp_add_public_contract-evidence.json",
+        "sha256": "6b37f6423d20d31b682df2bbd3aaf096d3f8c0395b6f9baa979371fc9214de1c"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/invocations/8",
+      "purpose": "mcpadd05_both",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "evidence_requirement": "MCPADD06",
+          "exact_groups": [
+            "MCPADD01",
+            "MCPADD02",
+            "MCPADD03",
+            "MCPADD04",
+            "MCPADD05"
+          ],
+          "scope": "Finite direct configuration-write mcp add reference:five groups/12calls; no transport execution/auth/service/native parity",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 7251,
+          "path": "specs/rust-m0r1-mcp-add-qualification.json",
+          "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 1,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "fe29087af5f195c43706bb3ae25c1d3d72a55f3b4d2b2055c333077dd8874a37",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "config_snapshots": {
+          "canonical_sha256": "c31ffb68657db6fd092d31ed99df53004783d42d77ffb3be9f3ad7283f923748",
+          "pointer": "/config_snapshots"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 28575,
+        "path": "specs/evidence/rust-m0r1-mcp-add/public-observations.tar.gz",
+        "sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6"
+      },
+      "argv": [
+        "mcp",
+        "add",
+        "bad-url",
+        "--url",
+        "not-a-url"
+      ],
+      "cwd": "/tmp/op-mcp-add-asvdwawp/cwd",
+      "environment_overlay": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "OPENCODE_CONFIG_DIR": "/tmp/op-mcp-add-asvdwawp/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/tmp/op-mcp-add-asvdwawp/home",
+        "PATH": "/home/btnt51/.bun/bin:/home/btnt51/.nvm/versions/node/v24.21.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/tmp/op-mcp-add-asvdwawp/tmp",
+        "TZ": "UTC",
+        "XDG_CACHE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/cache",
+        "XDG_CONFIG_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/config",
+        "XDG_DATA_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/data",
+        "XDG_STATE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/state"
+      },
+      "id": "qualified-mcp-add-9",
+      "member": {
+        "bytes": 172581,
+        "path": "m0r1-mcp-add-v101-r1/observations/test_mcp_add_McpAddTests_test_mcp_add_public_contract-evidence.json",
+        "sha256": "6b37f6423d20d31b682df2bbd3aaf096d3f8c0395b6f9baa979371fc9214de1c"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/invocations/9",
+      "purpose": "mcpadd05_badurl",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "evidence_requirement": "MCPADD06",
+          "exact_groups": [
+            "MCPADD01",
+            "MCPADD02",
+            "MCPADD03",
+            "MCPADD04",
+            "MCPADD05"
+          ],
+          "scope": "Finite direct configuration-write mcp add reference:five groups/12calls; no transport execution/auth/service/native parity",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 7251,
+          "path": "specs/rust-m0r1-mcp-add-qualification.json",
+          "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 1,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "2caee0a2c44525dcd564ed01973c116f9e50dc46cc9e58bdbb3e9c2bb10b35c2",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "config_snapshots": {
+          "canonical_sha256": "c31ffb68657db6fd092d31ed99df53004783d42d77ffb3be9f3ad7283f923748",
+          "pointer": "/config_snapshots"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 28575,
+        "path": "specs/evidence/rust-m0r1-mcp-add/public-observations.tar.gz",
+        "sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6"
+      },
+      "argv": [
+        "mcp",
+        "add",
+        "remote-env",
+        "--url",
+        "http://127.0.0.1:48731/mcp",
+        "--env",
+        "K=V"
+      ],
+      "cwd": "/tmp/op-mcp-add-asvdwawp/cwd",
+      "environment_overlay": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "OPENCODE_CONFIG_DIR": "/tmp/op-mcp-add-asvdwawp/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/tmp/op-mcp-add-asvdwawp/home",
+        "PATH": "/home/btnt51/.bun/bin:/home/btnt51/.nvm/versions/node/v24.21.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/tmp/op-mcp-add-asvdwawp/tmp",
+        "TZ": "UTC",
+        "XDG_CACHE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/cache",
+        "XDG_CONFIG_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/config",
+        "XDG_DATA_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/data",
+        "XDG_STATE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/state"
+      },
+      "id": "qualified-mcp-add-10",
+      "member": {
+        "bytes": 172581,
+        "path": "m0r1-mcp-add-v101-r1/observations/test_mcp_add_McpAddTests_test_mcp_add_public_contract-evidence.json",
+        "sha256": "6b37f6423d20d31b682df2bbd3aaf096d3f8c0395b6f9baa979371fc9214de1c"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/invocations/10",
+      "purpose": "mcpadd05_remoteenv",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "evidence_requirement": "MCPADD06",
+          "exact_groups": [
+            "MCPADD01",
+            "MCPADD02",
+            "MCPADD03",
+            "MCPADD04",
+            "MCPADD05"
+          ],
+          "scope": "Finite direct configuration-write mcp add reference:five groups/12calls; no transport execution/auth/service/native parity",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 7251,
+          "path": "specs/rust-m0r1-mcp-add-qualification.json",
+          "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 1,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "0ad9aac1334ac51e2edc32e14c189061657224d1698332e568f508040d9559ba",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "config_snapshots": {
+          "canonical_sha256": "c31ffb68657db6fd092d31ed99df53004783d42d77ffb3be9f3ad7283f923748",
+          "pointer": "/config_snapshots"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 28575,
+        "path": "specs/evidence/rust-m0r1-mcp-add/public-observations.tar.gz",
+        "sha256": "9663a94e7cdc58d24b622cce228d28ad63012580dcd36e379ae0a9f7f89366c6"
+      },
+      "argv": [
+        "mcp",
+        "add",
+        "local-header",
+        "--header",
+        "X-Test=one",
+        "--",
+        "command"
+      ],
+      "cwd": "/tmp/op-mcp-add-asvdwawp/cwd",
+      "environment_overlay": {
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "HOME": "/home/btnt51",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "OPENCODE_CONFIG_DIR": "/tmp/op-mcp-add-asvdwawp/config",
+        "OPENCODE_DISABLE_AUTOUPDATE": "1",
+        "OPENCODE_DISABLE_MODELS_FETCH": "1",
+        "OPENCODE_TEST_HOME": "/tmp/op-mcp-add-asvdwawp/home",
+        "PATH": "/home/btnt51/.bun/bin:/home/btnt51/.nvm/versions/node/v24.21.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "TMPDIR": "/tmp/op-mcp-add-asvdwawp/tmp",
+        "TZ": "UTC",
+        "XDG_CACHE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/cache",
+        "XDG_CONFIG_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/config",
+        "XDG_DATA_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/data",
+        "XDG_STATE_HOME": "/tmp/op-mcp-add-asvdwawp/xdg/state"
+      },
+      "id": "qualified-mcp-add-11",
+      "member": {
+        "bytes": 172581,
+        "path": "m0r1-mcp-add-v101-r1/observations/test_mcp_add_McpAddTests_test_mcp_add_public_contract-evidence.json",
+        "sha256": "6b37f6423d20d31b682df2bbd3aaf096d3f8c0395b6f9baa979371fc9214de1c"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/invocations/11",
+      "purpose": "mcpadd05_localheader",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "evidence_requirement": "MCPADD06",
+          "exact_groups": [
+            "MCPADD01",
+            "MCPADD02",
+            "MCPADD03",
+            "MCPADD04",
+            "MCPADD05"
+          ],
+          "scope": "Finite direct configuration-write mcp add reference:five groups/12calls; no transport execution/auth/service/native parity",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 7251,
+          "path": "specs/rust-m0r1-mcp-add-qualification.json",
+          "sha256": "4a2f76b61bcec36fe99abc5604098a9e075d152d49e6b0724ac9fbc236fd5d96"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 1,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "aba93a5906fbd5c942a5c1afd5d76811304505ad057287e1f0b47f05824e1853",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "config_snapshots": {
+          "canonical_sha256": "c31ffb68657db6fd092d31ed99df53004783d42d77ffb3be9f3ad7283f923748",
+          "pointer": "/config_snapshots"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 67572,
+        "path": "specs/evidence/rust-m0r1-mcp-auth/public-observations.tar.gz",
+        "sha256": "f108d775b92f3d1783d8b02e5329e0affb3e7d5aca54b04243d85a708b21a5e0"
+      },
+      "argv": [
+        "mcp",
+        "auth",
+        "owned"
+      ],
+      "cwd": "/tmp/mcp-auth-h1_2abxw",
+      "environment_overlay": null,
+      "id": "qualified-mcp-auth-8",
+      "member": {
+        "bytes": 24298,
+        "path": "m0r1-mcp-auth-v104-r1/observations/mcp-auth-test_accept_persist-818347-1794381727956070137.json",
+        "sha256": "c80e4b9ca6456e66cafa906be66d4a692cb48e4ce89819a011fff3d2ca34ef7d"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/commands/8",
+      "purpose": "mcp_auth_owned",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "profile": "three isolated source CLI OAuth branches: accept/persist real restart, reject, pending SIGINT",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 10294,
+          "path": "specs/rust-m0r1-mcp-auth-qualification.json",
+          "sha256": "8abe7afcc39b35db799f2640933110c5f76649c9ce03ddfe5dfd8b68ae4ba621"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 0,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "readbacks": {
+          "canonical_sha256": "9ba71234420a4a5aceff563052f9270a4bd99c1caeb7d2aebe74db35ffb9cedc",
+          "pointer": "/readbacks"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 32075,
+        "path": "specs/evidence/rust-m0r1-mcp-logout/public-observations.tar.gz",
+        "sha256": "1791068a0b47287ed3e2dfb871029b0b10dbf5f144410264f81f59c301598517"
+      },
+      "argv": [
+        "mcp",
+        "logout",
+        "owned"
+      ],
+      "cwd": "/tmp/mcp-auth-2o36j4n1",
+      "environment_overlay": null,
+      "id": "qualified-mcp-logout-14",
+      "member": {
+        "bytes": 39927,
+        "path": "observations/mcp-auth-test_accept_persist-830286-1794384896647777455.json",
+        "sha256": "e97732b8afc9aca703c966e47f30ea04eda77bd93e0586bc38d77b1b67b7da37"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/commands/14",
+      "purpose": "logout-first",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "profile": "one configured OAuth account: genuine seed, credential removal, absent repeat, durable absence restart",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 5988,
+          "path": "specs/rust-m0r1-mcp-logout-qualification.json",
+          "sha256": "29f206e0d823d59fc8c28f041c77336e2f818c0aa01e2a0d9b294c0de1715dd5"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 0,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "mcp_logout": {
+          "canonical_sha256": "5c7769b38fde766f884adfa71b45e44c0557d4f67f5d8f96cad19f25b16f2d3c",
+          "pointer": "/mcp_logout"
+        },
+        "readbacks": {
+          "canonical_sha256": "e03a4a06cc9bc89f9216b7f1272833860e5224238f93016ba0398d8a9b086ee6",
+          "pointer": "/readbacks"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    },
+    {
+      "archive": {
+        "bytes": 32075,
+        "path": "specs/evidence/rust-m0r1-mcp-logout/public-observations.tar.gz",
+        "sha256": "1791068a0b47287ed3e2dfb871029b0b10dbf5f144410264f81f59c301598517"
+      },
+      "argv": [
+        "mcp",
+        "logout",
+        "owned"
+      ],
+      "cwd": "/tmp/mcp-auth-2o36j4n1",
+      "environment_overlay": null,
+      "id": "qualified-mcp-logout-15",
+      "member": {
+        "bytes": 39927,
+        "path": "observations/mcp-auth-test_accept_persist-830286-1794384896647777455.json",
+        "sha256": "e97732b8afc9aca703c966e47f30ea04eda77bd93e0586bc38d77b1b67b7da37"
+      },
+      "original_launcher_argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+      ],
+      "pointer": "/commands/15",
+      "purpose": "logout-second",
+      "qualification": {
+        "accepted": true,
+        "scope": {
+          "profile": "one configured OAuth account: genuine seed, credential removal, absent repeat, durable absence restart",
+          "whole_handler_accepted": false
+        },
+        "source": {
+          "bytes": 5988,
+          "path": "specs/rust-m0r1-mcp-logout-qualification.json",
+          "sha256": "29f206e0d823d59fc8c28f041c77336e2f818c0aa01e2a0d9b294c0de1715dd5"
+        }
+      },
+      "result_descriptor": {
+        "exit_code": 0,
+        "kind": "legacy-process-descriptor",
+        "signal": null,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false
+      },
+      "state_evidence": {
+        "mcp_logout": {
+          "canonical_sha256": "5c7769b38fde766f884adfa71b45e44c0557d4f67f5d8f96cad19f25b16f2d3c",
+          "pointer": "/mcp_logout"
+        },
+        "readbacks": {
+          "canonical_sha256": "e03a4a06cc9bc89f9216b7f1272833860e5224238f93016ba0398d8a9b086ee6",
+          "pointer": "/readbacks"
+        }
+      },
+      "status": "candidate_not_accepted",
+      "unresolved": [
+        "exact prospective literal/reset match and Root normative eligibility"
+      ]
+    }
+  ]
+}
