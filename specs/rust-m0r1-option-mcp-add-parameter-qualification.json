@@ -1,0 +1,1983 @@
+{
+  "schema_version": 1,
+  "task": "M0.29.r03.mcp-add",
+  "attempt": 1,
+  "status": "accepted",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "policy": "specs/rust-original-evidence-policy.md",
+  "inputs": {
+    "obligations": {
+      "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/obligations.json",
+      "sha256": "b198ce8b0a60ad011ea6b975721a589c8d4af0a0cf882e08cba7299bb06bbab3"
+    },
+    "case_plan": {
+      "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/case-plan.json",
+      "sha256": "2ed77f96b18e81cb42aacd8ea887e39ae4d76defb9d967c2c50d20c296f98986"
+    },
+    "writer": {
+      "path": "specs/rust-m0r1-option-auth-mcp-mcp-write-resolution.json",
+      "sha256": "ef3ce9edb14d0d2d25131ea4f6f9765d978c9177f117d14080c63fa073a95718"
+    },
+    "writer_review": {
+      "path": "specs/evidence/rust-m0r1-option-auth-mcp/mcp-write-resolution/review1.json",
+      "sha256": "c264a729545f7a201d80a4b72d4206ba608d313504e67c2f93f3e27e9a9e56b3"
+    }
+  },
+  "sources": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "mcp params lines202–228"
+    },
+    "writer": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/mcp/add.ts",
+      "sha256": "bab05b00a985c8a6aa2adddec4fec1fcc2d4556d585b917bb7f4dd4026c46c91",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "handler lines10–37; resolveConfigPath lines40–57; write lines59–70"
+    },
+    "global": {
+      "path": "rust/target/v2-baseline/packages/util/src/global.ts",
+      "sha256": "56929986af9096e499e028d4f9090341ddbfb3e3b28e4d6039787f5f685fab15",
+      "version": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "location": "layer config override line79"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "version": "4.0.0-rc.112",
+      "location": "parsePositional lines1337–1349; keyValuePair variadic Record mapping"
+    },
+    "effect_primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Primitive.js",
+      "sha256": "e405f0bc33e7646d7331df43aba1306eb78a8b947661f93416b61f9686411f9b",
+      "version": "4.0.0-rc.112",
+      "location": "string identity; keyValuePair separator/nonempty validation"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "version": "4.0.0-rc.112",
+      "location": "boolean inline false/negation resolution"
+    },
+    "jsonc_esm_edit": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/jsonc-parser@3.3.1/node_modules/jsonc-parser/lib/esm/impl/edit.js",
+      "sha256": "7e7bf98e740f560026df079056d3b0f5f34628124a8d34e2765fb101dde12911",
+      "version": "3.3.1",
+      "location": "setProperty string-path create/update via JSON.stringify"
+    },
+    "jsonc_umd_edit": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/jsonc-parser@3.3.1/node_modules/jsonc-parser/lib/umd/impl/edit.js",
+      "sha256": "9ecd115039cf7a478f223e4a9649170c7f5e8fd8016df1b267723b57553f9483",
+      "version": "3.3.1",
+      "location": "same setProperty string-path behavior in main entrypoint"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "location": "success exitCode??0 line133; failure stderr Cause.pretty lines137–143; NodeRuntime.runMain"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "location": "showHelp lines843–853; parsing failures before handler lines1068–1098"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "location": "MissingArgument.message; InvalidValue.message"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "location": "defaultFormatter colors/fromTTY; formatErrors lines138–146"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "location": "defaultTeardown lines60–64; getErrorExitCode lines211–219"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "location": "runMain teardown process.exit(code) lines10–23"
+    }
+  },
+  "parser_observations": [
+    {
+      "id": "help-mcp-add",
+      "qualification": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d"
+      },
+      "capture_pointer": "/capture_observation/cases/12",
+      "judgment_pointer": "/judgments/16",
+      "historical_capture_qualification": "unproven",
+      "reference_qualified": true,
+      "argv": [
+        "mcp",
+        "add",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "bd9b0d0fc8b5998d11ffdf883debf8a1389596a734a895a8eaaeb077b46dddb5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Approved judgment qualifies this historical observation; unchanged unproven leaf marker is not mistaken for approval."
+    },
+    {
+      "id": "mcp-add-missing-name",
+      "qualification": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d"
+      },
+      "capture_pointer": "/capture_observation/cases/40",
+      "judgment_pointer": "/judgments/47",
+      "historical_capture_qualification": "unproven",
+      "reference_qualified": true,
+      "argv": [
+        "mcp",
+        "add"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "bd9b0d0fc8b5998d11ffdf883debf8a1389596a734a895a8eaaeb077b46dddb5",
+      "stderr_sha256": "0131f6d496c9bb004a2f557ed03d9a31eefe8e025391fea65fa5b078ab313479",
+      "scope": "Approved judgment qualifies this historical observation; unchanged unproven leaf marker is not mistaken for approval."
+    },
+    {
+      "id": "mcp-add-invalid-header",
+      "qualification": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d"
+      },
+      "capture_pointer": "/capture_observation/cases/55",
+      "judgment_pointer": "/judgments/62",
+      "historical_capture_qualification": "unproven",
+      "reference_qualified": true,
+      "argv": [
+        "mcp",
+        "add",
+        "m0r1",
+        "--header",
+        "m0r1-invalid"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "bd9b0d0fc8b5998d11ffdf883debf8a1389596a734a895a8eaaeb077b46dddb5",
+      "stderr_sha256": "a22eef6331570921c9492aac6257dc143efca300b81686e2a908aed6b1a26350",
+      "scope": "Approved judgment qualifies this historical observation; unchanged unproven leaf marker is not mistaken for approval."
+    },
+    {
+      "id": "mcp-add-invalid-env",
+      "qualification": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d"
+      },
+      "capture_pointer": "/capture_observation/cases/56",
+      "judgment_pointer": "/judgments/63",
+      "historical_capture_qualification": "unproven",
+      "reference_qualified": true,
+      "argv": [
+        "mcp",
+        "add",
+        "m0r1",
+        "--env",
+        "m0r1-invalid"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "bd9b0d0fc8b5998d11ffdf883debf8a1389596a734a895a8eaaeb077b46dddb5",
+      "stderr_sha256": "5f3a7a94dba986ba380e39ef386238980acf624cefb98335a2896777fc82942c",
+      "scope": "Approved judgment qualifies this historical observation; unchanged unproven leaf marker is not mistaken for approval."
+    }
+  ],
+  "case_contracts": [
+    {
+      "case_id": "mcp-add-name-omitted",
+      "argv": [
+        "mcp",
+        "add",
+        "--url",
+        "http://127.0.0.1:49378/mcp"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "selected_value_or_default": {
+        "result": "rejected_before_handler",
+        "typed_error": {
+          "type": "MissingArgument",
+          "argument": "name",
+          "message": "Missing required argument: name"
+        }
+      },
+      "stdout": {
+        "kind": "command_help",
+        "reference": "help-mcp-add",
+        "formatter": "formatHelpDoc for selected mcp/add command + Console.log newline; bound source/help witness"
+      },
+      "stderr": {
+        "kind": "parser_error",
+        "derived_plain_text": "\nERROR\n  Missing required argument: name\n",
+        "formatter": "defaultFormatter.formatErrors(error)+Console.error newline, pipe/NO_COLOR profile; source-derived not captured"
+      },
+      "exit": 1,
+      "effects": {
+        "kind": "auth_mcp_handler_not_invoked",
+        "limits": "No global zero startup/resource claim"
+      },
+      "observations": [
+        "mcp-add-missing-name"
+      ]
+    },
+    {
+      "case_id": "mcp-add-name-empty",
+      "argv": [
+        "mcp",
+        "add",
+        "",
+        "--url",
+        "http://127.0.0.1:49378/mcp"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer",
+        "global",
+        "jsonc_esm_edit",
+        "jsonc_umd_edit"
+      ],
+      "selected_value_or_default": {
+        "name": "",
+        "server": {
+          "type": "remote",
+          "url": "http://127.0.0.1:49378/mcp"
+        },
+        "directory": "process.cwd()"
+      },
+      "stdout": {
+        "kind": "success_template",
+        "text": "MCP server \"\" added to /sandbox/cases/mcp-add-name-empty/cwd/opencode.json\n",
+        "basis": "source-derived Linux pipe profile; not new recorded bytes"
+      },
+      "stderr": {
+        "kind": "empty_on_scoped_success",
+        "basis": "writer returns normally; historical7successes with empty stderr"
+      },
+      "exit": 0,
+      "effects": {
+        "kind": "single_config_property_write",
+        "detail": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+        "preservation": "unselected file unchanged; other JSON values preserved, not formatting identity"
+      },
+      "observations": [
+        "mcpadd02_remote",
+        "mcpadd03_priority_0"
+      ],
+      "writer_pointer": "/cases/0"
+    },
+    {
+      "case_id": "mcp-add-command-zero-remote",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--url",
+        "http://127.0.0.1:49378/mcp"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer",
+        "global",
+        "jsonc_esm_edit",
+        "jsonc_umd_edit"
+      ],
+      "selected_value_or_default": {
+        "name": "owned",
+        "server": {
+          "type": "remote",
+          "url": "http://127.0.0.1:49378/mcp"
+        },
+        "directory": "process.cwd()"
+      },
+      "stdout": {
+        "kind": "success_template",
+        "text": "MCP server \"owned\" added to /sandbox/cases/mcp-add-command-zero-remote/cwd/opencode.json\n",
+        "basis": "source-derived Linux pipe profile; not new recorded bytes"
+      },
+      "stderr": {
+        "kind": "empty_on_scoped_success",
+        "basis": "writer returns normally; historical7successes with empty stderr"
+      },
+      "exit": 0,
+      "effects": {
+        "kind": "single_config_property_write",
+        "detail": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+        "preservation": "unselected file unchanged; other JSON values preserved, not formatting identity"
+      },
+      "observations": [
+        "mcpadd02_remote",
+        "mcpadd03_priority_0"
+      ],
+      "writer_pointer": "/cases/1"
+    },
+    {
+      "case_id": "mcp-add-command-zero",
+      "argv": [
+        "mcp",
+        "add",
+        "owned"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer"
+      ],
+      "selected_value_or_default": {
+        "command": [],
+        "url": null
+      },
+      "stdout": {
+        "kind": "empty",
+        "basis": "failure precedes success stdout write"
+      },
+      "stderr": {
+        "kind": "fatal_cause",
+        "stable_message": "Provide either --url <url> or a command after --",
+        "formatter": "Cause.pretty(cause)+LF from cli index; do not invent stack/path bytes"
+      },
+      "exit": 1,
+      "effects": {
+        "kind": "no_config_write",
+        "basis": "mode/URL guard fails before resolveConfigPath/write"
+      },
+      "observations": [
+        "mcpadd05_nameonly"
+      ]
+    },
+    {
+      "case_id": "mcp-add-command-one",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--",
+        "owned-command"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer",
+        "global",
+        "jsonc_esm_edit",
+        "jsonc_umd_edit"
+      ],
+      "selected_value_or_default": {
+        "name": "owned",
+        "server": {
+          "type": "local",
+          "command": [
+            "owned-command"
+          ]
+        },
+        "directory": "process.cwd()"
+      },
+      "stdout": {
+        "kind": "success_template",
+        "text": "MCP server \"owned\" added to /sandbox/cases/mcp-add-command-one/cwd/opencode.json\n",
+        "basis": "source-derived Linux pipe profile; not new recorded bytes"
+      },
+      "stderr": {
+        "kind": "empty_on_scoped_success",
+        "basis": "writer returns normally; historical7successes with empty stderr"
+      },
+      "exit": 0,
+      "effects": {
+        "kind": "single_config_property_write",
+        "detail": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+        "preservation": "unselected file unchanged; other JSON values preserved, not formatting identity"
+      },
+      "observations": [
+        "mcpadd01_local",
+        "mcpadd03_priority_0"
+      ],
+      "writer_pointer": "/cases/3"
+    },
+    {
+      "case_id": "mcp-add-command-many",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--",
+        "owned-command",
+        "-y",
+        "arg"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer",
+        "global",
+        "jsonc_esm_edit",
+        "jsonc_umd_edit"
+      ],
+      "selected_value_or_default": {
+        "name": "owned",
+        "server": {
+          "type": "local",
+          "command": [
+            "owned-command",
+            "-y",
+            "arg"
+          ]
+        },
+        "directory": "process.cwd()"
+      },
+      "stdout": {
+        "kind": "success_template",
+        "text": "MCP server \"owned\" added to /sandbox/cases/mcp-add-command-many/cwd/opencode.json\n",
+        "basis": "source-derived Linux pipe profile; not new recorded bytes"
+      },
+      "stderr": {
+        "kind": "empty_on_scoped_success",
+        "basis": "writer returns normally; historical7successes with empty stderr"
+      },
+      "exit": 0,
+      "effects": {
+        "kind": "single_config_property_write",
+        "detail": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+        "preservation": "unselected file unchanged; other JSON values preserved, not formatting identity"
+      },
+      "observations": [
+        "mcpadd01_local",
+        "mcpadd03_priority_0"
+      ],
+      "writer_pointer": "/cases/4"
+    },
+    {
+      "case_id": "mcp-add-command-empty",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--",
+        ""
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer",
+        "global",
+        "jsonc_esm_edit",
+        "jsonc_umd_edit"
+      ],
+      "selected_value_or_default": {
+        "name": "owned",
+        "server": {
+          "type": "local",
+          "command": [
+            ""
+          ]
+        },
+        "directory": "process.cwd()"
+      },
+      "stdout": {
+        "kind": "success_template",
+        "text": "MCP server \"owned\" added to /sandbox/cases/mcp-add-command-empty/cwd/opencode.json\n",
+        "basis": "source-derived Linux pipe profile; not new recorded bytes"
+      },
+      "stderr": {
+        "kind": "empty_on_scoped_success",
+        "basis": "writer returns normally; historical7successes with empty stderr"
+      },
+      "exit": 0,
+      "effects": {
+        "kind": "single_config_property_write",
+        "detail": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+        "preservation": "unselected file unchanged; other JSON values preserved, not formatting identity"
+      },
+      "observations": [
+        "mcpadd01_local",
+        "mcpadd03_priority_0"
+      ],
+      "writer_pointer": "/cases/5"
+    },
+    {
+      "case_id": "mcp-add-url-empty",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--url",
+        ""
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer"
+      ],
+      "selected_value_or_default": {
+        "command": [],
+        "url": ""
+      },
+      "stdout": {
+        "kind": "empty",
+        "basis": "failure precedes success stdout write"
+      },
+      "stderr": {
+        "kind": "fatal_cause",
+        "stable_message": "Provide either --url <url> or a command after --",
+        "formatter": "Cause.pretty(cause)+LF from cli index; do not invent stack/path bytes"
+      },
+      "exit": 1,
+      "effects": {
+        "kind": "no_config_write",
+        "basis": "mode/URL guard fails before resolveConfigPath/write"
+      },
+      "observations": [
+        "mcpadd05_nameonly"
+      ]
+    },
+    {
+      "case_id": "mcp-add-url-missing",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--url"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "selected_value_or_default": {
+        "result": "rejected_before_handler",
+        "typed_error": {
+          "type": "InvalidValue",
+          "kind": "flag",
+          "option": "url",
+          "value": "",
+          "expected": "string",
+          "message": "Missing value for flag --url. Expected: string"
+        }
+      },
+      "stdout": {
+        "kind": "command_help",
+        "reference": "help-mcp-add",
+        "formatter": "formatHelpDoc for selected mcp/add command + Console.log newline; bound source/help witness"
+      },
+      "stderr": {
+        "kind": "parser_error",
+        "derived_plain_text": "\nERROR\n  Missing value for flag --url. Expected: string\n",
+        "formatter": "defaultFormatter.formatErrors(error)+Console.error newline, pipe/NO_COLOR profile; source-derived not captured"
+      },
+      "exit": 1,
+      "effects": {
+        "kind": "auth_mcp_handler_not_invoked",
+        "limits": "No global zero startup/resource claim"
+      },
+      "observations": [
+        "help-mcp-add"
+      ]
+    },
+    {
+      "case_id": "mcp-add-url-invalid",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--url",
+        "not-a-url"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer"
+      ],
+      "selected_value_or_default": {
+        "command": [],
+        "url": "not-a-url"
+      },
+      "stdout": {
+        "kind": "empty",
+        "basis": "failure precedes success stdout write"
+      },
+      "stderr": {
+        "kind": "fatal_cause",
+        "stable_message": "Invalid URL: not-a-url",
+        "formatter": "Cause.pretty(cause)+LF from cli index; do not invent stack/path bytes"
+      },
+      "exit": 1,
+      "effects": {
+        "kind": "no_config_write",
+        "basis": "mode/URL guard fails before resolveConfigPath/write"
+      },
+      "observations": [
+        "mcpadd05_badurl"
+      ]
+    },
+    {
+      "case_id": "mcp-add-header-single",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--url",
+        "http://127.0.0.1:49378/mcp",
+        "--header",
+        "K=V"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer",
+        "global",
+        "jsonc_esm_edit",
+        "jsonc_umd_edit"
+      ],
+      "selected_value_or_default": {
+        "name": "owned",
+        "server": {
+          "type": "remote",
+          "url": "http://127.0.0.1:49378/mcp",
+          "headers": {
+            "K": "V"
+          }
+        },
+        "directory": "process.cwd()"
+      },
+      "stdout": {
+        "kind": "success_template",
+        "text": "MCP server \"owned\" added to /sandbox/cases/mcp-add-header-single/cwd/opencode.json\n",
+        "basis": "source-derived Linux pipe profile; not new recorded bytes"
+      },
+      "stderr": {
+        "kind": "empty_on_scoped_success",
+        "basis": "writer returns normally; historical7successes with empty stderr"
+      },
+      "exit": 0,
+      "effects": {
+        "kind": "single_config_property_write",
+        "detail": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+        "preservation": "unselected file unchanged; other JSON values preserved, not formatting identity"
+      },
+      "observations": [
+        "mcpadd02_remote",
+        "mcpadd03_priority_0"
+      ],
+      "writer_pointer": "/cases/6"
+    },
+    {
+      "case_id": "mcp-add-header-repeated",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--url",
+        "http://127.0.0.1:49378/mcp",
+        "--header",
+        "K=V",
+        "--header",
+        "L=W"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer",
+        "global",
+        "jsonc_esm_edit",
+        "jsonc_umd_edit"
+      ],
+      "selected_value_or_default": {
+        "name": "owned",
+        "server": {
+          "type": "remote",
+          "url": "http://127.0.0.1:49378/mcp",
+          "headers": {
+            "K": "V",
+            "L": "W"
+          }
+        },
+        "directory": "process.cwd()"
+      },
+      "stdout": {
+        "kind": "success_template",
+        "text": "MCP server \"owned\" added to /sandbox/cases/mcp-add-header-repeated/cwd/opencode.json\n",
+        "basis": "source-derived Linux pipe profile; not new recorded bytes"
+      },
+      "stderr": {
+        "kind": "empty_on_scoped_success",
+        "basis": "writer returns normally; historical7successes with empty stderr"
+      },
+      "exit": 0,
+      "effects": {
+        "kind": "single_config_property_write",
+        "detail": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+        "preservation": "unselected file unchanged; other JSON values preserved, not formatting identity"
+      },
+      "observations": [
+        "mcpadd02_remote",
+        "mcpadd03_priority_0"
+      ],
+      "writer_pointer": "/cases/7"
+    },
+    {
+      "case_id": "mcp-add-header-malformed",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--url",
+        "http://127.0.0.1:49378/mcp",
+        "--header",
+        "broken"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "selected_value_or_default": {
+        "result": "rejected_before_handler",
+        "typed_error": {
+          "type": "InvalidValue",
+          "kind": "flag",
+          "option": "header",
+          "value": "broken",
+          "expected": "Invalid key=value format. Expected format: key=value, got: broken",
+          "message": "Invalid value for flag --header: \"broken\". Expected: Invalid key=value format. Expected format: key=value, got: broken"
+        }
+      },
+      "stdout": {
+        "kind": "command_help",
+        "reference": "help-mcp-add",
+        "formatter": "formatHelpDoc for selected mcp/add command + Console.log newline; bound source/help witness"
+      },
+      "stderr": {
+        "kind": "parser_error",
+        "derived_plain_text": "\nERROR\n  Invalid value for flag --header: \"broken\". Expected: Invalid key=value format. Expected format: key=value, got: broken\n",
+        "formatter": "defaultFormatter.formatErrors(error)+Console.error newline, pipe/NO_COLOR profile; source-derived not captured"
+      },
+      "exit": 1,
+      "effects": {
+        "kind": "auth_mcp_handler_not_invoked",
+        "limits": "No global zero startup/resource claim"
+      },
+      "observations": [
+        "mcp-add-invalid-header"
+      ]
+    },
+    {
+      "case_id": "mcp-add-header-empty",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--url",
+        "http://127.0.0.1:49378/mcp",
+        "--header",
+        ""
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "selected_value_or_default": {
+        "result": "rejected_before_handler",
+        "typed_error": {
+          "type": "InvalidValue",
+          "kind": "flag",
+          "option": "header",
+          "value": "",
+          "expected": "Invalid key=value format. Expected format: key=value, got: ",
+          "message": "Missing value for flag --header. Expected: Invalid key=value format. Expected format: key=value, got: "
+        }
+      },
+      "stdout": {
+        "kind": "command_help",
+        "reference": "help-mcp-add",
+        "formatter": "formatHelpDoc for selected mcp/add command + Console.log newline; bound source/help witness"
+      },
+      "stderr": {
+        "kind": "parser_error",
+        "derived_plain_text": "\nERROR\n  Missing value for flag --header. Expected: Invalid key=value format. Expected format: key=value, got: \n",
+        "formatter": "defaultFormatter.formatErrors(error)+Console.error newline, pipe/NO_COLOR profile; source-derived not captured"
+      },
+      "exit": 1,
+      "effects": {
+        "kind": "auth_mcp_handler_not_invoked",
+        "limits": "No global zero startup/resource claim"
+      },
+      "observations": [
+        "mcp-add-invalid-header"
+      ]
+    },
+    {
+      "case_id": "mcp-add-header-missing",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--url",
+        "http://127.0.0.1:49378/mcp",
+        "--header"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "selected_value_or_default": {
+        "result": "rejected_before_handler",
+        "typed_error": {
+          "type": "InvalidValue",
+          "kind": "flag",
+          "option": "header",
+          "value": "",
+          "expected": "key=value",
+          "message": "Missing value for flag --header. Expected: key=value"
+        }
+      },
+      "stdout": {
+        "kind": "command_help",
+        "reference": "help-mcp-add",
+        "formatter": "formatHelpDoc for selected mcp/add command + Console.log newline; bound source/help witness"
+      },
+      "stderr": {
+        "kind": "parser_error",
+        "derived_plain_text": "\nERROR\n  Missing value for flag --header. Expected: key=value\n",
+        "formatter": "defaultFormatter.formatErrors(error)+Console.error newline, pipe/NO_COLOR profile; source-derived not captured"
+      },
+      "exit": 1,
+      "effects": {
+        "kind": "auth_mcp_handler_not_invoked",
+        "limits": "No global zero startup/resource claim"
+      },
+      "observations": [
+        "mcp-add-invalid-header"
+      ]
+    },
+    {
+      "case_id": "mcp-add-env-single",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--env",
+        "K=V",
+        "--",
+        "owned-command"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer",
+        "global",
+        "jsonc_esm_edit",
+        "jsonc_umd_edit"
+      ],
+      "selected_value_or_default": {
+        "name": "owned",
+        "server": {
+          "type": "local",
+          "command": [
+            "owned-command"
+          ],
+          "environment": {
+            "K": "V"
+          }
+        },
+        "directory": "process.cwd()"
+      },
+      "stdout": {
+        "kind": "success_template",
+        "text": "MCP server \"owned\" added to /sandbox/cases/mcp-add-env-single/cwd/opencode.json\n",
+        "basis": "source-derived Linux pipe profile; not new recorded bytes"
+      },
+      "stderr": {
+        "kind": "empty_on_scoped_success",
+        "basis": "writer returns normally; historical7successes with empty stderr"
+      },
+      "exit": 0,
+      "effects": {
+        "kind": "single_config_property_write",
+        "detail": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+        "preservation": "unselected file unchanged; other JSON values preserved, not formatting identity"
+      },
+      "observations": [
+        "mcpadd01_local",
+        "mcpadd03_priority_0"
+      ],
+      "writer_pointer": "/cases/8"
+    },
+    {
+      "case_id": "mcp-add-env-repeated",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--env",
+        "K=V",
+        "--env",
+        "L=W",
+        "--",
+        "owned-command"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer",
+        "global",
+        "jsonc_esm_edit",
+        "jsonc_umd_edit"
+      ],
+      "selected_value_or_default": {
+        "name": "owned",
+        "server": {
+          "type": "local",
+          "command": [
+            "owned-command"
+          ],
+          "environment": {
+            "K": "V",
+            "L": "W"
+          }
+        },
+        "directory": "process.cwd()"
+      },
+      "stdout": {
+        "kind": "success_template",
+        "text": "MCP server \"owned\" added to /sandbox/cases/mcp-add-env-repeated/cwd/opencode.json\n",
+        "basis": "source-derived Linux pipe profile; not new recorded bytes"
+      },
+      "stderr": {
+        "kind": "empty_on_scoped_success",
+        "basis": "writer returns normally; historical7successes with empty stderr"
+      },
+      "exit": 0,
+      "effects": {
+        "kind": "single_config_property_write",
+        "detail": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+        "preservation": "unselected file unchanged; other JSON values preserved, not formatting identity"
+      },
+      "observations": [
+        "mcpadd01_local",
+        "mcpadd03_priority_0"
+      ],
+      "writer_pointer": "/cases/9"
+    },
+    {
+      "case_id": "mcp-add-env-malformed",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--env",
+        "broken",
+        "--",
+        "owned-command"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "selected_value_or_default": {
+        "result": "rejected_before_handler",
+        "typed_error": {
+          "type": "InvalidValue",
+          "kind": "flag",
+          "option": "env",
+          "value": "broken",
+          "expected": "Invalid key=value format. Expected format: key=value, got: broken",
+          "message": "Invalid value for flag --env: \"broken\". Expected: Invalid key=value format. Expected format: key=value, got: broken"
+        }
+      },
+      "stdout": {
+        "kind": "command_help",
+        "reference": "help-mcp-add",
+        "formatter": "formatHelpDoc for selected mcp/add command + Console.log newline; bound source/help witness"
+      },
+      "stderr": {
+        "kind": "parser_error",
+        "derived_plain_text": "\nERROR\n  Invalid value for flag --env: \"broken\". Expected: Invalid key=value format. Expected format: key=value, got: broken\n",
+        "formatter": "defaultFormatter.formatErrors(error)+Console.error newline, pipe/NO_COLOR profile; source-derived not captured"
+      },
+      "exit": 1,
+      "effects": {
+        "kind": "auth_mcp_handler_not_invoked",
+        "limits": "No global zero startup/resource claim"
+      },
+      "observations": [
+        "mcp-add-invalid-env"
+      ]
+    },
+    {
+      "case_id": "mcp-add-env-empty",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--env",
+        "",
+        "--",
+        "owned-command"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "selected_value_or_default": {
+        "result": "rejected_before_handler",
+        "typed_error": {
+          "type": "InvalidValue",
+          "kind": "flag",
+          "option": "env",
+          "value": "",
+          "expected": "Invalid key=value format. Expected format: key=value, got: ",
+          "message": "Missing value for flag --env. Expected: Invalid key=value format. Expected format: key=value, got: "
+        }
+      },
+      "stdout": {
+        "kind": "command_help",
+        "reference": "help-mcp-add",
+        "formatter": "formatHelpDoc for selected mcp/add command + Console.log newline; bound source/help witness"
+      },
+      "stderr": {
+        "kind": "parser_error",
+        "derived_plain_text": "\nERROR\n  Missing value for flag --env. Expected: Invalid key=value format. Expected format: key=value, got: \n",
+        "formatter": "defaultFormatter.formatErrors(error)+Console.error newline, pipe/NO_COLOR profile; source-derived not captured"
+      },
+      "exit": 1,
+      "effects": {
+        "kind": "auth_mcp_handler_not_invoked",
+        "limits": "No global zero startup/resource claim"
+      },
+      "observations": [
+        "mcp-add-invalid-env"
+      ]
+    },
+    {
+      "case_id": "mcp-add-env-missing",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--env"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "selected_value_or_default": {
+        "result": "rejected_before_handler",
+        "typed_error": {
+          "type": "InvalidValue",
+          "kind": "flag",
+          "option": "env",
+          "value": "",
+          "expected": "key=value",
+          "message": "Missing value for flag --env. Expected: key=value"
+        }
+      },
+      "stdout": {
+        "kind": "command_help",
+        "reference": "help-mcp-add",
+        "formatter": "formatHelpDoc for selected mcp/add command + Console.log newline; bound source/help witness"
+      },
+      "stderr": {
+        "kind": "parser_error",
+        "derived_plain_text": "\nERROR\n  Missing value for flag --env. Expected: key=value\n",
+        "formatter": "defaultFormatter.formatErrors(error)+Console.error newline, pipe/NO_COLOR profile; source-derived not captured"
+      },
+      "exit": 1,
+      "effects": {
+        "kind": "auth_mcp_handler_not_invoked",
+        "limits": "No global zero startup/resource claim"
+      },
+      "observations": [
+        "mcp-add-invalid-env"
+      ]
+    },
+    {
+      "case_id": "mcp-add-global-true",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--global",
+        "--url",
+        "http://127.0.0.1:49378/mcp"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer",
+        "global",
+        "jsonc_esm_edit",
+        "jsonc_umd_edit"
+      ],
+      "selected_value_or_default": {
+        "name": "owned",
+        "server": {
+          "type": "remote",
+          "url": "http://127.0.0.1:49378/mcp"
+        },
+        "directory": "global.config"
+      },
+      "stdout": {
+        "kind": "success_template",
+        "text": "MCP server \"owned\" added to /sandbox/cases/mcp-add-global-true/config/opencode.json\n",
+        "basis": "source-derived Linux pipe profile; not new recorded bytes"
+      },
+      "stderr": {
+        "kind": "empty_on_scoped_success",
+        "basis": "writer returns normally; historical7successes with empty stderr"
+      },
+      "exit": 0,
+      "effects": {
+        "kind": "single_config_property_write",
+        "detail": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+        "preservation": "unselected file unchanged; other JSON values preserved, not formatting identity"
+      },
+      "observations": [
+        "mcpadd02_remote",
+        "mcpadd04_global"
+      ],
+      "writer_pointer": "/cases/10"
+    },
+    {
+      "case_id": "mcp-add-global-false",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--global=false",
+        "--url",
+        "http://127.0.0.1:49378/mcp"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer",
+        "global",
+        "jsonc_esm_edit",
+        "jsonc_umd_edit"
+      ],
+      "selected_value_or_default": {
+        "name": "owned",
+        "server": {
+          "type": "remote",
+          "url": "http://127.0.0.1:49378/mcp"
+        },
+        "directory": "process.cwd()"
+      },
+      "stdout": {
+        "kind": "success_template",
+        "text": "MCP server \"owned\" added to /sandbox/cases/mcp-add-global-false/cwd/opencode.json\n",
+        "basis": "source-derived Linux pipe profile; not new recorded bytes"
+      },
+      "stderr": {
+        "kind": "empty_on_scoped_success",
+        "basis": "writer returns normally; historical7successes with empty stderr"
+      },
+      "exit": 0,
+      "effects": {
+        "kind": "single_config_property_write",
+        "detail": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+        "preservation": "unselected file unchanged; other JSON values preserved, not formatting identity"
+      },
+      "observations": [
+        "mcpadd02_remote",
+        "mcpadd03_priority_0"
+      ],
+      "writer_pointer": "/cases/11"
+    },
+    {
+      "case_id": "mcp-add-global-negated",
+      "argv": [
+        "mcp",
+        "add",
+        "owned",
+        "--no-global",
+        "--url",
+        "http://127.0.0.1:49378/mcp"
+      ],
+      "evidence_kind": "source_contract_with_related_observations",
+      "exact_new_runtime": false,
+      "source_refs": [
+        "declarations",
+        "effect_param",
+        "effect_primitive",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "writer",
+        "global",
+        "jsonc_esm_edit",
+        "jsonc_umd_edit"
+      ],
+      "selected_value_or_default": {
+        "name": "owned",
+        "server": {
+          "type": "remote",
+          "url": "http://127.0.0.1:49378/mcp"
+        },
+        "directory": "process.cwd()"
+      },
+      "stdout": {
+        "kind": "success_template",
+        "text": "MCP server \"owned\" added to /sandbox/cases/mcp-add-global-negated/cwd/opencode.json\n",
+        "basis": "source-derived Linux pipe profile; not new recorded bytes"
+      },
+      "stderr": {
+        "kind": "empty_on_scoped_success",
+        "basis": "writer returns normally; historical7successes with empty stderr"
+      },
+      "exit": 0,
+      "effects": {
+        "kind": "single_config_property_write",
+        "detail": "Store derived node at mcp.servers[name] in selected file; preserve unrelated JSON values and leave unselected file unchanged.",
+        "preservation": "unselected file unchanged; other JSON values preserved, not formatting identity"
+      },
+      "observations": [
+        "mcpadd02_remote",
+        "mcpadd03_priority_0"
+      ],
+      "writer_pointer": "/cases/12"
+    }
+  ],
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:mcp/add:param:name",
+      "parameter_id": "cli:mcp/add:param:name",
+      "name": "name",
+      "variant_count": 3,
+      "variants": [
+        {
+          "id": "remaining:cli:mcp/add:param:name#variant-0",
+          "variant_index": 0,
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "mcp-add-name-omitted"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/0"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:mcp/add:param:name#variant-1",
+          "variant_index": 1,
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "mcp-add-command-zero-remote"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/2"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:mcp/add:param:name#variant-2",
+          "variant_index": 2,
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "mcp-add-name-empty",
+            "mcp-add-name-omitted"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/1",
+            "/case_contracts/0"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted",
+      "scope": "K+qualified relatedN in pinnedLinux/noninteractivecontrolledconfigprofile; no exactnewv3capture/native/fullcommandprofile claim"
+    },
+    {
+      "id": "remaining:cli:mcp/add:param:command",
+      "parameter_id": "cli:mcp/add:param:command",
+      "name": "command",
+      "variant_count": 4,
+      "variants": [
+        {
+          "id": "remaining:cli:mcp/add:param:command#variant-0",
+          "variant_index": 0,
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "mcp-add-command-zero-remote",
+            "mcp-add-command-zero"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:mcp/add:param:command#variant-1",
+          "variant_index": 1,
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "mcp-add-command-one"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/4"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:mcp/add:param:command#variant-2",
+          "variant_index": 2,
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "mcp-add-command-empty",
+            "mcp-add-command-zero"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/6",
+            "/case_contracts/3"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:mcp/add:param:command#variant-3",
+          "variant_index": 3,
+          "literal_variant": "declared repeated/cardinality forms and one boundary violation; do not infer variadic status from name",
+          "case_ids": [
+            "mcp-add-command-many"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/5"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": "No nonnegative operand count lies outside declared [0,infinity); zero without URL is handler-mode error, not cardinality violation.",
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted",
+      "scope": "K+qualified relatedN in pinnedLinux/noninteractivecontrolledconfigprofile; no exactnewv3capture/native/fullcommandprofile claim"
+    },
+    {
+      "id": "remaining:cli:mcp/add:param:url",
+      "parameter_id": "cli:mcp/add:param:url",
+      "name": "url",
+      "variant_count": 3,
+      "variants": [
+        {
+          "id": "remaining:cli:mcp/add:param:url#variant-0",
+          "variant_index": 0,
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "mcp-add-command-one",
+            "mcp-add-command-zero"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/4",
+            "/case_contracts/3"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:mcp/add:param:url#variant-1",
+          "variant_index": 1,
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "mcp-add-command-zero-remote"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/2"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:mcp/add:param:url#variant-2",
+          "variant_index": 2,
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "case_ids": [
+            "mcp-add-url-empty",
+            "mcp-add-url-missing",
+            "mcp-add-url-invalid"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/7",
+            "/case_contracts/8",
+            "/case_contracts/9"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted",
+      "scope": "K+qualified relatedN in pinnedLinux/noninteractivecontrolledconfigprofile; no exactnewv3capture/native/fullcommandprofile claim"
+    },
+    {
+      "id": "remaining:cli:mcp/add:param:header",
+      "parameter_id": "cli:mcp/add:param:header",
+      "name": "header",
+      "variant_count": 3,
+      "variants": [
+        {
+          "id": "remaining:cli:mcp/add:param:header#variant-0",
+          "variant_index": 0,
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "mcp-add-command-zero-remote"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/2"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:mcp/add:param:header#variant-1",
+          "variant_index": 1,
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "mcp-add-header-single"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/10"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:mcp/add:param:header#variant-2",
+          "variant_index": 2,
+          "literal_variant": "k=v, repeated distinct k=v pairs, malformed token without separator",
+          "case_ids": [
+            "mcp-add-header-repeated",
+            "mcp-add-header-malformed",
+            "mcp-add-header-empty",
+            "mcp-add-header-missing"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/11",
+            "/case_contracts/12",
+            "/case_contracts/13",
+            "/case_contracts/14"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted",
+      "scope": "K+qualified relatedN in pinnedLinux/noninteractivecontrolledconfigprofile; no exactnewv3capture/native/fullcommandprofile claim"
+    },
+    {
+      "id": "remaining:cli:mcp/add:param:env",
+      "parameter_id": "cli:mcp/add:param:env",
+      "name": "env",
+      "variant_count": 3,
+      "variants": [
+        {
+          "id": "remaining:cli:mcp/add:param:env#variant-0",
+          "variant_index": 0,
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "mcp-add-command-one"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/4"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:mcp/add:param:env#variant-1",
+          "variant_index": 1,
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "mcp-add-env-single"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/15"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:mcp/add:param:env#variant-2",
+          "variant_index": 2,
+          "literal_variant": "k=v, repeated distinct k=v pairs, malformed token without separator",
+          "case_ids": [
+            "mcp-add-env-repeated",
+            "mcp-add-env-malformed",
+            "mcp-add-env-empty",
+            "mcp-add-env-missing"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/16",
+            "/case_contracts/17",
+            "/case_contracts/18",
+            "/case_contracts/19"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted",
+      "scope": "K+qualified relatedN in pinnedLinux/noninteractivecontrolledconfigprofile; no exactnewv3capture/native/fullcommandprofile claim"
+    },
+    {
+      "id": "remaining:cli:mcp/add:param:global",
+      "parameter_id": "cli:mcp/add:param:global",
+      "name": "global",
+      "variant_count": 3,
+      "variants": [
+        {
+          "id": "remaining:cli:mcp/add:param:global#variant-0",
+          "variant_index": 0,
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "case_ids": [
+            "mcp-add-command-zero-remote"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/2"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:mcp/add:param:global#variant-1",
+          "variant_index": 1,
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "case_ids": [
+            "mcp-add-global-true"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/20"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        },
+        {
+          "id": "remaining:cli:mcp/add:param:global#variant-2",
+          "variant_index": 2,
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "case_ids": [
+            "mcp-add-global-true",
+            "mcp-add-global-false",
+            "mcp-add-global-negated"
+          ],
+          "case_contract_pointers": [
+            "/case_contracts/20",
+            "/case_contracts/21",
+            "/case_contracts/22"
+          ],
+          "required_dimensions": [
+            "stdout",
+            "stderr",
+            "exit",
+            "selected_value_or_default",
+            "effects"
+          ],
+          "boundary_not_applicable": null,
+          "verdict": "accepted"
+        }
+      ],
+      "verdict": "accepted",
+      "scope": "K+qualified relatedN in pinnedLinux/noninteractivecontrolledconfigprofile; no exactnewv3capture/native/fullcommandprofile claim"
+    }
+  ],
+  "counts": {
+    "records": 6,
+    "original_variants": 19,
+    "concrete_case_contracts": 23,
+    "new_Original_executions": 0,
+    "whole_commands_promoted": 0,
+    "profiles_promoted": 0
+  },
+  "scope_limits": [
+    "Source-derived stream/value contracts are not new recordings. Existing parser captures retain raw unproven leaf with explicit acceptedjudgment.",
+    "Successful write contracts assume declared valid writable fixture paths; permission/OS/failure modes beyond originalvariantset remain in their owner tasks.",
+    "Handler-error stack/path bytes follow pinned Cause.pretty and remain qualified by originalruntime; no fabricated newstdoutstderr captures.",
+    "Frozenv3,oldacts,8exactreuse,parentM0partial/nativefalse unchanged."
+  ],
+  "review": {
+    "path": "specs/evidence/rust-m0r1-option-auth-mcp/mcp-add-parameter-acceptance/review1.json",
+    "sha256": "c7391fcc6bf1f68687382dd81122e78e2522d486a9bbbf5d0eb8a7055cf6a962"
+  },
+  "promotion": {
+    "case_ids": [
+      "remaining:cli:mcp/add:param:name",
+      "remaining:cli:mcp/add:param:command",
+      "remaining:cli:mcp/add:param:url",
+      "remaining:cli:mcp/add:param:header",
+      "remaining:cli:mcp/add:param:env",
+      "remaining:cli:mcp/add:param:global"
+    ],
+    "matrix_before": {
+      "accepted": 869,
+      "missing": 100,
+      "total": 969
+    },
+    "matrix_after": {
+      "accepted": 875,
+      "missing": 94,
+      "total": 969
+    },
+    "remaining_parameters_after": 91,
+    "parent_status": "partial",
+    "M0": "28/65",
+    "applied": true
+  }
+}
