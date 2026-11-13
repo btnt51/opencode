@@ -1,0 +1,11 @@
+# M0.29.b semantic helper implementation/test-support brief v1.0.0
+
+Additive test ownership only. Existing OPTB03/04 under M0.29.b v1.0.8 and105planned/96executed/9reuses/23records/76variants unchanged. Production writes NONE. No runtime, frozen artifact rewrites or operation-v4.
+
+New fresh-context semantic tester owns only `rust/e2e/tests/cli-option-readonly/readonly_semantics.py` in continuation worktree. Main tester owns `test_readonly_options.py`, reference/provenance/predicate joins, selection/lifecycle/audit/archive and negative orchestration. Neither edits the other's file; preserve concurrent work.
+
+Public export `check_public_semantics(bundle: dict) -> list[str]`. Decoded input keys: report,plan,literal_slices,literal_fixtures,oracles,owners,supplement. owners maps MO/RE/SL/AU/ST to public reports. No file I/O, Ref following, production/other-test imports or introspection. Stdlib JSON/math/datetime allowed. Return deterministic exact SUBJECT_ID:GUARD_ID strings, preserving colons, no raw operands. Return[] only when all applicable semantics pass. Missing required input fails explicitly.
+
+MO actual sorted model output equals independent frozen endpoint/private expectations; keep disclosed cold-private limitation. RE successful exact `Configuration reloaded\n`; rejection follows declared class. SL actual JSON projection/order/limit and table values match canonical data; enforce1/default100/alias/repeated-first. AU actual JSON/default text projection matches independently bound account/connection IDs, labels, methods, order and environment entries, with no extras. ST independently recomputes usage/project/range/model/tool/token/cost/activity/streak and validates JSON/text, sections, calendar, ranking, limits/omissions. Probe default5 inspects actual rows. Invalid/empty/missing/range-conflict outcomes remain individually declared.
+
+Main validator calls SAME helper for positive and coherent negatives, exposes first exact diagnostic. Helper does not replace joins/provenance or accept count metadata as value proof. Expected values come from independent fixtures/baselines, not merely observed goldens. Root executes; author plan-first and AST-only, then stable SHA/frozen handoff. Reviewer receives both paired briefs and final diff; actual checks and CLEAR required.
