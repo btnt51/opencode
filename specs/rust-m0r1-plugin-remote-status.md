@@ -1,21 +1,27 @@
 # M0.26 — remote plugin reference
 
-Статус: частично; подготовлены и проверены fixtures/транспорт. Целевые20 plugin CLI
-captures ещё не выполнялись. M0.26 не принята, счётчики миграции не изменены.
+Статус: принят конечный reference-профиль M0.26; replay PASS и итоговое review CLEAR.
+M0:26/65 принято,39 остаётся; следующая задача — M0.27.
 
-[Paired briefs](rust-m0r1-plugin-remote-tester-brief.md),
-[standalone schema](rust-m0r1-plugin-remote-public-schema.md),
-[frozen fixture manifest](fixtures/rust-m0r1-plugin-remote/manifest.json),
-[capability receipt](evidence/rust-m0r1-plugin-remote/capability.json).
+[Public report](evidence/rust-m0r1-plugin-remote/report.json),
+[bindings](evidence/rust-m0r1-plugin-remote/bindings.json),
+[oracles](evidence/rust-m0r1-plugin-remote/oracles.json),
+[cleanup audit](evidence/rust-m0r1-plugin-remote/cleanup-audit.json).
 
-В отдельном preparation namespace подтверждены registry metadata1.0.0/1.1.0,
-передача tarball, настоящий HTTP Git clone с checkout commitA, движение ref кB,
-Git-object GET, controlled503/404 и восстановление endpoint. Все19 наблюдавшихся
-процессов завершены,1091 namespace-путь отсутствует. Эта проверка не подменяет
-доказательство получения пакета самим Original plugin installer.
+Два независимых R/G профиля по10команд: registry1.0.0→1.1.0 и настоящий HTTP Git
+с commitA→B. Установка подтверждена реальными fetches, точными installed bytes
+и полным resolved version. Check не устанавливаетB; update устанавливаетB.
+При503 Original сохраняет current-status и exit0 в check/update; это отдельное
+reference-наблюдение, не утверждение об ошибке CLI или native parity. Missing404
+даёт exit1 с private/hash-bound diagnostics. Remove/repeat сохраняет sentinel,
+удаляет target из config/inventory после публичного reload, оставляет cache/markerB.
 
-Следующее действие: два независимых Source/local профиля R/G по10 команд.
-После реальных captures — paired oracle amendment, независимый artifact replay,
-финальное review и приёмка. Тестер вернул plan first; код теста ещё не пишется.
+20target captures,42API HTTP,81registry/Git HTTP,6transitions.26mandatory
+CLI/service/controller/endpoint identities независимо наблюдались.70processes
+не running,1180namespace paths отсутствуют, оба private network namespaces
+освобождены. Sampling не исчерпывающий. G umask доказан inherited common launcher,
+прямойG sample не заявляется.
 
-M0:25/65 принято,40 остаётся. Порядок пользователя: полностью M0 → M2 → M3 → M4.
+Canonical bun check PASS:0warnings/errors,35/35 typechecks cached. Тестер получил
+самостоятельный public contract и frozen artifacts; application execution остаётся
+у Root. [Qualification](rust-m0r1-plugin-remote-qualification.json), [replay](evidence/rust-m0r1-plugin-remote/replay-result.json), [review](evidence/rust-m0r1-plugin-remote/final-review.md).

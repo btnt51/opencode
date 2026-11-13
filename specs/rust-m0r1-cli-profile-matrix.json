@@ -317,6 +317,15 @@
       "sha256": "467a429467a72ee5cf80c3567f46b1a90729d4e4048316979d8cfbdcbb73f789",
       "profile": "Finite Original cold/settled plugin reference plus unchanged accepted v1.4",
       "claims": "Seven new captures; cold missing inventory retained as functional counterexample. Parameters M0.29/check-update M0.26/whole/native/platform/remote remain open."
+    },
+    {
+      "id": "plugin-remote",
+      "qualification": "specs/rust-m0r1-plugin-remote-qualification.json",
+      "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+      "archive_member": null,
+      "sha256": "b2fe26aa7df54f4f63dae61f740bc9afd8361ed21f013724963e8d6e80bbda2f",
+      "profile": "20 Original registry/HTTP Git reference observations",
+      "claims": "Controlled genuine transfers/version movement/errors/removal; parameter/global/platform/native/full-command breadth not accepted."
     }
   ],
   "commands": [
@@ -954,13 +963,13 @@
         "accepted:plugin:C04-05:C04-05-01",
         "accepted:plugin:U01:U01-01",
         "accepted:plugin:U02:U02-01",
-        "accepted:plugin:E01:E01-01"
-      ],
-      "missing_cases": [
+        "accepted:plugin:E01:E01-01",
         "remaining:cli:plugin/add:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.26",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-plugin-remote-qualification.json"
     },
     {
       "id": "cli:plugin/check",
@@ -985,13 +994,13 @@
         "accepted:plugin:U02:U02-02",
         "accepted:plugin:U02:U02-03",
         "accepted:plugin:U02:U02-05",
-        "accepted:plugin:E01:E01-03"
-      ],
-      "missing_cases": [
+        "accepted:plugin:E01:E01-03",
         "remaining:cli:plugin/check:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.26",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-plugin-remote-qualification.json"
     },
     {
       "id": "cli:plugin/list",
@@ -1042,13 +1051,13 @@
         "accepted:plugin:R03:R03-01",
         "accepted:plugin:R03:R03-02",
         "accepted:plugin:R04:R04-01",
-        "accepted:plugin:R05:R05-01"
-      ],
-      "missing_cases": [
+        "accepted:plugin:R05:R05-01",
         "remaining:cli:plugin/remove:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.26",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-plugin-remote-qualification.json"
     },
     {
       "id": "cli:plugin/update",
@@ -1066,13 +1075,13 @@
         "accepted:plugin:K03:K03-02",
         "accepted:plugin:K04:K04-02",
         "accepted:plugin:U01:U01-04",
-        "accepted:plugin:U02:U02-04"
-      ],
-      "missing_cases": [
+        "accepted:plugin:U02:U02-04",
         "remaining:cli:plugin/update:handler"
       ],
+      "missing_cases": [],
       "owner_task": "M0.26",
-      "whole_handler_accepted": false
+      "whole_handler_accepted": false,
+      "finite_reference_qualification": "specs/rust-m0r1-plugin-remote-qualification.json"
     },
     {
       "id": "cli:reload",
@@ -4176,7 +4185,15 @@
         "remaining:cli:plugin/add:param:package"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.26"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.26",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+          "pointer": ""
+        }
+      ]
     },
     {
       "id": "cli:plugin/check:param:target",
@@ -4303,7 +4320,15 @@
         "remaining:cli:plugin/remove:param:package"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.26"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.26",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+          "pointer": ""
+        }
+      ]
     },
     {
       "id": "cli:plugin/update:param:target",
@@ -4335,7 +4360,15 @@
         "remaining:cli:plugin/update:param:target"
       ],
       "cross_cutting_case": "profile:option-rules",
-      "owner_task": "M0.26"
+      "owner_task": "M0.29",
+      "original_owner_task": "M0.26",
+      "scope_status": "partial",
+      "accepted_usage_references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+          "pointer": ""
+        }
+      ]
     },
     {
       "id": "cli:reload:param:standalone",
@@ -7435,9 +7468,11 @@
         "cli:plugin/remove"
       ],
       "accepted_evidence_ids": [
-        "plugin"
+        "plugin",
+        "plugin-remote"
       ],
-      "missing_case": "profile:plugin-remote"
+      "accepted_reference_case": "profile:plugin-remote",
+      "finite_reference_qualification": "specs/rust-m0r1-plugin-remote-qualification.json"
     },
     {
       "id": "profile:connections",
@@ -32582,7 +32617,7 @@
     },
     {
       "id": "remaining:cli:plugin/add:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:plugin/add",
       "owner_task": "M0.26",
@@ -32598,12 +32633,27 @@
       "inventory_ids": [
         "cli:plugin/add"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+          "pointer": "/handler_reference/add"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "plugin-remote",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+          "pointer": "/handler_reference/add"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "20 genuine registry/HTTP Git Original captures plus accepted v1.4/M0.25 reuse. 503 retains prior CLI status; missing404 exits1. Parameters M0.29; whole/native/platform/TLS/auth/broad thirdparty compatibility remain open."
     },
     {
       "id": "remaining:cli:plugin/check:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:plugin/check",
       "owner_task": "M0.26",
@@ -32619,8 +32669,23 @@
       "inventory_ids": [
         "cli:plugin/check"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+          "pointer": "/handler_reference/check"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "plugin-remote",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+          "pointer": "/handler_reference/check"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "20 genuine registry/HTTP Git Original captures plus accepted v1.4/M0.25 reuse. 503 retains prior CLI status; missing404 exits1. Parameters M0.29; whole/native/platform/TLS/auth/broad thirdparty compatibility remain open."
     },
     {
       "id": "remaining:cli:plugin/list:handler",
@@ -32660,7 +32725,7 @@
     },
     {
       "id": "remaining:cli:plugin/remove:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:plugin/remove",
       "owner_task": "M0.26",
@@ -32676,12 +32741,27 @@
       "inventory_ids": [
         "cli:plugin/remove"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+          "pointer": "/handler_reference/remove"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "plugin-remote",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+          "pointer": "/handler_reference/remove"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "20 genuine registry/HTTP Git Original captures plus accepted v1.4/M0.25 reuse. 503 retains prior CLI status; missing404 exits1. Parameters M0.29; whole/native/platform/TLS/auth/broad thirdparty compatibility remain open."
     },
     {
       "id": "remaining:cli:plugin/update:handler",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "handler_residual",
       "command_id": "cli:plugin/update",
       "owner_task": "M0.26",
@@ -32697,8 +32777,23 @@
       "inventory_ids": [
         "cli:plugin/update"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+          "pointer": "/handler_reference/update"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "plugin-remote",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+          "pointer": "/handler_reference/update"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "20 genuine registry/HTTP Git Original captures plus accepted v1.4/M0.25 reuse. 503 retains prior CLI status; missing404 exits1. Parameters M0.29; whole/native/platform/TLS/auth/broad thirdparty compatibility remain open."
     },
     {
       "id": "remaining:cli:reload:handler",
@@ -35385,7 +35480,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:plugin/add",
-      "owner_task": "M0.26",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode plugin add <package>",
         "input_variants": [
@@ -35404,7 +35499,8 @@
         "cli:plugin/add:param:package"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.26"
     },
     {
       "id": "remaining:cli:plugin/check:param:target",
@@ -35465,7 +35561,7 @@
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:plugin/remove",
-      "owner_task": "M0.26",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode plugin remove <package>",
         "input_variants": [
@@ -35484,14 +35580,15 @@
         "cli:plugin/remove:param:package"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.26"
     },
     {
       "id": "remaining:cli:plugin/update:param:target",
       "status": "missing",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:plugin/update",
-      "owner_task": "M0.26",
+      "owner_task": "M0.29",
       "operation": {
         "public_operation": "opencode plugin update <target>",
         "input_variants": [
@@ -35510,7 +35607,8 @@
         "cli:plugin/update:param:target"
       ],
       "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "original_owner_task": "M0.26"
     },
     {
       "id": "remaining:cli:reload:param:standalone",
@@ -38128,7 +38226,7 @@
     },
     {
       "id": "profile:plugin-remote",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "cross_cutting_profile",
       "command_id": null,
       "owner_task": "M0.26",
@@ -38147,8 +38245,23 @@
         "cli:plugin/update",
         "cli:plugin/remove"
       ],
-      "evidence_references": [],
-      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix."
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+          "pointer": "/remote_profile"
+        }
+      ],
+      "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
+      "evidence_id": "plugin-remote",
+      "references": [
+        {
+          "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
+          "pointer": "/remote_profile"
+        }
+      ],
+      "acceptance_kind": "scoped_reference_characterization",
+      "whole_handler_accepted": false,
+      "scope_note": "20 genuine registry/HTTP Git Original captures plus accepted v1.4/M0.25 reuse. 503 retains prior CLI status; missing404 exits1. Parameters M0.29; whole/native/platform/TLS/auth/broad thirdparty compatibility remain open."
     },
     {
       "id": "profile:connections",
@@ -38335,8 +38448,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 826,
-    "missing_cases": 143,
+    "accepted_cases": 831,
+    "missing_cases": 138,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
