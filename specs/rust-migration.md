@@ -592,3 +592,5 @@ M0.29.b: добавлены9Original `reload` captures с повторной а�
 M0.29.b: добавлены17Original `session list` captures, подтвержденыdefault100/n1/first-value repeat и сохранность106сессий. Всего35/96новых executions,61остаются; acceptance0/M0:28/65. [Ledger](rust-m0r1-option-readonly-status.md).
 
 M0.29.b: добавлены10Original `auth list` captures с U2/V1/S1credential fixtures, actual401 и сохранностьюcanonicalaccounts. Setup-onlypairedv1.0.4развёл fixture/proxy ports; неудачные0targetattempts сохранены. Всего45/96новых executions; осталось51(`stats`), acceptance0/M0:28/65. [Ledger](rust-m0r1-option-readonly-status.md).
+
+M0.29.b: завершены все96новыхOriginalcaptures(MO9/RE9/SL17/AU10/ST51)+9exactreuse,105rows. Statsprobeдоказалdefault5для7models/6tools; U9/V6/S6истории сохранены,119/119STprocessesnonrunning. [Статус](rust-m0r1-option-readonly-status.md), [pairedschema1.0.5](rust-m0r1-option-readonly-aggregate-schema.md). Aggregate/oracles/coverage/sharedchecker/reviewer ещё требуются; parameteracceptance0/M0:28/65.
