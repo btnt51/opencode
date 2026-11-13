@@ -1,6 +1,6 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: текущий64-method checker checkpoint176926bytes завершилсяunit27FAIL/0tests на legacyparser owner schema. Root исторический101/101/100byteproof и inputauditPASS сохранены; общаяприёмкаpending. Mandatoryv122recheck подтверждает absentbindingowner/nullassertionowner у3approvedparserbindings; publicplanисправленияещёнужен. Староеокно26HOLD, новое28неактивировано. Принято0из23parameterrecords; M0—28/65.
+Статус: actualunit35 выполнил64метода:60PASS,3failures,1error; позитивныйfrozenbundlePASS. Четыре test-owned negativecase исправляются по неизменномуv122contract; основнойvalidator/expectations не ослабляются. HelperAPIpositivePASS, post-run63Ref/3436claims/25archive auditPASS. Новоеокно36подготовлено, неактивировано. Принято0из23parameterrecords; M0—28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
@@ -193,3 +193,17 @@ Paired [implementation](rust-m0r1-option-readonly-implementation-amendment-v119.
 [Unit22](evidence/rust-m0r1-option-readonly/public-unit-r22-result.json) through [unit27](evidence/rust-m0r1-option-readonly/public-unit-r27-result.json) all failed before test execution (0tests), with unchanged source pairs during each actual run. Bounded fixes corrected v4 predecessor metadata, HTTP projectID casing, loaded-document lookup and distinct v108/v119 amendment provenance. An OWN-source static name audit found no remaining unresolved globals.
 
 All64 methods/150predicates remain. The latest [public v122 clarification](rust-m0r1-option-readonly-tester-amendment-v122.md) preserves absent/null owner fields for exactly three approved parser reuses while requiring the exact owner/ID/argv/qualification/pointer/baseline/result/purpose mapping. That correction is pending. This checkpoint remains unqualified; no matrix/ledger promotion and no new application execution occurred.
+
+
+### Actual full checker run35 / four bounded negative-case fixes
+
+[Actual safe summary](evidence/rust-m0r1-option-readonly/public-check-r35-summary.json):64methods executed in297.695s;60passed,3assertion failures,1error. The positive frozen-bundle test passed. [Sanitized operator result](evidence/rust-m0r1-option-readonly/public-unit-r35-result.json) retains exact source identities; raw traceback log remains opaque. [Post-run input/archive audit](evidence/rust-m0r1-option-readonly/final-input-audit-post-r35.json) confirms all63bound artifacts/3436claims/25archive members and historical101/101/100 bytes unchanged.
+
+Approved correction plan preserves64methods/150predicates: safe CARDINALITY error for missing repeated flag; existing bad-pointer VARIANT_MAP precedence for pointer-only malformed join (false-condition ACCEPTANCE case retained); real two-row AU-C03 auth reorder; isolated extra query with passing independent audit flags preserved. Main writes/AST only; new36 requires stable handoff/RootGO. Qualification/23recordpromotion remain pending all checks and affectedreviewCLEAR.
+
+
+### Actual full checker PASS64 / independent repeat37
+
+[Author run36](evidence/rust-m0r1-option-readonly/public-unit-r36-result.json) and [independent Root run37](evidence/rust-m0r1-option-readonly/public-check-r37-result.json) both completed with exit0 and64methods passing. [Exact independent log](evidence/rust-m0r1-option-readonly/public-check-r37.log) is published. Both runs used unchanged main `2de3a17ca513080097f126e4a1e450d7caf54dfb8f8f70a8273f8ffd4920595f` and helper `54abbd406381dbab1e7f3cd74d44548ad0d117047a9e2f021df20ad3cf21738c`. Root byte-mirrored the owner-authored tested main into this worktree without editing test logic.
+
+[Final input/archive audit](evidence/rust-m0r1-option-readonly/final-input-audit-final-r37.json) PASS:63uniqueRefs/3436claims/25archive members and historical101/101/100 bytes unchanged. No new Original application execution occurred. Five affected review2 groups await review3; final qualification and23recordpromotion remain pending. M0 remains28/65; full M0 precedes M2→M3→M4.
