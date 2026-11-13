@@ -1,16 +1,15 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: actualunit35 выполнил64метода:60PASS,3failures,1error; позитивныйfrozenbundlePASS. Четыре test-owned negativecase исправляются по неизменномуv122contract; основнойvalidator/expectations не ослабляются. HelperAPIpositivePASS, post-run63Ref/3436claims/25archive auditPASS. Новоеокно36подготовлено, неактивировано. Принято0из23parameterrecords; M0—28/65.
+Статус: **принято 23 из 23 записей группы M0.29.b**. Авторский прогон 36 и независимый прогон 37 завершились с результатом 64/64 PASS на одинаковых неизменённых файлах. Ревью 3 — CLEAR. [Финальная приёмка](rust-m0r1-option-readonly-qualification.json) связывает проверки, исходные наблюдения, аудит данных и заключение ревью.
 
-Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
+Объём: session/list — 4, models — 2, reload — 2, auth/list — 3, stats — 12 записей; всего 23 записи, 76 вариантов, 127 атомарных условий и 23 перекрёстных ограничения. План из 105 строк выполнен как 96 сохранённых запусков Original и 9 квалифицированных переиспользований. Повторные запуски Original не потребовались. [Implementation brief](rust-m0r1-option-readonly-implementation-brief.md), [public tester brief](rust-m0r1-option-readonly-tester-brief.md), [план наблюдений](rust-m0r1-option-readonly-public-corpus.md).
 
-Объём: session/list4,models2,reload2,auth/list3,stats12 —23records и76исходных compound variants. [Implementation brief](rust-m0r1-option-readonly-implementation-brief.md), [public tester brief](rust-m0r1-option-readonly-tester-brief.md), [105 planned rows](rust-m0r1-option-readonly-public-corpus.md).105 — план рецептов, не счётчик выполненных или обязательных новых запусков.
+В матрице **869 принятых и 100 открытых записей из 969**. [Аудит приёмки](evidence/rust-m0r1-option-readonly/promotion-audit-v1.json) подтверждает переход только этих 23 записей и сохранность остальных операций, профилей и истории. Родитель M0.29 остаётся частично выполненным: открыты 97 записей параметров и 2 профиля. M0: **28/65**, осталось 37 пунктов. Полная совместимость Rust этим результатом не заявляется.
 
-Следующий gate: Root запускает исправленный shared checker после готовности тестировщика, затем reviewer проверяет затронутые требования. Приёмка 23 записей возможна только после PASS и review CLEAR. Повторные CLI-запуски не требуются; frozen v1 сохраняется.
+Следующий атомарный результат — **M0.29.c: параметры auth и MCP**. Порядок работ: полностью M0, затем M2 → M3 → M4. Остальная текущая работа сохранена.
 
-M0:28/65; матрица846/969. Родитель M0.29 partial. M2→M3→M4 только после полного M0. Deferred native work сохраняется.
+История подготовки и проверок ниже содержит состояния на момент каждого этапа; прежние счётчики и ожидавшиеся проверки не описывают текущий статус.
 
-История подготовки (ниже приведены состояния до runtime, не текущие счётчики):
 
 Подготовлены exact-byte matrix/parent-ledger snapshots,23rows/76variants и104 prospective recipes. Qualification+archive+member+stream hashes подтверждают4public refused-owner records; inheritedauthv1.5 добавляет auth/list refusal,JSON/conflict/standalone/wrongprimary facts. Исходный legacyreport opaque; неизвестный per-step cwd не выдуман. Исходный statsrecipe6records/2projects извлечён с точным SHA; nonemptyownedAuthfixture из10files hash-verified. Execution/reuse mask и конкретный runtimefixture ещё не frozen; приложений0, никаких parameter acceptance.
 
@@ -207,3 +206,10 @@ Approved correction plan preserves64methods/150predicates: safe CARDINALITY erro
 [Author run36](evidence/rust-m0r1-option-readonly/public-unit-r36-result.json) and [independent Root run37](evidence/rust-m0r1-option-readonly/public-check-r37-result.json) both completed with exit0 and64methods passing. [Exact independent log](evidence/rust-m0r1-option-readonly/public-check-r37.log) is published. Both runs used unchanged main `2de3a17ca513080097f126e4a1e450d7caf54dfb8f8f70a8273f8ffd4920595f` and helper `54abbd406381dbab1e7f3cd74d44548ad0d117047a9e2f021df20ad3cf21738c`. Root byte-mirrored the owner-authored tested main into this worktree without editing test logic.
 
 [Final input/archive audit](evidence/rust-m0r1-option-readonly/final-input-audit-final-r37.json) PASS:63uniqueRefs/3436claims/25archive members and historical101/101/100 bytes unchanged. No new Original application execution occurred. Five affected review2 groups await review3; final qualification and23recordpromotion remain pending. M0 remains28/65; full M0 precedes M2→M3→M4.
+
+
+### M0.29.b accepted / bounded23-record promotion
+
+[Affected review3](evidence/rust-m0r1-option-readonly/affected-review-r3.json) CLEAR: all five review2 groups and additive historical proof checked, no confirmed blockers. [Final qualification](rust-m0r1-option-readonly-qualification.json) accepts23parameter records/76variants/127atoms/23crossconstraints, backed by105rows =96captured Original executions+9qualified planned reuses. Author36 and independent37 both passed64methods on the same unchanged files.
+
+[Promotion audit](evidence/rust-m0r1-option-readonly/promotion-audit-v1.json) PASS: matrix869accepted/100missing/969total; only exact23IDs promoted, original operations/non-target cells/profiles/history preserved. ParentM0.29 remains partial with97parameter records+2profiles. M0 remains28/65. Next atomic group is M0.29.c; fullM0 precedesM2→M3→M4. Frozen capture-phase aggregate and old results were not rewritten.
