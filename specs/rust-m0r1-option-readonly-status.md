@@ -1,12 +1,12 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: сбор runtime-наблюдений. Выполнены96/96новых CLI-запусков: MO9/RE9/SL17/AU10/ST51. Сохранены9точных reuse и105плановых строк. Root capture audits PASS; automated checker/reviewer ещё требуются. Ни одна из23parameter records пока не принята; M0 остаётся28/65.
+Статус: исправление проверки после review. Все 96/96 новых CLI-запусков сохранены (MO9/RE9/SL17/AU10/ST51); также сохранены 9 точных reuse и 105 плановых строк. Предыдущая версия checker прошла 30/30 тестов, но review нашёл 6 замечаний к полноте проверки. Дополнительные публичные доказательства v1.0.7 опубликованы, tester исправляет проверку. Принято 0 из 23 parameter records; M0 — 28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
 Объём: session/list4,models2,reload2,auth/list3,stats12 —23records и76исходных compound variants. [Implementation brief](rust-m0r1-option-readonly-implementation-brief.md), [public tester brief](rust-m0r1-option-readonly-tester-brief.md), [105 planned rows](rust-m0r1-option-readonly-public-corpus.md).105 — план рецептов, не счётчик выполненных или обязательных новых запусков.
 
-Следующий gate: aggregate105rows, независимые oracles и76variant→atom→evidence bindings по парному контрактуv1.0.5; затем clean public testerGO, Root execution sharedpositive/coherent-negatives, полный requiredcheck/archiveaudit/reviewer. Capture completion не равно parameter acceptance.
+Следующий gate: Root запускает исправленный shared checker после готовности тестировщика, затем reviewer проверяет затронутые требования. Приёмка 23 записей возможна только после PASS и review CLEAR. Повторные CLI-запуски не требуются; frozen v1 сохраняется.
 
 M0:28/65; матрица846/969. Родитель M0.29 partial. M2→M3→M4 только после полного M0. Deferred native work сохраняется.
 
@@ -87,3 +87,12 @@ Reviewer проверил именноsourceSHA c3098f5fa05b942c44ddfd33035b66b9
 Analyst преобразовал review в pairedPUBLICbriefv1.0.6 с observablecounterexamples/intendedguards; rawreviewdiagnosis/linenumbers/privatehelpercontext не передавались cleanTester. OneconsolidatedAST-only correction: revisedplan/public-inputquestions first, Rootapproval thenwriter. Если нужного public baseline/provenanceнет, вопрос передаётся analyst/Rootcuration; privateSources testerне открывает. Приложения/CLI не перезапускаются, frozenv1не переписывается. СледующийactualRootsuite/review толькопослеownerready. CanonicalBun ужеPASS, productionTSне менялся.
 
 Analyst подтвердил final phase-separated qualification: immutable aggregate-v1 со старым partialcapture-verdict остаётся неизменным; новыйfinalacceptance report обязан связать exactv1hash/coverage/oracles/актуальныеchecks/reviewCLEAR, затем разрешено ровно23live rowpromotions. Покаэтоусловныйнеприменённыйcandidate846→869,123→100,total969; M0:28/65, broaderparent/profiles/nativepartial.
+
+
+## Supplemental independent evidence v1.0.7
+
+На публичные вопросы tester опубликован отдельный [supplement](fixtures/rust-m0r1-option-readonly/public-supplement-v1.json), связанный [operation v2](fixtures/rust-m0r1-option-readonly/public-bundle-operation-v2.json). Исходные aggregate/bindings/archive v1 не изменены. Дополнение содержит 6 фазовых наборов исходных файлов, 14 канонических эталонов, 1581 сохранённую операцию подготовки всех попыток, 315 наблюдавшихся поколений процессов, 147 контрактов запросов и 150 нормативных предикатов (127 atoms + 23 cross constraints). Секретные значения и содержимое приватных файлов заменены дескрипторами; неизвестные точные wait/parent факты обозначены явно.
+
+Root перепроверил хеши сохранённых исходных файлов, соответствие обоих снимков всех 96 запусков независимым эталонам, ожидаемые U HTTP-запросы и точные привязки 127 atoms. Это аудит опубликованных доказательств, не итоговая приёмка checker. Paired v1.0.7 сохранён; уточнённый plan одобрен, clean tester получил GO только на свой testfile, AST-only. Новых приложений/CLI не запускалось. Canonical Bun уже PASS, повтор без изменения TS не требуется.
+
+Порядок работ: полностью M0 → M2 → M3 → M4. Текущие показатели неизменны: M0 28/65, матрица 846/969, 123 missing. Отложенная работа M4 сохранена.
