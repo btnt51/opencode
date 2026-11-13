@@ -1,0 +1,6 @@
+# Q-prompt research brief v1
+Task M0.29.r02.Q-prompt, attempt1/14. Documentation-only.
+PROMPT01: new specs/rust-m0r1-option-auth-mcp-prompt-resolution.md and .json overlay exactly12Q-prompt IDs; bind unchanged source-map hash and baseline3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a. Per-row contract, observation scope, resolution, remaining obligations.
+PROMPT02:10falsy target/credential cases; pinned guard before client creation, target first, both TTY required. Accepted N01–N05 support exit1/diagnostic/no-timeout/unchanged capturedfiles only in oldconditions. Empty cases source-derived, not exactnewcaptures/byteidenticaloutput.
+PROMPT03:2omitted/empty method cases: sole loaded method auto-selects, multiple requireinteractive; declarationcount not loadedcatalogue. Applicable oldform outcome may supportcommonbehavior, not exact2successes. Retain catalogue/routing/accountstate obligations explicitly.
+PROMPT04: preserve8exactreuse/frozeninputs/source-map/parameter/M0statuses,0newexecution. Allowed writes only2resolutiondocs; coordinator ownsbrief/counter/status. Mechanical JSON/hash/coverage checks plus independentreview; no code/tests/newchecker. Protected native-instructionsfixture neveraccess. No essential ambiguity.
