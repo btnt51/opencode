@@ -1,0 +1,17 @@
+{
+  "task": "M0.29.r02.Q-route.observe.login-private",
+  "attempt": 1,
+  "reviewer": "source_triage_review",
+  "verdict": "CORRECTION_REQUIRED",
+  "findings": [
+    {
+      "id": "ISOL04",
+      "priority": "P2",
+      "field": "private_lifecycle.after_target_processes.processes.argv",
+      "reason": "Operator-c source payload in public process snapshot",
+      "correction": "Identity/state fields only; fresh public tester; preserve successful runtime capture"
+    }
+  ],
+  "behavior_findings": [],
+  "runtime_replay_required": false
+}
