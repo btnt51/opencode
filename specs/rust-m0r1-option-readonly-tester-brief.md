@@ -1,0 +1,12 @@
+# PUBLIC TESTER BRIEF — M0.29.b v1.0.0
+
+Planning only: no writer/runtime before M0.29.a accepted+committed. Planfirst, stdlibartifact replay, AST/staticonly; Root runs apps/tests. Own only rust/e2e/tests/cli-option-readonly/test_readonly_options.py. No application/operator/helper/other-test source.
+
+OPTB01: all23exactledgerrows/declarations/variants and qualified accepted-usebindings; no sibling/command inference. Preserve knowncoldmodels limitation.
+OPTB02: allfiveowners session/list,models,reload,auth/list,stats have exactconnection/placement observations. Actualselectedendpoint/privatechild proof; equalemptyoutput insufficient. Omitted/false/negated/true separate.
+OPTB03: validate entire fixed98row annex and reusemask. Publicscalar rules: maxcountpositive/default100/alias-n;daysinteger>=0(0today);year1970..9999;limitpositive/default5;authformat default|json(defaultdefault);sessionformat table|json(defaulttable). Invalidchoice literal__invalid__. Quotedempty vs missing distinct. Exactrepeat/placement/error results Rootfrozen, no first/lastwins assumption.
+OPTB04: independentsix-recordstats usage/twoproject fixture arithmetic; frozen sessionIDs/canonicalmetadata;exactownedauthaccount/modelcatalog. Preserve config/importedexports/sentinel/backendidentities; no modelcompletions. Canonical postimportinfo.time.updated mayrefresh; subsequent reads preserve it.
+OPTB05: fullargv/cwdenv,processlifecycle,request/selectionevidence,streamhashes,setup/reload/reactivation chronology,snapshotcontinuity,independentcleanup. Direct30s/standalone90s, started/reaped/no timeout/fallback. Childwaitstatus mayunknown only with independentnonrunningproof. Publicroutes syntheticBasic opencode:mcp-list-test-password, locationquery urllib.parse.urlencode({'location[directory]':CASE_CWD}); bodies fixedinpublicfixtures. infoflat;integration/plugin/agent envelopes;configflatarray;session{data,cursor};active{data:{}}.
+OPTB06: one sharedvalidate_model forpositive/coherentsemanticnegatives checking everyobligation,backend,data,errorclass,privacy,cleanup. Baselinefirst;repairnon-targetRefs/hashes/archive/canonical;assertintendedguard; failurescase/predicate/hash/lengthonly. Missingproof leaves rowpartial; parent/native/fullcommand notaccepted.
+
+Inputs ROOT_OPTION_READONLY_{REPORT_PATH,BINDINGS_PATH,FIXTURE_PATH,ORACLES_PATH,LEDGER_PATH}; missingfails. Root from C/rust/e2e python3 -m unittest discover -s tests/cli-option-readonly -p 'test_*.py'. Standalone concrete public schema supplied before GO; no undeclared fields presumed.
