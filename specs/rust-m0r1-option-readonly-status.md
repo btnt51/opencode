@@ -1,6 +1,6 @@
 # M0.29.b — read-only CLI option semantics
 
-Статус: сбор runtime-наблюдений. Выполнены18/96новых CLI-запусков (`models`, `reload`),78ещё предстоят. Ни одна из23parameter records пока не принята; M0 остаётся28/65.
+Статус: сбор runtime-наблюдений. Выполнены35/96новых CLI-запусков (`models`, `reload`, `session list`),61ещё предстоит. Ни одна из23parameter records пока не принята; M0 остаётся28/65.
 
 Предшественник M0.29.a принят:14/14 replay PASS,review CLEAR, commits root2641acf323/continuatione5ba2fc832. Условие последовательности выполнено.
 
@@ -31,3 +31,11 @@ Admission gate пройден:9accepted_reuse/96execute из105плановых 
 Выполнены ещё9execute RE-C01…08/CON-RE-401. [Публичные наблюдения](fixtures/rust-m0r1-option-readonly/reload-captures-v1.json), [Root audit](fixtures/rust-m0r1-option-readonly/reload-capture-audit-v1.json). Успешные implicit/standalone/explicit вызовы вернули `Configuration reloaded\n`; explicit Uproxy содержит GET `/api/info`200 и POST `/api/location/reload`204. Wrong password дал фактический401. Все target результаты сохранены без подмены поведения до-child/empty/missing/conflict flags. После **каждого** target заново проверены direct U/V info и восстановление исходного трёхмодельного каталога, с прежними PID/URL. Fixed inputs не менялись, providerrequests0. Supervisor cleanup complete, independent33/33nonrunning.
 
 Совокупно18/96новых executions;78ещё требуются. НачатSL17стенд с публично создаваемыми101U/3V/2standaloneсессиями; его pending результаты в эти18не включены. Полный SL canonical readback необходим до принятия capture slice. Public checker/reviewer ещё не запускались, parameteracceptance0, M0:28/65.
+
+## Runtime checkpoint: session list
+
+Выполнены17новых execute SL,3точных reuse по исходному ledger сохранены. [Публичные наблюдения](fixtures/rust-m0r1-option-readonly/sessions-captures-v1.json), [Root audit](fixtures/rust-m0r1-option-readonly/sessions-capture-audit-v1.json). До targets публичный API создал101U/3V/2standaloneсессии. Canonical full exports до/после всей группы полностью совпадают для106сессий, сообщения пусты, inference не выполнялся. Standalone seedserver остановлен до CLI; новый privatechild прочитал свои2сессии; отдельный readbackserver после targets подтвердил сохранность.
+
+Наблюдены default100из101, `-n 1`, явный tableформат100строк, точные numeric/format/empty/missing/conflict diagnostics и actualproxy401. Повтор `--max-count 1 --max-count 2` вернул1сессию: сохранено первое значение. Для standalone выбранный endpoint связан с успешным `getsockname` именно stdio-child; дополнительная попытка подключения к127.0.0.1:1234 сохранена отдельно. Source `core/plugin/provider/lmstudio.ts` определяет этот адрес как built-in discovery; фактический HTTP path не захвачен. Его нельзя выдавать за выбор Session server или модельный inference.
+
+Supervisor cleanup complete; independent51/51nonrunning, ownedprovider34475requests0, fixedfiles/catalogs сохранены. Всего35/96новых targets,61ещё требуются; запущен AU10стенд, pending не включены. Automated public checker/reviewer по всему105rowcorpusещё требуются; acceptance0, M0:28/65.
