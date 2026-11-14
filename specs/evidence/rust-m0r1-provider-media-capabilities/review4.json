@@ -1,0 +1,32 @@
+{
+  "task": "M0.31.r05",
+  "attempt": 4,
+  "agent": "original_plan_review",
+  "verdict": "CHANGES_REQUIRED",
+  "requirements": [
+    "CAP02",
+    "CAP04",
+    "CAP05"
+  ],
+  "findings": [
+    {
+      "priority": "P2",
+      "public_defect": "TransportExecution.complete is onlynoncallable_value with no capabilityID despite explicitoptional successful-consumption acknowledgement Effect<void>.",
+      "public_location": "exposures3.json:4355",
+      "pinned_source": "packages/ai/src/route/transport/index.ts:16–17",
+      "execution_source": "packages/ai/src/route/client.ts:498 viaStream.onEnd",
+      "root_cause": "Analyzer hardcodes only3Generation effect-actions; checker enforcesclosedset. Mustaudit analogous scoped operational/lifecycle Effect declarations, addstable optional action/signature/exposure joins, recheckaffectedpublicQA."
+    }
+  ],
+  "review_scope": "Stoppedatconfirmedmaterialdefect; fullremainingreview andcheckpointproposals notcleared.",
+  "applications_imports_tests_or_edits": false,
+  "runtime_required": false,
+  "inputs": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/capabilities3.json": "15e2ca8ff620fbcf3151df096fc00d85a4cf63cd12a6f4bfbf0d9b02b97aab70",
+    "specs/evidence/rust-m0r1-provider-media-capabilities/signatures3.json": "87a359cc99939d63d6a4de16503b146978bd3c7b6583e21d2aaf43e0056db7b1",
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures3.json": "c4060abd7886e2140cb575772f8fd1633bfb161c4100c93bc04aa1e093d63586",
+    "specs/evidence/rust-m0r1-provider-media-capabilities/mappings3.json": "12319823acb7a455d34e36acd9d9d45ad09718b5916914b7103be68e70d381de",
+    "specs/evidence/rust-m0r1-provider-media-capabilities/mechanical-check3.json": "1536d34b0e58e7e2d9e74618083403836d33fb007ac7054f860bf4f2b6a20390",
+    "specs/evidence/rust-m0r1-provider-media-capabilities/public-validation4.json": "95afabb4301d30e729e753007be4f13c2b9512a5839f8f6c9bd0ac1955bed057"
+  }
+}
