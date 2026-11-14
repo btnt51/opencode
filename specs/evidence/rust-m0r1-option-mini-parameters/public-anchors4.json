@@ -1,0 +1,1157 @@
+{
+  "task": "M0.29.r04.mini-parameters",
+  "original_records": [
+    {
+      "id": "remaining:cli:mini:param:standalone",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:mini:param:standalone",
+        "owner": "cli:mini",
+        "name": "standalone",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "MINI: accepted PTY new/resume/fork/replay/demo profiles with owned loopback provider; seed session/history before selecting a resume variant.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:mini:param:standalone#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:standalone#variant-0:omitted",
+              "argv": [
+                "mini"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:standalone#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:standalone#variant-1:valid",
+              "argv": [
+                "mini",
+                "--standalone"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:standalone#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:standalone#variant-2:true",
+              "argv": [
+                "mini",
+                "--standalone"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:mini:param:standalone#variant-2:false",
+              "argv": [
+                "mini",
+                "--standalone=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:mini:param:standalone#variant-2:negated",
+              "argv": [
+                "mini",
+                "--no-standalone"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:mini:param:server",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:mini:param:server",
+        "owner": "cli:mini",
+        "name": "server",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "MINI: accepted PTY new/resume/fork/replay/demo profiles with owned loopback provider; seed session/history before selecting a resume variant.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:mini:param:server#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:server#variant-0:omitted",
+              "argv": [
+                "mini"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:server#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:server#variant-1:valid",
+              "argv": [
+                "mini",
+                "--server",
+                {
+                  "binding": "selectedServerURL",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:server#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:server#variant-2:empty",
+              "argv": [
+                "mini",
+                "--server",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:mini:param:server#variant-2:missing",
+              "argv": [
+                "mini",
+                "--server"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:mini:param:continue",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:mini:param:continue",
+        "owner": "cli:mini",
+        "name": "continue",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [
+          "c"
+        ],
+        "hidden": false,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "MINI: accepted PTY new/resume/fork/replay/demo profiles with owned loopback provider; seed session/history before selecting a resume variant.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:mini:param:continue#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:continue#variant-0:omitted",
+              "argv": [
+                "mini"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:continue#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:continue#variant-1:valid",
+              "argv": [
+                "mini",
+                "--continue"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:continue#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:continue#variant-2:true",
+              "argv": [
+                "mini",
+                "--continue"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:mini:param:continue#variant-2:false",
+              "argv": [
+                "mini",
+                "--continue=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:mini:param:continue#variant-2:negated",
+              "argv": [
+                "mini",
+                "--no-continue"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:continue#variant-3",
+          "literal_variant": "declared aliases: c",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:continue#variant-3:alias-c",
+              "argv": [
+                "mini",
+                "-c"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:mini:param:session",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:mini:param:session",
+        "owner": "cli:mini",
+        "name": "session",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [
+          "s"
+        ],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "MINI: accepted PTY new/resume/fork/replay/demo profiles with owned loopback provider; seed session/history before selecting a resume variant.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:mini:param:session#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:session#variant-0:omitted",
+              "argv": [
+                "mini"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:session#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:session#variant-1:valid",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:session#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:session#variant-2:empty",
+              "argv": [
+                "mini",
+                "--session",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:mini:param:session#variant-2:missing",
+              "argv": [
+                "mini",
+                "--session"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:session#variant-3",
+          "literal_variant": "declared aliases: s",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:session#variant-3:alias-s",
+              "argv": [
+                "mini",
+                "-s",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:mini:param:fork",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:mini:param:fork",
+        "owner": "cli:mini",
+        "name": "fork",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "MINI: accepted PTY new/resume/fork/replay/demo profiles with owned loopback provider; seed session/history before selecting a resume variant.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:mini:param:fork#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:fork#variant-0:omitted",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:fork#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:fork#variant-1:valid",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--fork"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:fork#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:fork#variant-2:true",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--fork"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:mini:param:fork#variant-2:false",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--fork=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:mini:param:fork#variant-2:negated",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--no-fork"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:mini:param:replay",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:mini:param:replay",
+        "owner": "cli:mini",
+        "name": "replay",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "MINI: accepted PTY new/resume/fork/replay/demo profiles with owned loopback provider; seed session/history before selecting a resume variant.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:mini:param:replay#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:replay#variant-0:omitted",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:replay#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:replay#variant-1:valid",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--replay"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:replay#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:replay#variant-2:true",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--replay"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:mini:param:replay#variant-2:false",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--replay=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:mini:param:replay#variant-2:negated",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--no-replay"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:mini:param:replayLimit",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:mini:param:replayLimit",
+        "owner": "cli:mini",
+        "name": "replay-limit",
+        "kind": "flag",
+        "type": "integer",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "MINI: accepted PTY new/resume/fork/replay/demo profiles with owned loopback provider; seed session/history before selecting a resume variant.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:mini:param:replayLimit#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:replayLimit#variant-0:omitted",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:replayLimit#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:replayLimit#variant-1:valid",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--replay-limit",
+                "1"
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:replayLimit#variant-2",
+          "literal_variant": "0,1,-1 inline, non-integer token; domain-specific bound from public contract",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:replayLimit#variant-2:integer-0",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--replay-limit=0"
+              ],
+              "form": "inline",
+              "intended_condition": "Intentional nonpositive replay-limit domain rejection before interactive startup; the supplied integer still has valid integer syntax."
+            },
+            {
+              "id": "remaining:cli:mini:param:replayLimit#variant-2:integer-1",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--replay-limit=1"
+              ],
+              "form": "inline",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:mini:param:replayLimit#variant-2:integer--1",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--replay-limit=-1"
+              ],
+              "form": "inline",
+              "intended_condition": "Intentional nonpositive replay-limit domain rejection before interactive startup; the supplied integer still has valid integer syntax."
+            },
+            {
+              "id": "remaining:cli:mini:param:replayLimit#variant-2:integer-1.5",
+              "argv": [
+                "mini",
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--replay-limit=1.5"
+              ],
+              "form": "inline",
+              "intended_condition": "Intentional non-integer parser rejection."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:mini:param:model",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:mini:param:model",
+        "owner": "cli:mini",
+        "name": "model",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [
+          "m"
+        ],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "MINI: accepted PTY new/resume/fork/replay/demo profiles with owned loopback provider; seed session/history before selecting a resume variant.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:mini:param:model#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:model#variant-0:omitted",
+              "argv": [
+                "mini"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:model#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:model#variant-1:valid",
+              "argv": [
+                "mini",
+                "--model",
+                {
+                  "binding": "localModel",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:model#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:model#variant-2:empty",
+              "argv": [
+                "mini",
+                "--model",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:mini:param:model#variant-2:missing",
+              "argv": [
+                "mini",
+                "--model"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:model#variant-3",
+          "literal_variant": "declared aliases: m",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:model#variant-3:alias-m",
+              "argv": [
+                "mini",
+                "-m",
+                {
+                  "binding": "localModel",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:mini:param:agent",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:mini:param:agent",
+        "owner": "cli:mini",
+        "name": "agent",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "MINI: accepted PTY new/resume/fork/replay/demo profiles with owned loopback provider; seed session/history before selecting a resume variant.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:mini:param:agent#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:agent#variant-0:omitted",
+              "argv": [
+                "mini"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:agent#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:agent#variant-1:valid",
+              "argv": [
+                "mini",
+                "--agent",
+                {
+                  "binding": "localAgent",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:agent#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:agent#variant-2:empty",
+              "argv": [
+                "mini",
+                "--agent",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:mini:param:agent#variant-2:missing",
+              "argv": [
+                "mini",
+                "--agent"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:mini:param:prompt",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:mini:param:prompt",
+        "owner": "cli:mini",
+        "name": "prompt",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "MINI: accepted PTY new/resume/fork/replay/demo profiles with owned loopback provider; seed session/history before selecting a resume variant.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:mini:param:prompt#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:prompt#variant-0:omitted",
+              "argv": [
+                "mini"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:prompt#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:prompt#variant-1:valid",
+              "argv": [
+                "mini",
+                "--prompt",
+                "owned deterministic prompt"
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:prompt#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:prompt#variant-2:empty",
+              "argv": [
+                "mini",
+                "--prompt",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:mini:param:prompt#variant-2:missing",
+              "argv": [
+                "mini",
+                "--prompt"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:mini:param:demo",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:mini:param:demo",
+        "owner": "cli:mini",
+        "name": "demo",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [],
+        "hidden": true,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "MINI: accepted PTY new/resume/fork/replay/demo profiles with owned loopback provider; seed session/history before selecting a resume variant.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:mini:param:demo#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:demo#variant-0:omitted",
+              "argv": [
+                "mini"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:demo#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:demo#variant-1:valid",
+              "argv": [
+                "mini",
+                "--demo"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:mini:param:demo#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:mini:param:demo#variant-2:true",
+              "argv": [
+                "mini",
+                "--demo"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:mini:param:demo#variant-2:false",
+              "argv": [
+                "mini",
+                "--demo=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:mini:param:demo#variant-2:negated",
+              "argv": [
+                "mini",
+                "--no-demo"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "matrix_before": [
+    923,
+    46,
+    969
+  ],
+  "matrix_proposed": [
+    934,
+    35,
+    969
+  ],
+  "remaining_parameters_after_proposal": 32,
+  "remaining_variants_after_proposal": 109,
+  "remaining_profiles": 2,
+  "remaining_total_items_after_proposal": 34,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "candidate_only": true,
+  "counts": {
+    "records": 11,
+    "variants": 36,
+    "scenario_inputs": 54,
+    "dimensions": 270,
+    "new_Original_targets": 1,
+    "reused_mini_phases": 6,
+    "reused_provider_requests": 4,
+    "proposed_promotions": 11
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-mini-parameters/attempt-history4.json",
+    "sha256": "4a225416d41f26146dd15d2a299cc11dc54f1786bf1ffc7b14b280856cadfd29",
+    "pointer": "",
+    "kind": "identity"
+  }
+}
