@@ -2,7 +2,7 @@
 
 Актуальный checkpoint: [connections принят](rust-m0r1-connections-profile-status.md),
 **968/1/969**. Принят профиль 15 владельцев/30 объявлений/11 групп сравнений,
-без новых запусков. Открыт только platforms/M0.36; [M0.29 принят](rust-m0r1-option-rules-closeout-status.md); следующий M0.30.r01.
+без новых запусков. Открыт только platforms/M0.36; [M0.29 принят](rust-m0r1-option-rules-closeout-status.md); [M0.30.r01 принят](rust-m0r1-command-reconciliation-status.md); следующий M0.30.r02.
 M0 —29/65. Старые таблицы и датированные counts ниже сохраняют inventory и историю.
 
 Статус: принят документационный результат; [акт](rust-m0r1-cli-matrix-status.md), [qualification](rust-m0r1-cli-matrix-qualification.json). Это инвентарь оставшихся работ, не приёмка CLI/Rust parity.
