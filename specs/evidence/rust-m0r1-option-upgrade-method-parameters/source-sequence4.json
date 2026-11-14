@@ -1,0 +1,54 @@
+{
+  "task": "M0.29.r04.upgrade-method-parameters",
+  "publication_attempt": 4,
+  "reused_capture_attempt": 3,
+  "new_application_invocations": 0,
+  "evidence_kind": "K: reviewer-confirmed executed source ordering; no new observed timestamp",
+  "operator_identity": {
+    "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/capture-npm-bun3.py",
+    "sha256": "c622c4c86a3e281a7ca0890bee839a5f5a7686b2513ebb8e2ba204b42dcf4ae3"
+  },
+  "immutable_inputs": [
+    {
+      "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-option-upgrade-method-parameters/npm-bun-preparation3.json",
+      "sha256": "03252b69b79d14ef2358c632ed72419242b7c72e1076b466c3fb05bc26d77852",
+      "bytes": 24433
+    },
+    {
+      "path": "/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-option-upgrade-method-parameters/npm-bun-observations3.json",
+      "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+      "bytes": 63858
+    }
+  ],
+  "ordering": [
+    {
+      "phase": "operation wrapper initialized",
+      "source_lines": "57-58",
+      "meaning": "started_at includes preparation"
+    },
+    {
+      "phase": "certificate validity, SAN, certificate/key match checked",
+      "source_lines": "77-89",
+      "meaning": "synchronous preflight before dependent CLI"
+    },
+    {
+      "phase": "archive identity and prepared layout checked",
+      "source_lines": "90-248",
+      "meaning": "preparation before run calls"
+    },
+    {
+      "phase": "first supporting version probe",
+      "source_lines": "310",
+      "meaning": "first dependent CLI"
+    },
+    {
+      "phase": "frozen method target",
+      "source_lines": "313",
+      "meaning": "after preflight and version-before"
+    }
+  ],
+  "reviewer": "original_plan_review",
+  "review_result": "executed ordering verified; partial acceptance withheld until public PASS",
+  "clock_limit": "No TLS-preflight monotonic timestamp or per-CLI UTC start was recorded; do not invent cross-clock comparison",
+  "scope": "npm/Bun partial evidence only; pnpm/yarn/vp/brew and full11-input qualification remain open"
+}

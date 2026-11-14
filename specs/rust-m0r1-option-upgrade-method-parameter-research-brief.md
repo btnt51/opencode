@@ -1,7 +1,7 @@
-# Upgrade method — implementation brief v1.2
+# Upgrade method — implementation brief v1.5
 
 Analyst: `original_plan_contract`. Task `M0.29.r04.upgrade-method-parameters`,
-shared attempt 1/14. Coordinator owns these docs, data and private qualification
+shared attempt 4/14. Coordinator owns these docs, data and private qualification
 operators; no production/test/framework changes. Baseline
 `3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a`.
 
@@ -39,9 +39,9 @@ Manual independent public QA receives only sanitized artifacts and absolute
 allowlist; reviewer also receives private inputs/operator/source mappings.
 Never read the protected native-instructions baseline-observations fixture.
 
-Private operator: `rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/capture-npm-bun1.py`.
+Private operator: `rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/capture-npm-bun3.py`.
 Public outputs under `specs/evidence/rust-m0r1-option-upgrade-method-parameters/`:
-`npm-bun-preparation1.json`, `npm-bun-observations1.json`. Fresh per-case roots
+`npm-bun-preparation3.json`, `npm-bun-observations3.json`. Fresh per-case roots
 `/tmp/m0r1-upgrade-method-<method>-*/home`; own PGID and three separate pipes.
 Target bound 120s, supporting version probes 30s; save actual lifecycle/streams
 before assertions. Snapshot after target before next CLI, then record probe phase.
@@ -50,3 +50,41 @@ all remaining targets; keep partial evidence and clean up independently. Cases a
 an object keyed npm/bun; records object keyed version_before/target/version_after;
 missing executions are `not_run`. Do not fabricate manager-dependent stream bytes.
 No whole-record promotion until all 11 cases are qualified.
+
+## v1.5 correction contract
+
+Attempt1 remains failed and immutable. During the same operation, before the first dependent CLI, verify fresh owned TLS
+certificate validity at capture time, SAN opencode.ai/registry.npmjs.org and
+certificate/key match; retain public certificate identity and match witness without
+key contents. Never replace the historical certificate or disable TLS verification.
+Preparation3 includes all 11 exact frozen input IDs/argv, separate resolved argv
+with offeredVersion9.8.8, and duplicate curl cases. Archive1 reuse requires exact
+hash/tree/B verification. Old TLS failure does not qualify any manager. All other
+v1.2 requirements and first-failure stop rule remain unchanged.
+
+## v1.5 transfer correction
+
+Attempts1/2 remain failed and immutable. Response delivery has a deadline no
+later than start+30s or target deadline120s; handshake/read bounds stay unchanged.
+Record resource identity, intended hash/length, confirmed header/body write counts,
+start/end/deadline, completion and any error phase/class/message. Planned HTTP200
+is not completed delivery; local writes are not client-received bytes. Unknown
+progress on a failing write stays unknown. Complete transfer does not replace
+installed B/hash/version readbacks. No smaller payload, disabled TLS or retry
+inside attempt3. Public method_contract states optional:true, aliases:[m], seven
+choices and declared_default:{kind:none}; retain sourceK provenance separately.
+Expose archive reuse identity, verified tree and B witness directly.
+
+## v1.5 phase clarification and reuse
+
+observations.started_at denotes the whole operation including preparation; it is
+not the first CLI start. TLS preflight must precede the first dependent version
+probe or target within that operation. Certificate validity covers CLI execution.
+Do not compare UTC verification time with monotonic process clocks. Capture3
+remains immutable and is reused without new application executions in attempt4.
+The previous stopped validation interpretation is retained as failed publication,
+not converted into runtime failure. Source-derived ordering is K provenance, not
+a newly observed timestamp. In addition to the two exact package3 JSON paths,
+the public allowlist includes only:
+/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-option-upgrade-method-parameters/source-sequence4.json
+Manual standard readers/hash only; no private source or embedded path following.
