@@ -1,0 +1,252 @@
+{
+  "task": "M0.29.r04.uninstall-keep-config-parameters",
+  "attempt": 2,
+  "brief_version": "v1 with v1.1 integration addenda",
+  "status": "accepted",
+  "accepted": true,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "inputs": {
+    "inventory": {
+      "path": "specs/rust-m0r1-option-def-inventory.json",
+      "sha256": "8767695cd25896152331fe5c2fdf1e5734d274f096eea80cb561e9dde588af1c",
+      "pointer": "",
+      "kind": "identity"
+    },
+    "accepted_uninstall": {
+      "path": "specs/rust-m0r1-uninstall-qualification.json",
+      "sha256": "742a46f3bd9c4f8ce10114980df41bf0f5ae60a2da125872f3e51112dfe6085a",
+      "pointer": "",
+      "kind": "identity"
+    },
+    "public_oracles": {
+      "path": "specs/rust-m0r1-uninstall-public-oracles.json",
+      "sha256": "71402b3e9b6250d81702ac01bce16ecc467e3762c1ae421ad6ba544bee2f1d3a",
+      "pointer": "",
+      "kind": "identity"
+    }
+  },
+  "sources": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "75-100 uninstall booleans keepConfigfalse/aliasc/keepDatafalse/dryRunfalse/force"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Primitive.js",
+      "sha256": "e405f0bc33e7646d7331df43aba1306eb78a8b947661f93416b61f9686411f9b",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "Boolean parsing"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "boolean defaults/aliases"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "canonicalbooleannegation/inlinefalse/baretrue/shortalias"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "showHelp843-853; reject1068-1085"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "InvalidValue rendering 327-336"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "main/exitCode"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/uninstall.ts",
+      "sha256": "1d22a7eed521908454a33797299d65c8bdaec2d3dd71fc52788da866dc6ee570",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "force confirmation bypass;independentConfig/Data keep flags;Cache/State/service/shell/manualbinary effects"
+    },
+    "updater": {
+      "path": "rust/target/v2-baseline/packages/cli/src/services/updater.ts",
+      "sha256": "573d4c9d4d3a26ecd9f4511a2211304552f3cd8c3c5e6d7e270ebd848ecff363",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "170-178,213-214 ownedHOME/.opencode/bin curl method;manualbinary removal"
+    },
+    "documentation": {
+      "path": "rust/target/v2-baseline/packages/web/src/content/docs/cli.mdx",
+      "sha256": "be85062122b551eab4cc24f51545910b874fd98227e4315bd6d8645ef4ab4f2e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "615-630 keep-config/aliasc/force"
+    }
+  },
+  "public_coverage": {
+    "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/coverage-attempt1.json",
+    "sha256": "174ddecc1016c31a62551038b652ebb27020016cdb1d839f2e0ffbdc06c1dbbd",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "canonical_coverage_alias": "specs/rust-m0r1-option-uninstall-keep-config-parameter-public-coverage.json",
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/historical-public1.json",
+    "sha256": "3bc15de1e591e2d2803bd308a65c791134ec1aea56b2dd5d7a39e7dd7dba5222",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/attempt-history1.json",
+    "sha256": "c0c76ecc8bae0b8c4fd82a8b1bc861e7a0275b4a9cb6411c9d97c3c52d047051",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "counts": {
+    "records": 1,
+    "variants": 4,
+    "inputs": 6,
+    "dimensions": 30,
+    "new_Original_calls": 0,
+    "reused_cases": 2,
+    "accepted_promotions": 1
+  },
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:uninstall:param:keepConfig",
+      "parameter_id": "cli:uninstall:param:keepConfig",
+      "verdict": "accepted",
+      "variants": [
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "input_ids": [
+            "remaining:cli:uninstall:param:keepConfig#variant-0:omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "verdict": "accepted",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "input_ids": [
+            "remaining:cli:uninstall:param:keepConfig#variant-1:valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "verdict": "accepted",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "input_ids": [
+            "remaining:cli:uninstall:param:keepConfig#variant-2:true",
+            "remaining:cli:uninstall:param:keepConfig#variant-2:false",
+            "remaining:cli:uninstall:param:keepConfig#variant-2:negated"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3",
+            "/case_contracts/4"
+          ],
+          "verdict": "accepted",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-3",
+          "literal_variant": "declared aliases: c",
+          "input_ids": [
+            "remaining:cli:uninstall:param:keepConfig#variant-3:alias-c"
+          ],
+          "case_pointers": [
+            "/case_contracts/5"
+          ],
+          "verdict": "accepted",
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "review": {
+    "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/review2.json",
+    "sha256": "5981d8cefb72562beb89d56a6e00ff58314608cb63fb50e270d60ada34e2ef4e",
+    "status": "CLEAR"
+  },
+  "scope_limits": [
+    "Trueonlyjointoutcomederivedfromindependentcomponents,notliteralC04/true-onlycapture;keepDatafalse/Sessionnotpreserved.",
+    "C05beforecompiledcurl/Linuxfixturecorrespondence,cleanShellPATH/nosibling;manualrmnotexecuted.",
+    "Nestedstringwitnessesandarray/0pointers retained,norawbytes/digestrecovery or newruntime/globalguarantees."
+  ],
+  "source_evidence_attempt": 1,
+  "finalization_attempt": 2,
+  "current_attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/attempt-history2.json",
+    "sha256": "68e60d3df2ca750e256998b82d42531a365133f2afe2064141535b25f28981c2"
+  },
+  "prior_validation_failure": {
+    "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/public-validation-failed1.json",
+    "sha256": "2ed59294943ed2ac6f092fc3912abef12e42baeb25d350c8d88e6d756d2be9e6"
+  },
+  "acceptance_attempt": 2,
+  "public_validation": {
+    "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/public-validation2.json",
+    "sha256": "0ebd4ad1acdd63ddd29d54bd02a3614f2cd849b7faad87506a7b500fac19b586"
+  },
+  "final_review_path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/final-review2.json",
+  "promotion": {
+    "before": {
+      "matrix": {
+        "path": "specs/rust-m0r1-cli-profile-matrix.json",
+        "sha256": "bad0e623d08e28fd508650f055765c8338054329133715b732e272d70ea682a2",
+        "pointer": "",
+        "kind": "identity"
+      },
+      "ledger": {
+        "path": "specs/fixtures/rust-m0r1-option-rules/ledger.json",
+        "sha256": "5d6620dab6b6f18e470241d73ced7fbea719220329851fc908fc7a2af12a01f5",
+        "pointer": "",
+        "kind": "identity"
+      }
+    },
+    "matrix_after_sha256": "53abb0a99c076a0e750ce7c620acf542d4c40e2c46c87e5d41f840fdae6ec4dd",
+    "ledger_after_sha256": "1328357dc327212cb96bdb3620a8ec270e66eff058dd8020e624e04681d3fa33",
+    "scope": "Exactly1keepConfig4variants6inputs30dims;0newcalls;true joint K independent branches + C04 Config retention/C05 Data removal N, not literal true-only execution. No wholeCLI/profile/Rust/parent acceptance."
+  }
+}

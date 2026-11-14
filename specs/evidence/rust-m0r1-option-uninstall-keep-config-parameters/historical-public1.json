@@ -1,0 +1,1048 @@
+{
+  "task": "M0.29.r04.uninstall-keep-config-parameters",
+  "attempt": 1,
+  "accepted_qualification": {
+    "path": "specs/rust-m0r1-uninstall-qualification.json",
+    "sha256": "742a46f3bd9c4f8ce10114980df41bf0f5ae60a2da125872f3e51112dfe6085a",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "qualified_task": "M0.22",
+  "qualified_run": "m0r1-uninstall-v103-r2",
+  "public_oracles": {
+    "path": "specs/rust-m0r1-uninstall-public-oracles.json",
+    "sha256": "71402b3e9b6250d81702ac01bce16ecc467e3762c1ae421ad6ba544bee2f1d3a",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "archive": {
+    "path": "specs/evidence/rust-m0r1-uninstall/public-observations.tar.gz",
+    "sha256": "59e0748ba732a25d60c1d910162c6d8637a17e08cbbe9cc28491b400078b2923",
+    "pointer": "",
+    "kind": "opaque_source_bearing_archive"
+  },
+  "manifest": {
+    "path": "specs/evidence/rust-m0r1-uninstall/manifest.json",
+    "sha256": "3702db90df036445cb22a819f512b71edfe23326bfaf65816186352daccd8edc",
+    "pointer": "",
+    "kind": "opaque_private_manifest"
+  },
+  "archive_members": {
+    "observations/uninstall-public-evidence.json": {
+      "path": "m0r1-uninstall-v103-r2/public-projections/observations/uninstall-public-evidence.json",
+      "sha256": "1a7b8326edb2331539f8e0a7678c297278721f11dbaaba0f78c2595dcaf9377c",
+      "public_bytes": 239082,
+      "original_private_record": {
+        "path": "rust/target/qualification/m0r1-uninstall-v103-r2/observations/uninstall-public-evidence.json",
+        "sha256": "a9103628268a386cd2cf5d08702751ee09563640489da45f75ea7d084ce77c07",
+        "pointer": "",
+        "kind": "opaque_private_record_identity"
+      },
+      "original_private_bytes": 160745
+    },
+    "coordinator-capture-audit.json": {
+      "path": "m0r1-uninstall-v103-r2/public-projections/coordinator-capture-audit.json",
+      "sha256": "1fd68f57324970c1fa22e7180db4391665a75e3258da13652a3bda0c83d5f887",
+      "public_bytes": 2654,
+      "original_private_record": {
+        "path": "rust/target/qualification/m0r1-uninstall-v103-r2/coordinator-capture-audit.json",
+        "sha256": "967b0cba93ef3a7e31b70f18482a76afd884e15dd5ee96bb8898e72b996e6d50",
+        "pointer": "",
+        "kind": "opaque_private_record_identity"
+      },
+      "original_private_bytes": 1446
+    }
+  },
+  "cases": {
+    "UNINSTALL-C04": {
+      "qualification_case_pointer": "/cases/3",
+      "argv_tail": [
+        "uninstall",
+        "--force",
+        "--keep-data",
+        "--keep-config"
+      ],
+      "historical_keepConfig": true,
+      "historical_keepData": true,
+      "profile": "main",
+      "method": "curl",
+      "compiled_version": "A9.8.7",
+      "result_pointer": "/uninstall/cli_calls/3/result",
+      "result": {
+        "exit": 0,
+        "signal": null,
+        "reaped": true,
+        "timed_out": false,
+        "interactive": false,
+        "stdout_witness": {
+          "private_string_bytes": 1217,
+          "sha256": "8cec551c54302ece0087b70d3f62c017f1e45990de5a24dcbe1cb3ac304dfdb8",
+          "empty": false
+        },
+        "stderr_witness": {
+          "private_string_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "empty": true
+        },
+        "completed_monotonic": 356211.868101178
+      },
+      "normalized_stdout": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode (keeping)\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode (keeping)\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Shell PATH: <PROFILE>/home/.bashrc\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Cache\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+      "normalization_source": {
+        "path": "specs/rust-m0r1-uninstall-public-oracles.json",
+        "sha256": "71402b3e9b6250d81702ac01bce16ecc467e3762c1ae421ad6ba544bee2f1d3a",
+        "pointer": "/normalization",
+        "kind": "public_output_normalization_contract"
+      },
+      "before_archive_pointer": "/uninstall/UNINSTALL-C04-before",
+      "after_archive_pointer": "/uninstall/UNINSTALL-C04-after",
+      "before": [
+        {
+          "bashrc": {
+            "private_string_bytes": 216,
+            "sha256": "d574fe26e7af72deef2e20471fe77e1cd74aadfeec01cc98cb81e5c39ee348cc",
+            "empty": false
+          },
+          "bashrc_path": {
+            "private_string_bytes": 59,
+            "sha256": "bd987d2a5c84a9c1dd596422a19511a5500155e84a9394099739a5aa24b5431a",
+            "empty": false
+          },
+          "binaries": {
+            "opencode": {
+              "executable": true,
+              "exists": true,
+              "is_file": true,
+              "is_symlink": false,
+              "mode": {
+                "private_string_bytes": 5,
+                "sha256": "67120e90ce51f2655f189c2c2dec546d781742d741b5c8287fd99af497a9850d",
+                "empty": false
+              },
+              "sha256": {
+                "private_string_bytes": 64,
+                "sha256": "a4f88b2c8954c04f642fea2c940299b12447a9154e2447a20b57e703712357cc",
+                "empty": false
+              }
+            },
+            "opencode2": {
+              "executable": false,
+              "exists": false,
+              "is_file": false,
+              "is_symlink": false,
+              "mode": null,
+              "sha256": null
+            }
+          },
+          "binary_paths": {
+            "opencode": {
+              "private_string_bytes": 74,
+              "sha256": "9b284182f8599f749dd9f9238b00b7b9a9f33404da6f919cb0d7e696acaf8979",
+              "empty": false
+            },
+            "opencode2": {
+              "private_string_bytes": 75,
+              "sha256": "085d85a63f5ecaa105d210f13c774af87d4c9d981fea046db775a8064b34d43c",
+              "empty": false
+            }
+          },
+          "unrelated_sentinel": {
+            "private_string_bytes": 38,
+            "sha256": "fa17b3ed6037615ddaa401d27bebed96529d1b853c6caf3fc18c13e788fc9240",
+            "empty": false
+          },
+          "xdg-cache": {
+            "appdir_exists": true,
+            "appdir_path": {
+              "private_string_bytes": 65,
+              "sha256": "12dcc64a702331f216ac29203033feb1df6ad21409efbcfc8dcd5fdfffa613fb",
+              "empty": false
+            },
+            "config": null,
+            "config_path": {
+              "private_string_bytes": 79,
+              "sha256": "79d4dd46dfaa33b618dcbccb14e18bff7b23a5e10e66725bdc66f51df92cb647",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 72,
+              "sha256": "5e909cf469da752fca964efa76e7fead2c407e2e999bfd062772bb00fa81024d",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 81,
+              "sha256": "ffc50247c2f449bf7715050a6ddb6c99df7ee4ab2105f5af406d93777528cb4b",
+              "empty": false
+            },
+            "marker": {
+              "private_string_bytes": 34,
+              "sha256": "c9161a562790f4a39ab90bd58738d753fa7fbe2e12205914b12768ef427d2ba5",
+              "empty": false
+            },
+            "marker_path": {
+              "private_string_bytes": 76,
+              "sha256": "b77c0b0c76e1ea8b294b21799ae2c6c14036de70fb837c9e4606aa7be795bbad",
+              "empty": false
+            }
+          },
+          "xdg-config": {
+            "appdir_exists": true,
+            "appdir_path": {
+              "private_string_bytes": 66,
+              "sha256": "052cd35b15feb1367bda89b8d6a8c90f927c712ffde042f17b58e5adf2a54d29",
+              "empty": false
+            },
+            "config": {
+              "private_string_bytes": 6,
+              "sha256": "1cd677029a097dde11515d27a303d37d81db893fefa7d3567dce17774814371a",
+              "empty": false
+            },
+            "config_path": {
+              "private_string_bytes": 80,
+              "sha256": "7fcfc885d19d6fb1642f1390db47d166b1c82cc5388cc061d9bba98ed0a82387",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 73,
+              "sha256": "1c228b317bc5bbeddbc28f01d6e95f05320c50fea7472cd6ff05af8e180043ca",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 82,
+              "sha256": "04d87b2414f76a3a67fe7fc4c131e7d4c73b4a18d039a40f6dfe7ada2a77053a",
+              "empty": false
+            },
+            "marker": {
+              "private_string_bytes": 34,
+              "sha256": "c9161a562790f4a39ab90bd58738d753fa7fbe2e12205914b12768ef427d2ba5",
+              "empty": false
+            },
+            "marker_path": {
+              "private_string_bytes": 77,
+              "sha256": "4ef4878d24e1ed7bf7b05dd2b401cfc600383dd74870ed7fc6d272637b0d8cec",
+              "empty": false
+            }
+          },
+          "xdg-data": {
+            "appdir_exists": true,
+            "appdir_path": {
+              "private_string_bytes": 64,
+              "sha256": "c5e558e55741f972f8ddd38430678ac4665cf0bbe2fc743b13efed06a1971e5a",
+              "empty": false
+            },
+            "config": null,
+            "config_path": {
+              "private_string_bytes": 78,
+              "sha256": "2de9105d4489b36777f5f8585a10459052f17323cbc7cbae6e5c52af95c48134",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 71,
+              "sha256": "b3faa7e109ee90e5a551956f33f33db957da3b057ba50d166257050f729121ea",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 80,
+              "sha256": "fd44618d1894aa292c739bb19ae9643c2f160797b5d4bb0c34b1d8ad23a34f04",
+              "empty": false
+            },
+            "marker": {
+              "private_string_bytes": 34,
+              "sha256": "c9161a562790f4a39ab90bd58738d753fa7fbe2e12205914b12768ef427d2ba5",
+              "empty": false
+            },
+            "marker_path": {
+              "private_string_bytes": 75,
+              "sha256": "237a753948e29daa02835d93c84f8b431babecb6f406f8a48c96dbe21efec4cb",
+              "empty": false
+            }
+          },
+          "xdg-state": {
+            "appdir_exists": true,
+            "appdir_path": {
+              "private_string_bytes": 65,
+              "sha256": "9ccc65d2f3f8a6cdef9b46c02ecdcdd08862cd35b4fb1d71ad8c0b7f2968a6a9",
+              "empty": false
+            },
+            "config": null,
+            "config_path": {
+              "private_string_bytes": 79,
+              "sha256": "5898d72b2e46b3aaa4aec72e8afd49796a90eea8d915601df5e7d013d5c350c9",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 72,
+              "sha256": "c8e766fcb7c2a7cfd0f1918f8b9920139646d4d178281442fe17182a26aec5e8",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 81,
+              "sha256": "9a2179d9fba95ef3397e8142fe5e9707f768c64c13315deb5f8c0def9379af1d",
+              "empty": false
+            },
+            "marker": {
+              "private_string_bytes": 34,
+              "sha256": "c9161a562790f4a39ab90bd58738d753fa7fbe2e12205914b12768ef427d2ba5",
+              "empty": false
+            },
+            "marker_path": {
+              "private_string_bytes": 76,
+              "sha256": "f40fdc1f072569742e16cb2251d4cea6f0fa691453089348802d0ecd6e8b047a",
+              "empty": false
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "bashrc": {
+            "private_string_bytes": 114,
+            "sha256": "4578f5620331360d60baf7bd4b7bf838ca0519538872e8872992a3589bbbbd47",
+            "empty": false
+          },
+          "bashrc_path": {
+            "private_string_bytes": 59,
+            "sha256": "bd987d2a5c84a9c1dd596422a19511a5500155e84a9394099739a5aa24b5431a",
+            "empty": false
+          },
+          "binaries": {
+            "opencode": {
+              "executable": true,
+              "exists": true,
+              "is_file": true,
+              "is_symlink": false,
+              "mode": {
+                "private_string_bytes": 5,
+                "sha256": "67120e90ce51f2655f189c2c2dec546d781742d741b5c8287fd99af497a9850d",
+                "empty": false
+              },
+              "sha256": {
+                "private_string_bytes": 64,
+                "sha256": "a4f88b2c8954c04f642fea2c940299b12447a9154e2447a20b57e703712357cc",
+                "empty": false
+              }
+            },
+            "opencode2": {
+              "executable": false,
+              "exists": false,
+              "is_file": false,
+              "is_symlink": false,
+              "mode": null,
+              "sha256": null
+            }
+          },
+          "binary_paths": {
+            "opencode": {
+              "private_string_bytes": 74,
+              "sha256": "9b284182f8599f749dd9f9238b00b7b9a9f33404da6f919cb0d7e696acaf8979",
+              "empty": false
+            },
+            "opencode2": {
+              "private_string_bytes": 75,
+              "sha256": "085d85a63f5ecaa105d210f13c774af87d4c9d981fea046db775a8064b34d43c",
+              "empty": false
+            }
+          },
+          "unrelated_sentinel": {
+            "private_string_bytes": 38,
+            "sha256": "fa17b3ed6037615ddaa401d27bebed96529d1b853c6caf3fc18c13e788fc9240",
+            "empty": false
+          },
+          "xdg-cache": {
+            "appdir_exists": false,
+            "appdir_path": {
+              "private_string_bytes": 65,
+              "sha256": "12dcc64a702331f216ac29203033feb1df6ad21409efbcfc8dcd5fdfffa613fb",
+              "empty": false
+            },
+            "config": null,
+            "config_path": {
+              "private_string_bytes": 79,
+              "sha256": "79d4dd46dfaa33b618dcbccb14e18bff7b23a5e10e66725bdc66f51df92cb647",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 72,
+              "sha256": "5e909cf469da752fca964efa76e7fead2c407e2e999bfd062772bb00fa81024d",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 81,
+              "sha256": "ffc50247c2f449bf7715050a6ddb6c99df7ee4ab2105f5af406d93777528cb4b",
+              "empty": false
+            },
+            "marker": null,
+            "marker_path": {
+              "private_string_bytes": 76,
+              "sha256": "b77c0b0c76e1ea8b294b21799ae2c6c14036de70fb837c9e4606aa7be795bbad",
+              "empty": false
+            }
+          },
+          "xdg-config": {
+            "appdir_exists": true,
+            "appdir_path": {
+              "private_string_bytes": 66,
+              "sha256": "052cd35b15feb1367bda89b8d6a8c90f927c712ffde042f17b58e5adf2a54d29",
+              "empty": false
+            },
+            "config": {
+              "private_string_bytes": 6,
+              "sha256": "1cd677029a097dde11515d27a303d37d81db893fefa7d3567dce17774814371a",
+              "empty": false
+            },
+            "config_path": {
+              "private_string_bytes": 80,
+              "sha256": "7fcfc885d19d6fb1642f1390db47d166b1c82cc5388cc061d9bba98ed0a82387",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 73,
+              "sha256": "1c228b317bc5bbeddbc28f01d6e95f05320c50fea7472cd6ff05af8e180043ca",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 82,
+              "sha256": "04d87b2414f76a3a67fe7fc4c131e7d4c73b4a18d039a40f6dfe7ada2a77053a",
+              "empty": false
+            },
+            "marker": {
+              "private_string_bytes": 34,
+              "sha256": "c9161a562790f4a39ab90bd58738d753fa7fbe2e12205914b12768ef427d2ba5",
+              "empty": false
+            },
+            "marker_path": {
+              "private_string_bytes": 77,
+              "sha256": "4ef4878d24e1ed7bf7b05dd2b401cfc600383dd74870ed7fc6d272637b0d8cec",
+              "empty": false
+            }
+          },
+          "xdg-data": {
+            "appdir_exists": true,
+            "appdir_path": {
+              "private_string_bytes": 64,
+              "sha256": "c5e558e55741f972f8ddd38430678ac4665cf0bbe2fc743b13efed06a1971e5a",
+              "empty": false
+            },
+            "config": null,
+            "config_path": {
+              "private_string_bytes": 78,
+              "sha256": "2de9105d4489b36777f5f8585a10459052f17323cbc7cbae6e5c52af95c48134",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 71,
+              "sha256": "b3faa7e109ee90e5a551956f33f33db957da3b057ba50d166257050f729121ea",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 80,
+              "sha256": "fd44618d1894aa292c739bb19ae9643c2f160797b5d4bb0c34b1d8ad23a34f04",
+              "empty": false
+            },
+            "marker": {
+              "private_string_bytes": 34,
+              "sha256": "c9161a562790f4a39ab90bd58738d753fa7fbe2e12205914b12768ef427d2ba5",
+              "empty": false
+            },
+            "marker_path": {
+              "private_string_bytes": 75,
+              "sha256": "237a753948e29daa02835d93c84f8b431babecb6f406f8a48c96dbe21efec4cb",
+              "empty": false
+            }
+          },
+          "xdg-state": {
+            "appdir_exists": false,
+            "appdir_path": {
+              "private_string_bytes": 65,
+              "sha256": "9ccc65d2f3f8a6cdef9b46c02ecdcdd08862cd35b4fb1d71ad8c0b7f2968a6a9",
+              "empty": false
+            },
+            "config": null,
+            "config_path": {
+              "private_string_bytes": 79,
+              "sha256": "5898d72b2e46b3aaa4aec72e8afd49796a90eea8d915601df5e7d013d5c350c9",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 72,
+              "sha256": "c8e766fcb7c2a7cfd0f1918f8b9920139646d4d178281442fe17182a26aec5e8",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 81,
+              "sha256": "9a2179d9fba95ef3397e8142fe5e9707f768c64c13315deb5f8c0def9379af1d",
+              "empty": false
+            },
+            "marker": null,
+            "marker_path": {
+              "private_string_bytes": 76,
+              "sha256": "f40fdc1f072569742e16cb2251d4cea6f0fa691453089348802d0ecd6e8b047a",
+              "empty": false
+            }
+          }
+        }
+      ],
+      "service_shutdown": {
+        "audit": {
+          "case": 4,
+          "pid": 1140658,
+          "start_identity": {
+            "private_string_bytes": 8,
+            "sha256": "d7f5304a6fb537f9749b1f8a78ef7bef9fa37156390485dc78c8e92ffee22736",
+            "empty": false
+          },
+          "first_observed_nonrunning_seconds_from_command_completion": -0.059458055009599775,
+          "listener_closed_within_seconds": 1.4077020129770972
+        },
+        "witness": {
+          "elapsed_since_completion": 1.4077020129770972,
+          "label": {
+            "private_string_bytes": 9,
+            "sha256": "f4324e75706a6ae94dc64ff3d0415c08167bcf7eba6900e4ba43db1708faa65e",
+            "empty": false
+          },
+          "observations": [
+            {
+              "listener_observed": false,
+              "monotonic": 356213.275794506
+            }
+          ],
+          "pid": 1140658,
+          "shutdown_observed": true
+        },
+        "manual_stop_needed": false,
+        "scope": "ObservedownedPID/listeneronly;no global/exhaustiveprocessguarantee."
+      },
+      "readback_phase": "After target completion, before following CLI; accepted controller/test ordering, no exact snapshot timestamp claimed."
+    },
+    "UNINSTALL-C05": {
+      "qualification_case_pointer": "/cases/4",
+      "argv_tail": [
+        "uninstall",
+        "--force"
+      ],
+      "historical_keepConfig": false,
+      "historical_keepData": false,
+      "profile": "main",
+      "method": "curl",
+      "compiled_version": "A9.8.7",
+      "result_pointer": "/uninstall/cli_calls/4/result",
+      "result": {
+        "exit": 0,
+        "signal": null,
+        "reaped": true,
+        "timed_out": false,
+        "interactive": false,
+        "stdout_witness": {
+          "private_string_bytes": 1160,
+          "sha256": "854bec3833d0563f6eb6e4907d14ded2e3215f534bcdef5847f21bbcb405c3b5",
+          "empty": false
+        },
+        "stderr_witness": {
+          "private_string_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "empty": true
+        },
+        "completed_monotonic": 356219.819841965
+      },
+      "normalized_stdout": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Data\n│\n◇  Removed Cache\n│\n◇  Removed Config\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+      "normalization_source": {
+        "path": "specs/rust-m0r1-uninstall-public-oracles.json",
+        "sha256": "71402b3e9b6250d81702ac01bce16ecc467e3762c1ae421ad6ba544bee2f1d3a",
+        "pointer": "/normalization",
+        "kind": "public_output_normalization_contract"
+      },
+      "before_archive_pointer": "/uninstall/UNINSTALL-C05-before",
+      "after_archive_pointer": "/uninstall/UNINSTALL-C05-after",
+      "before": [
+        {
+          "bashrc": {
+            "private_string_bytes": 114,
+            "sha256": "4578f5620331360d60baf7bd4b7bf838ca0519538872e8872992a3589bbbbd47",
+            "empty": false
+          },
+          "bashrc_path": {
+            "private_string_bytes": 59,
+            "sha256": "bd987d2a5c84a9c1dd596422a19511a5500155e84a9394099739a5aa24b5431a",
+            "empty": false
+          },
+          "binaries": {
+            "opencode": {
+              "executable": true,
+              "exists": true,
+              "is_file": true,
+              "is_symlink": false,
+              "mode": {
+                "private_string_bytes": 5,
+                "sha256": "67120e90ce51f2655f189c2c2dec546d781742d741b5c8287fd99af497a9850d",
+                "empty": false
+              },
+              "sha256": {
+                "private_string_bytes": 64,
+                "sha256": "a4f88b2c8954c04f642fea2c940299b12447a9154e2447a20b57e703712357cc",
+                "empty": false
+              }
+            },
+            "opencode2": {
+              "executable": false,
+              "exists": false,
+              "is_file": false,
+              "is_symlink": false,
+              "mode": null,
+              "sha256": null
+            }
+          },
+          "binary_paths": {
+            "opencode": {
+              "private_string_bytes": 74,
+              "sha256": "9b284182f8599f749dd9f9238b00b7b9a9f33404da6f919cb0d7e696acaf8979",
+              "empty": false
+            },
+            "opencode2": {
+              "private_string_bytes": 75,
+              "sha256": "085d85a63f5ecaa105d210f13c774af87d4c9d981fea046db775a8064b34d43c",
+              "empty": false
+            }
+          },
+          "unrelated_sentinel": {
+            "private_string_bytes": 38,
+            "sha256": "fa17b3ed6037615ddaa401d27bebed96529d1b853c6caf3fc18c13e788fc9240",
+            "empty": false
+          },
+          "xdg-cache": {
+            "appdir_exists": true,
+            "appdir_path": {
+              "private_string_bytes": 65,
+              "sha256": "12dcc64a702331f216ac29203033feb1df6ad21409efbcfc8dcd5fdfffa613fb",
+              "empty": false
+            },
+            "config": null,
+            "config_path": {
+              "private_string_bytes": 79,
+              "sha256": "79d4dd46dfaa33b618dcbccb14e18bff7b23a5e10e66725bdc66f51df92cb647",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 72,
+              "sha256": "5e909cf469da752fca964efa76e7fead2c407e2e999bfd062772bb00fa81024d",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 81,
+              "sha256": "ffc50247c2f449bf7715050a6ddb6c99df7ee4ab2105f5af406d93777528cb4b",
+              "empty": false
+            },
+            "marker": null,
+            "marker_path": {
+              "private_string_bytes": 76,
+              "sha256": "b77c0b0c76e1ea8b294b21799ae2c6c14036de70fb837c9e4606aa7be795bbad",
+              "empty": false
+            }
+          },
+          "xdg-config": {
+            "appdir_exists": true,
+            "appdir_path": {
+              "private_string_bytes": 66,
+              "sha256": "052cd35b15feb1367bda89b8d6a8c90f927c712ffde042f17b58e5adf2a54d29",
+              "empty": false
+            },
+            "config": {
+              "private_string_bytes": 6,
+              "sha256": "1cd677029a097dde11515d27a303d37d81db893fefa7d3567dce17774814371a",
+              "empty": false
+            },
+            "config_path": {
+              "private_string_bytes": 80,
+              "sha256": "7fcfc885d19d6fb1642f1390db47d166b1c82cc5388cc061d9bba98ed0a82387",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 73,
+              "sha256": "1c228b317bc5bbeddbc28f01d6e95f05320c50fea7472cd6ff05af8e180043ca",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 82,
+              "sha256": "04d87b2414f76a3a67fe7fc4c131e7d4c73b4a18d039a40f6dfe7ada2a77053a",
+              "empty": false
+            },
+            "marker": {
+              "private_string_bytes": 34,
+              "sha256": "c9161a562790f4a39ab90bd58738d753fa7fbe2e12205914b12768ef427d2ba5",
+              "empty": false
+            },
+            "marker_path": {
+              "private_string_bytes": 77,
+              "sha256": "4ef4878d24e1ed7bf7b05dd2b401cfc600383dd74870ed7fc6d272637b0d8cec",
+              "empty": false
+            }
+          },
+          "xdg-data": {
+            "appdir_exists": true,
+            "appdir_path": {
+              "private_string_bytes": 64,
+              "sha256": "c5e558e55741f972f8ddd38430678ac4665cf0bbe2fc743b13efed06a1971e5a",
+              "empty": false
+            },
+            "config": null,
+            "config_path": {
+              "private_string_bytes": 78,
+              "sha256": "2de9105d4489b36777f5f8585a10459052f17323cbc7cbae6e5c52af95c48134",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 71,
+              "sha256": "b3faa7e109ee90e5a551956f33f33db957da3b057ba50d166257050f729121ea",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 80,
+              "sha256": "fd44618d1894aa292c739bb19ae9643c2f160797b5d4bb0c34b1d8ad23a34f04",
+              "empty": false
+            },
+            "marker": {
+              "private_string_bytes": 34,
+              "sha256": "c9161a562790f4a39ab90bd58738d753fa7fbe2e12205914b12768ef427d2ba5",
+              "empty": false
+            },
+            "marker_path": {
+              "private_string_bytes": 75,
+              "sha256": "237a753948e29daa02835d93c84f8b431babecb6f406f8a48c96dbe21efec4cb",
+              "empty": false
+            }
+          },
+          "xdg-state": {
+            "appdir_exists": true,
+            "appdir_path": {
+              "private_string_bytes": 65,
+              "sha256": "9ccc65d2f3f8a6cdef9b46c02ecdcdd08862cd35b4fb1d71ad8c0b7f2968a6a9",
+              "empty": false
+            },
+            "config": null,
+            "config_path": {
+              "private_string_bytes": 79,
+              "sha256": "5898d72b2e46b3aaa4aec72e8afd49796a90eea8d915601df5e7d013d5c350c9",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 72,
+              "sha256": "c8e766fcb7c2a7cfd0f1918f8b9920139646d4d178281442fe17182a26aec5e8",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 81,
+              "sha256": "9a2179d9fba95ef3397e8142fe5e9707f768c64c13315deb5f8c0def9379af1d",
+              "empty": false
+            },
+            "marker": null,
+            "marker_path": {
+              "private_string_bytes": 76,
+              "sha256": "f40fdc1f072569742e16cb2251d4cea6f0fa691453089348802d0ecd6e8b047a",
+              "empty": false
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "bashrc": {
+            "private_string_bytes": 114,
+            "sha256": "4578f5620331360d60baf7bd4b7bf838ca0519538872e8872992a3589bbbbd47",
+            "empty": false
+          },
+          "bashrc_path": {
+            "private_string_bytes": 59,
+            "sha256": "bd987d2a5c84a9c1dd596422a19511a5500155e84a9394099739a5aa24b5431a",
+            "empty": false
+          },
+          "binaries": {
+            "opencode": {
+              "executable": true,
+              "exists": true,
+              "is_file": true,
+              "is_symlink": false,
+              "mode": {
+                "private_string_bytes": 5,
+                "sha256": "67120e90ce51f2655f189c2c2dec546d781742d741b5c8287fd99af497a9850d",
+                "empty": false
+              },
+              "sha256": {
+                "private_string_bytes": 64,
+                "sha256": "a4f88b2c8954c04f642fea2c940299b12447a9154e2447a20b57e703712357cc",
+                "empty": false
+              }
+            },
+            "opencode2": {
+              "executable": false,
+              "exists": false,
+              "is_file": false,
+              "is_symlink": false,
+              "mode": null,
+              "sha256": null
+            }
+          },
+          "binary_paths": {
+            "opencode": {
+              "private_string_bytes": 74,
+              "sha256": "9b284182f8599f749dd9f9238b00b7b9a9f33404da6f919cb0d7e696acaf8979",
+              "empty": false
+            },
+            "opencode2": {
+              "private_string_bytes": 75,
+              "sha256": "085d85a63f5ecaa105d210f13c774af87d4c9d981fea046db775a8064b34d43c",
+              "empty": false
+            }
+          },
+          "unrelated_sentinel": {
+            "private_string_bytes": 38,
+            "sha256": "fa17b3ed6037615ddaa401d27bebed96529d1b853c6caf3fc18c13e788fc9240",
+            "empty": false
+          },
+          "xdg-cache": {
+            "appdir_exists": false,
+            "appdir_path": {
+              "private_string_bytes": 65,
+              "sha256": "12dcc64a702331f216ac29203033feb1df6ad21409efbcfc8dcd5fdfffa613fb",
+              "empty": false
+            },
+            "config": null,
+            "config_path": {
+              "private_string_bytes": 79,
+              "sha256": "79d4dd46dfaa33b618dcbccb14e18bff7b23a5e10e66725bdc66f51df92cb647",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 72,
+              "sha256": "5e909cf469da752fca964efa76e7fead2c407e2e999bfd062772bb00fa81024d",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 81,
+              "sha256": "ffc50247c2f449bf7715050a6ddb6c99df7ee4ab2105f5af406d93777528cb4b",
+              "empty": false
+            },
+            "marker": null,
+            "marker_path": {
+              "private_string_bytes": 76,
+              "sha256": "b77c0b0c76e1ea8b294b21799ae2c6c14036de70fb837c9e4606aa7be795bbad",
+              "empty": false
+            }
+          },
+          "xdg-config": {
+            "appdir_exists": false,
+            "appdir_path": {
+              "private_string_bytes": 66,
+              "sha256": "052cd35b15feb1367bda89b8d6a8c90f927c712ffde042f17b58e5adf2a54d29",
+              "empty": false
+            },
+            "config": null,
+            "config_path": {
+              "private_string_bytes": 80,
+              "sha256": "7fcfc885d19d6fb1642f1390db47d166b1c82cc5388cc061d9bba98ed0a82387",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 73,
+              "sha256": "1c228b317bc5bbeddbc28f01d6e95f05320c50fea7472cd6ff05af8e180043ca",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 82,
+              "sha256": "04d87b2414f76a3a67fe7fc4c131e7d4c73b4a18d039a40f6dfe7ada2a77053a",
+              "empty": false
+            },
+            "marker": null,
+            "marker_path": {
+              "private_string_bytes": 77,
+              "sha256": "4ef4878d24e1ed7bf7b05dd2b401cfc600383dd74870ed7fc6d272637b0d8cec",
+              "empty": false
+            }
+          },
+          "xdg-data": {
+            "appdir_exists": false,
+            "appdir_path": {
+              "private_string_bytes": 64,
+              "sha256": "c5e558e55741f972f8ddd38430678ac4665cf0bbe2fc743b13efed06a1971e5a",
+              "empty": false
+            },
+            "config": null,
+            "config_path": {
+              "private_string_bytes": 78,
+              "sha256": "2de9105d4489b36777f5f8585a10459052f17323cbc7cbae6e5c52af95c48134",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 71,
+              "sha256": "b3faa7e109ee90e5a551956f33f33db957da3b057ba50d166257050f729121ea",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 80,
+              "sha256": "fd44618d1894aa292c739bb19ae9643c2f160797b5d4bb0c34b1d8ad23a34f04",
+              "empty": false
+            },
+            "marker": null,
+            "marker_path": {
+              "private_string_bytes": 75,
+              "sha256": "237a753948e29daa02835d93c84f8b431babecb6f406f8a48c96dbe21efec4cb",
+              "empty": false
+            }
+          },
+          "xdg-state": {
+            "appdir_exists": false,
+            "appdir_path": {
+              "private_string_bytes": 65,
+              "sha256": "9ccc65d2f3f8a6cdef9b46c02ecdcdd08862cd35b4fb1d71ad8c0b7f2968a6a9",
+              "empty": false
+            },
+            "config": null,
+            "config_path": {
+              "private_string_bytes": 79,
+              "sha256": "5898d72b2e46b3aaa4aec72e8afd49796a90eea8d915601df5e7d013d5c350c9",
+              "empty": false
+            },
+            "locked_dir_exists": false,
+            "locked_dir_mode": null,
+            "locked_dir_path": {
+              "private_string_bytes": 72,
+              "sha256": "c8e766fcb7c2a7cfd0f1918f8b9920139646d4d178281442fe17182a26aec5e8",
+              "empty": false
+            },
+            "locked_sentinel": null,
+            "locked_sentinel_path": {
+              "private_string_bytes": 81,
+              "sha256": "9a2179d9fba95ef3397e8142fe5e9707f768c64c13315deb5f8c0def9379af1d",
+              "empty": false
+            },
+            "marker": null,
+            "marker_path": {
+              "private_string_bytes": 76,
+              "sha256": "f40fdc1f072569742e16cb2251d4cea6f0fa691453089348802d0ecd6e8b047a",
+              "empty": false
+            }
+          }
+        }
+      ],
+      "service_shutdown": {
+        "audit": {
+          "case": 5,
+          "pid": 1140810,
+          "start_identity": {
+            "private_string_bytes": 8,
+            "sha256": "a037149edcb22eae8b4e3df70a33a4b022df06809aca7833f130050bafa9816a",
+            "empty": false
+          },
+          "first_observed_nonrunning_seconds_from_command_completion": 0.001988282019738108,
+          "listener_closed_within_seconds": 1.4069503900245763
+        },
+        "witness": {
+          "elapsed_since_completion": 1.4069503900245763,
+          "label": {
+            "private_string_bytes": 9,
+            "sha256": "895d077d4434a826850f2f49d360641cc6e9ad1a8bb46d9b789a51f0c372db3c",
+            "empty": false
+          },
+          "observations": [
+            {
+              "listener_observed": false,
+              "monotonic": 356221.226784873
+            }
+          ],
+          "pid": 1140810,
+          "shutdown_observed": true
+        },
+        "manual_stop_needed": false,
+        "scope": "ObservedownedPID/listeneronly;no global/exhaustiveprocessguarantee."
+      },
+      "readback_phase": "After target completion, before following CLI; accepted controller/test ordering, no exact snapshot timestamp claimed."
+    }
+  },
+  "stdout_templates": {
+    "false": {
+      "text": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Data\n│\n◇  Removed Cache\n│\n◇  Removed Config\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+      "classification": "accepted_C05_normalized_oracle",
+      "oracle_pointer": "/cases/4/stdout",
+      "raw_recovery_claimed": false
+    },
+    "true": {
+      "text": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode (keeping)\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Data\n│\n◇  Removed Cache\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+      "classification": "derived_K_C05_template_Config_skip_not_literal_capture",
+      "basis": [
+        "C05normalizedstdout",
+        "KConfigskipbranch",
+        "C04Configretentiononly"
+      ],
+      "raw_recovery_claimed": false
+    }
+  },
+  "fixture_correspondence": {
+    "classification": "K_derived_correspondence_to_C05_before",
+    "before_pointer": "/cases/UNINSTALL-C05/before/0",
+    "method": "curl",
+    "platform": "Linux",
+    "compiled_version": "A9.8.7",
+    "binary_owned_home_copy": true,
+    "owned_live_service_before_target": true,
+    "shell_PATH_already_clean": true,
+    "sibling_binary_absent": true,
+    "appdirs_logically_disjoint": true
+  },
+  "audit_summary": {
+    "passed": true,
+    "calls": 8,
+    "helper_cleanup": true,
+    "owned_root_absent": true,
+    "remaining_observed_running": [],
+    "scope": "Accepted capability snapshot audit under outer M0.22 independent qualification; not a new unittest run."
+  },
+  "representation": "Nested private_string_bytes/sha256/empty are opaque private-string witnesses; binary sha256 field is a witness of the reported digest string, not an exposed file hash. No raw-string/file-byte/digest recovery.",
+  "limits": [
+    "C04 retainedDataandConfig;frozentrueonlykeepDatafalsejointoutcomederived,notliteralC04Datadeletion/Sessionpreservation.",
+    "Copiedcurl/Linuxscopeonly,manualrmprintednotexecuted;rawbefore/afterarraysandepochseparate.",
+    "ConfigcurrentexpectedpreservationusesC05-beforewitnessesplusC04retentionNandKbranchindependence;no newmutation/processaudit."
+  ]
+}
