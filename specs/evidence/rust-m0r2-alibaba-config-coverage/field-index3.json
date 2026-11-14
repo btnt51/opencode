@@ -1,0 +1,715 @@
+{
+  "task": "M0.32.r01.provider-alibaba.config-coverage",
+  "attempt": 3,
+  "domains": [
+    {
+      "domain": "Config",
+      "fields": [
+        "region",
+        "workspaceID",
+        "baseURL",
+        "apiKey",
+        "auth",
+        "headers",
+        "generation",
+        "providerOptions",
+        "http"
+      ],
+      "accepted_declaration": {
+        "artifact": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/869",
+        "id": "decl:ai:providers/alibaba#Config"
+      },
+      "public_members": [
+        {
+          "name": "baseURL",
+          "target": "decl:ai:providers/alibaba#Location.baseURL",
+          "kind": "type_member"
+        },
+        {
+          "name": "region",
+          "target": "decl:ai:providers/alibaba#Location.region",
+          "kind": "type_member"
+        },
+        {
+          "name": "workspaceID",
+          "target": "decl:ai:providers/alibaba#Location.workspaceID",
+          "kind": "type_member"
+        },
+        {
+          "name": "headers",
+          "target": "decl:ai:route/client#RouteDefaultsInput.headers",
+          "kind": "type_member"
+        },
+        {
+          "name": "generation",
+          "target": "decl:ai:route/client#RouteDefaultsInput.generation",
+          "kind": "type_member"
+        },
+        {
+          "name": "http",
+          "target": "decl:ai:route/client#RouteDefaultsInput.http",
+          "kind": "type_member"
+        },
+        {
+          "name": "auth",
+          "target": "decl:ai:route/auth-options#AuthOverride.auth",
+          "kind": "type_member"
+        },
+        {
+          "name": "apiKey",
+          "target": "decl:ai:route/auth-options#AuthOverride.apiKey",
+          "kind": "type_member"
+        },
+        {
+          "name": "providerOptions",
+          "target": "decl:ai:providers/alibaba#Config.providerOptions",
+          "kind": "type_member"
+        }
+      ],
+      "field_dispositions": {
+        "region": "placement/API base selection",
+        "workspaceID": "placement/API base selection",
+        "baseURL": "placement/API base selection",
+        "apiKey": "lazy auth selection; credential discovery/application owned by M0.32.r02-r04",
+        "auth": "lazy auth selection; credential discovery/application owned by M0.32.r02-r04",
+        "headers": "route defaults or flat Settings dispatch",
+        "generation": "route defaults or flat Settings dispatch",
+        "providerOptions": "route defaults or flat Settings dispatch",
+        "http": "route defaults or flat Settings dispatch"
+      }
+    },
+    {
+      "domain": "Defaults",
+      "fields": [
+        "headers",
+        "generation",
+        "providerOptions",
+        "http"
+      ],
+      "accepted_declaration": {
+        "artifact": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/1282",
+        "id": "decl:ai:route/client#RouteDefaultsInput"
+      },
+      "public_members": [
+        {
+          "name": "headers",
+          "target": "decl:ai:route/client#RouteDefaultsInput.headers",
+          "kind": "type_member"
+        },
+        {
+          "name": "generation",
+          "target": "decl:ai:route/client#RouteDefaultsInput.generation",
+          "kind": "type_member"
+        },
+        {
+          "name": "providerOptions",
+          "target": "decl:ai:route/client#RouteDefaultsInput.providerOptions",
+          "kind": "type_member"
+        },
+        {
+          "name": "http",
+          "target": "decl:ai:route/client#RouteDefaultsInput.http",
+          "kind": "type_member"
+        }
+      ],
+      "field_dispositions": {
+        "headers": "route-default normalization/merge; request serialization owned by M0.33",
+        "generation": "route-default normalization/merge; request serialization owned by M0.33",
+        "providerOptions": "route-default normalization/merge; request serialization owned by M0.33",
+        "http": "route-default normalization/merge; request serialization owned by M0.33"
+      }
+    },
+    {
+      "domain": "GenerationOptions",
+      "fields": [
+        "maxTokens",
+        "temperature",
+        "topP",
+        "topK",
+        "frequencyPenalty",
+        "presencePenalty",
+        "seed",
+        "stop"
+      ],
+      "accepted_declaration": {
+        "artifact": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/173",
+        "id": "decl:ai:schema/options#GenerationOptions"
+      },
+      "public_members": [
+        {
+          "name": "stop",
+          "target": "decl:ai:schema/options#GenerationOptions.stop",
+          "kind": "type_member"
+        },
+        {
+          "name": "temperature",
+          "target": "decl:ai:schema/options#GenerationOptions.temperature",
+          "kind": "type_member"
+        },
+        {
+          "name": "maxTokens",
+          "target": "decl:ai:schema/options#GenerationOptions.maxTokens",
+          "kind": "type_member"
+        },
+        {
+          "name": "topP",
+          "target": "decl:ai:schema/options#GenerationOptions.topP",
+          "kind": "type_member"
+        },
+        {
+          "name": "topK",
+          "target": "decl:ai:schema/options#GenerationOptions.topK",
+          "kind": "type_member"
+        },
+        {
+          "name": "frequencyPenalty",
+          "target": "decl:ai:schema/options#GenerationOptions.frequencyPenalty",
+          "kind": "type_member"
+        },
+        {
+          "name": "presencePenalty",
+          "target": "decl:ai:schema/options#GenerationOptions.presencePenalty",
+          "kind": "type_member"
+        },
+        {
+          "name": "seed",
+          "target": "decl:ai:schema/options#GenerationOptions.seed",
+          "kind": "type_member"
+        }
+      ],
+      "field_dispositions": {
+        "maxTokens": "route-default normalization/merge; request serialization owned by M0.33",
+        "temperature": "route-default normalization/merge; request serialization owned by M0.33",
+        "topP": "route-default normalization/merge; request serialization owned by M0.33",
+        "topK": "route-default normalization/merge; request serialization owned by M0.33",
+        "frequencyPenalty": "route-default normalization/merge; request serialization owned by M0.33",
+        "presencePenalty": "route-default normalization/merge; request serialization owned by M0.33",
+        "seed": "route-default normalization/merge; request serialization owned by M0.33",
+        "stop": "route-default normalization/merge; request serialization owned by M0.33"
+      }
+    },
+    {
+      "domain": "HttpOptions",
+      "fields": [
+        "body",
+        "headers",
+        "query"
+      ],
+      "accepted_declaration": {
+        "artifact": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/171",
+        "id": "decl:ai:schema/options#HttpOptions"
+      },
+      "public_members": [
+        {
+          "name": "headers",
+          "target": "decl:ai:schema/options#HttpOptions.headers",
+          "kind": "type_member"
+        },
+        {
+          "name": "body",
+          "target": "decl:ai:schema/options#HttpOptions.body",
+          "kind": "type_member"
+        },
+        {
+          "name": "query",
+          "target": "decl:ai:schema/options#HttpOptions.query",
+          "kind": "type_member"
+        }
+      ],
+      "field_dispositions": {
+        "body": "route-default normalization/merge; request serialization owned by M0.33",
+        "headers": "route-default normalization/merge; request serialization owned by M0.33",
+        "query": "route-default normalization/merge; request serialization owned by M0.33"
+      }
+    },
+    {
+      "domain": "Settings connections",
+      "fields": [
+        "region",
+        "workspaceID",
+        "baseURL",
+        "apiKey",
+        "headers",
+        "body"
+      ],
+      "accepted_declaration": {
+        "artifact": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/870",
+        "id": "decl:ai:providers/alibaba#Settings"
+      },
+      "public_members": [
+        {
+          "name": "baseURL",
+          "target": "decl:ai:providers/alibaba#Location.baseURL",
+          "kind": "type_member"
+        },
+        {
+          "name": "region",
+          "target": "decl:ai:providers/alibaba#Location.region",
+          "kind": "type_member"
+        },
+        {
+          "name": "workspaceID",
+          "target": "decl:ai:providers/alibaba#Location.workspaceID",
+          "kind": "type_member"
+        },
+        {
+          "name": "headers",
+          "target": "decl:ai:provider-package#Settings.headers",
+          "kind": "type_member"
+        },
+        {
+          "name": "body",
+          "target": "decl:ai:provider-package#Settings.body",
+          "kind": "type_member"
+        },
+        {
+          "name": "apiKey",
+          "target": "decl:ai:providers/alibaba#Settings.apiKey",
+          "kind": "type_member"
+        }
+      ],
+      "field_dispositions": {
+        "region": "placement/API base selection",
+        "workspaceID": "placement/API base selection",
+        "baseURL": "placement/API base selection",
+        "apiKey": "lazy auth selection; credential discovery/application owned by M0.32.r02-r04",
+        "headers": "route defaults or flat Settings dispatch",
+        "body": "route defaults or flat Settings dispatch"
+      }
+    },
+    {
+      "domain": "Chat options",
+      "fields": [
+        "reasoningEffort",
+        "enableThinking",
+        "thinkingBudget",
+        "preserveThinking",
+        "clearThinking",
+        "thinking",
+        "toolStream",
+        "parallelToolCalls",
+        "repetitionPenalty",
+        "responseFormat",
+        "enableSearch",
+        "searchOptions"
+      ],
+      "accepted_declaration": {
+        "artifact": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/312",
+        "id": "decl:ai:protocols/alibaba-chat#OptionsInput"
+      },
+      "public_members": [
+        {
+          "name": "reasoningEffort",
+          "target": "decl:ai:protocols/alibaba-chat#Options.reasoningEffort",
+          "kind": "type_member"
+        },
+        {
+          "name": "parallelToolCalls",
+          "target": "decl:ai:protocols/alibaba-chat#Options.parallelToolCalls",
+          "kind": "type_member"
+        },
+        {
+          "name": "thinkingBudget",
+          "target": "decl:ai:protocols/alibaba-chat#Options.thinkingBudget",
+          "kind": "type_member"
+        },
+        {
+          "name": "thinking",
+          "target": "decl:ai:protocols/alibaba-chat#Options.thinking",
+          "kind": "type_member"
+        },
+        {
+          "name": "enableThinking",
+          "target": "decl:ai:protocols/alibaba-chat#Options.enableThinking",
+          "kind": "type_member"
+        },
+        {
+          "name": "preserveThinking",
+          "target": "decl:ai:protocols/alibaba-chat#Options.preserveThinking",
+          "kind": "type_member"
+        },
+        {
+          "name": "clearThinking",
+          "target": "decl:ai:protocols/alibaba-chat#Options.clearThinking",
+          "kind": "type_member"
+        },
+        {
+          "name": "toolStream",
+          "target": "decl:ai:protocols/alibaba-chat#Options.toolStream",
+          "kind": "type_member"
+        },
+        {
+          "name": "repetitionPenalty",
+          "target": "decl:ai:protocols/alibaba-chat#Options.repetitionPenalty",
+          "kind": "type_member"
+        },
+        {
+          "name": "responseFormat",
+          "target": "decl:ai:protocols/alibaba-chat#Options.responseFormat",
+          "kind": "type_member"
+        },
+        {
+          "name": "enableSearch",
+          "target": "decl:ai:protocols/alibaba-chat#Options.enableSearch",
+          "kind": "type_member"
+        },
+        {
+          "name": "searchOptions",
+          "target": "decl:ai:protocols/alibaba-chat#Options.searchOptions",
+          "kind": "type_member"
+        }
+      ],
+      "field_dispositions": {
+        "reasoningEffort": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "enableThinking": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "thinkingBudget": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "preserveThinking": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "clearThinking": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "thinking": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "toolStream": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "parallelToolCalls": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "repetitionPenalty": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "responseFormat": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "enableSearch": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "searchOptions": "declared option; forwarding only, lowering/validation owned by M0.33"
+      }
+    },
+    {
+      "domain": "Messages options",
+      "fields": [
+        "effort",
+        "thinking",
+        "outputConfig"
+      ],
+      "accepted_declaration": {
+        "artifact": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/316",
+        "id": "decl:ai:protocols/alibaba-messages#OptionsInput"
+      },
+      "public_members": [
+        {
+          "name": "thinking",
+          "target": "decl:ai:protocols/alibaba-messages#Options.thinking",
+          "kind": "type_member"
+        },
+        {
+          "name": "effort",
+          "target": "decl:ai:protocols/alibaba-messages#Options.effort",
+          "kind": "type_member"
+        },
+        {
+          "name": "outputConfig",
+          "target": "decl:ai:protocols/anthropic-messages#Options.outputConfig",
+          "kind": "type_member"
+        }
+      ],
+      "field_dispositions": {
+        "effort": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "thinking": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "outputConfig": "declared option; forwarding only, lowering/validation owned by M0.33"
+      }
+    },
+    {
+      "domain": "Responses options",
+      "fields": [
+        "reasoningEffort",
+        "enableThinking",
+        "store",
+        "previousResponseId",
+        "conversation"
+      ],
+      "accepted_declaration": {
+        "artifact": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/319",
+        "id": "decl:ai:protocols/alibaba-responses#OptionsInput"
+      },
+      "public_members": [
+        {
+          "name": "store",
+          "target": "decl:ai:protocols/alibaba-responses#Options.store",
+          "kind": "type_member"
+        },
+        {
+          "name": "reasoningEffort",
+          "target": "decl:ai:protocols/alibaba-responses#Options.reasoningEffort",
+          "kind": "type_member"
+        },
+        {
+          "name": "enableThinking",
+          "target": "decl:ai:protocols/alibaba-responses#Options.enableThinking",
+          "kind": "type_member"
+        },
+        {
+          "name": "previousResponseId",
+          "target": "decl:ai:protocols/alibaba-responses#Options.previousResponseId",
+          "kind": "type_member"
+        },
+        {
+          "name": "conversation",
+          "target": "decl:ai:protocols/alibaba-responses#Options.conversation",
+          "kind": "type_member"
+        }
+      ],
+      "field_dispositions": {
+        "reasoningEffort": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "enableThinking": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "store": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "previousResponseId": "declared option; forwarding only, lowering/validation owned by M0.33",
+        "conversation": "declared option; forwarding only, lowering/validation owned by M0.33"
+      }
+    }
+  ],
+  "nested_public_shapes": {
+    "ReasoningEffort": {
+      "type": "string",
+      "suggested_literals": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "extensible": true
+    },
+    "Chat.thinking": {
+      "optional": true,
+      "fields": {
+        "type": {
+          "required": true,
+          "type": "string",
+          "suggested_literals": [
+            "adaptive",
+            "disabled"
+          ],
+          "extensible": true
+        }
+      },
+      "accepted_reference": {
+        "artifact": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "pointer": "/declarations/2423",
+        "id": "decl:ai:protocols/alibaba-chat#Options.thinking",
+        "type_edges": [
+          {
+            "relation": "public_value_type",
+            "target": "decl:ai:protocols/alibaba-chat#Options.thinking.type"
+          }
+        ]
+      }
+    },
+    "Chat.responseFormat": {
+      "optional": true,
+      "fields": {
+        "type": {
+          "required": true,
+          "type": "string",
+          "suggested_literals": [
+            "text",
+            "json_object",
+            "json_schema"
+          ],
+          "extensible": true
+        },
+        "json_schema": {
+          "optional": true,
+          "type": "Record<string, unknown>"
+        }
+      },
+      "accepted_reference": {
+        "artifact": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "pointer": "/declarations/2429",
+        "id": "decl:ai:protocols/alibaba-chat#Options.responseFormat",
+        "type_edges": [
+          {
+            "relation": "public_value_type",
+            "target": "decl:ai:protocols/alibaba-chat#Options.responseFormat.type"
+          },
+          {
+            "relation": "public_value_type",
+            "target": "decl:ai:protocols/alibaba-chat#Options.responseFormat.json_schema"
+          }
+        ]
+      }
+    },
+    "Chat.searchOptions": {
+      "optional": true,
+      "fields": {
+        "forced_search": "optional boolean",
+        "search_strategy": {
+          "optional": true,
+          "type": "string",
+          "suggested_literals": [
+            "turbo",
+            "max",
+            "agent",
+            "agent_max"
+          ],
+          "extensible": true
+        },
+        "enable_search_extension": "optional boolean"
+      },
+      "accepted_reference": {
+        "artifact": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "pointer": "/declarations/2431",
+        "id": "decl:ai:protocols/alibaba-chat#Options.searchOptions",
+        "type_edges": [
+          {
+            "relation": "public_value_type",
+            "target": "decl:ai:protocols/alibaba-chat#Options.searchOptions.forced_search"
+          },
+          {
+            "relation": "public_value_type",
+            "target": "decl:ai:protocols/alibaba-chat#Options.searchOptions.search_strategy"
+          },
+          {
+            "relation": "public_value_type",
+            "target": "decl:ai:protocols/alibaba-chat#Options.searchOptions.enable_search_extension"
+          }
+        ]
+      }
+    },
+    "Messages.thinking": {
+      "optional": true,
+      "fields": {
+        "type": {
+          "required": true,
+          "type": "string",
+          "suggested_literals": [
+            "enabled",
+            "disabled"
+          ],
+          "extensible": true
+        },
+        "budgetTokens": "optional integer",
+        "budget_tokens": "optional integer"
+      },
+      "accepted_reference": {
+        "artifact": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "pointer": "/declarations/2462",
+        "id": "decl:ai:protocols/alibaba-messages#Options.thinking",
+        "type_edges": [
+          {
+            "relation": "public_value_type",
+            "target": "decl:ai:protocols/alibaba-messages#Options.thinking.type"
+          },
+          {
+            "relation": "public_value_type",
+            "target": "decl:ai:protocols/alibaba-messages#Options.thinking.budgetTokens"
+          },
+          {
+            "relation": "public_value_type",
+            "target": "decl:ai:protocols/alibaba-messages#Options.thinking.budget_tokens"
+          }
+        ]
+      }
+    },
+    "Messages.outputConfig": {
+      "optional": true,
+      "fields": {
+        "effort": "optional string or null",
+        "format": {
+          "optional": true,
+          "nullable": true,
+          "fields": {
+            "type": {
+              "literal": "json_schema",
+              "required": true
+            },
+            "schema": {
+              "type": "Record<string, unknown>",
+              "required": true
+            }
+          }
+        }
+      },
+      "accepted_reference": {
+        "artifact": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "pointer": "/declarations/2476",
+        "id": "decl:ai:protocols/anthropic-messages#Options.outputConfig",
+        "type_edges": [
+          {
+            "relation": "public_value_type",
+            "target": "decl:ai:protocols/anthropic-messages#OutputConfigInput.format"
+          },
+          {
+            "relation": "public_value_type",
+            "target": "decl:ai:protocols/anthropic-messages#OutputConfigInput.effort"
+          }
+        ]
+      }
+    },
+    "GenerationOptions": {
+      "optional_fields": {
+        "maxTokens": "number",
+        "temperature": "number",
+        "topP": "number",
+        "topK": "number",
+        "frequencyPenalty": "number",
+        "presencePenalty": "number",
+        "seed": "number",
+        "stop": "readonly string[]"
+      }
+    },
+    "HttpOptions": {
+      "optional_fields": {
+        "body": "Record<string, unknown>",
+        "headers": "Record<string, string>",
+        "query": "Record<string, string>"
+      }
+    },
+    "Chat.scalar_options": {
+      "reasoningEffort": "ReasoningEffort",
+      "enableThinking": "boolean",
+      "thinkingBudget": "integer",
+      "preserveThinking": "boolean",
+      "clearThinking": "boolean",
+      "toolStream": "boolean",
+      "parallelToolCalls": "boolean",
+      "repetitionPenalty": "number",
+      "enableSearch": "boolean",
+      "all_optional": true
+    },
+    "Messages.scalar_options": {
+      "effort": "ReasoningEffort",
+      "all_optional": true
+    },
+    "Responses.scalar_options": {
+      "reasoningEffort": "ReasoningEffort",
+      "enableThinking": "boolean",
+      "store": "boolean",
+      "previousResponseId": "string",
+      "conversation": "string",
+      "all_optional": true
+    },
+    "Config.constraints": {
+      "at_least_one": [
+        "region",
+        "baseURL"
+      ],
+      "auth_apiKey_mutually_exclusive": true,
+      "apiKey": "optional string | Redacted<string> | Config<string | Redacted<string>>",
+      "auth": "Auth.Definition"
+    },
+    "Settings.open_domain": {
+      "index": "Readonly<Record<string, unknown>>",
+      "semantics": "named field dispatch plus reserved-slot rules; arbitrary keys do not imply supported service options",
+      "apiKey": "optional string"
+    }
+  },
+  "scope": "Public declaration metadata/types only; schema expectation not runtime validation; no function bodies."
+}

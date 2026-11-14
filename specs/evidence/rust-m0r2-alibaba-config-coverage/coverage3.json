@@ -1,0 +1,752 @@
+{
+  "task": "M0.32.r01.provider-alibaba.config-coverage",
+  "attempt": 3,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence_kind": "K_source_contract",
+  "N_observed": false,
+  "groups": [
+    {
+      "id": "REGIONS",
+      "claims": [
+        {
+          "region": "ap-southeast-1",
+          "shared_host": "dashscope-intl.aliyuncs.com"
+        },
+        {
+          "region": "cn-beijing",
+          "shared_host": "dashscope.aliyuncs.com"
+        },
+        {
+          "region": "cn-hongkong",
+          "shared_host": "cn-hongkong.dashscope.aliyuncs.com"
+        },
+        {
+          "region": "us-east-1",
+          "shared_host": "dashscope-us.aliyuncs.com"
+        },
+        {
+          "region": "eu-central-1",
+          "shared_host": null,
+          "requires": "workspaceID or baseURL"
+        },
+        {
+          "region": "ap-northeast-1",
+          "shared_host": null,
+          "requires": "workspaceID or baseURL"
+        }
+      ],
+      "proof": [
+        "packages/ai/README.md:144-155",
+        "packages/ai/src/providers/alibaba.ts:14-48"
+      ],
+      "prior": "default-config,workspace-derived-host"
+    },
+    {
+      "id": "PRESENCE",
+      "claims": [
+        {
+          "class": "URL nonempty",
+          "conditions": "baseURL supplied nonempty string; any region/workspace presence",
+          "projection": "placement guard skipped; exact baseURL used; independent host computation may still occur"
+        },
+        {
+          "class": "URL empty",
+          "input": {
+            "baseURL": ""
+          },
+          "configuration_placement": "permits defined string",
+          "model_error_by_api": {
+            "chat": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "alibaba",
+              "message": "Route.model(alibaba-chat) requires an endpoint baseURL — configure it on the route first"
+            },
+            "messages": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "alibaba",
+              "message": "Route.model(alibaba-messages) requires an endpoint baseURL — configure it on the route first"
+            },
+            "responses": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "alibaba",
+              "message": "Route.model(alibaba-responses) requires an endpoint baseURL — configure it on the route first"
+            }
+          }
+        },
+        {
+          "class": "missing region",
+          "conditions": "baseURL undefined, region undefined, workspace arbitrary",
+          "typing": "missing both location fields is an untyped guard specimen, not valid typed Config",
+          "projection": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "alibaba",
+            "message": "Alibaba requires region or baseURL"
+          }
+        },
+        {
+          "class": "workspace present",
+          "conditions": "baseURL undefined, region defined string, workspaceID defined string (empty permitted)",
+          "host_formula": "{workspaceID}.{region}.maas.aliyuncs.com",
+          "examples": [
+            {
+              "input": {
+                "region": "eu-central-1",
+                "workspaceID": "llm-fixture"
+              },
+              "host": "llm-fixture.eu-central-1.maas.aliyuncs.com"
+            },
+            {
+              "input": {
+                "region": "ap-southeast-1",
+                "workspaceID": ""
+              },
+              "host": ".ap-southeast-1.maas.aliyuncs.com"
+            },
+            {
+              "input": {
+                "region": "",
+                "workspaceID": "llm-fixture"
+              },
+              "host": "llm-fixture..maas.aliyuncs.com"
+            }
+          ],
+          "limits": "nonempty constructed descriptor string is not proof of a valid/usable network endpoint"
+        },
+        {
+          "class": "shared mapped",
+          "conditions": "baseURL/workspaceID undefined, region in four shared mappings",
+          "projection": "mapped host from REGIONS and selected API prefix/path"
+        },
+        {
+          "class": "unmapped or empty region",
+          "conditions": "baseURL/workspaceID undefined, region defined but absent from host map",
+          "examples": [
+            {
+              "input": {
+                "region": "future-region"
+              },
+              "projection": {
+                "class": "ProviderConfigurationError",
+                "_tag": "ProviderConfiguration",
+                "provider": "alibaba",
+                "message": "Alibaba region future-region requires workspaceID or baseURL"
+              }
+            },
+            {
+              "input": {
+                "region": ""
+              },
+              "projection": {
+                "class": "ProviderConfigurationError",
+                "_tag": "ProviderConfiguration",
+                "provider": "alibaba",
+                "message": "Alibaba region  requires workspaceID or baseURL"
+              }
+            }
+          ]
+        }
+      ],
+      "proof": [
+        "packages/ai/src/providers/alibaba.ts:77-94",
+        "packages/ai/src/route/client.ts:127-143,160-162"
+      ],
+      "prior": "missing-location-error,unmapped-region-error,explicit-base-url,base-url-over-region"
+    },
+    {
+      "id": "API",
+      "claims": [
+        {
+          "method": "chat",
+          "alias": "model",
+          "route_id": "alibaba-chat",
+          "prefix": "/compatible-mode/v1",
+          "path": "/chat/completions",
+          "framing": "sse",
+          "factory_compatibility": {
+            "maxTokensField": "max_completion_tokens",
+            "supportsStore": false,
+            "supportsStrictMode": false,
+            "reasoningField": "reasoning_content",
+            "zaiToolStream": false
+          }
+        },
+        {
+          "method": "messages",
+          "route_id": "alibaba-messages",
+          "prefix": "/apps/anthropic/v1",
+          "path": "/messages",
+          "framing": "sse",
+          "declared_header_result": {
+            "anthropic-version": "2023-06-01"
+          },
+          "factory_compatibility": {
+            "requireSignature": false
+          }
+        },
+        {
+          "method": "responses",
+          "route_id": "alibaba-responses",
+          "prefix": "/compatible-mode/v1",
+          "path": "/responses",
+          "framing": "sse",
+          "compatibility_supplied_at_factory_call": false
+        }
+      ],
+      "complete_url_case": {
+        "input": {
+          "baseURL": "https://gateway.example/prefix"
+        },
+        "expected_for_each_api": "exact complete baseURL unchanged; selected operation path separate"
+      },
+      "proof": [
+        "packages/ai/src/providers/alibaba.ts:50-74,94-105"
+      ],
+      "prior": "default-config,messages-default,responses-default,explicit-base-url"
+    },
+    {
+      "id": "DEFAULTS",
+      "claims": {
+        "input": {
+          "region": "ap-southeast-1",
+          "headers": {
+            "x-fixture": "v"
+          },
+          "generation": {
+            "temperature": 0
+          },
+          "providerOptions": {
+            "marker": "direct"
+          },
+          "http": {
+            "body": {
+              "extension": true
+            },
+            "headers": {
+              "x-http": "v"
+            },
+            "query": {
+              "q": "1"
+            }
+          }
+        },
+        "expected_route_defaults": {
+          "headers": {
+            "x-fixture": "v"
+          },
+          "generation": {
+            "temperature": 0
+          },
+          "providerOptions": {
+            "marker": "direct"
+          },
+          "http": {
+            "body": {
+              "extension": true
+            },
+            "headers": {
+              "x-http": "v",
+              "x-fixture": "v"
+            },
+            "query": {
+              "q": "1"
+            }
+          }
+        },
+        "type_limit": "marker is a declarative untyped forwarding specimen, not supported provider-specific option or validated typed Config assertion"
+      },
+      "field_index": "field-index3.json domains Defaults/GenerationOptions/HttpOptions",
+      "proof": [
+        "packages/ai/src/route/client.ts:145-177,394-410",
+        "packages/ai/src/schema/options.ts:9-73,103-122"
+      ]
+    },
+    {
+      "id": "SETTINGS",
+      "claims": [
+        {
+          "id": "flat-and-nested",
+          "input": {
+            "region": "ap-southeast-1",
+            "marker": "flat",
+            "providerOptions": {
+              "nested": 1
+            },
+            "http": {
+              "body": {
+                "old": true
+              }
+            },
+            "body": {
+              "new": true
+            }
+          },
+          "expected": {
+            "generated_provider_options": {
+              "marker": "flat",
+              "providerOptions": {
+                "nested": 1
+              },
+              "http": {
+                "body": {
+                  "old": true
+                }
+              }
+            },
+            "http_body_default": {
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "generation-preserved-and-forwarded",
+          "input": {
+            "region": "ap-southeast-1",
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "nested": 1
+            },
+            "http": {
+              "body": {
+                "old": true
+              }
+            },
+            "body": {
+              "new": true
+            }
+          },
+          "expected": {
+            "generation_default": {
+              "temperature": 0
+            },
+            "generated_provider_options": {
+              "generation": {
+                "temperature": 0
+              },
+              "providerOptions": {
+                "nested": 1
+              },
+              "http": {
+                "body": {
+                  "old": true
+                }
+              }
+            },
+            "http_body_default": {
+              "new": true
+            }
+          }
+        },
+        {
+          "id": "body-omitted",
+          "input": {
+            "region": "ap-southeast-1",
+            "http": {
+              "body": {
+                "old": true
+              }
+            }
+          },
+          "expected": {
+            "supplied_http_default": false,
+            "generated_provider_options": {
+              "http": {
+                "body": {
+                  "old": true
+                }
+              }
+            }
+          }
+        }
+      ],
+      "reserved_slots": {
+        "kind": "symbolic compatible field bindings, not serialized function values or valid stored config claims",
+        "input": {
+          "region": "ap-southeast-1",
+          "id": "custom-route",
+          "provider": "custom-provider",
+          "providerMetadataKey": "custom-metadata",
+          "transport": "$T:compatible Transport",
+          "compact": "$C:compatible CompactionOperations",
+          "auth": "$A:valid Auth.Definition",
+          "endpoint": {
+            "baseURL": "https://ignored.example",
+            "path": "/ignored"
+          }
+        },
+        "expected_direct_chat_descriptor": {
+          "factory_identity": "alibaba",
+          "model_id": "qwen3.8-max",
+          "route_id": "custom-route",
+          "provider": "custom-provider",
+          "providerMetadataKey": "custom-metadata",
+          "transport": "$T",
+          "compact": "$C",
+          "auth": "$A",
+          "endpoint": {
+            "baseURL": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+            "path": "/chat/completions"
+          },
+          "protocol": "alibaba-chat"
+        },
+        "generated_provider_options_keys": [
+          "id",
+          "provider",
+          "providerMetadataKey",
+          "transport",
+          "compact",
+          "auth",
+          "endpoint"
+        ],
+        "generated_values": "Original supplied bindings retained; placement/connection fields excluded",
+        "reserved_rules": {
+          "id/provider/transport": "nullish fallback to existing route slots",
+          "providerMetadataKey": "explicit non-nullish wins; omitted plus different supplied provider follows String(provider); otherwise existing key",
+          "compact": "absent preserves existing; present undefined clears",
+          "auth": "Alibaba selects explicit valid auth or constructs lazy fallback strategy; raw rest cannot replace this decision",
+          "endpoint": "Alibaba always supplies selected API baseURL, retaining that route operation path; input endpoint remains only an option value"
+        },
+        "metadata_cases": [
+          {
+            "provider": "fixture-provider",
+            "metadataKey": "omitted",
+            "expected": "fixture-provider"
+          },
+          {
+            "provider": "fixture-provider",
+            "metadataKey": "explicit-meta",
+            "expected": "explicit-meta"
+          },
+          {
+            "provider": "alibaba",
+            "metadataKey": "omitted",
+            "expected": "alibaba"
+          }
+        ],
+        "ordinary_rest": "Keys not consumed by RoutePatch survive as defaults-rest metadata and generated options, never replace route protocol/body implementation; typed-invalid values not qualified"
+      },
+      "provider_options_exclude_exactly": [
+        "apiKey",
+        "baseURL",
+        "headers",
+        "region",
+        "workspaceID"
+      ],
+      "body": "removed before computing generated providerOptions",
+      "field_index": "field-index3.json Settings and API options domains",
+      "proof": [
+        "packages/ai/src/providers/alibaba.ts:111-131",
+        "packages/ai/src/route/client.ts:394-410"
+      ],
+      "prior": "core-overlay-settings"
+    },
+    {
+      "id": "AUTH-SELECTION",
+      "claims": [
+        {
+          "condition": "explicit valid auth",
+          "expected_strategy": "that auth, no fallback builder needed"
+        },
+        {
+          "condition": "no auth; option load succeeds with nonempty value",
+          "expected_strategy": "option"
+        },
+        {
+          "condition": "option undefined, empty or load failure",
+          "expected_strategy": "try DASHSCOPE_API_KEY"
+        },
+        {
+          "condition": "DASHSCOPE load failure, ALIBABA load success",
+          "expected_strategy": "ALIBABA_API_KEY"
+        },
+        {
+          "condition": "all candidates load failure",
+          "expected_strategy": "no successful credential established"
+        }
+      ],
+      "limits": "lazy composition only; no credential/environment loads; fallback on credential failure, not remote HTTP failure",
+      "proof": [
+        "packages/ai/src/route/auth-options.ts:51-61",
+        "packages/ai/src/route/auth.ts:42-92"
+      ]
+    },
+    {
+      "id": "CORE-PRECEDENCE",
+      "claims": {
+        "conditional_domain": "existing/resolvable Alibaba registry record and preselected model/variant; credential overrides not applied in these projections",
+        "order": [
+          "wellknown",
+          "global",
+          "explicit",
+          "direct",
+          "project",
+          "content"
+        ],
+        "chain": [
+          {
+            "source": "packages/core/src/config.ts",
+            "lines": [
+              27,
+              30,
+              220,
+              237
+            ],
+            "contract": "entries declared low-to-high; load return sequence matches six source tiers"
+          },
+          {
+            "source": "packages/core/src/config/plugin/entry-observer.ts",
+            "lines": [
+              7,
+              24
+            ],
+            "contract": "initial entries and config.updated refresh feed observed entry snapshot"
+          },
+          {
+            "source": "packages/core/src/plugin/internal.ts",
+            "lines": [
+              254,
+              272
+            ],
+            "contract": "generic provider-config plugin registered in post group"
+          },
+          {
+            "source": "packages/core/src/config/plugin/provider.ts",
+            "lines": [
+              14,
+              24,
+              54,
+              74,
+              171,
+              175
+            ],
+            "contract": "documents exact provider keys; each later settings overlay updates provider registry, not Alibaba-specific fold helper"
+          },
+          {
+            "source": "packages/core/src/provider.ts",
+            "lines": [
+              305,
+              313
+            ],
+            "contract": "registry update preserves addressed provider ID"
+          },
+          {
+            "source": "packages/core/src/model.ts",
+            "lines": [
+              181,
+              200
+            ],
+            "contract": "model overrides provider settings, headers and body; provider-only keys filtered"
+          },
+          {
+            "source": "packages/core/src/model-resolver.ts",
+            "lines": [
+              197,
+              243,
+              359,
+              370
+            ],
+            "contract": "selected variant overlay and native key filter precede selected module.model; canonical provider can update native descriptor afterward"
+          }
+        ],
+        "templates": [
+          {
+            "input": {
+              "providerID": "alibaba",
+              "modelID": "qwen3.8-max",
+              "baseURL": "https://${HOST}/v1",
+              "hypothetical_bindings": {
+                "HOST": "fixture.example"
+              }
+            },
+            "expected": {
+              "baseURL": "https://fixture.example/v1"
+            }
+          },
+          {
+            "input": {
+              "providerID": "alibaba",
+              "modelID": "qwen3.8-max",
+              "baseURL": "https://${HOST}/v1",
+              "hypothetical_bindings": {}
+            },
+            "expected": {
+              "class": "UnresolvedProviderVariablesError",
+              "_tag": "SessionRunnerModel.UnresolvedProviderVariablesError",
+              "providerID": "alibaba",
+              "modelID": "qwen3.8-max",
+              "variables": [
+                "HOST"
+              ],
+              "message": "Cannot initialize alibaba/qwen3.8-max: HOST is required to resolve the provider endpoint"
+            }
+          }
+        ],
+        "template_limits": "symbolic supplied bindings only, actual process environment never read; direct AI configure does not perform this Core preprocessing",
+        "prior_observations": {
+          "artifact": "specs/rust-m0r1-debug-residual-qualification.json",
+          "literal_cases": [
+            "F01",
+            "F02",
+            "T01",
+            "T02"
+          ],
+          "scope": "XDG config/agents and upward/explicit TUI selection only; no Alibaba configuration/runtime/catalog proof"
+        }
+      },
+      "proof": [
+        "packages/core/src/config.ts:220-237",
+        "packages/core/src/model-resolver.ts:75-86,275-301"
+      ],
+      "prior": "core-overlay-settings; debug residual literal scopes only"
+    }
+  ],
+  "field_index": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7"
+    },
+    "packages/ai/src/providers/alibaba.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/alibaba.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "9b449d30c8a302ab3ebc287e2b7308fe7fb1f143e4fce49aebc2c8c5ead5e4c4"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f"
+    },
+    "packages/ai/src/route/framing.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/framing.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "67b2234dd9a861dbef54c8b007eeaa9acaa5f1927add10dee8b2c0aa972ef290"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4"
+    },
+    "packages/ai/src/protocols/alibaba-chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/alibaba-chat.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "d88de5a676597dfb7cd88d64514a868a44156a7c0b8f2b7728911d8746330b21"
+    },
+    "packages/ai/src/protocols/alibaba-messages.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/alibaba-messages.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "be788903d4e7b98550a4763174019849c0afd864a1528b7aed430e916d5d3486"
+    },
+    "packages/ai/src/protocols/alibaba-responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/alibaba-responses.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "0c1c5c980799ff9345cf267dc5da3994fae3193f79b74152f6befc4f82152b46"
+    },
+    "packages/ai/src/protocols/anthropic-messages.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/anthropic-messages.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "3ed8502b9a68dce8ffbb9a0b14654dcefdf83dd82f4688e6cbed02da9e24c0c1"
+    },
+    "packages/ai/src/protocols/shared.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/shared.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "658ae37efedc706fafc33493e196c1557d16eb25b1ef9df76a3d8e333f9e5d63"
+    },
+    "packages/ai/src/protocols/utils/open-responses-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/open-responses-options.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "a11876363cfa3a18cd7d932c2cc75e934badc3fa8ac5e0e8db387c8746f4904d"
+    },
+    "packages/core/src/config.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/config.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "1f93b47731ed177dced40d71aaa3c586a10ddf41ad6714ae2fe165c7f09ba253"
+    },
+    "packages/core/src/config/plugin/entry-observer.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/config/plugin/entry-observer.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "8e84825b922e4cc2d91fd3969e15f50d132a39a8225a99881302e110dd465fd7"
+    },
+    "packages/core/src/config/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/config/plugin/provider.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "473062aa2ddf6ee3b06fea19b3b7d072ef4ca8e2328909e8fc87d26326d92999"
+    },
+    "packages/core/src/plugin/internal.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/internal.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "8668867422169fbe1dbd160b47e1621826116d5e31aea6c2f1889d31a96c3c28"
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177"
+    },
+    "packages/core/src/model.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "b49c34b548d1576dabfc31c323c2b3c3a8bbe1c32c04e93074505c2b0267f365"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added"
+    }
+  },
+  "accepted_authorities": {
+    "specs/rust-m0r2-alibaba-default-config-qualification.json": "fe528e47a150c81de9ae5bc3887c37a1804447db4ac54bdf549b08ff776b354c",
+    "specs/rust-m0r2-alibaba-config-overrides-qualification.json": "773e03aae5e0668ae6f87dab59aa2ddbfc99a93e9c25b870fe3b58081d2d4e4d",
+    "specs/rust-m0r2-alibaba-placement-api-qualification.json": "1aad2168edc17b02884861a582474ad11d4b423c73be93e69384e62a36696085",
+    "specs/rust-m0r2-alibaba-core-settings-qualification.json": "4202eaba4055f42c9b3f83a7228e96da412f41fa6e9934792e739c739aef03be"
+  },
+  "accepted_catalog": {
+    "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+    "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063"
+  },
+  "limits": [
+    "K source contracts only; no new N execution observations.",
+    "Specimens are declared projections or symbolic compatible bindings, not validated stored configuration or TypeScript validity assertions for unknown marker keys.",
+    "Provider config-contract completeness only; 43-provider r01 template/M0.32 and whole Alibaba provider remain open.",
+    "No actual environment/credential reads, module/config evaluation, HTTP/model/network or application tests.",
+    "Forwarded options are not a claim of serialization, service support or request acceptance."
+  ],
+  "downstream_owners": {
+    "M0.32.r02-r04": "actual credential discovery/login/refresh/logout/application",
+    "M0.32.r05-r06": "catalog seeding/availability/model and variant selection/related resolution errors",
+    "M0.33": "request lowering/serialization/stream/runtime provider protocol behavior",
+    "remaining M0.32.r01 provider instances": "42 other provider configuration profiles; this result does not accept them"
+  },
+  "unresolved_configuration_classes": [],
+  "source_config_profile_complete_if_gates_pass": true,
+  "new_application_calls": 0
+}

@@ -1,5 +1,11 @@
 # Детализация атомарных задач M0–M4
 
+**Текущий checkpoint:** принят [конфигурационный source-контракт Alibaba](rust-m0r2-alibaba-config-coverage-status.md):
+семь конечных групп, включая Settings collisions, lazy auth strategy и Core URL templates.
+Это один provider-профиль; весь r01/M0.32 открыт. M0 — 30/65; родители — 43/58/92; матрица — 968/1/969.
+Далее — конфигурационные профили остальных providers; прежние checkpoints ниже — история.
+
+
 **Текущий checkpoint:** принята [граница Alibaba Core/settings](rust-m0r2-alibaba-core-settings-status.md):
 пять декларативных карточек объединения, package mapping, фильтрации и Settings API.
 M0 — 30/65; родители — 43/58/92; матрица — 968/1/969. M0.32 и семейство provider открыты.
@@ -71,6 +77,7 @@ M0.32 частично; M0 **30/65**,193parents **43принято/58части�
 | `M0.32.r01.provider-alibaba.messages-default` | Принято: ALP-MESSAGES, конкретный исход конфигурации, только К | M0.31.r05 | [Карточка и границы](rust-m0r2-alibaba-placement-api-reference.md); [акт](rust-m0r2-alibaba-placement-api-qualification.json). Новое исследование не требуется для принятого входа; остальные случаи открыты |
 | `M0.32.r01.provider-alibaba.responses-default` | Принято: ALP-RESPONSES, конкретный исход конфигурации, только К | M0.31.r05 | [Карточка и границы](rust-m0r2-alibaba-placement-api-reference.md); [акт](rust-m0r2-alibaba-placement-api-qualification.json). Новое исследование не требуется для принятого входа; остальные случаи открыты |
 | `M0.32.r01.provider-alibaba.core-overlay-settings` | Принято: ACS01–04, пять карточек Core/settings, только К | M0.31.r05 | [Карточки и границы](rust-m0r2-alibaba-core-settings-reference.md); [акт](rust-m0r2-alibaba-core-settings-qualification.json). Discovery/credential/template/model-selection и весь r01 не закрыты |
+| `M0.32.r01.provider-alibaba.config-coverage` | Принято: ACG01–06, source config/default/precedence профиль Alibaba | M0.31.r05 | [Покрытие и границы](rust-m0r2-alibaba-config-coverage-reference.md); [акт](rust-m0r2-alibaba-config-coverage-qualification.json). Другие42profiles/auth/catalog/wire/runtime не приняты |
 | `M0.32.r02` | Credential discovery для одного provider, включая отсутствие credentials. | M0.32.r01 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Credential discovery для одного provider, включая отсутствие credentials.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
 | `M0.32.r03` | Login/token/refresh по одному provider lifecycle. | M0.32.r02 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Login/token/refresh по одному provider lifecycle.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
 | `M0.32.r04` | Logout/removal и последующее состояние. | M0.32.r03 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Logout/removal и последующее состояние.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
