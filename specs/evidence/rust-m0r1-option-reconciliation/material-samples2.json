@@ -1,0 +1,600 @@
+{
+  "task": "M0.30.r02",
+  "source_catalog": "catalog2.json#/sources",
+  "selection": "Targeted safe declaration/accepted-parameter fields copied exactly from recorded original refs; not new runtime observations.",
+  "samples": [
+    {
+      "id": "cli:$:param:standalone",
+      "original_ref": {
+        "source": "S11",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "declaration": {
+        "id": "cli:$:param:standalone",
+        "key": "standalone",
+        "kind": "flag",
+        "name": "standalone",
+        "type": "boolean",
+        "aliases": [],
+        "optional": false,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "hidden": false,
+        "cardinality": null,
+        "schema": null,
+        "transform": null,
+        "description": "Run with a private server instead of the background service",
+        "source": {
+          "path": "packages/cli/src/commands/commands.ts",
+          "line": 16
+        }
+      },
+      "selected_accepted_contract_fields": {
+        "id": "remaining:cli:$:param:standalone",
+        "parameter_id": "cli:$:param:standalone",
+        "verdict": "accepted",
+        "variants": [
+          {
+            "id": "remaining:cli:$:param:standalone#variant-0",
+            "literal_variant": "omitted/default or required-argument diagnostic",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:$:param:standalone#variant-1",
+            "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:$:param:standalone#variant-2",
+            "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      "authority": "S11",
+      "rule_profile": "local_boolean",
+      "boundary": "recent_r04"
+    },
+    {
+      "id": "cli:api:param:request",
+      "original_ref": {
+        "source": "S12",
+        "pointer": "/parameter_verdicts/2"
+      },
+      "declaration": {
+        "id": "cli:api:param:request",
+        "key": "request",
+        "kind": "argument",
+        "name": "operation | method path",
+        "type": "string",
+        "aliases": [],
+        "optional": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "hidden": false,
+        "cardinality": {
+          "modifier": "variadic",
+          "min": 1,
+          "max": 2
+        },
+        "schema": null,
+        "transform": null,
+        "description": "OpenAPI operation ID, or an HTTP method followed by a path",
+        "source": {
+          "path": "packages/cli/src/commands/commands.ts",
+          "line": 104
+        }
+      },
+      "selected_accepted_contract_fields": {
+        "id": "remaining:cli:api:param:request",
+        "parameter_id": "cli:api:param:request",
+        "verdict": "accepted",
+        "variants": [
+          {
+            "id": "remaining:cli:api:param:request#variant-0",
+            "literal_variant": "omitted/default or required-argument diagnostic",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:api:param:request#variant-1",
+            "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:api:param:request#variant-2",
+            "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:api:param:request#variant-3",
+            "literal_variant": "declared repeated/cardinality forms and one boundary violation; do not infer variadic status from name",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      "authority": "S12",
+      "rule_profile": "positional_variadic",
+      "boundary": "recent_r04"
+    },
+    {
+      "id": "cli:debug/paths:param:name",
+      "original_ref": {
+        "source": "S15",
+        "pointer": ""
+      },
+      "declaration": {
+        "id": "cli:debug/paths:param:name",
+        "key": "name",
+        "kind": "argument",
+        "name": "name",
+        "type": "choice",
+        "aliases": [],
+        "optional": true,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [
+          "db",
+          "home",
+          "data",
+          "config",
+          "cache",
+          "state",
+          "tmp",
+          "bin",
+          "log",
+          "repos"
+        ],
+        "hidden": false,
+        "cardinality": null,
+        "schema": null,
+        "transform": null,
+        "description": "Print only one path: db, home, data, config, cache, state, tmp, bin, log, repos",
+        "source": {
+          "path": "packages/cli/src/commands/commands.ts",
+          "line": 125
+        }
+      },
+      "selected_accepted_contract_fields": {
+        "status": "accepted",
+        "scope": "Finite Linux Original source debug/config/environment reference with genuine TUI config consumers"
+      },
+      "authority": "S15",
+      "rule_profile": "positional_single",
+      "boundary": "already_accepted_debug_path"
+    },
+    {
+      "id": "cli:mcp/add:param:header",
+      "original_ref": {
+        "source": "S16",
+        "pointer": "/parameter_verdicts/3"
+      },
+      "declaration": {
+        "id": "cli:mcp/add:param:header",
+        "key": "header",
+        "kind": "flag",
+        "name": "header",
+        "type": "keyValuePair",
+        "aliases": [],
+        "optional": true,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "hidden": false,
+        "cardinality": null,
+        "schema": null,
+        "transform": null,
+        "description": "HTTP header for a remote server, as name=value",
+        "source": {
+          "path": "packages/cli/src/commands/commands.ts",
+          "line": 215
+        }
+      },
+      "selected_accepted_contract_fields": {
+        "id": "remaining:cli:mcp/add:param:header",
+        "parameter_id": "cli:mcp/add:param:header",
+        "name": "header",
+        "verdict": "accepted",
+        "scope": "K+qualified relatedN in pinnedLinux/noninteractivecontrolledconfigprofile; no exactnewv3capture/native/fullcommandprofile claim",
+        "variant_count": 3,
+        "variants": [
+          {
+            "id": "remaining:cli:mcp/add:param:header#variant-0",
+            "literal_variant": "omitted/default or required-argument diagnostic",
+            "verdict": "accepted",
+            "case_ids": [
+              "mcp-add-command-zero-remote"
+            ],
+            "boundary_not_applicable": null
+          },
+          {
+            "id": "remaining:cli:mcp/add:param:header#variant-1",
+            "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+            "verdict": "accepted",
+            "case_ids": [
+              "mcp-add-header-single"
+            ],
+            "boundary_not_applicable": null
+          },
+          {
+            "id": "remaining:cli:mcp/add:param:header#variant-2",
+            "literal_variant": "k=v, repeated distinct k=v pairs, malformed token without separator",
+            "verdict": "accepted",
+            "case_ids": [
+              "mcp-add-header-repeated",
+              "mcp-add-header-malformed",
+              "mcp-add-header-empty",
+              "mcp-add-header-missing"
+            ],
+            "boundary_not_applicable": null
+          }
+        ]
+      },
+      "authority": "S16",
+      "rule_profile": "key_value",
+      "boundary": "earlier_residual"
+    },
+    {
+      "id": "cli:mini:param:replayLimit",
+      "original_ref": {
+        "source": "S18",
+        "pointer": "/parameter_verdicts/6"
+      },
+      "declaration": {
+        "id": "cli:mini:param:replayLimit",
+        "key": "replayLimit",
+        "kind": "flag",
+        "name": "replay-limit",
+        "type": "integer",
+        "aliases": [],
+        "optional": true,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "hidden": false,
+        "cardinality": null,
+        "schema": null,
+        "transform": null,
+        "description": "Limit replay to the newest N messages (default: 200)",
+        "source": {
+          "path": "packages/cli/src/commands/commands.ts",
+          "line": 340
+        }
+      },
+      "selected_accepted_contract_fields": {
+        "id": "remaining:cli:mini:param:replayLimit",
+        "parameter_id": "cli:mini:param:replayLimit",
+        "verdict": "accepted",
+        "variants": [
+          {
+            "id": "remaining:cli:mini:param:replayLimit#variant-0",
+            "literal_variant": "omitted/default or required-argument diagnostic",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:mini:param:replayLimit#variant-1",
+            "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:mini:param:replayLimit#variant-2",
+            "literal_variant": "0,1,-1 inline, non-integer token; domain-specific bound from public contract",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      "authority": "S18",
+      "rule_profile": "single_flag",
+      "boundary": "recent_r04"
+    },
+    {
+      "id": "cli:run:param:message",
+      "original_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/2"
+      },
+      "declaration": {
+        "id": "cli:run:param:message",
+        "key": "message",
+        "kind": "argument",
+        "name": "message",
+        "type": "string",
+        "aliases": [],
+        "optional": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "hidden": false,
+        "cardinality": {
+          "modifier": "variadic",
+          "min": 0,
+          "max": null
+        },
+        "schema": null,
+        "transform": null,
+        "description": "Message to send",
+        "source": {
+          "path": "packages/cli/src/commands/commands.ts",
+          "line": 358
+        }
+      },
+      "selected_accepted_contract_fields": {
+        "id": "remaining:cli:run:param:message",
+        "parameter_id": "cli:run:param:message",
+        "verdict": "accepted",
+        "variants": [
+          {
+            "id": "remaining:cli:run:param:message#variant-0",
+            "literal_variant": "omitted/default or required-argument diagnostic",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:run:param:message#variant-1",
+            "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:run:param:message#variant-2",
+            "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:run:param:message#variant-3",
+            "literal_variant": "declared repeated/cardinality forms and one boundary violation; do not infer variadic status from name",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      "authority": "S25",
+      "rule_profile": "positional_variadic",
+      "boundary": "recent_r04"
+    },
+    {
+      "id": "cli:run:param:file",
+      "original_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/9"
+      },
+      "declaration": {
+        "id": "cli:run:param:file",
+        "key": "file",
+        "kind": "flag",
+        "name": "file",
+        "type": "string",
+        "aliases": [
+          "f"
+        ],
+        "optional": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "hidden": false,
+        "cardinality": {
+          "modifier": "atMost",
+          "min": null,
+          "max": 100
+        },
+        "schema": null,
+        "transform": null,
+        "description": "File to attach to the message",
+        "source": {
+          "path": "packages/cli/src/commands/commands.ts",
+          "line": 386
+        }
+      },
+      "selected_accepted_contract_fields": {
+        "id": "remaining:cli:run:param:file",
+        "parameter_id": "cli:run:param:file",
+        "verdict": "accepted",
+        "variants": [
+          {
+            "id": "remaining:cli:run:param:file#variant-0",
+            "literal_variant": "omitted/default or required-argument diagnostic",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:run:param:file#variant-1",
+            "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:run:param:file#variant-2",
+            "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:run:param:file#variant-3",
+            "literal_variant": "declared aliases: f",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:run:param:file#variant-4",
+            "literal_variant": "declared repeated/cardinality forms and one boundary violation; do not infer variadic status from name",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      "authority": "S25",
+      "rule_profile": "variadic_flag",
+      "boundary": "recent_r04"
+    },
+    {
+      "id": "cli:service/get:param:key",
+      "original_ref": {
+        "source": "S31",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "declaration": {
+        "id": "cli:service/get:param:key",
+        "key": "key",
+        "kind": "argument",
+        "name": "key",
+        "type": "string",
+        "aliases": [],
+        "optional": true,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "hidden": false,
+        "cardinality": null,
+        "schema": null,
+        "transform": null,
+        "description": "Service setting or env",
+        "source": {
+          "path": "packages/cli/src/commands/commands.ts",
+          "line": 459
+        }
+      },
+      "selected_accepted_contract_fields": {
+        "id": "remaining:cli:service/get:param:key",
+        "parameter_id": "cli:service/get:param:key",
+        "verdict": "accepted",
+        "variants": [
+          {
+            "id": "remaining:cli:service/get:param:key#variant-0",
+            "literal_variant": "omitted/default or required-argument diagnostic",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:service/get:param:key#variant-1",
+            "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:service/get:param:key#variant-2",
+            "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      "authority": "S31",
+      "rule_profile": "positional_single",
+      "boundary": "recent_r04"
+    },
+    {
+      "id": "cli:stats:param:days",
+      "original_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/13"
+      },
+      "declaration": {
+        "id": "cli:stats:param:days",
+        "key": "days",
+        "kind": "flag",
+        "name": "days",
+        "type": "integer",
+        "aliases": [],
+        "optional": true,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "hidden": false,
+        "cardinality": null,
+        "schema": "Schema.Int.check(Schema.isGreaterThanOrEqualTo(0))",
+        "transform": null,
+        "description": "Show the last N days; 0 means today",
+        "source": {
+          "path": "packages/cli/src/commands/commands.ts",
+          "line": 291
+        }
+      },
+      "selected_accepted_contract_fields": {
+        "id": "remaining:cli:stats:param:days",
+        "status": "accepted",
+        "uncovered_atoms": [],
+        "pending_gates": []
+      },
+      "authority": "S13",
+      "rule_profile": "single_flag",
+      "boundary": "earlier_residual"
+    },
+    {
+      "id": "cli:upgrade:param:method",
+      "original_ref": {
+        "source": "S38",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "declaration": {
+        "id": "cli:upgrade:param:method",
+        "key": "method",
+        "kind": "flag",
+        "name": "method",
+        "type": "choice",
+        "aliases": [
+          "m"
+        ],
+        "optional": true,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [
+          "curl",
+          "npm",
+          "pnpm",
+          "bun",
+          "yarn",
+          "vp",
+          "brew"
+        ],
+        "hidden": false,
+        "cardinality": null,
+        "schema": null,
+        "transform": null,
+        "description": "Installation method to use",
+        "source": {
+          "path": "packages/cli/src/commands/commands.ts",
+          "line": 68
+        }
+      },
+      "selected_accepted_contract_fields": {
+        "id": "remaining:cli:upgrade:param:method",
+        "verdict": "accepted",
+        "variants": [
+          {
+            "id": "remaining:cli:upgrade:param:method#variant-0",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:upgrade:param:method#variant-1",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:upgrade:param:method#variant-2",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:upgrade:param:method#variant-3",
+            "verdict": "accepted"
+          },
+          {
+            "id": "remaining:cli:upgrade:param:method#variant-4",
+            "verdict": "accepted"
+          }
+        ]
+      },
+      "authority": "S38",
+      "rule_profile": "single_flag",
+      "boundary": "recent_r04"
+    }
+  ]
+}
