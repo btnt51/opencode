@@ -1,0 +1,2052 @@
+{
+  "task": "M0.29.r04.upgrade-method-parameters",
+  "attempt": 6,
+  "status": "observed_pass",
+  "started_at_utc": "2026-11-14T12:42:27.373860+00:00",
+  "preflight_records": {
+    "tls_checkend": {
+      "argv": [
+        "/usr/bin/openssl",
+        "x509",
+        "-in",
+        "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/tls-attempt2/cert.pem",
+        "-noout",
+        "-checkend",
+        "600"
+      ],
+      "cwd": "/tmp/m0r1-upgrade-method-vp-gu347xce/project",
+      "pid": 1544612,
+      "pgid": 1544612,
+      "bound_seconds": 30,
+      "separate_pipes": true,
+      "start_new_session": true,
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "timed_out": false,
+      "stdout": "Certificate will not expire\n",
+      "stderr": "",
+      "fallback_actions": [],
+      "started_monotonic": 507903.037864273,
+      "started_at_utc": "2026-11-14T12:42:30.483302+00:00",
+      "elapsed_seconds": 0.04456174199003726,
+      "pipe_closed": {
+        "stdin": true,
+        "stdout": true,
+        "stderr": true
+      }
+    },
+    "tls_verify_opencode.ai": {
+      "argv": [
+        "/usr/bin/openssl",
+        "verify",
+        "-CAfile",
+        "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/tls-attempt2/cert.pem",
+        "-verify_hostname",
+        "opencode.ai",
+        "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/tls-attempt2/cert.pem"
+      ],
+      "cwd": "/tmp/m0r1-upgrade-method-vp-gu347xce/project",
+      "pid": 1544614,
+      "pgid": 1544614,
+      "bound_seconds": 30,
+      "separate_pipes": true,
+      "start_new_session": true,
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "timed_out": false,
+      "stdout": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/tls-attempt2/cert.pem: OK\n",
+      "stderr": "",
+      "fallback_actions": [],
+      "started_monotonic": 507903.083510248,
+      "started_at_utc": "2026-11-14T12:42:30.528873+00:00",
+      "elapsed_seconds": 0.0137839270173572,
+      "pipe_closed": {
+        "stdin": true,
+        "stdout": true,
+        "stderr": true
+      }
+    },
+    "tls_verify_registry.npmjs.org": {
+      "argv": [
+        "/usr/bin/openssl",
+        "verify",
+        "-CAfile",
+        "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/tls-attempt2/cert.pem",
+        "-verify_hostname",
+        "registry.npmjs.org",
+        "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/tls-attempt2/cert.pem"
+      ],
+      "cwd": "/tmp/m0r1-upgrade-method-vp-gu347xce/project",
+      "pid": 1544616,
+      "pgid": 1544616,
+      "bound_seconds": 30,
+      "separate_pipes": true,
+      "start_new_session": true,
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "timed_out": false,
+      "stdout": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/tls-attempt2/cert.pem: OK\n",
+      "stderr": "",
+      "fallback_actions": [],
+      "started_monotonic": 507903.098185262,
+      "started_at_utc": "2026-11-14T12:42:30.543445+00:00",
+      "elapsed_seconds": 0.01374261302407831,
+      "pipe_closed": {
+        "stdin": true,
+        "stdout": true,
+        "stderr": true
+      }
+    },
+    "tls_cert_pubkey": {
+      "argv": [
+        "/usr/bin/openssl",
+        "x509",
+        "-in",
+        "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/tls-attempt2/cert.pem",
+        "-pubkey",
+        "-noout"
+      ],
+      "cwd": "/tmp/m0r1-upgrade-method-vp-gu347xce/project",
+      "pid": 1544618,
+      "pgid": 1544618,
+      "bound_seconds": 30,
+      "separate_pipes": true,
+      "start_new_session": true,
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "timed_out": false,
+      "stdout": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmmn4BMw/NQZ3Bw5chn3l\nFw0WdtsWwlu3L7fOp9EHY4pSpx1oVoxfzwXrWiILkEKIV1XC+3fYtIJAvLzPDMdF\nDiuBUAxW7K7opylctYNCfZlZrhbGNReXmd9sbDCn5dSh/aLFE4vZeae8Ds/Sh48K\nthd0lQ1O6ZBg85UsHvzKvYAzOfOfEvzNS1nR4bjZMoO4fB08EBS7N03QLTHTSu98\nPpHGHd3HmujE19c3MK5EaG0WjiNDEfiegbpDteGVJEPvTUM4B/RjCmXEO4YIEfY/\nqYD5YIdktEmIm7jOseWo2V8qwH7YxKxM9pSXnR2mcYGmAxYzlF0GnxlMzMg1oDLo\nrwIDAQAB\n-----END PUBLIC KEY-----\n",
+      "stderr": "",
+      "fallback_actions": [],
+      "started_monotonic": 507903.113093182,
+      "started_at_utc": "2026-11-14T12:42:30.558373+00:00",
+      "elapsed_seconds": 0.045055071997921914,
+      "pipe_closed": {
+        "stdin": true,
+        "stdout": true,
+        "stderr": true
+      }
+    },
+    "tls_key_pubkey": {
+      "argv": [
+        "/usr/bin/openssl",
+        "pkey",
+        "-in",
+        "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/tls-attempt2/key.pem",
+        "-pubout"
+      ],
+      "cwd": "/tmp/m0r1-upgrade-method-vp-gu347xce/project",
+      "pid": 1544620,
+      "pgid": 1544620,
+      "bound_seconds": 30,
+      "separate_pipes": true,
+      "start_new_session": true,
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "timed_out": false,
+      "stdout": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmmn4BMw/NQZ3Bw5chn3l\nFw0WdtsWwlu3L7fOp9EHY4pSpx1oVoxfzwXrWiILkEKIV1XC+3fYtIJAvLzPDMdF\nDiuBUAxW7K7opylctYNCfZlZrhbGNReXmd9sbDCn5dSh/aLFE4vZeae8Ds/Sh48K\nthd0lQ1O6ZBg85UsHvzKvYAzOfOfEvzNS1nR4bjZMoO4fB08EBS7N03QLTHTSu98\nPpHGHd3HmujE19c3MK5EaG0WjiNDEfiegbpDteGVJEPvTUM4B/RjCmXEO4YIEfY/\nqYD5YIdktEmIm7jOseWo2V8qwH7YxKxM9pSXnR2mcYGmAxYzlF0GnxlMzMg1oDLo\nrwIDAQAB\n-----END PUBLIC KEY-----\n",
+      "stderr": "",
+      "fallback_actions": [],
+      "started_monotonic": 507903.159111674,
+      "started_at_utc": "2026-11-14T12:42:30.604402+00:00",
+      "elapsed_seconds": 0.015192231978289783,
+      "pipe_closed": {
+        "stdin": true,
+        "stdout": true,
+        "stderr": true
+      }
+    }
+  },
+  "cases": {
+    "vp": {
+      "status": "observed_pass",
+      "records": {
+        "version_before": {
+          "argv": [
+            "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/opencode",
+            "--version"
+          ],
+          "cwd": "/tmp/m0r1-upgrade-method-vp-gu347xce/project",
+          "pid": 1544727,
+          "pgid": 1544727,
+          "bound_seconds": 30,
+          "separate_pipes": true,
+          "start_new_session": true,
+          "exit": 0,
+          "signal": null,
+          "reaped": true,
+          "timed_out": false,
+          "stdout": "opencode v9.8.7\n",
+          "stderr": "",
+          "fallback_actions": [],
+          "started_monotonic": 507935.145858451,
+          "started_at_utc": "2026-11-14T12:43:02.591335+00:00",
+          "elapsed_seconds": 0.3553763969684951,
+          "pipe_closed": {
+            "stdin": true,
+            "stdout": true,
+            "stderr": true
+          }
+        },
+        "target": {
+          "argv": [
+            "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/opencode",
+            "upgrade",
+            "9.8.8",
+            "--method",
+            "vp"
+          ],
+          "cwd": "/tmp/m0r1-upgrade-method-vp-gu347xce/project",
+          "pid": 1544745,
+          "pgid": 1544745,
+          "bound_seconds": 120,
+          "separate_pipes": true,
+          "start_new_session": true,
+          "exit": 0,
+          "signal": null,
+          "reaped": true,
+          "timed_out": false,
+          "stdout": "\u001b[90m┌\u001b[39m  Upgrade\n\u001b[90m│\u001b[39m\n\u001b[34m●\u001b[39m  Using method: vp\n\u001b[90m│\u001b[39m\n\u001b[34m●\u001b[39m  From 9.8.7 → 9.8.8\n\u001b[?25l\u001b[90m│\u001b[39m\n\u001b[35m◒\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading..\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading...\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◓\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◑\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◒\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[35m◐\u001b[39m  Upgrading.\u001b[999D\u001b[J\u001b[32m◇\u001b[39m  Upgrade complete\n\u001b[?25h\u001b[90m│\u001b[39m\n\u001b[90m└\u001b[39m  Done\n\n",
+          "stderr": "",
+          "fallback_actions": [],
+          "started_monotonic": 507938.111527829,
+          "started_at_utc": "2026-11-14T12:43:05.557034+00:00",
+          "elapsed_seconds": 9.669713747978676,
+          "pipe_closed": {
+            "stdin": true,
+            "stdout": true,
+            "stderr": true
+          }
+        },
+        "version_after": {
+          "argv": [
+            "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/opencode",
+            "--version"
+          ],
+          "cwd": "/tmp/m0r1-upgrade-method-vp-gu347xce/project",
+          "pid": 1544810,
+          "pgid": 1544810,
+          "bound_seconds": 30,
+          "separate_pipes": true,
+          "start_new_session": true,
+          "exit": 0,
+          "signal": null,
+          "reaped": true,
+          "timed_out": false,
+          "stdout": "opencode v9.8.8\n",
+          "stderr": "",
+          "fallback_actions": [],
+          "started_monotonic": 507950.405761161,
+          "started_at_utc": "2026-11-14T12:43:17.851182+00:00",
+          "elapsed_seconds": 0.34708641201723367,
+          "pipe_closed": {
+            "stdin": true,
+            "stdout": true,
+            "stderr": true
+          }
+        }
+      },
+      "supporting_probes": {
+        "self_setup": {
+          "argv": [
+            "/tmp/m0r1-upgrade-method-vp-gu347xce/release-copy/vp"
+          ],
+          "cwd": "/tmp/m0r1-upgrade-method-vp-gu347xce/project",
+          "pid": 1544664,
+          "pgid": 1544664,
+          "bound_seconds": 120,
+          "separate_pipes": true,
+          "start_new_session": true,
+          "exit": 0,
+          "signal": null,
+          "reaped": true,
+          "timed_out": false,
+          "stdout": "INSTALL_DIR=\"/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp\"\nSHIM_DIR=\"/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin\"\nCACHE_DIR=\"/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/cache\"\nCONFIG_DIR=\"/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp\"\nSTATE_DIR=\"/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp\"\n",
+          "stderr": "info: installing vite-plus@1.6.0...\nSetup:\n  Preparing vite-plus environment.\n\nCreated Shims:\n  /tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/node\n  /tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/npm\n  /tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/npx\n  /tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/pnpm\n  /tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/pnpx\n  /tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/pn\n  /tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/pnx\n  /tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/yarn\n  /tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/yarnpkg\n  /tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/bun\n  /tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/bunx\n  /tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/vpx\n  /tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/vpr\n\nNext Steps:\n  For Bash, run:\n  . \"/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/env\"\n\n  If your ~/.bashrc does not already load Vite+, add this command for interactive non-login Bash sessions.\n  Login Bash shells must also load the command through their login profile.\n\n  Restart an already-running IDE to load its environment. Run `vp env doctor` to verify.\n✓ Vite+ setup complete.\n",
+          "fallback_actions": [],
+          "started_monotonic": 507917.888427279,
+          "started_at_utc": "2026-11-14T12:42:45.333811+00:00",
+          "elapsed_seconds": 0.024068043974693865,
+          "pipe_closed": {
+            "stdin": true,
+            "stdout": true,
+            "stderr": true
+          }
+        },
+        "vp_version": {
+          "argv": [
+            "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/vp",
+            "--version"
+          ],
+          "cwd": "/tmp/m0r1-upgrade-method-vp-gu347xce/project",
+          "pid": 1544671,
+          "pgid": 1544671,
+          "bound_seconds": 30,
+          "separate_pipes": true,
+          "start_new_session": true,
+          "exit": 0,
+          "signal": null,
+          "reaped": true,
+          "timed_out": false,
+          "stdout": "vp v1.6.0\n\nLocal vite-plus:\n  vite-plus  Not found\n\nTools:\n  vite             Not found\n  rolldown         Not found\n  vitest           Not found\n  oxfmt            Not found\n  oxlint           Not found\n  oxlint-tsgolint  Not found\n  tsdown           Not found\n\nEnvironment:\n  Package manager  Not found\n  Node.js          v24.21.0 (VP_NODE_VERSION)\n",
+          "stderr": "",
+          "fallback_actions": [],
+          "started_monotonic": 507918.11309264,
+          "started_at_utc": "2026-11-14T12:42:45.558548+00:00",
+          "elapsed_seconds": 0.011166833981405944,
+          "pipe_closed": {
+            "stdin": true,
+            "stdout": true,
+            "stderr": true
+          }
+        },
+        "node_version": {
+          "argv": [
+            "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/node",
+            "--version"
+          ],
+          "cwd": "/tmp/m0r1-upgrade-method-vp-gu347xce/project",
+          "pid": 1544679,
+          "pgid": 1544679,
+          "bound_seconds": 30,
+          "separate_pipes": true,
+          "start_new_session": true,
+          "exit": 0,
+          "signal": null,
+          "reaped": true,
+          "timed_out": false,
+          "stdout": "v24.21.0\n",
+          "stderr": "",
+          "fallback_actions": [],
+          "started_monotonic": 507923.666898566,
+          "started_at_utc": "2026-11-14T12:42:51.112297+00:00",
+          "elapsed_seconds": 0.01453673600917682,
+          "pipe_closed": {
+            "stdin": true,
+            "stdout": true,
+            "stderr": true
+          }
+        },
+        "npm_version": {
+          "argv": [
+            "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/npm",
+            "--version"
+          ],
+          "cwd": "/tmp/m0r1-upgrade-method-vp-gu347xce/project",
+          "pid": 1544681,
+          "pgid": 1544681,
+          "bound_seconds": 30,
+          "separate_pipes": true,
+          "start_new_session": true,
+          "exit": 0,
+          "signal": null,
+          "reaped": true,
+          "timed_out": false,
+          "stdout": "11.19.0\n",
+          "stderr": "",
+          "fallback_actions": [],
+          "started_monotonic": 507923.68297807,
+          "started_at_utc": "2026-11-14T12:42:51.128386+00:00",
+          "elapsed_seconds": 0.3514387779869139,
+          "pipe_closed": {
+            "stdin": true,
+            "stdout": true,
+            "stderr": true
+          }
+        },
+        "bootstrap_A": {
+          "argv": [
+            "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/vp",
+            "install",
+            "-g",
+            "@opencode/cli@9.8.7"
+          ],
+          "cwd": "/tmp/m0r1-upgrade-method-vp-gu347xce/project",
+          "pid": 1544700,
+          "pgid": 1544700,
+          "bound_seconds": 120,
+          "separate_pipes": true,
+          "start_new_session": true,
+          "exit": 0,
+          "signal": null,
+          "reaped": true,
+          "timed_out": false,
+          "stdout": "info: Installing 1 global package with Node.js 24.21.0\n+ Installed @opencode/cli 9.8.7\n  Bins: opencode\n",
+          "stderr": "",
+          "fallback_actions": [],
+          "started_monotonic": 507924.037204348,
+          "started_at_utc": "2026-11-14T12:42:51.482653+00:00",
+          "elapsed_seconds": 8.466111960005946,
+          "pipe_closed": {
+            "stdin": true,
+            "stdout": true,
+            "stderr": true
+          }
+        }
+      },
+      "process_observations": [
+        {
+          "pid": 1544707,
+          "record": "bootstrap_A",
+          "executable": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/node",
+          "argv": [
+            "node",
+            "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/npm",
+            "install",
+            "-g",
+            "--no-fund",
+            "@opencode/cli@9.8.7"
+          ],
+          "observed_monotonic": 507924.051826251
+        },
+        {
+          "pid": 1544707,
+          "record": "bootstrap_A",
+          "executable": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/node",
+          "argv": [
+            "npm"
+          ],
+          "observed_monotonic": 507924.117934516
+        },
+        {
+          "pid": 1544707,
+          "record": "bootstrap_A",
+          "executable": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/node",
+          "argv": [
+            "npm install @opencode/cli@9.8.7"
+          ],
+          "observed_monotonic": 507924.325437194
+        },
+        {
+          "pid": 1544762,
+          "record": "target",
+          "executable": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/1.6.0/bin/vp",
+          "argv": [
+            "vp",
+            "update",
+            "-g",
+            "@opencode/cli@9.8.8"
+          ],
+          "observed_monotonic": 507938.481430499
+        },
+        {
+          "pid": 1544769,
+          "record": "target",
+          "executable": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/node",
+          "argv": [
+            "node",
+            "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/npm",
+            "view",
+            "-g",
+            "@opencode/cli@9.8.8",
+            "version",
+            "--json"
+          ],
+          "observed_monotonic": 507938.492968441
+        },
+        {
+          "pid": 1544769,
+          "record": "target",
+          "executable": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/node",
+          "argv": [
+            "npm"
+          ],
+          "observed_monotonic": 507938.562220091
+        },
+        {
+          "pid": 1544769,
+          "record": "target",
+          "executable": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/node",
+          "argv": [
+            "npm view @opencode/cli@9.8.8 version"
+          ],
+          "observed_monotonic": 507938.77708844
+        },
+        {
+          "pid": 1544787,
+          "record": "target",
+          "executable": "/usr/bin/env",
+          "argv": [
+            "/usr/bin/env",
+            "node",
+            "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/npm",
+            "install",
+            "-g",
+            "--no-fund",
+            "@opencode/cli@9.8.8"
+          ],
+          "observed_monotonic": 507939.503799942
+        },
+        {
+          "pid": 1544787,
+          "record": "target",
+          "executable": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/node",
+          "argv": [
+            "node",
+            "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/npm",
+            "install",
+            "-g",
+            "--no-fund",
+            "@opencode/cli@9.8.8"
+          ],
+          "observed_monotonic": 507939.514888738
+        },
+        {
+          "pid": 1544787,
+          "record": "target",
+          "executable": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/node",
+          "argv": [
+            "npm"
+          ],
+          "observed_monotonic": 507939.582610769
+        },
+        {
+          "pid": 1544787,
+          "record": "target",
+          "executable": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/js_runtime/node/24.21.0/bin/node",
+          "argv": [
+            "npm install @opencode/cli@9.8.8"
+          ],
+          "observed_monotonic": 507939.786623672
+        }
+      ],
+      "cleanup_actions": [],
+      "layout": {
+        "root": "/tmp/m0r1-upgrade-method-vp-gu347xce",
+        "vp_home": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp",
+        "metadata_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli.json",
+        "bin_entry": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/opencode"
+      },
+      "shell_before_setup": {
+        "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc",
+          "exists": true,
+          "file_type": "regular",
+          "size": 23,
+          "sha256": "16142c426f264eb45b1d3459ce38b4b6c8a5f07b0fb001bc337584df7454acba",
+          "is_regular": true,
+          "is_symlink": false,
+          "is_directory": false,
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc",
+          "mode": "0o600",
+          "resolved_sha256": "16142c426f264eb45b1d3459ce38b4b6c8a5f07b0fb001bc337584df7454acba",
+          "link_target": null
+        },
+        "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.profile": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.profile",
+          "exists": false,
+          "file_type": "missing",
+          "size": null,
+          "sha256": null,
+          "is_regular": false,
+          "is_symlink": false,
+          "is_directory": false,
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.profile",
+          "mode": null,
+          "resolved_sha256": null,
+          "link_target": null
+        },
+        "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.zshrc": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.zshrc",
+          "exists": false,
+          "file_type": "missing",
+          "size": null,
+          "sha256": null,
+          "is_regular": false,
+          "is_symlink": false,
+          "is_directory": false,
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.zshrc",
+          "mode": null,
+          "resolved_sha256": null,
+          "link_target": null
+        }
+      },
+      "shell_after_setup": {
+        "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc",
+          "exists": true,
+          "file_type": "regular",
+          "size": 23,
+          "sha256": "16142c426f264eb45b1d3459ce38b4b6c8a5f07b0fb001bc337584df7454acba",
+          "is_regular": true,
+          "is_symlink": false,
+          "is_directory": false,
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc",
+          "mode": "0o600",
+          "resolved_sha256": "16142c426f264eb45b1d3459ce38b4b6c8a5f07b0fb001bc337584df7454acba",
+          "link_target": null
+        },
+        "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.profile": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.profile",
+          "exists": false,
+          "file_type": "missing",
+          "size": null,
+          "sha256": null,
+          "is_regular": false,
+          "is_symlink": false,
+          "is_directory": false,
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.profile",
+          "mode": null,
+          "resolved_sha256": null,
+          "link_target": null
+        },
+        "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.zshrc": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.zshrc",
+          "exists": false,
+          "file_type": "missing",
+          "size": null,
+          "sha256": null,
+          "is_regular": false,
+          "is_symlink": false,
+          "is_directory": false,
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.zshrc",
+          "mode": null,
+          "resolved_sha256": null,
+          "link_target": null
+        }
+      },
+      "setup_facts": {
+        "vp_bin": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/vp",
+          "exists": true,
+          "file_type": "symlink",
+          "size": 59,
+          "sha256": "f9005c788f6c4d0c4fa3cd42154e595af01c77fcc5d21bcfe19281d5cec1ab60",
+          "is_regular": false,
+          "is_symlink": true,
+          "is_directory": false,
+          "link_target": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/current/bin/vp",
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/1.6.0/bin/vp",
+          "mode": "0o755",
+          "resolved_sha256": "5f808fc3bb45ee97f4bcc4704c296954a767914c427761b460160dece7790b8c"
+        },
+        "current": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/current",
+          "exists": true,
+          "file_type": "symlink",
+          "size": 5,
+          "sha256": "562368b20a64be95651bb8246b7420f7fce55538dff999aefaa78662a14d0d39",
+          "is_regular": false,
+          "is_symlink": true,
+          "is_directory": false,
+          "link_target": "1.6.0",
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/1.6.0",
+          "mode": "0o700",
+          "resolved_sha256": null
+        },
+        "active_native": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/current/bin/vp",
+          "exists": true,
+          "file_type": "regular",
+          "size": 7239696,
+          "sha256": "5f808fc3bb45ee97f4bcc4704c296954a767914c427761b460160dece7790b8c",
+          "is_regular": true,
+          "is_symlink": false,
+          "is_directory": false,
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/1.6.0/bin/vp",
+          "mode": "0o755",
+          "resolved_sha256": "5f808fc3bb45ee97f4bcc4704c296954a767914c427761b460160dece7790b8c",
+          "link_target": null
+        },
+        "stdout_interpretation": "data only; never eval/source",
+        "environment_after_setup": {
+          "HOME": "/tmp/m0r1-upgrade-method-vp-gu347xce/home",
+          "PATH": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin:/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin:/usr/bin:/bin",
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8",
+          "TZ": "UTC",
+          "OPENCODE_DISABLE_AUTOUPDATE": "1",
+          "OPENCODE_DISABLE_MODELS_FETCH": "1",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "OPENCODE_TEST_HOME": "/tmp/m0r1-upgrade-method-vp-gu347xce/home",
+          "OPENCODE_CONFIG_DIR": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode",
+          "XDG_CONFIG_HOME": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/xdg/config",
+          "XDG_DATA_HOME": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/xdg/data",
+          "XDG_STATE_HOME": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/xdg/state",
+          "XDG_CACHE_HOME": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/xdg/cache",
+          "TMPDIR": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/xdg/tmp",
+          "SHELL": "/bin/bash",
+          "HTTPS_PROXY": "http://127.0.0.1:37411",
+          "https_proxy": "http://127.0.0.1:37411",
+          "NO_PROXY": "",
+          "no_proxy": "",
+          "NODE_EXTRA_CA_CERTS": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/tls-attempt2/cert.pem",
+          "CURL_CA_BUNDLE": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/tls-attempt2/cert.pem",
+          "VP_HOME": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp",
+          "VP_SELF_SETUP_NO_MODIFY_PATH": "1",
+          "VP_SKIP_DEPS_INSTALL": "1",
+          "VP_VERSION": "1.6.0",
+          "CI": "1",
+          "VP_NODE_VERSION": "24.21.0",
+          "VP_NO_UPDATE_CHECK": "1",
+          "NPM_CONFIG_USERCONFIG": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.npmrc",
+          "NPM_CONFIG_GLOBALCONFIG": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/npm-globalrc",
+          "NPM_CONFIG_CACHE": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/npm-cache",
+          "NPM_CONFIG_AUDIT": "false",
+          "NPM_CONFIG_FUND": "false",
+          "NPM_CONFIG_UPDATE_NOTIFIER": "false",
+          "NPM_CONFIG_FETCH_RETRIES": "0",
+          "NPM_CONFIG_REGISTRY": "https://registry.npmjs.org/",
+          "NPM_CONFIG_HTTPS_PROXY": "http://127.0.0.1:37411",
+          "NPM_CONFIG_CAFILE": "/home/btnt51/ai/opencode/rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/tls-attempt2/cert.pem"
+        }
+      },
+      "network_after_bootstrap": {
+        "case": "METHOD_VP",
+        "mode": "success",
+        "events": [
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 47788)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "bytes": 753
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "body_bytes": 753,
+            "body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode%2fcli",
+            "confirmed_bytes": 99
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode%2fcli",
+            "status_planned": 200,
+            "intended_body_bytes": 753,
+            "intended_body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099",
+            "intended_header_bytes": 99,
+            "confirmed_header_write_bytes": 99,
+            "confirmed_body_write_bytes": 753,
+            "started_monotonic": 507925.406840219,
+            "deadline_monotonic": 507955.406840219,
+            "target_deadline_monotonic": 508044.037204348,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507925.407058088
+          },
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 47796)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "status": 200,
+            "bytes": 80297968
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "status": 200,
+            "body_bytes": 80297968,
+            "body_sha256": "f75090ab023f46f2f3f09cc34f0c8883d16de5c10555d1e4f5cbfcb762300ee1"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "confirmed_bytes": 104
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "status_planned": 200,
+            "intended_body_bytes": 80297968,
+            "intended_body_sha256": "f75090ab023f46f2f3f09cc34f0c8883d16de5c10555d1e4f5cbfcb762300ee1",
+            "intended_header_bytes": 104,
+            "confirmed_header_write_bytes": 104,
+            "confirmed_body_write_bytes": 80297968,
+            "started_monotonic": 507925.524378568,
+            "deadline_monotonic": 507955.524378568,
+            "target_deadline_monotonic": 508044.037204348,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507928.570346712
+          }
+        ],
+        "fixture_payloads": {
+          "installer": {
+            "sha256": "bc70dd317fd12ef09350cdb1667e55e19f9e7b3d2897d3a1b750b165ae579d87",
+            "bytes": 14769
+          },
+          "archive": {
+            "sha256": "8d3eb19014a59d19a3ea9895a313ed3d3d2efa5bb294ee26d8b490fd72e76dd1",
+            "bytes": 86550206
+          },
+          "certificate": {
+            "sha256": "367e3313691a896ac1ce28b8fcd8008c3c5c2e4b28944f0a373deda006830e39",
+            "bytes": 1233
+          }
+        }
+      },
+      "after_bootstrap": {
+        "metadata_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli.json",
+        "metadata": {
+          "name": "@opencode/cli",
+          "version": "9.8.7",
+          "installId": "5c56285c-bc24-4665-bd7a-9093fe54eeb6",
+          "platform": {
+            "node": "24.21.0"
+          },
+          "bins": [
+            "opencode"
+          ],
+          "jsBins": [],
+          "versionSpec": "9.8.7",
+          "manager": "npm",
+          "installedAt": "2026-11-14T12:42:59.945555463Z"
+        },
+        "selected_install_id": "5c56285c-bc24-4665-bd7a-9093fe54eeb6",
+        "selected_prefix": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/5c56285c-bc24-4665-bd7a-9093fe54eeb6",
+        "package_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/5c56285c-bc24-4665-bd7a-9093fe54eeb6/lib/node_modules/@opencode/cli",
+        "package_manifest": {
+          "name": "@opencode/cli",
+          "version": "9.8.7",
+          "bin": {
+            "opencode": "bin/opencode"
+          }
+        },
+        "package_binary": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/5c56285c-bc24-4665-bd7a-9093fe54eeb6/lib/node_modules/@opencode/cli/bin/opencode",
+          "exists": true,
+          "file_type": "regular",
+          "size": 186960168,
+          "sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+          "is_regular": true,
+          "is_symlink": false,
+          "is_directory": false,
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/5c56285c-bc24-4665-bd7a-9093fe54eeb6/lib/node_modules/@opencode/cli/bin/opencode",
+          "mode": "0o711",
+          "resolved_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+          "link_target": null
+        },
+        "bin_entry": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/opencode",
+          "exists": true,
+          "file_type": "symlink",
+          "size": 59,
+          "sha256": "f9005c788f6c4d0c4fa3cd42154e595af01c77fcc5d21bcfe19281d5cec1ab60",
+          "is_regular": false,
+          "is_symlink": true,
+          "is_directory": false,
+          "link_target": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/current/bin/vp",
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/1.6.0/bin/vp",
+          "mode": "0o755",
+          "resolved_sha256": "5f808fc3bb45ee97f4bcc4704c296954a767914c427761b460160dece7790b8c"
+        },
+        "preserved": {
+          "config": {
+            "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/opencode.json",
+            "exists": true,
+            "file_type": "regular",
+            "size": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "is_regular": true,
+            "is_symlink": false,
+            "is_directory": false,
+            "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/opencode.json",
+            "mode": "0o600",
+            "resolved_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "link_target": null
+          },
+          "sentinel": {
+            "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/.upgrade-sentinel",
+            "exists": true,
+            "file_type": "regular",
+            "size": 15,
+            "sha256": "3bae2c01bb9d9a5020760888a6a10b6e59567db29cb3e54fd9b27e9fafe3201d",
+            "is_regular": true,
+            "is_symlink": false,
+            "is_directory": false,
+            "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/.upgrade-sentinel",
+            "mode": "0o600",
+            "resolved_sha256": "3bae2c01bb9d9a5020760888a6a10b6e59567db29cb3e54fd9b27e9fafe3201d",
+            "link_target": null
+          },
+          "shell": {
+            "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc",
+            "exists": true,
+            "file_type": "regular",
+            "size": 23,
+            "sha256": "16142c426f264eb45b1d3459ce38b4b6c8a5f07b0fb001bc337584df7454acba",
+            "is_regular": true,
+            "is_symlink": false,
+            "is_directory": false,
+            "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc",
+            "mode": "0o600",
+            "resolved_sha256": "16142c426f264eb45b1d3459ce38b4b6c8a5f07b0fb001bc337584df7454acba",
+            "link_target": null
+          }
+        },
+        "phase": "actual filesystem readback"
+      },
+      "before_target": {
+        "metadata_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli.json",
+        "metadata": {
+          "name": "@opencode/cli",
+          "version": "9.8.7",
+          "installId": "5c56285c-bc24-4665-bd7a-9093fe54eeb6",
+          "platform": {
+            "node": "24.21.0"
+          },
+          "bins": [
+            "opencode"
+          ],
+          "jsBins": [],
+          "versionSpec": "9.8.7",
+          "manager": "npm",
+          "installedAt": "2026-11-14T12:42:59.945555463Z"
+        },
+        "selected_install_id": "5c56285c-bc24-4665-bd7a-9093fe54eeb6",
+        "selected_prefix": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/5c56285c-bc24-4665-bd7a-9093fe54eeb6",
+        "package_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/5c56285c-bc24-4665-bd7a-9093fe54eeb6/lib/node_modules/@opencode/cli",
+        "package_manifest": {
+          "name": "@opencode/cli",
+          "version": "9.8.7",
+          "bin": {
+            "opencode": "bin/opencode"
+          }
+        },
+        "package_binary": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/5c56285c-bc24-4665-bd7a-9093fe54eeb6/lib/node_modules/@opencode/cli/bin/opencode",
+          "exists": true,
+          "file_type": "regular",
+          "size": 186960168,
+          "sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+          "is_regular": true,
+          "is_symlink": false,
+          "is_directory": false,
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/5c56285c-bc24-4665-bd7a-9093fe54eeb6/lib/node_modules/@opencode/cli/bin/opencode",
+          "mode": "0o711",
+          "resolved_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+          "link_target": null
+        },
+        "bin_entry": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/opencode",
+          "exists": true,
+          "file_type": "symlink",
+          "size": 59,
+          "sha256": "f9005c788f6c4d0c4fa3cd42154e595af01c77fcc5d21bcfe19281d5cec1ab60",
+          "is_regular": false,
+          "is_symlink": true,
+          "is_directory": false,
+          "link_target": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/current/bin/vp",
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/1.6.0/bin/vp",
+          "mode": "0o755",
+          "resolved_sha256": "5f808fc3bb45ee97f4bcc4704c296954a767914c427761b460160dece7790b8c"
+        },
+        "preserved": {
+          "config": {
+            "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/opencode.json",
+            "exists": true,
+            "file_type": "regular",
+            "size": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "is_regular": true,
+            "is_symlink": false,
+            "is_directory": false,
+            "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/opencode.json",
+            "mode": "0o600",
+            "resolved_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "link_target": null
+          },
+          "sentinel": {
+            "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/.upgrade-sentinel",
+            "exists": true,
+            "file_type": "regular",
+            "size": 15,
+            "sha256": "3bae2c01bb9d9a5020760888a6a10b6e59567db29cb3e54fd9b27e9fafe3201d",
+            "is_regular": true,
+            "is_symlink": false,
+            "is_directory": false,
+            "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/.upgrade-sentinel",
+            "mode": "0o600",
+            "resolved_sha256": "3bae2c01bb9d9a5020760888a6a10b6e59567db29cb3e54fd9b27e9fafe3201d",
+            "link_target": null
+          },
+          "shell": {
+            "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc",
+            "exists": true,
+            "file_type": "regular",
+            "size": 23,
+            "sha256": "16142c426f264eb45b1d3459ce38b4b6c8a5f07b0fb001bc337584df7454acba",
+            "is_regular": true,
+            "is_symlink": false,
+            "is_directory": false,
+            "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc",
+            "mode": "0o600",
+            "resolved_sha256": "16142c426f264eb45b1d3459ce38b4b6c8a5f07b0fb001bc337584df7454acba",
+            "link_target": null
+          }
+        },
+        "phase": "actual filesystem readback"
+      },
+      "network_before_target": {
+        "case": "METHOD_VP",
+        "mode": "success",
+        "events": [
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 47788)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "bytes": 753
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "body_bytes": 753,
+            "body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode%2fcli",
+            "confirmed_bytes": 99
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode%2fcli",
+            "status_planned": 200,
+            "intended_body_bytes": 753,
+            "intended_body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099",
+            "intended_header_bytes": 99,
+            "confirmed_header_write_bytes": 99,
+            "confirmed_body_write_bytes": 753,
+            "started_monotonic": 507925.406840219,
+            "deadline_monotonic": 507955.406840219,
+            "target_deadline_monotonic": 508044.037204348,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507925.407058088
+          },
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 47796)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "status": 200,
+            "bytes": 80297968
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "status": 200,
+            "body_bytes": 80297968,
+            "body_sha256": "f75090ab023f46f2f3f09cc34f0c8883d16de5c10555d1e4f5cbfcb762300ee1"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "confirmed_bytes": 104
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "status_planned": 200,
+            "intended_body_bytes": 80297968,
+            "intended_body_sha256": "f75090ab023f46f2f3f09cc34f0c8883d16de5c10555d1e4f5cbfcb762300ee1",
+            "intended_header_bytes": 104,
+            "confirmed_header_write_bytes": 104,
+            "confirmed_body_write_bytes": 80297968,
+            "started_monotonic": 507925.524378568,
+            "deadline_monotonic": 507955.524378568,
+            "target_deadline_monotonic": 508044.037204348,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507928.570346712
+          }
+        ],
+        "fixture_payloads": {
+          "installer": {
+            "sha256": "bc70dd317fd12ef09350cdb1667e55e19f9e7b3d2897d3a1b750b165ae579d87",
+            "bytes": 14769
+          },
+          "archive": {
+            "sha256": "8d3eb19014a59d19a3ea9895a313ed3d3d2efa5bb294ee26d8b490fd72e76dd1",
+            "bytes": 86550206
+          },
+          "certificate": {
+            "sha256": "367e3313691a896ac1ce28b8fcd8008c3c5c2e4b28944f0a373deda006830e39",
+            "bytes": 1233
+          }
+        }
+      },
+      "after_target_before_next_CLI": {
+        "metadata_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli.json",
+        "metadata": {
+          "name": "@opencode/cli",
+          "version": "9.8.8",
+          "installId": "05b3b41d-13c0-4d8b-8b94-5d789f7c68d2",
+          "platform": {
+            "node": "24.21.0"
+          },
+          "bins": [
+            "opencode"
+          ],
+          "jsBins": [],
+          "versionSpec": "9.8.8",
+          "manager": "npm",
+          "installedAt": "2026-11-14T12:43:15.120534565Z"
+        },
+        "selected_install_id": "05b3b41d-13c0-4d8b-8b94-5d789f7c68d2",
+        "selected_prefix": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/05b3b41d-13c0-4d8b-8b94-5d789f7c68d2",
+        "package_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/05b3b41d-13c0-4d8b-8b94-5d789f7c68d2/lib/node_modules/@opencode/cli",
+        "package_manifest": {
+          "name": "@opencode/cli",
+          "version": "9.8.8",
+          "bin": {
+            "opencode": "bin/opencode"
+          }
+        },
+        "package_binary": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/05b3b41d-13c0-4d8b-8b94-5d789f7c68d2/lib/node_modules/@opencode/cli/bin/opencode",
+          "exists": true,
+          "file_type": "regular",
+          "size": 186960168,
+          "sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+          "is_regular": true,
+          "is_symlink": false,
+          "is_directory": false,
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/05b3b41d-13c0-4d8b-8b94-5d789f7c68d2/lib/node_modules/@opencode/cli/bin/opencode",
+          "mode": "0o711",
+          "resolved_sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+          "link_target": null
+        },
+        "bin_entry": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/opencode",
+          "exists": true,
+          "file_type": "symlink",
+          "size": 59,
+          "sha256": "f9005c788f6c4d0c4fa3cd42154e595af01c77fcc5d21bcfe19281d5cec1ab60",
+          "is_regular": false,
+          "is_symlink": true,
+          "is_directory": false,
+          "link_target": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/current/bin/vp",
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/1.6.0/bin/vp",
+          "mode": "0o755",
+          "resolved_sha256": "5f808fc3bb45ee97f4bcc4704c296954a767914c427761b460160dece7790b8c"
+        },
+        "preserved": {
+          "config": {
+            "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/opencode.json",
+            "exists": true,
+            "file_type": "regular",
+            "size": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "is_regular": true,
+            "is_symlink": false,
+            "is_directory": false,
+            "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/opencode.json",
+            "mode": "0o600",
+            "resolved_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "link_target": null
+          },
+          "sentinel": {
+            "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/.upgrade-sentinel",
+            "exists": true,
+            "file_type": "regular",
+            "size": 15,
+            "sha256": "3bae2c01bb9d9a5020760888a6a10b6e59567db29cb3e54fd9b27e9fafe3201d",
+            "is_regular": true,
+            "is_symlink": false,
+            "is_directory": false,
+            "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/.upgrade-sentinel",
+            "mode": "0o600",
+            "resolved_sha256": "3bae2c01bb9d9a5020760888a6a10b6e59567db29cb3e54fd9b27e9fafe3201d",
+            "link_target": null
+          },
+          "shell": {
+            "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc",
+            "exists": true,
+            "file_type": "regular",
+            "size": 23,
+            "sha256": "16142c426f264eb45b1d3459ce38b4b6c8a5f07b0fb001bc337584df7454acba",
+            "is_regular": true,
+            "is_symlink": false,
+            "is_directory": false,
+            "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc",
+            "mode": "0o600",
+            "resolved_sha256": "16142c426f264eb45b1d3459ce38b4b6c8a5f07b0fb001bc337584df7454acba",
+            "link_target": null
+          }
+        },
+        "phase": "actual filesystem readback"
+      },
+      "network_after_target": {
+        "case": "METHOD_VP",
+        "mode": "success",
+        "events": [
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 47788)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "bytes": 753
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "body_bytes": 753,
+            "body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode%2fcli",
+            "confirmed_bytes": 99
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode%2fcli",
+            "status_planned": 200,
+            "intended_body_bytes": 753,
+            "intended_body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099",
+            "intended_header_bytes": 99,
+            "confirmed_header_write_bytes": 99,
+            "confirmed_body_write_bytes": 753,
+            "started_monotonic": 507925.406840219,
+            "deadline_monotonic": 507955.406840219,
+            "target_deadline_monotonic": 508044.037204348,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507925.407058088
+          },
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 47796)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "status": 200,
+            "bytes": 80297968
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "status": 200,
+            "body_bytes": 80297968,
+            "body_sha256": "f75090ab023f46f2f3f09cc34f0c8883d16de5c10555d1e4f5cbfcb762300ee1"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "confirmed_bytes": 104
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "status_planned": 200,
+            "intended_body_bytes": 80297968,
+            "intended_body_sha256": "f75090ab023f46f2f3f09cc34f0c8883d16de5c10555d1e4f5cbfcb762300ee1",
+            "intended_header_bytes": 104,
+            "confirmed_header_write_bytes": 104,
+            "confirmed_body_write_bytes": 80297968,
+            "started_monotonic": 507925.524378568,
+            "deadline_monotonic": 507955.524378568,
+            "target_deadline_monotonic": 508044.037204348,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507928.570346712
+          },
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "opencode.ai:443",
+            "address": "('127.0.0.1', 57710)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "opencode.ai:443",
+            "host": "opencode.ai",
+            "method": "GET",
+            "path": "/update/api/dev/cli/npm?current=9.8.7",
+            "status": 200,
+            "bytes": 62
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/update/api/dev/cli/npm?current=9.8.7",
+            "status": 200,
+            "body_bytes": 62,
+            "body_sha256": "f1868086593b3d024c656b543dcfb39ceca6704ed93a6ec2086315c2ad4bb400"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/update/api/dev/cli/npm?current=9.8.7",
+            "confirmed_bytes": 98
+          },
+          {
+            "type": "response_transfer",
+            "path": "/update/api/dev/cli/npm?current=9.8.7",
+            "status_planned": 200,
+            "intended_body_bytes": 62,
+            "intended_body_sha256": "f1868086593b3d024c656b543dcfb39ceca6704ed93a6ec2086315c2ad4bb400",
+            "intended_header_bytes": 98,
+            "confirmed_header_write_bytes": 98,
+            "confirmed_body_write_bytes": 62,
+            "started_monotonic": 507938.465761233,
+            "deadline_monotonic": 507968.465761233,
+            "target_deadline_monotonic": 508058.111527829,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507938.465898028
+          },
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 57712)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "bytes": 753
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "body_bytes": 753,
+            "body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode%2fcli",
+            "confirmed_bytes": 99
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode%2fcli",
+            "status_planned": 200,
+            "intended_body_bytes": 753,
+            "intended_body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099",
+            "intended_header_bytes": 99,
+            "confirmed_header_write_bytes": 99,
+            "confirmed_body_write_bytes": 753,
+            "started_monotonic": 507939.43851245,
+            "deadline_monotonic": 507969.43851245,
+            "target_deadline_monotonic": 508058.111527829,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507939.438711986
+          },
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 57726)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "bytes": 753
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "body_bytes": 753,
+            "body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode%2fcli",
+            "confirmed_bytes": 99
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode%2fcli",
+            "status_planned": 200,
+            "intended_body_bytes": 753,
+            "intended_body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099",
+            "intended_header_bytes": 99,
+            "confirmed_header_write_bytes": 99,
+            "confirmed_body_write_bytes": 753,
+            "started_monotonic": 507940.603193982,
+            "deadline_monotonic": 507970.603193982,
+            "target_deadline_monotonic": 508058.111527829,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507940.60339087
+          },
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 57740)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode/cli/-/cli-9.8.8.tgz",
+            "status": 200,
+            "bytes": 80298092
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode/cli/-/cli-9.8.8.tgz",
+            "status": 200,
+            "body_bytes": 80298092,
+            "body_sha256": "79d0b75e14de4d619c771c49590860306e51257da5d7cd4d48810ca042c2335e"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode/cli/-/cli-9.8.8.tgz",
+            "confirmed_bytes": 104
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode/cli/-/cli-9.8.8.tgz",
+            "status_planned": 200,
+            "intended_body_bytes": 80298092,
+            "intended_body_sha256": "79d0b75e14de4d619c771c49590860306e51257da5d7cd4d48810ca042c2335e",
+            "intended_header_bytes": 104,
+            "confirmed_header_write_bytes": 104,
+            "confirmed_body_write_bytes": 80298092,
+            "started_monotonic": 507940.71520346,
+            "deadline_monotonic": 507970.71520346,
+            "target_deadline_monotonic": 508058.111527829,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507943.885880332
+          }
+        ],
+        "fixture_payloads": {
+          "installer": {
+            "sha256": "bc70dd317fd12ef09350cdb1667e55e19f9e7b3d2897d3a1b750b165ae579d87",
+            "bytes": 14769
+          },
+          "archive": {
+            "sha256": "8d3eb19014a59d19a3ea9895a313ed3d3d2efa5bb294ee26d8b490fd72e76dd1",
+            "bytes": 86550206
+          },
+          "certificate": {
+            "sha256": "367e3313691a896ac1ce28b8fcd8008c3c5c2e4b28944f0a373deda006830e39",
+            "bytes": 1233
+          }
+        }
+      },
+      "normalized_stdout": "┌  Upgrade\n│\n●  Using method: vp\n│\n●  From 9.8.7 → 9.8.8\n│\n◒  Upgrading◐  Upgrading◓  Upgrading◑  Upgrading◒  Upgrading◐  Upgrading◓  Upgrading◑  Upgrading◒  Upgrading.◐  Upgrading.◓  Upgrading.◑  Upgrading.◒  Upgrading.◐  Upgrading.◓  Upgrading.◑  Upgrading.◒  Upgrading..◐  Upgrading..◓  Upgrading..◑  Upgrading..◒  Upgrading..◐  Upgrading..◓  Upgrading..◑  Upgrading..◒  Upgrading...◐  Upgrading...◓  Upgrading...◑  Upgrading...◒  Upgrading...◐  Upgrading...◓  Upgrading...◑  Upgrading...◒  Upgrading...◐  Upgrading◓  Upgrading◑  Upgrading◒  Upgrading◐  Upgrading◓  Upgrading◑  Upgrading◒  Upgrading◐  Upgrading.◓  Upgrading.◑  Upgrading.◒  Upgrading.◐  Upgrading.◓  Upgrading.◑  Upgrading.◒  Upgrading.◐  Upgrading..◓  Upgrading..◑  Upgrading..◒  Upgrading..◐  Upgrading..◓  Upgrading..◑  Upgrading..◒  Upgrading..◐  Upgrading...◓  Upgrading...◑  Upgrading...◒  Upgrading...◐  Upgrading...◓  Upgrading...◑  Upgrading...◒  Upgrading...◐  Upgrading...◓  Upgrading◑  Upgrading◒  Upgrading◐  Upgrading◓  Upgrading◑  Upgrading◒  Upgrading◐  Upgrading◓  Upgrading.◑  Upgrading.◒  Upgrading.◐  Upgrading.◓  Upgrading.◑  Upgrading.◒  Upgrading.◐  Upgrading.◓  Upgrading..◑  Upgrading..◒  Upgrading..◐  Upgrading..◓  Upgrading..◑  Upgrading..◒  Upgrading..◐  Upgrading..◓  Upgrading...◑  Upgrading...◒  Upgrading...◐  Upgrading...◓  Upgrading...◑  Upgrading...◒  Upgrading...◐  Upgrading...◓  Upgrading...◑  Upgrading◒  Upgrading◐  Upgrading◓  Upgrading◑  Upgrading◒  Upgrading◐  Upgrading◓  Upgrading◑  Upgrading.◒  Upgrading.◐  Upgrading.◓  Upgrading.◑  Upgrading.◒  Upgrading.◐  Upgrading.◇  Upgrade complete\n│\n└  Done\n\n",
+      "after_supporting_version_probe": {
+        "metadata_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli.json",
+        "metadata": {
+          "name": "@opencode/cli",
+          "version": "9.8.8",
+          "installId": "05b3b41d-13c0-4d8b-8b94-5d789f7c68d2",
+          "platform": {
+            "node": "24.21.0"
+          },
+          "bins": [
+            "opencode"
+          ],
+          "jsBins": [],
+          "versionSpec": "9.8.8",
+          "manager": "npm",
+          "installedAt": "2026-11-14T12:43:15.120534565Z"
+        },
+        "selected_install_id": "05b3b41d-13c0-4d8b-8b94-5d789f7c68d2",
+        "selected_prefix": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/05b3b41d-13c0-4d8b-8b94-5d789f7c68d2",
+        "package_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/05b3b41d-13c0-4d8b-8b94-5d789f7c68d2/lib/node_modules/@opencode/cli",
+        "package_manifest": {
+          "name": "@opencode/cli",
+          "version": "9.8.8",
+          "bin": {
+            "opencode": "bin/opencode"
+          }
+        },
+        "package_binary": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/05b3b41d-13c0-4d8b-8b94-5d789f7c68d2/lib/node_modules/@opencode/cli/bin/opencode",
+          "exists": true,
+          "file_type": "regular",
+          "size": 186960168,
+          "sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+          "is_regular": true,
+          "is_symlink": false,
+          "is_directory": false,
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/packages/@opencode/cli/05b3b41d-13c0-4d8b-8b94-5d789f7c68d2/lib/node_modules/@opencode/cli/bin/opencode",
+          "mode": "0o711",
+          "resolved_sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+          "link_target": null
+        },
+        "bin_entry": {
+          "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/bin/opencode",
+          "exists": true,
+          "file_type": "symlink",
+          "size": 59,
+          "sha256": "f9005c788f6c4d0c4fa3cd42154e595af01c77fcc5d21bcfe19281d5cec1ab60",
+          "is_regular": false,
+          "is_symlink": true,
+          "is_directory": false,
+          "link_target": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/current/bin/vp",
+          "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/vp/1.6.0/bin/vp",
+          "mode": "0o755",
+          "resolved_sha256": "5f808fc3bb45ee97f4bcc4704c296954a767914c427761b460160dece7790b8c"
+        },
+        "preserved": {
+          "config": {
+            "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/opencode.json",
+            "exists": true,
+            "file_type": "regular",
+            "size": 3,
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "is_regular": true,
+            "is_symlink": false,
+            "is_directory": false,
+            "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/opencode.json",
+            "mode": "0o600",
+            "resolved_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+            "link_target": null
+          },
+          "sentinel": {
+            "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/.upgrade-sentinel",
+            "exists": true,
+            "file_type": "regular",
+            "size": 15,
+            "sha256": "3bae2c01bb9d9a5020760888a6a10b6e59567db29cb3e54fd9b27e9fafe3201d",
+            "is_regular": true,
+            "is_symlink": false,
+            "is_directory": false,
+            "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.config/opencode/.upgrade-sentinel",
+            "mode": "0o600",
+            "resolved_sha256": "3bae2c01bb9d9a5020760888a6a10b6e59567db29cb3e54fd9b27e9fafe3201d",
+            "link_target": null
+          },
+          "shell": {
+            "path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc",
+            "exists": true,
+            "file_type": "regular",
+            "size": 23,
+            "sha256": "16142c426f264eb45b1d3459ce38b4b6c8a5f07b0fb001bc337584df7454acba",
+            "is_regular": true,
+            "is_symlink": false,
+            "is_directory": false,
+            "resolved_path": "/tmp/m0r1-upgrade-method-vp-gu347xce/home/.bashrc",
+            "mode": "0o600",
+            "resolved_sha256": "16142c426f264eb45b1d3459ce38b4b6c8a5f07b0fb001bc337584df7454acba",
+            "link_target": null
+          }
+        },
+        "phase": "actual filesystem readback"
+      },
+      "network_after_probe": {
+        "case": "METHOD_VP",
+        "mode": "success",
+        "events": [
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 47788)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "bytes": 753
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "body_bytes": 753,
+            "body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode%2fcli",
+            "confirmed_bytes": 99
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode%2fcli",
+            "status_planned": 200,
+            "intended_body_bytes": 753,
+            "intended_body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099",
+            "intended_header_bytes": 99,
+            "confirmed_header_write_bytes": 99,
+            "confirmed_body_write_bytes": 753,
+            "started_monotonic": 507925.406840219,
+            "deadline_monotonic": 507955.406840219,
+            "target_deadline_monotonic": 508044.037204348,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507925.407058088
+          },
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 47796)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "status": 200,
+            "bytes": 80297968
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "status": 200,
+            "body_bytes": 80297968,
+            "body_sha256": "f75090ab023f46f2f3f09cc34f0c8883d16de5c10555d1e4f5cbfcb762300ee1"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "confirmed_bytes": 104
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode/cli/-/cli-9.8.7.tgz",
+            "status_planned": 200,
+            "intended_body_bytes": 80297968,
+            "intended_body_sha256": "f75090ab023f46f2f3f09cc34f0c8883d16de5c10555d1e4f5cbfcb762300ee1",
+            "intended_header_bytes": 104,
+            "confirmed_header_write_bytes": 104,
+            "confirmed_body_write_bytes": 80297968,
+            "started_monotonic": 507925.524378568,
+            "deadline_monotonic": 507955.524378568,
+            "target_deadline_monotonic": 508044.037204348,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507928.570346712
+          },
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "opencode.ai:443",
+            "address": "('127.0.0.1', 57710)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "opencode.ai:443",
+            "host": "opencode.ai",
+            "method": "GET",
+            "path": "/update/api/dev/cli/npm?current=9.8.7",
+            "status": 200,
+            "bytes": 62
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/update/api/dev/cli/npm?current=9.8.7",
+            "status": 200,
+            "body_bytes": 62,
+            "body_sha256": "f1868086593b3d024c656b543dcfb39ceca6704ed93a6ec2086315c2ad4bb400"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/update/api/dev/cli/npm?current=9.8.7",
+            "confirmed_bytes": 98
+          },
+          {
+            "type": "response_transfer",
+            "path": "/update/api/dev/cli/npm?current=9.8.7",
+            "status_planned": 200,
+            "intended_body_bytes": 62,
+            "intended_body_sha256": "f1868086593b3d024c656b543dcfb39ceca6704ed93a6ec2086315c2ad4bb400",
+            "intended_header_bytes": 98,
+            "confirmed_header_write_bytes": 98,
+            "confirmed_body_write_bytes": 62,
+            "started_monotonic": 507938.465761233,
+            "deadline_monotonic": 507968.465761233,
+            "target_deadline_monotonic": 508058.111527829,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507938.465898028
+          },
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 57712)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "bytes": 753
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "body_bytes": 753,
+            "body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode%2fcli",
+            "confirmed_bytes": 99
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode%2fcli",
+            "status_planned": 200,
+            "intended_body_bytes": 753,
+            "intended_body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099",
+            "intended_header_bytes": 99,
+            "confirmed_header_write_bytes": 99,
+            "confirmed_body_write_bytes": 753,
+            "started_monotonic": 507939.43851245,
+            "deadline_monotonic": 507969.43851245,
+            "target_deadline_monotonic": 508058.111527829,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507939.438711986
+          },
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 57726)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "bytes": 753
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode%2fcli",
+            "status": 200,
+            "body_bytes": 753,
+            "body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode%2fcli",
+            "confirmed_bytes": 99
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode%2fcli",
+            "status_planned": 200,
+            "intended_body_bytes": 753,
+            "intended_body_sha256": "a54d82da477501fd6828825d996e00be346bf14539a25b455e50c8aa4b01c099",
+            "intended_header_bytes": 99,
+            "confirmed_header_write_bytes": 99,
+            "confirmed_body_write_bytes": 753,
+            "started_monotonic": 507940.603193982,
+            "deadline_monotonic": 507970.603193982,
+            "target_deadline_monotonic": 508058.111527829,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507940.60339087
+          },
+          {
+            "type": "connect",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "address": "('127.0.0.1', 57740)"
+          },
+          {
+            "type": "http",
+            "case": "METHOD_VP",
+            "mode": "success",
+            "authority": "registry.npmjs.org:443",
+            "host": "registry.npmjs.org",
+            "method": "GET",
+            "path": "/@opencode/cli/-/cli-9.8.8.tgz",
+            "status": 200,
+            "bytes": 80298092
+          },
+          {
+            "type": "milestone",
+            "case": "METHOD_VP",
+            "name": "response_ready",
+            "status": 200
+          },
+          {
+            "type": "response_planned",
+            "path": "/@opencode/cli/-/cli-9.8.8.tgz",
+            "status": 200,
+            "body_bytes": 80298092,
+            "body_sha256": "79d0b75e14de4d619c771c49590860306e51257da5d7cd4d48810ca042c2335e"
+          },
+          {
+            "type": "response_headers_written",
+            "path": "/@opencode/cli/-/cli-9.8.8.tgz",
+            "confirmed_bytes": 104
+          },
+          {
+            "type": "response_transfer",
+            "path": "/@opencode/cli/-/cli-9.8.8.tgz",
+            "status_planned": 200,
+            "intended_body_bytes": 80298092,
+            "intended_body_sha256": "79d0b75e14de4d619c771c49590860306e51257da5d7cd4d48810ca042c2335e",
+            "intended_header_bytes": 104,
+            "confirmed_header_write_bytes": 104,
+            "confirmed_body_write_bytes": 80298092,
+            "started_monotonic": 507940.71520346,
+            "deadline_monotonic": 507970.71520346,
+            "target_deadline_monotonic": 508058.111527829,
+            "complete": true,
+            "counts_meaning": "confirmed local send return values; not client received bytes",
+            "unknown_failing_write_progress": false,
+            "ended_monotonic": 507943.885880332
+          }
+        ],
+        "fixture_payloads": {
+          "installer": {
+            "sha256": "bc70dd317fd12ef09350cdb1667e55e19f9e7b3d2897d3a1b750b165ae579d87",
+            "bytes": 14769
+          },
+          "archive": {
+            "sha256": "8d3eb19014a59d19a3ea9895a313ed3d3d2efa5bb294ee26d8b490fd72e76dd1",
+            "bytes": 86550206
+          },
+          "certificate": {
+            "sha256": "367e3313691a896ac1ce28b8fcd8008c3c5c2e4b28944f0a373deda006830e39",
+            "bytes": 1233
+          }
+        }
+      },
+      "fixture_stop": [
+        {
+          "worker": "accept",
+          "alive": false
+        }
+      ],
+      "all_owned_direct_processes_reaped": true,
+      "owned_root_absent": true
+    }
+  },
+  "target_invocations": 1,
+  "version_probes": 2,
+  "completed_at_utc": "2026-11-14T12:43:25.045820+00:00",
+  "whole_record_accepted": false,
+  "remaining_methods": [
+    "brew"
+  ],
+  "evidence_kind": "observed execution with synthetic owned A/B catalog and genuine VP/Node/npm",
+  "preflight_preparation_sha256": "fde20578f76b394b62328771c3d6c65ba3f6df72d667c4d47d92e11c469f6879"
+}
