@@ -52,8 +52,9 @@ Goal M0 возобновлён пользователем; действуют н
 1параметр/4варианта/6входов/0newcalls; [upgrade target принят](rust-m0r1-option-upgrade-target-parameter-status.md):
 1параметр/3варианта/4входа/1newtarget+2probes. [upgrade method принят12; source publication10](rust-m0r1-option-upgrade-method-parameter-status.md):
 1параметр/5вариантов/11входов/55измерений, полная QA PASS/review CLEAR. Сейчас
-0параметров/0вариантов и2профиля M0.29; далее M0.29.r05/r06 и completeness.
-Матрица966/3/969 включает также неизменённый platforms/M0.36; M028/65.
+0параметров/0вариантов и1профиль M0.29; [option-rules принят](rust-m0r1-option-rules-profile-status.md):
+127строк/16контрастов/0newcalls; далее M0.29.r06 и completeness.
+Матрица967/2/969: connections/M0.29 и неизменённый platforms/M0.36; M028/65.
 Новый Original-запуск выбирается только по доказанному
 пробелу, а не автоматически из прежней маски execute.
 
