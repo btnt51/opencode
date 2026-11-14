@@ -1,0 +1,1408 @@
+{
+  "task": "M0.29.r04.mini-parameters",
+  "attempt": 1,
+  "brief_version": "v1.3",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "source_files_verified": 7908,
+  "runtime_identity": {
+    "bunfig_path": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/specs/fixtures/rust-m0r1-root-tui-b/bunfig.toml",
+    "bunfig_sha256": "a2d7f9a1a4cf00535c67be545ba87351ba98fc50c122a058aba2d021749331ca",
+    "tsconfig_path": "/home/btnt51/ai/opencode/rust/target/continuation-worktree/specs/fixtures/rust-m0r1-root-tui-b/tsconfig.json",
+    "tsconfig_sha256": "9d9f145c6fc36c3c470760f2456e05fc25728718e8a8416bc0bf82554da05f92",
+    "node_modules_path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/node_modules"
+  },
+  "operation": {
+    "path": "rust/target/qualification/m0r1-option-mini-standalone-r1/operation.json",
+    "sha256": "e013b2d3e1fca9cd82eed104a10465d554dd0578e188c62b75db2cfb789654d3"
+  },
+  "private_manifest": {
+    "path": "specs/evidence/rust-m0r1-option-mini-parameters/private-standalone-r1-manifest.json",
+    "sha256": "28d9105bab35d840185aa99fdee27f61d2a1dedbbdbf71462613e70cdb27d94c"
+  },
+  "fixture": {
+    "cwd": "/tmp/op-4pjdmt9b/cwd",
+    "environment": {
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "HOME": "/home/btnt51",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "OPENCODE_CONFIG_DIR": "/tmp/op-4pjdmt9b/config",
+      "OPENCODE_DISABLE_AUTOUPDATE": "1",
+      "OPENCODE_DISABLE_MODELS_FETCH": "1",
+      "OPENCODE_TEST_HOME": "/tmp/op-4pjdmt9b/home",
+      "TERM": "xterm-256color",
+      "TMPDIR": "/tmp/op-4pjdmt9b/tmp",
+      "TZ": "UTC",
+      "XDG_CACHE_HOME": "/tmp/op-4pjdmt9b/xdg/cache",
+      "XDG_CONFIG_HOME": "/tmp/op-4pjdmt9b/xdg/config",
+      "XDG_DATA_HOME": "/tmp/op-4pjdmt9b/xdg/data",
+      "XDG_STATE_HOME": "/tmp/op-4pjdmt9b/xdg/state"
+    },
+    "fresh_client_storage": true,
+    "controlled_provider": "Local H SSE; synthetic key; no paid model",
+    "config_sha256": "ea4eab6b81bdd263b98b6bee84502b5b7318291b9e976fdbaee5de50bd67140d"
+  },
+  "managed_support": {
+    "initial_status": {
+      "exit_code": 0,
+      "timeout": false,
+      "stdout": "stopped\n",
+      "stderr": "",
+      "elapsed_seconds": 4.332
+    },
+    "seed_service_start": {
+      "exit_code": 0,
+      "timeout": false,
+      "stdout": "http://127.0.0.1:50241\n",
+      "stderr": "",
+      "elapsed_seconds": 14.406
+    },
+    "seed_service_stop": {
+      "exit_code": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 9.617
+    },
+    "seed_stopped": {
+      "exit_code": 0,
+      "timeout": false,
+      "stdout": "stopped\n",
+      "stderr": "",
+      "elapsed_seconds": 4.397
+    },
+    "after_private_status": {
+      "exit_code": 0,
+      "timeout": false,
+      "stdout": "stopped\n",
+      "stderr": "",
+      "elapsed_seconds": 4.294
+    },
+    "reopen_same_service": {
+      "exit_code": 0,
+      "timeout": false,
+      "stdout": "http://127.0.0.1:50241\n",
+      "stderr": "",
+      "elapsed_seconds": 12.793
+    },
+    "final_public_stop": {
+      "exit_code": 0,
+      "timeout": false,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 10.077
+    },
+    "final_stopped_status": {
+      "exit_code": 0,
+      "timeout": false,
+      "stdout": "stopped\n",
+      "stderr": "",
+      "elapsed_seconds": 4.293
+    }
+  },
+  "readiness": {
+    "ready-agents": {
+      "status": 200,
+      "completed_monotonic": 476629.338416947,
+      "body": {
+        "data": [
+          {
+            "id": "rooth",
+            "name": "rooth",
+            "mode": "primary",
+            "hidden": false,
+            "steps": 1,
+            "model": {
+              "id": "local",
+              "providerID": "rooth"
+            }
+          },
+          {
+            "id": "build",
+            "name": "Build",
+            "mode": "primary",
+            "hidden": false
+          },
+          {
+            "id": "general",
+            "name": "General",
+            "mode": "subagent",
+            "hidden": false
+          },
+          {
+            "id": "explore",
+            "name": "Explore",
+            "mode": "subagent",
+            "hidden": false
+          },
+          {
+            "id": "compaction",
+            "name": "Compaction",
+            "mode": "primary",
+            "hidden": true
+          },
+          {
+            "id": "summary",
+            "name": "Summary",
+            "mode": "primary",
+            "hidden": true
+          },
+          {
+            "id": "plan",
+            "name": "Plan",
+            "mode": "primary",
+            "hidden": false
+          }
+        ],
+        "location": {
+          "directory": "/tmp/op-4pjdmt9b/cwd"
+        }
+      },
+      "scope": "Whitelisted public readiness projection, source/system/request instructions omitted"
+    },
+    "ready-models": {
+      "status": 200,
+      "completed_monotonic": 476629.409434826,
+      "body": {
+        "data": [
+          {
+            "id": "mimo-v2.6-flash-free",
+            "modelID": "mimo-v2.6-flash-free",
+            "providerID": "opencode",
+            "enabled": true,
+            "capabilities": {
+              "tools": true,
+              "input": [
+                "text",
+                "image",
+                "audio",
+                "video"
+              ],
+              "output": [
+                "text"
+              ]
+            }
+          },
+          {
+            "id": "muse-spark-1.3-contributor-free",
+            "modelID": "muse-spark-1.3-contributor-free",
+            "providerID": "opencode",
+            "enabled": true,
+            "capabilities": {
+              "tools": true,
+              "input": [
+                "text",
+                "image",
+                "video",
+                "pdf",
+                "audio"
+              ],
+              "output": [
+                "text"
+              ]
+            }
+          },
+          {
+            "id": "ling-3.0-flash-fin-free",
+            "modelID": "ling-3.0-flash-fin-free",
+            "providerID": "opencode",
+            "enabled": true,
+            "capabilities": {
+              "tools": true,
+              "input": [
+                "text"
+              ],
+              "output": [
+                "text"
+              ]
+            }
+          },
+          {
+            "id": "nemotron-3.5-lightning-free",
+            "modelID": "nemotron-3.5-lightning-free",
+            "providerID": "opencode",
+            "enabled": true,
+            "capabilities": {
+              "tools": true,
+              "input": [
+                "text"
+              ],
+              "output": [
+                "text"
+              ]
+            }
+          },
+          {
+            "id": "muse-spark-1.2-contributor-free",
+            "modelID": "muse-spark-1.2-contributor-free",
+            "providerID": "opencode",
+            "enabled": true,
+            "capabilities": {
+              "tools": true,
+              "input": [
+                "text",
+                "image",
+                "video",
+                "pdf",
+                "audio"
+              ],
+              "output": [
+                "text"
+              ]
+            }
+          },
+          {
+            "id": "nemotron-3-ultra-free",
+            "modelID": "nemotron-3-ultra-free",
+            "providerID": "opencode",
+            "enabled": true,
+            "capabilities": {
+              "tools": true,
+              "input": [
+                "text"
+              ],
+              "output": [
+                "text"
+              ]
+            }
+          },
+          {
+            "id": "big-pickle",
+            "modelID": "big-pickle",
+            "providerID": "opencode",
+            "enabled": true,
+            "capabilities": {
+              "tools": true,
+              "input": [
+                "text"
+              ],
+              "output": [
+                "text"
+              ]
+            }
+          },
+          {
+            "id": "local",
+            "modelID": "local",
+            "providerID": "rooth",
+            "enabled": true,
+            "capabilities": {
+              "tools": false,
+              "input": [
+                "text"
+              ],
+              "output": [
+                "text"
+              ]
+            }
+          }
+        ],
+        "location": {
+          "directory": "/tmp/op-4pjdmt9b/cwd"
+        }
+      },
+      "scope": "Whitelisted public readiness projection, source/system/request instructions omitted"
+    }
+  },
+  "before": {
+    "at": 476629.750701813,
+    "complete": true,
+    "pages": [
+      {
+        "data": [
+          {
+            "id": "ses_e27c885b4ffer231Vftg1QyDnD",
+            "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+            "agent": "rooth",
+            "model": {
+              "id": "local",
+              "providerID": "rooth",
+              "variant": "default"
+            },
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794628876917,
+              "updated": 1794628876917
+            },
+            "title": "MINI_PRIVATE_keep_A",
+            "location": {
+              "directory": "/tmp/op-4pjdmt9b/cwd"
+            }
+          },
+          {
+            "id": "ses_e27c8855dffesc6rrQyxGCjYUi",
+            "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+            "agent": "rooth",
+            "model": {
+              "id": "local",
+              "providerID": "rooth",
+              "variant": "default"
+            },
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794628876984,
+              "updated": 1794628876984
+            },
+            "title": "MINI_PRIVATE_keep_B",
+            "location": {
+              "directory": "/tmp/op-4pjdmt9b/cwd"
+            }
+          }
+        ],
+        "cursor": {
+          "previous": "eyJvcmRlciI6ImFzYyIsImFuY2hvciI6eyJpZCI6InNlc19lMjdjODg1YjRmZmVyMjMxVmZ0ZzFReURuRCIsInRpbWUiOjE3OTQ2Mjg4NzY5MTcsImRpcmVjdGlvbiI6InByZXZpb3VzIn19",
+          "next": "eyJvcmRlciI6ImFzYyIsImFuY2hvciI6eyJpZCI6InNlc19lMjdjODg1NWRmZmVzYzZyclF5eEdDallVaSIsInRpbWUiOjE3OTQ2Mjg4NzY5ODQsImRpcmVjdGlvbiI6Im5leHQifX0"
+        }
+      },
+      {
+        "data": [],
+        "cursor": {
+          "previous": null,
+          "next": null
+        }
+      }
+    ],
+    "inventory": [
+      {
+        "id": "ses_e27c885b4ffer231Vftg1QyDnD",
+        "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+        "agent": "rooth",
+        "model": {
+          "id": "local",
+          "providerID": "rooth",
+          "variant": "default"
+        },
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "time": {
+          "created": 1794628876917,
+          "updated": 1794628876917
+        },
+        "title": "MINI_PRIVATE_keep_A",
+        "location": {
+          "directory": "/tmp/op-4pjdmt9b/cwd"
+        }
+      },
+      {
+        "id": "ses_e27c8855dffesc6rrQyxGCjYUi",
+        "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+        "agent": "rooth",
+        "model": {
+          "id": "local",
+          "providerID": "rooth",
+          "variant": "default"
+        },
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "time": {
+          "created": 1794628876984,
+          "updated": 1794628876984
+        },
+        "title": "MINI_PRIVATE_keep_B",
+        "location": {
+          "directory": "/tmp/op-4pjdmt9b/cwd"
+        }
+      }
+    ],
+    "sessions": {
+      "ses_e27c885b4ffer231Vftg1QyDnD": {
+        "detail": {
+          "data": {
+            "id": "ses_e27c885b4ffer231Vftg1QyDnD",
+            "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+            "agent": "rooth",
+            "model": {
+              "id": "local",
+              "providerID": "rooth",
+              "variant": "default"
+            },
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794628876917,
+              "updated": 1794628876917
+            },
+            "title": "MINI_PRIVATE_keep_A",
+            "location": {
+              "directory": "/tmp/op-4pjdmt9b/cwd"
+            }
+          }
+        },
+        "export": {
+          "data": {
+            "info": {
+              "id": "ses_e27c885b4ffer231Vftg1QyDnD",
+              "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+              "agent": "rooth",
+              "model": {
+                "id": "local",
+                "providerID": "rooth",
+                "variant": "default"
+              },
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794628876917,
+                "updated": 1794628876917
+              },
+              "title": "MINI_PRIVATE_keep_A",
+              "location": {
+                "directory": "/tmp/op-4pjdmt9b/cwd"
+              }
+            },
+            "messages": []
+          }
+        },
+        "messages": {
+          "data": [],
+          "cursor": {
+            "previous": null,
+            "next": null
+          }
+        },
+        "inbox": {
+          "data": []
+        }
+      },
+      "ses_e27c8855dffesc6rrQyxGCjYUi": {
+        "detail": {
+          "data": {
+            "id": "ses_e27c8855dffesc6rrQyxGCjYUi",
+            "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+            "agent": "rooth",
+            "model": {
+              "id": "local",
+              "providerID": "rooth",
+              "variant": "default"
+            },
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794628876984,
+              "updated": 1794628876984
+            },
+            "title": "MINI_PRIVATE_keep_B",
+            "location": {
+              "directory": "/tmp/op-4pjdmt9b/cwd"
+            }
+          }
+        },
+        "export": {
+          "data": {
+            "info": {
+              "id": "ses_e27c8855dffesc6rrQyxGCjYUi",
+              "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+              "agent": "rooth",
+              "model": {
+                "id": "local",
+                "providerID": "rooth",
+                "variant": "default"
+              },
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794628876984,
+                "updated": 1794628876984
+              },
+              "title": "MINI_PRIVATE_keep_B",
+              "location": {
+                "directory": "/tmp/op-4pjdmt9b/cwd"
+              }
+            },
+            "messages": []
+          }
+        },
+        "messages": {
+          "data": [],
+          "cursor": {
+            "previous": null,
+            "next": null
+          }
+        },
+        "inbox": {
+          "data": []
+        }
+      }
+    },
+    "active": {
+      "data": {}
+    },
+    "info": {
+      "version": "local",
+      "pid": 1479001,
+      "urls": [
+        "http://127.0.0.1:50241"
+      ],
+      "paths": {
+        "tmp": "/tmp/op-4pjdmt9b/tmp/opencode"
+      }
+    },
+    "files": [
+      {
+        "kind": "captured_owned_file",
+        "path": "/tmp/op-4pjdmt9b/cwd/bunfig.toml",
+        "snapshot": {
+          "mode": 384,
+          "bytes": 82,
+          "sha256": "a2d7f9a1a4cf00535c67be545ba87351ba98fc50c122a058aba2d021749331ca"
+        }
+      },
+      {
+        "kind": "captured_owned_file",
+        "path": "/tmp/op-4pjdmt9b/cwd/tsconfig.json",
+        "snapshot": {
+          "mode": 384,
+          "bytes": 334,
+          "sha256": "9d9f145c6fc36c3c470760f2456e05fc25728718e8a8416bc0bf82554da05f92"
+        }
+      },
+      {
+        "kind": "captured_owned_file",
+        "path": "/tmp/op-4pjdmt9b/config/opencode.json",
+        "snapshot": {
+          "mode": 384,
+          "bytes": 550,
+          "sha256": "ea4eab6b81bdd263b98b6bee84502b5b7318291b9e976fdbaee5de50bd67140d"
+        }
+      },
+      {
+        "kind": "captured_owned_file",
+        "path": "/tmp/op-4pjdmt9b/config/service-local.json",
+        "snapshot": {
+          "mode": 384,
+          "bytes": 106,
+          "sha256": "c08bf0f3415e7cc19de61016703eed64aec7358531a3722454afb994e91be72c"
+        }
+      }
+    ]
+  },
+  "target": {
+    "argv": [
+      "/home/btnt51/.bun/bin/bun",
+      "--no-env-file",
+      "--preload",
+      "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+      "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+      "mini",
+      "--standalone"
+    ],
+    "cwd": "/tmp/op-4pjdmt9b/cwd",
+    "pid": 1479094,
+    "started_monotonic": 476643.803817072,
+    "exit": 0,
+    "reaped": true,
+    "signal": null,
+    "timed_out": false,
+    "elapsed_seconds": 22.335118649993092,
+    "completed_monotonic": 476666.138912426,
+    "process_exit_observed_monotonic": 476666.128266847,
+    "quit_input_monotonic": 476665.3556786,
+    "quit_elapsed_seconds": 0.7725882469676435,
+    "ready_frame": "                                                                                                                                                                \n▪ oc mini vlocal · /tmp/op-4pjdmt9b/cwd                                                                                                                         \n                                                                                                                                                                \n┃ Ask anything, / for commands, @ for context…                                                                                                                  \n                                                                                                                                                                \nrooth · local · rooth · ctrl+p menu                                                                                                                             \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                ",
+    "actions_complete": true,
+    "argv_suffix": [
+      "mini",
+      "--standalone"
+    ],
+    "actions": [
+      {
+        "action": "ready",
+        "monotonic": 476665.355661712
+      },
+      {
+        "action": "normal_quit",
+        "text": "/exit",
+        "monotonic": 476665.3556786,
+        "result": "sent",
+        "bytes_written": 6
+      }
+    ],
+    "frames": [
+      "                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                ",
+      "+q4d73Gi=31337,s=1,v=1,a=q,t=d,f=24;AAAA                                                                                                                        \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                ",
+      "+q4d73Gi=31337,s=1,v=1,a=q,t=d,f=24;AAAA                                                                                                                        \n▫ oc mini vlocal · /tmp/op-4pjdmt9b/cwd                                                                                                                         \n                                                                                                                                                                \n┃ Ask anything, / for commands, @ for context…                                                                                                                  \n                                                                                                                                                                \nDefault · Default model · ctrl+p menu                                                                                                                           \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                ",
+      "+q4d73Gi=31337,s=1,v=1,a=q,t=d,f=24;AAAA                                                                                                                        \n▪ oc mini vlocal · /tmp/op-4pjdmt9b/cwd                                                                                                                         \n                                                                                                                                                                \n┃ Ask anything, / for commands, @ for context…                                                                                                                  \n                                                                                                                                                                \nDefault · Default model · ctrl+p menu                                                                                                                           \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                ",
+      "                                                                                                                                                                \n▪ oc mini vlocal · /tmp/op-4pjdmt9b/cwd                                                                                                                         \n                                                                                                                                                                \n┃ Ask anything, / for commands, @ for context…                                                                                                                  \n                                                                                                                                                                \nDefault · Default model · ctrl+p menu                                                                                                                           \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                ",
+      "                                                                                                                                                                \n▪ oc mini vlocal · /tmp/op-4pjdmt9b/cwd                                                                                                                         \n                                                                                                                                                                \n┃ Ask anything, / for commands, @ for context…                                                                                                                  \n                                                                                                                                                                \nBuild · Default model · ctrl+p menu                                                                                                                             \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                ",
+      "                                                                                                                                                                \n▪ oc mini vlocal · /tmp/op-4pjdmt9b/cwd                                                                                                                         \n                                                                                                                                                                \n┃ Ask anything, / for commands, @ for context…                                                                                                                  \n                                                                                                                                                                \nrooth · Default model · ctrl+p menu                                                                                                                             \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                ",
+      "                                                                                                                                                                \n▪ oc mini vlocal · /tmp/op-4pjdmt9b/cwd                                                                                                                         \n                                                                                                                                                                \n┃ Ask anything, / for commands, @ for context…                                                                                                                  \n                                                                                                                                                                \nrooth · local · rooth · ctrl+p menu                                                                                                                             \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                ",
+      "                                                                                                                                                                \n▪ oc mini vlocal · /tmp/op-4pjdmt9b/cwd                                                                                                                         \n                                                                                                                                                                \n┃ /exit                                                                                                                                                         \n                                                                                                                                                                \n  /exit    close OpenCode                                                                                                                                       \n  /editor  compose in your external editor                                                                                                                      \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                ",
+      "                                                                                                                                                                \n▪ oc mini vlocal · /tmp/op-4pjdmt9b/cwd                                                                                                                         \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                \n                                                                                                                                                                "
+    ],
+    "terminal": {
+      "size": [
+        160,
+        40
+      ],
+      "stdin": "PTY",
+      "stdout": "PTY",
+      "stderr": "separatepipe"
+    },
+    "fallbacks": [],
+    "bounds": {
+      "startup_seconds": 90,
+      "normal_quit_seconds": 10
+    },
+    "stdout": {
+      "bytes": 7238,
+      "sha256": "c3bb1bacc69b139c7015690416b580ae975174010fb8e59fa1e7afe135a61a69"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    }
+  },
+  "after": {
+    "at": 476683.825106245,
+    "complete": true,
+    "pages": [
+      {
+        "data": [
+          {
+            "id": "ses_e27c885b4ffer231Vftg1QyDnD",
+            "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+            "agent": "rooth",
+            "model": {
+              "id": "local",
+              "providerID": "rooth",
+              "variant": "default"
+            },
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794628876917,
+              "updated": 1794628876917
+            },
+            "title": "MINI_PRIVATE_keep_A",
+            "location": {
+              "directory": "/tmp/op-4pjdmt9b/cwd"
+            }
+          },
+          {
+            "id": "ses_e27c8855dffesc6rrQyxGCjYUi",
+            "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+            "agent": "rooth",
+            "model": {
+              "id": "local",
+              "providerID": "rooth",
+              "variant": "default"
+            },
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794628876984,
+              "updated": 1794628876984
+            },
+            "title": "MINI_PRIVATE_keep_B",
+            "location": {
+              "directory": "/tmp/op-4pjdmt9b/cwd"
+            }
+          },
+          {
+            "id": "ses_e27c7ffd3ffestNhAY1F86JUYc",
+            "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794628911563,
+              "updated": 1794628911563
+            },
+            "location": {
+              "directory": "/tmp/op-4pjdmt9b/cwd"
+            }
+          }
+        ],
+        "cursor": {
+          "previous": "eyJvcmRlciI6ImFzYyIsImFuY2hvciI6eyJpZCI6InNlc19lMjdjODg1YjRmZmVyMjMxVmZ0ZzFReURuRCIsInRpbWUiOjE3OTQ2Mjg4NzY5MTcsImRpcmVjdGlvbiI6InByZXZpb3VzIn19",
+          "next": "eyJvcmRlciI6ImFzYyIsImFuY2hvciI6eyJpZCI6InNlc19lMjdjN2ZmZDNmZmVzdE5oQVkxRjg2SlVZYyIsInRpbWUiOjE3OTQ2Mjg5MTE1NjMsImRpcmVjdGlvbiI6Im5leHQifX0"
+        }
+      },
+      {
+        "data": [],
+        "cursor": {
+          "previous": null,
+          "next": null
+        }
+      }
+    ],
+    "inventory": [
+      {
+        "id": "ses_e27c885b4ffer231Vftg1QyDnD",
+        "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+        "agent": "rooth",
+        "model": {
+          "id": "local",
+          "providerID": "rooth",
+          "variant": "default"
+        },
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "time": {
+          "created": 1794628876917,
+          "updated": 1794628876917
+        },
+        "title": "MINI_PRIVATE_keep_A",
+        "location": {
+          "directory": "/tmp/op-4pjdmt9b/cwd"
+        }
+      },
+      {
+        "id": "ses_e27c8855dffesc6rrQyxGCjYUi",
+        "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+        "agent": "rooth",
+        "model": {
+          "id": "local",
+          "providerID": "rooth",
+          "variant": "default"
+        },
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "time": {
+          "created": 1794628876984,
+          "updated": 1794628876984
+        },
+        "title": "MINI_PRIVATE_keep_B",
+        "location": {
+          "directory": "/tmp/op-4pjdmt9b/cwd"
+        }
+      },
+      {
+        "id": "ses_e27c7ffd3ffestNhAY1F86JUYc",
+        "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "time": {
+          "created": 1794628911563,
+          "updated": 1794628911563
+        },
+        "location": {
+          "directory": "/tmp/op-4pjdmt9b/cwd"
+        }
+      }
+    ],
+    "sessions": {
+      "ses_e27c885b4ffer231Vftg1QyDnD": {
+        "detail": {
+          "data": {
+            "id": "ses_e27c885b4ffer231Vftg1QyDnD",
+            "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+            "agent": "rooth",
+            "model": {
+              "id": "local",
+              "providerID": "rooth",
+              "variant": "default"
+            },
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794628876917,
+              "updated": 1794628876917
+            },
+            "title": "MINI_PRIVATE_keep_A",
+            "location": {
+              "directory": "/tmp/op-4pjdmt9b/cwd"
+            }
+          }
+        },
+        "export": {
+          "data": {
+            "info": {
+              "id": "ses_e27c885b4ffer231Vftg1QyDnD",
+              "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+              "agent": "rooth",
+              "model": {
+                "id": "local",
+                "providerID": "rooth",
+                "variant": "default"
+              },
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794628876917,
+                "updated": 1794628876917
+              },
+              "title": "MINI_PRIVATE_keep_A",
+              "location": {
+                "directory": "/tmp/op-4pjdmt9b/cwd"
+              }
+            },
+            "messages": []
+          }
+        },
+        "messages": {
+          "data": [],
+          "cursor": {
+            "previous": null,
+            "next": null
+          }
+        },
+        "inbox": {
+          "data": []
+        }
+      },
+      "ses_e27c8855dffesc6rrQyxGCjYUi": {
+        "detail": {
+          "data": {
+            "id": "ses_e27c8855dffesc6rrQyxGCjYUi",
+            "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+            "agent": "rooth",
+            "model": {
+              "id": "local",
+              "providerID": "rooth",
+              "variant": "default"
+            },
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794628876984,
+              "updated": 1794628876984
+            },
+            "title": "MINI_PRIVATE_keep_B",
+            "location": {
+              "directory": "/tmp/op-4pjdmt9b/cwd"
+            }
+          }
+        },
+        "export": {
+          "data": {
+            "info": {
+              "id": "ses_e27c8855dffesc6rrQyxGCjYUi",
+              "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+              "agent": "rooth",
+              "model": {
+                "id": "local",
+                "providerID": "rooth",
+                "variant": "default"
+              },
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794628876984,
+                "updated": 1794628876984
+              },
+              "title": "MINI_PRIVATE_keep_B",
+              "location": {
+                "directory": "/tmp/op-4pjdmt9b/cwd"
+              }
+            },
+            "messages": []
+          }
+        },
+        "messages": {
+          "data": [],
+          "cursor": {
+            "previous": null,
+            "next": null
+          }
+        },
+        "inbox": {
+          "data": []
+        }
+      },
+      "ses_e27c7ffd3ffestNhAY1F86JUYc": {
+        "detail": {
+          "data": {
+            "id": "ses_e27c7ffd3ffestNhAY1F86JUYc",
+            "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794628911563,
+              "updated": 1794628911563
+            },
+            "location": {
+              "directory": "/tmp/op-4pjdmt9b/cwd"
+            }
+          }
+        },
+        "export": {
+          "data": {
+            "info": {
+              "id": "ses_e27c7ffd3ffestNhAY1F86JUYc",
+              "projectID": "22e60535874a4d1f7c996c8355d969e11c135e71",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794628911563,
+                "updated": 1794628911563
+              },
+              "location": {
+                "directory": "/tmp/op-4pjdmt9b/cwd"
+              }
+            },
+            "messages": []
+          }
+        },
+        "messages": {
+          "data": [],
+          "cursor": {
+            "previous": null,
+            "next": null
+          }
+        },
+        "inbox": {
+          "data": []
+        }
+      }
+    },
+    "active": {
+      "data": {}
+    },
+    "info": {
+      "version": "local",
+      "pid": 1479181,
+      "urls": [
+        "http://127.0.0.1:50241"
+      ],
+      "paths": {
+        "tmp": "/tmp/op-4pjdmt9b/tmp/opencode"
+      }
+    },
+    "files": [
+      {
+        "kind": "captured_owned_file",
+        "path": "/tmp/op-4pjdmt9b/cwd/bunfig.toml",
+        "snapshot": {
+          "mode": 384,
+          "bytes": 82,
+          "sha256": "a2d7f9a1a4cf00535c67be545ba87351ba98fc50c122a058aba2d021749331ca"
+        }
+      },
+      {
+        "kind": "captured_owned_file",
+        "path": "/tmp/op-4pjdmt9b/cwd/tsconfig.json",
+        "snapshot": {
+          "mode": 384,
+          "bytes": 334,
+          "sha256": "9d9f145c6fc36c3c470760f2456e05fc25728718e8a8416bc0bf82554da05f92"
+        }
+      },
+      {
+        "kind": "captured_owned_file",
+        "path": "/tmp/op-4pjdmt9b/config/opencode.json",
+        "snapshot": {
+          "mode": 384,
+          "bytes": 550,
+          "sha256": "ea4eab6b81bdd263b98b6bee84502b5b7318291b9e976fdbaee5de50bd67140d"
+        }
+      },
+      {
+        "kind": "captured_owned_file",
+        "path": "/tmp/op-4pjdmt9b/config/service-local.json",
+        "snapshot": {
+          "mode": 384,
+          "bytes": 106,
+          "sha256": "c08bf0f3415e7cc19de61016703eed64aec7358531a3722454afb994e91be72c"
+        }
+      }
+    ]
+  },
+  "deltas": {
+    "added_session_ids": [
+      "ses_e27c7ffd3ffestNhAY1F86JUYc"
+    ],
+    "removed_session_ids": [],
+    "existing_sessions_preserved": true,
+    "files_preserved": true,
+    "provider_request_count": 0
+  },
+  "private_child": {
+    "generations": [
+      {
+        "pid": 1479108,
+        "start_identity": "47664846",
+        "parent": 1479094,
+        "observed_alive_at": 476648.558235645,
+        "nonrunning": true,
+        "role": "Actual Original serve --stdio private lease child; argv/source privately attested, no credential disclosure"
+      }
+    ],
+    "count": 1,
+    "all_nonrunning": true,
+    "credential_exposed": false
+  },
+  "cleanup": {
+    "complete": true,
+    "observed": 18,
+    "nonrunning": 18,
+    "exhaustive": false,
+    "sampling_interval_seconds": 0.01,
+    "processes": [
+      {
+        "pid": 1478906,
+        "start_identity": "47658991",
+        "parent": 9846,
+        "namespace_pid": 1478906,
+        "first_observed": 476590.036995373,
+        "last_observed": 476698.628511217,
+        "nonrunning": true
+      },
+      {
+        "pid": 1478911,
+        "start_identity": "47659333",
+        "parent": 1478906,
+        "namespace_pid": 1478911,
+        "first_observed": 476593.381063035,
+        "last_observed": 476598.714763077,
+        "nonrunning": true
+      },
+      {
+        "pid": 1478928,
+        "start_identity": "47659872",
+        "parent": 1478906,
+        "namespace_pid": 1478928,
+        "first_observed": 476598.758790307,
+        "last_observed": 476603.06286257,
+        "nonrunning": true
+      },
+      {
+        "pid": 1478941,
+        "start_identity": "47660310",
+        "parent": 1478906,
+        "namespace_pid": 1478941,
+        "first_observed": 476603.156700778,
+        "last_observed": 476607.39241915,
+        "nonrunning": true
+      },
+      {
+        "pid": 1478956,
+        "start_identity": "47660741",
+        "parent": 1478906,
+        "namespace_pid": 1478956,
+        "first_observed": 476607.478391979,
+        "last_observed": 476611.703104561,
+        "nonrunning": true
+      },
+      {
+        "pid": 1478970,
+        "start_identity": "47661174",
+        "parent": 1478906,
+        "namespace_pid": 1478970,
+        "first_observed": 476611.795215266,
+        "last_observed": 476626.084678524,
+        "nonrunning": true
+      },
+      {
+        "pid": 1479001,
+        "start_identity": "47661632",
+        "parent": 1478970,
+        "namespace_pid": 1479001,
+        "first_observed": 476616.392043643,
+        "last_observed": 476698.517682552,
+        "nonrunning": true
+      },
+      {
+        "pid": 1479016,
+        "start_identity": "47662135",
+        "parent": 1478970,
+        "namespace_pid": 1479016,
+        "first_observed": 476621.415454444,
+        "last_observed": 476698.517389128,
+        "nonrunning": true
+      },
+      {
+        "pid": 1479041,
+        "start_identity": "47662977",
+        "parent": 1478906,
+        "namespace_pid": 1479041,
+        "first_observed": 476629.849797164,
+        "last_observed": 476639.351545524,
+        "nonrunning": true
+      },
+      {
+        "pid": 1479079,
+        "start_identity": "47663940",
+        "parent": 1478906,
+        "namespace_pid": 1479079,
+        "first_observed": 476639.472702657,
+        "last_observed": 476643.797956343,
+        "nonrunning": true
+      },
+      {
+        "pid": 1479094,
+        "start_identity": "47664382",
+        "parent": 1478906,
+        "namespace_pid": 1479094,
+        "first_observed": 476643.890202603,
+        "last_observed": 476666.122834928,
+        "nonrunning": true
+      },
+      {
+        "pid": 1479108,
+        "start_identity": "47664846",
+        "parent": 1479094,
+        "namespace_pid": 1479108,
+        "first_observed": 476648.529936952,
+        "last_observed": 476666.017471294,
+        "nonrunning": true
+      },
+      {
+        "pid": 1479153,
+        "start_identity": "47666616",
+        "parent": 1478906,
+        "namespace_pid": 1479153,
+        "first_observed": 476666.206751943,
+        "last_observed": 476670.424136211,
+        "nonrunning": true
+      },
+      {
+        "pid": 1479167,
+        "start_identity": "47667046",
+        "parent": 1478906,
+        "namespace_pid": 1479167,
+        "first_observed": 476670.513808974,
+        "last_observed": 476683.24569213,
+        "nonrunning": true
+      },
+      {
+        "pid": 1479181,
+        "start_identity": "47667475",
+        "parent": 1479167,
+        "namespace_pid": 1479181,
+        "first_observed": 476674.835495319,
+        "last_observed": 476698.517554886,
+        "nonrunning": true
+      },
+      {
+        "pid": 1479197,
+        "start_identity": "47667977",
+        "parent": 1479167,
+        "namespace_pid": 1479197,
+        "first_observed": 476679.884179055,
+        "last_observed": 476698.517968161,
+        "nonrunning": true
+      },
+      {
+        "pid": 1479211,
+        "start_identity": "47668386",
+        "parent": 1478906,
+        "namespace_pid": 1479211,
+        "first_observed": 476684.077129658,
+        "last_observed": 476693.914022388,
+        "nonrunning": true
+      },
+      {
+        "pid": 1479229,
+        "start_identity": "47669394",
+        "parent": 1478906,
+        "namespace_pid": 1479229,
+        "first_observed": 476694.003908798,
+        "last_observed": 476698.195872858,
+        "nonrunning": true
+      }
+    ],
+    "owned_root": {
+      "path": "/tmp/op-4pjdmt9b",
+      "kind": "owned_ephemeral_capture_root",
+      "removed": true,
+      "absent": true,
+      "at": 476757.964211295,
+      "retained_fixture": [
+        {
+          "kind": "opaque_private_archive_member",
+          "member": "retained-owned-fixture/cwd/bunfig.toml",
+          "sha256": "a2d7f9a1a4cf00535c67be545ba87351ba98fc50c122a058aba2d021749331ca"
+        },
+        {
+          "kind": "opaque_private_archive_member",
+          "member": "retained-owned-fixture/cwd/tsconfig.json",
+          "sha256": "9d9f145c6fc36c3c470760f2456e05fc25728718e8a8416bc0bf82554da05f92"
+        },
+        {
+          "kind": "opaque_private_archive_member",
+          "member": "retained-owned-fixture/config/opencode.json",
+          "sha256": "ea4eab6b81bdd263b98b6bee84502b5b7318291b9e976fdbaee5de50bd67140d"
+        },
+        {
+          "kind": "opaque_private_archive_member",
+          "member": "retained-owned-fixture/config/service-local.json",
+          "sha256": "c08bf0f3415e7cc19de61016703eed64aec7358531a3722454afb994e91be72c"
+        }
+      ],
+      "processes_observed_nonrunning": 18,
+      "database_readback": "Complete semantic inventories/exports/detail/messages/inbox retained before cleanup; no portable DB binary claim"
+    },
+    "ports": {
+      "managed": {
+        "port": 50241,
+        "connection_refused_after_cleanup": true
+      },
+      "provider": {
+        "port": 37047,
+        "connection_refused_after_cleanup": true
+      }
+    },
+    "service_stopped": true,
+    "provider_listener_closed": true
+  },
+  "limits": [
+    "One literal target only; support service start/stop/readback commands are fixture operations, not54parameter executions.",
+    "Existing whole-dataset inventories and complete typed exports/readbacks retained; no cross-dataset/privatecredential assumptions.",
+    "Captured_owned_file snapshots are historical witnesses, not live filesystem refs after ownedroot removal.",
+    "Private/source/operator/archive identities opaque to publictester; no strictOSisolationclaimed."
+  ]
+}
