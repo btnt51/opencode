@@ -1,0 +1,459 @@
+{
+  "task": "M0.29.r04.serve-hostname-parameters",
+  "attempt": 2,
+  "source_capture_attempt": 1,
+  "new_targets_this_attempt": 0,
+  "total_exact_empty_targets": 1,
+  "private_manifest": {
+    "path": "specs/evidence/rust-m0r1-option-serve-hostname-parameters/private-empty-host-r1-manifest.json",
+    "sha256": "3f2d6d6fad16643d1748fc76fc2135223f285aeccdce9167e01624a9b0dde0d0",
+    "pointer": "",
+    "kind": "opaque_private_manifest"
+  },
+  "invocation": {
+    "argv_suffix": [
+      "serve",
+      "--port",
+      "0",
+      "--hostname",
+      ""
+    ],
+    "supplied_hostname": "",
+    "port_token": "0",
+    "stdin": "open pipe",
+    "stdout": "separate pipe",
+    "stderr": "separate pipe",
+    "synthetic_env_credential_supplied": true
+  },
+  "raw_aggregate": {
+    "capture_complete": false,
+    "wrapper_exit": 1,
+    "error_type": "AssertionError",
+    "error_message": "",
+    "retained_sampling_errors": [
+      {
+        "type": "PermissionError",
+        "at": 487358.99434839
+      },
+      {
+        "type": "PermissionError",
+        "at": 487359.005941227
+      },
+      {
+        "type": "PermissionError",
+        "at": 487359.01758012
+      },
+      {
+        "type": "PermissionError",
+        "at": 487359.028944571
+      }
+    ]
+  },
+  "isolation": {
+    "status": "PASS",
+    "inside_namespaces": {
+      "user": "user:[4026532987]",
+      "mnt": "mnt:[4026532983]",
+      "pid": "pid:[4026532986]",
+      "net": "net:[4026532826]"
+    },
+    "outside_namespaces": {
+      "user": "user:[4026531837]",
+      "mnt": "mnt:[4026531832]",
+      "pid": "pid:[4026531836]",
+      "net": "net:[4026531833]"
+    },
+    "all_distinct": true,
+    "interfaces": [
+      "lo"
+    ],
+    "routes": {
+      "ipv4": [
+        {
+          "type": "local",
+          "dst": "127.0.0.0/8",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "127.0.0.1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "host",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "broadcast",
+          "dst": "127.255.255.255",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "scope": "link",
+          "prefsrc": "127.0.0.1",
+          "flags": []
+        },
+        {
+          "type": "local",
+          "dst": "::1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        }
+      ],
+      "ipv6": [
+        {
+          "type": "local",
+          "dst": "::1",
+          "dev": "lo",
+          "table": "local",
+          "protocol": "kernel",
+          "metric": 0,
+          "flags": [],
+          "pref": "medium"
+        }
+      ]
+    },
+    "loopback_roundtrip": true,
+    "preflight_probe_closed": true,
+    "target_launches": 0,
+    "at": 487339.623017835
+  },
+  "target_identity": {
+    "pid": 1494305,
+    "namespace_pids": [
+      1494305,
+      30
+    ],
+    "start_identity": "48734952",
+    "net_namespace": "net:[4026532826]",
+    "pid_namespace": "pid:[4026532986]",
+    "nonrunning": true
+  },
+  "inside_target": {
+    "pid": 30,
+    "start_identity": "48734952",
+    "net_namespace": "net:[4026532826]",
+    "at": 487349.529322644
+  },
+  "kernel_bound": [
+    {
+      "family": "AF_INET6",
+      "address": "::",
+      "port": 33543,
+      "inode": "16132459",
+      "pid": 30,
+      "start_identity": "48734952",
+      "net_namespace": "net:[4026532826]"
+    }
+  ],
+  "stdout": {
+    "text": "server listening on http://0.0.0.0:33543\n",
+    "bytes": 41,
+    "sha256": "0773ff1a4e6f46dff9d19758e0721ebede2d07222beb618ff6200dc704adb5c3"
+  },
+  "stderr": {
+    "text": "",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "health": {
+    "status": 200,
+    "auth_mode": "good",
+    "body_complete": true,
+    "version": "local",
+    "namespace_pid": 30,
+    "urls": [
+      "http://[::]:33543"
+    ],
+    "ready_at": 487358.910893617
+  },
+  "loopback_probes": [
+    {
+      "host": "127.0.0.1",
+      "port": 33543,
+      "connected": true
+    },
+    {
+      "host": "::1",
+      "port": 33543,
+      "connected": true
+    }
+  ],
+  "kernel_phases": {
+    "listener_samples": [
+      {
+        "at": 487358.145252438,
+        "sockets": [
+          {
+            "family": "AF_INET6",
+            "address": "::",
+            "port": 33543,
+            "inode": "16132459",
+            "pid": 30,
+            "start_identity": "48734952",
+            "net_namespace": "net:[4026532826]"
+          }
+        ]
+      }
+    ],
+    "empty_after_signal_samples": [
+      {
+        "at": 487358.925623838,
+        "sockets": []
+      }
+    ],
+    "errors": [
+      {
+        "type": "PermissionError",
+        "at": 487358.99434839
+      },
+      {
+        "type": "PermissionError",
+        "at": 487359.005941227
+      },
+      {
+        "type": "PermissionError",
+        "at": 487359.01758012
+      },
+      {
+        "type": "PermissionError",
+        "at": 487359.028944571
+      }
+    ],
+    "precise_syscall_and_cause": "unknown; no attribution to process exit"
+  },
+  "termination": {
+    "exit": 130,
+    "signal": null,
+    "reaped": true,
+    "timed_out": false,
+    "fallback": null,
+    "actions": [
+      {
+        "action": "SIGINT",
+        "at_monotonic": 487358.910925653,
+        "result": "sent"
+      }
+    ],
+    "completed_at": 487359.033558999,
+    "shutdown_deadline": 487368.910925653,
+    "deadline_breached": false
+  },
+  "timing": {
+    "launch": 487349.5249049,
+    "startup_deadline": 487439.5249049,
+    "startup_bound": 90,
+    "http": [
+      {
+        "started_monotonic": 487358.845531188,
+        "completed_monotonic": 487358.89094512,
+        "deadline_seconds": 10,
+        "status": 200,
+        "body_complete": true,
+        "deadline_breached": false
+      }
+    ],
+    "shutdown_bound": 10,
+    "observed_sigint_to_finish_seconds": 0.12263334600720555,
+    "teardown_overhead_scope": "Finish timestamp includes stream draining; remaining fixture/observer removal overhead separate."
+  },
+  "preservation": {
+    "kind": "captured_owned_file_witness",
+    "bootstrap": {
+      "path": "/tmp/serve-host-empty-swi7iwz4/tmp/mcp-list-h4ryjz2m/project/opencode.json",
+      "sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+      "bytes": 23
+    },
+    "after_sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+    "unchanged": true
+  },
+  "cleanup": {
+    "listeners": [
+      {
+        "host": "127.0.0.1",
+        "pid": 30,
+        "port": 33543,
+        "unreachable": true,
+        "unreachable_result": "ConnectionRefusedError"
+      },
+      {
+        "host": "::1",
+        "pid": 30,
+        "port": 33543,
+        "unreachable": true,
+        "unreachable_result": "ConnectionRefusedError"
+      }
+    ],
+    "descriptors": [
+      {
+        "stream": "stdin",
+        "closed": true
+      },
+      {
+        "stream": "stdout",
+        "closed": true
+      },
+      {
+        "stream": "stderr",
+        "closed": true
+      },
+      {
+        "stream": "stdin",
+        "closed": true,
+        "already_closed": true
+      },
+      {
+        "stream": "stdout",
+        "closed": true,
+        "already_closed": true
+      },
+      {
+        "stream": "stderr",
+        "closed": true,
+        "already_closed": true
+      }
+    ],
+    "helper_cleanup_complete": true,
+    "helper_cleanup_errors": [],
+    "inner_root": {
+      "path": "/tmp/serve-host-empty-swi7iwz4/tmp/mcp-list-h4ryjz2m",
+      "absent": true
+    },
+    "outer_root": {
+      "path": "/tmp/serve-host-empty-swi7iwz4",
+      "absent": true
+    },
+    "processes": [
+      {
+        "pid": 1494269,
+        "start_identity": "48733922",
+        "parent": 1494227,
+        "namespace_pids": [
+          1494269
+        ],
+        "net_namespace": "net:[4026532826]",
+        "pid_namespace": "pid:[4026531836]",
+        "nonrunning": true
+      },
+      {
+        "pid": 1494272,
+        "start_identity": "48733935",
+        "parent": 1494271,
+        "namespace_pids": [
+          1494272,
+          2
+        ],
+        "net_namespace": "net:[4026532826]",
+        "pid_namespace": "pid:[4026532986]",
+        "nonrunning": true
+      },
+      {
+        "pid": 1494271,
+        "start_identity": "48733934",
+        "parent": 1494269,
+        "namespace_pids": [
+          1494271,
+          1
+        ],
+        "net_namespace": "net:[4026532826]",
+        "pid_namespace": "pid:[4026532986]",
+        "nonrunning": true
+      },
+      {
+        "pid": 1494275,
+        "start_identity": "48733973",
+        "parent": 1494272,
+        "namespace_pids": [
+          1494275,
+          5
+        ],
+        "net_namespace": "net:[4026532826]",
+        "pid_namespace": "pid:[4026532986]",
+        "nonrunning": true
+      },
+      {
+        "pid": 1494289,
+        "start_identity": "48734518",
+        "parent": 1494272,
+        "namespace_pids": [
+          1494289,
+          18
+        ],
+        "net_namespace": "net:[4026532826]",
+        "pid_namespace": "pid:[4026532986]",
+        "nonrunning": true
+      },
+      {
+        "pid": 1494305,
+        "start_identity": "48734952",
+        "parent": 1494272,
+        "namespace_pids": [
+          1494305,
+          30
+        ],
+        "net_namespace": "net:[4026532826]",
+        "pid_namespace": "pid:[4026532986]",
+        "nonrunning": true
+      },
+      {
+        "pid": 1494329,
+        "start_identity": "48735904",
+        "parent": 1494272,
+        "namespace_pids": [
+          1494329,
+          44
+        ],
+        "net_namespace": "net:[4026532826]",
+        "pid_namespace": "pid:[4026532986]",
+        "nonrunning": true
+      }
+    ],
+    "observed": 7,
+    "nonrunning": 7,
+    "exhaustive": false,
+    "sampling_interval": 0.01
+  },
+  "supporting_cli": [
+    {
+      "name": "source_status",
+      "argv_suffix": [
+        "service",
+        "status"
+      ],
+      "exit": 0,
+      "reaped": true
+    },
+    {
+      "name": "version",
+      "argv_suffix": [
+        "--version"
+      ],
+      "exit": 0,
+      "reaped": true
+    },
+    {
+      "name": "after_empty_hostname",
+      "argv_suffix": [
+        "service",
+        "status"
+      ],
+      "exit": 0,
+      "reaped": true
+    }
+  ],
+  "limits": [
+    "Kernel::, CLI0.0.0.0 and health[::] representations are separate actual facts. Port is observation-specific.",
+    "Raw failure/late sampling errors retained; separate adjudication, no rewritten success flag.",
+    "Exactly one new target, no new attempt2 runtime; namespace/captured files and seven observed generations are fixture-scoped, nonexhaustive."
+  ]
+}

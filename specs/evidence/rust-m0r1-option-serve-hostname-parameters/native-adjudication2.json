@@ -1,0 +1,73 @@
+{
+  "task": "M0.29.r04.serve-hostname-parameters",
+  "attempt": 2,
+  "status": "mandatory_evidence_supported_pending_review",
+  "native_public": {
+    "path": "specs/evidence/rust-m0r1-option-serve-hostname-parameters/native-public2.json",
+    "sha256": "7bade2fe9c100b351e823c8c9240bbd2c40ea3a523fcf01f17b27adcfc47859c",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "private_manifest": {
+    "path": "specs/evidence/rust-m0r1-option-serve-hostname-parameters/private-empty-host-r1-manifest.json",
+    "sha256": "3f2d6d6fad16643d1748fc76fc2135223f285aeccdce9167e01624a9b0dde0d0",
+    "pointer": "",
+    "kind": "opaque_private_manifest"
+  },
+  "raw_capture_complete": false,
+  "raw_wrapper_exit": 1,
+  "retained_error_count": 4,
+  "requirements": {
+    "literal_target": {
+      "status": "PASS",
+      "proof": "/invocation"
+    },
+    "namespace_preflight": {
+      "status": "PASS",
+      "proof": "/isolation"
+    },
+    "kernel_scope_and_identity": {
+      "status": "PASS",
+      "proof": "/kernel_bound and /target_identity"
+    },
+    "credentialed_health": {
+      "status": "PASS",
+      "proof": "/health"
+    },
+    "startup_deadline": {
+      "status": "PASS",
+      "proof": "/timing"
+    },
+    "ordinary_shutdown": {
+      "status": "PASS",
+      "proof": "/termination"
+    },
+    "bootstrap_preservation": {
+      "status": "PASS",
+      "proof": "/preservation"
+    },
+    "listener_closure_and_root_removal": {
+      "status": "PASS",
+      "proof": "/cleanup"
+    },
+    "outside_nonrunning_witnesses": {
+      "status": "PASS",
+      "proof": "/cleanup/processes"
+    },
+    "phase_scoped_errors": {
+      "status": "PASS",
+      "proof": "/kernel_phases"
+    }
+  },
+  "phase_order": {
+    "listener_before_sigint": 487358.145252438,
+    "sigint": 487358.910925653,
+    "empty_socket_after_sigint": 487358.925623838,
+    "first_error": 487358.99434839,
+    "all_errors_after_proven_socket_disappearance": true
+  },
+  "unknown_error_cause_retained": true,
+  "new_Original_targets_attempt2": 0,
+  "total_empty_targets": 1,
+  "scope": "Accept native facts only after public validation/review; aggregate capture was unsuccessful and remains so. No assertion about exact failed syscall/cause/exhaustive sampling."
+}

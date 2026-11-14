@@ -1,0 +1,123 @@
+{
+  "task": "M0.29.r04.serve-hostname-parameters",
+  "attempt": 2,
+  "original_record": {
+    "id": "remaining:cli:serve:param:hostname",
+    "batch": "f",
+    "declaration": {
+      "id": "cli:serve:param:hostname",
+      "owner": "cli:serve",
+      "name": "hostname",
+      "kind": "flag",
+      "type": "string",
+      "aliases": [],
+      "hidden": false,
+      "default": {
+        "resolution": "absent",
+        "value": null
+      },
+      "choices": [],
+      "cardinality": null
+    }
+  },
+  "variants": [
+    {
+      "id": "remaining:cli:serve:param:hostname#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:serve:param:hostname#variant-0:omitted",
+          "argv": [
+            "serve",
+            "--port",
+            "0"
+          ],
+          "form": "omitted",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:serve:param:hostname#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:serve:param:hostname#variant-1:valid",
+          "argv": [
+            "serve",
+            "--port",
+            "0",
+            "--hostname",
+            "127.0.0.1"
+          ],
+          "form": "value",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:serve:param:hostname#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:serve:param:hostname#variant-2:empty",
+          "argv": [
+            "serve",
+            "--port",
+            "0",
+            "--hostname",
+            ""
+          ],
+          "form": "value",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        },
+        {
+          "id": "remaining:cli:serve:param:hostname#variant-2:missing",
+          "argv": [
+            "serve",
+            "--port",
+            "0",
+            "--hostname"
+          ],
+          "form": "missing",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        }
+      ]
+    }
+  ],
+  "inventory_identity": {
+    "path": "specs/rust-m0r1-option-def-inventory.json",
+    "sha256": "8767695cd25896152331fe5c2fdf1e5734d274f096eea80cb561e9dde588af1c",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 4,
+    "dimensions": 20,
+    "new_Original_targets": 1,
+    "new_Original_targets_attempt2": 0,
+    "supporting_new_CLI": 3,
+    "reused_foreground_targets": 1
+  },
+  "matrix_before": [
+    955,
+    14,
+    969
+  ],
+  "matrix_proposed": [
+    956,
+    13,
+    969
+  ],
+  "remaining_parameters": 10,
+  "remaining_variants": 36,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "candidate_only": true
+}
