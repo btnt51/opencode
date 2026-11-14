@@ -1,5 +1,13 @@
 # Атомарный план оставшейся работы
 
+**Текущий checkpoint:** принят [Alibaba default-config](rust-m0r2-alibaba-default-config-status.md)
+(`M0.32.r01.provider-alibaba.default-config`, ALD-DEFAULT-CHAT, толькоsourceK).
+M0.32 частично; M0 **30/65**,193parents **43принято/58частично/92открыто**.
+Далее `M0.32.r01.provider-alibaba.explicit-base-url`; r01template/другиеproviders ещё
+не приняты. Матрица968/1/969 неизменна. Старые checkpoints/counts ниже — история;
+[актуальный акт](rust-m0r2-alibaba-default-config-qualification.json).
+
+
 **Актуальная проекция после M0.31.r06:** [M0.31 принят](rust-m0r1-provider-media-closeout-status.md),
 M0 **30/65**,193родителя **43принято/57частично/93открыты**; далее **M0.32.r01**.
 [Единственная актуальная проекция](rust-m0r1-provider-media-closeout-qualification.json).

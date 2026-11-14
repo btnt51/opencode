@@ -1,5 +1,13 @@
 # Rust migration: исполняемый план M0–M8
 
+**Текущий checkpoint:** принят [Alibaba default-config](rust-m0r2-alibaba-default-config-status.md)
+(`M0.32.r01.provider-alibaba.default-config`, ALD-DEFAULT-CHAT, толькоsourceK).
+M0.32 частично; M0 **30/65**,193parents **43принято/58частично/92открыто**.
+Далее `M0.32.r01.provider-alibaba.explicit-base-url`; r01template/другиеproviders ещё
+не приняты. Матрица968/1/969 неизменна. Старые checkpoints/counts ниже — история;
+[актуальный акт](rust-m0r2-alibaba-default-config-qualification.json).
+
+
 **Актуальная проекция после M0.31.r06:** [M0.31 принят](rust-m0r1-provider-media-closeout-status.md),
 M0 **30/65**,193родителя **43принято/57частично/93открыты**; далее **M0.32.r01**.
 [Единственная актуальная проекция](rust-m0r1-provider-media-closeout-qualification.json).
@@ -192,7 +200,7 @@ M0.03 принят в конечном reference-профиле A–J. Девя�
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
 | M0.31 | Принято | Закрыть публичный provider/media inventory | Помимо 43 exports/23 declarations перечислены wildcard subpaths, dynamic boundaries и отдельные IDs всех публичных операций Эталон: [источники и условие запуска — Provider и media](rust-original-evidence-policy.md#provider). |
-| M0.32 | Открыто | Зафиксировать provider configuration/auth/model selection | Defaults, credentials/refresh, model metadata и ошибки разрешения имеют публичные reference-случаи Эталон: [источники и условие запуска — Provider и media](rust-original-evidence-policy.md#provider). |
+| M0.32 | Частично | Зафиксировать provider configuration/auth/model selection | Defaults, credentials/refresh, model metadata и ошибки разрешения имеют публичные reference-случаи Эталон: [источники и условие запуска — Provider и media](rust-original-evidence-policy.md#provider). |
 | M0.33 | Открыто | Зафиксировать LLM wire-профили | Для каждого baseline-протокола есть text/tools/usage/cache/error/continuation/stream-cancel fixtures без скрытой нормализации Эталон: [источники и условие запуска — Provider и media](rust-original-evidence-policy.md#provider). |
 | M0.34 | Открыто | Зафиксировать media-профили | Для inline/stream/queued протоколов перечислены body/decoder/model-specific варианты и подтверждены submit/poll/resume/cancel/errors Эталон: [источники и условие запуска — Provider и media](rust-original-evidence-policy.md#provider). |
 | M0.35 | Частично | Выделить legacy-контракты | Зафиксирован источник прежней `dev`, отдельные IDs API/plugin/import/auth/shell контрактов и целевые адаптеры; V2 и legacy не смешаны Эталон: [источники и условие запуска — Legacy](rust-original-evidence-policy.md#legacy). |
