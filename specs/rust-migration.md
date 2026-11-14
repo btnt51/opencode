@@ -1,5 +1,12 @@
 # План переноса OpenCode V2 на Rust
 
+**Текущий checkpoint:** приняты3 [Alibaba override cases](rust-m0r2-alibaba-config-overrides-status.md):
+explicit-base-url,base-url-over-region,workspace-derived-host — отдельныеatomicIDs/Konly.
+С ранее принятым default-config это4исхода, не всёM032/r01/providerfamily.
+M030/65,parents43/58/92,matrix968/1/969 безизменений. Далее
+`M0.32.r01.provider-alibaba.missing-location-error`. Старые checkpoints ниже — история.
+
+
 **Текущий checkpoint:** принят [Alibaba default-config](rust-m0r2-alibaba-default-config-status.md)
 (`M0.32.r01.provider-alibaba.default-config`, ALD-DEFAULT-CHAT, толькоsourceK).
 M0.32 частично; M0 **30/65**,193parents **43принято/58частично/92открыто**.
