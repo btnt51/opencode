@@ -7531,18 +7531,23 @@
       "accepted_owner_cases": [
         "remaining:cli:uninstall:handler"
       ],
-      "missing_cases": [
-        "remaining:cli:uninstall:param:dryRun"
-      ],
+      "missing_cases": [],
       "cross_cutting_case": "profile:option-rules",
       "owner_task": "M0.29",
       "handler_owner_task": "M0.22",
-      "scope_status": "partial",
+      "scope_status": "parameter_cases_accepted",
       "accepted_usage_references": [
         {
           "artifact": "specs/rust-m0r1-uninstall-qualification.json",
           "pointer": "/parameter_usage/dryRun"
+        },
+        {
+          "artifact": "specs/rust-m0r1-option-uninstall-dry-run-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
         }
+      ],
+      "accepted_parameter_cases": [
+        "remaining:cli:uninstall:param:dryRun"
       ]
     },
     {
@@ -39044,7 +39049,7 @@
     },
     {
       "id": "remaining:cli:uninstall:param:dryRun",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:uninstall",
       "owner_task": "M0.29",
@@ -39065,7 +39070,12 @@
       "inventory_ids": [
         "cli:uninstall:param:dryRun"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-option-uninstall-dry-run-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "original_owner_task": "M0.22",
       "accepted_usage_references": [
@@ -39074,7 +39084,7 @@
           "pointer": "/parameter_usage/dryRun"
         }
       ],
-      "scope_status": "partial; original input_variants retained; aliases/explicitBoolean/negation remain open",
+      "scope_status": "FinitedryRun3vars5inputs25dims;trueC01CLI0/servicealive/preservedpublishedfields+Kforceaddition,falseC05actualremovalN. DifferentPATHstagesexplicit;noDBtreebytes/no globalwrites/newrestart claims.0newcalls.",
       "residual_selection_rule": "Subtract exact accepted uses only; preserve all original variants and IDs."
     },
     {
@@ -39897,8 +39907,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 962,
-    "missing_cases": 7,
+    "accepted_cases": 963,
+    "missing_cases": 6,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
