@@ -1,5 +1,11 @@
 # Порядок завершения Rust migration
 
+**Текущий checkpoint:** принят [конфигурационный source-профиль Amazon Bedrock](rust-m0r2-bedrock-config-status.md):
+Config/Settings, region/auth, Core plugin и legacy/native projections; Mantle не включён.
+Вместе с Alibaba это два профиля; весь r01/M0.32 открыт. M0 — 30/65; родители43/58/92; матрица968/1/969.
+Далее — следующий provider из source inventory; предыдущие checkpoints ниже — история.
+
+
 **Текущий checkpoint:** принят [конфигурационный source-контракт Alibaba](rust-m0r2-alibaba-config-coverage-status.md):
 семь конечных групп, включая Settings collisions, lazy auth strategy и Core URL templates.
 Это один provider-профиль; весь r01/M0.32 открыт. M0 — 30/65; родители — 43/58/92; матрица — 968/1/969.

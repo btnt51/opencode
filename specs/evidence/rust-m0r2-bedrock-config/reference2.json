@@ -1,0 +1,1030 @@
+{
+  "task": "M0.32.r01.provider-amazon-bedrock.config-coverage",
+  "attempt": 2,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence_kind": "K_source_contract",
+  "N_observed": false,
+  "groups": [
+    {
+      "requirement": "ABR01",
+      "id": "FIELDS_IDENTITY",
+      "identity": {
+        "provider": "amazon-bedrock",
+        "module": "@opencode/ai/providers/amazon-bedrock",
+        "route": "bedrock-converse",
+        "protocol": "bedrock-converse",
+        "metadata": "bedrock"
+      },
+      "fields": {
+        "Config": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "credentials",
+            "profile",
+            "region",
+            "baseURL",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "public_declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/891",
+            "id": "decl:ai:providers/amazon-bedrock#Config"
+          },
+          "dispositions": {
+            "apiKey": "region/auth connection",
+            "auth": "region/auth connection",
+            "credentials": "region/auth connection",
+            "profile": "region/auth connection",
+            "region": "region/auth connection",
+            "baseURL": "region/auth connection",
+            "headers": "direct route default / Settings whitelist; no wire acceptance",
+            "generation": "direct route default / Settings whitelist; no wire acceptance",
+            "providerOptions": "direct route default / Settings whitelist; no wire acceptance",
+            "http": "direct route default / Settings whitelist; no wire acceptance"
+          },
+          "shape": {
+            "all_optional": true,
+            "auth_literals": [
+              "bearer",
+              "sigv4"
+            ],
+            "providerOptions": "Record<string,unknown>",
+            "default_config": {}
+          }
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "credentials",
+            "profile",
+            "region",
+            "topP",
+            "headers",
+            "body"
+          ],
+          "public_declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/892",
+            "id": "decl:ai:providers/amazon-bedrock#Settings"
+          },
+          "dispositions": {
+            "apiKey": "region/auth connection",
+            "auth": "region/auth connection",
+            "baseURL": "region/auth connection",
+            "credentials": "region/auth connection",
+            "profile": "region/auth connection",
+            "region": "region/auth connection",
+            "topP": "direct route default / Settings whitelist; no wire acceptance",
+            "headers": "direct route default / Settings whitelist; no wire acceptance",
+            "body": "direct route default / Settings whitelist; no wire acceptance"
+          },
+          "shape": {
+            "all_named_optional": true,
+            "open_string_keys": true,
+            "auth_literals": [
+              "bearer",
+              "sigv4"
+            ],
+            "topP": "number",
+            "inherited": "ProviderPackage.Settings headers/body/baseURL; other open keys ignored by native whitelist"
+          }
+        },
+        "NativeCredentials": {
+          "fields": [
+            "region",
+            "accessKeyId",
+            "secretAccessKey",
+            "sessionToken"
+          ],
+          "public_declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/344",
+            "id": "decl:ai:protocols/utils/bedrock-auth#Credentials"
+          },
+          "dispositions": {
+            "region": "region/auth connection",
+            "accessKeyId": "direct route default / Settings whitelist; no wire acceptance",
+            "secretAccessKey": "direct route default / Settings whitelist; no wire acceptance",
+            "sessionToken": "direct route default / Settings whitelist; no wire acceptance"
+          },
+          "shape": {
+            "required_string_fields": [
+              "region",
+              "accessKeyId",
+              "secretAccessKey"
+            ],
+            "optional_string_fields": [
+              "sessionToken"
+            ]
+          }
+        },
+        "CommonDefaults": {
+          "reuse": {
+            "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+            "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+            "pointers": [
+              "/nested_public_shapes/GenerationOptions",
+              "/nested_public_shapes/HttpOptions"
+            ]
+          },
+          "default_fields": [
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "generation_fields": [
+            "maxTokens",
+            "temperature",
+            "topP",
+            "topK",
+            "frequencyPenalty",
+            "presencePenalty",
+            "seed",
+            "stop"
+          ],
+          "http_fields": [
+            "body",
+            "headers",
+            "query"
+          ],
+          "semantics": "same route normalization/merge helpers; native Settings only forwards generation.topP"
+        },
+        "LegacyDecoder": {
+          "fields": {
+            "apiKey": "optional lenient string",
+            "baseURL": "optional lenient string",
+            "bearerToken": "optional lenient string",
+            "endpoint": "optional lenient string",
+            "region": "optional lenient string",
+            "accessKeyId": "optional lenient string",
+            "secretAccessKey": "optional lenient string",
+            "sessionToken": "optional lenient string",
+            "serviceTier": "optional lenient string",
+            "appName": "optional lenient string",
+            "appUrl": "optional lenient string",
+            "auth": "optional lenient bearer|sigv4",
+            "useCompletionUrls": "optional lenient boolean",
+            "headers": "optional lenient Record<string,string>",
+            "api_keys": "optional lenient Record<string,string>",
+            "extraBody": "optional lenient Record<string,unknown>",
+            "anthropicBeta": "optional lenient string[]",
+            "credentials": {
+              "optional_lenient": true,
+              "required_strings": [
+                "accessKeyId",
+                "secretAccessKey"
+              ],
+              "optional_lenient_strings": [
+                "region",
+                "sessionToken"
+              ]
+            },
+            "reasoningConfig": {
+              "optional_lenient": true,
+              "optional_lenient_strings": [
+                "type",
+                "display",
+                "maxReasoningEffort"
+              ],
+              "optional_lenient_numbers": [
+                "budgetTokens"
+              ]
+            },
+            "additionalModelRequestFields": {
+              "optional_lenient": true,
+              "open_record": true,
+              "known_lenient_fields": {
+                "anthropic_beta": "string[]",
+                "output_config": "Record<string,unknown>",
+                "reasoning": "Record<string,unknown>"
+              }
+            }
+          },
+          "open_rest": "Record<string,unknown> retained",
+          "invalid_known": "undefined at decode projection; no promise later rewritten settings are valid",
+          "example": {
+            "input": {
+              "region": 42,
+              "marker": "keep"
+            },
+            "decoded_projection": {
+              "region": "[[undefined]]",
+              "marker": "keep"
+            }
+          }
+        }
+      },
+      "proof": [
+        "packages/ai/src/providers/amazon-bedrock.ts:8-34",
+        "packages/ai/src/protocols/utils/bedrock-auth.ts:12-17",
+        "packages/core/src/aisdk-native.ts:263-324"
+      ]
+    },
+    {
+      "requirement": "ABR02",
+      "id": "REGION_ENDPOINT",
+      "claims": {
+        "selection": "first non-nullish of explicit region, credentials.region, hypothetical AWS_REGION, hypothetical AWS_DEFAULT_REGION, us-east-1; values empty strings retained",
+        "cases": [
+          {
+            "input": {},
+            "hypothetical_bindings": {},
+            "region": "us-east-1"
+          },
+          {
+            "input": {
+              "region": "eu-west-1",
+              "credentials_region": "us-west-1"
+            },
+            "hypothetical_bindings": {
+              "AWS_REGION": "ap-southeast-1"
+            },
+            "region": "eu-west-1"
+          },
+          {
+            "input": {
+              "credentials_region": "us-west-1"
+            },
+            "hypothetical_bindings": {
+              "AWS_REGION": "ap-southeast-1"
+            },
+            "region": "us-west-1"
+          },
+          {
+            "input": {},
+            "hypothetical_bindings": {
+              "AWS_REGION": "ap-southeast-1",
+              "AWS_DEFAULT_REGION": "us-east-2"
+            },
+            "region": "ap-southeast-1"
+          },
+          {
+            "input": {},
+            "hypothetical_bindings": {
+              "AWS_DEFAULT_REGION": "us-east-2"
+            },
+            "region": "us-east-2"
+          },
+          {
+            "input": {
+              "region": ""
+            },
+            "hypothetical_bindings": {},
+            "region": ""
+          }
+        ],
+        "endpoint": {
+          "default_formula": "https://bedrock-runtime.<resolved-region>.amazonaws.com",
+          "explicit_complete_baseURL": "used unchanged, nullish fallback only",
+          "empty_baseURL": {
+            "input": {
+              "baseURL": ""
+            },
+            "configuration_stage": "empty defined URL retained; auth preconditions otherwise met",
+            "model_error": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "amazon-bedrock",
+              "message": "Route.model(bedrock-converse) requires an endpoint baseURL — configure it on the route first"
+            }
+          },
+          "path": {
+            "declaration": "/model/<encodeURIComponent(validated body.modelId)>/converse-stream",
+            "model_id_input": "a:b/c",
+            "descriptor_model_id": "a:b/c",
+            "encoded_body_model_id": "a%3Ab%2Fc",
+            "expected_deferred_path": "/model/a%3Ab%2Fc/converse-stream",
+            "path_invoked": false
+          }
+        },
+        "limits": "hypothetical input projections only; generated URL is not evidence of an existing/usable AWS endpoint; deferred path/body not evaluated"
+      },
+      "proof": [
+        "packages/ai/src/providers/amazon-bedrock.ts:37-51",
+        "packages/ai/src/protocols/utils/bedrock-auth.ts:126-131",
+        "packages/ai/src/protocols/bedrock-converse.ts:775-787"
+      ]
+    },
+    {
+      "requirement": "ABR03",
+      "id": "DEFAULTS_SETTINGS",
+      "claims": {
+        "direct_config": {
+          "input": {
+            "region": "eu-west-1",
+            "headers": {
+              "x-route": "v"
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "marker": true
+            },
+            "http": {
+              "body": {
+                "extension": true
+              },
+              "headers": {
+                "x-http": "v"
+              },
+              "query": {
+                "q": "1"
+              }
+            }
+          },
+          "expected_defaults": {
+            "headers": {
+              "x-route": "v"
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "marker": true
+            },
+            "http": {
+              "body": {
+                "extension": true
+              },
+              "headers": {
+                "x-http": "v",
+                "x-route": "v"
+              },
+              "query": {
+                "q": "1"
+              }
+            }
+          }
+        },
+        "settings": {
+          "input": {
+            "region": "eu-west-1",
+            "topP": 0,
+            "generation": {
+              "temperature": 1
+            },
+            "providerOptions": {
+              "marker": true
+            },
+            "http": {
+              "body": {
+                "old": true
+              }
+            },
+            "body": {
+              "new": true
+            },
+            "headers": {
+              "x-fixture": "yes"
+            }
+          },
+          "expected_defaults": {
+            "generation": {
+              "topP": 0
+            },
+            "headers": {
+              "x-fixture": "yes"
+            },
+            "http": {
+              "body": {
+                "new": true
+              },
+              "headers": {
+                "x-fixture": "yes"
+              }
+            }
+          },
+          "excluded": "no temperature,marker,old body or other unknown/default-rest options forwarded; no reference-identity claim"
+        },
+        "reserved_slots": {
+          "kind": "symbolic compatible extra Config fields, not valid serialized Config assertions",
+          "extra_bindings": {
+            "id": "custom-route",
+            "provider": "attempt-provider",
+            "providerMetadataKey": "attempt-metadata",
+            "endpoint": "$ignoredEndpoint",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "direct_config_expected": {
+            "route_id": "custom-route",
+            "provider": "amazon-bedrock",
+            "providerMetadataKey": "bedrock",
+            "endpoint": "computed Bedrock endpoint / explicit baseURL",
+            "auth": "Bedrock-resolved strategy",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "settings_expected": "all extra route-control bindings ignored by whitelist; standard Bedrock route slots retained",
+          "compact_presence": "extra Config absent preserves original compact; present undefined clears it"
+        }
+      },
+      "proof": [
+        "packages/ai/src/providers/amazon-bedrock.ts:39-78",
+        "packages/ai/src/route/client.ts:145-160,394-410"
+      ]
+    },
+    {
+      "requirement": "ABR04",
+      "id": "AUTH_TIMING",
+      "claims": {
+        "cases": [
+          {
+            "condition": "automatic, defined option apiKey including empty string",
+            "selected": "bearer from option"
+          },
+          {
+            "condition": "automatic, absent option and defined hypothetical AWS_BEARER_TOKEN_BEDROCK",
+            "selected": "bearer from ambient binding"
+          },
+          {
+            "condition": "no bearer, supplied static credentials",
+            "selected": "SigV4 static credentials; resolved region replaces credential signing region"
+          },
+          {
+            "condition": "no bearer or static credentials",
+            "selected": "SigV4 deferred default chain with region/profile"
+          },
+          {
+            "condition": "selected token empty",
+            "selected": "bearer, deferred missing-credential failure, no SigV4 fallback; not an observed application error envelope"
+          },
+          {
+            "condition": "auth bearer, no option or ambient token",
+            "configuration_error": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "amazon-bedrock",
+              "message": "Amazon Bedrock bearer auth requires apiKey"
+            }
+          },
+          {
+            "condition": "auth sigv4, apiKey defined (empty included)",
+            "configuration_error": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "amazon-bedrock",
+              "message": "Amazon Bedrock SigV4 auth does not accept apiKey"
+            }
+          },
+          {
+            "condition": "auth sigv4, option absent, ambient bearer defined",
+            "selected": "ignore ambient bearer; static credentials or default chain"
+          }
+        ],
+        "profile": "only passed to default chain, not used to replace static credentials",
+        "signing_declaration": {
+          "method": "POST",
+          "content_type": "application/json",
+          "service_default": "bedrock",
+          "region": "resolved region",
+          "exact_json_bytes": "declaration of signing input, not observed signature"
+        },
+        "timing": {
+          "provider_constant": "provider=configure() declared at module initialization; no module imported here",
+          "configuration": "region and bearer selection eager under hypothetical bindings; configured selection unchanged by later hypothetical binding mutation",
+          "deferred": "credential effect/default chain/signing executed only on requests; fresh chain factory declared inside per-request effect; no execution observed"
+        }
+      },
+      "proof": [
+        "packages/ai/src/providers/amazon-bedrock.ts:39-67",
+        "packages/ai/src/protocols/utils/bedrock-auth.ts:26-164",
+        "packages/ai/src/route/auth.ts:68-92"
+      ]
+    },
+    {
+      "requirement": "ABR05",
+      "id": "CORE_PLUGIN",
+      "claims": {
+        "scope": "plugin-stage projections only, matching main Bedrock package; not final registry availability. Later generic config transforms may enable providers. Mantle not qualified.",
+        "key_method": {
+          "integrationID": "amazon-bedrock",
+          "type": "env",
+          "names": [
+            "AWS_BEARER_TOKEN_BEDROCK"
+          ]
+        },
+        "region": "keep any string settings.region (including empty); otherwise hypothetical AWS_REGION ?? AWS_DEFAULT_REGION ?? us-east-1",
+        "endpoint": "if baseURL not string and endpoint string, copy endpoint to baseURL; remove endpoint in every matching case",
+        "activation": {
+          "precondition": "activation auto",
+          "enable_if": "string profile (empty counts), or truthy value in CHAIN_ENV",
+          "CHAIN_ENV": [
+            "AWS_PROFILE",
+            "AWS_ACCESS_KEY_ID",
+            "AWS_WEB_IDENTITY_TOKEN_FILE",
+            "AWS_CONTAINER_CREDENTIALS_RELATIVE_URI",
+            "AWS_CONTAINER_CREDENTIALS_FULL_URI"
+          ],
+          "negative_classes": [
+            "static credentials only",
+            "AWS_SECRET_ACCESS_KEY only",
+            "empty values for all CHAIN_ENV and no string profile"
+          ],
+          "non_auto": "unchanged by this plugin rule"
+        },
+        "cases": [
+          {
+            "input": {
+              "region": "",
+              "baseURL": "",
+              "endpoint": "https://ignored.example"
+            },
+            "hypothetical_bindings": {
+              "AWS_REGION": "eu-west-1"
+            },
+            "expected_settings": {
+              "region": "",
+              "baseURL": ""
+            }
+          },
+          {
+            "input": {
+              "endpoint": "https://private.example"
+            },
+            "hypothetical_bindings": {},
+            "expected_settings": {
+              "baseURL": "https://private.example",
+              "region": "us-east-1"
+            }
+          },
+          {
+            "input": {
+              "credentials": "$staticCredentialsWithRegionEU"
+            },
+            "hypothetical_bindings": {},
+            "expected_stage": "inject region us-east-1, activation auto remains; this explicit injected region wins native credentials.region afterward"
+          },
+          {
+            "input": {
+              "profile": ""
+            },
+            "activation_before": "auto",
+            "hypothetical_bindings": {},
+            "expected_activation": "enabled"
+          }
+        ],
+        "generic_core_reuse": {
+          "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+          "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+          "pointer": "/groups/6/claims",
+          "use": "same generic config ingestion, model overlay, native filters and hypothetical URL success/unresolved-variable contracts only; substitute provider/model context with Bedrock",
+          "preconditions": "existing/resolvable Bedrock registry record and preselected model/variant; no catalog seeding/credential execution claim"
+        },
+        "native_filter": [
+          "chunkTimeout",
+          "compaction",
+          "fetch",
+          "timeout",
+          "transport"
+        ]
+      },
+      "proof": [
+        "packages/core/src/plugin/provider/amazon-bedrock.ts:8-55"
+      ]
+    },
+    {
+      "requirement": "ABR05",
+      "id": "LEGACY_NATIVE_TRANSLATION",
+      "claims": {
+        "mapping": {
+          "@ai-sdk/amazon-bedrock": "@opencode/ai/providers/amazon-bedrock"
+        },
+        "scope": "same transforms also apply to matching native specifiers; packages/variants resolved first; Mantle component not accepted",
+        "removal_sets": {
+          "COMMON": [
+            "headers",
+            "extraBody",
+            "useCompletionUrls",
+            "appName",
+            "appUrl",
+            "api_keys",
+            "compatibility"
+          ],
+          "BEDROCK": [
+            "bearerToken",
+            "endpoint",
+            "credentials",
+            "credentialProvider",
+            "accessKeyId",
+            "secretAccessKey",
+            "sessionToken"
+          ],
+          "CONVERSE": [
+            "additionalModelRequestFields",
+            "reasoningConfig",
+            "anthropicBeta",
+            "serviceTier"
+          ]
+        },
+        "gates": {
+          "COMMON": "translated common settings",
+          "BEDROCK": "replacement starts with @opencode/ai/providers/amazon-bedrock",
+          "CONVERSE": "replacement exactly @opencode/ai/providers/amazon-bedrock and modelID defined"
+        },
+        "connection_rules": [
+          "region = settings.region ?? settings.credentials.region",
+          "credentials source = nested credentials if defined, otherwise flat settings",
+          "baseURL = settings.baseURL ?? settings.endpoint; if region defined replace every literal ${AWS_REGION} by region",
+          "apiKey retained if defined; otherwise defined bearerToken becomes apiKey",
+          "build native credentials only if both accessKeyId and secretAccessKey defined; include optional token and resolved region; remove credentialProvider without invoking it"
+        ],
+        "connection_case": {
+          "input": {
+            "region": "eu-west-1",
+            "endpoint": "https://${AWS_REGION}.example/v1",
+            "bearerToken": "[[fixture token]]",
+            "accessKeyId": "[[fixture id]]",
+            "secretAccessKey": "[[fixture secret]]",
+            "sessionToken": "[[fixture session]]"
+          },
+          "expected_settings": {
+            "region": "eu-west-1",
+            "baseURL": "https://eu-west-1.example/v1",
+            "apiKey": "[[fixture token]]",
+            "credentials": {
+              "region": "eu-west-1",
+              "accessKeyId": "[[fixture id]]",
+              "secretAccessKey": "[[fixture secret]]",
+              "sessionToken": "[[fixture session]]"
+            }
+          }
+        },
+        "body_cases": [
+          {
+            "model_id": "anthropic.fixture",
+            "input_settings": {
+              "additionalModelRequestFields": {
+                "marker": 1
+              },
+              "reasoningConfig": {
+                "type": "enabled",
+                "budgetTokens": 64,
+                "maxReasoningEffort": "high"
+              }
+            },
+            "expected_translated_body": {
+              "additionalModelRequestFields": {
+                "marker": 1,
+                "thinking": {
+                  "type": "enabled",
+                  "budget_tokens": 64
+                },
+                "output_config": {
+                  "effort": "high"
+                }
+              }
+            }
+          },
+          {
+            "model_id": "anthropic.fixture",
+            "input_settings": {
+              "additionalModelRequestFields": {
+                "marker": 1
+              },
+              "reasoningConfig": {
+                "type": "adaptive",
+                "display": "summarized",
+                "budgetTokens": 64,
+                "maxReasoningEffort": "high"
+              }
+            },
+            "expected_translated_body": {
+              "additionalModelRequestFields": {
+                "marker": 1,
+                "thinking": {
+                  "type": "adaptive",
+                  "display": "summarized"
+                },
+                "output_config": {
+                  "effort": "high"
+                }
+              }
+            }
+          },
+          {
+            "model_id": "openai.gpt-oss-fixture",
+            "input_settings": {
+              "additionalModelRequestFields": {
+                "marker": 1
+              },
+              "reasoningConfig": {
+                "maxReasoningEffort": "high",
+                "budgetTokens": 64
+              }
+            },
+            "expected_translated_body": {
+              "additionalModelRequestFields": {
+                "marker": 1,
+                "reasoning_effort": "high"
+              }
+            }
+          },
+          {
+            "model_id": "openai.other-fixture",
+            "input_settings": {
+              "additionalModelRequestFields": {
+                "marker": 1
+              },
+              "reasoningConfig": {
+                "maxReasoningEffort": "high",
+                "budgetTokens": 64
+              }
+            },
+            "expected_translated_body": {
+              "additionalModelRequestFields": {
+                "marker": 1,
+                "reasoning": {
+                  "effort": "high"
+                }
+              }
+            }
+          },
+          {
+            "model_id": "amazon.nova",
+            "input_settings": {
+              "additionalModelRequestFields": {
+                "marker": 1
+              },
+              "reasoningConfig": {
+                "type": "enabled",
+                "budgetTokens": 64,
+                "maxReasoningEffort": "high"
+              }
+            },
+            "expected_translated_body": {
+              "additionalModelRequestFields": {
+                "marker": 1,
+                "reasoningConfig": {
+                  "type": "enabled",
+                  "budgetTokens": 64,
+                  "maxReasoningEffort": "high"
+                }
+              }
+            }
+          },
+          {
+            "model_id": "amazon.nova",
+            "input_settings": {
+              "additionalModelRequestFields": {
+                "marker": 1
+              },
+              "reasoningConfig": {
+                "type": "adaptive",
+                "budgetTokens": 64,
+                "maxReasoningEffort": "high"
+              }
+            },
+            "expected_translated_body": {
+              "additionalModelRequestFields": {
+                "marker": 1,
+                "reasoningConfig": {
+                  "budgetTokens": 64,
+                  "maxReasoningEffort": "high"
+                }
+              }
+            }
+          }
+        ],
+        "body_rules": [
+          "keep additional unknown fields; append nonempty anthropicBeta to prior anthropic_beta array",
+          "Anthropic enabled with defined budget => thinking enabled; adaptive => thinking adaptive plus optional display",
+          "Anthropic effort => output_config.effort, retaining nonconflicting existing output_config",
+          "Harmony effort => reasoning_effort; other OpenAI effort => reasoning.effort, retaining existing reasoning",
+          "Other model with effort => reasoningConfig; omit type when undefined/adaptive, include optional budget",
+          "serviceTier if defined becomes {type:value}; no nonempty fields => no generated body"
+        ],
+        "beta_service_case": {
+          "input": {
+            "additionalModelRequestFields": {
+              "anthropic_beta": [
+                "old"
+              ]
+            },
+            "anthropicBeta": [
+              "new"
+            ],
+            "serviceTier": "priority"
+          },
+          "expected_body": {
+            "additionalModelRequestFields": {
+              "anthropic_beta": [
+                "old",
+                "new"
+              ]
+            },
+            "serviceTier": {
+              "type": "priority"
+            }
+          }
+        },
+        "extraBody_cases": [
+          {
+            "model_id": "amazon.nova",
+            "input": {
+              "extraBody": {
+                "raw": 1
+              },
+              "reasoningConfig": {
+                "maxReasoningEffort": "high"
+              }
+            },
+            "expected_translated_body": {
+              "additionalModelRequestFields": {
+                "reasoningConfig": {
+                  "maxReasoningEffort": "high"
+                }
+              }
+            },
+            "raw_absent": true
+          },
+          {
+            "model_id": "amazon.nova",
+            "input": {
+              "extraBody": {
+                "raw": 1
+              }
+            },
+            "expected_translated_body": {
+              "raw": 1
+            }
+          },
+          {
+            "model_id": "amazon.nova",
+            "input": {
+              "extraBody": {
+                "raw": 1
+              },
+              "reasoningConfig": {
+                "maxReasoningEffort": "high"
+              }
+            },
+            "target_body": {
+              "raw": 2,
+              "additionalModelRequestFields": {
+                "reasoningConfig": {
+                  "maxReasoningEffort": "low"
+                }
+              }
+            },
+            "expected_final_body": {
+              "raw": 2,
+              "additionalModelRequestFields": {
+                "reasoningConfig": {
+                  "maxReasoningEffort": "low"
+                }
+              }
+            }
+          }
+        ],
+        "overlay_conflicts": {
+          "headers": {
+            "translated": {
+              "x": "translated",
+              "y": "keep"
+            },
+            "target": {
+              "x": "target"
+            },
+            "expected": {
+              "x": "target",
+              "y": "keep"
+            }
+          },
+          "body": {
+            "translated": {
+              "nested": {
+                "a": 1,
+                "b": 1
+              }
+            },
+            "target": {
+              "nested": {
+                "b": 2
+              }
+            },
+            "expected": {
+              "nested": {
+                "a": 1,
+                "b": 2
+              }
+            }
+          },
+          "variants": "same per-variant decoded translation then original variant headers/body overlay; variant id preserved, undefined variant.settings stays undefined"
+        },
+        "target_settings_presence": "undefined target.settings stays undefined; translation can still affect declared overlays, no unknown-setting acceptance implied"
+      },
+      "proof": [
+        "packages/core/src/aisdk-native.ts:19-51,150-245,263-324"
+      ]
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/amazon-bedrock.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/amazon-bedrock.ts",
+      "sha256": "beb4d682a7c2a077048e8f9187719dfd0a4a8899923d5521e7e51851ea8e7439",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/bedrock-auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/bedrock-auth.ts",
+      "sha256": "31b6010a70bf76e4954df511598ab90c42879766349d9447e1182caaf19097b6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/bedrock-converse.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/bedrock-converse.ts",
+      "sha256": "a0c956c3e2274b7654b0fbb8b477035f1b86417b41f713f4cadf77b07faf3986",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider/amazon-bedrock.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/amazon-bedrock.ts",
+      "sha256": "fb9d88050b09757f9983264388dcc8f3e5330a880b85747345aa8009aaea4009",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/test/provider/bedrock-converse.test.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/test/provider/bedrock-converse.test.ts",
+      "sha256": "eb06960bc5116ea0a88a0c6a289d6733d60f86e6aa11e40a7c761674a62b1420",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6"
+  },
+  "existing_tests": {
+    "path": "packages/ai/test/provider/bedrock-converse.test.ts",
+    "lines": [
+      1491,
+      1628
+    ],
+    "scope": "auth/region/default-chain expectations read, NOT executed"
+  },
+  "limits": [
+    "Only native main AmazonBedrock r01 configuration component; separate Mantle profile excluded.",
+    "All inputs unevaluated declarative/symbolic/hypothetical projections; no actual env/credential values read, no module imports or effects.",
+    "No signing, rotated-credential, HTTP/request/model/runtime or real plugin activation observation.",
+    "Unknown/invalid decoded values are not promised valid stored/native config; wire and resolution errors retain downstream ownership.",
+    "No full provider/43-profile r01/M0.32 acceptance."
+  ],
+  "unresolved_config_classes": [],
+  "config_component_complete_if_gates_pass": true,
+  "new_application_calls": 0
+}
