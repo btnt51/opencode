@@ -54,7 +54,7 @@ Goal M0 возобновлён пользователем; действуют н
 1параметр/5вариантов/11входов/55измерений, полная QA PASS/review CLEAR. Сейчас
 0параметров/0вариантов/0профилей M0.29; [option-rules принят](rust-m0r1-option-rules-profile-status.md):
 127строк/16контрастов/0newcalls; [connections принят](rust-m0r1-connections-profile-status.md):
-15владельцев/30объявлений/11групп/0newcalls. Далее M0.29.r07/r08 — полнота и акт.
+15владельцев/30объявлений/11групп/0newcalls. [r07 принят](rust-m0r1-option-rule-completeness-status.md):76/250/381 точных ID-связей; далее r08 — акт M0.29.
 Матрица968/1/969: открыт platforms/M0.36; M0.29 partial и M028/65.
 Новый Original-запуск выбирается только по доказанному
 пробелу, а не автоматически из прежней маски execute.
