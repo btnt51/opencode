@@ -1,0 +1,125 @@
+{
+  "task": "M0.29.r04.plugin-list-parameters",
+  "attempt": 1,
+  "original_record": {
+    "id": "remaining:cli:plugin/list:param:builtin",
+    "batch": "f",
+    "declaration": {
+      "id": "cli:plugin/list:param:builtin",
+      "owner": "cli:plugin/list",
+      "name": "builtin",
+      "kind": "flag",
+      "type": "boolean",
+      "aliases": [],
+      "hidden": false,
+      "default": {
+        "resolution": "literal",
+        "value": false
+      },
+      "choices": [],
+      "cardinality": null
+    }
+  },
+  "variants": [
+    {
+      "id": "remaining:cli:plugin/list:param:builtin#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:plugin/list:param:builtin#variant-0:omitted",
+          "argv": [
+            "plugin",
+            "list"
+          ],
+          "form": "omitted",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:plugin/list:param:builtin#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:plugin/list:param:builtin#variant-1:valid",
+          "argv": [
+            "plugin",
+            "list",
+            "--builtin"
+          ],
+          "form": "true",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:plugin/list:param:builtin#variant-2",
+      "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:plugin/list:param:builtin#variant-2:true",
+          "argv": [
+            "plugin",
+            "list",
+            "--builtin"
+          ],
+          "form": "true",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        },
+        {
+          "id": "remaining:cli:plugin/list:param:builtin#variant-2:false",
+          "argv": [
+            "plugin",
+            "list",
+            "--builtin=false"
+          ],
+          "form": "false",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        },
+        {
+          "id": "remaining:cli:plugin/list:param:builtin#variant-2:negated",
+          "argv": [
+            "plugin",
+            "list",
+            "--no-builtin"
+          ],
+          "form": "negated",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        }
+      ]
+    }
+  ],
+  "inventory_identity": {
+    "path": "specs/rust-m0r1-option-def-inventory.json",
+    "sha256": "8767695cd25896152331fe5c2fdf1e5734d274f096eea80cb561e9dde588af1c",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 5,
+    "dimensions": 25,
+    "new_Original_calls": 0,
+    "reused_v14_list_calls": 2
+  },
+  "matrix_before": [
+    952,
+    17,
+    969
+  ],
+  "matrix_proposed": [
+    953,
+    16,
+    969
+  ],
+  "remaining_parameters": 13,
+  "remaining_variants": 45,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "candidate_only": true
+}
