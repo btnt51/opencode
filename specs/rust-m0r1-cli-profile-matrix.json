@@ -5592,18 +5592,23 @@
       "accepted_owner_cases": [
         "remaining:cli:serve:handler"
       ],
-      "missing_cases": [
-        "remaining:cli:serve:param:stdio"
-      ],
+      "missing_cases": [],
       "cross_cutting_case": "profile:option-rules",
       "owner_task": "M0.29",
       "handler_owner_task": "M0.14",
-      "scope_status": "partial",
+      "scope_status": "parameter_cases_accepted",
       "accepted_usage_references": [
         {
           "artifact": "specs/rust-m0r1-serve-qualification.json",
           "pointer": "/parameter_usage/stdio"
+        },
+        {
+          "artifact": "specs/rust-m0r1-option-serve-stdio-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
         }
+      ],
+      "accepted_parameter_cases": [
+        "remaining:cli:serve:param:stdio"
       ]
     },
     {
@@ -37485,7 +37490,7 @@
     },
     {
       "id": "remaining:cli:serve:param:stdio",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:serve",
       "owner_task": "M0.29",
@@ -37506,7 +37511,12 @@
       "inventory_ids": [
         "cli:serve:param:stdio"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-option-serve-stdio-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "original_owner_task": "M0.14",
       "accepted_usage_references": [
@@ -37515,7 +37525,7 @@
           "pointer": "/parameter_usage/stdio"
         }
       ],
-      "scope_status": "partial; original input_variants retained, not all accepted",
+      "scope_status": "Finitestdioboolean3variants5inputs25dims;JSON/EOF0vsdefaultline/SIGINT130 K+acceptedNo-OriginmodesN,flagorder/extracorsdifferencesexplicit.0newcalls/nofrozenchangedargv/customorigin/toolenvclaims.",
       "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
@@ -39867,8 +39877,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 959,
-    "missing_cases": 10,
+    "accepted_cases": 960,
+    "missing_cases": 9,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
