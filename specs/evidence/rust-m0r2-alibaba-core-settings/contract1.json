@@ -1,0 +1,393 @@
+{
+  "task": "M0.32.r01.provider-alibaba.core-overlay-settings",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence_kind": "K_source_contract",
+  "N_observed": false,
+  "cards": [
+    {
+      "case_id": "ACS-OVERLAY",
+      "input": {
+        "base": {
+          "region": "ap-southeast-1",
+          "nested": {
+            "a": 1,
+            "b": 1
+          },
+          "list": [
+            1
+          ],
+          "keep": "yes"
+        },
+        "overlay": {
+          "nested": {
+            "b": 2
+          },
+          "list": [
+            2
+          ],
+          "keep": "",
+          "nil": null,
+          "flag": false
+        }
+      },
+      "expected": {
+        "region": "ap-southeast-1",
+        "nested": {
+          "a": 1,
+          "b": 2
+        },
+        "list": [
+          2
+        ],
+        "keep": "",
+        "nil": null,
+        "flag": false
+      },
+      "source_refs": [
+        "packages/core/src/provider.ts:147-166",
+        "packages/ai/src/utils/record.ts:1-3"
+      ]
+    },
+    {
+      "case_id": "ACS-DOCUMENTS",
+      "input": {
+        "provider_id": "alibaba",
+        "initial": {
+          "region": "ap-southeast-1",
+          "nested": {
+            "a": 1
+          }
+        },
+        "ordered_record_projections": [
+          {
+            "type": "document",
+            "info": {
+              "providers": {
+                "alibaba": {
+                  "settings": {
+                    "workspaceID": "llm-fixture",
+                    "nested": {
+                      "b": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "directory",
+            "path": "/synthetic"
+          },
+          {
+            "type": "document",
+            "info": {
+              "providers": {
+                "other-provider": {
+                  "settings": {
+                    "region": "ignored"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "document",
+            "info": {
+              "providers": {
+                "alibaba": {
+                  "settings": {
+                    "region": "eu-central-1",
+                    "nested": {
+                      "b": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "region": "eu-central-1",
+        "workspaceID": "llm-fixture",
+        "nested": {
+          "a": 1,
+          "b": 2
+        }
+      },
+      "source_refs": [
+        "packages/core/src/plugin/provider/configured.ts:14-18"
+      ]
+    },
+    {
+      "case_id": "ACS-PACKAGES",
+      "input": {
+        "provider_id": "alibaba",
+        "legacy_packages": [
+          "@ai-sdk/openai-compatible",
+          "@ai-sdk/anthropic",
+          "@ai-sdk/openai"
+        ],
+        "old_native_scope": "@opencode-ai/ai/providers/alibaba/chat"
+      },
+      "expected": {
+        "native_packages": [
+          "@opencode/ai/providers/alibaba/chat",
+          "@opencode/ai/providers/alibaba/messages",
+          "@opencode/ai/providers/alibaba/responses"
+        ],
+        "normalized_scope": "@opencode/ai/providers/alibaba/chat",
+        "registry_provider_id_renamed": false
+      },
+      "source_refs": [
+        "packages/core/src/aisdk-native.ts:73-84",
+        "packages/core/src/aisdk-native.ts:121-142",
+        "packages/core/src/provider.ts:27-35",
+        "packages/core/src/provider.ts:305-308"
+      ]
+    },
+    {
+      "case_id": "ACS-FILTER",
+      "input": {
+        "region": "ap-southeast-1",
+        "timeout": 2,
+        "marker": "keep"
+      },
+      "expected": {
+        "modelSettings": {
+          "region": "ap-southeast-1",
+          "marker": "keep"
+        },
+        "nativeSettings": {
+          "region": "ap-southeast-1",
+          "marker": "keep"
+        }
+      },
+      "complete_removed_keys": {
+        "modelSettings": [
+          "chunkTimeout",
+          "timeout",
+          "transport"
+        ],
+        "nativeSettings": [
+          "chunkTimeout",
+          "compaction",
+          "fetch",
+          "timeout",
+          "transport"
+        ]
+      },
+      "source_refs": [
+        "packages/core/src/provider.ts:135-145"
+      ]
+    },
+    {
+      "case_id": "ACS-SETTINGS",
+      "input": {
+        "factories": [
+          "Alibaba.model",
+          "Alibaba.messagesModel",
+          "Alibaba.responsesModel"
+        ],
+        "model_id": "qwen3.8-max",
+        "settings": {
+          "region": "ap-southeast-1",
+          "headers": {
+            "x-test": "fixture"
+          },
+          "body": {
+            "extension": true
+          },
+          "marker": "keep"
+        }
+      },
+      "expected": {
+        "provider_options": {
+          "marker": "keep"
+        },
+        "http_body_default": {
+          "extension": true
+        },
+        "headers": {
+          "x-test": "fixture"
+        },
+        "provider": "alibaba",
+        "model_id": "qwen3.8-max",
+        "routes": [
+          {
+            "id": "alibaba-chat",
+            "baseURL": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+            "path": "/chat/completions"
+          },
+          {
+            "id": "alibaba-messages",
+            "baseURL": "https://dashscope-intl.aliyuncs.com/apps/anthropic/v1",
+            "path": "/messages"
+          },
+          {
+            "id": "alibaba-responses",
+            "baseURL": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+            "path": "/responses"
+          }
+        ]
+      },
+      "source_refs": [
+        "packages/ai/src/providers/alibaba.ts:111-131",
+        "packages/ai/src/route/client.ts:145-177",
+        "packages/ai/src/route/client.ts:394-413",
+        "packages/ai/src/schema/options.ts:9-33",
+        "packages/ai/src/schema/options.ts:51-73"
+      ]
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "lines": [
+        120,
+        190
+      ]
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177",
+      "lines": [
+        24,
+        175
+      ]
+    },
+    "packages/core/src/plugin/provider/configured.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/configured.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "d22c7d9a000757bc229f4a06bde335b58ae605c9ae8d5c357f06bb52552ae924",
+      "lines": [
+        6,
+        18
+      ]
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "lines": [
+        19,
+        155
+      ]
+    },
+    "packages/core/src/model.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "b49c34b548d1576dabfc31c323c2b3c3a8bbe1c32c04e93074505c2b0267f365",
+      "lines": [
+        184,
+        201
+      ]
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "lines": [
+        197,
+        243
+      ]
+    },
+    "packages/ai/src/utils/record.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/utils/record.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "d231e3f27c46bea0337dfaca41704d3729cd12b31f19c3afa0fb8112ec203a30",
+      "lines": [
+        1,
+        3
+      ]
+    },
+    "packages/ai/src/providers/alibaba.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/alibaba.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "9b449d30c8a302ab3ebc287e2b7308fe7fb1f143e4fce49aebc2c8c5ead5e4c4",
+      "lines": [
+        111,
+        131
+      ]
+    },
+    "packages/ai/src/providers/alibaba/chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/alibaba/chat.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "afada4fa3f29347f0dc960a168f68ee00de360711f0c1841f72fcd7fc538d492",
+      "lines": [
+        1,
+        1
+      ]
+    },
+    "packages/ai/src/providers/alibaba/messages.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/alibaba/messages.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "fcd5f871b98e182b5eca0f1589386ac6c8ae28d65c901b7511069729cac964f3",
+      "lines": [
+        1,
+        3
+      ]
+    },
+    "packages/ai/src/providers/alibaba/responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/alibaba/responses.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "b5855eac47ac9f20fdc3e53be57fffec2426faa1283dd16d8c8b6bc0bddce32f",
+      "lines": [
+        1,
+        3
+      ]
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "lines": [
+        127,
+        177
+      ]
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "lines": [
+        1,
+        73
+      ]
+    },
+    "packages/core/test/provider.test.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/test/provider.test.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "sha256": "9bb41632d454d632f138a8d8c667aeaffabd49ebd7e16e7216572dffaf3c9d87",
+      "lines": [
+        31,
+        60
+      ]
+    }
+  },
+  "accepted_authorities": {
+    "specs/rust-m0r2-alibaba-default-config-qualification.json": "fe528e47a150c81de9ae5bc3887c37a1804447db4ac54bdf549b08ff776b354c",
+    "specs/rust-m0r2-alibaba-config-overrides-qualification.json": "773e03aae5e0668ae6f87dab59aa2ddbfc99a93e9c25b870fe3b58081d2d4e4d",
+    "specs/rust-m0r2-alibaba-placement-api-qualification.json": "1aad2168edc17b02884861a582474ad11d4b423c73be93e69384e62a36696085"
+  },
+  "limits": [
+    "All specimens unevaluated K-source contracts; N unobserved. Config record fragments are not validated complete Schema instances.",
+    "Supplied document order does not establish config discovery order. Exported fold helper does not imply automatic Alibaba invocation.",
+    "General Core model boundary and direct top-level AI Settings adaptation are separate claims, not a full configured runtime trace.",
+    "No credentials/template application, environment reads, module/config evaluation, requests, serialization or model/catalog success.",
+    "Marker is a descriptor/default projection, not a supported wire-option assertion.",
+    "Only this bounded leaf may be accepted; all provider/r01/M0.32 remain open."
+  ],
+  "remaining": [
+    "Configuration entry discovery and merge ordering beyond supplied records",
+    "Credential-bearing/config-template branches",
+    "Model/variant selection overlays and their errors",
+    "Remaining Alibaba placement equivalence classes and other providers"
+  ],
+  "application_calls": 0,
+  "existing_tests": "provider.test.ts key-filter expectations inspected, not executed; no synthetic case is claimed as an observed test result."
+}
