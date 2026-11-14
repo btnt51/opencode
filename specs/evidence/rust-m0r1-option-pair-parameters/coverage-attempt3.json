@@ -1,0 +1,751 @@
+{
+  "task": "M0.29.r04.pair-parameters",
+  "attempt": 3,
+  "brief_version": "v1",
+  "status": "ready_for_review",
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "scenario_inputs": 4,
+    "dimensions": 20,
+    "new_Original_targets": 0,
+    "reused_accepted_CLI": 4,
+    "proposed_promotions": 1
+  },
+  "case_contracts": [
+    {
+      "input_id": "remaining:cli:pair:param:url#variant-0:omitted",
+      "record_id": "remaining:cli:pair:param:url",
+      "variant_id": "remaining:cli:pair:param:url#variant-0",
+      "argv": [
+        "pair"
+      ],
+      "classification": "K_plus_accepted_default_N",
+      "correspondence": "Reuse accepted default call under managed loopback fixture; dynamic credentials/URLs are fixture bindings.",
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "structure": [
+              "blank line",
+              "URLs and optional continuation URLs",
+              "Username opencode",
+              "Password private",
+              "Scan to pair",
+              "compact QR private",
+              "Link private",
+              "final newline"
+            ],
+            "advertised_urls": "managed server.info URLs",
+            "link_public_base": "first managed URL origin/connect",
+            "credential_descriptor": "base64 encoded JSON username/password, private; independent decoded-match accepted for original captured Link",
+            "literal_new_bytes_claimed": false,
+            "qr": "Accepted default captured QR presentation23rows47columns; not independently decoded"
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "  Run `opencode service set hostname 0.0.0.0` to access the service remotely.\n\n",
+            "condition": "Advice only for managed endpoint localhost/127.0.0.1/[::1]"
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "condition": "Ready owned managed service with successful password/config/info reads",
+            "literal_new_capture": false
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "decoded_url": "None (omitted)",
+            "advertisement": "managed server.info URLs",
+            "link_path": "/connect",
+            "supplied_path_discarded_for_link": false
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "managed_service_ensure": true,
+            "password_lookup": true,
+            "advertised_destination_contact": "Managed service ensure/info may contact its own advertised endpoint",
+            "server_info_lookup": true,
+            "owned_preservation": "Reuse accepted same fixture readbacks only",
+            "cleanup": "Reuse accepted observer1managed generation nonrunning/root absent, no daemon exitcode claim",
+            "scope": "Source contract plus accepted matching default or related override observation; no literal .invalid call or new global cleanup claim"
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:pair:param:url#variant-1:valid",
+      "record_id": "remaining:cli:pair:param:url",
+      "variant_id": "remaining:cli:pair:param:url#variant-1",
+      "argv": [
+        "pair",
+        "--url",
+        "https://advertised.invalid/opencode"
+      ],
+      "classification": "K_plus_related_accepted_N",
+      "correspondence": "Accepted unreachable HTTPS loopback advertisement is related, not the literal .invalid input. No outgoing advertised TCP/HTTP observed in original controlled profile.",
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "structure": [
+              "blank line",
+              "URLs and optional continuation URLs",
+              "Username opencode",
+              "Password private",
+              "Scan to pair",
+              "compact QR private",
+              "Link private",
+              "final newline"
+            ],
+            "advertised_urls": [
+              "https://advertised.invalid/opencode"
+            ],
+            "link_public_base": "https://advertised.invalid/connect",
+            "credential_descriptor": "base64 encoded JSON username/password, private; independent decoded-match accepted for original captured Link",
+            "literal_new_bytes_claimed": false,
+            "qr": "Presentation only; captured23x47 is not asserted for this changed URL length"
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "condition": "Override returns before advice"
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "condition": "Ready owned managed service with successful password/config/info reads",
+            "literal_new_capture": false
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "decoded_url": "https://advertised.invalid/opencode",
+            "advertisement": "normalized supplied HTTPS URL",
+            "link_path": "/connect",
+            "supplied_path_discarded_for_link": true
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "managed_service_ensure": true,
+            "password_lookup": true,
+            "advertised_destination_contact": false,
+            "server_info_lookup": false,
+            "owned_preservation": "Reuse accepted same fixture readbacks only",
+            "cleanup": "Reuse accepted observer1managed generation nonrunning/root absent, no daemon exitcode claim",
+            "scope": "Source contract plus accepted matching default or related override observation; no literal .invalid call or new global cleanup claim"
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:pair:param:url#variant-2:empty",
+      "record_id": "remaining:cli:pair:param:url",
+      "variant_id": "remaining:cli:pair:param:url#variant-2",
+      "argv": [
+        "pair",
+        "--url",
+        ""
+      ],
+      "classification": "K_with_related_accepted_parser_N",
+      "correspondence": "Missing-value input has an accepted exact parser fixture; empty token is source-derived with related validation/parser evidence, not a new literal capture.",
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "output": "Pair command help on stdout",
+            "literal_bytes_claimed": false,
+            "profile": "accepted separate pipes, no color",
+            "related_help": "accepted:m0l:help-pair"
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "logical_diagnostic": "Missing value for flag --url. Expected an HTTP(S) server URL without credentials, query parameters, or a fragment",
+            "literal_bytes_claimed": false,
+            "profile": "accepted separate pipes, no color"
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 1,
+            "signal": null,
+            "proof": "Source-derived parser/CLI teardown with accepted related parser outcomes"
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": false,
+            "supplied_value": "",
+            "failure_stage": "URL normalization InvalidValue rendered as missing-value diagnostic",
+            "default_fallback": false
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "handler_service_ensure": false,
+            "handler_password_lookup": false,
+            "handler_pair_stdout_QR": false,
+            "scope": "Source control-flow nonexecution only. Not a new global filesystem/process/cleanup observation."
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:pair:param:url#variant-2:missing",
+      "record_id": "remaining:cli:pair:param:url",
+      "variant_id": "remaining:cli:pair:param:url#variant-2",
+      "argv": [
+        "pair",
+        "--url"
+      ],
+      "classification": "K_with_related_accepted_parser_N",
+      "correspondence": "Missing-value input has an accepted exact parser fixture; empty token is source-derived with related validation/parser evidence, not a new literal capture.",
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "output": "Pair command help on stdout",
+            "literal_bytes_claimed": false,
+            "profile": "accepted separate pipes, no color",
+            "related_help": "accepted:m0l:help-pair"
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "logical_diagnostic": "Missing value for flag --url. Expected: string",
+            "literal_bytes_claimed": false,
+            "profile": "accepted separate pipes, no color"
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 1,
+            "signal": null,
+            "proof": "Source-derived parser/CLI teardown with accepted related parser outcomes"
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": false,
+            "supplied_value": "not supplied",
+            "failure_stage": "string flag value consumption",
+            "default_fallback": false
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "handler_service_ensure": false,
+            "handler_password_lookup": false,
+            "handler_pair_stdout_QR": false,
+            "scope": "Source control-flow nonexecution only. Not a new global filesystem/process/cleanup observation."
+          },
+          "evidence_ids": [
+            "declarations",
+            "handler",
+            "cli_command",
+            "cli_error",
+            "cli_output",
+            "cli_index",
+            "effect_param",
+            "effect_parser",
+            "effect_runtime",
+            "node_runtime",
+            "accepted_pair",
+            "accepted_parser",
+            "parser_adjudications"
+          ]
+        }
+      },
+      "remaining_gaps": []
+    }
+  ],
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:pair:param:url",
+      "parameter_id": "cli:pair:param:url",
+      "verdict": "proposed_accept",
+      "variants": [
+        {
+          "id": "remaining:cli:pair:param:url#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "input_ids": [
+            "remaining:cli:pair:param:url#variant-0:omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:pair:param:url#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "input_ids": [
+            "remaining:cli:pair:param:url#variant-1:valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:pair:param:url#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "input_ids": [
+            "remaining:cli:pair:param:url#variant-2:empty",
+            "remaining:cli:pair:param:url#variant-2:missing"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "evidence_catalog": {
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "showHelp843-853; reject1068-1085"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "InvalidValue rendering 327-336"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "mapTryCatch 837-849"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "497-512 pair.url"
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/pair.ts",
+      "sha256": "33b6264706f77a2326355998a60e09f75d4b85fd204975616266f84e70d81a41",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "Runtime.handler pair"
+    },
+    "service_config": {
+      "path": "rust/target/v2-baseline/packages/cli/src/services/service-config.ts",
+      "sha256": "9fc7e6cf6541b030846db5f3a215ff320835dcae107deea8236e0f7f1f7dc2be",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "options/password"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "main/exitCode"
+    },
+    "accepted_pair": {
+      "path": "specs/evidence/rust-m0r1-option-pair-parameters/historical-public3.json",
+      "sha256": "b330ae3ee61bb9fed6f8f66343cb41c93f6013b933d6bdf220a7026661c82c0e",
+      "pointer": "",
+      "kind": "accepted_N"
+    },
+    "accepted_parser": {
+      "path": "specs/rust-m0r1-cli-qualification.json",
+      "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+      "pointer": "/fresh_original_regression/semantic_proof",
+      "kind": "accepted_related_parser_N"
+    },
+    "parser_adjudications": {
+      "path": "specs/rust-m0r1-cli-qualification.json",
+      "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+      "pointer": "/retained_judgments",
+      "kind": "accepted_related_parser_N"
+    }
+  },
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-pair-parameters/historical-public3.json",
+    "sha256": "b330ae3ee61bb9fed6f8f66343cb41c93f6013b933d6bdf220a7026661c82c0e",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-pair-parameters/attempt-history3.json",
+    "sha256": "606f869c5921d29f3f1c12ce7b823a4c084e9c6397c55d132fcba36d33db9091",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "matrix_before": [
+    949,
+    20,
+    969
+  ],
+  "matrix_proposed": [
+    950,
+    19,
+    969
+  ],
+  "remaining_parameters_after_proposal": 16,
+  "remaining_variants_after_proposal": 54,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "limits": [
+    "No new app calls, product or test changes",
+    "No secret/fragment/fullstdout/QRcell bytes published",
+    "Exact/related/K scopes explicit; no wholeCLI/profile/Rust/fullM0 acceptance"
+  ]
+}

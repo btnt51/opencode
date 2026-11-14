@@ -1,0 +1,138 @@
+{
+  "task": "M0.29.r04.pair-parameters",
+  "attempt": 3,
+  "source_qualification": {
+    "path": "specs/rust-m0r1-pair-qualification.json",
+    "sha256": "8b6e766cb3290aeeb455142d1f0d3390d52ee405ab487c5d1e39522205af76a8",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "archive": {
+    "path": "specs/evidence/rust-m0r1-pair/public-observations.tar.gz",
+    "sha256": "0f6ca0c1bdcd7687cde00cb5345e5ac54767c95e4074aa47e8bbc7269683abe2",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "manifest": {
+    "path": "specs/evidence/rust-m0r1-pair/manifest.json",
+    "sha256": "f84b879252df9e8ae0a02a51d3918ffbced65e7e389083e28c4ccbba6a0716e8",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "archive_member": {
+    "path": "m0r1-pair-v107-r2/public-projections/observations/pair-public-evidence.json",
+    "sha256": "aa4c33fa77a5a8ef988463ccf8d7e10ad06aaf7a6a973ac53f6da75b2fecfac1",
+    "bytes": 58691,
+    "kind": "opaque_sanitized_archive_member_identity"
+  },
+  "raw_identity": {
+    "path": "rust/target/qualification/m0r1-pair-v107-r2/observations/pair-public-evidence.json",
+    "sha256": "109149c1489c4a44447f243ddcd53b7bbf40268a364dcb4624055556eed8a2a6",
+    "pointer": "",
+    "kind": "opaque_private_identity_do_not_open"
+  },
+  "cases": [
+    {
+      "id": "PAIR01",
+      "case": "default",
+      "exit": 0,
+      "reaped": true,
+      "signal": null,
+      "seconds": 4.407,
+      "stdout_bytes": 2976,
+      "stdout_sha256": "7fc762a0d3df180d13636c5e73f5c68d8d054ec49443fae2fd4a937c2eb33ffd",
+      "stderr_bytes": 79,
+      "stderr_sha256": "e63bd4a8c6ddb3572c97c201876f247eada07fd07207475a55d7a10cea5116f4",
+      "qr_rows": 23,
+      "qr_width": 47,
+      "qr_presentation_passed": true,
+      "printed_link_credentials_decoded": true,
+      "independent_QR_decoding": false
+    },
+    {
+      "id": "PAIR02",
+      "case": "http_override",
+      "exit": 0,
+      "reaped": true,
+      "signal": null,
+      "seconds": 3.863,
+      "stdout_bytes": 3090,
+      "stdout_sha256": "9c113a73f326d2cca3ed9e55e0829e799201a67570c3985e50de774b3ee3345f",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qr_rows": 23,
+      "qr_width": 47,
+      "qr_presentation_passed": true,
+      "printed_link_credentials_decoded": true,
+      "independent_QR_decoding": false
+    },
+    {
+      "id": "PAIR03",
+      "case": "https_override",
+      "exit": 0,
+      "reaped": true,
+      "signal": null,
+      "seconds": 4.043,
+      "stdout_bytes": 2973,
+      "stdout_sha256": "d9e87d700472874dd973f5a65f12a945e11aece382af69614583270331f39332",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qr_rows": 23,
+      "qr_width": 47,
+      "qr_presentation_passed": true,
+      "printed_link_credentials_decoded": true,
+      "independent_QR_decoding": false
+    },
+    {
+      "id": "PAIR04",
+      "case": "occupied_port",
+      "exit": 1,
+      "reaped": true,
+      "signal": null,
+      "seconds": 123.874,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 669,
+      "stderr_sha256": "f12d58c3c79ed0eb554b7678d5c77d62df2b6c359358f0cba2cdbc88024af803",
+      "logical_error": "Error: Timed out waiting for the background service to start"
+    }
+  ],
+  "fixture": {
+    "zero_advertised_endpoint_traffic": true,
+    "healthy_managed_identity_after_each_success": true,
+    "empty_sessions_active_before_after": true,
+    "actual_bootstrap_config_bytes_before_after": true,
+    "independent_printed_link_decoding": true,
+    "QR_presentation_only": true,
+    "owned_404_responder_operational_after_failure": true,
+    "natural_application_timeout_not_harness_timeout": true,
+    "frozen_helper_cleanup_passed": true,
+    "fixture_workers_stopped": true
+  },
+  "process_observer": {
+    "exit_code": 0,
+    "managed_generations": 1,
+    "standalone_CLI_generations": 0,
+    "private_server_generations": 0,
+    "all_original_nonrunning": true,
+    "owned_root_absent": true,
+    "no_daemon_exitcode_claim": true
+  },
+  "historical_suite": {
+    "passed": 1,
+    "total": 1,
+    "CLI_invocations": 4,
+    "seconds": 192.148,
+    "exit_code": 0
+  },
+  "scope": "Accepted M0.18 finite source characterization; four CLI calls reused, no new calls. Raw output/QR/credentials not published here.",
+  "timeout_scope": {
+    "ensure_seconds": 120,
+    "capture_seconds": 150,
+    "natural_failure": true,
+    "historical_final_seconds": 123.874,
+    "performance_guarantee": false
+  },
+  "QR_scope": "Presentation only; decoded-match attestation concerns printed Link, not QR. Dimensions belong only to captured links, not arbitrary new URL lengths.",
+  "preservation_scope": "Accepted owned bootstrap config before/after, empty sessions/active, managed identity after successful calls, owned responder and cleanup witnesses; no universal environment claim."
+}

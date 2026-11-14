@@ -4430,18 +4430,23 @@
       "accepted_owner_cases": [
         "remaining:cli:pair:handler"
       ],
-      "missing_cases": [
-        "remaining:cli:pair:param:url"
-      ],
+      "missing_cases": [],
       "cross_cutting_case": "profile:option-rules",
       "owner_task": "M0.29",
       "handler_owner_task": "M0.18",
-      "scope_status": "partial",
+      "scope_status": "parameter_cases_accepted",
       "accepted_usage_references": [
         {
           "artifact": "specs/rust-m0r1-pair-qualification.json",
           "pointer": "/parameter_usage/url"
+        },
+        {
+          "artifact": "specs/rust-m0r1-option-pair-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
         }
+      ],
+      "accepted_parameter_cases": [
+        "remaining:cli:pair:param:url"
       ]
     },
     {
@@ -36382,7 +36387,7 @@
     },
     {
       "id": "remaining:cli:pair:param:url",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:pair",
       "owner_task": "M0.29",
@@ -36403,7 +36408,12 @@
       "inventory_ids": [
         "cli:pair:param:url"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-option-pair-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "original_owner_task": "M0.18",
       "accepted_usage_references": [
@@ -36412,7 +36422,7 @@
           "pointer": "/parameter_usage/url"
         }
       ],
-      "scope_status": "partial; original input_variants retained, not all accepted",
+      "scope_status": "Finite pair URL3variants4inputs by pinned contracts and accepted M0.18/parser observations; QRpresentation only; no wholecommand/profile/Rust acceptance.",
       "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing variants. Do not repeat accepted forms."
     },
     {
@@ -39762,8 +39772,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 949,
-    "missing_cases": 20,
+    "accepted_cases": 950,
+    "missing_cases": 19,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
