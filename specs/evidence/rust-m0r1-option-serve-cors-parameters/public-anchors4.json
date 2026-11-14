@@ -1,0 +1,183 @@
+{
+  "task": "M0.29.r04.serve-cors-parameters",
+  "attempt": 4,
+  "original_record": {
+    "id": "remaining:cli:serve:param:cors",
+    "batch": "f",
+    "declaration": {
+      "id": "cli:serve:param:cors",
+      "owner": "cli:serve",
+      "name": "cors",
+      "kind": "flag",
+      "type": "string",
+      "aliases": [],
+      "hidden": false,
+      "default": {
+        "resolution": "absent",
+        "value": null
+      },
+      "choices": [],
+      "cardinality": {
+        "max": null,
+        "min": 0,
+        "modifier": "atLeast"
+      }
+    }
+  },
+  "variants": [
+    {
+      "id": "remaining:cli:serve:param:cors#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:serve:param:cors#variant-0:omitted",
+          "argv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port",
+            "0"
+          ],
+          "form": "omitted",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:serve:param:cors#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:serve:param:cors#variant-1:valid",
+          "argv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port",
+            "0",
+            "--cors",
+            "http://127.0.0.1:50991"
+          ],
+          "form": "value",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:serve:param:cors#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:serve:param:cors#variant-2:empty",
+          "argv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port",
+            "0",
+            "--cors",
+            ""
+          ],
+          "form": "value",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        },
+        {
+          "id": "remaining:cli:serve:param:cors#variant-2:missing",
+          "argv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port",
+            "0",
+            "--cors"
+          ],
+          "form": "missing",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:serve:param:cors#variant-3",
+      "literal_variant": "declared repeated/cardinality forms and one boundary violation; do not infer variadic status from name",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:serve:param:cors#variant-3:count0",
+          "argv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port",
+            "0"
+          ],
+          "form": "omitted",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        },
+        {
+          "id": "remaining:cli:serve:param:cors#variant-3:count1",
+          "argv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port",
+            "0",
+            "--cors",
+            "http://127.0.0.1:50991"
+          ],
+          "form": "repeated",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        },
+        {
+          "id": "remaining:cli:serve:param:cors#variant-3:count2",
+          "argv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port",
+            "0",
+            "--cors",
+            "http://127.0.0.1:50991",
+            "--cors",
+            "http://127.0.0.1:50991"
+          ],
+          "form": "repeated",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        }
+      ]
+    }
+  ],
+  "inventory_identity": {
+    "path": "specs/rust-m0r1-option-def-inventory.json",
+    "sha256": "8767695cd25896152331fe5c2fdf1e5734d274f096eea80cb561e9dde588af1c",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "counts": {
+    "records": 1,
+    "variants": 4,
+    "inputs": 7,
+    "dimensions": 35,
+    "new_Original_calls": 0,
+    "reused_foreground_targets": 1,
+    "reused_stdio_HTTP_requests": 6,
+    "reused_empty_parser_cases": 1
+  },
+  "matrix_before": [
+    957,
+    12,
+    969
+  ],
+  "matrix_proposed": [
+    958,
+    11,
+    969
+  ],
+  "remaining_parameters": 8,
+  "remaining_variants": 29,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "candidate_only": true
+}
