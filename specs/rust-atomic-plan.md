@@ -43,9 +43,10 @@ Goal M0 возобновлён пользователем; действуют н
 1параметр/3варианта/4входа, одна новая native запись из попытки1 и её фазовый разбор;
 [serve port принят](rust-m0r1-option-serve-port-parameter-status.md):1параметр/3варианта/6входов,
 3native captures и9supportCLI, port0reuse/parserK сохранены; [serve CORS принят](rust-m0r1-option-serve-cors-parameter-status.md):
-1параметр/4варианта/7входов/0newcalls. Сейчас8параметров/29вариантов и2профиля;
-далее M0.29.r04.serve-service-parameters —1service/3варианта/5входов,
-затем stdio/uninstall/upgrade параметры.
+1параметр/4варианта/7входов/0newcalls; [serve service принят](rust-m0r1-option-serve-service-parameter-status.md):
+1параметр/3варианта/5входов/0newcalls. Сейчас7параметров/26вариантов и2профиля;
+далее M0.29.r04.serve-stdio-parameters —1stdio/3варианта/5входов,
+затем uninstall/upgrade параметры.
 Новый Original-запуск выбирается только по доказанному
 пробелу, а не автоматически из прежней маски execute.
 

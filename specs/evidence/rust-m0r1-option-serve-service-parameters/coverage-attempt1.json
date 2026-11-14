@@ -1,0 +1,698 @@
+{
+  "task": "M0.29.r04.serve-service-parameters",
+  "attempt": 1,
+  "status": "ready_for_review",
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 5,
+    "dimensions": 25,
+    "new_Original_calls": 0,
+    "reused_modes": 2,
+    "reused_public_service_operations": 4
+  },
+  "case_contracts": [
+    {
+      "input_id": "remaining:cli:serve:param:service#variant-0:omitted",
+      "record_id": "remaining:cli:serve:param:service",
+      "variant_id": "remaining:cli:serve:param:service#variant-0",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0"
+      ],
+      "classification": "K_plus_accepted_literal_default_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "cli_process",
+        "server_process",
+        "node_http",
+        "accepted_default",
+        "public_service_operations",
+        "preservation_cleanup"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "template": "server listening on http://127.0.0.1:ALLOCATED_PORT\n",
+            "historical_stream_pointer": "/modes/default/stdout",
+            "literal_current_argv_observed": true,
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "expected_bytes": 0,
+            "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "historical_witness_pointer": "/modes/default/stderr/historical_witness",
+            "raw_recovery_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 130,
+            "signal": null,
+            "reaped": true,
+            "mode": "default",
+            "termination_mechanism": "one_SIGINT",
+            "historical_termination_pointer": "/modes/default/termination",
+            "foreground_SIGINT_not_transferred_to_service": true
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "service": false,
+            "stdio": false,
+            "mode": "default",
+            "hostname": "127.0.0.1",
+            "port": 0,
+            "CLI_host_port_override_config": false,
+            "service_config_consulted": false,
+            "credential_source": "synthetic_environment_password",
+            "negation_is_alias": false,
+            "conflict": false
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "HTTP_pointer": "/modes/default/HTTP",
+            "health_pointer": "/modes/default/health",
+            "credential_scope": "syntheticforegroundenvironment",
+            "public_running_status_pointer": "/operations/status_after_foreground",
+            "public_stop_pointer": {
+              "kind": "not_applicable"
+            },
+            "after_service_status_pointer": "/operations/status_after_foreground",
+            "bootstrap_pointer": "/preservation",
+            "cleanup_pointer": "/modes/default/cleanup",
+            "accepted_observer_pointer": "/accepted_cleanup",
+            "private_service_state_unchanged_claimed": false,
+            "scope": "Mode-specificacceptedlifecycle/auth/status/cleanup; notliteralchangedargv,incumbent/concurrency orcurrentOSaudit."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:service#variant-1:valid",
+      "record_id": "remaining:cli:serve:param:service",
+      "variant_id": "remaining:cli:serve:param:service#variant-1",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--service"
+      ],
+      "classification": "K_independent_flag_order_equivalence_plus_accepted_service_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "cli_process",
+        "server_process",
+        "node_http",
+        "accepted_service",
+        "public_service_operations",
+        "preservation_cleanup"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "template": "server listening on http://127.0.0.1:ALLOCATED_PORT\n",
+            "historical_stream_pointer": "/modes/service/stdout",
+            "literal_current_argv_observed": false,
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "expected_bytes": 0,
+            "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "historical_witness_pointer": "/modes/service/stderr/historical_witness",
+            "raw_recovery_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 130,
+            "signal": null,
+            "reaped": true,
+            "mode": "service",
+            "termination_mechanism": "public_service_stop",
+            "historical_termination_pointer": "/modes/service/termination",
+            "foreground_SIGINT_not_transferred_to_service": true
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "service": true,
+            "stdio": false,
+            "mode": "service",
+            "hostname": "127.0.0.1",
+            "port": 0,
+            "CLI_host_port_override_config": true,
+            "service_config_consulted": true,
+            "credential_source": "configured_synthetic_password",
+            "negation_is_alias": false,
+            "conflict": false
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "HTTP_pointer": "/modes/service/HTTP",
+            "health_pointer": "/modes/service/health",
+            "credential_scope": "configuredservice/environmentoverridesremoved",
+            "public_running_status_pointer": "/operations/status_running",
+            "public_stop_pointer": {
+              "kind": "pointer",
+              "value": "/operations/public_stop"
+            },
+            "after_service_status_pointer": "/operations/status_stopped",
+            "bootstrap_pointer": "/preservation",
+            "cleanup_pointer": "/modes/service/cleanup",
+            "accepted_observer_pointer": "/accepted_cleanup",
+            "private_service_state_unchanged_claimed": false,
+            "scope": "Mode-specificacceptedlifecycle/auth/status/cleanup; notliteralchangedargv,incumbent/concurrency orcurrentOSaudit."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:service#variant-2:true",
+      "record_id": "remaining:cli:serve:param:service",
+      "variant_id": "remaining:cli:serve:param:service#variant-2",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--service"
+      ],
+      "classification": "K_independent_flag_order_equivalence_plus_accepted_service_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "cli_process",
+        "server_process",
+        "node_http",
+        "accepted_service",
+        "public_service_operations",
+        "preservation_cleanup"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "template": "server listening on http://127.0.0.1:ALLOCATED_PORT\n",
+            "historical_stream_pointer": "/modes/service/stdout",
+            "literal_current_argv_observed": false,
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "expected_bytes": 0,
+            "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "historical_witness_pointer": "/modes/service/stderr/historical_witness",
+            "raw_recovery_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 130,
+            "signal": null,
+            "reaped": true,
+            "mode": "service",
+            "termination_mechanism": "public_service_stop",
+            "historical_termination_pointer": "/modes/service/termination",
+            "foreground_SIGINT_not_transferred_to_service": true
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "service": true,
+            "stdio": false,
+            "mode": "service",
+            "hostname": "127.0.0.1",
+            "port": 0,
+            "CLI_host_port_override_config": true,
+            "service_config_consulted": true,
+            "credential_source": "configured_synthetic_password",
+            "negation_is_alias": false,
+            "conflict": false
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "HTTP_pointer": "/modes/service/HTTP",
+            "health_pointer": "/modes/service/health",
+            "credential_scope": "configuredservice/environmentoverridesremoved",
+            "public_running_status_pointer": "/operations/status_running",
+            "public_stop_pointer": {
+              "kind": "pointer",
+              "value": "/operations/public_stop"
+            },
+            "after_service_status_pointer": "/operations/status_stopped",
+            "bootstrap_pointer": "/preservation",
+            "cleanup_pointer": "/modes/service/cleanup",
+            "accepted_observer_pointer": "/accepted_cleanup",
+            "private_service_state_unchanged_claimed": false,
+            "scope": "Mode-specificacceptedlifecycle/auth/status/cleanup; notliteralchangedargv,incumbent/concurrency orcurrentOSaudit."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:service#variant-2:false",
+      "record_id": "remaining:cli:serve:param:service",
+      "variant_id": "remaining:cli:serve:param:service#variant-2",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--service=false"
+      ],
+      "classification": "K_boolean_mode_equivalence_plus_related_default_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "cli_process",
+        "server_process",
+        "node_http",
+        "accepted_default",
+        "public_service_operations",
+        "preservation_cleanup"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "template": "server listening on http://127.0.0.1:ALLOCATED_PORT\n",
+            "historical_stream_pointer": "/modes/default/stdout",
+            "literal_current_argv_observed": false,
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "expected_bytes": 0,
+            "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "historical_witness_pointer": "/modes/default/stderr/historical_witness",
+            "raw_recovery_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 130,
+            "signal": null,
+            "reaped": true,
+            "mode": "default",
+            "termination_mechanism": "one_SIGINT",
+            "historical_termination_pointer": "/modes/default/termination",
+            "foreground_SIGINT_not_transferred_to_service": true
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "service": false,
+            "stdio": false,
+            "mode": "default",
+            "hostname": "127.0.0.1",
+            "port": 0,
+            "CLI_host_port_override_config": false,
+            "service_config_consulted": false,
+            "credential_source": "synthetic_environment_password",
+            "negation_is_alias": false,
+            "conflict": false
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "HTTP_pointer": "/modes/default/HTTP",
+            "health_pointer": "/modes/default/health",
+            "credential_scope": "syntheticforegroundenvironment",
+            "public_running_status_pointer": "/operations/status_after_foreground",
+            "public_stop_pointer": {
+              "kind": "not_applicable"
+            },
+            "after_service_status_pointer": "/operations/status_after_foreground",
+            "bootstrap_pointer": "/preservation",
+            "cleanup_pointer": "/modes/default/cleanup",
+            "accepted_observer_pointer": "/accepted_cleanup",
+            "private_service_state_unchanged_claimed": false,
+            "scope": "Mode-specificacceptedlifecycle/auth/status/cleanup; notliteralchangedargv,incumbent/concurrency orcurrentOSaudit."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:service#variant-2:negated",
+      "record_id": "remaining:cli:serve:param:service",
+      "variant_id": "remaining:cli:serve:param:service#variant-2",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--no-service"
+      ],
+      "classification": "K_boolean_mode_equivalence_plus_related_default_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "cli_process",
+        "server_process",
+        "node_http",
+        "accepted_default",
+        "public_service_operations",
+        "preservation_cleanup"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "template": "server listening on http://127.0.0.1:ALLOCATED_PORT\n",
+            "historical_stream_pointer": "/modes/default/stdout",
+            "literal_current_argv_observed": false,
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "expected_bytes": 0,
+            "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "historical_witness_pointer": "/modes/default/stderr/historical_witness",
+            "raw_recovery_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 130,
+            "signal": null,
+            "reaped": true,
+            "mode": "default",
+            "termination_mechanism": "one_SIGINT",
+            "historical_termination_pointer": "/modes/default/termination",
+            "foreground_SIGINT_not_transferred_to_service": true
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "service": false,
+            "stdio": false,
+            "mode": "default",
+            "hostname": "127.0.0.1",
+            "port": 0,
+            "CLI_host_port_override_config": false,
+            "service_config_consulted": false,
+            "credential_source": "synthetic_environment_password",
+            "negation_is_alias": false,
+            "conflict": false
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "HTTP_pointer": "/modes/default/HTTP",
+            "health_pointer": "/modes/default/health",
+            "credential_scope": "syntheticforegroundenvironment",
+            "public_running_status_pointer": "/operations/status_after_foreground",
+            "public_stop_pointer": {
+              "kind": "not_applicable"
+            },
+            "after_service_status_pointer": "/operations/status_after_foreground",
+            "bootstrap_pointer": "/preservation",
+            "cleanup_pointer": "/modes/default/cleanup",
+            "accepted_observer_pointer": "/accepted_cleanup",
+            "private_service_state_unchanged_claimed": false,
+            "scope": "Mode-specificacceptedlifecycle/auth/status/cleanup; notliteralchangedargv,incumbent/concurrency orcurrentOSaudit."
+          }
+        }
+      },
+      "remaining_gaps": []
+    }
+  ],
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:serve:param:service",
+      "parameter_id": "cli:serve:param:service",
+      "verdict": "proposed_accept",
+      "variants": [
+        {
+          "id": "remaining:cli:serve:param:service#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "input_ids": [
+            "remaining:cli:serve:param:service#variant-0:omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:serve:param:service#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "input_ids": [
+            "remaining:cli:serve:param:service#variant-1:valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:serve:param:service#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "input_ids": [
+            "remaining:cli:serve:param:service#variant-2:true",
+            "remaining:cli:serve:param:service#variant-2:false",
+            "remaining:cli:serve:param:service#variant-2:negated"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3",
+            "/case_contracts/4"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "evidence_catalog": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "526-527 service/stdio boolean defaultfalse"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Primitive.js",
+      "sha256": "e405f0bc33e7646d7331df43aba1306eb78a8b947661f93416b61f9686411f9b",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "boolean Config.Boolean true/false decoding"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "boolean defaultfalse"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "177-199,250-293 canonical boolean negation/inlinefalse/baretrue"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "showHelp843-853; reject1068-1085"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "InvalidValue rendering 327-336"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "main/exitCode"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/serve.ts",
+      "sha256": "b136a083952d0b281f068183e2886652e3fe6271473a1b50b0ddf3fdbd86dc55",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "9-14 service true selectsservice,else default;stdiofalse"
+    },
+    "cli_process": {
+      "path": "rust/target/v2-baseline/packages/cli/src/server-process.ts",
+      "sha256": "4d6cfc459c379010eef4e6d01ac819a3db22333f0e13487aabe42fc7d436f017",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "45-98,124-170 servicecwdglobalhome/config/password/register/shutdown; explicitCLIhost/port nullishprecedence"
+    },
+    "server_process": {
+      "path": "rust/target/v2-baseline/packages/server/src/process.ts",
+      "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "explicitport0directephemeralbind/sharedHTTP/auth"
+    },
+    "node_http": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodeHttpServer.js",
+      "sha256": "6b745bdec4e4379e65b2157fbbc8078cc0ec6f7425ef14af3836923b97d82b5d",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "79 server.listen(options)"
+    },
+    "documentation": {
+      "path": "rust/target/v2-baseline/packages/web/src/content/docs/server.mdx",
+      "sha256": "bb2f2aabd10053c016e5bf7b6b1d7c14ad2d647ac7ddc7818df048b7cc7cb90a",
+      "anchor": "Generalserverusage only; V2serviceflagunderdescribed,sourcecontractownsdetails",
+      "kind": "K_versioned_document"
+    },
+    "accepted_default": {
+      "path": "specs/evidence/rust-m0r1-option-serve-service-parameters/historical-public1.json",
+      "sha256": "a8407c4e8383ca19ed166b39740f7530cc066f40ad8c153a41bf380560de45ac",
+      "pointer": "/modes/default",
+      "kind": "accepted_literal_foreground_N"
+    },
+    "accepted_service": {
+      "path": "specs/evidence/rust-m0r1-option-serve-service-parameters/historical-public1.json",
+      "sha256": "a8407c4e8383ca19ed166b39740f7530cc066f40ad8c153a41bf380560de45ac",
+      "pointer": "/modes/service",
+      "kind": "accepted_related_service_N"
+    },
+    "public_service_operations": {
+      "path": "specs/evidence/rust-m0r1-option-serve-service-parameters/historical-public1.json",
+      "sha256": "a8407c4e8383ca19ed166b39740f7530cc066f40ad8c153a41bf380560de45ac",
+      "pointer": "/operations",
+      "kind": "accepted_service_status_stop_N"
+    },
+    "preservation_cleanup": {
+      "path": "specs/evidence/rust-m0r1-option-serve-service-parameters/historical-public1.json",
+      "sha256": "a8407c4e8383ca19ed166b39740f7530cc066f40ad8c153a41bf380560de45ac",
+      "pointer": "",
+      "kind": "accepted_scoped_fixture_cleanup_N"
+    }
+  },
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-serve-service-parameters/historical-public1.json",
+    "sha256": "a8407c4e8383ca19ed166b39740f7530cc066f40ad8c153a41bf380560de45ac",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-serve-service-parameters/attempt-history1.json",
+    "sha256": "9629f472b9b688578880c73490633d281bf9ae1231b21e1389ce1ff324b63af8",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "matrix_before": [
+    958,
+    11,
+    969
+  ],
+  "matrix_proposed": [
+    959,
+    10,
+    969
+  ],
+  "remaining_parameters": 7,
+  "remaining_variants": 26,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "limits": [
+    "Boolean/mode/flagordercontracts plusactualmode-specificN,notnewliteralchangedargv.",
+    "ServicepublicstopnotforegroundSIGINT; configuredcredential/registrationmutations expected,notprivate statepreservation.",
+    "Historicalopaque streams/body witnessespreserved;expectedtextseparate,norecovery/exhaustive/currentOS/incumbentelectionclaims."
+  ]
+}

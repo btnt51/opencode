@@ -1,0 +1,559 @@
+{
+  "task": "M0.29.r04.serve-service-parameters",
+  "attempt": 1,
+  "accepted_serve": {
+    "path": "specs/rust-m0r1-serve-qualification.json",
+    "sha256": "e45d6aa8e19947bf45f07ea078598571a1f97eddd059bdc6bdd914afd458f0bc",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "manifest": {
+    "path": "specs/evidence/rust-m0r1-serve/manifest.json",
+    "sha256": "51985de6d27b7ee8bee6ab8db6e1a84d2610685ef5e41cd32f6fc28c44c9c795",
+    "pointer": "",
+    "kind": "opaque_private_manifest"
+  },
+  "archive": {
+    "path": "specs/evidence/rust-m0r1-serve/public-observations.tar.gz",
+    "sha256": "1908208bedaef03bb2d3d8d5b9a0393875871b49aa0c7625d7326d0d3c8e2a6d",
+    "pointer": "",
+    "kind": "opaque_private_archive"
+  },
+  "archive_member": {
+    "path": "m0r1-serve-v104-r1/public-projections/observations/serve-public-evidence.json",
+    "sha256": "2d9f19e5304e26390d18b19a7b9038b1189360c064356de25299be8a7e77baf6",
+    "bytes": 112284,
+    "kind": "sanitized_archive_member_identity"
+  },
+  "original_private_record": {
+    "path": "rust/target/qualification/m0r1-serve-v104-r1/observations/serve-public-evidence.json",
+    "sha256": "b9b331316439a1ad9b07e8917ccd9acb79da77ff502b914ff5dddf7fbf42a9c2",
+    "pointer": "",
+    "kind": "opaque_private_record_identity"
+  },
+  "modes": {
+    "default": {
+      "archive_pointer": "/serve/processes/0",
+      "argv_suffix": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0"
+      ],
+      "pid": 881973,
+      "URL": "http://127.0.0.1:40103",
+      "stdout": {
+        "historical_witness": {
+          "private_bytes": 43,
+          "private_sha256": "e6d051070ea8a1979e0967093b0ff74c7290b4a7c2fc6cd20ca2b063bf25ee0f"
+        },
+        "expected_text": "server listening on http://127.0.0.1:40103\n",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "stderr": {
+        "historical_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "expected_text": "",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "termination": {
+        "exit": 130,
+        "signal": null,
+        "reaped": true,
+        "timed_out": false,
+        "actions": [
+          {
+            "action": "SIGINT",
+            "at_monotonic": 255142.901106305,
+            "result": "sent"
+          }
+        ],
+        "completed_monotonic": 255143.015322817,
+        "deadline_breached": false,
+        "shutdown_deadline_monotonic": 255152.901106305
+      },
+      "health": {
+        "pid": 881973,
+        "version": "local",
+        "urls": [
+          "http://127.0.0.1:40103"
+        ],
+        "status": 200,
+        "auth_mode": "good",
+        "body_witness": {
+          "private_bytes": 124,
+          "private_sha256": "1e5dbc7b76f830755669d2b946ec57c412f4cdeb1cb3d305d794c62bdb359153",
+          "public_json": {
+            "version": "local",
+            "pid": 881973,
+            "urls": [
+              "http://127.0.0.1:40103"
+            ],
+            "paths": {
+              "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+            }
+          }
+        }
+      },
+      "HTTP": [
+        {
+          "archive_pointer": "/serve/processes/0/http/0",
+          "url": "http://127.0.0.1:40103/api/info",
+          "method": "GET",
+          "auth_mode": "good",
+          "status": 200,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 124,
+            "private_sha256": "1e5dbc7b76f830755669d2b946ec57c412f4cdeb1cb3d305d794c62bdb359153",
+            "public_json": {
+              "version": "local",
+              "pid": 881973,
+              "urls": [
+                "http://127.0.0.1:40103"
+              ],
+              "paths": {
+                "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+              }
+            }
+          },
+          "headers": {}
+        },
+        {
+          "archive_pointer": "/serve/processes/0/http/1",
+          "url": "http://127.0.0.1:40103/api/info",
+          "method": "GET",
+          "auth_mode": "missing",
+          "status": 401,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 0,
+            "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "headers": {
+            "www-authenticate": "Basic realm=\"Secure Area\""
+          }
+        },
+        {
+          "archive_pointer": "/serve/processes/0/http/2",
+          "url": "http://127.0.0.1:40103/api/info",
+          "method": "GET",
+          "auth_mode": "wrong",
+          "status": 401,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 0,
+            "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "headers": {
+            "www-authenticate": "Basic realm=\"Secure Area\""
+          }
+        },
+        {
+          "archive_pointer": "/serve/processes/0/http/3",
+          "url": "http://127.0.0.1:40103/api/session/active",
+          "method": "GET",
+          "auth_mode": "good",
+          "status": 200,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 11,
+            "private_sha256": "7fb9d166d1a15bce0b9f085f3818946fd9297e4513a4a034a0ceb749292b4c0d",
+            "public_json": {
+              "data": {}
+            }
+          },
+          "headers": {}
+        }
+      ],
+      "cleanup": {
+        "helper_complete": true,
+        "helper_errors": [],
+        "descriptor_closes": [
+          {
+            "closed": true,
+            "stream": "stdin"
+          },
+          {
+            "closed": true,
+            "stream": "stdout"
+          },
+          {
+            "closed": true,
+            "stream": "stderr"
+          },
+          {
+            "already_closed": true,
+            "closed": true,
+            "stream": "stdin"
+          },
+          {
+            "already_closed": true,
+            "closed": true,
+            "stream": "stdout"
+          },
+          {
+            "already_closed": true,
+            "closed": true,
+            "stream": "stderr"
+          }
+        ],
+        "listeners": [
+          {
+            "host": "127.0.0.1",
+            "pid": 881973,
+            "port": 40103,
+            "unreachable": true,
+            "unreachable_result": "ConnectionRefusedError",
+            "url": "http://127.0.0.1:40103"
+          }
+        ]
+      },
+      "scope": "Exacthistoricalmodecapture,notcurrentchangedargv; servicePID/portfixture-specific."
+    },
+    "service": {
+      "archive_pointer": "/serve/processes/2",
+      "argv_suffix": [
+        "serve",
+        "--service",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0"
+      ],
+      "pid": 882050,
+      "URL": "http://127.0.0.1:45485",
+      "stdout": {
+        "historical_witness": {
+          "private_bytes": 43,
+          "private_sha256": "0e979bcc17a7d1651c5e9b93ba75811ab5076a91e7b975d35840b42ceb535023"
+        },
+        "expected_text": "server listening on http://127.0.0.1:45485\n",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "stderr": {
+        "historical_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "expected_text": "",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "termination": {
+        "exit": 130,
+        "signal": null,
+        "reaped": true,
+        "timed_out": false,
+        "actions": [],
+        "completed_monotonic": 255180.208511178,
+        "deadline_breached": false,
+        "shutdown_deadline_monotonic": 255190.193996604
+      },
+      "health": {
+        "pid": 882050,
+        "version": "local",
+        "urls": [
+          "http://127.0.0.1:45485"
+        ],
+        "status": 200,
+        "auth_mode": "good",
+        "body_witness": {
+          "private_bytes": 124,
+          "private_sha256": "8a83a63d868f57581fec3babee9091a3e36088535aaf7a56d034f2b742b589af",
+          "public_json": {
+            "version": "local",
+            "pid": 882050,
+            "urls": [
+              "http://127.0.0.1:45485"
+            ],
+            "paths": {
+              "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+            }
+          }
+        }
+      },
+      "HTTP": [
+        {
+          "archive_pointer": "/serve/processes/2/http/0",
+          "url": "http://127.0.0.1:45485/api/info",
+          "method": "GET",
+          "auth_mode": "good",
+          "status": 200,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 124,
+            "private_sha256": "8a83a63d868f57581fec3babee9091a3e36088535aaf7a56d034f2b742b589af",
+            "public_json": {
+              "version": "local",
+              "pid": 882050,
+              "urls": [
+                "http://127.0.0.1:45485"
+              ],
+              "paths": {
+                "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+              }
+            }
+          },
+          "headers": {}
+        },
+        {
+          "archive_pointer": "/serve/processes/2/http/1",
+          "url": "http://127.0.0.1:45485/api/info",
+          "method": "GET",
+          "auth_mode": "missing",
+          "status": 401,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 0,
+            "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "headers": {
+            "www-authenticate": "Basic realm=\"Secure Area\""
+          }
+        },
+        {
+          "archive_pointer": "/serve/processes/2/http/2",
+          "url": "http://127.0.0.1:45485/api/info",
+          "method": "GET",
+          "auth_mode": "wrong",
+          "status": 401,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 0,
+            "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "headers": {
+            "www-authenticate": "Basic realm=\"Secure Area\""
+          }
+        },
+        {
+          "archive_pointer": "/serve/processes/2/http/3",
+          "url": "http://127.0.0.1:45485/api/session/active",
+          "method": "GET",
+          "auth_mode": "good",
+          "status": 200,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 11,
+            "private_sha256": "7fb9d166d1a15bce0b9f085f3818946fd9297e4513a4a034a0ceb749292b4c0d",
+            "public_json": {
+              "data": {}
+            }
+          },
+          "headers": {}
+        }
+      ],
+      "cleanup": {
+        "helper_complete": true,
+        "helper_errors": [],
+        "descriptor_closes": [
+          {
+            "closed": true,
+            "stream": "stdin"
+          },
+          {
+            "closed": true,
+            "stream": "stdout"
+          },
+          {
+            "closed": true,
+            "stream": "stderr"
+          },
+          {
+            "already_closed": true,
+            "closed": true,
+            "stream": "stdin"
+          },
+          {
+            "already_closed": true,
+            "closed": true,
+            "stream": "stdout"
+          },
+          {
+            "already_closed": true,
+            "closed": true,
+            "stream": "stderr"
+          }
+        ],
+        "listeners": [
+          {
+            "host": "127.0.0.1",
+            "pid": 882050,
+            "port": 45485,
+            "unreachable": true,
+            "unreachable_result": "ConnectionRefusedError",
+            "url": "http://127.0.0.1:45485"
+          }
+        ]
+      },
+      "scope": "Exacthistoricalmodecapture,notcurrentchangedargv; servicePID/portfixture-specific."
+    }
+  },
+  "operations": {
+    "status_after_foreground": {
+      "archive_pointer": "/serve/operations/3",
+      "name": "service_status_after_foreground",
+      "argv_suffix": [
+        "service",
+        "status"
+      ],
+      "stdout": {
+        "historical_witness": {
+          "private_bytes": 8,
+          "private_sha256": "f247a76b2893208aae7751dbf51f4c495efacfb6d9e743802870300f31ac45c8"
+        },
+        "expected_text": "stopped\n",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "stderr": {
+        "historical_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "expected_text": "",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "timed_out": false
+    },
+    "status_running": {
+      "archive_pointer": "/serve/operations/8",
+      "name": "service_status_running",
+      "argv_suffix": [
+        "service",
+        "status"
+      ],
+      "stdout": {
+        "historical_witness": {
+          "private_bytes": 23,
+          "private_sha256": "966300cc24babc580b309a18264b3927ec0832330ee859c7e881e8c9558bd6ce"
+        },
+        "expected_text": "http://127.0.0.1:45485\n",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "stderr": {
+        "historical_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "expected_text": "",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "timed_out": false
+    },
+    "public_stop": {
+      "archive_pointer": "/serve/operations/9",
+      "name": "service_stop",
+      "argv_suffix": [
+        "service",
+        "stop"
+      ],
+      "stdout": {
+        "historical_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "expected_text": "",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "stderr": {
+        "historical_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "expected_text": "",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "timed_out": false
+    },
+    "status_stopped": {
+      "archive_pointer": "/serve/operations/10",
+      "name": "service_status_stopped",
+      "argv_suffix": [
+        "service",
+        "status"
+      ],
+      "stdout": {
+        "historical_witness": {
+          "private_bytes": 8,
+          "private_sha256": "f247a76b2893208aae7751dbf51f4c495efacfb6d9e743802870300f31ac45c8"
+        },
+        "expected_text": "stopped\n",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "stderr": {
+        "historical_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "expected_text": "",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "exit": 0,
+      "signal": null,
+      "reaped": true,
+      "timed_out": false
+    }
+  },
+  "credentials": {
+    "default_source": "synthetic_environment_password",
+    "service_source": "configured_synthetic_password",
+    "service_environment_overrides_removed": true,
+    "credential_values_exposed": false
+  },
+  "preservation": {
+    "bootstrap_before_sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+    "bootstrap_after_sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+    "scope": "Wholeacceptedfivecasefixture; nofreshper-input snapshots orprivate servicestorageimmutability"
+  },
+  "accepted_cleanup": {
+    "exit_code": 0,
+    "live_generations": 3,
+    "original_generations_nonrunning": 3,
+    "owned_root_absent": true,
+    "no_daemon_exit_code_claim": true
+  },
+  "private_service_state": {
+    "unchanged_claimed": false,
+    "expected_changes": [
+      "configured_password_fixture_preparation",
+      "URL/PID/id registration and release"
+    ]
+  },
+  "scope": "ReuseactualM0.14 default/service; oldserviceorderdiffers. PublicstopnotforegroundSIGINT; witnessrepresentationpreserved/expectedtextnotrawrecovery. No newOSaudit/exhaustiveorincumbentelectionclaims."
+}
