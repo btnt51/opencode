@@ -1,9 +1,9 @@
-# M0.29 — upgrade method: npm/Bun и pnpm/Yarn, весь параметр открыт
+# M0.29 — upgrade method: npm/Bun, pnpm/Yarn и VP; весь параметр открыт
 
 Сохранён полный scope: один параметр, пять вариантов, 11 входов, 55 измерений;
 offeredVersion = 9.8.8. Матрица остаётся 965 принятых / 4 открытых / 969;
-M0 — 28/65, M0.29 partial. Активная попытка 4/14: npm/Bun publication принята,
-далее явно согласованное продолжение с новыми pnpm/Yarn targets, без reset бюджета.
+M0 — 28/65, M0.29 partial. Активная попытка 6/14: прежние npm/Bun и pnpm/Yarn
+результаты сохранены; VP6 прошёл публичную проверку, полный method открыт.
 
 На capture3 выполнены два genuine target и четыре supporting version probes:
 
@@ -64,6 +64,34 @@ Public manual validation UPGM01–05: PASS. Final reviewer gate — в
 [наблюдения](evidence/rust-m0r1-option-upgrade-method-parameters/pnpm-yarn-observations4.json).
 Весь method-record остаётся unaccepted; это компонент двух frozen choice IDs.
 
+## VP: capture6
+
+Genuine VP1.6.0 выполнил штатный native self-setup в owned VP_HOME без frontend
+зависимостей, eval/source setup-output и изменения shell profiles. Подготовленный
+кэш содержит точные Node24.21.0 и полный npm11.19.0 package tree; это runtime
+subset, а не заявление о полной upstream Node installation.
+
+Actual supporting `vp install -g @opencode/cli@9.8.7` установил настоящий A из
+controlled synthetic catalog. Последующий единственный frozen target
+`opencode upgrade 9.8.8 --method vp` завершился natural exit0 за9.67s. Положительно
+наблюдались native VP update и managed Node/npm install. Observer сохраняет разные
+executable/argv images одного PID с monotonic timestamps; это выборки, не полный
+exec trace.
+
+Actual metadata @opencode/cli version9.8.7→9.8.8, разные UUIDv4 installIds,
+manager=npm и underlying B hash подтверждены до следующего CLI. Native VP wrapper
+и B executable имеют отдельные identities. Версия9.8.8 фактически получена через
+VP-created entry после target. Config/sentinel/shell сохранены; requests и полные
+local writes обслужены только declared resources, без upstream forwarding.
+Local send counts не объявляются client receipt.
+
+Один target, два A/B probes, пять supporting setup/runtime/bootstrap calls и пять
+TLS preflight calls завершились/reaped; owned root/fixture workers убраны без
+fallback. Public manual UPGM01–05: PASS. Final review — в
+[partial receipt VP](evidence/rust-m0r1-option-upgrade-method-parameters/vp-qualification6.json).
+[Подготовка6](evidence/rust-m0r1-option-upgrade-method-parameters/vp-preparation6.json),
+[наблюдения6](evidence/rust-m0r1-option-upgrade-method-parameters/vp-observations6.json).
+
 ## Сохранённые неуспешные попытки
 
 1. Target npm exit1 до manager execution: TLS connection error. Старый сертификат
@@ -80,9 +108,16 @@ Public manual validation UPGM01–05: PASS. Final reviewer gate — в
    preflight выполняется внутри той же операции до первого dependent CLI.
    Ошибочная validation interpretation сохранена как failed publication;
    успешные raw runtime records не переписаны.
-4. Публикация переиспользует capture3 без новых запусков. Paired v1.5 различает
-   wrapper start и CLI; источник порядка отмечен К. UTC и monotonic timestamps
-   напрямую не сравниваются, новые timestamp задним числом не придуманы.
+4. Публикация npm/Bun переиспользовала capture3 без новых запусков, затем явно
+   согласованное продолжение pnpm/Yarn прошло и принято. Попытка завершилась failed
+   при инициализации VP operator до загрузки fixture dependency, без VP calls,
+   listener или temporary root. Два ранее принятых partial receipts сохранены.
+5. Genuine VP setup/A-bootstrap и target прошли; B/hash/metadata readbacks есть.
+   Observer сохранил промежуточный /usr/bin/env и исключил PID из дальнейших
+   наблюдений, пропустив Node image для npm install. Первый failed check остановил
+   проверку до post-upgrade version probe; cleanup выполнен. Raw5 сохранён.
+6. Root recheck исправил только ключ дедупликации samples на PID/executable/argv;
+   свежий capture6 завершил прежний контракт. Raw4/5 не исправлены задним числом.
 
 Независимая manual public validation v1.5: PASS для ограниченного npm/Bun scope.
 Final integration review указан в [partial receipt](evidence/rust-m0r1-option-upgrade-method-parameters/npm-bun-qualification4.json).
@@ -96,7 +131,7 @@ Final integration review указан в [partial receipt](evidence/rust-m0r1-op
 - [Public tester brief v1.5](rust-m0r1-option-upgrade-method-parameter-validation-brief.md).
 - [Постоянный счётчик](rust-task-attempts.json).
 
-Следующее: genuine owned fixtures и runtime для vp, brew; затем
+Следующее: genuine owned fixture и runtime для brew; затем
 сопоставление omitted/curl/invalid/alias с принятыми актами и pinned parser по
 каждому frozen ID. После полной method-приёмки остаются два профиля и completeness
 M0.29. Весь method-record и M0 этим частичным результатом не закрываются.
