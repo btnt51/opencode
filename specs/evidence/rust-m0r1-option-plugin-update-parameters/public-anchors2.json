@@ -1,0 +1,120 @@
+{
+  "task": "M0.29.r04.plugin-update-parameters",
+  "attempt": 2,
+  "original_record": {
+    "id": "remaining:cli:plugin/update:param:target",
+    "batch": "f",
+    "declaration": {
+      "id": "cli:plugin/update:param:target",
+      "owner": "cli:plugin/update",
+      "name": "target",
+      "kind": "argument",
+      "type": "string",
+      "aliases": [],
+      "hidden": false,
+      "default": {
+        "resolution": "absent",
+        "value": null
+      },
+      "choices": [],
+      "cardinality": null
+    }
+  },
+  "variants": [
+    {
+      "id": "remaining:cli:plugin/update:param:target#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:plugin/update:param:target#variant-0:omitted",
+          "argv": [
+            "plugin",
+            "update"
+          ],
+          "form": "omitted",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:plugin/update:param:target#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:plugin/update:param:target#variant-1:valid",
+          "argv": [
+            "plugin",
+            "update",
+            {
+              "binding": "configuredPluginTarget",
+              "type": "string"
+            }
+          ],
+          "form": "value",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:plugin/update:param:target#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:plugin/update:param:target#variant-2:empty",
+          "argv": [
+            "plugin",
+            "update",
+            ""
+          ],
+          "form": "value",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        },
+        {
+          "id": "remaining:cli:plugin/update:param:target#variant-2:missing",
+          "argv": [
+            "plugin",
+            "update"
+          ],
+          "form": "omitted",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        }
+      ]
+    }
+  ],
+  "inventory_identity": {
+    "path": "specs/rust-m0r1-option-def-inventory.json",
+    "sha256": "8767695cd25896152331fe5c2fdf1e5734d274f096eea80cb561e9dde588af1c",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "bindings": {
+    "configuredPluginTarget": "m0r1-remote-plugin@^1.0.0"
+  },
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 4,
+    "dimensions": 20,
+    "new_Original_calls": 0,
+    "reused_remote_updates": 2
+  },
+  "matrix_before": [
+    954,
+    15,
+    969
+  ],
+  "matrix_proposed": [
+    955,
+    14,
+    969
+  ],
+  "remaining_parameters": 11,
+  "remaining_variants": 39,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "candidate_only": true
+}

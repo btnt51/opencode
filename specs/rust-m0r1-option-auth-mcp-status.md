@@ -1,8 +1,8 @@
 # M0.29.c — параметры auth и MCP
 
-Статус: **группаc принята21/65/80**, затем7service-,6API-,11session-,9TUI-,11mini-,15run-,pair URL,plugin add/check/list и [plugin remove package приняты](rust-m0r1-option-plugin-remove-parameter-status.md). M0:28/65; матрица954принятых/15открытых/969всего. Порядок: полностьюM0, затемM2→M3→M4.
+Статус: **группаc принята21/65/80**, затем7service-,6API-,11session-,9TUI-,11mini-,15run-,pair URL и [все5plugin-параметров приняты](rust-m0r1-option-plugin-update-parameter-status.md). M0:28/65; матрица955принятых/14открытых/969всего. Порядок: полностьюM0, затемM2→M3→M4.
 
-**Текущий следующий шаг:** M0.29.r04.plugin-update-parameters —1target/3варианта/4входа. Frozen r04inventory76/250checkpoint принят; остаются12параметров/42варианта и2профиля. Plugin remove package принят по1/3/4 без новых Original запусков; dual-config exactmatches/derivedempty/relatedrepeat-cache scopes сохранены. Ниже история контрольных точек.
+**Текущий следующий шаг:** M0.29.r04.serve-hostname-parameters —1hostname/3варианта/4входа. Frozen r04inventory76/250checkpoint принят; остаются11параметров/39вариантов и2профиля. Plugin update target принят по1/3/4 без новых Original запусков; actualG/R installedbytes/differentepochs/503/cold/helper scopes сохранены. Ниже история контрольных точек.
 
 По указанию пользователя от 13 ноября применяется [политика источников](rust-original-evidence-policy.md): сначала документация/source/существующие тесты/принятые результаты, новые Original-запуски только для оставшихся неизвестных. M0.29.r01 завершена на попытке11/14: [карта80вопросов](rust-m0r1-option-auth-mcp-source-triage.md),20контрактов без предложенного запуска,8exactreuse,52случая с открытыми runtime-вопросами в8группах; механическая сверка PASS, ревью CLEAR. Следующий шаг — закрывать группы вопросов существующими auth-наблюдениями N01–N08/S01–S16/I07/E01–E04 и source prompt/inheritance до назначения новых запусков. Общий gate подготовки всех72исполнений больше не определяет очередь.
 
