@@ -1,0 +1,77 @@
+{
+  "task": "M0.29.r04.upgrade-method-parameters",
+  "publication_attempt": 9,
+  "reused_capture_attempt": 7,
+  "new_application_invocations": 0,
+  "inputs": [
+    {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/brew-preparation7.json",
+      "sha256": "f2c91f9e1683ae0d4be6a6956853ea8c04b251281a7afda8ef6d0c03c5c899f6",
+      "bytes": 22761
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/brew-observations7.json",
+      "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+      "bytes": 293518
+    }
+  ],
+  "source_provenance": {
+    "kind": "K: ordering and configured bound from executed immutable operator/helper",
+    "operator": {
+      "path": "rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/capture-brew7.py",
+      "sha256": "9741e93c1cf9cfe6341bfe92c2a33e37ccb2266eaf82f95603d60c91d2f1453b",
+      "bytes": 32893
+    },
+    "helper": {
+      "path": "rust/target/qualification/m0r1-upgrade-v103-r2/executed-test-source.py",
+      "sha256": "935efe84b78eda685eb6b00903e1a55e4b89461990f8a6cc647fb57bea5ec9d1",
+      "bytes": 28263
+    },
+    "ordered_phases": [
+      "version_after starts and completes",
+      "postprobe filesystem/network readbacks and checks",
+      "finally: fixture shutdown closes listener/tracked sockets",
+      "shared monotonic worker-join deadline capped at10s",
+      "owned root cleanup",
+      "operation completed_at_utc recorded"
+    ],
+    "configured_join_budget_seconds": 10
+  },
+  "observed_enclosing_window": {
+    "kind": "N: existing recorded UTC endpoints, derived wall-clock enclosing interval; not exact stop duration",
+    "clock": "UTC wall time",
+    "lower_event": "/cases/brew/records/version_after/started_at_utc",
+    "lower_utc": "2026-11-14T13:22:34.089096+00:00",
+    "upper_event": "/completed_at_utc",
+    "upper_utc": "2026-11-14T13:22:41.242319+00:00",
+    "seconds": 7.153223,
+    "contains": "last CLI plus postchecks, fixture shutdown and root cleanup; order is K provenance",
+    "not_a_stopwatch_or_monotonic_stop_measurement": true
+  },
+  "observed_cleanup": {
+    "worker_results": [
+      {
+        "worker": "accept",
+        "alive": false
+      }
+    ],
+    "fallback_actions": [],
+    "owned_direct_processes_reaped": true,
+    "owned_root_absent": true,
+    "final_network_snapshot_pointer": "/cases/brew/final_network_before_shutdown"
+  },
+  "driver_completion": {
+    "kind": "N: terminal exec result",
+    "session_id": 74386,
+    "exit_code": 0,
+    "terminal": true,
+    "recorded_from": "terminal tool result; no new completion timestamp introduced"
+  },
+  "listener_scope": "shutdown closes listener/tracked sockets before worker joins; nonrunning accept worker and terminal driver support completion; no independent socket or port-rebind probe",
+  "limits": [
+    "The enclosing interval is a recorded wall-clock observation, not exact fixture-stop elapsed time",
+    "No new runtime or timestamp is fabricated",
+    "No per-action timing exists because fallback_actions is empty",
+    "Full11input method qualification and M0 not promoted"
+  ]
+}
