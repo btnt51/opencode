@@ -1,5 +1,13 @@
 # Детализация атомарных задач M0–M4
 
+**Текущий checkpoint:** принят [Alibaba default-config](rust-m0r2-alibaba-default-config-status.md)
+(`M0.32.r01.provider-alibaba.default-config`, ALD-DEFAULT-CHAT, толькоsourceK).
+M0.32 частично; M0 **30/65**,193parents **43принято/58частично/92открыто**.
+Далее `M0.32.r01.provider-alibaba.explicit-base-url`; r01template/другиеproviders ещё
+не приняты. Матрица968/1/969 неизменна. Старые checkpoints/counts ниже — история;
+[актуальный акт](rust-m0r2-alibaba-default-config-qualification.json).
+
+
 Для каждой строки вопрос ограничен указанным результатом и case ID, а последняя
 колонка задаёт предметы поиска, конечный артефакт и конкретное условие нового запуска.
 Источники перечислены как направления анализа, а не как уже доказанные факты.
@@ -33,6 +41,7 @@
 | `M0.31.r05` | Перечислить отдельный capability ID каждому найденному public provider/media operation. | M0.31.r01–M0.31.r04 | **Источники:** package exports/declarations и документация пакета, export tests/акты. **Выход для данного case:** конечный список public IDs/shapes/entrypoints с точными ссылками и расхождениями; оставить только относящиеся к исходу строки поля. **Запуск:** только неразрешимая по источникам неоднозначность/противоречие по «Перечислить отдельный capability ID каждому найденному public provider/media operation.». Итог К не равен исполнению. [Порядок/карточка](rust-original-evidence-policy.md#contract) |
 | `M0.31.r06` | Сверить полноту exports/declarations/operations, зафиксировать границы. | M0.31.r01–M0.31.r05 | **Источники:** package exports/declarations и документация пакета, export tests/акты. **Выход:** конечная карта ID/case → источник/акт/конкретный пробел по критерию строки. **Запуск:** сверка сама его не требует; недоказанный runtime-факт передать задаче-владельцу. [Порядок/карточка](rust-original-evidence-policy.md#contract) |
 | `M0.32.r01` | Config/default/precedence для одного provider из source inventory. | M0.31.r05 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход:** конечная карта ID/case → источник/акт/конкретный пробел по критерию строки. **Запуск:** сверка сама его не требует; недоказанный runtime-факт передать задаче-владельцу. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
+| `M0.32.r01.provider-alibaba.default-config` | Принято: ALD-DEFAULT-CHAT, explicit ap-southeast-1 → alibaba-chat/baseURL/path; толькоK, безauth/Core/runtime | M0.31.r05 | [Акт играницы](rust-m0r2-alibaba-default-config-status.md); остальныеконфигурационные исходы/r01template не приняты |
 | `M0.32.r02` | Credential discovery для одного provider, включая отсутствие credentials. | M0.32.r01 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Credential discovery для одного provider, включая отсутствие credentials.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
 | `M0.32.r03` | Login/token/refresh по одному provider lifecycle. | M0.32.r02 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Login/token/refresh по одному provider lifecycle.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
 | `M0.32.r04` | Logout/removal и последующее состояние. | M0.32.r03 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Logout/removal и последующее состояние.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |

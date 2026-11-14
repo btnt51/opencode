@@ -1,0 +1,371 @@
+{
+  "task": "M0.32.r01.provider-alibaba.default-config",
+  "attempt": 1,
+  "case_id": "ALD-DEFAULT-CHAT",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "input": {
+    "public_expression": "Alibaba.configure({ region: \"ap-southeast-1\" }).model(\"qwen3.8-max\")",
+    "surface": "direct AI configured-object model member",
+    "configuration": {
+      "region": "ap-southeast-1"
+    },
+    "model_id": "qwen3.8-max",
+    "omitted_overrides": [
+      "workspaceID",
+      "baseURL",
+      "auth",
+      "apiKey",
+      "providerOptions",
+      "headers",
+      "body"
+    ]
+  },
+  "expected_descriptor": {
+    "provider": "alibaba",
+    "id": "qwen3.8-max",
+    "selected_api": "chat",
+    "route_id": "alibaba-chat",
+    "endpoint": {
+      "baseURL": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "declared_path": "/chat/completions"
+    }
+  },
+  "evidence_kind": "K_source_contract",
+  "N_observed": false,
+  "sources": {
+    "packages/ai/src/providers/alibaba.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/alibaba.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "349b00d12fb3a5323053ae6c98c67d372efb1c3d",
+      "sha256": "9b449d30c8a302ab3ebc287e2b7308fe7fb1f143e4fce49aebc2c8c5ead5e4c4"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "473c405b34e9b1b8852ddba336b499356b1dc277",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "d48be6172ccb1eca981ad1f26a6d168f7a239922",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "b7592d0f6eb3d86d6084b6906cdb2ff84d427b70",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "774f87b621d29ce30731d8dbf344f8b339f194be",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "c89a6f56a6a16b7811c6cecbe5fc964c295e8aad",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30"
+    },
+    "packages/ai/src/schema/ids.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/ids.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "f95a780ed84b325330f118fbca2826d0906f986f",
+      "sha256": "317fdf138b783b9e8c1428940e6957669b542ab98e24a599c5b8a6166b6f2b87"
+    },
+    "packages/ai/test/provider-package.test.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/test/provider-package.test.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "070dd082b9f77cec369793396ef468361517d29a",
+      "sha256": "0b97e57ef6ec1ffb5001402347ea1650a84c055c18fc87390d548984001f844f"
+    },
+    "packages/ai/test/provider-options/alibaba.types.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/test/provider-options/alibaba.types.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "966be2c21ef5a082d38651dc5863961b8d598721",
+      "sha256": "6361a0d2ad77c1675cf489aba5db906af1f43895f732d38d9561aa7b94da428c"
+    },
+    "packages/ai/test/provider/alibaba.test.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/test/provider/alibaba.test.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "a8f0890a320d6ca1531e37aabd5488b296496606",
+      "sha256": "f3fdc1b78243da00a58ed77703ad80607ca953a013f89acb61533ea928b06158"
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "e21d087ebff8ace0a0cba17a1bef43e9c94ce152",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177"
+    },
+    "packages/core/src/plugin/provider/configured.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/configured.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "7599746ef885624e4d65a816941498c41d6ad3ee",
+      "sha256": "d22c7d9a000757bc229f4a06bde335b58ae605c9ae8d5c357f06bb52552ae924"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "c5b2f69a887430a31eaa46177fa7ca68da225449",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547"
+    }
+  },
+  "declaration_chain": [
+    {
+      "id": "ALD-P1",
+      "claim": "Placement is explicit input; no universaldefaultregion. Region withoutworkspace selects theliteralhostmap entry.",
+      "kind": "K",
+      "evidence": [
+        {
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "start_line": 26,
+          "end_line": 30,
+          "source_ref": "/sources/packages~1ai~1src~1providers~1alibaba.ts"
+        },
+        {
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "start_line": 44,
+          "end_line": 44,
+          "source_ref": "/sources/packages~1ai~1src~1providers~1alibaba.ts"
+        },
+        {
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "start_line": 79,
+          "end_line": 85,
+          "source_ref": "/sources/packages~1ai~1src~1providers~1alibaba.ts"
+        }
+      ]
+    },
+    {
+      "id": "ALD-P2",
+      "claim": "No completebaseURL override means regional compatible-mode/v1 baseURL.",
+      "kind": "K",
+      "evidence": [
+        {
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "start_line": 95,
+          "end_line": 95,
+          "source_ref": "/sources/packages~1ai~1src~1providers~1alibaba.ts"
+        }
+      ]
+    },
+    {
+      "id": "ALD-P3",
+      "claim": "Configured object.model aliases itschat factory; this isnot thetop-level Settings-basedmodel overload.",
+      "kind": "K",
+      "evidence": [
+        {
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "start_line": 96,
+          "end_line": 97,
+          "source_ref": "/sources/packages~1ai~1src~1providers~1alibaba.ts"
+        },
+        {
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "start_line": 106,
+          "end_line": 106,
+          "source_ref": "/sources/packages~1ai~1src~1providers~1alibaba.ts"
+        }
+      ]
+    },
+    {
+      "id": "ALD-P4",
+      "claim": "Chatroute declares provideralibaba,routealibaba-chat,path/chat/completions.",
+      "kind": "K",
+      "evidence": [
+        {
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "start_line": 12,
+          "end_line": 12,
+          "source_ref": "/sources/packages~1ai~1src~1providers~1alibaba.ts"
+        },
+        {
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "start_line": 49,
+          "end_line": 56,
+          "source_ref": "/sources/packages~1ai~1src~1providers~1alibaba.ts"
+        }
+      ]
+    },
+    {
+      "id": "ALD-P5",
+      "claim": "Route.with patches endpointbaseURL; absentpath/provider/routeIDpatch retains original values.",
+      "kind": "K",
+      "evidence": [
+        {
+          "source": "packages/ai/src/route/client.ts",
+          "start_line": 394,
+          "end_line": 412,
+          "source_ref": "/sources/packages~1ai~1src~1route~1client.ts"
+        },
+        {
+          "source": "packages/ai/src/route/endpoint.ts",
+          "start_line": 39,
+          "end_line": 49,
+          "source_ref": "/sources/packages~1ai~1src~1route~1endpoint.ts"
+        }
+      ]
+    },
+    {
+      "id": "ALD-P6",
+      "claim": "Model construction passes suppliedid toString-branded ModelID, with selectedroute/provider unchanged.",
+      "kind": "K",
+      "evidence": [
+        {
+          "source": "packages/ai/src/route/client.ts",
+          "start_line": 127,
+          "end_line": 144,
+          "source_ref": "/sources/packages~1ai~1src~1route~1client.ts"
+        },
+        {
+          "source": "packages/ai/src/schema/options.ts",
+          "start_line": 220,
+          "end_line": 220,
+          "source_ref": "/sources/packages~1ai~1src~1schema~1options.ts"
+        },
+        {
+          "source": "packages/ai/src/schema/ids.ts",
+          "start_line": 11,
+          "end_line": 11,
+          "source_ref": "/sources/packages~1ai~1src~1schema~1ids.ts"
+        }
+      ]
+    },
+    {
+      "id": "ALD-P7",
+      "claim": "Bearer configuration isdeclared; noAuth.apply/credential discovery/HTTPexecution partofthiscase.",
+      "kind": "K",
+      "evidence": [
+        {
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "start_line": 94,
+          "end_line": 94,
+          "source_ref": "/sources/packages~1ai~1src~1providers~1alibaba.ts"
+        },
+        {
+          "source": "packages/ai/src/route/auth-options.ts",
+          "start_line": 51,
+          "end_line": 64,
+          "source_ref": "/sources/packages~1ai~1src~1route~1auth-options.ts"
+        }
+      ]
+    }
+  ],
+  "related_accepted_evidence": {
+    "inventory": {
+      "path": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+      "sha256": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+      "pointer": "/provider_rows/0"
+    },
+    "subpath": {
+      "path": "specs/evidence/rust-m0r1-ai-subpath-reconciliation/catalog1.json",
+      "sha256": "bbee51f4980c5b2936d78e8ac5eee3cc0caab6c43695236c4ad2744e3e65e9a6",
+      "pointer": "/effective_keys/86"
+    },
+    "capabilities": [
+      {
+        "path": "specs/evidence/rust-m0r1-provider-media-capabilities/capabilities5.json",
+        "sha256": "7ee8a4064ae623529071df19d75989fd63f45f18641517a858d78e2d296e4db9",
+        "pointer": "/capabilities/202"
+      },
+      {
+        "path": "specs/evidence/rust-m0r1-provider-media-capabilities/capabilities5.json",
+        "sha256": "7ee8a4064ae623529071df19d75989fd63f45f18641517a858d78e2d296e4db9",
+        "pointer": "/capabilities/631"
+      }
+    ]
+  },
+  "existing_tests": [
+    {
+      "source": "packages/ai/test/provider-options/alibaba.types.ts",
+      "expectation": "configure acceptsprovidedregion/chatmodel selection; compile-time error marks missingregion/baseURL",
+      "kind": "K_expected_not_run",
+      "matches_whole_case": false
+    },
+    {
+      "source": "packages/ai/test/provider/alibaba.test.ts",
+      "expectation": "configuredmodel aliaseschat; explicitregion host expectations; usesfixturecredentials/compilation, notthisunexecutedcase",
+      "kind": "K_expected_not_run",
+      "matches_whole_case": false
+    },
+    {
+      "source": "packages/ai/test/provider-package.test.ts",
+      "expectation": "packageAPIaliases/regionalworkspace routes; differsfromconfigured-object input",
+      "kind": "K_expected_not_run",
+      "matches_whole_case": false
+    }
+  ],
+  "core_boundary": {
+    "scope": "NOTQUALIFIED",
+    "description": "Coreprovider records/configuredSettings fold/nativepackage rewrite/loading is a separate surface; no dedicatedAlibaba pluginequal-default proof.",
+    "evidence": [
+      {
+        "source": "packages/core/src/provider.ts",
+        "start_line": 27,
+        "end_line": 36,
+        "source_ref": "/sources/packages~1core~1src~1provider.ts"
+      },
+      {
+        "source": "packages/core/src/provider.ts",
+        "start_line": 106,
+        "end_line": 114,
+        "source_ref": "/sources/packages~1core~1src~1provider.ts"
+      },
+      {
+        "source": "packages/core/src/plugin/provider/configured.ts",
+        "start_line": 14,
+        "end_line": 18,
+        "source_ref": "/sources/packages~1core~1src~1plugin~1provider~1configured.ts"
+      },
+      {
+        "source": "packages/core/src/aisdk-native.ts",
+        "start_line": 19,
+        "end_line": 33,
+        "source_ref": "/sources/packages~1core~1src~1aisdk-native.ts"
+      }
+    ]
+  },
+  "runtime_limits": [
+    "NoOriginal module imported/configured/executed; noenvironment/credential discovery ormodel/network/install calls.",
+    "No catalogavailability, serialization, bearerresolution, authsuccess orCoreconfig precedence qualified.",
+    "Explicitregion isinput, notdefaultregion. BaseURL/otherAPI/error casesremain separate."
+  ],
+  "remaining_family": [
+    {
+      "id": "M0.32.r01.provider-alibaba.explicit-base-url",
+      "state": "not_accepted_here"
+    },
+    {
+      "id": "M0.32.r01.provider-alibaba.base-url-over-region",
+      "state": "not_accepted_here"
+    },
+    {
+      "id": "M0.32.r01.provider-alibaba.workspace-derived-host",
+      "state": "not_accepted_here"
+    },
+    {
+      "id": "M0.32.r01.provider-alibaba.missing-location-error",
+      "state": "not_accepted_here"
+    },
+    {
+      "id": "M0.32.r01.provider-alibaba.unmapped-region-error",
+      "state": "not_accepted_here"
+    },
+    {
+      "id": "M0.32.r01.provider-alibaba.messages-default",
+      "state": "not_accepted_here"
+    },
+    {
+      "id": "M0.32.r01.provider-alibaba.responses-default",
+      "state": "not_accepted_here"
+    },
+    {
+      "id": "M0.32.r01.provider-alibaba.core-overlay-settings-precedence",
+      "state": "not_accepted_here"
+    }
+  ],
+  "unresolved_required_for_this_case": [],
+  "new_application_calls": 0
+}
