@@ -1,0 +1,51 @@
+{
+  "task": "M0.29.r08",
+  "state": "candidate_consistency_repair_not_applied",
+  "preimage": {
+    "artifact": "specs/fixtures/rust-m0r1-option-rules/ledger.json",
+    "sha256": "95c9fe91b82d33122bf92ef459614728327b01f3d5d6e3be5828e318b9e00d72",
+    "access": "public_read",
+    "identity_kind": "pinned_existing_input",
+    "pointer": ""
+  },
+  "preimage_git_revision": "c1ec74f9385d12aa814eb8c017cb4b10198c5c1b",
+  "changed_residual_rows": [
+    {
+      "id": "profile:option-rules",
+      "pointer": "/residual_rows/122",
+      "before_status": "pending",
+      "after_status": "accepted",
+      "variant_ids": [
+        "profile:option-rules#variant-0"
+      ],
+      "qualification": {
+        "artifact": "specs/rust-m0r1-option-rules-profile-qualification.json",
+        "pointer": "/profile_verdict"
+      }
+    },
+    {
+      "id": "profile:connections",
+      "pointer": "/residual_rows/123",
+      "before_status": "pending",
+      "after_status": "accepted",
+      "variant_ids": [
+        "profile:connections#variant-0"
+      ],
+      "qualification": {
+        "artifact": "specs/rust-m0r1-connections-profile-qualification.json",
+        "pointer": "/profile_verdict"
+      }
+    }
+  ],
+  "parent_status": {
+    "before": "partial",
+    "after": "accepted",
+    "new_parent_qualification": {
+      "artifact": "specs/rust-m0r1-option-rules-closeout-qualification.json",
+      "pointer": "/parent_verdict"
+    }
+  },
+  "proposed_sha256": "c03f085ed4fc59a59464fcd8792a35739704a7282a8d054c36e3189bf6df7b64",
+  "matrix_increment": 0,
+  "rule": "Only after public PASS/review CLEAR. All other ledger content and prior attempt/evidence histories remain unchanged."
+}

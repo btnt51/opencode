@@ -1,5 +1,10 @@
 # Full M0 closure ledger — 2026-11-09
 
+**Current checkpoint, 2026-11-14:** [M0.29 accepted](rust-m0r1-option-rules-closeout-status.md),
+M0 **29/65**, next M0.30.r01. Matrix968/1/969 unchanged; platforms/M0.36 and full
+CLI completeness remain open. Older dated navigation/counts below are retained history;
+this current checkpoint and the main task registry govern execution. Full M0 remains open.
+
 **Current checkpoint, 2026-11-11:** retained text TUI MVP and historical repair are accepted. [M0.01 startup reference](rust-m0r1-debug-startup-status.md) is accepted in its fixed scope. Full M0 remains open; M1 alone is accepted at macro level.
 
 ## Current navigation — 2026-11-11

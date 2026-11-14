@@ -78,7 +78,7 @@
     "path": "/home/btnt51/ai/opencode/specs/rust-m0r1-cli-profile-matrix.json",
     "sha256": "46619ef24b996914b3d4f54e54fa350ffd4c50e49de7ab790c18396a2fcb8de3"
   },
-  "parent_status": "partial",
+  "parent_status": "accepted",
   "profile_obligations": [
     {
       "id": "profile:option-rules",
@@ -14602,9 +14602,17 @@
           "id": "profile:option-rules#variant-0",
           "literal_variant": "Compare inherited root/global options before/after subcommand; boolean default/explicit/negation, optional vs required and repeated options using owner-specific declarations.",
           "planned_case_id": null,
-          "scope_note": "Exact accepted usage candidates not yet reconciled; no generic acceptance inferred.",
-          "status": "required_new",
-          "variant_index": null
+          "scope_note": "Live projection reconciled to previously accepted profile authority; exact historical preimage is preserved in r08 ledger-history1.",
+          "status": "accepted",
+          "variant_index": null,
+          "qualification": {
+            "artifact": "specs/rust-m0r1-option-rules-profile-qualification.json",
+            "pointer": "/profile_verdict"
+          },
+          "reconciled_from": {
+            "status": "required_new",
+            "scope_note": "Exact accepted usage candidates not yet reconciled; no generic acceptance inferred."
+          }
         }
       ],
       "original_input_variants": [],
@@ -14612,7 +14620,20 @@
         "fixture_conditions": "Finite listed contrasts only, subtract exact accepted fixtures first.",
         "public_operation": "Compare inherited root/global options before/after subcommand; boolean default/explicit/negation, optional vs required and repeated options using owner-specific declarations."
       },
-      "status": "pending"
+      "status": "accepted",
+      "qualification": {
+        "artifact": "specs/rust-m0r1-option-rules-profile-qualification.json",
+        "pointer": "/profile_verdict"
+      },
+      "reconciliation": {
+        "task": "M0.29.r08",
+        "history": {
+          "artifact": "specs/evidence/rust-m0r1-option-rules-closeout/ledger-history1.json",
+          "pointer": "/rows/0"
+        },
+        "previous_status": "pending",
+        "no_new_profile_acceptance": true
+      }
     },
     {
       "batch": "aggregate",
@@ -14627,9 +14648,17 @@
           "id": "profile:connections#variant-0",
           "literal_variant": "For commands declaring --server/--standalone: valid explicit server vs unreachable/auth rejected, implicit discovery vs private server in owned environment; no command×platform multiplication.",
           "planned_case_id": null,
-          "scope_note": "Exact accepted usage candidates not yet reconciled; no generic acceptance inferred.",
-          "status": "required_new",
-          "variant_index": null
+          "scope_note": "Live projection reconciled to previously accepted profile authority; exact historical preimage is preserved in r08 ledger-history1.",
+          "status": "accepted",
+          "variant_index": null,
+          "qualification": {
+            "artifact": "specs/rust-m0r1-connections-profile-qualification.json",
+            "pointer": "/profile_verdict"
+          },
+          "reconciled_from": {
+            "status": "required_new",
+            "scope_note": "Exact accepted usage candidates not yet reconciled; no generic acceptance inferred."
+          }
         }
       ],
       "original_input_variants": [],
@@ -14637,7 +14666,20 @@
         "fixture_conditions": "Finite listed contrasts only, subtract exact accepted fixtures first.",
         "public_operation": "For commands declaring --server/--standalone: valid explicit server vs unreachable/auth rejected, implicit discovery vs private server in owned environment; no command×platform multiplication."
       },
-      "status": "pending"
+      "status": "accepted",
+      "qualification": {
+        "artifact": "specs/rust-m0r1-connections-profile-qualification.json",
+        "pointer": "/profile_verdict"
+      },
+      "reconciliation": {
+        "task": "M0.29.r08",
+        "history": {
+          "artifact": "specs/evidence/rust-m0r1-option-rules-closeout/ledger-history1.json",
+          "pointer": "/rows/1"
+        },
+        "previous_status": "pending",
+        "no_new_profile_acceptance": true
+      }
     }
   ],
   "schema_version": 1,
@@ -19403,5 +19445,9 @@
         "profile:connections"
       ]
     }
-  ]
+  ],
+  "parent_qualification": {
+    "artifact": "specs/rust-m0r1-option-rules-closeout-qualification.json",
+    "pointer": "/parent_verdict"
+  }
 }
