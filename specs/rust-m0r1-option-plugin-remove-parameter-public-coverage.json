@@ -1,0 +1,482 @@
+{
+  "task": "M0.29.r04.plugin-remove-parameters",
+  "attempt": 1,
+  "status": "ready_for_review",
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 4,
+    "dimensions": 20,
+    "new_Original_calls": 0,
+    "reused_v14_remove_calls": 3,
+    "reused_remote_remove_calls": 2
+  },
+  "bindings": {
+    "configuredPluginTarget": "fixture-remove@1.0.0"
+  },
+  "case_contracts": [
+    {
+      "input_id": "remaining:cli:plugin/remove:param:package#variant-0:omitted",
+      "record_id": "remaining:cli:plugin/remove:param:package",
+      "variant_id": "remaining:cli:plugin/remove:param:package#variant-0",
+      "argv": [
+        "plugin",
+        "remove"
+      ],
+      "resolved_argv": [
+        "plugin",
+        "remove"
+      ],
+      "classification": "K_plus_accepted_required_argument_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "accepted_parser",
+        "accepted_help"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "output": "Selected plugin remove command help",
+            "literal_new_bytes_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "logical_diagnostic": "Missing required argument: package",
+            "literal_new_bytes_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 1
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": false,
+            "package": "absent required argument",
+            "default_fallback": false
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "handler_configuration_scan_reached": false,
+            "handler_configuration_writes_reached": false,
+            "scope": "Parser control-flow with accepted missing/help evidence, not universal no-startup/file/network proof."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:plugin/remove:param:package#variant-1:valid",
+      "record_id": "remaining:cli:plugin/remove:param:package",
+      "variant_id": "remaining:cli:plugin/remove:param:package#variant-1",
+      "argv": [
+        "plugin",
+        "remove",
+        {
+          "binding": "configuredPluginTarget",
+          "type": "string"
+        }
+      ],
+      "resolved_argv": [
+        "plugin",
+        "remove",
+        "fixture-remove@1.0.0"
+      ],
+      "classification": "K_plus_accepted_exact_bound_N",
+      "evidence_ids": [
+        "declarations",
+        "handler",
+        "accepted_observations"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "text": "Plugin \"fixture-remove@1.0.0\" removed from /sandbox/config/opencode.json, /sandbox/config/cli.json\n",
+            "bytes": 99,
+            "sha256": "b7af3096f39e94ca928ce0c4e52c68c7bc0e612aa7045759469bc1ef80929ab0"
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "timed_out": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "package": "fixture-remove@1.0.0",
+            "selection": "exact string or object.package, no npm normalization",
+            "selected_configuration_files": [
+              "/sandbox/config/cli.json",
+              "/sandbox/config/opencode.json"
+            ]
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "configuration_removals": [
+              {
+                "path": "/sandbox/config/cli.json",
+                "removed_exact_matches": 2,
+                "unrelated_remaining": [
+                  "fixture-other@1.0.0"
+                ]
+              },
+              {
+                "path": "/sandbox/config/opencode.json",
+                "removed_exact_matches": 2,
+                "unrelated_remaining": [
+                  "fixture-other@1.0.0"
+                ]
+              }
+            ],
+            "readback_pointer": "/valid/files",
+            "other_declared_paths_unchanged": 3,
+            "cache_scope": "No uninstall path by source; actual related R09/R10 cache1.1.0 retained, not a cache snapshot for R02 bound target.",
+            "activation_scope": "Config removal only; related inventory refresh had separate reload/readback, no immediate daemon unload claim."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:plugin/remove:param:package#variant-2:empty",
+      "record_id": "remaining:cli:plugin/remove:param:package",
+      "variant_id": "remaining:cli:plugin/remove:param:package#variant-2",
+      "argv": [
+        "plugin",
+        "remove",
+        ""
+      ],
+      "resolved_argv": [
+        "plugin",
+        "remove",
+        ""
+      ],
+      "classification": "K_with_related_absent_target_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "handler",
+        "accepted_observations"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "text": "Plugin \"\" is not configured\n",
+            "literal_new_capture": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "literal_new_capture": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "literal_new_capture": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "package": "",
+            "matches": [],
+            "no_empty_configured_entries": true,
+            "not_omitted": true
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "configuration_writes_reached": false,
+            "npm_uninstall_path_present": false,
+            "scope": "Pinned exact-matching branch under validated chosen fixture; reads/scanning possible. Not a new literal preservation/global no-effect observation."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:plugin/remove:param:package#variant-2:missing",
+      "record_id": "remaining:cli:plugin/remove:param:package",
+      "variant_id": "remaining:cli:plugin/remove:param:package#variant-2",
+      "argv": [
+        "plugin",
+        "remove"
+      ],
+      "resolved_argv": [
+        "plugin",
+        "remove"
+      ],
+      "classification": "K_plus_accepted_required_argument_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "accepted_parser",
+        "accepted_help"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "output": "Selected plugin remove command help",
+            "literal_new_bytes_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "logical_diagnostic": "Missing required argument: package",
+            "literal_new_bytes_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 1
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": false,
+            "package": "absent required argument",
+            "default_fallback": false
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "handler_configuration_scan_reached": false,
+            "handler_configuration_writes_reached": false,
+            "scope": "Parser control-flow with accepted missing/help evidence, not universal no-startup/file/network proof."
+          }
+        }
+      },
+      "remaining_gaps": []
+    }
+  ],
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:plugin/remove:param:package",
+      "parameter_id": "cli:plugin/remove:param:package",
+      "verdict": "proposed_accept",
+      "variants": [
+        {
+          "id": "remaining:cli:plugin/remove:param:package#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "input_ids": [
+            "remaining:cli:plugin/remove:param:package#variant-0:omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:plugin/remove:param:package#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "input_ids": [
+            "remaining:cli:plugin/remove:param:package#variant-1:valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:plugin/remove:param:package#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "input_ids": [
+            "remaining:cli:plugin/remove:param:package#variant-2:empty",
+            "remaining:cli:plugin/remove:param:package#variant-2:missing"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "evidence_catalog": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "plugin/remove required package argument"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Primitive.js",
+      "sha256": "e405f0bc33e7646d7331df43aba1306eb78a8b947661f93416b61f9686411f9b",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "string primitive permits supplied empty value"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "mapTryCatch 837-849"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "required positional argument consumption, distinct empty string"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "showHelp843-853; reject1068-1085"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "InvalidValue rendering 327-336"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "main/exitCode"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/plugin/remove.ts",
+      "sha256": "820f381428e42b080d93cdb2397753569e605e5deb861e4075e9ef36dcdf2866",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "matches exact string/object.package; dual config update; notconfigured/removed output; no Npm uninstall"
+    },
+    "accepted_observations": {
+      "path": "specs/evidence/rust-m0r1-option-plugin-remove-parameters/historical-public1.json",
+      "sha256": "32f9a8ce4531dbd515c3594f62976c6e3b940a17824b73cafd361e1a21b8d7e7",
+      "pointer": "",
+      "kind": "accepted_exact_and_related_N"
+    },
+    "accepted_parser": {
+      "path": "specs/rust-m0r1-cli-qualification.json",
+      "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+      "pointer": "/judgments/51",
+      "kind": "accepted_required_argument_N"
+    },
+    "accepted_help": {
+      "path": "specs/rust-m0r1-cli-qualification.json",
+      "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+      "pointer": "/judgments/24",
+      "kind": "accepted_help_N"
+    }
+  },
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-plugin-remove-parameters/historical-public1.json",
+    "sha256": "32f9a8ce4531dbd515c3594f62976c6e3b940a17824b73cafd361e1a21b8d7e7",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-plugin-remove-parameters/attempt-history1.json",
+    "sha256": "2aef4073d4878e590307af3bbb6e928ac1a0c9686aa470125e5302ce8800d283",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "matrix_before": [
+    953,
+    16,
+    969
+  ],
+  "matrix_proposed": [
+    954,
+    15,
+    969
+  ],
+  "remaining_parameters": 12,
+  "remaining_variants": 42,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "limits": [
+    "No new Original calls. Required-argument/empty semantics separated, empty source-derived with related absent target witness.",
+    "Dual selected configs remove all exact matching string/object.package entries; no npm normalization or installed-package uninstall.",
+    "Related repeat and installed-cache witnesses retain distinct fixtures/epochs; no universal no-write/network or automatic daemon unload claim.",
+    "No wholeCLI/profile/Rust/fullM0 acceptance."
+  ]
+}
