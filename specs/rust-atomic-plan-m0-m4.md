@@ -1,5 +1,11 @@
 # Детализация атомарных задач M0–M4
 
+**Текущий checkpoint:** принят [конфигурационный source-профиль Mantle](rust-m0r2-mantle-config-status.md):
+собственные API/defaults/Settings, Mantle auth и Core/legacy selector. С Alibaba и Converse
+приняты3профиля из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
+Далее — следующий provider source inventory; прежние checkpoints ниже — история.
+
+
 **Текущий checkpoint:** принят [конфигурационный source-профиль Amazon Bedrock](rust-m0r2-bedrock-config-status.md):
 Config/Settings, region/auth, Core plugin и legacy/native projections; Mantle не включён.
 Вместе с Alibaba это два профиля; весь r01/M0.32 открыт. M0 — 30/65; родители43/58/92; матрица968/1/969.
@@ -85,6 +91,7 @@ M0.32 частично; M0 **30/65**,193parents **43принято/58части�
 | `M0.32.r01.provider-alibaba.core-overlay-settings` | Принято: ACS01–04, пять карточек Core/settings, только К | M0.31.r05 | [Карточки и границы](rust-m0r2-alibaba-core-settings-reference.md); [акт](rust-m0r2-alibaba-core-settings-qualification.json). Discovery/credential/template/model-selection и весь r01 не закрыты |
 | `M0.32.r01.provider-alibaba.config-coverage` | Принято: ACG01–06, source config/default/precedence профиль Alibaba | M0.31.r05 | [Покрытие и границы](rust-m0r2-alibaba-config-coverage-reference.md); [акт](rust-m0r2-alibaba-config-coverage-qualification.json). Другие42profiles/auth/catalog/wire/runtime не приняты |
 | `M0.32.r01.provider-amazon-bedrock.config-coverage` | Принято: ABR01–06, source config/default/precedence Amazon Bedrock | M0.31.r05 | [Эталон и границы](rust-m0r2-bedrock-config-reference.md); [акт](rust-m0r2-bedrock-config-qualification.json). Mantle/auth/catalog/wire/runtime и весь r01 не приняты |
+| `M0.32.r01.provider-amazon-bedrock-mantle.config-coverage` | Принято: AMR01–06, source Config/default/precedence Mantle | M0.31.r05 | [Эталон и границы](rust-m0r2-mantle-config-reference.md); [акт](rust-m0r2-mantle-config-qualification.json). Только отдельный namespace; auth/catalog/wire/runtime и весь r01 открыты |
 | `M0.32.r02` | Credential discovery для одного provider, включая отсутствие credentials. | M0.32.r01 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Credential discovery для одного provider, включая отсутствие credentials.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
 | `M0.32.r03` | Login/token/refresh по одному provider lifecycle. | M0.32.r02 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Login/token/refresh по одному provider lifecycle.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
 | `M0.32.r04` | Logout/removal и последующее состояние. | M0.32.r03 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Logout/removal и последующее состояние.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
