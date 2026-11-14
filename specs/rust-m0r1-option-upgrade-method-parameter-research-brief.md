@@ -1,0 +1,52 @@
+# Upgrade method — implementation brief v1.2
+
+Analyst: `original_plan_contract`. Task `M0.29.r04.upgrade-method-parameters`,
+shared attempt 1/14. Coordinator owns these docs, data and private qualification
+operators; no production/test/framework changes. Baseline
+`3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a`.
+
+- **UPGM01:** preserve the frozen 5 variants / 11 inputs / 55 dimensions.
+  Resolved prefix is `upgrade 9.8.8`: omitted; valid curl; separate choices
+  curl/npm/pnpm/bun/yarn/vp/brew; invalid `__invalid__`; alias `-m curl`.
+  Duplicate curl inputs retain distinct IDs. Optional choice, alias m, no declared
+  default; keep the `offeredVersion` binding. No same-version substitution.
+- **UPGM02:** docs → pinned source/dependency → existing tests → applicable
+  accepted observations → named new runtime gap. Declaration/dispatcher and
+  injected-manager tests are contract evidence (К), not observed installation (Н).
+  Curl observations can be reused with explicit equivalence; `update` command
+  alias does not observe the `-m` option alias. Six non-curl Н gaps remain.
+- **UPGM03:** prepare genuine npm 11.19.0 / Node 24.21.0 and Bun 1.4.2 fixtures.
+  Synthetic owned catalog package `@opencode/cli`, versions 9.8.7/A and 9.8.8/B,
+  has `bin.opencode=bin/opencode`, exact accepted compiled binary bytes, no
+  dependencies/scripts/wrapper. Pin archive hashes, integrity, tree and modes.
+  Seed A as a prepared layout, never claim it was manager-installed. npm prefix,
+  cache/user/global config; Bun globalDir/globalBinDir/cache/global bunfig; all
+  HOME/XDG/tmp destinations must be owned. Tool symlinks target genuine tools.
+  See installed npm folders documentation and official Bun configuration.
+- **UPGM04:** reuse accepted TLS fixture with only named metadata, synthetic
+  packument/version and tarball routes. Unknown resources/authorities reject;
+  no upstream forwarding. Record package/manager/Node identities, layout/env/config
+  destinations, route payload hashes and remaining gaps. After mechanical preflight
+  in the same operation, run one target each: `upgrade 9.8.8 --method npm` and
+  `upgrade 9.8.8 --method bun`. No separate preparation acceptance gate.
+- **UPGM05:** partial npm/Bun acceptance is not full method acceptance.
+  Genuine observations must prove before A,
+  frozen target 9.8.8, actual manager, installed B bytes/version/bin resolution,
+  unrelated preservation and cleanup. First failed check stops the attempt;
+  no silent correction/retry. pnpm/yarn/vp/brew and full 11/55 remain mandatory.
+
+Manual independent public QA receives only sanitized artifacts and absolute
+allowlist; reviewer also receives private inputs/operator/source mappings.
+Never read the protected native-instructions baseline-observations fixture.
+
+Private operator: `rust/target/qualification/m0r1-option-upgrade-method-parameters-r1/capture-npm-bun1.py`.
+Public outputs under `specs/evidence/rust-m0r1-option-upgrade-method-parameters/`:
+`npm-bun-preparation1.json`, `npm-bun-observations1.json`. Fresh per-case roots
+`/tmp/m0r1-upgrade-method-<method>-*/home`; own PGID and three separate pipes.
+Target bound 120s, supporting version probes 30s; save actual lifecycle/streams
+before assertions. Snapshot after target before next CLI, then record probe phase.
+Cleanup only owned groups, 2s per action, fixture stop 10s. First failed check stops
+all remaining targets; keep partial evidence and clean up independently. Cases are
+an object keyed npm/bun; records object keyed version_before/target/version_after;
+missing executions are `not_run`. Do not fabricate manager-dependent stream bytes.
+No whole-record promotion until all 11 cases are qualified.
