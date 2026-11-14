@@ -1,0 +1,809 @@
+{
+  "task": "M0.29.r04.tui-parameters",
+  "original_records": [
+    {
+      "id": "remaining:cli:$:param:standalone",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:$:param:standalone",
+        "owner": "cli:$",
+        "name": "standalone",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "ROOT: accepted project/config/session fixture, actual PTY, owned loopback model/provider and managed/explicit/private profiles; no automatic upstream update/network.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:$:param:standalone#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:standalone#variant-0:omitted",
+              "argv": [],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:standalone#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:standalone#variant-1:valid",
+              "argv": [
+                "--standalone"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:standalone#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:standalone#variant-2:true",
+              "argv": [
+                "--standalone"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:$:param:standalone#variant-2:false",
+              "argv": [
+                "--standalone=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:$:param:standalone#variant-2:negated",
+              "argv": [
+                "--no-standalone"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:$:param:server",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:$:param:server",
+        "owner": "cli:$",
+        "name": "server",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "ROOT: accepted project/config/session fixture, actual PTY, owned loopback model/provider and managed/explicit/private profiles; no automatic upstream update/network.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:$:param:server#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:server#variant-0:omitted",
+              "argv": [],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:server#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:server#variant-1:valid",
+              "argv": [
+                "--server",
+                {
+                  "binding": "selectedServerURL",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:server#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:server#variant-2:empty",
+              "argv": [
+                "--server",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:$:param:server#variant-2:missing",
+              "argv": [
+                "--server"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:$:param:auto",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:$:param:auto",
+        "owner": "cli:$",
+        "name": "auto",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "ROOT: accepted project/config/session fixture, actual PTY, owned loopback model/provider and managed/explicit/private profiles; no automatic upstream update/network.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:$:param:auto#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:auto#variant-0:omitted",
+              "argv": [],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:auto#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:auto#variant-1:valid",
+              "argv": [
+                "--auto"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:auto#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:auto#variant-2:true",
+              "argv": [
+                "--auto"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:$:param:auto#variant-2:false",
+              "argv": [
+                "--auto=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:$:param:auto#variant-2:negated",
+              "argv": [
+                "--no-auto"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:$:param:yolo",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:$:param:yolo",
+        "owner": "cli:$",
+        "name": "yolo",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [],
+        "hidden": true,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "ROOT: accepted project/config/session fixture, actual PTY, owned loopback model/provider and managed/explicit/private profiles; no automatic upstream update/network.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:$:param:yolo#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:yolo#variant-0:omitted",
+              "argv": [],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:yolo#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:yolo#variant-1:valid",
+              "argv": [
+                "--yolo"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:yolo#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:yolo#variant-2:true",
+              "argv": [
+                "--yolo"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:$:param:yolo#variant-2:false",
+              "argv": [
+                "--yolo=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:$:param:yolo#variant-2:negated",
+              "argv": [
+                "--no-yolo"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:$:param:dangerouslySkipPermissions",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:$:param:dangerouslySkipPermissions",
+        "owner": "cli:$",
+        "name": "dangerously-skip-permissions",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [],
+        "hidden": true,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "ROOT: accepted project/config/session fixture, actual PTY, owned loopback model/provider and managed/explicit/private profiles; no automatic upstream update/network.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:$:param:dangerouslySkipPermissions#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:dangerouslySkipPermissions#variant-0:omitted",
+              "argv": [],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:dangerouslySkipPermissions#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:dangerouslySkipPermissions#variant-1:valid",
+              "argv": [
+                "--dangerously-skip-permissions"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:dangerouslySkipPermissions#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:dangerouslySkipPermissions#variant-2:true",
+              "argv": [
+                "--dangerously-skip-permissions"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:$:param:dangerouslySkipPermissions#variant-2:false",
+              "argv": [
+                "--dangerously-skip-permissions=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:$:param:dangerouslySkipPermissions#variant-2:negated",
+              "argv": [
+                "--no-dangerously-skip-permissions"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:$:param:directory",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:$:param:directory",
+        "owner": "cli:$",
+        "name": "directory",
+        "kind": "argument",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "ROOT: accepted project/config/session fixture, actual PTY, owned loopback model/provider and managed/explicit/private profiles; no automatic upstream update/network.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:$:param:directory#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:directory#variant-0:omitted",
+              "argv": [],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:directory#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:directory#variant-1:valid",
+              "argv": [
+                {
+                  "binding": "ownedDirectory",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:directory#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:directory#variant-2:empty",
+              "argv": [
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:$:param:directory#variant-2:missing",
+              "argv": [],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:$:param:continue",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:$:param:continue",
+        "owner": "cli:$",
+        "name": "continue",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [
+          "c"
+        ],
+        "hidden": false,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "ROOT: accepted project/config/session fixture, actual PTY, owned loopback model/provider and managed/explicit/private profiles; no automatic upstream update/network.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:$:param:continue#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:continue#variant-0:omitted",
+              "argv": [],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:continue#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:continue#variant-1:valid",
+              "argv": [
+                "--continue"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:continue#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:continue#variant-2:true",
+              "argv": [
+                "--continue"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:$:param:continue#variant-2:false",
+              "argv": [
+                "--continue=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:$:param:continue#variant-2:negated",
+              "argv": [
+                "--no-continue"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:continue#variant-3",
+          "literal_variant": "declared aliases: c",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:continue#variant-3:alias-c",
+              "argv": [
+                "-c"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:$:param:session",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:$:param:session",
+        "owner": "cli:$",
+        "name": "session",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [
+          "s"
+        ],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "ROOT: accepted project/config/session fixture, actual PTY, owned loopback model/provider and managed/explicit/private profiles; no automatic upstream update/network.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:$:param:session#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:session#variant-0:omitted",
+              "argv": [],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:session#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:session#variant-1:valid",
+              "argv": [
+                "--session",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:session#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:session#variant-2:empty",
+              "argv": [
+                "--session",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:$:param:session#variant-2:missing",
+              "argv": [
+                "--session"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:session#variant-3",
+          "literal_variant": "declared aliases: s",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:session#variant-3:alias-s",
+              "argv": [
+                "-s",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:$:param:prompt",
+      "batch": "e",
+      "declaration": {
+        "id": "cli:$:param:prompt",
+        "owner": "cli:$",
+        "name": "prompt",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "ROOT: accepted project/config/session fixture, actual PTY, owned loopback model/provider and managed/explicit/private profiles; no automatic upstream update/network.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:$:param:prompt#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:prompt#variant-0:omitted",
+              "argv": [],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:prompt#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:prompt#variant-1:valid",
+              "argv": [
+                "--prompt",
+                "owned deterministic prompt"
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:$:param:prompt#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:$:param:prompt#variant-2:empty",
+              "argv": [
+                "--prompt",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:$:param:prompt#variant-2:missing",
+              "argv": [
+                "--prompt"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "matrix_before": [
+    914,
+    55,
+    969
+  ],
+  "matrix_proposed": [
+    923,
+    46,
+    969
+  ],
+  "remaining_parameters_after_proposal": 43,
+  "remaining_variants_after_proposal": 145,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "candidate_only": true,
+  "counts": {
+    "records": 9,
+    "variants": 29,
+    "scenario_inputs": 43,
+    "dimensions": 215,
+    "logical_new_Original_targets": 2,
+    "actual_new_Original_executions": 3,
+    "unsuccessful_managed_execution": 1,
+    "attempt2_executions": 0,
+    "accepted_candidate_new_executions": 2,
+    "proposed_promotions": 9
+  }
+}
