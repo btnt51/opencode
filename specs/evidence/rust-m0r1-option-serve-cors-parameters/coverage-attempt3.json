@@ -1,0 +1,980 @@
+{
+  "task": "M0.29.r04.serve-cors-parameters",
+  "attempt": 3,
+  "status": "ready_for_review",
+  "counts": {
+    "records": 1,
+    "variants": 4,
+    "inputs": 7,
+    "dimensions": 35,
+    "new_Original_calls": 0,
+    "reused_foreground_targets": 1,
+    "reused_stdio_HTTP_requests": 6,
+    "reused_empty_parser_cases": 1
+  },
+  "origin": "http://127.0.0.1:50991",
+  "case_contracts": [
+    {
+      "input_id": "remaining:cli:serve:param:cors#variant-0:omitted",
+      "record_id": "remaining:cli:serve:param:cors",
+      "variant_id": "remaining:cli:serve:param:cors#variant-0",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0"
+      ],
+      "classification": "K_plus_accepted_literal_no_cors_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "effect_schema",
+        "handler",
+        "cli_process",
+        "server_process",
+        "cors_policy",
+        "http_middleware",
+        "accepted_foreground",
+        "related_CORS_HTTP"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "template": "server listening on http://127.0.0.1:ALLOCATED_PORT\n",
+            "accepted_foreground_pointer": "/foreground/stdout",
+            "literal_current_argv_observed": true
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "new_capture": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 130,
+            "signal": null,
+            "action": "one SIGINT after credentialed readiness",
+            "stdio_EOF_exit_not_transferred": true,
+            "new_capture": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "decoded_cors": [],
+            "forwarded_cors": null,
+            "duplicates_preserved": true,
+            "order_preserved": true,
+            "trim": false,
+            "URL_normalization": false,
+            "URL_validation": false,
+            "minimum_occurrences": 0,
+            "maximum_occurrences": null,
+            "service_CORS_not_inherited": true,
+            "hostname": "127.0.0.1",
+            "port": 0
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "HTTP_CORS": {
+              "origin": "http://127.0.0.1:50991",
+              "classification": "K_predicate/header_mapping_plus_related_stdio_N_not_literal_O_capture",
+              "default_allowed": true,
+              "policy_expanded": false,
+              "authenticated_GET": {
+                "path": "/api/info",
+                "status": 200,
+                "headers": {
+                  "access-control-allow-origin": "http://127.0.0.1:50991"
+                }
+              },
+              "OPTIONS": {
+                "status": 204,
+                "body": "",
+                "headers": {
+                  "access-control-allow-origin": "http://127.0.0.1:50991",
+                  "access-control-allow-headers": "authorization",
+                  "access-control-max-age": "86400"
+                }
+              },
+              "unlisted_origin": {
+                "authenticated_GET_status": 200,
+                "OPTIONS_status": 204,
+                "ACAO_present": false,
+                "HTTP_rejection_claimed": false
+              },
+              "related_http_pointer": "/related_stdio_CORS"
+            },
+            "lifecycle": "Accepted M0.14 foreground credentialedhealth/ownPID,bootstrap/reaped/listener/observedprocesscleanup",
+            "foreground_pointer": "/foreground",
+            "scope": "Exact no-corsargv foromitted/count0; otherCORSvalues/sourceeffectdifferences derivedK withrelatedHTTP/lifecycleN. stdioJSONstdout/EOFexitnotused."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:cors#variant-1:valid",
+      "record_id": "remaining:cli:serve:param:cors",
+      "variant_id": "remaining:cli:serve:param:cors#variant-1",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--cors",
+        "http://127.0.0.1:50991"
+      ],
+      "classification": "K_default_predicate_cardinality_plus_related_HTTP_lifecycle_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "effect_schema",
+        "handler",
+        "cli_process",
+        "server_process",
+        "cors_policy",
+        "http_middleware",
+        "accepted_foreground",
+        "related_CORS_HTTP"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "template": "server listening on http://127.0.0.1:ALLOCATED_PORT\n",
+            "accepted_foreground_pointer": "/foreground/stdout",
+            "literal_current_argv_observed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "new_capture": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 130,
+            "signal": null,
+            "action": "one SIGINT after credentialed readiness",
+            "stdio_EOF_exit_not_transferred": true,
+            "new_capture": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "decoded_cors": [
+              "http://127.0.0.1:50991"
+            ],
+            "forwarded_cors": [
+              "http://127.0.0.1:50991"
+            ],
+            "duplicates_preserved": true,
+            "order_preserved": true,
+            "trim": false,
+            "URL_normalization": false,
+            "URL_validation": false,
+            "minimum_occurrences": 0,
+            "maximum_occurrences": null,
+            "service_CORS_not_inherited": true,
+            "hostname": "127.0.0.1",
+            "port": 0
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "HTTP_CORS": {
+              "origin": "http://127.0.0.1:50991",
+              "classification": "K_predicate/header_mapping_plus_related_stdio_N_not_literal_O_capture",
+              "default_allowed": true,
+              "policy_expanded": false,
+              "authenticated_GET": {
+                "path": "/api/info",
+                "status": 200,
+                "headers": {
+                  "access-control-allow-origin": "http://127.0.0.1:50991"
+                }
+              },
+              "OPTIONS": {
+                "status": 204,
+                "body": "",
+                "headers": {
+                  "access-control-allow-origin": "http://127.0.0.1:50991",
+                  "access-control-allow-headers": "authorization",
+                  "access-control-max-age": "86400"
+                }
+              },
+              "unlisted_origin": {
+                "authenticated_GET_status": 200,
+                "OPTIONS_status": 204,
+                "ACAO_present": false,
+                "HTTP_rejection_claimed": false
+              },
+              "related_http_pointer": "/related_stdio_CORS"
+            },
+            "lifecycle": "Accepted M0.14 foreground credentialedhealth/ownPID,bootstrap/reaped/listener/observedprocesscleanup",
+            "foreground_pointer": "/foreground",
+            "scope": "Exact no-corsargv foromitted/count0; otherCORSvalues/sourceeffectdifferences derivedK withrelatedHTTP/lifecycleN. stdioJSONstdout/EOFexitnotused."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:cors#variant-2:empty",
+      "record_id": "remaining:cli:serve:param:cors",
+      "variant_id": "remaining:cli:serve:param:cors#variant-2",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--cors",
+        ""
+      ],
+      "classification": "K_empty_token_equivalence_plus_accepted_inline_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "effect_schema",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "accepted_empty_inline",
+        "accepted_help"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "output": "Selected serve help",
+            "accepted_help_pointer": "/accepted_empty_inline/stdout",
+            "literal_current_argv_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "logical_diagnostic": "Missing value for flag --cors. Expected: Schema validation failed: Expected a value with a length of at least 1",
+            "literal_new_bytes_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 1,
+            "literal_new_capture": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": false,
+            "supplied_value": "",
+            "parser_stage": "NonEmptyString per-value schema",
+            "no_default_fallback": true
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "serve_handler_reached": false,
+            "serve_listener_reached": false,
+            "scope": "K rejection path + related accepted CLI channel; no new OS/globalstartup/preservation claim."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:cors#variant-2:missing",
+      "record_id": "remaining:cli:serve:param:cors",
+      "variant_id": "remaining:cli:serve:param:cors#variant-2",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--cors"
+      ],
+      "classification": "K_missing_value_plus_related_CLI_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "effect_schema",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "accepted_empty_inline",
+        "accepted_help"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "output": "Selected serve help",
+            "accepted_help_pointer": "/accepted_empty_inline/stdout",
+            "literal_current_argv_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "logical_diagnostic": "Missing value for flag --cors. Expected: string",
+            "literal_new_bytes_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 1,
+            "literal_new_capture": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": false,
+            "supplied_value": null,
+            "parser_stage": "missing primitive string value",
+            "no_default_fallback": true
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "serve_handler_reached": false,
+            "serve_listener_reached": false,
+            "scope": "K rejection path + related accepted CLI channel; no new OS/globalstartup/preservation claim."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:cors#variant-3:count0",
+      "record_id": "remaining:cli:serve:param:cors",
+      "variant_id": "remaining:cli:serve:param:cors#variant-3",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0"
+      ],
+      "classification": "K_plus_accepted_literal_no_cors_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "effect_schema",
+        "handler",
+        "cli_process",
+        "server_process",
+        "cors_policy",
+        "http_middleware",
+        "accepted_foreground",
+        "related_CORS_HTTP"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "template": "server listening on http://127.0.0.1:ALLOCATED_PORT\n",
+            "accepted_foreground_pointer": "/foreground/stdout",
+            "literal_current_argv_observed": true
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "new_capture": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 130,
+            "signal": null,
+            "action": "one SIGINT after credentialed readiness",
+            "stdio_EOF_exit_not_transferred": true,
+            "new_capture": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "decoded_cors": [],
+            "forwarded_cors": null,
+            "duplicates_preserved": true,
+            "order_preserved": true,
+            "trim": false,
+            "URL_normalization": false,
+            "URL_validation": false,
+            "minimum_occurrences": 0,
+            "maximum_occurrences": null,
+            "service_CORS_not_inherited": true,
+            "hostname": "127.0.0.1",
+            "port": 0
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "HTTP_CORS": {
+              "origin": "http://127.0.0.1:50991",
+              "classification": "K_predicate/header_mapping_plus_related_stdio_N_not_literal_O_capture",
+              "default_allowed": true,
+              "policy_expanded": false,
+              "authenticated_GET": {
+                "path": "/api/info",
+                "status": 200,
+                "headers": {
+                  "access-control-allow-origin": "http://127.0.0.1:50991"
+                }
+              },
+              "OPTIONS": {
+                "status": 204,
+                "body": "",
+                "headers": {
+                  "access-control-allow-origin": "http://127.0.0.1:50991",
+                  "access-control-allow-headers": "authorization",
+                  "access-control-max-age": "86400"
+                }
+              },
+              "unlisted_origin": {
+                "authenticated_GET_status": 200,
+                "OPTIONS_status": 204,
+                "ACAO_present": false,
+                "HTTP_rejection_claimed": false
+              },
+              "related_http_pointer": "/related_stdio_CORS"
+            },
+            "lifecycle": "Accepted M0.14 foreground credentialedhealth/ownPID,bootstrap/reaped/listener/observedprocesscleanup",
+            "foreground_pointer": "/foreground",
+            "scope": "Exact no-corsargv foromitted/count0; otherCORSvalues/sourceeffectdifferences derivedK withrelatedHTTP/lifecycleN. stdioJSONstdout/EOFexitnotused."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:cors#variant-3:count1",
+      "record_id": "remaining:cli:serve:param:cors",
+      "variant_id": "remaining:cli:serve:param:cors#variant-3",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--cors",
+        "http://127.0.0.1:50991"
+      ],
+      "classification": "K_default_predicate_cardinality_plus_related_HTTP_lifecycle_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "effect_schema",
+        "handler",
+        "cli_process",
+        "server_process",
+        "cors_policy",
+        "http_middleware",
+        "accepted_foreground",
+        "related_CORS_HTTP"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "template": "server listening on http://127.0.0.1:ALLOCATED_PORT\n",
+            "accepted_foreground_pointer": "/foreground/stdout",
+            "literal_current_argv_observed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "new_capture": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 130,
+            "signal": null,
+            "action": "one SIGINT after credentialed readiness",
+            "stdio_EOF_exit_not_transferred": true,
+            "new_capture": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "decoded_cors": [
+              "http://127.0.0.1:50991"
+            ],
+            "forwarded_cors": [
+              "http://127.0.0.1:50991"
+            ],
+            "duplicates_preserved": true,
+            "order_preserved": true,
+            "trim": false,
+            "URL_normalization": false,
+            "URL_validation": false,
+            "minimum_occurrences": 0,
+            "maximum_occurrences": null,
+            "service_CORS_not_inherited": true,
+            "hostname": "127.0.0.1",
+            "port": 0
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "HTTP_CORS": {
+              "origin": "http://127.0.0.1:50991",
+              "classification": "K_predicate/header_mapping_plus_related_stdio_N_not_literal_O_capture",
+              "default_allowed": true,
+              "policy_expanded": false,
+              "authenticated_GET": {
+                "path": "/api/info",
+                "status": 200,
+                "headers": {
+                  "access-control-allow-origin": "http://127.0.0.1:50991"
+                }
+              },
+              "OPTIONS": {
+                "status": 204,
+                "body": "",
+                "headers": {
+                  "access-control-allow-origin": "http://127.0.0.1:50991",
+                  "access-control-allow-headers": "authorization",
+                  "access-control-max-age": "86400"
+                }
+              },
+              "unlisted_origin": {
+                "authenticated_GET_status": 200,
+                "OPTIONS_status": 204,
+                "ACAO_present": false,
+                "HTTP_rejection_claimed": false
+              },
+              "related_http_pointer": "/related_stdio_CORS"
+            },
+            "lifecycle": "Accepted M0.14 foreground credentialedhealth/ownPID,bootstrap/reaped/listener/observedprocesscleanup",
+            "foreground_pointer": "/foreground",
+            "scope": "Exact no-corsargv foromitted/count0; otherCORSvalues/sourceeffectdifferences derivedK withrelatedHTTP/lifecycleN. stdioJSONstdout/EOFexitnotused."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:cors#variant-3:count2",
+      "record_id": "remaining:cli:serve:param:cors",
+      "variant_id": "remaining:cli:serve:param:cors#variant-3",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--cors",
+        "http://127.0.0.1:50991",
+        "--cors",
+        "http://127.0.0.1:50991"
+      ],
+      "classification": "K_default_predicate_cardinality_plus_related_HTTP_lifecycle_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "effect_schema",
+        "handler",
+        "cli_process",
+        "server_process",
+        "cors_policy",
+        "http_middleware",
+        "accepted_foreground",
+        "related_CORS_HTTP"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "template": "server listening on http://127.0.0.1:ALLOCATED_PORT\n",
+            "accepted_foreground_pointer": "/foreground/stdout",
+            "literal_current_argv_observed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "new_capture": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 130,
+            "signal": null,
+            "action": "one SIGINT after credentialed readiness",
+            "stdio_EOF_exit_not_transferred": true,
+            "new_capture": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "decoded_cors": [
+              "http://127.0.0.1:50991",
+              "http://127.0.0.1:50991"
+            ],
+            "forwarded_cors": [
+              "http://127.0.0.1:50991",
+              "http://127.0.0.1:50991"
+            ],
+            "duplicates_preserved": true,
+            "order_preserved": true,
+            "trim": false,
+            "URL_normalization": false,
+            "URL_validation": false,
+            "minimum_occurrences": 0,
+            "maximum_occurrences": null,
+            "service_CORS_not_inherited": true,
+            "hostname": "127.0.0.1",
+            "port": 0
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "HTTP_CORS": {
+              "origin": "http://127.0.0.1:50991",
+              "classification": "K_predicate/header_mapping_plus_related_stdio_N_not_literal_O_capture",
+              "default_allowed": true,
+              "policy_expanded": false,
+              "authenticated_GET": {
+                "path": "/api/info",
+                "status": 200,
+                "headers": {
+                  "access-control-allow-origin": "http://127.0.0.1:50991"
+                }
+              },
+              "OPTIONS": {
+                "status": 204,
+                "body": "",
+                "headers": {
+                  "access-control-allow-origin": "http://127.0.0.1:50991",
+                  "access-control-allow-headers": "authorization",
+                  "access-control-max-age": "86400"
+                }
+              },
+              "unlisted_origin": {
+                "authenticated_GET_status": 200,
+                "OPTIONS_status": 204,
+                "ACAO_present": false,
+                "HTTP_rejection_claimed": false
+              },
+              "related_http_pointer": "/related_stdio_CORS"
+            },
+            "lifecycle": "Accepted M0.14 foreground credentialedhealth/ownPID,bootstrap/reaped/listener/observedprocesscleanup",
+            "foreground_pointer": "/foreground",
+            "scope": "Exact no-corsargv foromitted/count0; otherCORSvalues/sourceeffectdifferences derivedK withrelatedHTTP/lifecycleN. stdioJSONstdout/EOFexitnotused."
+          }
+        }
+      },
+      "remaining_gaps": []
+    }
+  ],
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:serve:param:cors",
+      "parameter_id": "cli:serve:param:cors",
+      "verdict": "proposed_accept",
+      "variants": [
+        {
+          "id": "remaining:cli:serve:param:cors#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "input_ids": [
+            "remaining:cli:serve:param:cors#variant-0:omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:serve:param:cors#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "input_ids": [
+            "remaining:cli:serve:param:cors#variant-1:valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:serve:param:cors#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "input_ids": [
+            "remaining:cli:serve:param:cors#variant-2:empty",
+            "remaining:cli:serve:param:cors#variant-2:missing"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:serve:param:cors#variant-3",
+          "literal_variant": "declared repeated/cardinality forms and one boundary violation; do not infer variadic status from name",
+          "input_ids": [
+            "remaining:cli:serve:param:cors#variant-3:count0",
+            "remaining:cli:serve:param:cors#variant-3:count1",
+            "remaining:cli:serve:param:cors#variant-3:count2"
+          ],
+          "case_pointers": [
+            "/case_contracts/4",
+            "/case_contracts/5",
+            "/case_contracts/6"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "evidence_catalog": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "520-524 cors string/NonEmptyString/atLeast0"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Primitive.js",
+      "sha256": "e405f0bc33e7646d7331df43aba1306eb78a8b947661f93416b61f9686411f9b",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "string empty token; missing string primitive value"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "withSchema pervalue; parseOptionVariadic order/min0/no max"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "inline/separate empty equivalence; missing required primitive value"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "showHelp843-853; reject1068-1085"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "InvalidValue rendering 327-336"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "main/exitCode"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/serve.ts",
+      "sha256": "b136a083952d0b281f068183e2886652e3fe6271473a1b50b0ddf3fdbd86dc55",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "serve.ts:13 []=>undefined; nonemptycors array unchanged"
+    },
+    "cli_process": {
+      "path": "rust/target/v2-baseline/packages/cli/src/server-process.ts",
+      "sha256": "4d6cfc459c379010eef4e6d01ac819a3db22333f0e13487aabe42fc7d436f017",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "58-62,98 foreground no serviceconfig; corsoptions??config"
+    },
+    "server_process": {
+      "path": "rust/target/v2-baseline/packages/server/src/process.ts",
+      "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "cors forwarded into sharedservermiddleware"
+    },
+    "node_http": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodeHttpServer.js",
+      "sha256": "6b745bdec4e4379e65b2157fbbc8078cc0ec6f7425ef14af3836923b97d82b5d",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "79 server.listen(options)"
+    },
+    "documentation": {
+      "path": "rust/target/v2-baseline/packages/web/src/content/docs/server.mdx",
+      "sha256": "bb2f2aabd10053c016e5bf7b6b1d7c14ad2d647ac7ddc7818df048b7cc7cb90a",
+      "anchor": "23-32 additionalorigins/default[]/repeatedcors",
+      "kind": "K_versioned_document"
+    },
+    "cors_policy": {
+      "path": "rust/target/v2-baseline/packages/server/src/cors.ts",
+      "sha256": "80fd8c8962c7fe641e4aa24f7d6522d1d7cd8db5a46f43f2244e6aac0377c333",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "default127.0.0.1 prefix OR configuredincludes; sharedpolicy"
+    },
+    "effect_schema": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Schema.js",
+      "sha256": "5ff75f8225a182176540ed4c2177b4deec9dfaf0b1f7c68a92156804e7129aed",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "NonEmptyString/string length>=1,notURLnormalization"
+    },
+    "http_middleware": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/http/HttpMiddleware.js",
+      "sha256": "e7dbcaaa43cbba5b3bf5aa63382a9d27602b22a5d05ce4bdbb2bd8d9bc8c6898",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "cors GET/OPTIONS responseheaders mapping"
+    },
+    "accepted_foreground": {
+      "path": "specs/evidence/rust-m0r1-option-serve-cors-parameters/historical-public3.json",
+      "sha256": "8622bd682859363452c5051773b6ddf24520a20cadd290772963c50fd455507d",
+      "pointer": "/foreground",
+      "kind": "accepted_literal_no_cors_N"
+    },
+    "related_CORS_HTTP": {
+      "path": "specs/evidence/rust-m0r1-option-serve-cors-parameters/historical-public3.json",
+      "sha256": "8622bd682859363452c5051773b6ddf24520a20cadd290772963c50fd455507d",
+      "pointer": "/related_stdio_CORS",
+      "kind": "accepted_related_stdio_HTTP_N"
+    },
+    "accepted_empty_inline": {
+      "path": "specs/evidence/rust-m0r1-option-serve-cors-parameters/historical-public3.json",
+      "sha256": "8622bd682859363452c5051773b6ddf24520a20cadd290772963c50fd455507d",
+      "pointer": "/accepted_empty_inline",
+      "kind": "accepted_inline_empty_parser_N"
+    },
+    "accepted_help": {
+      "path": "specs/rust-m0r1-cli-qualification.json",
+      "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+      "pointer": "/judgments/44",
+      "kind": "accepted_serve_help_N"
+    }
+  },
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-serve-cors-parameters/historical-public3.json",
+    "sha256": "8622bd682859363452c5051773b6ddf24520a20cadd290772963c50fd455507d",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-serve-cors-parameters/attempt-history3.json",
+    "sha256": "63bb57dba8c0bc4fb2271b4a7d0b982ee8d967d3667703dfbb19f0bd54916c1a",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "matrix_before": [
+    957,
+    12,
+    969
+  ],
+  "matrix_proposed": [
+    958,
+    11,
+    969
+  ],
+  "remaining_parameters": 8,
+  "remaining_variants": 29,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "limits": [
+    "FrozenOisalreadydefaultallowed. Explicit/repeatedOwireheaders derivedK+relatedN,notliteralnewcaptures.",
+    "ActualstdioHTTPmiddleware evidence only; stdioJSONstdout/EOFexitnottransferred.",
+    "RawCLIrowunprovenretainedwithacceptedouterjudgment; parserrejectionnotnewOSpreservation.",
+    "No uppercardinalityfailure invented; duplicates/orderretained."
+  ]
+}

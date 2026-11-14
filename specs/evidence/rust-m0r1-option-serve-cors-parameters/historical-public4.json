@@ -1,0 +1,304 @@
+{
+  "task": "M0.29.r04.serve-cors-parameters",
+  "accepted_serve": {
+    "path": "specs/rust-m0r1-serve-qualification.json",
+    "sha256": "e45d6aa8e19947bf45f07ea078598571a1f97eddd059bdc6bdd914afd458f0bc",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "manifest": {
+    "path": "specs/evidence/rust-m0r1-serve/manifest.json",
+    "sha256": "51985de6d27b7ee8bee6ab8db6e1a84d2610685ef5e41cd32f6fc28c44c9c795",
+    "pointer": "",
+    "kind": "opaque_private_manifest"
+  },
+  "archive": {
+    "path": "specs/evidence/rust-m0r1-serve/public-observations.tar.gz",
+    "sha256": "1908208bedaef03bb2d3d8d5b9a0393875871b49aa0c7625d7326d0d3c8e2a6d",
+    "pointer": "",
+    "kind": "opaque_private_archive"
+  },
+  "archive_member": {
+    "path": "m0r1-serve-v104-r1/public-projections/observations/serve-public-evidence.json",
+    "sha256": "2d9f19e5304e26390d18b19a7b9038b1189360c064356de25299be8a7e77baf6",
+    "bytes": 112284,
+    "kind": "sanitized_archive_member_identity"
+  },
+  "foreground": {
+    "argv_suffix": [
+      "serve",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "0"
+    ],
+    "stdout": {
+      "text": "server listening on http://127.0.0.1:40103\n",
+      "bytes": 43,
+      "sha256": "e6d051070ea8a1979e0967093b0ff74c7290b4a7c2fc6cd20ca2b063bf25ee0f"
+    },
+    "stderr": {
+      "text": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "exit": 130,
+    "signal": null,
+    "reaped": true,
+    "timed_out": false,
+    "pid": 881973,
+    "health": {
+      "version": "local",
+      "pid": 881973,
+      "urls": [
+        "http://127.0.0.1:40103"
+      ]
+    },
+    "actions": [
+      {
+        "action": "SIGINT",
+        "at_monotonic": 255142.901106305,
+        "result": "sent"
+      }
+    ],
+    "cleanup_complete": true,
+    "owned_bootstrap_before_sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+    "owned_bootstrap_after_sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6"
+  },
+  "accepted_cleanup": {
+    "exit_code": 0,
+    "live_generations": 3,
+    "original_generations_nonrunning": 3,
+    "owned_root_absent": true,
+    "no_daemon_exit_code_claim": true
+  },
+  "scope": "Exact no-CORS foreground argv foromitted/count0. LifecycleonlyforotherderivedCORSvalues; actualstdioHTTP middleware evidence keptseparate fromJSONstdout/EOFexit.",
+  "origin_projection": {
+    "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/historical-public1.json",
+    "sha256": "eee353b351e02bf9e10e05b1ef3fc92bc329e98c866cc124270d25d7af8ffeb0",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "related_stdio_CORS": {
+    "argv_suffix": [
+      "serve",
+      "--stdio",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "0",
+      "--cors",
+      "https://serve-one.invalid",
+      "--cors",
+      "https://serve-two.invalid"
+    ],
+    "source_mode": "stdio",
+    "configured_origins": [
+      "https://serve-one.invalid",
+      "https://serve-two.invalid"
+    ],
+    "requests": [
+      {
+        "archive_pointer": "/serve/processes/1/http/4",
+        "method": "GET",
+        "url": "http://127.0.0.1:37583/api/info",
+        "origin": "https://serve-one.invalid",
+        "auth_mode": "good",
+        "status": 200,
+        "body_complete": true,
+        "body_bytes": 124,
+        "body_empty": false,
+        "body_witness": {
+          "private_bytes": 124,
+          "private_sha256": "70e50d752d8ebd07872cf04164987c906b668a3e006daae95219a602c18da415",
+          "public_json": {
+            "version": "local",
+            "pid": 882003,
+            "urls": [
+              "http://127.0.0.1:37583"
+            ],
+            "paths": {
+              "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+            }
+          }
+        },
+        "preflight_requested_method": null,
+        "preflight_requested_headers": null,
+        "headers": {
+          "access-control-allow-origin": "https://serve-one.invalid",
+          "vary": "Origin, Accept-Encoding"
+        }
+      },
+      {
+        "archive_pointer": "/serve/processes/1/http/5",
+        "method": "OPTIONS",
+        "url": "http://127.0.0.1:37583/api/info",
+        "origin": "https://serve-one.invalid",
+        "auth_mode": "good",
+        "status": 204,
+        "body_complete": true,
+        "body_bytes": 0,
+        "body_empty": true,
+        "body_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "preflight_requested_method": "GET",
+        "preflight_requested_headers": "authorization",
+        "headers": {
+          "access-control-allow-headers": "authorization",
+          "access-control-allow-methods": "GET, HEAD, PUT, PATCH, POST, DELETE",
+          "access-control-allow-origin": "https://serve-one.invalid",
+          "access-control-max-age": "86400",
+          "vary": "Access-Control-Request-Headers"
+        }
+      },
+      {
+        "archive_pointer": "/serve/processes/1/http/6",
+        "method": "GET",
+        "url": "http://127.0.0.1:37583/api/info",
+        "origin": "https://serve-two.invalid",
+        "auth_mode": "good",
+        "status": 200,
+        "body_complete": true,
+        "body_bytes": 124,
+        "body_empty": false,
+        "body_witness": {
+          "private_bytes": 124,
+          "private_sha256": "70e50d752d8ebd07872cf04164987c906b668a3e006daae95219a602c18da415",
+          "public_json": {
+            "version": "local",
+            "pid": 882003,
+            "urls": [
+              "http://127.0.0.1:37583"
+            ],
+            "paths": {
+              "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+            }
+          }
+        },
+        "preflight_requested_method": null,
+        "preflight_requested_headers": null,
+        "headers": {
+          "access-control-allow-origin": "https://serve-two.invalid",
+          "vary": "Origin, Accept-Encoding"
+        }
+      },
+      {
+        "archive_pointer": "/serve/processes/1/http/7",
+        "method": "OPTIONS",
+        "url": "http://127.0.0.1:37583/api/info",
+        "origin": "https://serve-two.invalid",
+        "auth_mode": "good",
+        "status": 204,
+        "body_complete": true,
+        "body_bytes": 0,
+        "body_empty": true,
+        "body_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "preflight_requested_method": "GET",
+        "preflight_requested_headers": "authorization",
+        "headers": {
+          "access-control-allow-headers": "authorization",
+          "access-control-allow-methods": "GET, HEAD, PUT, PATCH, POST, DELETE",
+          "access-control-allow-origin": "https://serve-two.invalid",
+          "access-control-max-age": "86400",
+          "vary": "Access-Control-Request-Headers"
+        }
+      },
+      {
+        "archive_pointer": "/serve/processes/1/http/8",
+        "method": "GET",
+        "url": "http://127.0.0.1:37583/api/info",
+        "origin": "https://serve-blocked.invalid",
+        "auth_mode": "good",
+        "status": 200,
+        "body_complete": true,
+        "body_bytes": 124,
+        "body_empty": false,
+        "body_witness": {
+          "private_bytes": 124,
+          "private_sha256": "70e50d752d8ebd07872cf04164987c906b668a3e006daae95219a602c18da415",
+          "public_json": {
+            "version": "local",
+            "pid": 882003,
+            "urls": [
+              "http://127.0.0.1:37583"
+            ],
+            "paths": {
+              "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+            }
+          }
+        },
+        "preflight_requested_method": null,
+        "preflight_requested_headers": null,
+        "headers": {
+          "vary": "Accept-Encoding"
+        }
+      },
+      {
+        "archive_pointer": "/serve/processes/1/http/9",
+        "method": "OPTIONS",
+        "url": "http://127.0.0.1:37583/api/info",
+        "origin": "https://serve-blocked.invalid",
+        "auth_mode": "good",
+        "status": 204,
+        "body_complete": true,
+        "body_bytes": 0,
+        "body_empty": true,
+        "body_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "preflight_requested_method": "GET",
+        "preflight_requested_headers": "authorization",
+        "headers": {
+          "access-control-allow-headers": "authorization",
+          "access-control-allow-methods": "GET, HEAD, PUT, PATCH, POST, DELETE",
+          "access-control-max-age": "86400",
+          "vary": "Access-Control-Request-Headers"
+        }
+      }
+    ],
+    "used_only_for": "MiddlewareGET/OPTIONS effects and multioccurrence registration; not stdio stdout/EOF exit transfer."
+  },
+  "accepted_empty_inline": {
+    "qualification": {
+      "path": "specs/rust-m0r1-cli-qualification.json",
+      "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+      "pointer": "",
+      "kind": "identity"
+    },
+    "judgment": {
+      "path": "specs/rust-m0r1-cli-qualification.json",
+      "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+      "pointer": "/judgments/60",
+      "kind": "accepted_outer_judgment"
+    },
+    "capture_case_pointer": "/capture_observation/cases/53",
+    "argv": [
+      "serve",
+      "--cors="
+    ],
+    "exit": 1,
+    "signal": null,
+    "timed_out": false,
+    "raw_row_qualification": "unproven",
+    "stdout": {
+      "text": "DESCRIPTION\n  Start the v2 API and web server\n\nUSAGE\n  opencode serve [flags]\n\nFLAGS\n  --hostname string    \n  --port integer       \n  --cors string        Additional allowed CORS origin (repeat for multiple origins)\n  --service            \n  --stdio              \n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n  --print-logs                                                        Print logs to stderr (server logs require --standalone)\n",
+      "bytes": 992,
+      "sha256": "9b2617e8076233d7529dcc95948058c58e7c17462cda8e29da3d22e5a107b121",
+      "representation": "literal_historical_stream"
+    },
+    "stderr": {
+      "text": "\nERROR\n  Missing value for flag --cors. Expected: Schema validation failed: Expected a value with a length of at least 1\n",
+      "bytes": 121,
+      "sha256": "b241ef19ee51e7b10e1ce9a57d2a35ba7b27fb812655f2cece181f3c7529ca4f",
+      "representation": "literal_historical_stream"
+    },
+    "logical_diagnostic": "Missing value for flag --cors. Expected: Schema validation failed: Expected a value with a length of at least 1",
+    "scope": "AcceptedouterCLI adjudication retained; rawrowunproven notrewritten. Frozen suppliedempty token differsargv; K-equivalence, notnewliteralcapture. No runtimepreservationfromparserrejection."
+  }
+}
