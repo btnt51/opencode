@@ -1,5 +1,11 @@
 # Порядок завершения Rust migration
 
+**Текущий checkpoint:** принята [граница Alibaba Core/settings](rust-m0r2-alibaba-core-settings-status.md):
+пять декларативных карточек объединения, package mapping, фильтрации и Settings API.
+M0 — 30/65; родители — 43/58/92; матрица — 968/1/969. M0.32 и семейство provider открыты.
+Далее — сверка оставшихся конфигурационных классов Alibaba; старые checkpoints ниже — история.
+
+
 **Текущий checkpoint:** приняты четыре [Alibaba placement/API case](rust-m0r2-alibaba-placement-api-status.md):
 missing-location-error, unmapped-region-error, messages-default, responses-default.
 Вместе с четырьмя ранее принятыми случаями это восемь конкретных исходов по исходникам (К).
