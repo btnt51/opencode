@@ -1,0 +1,153 @@
+{
+  "task": "M0.29.r04.upgrade-method-parameters",
+  "attempt": 9,
+  "brief_version": "v2",
+  "status": "pending_independent_gates",
+  "accepted": false,
+  "whole_method_accepted": false,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "source_evidence": "Accepted manager/curl/invalid captures reused; new application invocations0",
+  "inputs": {
+    "aggregate": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/full-method-contracts9.json",
+      "sha256": "e8983c377361490629bbb55d14ece76c8c234a4b6dcd746ff13018a94628fd25"
+    },
+    "frozen_inventory": {
+      "path": "specs/rust-m0r1-option-def-inventory.json",
+      "sha256": "8767695cd25896152331fe5c2fdf1e5734d274f096eea80cb561e9dde588af1c"
+    }
+  },
+  "scope": {
+    "parameter_records": 1,
+    "variants": 5,
+    "input_cases": 11,
+    "dimensions": 55,
+    "offeredVersion": "9.8.8",
+    "new_original_invocations": 0
+  },
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:upgrade:param:method",
+      "verdict": "pending",
+      "variants": [
+        {
+          "id": "remaining:cli:upgrade:param:method#variant-0",
+          "verdict": "pending",
+          "input_ids": [
+            "remaining:cli:upgrade:param:method#variant-0:omitted"
+          ],
+          "case_artifact": {
+            "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/full-method-contracts9.json",
+            "sha256": "e8983c377361490629bbb55d14ece76c8c234a4b6dcd746ff13018a94628fd25"
+          },
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:upgrade:param:method#variant-1",
+          "verdict": "pending",
+          "input_ids": [
+            "remaining:cli:upgrade:param:method#variant-1:valid"
+          ],
+          "case_artifact": {
+            "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/full-method-contracts9.json",
+            "sha256": "e8983c377361490629bbb55d14ece76c8c234a4b6dcd746ff13018a94628fd25"
+          },
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:upgrade:param:method#variant-2",
+          "verdict": "pending",
+          "input_ids": [
+            "remaining:cli:upgrade:param:method#variant-2:choice-curl",
+            "remaining:cli:upgrade:param:method#variant-2:choice-npm",
+            "remaining:cli:upgrade:param:method#variant-2:choice-pnpm",
+            "remaining:cli:upgrade:param:method#variant-2:choice-bun",
+            "remaining:cli:upgrade:param:method#variant-2:choice-yarn",
+            "remaining:cli:upgrade:param:method#variant-2:choice-vp",
+            "remaining:cli:upgrade:param:method#variant-2:choice-brew"
+          ],
+          "case_artifact": {
+            "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/full-method-contracts9.json",
+            "sha256": "e8983c377361490629bbb55d14ece76c8c234a4b6dcd746ff13018a94628fd25"
+          },
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3",
+            "/case_contracts/4",
+            "/case_contracts/5",
+            "/case_contracts/6",
+            "/case_contracts/7",
+            "/case_contracts/8"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:upgrade:param:method#variant-3",
+          "verdict": "pending",
+          "input_ids": [
+            "remaining:cli:upgrade:param:method#variant-3:invalid"
+          ],
+          "case_artifact": {
+            "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/full-method-contracts9.json",
+            "sha256": "e8983c377361490629bbb55d14ece76c8c234a4b6dcd746ff13018a94628fd25"
+          },
+          "case_pointers": [
+            "/case_contracts/9"
+          ],
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:upgrade:param:method#variant-4",
+          "verdict": "pending",
+          "input_ids": [
+            "remaining:cli:upgrade:param:method#variant-4:alias-m"
+          ],
+          "case_artifact": {
+            "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/full-method-contracts9.json",
+            "sha256": "e8983c377361490629bbb55d14ece76c8c234a4b6dcd746ff13018a94628fd25"
+          },
+          "case_pointers": [
+            "/case_contracts/10"
+          ],
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "promotion": {
+    "status": "proposed_only",
+    "before": {
+      "matrix": {
+        "path": "specs/rust-m0r1-cli-profile-matrix.json",
+        "sha256": "bc4ac3e6b76ed6fd9a2157de20db3709a958768f7242824d94e13b3daaa1f48e"
+      },
+      "ledger": {
+        "path": "specs/fixtures/rust-m0r1-option-rules/ledger.json",
+        "sha256": "e571eb7e2bb2c7a07853045afd40235f3e82c1f9e37ba88c4f3102e89aa8188c"
+      }
+    },
+    "proposal": {
+      "matrix_accepted": 966,
+      "matrix_missing": 3,
+      "matrix_total": 969,
+      "remaining_parameters": 0,
+      "remaining_variants": 0,
+      "remaining_profiles": 2,
+      "m0_accepted": 28,
+      "m0_total": 65,
+      "requires": "Full public11/55 PASS and reviewer CLEAR; not yet applied"
+    }
+  },
+  "scope_limits": [
+    "K equivalence and N reuse are explicit; no frozen nonliteral case is represented as a new execution.",
+    "Old component receipt remaining lists and matrix totals are historical snapshots, not current residual state.",
+    "Existing accepted components retain their original scope/failures/phase limits.",
+    "No Rust parity/fullCLI/M0/platform promotion."
+  ]
+}

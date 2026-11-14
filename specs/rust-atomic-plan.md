@@ -50,9 +50,10 @@ Goal M0 возобновлён пользователем; действуют н
 1параметр/4варианта/6входов/0newcalls; [uninstall dryRun принят](rust-m0r1-option-uninstall-dry-run-parameter-status.md):
 1параметр/3варианта/5входов/0newcalls; [uninstall force принят](rust-m0r1-option-uninstall-force-parameter-status.md):
 1параметр/4варианта/6входов/0newcalls; [upgrade target принят](rust-m0r1-option-upgrade-target-parameter-status.md):
-1параметр/3варианта/4входа/1newtarget+2probes. Сейчас1параметр/5вариантов и2профиля;
-далее M0.29.r04.upgrade-method-parameters —1method/5вариантов/11входов,
-затем два профиля и completeness M0.29.
+1параметр/3варианта/4входа/1newtarget+2probes. [upgrade method принят12; source publication10](rust-m0r1-option-upgrade-method-parameter-status.md):
+1параметр/5вариантов/11входов/55измерений, полная QA PASS/review CLEAR. Сейчас
+0параметров/0вариантов и2профиля M0.29; далее M0.29.r05/r06 и completeness.
+Матрица966/3/969 включает также неизменённый platforms/M0.36; M028/65.
 Новый Original-запуск выбирается только по доказанному
 пробелу, а не автоматически из прежней маски execute.
 

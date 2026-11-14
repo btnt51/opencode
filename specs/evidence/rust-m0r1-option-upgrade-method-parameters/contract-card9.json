@@ -1,0 +1,147 @@
+{
+  "task": "M0.29.r04.upgrade-method-parameters",
+  "attempt": 9,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "kind": "K contracts; source identities are provenance, not tester read permission",
+  "sources": {
+    "declaration": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "bytes": 20914
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/upgrade.ts",
+      "sha256": "c9730a7fbf7c0f51c5024e845457d4fe32e39bf1339dede626219028adda3e09",
+      "bytes": 3076
+    },
+    "updater": {
+      "path": "rust/target/v2-baseline/packages/cli/src/services/updater.ts",
+      "sha256": "573d4c9d4d3a26ecd9f4511a2211304552f3cd8c3c5e6d7e270ebd848ecff363",
+      "bytes": 20257
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/src/unstable/cli/Primitive.ts",
+      "sha256": "ac68b37a80117b7fd7369173c0619ab59801809c55c5d9dff2190c1dfd03c909",
+      "bytes": 29793
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/src/unstable/cli/CliError.ts",
+      "sha256": "1f34944a519cb0da1bf80a01357e5e1c8b362f8feb390f7ebfc61ad362d6373b",
+      "bytes": 17457
+    },
+    "flag": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/src/unstable/cli/Flag.ts",
+      "sha256": "4f4f45fdb2976d5bd2c072bef3e24d4db414b6b77b1e3c5e7980d57cf76bb824",
+      "bytes": 62149
+    },
+    "param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/src/unstable/cli/Param.ts",
+      "sha256": "f22a6ff080b0eb0b08005fab67e37c89c87f2833c009bb9f7f71badcda270fef",
+      "bytes": 90357
+    },
+    "upgrade_test": {
+      "path": "rust/target/v2-baseline/packages/cli/test/upgrade.test.ts",
+      "sha256": "f6f13f517c3736247bb4ad351f6436ab9bd30b984ec3b99dbdb9c910bd74c1d6",
+      "bytes": 4614
+    },
+    "updater_test": {
+      "path": "rust/target/v2-baseline/packages/cli/test/updater-install.test.ts",
+      "sha256": "429bb939824976f01e3aa4017a0b2b4dd6cbf2548b5077a2f847e8480b3c98f5",
+      "bytes": 18411
+    }
+  },
+  "contracts": {
+    "declaration": {
+      "kind": "K",
+      "expected": {
+        "optional": true,
+        "type": "choice",
+        "aliases": [
+          "m"
+        ],
+        "choices": [
+          "curl",
+          "npm",
+          "pnpm",
+          "bun",
+          "yarn",
+          "vp",
+          "brew"
+        ],
+        "declared_default": {
+          "kind": "none"
+        },
+        "evidence_kind": "K: pinned CLI declaration and parser contract, not runtime default observation",
+        "source": {
+          "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/cli/src/commands/commands.ts",
+          "lines": "68-72",
+          "symbol": "upgrade.method"
+        }
+      },
+      "sources": [
+        "declaration",
+        "updater",
+        "flag",
+        "param"
+      ]
+    },
+    "leading_v": {
+      "kind": "K",
+      "expected": "Target v9.8.8 and 9.8.8 select version9.8.8; display and updater trim then remove one leading v.",
+      "sources": [
+        "handler",
+        "updater",
+        "updater_test"
+      ],
+      "test_scope": "Existing expectations use injected process execution; not a newly run test or real installation."
+    },
+    "omitted": {
+      "kind": "K",
+      "expected": "Omitted optional method invokes detection; when executable is the owned HOME/.opencode/bin/opencode it selects curl. An explicit target does not perform latest-target selection; upgrade still resolves release metadata.",
+      "sources": [
+        "declaration",
+        "handler",
+        "updater",
+        "upgrade_test"
+      ]
+    },
+    "alias_m": {
+      "kind": "K",
+      "expected": "-m curl and --method curl bind the same method parameter; update is a separate command alias and is not evidence of this option alias.",
+      "sources": [
+        "declaration",
+        "flag",
+        "param",
+        "upgrade_test"
+      ]
+    },
+    "invalid": {
+      "kind": "K",
+      "expected": {
+        "stdout": "Upgrade help with usage opencode upgrade [flags] [<target>]",
+        "stderr_heading": "ERROR",
+        "diagnostic": "Invalid value for flag --method: \"__invalid__\". Expected: \"curl\" | \"npm\" | \"pnpm\" | \"bun\" | \"yarn\" | \"vp\" | \"brew\"",
+        "exit": 1,
+        "selected_value": {
+          "kind": "rejected",
+          "token": "__invalid__",
+          "selected_method": {
+            "kind": "none"
+          }
+        },
+        "effects": "The unsupported choice is rejected before the upgrade handler. No new measurement of filesystem preservation, manager inactivity or network inactivity is claimed."
+      },
+      "sources": [
+        "primitive",
+        "cli_error",
+        "param",
+        "declaration",
+        "upgrade_test"
+      ],
+      "substitution": "Related accepted literal m0l-invalid has the same unsupported-choice branch. Substitute only its rendered token; the frozen __invalid__ argv was not executed.",
+      "test_scope": "Existing upgrade test uses apt as its unsupported token; it is source-derived expectation, not the captured m0l-invalid execution."
+    }
+  },
+  "new_application_invocations": 0
+}
