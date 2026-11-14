@@ -4644,18 +4644,23 @@
         "accepted:plugin:R04:R04-01",
         "accepted:plugin:R05:R05-01"
       ],
-      "missing_cases": [
-        "remaining:cli:plugin/remove:param:package"
-      ],
+      "missing_cases": [],
       "cross_cutting_case": "profile:option-rules",
       "owner_task": "M0.29",
       "original_owner_task": "M0.26",
-      "scope_status": "partial",
+      "scope_status": "parameter_cases_accepted",
       "accepted_usage_references": [
         {
           "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
           "pointer": ""
+        },
+        {
+          "artifact": "specs/rust-m0r1-option-plugin-remove-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
         }
+      ],
+      "accepted_parameter_cases": [
+        "remaining:cli:plugin/remove:param:package"
       ]
     },
     {
@@ -36541,7 +36546,7 @@
     },
     {
       "id": "remaining:cli:plugin/remove:param:package",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:plugin/remove",
       "owner_task": "M0.29",
@@ -36562,9 +36567,15 @@
       "inventory_ids": [
         "cli:plugin/remove:param:package"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-option-plugin-remove-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
-      "original_owner_task": "M0.26"
+      "original_owner_task": "M0.26",
+      "scope_status": "Finite plugin-remove package3variants4inputs, dual-config exact matches/derivedempty/requiredparser and scoped relatedcache/repeat proof; no wholecommand/profile/Rust acceptance."
     },
     {
       "id": "remaining:cli:plugin/update:param:target",
@@ -39805,8 +39816,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 953,
-    "missing_cases": 16,
+    "accepted_cases": 954,
+    "missing_cases": 15,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },

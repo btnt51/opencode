@@ -1,0 +1,823 @@
+{
+  "task": "M0.29.r04.plugin-remove-parameters",
+  "attempt": 1,
+  "accepted_v14": {
+    "path": "specs/rust-m0r1-plugin-v14-qualification.json",
+    "sha256": "98be718577d39a320d0885fece68977ddb0159fe36062ef0b8f0ccbb61be37a2",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "compressed_report": {
+    "path": "specs/evidence/rust-m0r1-plugin-v14/m0r1-plugin-runtime-v14-r2.report.json.gz",
+    "sha256": "f8d7e4f45692c67e03791962e3465468aa0e2d62e112a53c5b0afc26ce238c26",
+    "pointer": "",
+    "kind": "opaque_private_archive_identity"
+  },
+  "decoded_report_sha256": "812a6c657277993ed2758ffe2ebc92508ddc7c9a33822ff1acf59eefb3aec80f",
+  "decoded_report_bytes": 4563055,
+  "fixture": "R02 exact dual server/TUI configuration with target string/object and unrelated sentinel",
+  "binding": {
+    "configuredPluginTarget": "fixture-remove@1.0.0"
+  },
+  "valid": {
+    "id": "R02-01",
+    "pointer": "/cases/21/steps/0",
+    "argv": [
+      "plugin",
+      "remove",
+      "fixture-remove@1.0.0"
+    ],
+    "raw_row_qualification": "unproven",
+    "adjudication": "Raw producer marker unchanged; exact capture qualified by final outer v14 act/27tests/CLEAR.",
+    "stdout": {
+      "text": "Plugin \"fixture-remove@1.0.0\" removed from /sandbox/config/opencode.json, /sandbox/config/cli.json\n",
+      "bytes": 99,
+      "sha256": "b7af3096f39e94ca928ce0c4e52c68c7bc0e612aa7045759469bc1ef80929ab0"
+    },
+    "stderr": {
+      "text": "",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "output_limited": false,
+    "elapsed_ms": 6139,
+    "files": [
+      {
+        "path": "/sandbox/config/.opencode/opencode.json",
+        "before": {
+          "path": "/sandbox/config/.opencode/opencode.json",
+          "mode": null,
+          "sha256": null
+        },
+        "after": {
+          "path": "/sandbox/config/.opencode/opencode.json",
+          "mode": null,
+          "sha256": null
+        },
+        "unchanged": true
+      },
+      {
+        "path": "/sandbox/config/.opencode/opencode.jsonc",
+        "before": {
+          "path": "/sandbox/config/.opencode/opencode.jsonc",
+          "mode": null,
+          "sha256": null
+        },
+        "after": {
+          "path": "/sandbox/config/.opencode/opencode.jsonc",
+          "mode": null,
+          "sha256": null
+        },
+        "unchanged": true
+      },
+      {
+        "path": "/sandbox/config/cli.json",
+        "before": {
+          "path": "/sandbox/config/cli.json",
+          "mode": 384,
+          "sha256": "5949ed3431e8bcccb8fda5a096ae5d55a73bb5abb210ddd687eb419acf553653"
+        },
+        "after": {
+          "path": "/sandbox/config/cli.json",
+          "mode": 384,
+          "sha256": "d021803c0a2a126a169bbaa2d2af57bdcf6a142f3213ddff52a974f11739e5d6"
+        },
+        "unchanged": false,
+        "before_config": {
+          "text": "{// retained\n\"plugins\":[\"fixture-remove@1.0.0\",{\"package\":\"fixture-remove@1.0.0\"},\"fixture-other@1.0.0\"]}\n",
+          "json": {
+            "plugins": [
+              "fixture-remove@1.0.0",
+              {
+                "package": "fixture-remove@1.0.0"
+              },
+              "fixture-other@1.0.0"
+            ]
+          },
+          "bytes": 106,
+          "sha256": "5949ed3431e8bcccb8fda5a096ae5d55a73bb5abb210ddd687eb419acf553653"
+        },
+        "after_config": {
+          "text": "{// retained\n\"plugins\":[\n  \"fixture-other@1.0.0\"\n]}\n",
+          "json": {
+            "plugins": [
+              "fixture-other@1.0.0"
+            ]
+          },
+          "bytes": 52,
+          "sha256": "d021803c0a2a126a169bbaa2d2af57bdcf6a142f3213ddff52a974f11739e5d6"
+        },
+        "removed_exact_matches": 2,
+        "unrelated_retained": [
+          "fixture-other@1.0.0"
+        ],
+        "no_empty_matching_entries": true
+      },
+      {
+        "path": "/sandbox/config/opencode.json",
+        "before": {
+          "path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "3db6ba01374db1683b63818fb8e2c6e12af62a9ef25645a20ab74886ba7c5f6c"
+        },
+        "after": {
+          "path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "d021803c0a2a126a169bbaa2d2af57bdcf6a142f3213ddff52a974f11739e5d6"
+        },
+        "unchanged": false,
+        "before_config": {
+          "text": "{// retained\n\"plugins\":[\"fixture-remove@1.0.0\",{\"package\":\"fixture-remove@1.0.0\",\"options\":{\"kept\":true}},\"fixture-other@1.0.0\"]}\n",
+          "json": {
+            "plugins": [
+              "fixture-remove@1.0.0",
+              {
+                "package": "fixture-remove@1.0.0",
+                "options": {
+                  "kept": true
+                }
+              },
+              "fixture-other@1.0.0"
+            ]
+          },
+          "bytes": 130,
+          "sha256": "3db6ba01374db1683b63818fb8e2c6e12af62a9ef25645a20ab74886ba7c5f6c"
+        },
+        "after_config": {
+          "text": "{// retained\n\"plugins\":[\n  \"fixture-other@1.0.0\"\n]}\n",
+          "json": {
+            "plugins": [
+              "fixture-other@1.0.0"
+            ]
+          },
+          "bytes": 52,
+          "sha256": "d021803c0a2a126a169bbaa2d2af57bdcf6a142f3213ddff52a974f11739e5d6"
+        },
+        "removed_exact_matches": 2,
+        "unrelated_retained": [
+          "fixture-other@1.0.0"
+        ],
+        "no_empty_matching_entries": true
+      },
+      {
+        "path": "/sandbox/config/opencode.jsonc",
+        "before": {
+          "path": "/sandbox/config/opencode.jsonc",
+          "mode": null,
+          "sha256": null
+        },
+        "after": {
+          "path": "/sandbox/config/opencode.jsonc",
+          "mode": null,
+          "sha256": null
+        },
+        "unchanged": true
+      }
+    ],
+    "changed_files": [
+      "/sandbox/config/cli.json",
+      "/sandbox/config/opencode.json"
+    ],
+    "unchanged_other_paths": 3,
+    "no_empty_matching_entries": true
+  },
+  "related": [
+    {
+      "kind": "absent_target",
+      "id": "R01-01",
+      "pointer": "/cases/20/steps/0",
+      "argv": [
+        "plugin",
+        "remove",
+        "fixture-absent@1.0.0"
+      ],
+      "stdout": {
+        "text": "Plugin \"fixture-absent@1.0.0\" is not configured\n",
+        "bytes": 48,
+        "sha256": "e0945ee0ecba2bb1af123b585f6a40a7694541772726ae3c8e476963c3d3ac21"
+      },
+      "stderr": {
+        "text": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit": 0,
+      "raw_row_qualification": "unproven",
+      "before_files": [
+        {
+          "path": "/sandbox/config/.opencode/opencode.json",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/.opencode/opencode.jsonc",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/cli.json",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/opencode.json",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/opencode.jsonc",
+          "mode": null,
+          "sha256": null
+        }
+      ],
+      "after_files": [
+        {
+          "path": "/sandbox/config/.opencode/opencode.json",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/.opencode/opencode.jsonc",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/cli.json",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/opencode.json",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/opencode.jsonc",
+          "mode": null,
+          "sha256": null
+        }
+      ],
+      "scope": "Accepted separate fixture/epoch, not literal empty call or literal repeat of dual-file R02."
+    },
+    {
+      "kind": "repeat",
+      "id": "R03-02",
+      "pointer": "/cases/22/steps/1",
+      "argv": [
+        "plugin",
+        "remove",
+        "fixture-remove@1.0.0"
+      ],
+      "stdout": {
+        "text": "Plugin \"fixture-remove@1.0.0\" is not configured\n",
+        "bytes": 48,
+        "sha256": "f3a9ca3bede9e6516357f46dc620de39021adba875b89a653a262505f40ed4b8"
+      },
+      "stderr": {
+        "text": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit": 0,
+      "raw_row_qualification": "unproven",
+      "before_files": [
+        {
+          "path": "/sandbox/config/.opencode/opencode.json",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/.opencode/opencode.jsonc",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/cli.json",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "d021803c0a2a126a169bbaa2d2af57bdcf6a142f3213ddff52a974f11739e5d6"
+        },
+        {
+          "path": "/sandbox/config/opencode.jsonc",
+          "mode": null,
+          "sha256": null
+        }
+      ],
+      "after_files": [
+        {
+          "path": "/sandbox/config/.opencode/opencode.json",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/.opencode/opencode.jsonc",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/cli.json",
+          "mode": null,
+          "sha256": null
+        },
+        {
+          "path": "/sandbox/config/opencode.json",
+          "mode": 384,
+          "sha256": "d021803c0a2a126a169bbaa2d2af57bdcf6a142f3213ddff52a974f11739e5d6"
+        },
+        {
+          "path": "/sandbox/config/opencode.jsonc",
+          "mode": null,
+          "sha256": null
+        }
+      ],
+      "scope": "Accepted separate fixture/epoch, not literal empty call or literal repeat of dual-file R02."
+    }
+  ],
+  "remote": {
+    "acceptance": {
+      "path": "specs/rust-m0r1-plugin-remote-qualification.json",
+      "sha256": "b2fe26aa7df54f4f63dae61f740bc9afd8361ed21f013724963e8d6e80bbda2f",
+      "pointer": "",
+      "kind": "identity"
+    },
+    "report": {
+      "path": "specs/evidence/rust-m0r1-plugin-remote/report.json",
+      "sha256": "6ed39e84471beb9cd510c91dd6bc3f38711f61e61196555d1469c3d90e0849ba",
+      "pointer": "",
+      "kind": "opaque_private_report_identity"
+    },
+    "cases": [
+      {
+        "id": "R09",
+        "pointer": "/captures/8",
+        "argv": [
+          "plugin",
+          "remove",
+          "m0r1-remote-plugin@^1.0.0"
+        ],
+        "stdout": {
+          "text": "Plugin \"m0r1-remote-plugin@^1.0.0\" removed from /sandbox/config/opencode.json\n",
+          "bytes": 78,
+          "sha256": "7dfd8b920d02a87840c104d9ec83bf2291f232a0a53f1168f3b87dea8de2b2f0"
+        },
+        "stderr": {
+          "text": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": 0,
+        "reaped": true,
+        "timed_out": false,
+        "before": {
+          "configuration": [
+            {
+              "path": "/sandbox/config/opencode.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "ac44f0cbd1507a35e5d9c55b5e199b05aad08b33f071077f95668924a905755b"
+            },
+            {
+              "path": "/sandbox/config/service-local.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "1a67498b0d4edca1941d066f05b2c98d4209b4dbdc66f56d6970dffc49112817"
+            },
+            {
+              "path": "/sandbox/config/fixture.gitconfig",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "/home/btnt51/.npmrc",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "1c045300fbce24e0a715dbba43b94894e97f655f4632d95700b5b6b5b3f925d0"
+            }
+          ],
+          "sentinel_files": [
+            {
+              "path": "/sandbox/fixtures/j/package.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "7174768a48e264f36b4843ebf4821d69394b5ca3fe3fe2438d1d3ebaa762425f"
+            },
+            {
+              "path": "/sandbox/fixtures/j/server.js",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "67d5956a2bcf29a081e2f75e1c9f4565f71db33f93396d5d885ad3607b03f18e"
+            }
+          ],
+          "markers": [
+            {
+              "path": "/sandbox/markers/j.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "503bdf6c80d106228fed445b96ca5f996d2386628f0705d852781e02b2d3b24c"
+            },
+            {
+              "path": "/sandbox/markers/registry.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "4496ad369a3b25a41f0a8daee4789736e77364e1ae37b6a52280fadd2624f377"
+            }
+          ],
+          "installed": [
+            {
+              "target": "m0r1-remote-plugin@^1.0.0",
+              "version": "1.1.0",
+              "package_version": "1.1.0",
+              "active_generation_path": "/sandbox/xdg/cache/opencode/npm/m0r1-remote-plugin@^1.0.0/1794535471739",
+              "files": [
+                {
+                  "path": "package.json",
+                  "present": true,
+                  "type": "file",
+                  "mode": 384,
+                  "sha256": "2fb445f3d28ab12d3f8085d309349bbfa64fda3b9f5622920451f6aa73b180bf"
+                },
+                {
+                  "path": "server.js",
+                  "present": true,
+                  "type": "file",
+                  "mode": 384,
+                  "sha256": "7b32fa71d48e949653041e62603bb852213487d52c40899c27de6ce0ad47187f"
+                }
+              ]
+            }
+          ],
+          "inventory_operation_id": "R-http-0016"
+        },
+        "after": {
+          "configuration": [
+            {
+              "path": "/sandbox/config/opencode.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "4aae269c411df9992a262dde47bf710c3cb729c307cf4d7815bbf7f7a693508f"
+            },
+            {
+              "path": "/sandbox/config/service-local.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "1a67498b0d4edca1941d066f05b2c98d4209b4dbdc66f56d6970dffc49112817"
+            },
+            {
+              "path": "/sandbox/config/fixture.gitconfig",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "/home/btnt51/.npmrc",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "1c045300fbce24e0a715dbba43b94894e97f655f4632d95700b5b6b5b3f925d0"
+            }
+          ],
+          "sentinel_files": [
+            {
+              "path": "/sandbox/fixtures/j/package.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "7174768a48e264f36b4843ebf4821d69394b5ca3fe3fe2438d1d3ebaa762425f"
+            },
+            {
+              "path": "/sandbox/fixtures/j/server.js",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "67d5956a2bcf29a081e2f75e1c9f4565f71db33f93396d5d885ad3607b03f18e"
+            }
+          ],
+          "markers": [
+            {
+              "path": "/sandbox/markers/j.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "503bdf6c80d106228fed445b96ca5f996d2386628f0705d852781e02b2d3b24c"
+            },
+            {
+              "path": "/sandbox/markers/registry.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "4496ad369a3b25a41f0a8daee4789736e77364e1ae37b6a52280fadd2624f377"
+            }
+          ],
+          "installed": [
+            {
+              "target": "m0r1-remote-plugin@^1.0.0",
+              "version": "1.1.0",
+              "package_version": "1.1.0",
+              "active_generation_path": "/sandbox/xdg/cache/opencode/npm/m0r1-remote-plugin@^1.0.0/1794535471739",
+              "files": [
+                {
+                  "path": "package.json",
+                  "present": true,
+                  "type": "file",
+                  "mode": 384,
+                  "sha256": "2fb445f3d28ab12d3f8085d309349bbfa64fda3b9f5622920451f6aa73b180bf"
+                },
+                {
+                  "path": "server.js",
+                  "present": true,
+                  "type": "file",
+                  "mode": 384,
+                  "sha256": "7b32fa71d48e949653041e62603bb852213487d52c40899c27de6ce0ad47187f"
+                }
+              ]
+            }
+          ],
+          "inventory_operation_id": "R-http-0019"
+        },
+        "configuration": {
+          "before_json": {
+            "plugins": [
+              "/sandbox/fixtures/j",
+              "m0r1-remote-plugin@^1.0.0"
+            ]
+          },
+          "after_json": {
+            "plugins": [
+              "/sandbox/fixtures/j"
+            ]
+          }
+        },
+        "preserved_categories": {
+          "configuration": false,
+          "sentinel_files": true,
+          "markers": true,
+          "installed": true
+        },
+        "scope": "Related actual installed remote registry package1.1.0, different from bound dual-config fixture. Inventory absence follows separate explicit reload/readback, not implicit cache purge or immediate daemon unload."
+      },
+      {
+        "id": "R10",
+        "pointer": "/captures/9",
+        "argv": [
+          "plugin",
+          "remove",
+          "m0r1-remote-plugin@^1.0.0"
+        ],
+        "stdout": {
+          "text": "Plugin \"m0r1-remote-plugin@^1.0.0\" is not configured\n",
+          "bytes": 53,
+          "sha256": "d1fa52eca7793b79c8b06d3ebe2cec36fe9cb3bcce931230b381162bd747fde5"
+        },
+        "stderr": {
+          "text": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": 0,
+        "reaped": true,
+        "timed_out": false,
+        "before": {
+          "configuration": [
+            {
+              "path": "/sandbox/config/opencode.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "4aae269c411df9992a262dde47bf710c3cb729c307cf4d7815bbf7f7a693508f"
+            },
+            {
+              "path": "/sandbox/config/service-local.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "1a67498b0d4edca1941d066f05b2c98d4209b4dbdc66f56d6970dffc49112817"
+            },
+            {
+              "path": "/sandbox/config/fixture.gitconfig",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "/home/btnt51/.npmrc",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "1c045300fbce24e0a715dbba43b94894e97f655f4632d95700b5b6b5b3f925d0"
+            }
+          ],
+          "sentinel_files": [
+            {
+              "path": "/sandbox/fixtures/j/package.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "7174768a48e264f36b4843ebf4821d69394b5ca3fe3fe2438d1d3ebaa762425f"
+            },
+            {
+              "path": "/sandbox/fixtures/j/server.js",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "67d5956a2bcf29a081e2f75e1c9f4565f71db33f93396d5d885ad3607b03f18e"
+            }
+          ],
+          "markers": [
+            {
+              "path": "/sandbox/markers/j.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "503bdf6c80d106228fed445b96ca5f996d2386628f0705d852781e02b2d3b24c"
+            },
+            {
+              "path": "/sandbox/markers/registry.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "4496ad369a3b25a41f0a8daee4789736e77364e1ae37b6a52280fadd2624f377"
+            }
+          ],
+          "installed": [
+            {
+              "target": "m0r1-remote-plugin@^1.0.0",
+              "version": "1.1.0",
+              "package_version": "1.1.0",
+              "active_generation_path": "/sandbox/xdg/cache/opencode/npm/m0r1-remote-plugin@^1.0.0/1794535471739",
+              "files": [
+                {
+                  "path": "package.json",
+                  "present": true,
+                  "type": "file",
+                  "mode": 384,
+                  "sha256": "2fb445f3d28ab12d3f8085d309349bbfa64fda3b9f5622920451f6aa73b180bf"
+                },
+                {
+                  "path": "server.js",
+                  "present": true,
+                  "type": "file",
+                  "mode": 384,
+                  "sha256": "7b32fa71d48e949653041e62603bb852213487d52c40899c27de6ce0ad47187f"
+                }
+              ]
+            }
+          ],
+          "inventory_operation_id": "R-http-0019"
+        },
+        "after": {
+          "configuration": [
+            {
+              "path": "/sandbox/config/opencode.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "4aae269c411df9992a262dde47bf710c3cb729c307cf4d7815bbf7f7a693508f"
+            },
+            {
+              "path": "/sandbox/config/service-local.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "1a67498b0d4edca1941d066f05b2c98d4209b4dbdc66f56d6970dffc49112817"
+            },
+            {
+              "path": "/sandbox/config/fixture.gitconfig",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "/home/btnt51/.npmrc",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "1c045300fbce24e0a715dbba43b94894e97f655f4632d95700b5b6b5b3f925d0"
+            }
+          ],
+          "sentinel_files": [
+            {
+              "path": "/sandbox/fixtures/j/package.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "7174768a48e264f36b4843ebf4821d69394b5ca3fe3fe2438d1d3ebaa762425f"
+            },
+            {
+              "path": "/sandbox/fixtures/j/server.js",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "67d5956a2bcf29a081e2f75e1c9f4565f71db33f93396d5d885ad3607b03f18e"
+            }
+          ],
+          "markers": [
+            {
+              "path": "/sandbox/markers/j.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "503bdf6c80d106228fed445b96ca5f996d2386628f0705d852781e02b2d3b24c"
+            },
+            {
+              "path": "/sandbox/markers/registry.json",
+              "present": true,
+              "type": "file",
+              "mode": 384,
+              "sha256": "4496ad369a3b25a41f0a8daee4789736e77364e1ae37b6a52280fadd2624f377"
+            }
+          ],
+          "installed": [
+            {
+              "target": "m0r1-remote-plugin@^1.0.0",
+              "version": "1.1.0",
+              "package_version": "1.1.0",
+              "active_generation_path": "/sandbox/xdg/cache/opencode/npm/m0r1-remote-plugin@^1.0.0/1794535471739",
+              "files": [
+                {
+                  "path": "package.json",
+                  "present": true,
+                  "type": "file",
+                  "mode": 384,
+                  "sha256": "2fb445f3d28ab12d3f8085d309349bbfa64fda3b9f5622920451f6aa73b180bf"
+                },
+                {
+                  "path": "server.js",
+                  "present": true,
+                  "type": "file",
+                  "mode": 384,
+                  "sha256": "7b32fa71d48e949653041e62603bb852213487d52c40899c27de6ce0ad47187f"
+                }
+              ]
+            }
+          ],
+          "inventory_operation_id": "R-http-0021"
+        },
+        "configuration": {
+          "before_json": {
+            "plugins": [
+              "/sandbox/fixtures/j"
+            ]
+          },
+          "after_json": {
+            "plugins": [
+              "/sandbox/fixtures/j"
+            ]
+          }
+        },
+        "preserved_categories": {
+          "configuration": true,
+          "sentinel_files": true,
+          "markers": true,
+          "installed": true
+        },
+        "scope": "Related actual installed remote registry package1.1.0, different from bound dual-config fixture. Inventory absence follows separate explicit reload/readback, not implicit cache purge or immediate daemon unload."
+      }
+    ],
+    "accepted_removal_observation": "Config/inventory target absent after explicit reload; sentinel unchanged; installed cacheB/markerB retained; repeat config bytes unchanged"
+  },
+  "cleanup": {
+    "accepted_v14_audit": {
+      "pass": true,
+      "paths_absent": 3051,
+      "generations_absent": 355,
+      "independently_observed": 310,
+      "sampling_missed_auxiliary": 45,
+      "extra_generations_visible": 17,
+      "all_mandatory_mapping_generations_independently_observed": true,
+      "sampling_exhaustive": false
+    },
+    "accepted_remote": {
+      "mandatory_actors": 26,
+      "physical_process_checks": 70,
+      "namespace_paths_absent": 1180
+    },
+    "scope": "Accepted historical owned resources only; sampling nonexhaustive, no new OS audit."
+  },
+  "limits": [
+    "No new Original calls. Required-argument/empty semantics separated, empty source-derived with related absent target witness.",
+    "Dual selected configs remove all exact matching string/object.package entries; no npm normalization or installed-package uninstall.",
+    "Related repeat and installed-cache witnesses retain distinct fixtures/epochs; no universal no-write/network or automatic daemon unload claim.",
+    "No wholeCLI/profile/Rust/fullM0 acceptance."
+  ]
+}
