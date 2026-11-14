@@ -1,0 +1,90 @@
+{
+  "task": "M0.29.r04.uninstall-keep-data-parameters",
+  "attempt": 1,
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/historical-public1.json",
+    "sha256": "3bc15de1e591e2d2803bd308a65c791134ec1aea56b2dd5d7a39e7dd7dba5222",
+    "pointer": "",
+    "kind": "accepted_public_snapshots_reused_without_copying"
+  },
+  "accepted_qualification": {
+    "path": "specs/rust-m0r1-uninstall-qualification.json",
+    "sha256": "742a46f3bd9c4f8ce10114980df41bf0f5ae60a2da125872f3e51112dfe6085a",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "session_retention": {
+    "qualification": {
+      "path": "specs/rust-m0r1-uninstall-qualification.json",
+      "sha256": "742a46f3bd9c4f8ce10114980df41bf0f5ae60a2da125872f3e51112dfe6085a",
+      "pointer": "",
+      "kind": "identity"
+    },
+    "qualified_task": "M0.22",
+    "qualified_accepted": true,
+    "audit_facts": [
+      {
+        "reference": {
+          "path": "specs/rust-m0r1-uninstall-qualification.json",
+          "sha256": "742a46f3bd9c4f8ce10114980df41bf0f5ae60a2da125872f3e51112dfe6085a",
+          "pointer": "/independent_test/runtime_audit/complete_session_export_retained",
+          "kind": "accepted_historical_N_audit_fact"
+        },
+        "value": true
+      },
+      {
+        "reference": {
+          "path": "specs/rust-m0r1-uninstall-qualification.json",
+          "sha256": "742a46f3bd9c4f8ce10114980df41bf0f5ae60a2da125872f3e51112dfe6085a",
+          "pointer": "/capability_capture/audit/complete_session_export_retained",
+          "kind": "accepted_historical_N_audit_fact"
+        },
+        "value": true
+      }
+    ],
+    "observed_scope": "Complete public Session export equality after historical C04 restart with BOTH keep flags. Additional evidence independent of directory/marker snapshot comparison.",
+    "current_scope": "Data-only retention derived K independent keep branches + related C04 N, not literal new true-only restart; no whole Data tree or raw DB byte equality claim."
+  },
+  "fixture_correspondence": {
+    "reference": {
+      "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/historical-public1.json",
+      "sha256": "3bc15de1e591e2d2803bd308a65c791134ec1aea56b2dd5d7a39e7dd7dba5222",
+      "pointer": "/fixture_correspondence",
+      "kind": "identity"
+    },
+    "classification": "K_C05_before_correspondence",
+    "compiled_version": "A9.8.7",
+    "method": "curl",
+    "platform": "Linux",
+    "shell_PATH_already_clean": true,
+    "sibling_binary_absent": true,
+    "owned_live_service": true
+  },
+  "stdout_templates": {
+    "false": {
+      "text": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Data\n│\n◇  Removed Cache\n│\n◇  Removed Config\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+      "classification": "accepted_C05_normalized_oracle",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/historical-public1.json",
+        "sha256": "3bc15de1e591e2d2803bd308a65c791134ec1aea56b2dd5d7a39e7dd7dba5222",
+        "pointer": "/stdout_templates/false",
+        "kind": "identity"
+      }
+    },
+    "true": {
+      "text": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode (keeping)\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Cache\n│\n◇  Removed Config\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+      "classification": "derived_K_Data_skip_from_C05_not_literal_true_only_capture",
+      "basis": [
+        "KDataSkip",
+        "C04DataRetentionOnly",
+        "C05ConfigRemoval"
+      ],
+      "raw_recovery_claimed": false
+    }
+  },
+  "limits": [
+    "C04 kept both Data and Config; current true-only joint outcome derived, not observed exact argv.",
+    "Snapshots show directory/marker retention; Session export audit distinct, no whole-tree bytes claim.",
+    "C05-before cleanShell curl/Linux fixture; binary retained/manualrm not executed; private typed witnesses remain opaque."
+  ]
+}
