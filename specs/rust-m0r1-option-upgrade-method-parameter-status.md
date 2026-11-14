@@ -1,9 +1,9 @@
-# M0.29 — upgrade method: npm/Bun, pnpm/Yarn и VP; весь параметр открыт
+# M0.29 — upgrade method: все менеджеры проверены; полная сверка открыта
 
 Сохранён полный scope: один параметр, пять вариантов, 11 входов, 55 измерений;
 offeredVersion = 9.8.8. Матрица остаётся 965 принятых / 4 открытых / 969;
-M0 — 28/65, M0.29 partial. Активная попытка 6/14: прежние npm/Bun и pnpm/Yarn
-результаты сохранены; VP6 прошёл публичную проверку, полный method открыт.
+M0 — 28/65, M0.29 partial. Активная публикация9/14 переиспользует Brew capture7;
+все прежние partial receipts сохранены. Полная11input method-сверка ещё открыта.
 
 На capture3 выполнены два genuine target и четыре supporting version probes:
 
@@ -92,6 +92,43 @@ fallback. Public manual UPGM01–05: PASS. Final review — в
 [Подготовка6](evidence/rust-m0r1-option-upgrade-method-parameters/vp-preparation6.json),
 [наблюдения6](evidence/rust-m0r1-option-upgrade-method-parameters/vp-observations6.json).
 
+## Brew: capture7 / publication9
+
+Genuine Homebrew7.0.13 и portable Ruby4.0.9 запущены в owned custom prefix;
+штатные локальные tap/trust и supporting installA создали настоящие keg/receipt/bin.
+Source archive A/B содержит точные прежние compiled binaries. Binary-only formula
+использует обычный build environment и поддерживаемый skip_clean, без fake compiler,
+ELF patching, fabricated receipts или host-global installation.
+
+Homebrew требует core metadata для compiler lookup. Authentic catalog из
+https://github.com/Homebrew/homebrew-core закреплён commit
+`da91c77268991e6903630377506a90e5c28e5d11`, tree
+`3c4d8b25c6ca0a0ceb9a875e34e94ee155654666`. Зарегистрированный genuine Core из
+owned local mirror совпал поHEAD/tree и8731regular formula files. Cellar до/после
+содержит только opencode-fixture; Core packages не устанавливались. Runtime
+upstream/network/API/analytics/sudo отключены; archives читались по owned file URLs.
+Это custom-prefix fixture, не заявление Tier1 или OS sandbox guarantee.
+
+Один frozen `upgrade 9.8.8 --method brew` завершился natural exit0 за10.28s.
+До target manager entry вернул9.8.7, после —9.8.8. Actual B hash, versioned keg,
+INSTALL_RECEIPT source/version/tap, выбранные opt/bin links подтверждены до nextCLI;
+subsequent probe/readback имеет свою фазу. Config/sentinel/shell/trust сохранены.
+Positive process samples показывают genuine Brew/Ruby; observed stderr сохранён,
+пустой канал заранее не предполагался.
+
+Всего37 прямых calls:1target,2versions,29supporting,5TLSpreflight; natural reap,
+workers nonrunning, owned root absent, no fallback. Shutdown K order и10s shared
+join budget связаны с существующим observed UTC enclosing window7.153223s:
+last-version start13:22:34.089096→operation completion13:22:41.242319. Это более
+широкий интервал с lastCLI/postchecks/shutdown/cleanup, не exact stop stopwatch;
+listener release не выдаётся за independent socket/rebind probe. Raw7 не изменён.
+
+Public UPGM01–05: PASS. Final review — в
+[partial receipt Brew](evidence/rust-m0r1-option-upgrade-method-parameters/brew-qualification9.json).
+[Подготовка7](evidence/rust-m0r1-option-upgrade-method-parameters/brew-preparation7.json),
+[наблюдения7](evidence/rust-m0r1-option-upgrade-method-parameters/brew-observations7.json),
+[shutdown evidence9](evidence/rust-m0r1-option-upgrade-method-parameters/brew-shutdown-evidence9.json).
+
 ## Сохранённые неуспешные попытки
 
 1. Target npm exit1 до manager execution: TLS connection error. Старый сертификат
@@ -116,8 +153,17 @@ fallback. Public manual UPGM01–05: PASS. Final review — в
    Observer сохранил промежуточный /usr/bin/env и исключил PID из дальнейших
    наблюдений, пропустив Node image для npm install. Первый failed check остановил
    проверку до post-upgrade version probe; cleanup выполнен. Raw5 сохранён.
-6. Root recheck исправил только ключ дедупликации samples на PID/executable/argv;
-   свежий capture6 завершил прежний контракт. Raw4/5 не исправлены задним числом.
+6. Root recheck исправил дедупликацию PID/executable/argv; VP6 прошёл и принят.
+   Затем Brew bootstrapA потребовал отсутствующий Core catalog, попытался external
+   clone, получил CONNECT502 и остановился до Original calls. Raw6 сохранён.
+7. Core catalog подготовлен подлинным localmirror; Brew runtime7 прошёл. Public
+   reader ошибочно объявил target/version_after отсутствующими по усечённому выводу.
+   Отрицательный gate учтён; в raw7 все три records присутствуют, данные не переписаны.
+8. Адресное чтение подтвердило UPGM01–04. Shutdown10s оставался unverified без
+   отдельного elapsed поля; gate сохранён как failed publication.
+9. Documentary supplement использует существующие UTC endpoints и K source order;
+   affected public gate PASS и независимое ревью CLEAR; Brew partial принят.
+   Original повторно не запускался; полная method-сверка остаётся открытой.
 
 Независимая manual public validation v1.5: PASS для ограниченного npm/Bun scope.
 Final integration review указан в [partial receipt](evidence/rust-m0r1-option-upgrade-method-parameters/npm-bun-qualification4.json).
@@ -131,7 +177,7 @@ Final integration review указан в [partial receipt](evidence/rust-m0r1-op
 - [Public tester brief v1.5](rust-m0r1-option-upgrade-method-parameter-validation-brief.md).
 - [Постоянный счётчик](rust-task-attempts.json).
 
-Следующее: genuine owned fixture и runtime для brew; затем
+Следующее: полная11input method-сверка, включая
 сопоставление omitted/curl/invalid/alias с принятыми актами и pinned parser по
 каждому frozen ID. После полной method-приёмки остаются два профиля и completeness
 M0.29. Весь method-record и M0 этим частичным результатом не закрываются.
