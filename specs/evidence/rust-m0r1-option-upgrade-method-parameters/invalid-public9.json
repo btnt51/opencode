@@ -1,0 +1,79 @@
+{
+  "task": "M0.29.r04.upgrade-method-parameters",
+  "attempt": 9,
+  "kind": "N: unchanged accepted related CLI observation, not frozen __invalid__ execution",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "source": {
+    "path": "specs/rust-m0l-phase2-qualification.json",
+    "sha256": "42faa1c59fbae919054b66949990241667803160755b53bc4e92733a394e8483",
+    "bytes": 191550
+  },
+  "source_observation_pointer": "/capture_observation/cases/9",
+  "source_judgment_pointer": "/results/9",
+  "source_status": "accepted",
+  "observed": {
+    "id": "upgrade-invalid-method",
+    "argv": [
+      "upgrade",
+      "--method",
+      "m0l-invalid"
+    ],
+    "qualification": "unproven",
+    "stdout_base64": "REVTQ1JJUFRJT04KICBVcGdyYWRlIE9wZW5Db2RlIHRvIHRoZSBsYXRlc3Qgb3IgYSBzcGVjaWZpYyB2ZXJzaW9uCgpVU0FHRQogIG9wZW5jb2RlIHVwZ3JhZGUgW2ZsYWdzXSBbPHRhcmdldD5dCgpBUkdVTUVOVFMKICB0YXJnZXQgc3RyaW5nICAgIFZlcnNpb24gdG8gdXBncmFkZSB0byAod2l0aCBvciB3aXRob3V0IGEgbGVhZGluZyB2KSAob3B0aW9uYWwpCgpGTEFHUwogIC0tbWV0aG9kLCAtbSBjaG9pY2UgICAgSW5zdGFsbGF0aW9uIG1ldGhvZCB0byB1c2UgKGNob2ljZXM6IGN1cmwsIG5wbSwgcG5wbSwgYnVuLCB5YXJuLCB2cCwgYnJldykKCkdMT0JBTCBGTEFHUwogIC0taGVscCwgLWggICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgU2hvdyBoZWxwIGluZm9ybWF0aW9uCiAgLS12ZXJzaW9uLCAtdiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTaG93IHZlcnNpb24gaW5mb3JtYXRpb24KICAtLXdpemFyZCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFN0YXJ0IHdpemFyZCBtb2RlIGZvciBhIGNvbW1hbmQKICAtLWNvbXBsZXRpb25zIDxiYXNofHpzaHxmaXNofHNoPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFByaW50IHNoZWxsIGNvbXBsZXRpb24gc2NyaXB0IChjaG9pY2VzOiBiYXNoLCB6c2gsIGZpc2gsIHNoKQogIC0tbG9nLWxldmVsIDxhbGx8dHJhY2V8ZGVidWd8aW5mb3x3YXJufHdhcm5pbmd8ZXJyb3J8ZmF0YWx8bm9uZT4gICAgU2V0cyB0aGUgbWluaW11bSBsb2cgbGV2ZWwgKGNob2ljZXM6IGFsbCwgdHJhY2UsIGRlYnVnLCBpbmZvLCB3YXJuLCB3YXJuaW5nLCBlcnJvciwgZmF0YWwsIG5vbmUpCiAgLS1wcmludC1sb2dzICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBQcmludCBsb2dzIHRvIHN0ZGVyciAoc2VydmVyIGxvZ3MgcmVxdWlyZSAtLXN0YW5kYWxvbmUpCg==",
+    "stderr_base64": "CkVSUk9SCiAgSW52YWxpZCB2YWx1ZSBmb3IgZmxhZyAtLW1ldGhvZDogIm0wbC1pbnZhbGlkIi4gRXhwZWN0ZWQ6ICJjdXJsIiB8ICJucG0iIHwgInBucG0iIHwgImJ1biIgfCAieWFybiIgfCAidnAiIHwgImJyZXciCg==",
+    "exit_code": 1,
+    "signal": null,
+    "timed_out": false,
+    "output_limited": false,
+    "elapsed_ms": 5344
+  },
+  "accepted_judgment": {
+    "id": "upgrade-invalid-method",
+    "argv": [
+      "upgrade",
+      "--method",
+      "m0l-invalid"
+    ],
+    "declaration_owner": "cli:upgrade",
+    "current_owner": "CLI",
+    "target_owner": "Rust CLI",
+    "migration_stage": "M6",
+    "adjudication_passed": true,
+    "reference_qualified": true,
+    "rust_counterpart_qualified": false,
+    "criteria_passed": {
+      "exit_code": 1,
+      "stdout_all": [],
+      "stdout_regex": [],
+      "stdout_forbidden": [],
+      "stderr_heading": true,
+      "diagnostic_groups": [
+        [
+          "invalid value for flag",
+          "--method",
+          "\"m0l-invalid\"",
+          "curl",
+          "npm",
+          "pnpm",
+          "bun",
+          "yarn",
+          "vp",
+          "brew"
+        ]
+      ],
+      "usage_path": [
+        "opencode",
+        "upgrade"
+      ],
+      "usage": "opencode upgrade [flags] [<target>]"
+    },
+    "discrepancies": []
+  },
+  "decoded_stdout": "DESCRIPTION\n  Upgrade OpenCode to the latest or a specific version\n\nUSAGE\n  opencode upgrade [flags] [<target>]\n\nARGUMENTS\n  target string    Version to upgrade to (with or without a leading v) (optional)\n\nFLAGS\n  --method, -m choice    Installation method to use (choices: curl, npm, pnpm, bun, yarn, vp, brew)\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n  --print-logs                                                        Print logs to stderr (server logs require --standalone)\n",
+  "decoded_stderr": "\nERROR\n  Invalid value for flag --method: \"m0l-invalid\". Expected: \"curl\" | \"npm\" | \"pnpm\" | \"bun\" | \"yarn\" | \"vp\" | \"brew\"\n",
+  "limits": [
+    "Raw historical qualification flag remains unproven; the later accepted adjudication establishes reference qualification.",
+    "Actual argv omits target and uses m0l-invalid. Added valid target9.8.8 and changed invalid token are K parser applicability, not a literal capture.",
+    "No filesystem/network/manager-inactivity observation is supplied by this parser case."
+  ]
+}

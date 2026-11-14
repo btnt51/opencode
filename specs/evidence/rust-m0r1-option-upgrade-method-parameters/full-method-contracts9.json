@@ -1,0 +1,2372 @@
+{
+  "task": "M0.29.r04.upgrade-method-parameters",
+  "attempt": 9,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "kind": "Full frozen-method documentary reference reconciliation; no new application execution",
+  "status": "pending_public_validation_and_final_review",
+  "accepted": false,
+  "scope": {
+    "parameter_records": 1,
+    "variants": 5,
+    "input_cases": 11,
+    "dimensions": 55,
+    "offeredVersion": "9.8.8",
+    "new_original_invocations": 0
+  },
+  "method_contract": {
+    "optional": true,
+    "type": "choice",
+    "aliases": [
+      "m"
+    ],
+    "choices": [
+      "curl",
+      "npm",
+      "pnpm",
+      "bun",
+      "yarn",
+      "vp",
+      "brew"
+    ],
+    "declared_default": {
+      "kind": "none"
+    },
+    "evidence_kind": "K: pinned CLI declaration and parser contract, not runtime default observation",
+    "source": {
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "path": "packages/cli/src/commands/commands.ts",
+      "lines": "68-72",
+      "symbol": "upgrade.method"
+    }
+  },
+  "artifacts": {
+    "contract": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/contract-card9.json",
+      "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+      "bytes": 5450
+    },
+    "invalid": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/invalid-public9.json",
+      "sha256": "75f44c7a07d39121bb016ce2e50c5de4dfdb45d3ec4b110dc9da091ad228266f",
+      "bytes": 5019
+    },
+    "curl": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public3.json",
+      "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+      "bytes": 32238
+    },
+    "curl_receipt": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/final-receipt5.json",
+      "sha256": "576e09f83281bbf69f9dfab93b440aae17cea217234ff80eabee0db9ec77534c",
+      "bytes": 2577
+    },
+    "upgrade_receipt": {
+      "path": "specs/rust-m0r1-upgrade-qualification.json",
+      "sha256": "a39bd3c2d96a6298745f8b17a34c7c04e260bdabdab2b8884197b40a4ce682aa",
+      "bytes": 8472
+    },
+    "npm_bun": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/npm-bun-observations3.json",
+      "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+      "bytes": 63858
+    },
+    "npm_bun_receipt": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/npm-bun-qualification4.json",
+      "sha256": "dcd9a05172aed68a79c3ce9df51cec3ed0048014e91b8d613e6b1918883c7857",
+      "bytes": 2274
+    },
+    "pnpm_yarn": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/pnpm-yarn-observations4.json",
+      "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+      "bytes": 80006
+    },
+    "pnpm_yarn_receipt": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/pnpm-yarn-qualification4.json",
+      "sha256": "6d6a83e648d2fe47861774c592f7308a4d91f142cce3363d9f016b58bba492ad",
+      "bytes": 2048
+    },
+    "vp": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/vp-observations6.json",
+      "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+      "bytes": 89043
+    },
+    "vp_receipt": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/vp-qualification6.json",
+      "sha256": "44008e5e2fd047312c515a9cbadf7db0ee33b793c3db924c43bcc5776c779da3",
+      "bytes": 1993
+    },
+    "brew": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/brew-observations7.json",
+      "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+      "bytes": 293518
+    },
+    "brew_receipt": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/brew-qualification9.json",
+      "sha256": "a281973ee5594adfe6ea8c469f47ae2a8571742ea4ff3703d617e193413d8517",
+      "bytes": 2350
+    },
+    "brew_shutdown": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/brew-shutdown-evidence9.json",
+      "sha256": "275e5dd62785e77a43ddc9639265ca92b2448f8af38b06192a068ffbfa51a1ce",
+      "bytes": 3146
+    },
+    "npm_bun_preparation": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/npm-bun-preparation3.json",
+      "sha256": "03252b69b79d14ef2358c632ed72419242b7c72e1076b466c3fb05bc26d77852",
+      "bytes": 24433
+    },
+    "pnpm_yarn_preparation": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/pnpm-yarn-preparation4.json",
+      "sha256": "0cf0d1533503fc931e80811f9ed5c6e029efbeab89a9a92cb6f719c307ed768a",
+      "bytes": 29909
+    },
+    "vp_preparation": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/vp-preparation6.json",
+      "sha256": "fde20578f76b394b62328771c3d6c65ba3f6df72d667c4d47d92e11c469f6879",
+      "bytes": 26585
+    },
+    "brew_preparation": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/brew-preparation7.json",
+      "sha256": "f2c91f9e1683ae0d4be6a6956853ea8c04b251281a7afda8ef6d0c03c5c899f6",
+      "bytes": 22761
+    }
+  },
+  "case_contracts": [
+    {
+      "input_id": "remaining:cli:upgrade:param:method#variant-0:omitted",
+      "variant_id": "remaining:cli:upgrade:param:method#variant-0",
+      "frozen_argv": [
+        "upgrade",
+        {
+          "binding": "offeredVersion",
+          "type": "string"
+        }
+      ],
+      "resolved_argv": [
+        "upgrade",
+        "9.8.8"
+      ],
+      "selected_value": {
+        "kind": "selected",
+        "value": "curl"
+      },
+      "dimensions": {
+        "stdout": {
+          "expected_contract": {
+            "normalized_expected_text": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n◇  Upgrade complete\n│\n└  Done\n\n",
+            "actual_representation": "Opaque historical raw/normalized byte-count and SHA256 witnesses; not recovered raw text.",
+            "progress": "Terminal control/progress bytes are variable."
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/result/stdout",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/normalized_stdout_actual_witness",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/omitted",
+              "kind": "K:owned-layout autodetection"
+            }
+          ]
+        },
+        "stderr": {
+          "expected_contract": {
+            "expected": "Empty in the accepted curl fixture",
+            "actual_representation": {
+              "private_bytes": 0,
+              "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/result/stderr",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/omitted",
+              "kind": "K:owned-layout autodetection"
+            }
+          ]
+        },
+        "exit": {
+          "expected_contract": 0,
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/result",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/omitted",
+              "kind": "K:owned-layout autodetection"
+            }
+          ]
+        },
+        "value": {
+          "expected_contract": {
+            "method": "curl",
+            "target": "9.8.8"
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/method",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/selected_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/omitted",
+              "kind": "K:owned-layout autodetection"
+            }
+          ]
+        },
+        "effects": {
+          "expected_contract": "Accepted A9.8.7→exact B9.8.8 binary, regular shim; version probes and config/sentinel/shell preservation. Filesystem after supporting version probe, network before it. Reused suite cleanup only; no service/restart guarantee.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/binary_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/binary_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/shim_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/version_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/version_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/preserved_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/preserved_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/HTTP_observed",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/file_readback_phase",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/network_readback_phase",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/accepted_suite_cleanup",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/omitted",
+              "kind": "K:owned-layout autodetection"
+            }
+          ]
+        }
+      },
+      "reference_bindings": [
+        {
+          "artifact_id": "curl",
+          "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+          "pointer": "/cases/LATEST",
+          "kind": "N:reused",
+          "relation": "Related omitted-method detection only; argv upgrade has no explicit target; not identical target/HTTP evidence."
+        },
+        {
+          "artifact_id": "curl",
+          "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+          "pointer": "/cases/EXPLICIT",
+          "kind": "N:reused",
+          "relation": "Accepted EXPLICIT upgrade v9.8.8 --method curl; leading-v normalization derives frozen target9.8.8 applicability. Omitted method selects curl in this owned installation layout. LATEST is related autodetection evidence only; explicit target evidence remains EXPLICIT (4HTTP/1metadata), not LATEST (5HTTP/2metadata)."
+        }
+      ],
+      "limitations": [
+        "Frozen argv is qualified by stated K equivalence and accepted related N, not claimed as a new literal execution.",
+        "Historical curl file readbacks are after version-after, while network snapshot is before version-after.",
+        "Historical paths/streams may remain opaque typed witnesses; hashes are not plaintext.",
+        "Owned Linux arm64 synthetic release fixture; no service restart or wider platform claim."
+      ]
+    },
+    {
+      "input_id": "remaining:cli:upgrade:param:method#variant-1:valid",
+      "variant_id": "remaining:cli:upgrade:param:method#variant-1",
+      "frozen_argv": [
+        "upgrade",
+        {
+          "binding": "offeredVersion",
+          "type": "string"
+        },
+        "--method",
+        "curl"
+      ],
+      "resolved_argv": [
+        "upgrade",
+        "9.8.8",
+        "--method",
+        "curl"
+      ],
+      "selected_value": {
+        "kind": "selected",
+        "value": "curl"
+      },
+      "dimensions": {
+        "stdout": {
+          "expected_contract": {
+            "normalized_expected_text": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n◇  Upgrade complete\n│\n└  Done\n\n",
+            "actual_representation": "Opaque historical raw/normalized byte-count and SHA256 witnesses; not recovered raw text.",
+            "progress": "Terminal control/progress bytes are variable."
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/result/stdout",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/normalized_stdout_actual_witness",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            }
+          ]
+        },
+        "stderr": {
+          "expected_contract": {
+            "expected": "Empty in the accepted curl fixture",
+            "actual_representation": {
+              "private_bytes": 0,
+              "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/result/stderr",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            }
+          ]
+        },
+        "exit": {
+          "expected_contract": 0,
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/result",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            }
+          ]
+        },
+        "value": {
+          "expected_contract": {
+            "method": "curl",
+            "target": "9.8.8"
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/method",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/selected_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            }
+          ]
+        },
+        "effects": {
+          "expected_contract": "Accepted A9.8.7→exact B9.8.8 binary, regular shim; version probes and config/sentinel/shell preservation. Filesystem after supporting version probe, network before it. Reused suite cleanup only; no service/restart guarantee.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/binary_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/binary_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/shim_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/version_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/version_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/preserved_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/preserved_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/HTTP_observed",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/file_readback_phase",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/network_readback_phase",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/accepted_suite_cleanup",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            }
+          ]
+        }
+      },
+      "reference_bindings": [
+        {
+          "artifact_id": "curl",
+          "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+          "pointer": "/cases/EXPLICIT",
+          "kind": "N:reused",
+          "relation": "Accepted EXPLICIT upgrade v9.8.8 --method curl; leading-v normalization derives frozen target9.8.8 applicability."
+        }
+      ],
+      "limitations": [
+        "Frozen argv is qualified by stated K equivalence and accepted related N, not claimed as a new literal execution.",
+        "Historical curl file readbacks are after version-after, while network snapshot is before version-after.",
+        "Historical paths/streams may remain opaque typed witnesses; hashes are not plaintext.",
+        "Owned Linux arm64 synthetic release fixture; no service restart or wider platform claim."
+      ]
+    },
+    {
+      "input_id": "remaining:cli:upgrade:param:method#variant-2:choice-curl",
+      "variant_id": "remaining:cli:upgrade:param:method#variant-2",
+      "frozen_argv": [
+        "upgrade",
+        {
+          "binding": "offeredVersion",
+          "type": "string"
+        },
+        "--method",
+        "curl"
+      ],
+      "resolved_argv": [
+        "upgrade",
+        "9.8.8",
+        "--method",
+        "curl"
+      ],
+      "selected_value": {
+        "kind": "selected",
+        "value": "curl"
+      },
+      "dimensions": {
+        "stdout": {
+          "expected_contract": {
+            "normalized_expected_text": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n◇  Upgrade complete\n│\n└  Done\n\n",
+            "actual_representation": "Opaque historical raw/normalized byte-count and SHA256 witnesses; not recovered raw text.",
+            "progress": "Terminal control/progress bytes are variable."
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/result/stdout",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/normalized_stdout_actual_witness",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            }
+          ]
+        },
+        "stderr": {
+          "expected_contract": {
+            "expected": "Empty in the accepted curl fixture",
+            "actual_representation": {
+              "private_bytes": 0,
+              "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/result/stderr",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            }
+          ]
+        },
+        "exit": {
+          "expected_contract": 0,
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/result",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            }
+          ]
+        },
+        "value": {
+          "expected_contract": {
+            "method": "curl",
+            "target": "9.8.8"
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/method",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/selected_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            }
+          ]
+        },
+        "effects": {
+          "expected_contract": "Accepted A9.8.7→exact B9.8.8 binary, regular shim; version probes and config/sentinel/shell preservation. Filesystem after supporting version probe, network before it. Reused suite cleanup only; no service/restart guarantee.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/binary_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/binary_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/shim_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/version_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/version_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/preserved_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/preserved_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/HTTP_observed",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/file_readback_phase",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/network_readback_phase",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/accepted_suite_cleanup",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            }
+          ]
+        }
+      },
+      "reference_bindings": [
+        {
+          "artifact_id": "curl",
+          "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+          "pointer": "/cases/EXPLICIT",
+          "kind": "N:reused",
+          "relation": "Accepted EXPLICIT upgrade v9.8.8 --method curl; leading-v normalization derives frozen target9.8.8 applicability."
+        }
+      ],
+      "limitations": [
+        "Frozen argv is qualified by stated K equivalence and accepted related N, not claimed as a new literal execution.",
+        "Historical curl file readbacks are after version-after, while network snapshot is before version-after.",
+        "Historical paths/streams may remain opaque typed witnesses; hashes are not plaintext.",
+        "Owned Linux arm64 synthetic release fixture; no service restart or wider platform claim."
+      ]
+    },
+    {
+      "input_id": "remaining:cli:upgrade:param:method#variant-2:choice-npm",
+      "variant_id": "remaining:cli:upgrade:param:method#variant-2",
+      "frozen_argv": [
+        "upgrade",
+        {
+          "binding": "offeredVersion",
+          "type": "string"
+        },
+        "--method",
+        "npm"
+      ],
+      "resolved_argv": [
+        "upgrade",
+        "9.8.8",
+        "--method",
+        "npm"
+      ],
+      "selected_value": {
+        "kind": "selected",
+        "value": "npm"
+      },
+      "dimensions": {
+        "stdout": {
+          "expected_contract": "Successful output identifies method npm, From9.8.7→9.8.8, Upgrade complete and Done; retain actual stream/progress bytes.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/records/target/stdout",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/normalized_stdout",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "stderr": {
+          "expected_contract": "Retain actual manager-specific successful stderr; no universal empty-stderr oracle.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/records/target/stderr",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "exit": {
+          "expected_contract": 0,
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/records/target",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "value": {
+          "expected_contract": {
+            "method": "npm",
+            "target": "9.8.8"
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/records/target/argv",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/normalized_stdout",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "effects": {
+          "expected_contract": "Exact genuine A9.8.7→B9.8.8 binary/package/entry resolution through the genuine manager; before/after versions through entry, preservation before next CLI, separate postprobe readback, controlled resources and cleanup.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/before_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/after_target_before_next_CLI",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/records/version_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/records/version_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/process_observations",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/after_supporting_version_probe",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/network_before_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/network_after_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/fixture_stop",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/all_owned_direct_processes_reaped",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/owned_root_absent",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/npm/cleanup_actions",
+              "kind": "N:reused"
+            }
+          ]
+        }
+      },
+      "reference_bindings": [
+        {
+          "artifact_id": "npm_bun",
+          "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+          "pointer": "/cases/npm",
+          "kind": "N:reused",
+          "relation": "Exact frozen argv tail in genuine manager fixture; actual target separate from bootstrap/probes."
+        },
+        {
+          "artifact_id": "npm_bun_receipt",
+          "sha256": "dcd9a05172aed68a79c3ce9df51cec3ed0048014e91b8d613e6b1918883c7857",
+          "pointer": "/accepted",
+          "kind": "N:reused",
+          "relation": "Previously accepted scoped component, not full-method acceptance."
+        }
+      ],
+      "limitations": [
+        "Owned Linux arm64 fixture with synthetic catalog packaging genuine binaries; not a published upstream release.",
+        "Actual manager streams/readback shapes and entry types are method-specific; generated shims/wrappers are distinct from B.",
+        "Local completed-send bytes are not client-received bytes. Process samples are not exhaustive exec history.",
+        "No service/restart or wider-platform acceptance.",
+        "A package layout was seeded as preparation; no claim of an observed manager installation of A."
+      ]
+    },
+    {
+      "input_id": "remaining:cli:upgrade:param:method#variant-2:choice-pnpm",
+      "variant_id": "remaining:cli:upgrade:param:method#variant-2",
+      "frozen_argv": [
+        "upgrade",
+        {
+          "binding": "offeredVersion",
+          "type": "string"
+        },
+        "--method",
+        "pnpm"
+      ],
+      "resolved_argv": [
+        "upgrade",
+        "9.8.8",
+        "--method",
+        "pnpm"
+      ],
+      "selected_value": {
+        "kind": "selected",
+        "value": "pnpm"
+      },
+      "dimensions": {
+        "stdout": {
+          "expected_contract": "Successful output identifies method pnpm, From9.8.7→9.8.8, Upgrade complete and Done; retain actual stream/progress bytes.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/records/target/stdout",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/normalized_stdout",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "stderr": {
+          "expected_contract": "Retain actual manager-specific successful stderr; no universal empty-stderr oracle.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/records/target/stderr",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "exit": {
+          "expected_contract": 0,
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/records/target",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "value": {
+          "expected_contract": {
+            "method": "pnpm",
+            "target": "9.8.8"
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/records/target/argv",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/normalized_stdout",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "effects": {
+          "expected_contract": "Exact genuine A9.8.7→B9.8.8 binary/package/entry resolution through the genuine manager; before/after versions through entry, preservation before next CLI, separate postprobe readback, controlled resources and cleanup.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/before_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/after_target_before_next_CLI",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/records/version_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/records/version_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/process_observations",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/after_supporting_version_probe",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/network_before_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/network_after_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/fixture_stop",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/all_owned_direct_processes_reaped",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/owned_root_absent",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/pnpm/cleanup_actions",
+              "kind": "N:reused"
+            }
+          ]
+        }
+      },
+      "reference_bindings": [
+        {
+          "artifact_id": "pnpm_yarn",
+          "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+          "pointer": "/cases/pnpm",
+          "kind": "N:reused",
+          "relation": "Exact frozen argv tail in genuine manager fixture; actual target separate from bootstrap/probes."
+        },
+        {
+          "artifact_id": "pnpm_yarn_receipt",
+          "sha256": "6d6a83e648d2fe47861774c592f7308a4d91f142cce3363d9f016b58bba492ad",
+          "pointer": "/accepted",
+          "kind": "N:reused",
+          "relation": "Previously accepted scoped component, not full-method acceptance."
+        }
+      ],
+      "limitations": [
+        "Owned Linux arm64 fixture with synthetic catalog packaging genuine binaries; not a published upstream release.",
+        "Actual manager streams/readback shapes and entry types are method-specific; generated shims/wrappers are distinct from B.",
+        "Local completed-send bytes are not client-received bytes. Process samples are not exhaustive exec history.",
+        "No service/restart or wider-platform acceptance.",
+        "A package layout was seeded as preparation; no claim of an observed manager installation of A."
+      ]
+    },
+    {
+      "input_id": "remaining:cli:upgrade:param:method#variant-2:choice-bun",
+      "variant_id": "remaining:cli:upgrade:param:method#variant-2",
+      "frozen_argv": [
+        "upgrade",
+        {
+          "binding": "offeredVersion",
+          "type": "string"
+        },
+        "--method",
+        "bun"
+      ],
+      "resolved_argv": [
+        "upgrade",
+        "9.8.8",
+        "--method",
+        "bun"
+      ],
+      "selected_value": {
+        "kind": "selected",
+        "value": "bun"
+      },
+      "dimensions": {
+        "stdout": {
+          "expected_contract": "Successful output identifies method bun, From9.8.7→9.8.8, Upgrade complete and Done; retain actual stream/progress bytes.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/records/target/stdout",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/normalized_stdout",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "stderr": {
+          "expected_contract": "Retain actual manager-specific successful stderr; no universal empty-stderr oracle.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/records/target/stderr",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "exit": {
+          "expected_contract": 0,
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/records/target",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "value": {
+          "expected_contract": {
+            "method": "bun",
+            "target": "9.8.8"
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/records/target/argv",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/normalized_stdout",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "effects": {
+          "expected_contract": "Exact genuine A9.8.7→B9.8.8 binary/package/entry resolution through the genuine manager; before/after versions through entry, preservation before next CLI, separate postprobe readback, controlled resources and cleanup.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/before_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/after_target_before_next_CLI",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/records/version_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/records/version_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/process_observations",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/after_supporting_version_probe",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/network_before_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/network_after_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/fixture_stop",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/all_owned_direct_processes_reaped",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/owned_root_absent",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "npm_bun",
+              "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+              "pointer": "/cases/bun/cleanup_actions",
+              "kind": "N:reused"
+            }
+          ]
+        }
+      },
+      "reference_bindings": [
+        {
+          "artifact_id": "npm_bun",
+          "sha256": "e54d9ad03c95039c274212604e246e88ad42a96a0d7b52d6dbd203ea5be332e9",
+          "pointer": "/cases/bun",
+          "kind": "N:reused",
+          "relation": "Exact frozen argv tail in genuine manager fixture; actual target separate from bootstrap/probes."
+        },
+        {
+          "artifact_id": "npm_bun_receipt",
+          "sha256": "dcd9a05172aed68a79c3ce9df51cec3ed0048014e91b8d613e6b1918883c7857",
+          "pointer": "/accepted",
+          "kind": "N:reused",
+          "relation": "Previously accepted scoped component, not full-method acceptance."
+        }
+      ],
+      "limitations": [
+        "Owned Linux arm64 fixture with synthetic catalog packaging genuine binaries; not a published upstream release.",
+        "Actual manager streams/readback shapes and entry types are method-specific; generated shims/wrappers are distinct from B.",
+        "Local completed-send bytes are not client-received bytes. Process samples are not exhaustive exec history.",
+        "No service/restart or wider-platform acceptance.",
+        "A package layout was seeded as preparation; no claim of an observed manager installation of A."
+      ]
+    },
+    {
+      "input_id": "remaining:cli:upgrade:param:method#variant-2:choice-yarn",
+      "variant_id": "remaining:cli:upgrade:param:method#variant-2",
+      "frozen_argv": [
+        "upgrade",
+        {
+          "binding": "offeredVersion",
+          "type": "string"
+        },
+        "--method",
+        "yarn"
+      ],
+      "resolved_argv": [
+        "upgrade",
+        "9.8.8",
+        "--method",
+        "yarn"
+      ],
+      "selected_value": {
+        "kind": "selected",
+        "value": "yarn"
+      },
+      "dimensions": {
+        "stdout": {
+          "expected_contract": "Successful output identifies method yarn, From9.8.7→9.8.8, Upgrade complete and Done; retain actual stream/progress bytes.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/records/target/stdout",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/normalized_stdout",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "stderr": {
+          "expected_contract": "Retain actual manager-specific successful stderr; no universal empty-stderr oracle.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/records/target/stderr",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "exit": {
+          "expected_contract": 0,
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/records/target",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "value": {
+          "expected_contract": {
+            "method": "yarn",
+            "target": "9.8.8"
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/records/target/argv",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/normalized_stdout",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "effects": {
+          "expected_contract": "Exact genuine A9.8.7→B9.8.8 binary/package/entry resolution through the genuine manager; before/after versions through entry, preservation before next CLI, separate postprobe readback, controlled resources and cleanup.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/before_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/after_target_before_next_CLI",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/records/version_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/records/version_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/process_observations",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/after_supporting_version_probe",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/network_before_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/network_after_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/fixture_stop",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/all_owned_direct_processes_reaped",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/owned_root_absent",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "pnpm_yarn",
+              "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+              "pointer": "/cases/yarn/cleanup_actions",
+              "kind": "N:reused"
+            }
+          ]
+        }
+      },
+      "reference_bindings": [
+        {
+          "artifact_id": "pnpm_yarn",
+          "sha256": "ad23ffe3baa522e97234fdd1117898fdf5f9ff134e96be5cee0616cf2eec771e",
+          "pointer": "/cases/yarn",
+          "kind": "N:reused",
+          "relation": "Exact frozen argv tail in genuine manager fixture; actual target separate from bootstrap/probes."
+        },
+        {
+          "artifact_id": "pnpm_yarn_receipt",
+          "sha256": "6d6a83e648d2fe47861774c592f7308a4d91f142cce3363d9f016b58bba492ad",
+          "pointer": "/accepted",
+          "kind": "N:reused",
+          "relation": "Previously accepted scoped component, not full-method acceptance."
+        }
+      ],
+      "limitations": [
+        "Owned Linux arm64 fixture with synthetic catalog packaging genuine binaries; not a published upstream release.",
+        "Actual manager streams/readback shapes and entry types are method-specific; generated shims/wrappers are distinct from B.",
+        "Local completed-send bytes are not client-received bytes. Process samples are not exhaustive exec history.",
+        "No service/restart or wider-platform acceptance.",
+        "A package layout was seeded as preparation; no claim of an observed manager installation of A."
+      ]
+    },
+    {
+      "input_id": "remaining:cli:upgrade:param:method#variant-2:choice-vp",
+      "variant_id": "remaining:cli:upgrade:param:method#variant-2",
+      "frozen_argv": [
+        "upgrade",
+        {
+          "binding": "offeredVersion",
+          "type": "string"
+        },
+        "--method",
+        "vp"
+      ],
+      "resolved_argv": [
+        "upgrade",
+        "9.8.8",
+        "--method",
+        "vp"
+      ],
+      "selected_value": {
+        "kind": "selected",
+        "value": "vp"
+      },
+      "dimensions": {
+        "stdout": {
+          "expected_contract": "Successful output identifies method vp, From9.8.7→9.8.8, Upgrade complete and Done; retain actual stream/progress bytes.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/records/target/stdout",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/normalized_stdout",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "stderr": {
+          "expected_contract": "Retain actual manager-specific successful stderr; no universal empty-stderr oracle.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/records/target/stderr",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "exit": {
+          "expected_contract": 0,
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/records/target",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "value": {
+          "expected_contract": {
+            "method": "vp",
+            "target": "9.8.8"
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/records/target/argv",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/normalized_stdout",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "effects": {
+          "expected_contract": "Exact genuine A9.8.7→B9.8.8 binary/package/entry resolution through the genuine manager; before/after versions through entry, preservation before next CLI, separate postprobe readback, controlled resources and cleanup.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/before_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/after_target_before_next_CLI",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/records/version_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/records/version_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/process_observations",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/after_supporting_version_probe",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/network_before_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/network_after_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/fixture_stop",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/all_owned_direct_processes_reaped",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/owned_root_absent",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "vp",
+              "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+              "pointer": "/cases/vp/cleanup_actions",
+              "kind": "N:reused"
+            }
+          ]
+        }
+      },
+      "reference_bindings": [
+        {
+          "artifact_id": "vp",
+          "sha256": "3eceb0e2898fe399d6ae6b2b776172cfb984efbe7443877fb91ef276764c115a",
+          "pointer": "/cases/vp",
+          "kind": "N:reused",
+          "relation": "Exact frozen argv tail in genuine manager fixture; actual target separate from bootstrap/probes."
+        },
+        {
+          "artifact_id": "vp_receipt",
+          "sha256": "44008e5e2fd047312c515a9cbadf7db0ee33b793c3db924c43bcc5776c779da3",
+          "pointer": "/accepted",
+          "kind": "N:reused",
+          "relation": "Previously accepted scoped component, not full-method acceptance."
+        }
+      ],
+      "limitations": [
+        "Owned Linux arm64 fixture with synthetic catalog packaging genuine binaries; not a published upstream release.",
+        "Actual manager streams/readback shapes and entry types are method-specific; generated shims/wrappers are distinct from B.",
+        "Local completed-send bytes are not client-received bytes. Process samples are not exhaustive exec history.",
+        "No service/restart or wider-platform acceptance.",
+        "VP native self-setup and actual A bootstrap; prepared Node/npm subset is not a complete upstream runtime distribution. Metadata/installId/native wrapper and underlying B remain separate."
+      ]
+    },
+    {
+      "input_id": "remaining:cli:upgrade:param:method#variant-2:choice-brew",
+      "variant_id": "remaining:cli:upgrade:param:method#variant-2",
+      "frozen_argv": [
+        "upgrade",
+        {
+          "binding": "offeredVersion",
+          "type": "string"
+        },
+        "--method",
+        "brew"
+      ],
+      "resolved_argv": [
+        "upgrade",
+        "9.8.8",
+        "--method",
+        "brew"
+      ],
+      "selected_value": {
+        "kind": "selected",
+        "value": "brew"
+      },
+      "dimensions": {
+        "stdout": {
+          "expected_contract": "Successful output identifies method brew, From9.8.7→9.8.8, Upgrade complete and Done; retain actual stream/progress bytes.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/records/target/stdout",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/normalized_stdout",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "stderr": {
+          "expected_contract": "Retain actual manager-specific successful stderr; no universal empty-stderr oracle.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/records/target/stderr",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "exit": {
+          "expected_contract": 0,
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/records/target",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "value": {
+          "expected_contract": {
+            "method": "brew",
+            "target": "9.8.8"
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/records/target/argv",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/normalized_stdout",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "effects": {
+          "expected_contract": "Exact genuine A9.8.7→B9.8.8 binary/package/entry resolution through the genuine manager; before/after versions through entry, preservation before next CLI, separate postprobe readback, controlled resources and cleanup.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/before_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/after_target_before_next_CLI",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/records/version_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/records/version_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/process_observations",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/after_supporting_version_probe",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/network_before_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/network_after_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/fixture_stop",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/all_owned_direct_processes_reaped",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/owned_root_absent",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew",
+              "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+              "pointer": "/cases/brew/cleanup_actions",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "brew_shutdown",
+              "sha256": "275e5dd62785e77a43ddc9639265ca92b2448f8af38b06192a068ffbfa51a1ce",
+              "pointer": "/observed_enclosing_window",
+              "kind": "N:reused"
+            }
+          ]
+        }
+      },
+      "reference_bindings": [
+        {
+          "artifact_id": "brew",
+          "sha256": "1c08ab5e396a0658b805416b4c90c57ac4d2b600781fe094dde77e13c8a60db6",
+          "pointer": "/cases/brew",
+          "kind": "N:reused",
+          "relation": "Exact frozen argv tail in genuine manager fixture; actual target separate from bootstrap/probes."
+        },
+        {
+          "artifact_id": "brew_receipt",
+          "sha256": "a281973ee5594adfe6ea8c469f47ae2a8571742ea4ff3703d617e193413d8517",
+          "pointer": "/accepted",
+          "kind": "N:reused",
+          "relation": "Previously accepted scoped component, not full-method acceptance."
+        },
+        {
+          "artifact_id": "brew_shutdown",
+          "sha256": "275e5dd62785e77a43ddc9639265ca92b2448f8af38b06192a068ffbfa51a1ce",
+          "pointer": "",
+          "kind": "N:reused",
+          "relation": "Immutable capture7 shutdown supplement9; enclosing UTC window7.153223s, not exact stop elapsed or independent port probe."
+        }
+      ],
+      "limitations": [
+        "Owned Linux arm64 fixture with synthetic catalog packaging genuine binaries; not a published upstream release.",
+        "Actual manager streams/readback shapes and entry types are method-specific; generated shims/wrappers are distinct from B.",
+        "Local completed-send bytes are not client-received bytes. Process samples are not exhaustive exec history.",
+        "No service/restart or wider-platform acceptance.",
+        "Custom-prefix Brew/Ruby; authentic local Core catalog only, single fixture formula installed; no Tier1/OS sandbox claim. Shutdown uses K source order/shared10s join plus existing UTC enclosing window."
+      ]
+    },
+    {
+      "input_id": "remaining:cli:upgrade:param:method#variant-3:invalid",
+      "variant_id": "remaining:cli:upgrade:param:method#variant-3",
+      "frozen_argv": [
+        "upgrade",
+        {
+          "binding": "offeredVersion",
+          "type": "string"
+        },
+        "--method",
+        "__invalid__"
+      ],
+      "resolved_argv": [
+        "upgrade",
+        "9.8.8",
+        "--method",
+        "__invalid__"
+      ],
+      "selected_value": {
+        "kind": "rejected",
+        "token": "__invalid__",
+        "selected_method": {
+          "kind": "none"
+        }
+      },
+      "dimensions": {
+        "stdout": {
+          "expected_contract": "Upgrade help/usage on stdout; expected usage opencode upgrade [flags] [<target>].",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/invalid",
+              "kind": "K:derived frozen expectation"
+            },
+            {
+              "artifact_id": "invalid",
+              "sha256": "75f44c7a07d39121bb016ce2e50c5de4dfdb45d3ec4b110dc9da091ad228266f",
+              "pointer": "/decoded_stdout",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "stderr": {
+          "expected_contract": {
+            "heading": "ERROR",
+            "diagnostic": "Invalid value for flag --method: \"__invalid__\". Expected: \"curl\" | \"npm\" | \"pnpm\" | \"bun\" | \"yarn\" | \"vp\" | \"brew\"",
+            "kind": "derived expectation, not newly observed literal bytes"
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/invalid",
+              "kind": "K:derived frozen expectation"
+            },
+            {
+              "artifact_id": "invalid",
+              "sha256": "75f44c7a07d39121bb016ce2e50c5de4dfdb45d3ec4b110dc9da091ad228266f",
+              "pointer": "/decoded_stderr",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "exit": {
+          "expected_contract": 1,
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/invalid",
+              "kind": "K:derived frozen expectation"
+            },
+            {
+              "artifact_id": "invalid",
+              "sha256": "75f44c7a07d39121bb016ce2e50c5de4dfdb45d3ec4b110dc9da091ad228266f",
+              "pointer": "/observed/exit_code",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "invalid",
+              "sha256": "75f44c7a07d39121bb016ce2e50c5de4dfdb45d3ec4b110dc9da091ad228266f",
+              "pointer": "/accepted_judgment",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "value": {
+          "expected_contract": {
+            "kind": "rejected",
+            "token": "__invalid__",
+            "selected_method": {
+              "kind": "none"
+            }
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/invalid",
+              "kind": "K:derived frozen expectation"
+            },
+            {
+              "artifact_id": "invalid",
+              "sha256": "75f44c7a07d39121bb016ce2e50c5de4dfdb45d3ec4b110dc9da091ad228266f",
+              "pointer": "/observed/argv",
+              "kind": "N:reused"
+            }
+          ]
+        },
+        "effects": {
+          "expected_contract": "The unsupported choice is rejected before the upgrade handler. No new measurement of filesystem preservation, manager inactivity or network inactivity is claimed.",
+          "classification": "K:reject-before-handler only; no new preservation/network measurement",
+          "witnesses": [
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/invalid",
+              "kind": "K:derived frozen expectation"
+            }
+          ]
+        }
+      },
+      "reference_bindings": [
+        {
+          "artifact_id": "invalid",
+          "sha256": "75f44c7a07d39121bb016ce2e50c5de4dfdb45d3ec4b110dc9da091ad228266f",
+          "pointer": "/observed",
+          "kind": "N:reused",
+          "relation": "Related rejected invocation upgrade --method m0l-invalid; not literal frozen argv."
+        },
+        {
+          "artifact_id": "contract",
+          "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+          "pointer": "/contracts/invalid",
+          "kind": "K:derived frozen expectation",
+          "relation": "Unsupported-token substitution plus valid positional sibling target through the same parser branch."
+        }
+      ],
+      "limitations": [
+        "Frozen __invalid__ plus target9.8.8 was not executed.",
+        "Filesystem/network/manager preservation is not newly measured.",
+        "Exact frozen diagnostic is derived; the accepted observation retains its original m0l-invalid bytes."
+      ]
+    },
+    {
+      "input_id": "remaining:cli:upgrade:param:method#variant-4:alias-m",
+      "variant_id": "remaining:cli:upgrade:param:method#variant-4",
+      "frozen_argv": [
+        "upgrade",
+        {
+          "binding": "offeredVersion",
+          "type": "string"
+        },
+        "-m",
+        "curl"
+      ],
+      "resolved_argv": [
+        "upgrade",
+        "9.8.8",
+        "-m",
+        "curl"
+      ],
+      "selected_value": {
+        "kind": "selected",
+        "value": "curl"
+      },
+      "dimensions": {
+        "stdout": {
+          "expected_contract": {
+            "normalized_expected_text": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n◇  Upgrade complete\n│\n└  Done\n\n",
+            "actual_representation": "Opaque historical raw/normalized byte-count and SHA256 witnesses; not recovered raw text.",
+            "progress": "Terminal control/progress bytes are variable."
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/result/stdout",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/normalized_stdout_actual_witness",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/alias_m",
+              "kind": "K:option alias equivalence"
+            }
+          ]
+        },
+        "stderr": {
+          "expected_contract": {
+            "expected": "Empty in the accepted curl fixture",
+            "actual_representation": {
+              "private_bytes": 0,
+              "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/result/stderr",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/alias_m",
+              "kind": "K:option alias equivalence"
+            }
+          ]
+        },
+        "exit": {
+          "expected_contract": 0,
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/result",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/alias_m",
+              "kind": "K:option alias equivalence"
+            }
+          ]
+        },
+        "value": {
+          "expected_contract": {
+            "method": "curl",
+            "target": "9.8.8"
+          },
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/method",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/selected_target",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/alias_m",
+              "kind": "K:option alias equivalence"
+            }
+          ]
+        },
+        "effects": {
+          "expected_contract": "Accepted A9.8.7→exact B9.8.8 binary, regular shim; version probes and config/sentinel/shell preservation. Filesystem after supporting version probe, network before it. Reused suite cleanup only; no service/restart guarantee.",
+          "classification": "K+N: established contract with applicable accepted runtime",
+          "witnesses": [
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/binary_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/binary_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/shim_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/version_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/version_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/preserved_before",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/preserved_after",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/HTTP_observed",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/file_readback_phase",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/cases/EXPLICIT/network_readback_phase",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "curl",
+              "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+              "pointer": "/accepted_suite_cleanup",
+              "kind": "N:reused"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/leading_v",
+              "kind": "K:normalization equivalence"
+            },
+            {
+              "artifact_id": "contract",
+              "sha256": "8cd6033550f9bc3765c1b6a5c68fd06d14eae296c5f1a31703300171d6020878",
+              "pointer": "/contracts/alias_m",
+              "kind": "K:option alias equivalence"
+            }
+          ]
+        }
+      },
+      "reference_bindings": [
+        {
+          "artifact_id": "curl",
+          "sha256": "1b6e223c1eeeb250897c0fa1fc078a78297beb85e542a4eadd8893a078308cc8",
+          "pointer": "/cases/EXPLICIT",
+          "kind": "N:reused",
+          "relation": "Accepted EXPLICIT upgrade v9.8.8 --method curl; leading-v normalization derives frozen target9.8.8 applicability. -m curl binds the same option as --method curl; update command alias does not establish this."
+        }
+      ],
+      "limitations": [
+        "Frozen argv is qualified by stated K equivalence and accepted related N, not claimed as a new literal execution.",
+        "Historical curl file readbacks are after version-after, while network snapshot is before version-after.",
+        "Historical paths/streams may remain opaque typed witnesses; hashes are not plaintext.",
+        "Owned Linux arm64 synthetic release fixture; no service restart or wider platform claim."
+      ]
+    }
+  ],
+  "acceptance_proposal": {
+    "matrix_accepted": 966,
+    "matrix_missing": 3,
+    "matrix_total": 969,
+    "remaining_parameters": 0,
+    "remaining_variants": 0,
+    "remaining_profiles": 2,
+    "m0_accepted": 28,
+    "m0_total": 65,
+    "requires": "Full public11/55 PASS and reviewer CLEAR; not yet applied"
+  },
+  "limits": [
+    "K equivalence and N reuse are explicit; no frozen nonliteral case is represented as a new execution.",
+    "Old component receipt remaining lists and matrix totals are historical snapshots, not current residual state.",
+    "Existing accepted components retain their original scope/failures/phase limits.",
+    "No Rust parity/fullCLI/M0/platform promotion."
+  ]
+}

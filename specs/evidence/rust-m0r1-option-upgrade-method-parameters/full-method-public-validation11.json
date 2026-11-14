@@ -1,0 +1,43 @@
+{
+  "task": "M0.29.r04.upgrade-method-parameters",
+  "attempt": 11,
+  "source_qualification_attempt": 10,
+  "result": "PASS UPGM05 affected metadata; retain UPGM01–05 all55PASS10",
+  "role": "public-only tester upgrade_method_public",
+  "method": "Manualsha256sum/rg/sed exact13allowlist; no apps/tests/source/newvalidators",
+  "inputs": {
+    "finalization_card": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/full-method-finalization11.json",
+      "sha256": "32cf9fdec9e3f34f584aa4008ffd68ba7b403c3c5ee1e0fcc17784b6c722caed"
+    },
+    "aggregate": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/full-method-contracts10.json",
+      "sha256": "0724d2e8b84524a8239100d6b38fc1256cd5747b4565510846500ce7292af14c"
+    },
+    "source_public_validation": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/full-method-public-validation10.json",
+      "sha256": "8fc937b7f5aa61e14f995c562152e56a34ac498bff47bba462fb6d0da1a0bceb"
+    },
+    "source_review": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-method-parameters/full-method-review10.json",
+      "sha256": "fc2883d367da5b6bf22e44f00e1773bb74f83a34ec92773f24419419e0d5ad8d"
+    },
+    "matrix": {
+      "path": "specs/rust-m0r1-cli-profile-matrix.json",
+      "sha256": "0d48efcbe6bb8fe71317ee2f798d36efd870db708f7830c99713188c25628e86"
+    },
+    "ledger": {
+      "path": "specs/fixtures/rust-m0r1-option-rules/ledger.json",
+      "sha256": "0bd16da22a190b90f1702739afb31766635e68a86ad480adf2777a4d38a2dcbe"
+    }
+  },
+  "checks": [
+    "Currentmatrix/ledgerhashes equalreviewedprojectionidentities;966/3/969 nosecondpromotion.",
+    "ExactnumericparentID+recognizedstatuscount via rg-c:41accepted/59partial/93open=193;M028/65.",
+    "Current/finalization11pendingacceptedfalse;source/publication10retained;failed9/10archived;limit14.",
+    "M0.29params/variants0/profiles2 option-rules/connections, unchangedM0.36platforms isthirdglobalmissing.",
+    "Status/planshonestlydistinguish sourcePASS/CLEAR10 versus pendingaffected11."
+  ],
+  "reader_note": "A sha256sum input initially misspelled the nonexistent qualification filename by omitting -parameter; it read nothing. The actual exactallowlisted file was then read and verified. No negative acceptance predicate or behavioral/setup failure was reported.",
+  "gate": "Metadatareview11 stillrequired before finaltaskcounteracceptance."
+}
