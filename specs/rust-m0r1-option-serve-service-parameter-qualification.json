@@ -1,0 +1,239 @@
+{
+  "task": "M0.29.r04.serve-service-parameters",
+  "attempt": 1,
+  "brief_version": "v1",
+  "status": "accepted",
+  "accepted": true,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "inputs": {
+    "inventory": {
+      "path": "specs/rust-m0r1-option-def-inventory.json",
+      "sha256": "8767695cd25896152331fe5c2fdf1e5734d274f096eea80cb561e9dde588af1c",
+      "pointer": "",
+      "kind": "identity"
+    },
+    "accepted_serve": {
+      "path": "specs/rust-m0r1-serve-qualification.json",
+      "sha256": "e45d6aa8e19947bf45f07ea078598571a1f97eddd059bdc6bdd914afd458f0bc",
+      "pointer": "",
+      "kind": "identity"
+    }
+  },
+  "sources": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "526-527 service/stdio boolean defaultfalse"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Primitive.js",
+      "sha256": "e405f0bc33e7646d7331df43aba1306eb78a8b947661f93416b61f9686411f9b",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "boolean Config.Boolean true/false decoding"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "boolean defaultfalse"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "177-199,250-293 canonical boolean negation/inlinefalse/baretrue"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "showHelp843-853; reject1068-1085"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "InvalidValue rendering 327-336"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "main/exitCode"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/serve.ts",
+      "sha256": "b136a083952d0b281f068183e2886652e3fe6271473a1b50b0ddf3fdbd86dc55",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "9-14 service true selectsservice,else default;stdiofalse"
+    },
+    "cli_process": {
+      "path": "rust/target/v2-baseline/packages/cli/src/server-process.ts",
+      "sha256": "4d6cfc459c379010eef4e6d01ac819a3db22333f0e13487aabe42fc7d436f017",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "45-98,124-170 servicecwdglobalhome/config/password/register/shutdown; explicitCLIhost/port nullishprecedence"
+    },
+    "server_process": {
+      "path": "rust/target/v2-baseline/packages/server/src/process.ts",
+      "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "explicitport0directephemeralbind/sharedHTTP/auth"
+    },
+    "node_http": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodeHttpServer.js",
+      "sha256": "6b745bdec4e4379e65b2157fbbc8078cc0ec6f7425ef14af3836923b97d82b5d",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "79 server.listen(options)"
+    },
+    "documentation": {
+      "path": "rust/target/v2-baseline/packages/web/src/content/docs/server.mdx",
+      "sha256": "bb2f2aabd10053c016e5bf7b6b1d7c14ad2d647ac7ddc7818df048b7cc7cb90a",
+      "anchor": "Generalserverusage only; V2serviceflagunderdescribed,sourcecontractownsdetails",
+      "kind": "K_versioned_document"
+    }
+  },
+  "public_coverage": {
+    "path": "specs/evidence/rust-m0r1-option-serve-service-parameters/coverage-attempt1.json",
+    "sha256": "8639bad040527d6db02be0808cf8d9870747e4ab3de4dbef6d4bc5652a11892b",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "canonical_coverage_alias": "specs/rust-m0r1-option-serve-service-parameter-public-coverage.json",
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-serve-service-parameters/historical-public1.json",
+    "sha256": "a8407c4e8383ca19ed166b39740f7530cc066f40ad8c153a41bf380560de45ac",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-serve-service-parameters/attempt-history1.json",
+    "sha256": "9629f472b9b688578880c73490633d281bf9ae1231b21e1389ce1ff324b63af8",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 5,
+    "dimensions": 25,
+    "new_Original_calls": 0,
+    "reused_modes": 2,
+    "reused_public_service_operations": 4,
+    "accepted_promotions": 1
+  },
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:serve:param:service",
+      "parameter_id": "cli:serve:param:service",
+      "verdict": "accepted",
+      "variants": [
+        {
+          "id": "remaining:cli:serve:param:service#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "input_ids": [
+            "remaining:cli:serve:param:service#variant-0:omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "verdict": "accepted",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:serve:param:service#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "input_ids": [
+            "remaining:cli:serve:param:service#variant-1:valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "verdict": "accepted",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:serve:param:service#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "input_ids": [
+            "remaining:cli:serve:param:service#variant-2:true",
+            "remaining:cli:serve:param:service#variant-2:false",
+            "remaining:cli:serve:param:service#variant-2:negated"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3",
+            "/case_contracts/4"
+          ],
+          "verdict": "accepted",
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "review": {
+    "path": "specs/evidence/rust-m0r1-option-serve-service-parameters/review1.json",
+    "sha256": "4b5e0a9ec858cc63c1d02a61328dacf781f238e2c2cd97af188a0055497a66c8",
+    "status": "CLEAR"
+  },
+  "scope_limits": [
+    "Boolean/mode/flagordercontracts plusactualmode-specificN,notnewliteralchangedargv.",
+    "ServicepublicstopnotforegroundSIGINT; configuredcredential/registrationmutations expected,notprivate statepreservation.",
+    "Historicalopaque streams/body witnessespreserved;expectedtextseparate,norecovery/exhaustive/currentOS/incumbentelectionclaims."
+  ],
+  "public_validation": {
+    "path": "specs/evidence/rust-m0r1-option-serve-service-parameters/public-validation1.json",
+    "sha256": "9621bfab2afdf4b83fb6f7fde4263b698ccf871841303d6096c5c0be95712d3e"
+  },
+  "final_review_path": "specs/evidence/rust-m0r1-option-serve-service-parameters/final-review2.json",
+  "promotion": {
+    "before": {
+      "matrix": {
+        "path": "specs/rust-m0r1-cli-profile-matrix.json",
+        "sha256": "2fe6b09118053d4c0a6655a10ba4d4b37e1a106d286cc14c080c35ddbacdf48d",
+        "pointer": "",
+        "kind": "identity"
+      },
+      "ledger": {
+        "path": "specs/fixtures/rust-m0r1-option-rules/ledger.json",
+        "sha256": "443d5699d741dc7aca9ab23e9440fbcc54d29064edb90767171f2d4e6f7f81a1",
+        "pointer": "",
+        "kind": "identity"
+      }
+    },
+    "matrix_after_sha256": "18c1f907e3e259b7571c2beb34d1d95273ff1e0f8b9cb9461aae417882d0175b",
+    "ledger_after_sha256": "86e1e9d900c215a4e0543bcada6b01d8357affc02cfe2da6e2e89456d428d562",
+    "scope": "Exactly1serviceboolean3variants5inputs25dimensions;0newcalls,mode/flagorderK+accepteddefault/serviceN,publicstopnotSIGINT/typedwitnesses/configmutations preserved;no wholecommand/profile/Rust/parent acceptance."
+  },
+  "source_evidence_attempt": 1,
+  "finalization_attempt": 2
+}
