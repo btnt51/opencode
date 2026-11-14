@@ -1,0 +1,69 @@
+{
+  "task": "M0.29.r04.run-parameters",
+  "as_of_attempt": 4,
+  "limit": 14,
+  "attempts_used": 4,
+  "active_attempt": 4,
+  "state": "in_progress",
+  "accepted": false,
+  "history": [
+    {
+      "number": 1,
+      "status": "unsuccessful",
+      "started_at": "2026-11-14T04:25:19.183085+00:00",
+      "ended_at": "2026-11-14T04:33:48.630622+00:00",
+      "public_reason": "Metadata compile preflight failed; no application target.",
+      "new_target_executions": 0
+    },
+    {
+      "number": 2,
+      "status": "unsuccessful",
+      "started_at": "2026-11-14T04:33:48.630622+00:00",
+      "ended_at": "2026-11-14T04:43:18.252144+00:00",
+      "public_reason": "One successful private capture; reader stopped pending allowed-metadata clarification.",
+      "new_target_executions": 1
+    },
+    {
+      "number": 3,
+      "status": "unsuccessful",
+      "started_at": "2026-11-14T04:44:03.102176+00:00",
+      "ended_at": "2026-11-14T04:59:38.545629+00:00",
+      "public_reason": "Review found decoded server null instead of supplied empty string; no target replay.",
+      "new_target_executions": 0
+    },
+    {
+      "number": 4,
+      "status": "in_progress",
+      "started_at": "2026-11-14T05:01:56.765556+00:00",
+      "public_reason": "Active metadata-only correction/revalidation; no new target.",
+      "new_target_executions": 0
+    }
+  ],
+  "capture_ledger": [
+    {
+      "id": "private_run2",
+      "capture_attempt": 2,
+      "argv_suffix": [
+        "run",
+        "owned deterministic prompt",
+        "--standalone"
+      ],
+      "public_capture": {
+        "path": "specs/evidence/rust-m0r1-option-run-parameters/standalone-public2.json",
+        "sha256": "0db5c4e56215e5f3ce6e01fb6ae4f83c606454a45ad90581a18dd5fc36d911b5"
+      },
+      "pointer": "/target"
+    }
+  ],
+  "counts": {
+    "new_target_executions": 1,
+    "reused_historical_CLI_calls": 7,
+    "attempt1_target_executions": 0,
+    "attempt3_target_executions": 0,
+    "attempt4_target_executions": 0
+  },
+  "limits": [
+    "Pre-acceptance snapshot; final receipt/counter records final acceptance.",
+    "Setup/service/readback operations are fixture support, not additional parameter target executions."
+  ]
+}

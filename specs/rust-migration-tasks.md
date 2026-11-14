@@ -1,9 +1,10 @@
 # Rust migration: исполняемый план M0–M8
 
-Актуально после приёмки [11mini-параметров](rust-m0r1-option-mini-parameter-status.md):
-**934 принятых / 35 открытых / 969 CLI-записей**. Группаc принята21/65/80;
-service —7/21, API —6/22/37, session —11/33/48, root TUI —9/29/43, mini —11/36/54.
-M0.29partial: **32 параметра / 109 вариантов и 2 профиля**. M0 — **28/65**.
+Актуально после приёмки [15run-параметров](rust-m0r1-option-run-parameter-status.md):
+**949 принятых / 20 открытых / 969 CLI-записей**. Группаc принята21/65/80;
+service —7/21, API —6/22/37, session —11/33/48, root TUI —9/29/43,
+mini —11/36/54, run —15/52/81. M0.29partial:
+**17 параметров / 57 вариантов и 2 профиля**. M0 — **28/65**.
 Предыдущие checkpoint ниже сохранены.
 
 **Детализация от 13 ноября:** [атомарная очередь всех оставшихся задач](rust-atomic-plan.md).
@@ -12,7 +13,7 @@ M0.29partial: **32 параметра / 109 вариантов и 2 профил
 подлежат покрытию, принятые результаты повторно не выполняются.
 
 **Действующий порядок пользователя: полностью M0 → M2 → M3 → M4.** M1 принят.
-Текущий дочерний ID — M0.29.r04.run-parameters (15параметров/52варианта/81вход); [11mini-параметров приняты](rust-m0r1-option-mini-parameter-status.md); [9TUI-параметров приняты](rust-m0r1-option-tui-parameter-status.md); [11session-параметров приняты](rust-m0r1-option-session-parameter-status.md); [6API-параметров приняты](rust-m0r1-option-api-parameter-status.md); [7service-параметров приняты](rust-m0r1-option-service-parameter-status.md). [M0.29.r04 принят](rust-m0r1-option-def-inventory.md): конечные76параметров/250вариантов с конкретными входами и кандидатами доказательств. [M0.29.b принят](rust-m0r1-option-readonly-qualification.json): 23 записи; матрица 869/100/969. Родитель M0.29 остаётся частично выполненным, M0 — 28/65.
+Текущий дочерний ID — M0.29.r04.pair-parameters (1URL-параметр/3варианта/4входа); [15run-параметров приняты](rust-m0r1-option-run-parameter-status.md); [11mini-параметров приняты](rust-m0r1-option-mini-parameter-status.md); [9TUI-параметров приняты](rust-m0r1-option-tui-parameter-status.md); [11session-параметров приняты](rust-m0r1-option-session-parameter-status.md); [6API-параметров приняты](rust-m0r1-option-api-parameter-status.md); [7service-параметров приняты](rust-m0r1-option-service-parameter-status.md). [M0.29.r04 принят](rust-m0r1-option-def-inventory.md): конечные76параметров/250вариантов с конкретными входами и кандидатами доказательств. [M0.29.b принят](rust-m0r1-option-readonly-qualification.json): 23 записи; матрица 869/100/969. Родитель M0.29 остаётся частично выполненным, M0 — 28/65.
 Принятые M0.01–28 и результаты M4 сохраняются; M4.07.c2 отложен, не принят.
 [Очередь и gate перехода между этапами](rust-delivery-plan.md).
 
@@ -507,4 +508,4 @@ Startup: исправленные независимые проверки про
 
 При возобновлении goal соблюдать порядок [этапов](rust-delivery-plan.md): полностью M0, затем M2, M3, M4. Начать с M0.29; M4.07.c2 сохранить отложенным и не продолжать до закрытия предшествующих этапов. За один цикл закрывать один проверяемый результат: конечные briefs, Rust-реализация, проверка против установленного эталона Original, ревью и значимый коммит. Для эталона использовать документацию/source/тесты/принятые результаты; новый Original-запуск — только для конкретного оставшегося пробела. После приёмки переходить к следующей открытой задаче с учётом зависимостей. Не расширять текущую задачу новым аудитом; обнаруженные пробелы относить к соответствующим ID. Сохранять текущую работу и совместимость плагинов. В отчёте указывать закрытый ID, проверяемое поведение, проверки, коммит и следующий ID. Текущую цель «сделай M0» завершать только после приёмки всех M0.01–65. Полный перенос остаётся отдельным объёмом M0–M8; M2/M3/M4 не продолжаются в рамках цели M0.
 
-[M0.29.c: auth и MCP принят](rust-m0r1-option-auth-mcp-parameter-closeout.json):21параметр/65вариантов/80сценариев. [M0.29.r04 принят](rust-m0r1-option-def-inventory.md):76параметров/250вариантов d/e/f; [7service-параметров приняты](rust-m0r1-option-service-parameter-status.md); [6API-параметров приняты](rust-m0r1-option-api-parameter-status.md); [11session-параметров приняты](rust-m0r1-option-session-parameter-status.md); [9TUI-параметров приняты](rust-m0r1-option-tui-parameter-status.md); [11mini-параметров приняты](rust-m0r1-option-mini-parameter-status.md); следующаяприёмка15run-параметров/52варианта, общийостаток32параметра/109вариантов и2профиля. M0.29.a/b сохраняются. M0:28/65; порядок M0→M2→M3→M4 неизменен.
+[M0.29.c: auth и MCP принят](rust-m0r1-option-auth-mcp-parameter-closeout.json):21параметр/65вариантов/80сценариев. [M0.29.r04 принят](rust-m0r1-option-def-inventory.md):76параметров/250вариантов d/e/f; [7service-параметров приняты](rust-m0r1-option-service-parameter-status.md); [6API-параметров приняты](rust-m0r1-option-api-parameter-status.md); [11session-параметров приняты](rust-m0r1-option-session-parameter-status.md); [9TUI-параметров приняты](rust-m0r1-option-tui-parameter-status.md); [11mini-параметров приняты](rust-m0r1-option-mini-parameter-status.md); [15run-параметров приняты](rust-m0r1-option-run-parameter-status.md); следующаяприёмкаpair URL/3варианта/4входа, общийостаток17параметров/57вариантов и2профиля. M0.29.a/b сохраняются. M0:28/65; порядок M0→M2→M3→M4 неизменен.
