@@ -1,26 +1,28 @@
 # План переноса OpenCode V2 на Rust
 
-[M0.31.r04 принят](rust-m0r1-provider-loading-boundaries-status.md):270source+4manifest/123sites/27boundary contracts; далее M0.31.r05. M0.31 остаётся partial.
+[M0.31.r05 принят](rust-m0r1-provider-media-capabilities-status.md):870canonical IDs/43provider+23media mappings; далее M0.31.r06. M0.31 остаётся partial.
 
-[M0.31.r03 принят](rust-m0r1-ai-subpath-reconciliation-status.md):4manifest entries/196pattern targets/197concrete keys; далее M0.31.r05. M0.31 остаётся partial.
+[M0.31.r04 принят](rust-m0r1-provider-loading-boundaries-status.md):270source+4manifest/123sites/27boundary contracts; далее M0.31.r06. M0.31 остаётся partial.
 
-[M0.31.r02 принят](rust-m0r1-media-declaration-reconciliation-status.md):23media declarations/public shapes; далее M0.31.r05. M0.31 остаётся partial.
+[M0.31.r03 принят](rust-m0r1-ai-subpath-reconciliation-status.md):4manifest entries/196pattern targets/197concrete keys; далее M0.31.r06. M0.31 остаётся partial.
 
-[M0.31.r01 принят](rust-m0r1-provider-export-reconciliation-status.md):43provider namespace/value-export mappings; далее M0.31.r05. M0.31 остаётся partial.
+[M0.31.r02 принят](rust-m0r1-media-declaration-reconciliation-status.md):23media declarations/public shapes; далее M0.31.r06. M0.31 остаётся partial.
+
+[M0.31.r01 принят](rust-m0r1-provider-export-reconciliation-status.md):43provider namespace/value-export mappings; далее M0.31.r06. M0.31 остаётся partial.
 
 Актуально после [итоговой приёмки M0.29](rust-m0r1-option-rules-closeout-status.md):
 **M0 — 29/65**, осталось36 родительских пунктов. Общие правила CLI приняты:
 126 исходных ID,120 остаточных параметров/391 вариант,121 локальное объявление,
 6 логических globals и оба профиля; проверки PASS/review CLEAR, новых запусков нет.
 Матрица **968 принятых /1 открытая /969** не изменена: открыт platforms/M0.36.
-Текущий результат — **M0.31.r05**, public provider/media operation IDs; [r03 принят](rust-m0r1-combination-reconciliation-status.md); [r02 принят](rust-m0r1-option-reconciliation-status.md); [r01 принят](rust-m0r1-command-reconciliation-status.md). M0.30 и весь M0 открыты;
+Текущий результат — **M0.31.r06**, итоговая сверка provider/media inventory; [r03 принят](rust-m0r1-combination-reconciliation-status.md); [r02 принят](rust-m0r1-option-reconciliation-status.md); [r01 принят](rust-m0r1-command-reconciliation-status.md). M0.30 и весь M0 открыты;
 платформенная полнота M0.30 зависит от M0.36. Прежние акты/counts сохранены как история.
 
 **Действующий порядок пользователя: закончить полностью M0, затем M2, M3, M4.**
 [Атомарная детализация оставшихся задач](rust-atomic-plan.md) задаёт конкретные
 результаты и условия завершения для всех незавершённых пунктов и будущих этапов.
 M1 уже принят; после M4 сохраняются M5–M8. [Активная очередь](rust-delivery-plan.md)
-заменяет прежний приоритет инструментов. Текущая задача — M0.31.r05; [r03 принят](rust-m0r1-combination-reconciliation-status.md); [r02 принят](rust-m0r1-option-reconciliation-status.md); [r01 принят](rust-m0r1-command-reconciliation-status.md); [M0.29 принят](rust-m0r1-option-rules-closeout-status.md), M0 —29/65.
+заменяет прежний приоритет инструментов. Текущая задача — M0.31.r06; [r03 принят](rust-m0r1-combination-reconciliation-status.md); [r02 принят](rust-m0r1-option-reconciliation-status.md); [r01 принят](rust-m0r1-command-reconciliation-status.md); [M0.29 принят](rust-m0r1-option-rules-closeout-status.md), M0 —29/65.
 
 [193 задачи](rust-migration-tasks.md):42 принято,58 частично,93 открыты.
 Принятые Rust/TUI и M4 результаты сохраняются. Незавершённый M4.07.c2 отложен
@@ -625,4 +627,4 @@ M0.29.b: Rootsharedvalidator30/30PASS (exactsourcehash+frozenbundlebindings), ca
 M0.29.b: firstreviewCHANGES_REQUIRED(6P2test-owned semanticcoverage), несмотрянаhistorical30/30PASS; pairedpublicv1.0.6correctionstarted, no23recordpromotion. [Gate](rust-m0r1-option-readonly-status.md). M0:28/65/matrix846/969 сохраняются.
 
 Текущая зависимость: M0.30.r04 ждёт M0.36; r05 ждёт r04. Следующий исполняемый
-M0.31.r05 использует принятый public provider/media inventory; весь M0 остаётся открыт.
+M0.31.r06 сверяет принятые r01–r05 и полноту provider/media inventory; весь M0 остаётся открыт.
