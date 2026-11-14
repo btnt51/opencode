@@ -1,0 +1,1020 @@
+{
+  "tasks": {
+    "assemblyai": "M0.32.r01.provider-assemblyai.config-coverage",
+    "azure": "M0.32.r01.provider-azure.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-assemblyai.config-coverage": 1,
+    "M0.32.r01.provider-azure.config-coverage": 1
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "common_shapes": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointers": [
+        "/nested_public_shapes/GenerationOptions",
+        "/nested_public_shapes/HttpOptions"
+      ],
+      "applies": "HTTP both profiles; Generation Azure only"
+    },
+    "OpenAIOptions": {
+      "fields": [
+        "store",
+        "metadata",
+        "safetyIdentifier",
+        "streamOptions",
+        "topLogprobs",
+        "reasoningEffort",
+        "reasoningSummary",
+        "include",
+        "textVerbosity",
+        "serviceTier",
+        "truncation",
+        "allowedTools",
+        "maxToolCalls",
+        "parallelToolCalls",
+        "contextManagement"
+      ],
+      "declaration": {
+        "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/1164",
+        "id": "decl:ai:providers/openai-options#OpenAIOptionsInput"
+      }
+    },
+    "OpenAI_nested_shapes": {
+      "path": "specs/evidence/rust-m0r2-mantle-config/reference1.json",
+      "sha256": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+      "pointer": "/groups/0/fields/option_shapes",
+      "applies": "Azure option types only; no Mantle auth/endpoint/Core inheritance"
+    },
+    "auth_input": {
+      "apiKey": "optional string | Redacted<string> | Config<string | Redacted<string>>",
+      "auth": "Auth.Definition; typed auth/apiKey alternatives with never",
+      "source": "packages/ai/src/route/auth-options.ts"
+    },
+    "generic_Core": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+      "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+      "pointer": "/groups/6/claims",
+      "applies": "Azure conditional config ingestion, model/variant merge, native filters and hypothetical URL template substitution; not a located AssemblyAI LLM integration"
+    },
+    "kind": "K_source_contract",
+    "N_observed": false
+  },
+  "profiles": [
+    {
+      "profile": "assemblyai",
+      "task": "M0.32.r01.provider-assemblyai.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "AAZ01",
+        "AAZ02",
+        "AAZ03",
+        "AAZ04",
+        "AAZ05",
+        "AAZ06"
+      ],
+      "fields": {
+        "Config": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/918",
+            "id": "decl:ai:providers/assemblyai#Config"
+          },
+          "all_optional": true,
+          "absent_surfaces": [
+            "Settings",
+            "LLM model factory",
+            "generation defaults",
+            "Config providerOptions"
+          ],
+          "field_types": {
+            "baseURL": "optional string",
+            "headers": "optional Record<string,string>",
+            "http": "optional HttpOptions.Input",
+            "apiKey/auth": "shared typed alternatives"
+          }
+        },
+        "TranscriptionRequestOptions": {
+          "fields": [
+            "keyterms_prompt",
+            "punctuate",
+            "format_text",
+            "disfluencies",
+            "filter_profanity",
+            "temperature",
+            "speaker_options",
+            "language_detection_options",
+            "speech_models"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/338",
+            "id": "decl:ai:protocols/assemblyai-transcription#AssemblyAITranscriptionOptions"
+          },
+          "open_string_keys": true,
+          "all_optional": true,
+          "shapes": {
+            "keyterms_prompt": "readonly string[]",
+            "punctuate": "boolean",
+            "format_text": "boolean",
+            "disfluencies": "boolean",
+            "filter_profanity": "boolean",
+            "temperature": "number",
+            "speaker_options": {
+              "min_speakers_expected": "optional number",
+              "max_speakers_expected": "optional number"
+            },
+            "language_detection_options": {
+              "expected_languages": "optional readonly string[]",
+              "fallback_language": "optional string",
+              "code_switching": "optional boolean"
+            },
+            "speech_models": "readonly extensible string[]; suggested universal-3-5-pro, universal-2"
+          },
+          "scope": "request provider options, not Config defaults"
+        }
+      },
+      "identity_selectors": {
+        "provider": "assemblyai",
+        "selector": "transcription",
+        "model_id": "universal-3-5-pro",
+        "model_id_unchanged": true,
+        "route": "assemblyai-transcription",
+        "protocol": "assemblyai-transcription",
+        "kind": "queued",
+        "configure_argument": "optional; default {}",
+        "module_declaration": "provider=configure() creates facade only, no credential loading"
+      },
+      "endpoints": {
+        "cases": [
+          {
+            "input": {},
+            "expected_baseURL": "https://api.assemblyai.com"
+          },
+          {
+            "input": {
+              "baseURL": "https://api.eu.assemblyai.com"
+            },
+            "expected_baseURL": "https://api.eu.assemblyai.com"
+          },
+          {
+            "input": {
+              "baseURL": ""
+            },
+            "expected_baseURL": "",
+            "stage": "transcription model construction; no LLM endpoint guard or request success claimed"
+          }
+        ],
+        "deferred_paths": {
+          "start": "/v2/transcript",
+          "upload": "/v2/upload",
+          "status": "/v2/transcript/<transcriptID>",
+          "result": "/v2/transcript/<transcriptID>"
+        },
+        "not_invoked": [
+          "URL construction",
+          "upload",
+          "start",
+          "poll",
+          "decode",
+          "cancel"
+        ]
+      },
+      "dispatch": {
+        "selection": "read named input fields, lazy auth strategy, base nullish selection, HttpOptions.make when defined; compose deployment route/headers; retain model HTTP",
+        "extra_config_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "id": "ignored-route",
+            "provider": "ignored",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$ignored",
+            "compact": "$ignored"
+          },
+          "typing": "untyped extras specimen, not declared Config keys",
+          "expected": "all extras ignored; fixed assemblyai/assemblyai-transcription; no generation or providerOptions default"
+        },
+        "HTTP_precedence": "deployment headers -> model HTTP -> request HTTP; later colliding keys win",
+        "HTTP_case": {
+          "deployment_headers": {
+            "x": "deployment",
+            "keep": "d"
+          },
+          "model_HTTP": {
+            "headers": {
+              "x": "model",
+              "model": "m"
+            },
+            "body": {
+              "extra": 1
+            }
+          },
+          "request_HTTP": {
+            "headers": {
+              "x": "request"
+            }
+          },
+          "expected_merged_HTTP": {
+            "headers": {
+              "x": "request",
+              "keep": "d",
+              "model": "m"
+            },
+            "body": {
+              "extra": 1
+            }
+          },
+          "stage": "deferred submit overlay, not executed"
+        }
+      },
+      "auth": {
+        "explicit": "truthy Auth.Definition wins",
+        "fallback": "lazy apiKey option -> ASSEMBLYAI_API_KEY on failure",
+        "header": "authorization",
+        "scheme": "raw key, no Bearer prefix",
+        "empty_missing": "deferred option failure and config fallback; final failure if both unavailable",
+        "credentials_loaded": false
+      },
+      "Core": {
+        "LLM_Settings": "N/A: media-only facade; no located native LLM mapping/model/Settings API",
+        "media_available": "public transcription facade, not a claim of current Core LLM registry integration"
+      },
+      "source_bindings": {
+        "fields_config": "packages/ai/src/providers/assemblyai.ts",
+        "request_options_paths": "packages/ai/src/protocols/assemblyai-transcription.ts",
+        "construction": [
+          "packages/ai/src/transcription.ts",
+          "packages/ai/src/media-model.ts"
+        ],
+        "HTTP": [
+          "packages/ai/src/route/media.ts",
+          "packages/ai/src/schema/options.ts"
+        ],
+        "auth": "packages/ai/src/route/auth.ts"
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    },
+    {
+      "profile": "azure",
+      "task": "M0.32.r01.provider-azure.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "AAZ01",
+        "AAZ02",
+        "AAZ03",
+        "AAZ04",
+        "AAZ05",
+        "AAZ06"
+      ],
+      "fields": {
+        "Config": {
+          "fields": [
+            "resourceName",
+            "baseURL",
+            "apiKey",
+            "auth",
+            "apiVersion",
+            "queryParams",
+            "useDeploymentBasedUrls",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/924",
+            "id": "decl:ai:providers/azure#Config"
+          }
+        },
+        "LanguageModelOptions": {
+          "fields": [
+            "resourceName",
+            "baseURL",
+            "apiKey",
+            "auth",
+            "apiVersion",
+            "queryParams",
+            "useDeploymentBasedUrls",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/923",
+            "id": "decl:ai:providers/azure#LanguageModelOptions"
+          }
+        },
+        "Settings": {
+          "fields": [
+            "resourceName",
+            "baseURL",
+            "apiKey",
+            "apiVersion",
+            "queryParams",
+            "useDeploymentBasedUrls",
+            "headers",
+            "body",
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls",
+            "contextManagement"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/925",
+            "id": "decl:ai:providers/azure#Settings"
+          }
+        },
+        "location": "AtLeastOne(resourceName,baseURL) independently for Config=LanguageModelOptions and Settings",
+        "connection_types": {
+          "resourceName/baseURL/apiVersion": "string",
+          "queryParams": "Record<string,string>, readonly in Settings",
+          "useDeploymentBasedUrls": "boolean",
+          "headers": "Record<string,string>",
+          "body": "Settings Record<string,unknown>",
+          "generation/http": "shared shapes, Config only",
+          "providerOptions": "Config OpenAI options; Settings all rest keys"
+        },
+        "Settings_open_keys": true
+      },
+      "identity_selectors": {
+        "provider": "azure",
+        "providerMetadataKey": "azure",
+        "configure_argument": "required; no default",
+        "model_id": "m",
+        "model_id_unchanged": true,
+        "responses": {
+          "selectors": [
+            "configure(input).model",
+            "configure(input).responses",
+            "root exported model",
+            "/azure/responses exported model"
+          ],
+          "route": "azure-openai-responses",
+          "protocol": "openai-responses",
+          "path": "/responses",
+          "compact": "endpoint present; trigger not inherited"
+        },
+        "chat": {
+          "selectors": [
+            "configure(input).chat",
+            "/azure/chat exported model"
+          ],
+          "route": "azure-openai-chat",
+          "protocol": "openai-chat",
+          "path": "/chat/completions",
+          "compatibility": {
+            "supportsPromptCacheKey": true
+          }
+        },
+        "raw_routes": "routes exports raw configured route definitions with remove-authorization auth; endpoint selection/auth-key strategy occurs through configure selectors"
+      },
+      "endpoints": {
+        "modelID": "m",
+        "cases": [
+          {
+            "id": "resource-v1",
+            "input": {
+              "resourceName": " fixture "
+            },
+            "baseURL": "https://fixture.openai.azure.com/openai/v1",
+            "query": {
+              "api-version": "v1"
+            }
+          },
+          {
+            "id": "resource-deployment",
+            "input": {
+              "resourceName": "fixture",
+              "useDeploymentBasedUrls": true
+            },
+            "baseURL": "https://fixture.openai.azure.com/openai/deployments/m",
+            "query": {
+              "api-version": "v1"
+            }
+          },
+          {
+            "id": "query-override",
+            "input": {
+              "resourceName": "fixture",
+              "apiVersion": "preview",
+              "queryParams": {
+                "api-version": "custom",
+                "x": "1"
+              }
+            },
+            "baseURL": "https://fixture.openai.azure.com/openai/v1",
+            "query": {
+              "api-version": "custom",
+              "x": "1"
+            }
+          },
+          {
+            "id": "explicit-wins-trailing-trim",
+            "input": {
+              "resourceName": "ignored",
+              "baseURL": "https://fixture.openai.azure.com/openai///"
+            },
+            "baseURL": "https://fixture.openai.azure.com/openai/v1",
+            "query": {
+              "api-version": "v1"
+            }
+          },
+          {
+            "id": "custom-gateway",
+            "input": {
+              "baseURL": "https://gateway.example/prefix///",
+              "apiVersion": "preview",
+              "queryParams": {
+                "x": "1"
+              }
+            },
+            "baseURL": "https://gateway.example/prefix",
+            "query": {
+              "x": "1"
+            }
+          },
+          {
+            "id": "custom-gateway-deployment",
+            "input": {
+              "baseURL": "https://gateway.example/prefix/",
+              "useDeploymentBasedUrls": true
+            },
+            "baseURL": "https://gateway.example/prefix/deployments/m",
+            "query": {
+              "api-version": "v1"
+            }
+          },
+          {
+            "id": "empty-base-off",
+            "input": {
+              "resourceName": "ignored",
+              "baseURL": ""
+            },
+            "error": "TypeError",
+            "stage": "selector URL constructor; no resource fallback"
+          },
+          {
+            "id": "nonURL-base-off",
+            "input": {
+              "baseURL": "not-a-url"
+            },
+            "error": "TypeError",
+            "stage": "selector URL constructor"
+          },
+          {
+            "id": "empty-base-on",
+            "input": {
+              "baseURL": "",
+              "useDeploymentBasedUrls": true
+            },
+            "baseURL": "/deployments/m",
+            "query": {
+              "api-version": "v1"
+            },
+            "stage": "relative base retained at model construction; not request success"
+          },
+          {
+            "id": "untyped-missing-Config",
+            "input": {},
+            "typing": "untyped, violates location requirement",
+            "configure": "factory created",
+            "selector_error": "TypeError",
+            "reason": "resourceName.trim on undefined"
+          },
+          {
+            "id": "untyped-missing-Settings",
+            "input": {},
+            "typing": "untyped, violates location requirement",
+            "error": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "azure",
+              "message": "Azure requires resourceName or baseURL"
+            },
+            "stage": "Settings conversion before configure"
+          }
+        ],
+        "stage": "configuredRoute selects auth and endpoint on model selection, before route defaults overlay",
+        "query_rule": "version default v1 then queryParams override; explicit non-Azure base with deployment off uses queryParams only"
+      },
+      "dispatch_defaults": {
+        "direct_Config_removed": [
+          "apiKey",
+          "apiVersion",
+          "resourceName",
+          "useDeploymentBasedUrls",
+          "baseURL",
+          "queryParams",
+          "auth"
+        ],
+        "direct_Config": "remaining defaults applied after configured endpoint/auth; generation/http/headers/providerOptions remain defaults; extra endpoint/auth/id/provider/providerMetadataKey/transport/compact follow Route.with semantics except auth removed by defaults",
+        "reserved_case": {
+          "typing": "untyped Config extra compatible descriptor slots",
+          "input": {
+            "resourceName": "fixture",
+            "endpoint": {
+              "baseURL": "https://override.example"
+            },
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompact"
+          },
+          "expected": {
+            "baseURL": "https://override.example",
+            "route_id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompact"
+          },
+          "not_claimed": "request compatibility, validation or execution"
+        },
+        "Settings_peeled": [
+          "apiKey",
+          "apiVersion",
+          "baseURL",
+          "body",
+          "headers",
+          "queryParams",
+          "resourceName",
+          "useDeploymentBasedUrls"
+        ],
+        "Settings_input": {
+          "resourceName": "fixture",
+          "generation": {
+            "temperature": 0
+          },
+          "http": {
+            "body": {
+              "old": 1
+            }
+          },
+          "providerOptions": {
+            "marker": 1
+          },
+          "body": {
+            "new": 1
+          }
+        },
+        "Settings_expected": {
+          "HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "providerOptions": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          },
+          "generation_default": "unset, not temperature0",
+          "old_HTTP_default": "unset"
+        },
+        "Settings_copying": "headers/body/queryParams shallow copied when defined; baseURL defined takes Settings branch before resourceName; extra keys only providerOptions",
+        "direct_config_case": {
+          "input": {
+            "resourceName": "fixture",
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "headers": {
+                "x-http": "v"
+              },
+              "body": {
+                "new": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          },
+          "expected": {
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "HTTP": {
+              "headers": {
+                "x-http": "v",
+                "x-route": "v"
+              },
+              "body": {
+                "new": 1
+              }
+            },
+            "providerOptions_marker": 1
+          }
+        },
+        "default_model_cases_reuse": {
+          "path": "specs/evidence/rust-m0r2-mantle-config/reference1.json",
+          "sha256": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+          "pointer": "/groups/2/claims/cases",
+          "applies": "same OpenAI Responses/Chat initial route defaults and withOpenAIOptions helper; not Mantle selectors/auth"
+        },
+        "defaults_summary": "Responses store:false/encrypted include, Chat store:false. Lowercase model ID includes gpt-5 and excludes gpt-5-chat/gpt-5-pro -> medium effort, auto summary, encrypted include. No automatic textVerbosity. Explicit options override; arrays replace."
+      },
+      "auth": {
+        "explicit": "truthy Auth.Definition wins",
+        "default": "remove authorization then lazy optional apiKey -> AZURE_OPENAI_API_KEY on failure -> api-key header",
+        "timing": "strategy construction at selector, no credential loads",
+        "empty_missing": "option failure tries config; final missing/error deferred"
+      },
+      "Core": {
+        "aliases": [
+          {
+            "specifier": "@ai-sdk/azure",
+            "expected": "@opencode/ai/providers/azure/responses"
+          },
+          {
+            "specifier": "@ai-sdk/azure",
+            "settings": {
+              "useCompletionUrls": true
+            },
+            "expected": "@opencode/ai/providers/azure/chat"
+          },
+          {
+            "specifier": "@opencode/ai/providers/azure/responses",
+            "settings": {
+              "useCompletionUrls": true
+            },
+            "expected": "@opencode/ai/providers/azure/chat"
+          }
+        ],
+        "resource_priority": "nonblank string configured resourceName -> supplied fallback -> hypothetical AZURE_RESOURCE_NAME -> AZURE_COGNITIVE_SERVICES_RESOURCE_NAME; configured retains whitespace, endpoint helper trims it",
+        "resource_cases": [
+          {
+            "configured": {
+              "resourceName": " fixture "
+            },
+            "fallback": "fallback",
+            "hypothetical_bindings": {
+              "AZURE_RESOURCE_NAME": "env"
+            },
+            "expected": " fixture "
+          },
+          {
+            "configured": {
+              "resourceName": " "
+            },
+            "fallback": "fallback",
+            "expected": "fallback"
+          },
+          {
+            "configured": {},
+            "hypothetical_bindings": {
+              "AZURE_RESOURCE_NAME": "env",
+              "AZURE_COGNITIVE_SERVICES_RESOURCE_NAME": "other"
+            },
+            "expected": "env"
+          }
+        ],
+        "placeholder_case": {
+          "baseURL": "https://${AZURE_RESOURCE_NAME}.example/${AZURE_COGNITIVE_SERVICES_RESOURCE_NAME}",
+          "selected_resource": "fixture",
+          "expected": "https://fixture.example/fixture"
+        },
+        "provider_transform_scope": "provider ID azure or package prefix @opencode/ai/providers/azure/; update provider settings resource and eligible transport/baseURL; model transform expands model baseURL using model resource then provider resource fallback",
+        "plugin_WebSocket_predicate": {
+          "package": "@opencode/ai/providers/azure/responses",
+          "deployment": "useDeploymentBasedUrls !== true",
+          "version": "undefined or v1",
+          "baseURL": {
+            "non_string": true,
+            "case_insensitive_regex": "^https://[^/]+\\.openai\\.azure\\.com(?:/|$)"
+          },
+          "eligible_transport": "existing transport ?? websocket"
+        },
+        "route_channel_predicate": {
+          "protocol": "https:",
+          "hostname_suffix": ".openai.azure.com",
+          "pathname_suffix": "/openai/v1/responses",
+          "first_api_version": "v1",
+          "channel_URL": "delete api-version from URL",
+          "rotate_after_ms": 3300000
+        },
+        "WebSocket_boundary_cards": [
+          {
+            "id": "standard",
+            "settings": {
+              "resourceName": "fixture"
+            },
+            "plugin_eligible": true,
+            "expected_transport_setting": "websocket",
+            "actual_URL": "https://fixture.openai.azure.com/openai/v1/responses?api-version=v1",
+            "channel_eligible": true,
+            "channel_URL": "https://fixture.openai.azure.com/openai/v1/responses"
+          },
+          {
+            "id": "query-preview",
+            "settings": {
+              "resourceName": "fixture",
+              "queryParams": {
+                "api-version": "preview"
+              }
+            },
+            "plugin_eligible": true,
+            "expected_transport_setting": "websocket",
+            "actual_URL": "https://fixture.openai.azure.com/openai/v1/responses?api-version=preview",
+            "channel_eligible": false
+          },
+          {
+            "id": "preview-overridden-v1",
+            "settings": {
+              "resourceName": "fixture",
+              "apiVersion": "preview",
+              "queryParams": {
+                "api-version": "v1"
+              }
+            },
+            "plugin_eligible": false,
+            "actual_URL": "https://fixture.openai.azure.com/openai/v1/responses?api-version=v1",
+            "channel_eligible": true
+          },
+          {
+            "id": "custom-gateway",
+            "settings": {
+              "baseURL": "https://gateway.example/prefix"
+            },
+            "plugin_eligible": false,
+            "actual_URL": "https://gateway.example/prefix/responses",
+            "channel_eligible": false
+          },
+          {
+            "id": "preserve-http",
+            "settings": {
+              "resourceName": "fixture",
+              "transport": "http"
+            },
+            "plugin_eligible": true,
+            "expected_transport_setting": "http",
+            "actual_URL": "https://fixture.openai.azure.com/openai/v1/responses?api-version=v1",
+            "channel_eligible": true,
+            "not_claimed": "WebSocket chosen or connected"
+          }
+        ],
+        "boundary_package_for_cards": "@opencode/ai/providers/azure/responses",
+        "credentials_mapping": "selected key -> apiKey credential.key; other credential -> apiKey credential.access by generic native mapping, not Anthropic authToken; Azure Entra transport hooks separate and unqualified",
+        "generic_projection_reuse": {
+          "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+          "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+          "pointer": "/groups/6/claims",
+          "applies": "Azure conditional config ingestion, model/variant merge, native filters and hypothetical URL template substitution; not a located AssemblyAI LLM integration"
+        },
+        "common_rewrite_fields": {
+          "removed": [
+            "headers",
+            "extraBody",
+            "useCompletionUrls",
+            "appName",
+            "appUrl",
+            "api_keys",
+            "compatibility"
+          ],
+          "native_filter": [
+            "chunkTimeout",
+            "compaction",
+            "fetch",
+            "timeout",
+            "transport"
+          ],
+          "connection_overlay": "selected credential metadata/config and model/variant headers/body use accepted generic proof; no Converse extraBody conversion"
+        },
+        "unqualified": [
+          "Azure CLI availability/login/token/cache/refresh",
+          "integration hooks execution",
+          "actual environment",
+          "registry/catalog availability",
+          "connection selection",
+          "WebSocket chosen or connected"
+        ]
+      },
+      "source_bindings": {
+        "fields_endpoints_settings": "packages/ai/src/providers/azure.ts",
+        "wrappers": [
+          "packages/ai/src/providers/azure/chat.ts",
+          "packages/ai/src/providers/azure/responses.ts"
+        ],
+        "options": [
+          "packages/ai/src/providers/openai-options.ts",
+          "packages/ai/src/protocols/utils/open-responses-options.ts",
+          "packages/ai/src/protocols/openai-responses.ts"
+        ],
+        "Core": [
+          "packages/core/src/plugin/provider/azure.ts",
+          "packages/core/src/aisdk-native.ts",
+          "packages/core/src/model-resolver.ts"
+        ]
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/assemblyai.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/assemblyai.ts",
+      "sha256": "4c0afacbe4a38de29e3a496aefcd7eb69476815d2a65c987bc72f7a9e04d9b4e",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/azure.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/azure.ts",
+      "sha256": "7522aa4b2ee2b43b97b096f277357db55e8c31c462848bf0d234b5867749a0f0",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/azure/chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/azure/chat.ts",
+      "sha256": "c76825f45cadfc4d4a9d771b68e97614f4dd3e8de0bc67d31288ff309cf06771",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/azure/responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/azure/responses.ts",
+      "sha256": "fea09fea5da52a77a1e87ea02c444d1b638a23a33915c2492cb00cc18db35a53",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/openai-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/openai-options.ts",
+      "sha256": "f68dc6ab6fcfe58911fd3d53a84dc020dad4bcd5710ce70061ddfcc005dc707c",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/assemblyai-transcription.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/assemblyai-transcription.ts",
+      "sha256": "0f453c8519489e0db0ebe7f8a5897703fc4c64440727c3c7ad49d302406523d0",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-responses.ts",
+      "sha256": "a67b465c24c8602200cd62cb61901e497bce0766a14257f32d28e0907dbce9c9",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-chat.ts",
+      "sha256": "97afbf69d16e06cbf35d92ae064c000fc3622cd96afbb95e784ecb786eda2019",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/open-responses-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/open-responses-options.ts",
+      "sha256": "a11876363cfa3a18cd7d932c2cc75e934badc3fa8ac5e0e8db387c8746f4904d",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/openai-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/openai-options.ts",
+      "sha256": "cb7cfc86c08dbd497661bdf080a33e53b6cdd5a3c9eded98509cee5807db4b8f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/shared.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/shared.ts",
+      "sha256": "658ae37efedc706fafc33493e196c1557d16eb25b1ef9df76a3d8e333f9e5d63",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/media-model.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/media-model.ts",
+      "sha256": "5bf87af990e58c7388fdd96a8e1fc04837a5299ab42ce0dd9a02530974b564c6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/transcription.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/transcription.ts",
+      "sha256": "8fd61878a513fc30b9c0d5361d278c65264bf837454086c1e997efde9b015da3",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/media.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/media.ts",
+      "sha256": "e544fe32e05049662163c0e689ef883fee4bde5c3e1ca450441ca134257234b4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider/azure.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/azure.ts",
+      "sha256": "2a385af52d0f56b968f3880f2bd72cd13f21dde6c999590b9c534edee02fa459",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/test/provider-options/azure.types.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/test/provider-options/azure.types.ts",
+      "sha256": "23adf2617d8c38b996637a2be7c292a5ad8613ddf2584a7a348ed5243d4ae3cb",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48",
+    "specs/evidence/rust-m0r2-mantle-config/reference1.json": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+    "specs/rust-m0r2-mantle-config-qualification.json": "5ce3863c995c24e5f9339d318139485f0ad8e8e9a729be9f08e2ab6190fcae6e"
+  },
+  "documentation": "README Transcription first for media facade/queued distinction; compaction docs plus exact provider declarations/source resolve Azure specifics. Existing azure.types.ts expected option contract inspected, not executed.",
+  "new_application_calls": 0,
+  "limits": [
+    "Two independent source-config components only; no fullr01/M0.32 acceptance.",
+    "All cards unevaluated K expectations; no imports/config/effects/API/env/credentials/.aws/recordings/network/models/tests.",
+    "Auth lifecycle/catalog/model selection/wire/media execution remain downstream."
+  ],
+  "independent_verdicts": {
+    "M0.32.r01.provider-assemblyai.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-azure.config-coverage": "pending_QA_review"
+  }
+}
