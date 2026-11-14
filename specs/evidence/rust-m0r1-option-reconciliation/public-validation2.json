@@ -1,0 +1,44 @@
+{
+  "task": "M0.30.r02",
+  "attempt": 2,
+  "agent": "options_public",
+  "requirements": [
+    "OPT01",
+    "OPT02",
+    "OPT03",
+    "OPT04",
+    "OPT05"
+  ],
+  "verdict": "PASS",
+  "manual_scope": "Targeted semantic review of all10selected samples, seven typed families and76/44/1boundaries, public summaries/globals/limits; not all121rows/pointers.",
+  "machine_evidence": "mechanical-check2.json reports14checks/657refs PASS; not an independent exhaustive manual review.",
+  "samples": [
+    "cli:$:param:standalone",
+    "cli:api:param:request",
+    "cli:debug/paths:param:name",
+    "cli:mcp/add:param:header",
+    "cli:mini:param:replayLimit",
+    "cli:run:param:message",
+    "cli:run:param:file",
+    "cli:service/get:param:key",
+    "cli:stats:param:days",
+    "cli:upgrade:param:method"
+  ],
+  "observed": "Counts and selected declaration/contract metadata, owner-specific modifiers and variants consistent; sixglobals separate, two historical projections resolved, no mandatory unresolved/no newapps; partial/fullM0 caveats retained.",
+  "hash_scope": "catalog/material hashes match receipt; baselineCLI and sampled originals S01–S04/S11/S15/S25/S38 match catalog. Other original hashes are coordinator machine evidence.",
+  "originals_opened": false,
+  "files_changed": false,
+  "checks": [
+    "standard cat/sed/tail reads on allowlisted public artifacts",
+    "sha256sum on allowlisted identities only"
+  ],
+  "inputs": {
+    "catalog2.json": "62996dad3640cd37ce85cc19f831b51433dd1398a6c113701d1ca1183b713806",
+    "material-samples2.json": "f79b48d7e87f50efe6aee7e385deef6f6da23faacec9d39bd96436436dbd06ed",
+    "mechanical-check2.json": "2d6244706c96cad079091ecbbe858302f54452211b17e4b0c4cc0c16fd458683",
+    "public-operation2.md": "2d8dfdccd584cad6272f42e4e8c081e14382250fe1b86901e302f271ebff69fe"
+  },
+  "limits": [
+    "No applications or historical input replay; targeted public manual review, not source confidentiality guaranteed by OS."
+  ]
+}

@@ -1,0 +1,5154 @@
+{
+  "task": "M0.30.r02",
+  "attempt": 2,
+  "brief_version": "v1",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "inventory_authority": {
+    "qualification": {
+      "source": "S03",
+      "pointer": ""
+    },
+    "logical_cli_path": "rust/baseline.cli.json",
+    "actual_cli": {
+      "source": "S00",
+      "pointer": ""
+    },
+    "logical_inventory_path": "rust/baseline.inventory.json",
+    "actual_inventory": {
+      "source": "S01",
+      "pointer": ""
+    },
+    "prior_command_reconciliation": {
+      "source": "S04",
+      "pointer": ""
+    }
+  },
+  "source_snapshot": {
+    "root_commit": "796342fed0337bf7af22c8aec8d389547914614b",
+    "continuation_commit": "2c05e5d3db7624843cbfd8fff82a23a74a63dd5a",
+    "matrix": {
+      "source": "S02",
+      "pointer": ""
+    },
+    "r05": {
+      "source": "S05",
+      "pointer": ""
+    },
+    "r07": {
+      "source": "S07",
+      "pointer": ""
+    },
+    "r08": {
+      "source": "S09",
+      "pointer": ""
+    }
+  },
+  "sources": {
+    "S00": {
+      "path": "rust/target/continuation-worktree/rust/baseline.cli.json",
+      "sha256": "6f1e5b20ed261b5af5585c876cd4711507300ff04d7700726c47b98530464415",
+      "access": "public_read"
+    },
+    "S01": {
+      "path": "rust/target/continuation-worktree/rust/baseline.inventory.json",
+      "sha256": "a0fb9bef83d1ddcdd0f11fc6c75bc04c213b1f2074b1b3a64499cf6b267c4f7d",
+      "access": "hash_only"
+    },
+    "S02": {
+      "path": "specs/rust-m0r1-cli-profile-matrix.json",
+      "sha256": "c216911b1cf0a6fdf69abb0dc0d3f26dd6a6d8db89ba186da1a97abc48c3a450",
+      "access": "hash_only"
+    },
+    "S03": {
+      "path": "specs/rust-m0r1-cli-matrix-qualification.json",
+      "sha256": "af8b40ce18292952b829b45c334e9877bc25a8985adece0481c0e60d9e60ae9d",
+      "access": "hash_only"
+    },
+    "S04": {
+      "path": "specs/rust-m0r1-command-reconciliation-qualification.json",
+      "sha256": "2066d771ce05fb9243c04f9c3e963b335a19fd6270c695d8546b58ac099b5f96",
+      "access": "hash_only"
+    },
+    "S05": {
+      "path": "specs/rust-m0r1-option-rules-profile-qualification.json",
+      "sha256": "2a185669542b0f92076fb255f1fb64eaf2dafbcd3e6686980ed6c043a0f1ca88",
+      "access": "hash_only"
+    },
+    "S06": {
+      "path": "specs/evidence/rust-m0r1-option-rules-profile/corpus1.json",
+      "sha256": "55576c09f890d2c29d940c8ad4752486acdf0e6bcdc8a8b924cd91ca822b455e",
+      "access": "hash_only"
+    },
+    "S07": {
+      "path": "specs/rust-m0r1-option-rule-completeness-qualification.json",
+      "sha256": "f230203a231ef042f2011022cf821ac1197660299f11e1dc813797c71c6de088",
+      "access": "hash_only"
+    },
+    "S08": {
+      "path": "specs/evidence/rust-m0r1-option-rule-completeness/map2.json",
+      "sha256": "b991ab4777c01486db0591c96f7de875c535ba240045e31e50657666a16ded4c",
+      "access": "hash_only"
+    },
+    "S09": {
+      "path": "specs/rust-m0r1-option-rules-closeout-qualification.json",
+      "sha256": "70c01921c6e7588411925e34376fca3761d1ae3fdce07158fb923f0409066adf",
+      "access": "hash_only"
+    },
+    "S10": {
+      "path": "specs/evidence/rust-m0r1-option-rules-closeout/closeout1.json",
+      "sha256": "a76527db1117a9bace51ae34d6d30800ff4ed01b864dd025f8fb055719bf7d19",
+      "access": "hash_only"
+    },
+    "S11": {
+      "path": "specs/rust-m0r1-option-tui-parameter-qualification.json",
+      "sha256": "0d1c60237c36a4cb3b53f5cd592eb496482653f86d1cb0ca1870e7417fb8652f",
+      "access": "hash_only"
+    },
+    "S12": {
+      "path": "specs/rust-m0r1-option-api-parameter-qualification.json",
+      "sha256": "2e0810d4c0ba2344302daa680ffb9c4e4038fa39fb22dc422746588985a55580",
+      "access": "hash_only"
+    },
+    "S13": {
+      "path": "specs/rust-m0r1-option-readonly-qualification.json",
+      "sha256": "86df7e58c70b18c4ac9e1db884a8ff444e698293583c921034267b799458a4ca",
+      "access": "hash_only"
+    },
+    "S14": {
+      "path": "specs/rust-m0r1-option-auth-parameter-qualification.json",
+      "sha256": "778dc42cc7c646aee09ec895717553085768d94259ed1ef289d08abaead488c7",
+      "access": "hash_only"
+    },
+    "S15": {
+      "path": "specs/rust-m0r1-debug-residual-qualification.json",
+      "sha256": "df0d3e64fcc4732724a386470096938ac4a6ce7cfadd48bd1485fb7bb0574f21",
+      "access": "hash_only"
+    },
+    "S16": {
+      "path": "specs/rust-m0r1-option-mcp-add-parameter-qualification.json",
+      "sha256": "52c507ceab91fa7708135794e3eaf67750587bd44d0fa20c554123798b1a9a47",
+      "access": "hash_only"
+    },
+    "S17": {
+      "path": "specs/rust-m0r1-option-mcp-name-parameter-qualification.json",
+      "sha256": "8496b485e1c88f4809f7e94638122d4a5cf83996c4bebfa30ae5946d2078a409",
+      "access": "hash_only"
+    },
+    "S18": {
+      "path": "specs/rust-m0r1-option-mini-parameter-qualification.json",
+      "sha256": "2a22fee9b3d799353f6f0b59de9e27aaf9fd8d4311f7f0ff8637b6987f457aa5",
+      "access": "hash_only"
+    },
+    "S19": {
+      "path": "specs/rust-m0r1-option-pair-parameter-qualification.json",
+      "sha256": "de8b0a195383bd78ab94c007543f07fb4b1d294ed0e5ef5c492f013d7ff912c7",
+      "access": "hash_only"
+    },
+    "S20": {
+      "path": "specs/rust-m0r1-option-plugin-add-parameter-qualification.json",
+      "sha256": "94567c2229da8d728b89528b70abfd9d5c3e093ccdd4b41cc038ab5c30de218f",
+      "access": "hash_only"
+    },
+    "S21": {
+      "path": "specs/rust-m0r1-option-plugin-check-parameter-qualification.json",
+      "sha256": "6935c247ec4d881bad56ec81d53964975135c89633dce35bb34580050e612778",
+      "access": "hash_only"
+    },
+    "S22": {
+      "path": "specs/rust-m0r1-option-plugin-list-parameter-qualification.json",
+      "sha256": "f543d12a9e797abfee7eba8b41c8e68e261f753ee9fb9c83ede51b721a9d7183",
+      "access": "hash_only"
+    },
+    "S23": {
+      "path": "specs/rust-m0r1-option-plugin-remove-parameter-qualification.json",
+      "sha256": "ee3bce125d835bc4b5e53fc338496fea7a5b4bc50859c45f5a2502b0dfbbf800",
+      "access": "hash_only"
+    },
+    "S24": {
+      "path": "specs/rust-m0r1-option-plugin-update-parameter-qualification.json",
+      "sha256": "9e05b347842fa136c50cd79cc9f3dd97ea84b9993dbfe500e4d2ac579c19aff8",
+      "access": "hash_only"
+    },
+    "S25": {
+      "path": "specs/rust-m0r1-option-run-parameter-qualification.json",
+      "sha256": "9328311f68e37611e5df0d7e77096a1d5f78bf09acc227536d8a00632f200b0f",
+      "access": "hash_only"
+    },
+    "S26": {
+      "path": "specs/rust-m0r1-option-serve-hostname-parameter-qualification.json",
+      "sha256": "ba0b4d552beacf3129e3ecb4f43ebe06269c230d0c64b43b4e071442215807c1",
+      "access": "hash_only"
+    },
+    "S27": {
+      "path": "specs/rust-m0r1-option-serve-port-parameter-qualification.json",
+      "sha256": "509416e2c41a89859dd8e3a9708d1f8c1d4685e5fe7e2de69f2e1a2cc968d86d",
+      "access": "hash_only"
+    },
+    "S28": {
+      "path": "specs/rust-m0r1-option-serve-cors-parameter-qualification.json",
+      "sha256": "adc06a99e137fd8c8337b76242797e228cd08bb0f0952d25bda1ecb548e6e821",
+      "access": "hash_only"
+    },
+    "S29": {
+      "path": "specs/rust-m0r1-option-serve-service-parameter-qualification.json",
+      "sha256": "79d9e03478eaefe5a70f3b858d1386de1df311a1e227b29c083c9d285b95905e",
+      "access": "hash_only"
+    },
+    "S30": {
+      "path": "specs/rust-m0r1-option-serve-stdio-parameter-qualification.json",
+      "sha256": "7141b9cb152bdca3610554bb143c70cd9e6b34a32bbeabd8b3baf47fd4d05a12",
+      "access": "hash_only"
+    },
+    "S31": {
+      "path": "specs/rust-m0r1-option-service-parameter-qualification.json",
+      "sha256": "961cfe4ce3ee7547701c9e73a59e804403790f3e65c2f5617946e2195b3a267e",
+      "access": "hash_only"
+    },
+    "S32": {
+      "path": "specs/rust-m0r1-option-session-parameter-qualification.json",
+      "sha256": "ad7cdee418054a5a3ed118c3525ce4189af9f5ecf4e9568b6b9dab5b7dd9330a",
+      "access": "hash_only"
+    },
+    "S33": {
+      "path": "specs/rust-m0r1-option-uninstall-keep-config-parameter-qualification.json",
+      "sha256": "031df319525ea39c5bd03f53181316f5799e8670120d6bc7b43a433a62998f76",
+      "access": "hash_only"
+    },
+    "S34": {
+      "path": "specs/rust-m0r1-option-uninstall-keep-data-parameter-qualification.json",
+      "sha256": "e0a22250682db7988a66555d42ee1b0bfc471b95703689ee14bc4d6a7a871707",
+      "access": "hash_only"
+    },
+    "S35": {
+      "path": "specs/rust-m0r1-option-uninstall-dry-run-parameter-qualification.json",
+      "sha256": "1524309052cea52347c3bd6b3c76e6519f3d8ff818a8b4aff8e4dcb24128650b",
+      "access": "hash_only"
+    },
+    "S36": {
+      "path": "specs/rust-m0r1-option-uninstall-force-parameter-qualification.json",
+      "sha256": "53a7d48d666c212d82b4831bc3be6286a934a9dc0b3dc569a70ad9eb9c50905f",
+      "access": "hash_only"
+    },
+    "S37": {
+      "path": "specs/rust-m0r1-option-upgrade-target-parameter-qualification.json",
+      "sha256": "7b63e8feb89476b7a42590cdc681ba02ee10af2d993e22ab51ddd88f4284241e",
+      "access": "hash_only"
+    },
+    "S38": {
+      "path": "specs/rust-m0r1-option-upgrade-method-parameter-qualification.json",
+      "sha256": "211c8b2924c57ee4ae289897e908747e85987baa04f69a3b6e6361668444fbbe",
+      "access": "hash_only"
+    }
+  },
+  "authorities": {
+    "S11": {
+      "reference": {
+        "source": "S11",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.tui-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "No43input replay; deterministic/default/alias/source compositions explicitly distinguished from literal executions.",
+        "Only finite9rootparameters; no wholeCLI/profile/Rust/M0 acceptance.",
+        "Original prompt functional failure preserved; captured-operation validity is separate.",
+        "Source/archive/operator/private references opaque to public tester."
+      ]
+    },
+    "S12": {
+      "reference": {
+        "source": "S12",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.api-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "K source identities opaque to tester; private originals and source contract inspected by reviewer.",
+        "Only two new literal executions; other case expectations use deterministic contract and explicitly related accepted observations.",
+        "No whole-command/profile/Rust or full M0 acceptance."
+      ]
+    },
+    "S13": {
+      "reference": {
+        "source": "S13",
+        "pointer": ""
+      },
+      "task": "M0.29.b",
+      "status": "accepted",
+      "accepted": null,
+      "accepted_at_r05": null,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Finite pinned Original reference only; Rust/native parity remains unaccepted.",
+        "Historical capture-phase partial records remain immutable; gates close only in this final qualification.",
+        "Unrelated profiles, remaining parameters and whole-command breadth remain open."
+      ]
+    },
+    "S14": {
+      "reference": {
+        "source": "S14",
+        "pointer": ""
+      },
+      "task": "M0.29.r03.auth-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Source path references are opaque to public tester: do not open production/operator/resolution/archive/fixture contents. Reviewer verifies source correctness.",
+        "Semantic contracts do not turn into recorded exact-byte outcomes. Historical frozen mask, per-case snapshot predicates and accepted observations remain unchanged.",
+        "This is parameter-semantic qualification, not full CLI/profile/whole-command or M0 acceptance.",
+        "Actual runtime facts are supported by accepted observations; deterministic nonexecution of handler/mutation is a source-derived control-flow contract, not a new preservation/cleanup observation."
+      ]
+    },
+    "S15": {
+      "reference": {
+        "source": "S15",
+        "pointer": ""
+      },
+      "task": "M0.27",
+      "status": "accepted",
+      "accepted": null,
+      "accepted_at_r05": null,
+      "status_at_r05": "accepted",
+      "scope_limits": "Finite Linux Original source debug/config/environment reference with genuine TUI config consumers"
+    },
+    "S16": {
+      "reference": {
+        "source": "S16",
+        "pointer": ""
+      },
+      "task": "M0.29.r03.mcp-add",
+      "status": "accepted",
+      "accepted": null,
+      "accepted_at_r05": null,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Source-derived stream/value contracts are not new recordings. Existing parser captures retain raw unproven leaf with explicit acceptedjudgment.",
+        "Successful write contracts assume declared valid writable fixture paths; permission/OS/failure modes beyond originalvariantset remain in their owner tasks.",
+        "Handler-error stack/path bytes follow pinned Cause.pretty and remain qualified by originalruntime; no fabricated newstdoutstderr captures.",
+        "Frozenv3,oldacts,8exactreuse,parentM0partial/nativefalse unchanged."
+      ]
+    },
+    "S17": {
+      "reference": {
+        "source": "S17",
+        "pointer": ""
+      },
+      "task": "M0.29.r03.mcp-name",
+      "status": "accepted",
+      "accepted": null,
+      "accepted_at_r05": null,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Empty token is parsed; unknown-server depends on catalogue lacking empty-nameentry.",
+        "Service/list activity allowed; only later OAuth/removal blocked.",
+        "Historical exactpurpose/relatedN notnewemptycaptures or completev3catalogue observation.",
+        "No fullcommand/profile/native/M0closure."
+      ]
+    },
+    "S18": {
+      "reference": {
+        "source": "S18",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.mini-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Only1newtarget; support commands/readbacks are fixture operations, not54literalexecutions.",
+        "Compound historical phases retaintheirargv/actions; flag-only derivedcompositions explicitlylimited.",
+        "No wholecommand/profile/Rust/fullM0acceptance; emptyagent publicomission isnotdefaultstorageproof.",
+        "Source/operator/archive/private identities opaque to publictester."
+      ]
+    },
+    "S19": {
+      "reference": {
+        "source": "S19",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.pair-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "No new app calls, product or test changes",
+        "No secret/fragment/fullstdout/QRcell bytes published",
+        "Exact/related/K scopes explicit; no wholeCLI/profile/Rust/fullM0 acceptance"
+      ]
+    },
+    "S20": {
+      "reference": {
+        "source": "S20",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.plugin-add-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "No full installed-tree byte snapshot in A03. Successful add plus subsequent loaded-server marker witness installation/load.",
+        "Only seven declared config/marker paths preserved, not global no-write claim.",
+        "No new Original commands; old failed attempts and raw producer unproven values are not rewritten."
+      ]
+    },
+    "S21": {
+      "reference": {
+        "source": "S21",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.plugin-check-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "No new Original calls. Remote per-input epochs remain distinct.",
+        "Four declared state categories preserved in captured successful checks; not universal no-write/network/cache claim.",
+        "Empty target K contract plus related unknown error witness; service/catalogue access precedes failure.",
+        "No installation/version replacement/full CLI/profile/Rust/fullM0 acceptance."
+      ]
+    },
+    "S22": {
+      "reference": {
+        "source": "S22",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.plugin-list-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "No new Original calls. Two exact L04 captures reused; false/negated resolved by pinned parser, not new literal executions.",
+        "Captured88builtin rows belong to L04; not universal list or capability execution proof.",
+        "Five declared configuration paths unchanged; shared service/catalogue/discovery may have effects, no global read-only claim.",
+        "Cold behavior retained; no wholeCLI/profile/Rust/fullM0 acceptance."
+      ]
+    },
+    "S23": {
+      "reference": {
+        "source": "S23",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.plugin-remove-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "No new Original calls. Required-argument/empty semantics separated, empty source-derived with related absent target witness.",
+        "Dual selected configs remove all exact matching string/object.package entries; no npm normalization or installed-package uninstall.",
+        "Related repeat and installed-cache witnesses retain distinct fixtures/epochs; no universal no-write/network or automatic daemon unload claim.",
+        "No wholeCLI/profile/Rust/fullM0 acceptance."
+      ]
+    },
+    "S24": {
+      "reference": {
+        "source": "S24",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.plugin-update-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Zero new Original calls. Separate G04 and R04 input fixtures/epochs; one actual G04 reused for two original IDs.",
+        "Installed expected bytes/revisions changed; package version distinction retained. Configuration/sentinel readbacks preserved, not global no-effects claim.",
+        "Marker/inventory helper attribution, 503 no-update outcome and related cold inventory remain explicitly scoped.",
+        "Empty target K plus related actual unknown error, not literal new empty execution. No wholeCLI/profile/Rust/fullM0 acceptance."
+      ]
+    },
+    "S25": {
+      "reference": {
+        "source": "S25",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.run-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Only1newtarget, no81-call replay; support commands are fixture operations.",
+        "Exact/related/source-derived substitutions explicitly scoped; JSON lifecycle failures retained.",
+        "Current public paths/hashrefs/PIDs are opaque identity handles, not permission to open private/source contents.",
+        "No wholeCLI/profile/Rust/fullM0acceptance."
+      ]
+    },
+    "S26": {
+      "reference": {
+        "source": "S26",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.serve-hostname-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Kernel::, CLI0.0.0.0 and health[::] representations are separate actual facts. Port is observation-specific.",
+        "Raw failure/late sampling errors retained; separate adjudication, no rewritten success flag.",
+        "Exactly one new target, no new attempt2 runtime; namespace/captured files and seven observed generations are fixture-scoped, nonexhaustive."
+      ]
+    },
+    "S27": {
+      "reference": {
+        "source": "S27",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.serve-port-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Onlyfiniteportparameter; failurestderrprojections sanitized, rawhashes retained.",
+        "Sampling errors/unknowncauses retained; independentphaseclosure, notexhaustive/neverlistener/globalguarantees.",
+        "Nativeport1permissions reflectisolatedenvironment. Parser1.5K notnewliteralruntime."
+      ]
+    },
+    "S28": {
+      "reference": {
+        "source": "S28",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.serve-cors-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "FrozenOisalreadydefaultallowed. Explicit/repeatedOwireheaders derivedK+relatedN,notliteralnewcaptures.",
+        "ActualstdioHTTPmiddleware evidence only; stdioJSONstdout/EOFexitnottransferred.",
+        "RawCLIrowunprovenretainedwithacceptedouterjudgment; parserrejectionnotnewOSpreservation.",
+        "No uppercardinalityfailure invented; duplicates/orderretained."
+      ]
+    },
+    "S29": {
+      "reference": {
+        "source": "S29",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.serve-service-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Boolean/mode/flagordercontracts plusactualmode-specificN,notnewliteralchangedargv.",
+        "ServicepublicstopnotforegroundSIGINT; configuredcredential/registrationmutations expected,notprivate statepreservation.",
+        "Historicalopaque streams/body witnessespreserved;expectedtextseparate,norecovery/exhaustive/currentOS/incumbentelectionclaims."
+      ]
+    },
+    "S30": {
+      "reference": {
+        "source": "S30",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.serve-stdio-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Mode/boolean/flagorder/extracorsremoval K+actualrelatedN;literalomittedonly.",
+        "No-OriginHTTPonly;oldcustomCORSheadersnottransferred,noserviceconfig/registration/stop.",
+        "CredentialcleanupKnotfuturetoolenvN;opaquehistoricalwitnesses/expectedtextseparate,norawrecovery/exhaustive/currentOSclaims."
+      ]
+    },
+    "S31": {
+      "reference": {
+        "source": "S31",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.service-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "K source identities remain opaque to public tester. Reviewer verifies pinned source contracts and original bytes.",
+        "No new application execution or literal renamed/value-substituted capture claimed.",
+        "Parser/domain nonexecution contracts do not establish new process/file cleanup observations.",
+        "Recorded16lifecycle operations include their own success/failure conditions; each scenario uses applicable subset only.",
+        "Stop-before-write sequencing is pinned source control flow; recorded snapshots corroborate stop/write/no-restart effects, not a measured timestamp ordering of those internal actions."
+      ]
+    },
+    "S32": {
+      "reference": {
+        "source": "S32",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.session-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Only6newCLI targets; semantic substitutions/related compositions labelled, no48case replay.",
+        "K source paths and private traces/operators/archives opaque to public tester.",
+        "No whole-command/profile/Rust/full-M0 acceptance."
+      ]
+    },
+    "S33": {
+      "reference": {
+        "source": "S33",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.uninstall-keep-config-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Trueonlyjointoutcomederivedfromindependentcomponents,notliteralC04/true-onlycapture;keepDatafalse/Sessionnotpreserved.",
+        "C05beforecompiledcurl/Linuxfixturecorrespondence,cleanShellPATH/nosibling;manualrmnotexecuted.",
+        "Nestedstringwitnessesandarray/0pointers retained,norawbytes/digestrecovery or newruntime/globalguarantees."
+      ]
+    },
+    "S34": {
+      "reference": {
+        "source": "S34",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.uninstall-keep-data-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "C04 kept both Data and Config; current true-only joint outcome derived, not observed exact argv.",
+        "Snapshots show directory/marker retention; Session export audit distinct, no whole-tree bytes claim.",
+        "C05-before cleanShell curl/Linux fixture; binary retained/manualrm not executed; private typed witnesses remain opaque."
+      ]
+    },
+    "S35": {
+      "reference": {
+        "source": "S35",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.uninstall-dry-run-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Current trueargv includes force, historicalC01 didnot; K earlyreturn establishes equivalence, not literal frozenargv runtime.",
+        "Published C01 before/after fields equal; not wholeData-tree/DBbytes/no background writes or new Session/restart.",
+        "CLI natural completion distinct from service lifetime; true servicealive, false shutdown.",
+        "Nested typed witnesses remain opaque; expected normalized oracle text separate from raw streams."
+      ]
+    },
+    "S36": {
+      "reference": {
+        "source": "S36",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.uninstall-force-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Omitted literalC02 and valid/true literalC05; inlinefalse/negation/alias Ksyntax equivalences, not new literal runtime captures.",
+        "C02publishedfields equal,notwholeData-tree/DBbytes/no backgroundwrites/newSessionrestart.",
+        "FalseCLIrefusal1/servicealive distinct from trueCLI0/actualservice shutdown/removal.",
+        "Archive member identity is withinboundarchive, notliveworkspacefile. Typedwitnesses opaque,expectednormalizedoracle separate."
+      ]
+    },
+    "S37": {
+      "reference": {
+        "source": "S37",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.upgrade-target-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": [
+        "Historicalfile readbackspostprobe; emptyfile readbackspreprobe; networkaftertargetpreprobe.",
+        "Empty actualpresentdomainfailure distinctfrommissing/latest/SAMEskip.",
+        "ExplicitofferedVersion no-v/auto-method currentargv derived, not newliteralcase.",
+        "Newoneemptytarget+2probes only,acceptedLATEST/EXPLICITreused;no broadrollback/service/inheritedobserver claims."
+      ]
+    },
+    "S38": {
+      "reference": {
+        "source": "S38",
+        "pointer": ""
+      },
+      "task": "M0.29.r04.upgrade-method-parameters",
+      "status": "accepted",
+      "accepted": true,
+      "accepted_at_r05": true,
+      "status_at_r05": "accepted",
+      "scope_limits": {
+        "parameter_records": 1,
+        "variants": 5,
+        "input_cases": 11,
+        "dimensions": 55,
+        "offeredVersion": "9.8.8",
+        "new_original_invocations": 0
+      }
+    }
+  },
+  "option_rows": [
+    {
+      "id": "cli:$:param:standalone",
+      "owner": "cli:$",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/0/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/0"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S11",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S11",
+      "parameter_acceptance": {
+        "id": "remaining:cli:$:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/833"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/0"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:$:param:server",
+      "owner": "cli:$",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/0/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/1"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S11",
+        "pointer": "/parameter_verdicts/1"
+      },
+      "authority": "S11",
+      "parameter_acceptance": {
+        "id": "remaining:cli:$:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/834"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/1"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:$:param:auto",
+      "owner": "cli:$",
+      "name": "auto",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/0/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/2"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S11",
+        "pointer": "/parameter_verdicts/2"
+      },
+      "authority": "S11",
+      "parameter_acceptance": {
+        "id": "remaining:cli:$:param:auto",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/835"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/2"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:$:param:yolo",
+      "owner": "cli:$",
+      "name": "yolo",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/0/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/3"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S11",
+        "pointer": "/parameter_verdicts/3"
+      },
+      "authority": "S11",
+      "parameter_acceptance": {
+        "id": "remaining:cli:$:param:yolo",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/836"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/3"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:$:param:dangerouslySkipPermissions",
+      "owner": "cli:$",
+      "name": "dangerously-skip-permissions",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/0/params/4"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/4"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S11",
+        "pointer": "/parameter_verdicts/4"
+      },
+      "authority": "S11",
+      "parameter_acceptance": {
+        "id": "remaining:cli:$:param:dangerouslySkipPermissions",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/837"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/4"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:$:param:directory",
+      "owner": "cli:$",
+      "name": "directory",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/0/params/5"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/5"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S11",
+        "pointer": "/parameter_verdicts/5"
+      },
+      "authority": "S11",
+      "parameter_acceptance": {
+        "id": "remaining:cli:$:param:directory",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/838"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/5"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:$:param:continue",
+      "owner": "cli:$",
+      "name": "continue",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/0/params/6"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/6"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S11",
+        "pointer": "/parameter_verdicts/6"
+      },
+      "authority": "S11",
+      "parameter_acceptance": {
+        "id": "remaining:cli:$:param:continue",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/839"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/6"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:$:param:session",
+      "owner": "cli:$",
+      "name": "session",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/0/params/7"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/7"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S11",
+        "pointer": "/parameter_verdicts/7"
+      },
+      "authority": "S11",
+      "parameter_acceptance": {
+        "id": "remaining:cli:$:param:session",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/840"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/7"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:$:param:prompt",
+      "owner": "cli:$",
+      "name": "prompt",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/0/params/8"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/8"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S11",
+        "pointer": "/parameter_verdicts/8"
+      },
+      "authority": "S11",
+      "parameter_acceptance": {
+        "id": "remaining:cli:$:param:prompt",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/841"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/8"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:api:param:standalone",
+      "owner": "cli:api",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/2/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/9"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S12",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S12",
+      "parameter_acceptance": {
+        "id": "remaining:cli:api:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/842"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/9"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:api:param:server",
+      "owner": "cli:api",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/2/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/10"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S12",
+        "pointer": "/parameter_verdicts/1"
+      },
+      "authority": "S12",
+      "parameter_acceptance": {
+        "id": "remaining:cli:api:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/843"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/10"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:api:param:request",
+      "owner": "cli:api",
+      "name": "operation | method path",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/2/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/11"
+      },
+      "rule_profile": "positional_variadic",
+      "accepted_contract_ref": {
+        "source": "S12",
+        "pointer": "/parameter_verdicts/2"
+      },
+      "authority": "S12",
+      "parameter_acceptance": {
+        "id": "remaining:cli:api:param:request",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/844"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/11"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:api:param:data",
+      "owner": "cli:api",
+      "name": "data",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/2/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/12"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S12",
+        "pointer": "/parameter_verdicts/3"
+      },
+      "authority": "S12",
+      "parameter_acceptance": {
+        "id": "remaining:cli:api:param:data",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/845"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/12"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:api:param:header",
+      "owner": "cli:api",
+      "name": "header",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/2/params/4"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/13"
+      },
+      "rule_profile": "variadic_flag",
+      "accepted_contract_ref": {
+        "source": "S12",
+        "pointer": "/parameter_verdicts/4"
+      },
+      "authority": "S12",
+      "parameter_acceptance": {
+        "id": "remaining:cli:api:param:header",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/846"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/13"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:api:param:param",
+      "owner": "cli:api",
+      "name": "param",
+      "kind": "flag",
+      "type": "keyValuePair",
+      "family": "flag/keyValuePair",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/2/params/5"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/14"
+      },
+      "rule_profile": "key_value",
+      "accepted_contract_ref": {
+        "source": "S12",
+        "pointer": "/parameter_verdicts/5"
+      },
+      "authority": "S12",
+      "parameter_acceptance": {
+        "id": "remaining:cli:api:param:param",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/847"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/14"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/list:param:standalone",
+      "owner": "cli:auth/list",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/4/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/15"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/list:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/848"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/15"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/list:param:server",
+      "owner": "cli:auth/list",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/4/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/16"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/1"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/list:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/849"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/16"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/list:param:format",
+      "owner": "cli:auth/list",
+      "name": "format",
+      "kind": "flag",
+      "type": "choice",
+      "family": "flag/choice",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/4/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/17"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/2"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/list:param:format",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/850"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/17"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/login:param:standalone",
+      "owner": "cli:auth/login",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/5/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/18"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S14",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S14",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/login:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/851"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/18"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/login:param:server",
+      "owner": "cli:auth/login",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/5/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/19"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S14",
+        "pointer": "/parameter_verdicts/1"
+      },
+      "authority": "S14",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/login:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/852"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/19"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/login:param:target",
+      "owner": "cli:auth/login",
+      "name": "target",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/5/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/20"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S14",
+        "pointer": "/parameter_verdicts/2"
+      },
+      "authority": "S14",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/login:param:target",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/853"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/20"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/login:param:method",
+      "owner": "cli:auth/login",
+      "name": "method",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/5/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/21"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S14",
+        "pointer": "/parameter_verdicts/3"
+      },
+      "authority": "S14",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/login:param:method",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/854"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/21"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/login:param:answer",
+      "owner": "cli:auth/login",
+      "name": "answer",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/5/params/4"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/22"
+      },
+      "rule_profile": "variadic_flag",
+      "accepted_contract_ref": {
+        "source": "S14",
+        "pointer": "/parameter_verdicts/4"
+      },
+      "authority": "S14",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/login:param:answer",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/855"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/22"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/logout:param:standalone",
+      "owner": "cli:auth/logout",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/6/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/23"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S14",
+        "pointer": "/parameter_verdicts/5"
+      },
+      "authority": "S14",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/logout:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/856"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/23"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/logout:param:server",
+      "owner": "cli:auth/logout",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/6/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/24"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S14",
+        "pointer": "/parameter_verdicts/6"
+      },
+      "authority": "S14",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/logout:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/857"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/24"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/logout:param:target",
+      "owner": "cli:auth/logout",
+      "name": "target",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/6/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/25"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S14",
+        "pointer": "/parameter_verdicts/7"
+      },
+      "authority": "S14",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/logout:param:target",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/858"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/25"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/logout:param:credential",
+      "owner": "cli:auth/logout",
+      "name": "credential",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/6/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/26"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S14",
+        "pointer": "/parameter_verdicts/8"
+      },
+      "authority": "S14",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/logout:param:credential",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/859"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/26"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/switch:param:standalone",
+      "owner": "cli:auth/switch",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/7/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/27"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S14",
+        "pointer": "/parameter_verdicts/9"
+      },
+      "authority": "S14",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/switch:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/860"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/27"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/switch:param:server",
+      "owner": "cli:auth/switch",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/7/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/28"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S14",
+        "pointer": "/parameter_verdicts/10"
+      },
+      "authority": "S14",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/switch:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/861"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/28"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/switch:param:target",
+      "owner": "cli:auth/switch",
+      "name": "target",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/7/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/29"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S14",
+        "pointer": "/parameter_verdicts/11"
+      },
+      "authority": "S14",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/switch:param:target",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/862"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/29"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:auth/switch:param:credential",
+      "owner": "cli:auth/switch",
+      "name": "credential",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/7/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/30"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S14",
+        "pointer": "/parameter_verdicts/12"
+      },
+      "authority": "S14",
+      "parameter_acceptance": {
+        "id": "remaining:cli:auth/switch:param:credential",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/863"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/30"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:debug/paths:param:name",
+      "owner": "cli:debug/paths",
+      "name": "name",
+      "kind": "argument",
+      "type": "choice",
+      "family": "argument/choice",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/11/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/31"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S15",
+        "pointer": ""
+      },
+      "authority": "S15",
+      "parameter_acceptance": {
+        "id": "remaining:cli:debug/paths:param:name",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/864"
+        }
+      },
+      "boundary": "already_accepted_debug_path",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/local_declarations/debug_boundary"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mcp/add:param:name",
+      "owner": "cli:mcp/add",
+      "name": "name",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/13/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/32"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S16",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S16",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mcp/add:param:name",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/865"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/31"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mcp/add:param:command",
+      "owner": "cli:mcp/add",
+      "name": "command",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/13/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/33"
+      },
+      "rule_profile": "positional_variadic",
+      "accepted_contract_ref": {
+        "source": "S16",
+        "pointer": "/parameter_verdicts/1"
+      },
+      "authority": "S16",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mcp/add:param:command",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/866"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/32"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mcp/add:param:url",
+      "owner": "cli:mcp/add",
+      "name": "url",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/13/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/34"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S16",
+        "pointer": "/parameter_verdicts/2"
+      },
+      "authority": "S16",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mcp/add:param:url",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/867"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/33"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mcp/add:param:header",
+      "owner": "cli:mcp/add",
+      "name": "header",
+      "kind": "flag",
+      "type": "keyValuePair",
+      "family": "flag/keyValuePair",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/13/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/35"
+      },
+      "rule_profile": "key_value",
+      "accepted_contract_ref": {
+        "source": "S16",
+        "pointer": "/parameter_verdicts/3"
+      },
+      "authority": "S16",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mcp/add:param:header",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/868"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/34"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mcp/add:param:env",
+      "owner": "cli:mcp/add",
+      "name": "env",
+      "kind": "flag",
+      "type": "keyValuePair",
+      "family": "flag/keyValuePair",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/13/params/4"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/36"
+      },
+      "rule_profile": "key_value",
+      "accepted_contract_ref": {
+        "source": "S16",
+        "pointer": "/parameter_verdicts/4"
+      },
+      "authority": "S16",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mcp/add:param:env",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/869"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/35"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mcp/add:param:global",
+      "owner": "cli:mcp/add",
+      "name": "global",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/13/params/5"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/37"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S16",
+        "pointer": "/parameter_verdicts/5"
+      },
+      "authority": "S16",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mcp/add:param:global",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/870"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/36"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mcp/auth:param:name",
+      "owner": "cli:mcp/auth",
+      "name": "name",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/14/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/38"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S17",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S17",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mcp/auth:param:name",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/871"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/37"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mcp/logout:param:name",
+      "owner": "cli:mcp/logout",
+      "name": "name",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/16/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/39"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S17",
+        "pointer": "/parameter_verdicts/1"
+      },
+      "authority": "S17",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mcp/logout:param:name",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/872"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/38"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mini:param:standalone",
+      "owner": "cli:mini",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/17/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/40"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S18",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S18",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mini:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/873"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/15"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mini:param:server",
+      "owner": "cli:mini",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/17/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/41"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S18",
+        "pointer": "/parameter_verdicts/1"
+      },
+      "authority": "S18",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mini:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/874"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/16"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mini:param:continue",
+      "owner": "cli:mini",
+      "name": "continue",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/17/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/42"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S18",
+        "pointer": "/parameter_verdicts/2"
+      },
+      "authority": "S18",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mini:param:continue",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/875"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/17"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mini:param:session",
+      "owner": "cli:mini",
+      "name": "session",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/17/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/43"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S18",
+        "pointer": "/parameter_verdicts/3"
+      },
+      "authority": "S18",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mini:param:session",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/876"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/18"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mini:param:fork",
+      "owner": "cli:mini",
+      "name": "fork",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/17/params/4"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/44"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S18",
+        "pointer": "/parameter_verdicts/4"
+      },
+      "authority": "S18",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mini:param:fork",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/877"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/19"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mini:param:replay",
+      "owner": "cli:mini",
+      "name": "replay",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/17/params/5"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/45"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S18",
+        "pointer": "/parameter_verdicts/5"
+      },
+      "authority": "S18",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mini:param:replay",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/878"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/20"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mini:param:replayLimit",
+      "owner": "cli:mini",
+      "name": "replay-limit",
+      "kind": "flag",
+      "type": "integer",
+      "family": "flag/integer",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/17/params/6"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/46"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S18",
+        "pointer": "/parameter_verdicts/6"
+      },
+      "authority": "S18",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mini:param:replayLimit",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/879"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/21"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mini:param:model",
+      "owner": "cli:mini",
+      "name": "model",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/17/params/7"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/47"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S18",
+        "pointer": "/parameter_verdicts/7"
+      },
+      "authority": "S18",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mini:param:model",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/880"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/22"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mini:param:agent",
+      "owner": "cli:mini",
+      "name": "agent",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/17/params/8"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/48"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S18",
+        "pointer": "/parameter_verdicts/8"
+      },
+      "authority": "S18",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mini:param:agent",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/881"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/23"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mini:param:prompt",
+      "owner": "cli:mini",
+      "name": "prompt",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/17/params/9"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/49"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S18",
+        "pointer": "/parameter_verdicts/9"
+      },
+      "authority": "S18",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mini:param:prompt",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/882"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/24"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:mini:param:demo",
+      "owner": "cli:mini",
+      "name": "demo",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/17/params/10"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/50"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S18",
+        "pointer": "/parameter_verdicts/10"
+      },
+      "authority": "S18",
+      "parameter_acceptance": {
+        "id": "remaining:cli:mini:param:demo",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/883"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/25"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:models:param:standalone",
+      "owner": "cli:models",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/18/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/51"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/3"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:models:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/884"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/50"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:models:param:server",
+      "owner": "cli:models",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/18/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/52"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/4"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:models:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/885"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/51"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:pair:param:url",
+      "owner": "cli:pair",
+      "name": "url",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/19/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/53"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S19",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S19",
+      "parameter_acceptance": {
+        "id": "remaining:cli:pair:param:url",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/886"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/26"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:plugin/add:param:package",
+      "owner": "cli:plugin/add",
+      "name": "package",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/21/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/54"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S20",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S20",
+      "parameter_acceptance": {
+        "id": "remaining:cli:plugin/add:param:package",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/887"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/27"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:plugin/check:param:target",
+      "owner": "cli:plugin/check",
+      "name": "target",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/22/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/55"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S21",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S21",
+      "parameter_acceptance": {
+        "id": "remaining:cli:plugin/check:param:target",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/888"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/28"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:plugin/list:param:builtin",
+      "owner": "cli:plugin/list",
+      "name": "builtin",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/23/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/56"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S22",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S22",
+      "parameter_acceptance": {
+        "id": "remaining:cli:plugin/list:param:builtin",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/889"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/29"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:plugin/remove:param:package",
+      "owner": "cli:plugin/remove",
+      "name": "package",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/24/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/57"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S23",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S23",
+      "parameter_acceptance": {
+        "id": "remaining:cli:plugin/remove:param:package",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/890"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/30"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:plugin/update:param:target",
+      "owner": "cli:plugin/update",
+      "name": "target",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/25/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/58"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S24",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S24",
+      "parameter_acceptance": {
+        "id": "remaining:cli:plugin/update:param:target",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/891"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/31"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:reload:param:standalone",
+      "owner": "cli:reload",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/26/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/59"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/5"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:reload:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/892"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/58"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:reload:param:server",
+      "owner": "cli:reload",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/26/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/60"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/6"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:reload:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/893"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/59"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:standalone",
+      "owner": "cli:run",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/61"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/894"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/32"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:server",
+      "owner": "cli:run",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/62"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/1"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/895"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/33"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:message",
+      "owner": "cli:run",
+      "name": "message",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/63"
+      },
+      "rule_profile": "positional_variadic",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/2"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:message",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/896"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/34"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:continue",
+      "owner": "cli:run",
+      "name": "continue",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/64"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/3"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:continue",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/897"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/35"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:session",
+      "owner": "cli:run",
+      "name": "session",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/4"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/65"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/4"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:session",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/898"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/36"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:fork",
+      "owner": "cli:run",
+      "name": "fork",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/5"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/66"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/5"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:fork",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/899"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/37"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:model",
+      "owner": "cli:run",
+      "name": "model",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/6"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/67"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/6"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:model",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/900"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/38"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:agent",
+      "owner": "cli:run",
+      "name": "agent",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/7"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/68"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/7"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:agent",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/901"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/39"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:format",
+      "owner": "cli:run",
+      "name": "format",
+      "kind": "flag",
+      "type": "choice",
+      "family": "flag/choice",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/8"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/69"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/8"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:format",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/902"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/40"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:file",
+      "owner": "cli:run",
+      "name": "file",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/9"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/70"
+      },
+      "rule_profile": "variadic_flag",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/9"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:file",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/903"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/41"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:title",
+      "owner": "cli:run",
+      "name": "title",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/10"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/71"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/10"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:title",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/904"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/42"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:thinking",
+      "owner": "cli:run",
+      "name": "thinking",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/11"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/72"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/11"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:thinking",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/905"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/43"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:auto",
+      "owner": "cli:run",
+      "name": "auto",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/12"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/73"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/12"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:auto",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/906"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/44"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:yolo",
+      "owner": "cli:run",
+      "name": "yolo",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/13"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/74"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/13"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:yolo",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/907"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/45"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:run:param:dangerouslySkipPermissions",
+      "owner": "cli:run",
+      "name": "dangerously-skip-permissions",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/27/params/14"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/75"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S25",
+        "pointer": "/parameter_verdicts/14"
+      },
+      "authority": "S25",
+      "parameter_acceptance": {
+        "id": "remaining:cli:run:param:dangerouslySkipPermissions",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/908"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/46"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:serve:param:hostname",
+      "owner": "cli:serve",
+      "name": "hostname",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/28/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/76"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S26",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S26",
+      "parameter_acceptance": {
+        "id": "remaining:cli:serve:param:hostname",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/909"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/47"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:serve:param:port",
+      "owner": "cli:serve",
+      "name": "port",
+      "kind": "flag",
+      "type": "integer",
+      "family": "flag/integer",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/28/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/77"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S27",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S27",
+      "parameter_acceptance": {
+        "id": "remaining:cli:serve:param:port",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/910"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/48"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:serve:param:cors",
+      "owner": "cli:serve",
+      "name": "cors",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/28/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/78"
+      },
+      "rule_profile": "variadic_flag",
+      "accepted_contract_ref": {
+        "source": "S28",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S28",
+      "parameter_acceptance": {
+        "id": "remaining:cli:serve:param:cors",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/911"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/49"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:serve:param:service",
+      "owner": "cli:serve",
+      "name": "service",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/28/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/79"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S29",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S29",
+      "parameter_acceptance": {
+        "id": "remaining:cli:serve:param:service",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/912"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/50"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:serve:param:stdio",
+      "owner": "cli:serve",
+      "name": "stdio",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/28/params/4"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/80"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S30",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S30",
+      "parameter_acceptance": {
+        "id": "remaining:cli:serve:param:stdio",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/913"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/51"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:service/get:param:key",
+      "owner": "cli:service/get",
+      "name": "key",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/30/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/81"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S31",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S31",
+      "parameter_acceptance": {
+        "id": "remaining:cli:service/get:param:key",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/914"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/52"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:service/get:param:name",
+      "owner": "cli:service/get",
+      "name": "name",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/30/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/82"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S31",
+        "pointer": "/parameter_verdicts/1"
+      },
+      "authority": "S31",
+      "parameter_acceptance": {
+        "id": "remaining:cli:service/get:param:name",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/915"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/53"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:service/set:param:key",
+      "owner": "cli:service/set",
+      "name": "key",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/32/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/83"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S31",
+        "pointer": "/parameter_verdicts/2"
+      },
+      "authority": "S31",
+      "parameter_acceptance": {
+        "id": "remaining:cli:service/set:param:key",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/916"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/54"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:service/set:param:value",
+      "owner": "cli:service/set",
+      "name": "value",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/32/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/84"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S31",
+        "pointer": "/parameter_verdicts/3"
+      },
+      "authority": "S31",
+      "parameter_acceptance": {
+        "id": "remaining:cli:service/set:param:value",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/917"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/55"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:service/set:param:nestedValue",
+      "owner": "cli:service/set",
+      "name": "env-value",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/32/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/85"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S31",
+        "pointer": "/parameter_verdicts/4"
+      },
+      "authority": "S31",
+      "parameter_acceptance": {
+        "id": "remaining:cli:service/set:param:nestedValue",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/918"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/56"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:service/unset:param:key",
+      "owner": "cli:service/unset",
+      "name": "key",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/36/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/86"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S31",
+        "pointer": "/parameter_verdicts/5"
+      },
+      "authority": "S31",
+      "parameter_acceptance": {
+        "id": "remaining:cli:service/unset:param:key",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/919"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/57"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:service/unset:param:name",
+      "owner": "cli:service/unset",
+      "name": "name",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/36/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/87"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S31",
+        "pointer": "/parameter_verdicts/6"
+      },
+      "authority": "S31",
+      "parameter_acceptance": {
+        "id": "remaining:cli:service/unset:param:name",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/920"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/58"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/delete:param:standalone",
+      "owner": "cli:session/delete",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/38/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/88"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S32",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S32",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/delete:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/921"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/59"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/delete:param:server",
+      "owner": "cli:session/delete",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/38/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/89"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S32",
+        "pointer": "/parameter_verdicts/1"
+      },
+      "authority": "S32",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/delete:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/922"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/60"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/delete:param:sessionID",
+      "owner": "cli:session/delete",
+      "name": "sessionID",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/38/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/90"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S32",
+        "pointer": "/parameter_verdicts/2"
+      },
+      "authority": "S32",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/delete:param:sessionID",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/923"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/61"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/export:param:standalone",
+      "owner": "cli:session/export",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/39/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/91"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S32",
+        "pointer": "/parameter_verdicts/3"
+      },
+      "authority": "S32",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/export:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/924"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/62"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/export:param:server",
+      "owner": "cli:session/export",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/39/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/92"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S32",
+        "pointer": "/parameter_verdicts/4"
+      },
+      "authority": "S32",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/export:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/925"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/63"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/export:param:session",
+      "owner": "cli:session/export",
+      "name": "session",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/39/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/93"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S32",
+        "pointer": "/parameter_verdicts/5"
+      },
+      "authority": "S32",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/export:param:session",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/926"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/64"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/export:param:sanitize",
+      "owner": "cli:session/export",
+      "name": "sanitize",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/39/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/94"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S32",
+        "pointer": "/parameter_verdicts/6"
+      },
+      "authority": "S32",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/export:param:sanitize",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/927"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/65"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/import:param:standalone",
+      "owner": "cli:session/import",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/40/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/95"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S32",
+        "pointer": "/parameter_verdicts/7"
+      },
+      "authority": "S32",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/import:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/928"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/66"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/import:param:server",
+      "owner": "cli:session/import",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/40/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/96"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S32",
+        "pointer": "/parameter_verdicts/8"
+      },
+      "authority": "S32",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/import:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/929"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/67"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/import:param:file",
+      "owner": "cli:session/import",
+      "name": "file",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/40/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/97"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S32",
+        "pointer": "/parameter_verdicts/9"
+      },
+      "authority": "S32",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/import:param:file",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/930"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/68"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/import:param:directory",
+      "owner": "cli:session/import",
+      "name": "directory",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/40/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/98"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S32",
+        "pointer": "/parameter_verdicts/10"
+      },
+      "authority": "S32",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/import:param:directory",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/931"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/69"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/list:param:standalone",
+      "owner": "cli:session/list",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/41/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/99"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/7"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/list:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/932"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/98"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/list:param:server",
+      "owner": "cli:session/list",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/41/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/100"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/8"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/list:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/933"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/99"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/list:param:maxCount",
+      "owner": "cli:session/list",
+      "name": "max-count",
+      "kind": "flag",
+      "type": "integer",
+      "family": "flag/integer",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/41/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/101"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/9"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/list:param:maxCount",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/934"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/100"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:session/list:param:format",
+      "owner": "cli:session/list",
+      "name": "format",
+      "kind": "flag",
+      "type": "choice",
+      "family": "flag/choice",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/41/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/102"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/10"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:session/list:param:format",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/935"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/101"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:stats:param:standalone",
+      "owner": "cli:stats",
+      "name": "standalone",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/42/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/103"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/11"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:stats:param:standalone",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/936"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/102"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:stats:param:server",
+      "owner": "cli:stats",
+      "name": "server",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/42/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/104"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/12"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:stats:param:server",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/937"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/103"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:stats:param:days",
+      "owner": "cli:stats",
+      "name": "days",
+      "kind": "flag",
+      "type": "integer",
+      "family": "flag/integer",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/42/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/105"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/13"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:stats:param:days",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/938"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/104"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:stats:param:year",
+      "owner": "cli:stats",
+      "name": "year",
+      "kind": "flag",
+      "type": "integer",
+      "family": "flag/integer",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/42/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/106"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/14"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:stats:param:year",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/939"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/105"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:stats:param:all",
+      "owner": "cli:stats",
+      "name": "all",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/42/params/4"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/107"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/15"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:stats:param:all",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/940"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/106"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:stats:param:project",
+      "owner": "cli:stats",
+      "name": "project",
+      "kind": "flag",
+      "type": "string",
+      "family": "flag/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/42/params/5"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/108"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/16"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:stats:param:project",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/941"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/107"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:stats:param:models",
+      "owner": "cli:stats",
+      "name": "models",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/42/params/6"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/109"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/17"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:stats:param:models",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/942"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/108"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:stats:param:tools",
+      "owner": "cli:stats",
+      "name": "tools",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/42/params/7"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/110"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/18"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:stats:param:tools",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/943"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/109"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:stats:param:cost",
+      "owner": "cli:stats",
+      "name": "cost",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/42/params/8"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/111"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/19"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:stats:param:cost",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/944"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/110"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:stats:param:full",
+      "owner": "cli:stats",
+      "name": "full",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/42/params/9"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/112"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/20"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:stats:param:full",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/945"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/111"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:stats:param:limit",
+      "owner": "cli:stats",
+      "name": "limit",
+      "kind": "flag",
+      "type": "integer",
+      "family": "flag/integer",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/42/params/10"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/113"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/21"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:stats:param:limit",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/946"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/112"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:stats:param:json",
+      "owner": "cli:stats",
+      "name": "json",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/42/params/11"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/114"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S13",
+        "pointer": "/parameter_verdicts/22"
+      },
+      "authority": "S13",
+      "parameter_acceptance": {
+        "id": "remaining:cli:stats:param:json",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/947"
+        }
+      },
+      "boundary": "earlier_residual",
+      "variant_links_ref": {
+        "source": "S10",
+        "pointer": "/identity_reconciliation/original_parameter_records/113"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:uninstall:param:keepConfig",
+      "owner": "cli:uninstall",
+      "name": "keep-config",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/43/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/115"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S33",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S33",
+      "parameter_acceptance": {
+        "id": "remaining:cli:uninstall:param:keepConfig",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/948"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/70"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:uninstall:param:keepData",
+      "owner": "cli:uninstall",
+      "name": "keep-data",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/43/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/116"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S34",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S34",
+      "parameter_acceptance": {
+        "id": "remaining:cli:uninstall:param:keepData",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/949"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/71"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:uninstall:param:dryRun",
+      "owner": "cli:uninstall",
+      "name": "dry-run",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/43/params/2"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/117"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S35",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S35",
+      "parameter_acceptance": {
+        "id": "remaining:cli:uninstall:param:dryRun",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/950"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/72"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:uninstall:param:force",
+      "owner": "cli:uninstall",
+      "name": "force",
+      "kind": "flag",
+      "type": "boolean",
+      "family": "flag/boolean",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/43/params/3"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/118"
+      },
+      "rule_profile": "local_boolean",
+      "accepted_contract_ref": {
+        "source": "S36",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S36",
+      "parameter_acceptance": {
+        "id": "remaining:cli:uninstall:param:force",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/951"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/73"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:upgrade:param:target",
+      "owner": "cli:upgrade",
+      "name": "target",
+      "kind": "argument",
+      "type": "string",
+      "family": "argument/string",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/44/params/0"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/119"
+      },
+      "rule_profile": "positional_single",
+      "accepted_contract_ref": {
+        "source": "S37",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S37",
+      "parameter_acceptance": {
+        "id": "remaining:cli:upgrade:param:target",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/952"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/74"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    },
+    {
+      "id": "cli:upgrade:param:method",
+      "owner": "cli:upgrade",
+      "name": "method",
+      "kind": "flag",
+      "type": "choice",
+      "family": "flag/choice",
+      "declaration_ref": {
+        "source": "S00",
+        "pointer": "/commands/44/params/1"
+      },
+      "accepted_declaration_ref": {
+        "source": "S06",
+        "pointer": "/declaration_index/120"
+      },
+      "rule_profile": "single_flag",
+      "accepted_contract_ref": {
+        "source": "S38",
+        "pointer": "/parameter_verdicts/0"
+      },
+      "authority": "S38",
+      "parameter_acceptance": {
+        "id": "remaining:cli:upgrade:param:method",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/953"
+        }
+      },
+      "boundary": "recent_r04",
+      "variant_links_ref": {
+        "source": "S08",
+        "pointer": "/record_links/75"
+      },
+      "applicability": "Pinned finite parameter contract; exact modifiers and K/literal/related/composed N limits are inherited from referenced authority."
+    }
+  ],
+  "family_counts": {
+    "argument/choice": 1,
+    "argument/string": 27,
+    "flag/boolean": 44,
+    "flag/choice": 4,
+    "flag/integer": 6,
+    "flag/keyValuePair": 3,
+    "flag/string": 36
+  },
+  "boundary_counts": {
+    "recent_r04": 76,
+    "earlier_residual": 44,
+    "already_accepted_debug_path": 1
+  },
+  "globals_boundary": {
+    "excluded_from121": [
+      "global:help",
+      "global:version",
+      "global:wizard",
+      "global:completions",
+      "global:log-level",
+      "global:print-logs"
+    ],
+    "application_declaration_id": "cli:global:print-logs",
+    "maps_to_logical_id": "global:print-logs",
+    "declaration_ref": {
+      "source": "S00",
+      "pointer": "/globals/0"
+    },
+    "matrix_reference": {
+      "source": "S02",
+      "pointer": "/globals"
+    },
+    "scope": "Boundary identity only; six globals are not seven and are not requalified here."
+  },
+  "historical_projection_reconciliation": [
+    {
+      "id": "cli:debug/paths:param:name",
+      "matrix_ref": {
+        "source": "S02",
+        "pointer": "/parameters/31"
+      },
+      "historical_scope_status": null,
+      "historical_missing_cases": [
+        "remaining:cli:debug/paths:param:name"
+      ],
+      "current_accepted_cell": {
+        "id": "remaining:cli:debug/paths:param:name",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/864"
+        }
+      },
+      "resolution": "Stale documentary projection; authoritative parameter case and accepted contract prevail. Matrix not edited."
+    },
+    {
+      "id": "cli:upgrade:param:method",
+      "matrix_ref": {
+        "source": "S02",
+        "pointer": "/parameters/120"
+      },
+      "historical_scope_status": "partial",
+      "historical_missing_cases": [
+        "remaining:cli:upgrade:param:method"
+      ],
+      "current_accepted_cell": {
+        "id": "remaining:cli:upgrade:param:method",
+        "status": "accepted",
+        "reference": {
+          "source": "S02",
+          "pointer": "/cases/953"
+        }
+      },
+      "resolution": "Stale documentary projection; authoritative parameter case and accepted contract prevail. Matrix not edited."
+    }
+  ],
+  "unresolved": [],
+  "new_application_calls": 0,
+  "limits": [
+    "121 local declarations =93flags+28arguments; six logical globals excluded. Seven typed families differ from six r05 behavioral rule profiles.",
+    "Optionality/default/cardinality/alias/choice metadata is owner-specific; null cardinality is not a universal bound.",
+    "Declaration K is distinct from literal/related/composed N and from handler characterization. An alias declaration alone proves no runtime effect.",
+    "Accepted finite Original references retain diagnostic/phase/sampling/functional failure limits. No new historical-input replay or Rust/native/fullCLI acceptance.",
+    "Some older authorities omit Boolean accepted and instead state status=accepted; the exact absent/null Boolean is retained, not treated as a rejection.",
+    "Exact refs and hashes checked mechanically; independent manual semantic QA is targeted, not all-pointer review.",
+    "Matrix968/1/969,M029/65,parents42/58/93 unchanged; M0.30 partial/platformblocked; next r03."
+  ]
+}

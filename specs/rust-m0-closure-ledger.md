@@ -1,7 +1,7 @@
 # Full M0 closure ledger — 2026-11-09
 
 **Current checkpoint, 2026-11-14:** [M0.29 accepted](rust-m0r1-option-rules-closeout-status.md),
-M0 **29/65**, [M0.30.r01 accepted](rust-m0r1-command-reconciliation-status.md), next M0.30.r02. Matrix968/1/969 unchanged; platforms/M0.36 and full
+M0 **29/65**, [M0.30.r02 accepted](rust-m0r1-option-reconciliation-status.md), [M0.30.r01 accepted](rust-m0r1-command-reconciliation-status.md), next M0.30.r03. Matrix968/1/969 unchanged; platforms/M0.36 and full
 CLI completeness remain open. Older dated navigation/counts below are retained history;
 this current checkpoint and the main task registry govern execution. Full M0 remains open.
 
