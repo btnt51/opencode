@@ -1,0 +1,586 @@
+{
+  "task": "M0.29.r04.plugin-list-parameters",
+  "attempt": 1,
+  "status": "ready_for_review",
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 5,
+    "dimensions": 25,
+    "new_Original_calls": 0,
+    "reused_v14_list_calls": 2
+  },
+  "fixture": "L04 accepted settled builtin-only generation",
+  "case_contracts": [
+    {
+      "input_id": "remaining:cli:plugin/list:param:builtin#variant-0:omitted",
+      "record_id": "remaining:cli:plugin/list:param:builtin",
+      "variant_id": "remaining:cli:plugin/list:param:builtin#variant-0",
+      "argv": [
+        "plugin",
+        "list"
+      ],
+      "classification": "K_plus_accepted_exact_N",
+      "observation_case": "L04-01",
+      "correspondence": "Exact omitted capture",
+      "evidence_ids": [
+        "declarations",
+        "effect_parser",
+        "primitive",
+        "handler",
+        "core_plugin",
+        "supervisor",
+        "accepted_observations"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "observation_pointer": "/cases/0/stdout",
+            "bytes": 17,
+            "sha256": "fa1e211a4cd194e24826f887071c6cff95cc424cd051c15b01133fbc8155db54",
+            "kind": "No plugins found+LF",
+            "row_count": 0,
+            "literal_accepted_capture": true
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "proof": "Accepted exact output or source-equivalent false parser path",
+            "literal_accepted_capture": true
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "timed_out": false,
+            "literal_accepted_capture": true
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "builtin": false,
+            "decoded_type": "boolean",
+            "default_value": false,
+            "server_builtin_visibility": "filtered",
+            "visible_rows": 0,
+            "fixture": "L04 settled builtin-only"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "service_catalogue_config_discovery_preparation": true,
+            "presentation_flag_only": true,
+            "activation_or_capability_execution_inferred": false,
+            "TUI_duplicate_rule": "Existing source target duplicate suppression preserved; L04 has no configured TUI duplicate to observe.",
+            "version_rule": "Builtin versions - in L04; pinned formatter retains hex revision shortening, also observed in separate cold-settled configured package.",
+            "declared_config_paths_unchanged": 5,
+            "cleanup": "Accepted L04/shared historical cleanup only; not a new OS measurement.",
+            "scope": "Source-equivalent presentation over same settled fixture; no claim that preparation is globally side-effect-free."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:plugin/list:param:builtin#variant-1:valid",
+      "record_id": "remaining:cli:plugin/list:param:builtin",
+      "variant_id": "remaining:cli:plugin/list:param:builtin#variant-1",
+      "argv": [
+        "plugin",
+        "list",
+        "--builtin"
+      ],
+      "classification": "K_plus_accepted_exact_N",
+      "observation_case": "L04-02",
+      "correspondence": "Single accepted bareflag capture reused for two distinct frozen IDs",
+      "evidence_ids": [
+        "declarations",
+        "effect_parser",
+        "primitive",
+        "handler",
+        "core_plugin",
+        "supervisor",
+        "accepted_observations"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "observation_pointer": "/cases/1/stdout",
+            "bytes": 5161,
+            "sha256": "b156b9816a5b70b4d935eca1982082488520a3fab6cc61179b071cae77cf26d7",
+            "kind": "ID/VERSION/SOURCE builtin table",
+            "row_count": 88,
+            "literal_accepted_capture": true
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "proof": "Accepted exact output or source-equivalent false parser path",
+            "literal_accepted_capture": true
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "timed_out": false,
+            "literal_accepted_capture": true
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "builtin": true,
+            "decoded_type": "boolean",
+            "default_value": false,
+            "server_builtin_visibility": "retained",
+            "visible_rows": 88,
+            "fixture": "L04 settled builtin-only"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "service_catalogue_config_discovery_preparation": true,
+            "presentation_flag_only": true,
+            "activation_or_capability_execution_inferred": false,
+            "TUI_duplicate_rule": "Existing source target duplicate suppression preserved; L04 has no configured TUI duplicate to observe.",
+            "version_rule": "Builtin versions - in L04; pinned formatter retains hex revision shortening, also observed in separate cold-settled configured package.",
+            "declared_config_paths_unchanged": 5,
+            "cleanup": "Accepted L04/shared historical cleanup only; not a new OS measurement.",
+            "scope": "Source-equivalent presentation over same settled fixture; no claim that preparation is globally side-effect-free."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:plugin/list:param:builtin#variant-2:true",
+      "record_id": "remaining:cli:plugin/list:param:builtin",
+      "variant_id": "remaining:cli:plugin/list:param:builtin#variant-2",
+      "argv": [
+        "plugin",
+        "list",
+        "--builtin"
+      ],
+      "classification": "K_plus_accepted_exact_N",
+      "observation_case": "L04-02",
+      "correspondence": "Single accepted bareflag capture reused for two distinct frozen IDs",
+      "evidence_ids": [
+        "declarations",
+        "effect_parser",
+        "primitive",
+        "handler",
+        "core_plugin",
+        "supervisor",
+        "accepted_observations"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "observation_pointer": "/cases/1/stdout",
+            "bytes": 5161,
+            "sha256": "b156b9816a5b70b4d935eca1982082488520a3fab6cc61179b071cae77cf26d7",
+            "kind": "ID/VERSION/SOURCE builtin table",
+            "row_count": 88,
+            "literal_accepted_capture": true
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "proof": "Accepted exact output or source-equivalent false parser path",
+            "literal_accepted_capture": true
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "timed_out": false,
+            "literal_accepted_capture": true
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "builtin": true,
+            "decoded_type": "boolean",
+            "default_value": false,
+            "server_builtin_visibility": "retained",
+            "visible_rows": 88,
+            "fixture": "L04 settled builtin-only"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "service_catalogue_config_discovery_preparation": true,
+            "presentation_flag_only": true,
+            "activation_or_capability_execution_inferred": false,
+            "TUI_duplicate_rule": "Existing source target duplicate suppression preserved; L04 has no configured TUI duplicate to observe.",
+            "version_rule": "Builtin versions - in L04; pinned formatter retains hex revision shortening, also observed in separate cold-settled configured package.",
+            "declared_config_paths_unchanged": 5,
+            "cleanup": "Accepted L04/shared historical cleanup only; not a new OS measurement.",
+            "scope": "Source-equivalent presentation over same settled fixture; no claim that preparation is globally side-effect-free."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:plugin/list:param:builtin#variant-2:false",
+      "record_id": "remaining:cli:plugin/list:param:builtin",
+      "variant_id": "remaining:cli:plugin/list:param:builtin#variant-2",
+      "argv": [
+        "plugin",
+        "list",
+        "--builtin=false"
+      ],
+      "classification": "K_parser_equivalent_to_accepted_omitted_N",
+      "observation_case": "L04-01",
+      "correspondence": "Pinned false/negation resolves to samefalse handler branch; no literal new capture",
+      "evidence_ids": [
+        "declarations",
+        "effect_parser",
+        "primitive",
+        "handler",
+        "core_plugin",
+        "supervisor",
+        "accepted_observations"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "observation_pointer": "/cases/0/stdout",
+            "bytes": 17,
+            "sha256": "fa1e211a4cd194e24826f887071c6cff95cc424cd051c15b01133fbc8155db54",
+            "kind": "No plugins found+LF",
+            "row_count": 0,
+            "literal_accepted_capture": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "proof": "Accepted exact output or source-equivalent false parser path",
+            "literal_accepted_capture": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "timed_out": false,
+            "literal_accepted_capture": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "builtin": false,
+            "decoded_type": "boolean",
+            "default_value": false,
+            "server_builtin_visibility": "filtered",
+            "visible_rows": 0,
+            "fixture": "L04 settled builtin-only"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "service_catalogue_config_discovery_preparation": true,
+            "presentation_flag_only": true,
+            "activation_or_capability_execution_inferred": false,
+            "TUI_duplicate_rule": "Existing source target duplicate suppression preserved; L04 has no configured TUI duplicate to observe.",
+            "version_rule": "Builtin versions - in L04; pinned formatter retains hex revision shortening, also observed in separate cold-settled configured package.",
+            "declared_config_paths_unchanged": 5,
+            "cleanup": "Accepted L04/shared historical cleanup only; not a new OS measurement.",
+            "scope": "Source-equivalent presentation over same settled fixture; no claim that preparation is globally side-effect-free."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:plugin/list:param:builtin#variant-2:negated",
+      "record_id": "remaining:cli:plugin/list:param:builtin",
+      "variant_id": "remaining:cli:plugin/list:param:builtin#variant-2",
+      "argv": [
+        "plugin",
+        "list",
+        "--no-builtin"
+      ],
+      "classification": "K_parser_equivalent_to_accepted_omitted_N",
+      "observation_case": "L04-01",
+      "correspondence": "Pinned false/negation resolves to samefalse handler branch; no literal new capture",
+      "evidence_ids": [
+        "declarations",
+        "effect_parser",
+        "primitive",
+        "handler",
+        "core_plugin",
+        "supervisor",
+        "accepted_observations"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "observation_pointer": "/cases/0/stdout",
+            "bytes": 17,
+            "sha256": "fa1e211a4cd194e24826f887071c6cff95cc424cd051c15b01133fbc8155db54",
+            "kind": "No plugins found+LF",
+            "row_count": 0,
+            "literal_accepted_capture": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "proof": "Accepted exact output or source-equivalent false parser path",
+            "literal_accepted_capture": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "timed_out": false,
+            "literal_accepted_capture": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "builtin": false,
+            "decoded_type": "boolean",
+            "default_value": false,
+            "server_builtin_visibility": "filtered",
+            "visible_rows": 0,
+            "fixture": "L04 settled builtin-only"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "service_catalogue_config_discovery_preparation": true,
+            "presentation_flag_only": true,
+            "activation_or_capability_execution_inferred": false,
+            "TUI_duplicate_rule": "Existing source target duplicate suppression preserved; L04 has no configured TUI duplicate to observe.",
+            "version_rule": "Builtin versions - in L04; pinned formatter retains hex revision shortening, also observed in separate cold-settled configured package.",
+            "declared_config_paths_unchanged": 5,
+            "cleanup": "Accepted L04/shared historical cleanup only; not a new OS measurement.",
+            "scope": "Source-equivalent presentation over same settled fixture; no claim that preparation is globally side-effect-free."
+          }
+        }
+      },
+      "remaining_gaps": []
+    }
+  ],
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:plugin/list:param:builtin",
+      "parameter_id": "cli:plugin/list:param:builtin",
+      "verdict": "proposed_accept",
+      "variants": [
+        {
+          "id": "remaining:cli:plugin/list:param:builtin#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "input_ids": [
+            "remaining:cli:plugin/list:param:builtin#variant-0:omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:plugin/list:param:builtin#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "input_ids": [
+            "remaining:cli:plugin/list:param:builtin#variant-1:valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:plugin/list:param:builtin#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "input_ids": [
+            "remaining:cli:plugin/list:param:builtin#variant-2:true",
+            "remaining:cli:plugin/list:param:builtin#variant-2:false",
+            "remaining:cli:plugin/list:param:builtin#variant-2:negated"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3",
+            "/case_contracts/4"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "evidence_catalog": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "plugin/list builtin boolean defaultfalse"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "mapTryCatch 837-849"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "178-202 inline values;251-293 boolean/negation handling"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "showHelp843-853; reject1068-1085"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "InvalidValue rendering 327-336"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "main/exitCode"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/plugin/list.ts",
+      "sha256": "1f1dd7bf6cfb96a906ad6813946af68a69e10ed15498c9262b739e06c3cc7c18",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "preparation,builtinvisibility,duplicate suppression,sort,format"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Primitive.js",
+      "sha256": "e405f0bc33e7646d7331df43aba1306eb78a8b947661f93416b61f9686411f9b",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "91 boolean decoder"
+    },
+    "core_plugin": {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin.ts",
+      "sha256": "5ddb3f20f45e43c575e7c84be695ce1bb06edcf02815c81769e3f1230f1995d6",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "289 builtin source identity"
+    },
+    "supervisor": {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/supervisor.ts",
+      "sha256": "fcada5fdd3ae945e174d1a17b600c2ac574ca8a3701ee009f1df89555f46da3e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "107,144-151 builtin tag"
+    },
+    "accepted_observations": {
+      "path": "specs/evidence/rust-m0r1-option-plugin-list-parameters/historical-public1.json",
+      "sha256": "b13049401b1bff3c4307ed157f91c5ad66f5c2c3c93d855cfb946105d0854608",
+      "pointer": "",
+      "kind": "accepted_exact_and_scoped_related_N"
+    }
+  },
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-plugin-list-parameters/historical-public1.json",
+    "sha256": "b13049401b1bff3c4307ed157f91c5ad66f5c2c3c93d855cfb946105d0854608",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-plugin-list-parameters/attempt-history1.json",
+    "sha256": "629b622ed70beba1d73802bdc6d9adeac609e1c3b0ebea7c39b8797af24df882",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "matrix_before": [
+    952,
+    17,
+    969
+  ],
+  "matrix_proposed": [
+    953,
+    16,
+    969
+  ],
+  "remaining_parameters": 13,
+  "remaining_variants": 45,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "limits": [
+    "No new Original calls. Two exact L04 captures reused; false/negated resolved by pinned parser, not new literal executions.",
+    "Captured88builtin rows belong to L04; not universal list or capability execution proof.",
+    "Five declared configuration paths unchanged; shared service/catalogue/discovery may have effects, no global read-only claim.",
+    "Cold behavior retained; no wholeCLI/profile/Rust/fullM0 acceptance."
+  ]
+}
