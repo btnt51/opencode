@@ -1,0 +1,956 @@
+{
+  "task": "M0.31.r04",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "sites_input": {
+    "path": "specs/evidence/rust-m0r1-provider-loading-boundaries/sites1.json",
+    "sha256": "5f11da52b3a74b334d25a6c0ee106c1ec00303cfa8604f3d767b596ec6468ac7"
+  },
+  "boundaries": [
+    {
+      "id": "AUTH-GOOGLE",
+      "public_context": "Google Vertex oauth/ADC",
+      "load_kind": "deferred literal dependency",
+      "target_domain": "google-auth-library",
+      "trigger": "oauth uses supplied auth or accessToken first; otherwise adc closure loads client when credential effect evaluates.",
+      "alternatives": "Explicit auth/accessToken bypass ADC; API-key selection remains its separate source branch.",
+      "required_export_or_result": "GoogleAuth constructor/getClient/getAccessToken; missing token is declared failure.",
+      "error_contract": "Credential-effect failures translate to MissingCredentialError; no credentials/network outcome observed.",
+      "cache_or_lifetime_scope": "One client Promise per adc closure; token retrieval on each effect execution; no reset of that client Promise shown.",
+      "source_refs": [
+        {
+          "path": "packages/ai/src/providers/google-vertex-shared.ts",
+          "symbol": "adc",
+          "line": 56,
+          "identity_ref": "packages/ai/src/providers/google-vertex-shared.ts"
+        },
+        {
+          "path": "packages/ai/src/providers/google-vertex-shared.ts",
+          "symbol": "oauth",
+          "line": 77,
+          "identity_ref": "packages/ai/src/providers/google-vertex-shared.ts"
+        },
+        {
+          "path": "packages/ai/src/providers/google-vertex-shared.ts",
+          "symbol": "apiKey",
+          "line": 46,
+          "identity_ref": "packages/ai/src/providers/google-vertex-shared.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/ai/src/providers/google-vertex-shared.ts:60:14:literal_dynamic_import"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "AUTH-AWS",
+      "public_context": "Bedrock default credential chain",
+      "load_kind": "deferred literal dependency",
+      "target_domain": "@aws-sdk/credential-providers",
+      "trigger": "defaultChain effect evaluation imports provider helper and creates/runs a fresh chain.",
+      "alternatives": "Other supplied/static credential sources do not require this default-chain branch; optional profile is passed only when present.",
+      "required_export_or_result": "fromNodeProviderChain returns identity fields used by declared credential record.",
+      "error_contract": "Failure becomes AIError(AuthenticationError); no credential/file/metadata/network result observed.",
+      "cache_or_lifetime_scope": "Chain creation is inside effect try callback, re-entered per evaluation; runtime module caching is not measured.",
+      "source_refs": [
+        {
+          "path": "packages/ai/src/protocols/utils/bedrock-auth.ts",
+          "symbol": "defaultChain",
+          "line": 36,
+          "identity_ref": "packages/ai/src/protocols/utils/bedrock-auth.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/ai/src/protocols/utils/bedrock-auth.ts:39:47:literal_dynamic_import"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "NATIVE-BUILTINS",
+      "public_context": "Provider.loadPackage builtin selection",
+      "load_kind": "46 literal provider module imports",
+      "target_domain": "46 distinct @opencode/ai provider entrypoint literals",
+      "trigger": "Normalized specifier is an exact key in builtins Map.",
+      "alternatives": "No builtin match continues to generic package resolution.",
+      "required_export_or_result": "Module then passes importPackage model-function validation; all46 source targets join r03.",
+      "error_contract": "Import failure/invalid module is handled by native LoadError boundary; no import error observed.",
+      "cache_or_lifetime_scope": "Builtin callback runs through entrypoint-keyed process-local packages Promise Map.",
+      "source_refs": [
+        {
+          "path": "packages/core/src/provider.ts",
+          "symbol": "builtins",
+          "line": 48,
+          "identity_ref": "packages/core/src/provider.ts"
+        },
+        {
+          "path": "packages/core/src/provider.ts",
+          "symbol": "loadPackage",
+          "line": 106,
+          "identity_ref": "packages/core/src/provider.ts"
+        },
+        {
+          "path": "packages/core/src/provider.ts",
+          "symbol": "importPackage",
+          "line": 426,
+          "identity_ref": "packages/core/src/provider.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/core/src/provider.ts:49:51:literal_dynamic_import",
+        "packages/core/src/provider.ts:50:58:literal_dynamic_import",
+        "packages/core/src/provider.ts:53:11:literal_dynamic_import",
+        "packages/core/src/provider.ts:57:11:literal_dynamic_import",
+        "packages/core/src/provider.ts:59:49:literal_dynamic_import",
+        "packages/core/src/provider.ts:60:53:literal_dynamic_import",
+        "packages/core/src/provider.ts:61:54:literal_dynamic_import",
+        "packages/core/src/provider.ts:62:46:literal_dynamic_import",
+        "packages/core/src/provider.ts:63:42:literal_dynamic_import",
+        "packages/core/src/provider.ts:64:47:literal_dynamic_import",
+        "packages/core/src/provider.ts:65:52:literal_dynamic_import",
+        "packages/core/src/provider.ts:66:44:literal_dynamic_import",
+        "packages/core/src/provider.ts:67:45:literal_dynamic_import",
+        "packages/core/src/provider.ts:68:58:literal_dynamic_import",
+        "packages/core/src/provider.ts:69:58:literal_dynamic_import",
+        "packages/core/src/provider.ts:70:46:literal_dynamic_import",
+        "packages/core/src/provider.ts:71:45:literal_dynamic_import",
+        "packages/core/src/provider.ts:72:46:literal_dynamic_import",
+        "packages/core/src/provider.ts:73:43:literal_dynamic_import",
+        "packages/core/src/provider.ts:74:50:literal_dynamic_import",
+        "packages/core/src/provider.ts:75:57:literal_dynamic_import",
+        "packages/core/src/provider.ts:76:55:literal_dynamic_import",
+        "packages/core/src/provider.ts:77:60:literal_dynamic_import",
+        "packages/core/src/provider.ts:78:59:literal_dynamic_import",
+        "packages/core/src/provider.ts:79:41:literal_dynamic_import",
+        "packages/core/src/provider.ts:80:46:literal_dynamic_import",
+        "packages/core/src/provider.ts:81:50:literal_dynamic_import",
+        "packages/core/src/provider.ts:82:51:literal_dynamic_import",
+        "packages/core/src/provider.ts:83:49:literal_dynamic_import",
+        "packages/core/src/provider.ts:84:53:literal_dynamic_import",
+        "packages/core/src/provider.ts:85:54:literal_dynamic_import",
+        "packages/core/src/provider.ts:86:44:literal_dynamic_import",
+        "packages/core/src/provider.ts:87:50:literal_dynamic_import",
+        "packages/core/src/provider.ts:88:54:literal_dynamic_import",
+        "packages/core/src/provider.ts:89:55:literal_dynamic_import",
+        "packages/core/src/provider.ts:90:43:literal_dynamic_import",
+        "packages/core/src/provider.ts:91:48:literal_dynamic_import",
+        "packages/core/src/provider.ts:92:53:literal_dynamic_import",
+        "packages/core/src/provider.ts:93:54:literal_dynamic_import",
+        "packages/core/src/provider.ts:94:47:literal_dynamic_import",
+        "packages/core/src/provider.ts:95:47:literal_dynamic_import",
+        "packages/core/src/provider.ts:96:40:literal_dynamic_import",
+        "packages/core/src/provider.ts:97:45:literal_dynamic_import",
+        "packages/core/src/provider.ts:98:57:literal_dynamic_import",
+        "packages/core/src/provider.ts:99:61:literal_dynamic_import",
+        "packages/core/src/provider.ts:102:11:literal_dynamic_import"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "NATIVE-NORMALIZE",
+      "public_context": "Provider.packageName",
+      "load_kind": "source name normalization",
+      "target_domain": "native scope migration and aisdk: prefix",
+      "trigger": "First rewrite an input beginning @opencode-ai/ai/; otherwise strip aisdk: when present.",
+      "alternatives": "Undefined remains undefined in helper; loadPackage itself takes a string. No second normalization pass is declared.",
+      "required_export_or_result": "Exact ordering retained; aisdk:@opencode-ai/ai/x strips only aisdk: in this helper call.",
+      "error_contract": "No runtime resolution/authentication follows from normalization alone.",
+      "cache_or_lifetime_scope": "Pure source transformation; no cache.",
+      "source_refs": [
+        {
+          "path": "packages/core/src/provider.ts",
+          "symbol": "packageName",
+          "line": 27,
+          "identity_ref": "packages/core/src/provider.ts"
+        }
+      ],
+      "site_ids": [],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "NATIVE-RESOLVE",
+      "public_context": "Provider.loadPackage generic path",
+      "load_kind": "computed resolution/acquisition/import",
+      "target_domain": "file URLs, native subpaths, installed packages, optional npm root acquisition",
+      "trigger": "After builtin miss: file:// and @opencode/ai/ pass through; other specifiers try import.meta.resolve.",
+      "alternatives": "Resolution miss without npm yields LoadError; with npm, scoped/unscoped root is acquired then full subpath resolved.",
+      "required_export_or_result": "resolveModule obtains entrypoint; importPackage validates module.model function.",
+      "error_contract": "Missing installed package and acquisition/resolution/import failures have Provider.LoadError context; no failure execution observed.",
+      "cache_or_lifetime_scope": "Native import cache is separate; resolution/acquisition reachability is source-derived, not measured.",
+      "source_refs": [
+        {
+          "path": "packages/core/src/provider.ts",
+          "symbol": "packageName",
+          "line": 27,
+          "identity_ref": "packages/core/src/provider.ts"
+        },
+        {
+          "path": "packages/core/src/provider.ts",
+          "symbol": "loadPackage",
+          "line": 106,
+          "identity_ref": "packages/core/src/provider.ts"
+        },
+        {
+          "path": "packages/core/src/provider.ts",
+          "symbol": "importPackage",
+          "line": 426,
+          "identity_ref": "packages/core/src/provider.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/core/src/provider.ts:109:30:native_import_wrapper_call",
+        "packages/core/src/provider.ts:113:14:runtime_module_resolution",
+        "packages/core/src/provider.ts:118:31:native_import_wrapper_call",
+        "packages/core/src/provider.ts:127:28:package_acquisition_call",
+        "packages/core/src/provider.ts:129:16:computed_module_resolution",
+        "packages/core/src/provider.ts:132:17:native_import_wrapper_call"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "NATIVE-CACHE",
+      "public_context": "Provider.importPackage",
+      "load_kind": "computed loader callback and validation",
+      "target_domain": "provided builtin callback or importModule(entrypoint)",
+      "trigger": "Entrypoint absent from packages Map invokes load and stores its Promise before awaiting.",
+      "alternatives": "Existing Promise is reused. No eviction branch is shown here.",
+      "required_export_or_result": "Imported value must be non-null object with callable model; other exports are not equally validated.",
+      "error_contract": "LoadError wraps import/shape failure; cache storage precedes post-import shape validation.",
+      "cache_or_lifetime_scope": "Process-local entrypoint-keyed Promise Map; rejection/invalid module behavior here is source contract, not observed concurrency.",
+      "source_refs": [
+        {
+          "path": "packages/core/src/provider.ts",
+          "symbol": "packages",
+          "line": 47,
+          "identity_ref": "packages/core/src/provider.ts"
+        },
+        {
+          "path": "packages/core/src/provider.ts",
+          "symbol": "importPackage",
+          "line": 426,
+          "identity_ref": "packages/core/src/provider.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/core/src/provider.ts:429:16:computed_module_import",
+        "packages/core/src/provider.ts:435:22:native_import_loader_callback"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "SDK-FACTORY",
+      "public_context": "loadSDKFactory legacy factory path",
+      "load_kind": "computed package acquisition/import",
+      "target_domain": "file:// input or npm-provided package location",
+      "trigger": "file:// bypasses npm; other inputs go through npm.add then resolveModule.",
+      "alternatives": "This helper does not use the native builtin table or native root-subpath parsing flow.",
+      "required_export_or_result": "First Object.keys name starting create is selected; no callable check is added by this helper.",
+      "error_contract": "Acquisition uses orDie, missing create export uses Effect.die; import is through Effect.promise, not native LoadError normalization.",
+      "cache_or_lifetime_scope": "No factory-local cache is declared; runtime module cache/installation success unobserved.",
+      "source_refs": [
+        {
+          "path": "packages/core/src/plugin/provider/sdk-factory.ts",
+          "symbol": "loadSDKFactory",
+          "line": 5,
+          "identity_ref": "packages/core/src/plugin/provider/sdk-factory.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/core/src/plugin/provider/sdk-factory.ts:8:14:package_acquisition_call",
+        "packages/core/src/plugin/provider/sdk-factory.ts:10:35:computed_module_resolution",
+        "packages/core/src/plugin/provider/sdk-factory.ts:13:44:computed_module_import"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "PROVIDER-SDK-CALLBACK",
+      "public_context": "createProviderPlugin sdk hook",
+      "load_kind": "deferred supplied loader callback",
+      "target_domain": "input.package/input.load and event options",
+      "trigger": "The sdk hook returns on package mismatch; exact match invokes input.load(options) and assigns evt.sdk.",
+      "alternatives": "Other SDK package events leave this hook without evaluating its loader.",
+      "required_export_or_result": "Loader result is unknown at this boundary; downstream SDK behavior is not qualified.",
+      "error_contract": "Callback failures flow through hook/Effect.promise; no native model validation is added here.",
+      "cache_or_lifetime_scope": "Hook lifetime follows plugin registration; no module caching guaranteed by helper.",
+      "source_refs": [
+        {
+          "path": "packages/core/src/plugin/provider/factory.ts",
+          "symbol": "createProviderPlugin",
+          "line": 5,
+          "identity_ref": "packages/core/src/plugin/provider/factory.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/core/src/plugin/provider/factory.ts:17:49:provider_plugin_loader_callback"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "PROVIDER-DEFERRED",
+      "public_context": "Builtin provider-plugin SDK/discovery callbacks",
+      "load_kind": "literal provider dependency imports or SDK factory delegation",
+      "target_domain": "Per-site literal package/member identities; enclosing sdk/models/auth context retained",
+      "trigger": "The enclosing provider-specific callback reaches the recorded site; requested named exports/member uses are recorded per site.",
+      "alternatives": "Package filtering/configured auth/model-discovery branches are caller-specific; this inventory does not collapse them into one native loader.",
+      "required_export_or_result": "Per-site requested/referenced exports are source expectations, not validated callable results.",
+      "error_contract": "Provider callback-specific propagation; no universal native LoadError contract is inferred.",
+      "cache_or_lifetime_scope": "No universal explicit cache across these sites; runtime caching/evaluation count unobserved.",
+      "source_refs": [
+        {
+          "path": "packages/core/src/plugin/provider/factory.ts",
+          "symbol": "createProviderPlugin",
+          "line": 5,
+          "identity_ref": "packages/core/src/plugin/provider/factory.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/core/src/plugin/provider/cohere.ts:7:36:literal_dynamic_import",
+        "packages/core/src/plugin/provider/dynamic.ts:15:28:legacy_sdk_factory_call",
+        "packages/core/src/plugin/provider/gateway.ts:7:37:literal_dynamic_import",
+        "packages/core/src/plugin/provider/github-copilot.ts:257:49:literal_dynamic_import",
+        "packages/core/src/plugin/provider/gitlab.ts:93:52:literal_dynamic_import",
+        "packages/core/src/plugin/provider/gitlab.ts:297:49:literal_dynamic_import",
+        "packages/core/src/plugin/provider/gitlab.ts:326:54:literal_dynamic_import",
+        "packages/core/src/plugin/provider/perplexity.ts:7:40:literal_dynamic_import",
+        "packages/core/src/plugin/provider/sap-ai-core.ts:20:32:legacy_sdk_factory_call",
+        "packages/core/src/plugin/provider/venice.ts:7:36:literal_dynamic_import",
+        "packages/core/src/plugin/provider/vercel.ts:21:49:literal_dynamic_import"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "PROVIDER-AUTH-HELPERS",
+      "public_context": "Provider OAuth/local auth callbacks",
+      "load_kind": "deferred builtin helper imports",
+      "target_domain": "node:http/node:events and per-site named exports",
+      "trigger": "Provider-specific authorization callback reaches its local response-server/event helper branch.",
+      "alternatives": "Other provider methods follow their own paths; SDK loading is not equated with OAuth server creation.",
+      "required_export_or_result": "Recorded createServer/EventEmitter uses are source expectations only.",
+      "error_contract": "Auth callback-specific failures; server lifecycle/network outcome not observed.",
+      "cache_or_lifetime_scope": "No source-wide helper cache or successful callback cleanup is asserted.",
+      "source_refs": [
+        {
+          "path": "packages/core/src/plugin/provider/factory.ts",
+          "symbol": "createProviderPlugin",
+          "line": 5,
+          "identity_ref": "packages/core/src/plugin/provider/factory.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/core/src/plugin/provider/digitalocean.ts:52:60:literal_dynamic_import",
+        "packages/core/src/plugin/provider/gitlab.ts:190:66:literal_dynamic_import",
+        "packages/core/src/plugin/provider/openai.ts:64:62:literal_dynamic_import",
+        "packages/core/src/plugin/provider/poe.ts:49:66:literal_dynamic_import",
+        "packages/core/src/plugin/provider/poe.ts:50:66:literal_dynamic_import",
+        "packages/core/src/plugin/provider/snowflake-cortex.ts:114:66:literal_dynamic_import",
+        "packages/core/src/plugin/provider/snowflake-cortex.ts:115:66:literal_dynamic_import"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "PLUGIN-ENTRY",
+      "public_context": "Plugin Host.resolve/load",
+      "load_kind": "computed entrypoint resolution and module delegation",
+      "target_domain": "package name/subpath or local directory/server/index paths",
+      "trigger": "Resolve server then root; resolve tui and rpc independently; Host.load delegates importModule.",
+      "alternatives": "Local root fallback uses explicit index candidate. Only the six listed missing-resolution codes are skipped; other errors propagate.",
+      "required_export_or_result": "Optional server/tui/rpc entrypoint URLs; no symbol equivalence of these targets is assumed.",
+      "error_contract": "Skipped codes: ENOENT,ENOTDIR,MODULE_NOT_FOUND,ERR_MODULE_NOT_FOUND,ERR_PACKAGE_PATH_NOT_EXPORTED,ERR_UNSUPPORTED_DIR_IMPORT.",
+      "cache_or_lifetime_scope": "No Host-local import cache is declared; selected runtime resolver behavior remains separate.",
+      "source_refs": [
+        {
+          "path": "packages/plugin/src/host.ts",
+          "symbol": "resolve",
+          "line": 17,
+          "identity_ref": "packages/plugin/src/host.ts"
+        },
+        {
+          "path": "packages/plugin/src/host.ts",
+          "symbol": "load",
+          "line": 46,
+          "identity_ref": "packages/plugin/src/host.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/plugin/src/host.ts:24:16:computed_module_resolution",
+        "packages/plugin/src/host.ts:47:10:computed_module_import"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "PLUGIN-LOAD",
+      "public_context": "PluginModule.load",
+      "load_kind": "local/package acquisition and server-module load",
+      "target_domain": "absolute local target or package operation target",
+      "trigger": "Local target avoids npm; install:false package path uses npm.resolve, otherwise npm.add. Local legacy file directly supplies server URL; other targets use Host.resolve.",
+      "alternatives": "Package install:false without server returns pending; other missing server cases yield LoadError. Local sources.read differs from package Host.load.",
+      "required_export_or_result": "Selected server module then passes default-definition schema; tui/rpc presence are reported as features.",
+      "error_contract": "PluginModule.LoadError for missing/invalid default; no module/install/activation outcome observed.",
+      "cache_or_lifetime_scope": "Local graph cache lives in createPluginSources; package version/revision is metadata, not isolation proof.",
+      "source_refs": [
+        {
+          "path": "packages/core/src/plugin/module.ts",
+          "symbol": "load",
+          "line": 80,
+          "identity_ref": "packages/core/src/plugin/module.ts"
+        },
+        {
+          "path": "packages/core/src/plugin/module.ts",
+          "symbol": "make",
+          "line": 16,
+          "identity_ref": "packages/core/src/plugin/module.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/core/src/plugin/module.ts:36:23:plugin_source_loader_factory",
+        "packages/core/src/plugin/module.ts:90:16:installed_package_resolution",
+        "packages/core/src/plugin/module.ts:91:16:package_acquisition_call",
+        "packages/core/src/plugin/module.ts:97:34:plugin_entrypoint_resolution",
+        "packages/core/src/plugin/module.ts:104:9:local_source_read",
+        "packages/core/src/plugin/module.ts:105:9:delegated_module_evaluation"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "PLUGIN-DEFINITION",
+      "public_context": "PluginModule default definition adaptation",
+      "load_kind": "schema declaration and effect/promise adaptation",
+      "target_domain": "default object with id and effect or setup function",
+      "trigger": "Decoded module.default selects effect definition directly, or adapts setup definition via PluginPromise.fromPromise.",
+      "alternatives": "Bare arbitrary exports are not accepted by this declared default schema. In-memory SDK registration is a different entrypoint.",
+      "required_export_or_result": "id:string plus effect:function or setup:function; options are provided to resulting effect.",
+      "error_contract": "Invalid default maps to PluginModule.LoadError with explicit definition requirement.",
+      "cache_or_lifetime_scope": "Generation/revision handling is source-derived; no activation order or compatibility PASS.",
+      "source_refs": [
+        {
+          "path": "packages/core/src/plugin/module.ts",
+          "symbol": "Module",
+          "line": 60,
+          "identity_ref": "packages/core/src/plugin/module.ts"
+        },
+        {
+          "path": "packages/core/src/plugin/module.ts",
+          "symbol": "load",
+          "line": 80,
+          "identity_ref": "packages/core/src/plugin/module.ts"
+        },
+        {
+          "path": "packages/plugin/src/promise/adapter.ts",
+          "symbol": "fromPromise",
+          "line": 216,
+          "identity_ref": "packages/plugin/src/promise/adapter.ts"
+        }
+      ],
+      "site_ids": [],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "PLUGIN-SOURCE",
+      "public_context": "createPluginSources.read/localSource",
+      "load_kind": "source fingerprint cache and prepared evaluation",
+      "target_domain": "local URL/relative/absolute graph, #plugin-source adapter",
+      "trigger": "Read awaits pending watcher setup; identical tracked digests reuse previous loaded Promise, otherwise prepares adapter and stores attempt before returning.",
+      "alternatives": "Missing paths digest as missing; directory/file tracking supports later changes. Bare package specifier is not a localSource URL.",
+      "required_export_or_result": "Prepared module/version record; watcher setup and evaluation remain separate source operations.",
+      "error_contract": "Rejected evaluation is also remembered for unchanged graph; watch setup rejection is handled separately.",
+      "cache_or_lifetime_scope": "Per createPluginSources instance Map; dispose clears sources and adapter cleanups. No reload/isolation observation.",
+      "source_refs": [
+        {
+          "path": "packages/plugin/src/source.ts",
+          "symbol": "createPluginSources",
+          "line": 8,
+          "identity_ref": "packages/plugin/src/source.ts"
+        },
+        {
+          "path": "packages/plugin/src/source.ts",
+          "symbol": "digest",
+          "line": 53,
+          "identity_ref": "packages/plugin/src/source.ts"
+        },
+        {
+          "path": "packages/plugin/src/source.ts",
+          "symbol": "localSource",
+          "line": 61,
+          "identity_ref": "packages/plugin/src/source.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/plugin/src/source.ts:29:39:literal_dynamic_import",
+        "packages/plugin/src/source.ts:30:103:plugin_source_prepare",
+        "packages/plugin/src/source.ts:37:22:delegated_module_evaluation"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "RUNTIME-MAPPING",
+      "public_context": "Runtime conditional aliases",
+      "load_kind": "manifest source mappings",
+      "target_domain": "Util #runtime-import and Plugin #plugin-source",
+      "trigger": "Manifest conditions choose declared targets; util order workerd,bun,node,default; plugin order bun,node,default.",
+      "alternatives": "Util default is Bun; plugin-source default is Node. Selection is not measured on any platform.",
+      "required_export_or_result": "Resolved source identities for each conditional target, without imports.",
+      "error_contract": "No platform availability or success inferred; declared workerd-unavailable path retained.",
+      "cache_or_lifetime_scope": "Manifest selection is source configuration, not runtime ownership/cache.",
+      "source_refs": [
+        {
+          "path": "packages/util/package.json",
+          "pointer": "/imports/#runtime-import",
+          "identity_ref": "packages/util/package.json"
+        },
+        {
+          "path": "packages/plugin/package.json",
+          "pointer": "/imports/#plugin-source",
+          "identity_ref": "packages/plugin/package.json"
+        },
+        {
+          "path": "packages/util/src/runtime-import.ts",
+          "line": 1,
+          "declaration_module": "#runtime-import",
+          "exports": [
+            "importModule",
+            "resolveModule"
+          ],
+          "identity_ref": "packages/util/src/runtime-import.ts"
+        }
+      ],
+      "site_ids": [],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "RUNTIME-BUN",
+      "public_context": "Util Bun importModule/resolveModule",
+      "load_kind": "computed native import and Bun resolver",
+      "target_domain": "caller specifier/directory",
+      "trigger": "importModule delegates import(specifier); resolveModule uses Bun.resolveSync and converts non-node paths to file URLs.",
+      "alternatives": "node: result remains node:; this is a different source adapter from Node/workerd.",
+      "required_export_or_result": "Promise<unknown> module or resolved string; no universal named-export validation.",
+      "error_contract": "Runtime loader/resolver errors propagate; not executed.",
+      "cache_or_lifetime_scope": "No helper-local cache declared; runtime caching unknown.",
+      "source_refs": [
+        {
+          "path": "packages/util/src/runtime/import.bun.ts",
+          "symbol": "importModule",
+          "line": 3,
+          "identity_ref": "packages/util/src/runtime/import.bun.ts"
+        },
+        {
+          "path": "packages/util/src/runtime/import.bun.ts",
+          "symbol": "resolveModule",
+          "line": 7,
+          "identity_ref": "packages/util/src/runtime/import.bun.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/util/src/runtime/import.bun.ts:4:10:computed_dynamic_import",
+        "packages/util/src/runtime/import.bun.ts:8:20:runtime_module_resolution"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "RUNTIME-NODE",
+      "public_context": "Util Node importModule/resolveModule",
+      "load_kind": "VM import bridge and scoped native resolution",
+      "target_domain": "caller specifier/directory and fallback extensions",
+      "trigger": "Import uses Script/default loader bridge; special CJS module.exports/default namespace shape is merged when matching its guard. Resolve hook scopes parent URL to caller package.",
+      "alternatives": "Resolve tries original, then extensions only for extensionless eligible missing errors; explicit extension does not get this fallback. This is not the package-pattern rule itself.",
+      "required_export_or_result": "Unknown namespace or resolved URL; file result is stat-checked. Fallback extensions .ts,.tsx,.js,.jsx,.mts,.mjs,.cts,.cjs.",
+      "error_contract": "Only ENOENT,ENOTDIR,ERR_MODULE_NOT_FOUND trigger fallback; other causes propagate; hook deregisters in finally.",
+      "cache_or_lifetime_scope": "Scoped resolver hook per call; no Node platform/import/cache behavior executed.",
+      "source_refs": [
+        {
+          "path": "packages/util/src/runtime/import.node.ts",
+          "symbol": "importModule",
+          "line": 7,
+          "identity_ref": "packages/util/src/runtime/import.node.ts"
+        },
+        {
+          "path": "packages/util/src/runtime/import.node.ts",
+          "symbol": "resolveModule",
+          "line": 20,
+          "identity_ref": "packages/util/src/runtime/import.node.ts"
+        },
+        {
+          "path": "packages/util/src/runtime/import.node.ts",
+          "symbol": "missing",
+          "line": 55,
+          "identity_ref": "packages/util/src/runtime/import.node.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/util/src/runtime/import.node.ts:8:27:vm_dynamic_import_evaluation",
+        "packages/util/src/runtime/import.node.ts:8:27:vm_dynamic_import_bridge",
+        "packages/util/src/runtime/import.node.ts:24:16:node_resolution_hook_registration",
+        "packages/util/src/runtime/import.node.ts:26:14:node_hook_resolution_callback",
+        "packages/util/src/runtime/import.node.ts:31:24:runtime_module_resolution"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "RUNTIME-WORKERD",
+      "public_context": "Util workerd unavailable adapter",
+      "load_kind": "declared unsupported load/resolve",
+      "target_domain": "any caller specifier",
+      "trigger": "importModule returns rejected Promise; resolveModule throws unavailable error.",
+      "alternatives": "Other runtime conditions select their own adapters; no workerd execution or blanket app-support inference.",
+      "required_export_or_result": "No loaded module/result promised by this adapter.",
+      "error_contract": "Declared Dynamic module loading unavailable on workerd error.",
+      "cache_or_lifetime_scope": "No loader cache or platform qualification.",
+      "source_refs": [
+        {
+          "path": "packages/util/src/runtime/import.workerd.ts",
+          "symbol": "importModule",
+          "line": 3,
+          "identity_ref": "packages/util/src/runtime/import.workerd.ts"
+        },
+        {
+          "path": "packages/util/src/runtime/import.workerd.ts",
+          "symbol": "resolveModule",
+          "line": 7,
+          "identity_ref": "packages/util/src/runtime/import.workerd.ts"
+        }
+      ],
+      "site_ids": [],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "SOURCE-BUN",
+      "public_context": "Plugin Bun prepareSource",
+      "load_kind": "dependency scan and cache invalidation before native load",
+      "target_domain": "local source graph, external node_modules boundary",
+      "trigger": "Tracks/scans eligible local files, clears known require cache keys including rejected entries, then returns incremented version and Host.load callback.",
+      "alternatives": "External node_modules graphs are not recursively visited; scanner/resolve failures leave native loader responsibility and dependency tracking.",
+      "required_export_or_result": "Prepared version/load callback; compiler/resolver/error semantics remain runtime-owned.",
+      "error_contract": "Scanning failures are handled for tracking; no load success or failed-import recovery was observed.",
+      "cache_or_lifetime_scope": "Generation counter plus cache invalidation declarations; no hot-reload/lifecycle PASS.",
+      "source_refs": [
+        {
+          "path": "packages/plugin/src/source.bun.ts",
+          "symbol": "prepareSource",
+          "line": 11,
+          "identity_ref": "packages/plugin/src/source.bun.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/plugin/src/source.bun.ts:40:13:local_source_classification",
+        "packages/plugin/src/source.bun.ts:43:11:runtime_module_resolution",
+        "packages/plugin/src/source.bun.ts:45:26:missing_dependency_tracking",
+        "packages/plugin/src/source.bun.ts:56:15:runtime_module_resolution",
+        "packages/plugin/src/source.bun.ts:56:15:node_require_resolver_factory",
+        "packages/plugin/src/source.bun.ts:57:15:runtime_module_resolution",
+        "packages/plugin/src/source.bun.ts:68:55:delegated_module_evaluation"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "SOURCE-NODE",
+      "public_context": "Plugin Node prepareSource",
+      "load_kind": "resolver hook and versioned local URL graph",
+      "target_domain": "local source URLs with __opencode_reload version",
+      "trigger": "Registers local graph hook, adds version query, tracks local files and excludes node_modules from reload rewriting.",
+      "alternatives": "Unrelated parent contexts and external modules retain native resolution; missing dependencies tracked then errors rethrown.",
+      "required_export_or_result": "Prepared version/load/dispose callback; Host.load performs evaluation later.",
+      "error_contract": "Resolver errors retained; dispose deregisters hook. No reload/cleanup outcome observed.",
+      "cache_or_lifetime_scope": "One generation/hook per prepareSource call, held cleanup disposed by source-cache owner.",
+      "source_refs": [
+        {
+          "path": "packages/plugin/src/source.node.ts",
+          "symbol": "prepareSource",
+          "line": 10,
+          "identity_ref": "packages/plugin/src/source.node.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/plugin/src/source.node.ts:17:16:node_resolution_hook_registration",
+        "packages/plugin/src/source.node.ts:20:16:node_hook_resolution_callback",
+        "packages/plugin/src/source.node.ts:24:13:local_source_classification",
+        "packages/plugin/src/source.node.ts:27:18:node_hook_resolution_callback",
+        "packages/plugin/src/source.node.ts:29:26:missing_dependency_tracking",
+        "packages/plugin/src/source.node.ts:34:81:node_hook_resolution_callback",
+        "packages/plugin/src/source.node.ts:37:18:node_hook_resolution_callback",
+        "packages/plugin/src/source.node.ts:51:44:delegated_module_evaluation"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "SOURCE-PACKAGE",
+      "public_context": "missingPackageTarget tracking aid",
+      "load_kind": "derived dependency path classification",
+      "target_domain": "nearest package root/node_modules package root name",
+      "trigger": "For non-# missing specifier, derive scoped/unscoped package name and tracking directory.",
+      "alternatives": "Hash aliases return undefined; fallback root derives node_modules path, not package acquisition.",
+      "required_export_or_result": "Possible missing-package watch target only.",
+      "error_contract": "No existence/import/install success is asserted for derived path.",
+      "cache_or_lifetime_scope": "No own cache; helper for change tracking.",
+      "source_refs": [
+        {
+          "path": "packages/plugin/src/source.package.ts",
+          "symbol": "missingPackageTarget",
+          "line": 4,
+          "identity_ref": "packages/plugin/src/source.package.ts"
+        }
+      ],
+      "site_ids": [],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "SDK-MEMORY",
+      "public_context": "SdkPlugins.Service.register",
+      "load_kind": "in-memory supplied definition registration",
+      "target_domain": "already constructed effect plugin definition",
+      "trigger": "Store by plugin.id, increment revision, publish Updated; loader can consume generations on Location boot.",
+      "alternatives": "This path does not resolve/import/install plugin package. Existing id replaces stored generation.",
+      "required_export_or_result": "Generation source type sdk; registration returns Effect<void>.",
+      "error_contract": "Typed supplied definition is not passed through file module.default decoder here.",
+      "cache_or_lifetime_scope": "Private store per host-global layer; source isolation intention only, not observed host isolation.",
+      "source_refs": [
+        {
+          "path": "packages/core/src/plugin/sdk.ts",
+          "symbol": "layer",
+          "line": 28,
+          "identity_ref": "packages/core/src/plugin/sdk.ts"
+        },
+        {
+          "path": "packages/core/src/plugin/sdk.ts",
+          "symbol": "Service",
+          "line": 26,
+          "identity_ref": "packages/core/src/plugin/sdk.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/core/src/plugin/sdk.ts:35:7:in_memory_plugin_registration_definition"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "SDK-EFFECT",
+      "public_context": "Effect SDK plugin entrypoint",
+      "load_kind": "in-memory registration function exposure",
+      "target_domain": "host.plugins.register supplied to SDK interface",
+      "trigger": "EmbeddedHost is created; returned plugin API exposes host registration alongside client operations.",
+      "alternatives": "No module-loading or plugin factory import is added merely by exposing the function.",
+      "required_export_or_result": "Effect definition registration service, distinct from remote client.plugin methods.",
+      "error_contract": "Host/Effect failures remain caller-specific; no registration/activation test.",
+      "cache_or_lifetime_scope": "Host lifetime managed separately; no observed order/restart behavior.",
+      "source_refs": [
+        {
+          "path": "packages/sdk/src/effect/opencode.ts",
+          "symbol": "create",
+          "line": 36,
+          "identity_ref": "packages/sdk/src/effect/opencode.ts"
+        },
+        {
+          "path": "packages/sdk/src/internal/host.ts",
+          "symbol": "create",
+          "line": 28,
+          "identity_ref": "packages/sdk/src/internal/host.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/sdk/src/effect/opencode.ts:66:27:in_memory_plugin_registration_entrypoint"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "SDK-PROMISE",
+      "public_context": "Promise SDK create/plugin/instances",
+      "load_kind": "adapter import plus supplied-definition registration",
+      "target_domain": "@opencode/core/plugin/promise adapter and already supplied Plugin object",
+      "trigger": "Registration imports adapter then converts definition and calls host.plugins.register; configured initial plugins loop through that registration. Instance configure callback also imports adapter when invoked.",
+      "alternatives": "Effect SDK path exposes typed register directly; supplied definitions are not package names to acquire.",
+      "required_export_or_result": "PluginPromise.fromPromise adaptation; host runtime runs registration Effect.",
+      "error_contract": "Import/adaptation/registration failures are not universally converted to native Provider.LoadError.",
+      "cache_or_lifetime_scope": "Host store owns registration; instance/configuration lifetime is source-described, not observed restart/cache behavior.",
+      "source_refs": [
+        {
+          "path": "packages/sdk/src/promise.ts",
+          "symbol": "create",
+          "line": 33,
+          "identity_ref": "packages/sdk/src/promise.ts"
+        },
+        {
+          "path": "packages/sdk/src/internal/host.ts",
+          "symbol": "create",
+          "line": 28,
+          "identity_ref": "packages/sdk/src/internal/host.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/sdk/src/promise.ts:44:73:literal_dynamic_import",
+        "packages/sdk/src/promise.ts:56:37:literal_dynamic_import",
+        "packages/sdk/src/promise.ts:57:36:in_memory_plugin_registration_call"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "SDK-DISPATCH",
+      "public_context": "Core AISDK service dispatch",
+      "load_kind": "SDK hook execution boundary",
+      "target_domain": "prepared package/options via service.runSDK",
+      "trigger": "AISDK package marker is checked and options prepared before runSDK hook result is used.",
+      "alternatives": "Native package loading is a separate path; unsupported-package branch is not an automatic npm import.",
+      "required_export_or_result": "Hook supplies sdk namespace/result; downstream model execution is outside this inventory.",
+      "error_contract": "Caller initError wrapper remains separate from native loadPackage and legacy factory error contracts.",
+      "cache_or_lifetime_scope": "No additional loader cache/evaluation success inferred from dispatch.",
+      "source_refs": [
+        {
+          "path": "packages/core/src/aisdk.ts",
+          "symbol": "Service",
+          "line": 243,
+          "identity_ref": "packages/core/src/aisdk.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/core/src/aisdk.ts:337:19:provider_sdk_hook_dispatch"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "NPM-DEPENDENCIES",
+      "public_context": "Npm service acquisition infrastructure",
+      "load_kind": "deferred parser/arborist/fs/pacote dependencies",
+      "target_domain": "per-site external/builtin module identities",
+      "trigger": "Npm parse/acquisition/resolution branches reach their deferred imports; imports and result bindings are listed, not executed.",
+      "alternatives": "Installed-only versus acquisition decisions belong to caller cards; external dependency metadata is not resolved installation identity.",
+      "required_export_or_result": "Per-site named exports/namespace member references are source expectations only.",
+      "error_contract": "Caller-specific Npm errors/defects remain unexecuted; no download/process/package mutation observed.",
+      "cache_or_lifetime_scope": "Npm service state/lifetime not qualified by import-site enumeration.",
+      "source_refs": [
+        {
+          "path": "packages/util/src/npm.ts",
+          "symbol": "Service",
+          "line": 36,
+          "identity_ref": "packages/util/src/npm.ts"
+        },
+        {
+          "path": "packages/util/src/npm.ts",
+          "symbol": "parse",
+          "line": 61,
+          "identity_ref": "packages/util/src/npm.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/util/src/npm.ts:62:34:literal_dynamic_import",
+        "packages/util/src/npm.ts:211:58:literal_dynamic_import",
+        "packages/util/src/npm.ts:305:65:literal_dynamic_import",
+        "packages/util/src/npm.ts:374:65:literal_dynamic_import"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    },
+    {
+      "id": "PROMISE-ADAPTER-IMPORTS",
+      "public_context": "Promise adapter effect activation",
+      "load_kind": "deferred protocol metadata imports",
+      "target_domain": "@opencode/protocol/client and @opencode/protocol/groups/event",
+      "trigger": "The effect returned by fromPromise reaches its generator imports; constructing an adapted definition alone does not execute these imports.",
+      "alternatives": "SDK definition registration/storage and file-plugin loading are distinct from later plugin effect activation.",
+      "required_export_or_result": "ClientApi and OpenCodeEvent declarations supply endpoint/event metadata; no runtime export validation or active hook success observed.",
+      "error_contract": "Import/adapter-effect failures remain effect/caller-specific; not native Provider.LoadError.",
+      "cache_or_lifetime_scope": "Per adapted effect execution; runtime module cache and actual activation/reload order unobserved.",
+      "source_refs": [
+        {
+          "path": "packages/plugin/src/promise/adapter.ts",
+          "symbol": "fromPromise",
+          "line": 216,
+          "identity_ref": "packages/plugin/src/promise/adapter.ts"
+        }
+      ],
+      "site_ids": [
+        "packages/plugin/src/promise/adapter.ts:222:24:literal_dynamic_import",
+        "packages/plugin/src/promise/adapter.ts:222:61:literal_dynamic_import"
+      ],
+      "disposition": "source_contract_K_runtime_unobserved",
+      "runtime_limits": [
+        "No import/evaluation/install/auth/network/reload/order/isolation/platform/compatibility execution was performed."
+      ]
+    }
+  ],
+  "unresolved_source_mappings": [],
+  "external_identity_clarification": "Repo/workspace targets require pinned source identity. External/npm/node literals retain exact identity and available dependency constraints; actual resolved file/version/runtime availability remain unobserved. Outside-domain workspace manifests may be identity references without expanding scanned domain.",
+  "limits": [
+    "All records are sourceK; no Original imports/apps/install/auth/network/platform orplugincompatibility observation.",
+    "Externalnpm/node literals retain declaredidentity/dependency refs; resolvedfile/installedversion/runtimeavailability unobserved.",
+    "Repo/workspace target identities use pinned source correspondence only; relative.js→.ts mapping is not a runtime extension guarantee.",
+    "Sources outside finite domain are identity references only, not recursively analyzed.",
+    "No source bodies or duplicate provider symbol catalogs exposed.",
+    "DYN source inventory only, not an auth/package/plugin/SDK/platform integration PASS.",
+    "No-site findings mean no recognized scoped dynamic/loading/registration site, not that static modules have no effects when evaluated.",
+    "All46builtins have source targets; 43provider namespaces and46loading entrypoints are distinct sets."
+  ]
+}
