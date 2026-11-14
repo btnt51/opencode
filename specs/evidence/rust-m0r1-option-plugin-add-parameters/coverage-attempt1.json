@@ -1,0 +1,482 @@
+{
+  "task": "M0.29.r04.plugin-add-parameters",
+  "attempt": 1,
+  "status": "ready_for_review",
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 4,
+    "dimensions": 20,
+    "new_Original_calls": 0,
+    "reused_valid_target_calls": 1
+  },
+  "bindings": {
+    "installablePluginPackage": "git+file:///sandbox/git/d#9755b37068501702d45ed4e5922d83456940467e"
+  },
+  "case_contracts": [
+    {
+      "input_id": "remaining:cli:plugin/add:param:package#variant-0:omitted",
+      "record_id": "remaining:cli:plugin/add:param:package",
+      "variant_id": "remaining:cli:plugin/add:param:package#variant-0",
+      "argv": [
+        "plugin",
+        "add"
+      ],
+      "resolved_argv": [
+        "plugin",
+        "add"
+      ],
+      "classification": "K_plus_accepted_exact_parser_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "accepted_parser",
+        "accepted_help"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "output": "Selected plugin add command help",
+            "literal_new_bytes_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "logical_diagnostic": "Missing required argument: package",
+            "literal_new_bytes_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 1
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": false,
+            "package": "absent required argument",
+            "default_fallback": false
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "handler_installation_reached": false,
+            "handler_configuration_reached": false,
+            "scope": "Parser control-flow contract with accepted exact missing-argument evidence; not a new global no-write observation."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:plugin/add:param:package#variant-1:valid",
+      "record_id": "remaining:cli:plugin/add:param:package",
+      "variant_id": "remaining:cli:plugin/add:param:package#variant-1",
+      "argv": [
+        "plugin",
+        "add",
+        {
+          "binding": "installablePluginPackage",
+          "type": "string"
+        }
+      ],
+      "resolved_argv": [
+        "plugin",
+        "add",
+        "git+file:///sandbox/git/d#9755b37068501702d45ed4e5922d83456940467e"
+      ],
+      "classification": "K_plus_accepted_exact_bound_N",
+      "evidence_ids": [
+        "declarations",
+        "handler",
+        "npm",
+        "accepted_valid"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "text": "Plugin \"git+file:///sandbox/git/d#9755b37068501702d45ed4e5922d83456940467e\" installed and added to /sandbox/config/opencode.json\n"
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": ""
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "timed_out": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "package": "git+file:///sandbox/git/d#9755b37068501702d45ed4e5922d83456940467e",
+            "installable": true,
+            "fixture": "A03 dual",
+            "selected_configuration": "/sandbox/config/opencode.json",
+            "server_precedence": true
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "installation": "Accepted exact successful add plus subsequent loaded-server marker; not full installed-tree bytes.",
+            "configuration": {
+              "created": "/sandbox/config/opencode.json",
+              "after_json": {
+                "plugins": [
+                  "git+file:///sandbox/git/d#9755b37068501702d45ed4e5922d83456940467e"
+                ]
+              },
+              "after_sha256": "95bfefadd55612b945c275f1ca23196345f45aaff7465aed1cb917beb3552444"
+            },
+            "preservation": "Other six captured paths unchanged/absent; sevenpath scope only.",
+            "activation": "Later separate fixture server launch verifies server load. No automatic add activation or TUI config/load claim.",
+            "cleanup": "Reuse accepted historical case/shared cleanup and nonexhaustive global audit."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:plugin/add:param:package#variant-2:empty",
+      "record_id": "remaining:cli:plugin/add:param:package",
+      "variant_id": "remaining:cli:plugin/add:param:package#variant-2",
+      "argv": [
+        "plugin",
+        "add",
+        ""
+      ],
+      "resolved_argv": [
+        "plugin",
+        "add",
+        ""
+      ],
+      "classification": "K_contract_empty_domain_rejection",
+      "evidence_ids": [
+        "declarations",
+        "handler",
+        "npm",
+        "npa",
+        "primitive",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "text": ""
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "logical_error": "Error: Plugin target must be an npm registry package or Git package specifier",
+            "literal_stack_or_path_bytes_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 1
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "package": "",
+            "installable": false,
+            "failure_boundary": "package-domain installability"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "Npm_add_reached": false,
+            "configuration_mutation_reached": false,
+            "scope": "Pinned control-flow contract; no new global filesystem/process preservation observation."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:plugin/add:param:package#variant-2:missing",
+      "record_id": "remaining:cli:plugin/add:param:package",
+      "variant_id": "remaining:cli:plugin/add:param:package#variant-2",
+      "argv": [
+        "plugin",
+        "add"
+      ],
+      "resolved_argv": [
+        "plugin",
+        "add"
+      ],
+      "classification": "K_plus_accepted_exact_parser_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "accepted_parser",
+        "accepted_help"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "output": "Selected plugin add command help",
+            "literal_new_bytes_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "logical_diagnostic": "Missing required argument: package",
+            "literal_new_bytes_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 1
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": false,
+            "package": "absent required argument",
+            "default_fallback": false
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "handler_installation_reached": false,
+            "handler_configuration_reached": false,
+            "scope": "Parser control-flow contract with accepted exact missing-argument evidence; not a new global no-write observation."
+          }
+        }
+      },
+      "remaining_gaps": []
+    }
+  ],
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:plugin/add:param:package",
+      "parameter_id": "cli:plugin/add:param:package",
+      "verdict": "proposed_accept",
+      "variants": [
+        {
+          "id": "remaining:cli:plugin/add:param:package#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "input_ids": [
+            "remaining:cli:plugin/add:param:package#variant-0:omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:plugin/add:param:package#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "input_ids": [
+            "remaining:cli:plugin/add:param:package#variant-1:valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:plugin/add:param:package#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "input_ids": [
+            "remaining:cli:plugin/add:param:package#variant-2:empty",
+            "remaining:cli:plugin/add:param:package#variant-2:missing"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "evidence_catalog": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "plugin/add package argument"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "showHelp843-853; reject1068-1085"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "InvalidValue rendering 327-336"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "main/exitCode"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "mapTryCatch 837-849"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/src/unstable/cli/Primitive.ts",
+      "sha256": "ac68b37a80117b7fd7369173c0619ab59801809c55c5d9dff2190c1dfd03c909",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/plugin/add.ts",
+      "sha256": "dcd68d2eed50114fc51444a87eb05e18b2c51d298f9ce0690e2c501f1383e829",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "initial guard; configurationTarget; install/write"
+    },
+    "npm": {
+      "path": "rust/target/v2-baseline/packages/util/src/npm.ts",
+      "sha256": "9189dfa528cfa725b9614b231192e559549857ef58a1c10f1b11eba554a3de3e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "49-81 parse and installability"
+    },
+    "npa": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/npm-package-arg@13.0.2/node_modules/npm-package-arg/lib/npa.js",
+      "sha256": "41cd09e778c4a7588df362588dbe9146a024d5cfcdf449702feb294e6acde761",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "npa/resolve/Result/fromRegistry empty specifier"
+    },
+    "accepted_valid": {
+      "path": "specs/evidence/rust-m0r1-option-plugin-add-parameters/historical-public1.json",
+      "sha256": "e91a27400bfb2d31e606ea0ac6a98a85f53425d1c97488373e4065db326722cd",
+      "pointer": "",
+      "kind": "accepted_exact_bound_N"
+    },
+    "accepted_parser": {
+      "path": "specs/rust-m0r1-cli-qualification.json",
+      "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+      "pointer": "/judgments/50",
+      "kind": "accepted_exact_parser_N"
+    },
+    "accepted_help": {
+      "path": "specs/rust-m0r1-cli-qualification.json",
+      "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+      "pointer": "/judgments/21",
+      "kind": "accepted_related_help_N"
+    }
+  },
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-plugin-add-parameters/historical-public1.json",
+    "sha256": "e91a27400bfb2d31e606ea0ac6a98a85f53425d1c97488373e4065db326722cd",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-plugin-add-parameters/attempt-history1.json",
+    "sha256": "b15f2645b0bf28ef825e1373559c5f6eb253b48716ecf836dfdb9bc58396ff3d",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "matrix_before": [
+    950,
+    19,
+    969
+  ],
+  "matrix_proposed": [
+    951,
+    18,
+    969
+  ],
+  "remaining_parameters": 15,
+  "remaining_variants": 51,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "limits": [
+    "No full installed-tree byte snapshot in A03. Successful add plus subsequent loaded-server marker witness installation/load.",
+    "Only seven declared config/marker paths preserved, not global no-write claim.",
+    "No new Original commands; old failed attempts and raw producer unproven values are not rewritten."
+  ]
+}

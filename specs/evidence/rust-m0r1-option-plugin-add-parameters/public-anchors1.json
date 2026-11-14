@@ -1,0 +1,120 @@
+{
+  "task": "M0.29.r04.plugin-add-parameters",
+  "attempt": 1,
+  "original_record": {
+    "id": "remaining:cli:plugin/add:param:package",
+    "batch": "f",
+    "declaration": {
+      "id": "cli:plugin/add:param:package",
+      "owner": "cli:plugin/add",
+      "name": "package",
+      "kind": "argument",
+      "type": "string",
+      "aliases": [],
+      "hidden": false,
+      "default": {
+        "resolution": "absent",
+        "value": null
+      },
+      "choices": [],
+      "cardinality": null
+    }
+  },
+  "variants": [
+    {
+      "id": "remaining:cli:plugin/add:param:package#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:plugin/add:param:package#variant-0:omitted",
+          "argv": [
+            "plugin",
+            "add"
+          ],
+          "form": "omitted",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:plugin/add:param:package#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:plugin/add:param:package#variant-1:valid",
+          "argv": [
+            "plugin",
+            "add",
+            {
+              "binding": "installablePluginPackage",
+              "type": "string"
+            }
+          ],
+          "form": "value",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:plugin/add:param:package#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:plugin/add:param:package#variant-2:empty",
+          "argv": [
+            "plugin",
+            "add",
+            ""
+          ],
+          "form": "value",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        },
+        {
+          "id": "remaining:cli:plugin/add:param:package#variant-2:missing",
+          "argv": [
+            "plugin",
+            "add"
+          ],
+          "form": "omitted",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        }
+      ]
+    }
+  ],
+  "inventory_identity": {
+    "path": "specs/rust-m0r1-option-def-inventory.json",
+    "sha256": "8767695cd25896152331fe5c2fdf1e5734d274f096eea80cb561e9dde588af1c",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "bindings": {
+    "installablePluginPackage": "git+file:///sandbox/git/d#9755b37068501702d45ed4e5922d83456940467e"
+  },
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 4,
+    "dimensions": 20,
+    "new_Original_calls": 0,
+    "reused_valid_target_calls": 1
+  },
+  "matrix_before": [
+    950,
+    19,
+    969
+  ],
+  "matrix_proposed": [
+    951,
+    18,
+    969
+  ],
+  "remaining_parameters": 15,
+  "remaining_variants": 51,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "candidate_only": true
+}
