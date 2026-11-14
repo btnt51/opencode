@@ -1,8 +1,8 @@
 # M0.29.c — параметры auth и MCP
 
-Статус: **группаc принята21/65/80**, затем7service-,6API-,11session-,9TUI-,11mini-,15run-,pair URL, все5plugin-/5serve-параметров, uninstall keepConfig/keepData и [dryRun принят](rust-m0r1-option-uninstall-dry-run-parameter-status.md). M0:28/65; матрица963принятых/6открытых/969всего. Порядок: полностьюM0, затемM2→M3→M4.
+Статус: **группаc принята21/65/80**, затем7service-,6API-,11session-,9TUI-,11mini-,15run-,pair URL, все5plugin-/5serve-/4uninstall-параметра, включая [force](rust-m0r1-option-uninstall-force-parameter-status.md). M0:28/65; матрица964принятых/5открытых/969всего. Порядок: полностьюM0, затемM2→M3→M4.
 
-**Текущий следующий шаг:** M0.29.r04.uninstall-force-parameters —1force/4варианта/6входов. Frozen r04inventory76/250checkpoint принят; остаются3параметра/12вариантов и2профиля. DryRun принят по1/3/5/25 на2/14/source1,0newcalls; C01 CLI0/servicealive и C05shutdown/PATHstages отдельно. Ниже история контрольных точек.
+**Текущий следующий шаг:** M0.29.r04.upgrade-target-parameters —1target/3варианта/4входа. Frozen r04inventory76/250checkpoint принят; остаются2параметра/8вариантов и2профиля. Force принят по1/4/6/30 на3/14/source1,0newcalls; C02nonTTY1/servicealive и C05forced0/deletion/PATHstages отдельно. Ниже история контрольных точек.
 
 По указанию пользователя от 13 ноября применяется [политика источников](rust-original-evidence-policy.md): сначала документация/source/существующие тесты/принятые результаты, новые Original-запуски только для оставшихся неизвестных. M0.29.r01 завершена на попытке11/14: [карта80вопросов](rust-m0r1-option-auth-mcp-source-triage.md),20контрактов без предложенного запуска,8exactreuse,52случая с открытыми runtime-вопросами в8группах; механическая сверка PASS, ревью CLEAR. Следующий шаг — закрывать группы вопросов существующими auth-наблюдениями N01–N08/S01–S16/I07/E01–E04 и source prompt/inheritance до назначения новых запусков. Общий gate подготовки всех72исполнений больше не определяет очередь.
 

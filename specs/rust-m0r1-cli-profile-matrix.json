@@ -7573,18 +7573,23 @@
       "accepted_owner_cases": [
         "remaining:cli:uninstall:handler"
       ],
-      "missing_cases": [
-        "remaining:cli:uninstall:param:force"
-      ],
+      "missing_cases": [],
       "cross_cutting_case": "profile:option-rules",
       "owner_task": "M0.29",
       "handler_owner_task": "M0.22",
-      "scope_status": "partial",
+      "scope_status": "parameter_cases_accepted",
       "accepted_usage_references": [
         {
           "artifact": "specs/rust-m0r1-uninstall-qualification.json",
           "pointer": "/parameter_usage/force"
+        },
+        {
+          "artifact": "specs/rust-m0r1-option-uninstall-force-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
         }
+      ],
+      "accepted_parameter_cases": [
+        "remaining:cli:uninstall:param:force"
       ]
     },
     {
@@ -39089,7 +39094,7 @@
     },
     {
       "id": "remaining:cli:uninstall:param:force",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:uninstall",
       "owner_task": "M0.29",
@@ -39111,7 +39116,12 @@
       "inventory_ids": [
         "cli:uninstall:param:force"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-option-uninstall-force-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "original_owner_task": "M0.22",
       "accepted_usage_references": [
@@ -39120,7 +39130,7 @@
           "pointer": "/parameter_usage/force"
         }
       ],
-      "scope_status": "partial; original input_variants retained; aliases/explicitBoolean/negation remain open",
+      "scope_status": "Finiteforce4vars6inputs30dims;falseC02nonTTY1/servicealive/publishedfieldspreserved,trueC05literalforced0/removal/shutdown. DistinctPATHstages;syntaxaliasesK,notnewcaptures;noDBtreebytes/backgroundwrites/newrestart.0newcalls.",
       "residual_selection_rule": "Subtract exact accepted uses only; preserve all original variants and IDs."
     },
     {
@@ -39907,8 +39917,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 963,
-    "missing_cases": 6,
+    "accepted_cases": 964,
+    "missing_cases": 5,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
