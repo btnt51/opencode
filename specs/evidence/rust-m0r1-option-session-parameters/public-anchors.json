@@ -1,0 +1,1170 @@
+{
+  "task": "M0.29.r04.session-parameters",
+  "original_records": [
+    {
+      "id": "remaining:cli:session/delete:param:standalone",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:session/delete:param:standalone",
+        "owner": "cli:session/delete",
+        "name": "standalone",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "DELETE: seed parent, child and unrelated sentinel in selected dataset; reset target after each successful deletion.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:session/delete:param:standalone#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/delete:param:standalone#variant-0:omitted",
+              "argv": [
+                "session",
+                "delete",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/delete:param:standalone#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/delete:param:standalone#variant-1:valid",
+              "argv": [
+                "session",
+                "delete",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--standalone"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/delete:param:standalone#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/delete:param:standalone#variant-2:true",
+              "argv": [
+                "session",
+                "delete",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--standalone"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:session/delete:param:standalone#variant-2:false",
+              "argv": [
+                "session",
+                "delete",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--standalone=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:session/delete:param:standalone#variant-2:negated",
+              "argv": [
+                "session",
+                "delete",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--no-standalone"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:session/delete:param:server",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:session/delete:param:server",
+        "owner": "cli:session/delete",
+        "name": "server",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "DELETE: seed parent, child and unrelated sentinel in selected dataset; reset target after each successful deletion.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:session/delete:param:server#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/delete:param:server#variant-0:omitted",
+              "argv": [
+                "session",
+                "delete",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/delete:param:server#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/delete:param:server#variant-1:valid",
+              "argv": [
+                "session",
+                "delete",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--server",
+                {
+                  "binding": "selectedServerURL",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/delete:param:server#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/delete:param:server#variant-2:empty",
+              "argv": [
+                "session",
+                "delete",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--server",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:session/delete:param:server#variant-2:missing",
+              "argv": [
+                "session",
+                "delete",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--server"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:session/delete:param:sessionID",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:session/delete:param:sessionID",
+        "owner": "cli:session/delete",
+        "name": "sessionID",
+        "kind": "argument",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "DELETE: seed parent, child and unrelated sentinel in selected dataset; reset target after each successful deletion.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:session/delete:param:sessionID#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/delete:param:sessionID#variant-0:omitted",
+              "argv": [
+                "session",
+                "delete"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/delete:param:sessionID#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/delete:param:sessionID#variant-1:valid",
+              "argv": [
+                "session",
+                "delete",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/delete:param:sessionID#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/delete:param:sessionID#variant-2:empty",
+              "argv": [
+                "session",
+                "delete",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:session/delete:param:sessionID#variant-2:missing",
+              "argv": [
+                "session",
+                "delete"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:session/export:param:standalone",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:session/export:param:standalone",
+        "owner": "cli:session/export",
+        "name": "standalone",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "EXPORT: seed empty and nonempty typed session in selected dataset; pipe output, verify raw/sanitized result and unchanged stored data.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:session/export:param:standalone#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/export:param:standalone#variant-0:omitted",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/export:param:standalone#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/export:param:standalone#variant-1:valid",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--standalone"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/export:param:standalone#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/export:param:standalone#variant-2:true",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--standalone"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:session/export:param:standalone#variant-2:false",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--standalone=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:session/export:param:standalone#variant-2:negated",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--no-standalone"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:session/export:param:server",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:session/export:param:server",
+        "owner": "cli:session/export",
+        "name": "server",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "EXPORT: seed empty and nonempty typed session in selected dataset; pipe output, verify raw/sanitized result and unchanged stored data.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:session/export:param:server#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/export:param:server#variant-0:omitted",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/export:param:server#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/export:param:server#variant-1:valid",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--server",
+                {
+                  "binding": "selectedServerURL",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/export:param:server#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/export:param:server#variant-2:empty",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--server",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:session/export:param:server#variant-2:missing",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--server"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:session/export:param:session",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:session/export:param:session",
+        "owner": "cli:session/export",
+        "name": "session",
+        "kind": "argument",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "EXPORT: seed empty and nonempty typed session in selected dataset; pipe output, verify raw/sanitized result and unchanged stored data.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:session/export:param:session#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/export:param:session#variant-0:omitted",
+              "argv": [
+                "session",
+                "export"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/export:param:session#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/export:param:session#variant-1:valid",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/export:param:session#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/export:param:session#variant-2:empty",
+              "argv": [
+                "session",
+                "export",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:session/export:param:session#variant-2:missing",
+              "argv": [
+                "session",
+                "export"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:session/export:param:sanitize",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:session/export:param:sanitize",
+        "owner": "cli:session/export",
+        "name": "sanitize",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "EXPORT: seed empty and nonempty typed session in selected dataset; pipe output, verify raw/sanitized result and unchanged stored data.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:session/export:param:sanitize#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/export:param:sanitize#variant-0:omitted",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                }
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/export:param:sanitize#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/export:param:sanitize#variant-1:valid",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--sanitize"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/export:param:sanitize#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/export:param:sanitize#variant-2:true",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--sanitize"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:session/export:param:sanitize#variant-2:false",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--sanitize=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:session/export:param:sanitize#variant-2:negated",
+              "argv": [
+                "session",
+                "export",
+                {
+                  "binding": "seedSessionID",
+                  "type": "string"
+                },
+                "--no-sanitize"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:session/import:param:standalone",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:session/import:param:standalone",
+        "owner": "cli:session/import",
+        "name": "standalone",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "IMPORT: owned valid transfer JSON plus selected destination directory; independent fresh session ID for each successful variant, unrelated sentinel.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:session/import:param:standalone#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/import:param:standalone#variant-0:omitted",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                }
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/import:param:standalone#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/import:param:standalone#variant-1:valid",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                },
+                "--standalone"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/import:param:standalone#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/import:param:standalone#variant-2:true",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                },
+                "--standalone"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:session/import:param:standalone#variant-2:false",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                },
+                "--standalone=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:session/import:param:standalone#variant-2:negated",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                },
+                "--no-standalone"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:session/import:param:server",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:session/import:param:server",
+        "owner": "cli:session/import",
+        "name": "server",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "IMPORT: owned valid transfer JSON plus selected destination directory; independent fresh session ID for each successful variant, unrelated sentinel.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:session/import:param:server#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/import:param:server#variant-0:omitted",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                }
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/import:param:server#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/import:param:server#variant-1:valid",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                },
+                "--server",
+                {
+                  "binding": "selectedServerURL",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/import:param:server#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/import:param:server#variant-2:empty",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                },
+                "--server",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:session/import:param:server#variant-2:missing",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                },
+                "--server"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:session/import:param:file",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:session/import:param:file",
+        "owner": "cli:session/import",
+        "name": "file",
+        "kind": "argument",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "IMPORT: owned valid transfer JSON plus selected destination directory; independent fresh session ID for each successful variant, unrelated sentinel.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:session/import:param:file#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/import:param:file#variant-0:omitted",
+              "argv": [
+                "session",
+                "import"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/import:param:file#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/import:param:file#variant-1:valid",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/import:param:file#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/import:param:file#variant-2:empty",
+              "argv": [
+                "session",
+                "import",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:session/import:param:file#variant-2:missing",
+              "argv": [
+                "session",
+                "import"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:session/import:param:directory",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:session/import:param:directory",
+        "owner": "cli:session/import",
+        "name": "directory",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "IMPORT: owned valid transfer JSON plus selected destination directory; independent fresh session ID for each successful variant, unrelated sentinel.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:session/import:param:directory#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/import:param:directory#variant-0:omitted",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                }
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/import:param:directory#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/import:param:directory#variant-1:valid",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                },
+                "--directory",
+                {
+                  "binding": "destinationDirectory",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:session/import:param:directory#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:session/import:param:directory#variant-2:empty",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                },
+                "--directory",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:session/import:param:directory#variant-2:missing",
+              "argv": [
+                "session",
+                "import",
+                {
+                  "binding": "transferJSON",
+                  "type": "string"
+                },
+                "--directory"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "matrix_before": [
+    903,
+    66,
+    969
+  ],
+  "matrix_proposed": [
+    914,
+    55,
+    969
+  ],
+  "remaining_parameters_after_proposal": 52,
+  "remaining_variants_after_proposal": 174,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "new_Original_targets": 6,
+  "candidate_only": true
+}

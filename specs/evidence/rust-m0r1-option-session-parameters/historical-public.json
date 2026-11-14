@@ -1,0 +1,4485 @@
+{
+  "task": "M0.29.r04.session-parameters",
+  "scope": "Sanitized reused accepted session observations, not new executions; raw source stderr stays private.",
+  "counts": {
+    "CLI": 11,
+    "delete": 2,
+    "export": 4,
+    "import": 5,
+    "HTTP": 71,
+    "related_help_CLI": 3
+  },
+  "groups": {
+    "delete": {
+      "provenance": {
+        "qualification": {
+          "path": "specs/rust-m0r1-session-delete-qualification.json",
+          "sha256": "84ec55b7bb95b83aa6bf752547cab7b7159b3e85c8755de1d6bc075775106283",
+          "pointer": "",
+          "kind": "accepted_related_N"
+        },
+        "archive": {
+          "path": "specs/evidence/rust-m0r1-session-delete/public-observations.tar.gz",
+          "sha256": "f149cf984c311bea4e31bfb8686fc59015c4dd7677b9c52384134cccd2bb1c69",
+          "pointer": "",
+          "kind": "accepted_related_N"
+        },
+        "member": "m0r1-session-delete-v102-r1/public-projections/observations/session-delete-public-evidence.json",
+        "member_sha256": "8e8d585e7c9818d9176616ef0b5a9a47358d286e672f4f51f7d02086d5a256ca",
+        "original_capture": {
+          "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+          "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+          "pointer": "",
+          "kind": "accepted_related_N"
+        }
+      },
+      "CLI": [
+        {
+          "id": "delete_1",
+          "argv": [
+            "session",
+            "delete",
+            "ses_sessdelete_target"
+          ],
+          "cwd": "/tmp/mcp-list-dns_m_pq/project",
+          "result": {
+            "stdout": {
+              "text": "Session ses_sessdelete_target deleted\n",
+              "bytes": 38,
+              "sha256": "4390bf96e81a31ba67696e600fee7d4e97fb602415b0f39af9a3686cf4598acf"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "safe_lines": [],
+              "text": ""
+            },
+            "exit": 0,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/operations/7",
+            "kind": "accepted_related_N"
+          },
+          "approval": {
+            "path": "specs/rust-m0r1-session-delete-qualification.json",
+            "sha256": "84ec55b7bb95b83aa6bf752547cab7b7159b3e85c8755de1d6bc075775106283",
+            "pointer": "/cases/0",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "id": "delete_2",
+          "argv": [
+            "session",
+            "delete",
+            "ses_sessdelete_target"
+          ],
+          "cwd": "/tmp/mcp-list-dns_m_pq/project",
+          "result": {
+            "stdout": {
+              "text": "",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 41,
+              "sha256": "4f02a1417b018353b2edc38f29e6cdecc130ee8136d5e90f3b43d3689993462a",
+              "safe_lines": [
+                "Session not found: ses_sessdelete_target"
+              ],
+              "text": "Session not found: ses_sessdelete_target\n"
+            },
+            "exit": 1,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/operations/8",
+            "kind": "accepted_related_N"
+          },
+          "approval": {
+            "path": "specs/rust-m0r1-session-delete-qualification.json",
+            "sha256": "84ec55b7bb95b83aa6bf752547cab7b7159b3e85c8755de1d6bc075775106283",
+            "pointer": "/cases/1",
+            "kind": "accepted_related_N"
+          }
+        }
+      ],
+      "HTTP": [
+        {
+          "method": "POST",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "bytes": 326,
+            "sha256": "4686e9172c08a3f1fb2ae800cb2286ba6eafbf9244ad5fd5c40bf910cb0a59d0",
+            "json": {
+              "data": {
+                "id": "ses_e35e1273dffebq8j2Xl3jnd6Xi",
+                "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                "cost": 0,
+                "tokens": {
+                  "input": 0,
+                  "output": 0,
+                  "reasoning": 0,
+                  "cache": {
+                    "read": 0,
+                    "write": 0
+                  }
+                },
+                "time": {
+                  "created": 1794392381717,
+                  "updated": 1794392381717
+                },
+                "title": "KEEP_TEMPLATE",
+                "location": {
+                  "directory": "/tmp/mcp-list-dns_m_pq/project"
+                }
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/0",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/experimental/session/ses_e35e1273dffebq8j2Xl3jnd6Xi/export",
+          "status": 200,
+          "body": {
+            "bytes": 349,
+            "sha256": "c0988a6ec94f9db886c2790e50629f40ae7b354fa469e52b9eeae23af675f2ce",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_e35e1273dffebq8j2Xl3jnd6Xi",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392381717
+                  },
+                  "title": "KEEP_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                },
+                "messages": []
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/1",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/experimental/session/import",
+          "status": 200,
+          "body": {
+            "bytes": 358,
+            "sha256": "1fcfbc795321a7278f641704d6c79093aacace07c879761add4798c0683ee7a0",
+            "json": {
+              "data": {
+                "id": "ses_sessdelete_target",
+                "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                "cost": 0,
+                "tokens": {
+                  "input": 0,
+                  "output": 0,
+                  "reasoning": 0,
+                  "cache": {
+                    "read": 0,
+                    "write": 0
+                  }
+                },
+                "time": {
+                  "created": 1794392381717,
+                  "updated": 1794392381840
+                },
+                "title": "DELETE_TARGET",
+                "metadata": {
+                  "marker": "SESSION_METADATA"
+                },
+                "location": {
+                  "directory": "/tmp/mcp-list-dns_m_pq/project"
+                }
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/2",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/experimental/session/ses_sessdelete_target/export",
+          "status": 200,
+          "body": {
+            "bytes": 857,
+            "sha256": "a541785e107b38c4f74f6cea1a8e94a8d88c2b7b829a674af4edd5fd6c872ea9",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessdelete_target",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392381840
+                  },
+                  "title": "DELETE_TARGET",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessdelete_target_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794392381717
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessdelete_target_second",
+                    "time": {
+                      "created": 1794392381718
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/3",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/experimental/session/import",
+          "status": 200,
+          "body": {
+            "bytes": 350,
+            "sha256": "d989e1c1b865cd43151b662bdfd2a346296b97befbd742d3828c95234deb2e81",
+            "json": {
+              "data": {
+                "id": "ses_sessdelete_child",
+                "parentID": "ses_sessdelete_target",
+                "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                "cost": 0,
+                "tokens": {
+                  "input": 0,
+                  "output": 0,
+                  "reasoning": 0,
+                  "cache": {
+                    "read": 0,
+                    "write": 0
+                  }
+                },
+                "time": {
+                  "created": 1794392381717,
+                  "updated": 1794392381923
+                },
+                "title": "DELETE_CHILD",
+                "location": {
+                  "directory": "/tmp/mcp-list-dns_m_pq/project"
+                }
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/4",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/experimental/session/ses_sessdelete_child/export",
+          "status": 200,
+          "body": {
+            "bytes": 373,
+            "sha256": "30fb33fc5e9010e68761619d3609a681d8650f3719da37cfff09578fdbed914e",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessdelete_child",
+                  "parentID": "ses_sessdelete_target",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392381923
+                  },
+                  "title": "DELETE_CHILD",
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                },
+                "messages": []
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/5",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/session?parentID=ses_sessdelete_target&order=desc&limit=20",
+          "status": 200,
+          "body": {
+            "bytes": 740,
+            "sha256": "16b5a74dd3c0d243329aaf8f5ca99dd67d5c79394971cf2cb423106f32fbceaa",
+            "json": {
+              "data": [
+                {
+                  "id": "ses_sessdelete_child",
+                  "parentID": "ses_sessdelete_target",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392381923
+                  },
+                  "title": "DELETE_CHILD",
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                }
+              ],
+              "cursor": {
+                "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6InNlc19zZXNzZGVsZXRlX3RhcmdldCIsImFuY2hvciI6eyJpZCI6InNlc19zZXNzZGVsZXRlX2NoaWxkIiwidGltZSI6MTc5NDM5MjM4MTkyMywiZGlyZWN0aW9uIjoicHJldmlvdXMifX0",
+                "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6InNlc19zZXNzZGVsZXRlX3RhcmdldCIsImFuY2hvciI6eyJpZCI6InNlc19zZXNzZGVsZXRlX2NoaWxkIiwidGltZSI6MTc5NDM5MjM4MTkyMywiZGlyZWN0aW9uIjoibmV4dCJ9fQ"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/6",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/experimental/session/import",
+          "status": 200,
+          "body": {
+            "bytes": 353,
+            "sha256": "2dcd9def86980666086c3023b92ec1a488ebae4ce673e1f0a04b0f150f91b507",
+            "json": {
+              "data": {
+                "id": "ses_sessdelete_keep",
+                "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                "cost": 0,
+                "tokens": {
+                  "input": 0,
+                  "output": 0,
+                  "reasoning": 0,
+                  "cache": {
+                    "read": 0,
+                    "write": 0
+                  }
+                },
+                "time": {
+                  "created": 1794392381717,
+                  "updated": 1794392382000
+                },
+                "title": "KEEP_TYPED",
+                "metadata": {
+                  "marker": "SESSION_METADATA"
+                },
+                "location": {
+                  "directory": "/tmp/mcp-list-dns_m_pq/project"
+                }
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/7",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/experimental/session/ses_sessdelete_keep/export",
+          "status": 200,
+          "body": {
+            "bytes": 848,
+            "sha256": "64cbdd1d4ed1fbba37333696c414990ffcc408ed7e473d234798f1e63c598986",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessdelete_keep",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392382000
+                  },
+                  "title": "KEEP_TYPED",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessdelete_keep_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794392381717
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessdelete_keep_second",
+                    "time": {
+                      "created": 1794392381718
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/8",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/session?parentID=null&order=desc&limit=20",
+          "status": 200,
+          "body": {
+            "bytes": 1377,
+            "sha256": "7c60b892960648a845fe5d8d016c53b0ea94bf9d96b53112474772d7f21f99ba",
+            "json": {
+              "data": [
+                {
+                  "id": "ses_sessdelete_keep",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392382000
+                  },
+                  "title": "KEEP_TYPED",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                },
+                {
+                  "id": "ses_sessdelete_target",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392381840
+                  },
+                  "title": "DELETE_TARGET",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                },
+                {
+                  "id": "ses_e35e1273dffebq8j2Xl3jnd6Xi",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392381717
+                  },
+                  "title": "KEEP_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                }
+              ],
+              "cursor": {
+                "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfc2Vzc2RlbGV0ZV9rZWVwIiwidGltZSI6MTc5NDM5MjM4MjAwMCwiZGlyZWN0aW9uIjoicHJldmlvdXMifX0",
+                "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM1ZTEyNzNkZmZlYnE4ajJYbDNqbmQ2WGkiLCJ0aW1lIjoxNzk0MzkyMzgxNzE3LCJkaXJlY3Rpb24iOiJuZXh0In19"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/9",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/info",
+          "status": 200,
+          "body": {
+            "bytes": 124,
+            "sha256": "8abe04ceda254b29fab8b881dd585659fcbad6bfeb99878e475dc9689535c7ee",
+            "json": {
+              "version": "local",
+              "pid": 852826,
+              "urls": [
+                "http://127.0.0.1:44619"
+              ],
+              "paths": {
+                "tmp": "/tmp/mcp-list-dns_m_pq/env/tmp/opencode"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/10",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/session/active",
+          "status": 200,
+          "body": {
+            "bytes": 11,
+            "sha256": "7fb9d166d1a15bce0b9f085f3818946fd9297e4513a4a034a0ceb749292b4c0d",
+            "json": {
+              "data": {}
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/11",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/session/ses_sessdelete_target",
+          "status": 404,
+          "body": {
+            "bytes": 120,
+            "sha256": "4a2d5f0bc2ea22dcc298832b987c5e2d4c27bd6187d75c6c89692b1e0d00d50a",
+            "json": {
+              "_tag": "SessionNotFoundError",
+              "sessionID": "ses_sessdelete_target",
+              "message": "Session not found: ses_sessdelete_target"
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/12",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/experimental/session/ses_sessdelete_target/export",
+          "status": 404,
+          "body": {
+            "bytes": 120,
+            "sha256": "4a2d5f0bc2ea22dcc298832b987c5e2d4c27bd6187d75c6c89692b1e0d00d50a",
+            "json": {
+              "_tag": "SessionNotFoundError",
+              "sessionID": "ses_sessdelete_target",
+              "message": "Session not found: ses_sessdelete_target"
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/13",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/session/ses_sessdelete_child",
+          "status": 404,
+          "body": {
+            "bytes": 118,
+            "sha256": "f2e597f9e0ea8cfe9d317562f6d1ff4de383ef8611cbc11c75c2476e9bb6fba9",
+            "json": {
+              "_tag": "SessionNotFoundError",
+              "sessionID": "ses_sessdelete_child",
+              "message": "Session not found: ses_sessdelete_child"
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/14",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/experimental/session/ses_sessdelete_child/export",
+          "status": 404,
+          "body": {
+            "bytes": 118,
+            "sha256": "f2e597f9e0ea8cfe9d317562f6d1ff4de383ef8611cbc11c75c2476e9bb6fba9",
+            "json": {
+              "_tag": "SessionNotFoundError",
+              "sessionID": "ses_sessdelete_child",
+              "message": "Session not found: ses_sessdelete_child"
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/15",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/experimental/session/ses_e35e1273dffebq8j2Xl3jnd6Xi/export",
+          "status": 200,
+          "body": {
+            "bytes": 349,
+            "sha256": "c0988a6ec94f9db886c2790e50629f40ae7b354fa469e52b9eeae23af675f2ce",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_e35e1273dffebq8j2Xl3jnd6Xi",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392381717
+                  },
+                  "title": "KEEP_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                },
+                "messages": []
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/16",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/experimental/session/ses_sessdelete_keep/export",
+          "status": 200,
+          "body": {
+            "bytes": 848,
+            "sha256": "64cbdd1d4ed1fbba37333696c414990ffcc408ed7e473d234798f1e63c598986",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessdelete_keep",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392382000
+                  },
+                  "title": "KEEP_TYPED",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessdelete_keep_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794392381717
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessdelete_keep_second",
+                    "time": {
+                      "created": 1794392381718
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/17",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/session?parentID=null&order=desc&limit=20",
+          "status": 200,
+          "body": {
+            "bytes": 1027,
+            "sha256": "6b905b8cbbb1a31a21ac5b68cc62e5e51465fac9ce914f2a10b6b6e266320968",
+            "json": {
+              "data": [
+                {
+                  "id": "ses_sessdelete_keep",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392382000
+                  },
+                  "title": "KEEP_TYPED",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                },
+                {
+                  "id": "ses_e35e1273dffebq8j2Xl3jnd6Xi",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392381717
+                  },
+                  "title": "KEEP_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                }
+              ],
+              "cursor": {
+                "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfc2Vzc2RlbGV0ZV9rZWVwIiwidGltZSI6MTc5NDM5MjM4MjAwMCwiZGlyZWN0aW9uIjoicHJldmlvdXMifX0",
+                "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM1ZTEyNzNkZmZlYnE4ajJYbDNqbmQ2WGkiLCJ0aW1lIjoxNzk0MzkyMzgxNzE3LCJkaXJlY3Rpb24iOiJuZXh0In19"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/18",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/session/active",
+          "status": 200,
+          "body": {
+            "bytes": 11,
+            "sha256": "7fb9d166d1a15bce0b9f085f3818946fd9297e4513a4a034a0ceb749292b4c0d",
+            "json": {
+              "data": {}
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/19",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/info",
+          "status": 200,
+          "body": {
+            "bytes": 124,
+            "sha256": "8abe04ceda254b29fab8b881dd585659fcbad6bfeb99878e475dc9689535c7ee",
+            "json": {
+              "version": "local",
+              "pid": 852826,
+              "urls": [
+                "http://127.0.0.1:44619"
+              ],
+              "paths": {
+                "tmp": "/tmp/mcp-list-dns_m_pq/env/tmp/opencode"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/20",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/session/ses_sessdelete_target",
+          "status": 404,
+          "body": {
+            "bytes": 120,
+            "sha256": "4a2d5f0bc2ea22dcc298832b987c5e2d4c27bd6187d75c6c89692b1e0d00d50a",
+            "json": {
+              "_tag": "SessionNotFoundError",
+              "sessionID": "ses_sessdelete_target",
+              "message": "Session not found: ses_sessdelete_target"
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/21",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/experimental/session/ses_sessdelete_target/export",
+          "status": 404,
+          "body": {
+            "bytes": 120,
+            "sha256": "4a2d5f0bc2ea22dcc298832b987c5e2d4c27bd6187d75c6c89692b1e0d00d50a",
+            "json": {
+              "_tag": "SessionNotFoundError",
+              "sessionID": "ses_sessdelete_target",
+              "message": "Session not found: ses_sessdelete_target"
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/22",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/session/ses_sessdelete_child",
+          "status": 404,
+          "body": {
+            "bytes": 118,
+            "sha256": "f2e597f9e0ea8cfe9d317562f6d1ff4de383ef8611cbc11c75c2476e9bb6fba9",
+            "json": {
+              "_tag": "SessionNotFoundError",
+              "sessionID": "ses_sessdelete_child",
+              "message": "Session not found: ses_sessdelete_child"
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/23",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/experimental/session/ses_sessdelete_child/export",
+          "status": 404,
+          "body": {
+            "bytes": 118,
+            "sha256": "f2e597f9e0ea8cfe9d317562f6d1ff4de383ef8611cbc11c75c2476e9bb6fba9",
+            "json": {
+              "_tag": "SessionNotFoundError",
+              "sessionID": "ses_sessdelete_child",
+              "message": "Session not found: ses_sessdelete_child"
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/24",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/experimental/session/ses_e35e1273dffebq8j2Xl3jnd6Xi/export",
+          "status": 200,
+          "body": {
+            "bytes": 349,
+            "sha256": "c0988a6ec94f9db886c2790e50629f40ae7b354fa469e52b9eeae23af675f2ce",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_e35e1273dffebq8j2Xl3jnd6Xi",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392381717
+                  },
+                  "title": "KEEP_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                },
+                "messages": []
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/25",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/experimental/session/ses_sessdelete_keep/export",
+          "status": 200,
+          "body": {
+            "bytes": 848,
+            "sha256": "64cbdd1d4ed1fbba37333696c414990ffcc408ed7e473d234798f1e63c598986",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessdelete_keep",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392382000
+                  },
+                  "title": "KEEP_TYPED",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessdelete_keep_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794392381717
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessdelete_keep_second",
+                    "time": {
+                      "created": 1794392381718
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/26",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/session?parentID=null&order=desc&limit=20",
+          "status": 200,
+          "body": {
+            "bytes": 1027,
+            "sha256": "6b905b8cbbb1a31a21ac5b68cc62e5e51465fac9ce914f2a10b6b6e266320968",
+            "json": {
+              "data": [
+                {
+                  "id": "ses_sessdelete_keep",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392382000
+                  },
+                  "title": "KEEP_TYPED",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                },
+                {
+                  "id": "ses_e35e1273dffebq8j2Xl3jnd6Xi",
+                  "projectID": "e1b2d055653e1ea0b0e545963025f9774ea718d1",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794392381717,
+                    "updated": 1794392381717
+                  },
+                  "title": "KEEP_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-dns_m_pq/project"
+                  }
+                }
+              ],
+              "cursor": {
+                "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfc2Vzc2RlbGV0ZV9rZWVwIiwidGltZSI6MTc5NDM5MjM4MjAwMCwiZGlyZWN0aW9uIjoicHJldmlvdXMifX0",
+                "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM1ZTEyNzNkZmZlYnE4ajJYbDNqbmQ2WGkiLCJ0aW1lIjoxNzk0MzkyMzgxNzE3LCJkaXJlY3Rpb24iOiJuZXh0In19"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/27",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/session/active",
+          "status": 200,
+          "body": {
+            "bytes": 11,
+            "sha256": "7fb9d166d1a15bce0b9f085f3818946fd9297e4513a4a034a0ceb749292b4c0d",
+            "json": {
+              "data": {}
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/28",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/info",
+          "status": 200,
+          "body": {
+            "bytes": 124,
+            "sha256": "8abe04ceda254b29fab8b881dd585659fcbad6bfeb99878e475dc9689535c7ee",
+            "json": {
+              "version": "local",
+              "pid": 852826,
+              "urls": [
+                "http://127.0.0.1:44619"
+              ],
+              "paths": {
+                "tmp": "/tmp/mcp-list-dns_m_pq/env/tmp/opencode"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-delete-v102-r1/observations/session-delete-public-evidence.json",
+            "sha256": "b2370a74d5b480843ae3dfc6ab81bafe0073b9420c9fab98adda408bfaede4eb",
+            "pointer": "/session_delete/http/29",
+            "kind": "accepted_related_N"
+          }
+        }
+      ]
+    },
+    "export": {
+      "provenance": {
+        "qualification": {
+          "path": "specs/rust-m0r1-session-export-qualification.json",
+          "sha256": "746cd437f5ea68df4d3e54164807bc23880059ef952cac2e9253c154151a5743",
+          "pointer": "",
+          "kind": "accepted_related_N"
+        },
+        "archive": {
+          "path": "specs/evidence/rust-m0r1-session-export/public-observations.tar.gz",
+          "sha256": "18124205aaf91336db4c5e36adc7643e97d67d4c1172118a2349f14b2180dd15",
+          "pointer": "",
+          "kind": "accepted_related_N"
+        },
+        "member": "m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+        "member_sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+        "original_capture": {
+          "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+          "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+          "pointer": "",
+          "kind": "accepted_related_N"
+        }
+      },
+      "CLI": [
+        {
+          "id": "raw_empty",
+          "argv": [
+            "session",
+            "export",
+            "ses_e360b8e1cffe4t2f7X5xfgDpgS"
+          ],
+          "cwd": "/tmp/mcp-list-sbwm5cku/project",
+          "result": {
+            "stdout": {
+              "text": "{\n  \"info\": {\n    \"id\": \"ses_e360b8e1cffe4t2f7X5xfgDpgS\",\n    \"projectID\": \"592ba6da626c46ce3ec8f9295fd0b1cc89264d63\",\n    \"cost\": 0,\n    \"tokens\": {\n      \"input\": 0,\n      \"output\": 0,\n      \"reasoning\": 0,\n      \"cache\": {\n        \"read\": 0,\n        \"write\": 0\n      }\n    },\n    \"time\": {\n      \"created\": 1794389602869,\n      \"updated\": 1794389602869\n    },\n    \"title\": \"EMPTY_EXPORT\",\n    \"location\": {\n      \"directory\": \"/tmp/mcp-list-sbwm5cku/project\"\n    }\n  },\n  \"messages\": []\n}\n",
+              "bytes": 492,
+              "sha256": "907e5d4446add29ad4bf6e605b2c68895febb2365c30a0d8208c4b89fc8d3b30"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "safe_lines": [],
+              "text": ""
+            },
+            "exit": 0,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/raw_empty",
+            "kind": "accepted_related_N"
+          },
+          "approval": {
+            "path": "specs/rust-m0r1-session-export-qualification.json",
+            "sha256": "746cd437f5ea68df4d3e54164807bc23880059ef952cac2e9253c154151a5743",
+            "pointer": "/cases/0",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "id": "raw_seed",
+          "argv": [
+            "session",
+            "export",
+            "ses_sessexport_nonempty"
+          ],
+          "cwd": "/tmp/mcp-list-sbwm5cku/project",
+          "result": {
+            "stdout": {
+              "text": "{\n  \"info\": {\n    \"id\": \"ses_sessexport_nonempty\",\n    \"projectID\": \"592ba6da626c46ce3ec8f9295fd0b1cc89264d63\",\n    \"cost\": 0,\n    \"tokens\": {\n      \"input\": 0,\n      \"output\": 0,\n      \"reasoning\": 0,\n      \"cache\": {\n        \"read\": 0,\n        \"write\": 0\n      }\n    },\n    \"time\": {\n      \"created\": 1794389602869,\n      \"updated\": 1794389603202\n    },\n    \"title\": \"NONEMPTY_EXPORT\",\n    \"metadata\": {\n      \"marker\": \"SESSION_METADATA\"\n    },\n    \"location\": {\n      \"directory\": \"/tmp/mcp-list-sbwm5cku/project\"\n    }\n  },\n  \"messages\": [\n    {\n      \"id\": \"msg_sessexport_first\",\n      \"metadata\": {\n        \"marker\": \"MESSAGE_METADATA\"\n      },\n      \"time\": {\n        \"created\": 1794389602869\n      },\n      \"text\": \"TEXT_FIRST\",\n      \"files\": [\n        {\n          \"data\": \"RklMRV9NQVJLRVI=\",\n          \"mime\": \"text/plain\",\n          \"source\": {\n            \"type\": \"uri\",\n            \"uri\": \"file:///sessexport-owned\"\n          },\n          \"name\": \"owned.txt\",\n          \"description\": \"FILE_DESCRIPTION\"\n        }\n      ],\n      \"agents\": [],\n      \"skills\": [],\n      \"type\": \"user\"\n    },\n    {\n      \"id\": \"msg_sessexport_second\",\n      \"time\": {\n        \"created\": 1794389602870\n      },\n      \"text\": \"TEXT_SECOND\",\n      \"files\": [],\n      \"agents\": [],\n      \"skills\": [],\n      \"type\": \"user\"\n    }\n  ]\n}\n",
+              "bytes": 1328,
+              "sha256": "c861c71d90b664710646c64f6fc2f652644bb2987f056afc5acf78cd60479f32"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "safe_lines": [],
+              "text": ""
+            },
+            "exit": 0,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/raw_seed",
+            "kind": "accepted_related_N"
+          },
+          "approval": {
+            "path": "specs/rust-m0r1-session-export-qualification.json",
+            "sha256": "746cd437f5ea68df4d3e54164807bc23880059ef952cac2e9253c154151a5743",
+            "pointer": "/cases/1",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "id": "sanitized_seed",
+          "argv": [
+            "session",
+            "export",
+            "ses_sessexport_nonempty",
+            "--sanitize"
+          ],
+          "cwd": "/tmp/mcp-list-sbwm5cku/project",
+          "result": {
+            "stdout": {
+              "text": "{\n  \"info\": {\n    \"id\": \"ses_sessexport_nonempty\",\n    \"projectID\": \"592ba6da626c46ce3ec8f9295fd0b1cc89264d63\",\n    \"cost\": 0,\n    \"tokens\": {\n      \"input\": 0,\n      \"output\": 0,\n      \"reasoning\": 0,\n      \"cache\": {\n        \"read\": 0,\n        \"write\": 0\n      }\n    },\n    \"time\": {\n      \"created\": 1794389602869,\n      \"updated\": 1794389603202\n    },\n    \"title\": \"[redacted:session-title:ses_sessexport_nonempty]\",\n    \"metadata\": {\n      \"redacted\": \"session-metadata:ses_sessexport_nonempty\"\n    },\n    \"location\": {\n      \"directory\": \"/[redacted:session-directory:ses_sessexport_nonempty]\"\n    }\n  },\n  \"messages\": [\n    {\n      \"id\": \"msg_sessexport_first\",\n      \"metadata\": {\n        \"redacted\": \"message-metadata:msg_sessexport_first\"\n      },\n      \"time\": {\n        \"created\": 1794389602869\n      },\n      \"text\": \"[redacted:text:msg_sessexport_first]\",\n      \"files\": [\n        {\n          \"data\": \"\",\n          \"mime\": \"text/plain\",\n          \"source\": {\n            \"type\": \"inline\"\n          },\n          \"name\": \"[redacted:file-name:0]\",\n          \"description\": \"[redacted:file-description:0]\"\n        }\n      ],\n      \"agents\": [],\n      \"skills\": [],\n      \"type\": \"user\"\n    },\n    {\n      \"id\": \"msg_sessexport_second\",\n      \"time\": {\n        \"created\": 1794389602870\n      },\n      \"text\": \"[redacted:text:msg_sessexport_second]\",\n      \"files\": [],\n      \"agents\": [],\n      \"skills\": [],\n      \"type\": \"user\"\n    }\n  ]\n}\n",
+              "bytes": 1451,
+              "sha256": "5f8b53e020b29979c6c75b2b1d3b5ad478342011c01a9d4353b979307d696669"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "safe_lines": [],
+              "text": ""
+            },
+            "exit": 0,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/sanitized_seed",
+            "kind": "accepted_related_N"
+          },
+          "approval": {
+            "path": "specs/rust-m0r1-session-export-qualification.json",
+            "sha256": "746cd437f5ea68df4d3e54164807bc23880059ef952cac2e9253c154151a5743",
+            "pointer": "/cases/2",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "id": "missing",
+          "argv": [
+            "session",
+            "export",
+            "ses_sessexport_missing"
+          ],
+          "cwd": "/tmp/mcp-list-sbwm5cku/project",
+          "result": {
+            "stdout": {
+              "text": "",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 42,
+              "sha256": "d4456d5e35f710dc9a1ab46b29d08374b74e995fad75b5cf396ec4be40ce8fae",
+              "safe_lines": [
+                "Session not found: ses_sessexport_missing"
+              ],
+              "text": "Session not found: ses_sessexport_missing\n"
+            },
+            "exit": 1,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/missing",
+            "kind": "accepted_related_N"
+          },
+          "approval": {
+            "path": "specs/rust-m0r1-session-export-qualification.json",
+            "sha256": "746cd437f5ea68df4d3e54164807bc23880059ef952cac2e9253c154151a5743",
+            "pointer": "/cases/3",
+            "kind": "accepted_related_N"
+          }
+        }
+      ],
+      "HTTP": [
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/info",
+          "status": 200,
+          "body": {
+            "bytes": 124,
+            "sha256": "6e2ee1e3213f956fcf2f18b0dad34a892e53d81a2766b18d8e3af32581d78d05",
+            "json": {
+              "version": "local",
+              "pid": 844884,
+              "urls": [
+                "http://127.0.0.1:38861"
+              ],
+              "paths": {
+                "tmp": "/tmp/mcp-list-sbwm5cku/env/tmp/opencode"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_0",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "POST",
+          "path": "http://127.0.0.1:38861/api/session",
+          "status": 200,
+          "body": {
+            "bytes": 325,
+            "sha256": "830e3a5158de3c103316706da28dba2332ae5f3ac421084d03143067a17d4553",
+            "json": {
+              "data": {
+                "id": "ses_e360b8e1cffe4t2f7X5xfgDpgS",
+                "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                "cost": 0,
+                "tokens": {
+                  "input": 0,
+                  "output": 0,
+                  "reasoning": 0,
+                  "cache": {
+                    "read": 0,
+                    "write": 0
+                  }
+                },
+                "time": {
+                  "created": 1794389602869,
+                  "updated": 1794389602869
+                },
+                "title": "EMPTY_EXPORT",
+                "location": {
+                  "directory": "/tmp/mcp-list-sbwm5cku/project"
+                }
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_1",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/experimental/session/ses_e360b8e1cffe4t2f7X5xfgDpgS/export",
+          "status": 200,
+          "body": {
+            "bytes": 348,
+            "sha256": "dcd1be7c11e668af44dcb82d6543bc3aecdc1a131c5a5f297e8304df8f329fc3",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_e360b8e1cffe4t2f7X5xfgDpgS",
+                  "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794389602869,
+                    "updated": 1794389602869
+                  },
+                  "title": "EMPTY_EXPORT",
+                  "location": {
+                    "directory": "/tmp/mcp-list-sbwm5cku/project"
+                  }
+                },
+                "messages": []
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_2",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/experimental/session/ses_e360b8e1cffe4t2f7X5xfgDpgS/export",
+          "status": 200,
+          "body": {
+            "bytes": 348,
+            "sha256": "dcd1be7c11e668af44dcb82d6543bc3aecdc1a131c5a5f297e8304df8f329fc3",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_e360b8e1cffe4t2f7X5xfgDpgS",
+                  "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794389602869,
+                    "updated": 1794389602869
+                  },
+                  "title": "EMPTY_EXPORT",
+                  "location": {
+                    "directory": "/tmp/mcp-list-sbwm5cku/project"
+                  }
+                },
+                "messages": []
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_3",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "POST",
+          "path": "http://127.0.0.1:38861/api/experimental/session/import",
+          "status": 200,
+          "body": {
+            "bytes": 362,
+            "sha256": "7e4ed741d34c165c8caf2c0a87ef5ed0bbea8806c8155f04d16bdaf5aba21bd5",
+            "json": {
+              "data": {
+                "id": "ses_sessexport_nonempty",
+                "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                "cost": 0,
+                "tokens": {
+                  "input": 0,
+                  "output": 0,
+                  "reasoning": 0,
+                  "cache": {
+                    "read": 0,
+                    "write": 0
+                  }
+                },
+                "time": {
+                  "created": 1794389602869,
+                  "updated": 1794389603202
+                },
+                "title": "NONEMPTY_EXPORT",
+                "metadata": {
+                  "marker": "SESSION_METADATA"
+                },
+                "location": {
+                  "directory": "/tmp/mcp-list-sbwm5cku/project"
+                }
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_4",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/experimental/session/ses_sessexport_nonempty/export",
+          "status": 200,
+          "body": {
+            "bytes": 847,
+            "sha256": "05d2a8b557ddd3fb8b1f139f5d570f733bb8e0aa0a8109c28ef03deb1c67fc4e",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessexport_nonempty",
+                  "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794389602869,
+                    "updated": 1794389603202
+                  },
+                  "title": "NONEMPTY_EXPORT",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-sbwm5cku/project"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessexport_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794389602869
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessexport_second",
+                    "time": {
+                      "created": 1794389602870
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_5",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/session?project=592ba6da626c46ce3ec8f9295fd0b1cc89264d63&parentID=null&order=desc&limit=20",
+          "status": 200,
+          "body": {
+            "bytes": 1182,
+            "sha256": "58be1a51bf5dd9a866b5dfd77a07f5f5f445deccfd6e97206e309d695807407a",
+            "json": {
+              "data": [
+                {
+                  "id": "ses_sessexport_nonempty",
+                  "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794389602869,
+                    "updated": 1794389603202
+                  },
+                  "title": "NONEMPTY_EXPORT",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-sbwm5cku/project"
+                  }
+                },
+                {
+                  "id": "ses_e360b8e1cffe4t2f7X5xfgDpgS",
+                  "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794389602869,
+                    "updated": 1794389602869
+                  },
+                  "title": "EMPTY_EXPORT",
+                  "location": {
+                    "directory": "/tmp/mcp-list-sbwm5cku/project"
+                  }
+                }
+              ],
+              "cursor": {
+                "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJwcm9qZWN0IjoiNTkyYmE2ZGE2MjZjNDZjZTNlYzhmOTI5NWZkMGIxY2M4OTI2NGQ2MyIsImFuY2hvciI6eyJpZCI6InNlc19zZXNzZXhwb3J0X25vbmVtcHR5IiwidGltZSI6MTc5NDM4OTYwMzIwMiwiZGlyZWN0aW9uIjoicHJldmlvdXMifX0",
+                "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJwcm9qZWN0IjoiNTkyYmE2ZGE2MjZjNDZjZTNlYzhmOTI5NWZkMGIxY2M4OTI2NGQ2MyIsImFuY2hvciI6eyJpZCI6InNlc19lMzYwYjhlMWNmZmU0dDJmN1g1eGZnRHBnUyIsInRpbWUiOjE3OTQzODk2MDI4NjksImRpcmVjdGlvbiI6Im5leHQifX0"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_6",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/session/ses_e360b8e1cffe4t2f7X5xfgDpgS",
+          "status": 200,
+          "body": {
+            "bytes": 325,
+            "sha256": "830e3a5158de3c103316706da28dba2332ae5f3ac421084d03143067a17d4553",
+            "json": {
+              "data": {
+                "id": "ses_e360b8e1cffe4t2f7X5xfgDpgS",
+                "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                "cost": 0,
+                "tokens": {
+                  "input": 0,
+                  "output": 0,
+                  "reasoning": 0,
+                  "cache": {
+                    "read": 0,
+                    "write": 0
+                  }
+                },
+                "time": {
+                  "created": 1794389602869,
+                  "updated": 1794389602869
+                },
+                "title": "EMPTY_EXPORT",
+                "location": {
+                  "directory": "/tmp/mcp-list-sbwm5cku/project"
+                }
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_7",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/session/ses_sessexport_nonempty",
+          "status": 200,
+          "body": {
+            "bytes": 362,
+            "sha256": "7e4ed741d34c165c8caf2c0a87ef5ed0bbea8806c8155f04d16bdaf5aba21bd5",
+            "json": {
+              "data": {
+                "id": "ses_sessexport_nonempty",
+                "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                "cost": 0,
+                "tokens": {
+                  "input": 0,
+                  "output": 0,
+                  "reasoning": 0,
+                  "cache": {
+                    "read": 0,
+                    "write": 0
+                  }
+                },
+                "time": {
+                  "created": 1794389602869,
+                  "updated": 1794389603202
+                },
+                "title": "NONEMPTY_EXPORT",
+                "metadata": {
+                  "marker": "SESSION_METADATA"
+                },
+                "location": {
+                  "directory": "/tmp/mcp-list-sbwm5cku/project"
+                }
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_8",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/session/ses_sessexport_missing",
+          "status": 404,
+          "body": {
+            "bytes": 122,
+            "sha256": "1f4fa3f184e5dcc2765d558a20a6fbdc552417681be427b16054c20e6d3e015a",
+            "json": {
+              "_tag": "SessionNotFoundError",
+              "sessionID": "ses_sessexport_missing",
+              "message": "Session not found: ses_sessexport_missing"
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_9",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/experimental/session/ses_e360b8e1cffe4t2f7X5xfgDpgS/export",
+          "status": 200,
+          "body": {
+            "bytes": 348,
+            "sha256": "dcd1be7c11e668af44dcb82d6543bc3aecdc1a131c5a5f297e8304df8f329fc3",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_e360b8e1cffe4t2f7X5xfgDpgS",
+                  "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794389602869,
+                    "updated": 1794389602869
+                  },
+                  "title": "EMPTY_EXPORT",
+                  "location": {
+                    "directory": "/tmp/mcp-list-sbwm5cku/project"
+                  }
+                },
+                "messages": []
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_10",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/experimental/session/ses_sessexport_nonempty/export",
+          "status": 200,
+          "body": {
+            "bytes": 847,
+            "sha256": "05d2a8b557ddd3fb8b1f139f5d570f733bb8e0aa0a8109c28ef03deb1c67fc4e",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessexport_nonempty",
+                  "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794389602869,
+                    "updated": 1794389603202
+                  },
+                  "title": "NONEMPTY_EXPORT",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-sbwm5cku/project"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessexport_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794389602869
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessexport_second",
+                    "time": {
+                      "created": 1794389602870
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_11",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/session?project=592ba6da626c46ce3ec8f9295fd0b1cc89264d63&parentID=null&order=desc&limit=20",
+          "status": 200,
+          "body": {
+            "bytes": 1182,
+            "sha256": "58be1a51bf5dd9a866b5dfd77a07f5f5f445deccfd6e97206e309d695807407a",
+            "json": {
+              "data": [
+                {
+                  "id": "ses_sessexport_nonempty",
+                  "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794389602869,
+                    "updated": 1794389603202
+                  },
+                  "title": "NONEMPTY_EXPORT",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-sbwm5cku/project"
+                  }
+                },
+                {
+                  "id": "ses_e360b8e1cffe4t2f7X5xfgDpgS",
+                  "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794389602869,
+                    "updated": 1794389602869
+                  },
+                  "title": "EMPTY_EXPORT",
+                  "location": {
+                    "directory": "/tmp/mcp-list-sbwm5cku/project"
+                  }
+                }
+              ],
+              "cursor": {
+                "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJwcm9qZWN0IjoiNTkyYmE2ZGE2MjZjNDZjZTNlYzhmOTI5NWZkMGIxY2M4OTI2NGQ2MyIsImFuY2hvciI6eyJpZCI6InNlc19zZXNzZXhwb3J0X25vbmVtcHR5IiwidGltZSI6MTc5NDM4OTYwMzIwMiwiZGlyZWN0aW9uIjoicHJldmlvdXMifX0",
+                "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJwcm9qZWN0IjoiNTkyYmE2ZGE2MjZjNDZjZTNlYzhmOTI5NWZkMGIxY2M4OTI2NGQ2MyIsImFuY2hvciI6eyJpZCI6InNlc19lMzYwYjhlMWNmZmU0dDJmN1g1eGZnRHBnUyIsInRpbWUiOjE3OTQzODk2MDI4NjksImRpcmVjdGlvbiI6Im5leHQifX0"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_12",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/session/ses_e360b8e1cffe4t2f7X5xfgDpgS",
+          "status": 200,
+          "body": {
+            "bytes": 325,
+            "sha256": "830e3a5158de3c103316706da28dba2332ae5f3ac421084d03143067a17d4553",
+            "json": {
+              "data": {
+                "id": "ses_e360b8e1cffe4t2f7X5xfgDpgS",
+                "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                "cost": 0,
+                "tokens": {
+                  "input": 0,
+                  "output": 0,
+                  "reasoning": 0,
+                  "cache": {
+                    "read": 0,
+                    "write": 0
+                  }
+                },
+                "time": {
+                  "created": 1794389602869,
+                  "updated": 1794389602869
+                },
+                "title": "EMPTY_EXPORT",
+                "location": {
+                  "directory": "/tmp/mcp-list-sbwm5cku/project"
+                }
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_13",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/session/ses_sessexport_nonempty",
+          "status": 200,
+          "body": {
+            "bytes": 362,
+            "sha256": "7e4ed741d34c165c8caf2c0a87ef5ed0bbea8806c8155f04d16bdaf5aba21bd5",
+            "json": {
+              "data": {
+                "id": "ses_sessexport_nonempty",
+                "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+                "cost": 0,
+                "tokens": {
+                  "input": 0,
+                  "output": 0,
+                  "reasoning": 0,
+                  "cache": {
+                    "read": 0,
+                    "write": 0
+                  }
+                },
+                "time": {
+                  "created": 1794389602869,
+                  "updated": 1794389603202
+                },
+                "title": "NONEMPTY_EXPORT",
+                "metadata": {
+                  "marker": "SESSION_METADATA"
+                },
+                "location": {
+                  "directory": "/tmp/mcp-list-sbwm5cku/project"
+                }
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_14",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/info",
+          "status": 200,
+          "body": {
+            "bytes": 124,
+            "sha256": "6e2ee1e3213f956fcf2f18b0dad34a892e53d81a2766b18d8e3af32581d78d05",
+            "json": {
+              "version": "local",
+              "pid": 844884,
+              "urls": [
+                "http://127.0.0.1:38861"
+              ],
+              "paths": {
+                "tmp": "/tmp/mcp-list-sbwm5cku/env/tmp/opencode"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_15",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:38861/api/session/active",
+          "status": 200,
+          "body": {
+            "bytes": 11,
+            "sha256": "7fb9d166d1a15bce0b9f085f3818946fd9297e4513a4a034a0ceb749292b4c0d",
+            "json": {
+              "data": {}
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+            "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+            "pointer": "/session_export/http_16",
+            "kind": "accepted_related_N"
+          },
+          "byte_scope": "Exact raw text if original body was text; parsed semantic reserialization otherwise."
+        }
+      ],
+      "canonical_seed": {
+        "info": {
+          "id": "ses_sessexport_nonempty",
+          "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+          "cost": 0,
+          "tokens": {
+            "input": 0,
+            "output": 0,
+            "reasoning": 0,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          },
+          "time": {
+            "created": 1794389602869,
+            "updated": 1794389603202
+          },
+          "title": "NONEMPTY_EXPORT",
+          "metadata": {
+            "marker": "SESSION_METADATA"
+          },
+          "location": {
+            "directory": "/tmp/mcp-list-sbwm5cku/project"
+          }
+        },
+        "messages": [
+          {
+            "id": "msg_sessexport_first",
+            "metadata": {
+              "marker": "MESSAGE_METADATA"
+            },
+            "time": {
+              "created": 1794389602869
+            },
+            "text": "TEXT_FIRST",
+            "files": [
+              {
+                "data": "RklMRV9NQVJLRVI=",
+                "mime": "text/plain",
+                "source": {
+                  "type": "uri",
+                  "uri": "file:///sessexport-owned"
+                },
+                "name": "owned.txt",
+                "description": "FILE_DESCRIPTION"
+              }
+            ],
+            "agents": [],
+            "skills": [],
+            "type": "user"
+          },
+          {
+            "id": "msg_sessexport_second",
+            "time": {
+              "created": 1794389602870
+            },
+            "text": "TEXT_SECOND",
+            "files": [],
+            "agents": [],
+            "skills": [],
+            "type": "user"
+          }
+        ]
+      },
+      "preservation_before": {
+        "ses_e360b8e1cffe4t2f7X5xfgDpgS": {
+          "data": {
+            "id": "ses_e360b8e1cffe4t2f7X5xfgDpgS",
+            "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794389602869,
+              "updated": 1794389602869
+            },
+            "title": "EMPTY_EXPORT",
+            "location": {
+              "directory": "/tmp/mcp-list-sbwm5cku/project"
+            }
+          }
+        },
+        "ses_sessexport_nonempty": {
+          "data": {
+            "id": "ses_sessexport_nonempty",
+            "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794389602869,
+              "updated": 1794389603202
+            },
+            "title": "NONEMPTY_EXPORT",
+            "metadata": {
+              "marker": "SESSION_METADATA"
+            },
+            "location": {
+              "directory": "/tmp/mcp-list-sbwm5cku/project"
+            }
+          }
+        }
+      },
+      "sessions_before": {
+        "data": [
+          {
+            "id": "ses_sessexport_nonempty",
+            "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794389602869,
+              "updated": 1794389603202
+            },
+            "title": "NONEMPTY_EXPORT",
+            "metadata": {
+              "marker": "SESSION_METADATA"
+            },
+            "location": {
+              "directory": "/tmp/mcp-list-sbwm5cku/project"
+            }
+          },
+          {
+            "id": "ses_e360b8e1cffe4t2f7X5xfgDpgS",
+            "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794389602869,
+              "updated": 1794389602869
+            },
+            "title": "EMPTY_EXPORT",
+            "location": {
+              "directory": "/tmp/mcp-list-sbwm5cku/project"
+            }
+          }
+        ],
+        "cursor": {
+          "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJwcm9qZWN0IjoiNTkyYmE2ZGE2MjZjNDZjZTNlYzhmOTI5NWZkMGIxY2M4OTI2NGQ2MyIsImFuY2hvciI6eyJpZCI6InNlc19zZXNzZXhwb3J0X25vbmVtcHR5IiwidGltZSI6MTc5NDM4OTYwMzIwMiwiZGlyZWN0aW9uIjoicHJldmlvdXMifX0",
+          "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJwcm9qZWN0IjoiNTkyYmE2ZGE2MjZjNDZjZTNlYzhmOTI5NWZkMGIxY2M4OTI2NGQ2MyIsImFuY2hvciI6eyJpZCI6InNlc19lMzYwYjhlMWNmZmU0dDJmN1g1eGZnRHBnUyIsInRpbWUiOjE3OTQzODk2MDI4NjksImRpcmVjdGlvbiI6Im5leHQifX0"
+        }
+      },
+      "sessions_after": {
+        "data": [
+          {
+            "id": "ses_sessexport_nonempty",
+            "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794389602869,
+              "updated": 1794389603202
+            },
+            "title": "NONEMPTY_EXPORT",
+            "metadata": {
+              "marker": "SESSION_METADATA"
+            },
+            "location": {
+              "directory": "/tmp/mcp-list-sbwm5cku/project"
+            }
+          },
+          {
+            "id": "ses_e360b8e1cffe4t2f7X5xfgDpgS",
+            "projectID": "592ba6da626c46ce3ec8f9295fd0b1cc89264d63",
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794389602869,
+              "updated": 1794389602869
+            },
+            "title": "EMPTY_EXPORT",
+            "location": {
+              "directory": "/tmp/mcp-list-sbwm5cku/project"
+            }
+          }
+        ],
+        "cursor": {
+          "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJwcm9qZWN0IjoiNTkyYmE2ZGE2MjZjNDZjZTNlYzhmOTI5NWZkMGIxY2M4OTI2NGQ2MyIsImFuY2hvciI6eyJpZCI6InNlc19zZXNzZXhwb3J0X25vbmVtcHR5IiwidGltZSI6MTc5NDM4OTYwMzIwMiwiZGlyZWN0aW9uIjoicHJldmlvdXMifX0",
+          "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJwcm9qZWN0IjoiNTkyYmE2ZGE2MjZjNDZjZTNlYzhmOTI5NWZkMGIxY2M4OTI2NGQ2MyIsImFuY2hvciI6eyJpZCI6InNlc19lMzYwYjhlMWNmZmU0dDJmN1g1eGZnRHBnUyIsInRpbWUiOjE3OTQzODk2MDI4NjksImRpcmVjdGlvbiI6Im5leHQifX0"
+        }
+      }
+    },
+    "import": {
+      "provenance": {
+        "qualification": {
+          "path": "specs/rust-m0r1-session-import-qualification.json",
+          "sha256": "c38046a14c11794adde2ccf70a66d64930c7d0dba1e494fb27c9bc98f5e7e63e",
+          "pointer": "",
+          "kind": "accepted_related_N"
+        },
+        "archive": {
+          "path": "specs/evidence/rust-m0r1-session-import/public-observations.tar.gz",
+          "sha256": "0eaee928a0b8956c7baf5aec32eb0d6eb49ec09ea1962d2254298735551d6777",
+          "pointer": "",
+          "kind": "accepted_related_N"
+        },
+        "member": "m0r1-session-import-v103-r2/public-projections/observations/session-import-public-evidence.json",
+        "member_sha256": "44c0cc7c2a9dabafdb0f2e9d4879b8c9fd610ffa92f32c83c5739814bddea423",
+        "original_capture": {
+          "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-public-evidence.json",
+          "sha256": "e52aad6075dcfd5aa7337234dbcd77bb7bf39a15da8036f0e360da4d3a9a062e",
+          "pointer": "",
+          "kind": "accepted_related_N"
+        }
+      },
+      "CLI": [
+        {
+          "id": "local",
+          "argv": [
+            "session",
+            "import",
+            "/tmp/mcp-list-qx6l9nwr/session-import-local.json"
+          ],
+          "cwd": "/tmp/mcp-list-qx6l9nwr/project",
+          "result": {
+            "stdout": {
+              "text": "Imported session: ses_sessimport_local\n",
+              "bytes": 39,
+              "sha256": "06423afb879b93b8d90ea5b99399bb7b8d8ddf84bca08dfcb980e28cb435a612"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "safe_lines": [],
+              "text": ""
+            },
+            "exit": 0,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-cli-results.json",
+            "sha256": "20b073f0ab0d73f8e7226f32aa70987e23378db35323db0bde3a79bcf995a509",
+            "pointer": "/1/result",
+            "kind": "accepted_related_N"
+          },
+          "public_index": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-public-evidence.json",
+            "sha256": "e52aad6075dcfd5aa7337234dbcd77bb7bf39a15da8036f0e360da4d3a9a062e",
+            "pointer": "/session_import/commands/1",
+            "kind": "accepted_related_N"
+          },
+          "approval": {
+            "path": "specs/rust-m0r1-session-import-qualification.json",
+            "sha256": "c38046a14c11794adde2ccf70a66d64930c7d0dba1e494fb27c9bc98f5e7e63e",
+            "pointer": "/cases/0",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "id": "duplicate",
+          "argv": [
+            "session",
+            "import",
+            "/tmp/mcp-list-qx6l9nwr/session-import-repeat.json"
+          ],
+          "cwd": "/tmp/mcp-list-qx6l9nwr/project",
+          "result": {
+            "stdout": {
+              "text": "",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 23,
+              "sha256": "006f6c2d1ce6786190ab9f6cca994183d5358eee10d1a50581f8cda0baf2032d",
+              "safe_lines": [
+                "Session already exists"
+              ],
+              "text": "Session already exists\n"
+            },
+            "exit": 0,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-cli-results.json",
+            "sha256": "20b073f0ab0d73f8e7226f32aa70987e23378db35323db0bde3a79bcf995a509",
+            "pointer": "/2/result",
+            "kind": "accepted_related_N"
+          },
+          "public_index": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-public-evidence.json",
+            "sha256": "e52aad6075dcfd5aa7337234dbcd77bb7bf39a15da8036f0e360da4d3a9a062e",
+            "pointer": "/session_import/commands/2",
+            "kind": "accepted_related_N"
+          },
+          "approval": {
+            "path": "specs/rust-m0r1-session-import-qualification.json",
+            "sha256": "c38046a14c11794adde2ccf70a66d64930c7d0dba1e494fb27c9bc98f5e7e63e",
+            "pointer": "/cases/1",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "id": "URL_destination",
+          "argv": [
+            "session",
+            "import",
+            "http://127.0.0.1:41049/transfer.json",
+            "--directory",
+            "/tmp/mcp-list-qx6l9nwr/destination"
+          ],
+          "cwd": "/tmp/mcp-list-qx6l9nwr/project",
+          "result": {
+            "stdout": {
+              "text": "Imported session: ses_sessimport_url\n",
+              "bytes": 37,
+              "sha256": "4395ceecfdefb99052a01dd622ad2d590362ac4977450b596e6f75ff6f28502d"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "safe_lines": [],
+              "text": ""
+            },
+            "exit": 0,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-cli-results.json",
+            "sha256": "20b073f0ab0d73f8e7226f32aa70987e23378db35323db0bde3a79bcf995a509",
+            "pointer": "/3/result",
+            "kind": "accepted_related_N"
+          },
+          "public_index": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-public-evidence.json",
+            "sha256": "e52aad6075dcfd5aa7337234dbcd77bb7bf39a15da8036f0e360da4d3a9a062e",
+            "pointer": "/session_import/commands/3",
+            "kind": "accepted_related_N"
+          },
+          "approval": {
+            "path": "specs/rust-m0r1-session-import-qualification.json",
+            "sha256": "c38046a14c11794adde2ccf70a66d64930c7d0dba1e494fb27c9bc98f5e7e63e",
+            "pointer": "/cases/2",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "id": "invalid_JSON",
+          "argv": [
+            "session",
+            "import",
+            "/tmp/mcp-list-qx6l9nwr/session-import-syntax.json"
+          ],
+          "cwd": "/tmp/mcp-list-qx6l9nwr/project",
+          "result": {
+            "stdout": {
+              "text": "",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 1631,
+              "sha256": "e3fa785ed2b9b1830d8aa8dea489ed7f62501a033e99780aee956b89905b9ca8",
+              "safe_lines": [
+                "SchemaError: Expected a valid JSON string"
+              ]
+            },
+            "exit": 1,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-cli-results.json",
+            "sha256": "20b073f0ab0d73f8e7226f32aa70987e23378db35323db0bde3a79bcf995a509",
+            "pointer": "/4/result",
+            "kind": "accepted_related_N"
+          },
+          "public_index": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-public-evidence.json",
+            "sha256": "e52aad6075dcfd5aa7337234dbcd77bb7bf39a15da8036f0e360da4d3a9a062e",
+            "pointer": "/session_import/commands/4",
+            "kind": "accepted_related_N"
+          },
+          "approval": {
+            "path": "specs/rust-m0r1-session-import-qualification.json",
+            "sha256": "c38046a14c11794adde2ccf70a66d64930c7d0dba1e494fb27c9bc98f5e7e63e",
+            "pointer": "/cases/3",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "id": "invalid_schema",
+          "argv": [
+            "session",
+            "import",
+            "/tmp/mcp-list-qx6l9nwr/session-import-schema.json"
+          ],
+          "cwd": "/tmp/mcp-list-qx6l9nwr/project",
+          "result": {
+            "stdout": {
+              "text": "",
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 1642,
+              "sha256": "fe4f5bc48fd3f5c40687df591cbcf49ac30d694cd1086f166ad9c7d4ae20f681",
+              "safe_lines": [
+                "SchemaError: Missing key"
+              ]
+            },
+            "exit": 1,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-cli-results.json",
+            "sha256": "20b073f0ab0d73f8e7226f32aa70987e23378db35323db0bde3a79bcf995a509",
+            "pointer": "/5/result",
+            "kind": "accepted_related_N"
+          },
+          "public_index": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-public-evidence.json",
+            "sha256": "e52aad6075dcfd5aa7337234dbcd77bb7bf39a15da8036f0e360da4d3a9a062e",
+            "pointer": "/session_import/commands/5",
+            "kind": "accepted_related_N"
+          },
+          "approval": {
+            "path": "specs/rust-m0r1-session-import-qualification.json",
+            "sha256": "c38046a14c11794adde2ccf70a66d64930c7d0dba1e494fb27c9bc98f5e7e63e",
+            "pointer": "/cases/4",
+            "kind": "accepted_related_N"
+          }
+        }
+      ],
+      "HTTP": [
+        {
+          "method": "POST",
+          "path": "http://127.0.0.1:43065/api/session",
+          "status": 200,
+          "body": {
+            "bytes": 328,
+            "sha256": "d70054d74b9be216bfcc7400567d99b9757b9053984e5dbd45ef95099c4313cd",
+            "json": {
+              "data": {
+                "id": "ses_e35ee064affeF9SKmmjphUaRL0",
+                "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                "cost": 0,
+                "tokens": {
+                  "input": 0,
+                  "output": 0,
+                  "reasoning": 0,
+                  "cache": {
+                    "read": 0,
+                    "write": 0
+                  }
+                },
+                "time": {
+                  "created": 1794391538185,
+                  "updated": 1794391538185
+                },
+                "title": "IMPORT_TEMPLATE",
+                "location": {
+                  "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                }
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/0",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/experimental/session/ses_e35ee064affeF9SKmmjphUaRL0/export",
+          "status": 200,
+          "body": {
+            "bytes": 351,
+            "sha256": "b9988210630b9158e2328945a971e334af0a9bee1b9b380757b6a4748831c38a",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_e35ee064affeF9SKmmjphUaRL0",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391538185
+                  },
+                  "title": "IMPORT_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                },
+                "messages": []
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/1",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/info",
+          "status": 200,
+          "body": {
+            "bytes": 124,
+            "sha256": "e59bd38d6e6604824a06c74d46d20a00e414a3c7f7a0e7d1ef4910135ba2b49e",
+            "json": {
+              "version": "local",
+              "pid": 849658,
+              "urls": [
+                "http://127.0.0.1:43065"
+              ],
+              "paths": {
+                "tmp": "/tmp/mcp-list-qx6l9nwr/env/tmp/opencode"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/2",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/session?parentID=null&order=desc&limit=20",
+          "status": 200,
+          "body": {
+            "bytes": 1033,
+            "sha256": "3eb582788056212ada06387abc3b609566ccc5d460188dda827bd272d2b48e61",
+            "json": {
+              "data": [
+                {
+                  "id": "ses_sessimport_local",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391544274
+                  },
+                  "title": "IMPORT_LOCAL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                },
+                {
+                  "id": "ses_e35ee064affeF9SKmmjphUaRL0",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391538185
+                  },
+                  "title": "IMPORT_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                }
+              ],
+              "cursor": {
+                "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfc2Vzc2ltcG9ydF9sb2NhbCIsInRpbWUiOjE3OTQzOTE1NDQyNzQsImRpcmVjdGlvbiI6InByZXZpb3VzIn19",
+                "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM1ZWUwNjRhZmZlRjlTS21tanBoVWFSTDAiLCJ0aW1lIjoxNzk0MzkxNTM4MTg1LCJkaXJlY3Rpb24iOiJuZXh0In19"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/3",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/experimental/session/ses_sessimport_local/export",
+          "status": 200,
+          "body": {
+            "bytes": 853,
+            "sha256": "873a438816a7f8dfd72f5fe6772e8794fd70547c27afb6ad89fad0cb167c2aa5",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessimport_local",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391544274
+                  },
+                  "title": "IMPORT_LOCAL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessimport_local_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794391538185
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessimport_local_second",
+                    "time": {
+                      "created": 1794391538186
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/4",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/session?parentID=null&order=desc&limit=20",
+          "status": 200,
+          "body": {
+            "bytes": 1033,
+            "sha256": "3eb582788056212ada06387abc3b609566ccc5d460188dda827bd272d2b48e61",
+            "json": {
+              "data": [
+                {
+                  "id": "ses_sessimport_local",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391544274
+                  },
+                  "title": "IMPORT_LOCAL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                },
+                {
+                  "id": "ses_e35ee064affeF9SKmmjphUaRL0",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391538185
+                  },
+                  "title": "IMPORT_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                }
+              ],
+              "cursor": {
+                "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfc2Vzc2ltcG9ydF9sb2NhbCIsInRpbWUiOjE3OTQzOTE1NDQyNzQsImRpcmVjdGlvbiI6InByZXZpb3VzIn19",
+                "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM1ZWUwNjRhZmZlRjlTS21tanBoVWFSTDAiLCJ0aW1lIjoxNzk0MzkxNTM4MTg1LCJkaXJlY3Rpb24iOiJuZXh0In19"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/5",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/experimental/session/ses_sessimport_local/export",
+          "status": 200,
+          "body": {
+            "bytes": 853,
+            "sha256": "873a438816a7f8dfd72f5fe6772e8794fd70547c27afb6ad89fad0cb167c2aa5",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessimport_local",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391544274
+                  },
+                  "title": "IMPORT_LOCAL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessimport_local_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794391538185
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessimport_local_second",
+                    "time": {
+                      "created": 1794391538186
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/6",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/session?parentID=null&order=desc&limit=20",
+          "status": 200,
+          "body": {
+            "bytes": 1379,
+            "sha256": "6f76e7c26f0def10c3a0fc70008707e8e48e53995fb63764a15a507f2758ead4",
+            "json": {
+              "data": [
+                {
+                  "id": "ses_sessimport_url",
+                  "projectID": "571dc19a048b0ca2de18bde2ecae5a51aebda7e4",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391553514
+                  },
+                  "title": "IMPORT_URL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/destination"
+                  }
+                },
+                {
+                  "id": "ses_sessimport_local",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391544274
+                  },
+                  "title": "IMPORT_LOCAL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                },
+                {
+                  "id": "ses_e35ee064affeF9SKmmjphUaRL0",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391538185
+                  },
+                  "title": "IMPORT_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                }
+              ],
+              "cursor": {
+                "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfc2Vzc2ltcG9ydF91cmwiLCJ0aW1lIjoxNzk0MzkxNTUzNTE0LCJkaXJlY3Rpb24iOiJwcmV2aW91cyJ9fQ",
+                "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM1ZWUwNjRhZmZlRjlTS21tanBoVWFSTDAiLCJ0aW1lIjoxNzk0MzkxNTM4MTg1LCJkaXJlY3Rpb24iOiJuZXh0In19"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/7",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/experimental/session/ses_sessimport_url/export",
+          "status": 200,
+          "body": {
+            "bytes": 849,
+            "sha256": "962600b42d6812216880170d3d3cd39b83fcbc79c0364d27fbf7a0f989a951ed",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessimport_url",
+                  "projectID": "571dc19a048b0ca2de18bde2ecae5a51aebda7e4",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391553514
+                  },
+                  "title": "IMPORT_URL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/destination"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessimport_url_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794391538185
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessimport_url_second",
+                    "time": {
+                      "created": 1794391538186
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/8",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/session?parentID=null&order=desc&limit=20",
+          "status": 200,
+          "body": {
+            "bytes": 1379,
+            "sha256": "6f76e7c26f0def10c3a0fc70008707e8e48e53995fb63764a15a507f2758ead4",
+            "json": {
+              "data": [
+                {
+                  "id": "ses_sessimport_url",
+                  "projectID": "571dc19a048b0ca2de18bde2ecae5a51aebda7e4",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391553514
+                  },
+                  "title": "IMPORT_URL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/destination"
+                  }
+                },
+                {
+                  "id": "ses_sessimport_local",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391544274
+                  },
+                  "title": "IMPORT_LOCAL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                },
+                {
+                  "id": "ses_e35ee064affeF9SKmmjphUaRL0",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391538185
+                  },
+                  "title": "IMPORT_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                }
+              ],
+              "cursor": {
+                "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfc2Vzc2ltcG9ydF91cmwiLCJ0aW1lIjoxNzk0MzkxNTUzNTE0LCJkaXJlY3Rpb24iOiJwcmV2aW91cyJ9fQ",
+                "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM1ZWUwNjRhZmZlRjlTS21tanBoVWFSTDAiLCJ0aW1lIjoxNzk0MzkxNTM4MTg1LCJkaXJlY3Rpb24iOiJuZXh0In19"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/9",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/experimental/session/ses_sessimport_local/export",
+          "status": 200,
+          "body": {
+            "bytes": 853,
+            "sha256": "873a438816a7f8dfd72f5fe6772e8794fd70547c27afb6ad89fad0cb167c2aa5",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessimport_local",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391544274
+                  },
+                  "title": "IMPORT_LOCAL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessimport_local_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794391538185
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessimport_local_second",
+                    "time": {
+                      "created": 1794391538186
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/10",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/experimental/session/ses_sessimport_url/export",
+          "status": 200,
+          "body": {
+            "bytes": 849,
+            "sha256": "962600b42d6812216880170d3d3cd39b83fcbc79c0364d27fbf7a0f989a951ed",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessimport_url",
+                  "projectID": "571dc19a048b0ca2de18bde2ecae5a51aebda7e4",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391553514
+                  },
+                  "title": "IMPORT_URL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/destination"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessimport_url_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794391538185
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessimport_url_second",
+                    "time": {
+                      "created": 1794391538186
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/11",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/session?parentID=null&order=desc&limit=20",
+          "status": 200,
+          "body": {
+            "bytes": 1379,
+            "sha256": "6f76e7c26f0def10c3a0fc70008707e8e48e53995fb63764a15a507f2758ead4",
+            "json": {
+              "data": [
+                {
+                  "id": "ses_sessimport_url",
+                  "projectID": "571dc19a048b0ca2de18bde2ecae5a51aebda7e4",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391553514
+                  },
+                  "title": "IMPORT_URL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/destination"
+                  }
+                },
+                {
+                  "id": "ses_sessimport_local",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391544274
+                  },
+                  "title": "IMPORT_LOCAL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                },
+                {
+                  "id": "ses_e35ee064affeF9SKmmjphUaRL0",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391538185
+                  },
+                  "title": "IMPORT_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                }
+              ],
+              "cursor": {
+                "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfc2Vzc2ltcG9ydF91cmwiLCJ0aW1lIjoxNzk0MzkxNTUzNTE0LCJkaXJlY3Rpb24iOiJwcmV2aW91cyJ9fQ",
+                "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM1ZWUwNjRhZmZlRjlTS21tanBoVWFSTDAiLCJ0aW1lIjoxNzk0MzkxNTM4MTg1LCJkaXJlY3Rpb24iOiJuZXh0In19"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/12",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/experimental/session/ses_sessimport_local/export",
+          "status": 200,
+          "body": {
+            "bytes": 853,
+            "sha256": "873a438816a7f8dfd72f5fe6772e8794fd70547c27afb6ad89fad0cb167c2aa5",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessimport_local",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391544274
+                  },
+                  "title": "IMPORT_LOCAL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessimport_local_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794391538185
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessimport_local_second",
+                    "time": {
+                      "created": 1794391538186
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/13",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/experimental/session/ses_sessimport_url/export",
+          "status": 200,
+          "body": {
+            "bytes": 849,
+            "sha256": "962600b42d6812216880170d3d3cd39b83fcbc79c0364d27fbf7a0f989a951ed",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessimport_url",
+                  "projectID": "571dc19a048b0ca2de18bde2ecae5a51aebda7e4",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391553514
+                  },
+                  "title": "IMPORT_URL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/destination"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessimport_url_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794391538185
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessimport_url_second",
+                    "time": {
+                      "created": 1794391538186
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/14",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/experimental/session/ses_sessimport_local/export",
+          "status": 200,
+          "body": {
+            "bytes": 853,
+            "sha256": "873a438816a7f8dfd72f5fe6772e8794fd70547c27afb6ad89fad0cb167c2aa5",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessimport_local",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391544274
+                  },
+                  "title": "IMPORT_LOCAL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessimport_local_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794391538185
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessimport_local_second",
+                    "time": {
+                      "created": 1794391538186
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/15",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/experimental/session/ses_sessimport_url/export",
+          "status": 200,
+          "body": {
+            "bytes": 849,
+            "sha256": "962600b42d6812216880170d3d3cd39b83fcbc79c0364d27fbf7a0f989a951ed",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_sessimport_url",
+                  "projectID": "571dc19a048b0ca2de18bde2ecae5a51aebda7e4",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391553514
+                  },
+                  "title": "IMPORT_URL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/destination"
+                  }
+                },
+                "messages": [
+                  {
+                    "id": "msg_sessimport_url_first",
+                    "metadata": {
+                      "marker": "MESSAGE_METADATA"
+                    },
+                    "time": {
+                      "created": 1794391538185
+                    },
+                    "text": "TEXT_FIRST",
+                    "files": [
+                      {
+                        "data": "RklMRV9NQVJLRVI=",
+                        "mime": "text/plain",
+                        "source": {
+                          "type": "uri",
+                          "uri": "file:///sessexport-owned"
+                        },
+                        "name": "owned.txt",
+                        "description": "FILE_DESCRIPTION"
+                      }
+                    ],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  },
+                  {
+                    "id": "msg_sessimport_url_second",
+                    "time": {
+                      "created": 1794391538186
+                    },
+                    "text": "TEXT_SECOND",
+                    "files": [],
+                    "agents": [],
+                    "skills": [],
+                    "type": "user"
+                  }
+                ]
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/16",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/location?location%5Bdirectory%5D=%2Ftmp%2Fmcp-list-qx6l9nwr%2Fproject",
+          "status": 200,
+          "body": {
+            "bytes": 196,
+            "sha256": "ab6c0df00a0997406b4b683492c645f695b6f76f37375f6828ab625c0a9e5ad0",
+            "json": {
+              "directory": "/tmp/mcp-list-qx6l9nwr/project",
+              "project": {
+                "id": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                "directory": "/tmp/mcp-list-qx6l9nwr/project",
+                "canonical": "/tmp/mcp-list-qx6l9nwr/project"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/17",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/location?location%5Bdirectory%5D=%2Ftmp%2Fmcp-list-qx6l9nwr%2Fdestination",
+          "status": 200,
+          "body": {
+            "bytes": 208,
+            "sha256": "9fb96e01ddeca571dbc9a46984254b7789ea9198730053b211c37e8de394bfcc",
+            "json": {
+              "directory": "/tmp/mcp-list-qx6l9nwr/destination",
+              "project": {
+                "id": "571dc19a048b0ca2de18bde2ecae5a51aebda7e4",
+                "directory": "/tmp/mcp-list-qx6l9nwr/destination",
+                "canonical": "/tmp/mcp-list-qx6l9nwr/destination"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/18",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/session?parentID=null&order=desc&limit=20",
+          "status": 200,
+          "body": {
+            "bytes": 1379,
+            "sha256": "6f76e7c26f0def10c3a0fc70008707e8e48e53995fb63764a15a507f2758ead4",
+            "json": {
+              "data": [
+                {
+                  "id": "ses_sessimport_url",
+                  "projectID": "571dc19a048b0ca2de18bde2ecae5a51aebda7e4",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391553514
+                  },
+                  "title": "IMPORT_URL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/destination"
+                  }
+                },
+                {
+                  "id": "ses_sessimport_local",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391544274
+                  },
+                  "title": "IMPORT_LOCAL",
+                  "metadata": {
+                    "marker": "SESSION_METADATA"
+                  },
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                },
+                {
+                  "id": "ses_e35ee064affeF9SKmmjphUaRL0",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391538185
+                  },
+                  "title": "IMPORT_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                }
+              ],
+              "cursor": {
+                "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfc2Vzc2ltcG9ydF91cmwiLCJ0aW1lIjoxNzk0MzkxNTUzNTE0LCJkaXJlY3Rpb24iOiJwcmV2aW91cyJ9fQ",
+                "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM1ZWUwNjRhZmZlRjlTS21tanBoVWFSTDAiLCJ0aW1lIjoxNzk0MzkxNTM4MTg1LCJkaXJlY3Rpb24iOiJuZXh0In19"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/19",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/session/active",
+          "status": 200,
+          "body": {
+            "bytes": 11,
+            "sha256": "7fb9d166d1a15bce0b9f085f3818946fd9297e4513a4a034a0ceb749292b4c0d",
+            "json": {
+              "data": {}
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/20",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/info",
+          "status": 200,
+          "body": {
+            "bytes": 124,
+            "sha256": "e59bd38d6e6604824a06c74d46d20a00e414a3c7f7a0e7d1ef4910135ba2b49e",
+            "json": {
+              "version": "local",
+              "pid": 849658,
+              "urls": [
+                "http://127.0.0.1:43065"
+              ],
+              "paths": {
+                "tmp": "/tmp/mcp-list-qx6l9nwr/env/tmp/opencode"
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/21",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/session/ses_e35ee064affeF9SKmmjphUaRL0",
+          "status": 200,
+          "body": {
+            "bytes": 328,
+            "sha256": "d70054d74b9be216bfcc7400567d99b9757b9053984e5dbd45ef95099c4313cd",
+            "json": {
+              "data": {
+                "id": "ses_e35ee064affeF9SKmmjphUaRL0",
+                "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                "cost": 0,
+                "tokens": {
+                  "input": 0,
+                  "output": 0,
+                  "reasoning": 0,
+                  "cache": {
+                    "read": 0,
+                    "write": 0
+                  }
+                },
+                "time": {
+                  "created": 1794391538185,
+                  "updated": 1794391538185
+                },
+                "title": "IMPORT_TEMPLATE",
+                "location": {
+                  "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                }
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/22",
+            "kind": "accepted_related_N"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "http://127.0.0.1:43065/api/experimental/session/ses_e35ee064affeF9SKmmjphUaRL0/export",
+          "status": 200,
+          "body": {
+            "bytes": 351,
+            "sha256": "b9988210630b9158e2328945a971e334af0a9bee1b9b380757b6a4748831c38a",
+            "json": {
+              "data": {
+                "info": {
+                  "id": "ses_e35ee064affeF9SKmmjphUaRL0",
+                  "projectID": "4fba410bf92053d670ea2900995ca20013d91ae7",
+                  "cost": 0,
+                  "tokens": {
+                    "input": 0,
+                    "output": 0,
+                    "reasoning": 0,
+                    "cache": {
+                      "read": 0,
+                      "write": 0
+                    }
+                  },
+                  "time": {
+                    "created": 1794391538185,
+                    "updated": 1794391538185
+                  },
+                  "title": "IMPORT_TEMPLATE",
+                  "location": {
+                    "directory": "/tmp/mcp-list-qx6l9nwr/project"
+                  }
+                },
+                "messages": []
+              }
+            }
+          },
+          "capture": {
+            "path": "rust/target/qualification/m0r1-session-import-v103-r2/observations/session-import-private-http.json",
+            "sha256": "6f13b80ae859c1bcd36fecc2181f310562dbb948e536013e08bbc167d869ac7b",
+            "pointer": "/23",
+            "kind": "accepted_related_N"
+          }
+        }
+      ],
+      "fixture": {
+        "template_id": "ses_e35ee064affeF9SKmmjphUaRL0",
+        "inventory": [
+          "ses_e35ee064affeF9SKmmjphUaRL0",
+          "ses_sessimport_local",
+          "ses_sessimport_url"
+        ],
+        "transfer_paths": [
+          "/transfer.json"
+        ]
+      },
+      "inventory_snapshots": [
+        [
+          "ses_e35ee064affeF9SKmmjphUaRL0",
+          "ses_sessimport_local"
+        ],
+        [
+          "ses_e35ee064affeF9SKmmjphUaRL0",
+          "ses_sessimport_local"
+        ],
+        [
+          "ses_e35ee064affeF9SKmmjphUaRL0",
+          "ses_sessimport_local",
+          "ses_sessimport_url"
+        ],
+        [
+          "ses_e35ee064affeF9SKmmjphUaRL0",
+          "ses_sessimport_local",
+          "ses_sessimport_url"
+        ],
+        [
+          "ses_e35ee064affeF9SKmmjphUaRL0",
+          "ses_sessimport_local",
+          "ses_sessimport_url"
+        ]
+      ],
+      "server_info": {
+        "version": "local",
+        "pid": 849658,
+        "urls": [
+          "http://127.0.0.1:43065"
+        ],
+        "paths": {
+          "tmp": "/tmp/mcp-list-qx6l9nwr/env/tmp/opencode"
+        }
+      }
+    }
+  },
+  "limits": [
+    "Original private source-bearing capture files are opaque to public tester.",
+    "Public stdout/transfers are declared synthetic fixture data.",
+    "Existing observed managed operations do not alone prove alternate/private session mutation conjunctions."
+  ],
+  "parser_help": [
+    {
+      "id": "help-session-delete",
+      "argv": [
+        "session",
+        "delete",
+        "--help"
+      ],
+      "result": {
+        "stdout": {
+          "text": "DESCRIPTION\n  Delete a session and its child sessions\n\nUSAGE\n  opencode session delete [flags] <sessionID>\n\nARGUMENTS\n  sessionID string    Session ID to delete\n\nFLAGS\n  --standalone       Run with a private server instead of the background service\n  --server string    Connect to a server URL instead of the background service\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n  --print-logs                                                        Print logs to stderr (server logs require --standalone)\n",
+          "bytes": 1055,
+          "sha256": "578aa1566bee53f50256699ebf420798d17b9d9c7450cd7cde0d51f68dfd5b1c"
+        },
+        "stderr": {
+          "text": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": 0,
+        "signal": null,
+        "timed_out": false
+      },
+      "capture": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/capture_observation/cases/35",
+        "kind": "accepted_related_N"
+      },
+      "approval": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/judgments/31",
+        "kind": "accepted_N"
+      }
+    },
+    {
+      "id": "help-session-export",
+      "argv": [
+        "session",
+        "export",
+        "--help"
+      ],
+      "result": {
+        "stdout": {
+          "text": "DESCRIPTION\n  Export session data as JSON\n\nUSAGE\n  opencode session export [flags] [<session>]\n\nARGUMENTS\n  session string    Session ID to export (optional)\n\nFLAGS\n  --standalone       Run with a private server instead of the background service\n  --server string    Connect to a server URL instead of the background service\n  --sanitize         Redact sensitive transcript and file data\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n  --print-logs                                                        Print logs to stderr (server logs require --standalone)\n",
+          "bytes": 1115,
+          "sha256": "af11ebd713e0859ade9179c2bf0ba527cc01037f1818087e50535022ebe39bf4"
+        },
+        "stderr": {
+          "text": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": 0,
+        "signal": null,
+        "timed_out": false
+      },
+      "capture": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/capture_observation/cases/36",
+        "kind": "accepted_related_N"
+      },
+      "approval": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/judgments/32",
+        "kind": "accepted_N"
+      }
+    },
+    {
+      "id": "help-session-import",
+      "argv": [
+        "session",
+        "import",
+        "--help"
+      ],
+      "result": {
+        "stdout": {
+          "text": "DESCRIPTION\n  Import session data from a JSON file or URL\n\nUSAGE\n  opencode session import [flags] <file>\n\nARGUMENTS\n  file string    JSON file or URL to import\n\nFLAGS\n  --standalone          Run with a private server instead of the background service\n  --server string       Connect to a server URL instead of the background service\n  --directory string    Directory in which to import the session\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n  --print-logs                                                        Print logs to stderr (server logs require --standalone)\n",
+          "bytes": 1126,
+          "sha256": "5a0a020d0742a42f5f63227feb6235cbdd014818b3acae73db3a7e6e26a76b44"
+        },
+        "stderr": {
+          "text": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": 0,
+        "signal": null,
+        "timed_out": false
+      },
+      "capture": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/capture_observation/cases/37",
+        "kind": "accepted_related_N"
+      },
+      "approval": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/judgments/33",
+        "kind": "accepted_N"
+      }
+    }
+  ]
+}
