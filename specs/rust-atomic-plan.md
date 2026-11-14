@@ -54,7 +54,7 @@ Goal M0 возобновлён пользователем; действуют н
 1параметр/5вариантов/11входов/55измерений, полная QA PASS/review CLEAR. Сейчас
 0параметров/0вариантов/0профилей M0.29; [option-rules принят](rust-m0r1-option-rules-profile-status.md):
 127строк/16контрастов/0newcalls; [connections принят](rust-m0r1-connections-profile-status.md):
-15владельцев/30объявлений/11групп/0newcalls. [r07 принят](rust-m0r1-option-rule-completeness-status.md):76/250/381 точных ID-связей; [M0.29 принят](rust-m0r1-option-rules-closeout-status.md); [M0.30.r02 принят](rust-m0r1-option-reconciliation-status.md); [M0.30.r01 принят](rust-m0r1-command-reconciliation-status.md); далее M0.30.r03.
+15владельцев/30объявлений/11групп/0newcalls. [r07 принят](rust-m0r1-option-rule-completeness-status.md):76/250/381 точных ID-связей; [M0.29 принят](rust-m0r1-option-rules-closeout-status.md); [M0.30.r03 принят](rust-m0r1-combination-reconciliation-status.md); [M0.30.r02 принят](rust-m0r1-option-reconciliation-status.md); [M0.30.r01 принят](rust-m0r1-command-reconciliation-status.md); далее M0.31.r01.
 Матрица968/1/969: открыт platforms/M0.36; M0.29 принят, M029/65 (36 родителей остаются).
 Новый Original-запуск выбирается только по доказанному
 пробелу, а не автоматически из прежней маски execute.
@@ -187,3 +187,6 @@ M0.29 и его a/b/c/r04–r08 приняты в объёме соответс�
 теперь это вопросы для выбора доказательства, не требование выполнить 72 запуска.
 8 исторических reuse сохраняются. Уникальность ID,
 полнота покрытия родителей и локальные ссылки проверены скриптом.
+
+Текущая зависимость: M0.30.r04 ждёт M0.36; r05 ждёт r04. Следующий исполняемый
+M0.31.r01 использует существующий export inventory; весь M0 остаётся открыт.
