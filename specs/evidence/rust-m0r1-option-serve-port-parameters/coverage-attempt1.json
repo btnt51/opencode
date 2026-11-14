@@ -1,0 +1,1178 @@
+{
+  "task": "M0.29.r04.serve-port-parameters",
+  "attempt": 1,
+  "status": "ready_for_review",
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 6,
+    "dimensions": 30,
+    "new_Original_targets": 3,
+    "supporting_new_CLI": 9,
+    "reused_foreground_targets": 1
+  },
+  "case_contracts": [
+    {
+      "input_id": "remaining:cli:serve:param:port#variant-0:omitted",
+      "record_id": "remaining:cli:serve:param:port",
+      "variant_id": "remaining:cli:serve:param:port#variant-0",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1"
+      ],
+      "classification": "K_plus_literal_native_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "handler",
+        "cli_process",
+        "server_process",
+        "node_http",
+        "native",
+        "adjudication"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "text": "server listening on http://127.0.0.1:4097\n",
+            "bytes": 42,
+            "sha256": "78ea4a21a13149a976d5250cc8b73c29ff81c1821d52549c109b8a5536b99bf7",
+            "representation": "literal_captured_stream"
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "representation": "literal_captured_stream"
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "exit": 130,
+            "signal": null,
+            "reaped": true,
+            "timed_out": false,
+            "actions": [
+              {
+                "action": "SIGINT",
+                "at_monotonic": 490008.701074448,
+                "result": "sent"
+              }
+            ],
+            "completed_monotonic": 490008.872791122,
+            "deadline_breached": false,
+            "shutdown_deadline_monotonic": 490018.701074448
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "hostname": "127.0.0.1",
+            "decoded_port": null,
+            "service_config_not_consulted": true,
+            "mode": "scan_from4096_on_EADDRINUSE",
+            "actual_bound_port": 4097
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "native_case_pointer": "/cases/0",
+            "readiness": {
+              "status": 200,
+              "auth_mode": "good",
+              "body_complete": true,
+              "pid": 32,
+              "version": "local",
+              "urls": [
+                "http://127.0.0.1:4097"
+              ],
+              "ready_at": 490008.701041263
+            },
+            "bootstrap": {
+              "kind": "captured_owned_file_witness",
+              "bootstrap": {
+                "path": "/tmp/serve-port-omitted-173zt009/tmp/mcp-list-b88hk5n5/project/opencode.json",
+                "sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+                "bytes": 23
+              },
+              "after_sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+              "unchanged": true
+            },
+            "cleanup": {
+              "listeners": [
+                {
+                  "host": "127.0.0.1",
+                  "pid": 32,
+                  "port": 4097,
+                  "unreachable": true,
+                  "unreachable_result": "ConnectionRefusedError"
+                }
+              ],
+              "descriptors": [
+                {
+                  "stream": "stdin",
+                  "closed": true
+                },
+                {
+                  "stream": "stdout",
+                  "closed": true
+                },
+                {
+                  "stream": "stderr",
+                  "closed": true
+                },
+                {
+                  "stream": "stdin",
+                  "closed": true,
+                  "already_closed": true
+                },
+                {
+                  "stream": "stdout",
+                  "closed": true,
+                  "already_closed": true
+                },
+                {
+                  "stream": "stderr",
+                  "closed": true,
+                  "already_closed": true
+                }
+              ],
+              "helper_cleanup_complete": true,
+              "helper_cleanup_errors": [],
+              "inner_root": {
+                "path": "/tmp/serve-port-omitted-173zt009/tmp/mcp-list-b88hk5n5",
+                "absent": true
+              },
+              "outer_root": {
+                "path": "/tmp/serve-port-omitted-173zt009",
+                "absent": true
+              },
+              "processes": [
+                {
+                  "pid": 1498286,
+                  "start_identity": "48998914",
+                  "parent": 1498246,
+                  "namespace_pids": [
+                    1498286
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026531836]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498288,
+                  "start_identity": "48998925",
+                  "parent": 1498286,
+                  "namespace_pids": [
+                    1498288,
+                    1
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498289,
+                  "start_identity": "48998926",
+                  "parent": 1498288,
+                  "namespace_pids": [
+                    1498289,
+                    2
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498292,
+                  "start_identity": "48998959",
+                  "parent": 1498289,
+                  "namespace_pids": [
+                    1498292,
+                    5
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498308,
+                  "start_identity": "48999504",
+                  "parent": 1498289,
+                  "namespace_pids": [
+                    1498308,
+                    19
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498322,
+                  "start_identity": "48999950",
+                  "parent": 1498289,
+                  "namespace_pids": [
+                    1498322,
+                    32
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498341,
+                  "start_identity": "49000887",
+                  "parent": 1498289,
+                  "namespace_pids": [
+                    1498341,
+                    46
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                }
+              ],
+              "observed": 7,
+              "nonrunning": 7,
+              "exhaustive": false
+            },
+            "namespace_table_after_reap": {
+              "entries": [
+                {
+                  "table": "tcp",
+                  "local": "0100007F:1000",
+                  "port": 4096
+                }
+              ],
+              "exact_timestamp": null,
+              "observation_window": [
+                490008.872791122,
+                490013.25307809
+              ],
+              "phase": "after recorded target reaping and supporting post-target service status operation; before result completion"
+            },
+            "guard": {
+              "pid": 2,
+              "start_identity": "48998926",
+              "net_namespace": "net:[4026532826]",
+              "host": "127.0.0.1",
+              "port": 4096,
+              "listening": true,
+              "at": 489999.505484688,
+              "free4097_probe_closed": true,
+              "probe_closed_at": 489999.505553725,
+              "closed": true,
+              "closed_at": 490013.226484814
+            },
+            "scope": "Literal one captured target; native failures did not produce readiness. No retained listener in checked phase, no never-listener claim."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:port#variant-1:valid",
+      "record_id": "remaining:cli:serve:param:port",
+      "variant_id": "remaining:cli:serve:param:port#variant-1",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0"
+      ],
+      "classification": "K_plus_accepted_literal_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_parser",
+        "handler",
+        "cli_process",
+        "server_process",
+        "node_http",
+        "accepted_foreground"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "template": "server listening on http://127.0.0.1:ALLOCATED_PORT\n",
+            "accepted_pointer": "/foreground/stdout",
+            "literal_current_argv_observed": true
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "new_capture": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 130,
+            "signal": null,
+            "action": "one SIGINT after credentialed readiness",
+            "new_capture": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "hostname": "127.0.0.1",
+            "decoded_port": 0,
+            "foreground_port": 0,
+            "mode": "direct_ephemeral_bind",
+            "service_config_not_consulted": true
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "accepted_foreground_pointer": "/foreground",
+            "bootstrap": "Accepted M0.14 wholefixture digest unchanged",
+            "cleanup": "Accepted M0.14 listener/reaped/helper/observed process cleanup",
+            "scope": "Literal same separate0 argv"
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:port#variant-2:integer-0",
+      "record_id": "remaining:cli:serve:param:port",
+      "variant_id": "remaining:cli:serve:param:port#variant-2",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port=0"
+      ],
+      "classification": "K_inline_equivalence_plus_related_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_parser",
+        "handler",
+        "cli_process",
+        "server_process",
+        "node_http",
+        "accepted_foreground"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "template": "server listening on http://127.0.0.1:ALLOCATED_PORT\n",
+            "accepted_pointer": "/foreground/stdout",
+            "literal_current_argv_observed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "new_capture": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 130,
+            "signal": null,
+            "action": "one SIGINT after credentialed readiness",
+            "new_capture": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "hostname": "127.0.0.1",
+            "decoded_port": 0,
+            "foreground_port": 0,
+            "mode": "direct_ephemeral_bind",
+            "service_config_not_consulted": true
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "accepted_foreground_pointer": "/foreground",
+            "bootstrap": "Accepted M0.14 wholefixture digest unchanged",
+            "cleanup": "Accepted M0.14 listener/reaped/helper/observed process cleanup",
+            "scope": "K inline/separate0 equivalence + relatedacceptedN; not new literalinlinecapture"
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:port#variant-2:integer-1",
+      "record_id": "remaining:cli:serve:param:port",
+      "variant_id": "remaining:cli:serve:param:port#variant-2",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port=1"
+      ],
+      "classification": "K_plus_literal_native_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "handler",
+        "cli_process",
+        "server_process",
+        "node_http",
+        "native",
+        "adjudication"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "representation": "literal_captured_stream"
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "diagnostic_lines": [
+              "ServeError:",
+              "[cause]: Error: permission denied 127.0.0.1:1"
+            ],
+            "logical_cause": "Error: permission denied 127.0.0.1:1",
+            "raw_identity": {
+              "sha256": "9869273670ba5a1e9569b5d9718725d1c410d43b37366d99ff662008853f93f5",
+              "bytes": 769,
+              "kind": "opaque_private_stream_identity"
+            },
+            "representation": "sanitized_diagnostic_only_private_stack_omitted",
+            "literal_complete_body_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "exit": 1,
+            "signal": null,
+            "reaped": true,
+            "timed_out": false,
+            "actions": [],
+            "completed_monotonic": 490033.709952072,
+            "deadline_breached": false,
+            "shutdown_deadline_monotonic": 490115.059384895
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "hostname": "127.0.0.1",
+            "decoded_port": 1,
+            "service_config_not_consulted": true,
+            "mode": "direct_bind",
+            "actual_bound_port": null
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "native_case_pointer": "/cases/1",
+            "readiness": null,
+            "bootstrap": {
+              "kind": "captured_owned_file_witness",
+              "bootstrap": {
+                "path": "/tmp/serve-port-one-reghqhod/tmp/mcp-list-efy4gb2z/project/opencode.json",
+                "sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+                "bytes": 23
+              },
+              "after_sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+              "unchanged": true
+            },
+            "cleanup": {
+              "listeners": [],
+              "descriptors": [
+                {
+                  "stream": "stdin",
+                  "closed": true
+                },
+                {
+                  "stream": "stdout",
+                  "closed": true
+                },
+                {
+                  "stream": "stderr",
+                  "closed": true
+                },
+                {
+                  "stream": "stdin",
+                  "closed": true,
+                  "already_closed": true
+                },
+                {
+                  "stream": "stdout",
+                  "closed": true,
+                  "already_closed": true
+                },
+                {
+                  "stream": "stderr",
+                  "closed": true,
+                  "already_closed": true
+                }
+              ],
+              "helper_cleanup_complete": true,
+              "helper_cleanup_errors": [],
+              "inner_root": {
+                "path": "/tmp/serve-port-one-reghqhod/tmp/mcp-list-efy4gb2z",
+                "absent": true
+              },
+              "outer_root": {
+                "path": "/tmp/serve-port-one-reghqhod",
+                "absent": true
+              },
+              "processes": [
+                {
+                  "pid": 1498396,
+                  "start_identity": "49001481",
+                  "parent": 1498357,
+                  "namespace_pids": [
+                    1498396
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026531836]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498397,
+                  "start_identity": "49001491",
+                  "parent": 1498396,
+                  "namespace_pids": [
+                    1498397,
+                    1
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498398,
+                  "start_identity": "49001491",
+                  "parent": 1498397,
+                  "namespace_pids": [
+                    1498398,
+                    2
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498401,
+                  "start_identity": "49001523",
+                  "parent": 1498398,
+                  "namespace_pids": [
+                    1498401,
+                    5
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498421,
+                  "start_identity": "49002061",
+                  "parent": 1498398,
+                  "namespace_pids": [
+                    1498421,
+                    18
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498440,
+                  "start_identity": "49002506",
+                  "parent": 1498398,
+                  "namespace_pids": [
+                    1498440,
+                    31
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498457,
+                  "start_identity": "49003371",
+                  "parent": 1498398,
+                  "namespace_pids": [
+                    1498457,
+                    46
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                }
+              ],
+              "observed": 7,
+              "nonrunning": 7,
+              "exhaustive": false
+            },
+            "namespace_table_after_reap": {
+              "entries": [],
+              "exact_timestamp": null,
+              "observation_window": [
+                490033.709952072,
+                490038.017597343
+              ],
+              "phase": "after recorded target reaping and supporting post-target service status operation; before result completion"
+            },
+            "guard": null,
+            "scope": "Literal one captured target; native failures did not produce readiness. No retained listener in checked phase, no never-listener claim."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:port#variant-2:integer--1",
+      "record_id": "remaining:cli:serve:param:port",
+      "variant_id": "remaining:cli:serve:param:port#variant-2",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port=-1"
+      ],
+      "classification": "K_plus_literal_native_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "handler",
+        "cli_process",
+        "server_process",
+        "node_http",
+        "native",
+        "adjudication"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "representation": "literal_captured_stream"
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "diagnostic_lines": [
+              "ServeError:",
+              "[cause]: RangeError: The value of \"options.port\" is out of range. It must be >= 0 and <= 65535. Received -1"
+            ],
+            "logical_cause": "RangeError: The value of \"options.port\" is out of range. It must be >= 0 and <= 65535. Received -1",
+            "raw_identity": {
+              "sha256": "0fbef97d95ab0f30bbfc7ed9495da5858e2691e2e0bdde363dbc85ec6b838415",
+              "bytes": 831,
+              "kind": "opaque_private_stream_identity"
+            },
+            "representation": "sanitized_diagnostic_only_private_stack_omitted",
+            "literal_complete_body_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "exit": 1,
+            "signal": null,
+            "reaped": true,
+            "timed_out": false,
+            "actions": [],
+            "completed_monotonic": 490058.425262677,
+            "deadline_breached": false,
+            "shutdown_deadline_monotonic": 490139.7281168
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "hostname": "127.0.0.1",
+            "decoded_port": -1,
+            "service_config_not_consulted": true,
+            "mode": "direct_bind",
+            "actual_bound_port": null
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "native_case_pointer": "/cases/2",
+            "readiness": null,
+            "bootstrap": {
+              "kind": "captured_owned_file_witness",
+              "bootstrap": {
+                "path": "/tmp/serve-port-negative-glffjvit/tmp/mcp-list-1n247jdo/project/opencode.json",
+                "sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+                "bytes": 23
+              },
+              "after_sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+              "unchanged": true
+            },
+            "cleanup": {
+              "listeners": [],
+              "descriptors": [
+                {
+                  "stream": "stdin",
+                  "closed": true
+                },
+                {
+                  "stream": "stdout",
+                  "closed": true
+                },
+                {
+                  "stream": "stderr",
+                  "closed": true
+                },
+                {
+                  "stream": "stdin",
+                  "closed": true,
+                  "already_closed": true
+                },
+                {
+                  "stream": "stdout",
+                  "closed": true,
+                  "already_closed": true
+                },
+                {
+                  "stream": "stderr",
+                  "closed": true,
+                  "already_closed": true
+                }
+              ],
+              "helper_cleanup_complete": true,
+              "helper_cleanup_errors": [],
+              "inner_root": {
+                "path": "/tmp/serve-port-negative-glffjvit/tmp/mcp-list-1n247jdo",
+                "absent": true
+              },
+              "outer_root": {
+                "path": "/tmp/serve-port-negative-glffjvit",
+                "absent": true
+              },
+              "processes": [
+                {
+                  "pid": 1498511,
+                  "start_identity": "49003956",
+                  "parent": 1498471,
+                  "namespace_pids": [
+                    1498511
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026531836]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498512,
+                  "start_identity": "49003966",
+                  "parent": 1498511,
+                  "namespace_pids": [
+                    1498512,
+                    1
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498513,
+                  "start_identity": "49003967",
+                  "parent": 1498512,
+                  "namespace_pids": [
+                    1498513,
+                    2
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498516,
+                  "start_identity": "49003999",
+                  "parent": 1498513,
+                  "namespace_pids": [
+                    1498516,
+                    5
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498533,
+                  "start_identity": "49004538",
+                  "parent": 1498513,
+                  "namespace_pids": [
+                    1498533,
+                    19
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498547,
+                  "start_identity": "49004972",
+                  "parent": 1498513,
+                  "namespace_pids": [
+                    1498547,
+                    32
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                },
+                {
+                  "pid": 1498577,
+                  "start_identity": "49005843",
+                  "parent": 1498513,
+                  "namespace_pids": [
+                    1498577,
+                    46
+                  ],
+                  "net_namespace": "net:[4026532826]",
+                  "pid_namespace": "pid:[4026532986]",
+                  "nonrunning": true
+                }
+              ],
+              "observed": 7,
+              "nonrunning": 7,
+              "exhaustive": false
+            },
+            "namespace_table_after_reap": {
+              "entries": [],
+              "exact_timestamp": null,
+              "observation_window": [
+                490058.425262677,
+                490062.915779483
+              ],
+              "phase": "after recorded target reaping and supporting post-target service status operation; before result completion"
+            },
+            "guard": null,
+            "scope": "Literal one captured target; native failures did not produce readiness. No retained listener in checked phase, no never-listener claim."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:serve:param:port#variant-2:integer-1.5",
+      "record_id": "remaining:cli:serve:param:port",
+      "variant_id": "remaining:cli:serve:param:port#variant-2",
+      "argv": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port=1.5"
+      ],
+      "classification": "K_parser_rejection_with_related_renderer_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "cli_command",
+        "cli_error",
+        "cli_output",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "accepted_invalid_port"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "output": "Selected serve help",
+            "literal_new_bytes_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "logical_diagnostic": "Invalid value for --port with value1.5; integer requirement",
+            "literal_new_bytes_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 1,
+            "literal_new_capture": false
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": false,
+            "port": null,
+            "supplied_token": "1.5",
+            "default_fallback": false
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "serve_handler_reached": false,
+            "serve_listener_reached": false,
+            "scope": "K parser/renderer + related invalid-port N. No global startup/filesystem/network preservation claim."
+          }
+        }
+      },
+      "remaining_gaps": []
+    }
+  ],
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:serve:param:port",
+      "parameter_id": "cli:serve:param:port",
+      "verdict": "proposed_accept",
+      "variants": [
+        {
+          "id": "remaining:cli:serve:param:port#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "input_ids": [
+            "remaining:cli:serve:param:port#variant-0:omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:serve:param:port#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "input_ids": [
+            "remaining:cli:serve:param:port#variant-1:valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:serve:param:port#variant-2",
+          "literal_variant": "0,1,-1 inline, non-integer token; domain-specific bound from public contract",
+          "input_ids": [
+            "remaining:cli:serve:param:port#variant-2:integer-0",
+            "remaining:cli:serve:param:port#variant-2:integer-1",
+            "remaining:cli:serve:param:port#variant-2:integer--1",
+            "remaining:cli:serve:param:port#variant-2:integer-1.5"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3",
+            "/case_contracts/4",
+            "/case_contracts/5"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "evidence_catalog": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "serve port: commands.ts:519 optional integer"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Primitive.js",
+      "sha256": "e405f0bc33e7646d7331df43aba1306eb78a8b947661f93416b61f9686411f9b",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "Primitive.integer with Schema.Int safe integer validation, no unsigned bound"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "mapTryCatch 837-849"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "inline flag value extraction and integer primitive parsing"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "showHelp843-853; reject1068-1085"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "InvalidValue rendering 327-336"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "main/exitCode"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/serve.ts",
+      "sha256": "b136a083952d0b281f068183e2886652e3fe6271473a1b50b0ddf3fdbd86dc55",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "serve port optional value forwarded"
+    },
+    "cli_process": {
+      "path": "rust/target/v2-baseline/packages/cli/src/server-process.ts",
+      "sha256": "4d6cfc459c379010eef4e6d01ac819a3db22333f0e13487aabe42fc7d436f017",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "foreground port passed directly; service config only inservice mode58-62"
+    },
+    "server_process": {
+      "path": "rust/target/v2-baseline/packages/server/src/process.ts",
+      "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "138-155: absent scan4096/EADDRINUSE; explicit0/1/-1directlisten"
+    },
+    "node_http": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodeHttpServer.js",
+      "sha256": "6b745bdec4e4379e65b2157fbbc8078cc0ec6f7425ef14af3836923b97d82b5d",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "79 server.listen(options)"
+    },
+    "documentation": {
+      "path": "rust/target/v2-baseline/packages/web/src/content/docs/server.mdx",
+      "sha256": "bb2f2aabd10053c016e5bf7b6b1d7c14ad2d647ac7ddc7818df048b7cc7cb90a",
+      "anchor": "23 documenteddefault4096",
+      "kind": "K_versioned_document"
+    },
+    "accepted_foreground": {
+      "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/historical-public1.json",
+      "sha256": "eee353b351e02bf9e10e05b1ef3fc92bc329e98c866cc124270d25d7af8ffeb0",
+      "pointer": "",
+      "kind": "accepted_literal_separate0_N"
+    },
+    "native": {
+      "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/native-public1.json",
+      "sha256": "d0772a2249f216787342bf9962ff869f39ebee64bc65519909719a938875bc45",
+      "pointer": "",
+      "kind": "actual_literal_N"
+    },
+    "adjudication": {
+      "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/native-adjudication1.json",
+      "sha256": "e2d17709ac93940e2a21ea9268dad1af2368dfe499fe86d7884129b0a1ae2f59",
+      "pointer": "",
+      "kind": "identity"
+    },
+    "accepted_invalid_port": {
+      "path": "specs/rust-m0r1-cli-qualification.json",
+      "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+      "pointer": "/judgments/58",
+      "kind": "related_invalid_port_renderer_N"
+    }
+  },
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/historical-public1.json",
+    "sha256": "eee353b351e02bf9e10e05b1ef3fc92bc329e98c866cc124270d25d7af8ffeb0",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "native_public": {
+    "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/native-public1.json",
+    "sha256": "d0772a2249f216787342bf9962ff869f39ebee64bc65519909719a938875bc45",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "native_adjudication": {
+    "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/native-adjudication1.json",
+    "sha256": "e2d17709ac93940e2a21ea9268dad1af2368dfe499fe86d7884129b0a1ae2f59",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/attempt-history1.json",
+    "sha256": "17bc20c1f513ae9875d72c420d6346ee4c72d5ff98eb1cd2978a91e6a9e603e1",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "matrix_before": [
+    956,
+    13,
+    969
+  ],
+  "matrix_proposed": [
+    957,
+    12,
+    969
+  ],
+  "remaining_parameters": 9,
+  "remaining_variants": 33,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "limits": [
+    "Onlyfiniteportparameter; failurestderrprojections sanitized, rawhashes retained.",
+    "Sampling errors/unknowncauses retained; independentphaseclosure, notexhaustive/neverlistener/globalguarantees.",
+    "Nativeport1permissions reflectisolatedenvironment. Parser1.5K notnewliteralruntime."
+  ]
+}
