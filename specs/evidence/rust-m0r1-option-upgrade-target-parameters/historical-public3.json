@@ -1,0 +1,955 @@
+{
+  "task": "M0.29.r04.upgrade-target-parameters",
+  "attempt": 3,
+  "source_evidence_attempt": 1,
+  "capture_attempt": 1,
+  "publication_attempt": 3,
+  "accepted_qualification": {
+    "path": "specs/rust-m0r1-upgrade-qualification.json",
+    "sha256": "a39bd3c2d96a6298745f8b17a34c7c04e260bdabdab2b8884197b40a4ce682aa",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "qualified_task": "M0.21",
+  "qualified_run": "m0r1-upgrade-v103-r2",
+  "qualified_accepted": true,
+  "archive": {
+    "path": "specs/evidence/rust-m0r1-upgrade/public-observations.tar.gz",
+    "sha256": "04c8a719e4703ad3711ccf1aded17314d1f2eacd1515ded4e9ce19697b4cde48",
+    "pointer": "",
+    "kind": "opaque_source_bearing_archive"
+  },
+  "manifest": {
+    "path": "specs/evidence/rust-m0r1-upgrade/manifest.json",
+    "sha256": "eea0e67ee24e0ffb1cfa94e13b84c762ecdc44ecc462492bee2f2f8d5067e96a",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "archive_members": {
+    "observations/upgrade-public-evidence.json": {
+      "archive_member_path": "m0r1-upgrade-v103-r2/public-projections/observations/upgrade-public-evidence.json",
+      "member_sha256": "4ba415a03a53e50432395b24242b269121cb9661548e2147d97da7d232d3256d",
+      "public_bytes": 254508,
+      "original_private_record": {
+        "path": "rust/target/qualification/m0r1-upgrade-v103-r2/observations/upgrade-public-evidence.json",
+        "sha256": "254614223e32b2a492878937769ad1da88b862226966aa5bc9d6bdc354cdcb5b",
+        "pointer": "",
+        "kind": "opaque_original_private_record"
+      },
+      "original_private_bytes": 263847
+    },
+    "coordinator-runtime-audit.json": {
+      "archive_member_path": "m0r1-upgrade-v103-r2/public-projections/coordinator-runtime-audit.json",
+      "member_sha256": "9c288a0fcdf49e099e913f76dcae094bbd8e6991a936750e939de70e4d350779",
+      "public_bytes": 5715,
+      "original_private_record": {
+        "path": "rust/target/qualification/m0r1-upgrade-v103-r2/coordinator-runtime-audit.json",
+        "sha256": "2a30002dc894a97f277ddf05b8047eec5a33054074fb2e665d7e231f70c3d174",
+        "pointer": "",
+        "kind": "opaque_original_private_record"
+      },
+      "original_private_bytes": 5043
+    },
+    "executed-runtime-inputs.json": {
+      "archive_member_path": "m0r1-upgrade-v103-r2/public-projections/executed-runtime-inputs.json",
+      "member_sha256": "01e6fa3638d829c6505183fbb25e8c6a6c6521cd4ac5ac67a9d11668b013ee67",
+      "public_bytes": 1950,
+      "original_private_record": {
+        "path": "rust/target/qualification/m0r1-upgrade-v103-r2/executed-runtime-inputs.json",
+        "sha256": "7b935f0f52a0690faca5cc7f3fd4bbd6d946ebd339bc5c0f6c5c4eb25f3bcc4d",
+        "pointer": "",
+        "kind": "opaque_original_private_record"
+      },
+      "original_private_bytes": 2034
+    }
+  },
+  "offeredVersion_binding": {
+    "value": "9.8.8",
+    "type": "string",
+    "reference": {
+      "path": "rust/target/qualification/m0r1-upgrade-v103-r2/executed-runtime-inputs.json",
+      "sha256": "7b935f0f52a0690faca5cc7f3fd4bbd6d946ebd339bc5c0f6c5c4eb25f3bcc4d",
+      "pointer": "/update_api/version",
+      "kind": "accepted_metadata_version_identity"
+    }
+  },
+  "cases": {
+    "LATEST": {
+      "archive_pointer": "/upgrade/cases/1",
+      "argv_tail": [
+        "upgrade"
+      ],
+      "selected_target": "9.8.8",
+      "method": "curl",
+      "fixture_mode": "success",
+      "result": {
+        "argv": [
+          {
+            "private_bytes": 66,
+            "private_sha256": "e7fda4a654d401a5e07d4a3b93c605524e8ef2ea353d7a34c7c0e595ebe3a926"
+          },
+          "upgrade"
+        ],
+        "process_started": true,
+        "stdout": {
+          "private_bytes": 1905,
+          "private_sha256": "d5629e2c9c4e162a376324ae7b9d118acb0d54d0b60e68dce4fe988f496d0036"
+        },
+        "stderr": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": 0,
+        "signal": null,
+        "elapsed_seconds": 6.418,
+        "completed_monotonic": 277336.162985002,
+        "completed_at_utc": "2026-11-11T20:39:43.607555+00:00",
+        "timed_out": false,
+        "reaped": true,
+        "cwd_recorded": true,
+        "cwd_witness": {
+          "private_bytes": 30,
+          "private_sha256": "896870c2f500b690246c5be66b31288edab3a1acc9d3a2c302333e873743778e"
+        }
+      },
+      "normalized_stdout_expected": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n◇  Upgrade complete\n│\n└  Done\n\n",
+      "normalized_stdout_actual_witness": {
+        "private_bytes": 112,
+        "private_sha256": "ec530642d801d4c02d2b636dcc537c04baebca00406a2c07ed7ad86cfb514a54"
+      },
+      "oracle": {
+        "path": "specs/rust-m0r1-upgrade-public-oracles.json",
+        "sha256": "deddd5d2b1abab3965f4e6df47eb1c5167989d23f79184f955aae344e16747d2",
+        "pointer": "/cases/1",
+        "kind": "identity"
+      },
+      "version_before": {
+        "argv": [
+          {
+            "private_bytes": 66,
+            "private_sha256": "e7fda4a654d401a5e07d4a3b93c605524e8ef2ea353d7a34c7c0e595ebe3a926"
+          },
+          "--version"
+        ],
+        "process_started": true,
+        "stdout": {
+          "private_bytes": 16,
+          "private_sha256": "d42dfbbf48a8a1898319a3367c1d51a27292eed0a3b1ec17ebb6c92acb8169d9"
+        },
+        "stderr": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": 0,
+        "signal": null,
+        "elapsed_seconds": 0.38,
+        "completed_monotonic": 277328.365129914,
+        "completed_at_utc": "2026-11-11T20:39:35.809697+00:00",
+        "timed_out": false,
+        "reaped": true,
+        "cwd_recorded": true,
+        "cwd_witness": {
+          "private_bytes": 30,
+          "private_sha256": "896870c2f500b690246c5be66b31288edab3a1acc9d3a2c302333e873743778e"
+        }
+      },
+      "version_after": {
+        "argv": [
+          {
+            "private_bytes": 66,
+            "private_sha256": "e7fda4a654d401a5e07d4a3b93c605524e8ef2ea353d7a34c7c0e595ebe3a926"
+          },
+          "--version"
+        ],
+        "process_started": true,
+        "stdout": {
+          "private_bytes": 16,
+          "private_sha256": "53cca446b2fa6f204b444d9bf25edb1c3bded631329cd1ff2762aef0876773ab"
+        },
+        "stderr": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": 0,
+        "signal": null,
+        "elapsed_seconds": 0.367,
+        "completed_monotonic": 277336.535359515,
+        "completed_at_utc": "2026-11-11T20:39:43.979927+00:00",
+        "timed_out": false,
+        "reaped": true,
+        "cwd_recorded": true,
+        "cwd_witness": {
+          "private_bytes": 30,
+          "private_sha256": "896870c2f500b690246c5be66b31288edab3a1acc9d3a2c302333e873743778e"
+        }
+      },
+      "binary_before": {
+        "path_witness": {
+          "private_bytes": 66,
+          "private_sha256": "e7fda4a654d401a5e07d4a3b93c605524e8ef2ea353d7a34c7c0e595ebe3a926"
+        },
+        "exists": true,
+        "file_type": "regular",
+        "size": 186960168,
+        "sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+        "is_regular": true,
+        "is_symlink": false,
+        "is_directory": false
+      },
+      "binary_after": {
+        "path_witness": {
+          "private_bytes": 66,
+          "private_sha256": "e7fda4a654d401a5e07d4a3b93c605524e8ef2ea353d7a34c7c0e595ebe3a926"
+        },
+        "exists": true,
+        "file_type": "regular",
+        "size": 186960168,
+        "sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+        "is_regular": true,
+        "is_symlink": false,
+        "is_directory": false
+      },
+      "shim_after": {
+        "path_witness": {
+          "private_bytes": 67,
+          "private_sha256": "e56da3644972544670d765129be72244c693dbbcc1b60fc8587faf54aac3c74f"
+        },
+        "exists": true,
+        "file_type": "regular",
+        "size": 47,
+        "sha256": "cd03022601e4848a957999a2a7b1c1ccf18b94f9a084a44719f62abaacebe83c",
+        "is_regular": true,
+        "is_symlink": false,
+        "is_directory": false
+      },
+      "preserved_before": {
+        "config": {
+          "path_witness": {
+            "private_bytes": 74,
+            "private_sha256": "6b69df71a4711149c404d4d13f478bcc5f11b8c84e7d69f924a821bcbab7541a"
+          },
+          "artifact_path_witness": {
+            "private_bytes": 131,
+            "private_sha256": "0ad2818fa99d273ff322f2b0d449e50367c59e454c14cf41e0009fed1931771a"
+          },
+          "bytes": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "sentinel": {
+          "path_witness": {
+            "private_bytes": 78,
+            "private_sha256": "5f5f10a0cdb882db0e154befe6668f5eed81b2ee4f120aa5357e692c287a0764"
+          },
+          "artifact_path_witness": {
+            "private_bytes": 133,
+            "private_sha256": "4ff83301a9fb57a5ab36982b147c23b1d701081e246cbd13a80f479c19688fc0"
+          },
+          "bytes": 23,
+          "sha256": "f10eff61b190420382f7b0e07a68363fc660f735b413f9c20843cc58afc3a7d0"
+        },
+        "shell": {
+          "path_witness": {
+            "private_bytes": 51,
+            "private_sha256": "348d431ab0da6e8c9fa116f032926b8f9636c16ba8a71b2430f3f312ad5a302f"
+          },
+          "artifact_path_witness": {
+            "private_bytes": 130,
+            "private_sha256": "1972ee30a0d616518d613c14cefafe6aaabfe2e9cc95b4832e6ee53b2c13a461"
+          },
+          "bytes": 31,
+          "sha256": "17e41c24e921e3c81f9a67d7c754c98c6b3c0ad1294a0f7643a39b0e2a4c1423"
+        }
+      },
+      "preserved_after": {
+        "config": {
+          "path_witness": {
+            "private_bytes": 74,
+            "private_sha256": "6b69df71a4711149c404d4d13f478bcc5f11b8c84e7d69f924a821bcbab7541a"
+          },
+          "artifact_path_witness": {
+            "private_bytes": 130,
+            "private_sha256": "14e9bba3fa654c7a40755136048147fa1da6fbf2e16773d45ba1943addb22034"
+          },
+          "bytes": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "sentinel": {
+          "path_witness": {
+            "private_bytes": 78,
+            "private_sha256": "5f5f10a0cdb882db0e154befe6668f5eed81b2ee4f120aa5357e692c287a0764"
+          },
+          "artifact_path_witness": {
+            "private_bytes": 132,
+            "private_sha256": "8270429fc18edbeda03706d391604f98c9481f3dc15514d126c323891e5270bf"
+          },
+          "bytes": 23,
+          "sha256": "f10eff61b190420382f7b0e07a68363fc660f735b413f9c20843cc58afc3a7d0"
+        },
+        "shell": {
+          "path_witness": {
+            "private_bytes": 51,
+            "private_sha256": "348d431ab0da6e8c9fa116f032926b8f9636c16ba8a71b2430f3f312ad5a302f"
+          },
+          "artifact_path_witness": {
+            "private_bytes": 129,
+            "private_sha256": "5ca93512beae6a5e4d1b7789b3f5db2b6cd5dbb5c34b199dfe6a5900da34b4e3"
+          },
+          "bytes": 31,
+          "sha256": "17e41c24e921e3c81f9a67d7c754c98c6b3c0ad1294a0f7643a39b0e2a4c1423"
+        }
+      },
+      "target_fixture_events": [
+        {
+          "type": "connect",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "address": "('127.0.0.1', 58886)"
+        },
+        {
+          "type": "http",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "host": "opencode.ai",
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58
+        },
+        {
+          "type": "milestone",
+          "case": "LATEST",
+          "name": "response_ready",
+          "status": 200
+        },
+        {
+          "type": "connect",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "address": "('127.0.0.1', 58894)"
+        },
+        {
+          "type": "http",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "host": "opencode.ai",
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58
+        },
+        {
+          "type": "milestone",
+          "case": "LATEST",
+          "name": "response_ready",
+          "status": 200
+        },
+        {
+          "type": "connect",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "address": "('127.0.0.1', 58910)"
+        },
+        {
+          "type": "http",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "host": "opencode.ai",
+          "method": "GET",
+          "path": "/v2/install",
+          "status": 200,
+          "bytes": 14769
+        },
+        {
+          "type": "milestone",
+          "case": "LATEST",
+          "name": "response_ready",
+          "status": 200
+        },
+        {
+          "type": "connect",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "registry.npmjs.org:443",
+          "address": "('127.0.0.1', 58922)"
+        },
+        {
+          "type": "http",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "registry.npmjs.org:443",
+          "host": "registry.npmjs.org",
+          "method": "GET",
+          "path": "/@opencode%2fcli-linux-arm64/9.8.8",
+          "status": 200,
+          "bytes": 2
+        },
+        {
+          "type": "milestone",
+          "case": "LATEST",
+          "name": "response_ready",
+          "status": 200
+        },
+        {
+          "type": "connect",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "registry.npmjs.org:443",
+          "address": "('127.0.0.1', 58928)"
+        },
+        {
+          "type": "http",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "registry.npmjs.org:443",
+          "host": "registry.npmjs.org",
+          "method": "GET",
+          "path": "/@opencode/cli-linux-arm64/-/cli-linux-arm64-9.8.8.tgz",
+          "status": 200,
+          "bytes": 86550206
+        },
+        {
+          "type": "milestone",
+          "case": "LATEST",
+          "name": "response_ready",
+          "status": 200
+        }
+      ],
+      "HTTP_observed": [
+        {
+          "type": "http",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "host": "opencode.ai",
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58
+        },
+        {
+          "type": "http",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "host": "opencode.ai",
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58
+        },
+        {
+          "type": "http",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "host": "opencode.ai",
+          "method": "GET",
+          "path": "/v2/install",
+          "status": 200,
+          "bytes": 14769
+        },
+        {
+          "type": "http",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "registry.npmjs.org:443",
+          "host": "registry.npmjs.org",
+          "method": "GET",
+          "path": "/@opencode%2fcli-linux-arm64/9.8.8",
+          "status": 200,
+          "bytes": 2
+        },
+        {
+          "type": "http",
+          "case": "LATEST",
+          "mode": "success",
+          "authority": "registry.npmjs.org:443",
+          "host": "registry.npmjs.org",
+          "method": "GET",
+          "path": "/@opencode/cli-linux-arm64/-/cli-linux-arm64-9.8.8.tgz",
+          "status": 200,
+          "bytes": 86550206
+        }
+      ],
+      "HTTP_expected": [
+        {
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/v2/install",
+          "status": 200,
+          "bytes": 14769,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/@opencode%2fcli-linux-arm64/9.8.8",
+          "status": 200,
+          "bytes": 2,
+          "authority": "registry.npmjs.org:443"
+        },
+        {
+          "method": "GET",
+          "path": "/@opencode/cli-linux-arm64/-/cli-linux-arm64-9.8.8.tgz",
+          "status": 200,
+          "bytes": 86550206,
+          "authority": "registry.npmjs.org:443"
+        }
+      ],
+      "HTTP_requests": 5,
+      "metadata_requests": 2,
+      "file_readback_phase": "after_supporting_version_probe",
+      "network_readback_phase": "after_target_before_supporting_version_probe",
+      "before_file_phase_scope": "binary_before after supporting pre-versionprobe; preserved_before before that probe; phase artifacts remain separate",
+      "scope": "Accepted finite compiled curl/Linuxarm64/dev; no new literal currentargv execution or per-case service/restart/globalprocess claim."
+    },
+    "EXPLICIT": {
+      "archive_pointer": "/upgrade/cases/2",
+      "argv_tail": [
+        "upgrade",
+        "v9.8.8",
+        "--method",
+        "curl"
+      ],
+      "selected_target": "9.8.8",
+      "method": "curl",
+      "fixture_mode": "success",
+      "result": {
+        "argv": [
+          {
+            "private_bytes": 68,
+            "private_sha256": "dee7e8a6cc6ceeb0eebf252726b4f730f6d5e9fdc8a1263348a8621d0d318d7c"
+          },
+          "upgrade",
+          "v9.8.8",
+          "--method",
+          "curl"
+        ],
+        "process_started": true,
+        "stdout": {
+          "private_bytes": 1859,
+          "private_sha256": "67020819a72080ed9f63757af43c9e8e97d7fa92afdf5d99bbf520a5fe6e86bf"
+        },
+        "stderr": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": 0,
+        "signal": null,
+        "elapsed_seconds": 6.196,
+        "completed_monotonic": 277346.596666692,
+        "completed_at_utc": "2026-11-11T20:39:54.041236+00:00",
+        "timed_out": false,
+        "reaped": true,
+        "cwd_recorded": true,
+        "cwd_witness": {
+          "private_bytes": 30,
+          "private_sha256": "896870c2f500b690246c5be66b31288edab3a1acc9d3a2c302333e873743778e"
+        }
+      },
+      "normalized_stdout_expected": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n◇  Upgrade complete\n│\n└  Done\n\n",
+      "normalized_stdout_actual_witness": {
+        "private_bytes": 112,
+        "private_sha256": "ec530642d801d4c02d2b636dcc537c04baebca00406a2c07ed7ad86cfb514a54"
+      },
+      "oracle": {
+        "path": "specs/rust-m0r1-upgrade-public-oracles.json",
+        "sha256": "deddd5d2b1abab3965f4e6df47eb1c5167989d23f79184f955aae344e16747d2",
+        "pointer": "/cases/2",
+        "kind": "identity"
+      },
+      "version_before": {
+        "argv": [
+          {
+            "private_bytes": 68,
+            "private_sha256": "dee7e8a6cc6ceeb0eebf252726b4f730f6d5e9fdc8a1263348a8621d0d318d7c"
+          },
+          "--version"
+        ],
+        "process_started": true,
+        "stdout": {
+          "private_bytes": 16,
+          "private_sha256": "d42dfbbf48a8a1898319a3367c1d51a27292eed0a3b1ec17ebb6c92acb8169d9"
+        },
+        "stderr": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": 0,
+        "signal": null,
+        "elapsed_seconds": 0.355,
+        "completed_monotonic": 277339.028547904,
+        "completed_at_utc": "2026-11-11T20:39:46.473115+00:00",
+        "timed_out": false,
+        "reaped": true,
+        "cwd_recorded": true,
+        "cwd_witness": {
+          "private_bytes": 30,
+          "private_sha256": "896870c2f500b690246c5be66b31288edab3a1acc9d3a2c302333e873743778e"
+        }
+      },
+      "version_after": {
+        "argv": [
+          {
+            "private_bytes": 68,
+            "private_sha256": "dee7e8a6cc6ceeb0eebf252726b4f730f6d5e9fdc8a1263348a8621d0d318d7c"
+          },
+          "--version"
+        ],
+        "process_started": true,
+        "stdout": {
+          "private_bytes": 16,
+          "private_sha256": "53cca446b2fa6f204b444d9bf25edb1c3bded631329cd1ff2762aef0876773ab"
+        },
+        "stderr": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": 0,
+        "signal": null,
+        "elapsed_seconds": 0.381,
+        "completed_monotonic": 277346.982937071,
+        "completed_at_utc": "2026-11-11T20:39:54.427504+00:00",
+        "timed_out": false,
+        "reaped": true,
+        "cwd_recorded": true,
+        "cwd_witness": {
+          "private_bytes": 30,
+          "private_sha256": "896870c2f500b690246c5be66b31288edab3a1acc9d3a2c302333e873743778e"
+        }
+      },
+      "binary_before": {
+        "path_witness": {
+          "private_bytes": 68,
+          "private_sha256": "dee7e8a6cc6ceeb0eebf252726b4f730f6d5e9fdc8a1263348a8621d0d318d7c"
+        },
+        "exists": true,
+        "file_type": "regular",
+        "size": 186960168,
+        "sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+        "is_regular": true,
+        "is_symlink": false,
+        "is_directory": false
+      },
+      "binary_after": {
+        "path_witness": {
+          "private_bytes": 68,
+          "private_sha256": "dee7e8a6cc6ceeb0eebf252726b4f730f6d5e9fdc8a1263348a8621d0d318d7c"
+        },
+        "exists": true,
+        "file_type": "regular",
+        "size": 186960168,
+        "sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+        "is_regular": true,
+        "is_symlink": false,
+        "is_directory": false
+      },
+      "shim_after": {
+        "path_witness": {
+          "private_bytes": 69,
+          "private_sha256": "5f96b7680815ca32e094a4f46bf7abcc5597bfac1b52af8e4472f7225e49e19f"
+        },
+        "exists": true,
+        "file_type": "regular",
+        "size": 47,
+        "sha256": "cd03022601e4848a957999a2a7b1c1ccf18b94f9a084a44719f62abaacebe83c",
+        "is_regular": true,
+        "is_symlink": false,
+        "is_directory": false
+      },
+      "preserved_before": {
+        "config": {
+          "path_witness": {
+            "private_bytes": 76,
+            "private_sha256": "277074ed13c4906f523ba164de19402dfc74d35b2d77610eed3e32be782a69ba"
+          },
+          "artifact_path_witness": {
+            "private_bytes": 133,
+            "private_sha256": "2ea4747a07c02f8b28e793825534a8e70cd831efa2acf8f25f6caf1ef8ae95b1"
+          },
+          "bytes": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "sentinel": {
+          "path_witness": {
+            "private_bytes": 80,
+            "private_sha256": "ecd59376b23315439c2870a6147f74f1d50b98cb53d29fc6f910e1ef8ff57b94"
+          },
+          "artifact_path_witness": {
+            "private_bytes": 135,
+            "private_sha256": "57da565a1d8cfe967eabc9b7a55aedd7dbd07373db2bb0925ef58f48d2c559ac"
+          },
+          "bytes": 23,
+          "sha256": "f10eff61b190420382f7b0e07a68363fc660f735b413f9c20843cc58afc3a7d0"
+        },
+        "shell": {
+          "path_witness": {
+            "private_bytes": 53,
+            "private_sha256": "dfba2e66f9c2b9736565ecd78e0db9a6b88e2d2e04bdcad026dffb8596fa3895"
+          },
+          "artifact_path_witness": {
+            "private_bytes": 132,
+            "private_sha256": "ffc8fad6e8f265437e74cbe2e9709c0e0d1582d6db875f8e469114e495043956"
+          },
+          "bytes": 31,
+          "sha256": "17e41c24e921e3c81f9a67d7c754c98c6b3c0ad1294a0f7643a39b0e2a4c1423"
+        }
+      },
+      "preserved_after": {
+        "config": {
+          "path_witness": {
+            "private_bytes": 76,
+            "private_sha256": "277074ed13c4906f523ba164de19402dfc74d35b2d77610eed3e32be782a69ba"
+          },
+          "artifact_path_witness": {
+            "private_bytes": 132,
+            "private_sha256": "aef1b34b8c562c749b8a16615e526c2fffe651152aa1e690cd6698844960ff82"
+          },
+          "bytes": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "sentinel": {
+          "path_witness": {
+            "private_bytes": 80,
+            "private_sha256": "ecd59376b23315439c2870a6147f74f1d50b98cb53d29fc6f910e1ef8ff57b94"
+          },
+          "artifact_path_witness": {
+            "private_bytes": 134,
+            "private_sha256": "1bb35564c23bbf80b0d65900af75ac99101b3493eb5d442b3e6cf7f77c30fad9"
+          },
+          "bytes": 23,
+          "sha256": "f10eff61b190420382f7b0e07a68363fc660f735b413f9c20843cc58afc3a7d0"
+        },
+        "shell": {
+          "path_witness": {
+            "private_bytes": 53,
+            "private_sha256": "dfba2e66f9c2b9736565ecd78e0db9a6b88e2d2e04bdcad026dffb8596fa3895"
+          },
+          "artifact_path_witness": {
+            "private_bytes": 131,
+            "private_sha256": "b980c5cd0269956b5c14f5a79deb20901cb20e9021ba232e4ff106a9a470689f"
+          },
+          "bytes": 31,
+          "sha256": "17e41c24e921e3c81f9a67d7c754c98c6b3c0ad1294a0f7643a39b0e2a4c1423"
+        }
+      },
+      "target_fixture_events": [
+        {
+          "type": "connect",
+          "case": "EXPLICIT",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "address": "('127.0.0.1', 44914)"
+        },
+        {
+          "type": "http",
+          "case": "EXPLICIT",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "host": "opencode.ai",
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58
+        },
+        {
+          "type": "milestone",
+          "case": "EXPLICIT",
+          "name": "response_ready",
+          "status": 200
+        },
+        {
+          "type": "connect",
+          "case": "EXPLICIT",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "address": "('127.0.0.1', 44924)"
+        },
+        {
+          "type": "http",
+          "case": "EXPLICIT",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "host": "opencode.ai",
+          "method": "GET",
+          "path": "/v2/install",
+          "status": 200,
+          "bytes": 14769
+        },
+        {
+          "type": "milestone",
+          "case": "EXPLICIT",
+          "name": "response_ready",
+          "status": 200
+        },
+        {
+          "type": "connect",
+          "case": "EXPLICIT",
+          "mode": "success",
+          "authority": "registry.npmjs.org:443",
+          "address": "('127.0.0.1', 59512)"
+        },
+        {
+          "type": "http",
+          "case": "EXPLICIT",
+          "mode": "success",
+          "authority": "registry.npmjs.org:443",
+          "host": "registry.npmjs.org",
+          "method": "GET",
+          "path": "/@opencode%2fcli-linux-arm64/9.8.8",
+          "status": 200,
+          "bytes": 2
+        },
+        {
+          "type": "milestone",
+          "case": "EXPLICIT",
+          "name": "response_ready",
+          "status": 200
+        },
+        {
+          "type": "connect",
+          "case": "EXPLICIT",
+          "mode": "success",
+          "authority": "registry.npmjs.org:443",
+          "address": "('127.0.0.1', 59520)"
+        },
+        {
+          "type": "http",
+          "case": "EXPLICIT",
+          "mode": "success",
+          "authority": "registry.npmjs.org:443",
+          "host": "registry.npmjs.org",
+          "method": "GET",
+          "path": "/@opencode/cli-linux-arm64/-/cli-linux-arm64-9.8.8.tgz",
+          "status": 200,
+          "bytes": 86550206
+        },
+        {
+          "type": "milestone",
+          "case": "EXPLICIT",
+          "name": "response_ready",
+          "status": 200
+        }
+      ],
+      "HTTP_observed": [
+        {
+          "type": "http",
+          "case": "EXPLICIT",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "host": "opencode.ai",
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58
+        },
+        {
+          "type": "http",
+          "case": "EXPLICIT",
+          "mode": "success",
+          "authority": "opencode.ai:443",
+          "host": "opencode.ai",
+          "method": "GET",
+          "path": "/v2/install",
+          "status": 200,
+          "bytes": 14769
+        },
+        {
+          "type": "http",
+          "case": "EXPLICIT",
+          "mode": "success",
+          "authority": "registry.npmjs.org:443",
+          "host": "registry.npmjs.org",
+          "method": "GET",
+          "path": "/@opencode%2fcli-linux-arm64/9.8.8",
+          "status": 200,
+          "bytes": 2
+        },
+        {
+          "type": "http",
+          "case": "EXPLICIT",
+          "mode": "success",
+          "authority": "registry.npmjs.org:443",
+          "host": "registry.npmjs.org",
+          "method": "GET",
+          "path": "/@opencode/cli-linux-arm64/-/cli-linux-arm64-9.8.8.tgz",
+          "status": 200,
+          "bytes": 86550206
+        }
+      ],
+      "HTTP_expected": [
+        {
+          "method": "GET",
+          "path": "/update/api/dev/cli/npm?current=9.8.7",
+          "status": 200,
+          "bytes": 58,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/v2/install",
+          "status": 200,
+          "bytes": 14769,
+          "authority": "opencode.ai:443"
+        },
+        {
+          "method": "GET",
+          "path": "/@opencode%2fcli-linux-arm64/9.8.8",
+          "status": 200,
+          "bytes": 2,
+          "authority": "registry.npmjs.org:443"
+        },
+        {
+          "method": "GET",
+          "path": "/@opencode/cli-linux-arm64/-/cli-linux-arm64-9.8.8.tgz",
+          "status": 200,
+          "bytes": 86550206,
+          "authority": "registry.npmjs.org:443"
+        }
+      ],
+      "HTTP_requests": 4,
+      "metadata_requests": 1,
+      "file_readback_phase": "after_supporting_version_probe",
+      "network_readback_phase": "after_target_before_supporting_version_probe",
+      "before_file_phase_scope": "binary_before after supporting pre-versionprobe; preserved_before before that probe; phase artifacts remain separate",
+      "scope": "Accepted finite compiled curl/Linuxarm64/dev; no new literal currentargv execution or per-case service/restart/globalprocess claim."
+    }
+  },
+  "accepted_suite_cleanup": {
+    "fixture_stop": [
+      {
+        "worker": "accept",
+        "alive": false
+      }
+    ],
+    "helper_cleanup": {
+      "return": true,
+      "error": null
+    },
+    "fixture_workers_stopped": true,
+    "scope": "Original sixcase suite cleanup only; inherited observer43generations is not upgrade-specific evidence."
+  },
+  "limits": [
+    "Valid9.8.8 source normalization/autocurl equivalence to acceptedv9.8.8explicitcurl,not literal newargvcapture.",
+    "File metadata path_witness/artifact_path_witness are byte-string witnesses, not livefile refs; compare preserved bytes/hash/targetpath, phase artifact paths differ.",
+    "No generalized transactionalrollback/service restart or inherited43generations claim."
+  ]
+}

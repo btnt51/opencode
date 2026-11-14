@@ -7613,18 +7613,23 @@
       "accepted_owner_cases": [
         "remaining:cli:upgrade:handler"
       ],
-      "missing_cases": [
-        "remaining:cli:upgrade:param:target"
-      ],
+      "missing_cases": [],
       "cross_cutting_case": "profile:option-rules",
       "owner_task": "M0.29",
       "handler_owner_task": "M0.21",
-      "scope_status": "partial",
+      "scope_status": "parameter_cases_accepted",
       "accepted_usage_references": [
         {
           "artifact": "specs/rust-m0r1-upgrade-qualification.json",
           "pointer": "/parameter_usage/target"
+        },
+        {
+          "artifact": "specs/rust-m0r1-option-upgrade-target-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
         }
+      ],
+      "accepted_parameter_cases": [
+        "remaining:cli:upgrade:param:target"
       ]
     },
     {
@@ -39135,7 +39140,7 @@
     },
     {
       "id": "remaining:cli:upgrade:param:target",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:upgrade",
       "owner_task": "M0.29",
@@ -39156,7 +39161,12 @@
       "inventory_ids": [
         "cli:upgrade:param:target"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-option-upgrade-target-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "original_owner_task": "M0.21",
       "accepted_usage_references": [
@@ -39165,7 +39175,7 @@
           "pointer": "/parameter_usage/target"
         }
       ],
-      "scope_status": "partial; original input_variants retained; untested methods/target forms remain open",
+      "scope_status": "Finitetarget3vars4inputs20dims;omitted/missing acceptedLATEST,valid9.8.8 K+acceptedEXPLICIT,empty present actualonecompiledcapture1/0HTTP/Aretained.1newtarget+2probes;no source-onlyN/service/rollback/inherited43claim.",
       "residual_selection_rule": "Subtract exact accepted parser forms/uses only; do not drop unproven conditions or repeat accepted variants solely for matrix."
     },
     {
@@ -39917,8 +39927,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 964,
-    "missing_cases": 5,
+    "accepted_cases": 965,
+    "missing_cases": 4,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },

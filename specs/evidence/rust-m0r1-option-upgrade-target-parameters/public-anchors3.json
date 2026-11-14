@@ -1,0 +1,118 @@
+{
+  "task": "M0.29.r04.upgrade-target-parameters",
+  "attempt": 3,
+  "source_evidence_attempt": 1,
+  "capture_attempt": 1,
+  "publication_attempt": 3,
+  "original_record": {
+    "id": "remaining:cli:upgrade:param:target",
+    "batch": "f",
+    "declaration": {
+      "id": "cli:upgrade:param:target",
+      "owner": "cli:upgrade",
+      "name": "target",
+      "kind": "argument",
+      "type": "string",
+      "aliases": [],
+      "hidden": false,
+      "default": {
+        "resolution": "absent",
+        "value": null
+      },
+      "choices": [],
+      "cardinality": null
+    }
+  },
+  "variants": [
+    {
+      "id": "remaining:cli:upgrade:param:target#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:upgrade:param:target#variant-0:omitted",
+          "argv": [
+            "upgrade"
+          ],
+          "form": "omitted",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:upgrade:param:target#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:upgrade:param:target#variant-1:valid",
+          "argv": [
+            "upgrade",
+            {
+              "binding": "offeredVersion",
+              "type": "string"
+            }
+          ],
+          "form": "value",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:upgrade:param:target#variant-2",
+      "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:upgrade:param:target#variant-2:empty",
+          "argv": [
+            "upgrade",
+            ""
+          ],
+          "form": "value",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        },
+        {
+          "id": "remaining:cli:upgrade:param:target#variant-2:missing",
+          "argv": [
+            "upgrade"
+          ],
+          "form": "omitted",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        }
+      ]
+    }
+  ],
+  "offeredVersion": "9.8.8",
+  "inventory_identity": {
+    "path": "specs/rust-m0r1-option-def-inventory.json",
+    "sha256": "8767695cd25896152331fe5c2fdf1e5734d274f096eea80cb561e9dde588af1c",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 4,
+    "dimensions": 20,
+    "new_Original_target_calls": 1,
+    "new_supporting_version_probes": 2,
+    "reused_cases": 2
+  },
+  "matrix_before": [
+    964,
+    5,
+    969
+  ],
+  "matrix_proposed": [
+    965,
+    4,
+    969
+  ],
+  "remaining_parameters": 1,
+  "remaining_variants": 5,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "candidate_only": true
+}

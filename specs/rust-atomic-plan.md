@@ -49,9 +49,10 @@ Goal M0 возобновлён пользователем; действуют н
 1параметр/4варианта/6входов/0newcalls; [uninstall keepData принят](rust-m0r1-option-uninstall-keep-data-parameter-status.md):
 1параметр/4варианта/6входов/0newcalls; [uninstall dryRun принят](rust-m0r1-option-uninstall-dry-run-parameter-status.md):
 1параметр/3варианта/5входов/0newcalls; [uninstall force принят](rust-m0r1-option-uninstall-force-parameter-status.md):
-1параметр/4варианта/6входов/0newcalls. Сейчас2параметра/8вариантов и2профиля;
-далее M0.29.r04.upgrade-target-parameters —1target/3варианта/4входа,
-затем upgrade method.
+1параметр/4варианта/6входов/0newcalls; [upgrade target принят](rust-m0r1-option-upgrade-target-parameter-status.md):
+1параметр/3варианта/4входа/1newtarget+2probes. Сейчас1параметр/5вариантов и2профиля;
+далее M0.29.r04.upgrade-method-parameters —1method/5вариантов/11входов,
+затем два профиля и completeness M0.29.
 Новый Original-запуск выбирается только по доказанному
 пробелу, а не автоматически из прежней маски execute.
 
