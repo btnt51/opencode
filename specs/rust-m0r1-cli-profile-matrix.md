@@ -1,9 +1,9 @@
 # M0.02 — конечная матрица CLI-профилей
 
-Актуальный checkpoint: [option-rules принят](rust-m0r1-option-rules-profile-status.md),
-**967/2/969**. Только этот профиль повышен по127строкам/16контрастам, без новых
-запусков; connections/M0.29 и platforms/M0.36 остаются открыты. Старые таблицы
-и датированные counts ниже сохраняют исходный inventory и историю M0.02.
+Актуальный checkpoint: [connections принят](rust-m0r1-connections-profile-status.md),
+**968/1/969**. Принят профиль 15 владельцев/30 объявлений/11 групп сравнений,
+без новых запусков. Открыт только platforms/M0.36; M0.29 ждёт сверки r07/r08.
+M0 — 28/65. Старые таблицы и датированные counts ниже сохраняют inventory и историю.
 
 Статус: принят документационный результат; [акт](rust-m0r1-cli-matrix-status.md), [qualification](rust-m0r1-cli-matrix-qualification.json). Это инвентарь оставшихся работ, не приёмка CLI/Rust parity.
 

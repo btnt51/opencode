@@ -1,0 +1,2186 @@
+{
+  "task": "M0.29.r06",
+  "profile_id": "profile:connections",
+  "attempt": 1,
+  "brief_version": "v1.1",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "status": "candidate_for_independent_validation",
+  "accepted": false,
+  "historical_inventory": {
+    "source": {
+      "path": "specs/rust-m0r1-cli-profile-matrix.json",
+      "sha256": "29c6ebc4b6c2ef38756e59eb737b1cad425c14cdd563ece7b40b6e162b4e68cc"
+    },
+    "git_revision": "4db8117387904fcfd3f113b5653010e55de3cd07",
+    "summary": {
+      "commands": 45,
+      "aliases": 1,
+      "parameters": 121,
+      "flags": 93,
+      "arguments": 28,
+      "declared_globals": 1,
+      "advertised_globals": 6,
+      "release_targets": 12,
+      "accepted_cases": 967,
+      "missing_cases": 2,
+      "cross_cutting_profiles": 10,
+      "whole_commands_accepted": 0
+    },
+    "profile": {
+      "id": "profile:connections",
+      "owner_task": "M0.29",
+      "applies_to": [
+        "cli:$",
+        "cli:api",
+        "cli:auth/list",
+        "cli:auth/login",
+        "cli:auth/logout",
+        "cli:auth/switch",
+        "cli:mini",
+        "cli:models",
+        "cli:reload",
+        "cli:run",
+        "cli:session/delete",
+        "cli:session/export",
+        "cli:session/import",
+        "cli:session/list",
+        "cli:stats"
+      ],
+      "accepted_evidence_ids": [
+        "auth",
+        "lifecycle"
+      ],
+      "missing_case": "profile:connections"
+    }
+  },
+  "owner_contracts": [
+    {
+      "owner": "cli:$",
+      "declaration_ids": [
+        "cli:$:param:standalone",
+        "cli:$:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-tui-parameter-qualification",
+      "parameter_contract": "cli:$:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Root A explicit, B reused managed, C version/replacement, D standalone and E auth/refusal have separate accepted fixtures. Root uses its own mismatch policy; no cross-fixture PID mixing."
+          ],
+          "evidence": [
+            "cli:$:parameters",
+            "root:test_a01",
+            "authority:rust-m0r1-root-tui-a-qualification",
+            "root-info:test_root_tui_RootTUITests_test_a01_server_uses_client_cwd-http-info-after",
+            "root-info:test_root_tui_RootTUITests_test_a01_server_uses_client_cwd-http-info-before",
+            "root:test_a05",
+            "root:test_b01_b02",
+            "authority:rust-m0r1-root-tui-b-qualification",
+            "root-info:test_root_tui_RootTUITests_test_b01_b02_managed_service_and_public_stop-b01_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_b01_b02_managed_service_and_public_stop-b01_http_info_open-http-info",
+            "root-info:test_root_tui_RootTUITests_test_b01_b02_managed_service_and_public_stop-b02_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_b01_b02_managed_service_and_public_stop-b02_http_info_open-http-info",
+            "root:test_root_c01",
+            "authority:rust-m0r1-root-tui-d-qualification",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c01_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c01_http_info_open-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c02_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c02_http_info_open-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c_http_info_initial-http-info",
+            "root:test_root_d01_d02",
+            "root-info:test_root_tui_RootTUITests_test_root_d01_d02_standalone_generations_leave_managed_sentinel_unchanged-root_d02_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_d01_d02_standalone_generations_leave_managed_sentinel_unchanged-root_d02_http_info_initial-http-info",
+            "root:test_e01",
+            "authority:rust-m0r1-root-tui-e-qualification",
+            "root-info:test_root_tui_RootTUITests_test_e01_missing_password_rejected_by_real_server-http-info-before",
+            "root-info:test_root_tui_RootTUITests_test_e01_missing_password_rejected_by_real_server-http-info-e01_http_info_after",
+            "root:test_e02",
+            "root-info:test_root_tui_RootTUITests_test_e02_wrong_password_rejected_by_real_server-http-info-before",
+            "root-info:test_root_tui_RootTUITests_test_e02_wrong_password_rejected_by_real_server-http-info-e02_http_info_after",
+            "root:test_e03",
+            "root:managed-r3",
+            "K:owner-parser",
+            "K:connection"
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Root A explicit, B reused managed, C version/replacement, D standalone and E auth/refusal have separate accepted fixtures. Root uses its own mismatch policy; no cross-fixture PID mixing."
+          ],
+          "evidence": [
+            "cli:$:parameters",
+            "root:test_a01",
+            "authority:rust-m0r1-root-tui-a-qualification",
+            "root-info:test_root_tui_RootTUITests_test_a01_server_uses_client_cwd-http-info-after",
+            "root-info:test_root_tui_RootTUITests_test_a01_server_uses_client_cwd-http-info-before",
+            "root:test_a05",
+            "root:test_b01_b02",
+            "authority:rust-m0r1-root-tui-b-qualification",
+            "root-info:test_root_tui_RootTUITests_test_b01_b02_managed_service_and_public_stop-b01_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_b01_b02_managed_service_and_public_stop-b01_http_info_open-http-info",
+            "root-info:test_root_tui_RootTUITests_test_b01_b02_managed_service_and_public_stop-b02_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_b01_b02_managed_service_and_public_stop-b02_http_info_open-http-info",
+            "root:test_root_c01",
+            "authority:rust-m0r1-root-tui-d-qualification",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c01_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c01_http_info_open-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c02_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c02_http_info_open-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c_http_info_initial-http-info",
+            "root:test_root_d01_d02",
+            "root-info:test_root_tui_RootTUITests_test_root_d01_d02_standalone_generations_leave_managed_sentinel_unchanged-root_d02_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_d01_d02_standalone_generations_leave_managed_sentinel_unchanged-root_d02_http_info_initial-http-info",
+            "root:test_e01",
+            "authority:rust-m0r1-root-tui-e-qualification",
+            "root-info:test_root_tui_RootTUITests_test_e01_missing_password_rejected_by_real_server-http-info-before",
+            "root-info:test_root_tui_RootTUITests_test_e01_missing_password_rejected_by_real_server-http-info-e01_http_info_after",
+            "root:test_e02",
+            "root-info:test_root_tui_RootTUITests_test_e02_wrong_password_rejected_by_real_server-http-info-before",
+            "root-info:test_root_tui_RootTUITests_test_e02_wrong_password_rejected_by_real_server-http-info-e02_http_info_after",
+            "root:test_e03",
+            "root:managed-r3",
+            "K:owner-parser",
+            "K:connection"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Root A explicit, B reused managed, C version/replacement, D standalone and E auth/refusal have separate accepted fixtures. Root uses its own mismatch policy; no cross-fixture PID mixing."
+          ],
+          "evidence": [
+            "cli:$:parameters",
+            "root:test_a01",
+            "authority:rust-m0r1-root-tui-a-qualification",
+            "root-info:test_root_tui_RootTUITests_test_a01_server_uses_client_cwd-http-info-after",
+            "root-info:test_root_tui_RootTUITests_test_a01_server_uses_client_cwd-http-info-before",
+            "root:test_a05",
+            "root:test_b01_b02",
+            "authority:rust-m0r1-root-tui-b-qualification",
+            "root-info:test_root_tui_RootTUITests_test_b01_b02_managed_service_and_public_stop-b01_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_b01_b02_managed_service_and_public_stop-b01_http_info_open-http-info",
+            "root-info:test_root_tui_RootTUITests_test_b01_b02_managed_service_and_public_stop-b02_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_b01_b02_managed_service_and_public_stop-b02_http_info_open-http-info",
+            "root:test_root_c01",
+            "authority:rust-m0r1-root-tui-d-qualification",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c01_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c01_http_info_open-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c02_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c02_http_info_open-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_c01_explicit_source_warning_and_c02_managed_replacement-root_c_http_info_initial-http-info",
+            "root:test_root_d01_d02",
+            "root-info:test_root_tui_RootTUITests_test_root_d01_d02_standalone_generations_leave_managed_sentinel_unchanged-root_d02_http_info_after_quit-http-info",
+            "root-info:test_root_tui_RootTUITests_test_root_d01_d02_standalone_generations_leave_managed_sentinel_unchanged-root_d02_http_info_initial-http-info",
+            "root:test_e01",
+            "authority:rust-m0r1-root-tui-e-qualification",
+            "root-info:test_root_tui_RootTUITests_test_e01_missing_password_rejected_by_real_server-http-info-before",
+            "root-info:test_root_tui_RootTUITests_test_e01_missing_password_rejected_by_real_server-http-info-e01_http_info_after",
+            "root:test_e02",
+            "root-info:test_root_tui_RootTUITests_test_e02_wrong_password_rejected_by_real_server-http-info-before",
+            "root-info:test_root_tui_RootTUITests_test_e02_wrong_password_rejected_by_real_server-http-info-e02_http_info_after",
+            "root:test_e03",
+            "root:managed-r3",
+            "K:owner-parser",
+            "K:connection"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "B is configured source-development evidence, not clean portable runtime.",
+        "D client lifecycle/retained sentinel and accepted qualification do not publish an exhaustive external private child process tree.",
+        "managed_r3 timeout/fallback and incomplete prompt remain functional limitations.",
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed."
+      ],
+      "route_applicability": "cli:$:route-applicability"
+    },
+    {
+      "owner": "cli:api",
+      "declaration_ids": [
+        "cli:api:param:standalone",
+        "cli:api:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-api-parameter-qualification",
+      "parameter_contract": "cli:api:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Own API handler/HTTP evidence and accepted common-route component observations; private mode remains composition, not literal private API execution."
+          ],
+          "evidence": [
+            "cli:api:parameters",
+            "api:historical",
+            "api:connection-cases",
+            "K:connection",
+            "AU-C01",
+            "AU-C02",
+            "AU-C03",
+            "AU:server-identities",
+            "AU:process-generations",
+            "K:owner-parser",
+            "AU-C02",
+            "AU:process-generations",
+            "login:private"
+          ],
+          "composition": [
+            {
+              "mode": "private",
+              "classification": "component-observed, owner-composed",
+              "component_N": [
+                "AU-C02",
+                "AU:process-generations",
+                "login:private"
+              ],
+              "owner_N": [
+                "api:historical"
+              ],
+              "applicability_K": "cli:api:route-applicability",
+              "limitation": "No literal owner private request/PID is claimed. Own handler evidence and actual private components remain separate."
+            }
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Uncaught API connection errors use stderr/exit1. Actual related auth-list transport/401 and empty/missing captures retain their owner; not API byte-identical rendering."
+          ],
+          "evidence": [
+            "cli:api:parameters",
+            "api:connection-cases",
+            "K:connection",
+            "K+related-N:auth-errors",
+            "CON-AU-401",
+            "AU-C05",
+            "AU-C06",
+            "K:owner-parser"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Own API handler/HTTP evidence and accepted common-route component observations; private mode remains composition, not literal private API execution."
+          ],
+          "evidence": [
+            "cli:api:parameters",
+            "api:historical",
+            "api:connection-cases",
+            "K:connection",
+            "AU-C01",
+            "AU-C02",
+            "AU-C03",
+            "AU:server-identities",
+            "AU:process-generations",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "No literal private API target; composed related routing/lifecycle cannot be reported as API process/request N.",
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed."
+      ],
+      "route_applicability": "cli:api:route-applicability"
+    },
+    {
+      "owner": "cli:auth/list",
+      "declaration_ids": [
+        "cli:auth/list:param:standalone",
+        "cli:auth/list:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-readonly-qualification",
+      "parameter_contract": "cli:auth/list:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Omitted selects V; explicit false and negated standalone select U proxy; true standalone selects its own observed child/listener."
+          ],
+          "evidence": [
+            "cli:auth/list:parameters",
+            "AU-C01",
+            "AU-C02",
+            "AU-C03",
+            "AU-C04",
+            "AU:server-identities",
+            "AU:process-generations",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Exact empty URL/missing value/401 captures have separate argv, channels and exits. Conflict follows this owner contract; no invented AU-C07."
+          ],
+          "evidence": [
+            "cli:auth/list:parameters",
+            "AU-C05",
+            "AU-C06",
+            "CON-AU-401",
+            "K+related-N:auth-errors",
+            "K:owner-parser",
+            "K:connection"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Clients end/reap; private child is observed nonrunning; managed U/V remain live in immediate after snapshots and end only in fixture teardown."
+          ],
+          "evidence": [
+            "cli:auth/list:parameters",
+            "AU-C01",
+            "AU-C02",
+            "AU-C03",
+            "AU:process-generations",
+            "AU:server-identities",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed."
+      ],
+      "route_applicability": "cli:auth/list:route-applicability"
+    },
+    {
+      "owner": "cli:auth/login",
+      "declaration_ids": [
+        "cli:auth/login:param:standalone",
+        "cli:auth/login:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-auth-parameter-qualification",
+      "parameter_contract": "cli:auth/login:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Literal v route is bound to endpoint/profile and actual account changes/readbacks.",
+            "Literal u route is bound to endpoint/profile and actual account changes/readbacks.",
+            "Literal private route is bound to endpoint/profile and actual account changes/readbacks."
+          ],
+          "evidence": [
+            "cli:auth/login:parameters",
+            "authority:rust-m0r1-auth-route-login-v-qualification",
+            "login:v",
+            "authority:rust-m0r1-auth-route-login-u-qualification",
+            "login:u",
+            "authority:rust-m0r1-auth-route-login-private-qualification",
+            "login:private",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Accepted K+related N establishes this handler’s caught stdout renderer/exit1. No literal refused/wrong-password mutation execution or byte-identical auth-list stderr is claimed."
+          ],
+          "evidence": [
+            "cli:auth/login:parameters",
+            "K+related-N:auth-errors",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Target generation and final fixture process/port/root cleanup have distinct phases; U/V accounts retained outside the selected mutation.",
+            "Target generation and final fixture process/port/root cleanup have distinct phases; U/V accounts retained outside the selected mutation.",
+            "Target generation and final fixture process/port/root cleanup have distinct phases; U/V accounts retained outside the selected mutation."
+          ],
+          "evidence": [
+            "cli:auth/login:parameters",
+            "login:v",
+            "login:u",
+            "login:private",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "Error rendering is composed from accepted source contract and related actual auth-list/renderer observations; successful mutation routes are literal.",
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed."
+      ],
+      "route_applicability": "cli:auth/login:route-applicability"
+    },
+    {
+      "owner": "cli:auth/logout",
+      "declaration_ids": [
+        "cli:auth/logout:param:standalone",
+        "cli:auth/logout:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-auth-parameter-qualification",
+      "parameter_contract": "cli:auth/logout:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Literal v route is bound to endpoint/profile and actual account changes/readbacks.",
+            "Literal u route is bound to endpoint/profile and actual account changes/readbacks.",
+            "Literal private route is bound to endpoint/profile and actual account changes/readbacks."
+          ],
+          "evidence": [
+            "cli:auth/logout:parameters",
+            "authority:rust-m0r1-auth-route-logout-v-qualification",
+            "logout:v",
+            "authority:rust-m0r1-auth-route-logout-u-qualification",
+            "logout:u",
+            "authority:rust-m0r1-auth-route-logout-private-qualification",
+            "logout:private",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Accepted K+related N establishes this handler’s caught stdout renderer/exit1. No literal refused/wrong-password mutation execution or byte-identical auth-list stderr is claimed."
+          ],
+          "evidence": [
+            "cli:auth/logout:parameters",
+            "K+related-N:auth-errors",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Target generation and final fixture process/port/root cleanup have distinct phases; U/V accounts retained outside the selected mutation.",
+            "Target generation and final fixture process/port/root cleanup have distinct phases; U/V accounts retained outside the selected mutation.",
+            "Target generation and final fixture process/port/root cleanup have distinct phases; U/V accounts retained outside the selected mutation."
+          ],
+          "evidence": [
+            "cli:auth/logout:parameters",
+            "logout:v",
+            "logout:u",
+            "logout:private",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "Error rendering is composed from accepted source contract and related actual auth-list/renderer observations; successful mutation routes are literal.",
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed."
+      ],
+      "route_applicability": "cli:auth/logout:route-applicability"
+    },
+    {
+      "owner": "cli:auth/switch",
+      "declaration_ids": [
+        "cli:auth/switch:param:standalone",
+        "cli:auth/switch:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-auth-parameter-qualification",
+      "parameter_contract": "cli:auth/switch:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Literal v route is bound to endpoint/profile and actual account changes/readbacks.",
+            "Literal u route is bound to endpoint/profile and actual account changes/readbacks.",
+            "Literal private route is bound to endpoint/profile and actual account changes/readbacks."
+          ],
+          "evidence": [
+            "cli:auth/switch:parameters",
+            "authority:rust-m0r1-auth-route-switch-v-qualification",
+            "switch:v",
+            "authority:rust-m0r1-auth-route-switch-u-qualification",
+            "switch:u",
+            "authority:rust-m0r1-auth-route-switch-private-qualification",
+            "switch:private",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Accepted K+related N establishes this handler’s caught stdout renderer/exit1. No literal refused/wrong-password mutation execution or byte-identical auth-list stderr is claimed."
+          ],
+          "evidence": [
+            "cli:auth/switch:parameters",
+            "K+related-N:auth-errors",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Target generation and final fixture process/port/root cleanup have distinct phases; U/V accounts retained outside the selected mutation.",
+            "Target generation and final fixture process/port/root cleanup have distinct phases; U/V accounts retained outside the selected mutation.",
+            "Target generation and final fixture process/port/root cleanup have distinct phases; U/V accounts retained outside the selected mutation."
+          ],
+          "evidence": [
+            "cli:auth/switch:parameters",
+            "switch:v",
+            "switch:u",
+            "switch:private",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "Error rendering is composed from accepted source contract and related actual auth-list/renderer observations; successful mutation routes are literal.",
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed."
+      ],
+      "route_applicability": "cli:auth/switch:route-applicability"
+    },
+    {
+      "owner": "cli:mini",
+      "declaration_ids": [
+        "cli:mini:param:standalone",
+        "cli:mini:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-mini-parameter-qualification",
+      "parameter_contract": "cli:mini:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Historical managed and literal standalone invocations retain phase-specific identities, child observations, state preservation and cleanup."
+          ],
+          "evidence": [
+            "cli:mini:parameters",
+            "mini:historical",
+            "mini:private",
+            "K:connection",
+            "K:owner-parser",
+            "MO-C02",
+            "MO:process-generations",
+            "login:private",
+            "root:test_root_c01",
+            "authority:rust-m0r1-root-tui-d-qualification"
+          ],
+          "composition": [
+            {
+              "mode": "private",
+              "classification": "component-observed, owner-composed",
+              "component_N": [
+                "MO-C02",
+                "MO:process-generations",
+                "login:private"
+              ],
+              "owner_N": [
+                "mini:private"
+              ],
+              "applicability_K": "cli:mini:route-applicability",
+              "limitation": "Literal owner private endpoint is unpublished; component endpoint must not be attributed to owner child."
+            },
+            {
+              "mode": "managed",
+              "classification": "component-observed, owner-composed",
+              "component_N": [
+                "root:test_root_c01",
+                "authority:rust-m0r1-root-tui-d-qualification"
+              ],
+              "owner_N": [
+                "mini:historical"
+              ],
+              "applicability_K": "cli:mini:route-applicability",
+              "limitation": "Mini literal managed PID/generation unavailable. Matching replacement-policy route N is used; identity_stable alone is not credited."
+            }
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Shared connection error contract with related observed refusals/401; per-owner accepted parameter evidence controls parsing/rendering. No new literal error capture for this owner."
+          ],
+          "evidence": [
+            "cli:mini:parameters",
+            "K:connection",
+            "K+related-N:auth-errors",
+            "K:owner-parser"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Historical managed and literal standalone invocations retain phase-specific identities, child observations, state preservation and cleanup."
+          ],
+          "evidence": [
+            "cli:mini:parameters",
+            "mini:historical",
+            "mini:private",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "Private child lifecycle is lease/process evidence; support-service port/PID must not be attributed to it.",
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed.",
+        "Component observed endpoint/auth/identity is composed through matching K route applicability; no unpublished literal owner endpoint or mini managed generation is invented."
+      ],
+      "route_applicability": "cli:mini:route-applicability"
+    },
+    {
+      "owner": "cli:models",
+      "declaration_ids": [
+        "cli:models:param:standalone",
+        "cli:models:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-readonly-qualification",
+      "parameter_contract": "cli:models:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Omitted selects V; explicit false and negated standalone select U proxy; true standalone selects its own observed child/listener.",
+            "Successful health/selection is distinct from the earlier MODELS standalone functional failure, still owned by M6.12."
+          ],
+          "evidence": [
+            "cli:models:parameters",
+            "MO-C01",
+            "MO-C02",
+            "MO-C03",
+            "MO-C04",
+            "MO:server-identities",
+            "MO:process-generations",
+            "models:functional-counterexample",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Exact empty URL/missing value/401 captures have separate argv, channels and exits. Conflict follows this owner contract; no invented AU-C07."
+          ],
+          "evidence": [
+            "cli:models:parameters",
+            "MO-C05",
+            "MO-C06",
+            "CON-MO-401",
+            "K+related-N:auth-errors",
+            "K:owner-parser",
+            "MO-C07",
+            "K:connection"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Clients end/reap; private child is observed nonrunning; managed U/V remain live in immediate after snapshots and end only in fixture teardown."
+          ],
+          "evidence": [
+            "cli:models:parameters",
+            "MO-C01",
+            "MO-C02",
+            "MO-C03",
+            "MO:process-generations",
+            "MO:server-identities",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed."
+      ],
+      "route_applicability": "cli:models:route-applicability"
+    },
+    {
+      "owner": "cli:reload",
+      "declaration_ids": [
+        "cli:reload:param:standalone",
+        "cli:reload:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-readonly-qualification",
+      "parameter_contract": "cli:reload:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Omitted selects V; explicit false and negated standalone select U proxy; true standalone selects its own observed child/listener."
+          ],
+          "evidence": [
+            "cli:reload:parameters",
+            "RE-C01",
+            "RE-C02",
+            "RE-C03",
+            "RE-C04",
+            "RE:server-identities",
+            "RE:process-generations",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Exact empty URL/missing value/401 captures have separate argv, channels and exits. Conflict follows this owner contract; no invented AU-C07."
+          ],
+          "evidence": [
+            "cli:reload:parameters",
+            "RE-C05",
+            "RE-C06",
+            "CON-RE-401",
+            "K+related-N:auth-errors",
+            "K:owner-parser",
+            "RE-C07",
+            "K:connection"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Clients end/reap; private child is observed nonrunning; managed U/V remain live in immediate after snapshots and end only in fixture teardown."
+          ],
+          "evidence": [
+            "cli:reload:parameters",
+            "RE-C01",
+            "RE-C02",
+            "RE-C03",
+            "RE:process-generations",
+            "RE:server-identities",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed."
+      ],
+      "route_applicability": "cli:reload:route-applicability"
+    },
+    {
+      "owner": "cli:run",
+      "declaration_ids": [
+        "cli:run:param:standalone",
+        "cli:run:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-run-parameter-qualification",
+      "parameter_contract": "cli:run:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Historical managed and literal standalone invocations retain phase-specific identities, child observations, state preservation and cleanup."
+          ],
+          "evidence": [
+            "cli:run:parameters",
+            "run:historical",
+            "run:private",
+            "K:connection",
+            "K:owner-parser",
+            "MO-C02",
+            "MO:process-generations",
+            "login:private",
+            "MO-C01",
+            "MO:server-identities"
+          ],
+          "composition": [
+            {
+              "mode": "private",
+              "classification": "component-observed, owner-composed",
+              "component_N": [
+                "MO-C02",
+                "MO:process-generations",
+                "login:private"
+              ],
+              "owner_N": [
+                "run:private"
+              ],
+              "applicability_K": "cli:run:route-applicability",
+              "limitation": "Literal owner private endpoint is unpublished; component endpoint must not be attributed to owner child."
+            },
+            {
+              "mode": "managed",
+              "classification": "literal historical identity plus shared route",
+              "component_N": [
+                "MO-C01",
+                "MO:server-identities"
+              ],
+              "owner_N": [
+                "run:historical"
+              ],
+              "applicability_K": "cli:run:route-applicability",
+              "limitation": "Mini literal managed PID/generation unavailable. Matching replacement-policy route N is used; identity_stable alone is not credited."
+            }
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Shared connection error contract with related observed refusals/401; per-owner accepted parameter evidence controls parsing/rendering. No new literal error capture for this owner."
+          ],
+          "evidence": [
+            "cli:run:parameters",
+            "K:connection",
+            "K+related-N:auth-errors",
+            "K:owner-parser"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Historical managed and literal standalone invocations retain phase-specific identities, child observations, state preservation and cleanup."
+          ],
+          "evidence": [
+            "cli:run:parameters",
+            "run:historical",
+            "run:private",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "Private child lifecycle is lease/process evidence; support-service port/PID must not be attributed to it.",
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed.",
+        "Component observed endpoint/auth/identity is composed through matching K route applicability; no unpublished literal owner endpoint or mini managed generation is invented."
+      ],
+      "route_applicability": "cli:run:route-applicability"
+    },
+    {
+      "owner": "cli:session/delete",
+      "declaration_ids": [
+        "cli:session/delete:param:standalone",
+        "cli:session/delete:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-session-parameter-qualification",
+      "parameter_contract": "cli:session/delete:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Own historical handler/HTTP evidence plus literal routes where present; export private component composition remains labeled, not an extra execution."
+          ],
+          "evidence": [
+            "cli:session/delete:parameters",
+            "session:historical-delete",
+            "session:cleanup",
+            "K:connection",
+            "session:explicit_delete",
+            "session:private_delete",
+            "session:empty_delete",
+            "K:owner-parser"
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Accepted owner contract and shared connection error behavior; empty required session/file operands are validated before connection, unlike an empty server URL."
+          ],
+          "evidence": [
+            "cli:session/delete:parameters",
+            "K:connection",
+            "K:owner-parser",
+            "K+related-N:auth-errors",
+            "session:empty_delete",
+            "session:empty_filename"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Own historical handler/HTTP evidence plus literal routes where present; export private component composition remains labeled, not an extra execution."
+          ],
+          "evidence": [
+            "cli:session/delete:parameters",
+            "session:historical-delete",
+            "session:cleanup",
+            "K:connection",
+            "session:explicit_delete",
+            "session:private_delete",
+            "session:empty_delete",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed."
+      ],
+      "route_applicability": "cli:session/delete:route-applicability"
+    },
+    {
+      "owner": "cli:session/export",
+      "declaration_ids": [
+        "cli:session/export:param:standalone",
+        "cli:session/export:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-session-parameter-qualification",
+      "parameter_contract": "cli:session/export:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Own historical handler/HTTP evidence plus literal routes where present; export private component composition remains labeled, not an extra execution."
+          ],
+          "evidence": [
+            "cli:session/export:parameters",
+            "session:historical-export",
+            "session:cleanup",
+            "K:connection",
+            "session:private_delete",
+            "session:private_import",
+            "K:owner-parser",
+            "AU-C02",
+            "AU:process-generations",
+            "login:private"
+          ],
+          "composition": [
+            {
+              "mode": "private",
+              "classification": "component-observed, owner-composed",
+              "component_N": [
+                "AU-C02",
+                "AU:process-generations",
+                "login:private"
+              ],
+              "owner_N": [
+                "session:historical-export"
+              ],
+              "applicability_K": "cli:session/export:route-applicability",
+              "limitation": "No literal owner private request/PID is claimed. Own handler evidence and actual private components remain separate."
+            }
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Accepted owner contract and shared connection error behavior; empty required session/file operands are validated before connection, unlike an empty server URL."
+          ],
+          "evidence": [
+            "cli:session/export:parameters",
+            "K:connection",
+            "K:owner-parser",
+            "K+related-N:auth-errors",
+            "session:empty_delete",
+            "session:empty_filename"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Own historical handler/HTTP evidence plus literal routes where present; export private component composition remains labeled, not an extra execution."
+          ],
+          "evidence": [
+            "cli:session/export:parameters",
+            "session:historical-export",
+            "session:cleanup",
+            "K:connection",
+            "session:private_delete",
+            "session:private_import",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "No literal private export target: accepted related components plus source route contract only.",
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed."
+      ],
+      "route_applicability": "cli:session/export:route-applicability"
+    },
+    {
+      "owner": "cli:session/import",
+      "declaration_ids": [
+        "cli:session/import:param:standalone",
+        "cli:session/import:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-session-parameter-qualification",
+      "parameter_contract": "cli:session/import:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Own historical handler/HTTP evidence plus literal routes where present; export private component composition remains labeled, not an extra execution."
+          ],
+          "evidence": [
+            "cli:session/import:parameters",
+            "session:historical-import",
+            "session:cleanup",
+            "K:connection",
+            "session:explicit_import",
+            "session:private_import",
+            "K:owner-parser"
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Accepted owner contract and shared connection error behavior; empty required session/file operands are validated before connection, unlike an empty server URL."
+          ],
+          "evidence": [
+            "cli:session/import:parameters",
+            "K:connection",
+            "K:owner-parser",
+            "K+related-N:auth-errors",
+            "session:empty_delete",
+            "session:empty_filename"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Own historical handler/HTTP evidence plus literal routes where present; export private component composition remains labeled, not an extra execution."
+          ],
+          "evidence": [
+            "cli:session/import:parameters",
+            "session:historical-import",
+            "session:cleanup",
+            "K:connection",
+            "session:explicit_import",
+            "session:private_import",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed."
+      ],
+      "route_applicability": "cli:session/import:route-applicability"
+    },
+    {
+      "owner": "cli:session/list",
+      "declaration_ids": [
+        "cli:session/list:param:standalone",
+        "cli:session/list:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-readonly-qualification",
+      "parameter_contract": "cli:session/list:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Omitted selects V; explicit false and negated standalone select U proxy; true standalone selects its own observed child/listener."
+          ],
+          "evidence": [
+            "cli:session/list:parameters",
+            "SL-C01",
+            "SL-C02",
+            "SL-C03",
+            "SL-C04",
+            "SL:server-identities",
+            "SL:process-generations",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Exact empty URL/missing value/401 captures have separate argv, channels and exits. Conflict follows this owner contract; no invented AU-C07."
+          ],
+          "evidence": [
+            "cli:session/list:parameters",
+            "SL-C05",
+            "SL-C06",
+            "CON-SL-401",
+            "K+related-N:auth-errors",
+            "K:owner-parser",
+            "SL-C07",
+            "K:connection"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Clients end/reap; private child is observed nonrunning; managed U/V remain live in immediate after snapshots and end only in fixture teardown."
+          ],
+          "evidence": [
+            "cli:session/list:parameters",
+            "SL-C01",
+            "SL-C02",
+            "SL-C03",
+            "SL:process-generations",
+            "SL:server-identities",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed."
+      ],
+      "route_applicability": "cli:session/list:route-applicability"
+    },
+    {
+      "owner": "cli:stats",
+      "declaration_ids": [
+        "cli:stats:param:standalone",
+        "cli:stats:param:server"
+      ],
+      "authority": "authority:rust-m0r1-option-readonly-qualification",
+      "parameter_contract": "cli:stats:parameters",
+      "dimensions": {
+        "selection": {
+          "kind": "K+N",
+          "claims": [
+            "Omitted selects V; explicit false and negated standalone select U proxy; true standalone selects its own observed child/listener."
+          ],
+          "evidence": [
+            "cli:stats:parameters",
+            "ST-C01",
+            "ST-C02",
+            "ST-C03",
+            "ST-C04",
+            "ST:server-identities",
+            "ST:process-generations",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        },
+        "auth_errors": {
+          "kind": "K+N",
+          "claims": [
+            "Exact empty URL/missing value/401 captures have separate argv, channels and exits. Conflict follows this owner contract; no invented AU-C07."
+          ],
+          "evidence": [
+            "cli:stats:parameters",
+            "ST-C05",
+            "ST-C06",
+            "CON-ST-401",
+            "K+related-N:auth-errors",
+            "K:owner-parser",
+            "ST-C07",
+            "K:connection"
+          ]
+        },
+        "cleanup": {
+          "kind": "K+N",
+          "claims": [
+            "Clients end/reap; private child is observed nonrunning; managed U/V remain live in immediate after snapshots and end only in fixture teardown."
+          ],
+          "evidence": [
+            "cli:stats:parameters",
+            "ST-C01",
+            "ST-C02",
+            "ST-C03",
+            "ST:process-generations",
+            "ST:server-identities",
+            "K:connection",
+            "K:owner-parser"
+          ]
+        }
+      },
+      "applicable_groups": [
+        "CON-S-EXPLICIT",
+        "CON-S-IMPLICIT",
+        "CON-S-PRIVATE",
+        "CON-S-CONFLICT",
+        "CON-S-PREFIX",
+        "CON-E-UNREACHABLE",
+        "CON-E-AUTH",
+        "CON-E-EMPTY",
+        "CON-L-OWNED",
+        "CON-L-MANAGED",
+        "CON-L-REUSE"
+      ],
+      "limits": [
+        "No Cartesian command×mode×platform matrix, whole-handler acceptance or Rust parity is claimed."
+      ],
+      "route_applicability": "cli:stats:route-applicability"
+    }
+  ],
+  "contrast_contracts": [
+    {
+      "id": "CON-S-EXPLICIT",
+      "expected": "A present explicit URL selects that endpoint/credential; false or canonical negation does not enable private mode.",
+      "kind": "K+N, with per-witness classification",
+      "evidence": [
+        "MO-C03",
+        "MO-C04",
+        "MO:server-identities",
+        "RE-C03",
+        "RE-C04",
+        "RE:server-identities",
+        "SL-C03",
+        "SL-C04",
+        "SL:server-identities",
+        "AU-C03",
+        "AU-C04",
+        "AU:server-identities",
+        "ST-C03",
+        "ST-C04",
+        "ST:server-identities",
+        "login:u",
+        "authority:rust-m0r1-auth-route-login-u-qualification",
+        "logout:u",
+        "authority:rust-m0r1-auth-route-logout-u-qualification",
+        "switch:u",
+        "authority:rust-m0r1-auth-route-switch-u-qualification",
+        "root:test_a01",
+        "authority:rust-m0r1-root-tui-a-qualification",
+        "root:test_root_c01",
+        "authority:rust-m0r1-root-tui-d-qualification",
+        "session:explicit_delete",
+        "session:cleanup",
+        "session:explicit_import"
+      ],
+      "input_rule": "Exact input IDs/argv are in referenced witness selections; derived cases are labeled K/related N.",
+      "limits": "Only recorded fixture/version/phases. These eleven groups are documentary contrasts, not eleven new executions."
+    },
+    {
+      "id": "CON-S-IMPLICIT",
+      "expected": "Omitted server with standalone false uses managed discovery/ensure; verify actual identity, not only a default declaration.",
+      "kind": "K+N, with per-witness classification",
+      "evidence": [
+        "MO-C01",
+        "MO:server-identities",
+        "RE-C01",
+        "RE:server-identities",
+        "SL-C01",
+        "SL:server-identities",
+        "AU-C01",
+        "AU:server-identities",
+        "ST-C01",
+        "ST:server-identities",
+        "login:v",
+        "authority:rust-m0r1-auth-route-login-v-qualification",
+        "logout:v",
+        "authority:rust-m0r1-auth-route-logout-v-qualification",
+        "switch:v",
+        "authority:rust-m0r1-auth-route-switch-v-qualification",
+        "root:test_b01_b02",
+        "authority:rust-m0r1-root-tui-b-qualification",
+        "root:test_root_c01",
+        "authority:rust-m0r1-root-tui-d-qualification",
+        "run:historical",
+        "mini:historical",
+        "session:historical-delete",
+        "session:historical-export",
+        "session:historical-import"
+      ],
+      "input_rule": "Exact input IDs/argv are in referenced witness selections; derived cases are labeled K/related N.",
+      "limits": "Only recorded fixture/version/phases. These eleven groups are documentary contrasts, not eleven new executions."
+    },
+    {
+      "id": "CON-S-PRIVATE",
+      "expected": "Standalone true starts an owned private server; distinguish actual target from later support readback. API/export private evidence is explicitly composed.",
+      "kind": "K+N, with per-witness classification",
+      "evidence": [
+        "MO-C02",
+        "MO:process-generations",
+        "RE-C02",
+        "RE:process-generations",
+        "SL-C02",
+        "SL:process-generations",
+        "AU-C02",
+        "AU:process-generations",
+        "ST-C02",
+        "ST:process-generations",
+        "login:private",
+        "authority:rust-m0r1-auth-route-login-private-qualification",
+        "logout:private",
+        "authority:rust-m0r1-auth-route-logout-private-qualification",
+        "switch:private",
+        "authority:rust-m0r1-auth-route-switch-private-qualification",
+        "root:test_root_d01_d02",
+        "authority:rust-m0r1-root-tui-d-qualification",
+        "run:private",
+        "mini:private",
+        "session:private_delete",
+        "session:cleanup",
+        "session:private_import"
+      ],
+      "input_rule": "Exact input IDs/argv are in referenced witness selections; derived cases are labeled K/related N.",
+      "limits": "Only recorded fixture/version/phases. These eleven groups are documentary contrasts, not eleven new executions."
+    },
+    {
+      "id": "CON-S-CONFLICT",
+      "expected": "Present server plus true standalone is rejected, separately from bad URL, before selecting a route; owner renderer retained.",
+      "kind": "K+N, with per-witness classification",
+      "evidence": [
+        "K:owner-parser",
+        "K:connection",
+        "MO-C07",
+        "RE-C07",
+        "SL-C07",
+        "ST-C07",
+        "root:test_a05",
+        "authority:rust-m0r1-root-tui-a-qualification",
+        "cli:api:parameters",
+        "cli:auth/list:parameters",
+        "cli:auth/login:parameters",
+        "cli:auth/logout:parameters",
+        "cli:auth/switch:parameters",
+        "cli:mini:parameters",
+        "cli:models:parameters",
+        "cli:reload:parameters",
+        "cli:run:parameters",
+        "cli:session/delete:parameters",
+        "cli:session/export:parameters",
+        "cli:session/import:parameters",
+        "cli:session/list:parameters",
+        "cli:stats:parameters"
+      ],
+      "input_rule": "Exact input IDs/argv are in referenced witness selections; derived cases are labeled K/related N.",
+      "limits": "Only recorded fixture/version/phases. These eleven groups are documentary contrasts, not eleven new executions."
+    },
+    {
+      "id": "CON-S-PREFIX",
+      "expected": "Root local server/standalone before a selected child is not inherited. Root with no child legitimately owns these options. Rejection does not prove global network inactivity.",
+      "kind": "K+N, with per-witness classification",
+      "evidence": [
+        "K:owner-parser",
+        "K:connection",
+        "MO-C08",
+        "RE-C08",
+        "SL-C08",
+        "AU-C08",
+        "ST-C08",
+        "cli:api:parameters",
+        "cli:auth/list:parameters",
+        "cli:auth/login:parameters",
+        "cli:auth/logout:parameters",
+        "cli:auth/switch:parameters",
+        "cli:mini:parameters",
+        "cli:models:parameters",
+        "cli:reload:parameters",
+        "cli:run:parameters",
+        "cli:session/delete:parameters",
+        "cli:session/export:parameters",
+        "cli:session/import:parameters",
+        "cli:session/list:parameters",
+        "cli:stats:parameters"
+      ],
+      "input_rule": "Exact input IDs/argv are in referenced witness selections; derived cases are labeled K/related N.",
+      "limits": "Only recorded fixture/version/phases. These eleven groups are documentary contrasts, not eleven new executions."
+    },
+    {
+      "id": "CON-E-UNREACHABLE",
+      "expected": "Refused/unreachable transport is distinct from HTTP401 and missing CLI values; exact observed refusal endpoint differs from source-defined unexecuted fixture ports.",
+      "kind": "K+N, with per-witness classification",
+      "evidence": [
+        "K+related-N:auth-errors",
+        "root:test_e03",
+        "authority:rust-m0r1-root-tui-e-qualification"
+      ],
+      "input_rule": "Exact input IDs/argv are in referenced witness selections; derived cases are labeled K/related N.",
+      "limits": "Only recorded fixture/version/phases. These eleven groups are documentary contrasts, not eleven new executions."
+    },
+    {
+      "id": "CON-E-AUTH",
+      "expected": "Record actual credential witness and HTTP401 separately from CLI diagnostic. Empty nonJSON401 can render incompatible V2 health, not password-specific text.",
+      "kind": "K+N, with per-witness classification",
+      "evidence": [
+        "K+related-N:auth-errors",
+        "CON-MO-401",
+        "CON-RE-401",
+        "CON-SL-401",
+        "CON-AU-401",
+        "CON-ST-401",
+        "root:test_e01",
+        "authority:rust-m0r1-root-tui-e-qualification",
+        "root:test_e02"
+      ],
+      "input_rule": "Exact input IDs/argv are in referenced witness selections; derived cases are labeled K/related N.",
+      "limits": "Only recorded fixture/version/phases. These eleven groups are documentary contrasts, not eleven new executions."
+    },
+    {
+      "id": "CON-E-EMPTY",
+      "expected": "Empty server is explicit invalid URL, not managed fallback. Missing server token is a CLI error; empty required session/file operand has its own earlier validation.",
+      "kind": "K+N, with per-witness classification",
+      "evidence": [
+        "K+related-N:auth-errors",
+        "K:owner-parser",
+        "K:connection",
+        "MO-C05",
+        "MO-C06",
+        "RE-C05",
+        "RE-C06",
+        "SL-C05",
+        "SL-C06",
+        "AU-C05",
+        "AU-C06",
+        "ST-C05",
+        "ST-C06",
+        "session:empty_delete",
+        "session:cleanup",
+        "session:empty_filename"
+      ],
+      "input_rule": "Exact input IDs/argv are in referenced witness selections; derived cases are labeled K/related N.",
+      "limits": "Only recorded fixture/version/phases. These eleven groups are documentary contrasts, not eleven new executions."
+    },
+    {
+      "id": "CON-L-OWNED",
+      "expected": "Actual private child/lease observations and caller result are separate; unknown exact wait status remains unknown. Fixture teardown is a later phase.",
+      "kind": "K+N, with per-witness classification",
+      "evidence": [
+        "MO-C02",
+        "MO:process-generations",
+        "RE-C02",
+        "RE:process-generations",
+        "SL-C02",
+        "SL:process-generations",
+        "AU-C02",
+        "AU:process-generations",
+        "ST-C02",
+        "ST:process-generations",
+        "login:private",
+        "authority:rust-m0r1-auth-route-login-private-qualification",
+        "logout:private",
+        "authority:rust-m0r1-auth-route-logout-private-qualification",
+        "switch:private",
+        "authority:rust-m0r1-auth-route-switch-private-qualification",
+        "root:test_root_d01_d02",
+        "authority:rust-m0r1-root-tui-d-qualification",
+        "run:private",
+        "mini:private",
+        "session:private_delete",
+        "session:cleanup",
+        "session:private_import"
+      ],
+      "input_rule": "Exact input IDs/argv are in referenced witness selections; derived cases are labeled K/related N.",
+      "limits": "Only recorded fixture/version/phases. These eleven groups are documentary contrasts, not eleven new executions."
+    },
+    {
+      "id": "CON-L-MANAGED",
+      "expected": "Client completion retains a pre-existing managed service when observed; service public stop/fixture teardown are separate operations.",
+      "kind": "K+N, with per-witness classification",
+      "evidence": [
+        "MO-C01",
+        "MO:server-identities",
+        "RE-C01",
+        "RE:server-identities",
+        "SL-C01",
+        "SL:server-identities",
+        "AU-C01",
+        "AU:server-identities",
+        "ST-C01",
+        "ST:server-identities",
+        "login:v",
+        "authority:rust-m0r1-auth-route-login-v-qualification",
+        "logout:v",
+        "authority:rust-m0r1-auth-route-logout-v-qualification",
+        "switch:v",
+        "authority:rust-m0r1-auth-route-switch-v-qualification",
+        "root:test_b01_b02",
+        "authority:rust-m0r1-root-tui-b-qualification",
+        "root:test_root_c01",
+        "authority:rust-m0r1-root-tui-d-qualification",
+        "run:historical",
+        "mini:historical",
+        "session:historical-delete",
+        "session:historical-export",
+        "session:historical-import"
+      ],
+      "input_rule": "Exact input IDs/argv are in referenced witness selections; derived cases are labeled K/related N.",
+      "limits": "Only recorded fixture/version/phases. These eleven groups are documentary contrasts, not eleven new executions."
+    },
+    {
+      "id": "CON-L-REUSE",
+      "expected": "Identity/account/data retained across relevant operations; do not substitute a new generation or final fixture cleanup for reuse evidence.",
+      "kind": "K+N, with per-witness classification",
+      "evidence": [
+        "MO-C01",
+        "MO:server-identities",
+        "RE-C01",
+        "RE:server-identities",
+        "SL-C01",
+        "SL:server-identities",
+        "AU-C01",
+        "AU:server-identities",
+        "ST-C01",
+        "ST:server-identities",
+        "login:u",
+        "authority:rust-m0r1-auth-route-login-u-qualification",
+        "logout:u",
+        "authority:rust-m0r1-auth-route-logout-u-qualification",
+        "switch:u",
+        "authority:rust-m0r1-auth-route-switch-u-qualification",
+        "root:test_a01",
+        "authority:rust-m0r1-root-tui-a-qualification",
+        "root:test_b01_b02",
+        "authority:rust-m0r1-root-tui-b-qualification",
+        "root:test_root_d01_d02",
+        "authority:rust-m0r1-root-tui-d-qualification",
+        "run:historical",
+        "mini:historical",
+        "session:historical-delete",
+        "session:historical-export",
+        "session:historical-import"
+      ],
+      "input_rule": "Exact input IDs/argv are in referenced witness selections; derived cases are labeled K/related N.",
+      "limits": "Only recorded fixture/version/phases. These eleven groups are documentary contrasts, not eleven new executions."
+    }
+  ],
+  "route_applicability": [
+    {
+      "id": "cli:$:route-applicability",
+      "kind": "K only",
+      "owner": "cli:$",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=replace.",
+      "mismatch_policy": "replace",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/default.ts",
+          "sha256": "ad2ea30217956cdec6398c6e1732c9093a600f176e95a4e450e228fd67628aa8",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:api:route-applicability",
+      "kind": "K only",
+      "owner": "cli:api",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=ignore.",
+      "mismatch_policy": "ignore",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/api.ts",
+          "sha256": "3519c365a818debf7fc95dd39a1b92f74fe885004b3edc5fd7cf0411d74e8141",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:auth/list:route-applicability",
+      "kind": "K only",
+      "owner": "cli:auth/list",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=ignore.",
+      "mismatch_policy": "ignore",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/list.ts",
+          "sha256": "03f045603ef86ae8bfb993c3be0369fb07bef56d1c294010870d7ae258dac25e",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/shared.ts",
+          "sha256": "aae33650526ac8b2442f99a7a3fb2eeb9c06da3a945fb3122cf545d90b6cf064",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:auth/login:route-applicability",
+      "kind": "K only",
+      "owner": "cli:auth/login",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=ignore.",
+      "mismatch_policy": "ignore",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/login.ts",
+          "sha256": "2ea8b51eb7057c862cef55b10fe0e76f2dc6dfc477c06fc0bccf8626d726b95b",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/shared.ts",
+          "sha256": "aae33650526ac8b2442f99a7a3fb2eeb9c06da3a945fb3122cf545d90b6cf064",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:auth/logout:route-applicability",
+      "kind": "K only",
+      "owner": "cli:auth/logout",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=ignore.",
+      "mismatch_policy": "ignore",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/logout.ts",
+          "sha256": "2e98e96f288a31c49353fb031d5f36b5273b11e3a08912defd3efd8cdec58e6e",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/shared.ts",
+          "sha256": "aae33650526ac8b2442f99a7a3fb2eeb9c06da3a945fb3122cf545d90b6cf064",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:auth/switch:route-applicability",
+      "kind": "K only",
+      "owner": "cli:auth/switch",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=ignore.",
+      "mismatch_policy": "ignore",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/switch.ts",
+          "sha256": "c5d66400471f6e3385554454a737412b876e817b35bd314879c0b2a9f9fdf475",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/auth/shared.ts",
+          "sha256": "aae33650526ac8b2442f99a7a3fb2eeb9c06da3a945fb3122cf545d90b6cf064",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:mini:route-applicability",
+      "kind": "K only",
+      "owner": "cli:mini",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=replace.",
+      "mismatch_policy": "replace",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/mini.ts",
+          "sha256": "de866d29cd6cf76190a4236fb199e346e5a157ae4b6f6330e1078f648805781e",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:models:route-applicability",
+      "kind": "K only",
+      "owner": "cli:models",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=ignore.",
+      "mismatch_policy": "ignore",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/models.ts",
+          "sha256": "1ff0d05430bccace7854677511f29f2e1443466fa071caa0b0ae6b0ead7ae697",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:reload:route-applicability",
+      "kind": "K only",
+      "owner": "cli:reload",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=ignore.",
+      "mismatch_policy": "ignore",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/reload.ts",
+          "sha256": "c4c81ccff707d148af0d972af879be4578bb8d132fb5d2c2715bb517bd8f5196",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:run:route-applicability",
+      "kind": "K only",
+      "owner": "cli:run",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=ignore.",
+      "mismatch_policy": "ignore",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/run.ts",
+          "sha256": "1ae759254ffd7de58153fbe9336a2ff9fb46757cdbd86220b17524b78470112c",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:session/delete:route-applicability",
+      "kind": "K only",
+      "owner": "cli:session/delete",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=ignore.",
+      "mismatch_policy": "ignore",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/session/delete.ts",
+          "sha256": "b7df99581d03cd59c17c94124654aaede8fb6ebd1410b3d8b9cc4c00d98a5816",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:session/export:route-applicability",
+      "kind": "K only",
+      "owner": "cli:session/export",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=ignore.",
+      "mismatch_policy": "ignore",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/session/export.ts",
+          "sha256": "d26111f138c87a1b42c29166e26374e7d5fdc8d486d40ebfca453008b43eed83",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:session/import:route-applicability",
+      "kind": "K only",
+      "owner": "cli:session/import",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=ignore.",
+      "mismatch_policy": "ignore",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/session/import.ts",
+          "sha256": "85efea7895832852186ef9fce6476580e9898eeb3de4da9666e7868b4b0b9450",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:session/list:route-applicability",
+      "kind": "K only",
+      "owner": "cli:session/list",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=ignore.",
+      "mismatch_policy": "ignore",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/session/list.ts",
+          "sha256": "538aefe229627a5a20bbb7564169e6e46c81b0e28d5480cc28b447544ceb1a1c",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    },
+    {
+      "id": "cli:stats:route-applicability",
+      "kind": "K only",
+      "owner": "cli:stats",
+      "explicit": "Present server uses explicit endpoint and Env.password; standalone true plus present server conflicts.",
+      "private": "standalone true with omitted server delegates to the same Standalone.start ownership lease; private credential overrides inherited OPENCODE_PASSWORD.",
+      "managed": "Omitted server/false standalone delegates to resolveManaged with mismatch=ignore.",
+      "mismatch_policy": "ignore",
+      "downstream": "Resolved endpoint/headers are passed to the owner client/executor without selecting a different server.",
+      "configuration": "Fixture-specific cwd/config/env and data remain those in literal owner evidence. Only shared route rules and matching mismatch branches compose, not process IDs, ports or account contents across fixtures.",
+      "source_bindings": [
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/stats.ts",
+          "sha256": "c1a93398a5a56d27779342e13551bf5281bdb3ae505885d2acce5cf28d170d8c",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/server-connection.ts",
+          "sha256": "cca1a3679d28168e1bec35af8d177cd4854a1e1d54dd9abb2e975cf336a944b5",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/cli/src/services/standalone.ts",
+          "sha256": "05b425f5b096770f9aa9c0fea938ce91e7ffdd368f19b3d6440a592dec3113ca",
+          "anchor": "handler resolve/createClient → ServerConnection.resolve; private Standalone.start; managed resolveManaged"
+        }
+      ]
+    }
+  ],
+  "shared_contracts": [
+    "K:owner-parser",
+    "K:connection",
+    "K+related-N:auth-errors"
+  ],
+  "accepted_authorities": [
+    "authority:rust-m0r1-option-tui-parameter-qualification",
+    "authority:rust-m0r1-option-api-parameter-qualification",
+    "authority:rust-m0r1-option-readonly-qualification",
+    "authority:rust-m0r1-option-auth-parameter-qualification",
+    "authority:rust-m0r1-option-mini-parameter-qualification",
+    "authority:rust-m0r1-option-run-parameter-qualification",
+    "authority:rust-m0r1-option-session-parameter-qualification",
+    "authority:rust-m0r1-option-rules-profile-qualification",
+    "authority:rust-m0r1-option-auth-mcp-parameter-closeout",
+    "authority:rust-m0r1-auth-route-login-v-qualification",
+    "authority:rust-m0r1-auth-route-login-u-qualification",
+    "authority:rust-m0r1-auth-route-login-private-qualification",
+    "authority:rust-m0r1-auth-route-logout-v-qualification",
+    "authority:rust-m0r1-auth-route-logout-u-qualification",
+    "authority:rust-m0r1-auth-route-logout-private-qualification",
+    "authority:rust-m0r1-auth-route-switch-v-qualification",
+    "authority:rust-m0r1-auth-route-switch-u-qualification",
+    "authority:rust-m0r1-auth-route-switch-private-qualification",
+    "authority:rust-m0r1-root-tui-a-qualification",
+    "authority:rust-m0r1-root-tui-b-qualification",
+    "authority:rust-m0r1-root-tui-d-qualification",
+    "authority:rust-m0r1-root-tui-e-qualification"
+  ],
+  "new_application_calls": 0,
+  "scope": "15 existing owners /30 accepted declarations /3 dimensions /11 finite documentary contrasts; source K is not literal runtime N.",
+  "limits": [
+    "Process sampling is nonexhaustive; exact unrecorded child wait status stays unknown.",
+    "Functional MODELS standalone/RUN JSON/FILE/FAILURE and root managed prompt failures remain recorded.",
+    "Private API/export and per-owner error equivalents are composed, never invented literal executions.",
+    "Framework filtering, platform parity, Rust behavior and entire commands remain outside this profile."
+  ],
+  "promotion_if_accepted": {
+    "only_case": "profile:connections",
+    "before": [
+      967,
+      2,
+      969
+    ],
+    "after": [
+      968,
+      1,
+      969
+    ],
+    "remaining_case": "profile:platforms",
+    "m0": "28/65",
+    "parent": "M0.29 partial until r07/r08"
+  }
+}
