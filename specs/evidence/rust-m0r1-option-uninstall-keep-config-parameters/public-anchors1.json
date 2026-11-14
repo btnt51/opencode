@@ -1,0 +1,143 @@
+{
+  "task": "M0.29.r04.uninstall-keep-config-parameters",
+  "attempt": 1,
+  "original_record": {
+    "id": "remaining:cli:uninstall:param:keepConfig",
+    "batch": "f",
+    "declaration": {
+      "id": "cli:uninstall:param:keepConfig",
+      "owner": "cli:uninstall",
+      "name": "keep-config",
+      "kind": "flag",
+      "type": "boolean",
+      "aliases": [
+        "c"
+      ],
+      "hidden": false,
+      "default": {
+        "resolution": "literal",
+        "value": false
+      },
+      "choices": [],
+      "cardinality": null
+    }
+  },
+  "variants": [
+    {
+      "id": "remaining:cli:uninstall:param:keepConfig#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-0:omitted",
+          "argv": [
+            "uninstall",
+            "--force"
+          ],
+          "form": "omitted",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:uninstall:param:keepConfig#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-1:valid",
+          "argv": [
+            "uninstall",
+            "--force",
+            "--keep-config"
+          ],
+          "form": "true",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:uninstall:param:keepConfig#variant-2",
+      "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-2:true",
+          "argv": [
+            "uninstall",
+            "--force",
+            "--keep-config"
+          ],
+          "form": "true",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        },
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-2:false",
+          "argv": [
+            "uninstall",
+            "--force",
+            "--keep-config=false"
+          ],
+          "form": "false",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        },
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-2:negated",
+          "argv": [
+            "uninstall",
+            "--force",
+            "--no-keep-config"
+          ],
+          "form": "negated",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:uninstall:param:keepConfig#variant-3",
+      "literal_variant": "declared aliases: c",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-3:alias-c",
+          "argv": [
+            "uninstall",
+            "--force",
+            "-c"
+          ],
+          "form": "true",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        }
+      ]
+    }
+  ],
+  "inventory_identity": {
+    "path": "specs/rust-m0r1-option-def-inventory.json",
+    "sha256": "8767695cd25896152331fe5c2fdf1e5734d274f096eea80cb561e9dde588af1c",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "counts": {
+    "records": 1,
+    "variants": 4,
+    "inputs": 6,
+    "dimensions": 30,
+    "new_Original_calls": 0,
+    "reused_cases": 2
+  },
+  "matrix_before": [
+    960,
+    9,
+    969
+  ],
+  "matrix_proposed": [
+    961,
+    8,
+    969
+  ],
+  "remaining_parameters": 5,
+  "remaining_variants": 19,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "candidate_only": true
+}

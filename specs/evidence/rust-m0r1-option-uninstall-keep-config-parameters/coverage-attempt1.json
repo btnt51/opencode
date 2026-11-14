@@ -1,0 +1,860 @@
+{
+  "task": "M0.29.r04.uninstall-keep-config-parameters",
+  "attempt": 1,
+  "status": "ready_for_review",
+  "counts": {
+    "records": 1,
+    "variants": 4,
+    "inputs": 6,
+    "dimensions": 30,
+    "new_Original_calls": 0,
+    "reused_cases": 2
+  },
+  "case_contracts": [
+    {
+      "input_id": "remaining:cli:uninstall:param:keepConfig#variant-0:omitted",
+      "record_id": "remaining:cli:uninstall:param:keepConfig",
+      "variant_id": "remaining:cli:uninstall:param:keepConfig#variant-0",
+      "argv": [
+        "uninstall",
+        "--force"
+      ],
+      "classification": "K_plus_accepted_literal_C05_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "updater",
+        "documentation",
+        "accepted_C05",
+        "fixture_correspondence",
+        "stdout_templates"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "normalized_template": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Data\n│\n◇  Removed Cache\n│\n◇  Removed Config\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+            "template_pointer": "/stdout_templates/false",
+            "literal_current_argv_observed": true,
+            "joint_true_only_literal_capture": false,
+            "ShellPATH_cleanup_line_transferred": false,
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "expected_private_string_bytes": 0,
+            "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "witness_pointer": "/cases/UNINSTALL-C05/result/stderr_witness"
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "reaped": true,
+            "timed_out": false,
+            "fallback_claimed": false,
+            "result_pointer": "/cases/UNINSTALL-C05/result",
+            "classification": "accepted_C05_with_syntax_equivalence"
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "keepConfig": false,
+            "keepData": false,
+            "dryRun": false,
+            "force": true,
+            "confirmation_required": false,
+            "method": "curl",
+            "platform": "Linux",
+            "compiled_version": "A9.8.7",
+            "negation_is_alias": false,
+            "declared_aliases": [
+              "c"
+            ],
+            "fixture_correspondence_pointer": "/fixture_correspondence"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "config_expected_after": {
+              "appdir_exists": false,
+              "classification": "accepted_C05_Config_deletion_N",
+              "after_pointer": "/cases/UNINSTALL-C05/after/0/xdg-config"
+            },
+            "DataCacheState_expected_after": {
+              "appdirs_absent": true,
+              "actual_component_pointer": "/cases/UNINSTALL-C05/after/0",
+              "scope": "C05actualremoval component;truejointderivedKnotC04Datadeletion"
+            },
+            "binary_and_sentinel_before_pointer": "/cases/UNINSTALL-C05/before/0",
+            "binary_and_sentinel_after_pointer": "/cases/UNINSTALL-C05/after/0",
+            "binary_retained": true,
+            "binary_mode_and_reported_digest_witness_preserved": true,
+            "manual_rm_executed": false,
+            "unrelated_sentinel_preserved": true,
+            "shell_PATH_already_clean": true,
+            "bashrc_preserved": true,
+            "owned_service_shutdown_pointer": "/cases/UNINSTALL-C05/service_shutdown",
+            "readbacks_before_following_CLI": true,
+            "Session_preservation_claimed": false,
+            "joint_effect_classification": "accepted_C05_removal_N_with_syntax_equivalence",
+            "scope": "ConfigretentionfromC04only;Dataremoval/binary/sentinel/servicefromC05,epochsbefore/afterseparate. No globalfilesystem/process/platformclaims."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:uninstall:param:keepConfig#variant-1:valid",
+      "record_id": "remaining:cli:uninstall:param:keepConfig",
+      "variant_id": "remaining:cli:uninstall:param:keepConfig#variant-1",
+      "argv": [
+        "uninstall",
+        "--force",
+        "--keep-config"
+      ],
+      "classification": "K_independent_keep_flags_composition_plus_C04_Config_and_C05_Data_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "updater",
+        "documentation",
+        "accepted_C05",
+        "fixture_correspondence",
+        "stdout_templates",
+        "accepted_C04"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "normalized_template": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode (keeping)\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Data\n│\n◇  Removed Cache\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+            "template_pointer": "/stdout_templates/true",
+            "literal_current_argv_observed": false,
+            "joint_true_only_literal_capture": false,
+            "ShellPATH_cleanup_line_transferred": false,
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "expected_private_string_bytes": 0,
+            "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "witness_pointer": "/cases/UNINSTALL-C05/result/stderr_witness"
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "reaped": true,
+            "timed_out": false,
+            "fallback_claimed": false,
+            "result_pointer": "/cases/UNINSTALL-C05/result",
+            "classification": "K_independent_flag_effects_with_related_natural_completion_N"
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "keepConfig": true,
+            "keepData": false,
+            "dryRun": false,
+            "force": true,
+            "confirmation_required": false,
+            "method": "curl",
+            "platform": "Linux",
+            "compiled_version": "A9.8.7",
+            "negation_is_alias": false,
+            "declared_aliases": [
+              "c"
+            ],
+            "fixture_correspondence_pointer": "/fixture_correspondence"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "config_expected_after": {
+              "appdir_exists": true,
+              "classification": "derived_K_Config_skip_with_related_C04_retention_N",
+              "expected_marker_from_before_pointer": "/cases/UNINSTALL-C05/before/0/xdg-config/marker",
+              "expected_config_from_before_pointer": "/cases/UNINSTALL-C05/before/0/xdg-config/config",
+              "retention_before_pointer": "/cases/UNINSTALL-C04/before/0/xdg-config",
+              "retention_after_pointer": "/cases/UNINSTALL-C04/after/0/xdg-config"
+            },
+            "DataCacheState_expected_after": {
+              "appdirs_absent": true,
+              "actual_component_pointer": "/cases/UNINSTALL-C05/after/0",
+              "scope": "C05actualremoval component;truejointderivedKnotC04Datadeletion"
+            },
+            "binary_and_sentinel_before_pointer": "/cases/UNINSTALL-C05/before/0",
+            "binary_and_sentinel_after_pointer": "/cases/UNINSTALL-C05/after/0",
+            "binary_retained": true,
+            "binary_mode_and_reported_digest_witness_preserved": true,
+            "manual_rm_executed": false,
+            "unrelated_sentinel_preserved": true,
+            "shell_PATH_already_clean": true,
+            "bashrc_preserved": true,
+            "owned_service_shutdown_pointer": "/cases/UNINSTALL-C05/service_shutdown",
+            "readbacks_before_following_CLI": true,
+            "Session_preservation_claimed": false,
+            "joint_effect_classification": "derived_K_independent_components_with_related_N_not_literal",
+            "scope": "ConfigretentionfromC04only;Dataremoval/binary/sentinel/servicefromC05,epochsbefore/afterseparate. No globalfilesystem/process/platformclaims."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:uninstall:param:keepConfig#variant-2:true",
+      "record_id": "remaining:cli:uninstall:param:keepConfig",
+      "variant_id": "remaining:cli:uninstall:param:keepConfig#variant-2",
+      "argv": [
+        "uninstall",
+        "--force",
+        "--keep-config"
+      ],
+      "classification": "K_independent_keep_flags_composition_plus_C04_Config_and_C05_Data_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "updater",
+        "documentation",
+        "accepted_C05",
+        "fixture_correspondence",
+        "stdout_templates",
+        "accepted_C04"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "normalized_template": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode (keeping)\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Data\n│\n◇  Removed Cache\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+            "template_pointer": "/stdout_templates/true",
+            "literal_current_argv_observed": false,
+            "joint_true_only_literal_capture": false,
+            "ShellPATH_cleanup_line_transferred": false,
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "expected_private_string_bytes": 0,
+            "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "witness_pointer": "/cases/UNINSTALL-C05/result/stderr_witness"
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "reaped": true,
+            "timed_out": false,
+            "fallback_claimed": false,
+            "result_pointer": "/cases/UNINSTALL-C05/result",
+            "classification": "K_independent_flag_effects_with_related_natural_completion_N"
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "keepConfig": true,
+            "keepData": false,
+            "dryRun": false,
+            "force": true,
+            "confirmation_required": false,
+            "method": "curl",
+            "platform": "Linux",
+            "compiled_version": "A9.8.7",
+            "negation_is_alias": false,
+            "declared_aliases": [
+              "c"
+            ],
+            "fixture_correspondence_pointer": "/fixture_correspondence"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "config_expected_after": {
+              "appdir_exists": true,
+              "classification": "derived_K_Config_skip_with_related_C04_retention_N",
+              "expected_marker_from_before_pointer": "/cases/UNINSTALL-C05/before/0/xdg-config/marker",
+              "expected_config_from_before_pointer": "/cases/UNINSTALL-C05/before/0/xdg-config/config",
+              "retention_before_pointer": "/cases/UNINSTALL-C04/before/0/xdg-config",
+              "retention_after_pointer": "/cases/UNINSTALL-C04/after/0/xdg-config"
+            },
+            "DataCacheState_expected_after": {
+              "appdirs_absent": true,
+              "actual_component_pointer": "/cases/UNINSTALL-C05/after/0",
+              "scope": "C05actualremoval component;truejointderivedKnotC04Datadeletion"
+            },
+            "binary_and_sentinel_before_pointer": "/cases/UNINSTALL-C05/before/0",
+            "binary_and_sentinel_after_pointer": "/cases/UNINSTALL-C05/after/0",
+            "binary_retained": true,
+            "binary_mode_and_reported_digest_witness_preserved": true,
+            "manual_rm_executed": false,
+            "unrelated_sentinel_preserved": true,
+            "shell_PATH_already_clean": true,
+            "bashrc_preserved": true,
+            "owned_service_shutdown_pointer": "/cases/UNINSTALL-C05/service_shutdown",
+            "readbacks_before_following_CLI": true,
+            "Session_preservation_claimed": false,
+            "joint_effect_classification": "derived_K_independent_components_with_related_N_not_literal",
+            "scope": "ConfigretentionfromC04only;Dataremoval/binary/sentinel/servicefromC05,epochsbefore/afterseparate. No globalfilesystem/process/platformclaims."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:uninstall:param:keepConfig#variant-2:false",
+      "record_id": "remaining:cli:uninstall:param:keepConfig",
+      "variant_id": "remaining:cli:uninstall:param:keepConfig#variant-2",
+      "argv": [
+        "uninstall",
+        "--force",
+        "--keep-config=false"
+      ],
+      "classification": "K_boolean_syntax_equivalence_plus_C05_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "updater",
+        "documentation",
+        "accepted_C05",
+        "fixture_correspondence",
+        "stdout_templates"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "normalized_template": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Data\n│\n◇  Removed Cache\n│\n◇  Removed Config\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+            "template_pointer": "/stdout_templates/false",
+            "literal_current_argv_observed": false,
+            "joint_true_only_literal_capture": false,
+            "ShellPATH_cleanup_line_transferred": false,
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "expected_private_string_bytes": 0,
+            "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "witness_pointer": "/cases/UNINSTALL-C05/result/stderr_witness"
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "reaped": true,
+            "timed_out": false,
+            "fallback_claimed": false,
+            "result_pointer": "/cases/UNINSTALL-C05/result",
+            "classification": "accepted_C05_with_syntax_equivalence"
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "keepConfig": false,
+            "keepData": false,
+            "dryRun": false,
+            "force": true,
+            "confirmation_required": false,
+            "method": "curl",
+            "platform": "Linux",
+            "compiled_version": "A9.8.7",
+            "negation_is_alias": false,
+            "declared_aliases": [
+              "c"
+            ],
+            "fixture_correspondence_pointer": "/fixture_correspondence"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "config_expected_after": {
+              "appdir_exists": false,
+              "classification": "accepted_C05_Config_deletion_N",
+              "after_pointer": "/cases/UNINSTALL-C05/after/0/xdg-config"
+            },
+            "DataCacheState_expected_after": {
+              "appdirs_absent": true,
+              "actual_component_pointer": "/cases/UNINSTALL-C05/after/0",
+              "scope": "C05actualremoval component;truejointderivedKnotC04Datadeletion"
+            },
+            "binary_and_sentinel_before_pointer": "/cases/UNINSTALL-C05/before/0",
+            "binary_and_sentinel_after_pointer": "/cases/UNINSTALL-C05/after/0",
+            "binary_retained": true,
+            "binary_mode_and_reported_digest_witness_preserved": true,
+            "manual_rm_executed": false,
+            "unrelated_sentinel_preserved": true,
+            "shell_PATH_already_clean": true,
+            "bashrc_preserved": true,
+            "owned_service_shutdown_pointer": "/cases/UNINSTALL-C05/service_shutdown",
+            "readbacks_before_following_CLI": true,
+            "Session_preservation_claimed": false,
+            "joint_effect_classification": "accepted_C05_removal_N_with_syntax_equivalence",
+            "scope": "ConfigretentionfromC04only;Dataremoval/binary/sentinel/servicefromC05,epochsbefore/afterseparate. No globalfilesystem/process/platformclaims."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:uninstall:param:keepConfig#variant-2:negated",
+      "record_id": "remaining:cli:uninstall:param:keepConfig",
+      "variant_id": "remaining:cli:uninstall:param:keepConfig#variant-2",
+      "argv": [
+        "uninstall",
+        "--force",
+        "--no-keep-config"
+      ],
+      "classification": "K_boolean_syntax_equivalence_plus_C05_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "updater",
+        "documentation",
+        "accepted_C05",
+        "fixture_correspondence",
+        "stdout_templates"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "normalized_template": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Data\n│\n◇  Removed Cache\n│\n◇  Removed Config\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+            "template_pointer": "/stdout_templates/false",
+            "literal_current_argv_observed": false,
+            "joint_true_only_literal_capture": false,
+            "ShellPATH_cleanup_line_transferred": false,
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "expected_private_string_bytes": 0,
+            "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "witness_pointer": "/cases/UNINSTALL-C05/result/stderr_witness"
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "reaped": true,
+            "timed_out": false,
+            "fallback_claimed": false,
+            "result_pointer": "/cases/UNINSTALL-C05/result",
+            "classification": "accepted_C05_with_syntax_equivalence"
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "keepConfig": false,
+            "keepData": false,
+            "dryRun": false,
+            "force": true,
+            "confirmation_required": false,
+            "method": "curl",
+            "platform": "Linux",
+            "compiled_version": "A9.8.7",
+            "negation_is_alias": false,
+            "declared_aliases": [
+              "c"
+            ],
+            "fixture_correspondence_pointer": "/fixture_correspondence"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "config_expected_after": {
+              "appdir_exists": false,
+              "classification": "accepted_C05_Config_deletion_N",
+              "after_pointer": "/cases/UNINSTALL-C05/after/0/xdg-config"
+            },
+            "DataCacheState_expected_after": {
+              "appdirs_absent": true,
+              "actual_component_pointer": "/cases/UNINSTALL-C05/after/0",
+              "scope": "C05actualremoval component;truejointderivedKnotC04Datadeletion"
+            },
+            "binary_and_sentinel_before_pointer": "/cases/UNINSTALL-C05/before/0",
+            "binary_and_sentinel_after_pointer": "/cases/UNINSTALL-C05/after/0",
+            "binary_retained": true,
+            "binary_mode_and_reported_digest_witness_preserved": true,
+            "manual_rm_executed": false,
+            "unrelated_sentinel_preserved": true,
+            "shell_PATH_already_clean": true,
+            "bashrc_preserved": true,
+            "owned_service_shutdown_pointer": "/cases/UNINSTALL-C05/service_shutdown",
+            "readbacks_before_following_CLI": true,
+            "Session_preservation_claimed": false,
+            "joint_effect_classification": "accepted_C05_removal_N_with_syntax_equivalence",
+            "scope": "ConfigretentionfromC04only;Dataremoval/binary/sentinel/servicefromC05,epochsbefore/afterseparate. No globalfilesystem/process/platformclaims."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:uninstall:param:keepConfig#variant-3:alias-c",
+      "record_id": "remaining:cli:uninstall:param:keepConfig",
+      "variant_id": "remaining:cli:uninstall:param:keepConfig#variant-3",
+      "argv": [
+        "uninstall",
+        "--force",
+        "-c"
+      ],
+      "classification": "K_independent_keep_flags_composition_plus_C04_Config_and_C05_Data_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "updater",
+        "documentation",
+        "accepted_C05",
+        "fixture_correspondence",
+        "stdout_templates",
+        "accepted_C04"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "normalized_template": "┌  Uninstall OpenCode\n│\n●  Installation method: curl\n│\n│  The following global files will be removed (shared by OpenCode versions and channels):\n│\n●    Data: <PROFILE>/xdg-data/opencode\n│\n●    Cache: <PROFILE>/xdg-cache/opencode\n│\n●    Config: <PROFILE>/xdg-config/opencode (keeping)\n│\n●    State: <PROFILE>/xdg-state/opencode\n│\n●    Stop background service and persistent terminals: <PROFILE>/xdg-state/opencode/service.json\n│\n●    Binary (manual removal): <PROFILE>/home/.opencode/bin/opencode\n│\n◇  Background services stopped\n│\n◇  Removed Data\n│\n◇  Removed Cache\n│\n◇  Removed State\n│\n│  To finish removing the binary, run:\n│\n●    rm '<PROFILE>/home/.opencode/bin/opencode'\n│\n└  Done\n\n",
+            "template_pointer": "/stdout_templates/true",
+            "literal_current_argv_observed": false,
+            "joint_true_only_literal_capture": false,
+            "ShellPATH_cleanup_line_transferred": false,
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "expected_private_string_bytes": 0,
+            "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "witness_pointer": "/cases/UNINSTALL-C05/result/stderr_witness"
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "reaped": true,
+            "timed_out": false,
+            "fallback_claimed": false,
+            "result_pointer": "/cases/UNINSTALL-C05/result",
+            "classification": "K_independent_flag_effects_with_related_natural_completion_N"
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "keepConfig": true,
+            "keepData": false,
+            "dryRun": false,
+            "force": true,
+            "confirmation_required": false,
+            "method": "curl",
+            "platform": "Linux",
+            "compiled_version": "A9.8.7",
+            "negation_is_alias": false,
+            "declared_aliases": [
+              "c"
+            ],
+            "fixture_correspondence_pointer": "/fixture_correspondence"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "config_expected_after": {
+              "appdir_exists": true,
+              "classification": "derived_K_Config_skip_with_related_C04_retention_N",
+              "expected_marker_from_before_pointer": "/cases/UNINSTALL-C05/before/0/xdg-config/marker",
+              "expected_config_from_before_pointer": "/cases/UNINSTALL-C05/before/0/xdg-config/config",
+              "retention_before_pointer": "/cases/UNINSTALL-C04/before/0/xdg-config",
+              "retention_after_pointer": "/cases/UNINSTALL-C04/after/0/xdg-config"
+            },
+            "DataCacheState_expected_after": {
+              "appdirs_absent": true,
+              "actual_component_pointer": "/cases/UNINSTALL-C05/after/0",
+              "scope": "C05actualremoval component;truejointderivedKnotC04Datadeletion"
+            },
+            "binary_and_sentinel_before_pointer": "/cases/UNINSTALL-C05/before/0",
+            "binary_and_sentinel_after_pointer": "/cases/UNINSTALL-C05/after/0",
+            "binary_retained": true,
+            "binary_mode_and_reported_digest_witness_preserved": true,
+            "manual_rm_executed": false,
+            "unrelated_sentinel_preserved": true,
+            "shell_PATH_already_clean": true,
+            "bashrc_preserved": true,
+            "owned_service_shutdown_pointer": "/cases/UNINSTALL-C05/service_shutdown",
+            "readbacks_before_following_CLI": true,
+            "Session_preservation_claimed": false,
+            "joint_effect_classification": "derived_K_independent_components_with_related_N_not_literal",
+            "scope": "ConfigretentionfromC04only;Dataremoval/binary/sentinel/servicefromC05,epochsbefore/afterseparate. No globalfilesystem/process/platformclaims."
+          }
+        }
+      },
+      "remaining_gaps": []
+    }
+  ],
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:uninstall:param:keepConfig",
+      "parameter_id": "cli:uninstall:param:keepConfig",
+      "verdict": "proposed_accept",
+      "variants": [
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "input_ids": [
+            "remaining:cli:uninstall:param:keepConfig#variant-0:omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "input_ids": [
+            "remaining:cli:uninstall:param:keepConfig#variant-1:valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "input_ids": [
+            "remaining:cli:uninstall:param:keepConfig#variant-2:true",
+            "remaining:cli:uninstall:param:keepConfig#variant-2:false",
+            "remaining:cli:uninstall:param:keepConfig#variant-2:negated"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3",
+            "/case_contracts/4"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:uninstall:param:keepConfig#variant-3",
+          "literal_variant": "declared aliases: c",
+          "input_ids": [
+            "remaining:cli:uninstall:param:keepConfig#variant-3:alias-c"
+          ],
+          "case_pointers": [
+            "/case_contracts/5"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "evidence_catalog": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "75-100 uninstall booleans keepConfigfalse/aliasc/keepDatafalse/dryRunfalse/force"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Primitive.js",
+      "sha256": "e405f0bc33e7646d7331df43aba1306eb78a8b947661f93416b61f9686411f9b",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "Boolean parsing"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "boolean defaults/aliases"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "canonicalbooleannegation/inlinefalse/baretrue/shortalias"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "showHelp843-853; reject1068-1085"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "InvalidValue rendering 327-336"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "main/exitCode"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/uninstall.ts",
+      "sha256": "1d22a7eed521908454a33797299d65c8bdaec2d3dd71fc52788da866dc6ee570",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "force confirmation bypass;independentConfig/Data keep flags;Cache/State/service/shell/manualbinary effects"
+    },
+    "updater": {
+      "path": "rust/target/v2-baseline/packages/cli/src/services/updater.ts",
+      "sha256": "573d4c9d4d3a26ecd9f4511a2211304552f3cd8c3c5e6d7e270ebd848ecff363",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "170-178,213-214 ownedHOME/.opencode/bin curl method;manualbinary removal"
+    },
+    "documentation": {
+      "path": "rust/target/v2-baseline/packages/web/src/content/docs/cli.mdx",
+      "sha256": "be85062122b551eab4cc24f51545910b874fd98227e4315bd6d8645ef4ab4f2e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "615-630 keep-config/aliasc/force"
+    },
+    "accepted_C04": {
+      "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/historical-public1.json",
+      "sha256": "3bc15de1e591e2d2803bd308a65c791134ec1aea56b2dd5d7a39e7dd7dba5222",
+      "pointer": "/cases/UNINSTALL-C04",
+      "kind": "accepted_Config_retention_N_with_keepData_true"
+    },
+    "accepted_C05": {
+      "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/historical-public1.json",
+      "sha256": "3bc15de1e591e2d2803bd308a65c791134ec1aea56b2dd5d7a39e7dd7dba5222",
+      "pointer": "/cases/UNINSTALL-C05",
+      "kind": "accepted_force_all_dirs_removed_N"
+    },
+    "fixture_correspondence": {
+      "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/historical-public1.json",
+      "sha256": "3bc15de1e591e2d2803bd308a65c791134ec1aea56b2dd5d7a39e7dd7dba5222",
+      "pointer": "/fixture_correspondence",
+      "kind": "K_C05_before_correspondence"
+    },
+    "stdout_templates": {
+      "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/historical-public1.json",
+      "sha256": "3bc15de1e591e2d2803bd308a65c791134ec1aea56b2dd5d7a39e7dd7dba5222",
+      "pointer": "/stdout_templates",
+      "kind": "accepted_false_oracle_and_derived_true_template"
+    }
+  },
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/historical-public1.json",
+    "sha256": "3bc15de1e591e2d2803bd308a65c791134ec1aea56b2dd5d7a39e7dd7dba5222",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-uninstall-keep-config-parameters/attempt-history1.json",
+    "sha256": "c0c76ecc8bae0b8c4fd82a8b1bc861e7a0275b4a9cb6411c9d97c3c52d047051",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "matrix_before": [
+    960,
+    9,
+    969
+  ],
+  "matrix_proposed": [
+    961,
+    8,
+    969
+  ],
+  "remaining_parameters": 5,
+  "remaining_variants": 19,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "limits": [
+    "Trueonlyjointoutcomederivedfromindependentcomponents,notliteralC04/true-onlycapture;keepDatafalse/Sessionnotpreserved.",
+    "C05beforecompiledcurl/Linuxfixturecorrespondence,cleanShellPATH/nosibling;manualrmnotexecuted.",
+    "Nestedstringwitnessesandarray/0pointers retained,norawbytes/digestrecovery or newruntime/globalguarantees."
+  ]
+}
