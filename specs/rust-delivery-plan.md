@@ -1,5 +1,7 @@
 # Порядок завершения Rust migration
 
+[M0.31.r01 принят](rust-m0r1-provider-export-reconciliation-status.md):43provider namespace/value-export mappings; далее M0.31.r02. M0.31 остаётся partial.
+
 **Уточнение анализа Original, 14 ноября:** предметная инструкция записана в каждой
 из 738 строк двух атомарных таблиц (685 M0–M8 и 53 AC/GW/AIR). Родительские пункты
 этого документа наследуют инструкции своих дочерних ID; новые стадии/задачи не
@@ -14,7 +16,7 @@
 126 исходных ID,120 остаточных параметров/391 вариант,121 локальное объявление,
 6 логических globals и оба профиля; проверки PASS/review CLEAR, новых запусков нет.
 Матрица **968 принятых /1 открытая /969** не изменена: открыт platforms/M0.36.
-Текущий результат — **M0.31.r01**, сверка43 Provider exports; [r03 принят](rust-m0r1-combination-reconciliation-status.md); [r02 принят](rust-m0r1-option-reconciliation-status.md); [r01 принят](rust-m0r1-command-reconciliation-status.md). M0.30 и весь M0 открыты;
+Текущий результат — **M0.31.r02**, сверка23 media declarations; [r03 принят](rust-m0r1-combination-reconciliation-status.md); [r02 принят](rust-m0r1-option-reconciliation-status.md); [r01 принят](rust-m0r1-command-reconciliation-status.md). M0.30 и весь M0 открыты;
 платформенная полнота M0.30 зависит от M0.36. Прежние акты/counts сохранены как история.
 
 [Детальный атомарный план](rust-atomic-plan.md) раскрывает все незавершённые
@@ -44,7 +46,7 @@
 атомарный результат до приёмки и коммита. Блокирующую зависимость показывать явно;
 не менять порядок самостоятельно и не объявлять частичный профиль полным этапом.
 
-**Текущая атомарная задача: M0.31.r01 — сверка43 Provider exports M0.02.**
+**Текущая атомарная задача: M0.31.r02 — сверка23 media declarations M0.02.**
 [r03 принят](rust-m0r1-combination-reconciliation-status.md); [r02 принят](rust-m0r1-option-reconciliation-status.md); [r01 принят](rust-m0r1-command-reconciliation-status.md):45 canonical/1alias, конечные memberships и scope.
 [M0.29 принят](rust-m0r1-option-rules-closeout-status.md); весь M0 остаётся открыт.
 [r07 принят](rust-m0r1-option-rule-completeness-status.md):76 записей/250 вариантов/381 вход. Следующий абзац сохраняет checkpoint M0.29.b, не текущие counts.
@@ -104,4 +106,4 @@ M4.07.c3, sandbox и прочие незавершённые пункты ост
 Историческая проверка M0.29.c: входной пакет подготовлен, прогон8/8 PASS; ревью выявило пять пробелов проверяющего кода. По новому правилу сначала сопоставить все вопросы с источниками и выделить необходимый остаток; общий gate подготовки 72 запусков заменён этой сверкой. [Актуальное состояние группы](rust-m0r1-option-auth-mcp-status.md). Принятые M0.29.a/b не переоткрываются.
 
 Текущая зависимость: M0.30.r04 ждёт M0.36; r05 ждёт r04. Следующий исполняемый
-M0.31.r01 использует существующий export inventory; весь M0 остаётся открыт.
+M0.31.r02 использует существующие23 media declarations; весь M0 остаётся открыт.

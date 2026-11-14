@@ -1,7 +1,9 @@
 # Full M0 closure ledger — 2026-11-09
 
+[M0.31.r01 принят](rust-m0r1-provider-export-reconciliation-status.md):43provider namespace/value-export mappings; далее M0.31.r02. M0.31 остаётся partial.
+
 **Current checkpoint, 2026-11-14:** [M0.29 accepted](rust-m0r1-option-rules-closeout-status.md),
-M0 **29/65**, [M0.30.r03 accepted](rust-m0r1-combination-reconciliation-status.md), [M0.30.r02 accepted](rust-m0r1-option-reconciliation-status.md), [M0.30.r01 accepted](rust-m0r1-command-reconciliation-status.md), next M0.31.r01. Matrix968/1/969 unchanged; platforms/M0.36 and full
+M0 **29/65**, [M0.30.r03 accepted](rust-m0r1-combination-reconciliation-status.md), [M0.30.r02 accepted](rust-m0r1-option-reconciliation-status.md), [M0.30.r01 accepted](rust-m0r1-command-reconciliation-status.md), next M0.31.r02. Matrix968/1/969 unchanged; platforms/M0.36 and full
 CLI completeness remain open. Older dated navigation/counts below are retained history;
 this current checkpoint and the main task registry govern execution. Full M0 remains open.
 
@@ -273,4 +275,4 @@ No native Rust auth/full CLI/full M0 or registry promotion; continue remaining
 M0-R1 CLI profiles before new native M2/M3 functionality.
 
 Текущая зависимость: M0.30.r04 ждёт M0.36; r05 ждёт r04. Следующий исполняемый
-M0.31.r01 использует существующий export inventory; весь M0 остаётся открыт.
+M0.31.r02 использует существующие23 media declarations; весь M0 остаётся открыт.
