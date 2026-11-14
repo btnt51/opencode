@@ -1,5 +1,13 @@
 # Детализация атомарных задач M0–M4
 
+**Текущий checkpoint:** приняты четыре [Alibaba placement/API case](rust-m0r2-alibaba-placement-api-status.md):
+missing-location-error, unmapped-region-error, messages-default, responses-default.
+Вместе с четырьмя ранее принятыми случаями это восемь конкретных исходов по исходникам (К).
+M0 — 30/65; родители — 43 принято /58 частично /92 открыто; матрица — 968/1/969.
+M0.32 и семейство provider остаются незавершёнными. Далее — граница Core overlay/settings.
+Предыдущие checkpoints ниже сохранены как история.
+
+
 **Текущий checkpoint:** приняты3 [Alibaba override cases](rust-m0r2-alibaba-config-overrides-status.md):
 explicit-base-url,base-url-over-region,workspace-derived-host — отдельныеatomicIDs/Konly.
 С ранее принятым default-config это4исхода, не всёM032/r01/providerfamily.
@@ -52,6 +60,10 @@ M0.32 частично; M0 **30/65**,193parents **43принято/58части�
 | `M0.32.r01.provider-alibaba.explicit-base-url` | Принято: ALC-BASE, один configured-chat output, Konly | M0.31.r05 | [Карточка/вердикт](rust-m0r2-alibaba-config-overrides-status.md); не весьprovider/r01/M032 |
 | `M0.32.r01.provider-alibaba.base-url-over-region` | Принято: ALC-PRECEDENCE, один configured-chat output, Konly | M0.31.r05 | [Карточка/вердикт](rust-m0r2-alibaba-config-overrides-status.md); не весьprovider/r01/M032 |
 | `M0.32.r01.provider-alibaba.workspace-derived-host` | Принято: ALC-WORKSPACE, один configured-chat output, Konly | M0.31.r05 | [Карточка/вердикт](rust-m0r2-alibaba-config-overrides-status.md); не весьprovider/r01/M032 |
+| `M0.32.r01.provider-alibaba.missing-location-error` | Принято: ALP-MISSING, конкретный исход конфигурации, только К | M0.31.r05 | [Карточка и границы](rust-m0r2-alibaba-placement-api-reference.md); [акт](rust-m0r2-alibaba-placement-api-qualification.json). Новое исследование не требуется для принятого входа; остальные случаи открыты |
+| `M0.32.r01.provider-alibaba.unmapped-region-error` | Принято: ALP-UNMAPPED, конкретный исход конфигурации, только К | M0.31.r05 | [Карточка и границы](rust-m0r2-alibaba-placement-api-reference.md); [акт](rust-m0r2-alibaba-placement-api-qualification.json). Новое исследование не требуется для принятого входа; остальные случаи открыты |
+| `M0.32.r01.provider-alibaba.messages-default` | Принято: ALP-MESSAGES, конкретный исход конфигурации, только К | M0.31.r05 | [Карточка и границы](rust-m0r2-alibaba-placement-api-reference.md); [акт](rust-m0r2-alibaba-placement-api-qualification.json). Новое исследование не требуется для принятого входа; остальные случаи открыты |
+| `M0.32.r01.provider-alibaba.responses-default` | Принято: ALP-RESPONSES, конкретный исход конфигурации, только К | M0.31.r05 | [Карточка и границы](rust-m0r2-alibaba-placement-api-reference.md); [акт](rust-m0r2-alibaba-placement-api-qualification.json). Новое исследование не требуется для принятого входа; остальные случаи открыты |
 | `M0.32.r02` | Credential discovery для одного provider, включая отсутствие credentials. | M0.32.r01 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Credential discovery для одного provider, включая отсутствие credentials.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
 | `M0.32.r03` | Login/token/refresh по одному provider lifecycle. | M0.32.r02 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Login/token/refresh по одному provider lifecycle.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
 | `M0.32.r04` | Logout/removal и последующее состояние. | M0.32.r03 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Logout/removal и последующее состояние.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |

@@ -1,0 +1,340 @@
+{
+  "tasks": [
+    "M0.32.r01.provider-alibaba.missing-location-error",
+    "M0.32.r01.provider-alibaba.unmapped-region-error",
+    "M0.32.r01.provider-alibaba.messages-default",
+    "M0.32.r01.provider-alibaba.responses-default"
+  ],
+  "attempts": {
+    "M0.32.r01.provider-alibaba.missing-location-error": 1,
+    "M0.32.r01.provider-alibaba.unmapped-region-error": 1,
+    "M0.32.r01.provider-alibaba.messages-default": 1,
+    "M0.32.r01.provider-alibaba.responses-default": 1
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "cards": [
+    {
+      "task": "M0.32.r01.provider-alibaba.missing-location-error",
+      "case_id": "ALP-MISSING",
+      "attempt": 1,
+      "input": {
+        "public_expression": "Alibaba.configure({})",
+        "configuration": {},
+        "input_semantics": "untyped_JavaScript_invalid_TypeScript_Config_shape",
+        "other_overrides_supplied": false
+      },
+      "expected_projection": {
+        "kind": "expected_configuration_error",
+        "class_identifier": "ProviderConfigurationError",
+        "_tag": "ProviderConfiguration",
+        "provider": "alibaba",
+        "message": "Alibaba requires region or baseURL"
+      },
+      "evidence_kind": "K_source_contract",
+      "N_observed": false,
+      "shared_evidence": {
+        "default_qualification": {
+          "path": "specs/rust-m0r2-alibaba-default-config-qualification.json",
+          "sha256": "fe528e47a150c81de9ae5bc3887c37a1804447db4ac54bdf549b08ff776b354c",
+          "pointer": ""
+        },
+        "overrides_qualification": {
+          "path": "specs/rust-m0r2-alibaba-config-overrides-qualification.json",
+          "sha256": "773e03aae5e0668ae6f87dab59aa2ddbfc99a93e9c25b870fe3b58081d2d4e4d",
+          "pointer": ""
+        },
+        "neutral_descriptor_and_identity_authority": {
+          "path": "specs/evidence/rust-m0r2-alibaba-default-config/case1.json",
+          "sha256": "5d8cb983d2926206129227953d61c50285452b246e7de7c9d72524f78ea6b296",
+          "pointer": ""
+        },
+        "scope": "Reuseprovider/model/routepropagation+sourceidentitiesonly, notwrongAPIURL/header/compatibilityresults."
+      },
+      "new_proof": [
+        {
+          "claim": "Missingexplicitplacement branch declaresconfigurationerror beforeauth/model/request path.",
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "lines": [
+            85,
+            93
+          ]
+        },
+        {
+          "claim": "Publicexceptionclassidentifier differsfromtagliteral; configurationfailureisnotanobservedCLI/HTTPerror.",
+          "source": "packages/ai/src/schema/errors.ts",
+          "lines": [
+            59,
+            64
+          ]
+        }
+      ],
+      "limits": [
+        "Unexecutedspecimens,Kexpectationsonly; noactualconstruction/throw/stdout/stderr/exit/stack.",
+        "Noenvironment/credential/auth/HTTP/model/catalog/serialization/Corebehaviorqualified.",
+        "Declaredheadercallbacknotinvoked; compatibilityfactormetadataisnotrequestwireevidence.",
+        "Responsesnosuppliedcompatibilityatfactorycall doesnotassertfinalabsence/default."
+      ],
+      "remaining": "Coreoverlay/settings andotheruncoveredconfig/provider/r01cases stayopen"
+    },
+    {
+      "task": "M0.32.r01.provider-alibaba.unmapped-region-error",
+      "case_id": "ALP-UNMAPPED",
+      "attempt": 1,
+      "input": {
+        "public_expression": "Alibaba.configure({\"region\":\"future-region\"})",
+        "configuration": {
+          "region": "future-region"
+        },
+        "input_semantics": "declared_extensible_region_string_valid_type_but_unmapped_placement",
+        "other_overrides_supplied": false
+      },
+      "expected_projection": {
+        "kind": "expected_configuration_error",
+        "class_identifier": "ProviderConfigurationError",
+        "_tag": "ProviderConfiguration",
+        "provider": "alibaba",
+        "message": "Alibaba region future-region requires workspaceID or baseURL"
+      },
+      "evidence_kind": "K_source_contract",
+      "N_observed": false,
+      "shared_evidence": {
+        "default_qualification": {
+          "path": "specs/rust-m0r2-alibaba-default-config-qualification.json",
+          "sha256": "fe528e47a150c81de9ae5bc3887c37a1804447db4ac54bdf549b08ff776b354c",
+          "pointer": ""
+        },
+        "overrides_qualification": {
+          "path": "specs/rust-m0r2-alibaba-config-overrides-qualification.json",
+          "sha256": "773e03aae5e0668ae6f87dab59aa2ddbfc99a93e9c25b870fe3b58081d2d4e4d",
+          "pointer": ""
+        },
+        "neutral_descriptor_and_identity_authority": {
+          "path": "specs/evidence/rust-m0r2-alibaba-default-config/case1.json",
+          "sha256": "5d8cb983d2926206129227953d61c50285452b246e7de7c9d72524f78ea6b296",
+          "pointer": ""
+        },
+        "scope": "Reuseprovider/model/routepropagation+sourceidentitiesonly, notwrongAPIURL/header/compatibilityresults."
+      },
+      "new_proof": [
+        {
+          "claim": "No workspace/baseURL and nohostmapentry forfuture-region selectsplacementerror; string typeitselfacceptsit.",
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "lines": [
+            85,
+            93
+          ]
+        },
+        {
+          "claim": "Publicexceptionclassidentifier differsfromtagliteral; configurationfailureisnotanobservedCLI/HTTPerror.",
+          "source": "packages/ai/src/schema/errors.ts",
+          "lines": [
+            59,
+            64
+          ]
+        }
+      ],
+      "limits": [
+        "Unexecutedspecimens,Kexpectationsonly; noactualconstruction/throw/stdout/stderr/exit/stack.",
+        "Noenvironment/credential/auth/HTTP/model/catalog/serialization/Corebehaviorqualified.",
+        "Declaredheadercallbacknotinvoked; compatibilityfactormetadataisnotrequestwireevidence.",
+        "Responsesnosuppliedcompatibilityatfactorycall doesnotassertfinalabsence/default."
+      ],
+      "remaining": "Coreoverlay/settings andotheruncoveredconfig/provider/r01cases stayopen"
+    },
+    {
+      "task": "M0.32.r01.provider-alibaba.messages-default",
+      "case_id": "ALP-MESSAGES",
+      "attempt": 1,
+      "input": {
+        "public_expression": "Alibaba.configure({\"region\":\"ap-southeast-1\"}).messages(\"qwen3.8-max\")",
+        "configuration": {
+          "region": "ap-southeast-1"
+        },
+        "input_semantics": "typed_direct_configured_method",
+        "other_overrides_supplied": false
+      },
+      "expected_projection": {
+        "kind": "expected_model_descriptor_projection",
+        "provider": "alibaba",
+        "id": "qwen3.8-max",
+        "selected_method": "messages",
+        "route_id": "alibaba-messages",
+        "endpoint": {
+          "baseURL": "https://dashscope-intl.aliyuncs.com/apps/anthropic/v1",
+          "declared_path": "/messages"
+        },
+        "declared_framing": {
+          "symbol": "Framing.sse",
+          "id": "sse",
+          "runtime_observed": false
+        },
+        "declared_route_header_contract": {
+          "result_if_invoked": {
+            "anthropic-version": "2023-06-01"
+          },
+          "invoked_here": false
+        },
+        "model_factory_compatibility_override": {
+          "requireSignature": false
+        }
+      },
+      "evidence_kind": "K_source_contract",
+      "N_observed": false,
+      "shared_evidence": {
+        "default_qualification": {
+          "path": "specs/rust-m0r2-alibaba-default-config-qualification.json",
+          "sha256": "fe528e47a150c81de9ae5bc3887c37a1804447db4ac54bdf549b08ff776b354c",
+          "pointer": ""
+        },
+        "overrides_qualification": {
+          "path": "specs/rust-m0r2-alibaba-config-overrides-qualification.json",
+          "sha256": "773e03aae5e0668ae6f87dab59aa2ddbfc99a93e9c25b870fe3b58081d2d4e4d",
+          "pointer": ""
+        },
+        "neutral_descriptor_and_identity_authority": {
+          "path": "specs/evidence/rust-m0r2-alibaba-default-config/case1.json",
+          "sha256": "5d8cb983d2926206129227953d61c50285452b246e7de7c9d72524f78ea6b296",
+          "pointer": ""
+        },
+        "scope": "Reuseprovider/model/routepropagation+sourceidentitiesonly, notwrongAPIURL/header/compatibilityresults."
+      },
+      "new_proof": [
+        {
+          "claim": "SelectedAPIroute hasownliteralid/path anddeclaredFraming.sse; messagesdeclaresheadercallback while responsesdoesnotinheritit.",
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "lines": [
+            57,
+            65
+          ]
+        },
+        {
+          "claim": "MessagesownsAPIbaseURLfallback+requireSignatureoverride; responsesusescommonbaseURLandpassesonlyid atmodelcall.",
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "lines": [
+            98,
+            105
+          ]
+        },
+        {
+          "claim": "Framing.sse descriptor declaresidsse; no response stream consumed.",
+          "source": "packages/ai/src/route/framing.ts",
+          "lines": [
+            29,
+            29
+          ]
+        }
+      ],
+      "limits": [
+        "Unexecutedspecimens,Kexpectationsonly; noactualconstruction/throw/stdout/stderr/exit/stack.",
+        "Noenvironment/credential/auth/HTTP/model/catalog/serialization/Corebehaviorqualified.",
+        "Declaredheadercallbacknotinvoked; compatibilityfactormetadataisnotrequestwireevidence.",
+        "Responsesnosuppliedcompatibilityatfactorycall doesnotassertfinalabsence/default."
+      ],
+      "remaining": "Coreoverlay/settings andotheruncoveredconfig/provider/r01cases stayopen"
+    },
+    {
+      "task": "M0.32.r01.provider-alibaba.responses-default",
+      "case_id": "ALP-RESPONSES",
+      "attempt": 1,
+      "input": {
+        "public_expression": "Alibaba.configure({\"region\":\"ap-southeast-1\"}).responses(\"qwen3.8-max\")",
+        "configuration": {
+          "region": "ap-southeast-1"
+        },
+        "input_semantics": "typed_direct_configured_method",
+        "other_overrides_supplied": false
+      },
+      "expected_projection": {
+        "kind": "expected_model_descriptor_projection",
+        "provider": "alibaba",
+        "id": "qwen3.8-max",
+        "selected_method": "responses",
+        "route_id": "alibaba-responses",
+        "endpoint": {
+          "baseURL": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+          "declared_path": "/responses"
+        },
+        "declared_framing": {
+          "symbol": "Framing.sse",
+          "id": "sse",
+          "runtime_observed": false
+        },
+        "compatibility_override_supplied_at_factory_call": false
+      },
+      "evidence_kind": "K_source_contract",
+      "N_observed": false,
+      "shared_evidence": {
+        "default_qualification": {
+          "path": "specs/rust-m0r2-alibaba-default-config-qualification.json",
+          "sha256": "fe528e47a150c81de9ae5bc3887c37a1804447db4ac54bdf549b08ff776b354c",
+          "pointer": ""
+        },
+        "overrides_qualification": {
+          "path": "specs/rust-m0r2-alibaba-config-overrides-qualification.json",
+          "sha256": "773e03aae5e0668ae6f87dab59aa2ddbfc99a93e9c25b870fe3b58081d2d4e4d",
+          "pointer": ""
+        },
+        "neutral_descriptor_and_identity_authority": {
+          "path": "specs/evidence/rust-m0r2-alibaba-default-config/case1.json",
+          "sha256": "5d8cb983d2926206129227953d61c50285452b246e7de7c9d72524f78ea6b296",
+          "pointer": ""
+        },
+        "scope": "Reuseprovider/model/routepropagation+sourceidentitiesonly, notwrongAPIURL/header/compatibilityresults."
+      },
+      "new_proof": [
+        {
+          "claim": "SelectedAPIroute hasownliteralid/path anddeclaredFraming.sse; messagesdeclaresheadercallback while responsesdoesnotinheritit.",
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "lines": [
+            66,
+            74
+          ]
+        },
+        {
+          "claim": "MessagesownsAPIbaseURLfallback+requireSignatureoverride; responsesusescommonbaseURLandpassesonlyid atmodelcall.",
+          "source": "packages/ai/src/providers/alibaba.ts",
+          "lines": [
+            98,
+            105
+          ]
+        },
+        {
+          "claim": "Framing.sse descriptor declaresidsse; no response stream consumed.",
+          "source": "packages/ai/src/route/framing.ts",
+          "lines": [
+            29,
+            29
+          ]
+        }
+      ],
+      "limits": [
+        "Unexecutedspecimens,Kexpectationsonly; noactualconstruction/throw/stdout/stderr/exit/stack.",
+        "Noenvironment/credential/auth/HTTP/model/catalog/serialization/Corebehaviorqualified.",
+        "Declaredheadercallbacknotinvoked; compatibilityfactormetadataisnotrequestwireevidence.",
+        "Responsesnosuppliedcompatibilityatfactorycall doesnotassertfinalabsence/default."
+      ],
+      "remaining": "Coreoverlay/settings andotheruncoveredconfig/provider/r01cases stayopen"
+    }
+  ],
+  "shared_added_sources": {
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "76a8e4846146e0b8ae8a7e4955a59317053756a6"
+    },
+    "packages/ai/src/route/framing.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/framing.ts",
+      "sha256": "67b2234dd9a861dbef54c8b007eeaa9acaa5f1927add10dee8b2c0aa972ef290",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob": "ba6721f36d285f490555098c2b0c9a3812bec2d8"
+    }
+  },
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-alibaba.missing-location-error": "pending_QA_review",
+    "M0.32.r01.provider-alibaba.unmapped-region-error": "pending_QA_review",
+    "M0.32.r01.provider-alibaba.messages-default": "pending_QA_review",
+    "M0.32.r01.provider-alibaba.responses-default": "pending_QA_review"
+  }
+}
