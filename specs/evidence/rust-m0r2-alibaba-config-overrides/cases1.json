@@ -1,0 +1,241 @@
+{
+  "tasks": [
+    "M0.32.r01.provider-alibaba.explicit-base-url",
+    "M0.32.r01.provider-alibaba.base-url-over-region",
+    "M0.32.r01.provider-alibaba.workspace-derived-host"
+  ],
+  "attempts": {
+    "M0.32.r01.provider-alibaba.explicit-base-url": 1,
+    "M0.32.r01.provider-alibaba.base-url-over-region": 1,
+    "M0.32.r01.provider-alibaba.workspace-derived-host": 1
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "cards": [
+    {
+      "task": "M0.32.r01.provider-alibaba.explicit-base-url",
+      "case_id": "ALC-BASE",
+      "attempt": 1,
+      "input": {
+        "public_expression": "Alibaba.configure({\"baseURL\":\"https://gateway.example/prefix\"}).model(\"qwen3.8-max\")",
+        "configuration": {
+          "baseURL": "https://gateway.example/prefix"
+        },
+        "model_id": "qwen3.8-max",
+        "surface": "direct AI configured-object.model",
+        "other_overrides_supplied": false
+      },
+      "expected_descriptor": {
+        "provider": "alibaba",
+        "id": "qwen3.8-max",
+        "selected_api": "chat",
+        "route_id": "alibaba-chat",
+        "endpoint": {
+          "baseURL": "https://gateway.example/prefix",
+          "declared_path": "/chat/completions"
+        }
+      },
+      "evidence_kind": "K_source_contract",
+      "N_observed": false,
+      "shared_evidence": {
+        "accepted_default_qualification": {
+          "path": "specs/rust-m0r2-alibaba-default-config-qualification.json",
+          "sha256": "fe528e47a150c81de9ae5bc3887c37a1804447db4ac54bdf549b08ff776b354c",
+          "pointer": ""
+        },
+        "source_identities": {
+          "path": "specs/evidence/rust-m0r2-alibaba-default-config/case1.json",
+          "sha256": "5d8cb983d2926206129227953d61c50285452b246e7de7c9d72524f78ea6b296",
+          "pointer": "/sources"
+        },
+        "common_descriptor_chain": {
+          "path": "specs/evidence/rust-m0r2-alibaba-default-config/case1.json",
+          "sha256": "5d8cb983d2926206129227953d61c50285452b246e7de7c9d72524f78ea6b296",
+          "pointer": "/declaration_chain"
+        },
+        "common_chain_scope": "Placement-neutral model->chat alias, route/provider/path, endpointpatch/modelID andauth/Core/Nlimits only. Defaultregion/baseURL result isNOTinherited."
+      },
+      "branch_proof": {
+        "claim": "A defined completebaseURL skipsregion/hostrequiredguards andis selectedunchanged.",
+        "source": "packages/ai/src/providers/alibaba.ts",
+        "lines": [
+          77,
+          108
+        ],
+        "identity_authority": {
+          "path": "specs/evidence/rust-m0r2-alibaba-default-config/case1.json",
+          "sha256": "5d8cb983d2926206129227953d61c50285452b246e7de7c9d72524f78ea6b296",
+          "pointer": "/sources/packages~1ai~1src~1providers~1alibaba.ts"
+        },
+        "kind": "K",
+        "runtime_observed": false
+      },
+      "limits": [
+        "No Originalconfiguration/model invocation orenvironment/credentialreads/network/install.",
+        "ExplicitURLiscomplete; do not appenddefaultAPIprefix. Precedenceclaimsselectedoutputonly.",
+        "No Nconstruction/auth/HTTP/wire/serialization/catalog/Coreproof. Oneinput/outcome,notallregions/inputs/APIs/providerconfiguration."
+      ],
+      "remaining": [
+        "missing-location-error",
+        "unmapped-region-error",
+        "messages-default",
+        "responses-default",
+        "core-overlay-settings-precedence"
+      ]
+    },
+    {
+      "task": "M0.32.r01.provider-alibaba.base-url-over-region",
+      "case_id": "ALC-PRECEDENCE",
+      "attempt": 1,
+      "input": {
+        "public_expression": "Alibaba.configure({\"baseURL\":\"https://gateway.example/prefix\",\"region\":\"future-region\",\"workspaceID\":\"ignored\"}).model(\"qwen3.8-max\")",
+        "configuration": {
+          "baseURL": "https://gateway.example/prefix",
+          "region": "future-region",
+          "workspaceID": "ignored"
+        },
+        "model_id": "qwen3.8-max",
+        "surface": "direct AI configured-object.model",
+        "other_overrides_supplied": false
+      },
+      "expected_descriptor": {
+        "provider": "alibaba",
+        "id": "qwen3.8-max",
+        "selected_api": "chat",
+        "route_id": "alibaba-chat",
+        "endpoint": {
+          "baseURL": "https://gateway.example/prefix",
+          "declared_path": "/chat/completions"
+        }
+      },
+      "evidence_kind": "K_source_contract",
+      "N_observed": false,
+      "shared_evidence": {
+        "accepted_default_qualification": {
+          "path": "specs/rust-m0r2-alibaba-default-config-qualification.json",
+          "sha256": "fe528e47a150c81de9ae5bc3887c37a1804447db4ac54bdf549b08ff776b354c",
+          "pointer": ""
+        },
+        "source_identities": {
+          "path": "specs/evidence/rust-m0r2-alibaba-default-config/case1.json",
+          "sha256": "5d8cb983d2926206129227953d61c50285452b246e7de7c9d72524f78ea6b296",
+          "pointer": "/sources"
+        },
+        "common_descriptor_chain": {
+          "path": "specs/evidence/rust-m0r2-alibaba-default-config/case1.json",
+          "sha256": "5d8cb983d2926206129227953d61c50285452b246e7de7c9d72524f78ea6b296",
+          "pointer": "/declaration_chain"
+        },
+        "common_chain_scope": "Placement-neutral model->chat alias, route/provider/path, endpointpatch/modelID andauth/Core/Nlimits only. Defaultregion/baseURL result isNOTinherited."
+      },
+      "branch_proof": {
+        "claim": "Workspacehost may becomputed, butdefinedcompletebaseURL isselectedoverit; no claimofnointermediatecomputation.",
+        "source": "packages/ai/src/providers/alibaba.ts",
+        "lines": [
+          77,
+          108
+        ],
+        "identity_authority": {
+          "path": "specs/evidence/rust-m0r2-alibaba-default-config/case1.json",
+          "sha256": "5d8cb983d2926206129227953d61c50285452b246e7de7c9d72524f78ea6b296",
+          "pointer": "/sources/packages~1ai~1src~1providers~1alibaba.ts"
+        },
+        "kind": "K",
+        "runtime_observed": false
+      },
+      "limits": [
+        "No Originalconfiguration/model invocation orenvironment/credentialreads/network/install.",
+        "ExplicitURLiscomplete; do not appenddefaultAPIprefix. Precedenceclaimsselectedoutputonly.",
+        "No Nconstruction/auth/HTTP/wire/serialization/catalog/Coreproof. Oneinput/outcome,notallregions/inputs/APIs/providerconfiguration."
+      ],
+      "remaining": [
+        "missing-location-error",
+        "unmapped-region-error",
+        "messages-default",
+        "responses-default",
+        "core-overlay-settings-precedence"
+      ]
+    },
+    {
+      "task": "M0.32.r01.provider-alibaba.workspace-derived-host",
+      "case_id": "ALC-WORKSPACE",
+      "attempt": 1,
+      "input": {
+        "public_expression": "Alibaba.configure({\"region\":\"eu-central-1\",\"workspaceID\":\"llm-fixture\"}).model(\"qwen3.8-max\")",
+        "configuration": {
+          "region": "eu-central-1",
+          "workspaceID": "llm-fixture"
+        },
+        "model_id": "qwen3.8-max",
+        "surface": "direct AI configured-object.model",
+        "other_overrides_supplied": false
+      },
+      "expected_descriptor": {
+        "provider": "alibaba",
+        "id": "qwen3.8-max",
+        "selected_api": "chat",
+        "route_id": "alibaba-chat",
+        "endpoint": {
+          "baseURL": "https://llm-fixture.eu-central-1.maas.aliyuncs.com/compatible-mode/v1",
+          "declared_path": "/chat/completions"
+        }
+      },
+      "evidence_kind": "K_source_contract",
+      "N_observed": false,
+      "shared_evidence": {
+        "accepted_default_qualification": {
+          "path": "specs/rust-m0r2-alibaba-default-config-qualification.json",
+          "sha256": "fe528e47a150c81de9ae5bc3887c37a1804447db4ac54bdf549b08ff776b354c",
+          "pointer": ""
+        },
+        "source_identities": {
+          "path": "specs/evidence/rust-m0r2-alibaba-default-config/case1.json",
+          "sha256": "5d8cb983d2926206129227953d61c50285452b246e7de7c9d72524f78ea6b296",
+          "pointer": "/sources"
+        },
+        "common_descriptor_chain": {
+          "path": "specs/evidence/rust-m0r2-alibaba-default-config/case1.json",
+          "sha256": "5d8cb983d2926206129227953d61c50285452b246e7de7c9d72524f78ea6b296",
+          "pointer": "/declaration_chain"
+        },
+        "common_chain_scope": "Placement-neutral model->chat alias, route/provider/path, endpointpatch/modelID andauth/Core/Nlimits only. Defaultregion/baseURL result isNOTinherited."
+      },
+      "branch_proof": {
+        "claim": "WithworkspaceID host isworkspace.region.maas.aliyuncs.com; absentbaseURL usescompatible-mode/v1 fallback.",
+        "source": "packages/ai/src/providers/alibaba.ts",
+        "lines": [
+          77,
+          108
+        ],
+        "identity_authority": {
+          "path": "specs/evidence/rust-m0r2-alibaba-default-config/case1.json",
+          "sha256": "5d8cb983d2926206129227953d61c50285452b246e7de7c9d72524f78ea6b296",
+          "pointer": "/sources/packages~1ai~1src~1providers~1alibaba.ts"
+        },
+        "kind": "K",
+        "runtime_observed": false
+      },
+      "limits": [
+        "No Originalconfiguration/model invocation orenvironment/credentialreads/network/install.",
+        "ExplicitURLiscomplete; do not appenddefaultAPIprefix. Precedenceclaimsselectedoutputonly.",
+        "No Nconstruction/auth/HTTP/wire/serialization/catalog/Coreproof. Oneinput/outcome,notallregions/inputs/APIs/providerconfiguration."
+      ],
+      "remaining": [
+        "missing-location-error",
+        "unmapped-region-error",
+        "messages-default",
+        "responses-default",
+        "core-overlay-settings-precedence"
+      ]
+    }
+  ],
+  "shared_setup": {
+    "proof": "All13acceptedsource/test identities unchanged; directconfigured-modelneutral chain reused byhash.",
+    "new_enumeration": false,
+    "new_application_calls": 0
+  },
+  "independent_verdicts": {
+    "M0.32.r01.provider-alibaba.explicit-base-url": "pending_public_QA_review",
+    "M0.32.r01.provider-alibaba.base-url-over-region": "pending_public_QA_review",
+    "M0.32.r01.provider-alibaba.workspace-derived-host": "pending_public_QA_review"
+  }
+}
