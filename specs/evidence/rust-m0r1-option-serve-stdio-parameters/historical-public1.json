@@ -1,0 +1,518 @@
+{
+  "task": "M0.29.r04.serve-stdio-parameters",
+  "attempt": 1,
+  "accepted_serve": {
+    "path": "specs/rust-m0r1-serve-qualification.json",
+    "sha256": "e45d6aa8e19947bf45f07ea078598571a1f97eddd059bdc6bdd914afd458f0bc",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "manifest": {
+    "path": "specs/evidence/rust-m0r1-serve/manifest.json",
+    "sha256": "51985de6d27b7ee8bee6ab8db6e1a84d2610685ef5e41cd32f6fc28c44c9c795",
+    "pointer": "",
+    "kind": "opaque_private_manifest"
+  },
+  "archive": {
+    "path": "specs/evidence/rust-m0r1-serve/public-observations.tar.gz",
+    "sha256": "1908208bedaef03bb2d3d8d5b9a0393875871b49aa0c7625d7326d0d3c8e2a6d",
+    "pointer": "",
+    "kind": "opaque_private_archive"
+  },
+  "archive_member": {
+    "path": "m0r1-serve-v104-r1/public-projections/observations/serve-public-evidence.json",
+    "sha256": "2d9f19e5304e26390d18b19a7b9038b1189360c064356de25299be8a7e77baf6",
+    "bytes": 112284,
+    "kind": "sanitized_archive_member_identity"
+  },
+  "original_private_record": {
+    "path": "rust/target/qualification/m0r1-serve-v104-r1/observations/serve-public-evidence.json",
+    "sha256": "b9b331316439a1ad9b07e8917ccd9acb79da77ff502b914ff5dddf7fbf42a9c2",
+    "pointer": "",
+    "kind": "opaque_private_record_identity"
+  },
+  "modes": {
+    "default": {
+      "archive_pointer": "/serve/processes/0",
+      "argv_suffix": [
+        "serve",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0"
+      ],
+      "pid": 881973,
+      "URL": "http://127.0.0.1:40103",
+      "stdout": {
+        "historical_witness": {
+          "private_bytes": 43,
+          "private_sha256": "e6d051070ea8a1979e0967093b0ff74c7290b4a7c2fc6cd20ca2b063bf25ee0f"
+        },
+        "expected_text": "server listening on http://127.0.0.1:40103\n",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "stderr": {
+        "historical_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "expected_text": "",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "termination": {
+        "exit": 130,
+        "signal": null,
+        "reaped": true,
+        "timed_out": false,
+        "actions": [
+          {
+            "action": "SIGINT",
+            "at_monotonic": 255142.901106305,
+            "result": "sent"
+          }
+        ],
+        "health_ready_monotonic": 255142.868732813,
+        "completed_monotonic": 255143.015322817,
+        "deadline_breached": false,
+        "shutdown_deadline_monotonic": 255152.901106305
+      },
+      "initial_stdin_mode": "open_pipe",
+      "health": {
+        "pid": 881973,
+        "version": "local",
+        "urls": [
+          "http://127.0.0.1:40103"
+        ],
+        "status": 200,
+        "auth_mode": "good",
+        "body_witness": {
+          "private_bytes": 124,
+          "private_sha256": "1e5dbc7b76f830755669d2b946ec57c412f4cdeb1cb3d305d794c62bdb359153",
+          "public_json": {
+            "version": "local",
+            "pid": 881973,
+            "urls": [
+              "http://127.0.0.1:40103"
+            ],
+            "paths": {
+              "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+            }
+          }
+        }
+      },
+      "NoOrigin_HTTP": [
+        {
+          "archive_pointer": "/serve/processes/0/http/0",
+          "url": "http://127.0.0.1:40103/api/info",
+          "method": "GET",
+          "origin": null,
+          "auth_mode": "good",
+          "status": 200,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 124,
+            "private_sha256": "1e5dbc7b76f830755669d2b946ec57c412f4cdeb1cb3d305d794c62bdb359153",
+            "public_json": {
+              "version": "local",
+              "pid": 881973,
+              "urls": [
+                "http://127.0.0.1:40103"
+              ],
+              "paths": {
+                "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+              }
+            }
+          },
+          "headers": {}
+        },
+        {
+          "archive_pointer": "/serve/processes/0/http/1",
+          "url": "http://127.0.0.1:40103/api/info",
+          "method": "GET",
+          "origin": null,
+          "auth_mode": "missing",
+          "status": 401,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 0,
+            "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "headers": {
+            "www-authenticate": "Basic realm=\"Secure Area\""
+          }
+        },
+        {
+          "archive_pointer": "/serve/processes/0/http/2",
+          "url": "http://127.0.0.1:40103/api/info",
+          "method": "GET",
+          "origin": null,
+          "auth_mode": "wrong",
+          "status": 401,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 0,
+            "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "headers": {
+            "www-authenticate": "Basic realm=\"Secure Area\""
+          }
+        },
+        {
+          "archive_pointer": "/serve/processes/0/http/3",
+          "url": "http://127.0.0.1:40103/api/session/active",
+          "method": "GET",
+          "origin": null,
+          "auth_mode": "good",
+          "status": 200,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 11,
+            "private_sha256": "7fb9d166d1a15bce0b9f085f3818946fd9297e4513a4a034a0ceb749292b4c0d",
+            "public_json": {
+              "data": {}
+            }
+          },
+          "headers": {}
+        }
+      ],
+      "historical_extra_CORS": [],
+      "custom_origin_headers_transferred": false,
+      "cleanup": {
+        "helper_complete": true,
+        "helper_errors": [],
+        "descriptor_closes": [
+          {
+            "closed": true,
+            "stream": "stdin"
+          },
+          {
+            "closed": true,
+            "stream": "stdout"
+          },
+          {
+            "closed": true,
+            "stream": "stderr"
+          },
+          {
+            "already_closed": true,
+            "closed": true,
+            "stream": "stdin"
+          },
+          {
+            "already_closed": true,
+            "closed": true,
+            "stream": "stdout"
+          },
+          {
+            "already_closed": true,
+            "closed": true,
+            "stream": "stderr"
+          }
+        ],
+        "listeners": [
+          {
+            "host": "127.0.0.1",
+            "pid": 881973,
+            "port": 40103,
+            "unreachable": true,
+            "unreachable_result": "ConnectionRefusedError",
+            "url": "http://127.0.0.1:40103"
+          }
+        ]
+      },
+      "scope": "Historicalmodefixtureonly,notnewchangedargv/currentPID/port. No custom-originheaders transfer."
+    },
+    "stdio": {
+      "archive_pointer": "/serve/processes/1",
+      "argv_suffix": [
+        "serve",
+        "--stdio",
+        "--hostname",
+        "127.0.0.1",
+        "--port",
+        "0",
+        "--cors",
+        "https://serve-one.invalid",
+        "--cors",
+        "https://serve-two.invalid"
+      ],
+      "pid": 882003,
+      "URL": "http://127.0.0.1:37583",
+      "stdout": {
+        "historical_witness": {
+          "private_bytes": 33,
+          "private_sha256": "2a08d6141715000d6b45e87e10c345e1e250011f875b4b468811a0b5e0620e41"
+        },
+        "expected_text": "{\"url\":\"http://127.0.0.1:37583\"}\n",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "stderr": {
+        "historical_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "expected_text": "",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "termination": {
+        "exit": 0,
+        "signal": null,
+        "reaped": true,
+        "timed_out": false,
+        "actions": [
+          {
+            "action": "stdin_eof",
+            "at_monotonic": 255153.194681393,
+            "result": "sent"
+          }
+        ],
+        "health_ready_monotonic": 255153.112190655,
+        "completed_monotonic": 255153.309042183,
+        "deadline_breached": false,
+        "shutdown_deadline_monotonic": 255163.194681393
+      },
+      "initial_stdin_mode": "open_pipe",
+      "health": {
+        "pid": 882003,
+        "version": "local",
+        "urls": [
+          "http://127.0.0.1:37583"
+        ],
+        "status": 200,
+        "auth_mode": "good",
+        "body_witness": {
+          "private_bytes": 124,
+          "private_sha256": "70e50d752d8ebd07872cf04164987c906b668a3e006daae95219a602c18da415",
+          "public_json": {
+            "version": "local",
+            "pid": 882003,
+            "urls": [
+              "http://127.0.0.1:37583"
+            ],
+            "paths": {
+              "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+            }
+          }
+        }
+      },
+      "NoOrigin_HTTP": [
+        {
+          "archive_pointer": "/serve/processes/1/http/0",
+          "url": "http://127.0.0.1:37583/api/info",
+          "method": "GET",
+          "origin": null,
+          "auth_mode": "good",
+          "status": 200,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 124,
+            "private_sha256": "70e50d752d8ebd07872cf04164987c906b668a3e006daae95219a602c18da415",
+            "public_json": {
+              "version": "local",
+              "pid": 882003,
+              "urls": [
+                "http://127.0.0.1:37583"
+              ],
+              "paths": {
+                "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+              }
+            }
+          },
+          "headers": {}
+        },
+        {
+          "archive_pointer": "/serve/processes/1/http/1",
+          "url": "http://127.0.0.1:37583/api/info",
+          "method": "GET",
+          "origin": null,
+          "auth_mode": "missing",
+          "status": 401,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 0,
+            "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "headers": {
+            "www-authenticate": "Basic realm=\"Secure Area\""
+          }
+        },
+        {
+          "archive_pointer": "/serve/processes/1/http/2",
+          "url": "http://127.0.0.1:37583/api/info",
+          "method": "GET",
+          "origin": null,
+          "auth_mode": "wrong",
+          "status": 401,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 0,
+            "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "headers": {
+            "www-authenticate": "Basic realm=\"Secure Area\""
+          }
+        },
+        {
+          "archive_pointer": "/serve/processes/1/http/3",
+          "url": "http://127.0.0.1:37583/api/session/active",
+          "method": "GET",
+          "origin": null,
+          "auth_mode": "good",
+          "status": 200,
+          "body_complete": true,
+          "body_witness": {
+            "private_bytes": 11,
+            "private_sha256": "7fb9d166d1a15bce0b9f085f3818946fd9297e4513a4a034a0ceb749292b4c0d",
+            "public_json": {
+              "data": {}
+            }
+          },
+          "headers": {}
+        }
+      ],
+      "historical_extra_CORS": [
+        "https://serve-one.invalid",
+        "https://serve-two.invalid"
+      ],
+      "custom_origin_headers_transferred": false,
+      "cleanup": {
+        "helper_complete": true,
+        "helper_errors": [],
+        "descriptor_closes": [
+          {
+            "already_closed": true,
+            "closed": true,
+            "stream": "stdin"
+          },
+          {
+            "closed": true,
+            "stream": "stdout"
+          },
+          {
+            "closed": true,
+            "stream": "stderr"
+          },
+          {
+            "already_closed": true,
+            "closed": true,
+            "stream": "stdin"
+          },
+          {
+            "already_closed": true,
+            "closed": true,
+            "stream": "stdout"
+          },
+          {
+            "already_closed": true,
+            "closed": true,
+            "stream": "stderr"
+          }
+        ],
+        "listeners": [
+          {
+            "host": "127.0.0.1",
+            "pid": 882003,
+            "port": 37583,
+            "unreachable": true,
+            "unreachable_result": "ConnectionRefusedError",
+            "url": "http://127.0.0.1:37583"
+          }
+        ]
+      },
+      "scope": "Historicalmodefixtureonly,notnewchangedargv/currentPID/port. No custom-originheaders transfer."
+    }
+  },
+  "operations": {
+    "status_after_default": {
+      "archive_pointer": "/serve/operations/3",
+      "argv_suffix": [
+        "service",
+        "status"
+      ],
+      "stdout": {
+        "historical_witness": {
+          "private_bytes": 8,
+          "private_sha256": "f247a76b2893208aae7751dbf51f4c495efacfb6d9e743802870300f31ac45c8"
+        },
+        "expected_text": "stopped\n",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "stderr": {
+        "historical_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "expected_text": "",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "exit": 0,
+      "signal": null,
+      "reaped": true
+    },
+    "status_after_stdio": {
+      "archive_pointer": "/serve/operations/5",
+      "argv_suffix": [
+        "service",
+        "status"
+      ],
+      "stdout": {
+        "historical_witness": {
+          "private_bytes": 8,
+          "private_sha256": "f247a76b2893208aae7751dbf51f4c495efacfb6d9e743802870300f31ac45c8"
+        },
+        "expected_text": "stopped\n",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "stderr": {
+        "historical_witness": {
+          "private_bytes": 0,
+          "private_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "expected_text": "",
+        "expected_text_matches_witness": true,
+        "representation": "expected_text_separate_from_opaque_historical_witness",
+        "raw_recovery_claimed": false
+      },
+      "exit": 0,
+      "signal": null,
+      "reaped": true
+    }
+  },
+  "credentials": {
+    "source": "synthetic_environment_password",
+    "stdio_read_before_env_key_removal_K": true,
+    "downstream_tool_environment_observation_claimed": false,
+    "credential_values_exposed": false
+  },
+  "preservation": {
+    "bootstrap_before_sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+    "bootstrap_after_sha256": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+    "scope": "Wholeacceptedfivecasefixture,notfreshperinput snapshots"
+  },
+  "accepted_cleanup": {
+    "exit_code": 0,
+    "live_generations": 3,
+    "original_generations_nonrunning": 3,
+    "owned_root_absent": true,
+    "no_daemon_exit_code_claim": true
+  },
+  "service_state": {
+    "registration_or_stop_required": false,
+    "private_storage_unchanged_claimed": false
+  },
+  "scope": "Actualdefault/stdioNo-Origin lifecycle/auth. Stdiooldflagorder/extracorsdiffers;Kbridges,notliteralnewcapture. Opaquehistoricalwitnesses/expectedtextseparate;norecovery/newOSaudit/exhaustiveclaims."
+}
