@@ -1,5 +1,12 @@
 # Порядок завершения Rust migration
 
+**Актуальная проекция после M0.31.r06:** [M0.31 принят](rust-m0r1-provider-media-closeout-status.md),
+M0 **30/65**,193родителя **43принято/57частично/93открыты**; далее **M0.32.r01**.
+[Единственная актуальная проекция](rust-m0r1-provider-media-closeout-qualification.json).
+Матрица968/1/969 неизменна; M0.30 и platforms/M0.36 остаются открытыми. Предыдущие
+checkpoints/counts ниже сохранены как история; при исполнении действует эта проекция.
+
+
 [M0.31.r05 принят](rust-m0r1-provider-media-capabilities-status.md):870canonical IDs/43provider+23media mappings; далее M0.31.r06. M0.31 остаётся partial.
 
 [M0.31.r04 принят](rust-m0r1-provider-loading-boundaries-status.md):270source+4manifest/123sites/27boundary contracts; далее M0.31.r06. M0.31 остаётся partial.
