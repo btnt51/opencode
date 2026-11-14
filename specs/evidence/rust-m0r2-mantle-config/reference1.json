@@ -1,0 +1,934 @@
+{
+  "task": "M0.32.r01.provider-amazon-bedrock-mantle.config-coverage",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence_kind": "K_source_contract",
+  "N_observed": false,
+  "groups": [
+    {
+      "id": "IDENTITY_FIELDS",
+      "requirements": [
+        "AMR01"
+      ],
+      "identity": {
+        "namespace": "AmazonBedrockMantle",
+        "provider_id": "amazon-bedrock",
+        "metadata_key": "mantle",
+        "same_id_does_not_merge_profiles": true,
+        "routes": [
+          {
+            "api": "responses",
+            "default_alias": "model",
+            "top_level_alias": "model=responsesModel",
+            "route": "bedrock-mantle-responses",
+            "protocol": "open-responses",
+            "path": "/responses",
+            "transport": "OpenResponses.httpTransport"
+          },
+          {
+            "api": "chat",
+            "top_level_factory": "chatModel",
+            "route": "bedrock-mantle-chat",
+            "protocol": "openai-chat",
+            "path": "/chat/completions"
+          }
+        ],
+        "default_native_case": {
+          "model_id": "openai.gpt-oss-120b",
+          "selected_api": "responses",
+          "model_id_unchanged": true
+        },
+        "wrappers": {
+          "@opencode/ai/providers/amazon-bedrock/mantle": "responsesModel",
+          "@opencode/ai/providers/amazon-bedrock/mantle/chat": "chatModel",
+          "@opencode/ai/providers/amazon-bedrock/mantle/responses": "responsesModel"
+        }
+      },
+      "fields": {
+        "Config": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "credentials",
+            "profile",
+            "region",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/883",
+            "id": "decl:ai:providers/amazon-bedrock-mantle#Config"
+          },
+          "dispositions": {
+            "apiKey": "named connection/default dispatch",
+            "auth": "named connection/default dispatch",
+            "baseURL": "named connection/default dispatch",
+            "credentials": "named connection/default dispatch",
+            "profile": "named connection/default dispatch",
+            "region": "named connection/default dispatch",
+            "headers": "named connection/default dispatch",
+            "generation": "named connection/default dispatch",
+            "providerOptions": "provider option; wire validation/lowering owned by M0.33",
+            "http": "named connection/default dispatch"
+          },
+          "all_optional": true
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "credentials",
+            "profile",
+            "region",
+            "topP",
+            "headers",
+            "body",
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls",
+            "contextManagement"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/884",
+            "id": "decl:ai:providers/amazon-bedrock-mantle#Settings"
+          },
+          "dispositions": {
+            "apiKey": "named connection/default dispatch",
+            "auth": "named connection/default dispatch",
+            "baseURL": "named connection/default dispatch",
+            "credentials": "named connection/default dispatch",
+            "profile": "named connection/default dispatch",
+            "region": "named connection/default dispatch",
+            "topP": "named connection/default dispatch",
+            "headers": "named connection/default dispatch",
+            "body": "named connection/default dispatch",
+            "store": "provider option; wire validation/lowering owned by M0.33",
+            "metadata": "provider option; wire validation/lowering owned by M0.33",
+            "safetyIdentifier": "provider option; wire validation/lowering owned by M0.33",
+            "streamOptions": "provider option; wire validation/lowering owned by M0.33",
+            "topLogprobs": "provider option; wire validation/lowering owned by M0.33",
+            "reasoningEffort": "provider option; wire validation/lowering owned by M0.33",
+            "reasoningSummary": "provider option; wire validation/lowering owned by M0.33",
+            "include": "provider option; wire validation/lowering owned by M0.33",
+            "textVerbosity": "provider option; wire validation/lowering owned by M0.33",
+            "serviceTier": "provider option; wire validation/lowering owned by M0.33",
+            "truncation": "provider option; wire validation/lowering owned by M0.33",
+            "allowedTools": "provider option; wire validation/lowering owned by M0.33",
+            "maxToolCalls": "provider option; wire validation/lowering owned by M0.33",
+            "parallelToolCalls": "provider option; wire validation/lowering owned by M0.33",
+            "contextManagement": "provider option; wire validation/lowering owned by M0.33"
+          },
+          "open_string_keys": "every rest key becomes providerOptions only, not a closed key set"
+        },
+        "OpenAIOptions": {
+          "fields": [
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls",
+            "contextManagement"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1165",
+            "id": "decl:ai:providers/openai-options#OpenAIProviderOptionsInput"
+          },
+          "dispositions": {
+            "store": "provider option; wire validation/lowering owned by M0.33",
+            "metadata": "provider option; wire validation/lowering owned by M0.33",
+            "safetyIdentifier": "provider option; wire validation/lowering owned by M0.33",
+            "streamOptions": "provider option; wire validation/lowering owned by M0.33",
+            "topLogprobs": "provider option; wire validation/lowering owned by M0.33",
+            "reasoningEffort": "provider option; wire validation/lowering owned by M0.33",
+            "reasoningSummary": "provider option; wire validation/lowering owned by M0.33",
+            "include": "provider option; wire validation/lowering owned by M0.33",
+            "textVerbosity": "provider option; wire validation/lowering owned by M0.33",
+            "serviceTier": "provider option; wire validation/lowering owned by M0.33",
+            "truncation": "provider option; wire validation/lowering owned by M0.33",
+            "allowedTools": "provider option; wire validation/lowering owned by M0.33",
+            "maxToolCalls": "provider option; wire validation/lowering owned by M0.33",
+            "parallelToolCalls": "provider option; wire validation/lowering owned by M0.33",
+            "contextManagement": "provider option; wire validation/lowering owned by M0.33"
+          }
+        },
+        "option_shapes": {
+          "store": "optional boolean",
+          "metadata": "optional Record<string,string>",
+          "safetyIdentifier": "optional string",
+          "streamOptions": {
+            "optional": true,
+            "fields": {
+              "includeObfuscation": "optional boolean"
+            },
+            "public_pointer": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "pointer": "/declarations/713",
+              "id": "decl:ai:protocols/utils/open-responses-options#StreamOptions"
+            }
+          },
+          "topLogprobs": "optional integer, inclusive minimum0/maximum20",
+          "reasoningEffort": "optional extensible string",
+          "reasoningSummary": "optional auto|concise|detailed",
+          "include": "optional extensible string[]",
+          "textVerbosity": "optional extensible string",
+          "serviceTier": "optional extensible string, including scale",
+          "truncation": "optional auto|disabled",
+          "allowedTools": {
+            "optional": true,
+            "fields": {
+              "toolNames": "required string[]",
+              "mode": "optional auto|none|required"
+            },
+            "public_pointer": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "pointer": "/declarations/712",
+              "id": "decl:ai:protocols/utils/open-responses-options#AllowedTools"
+            }
+          },
+          "maxToolCalls": "optional integer",
+          "parallelToolCalls": "optional boolean",
+          "contextManagement": {
+            "optional": true,
+            "array_item": {
+              "type": "required literal compaction",
+              "compactThreshold": "optional positive integer"
+            },
+            "public_pointer": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "pointer": "/declarations/541",
+              "id": "decl:ai:protocols/openai-responses#ContextManagement"
+            }
+          }
+        },
+        "common_types": {
+          "Credentials": {
+            "path": "specs/evidence/rust-m0r2-bedrock-config/reference2.json",
+            "pointer": "/groups/0/fields/NativeCredentials",
+            "required_strings": [
+              "region",
+              "accessKeyId",
+              "secretAccessKey"
+            ],
+            "optional_string": "sessionToken"
+          },
+          "GenerationOptions": {
+            "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+            "pointer": "/nested_public_shapes/GenerationOptions"
+          },
+          "HttpOptions": {
+            "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+            "pointer": "/nested_public_shapes/HttpOptions"
+          },
+          "limits": "Declared input types only; no decode/request validation executed; lenient protocol option decoding is not eager Config validation."
+        }
+      }
+    },
+    {
+      "id": "REGION_ENDPOINT",
+      "requirements": [
+        "AMR02"
+      ],
+      "claims": {
+        "selection_reuse": {
+          "path": "specs/evidence/rust-m0r2-bedrock-config/reference2.json",
+          "pointer": "/groups/1/claims/selection",
+          "use": "nullish region precedence only, not Converse endpoint/path"
+        },
+        "chain": [
+          "explicit region",
+          "credentials.region",
+          "hypothetical AWS_REGION",
+          "hypothetical AWS_DEFAULT_REGION",
+          "us-east-1"
+        ],
+        "cases": [
+          {
+            "input": {},
+            "hypothetical_bindings": {},
+            "region": "us-east-1",
+            "baseURL": "https://bedrock-mantle.us-east-1.api.aws/v1"
+          },
+          {
+            "input": {
+              "region": "eu-west-1"
+            },
+            "hypothetical_bindings": {
+              "AWS_REGION": "us-west-2"
+            },
+            "region": "eu-west-1",
+            "baseURL": "https://bedrock-mantle.eu-west-1.api.aws/v1"
+          },
+          {
+            "input": {
+              "region": ""
+            },
+            "hypothetical_bindings": {},
+            "region": "",
+            "baseURL": "https://bedrock-mantle..api.aws/v1"
+          }
+        ],
+        "baseURL_rule": "explicit defined string wins via nullish fallback, including empty; descriptor truthiness is not a service URL validity check",
+        "empty_baseURL": {
+          "input": {
+            "baseURL": ""
+          },
+          "precondition": "otherwise valid standard descriptor slots, no post-configuration endpoint/provider/id override",
+          "model_errors": {
+            "responses": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "amazon-bedrock",
+              "message": "Route.model(bedrock-mantle-responses) requires an endpoint baseURL — configure it on the route first"
+            },
+            "chat": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "amazon-bedrock",
+              "message": "Route.model(bedrock-mantle-chat) requires an endpoint baseURL — configure it on the route first"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "MODEL_DEFAULTS",
+      "requirements": [
+        "AMR03"
+      ],
+      "claims": {
+        "cases": [
+          {
+            "api": "responses",
+            "model": "ordinary-model",
+            "expected_provider_options": {
+              "store": false,
+              "include": [
+                "reasoning.encrypted_content"
+              ]
+            }
+          },
+          {
+            "api": "responses",
+            "model": "GPT-5.2",
+            "expected_provider_options": {
+              "store": false,
+              "reasoningEffort": "medium",
+              "reasoningSummary": "auto",
+              "include": [
+                "reasoning.encrypted_content"
+              ]
+            }
+          },
+          {
+            "api": "responses",
+            "model": "gpt-5-chat",
+            "expected_provider_options": {
+              "store": false,
+              "include": [
+                "reasoning.encrypted_content"
+              ]
+            }
+          },
+          {
+            "api": "responses",
+            "model": "gpt-5-pro",
+            "expected_provider_options": {
+              "store": false,
+              "include": [
+                "reasoning.encrypted_content"
+              ]
+            }
+          },
+          {
+            "api": "responses",
+            "model": "GPT-5.2",
+            "input_provider_options": {
+              "store": true,
+              "include": []
+            },
+            "expected_provider_options": {
+              "store": true,
+              "reasoningEffort": "medium",
+              "reasoningSummary": "auto",
+              "include": []
+            }
+          },
+          {
+            "api": "chat",
+            "model": "ordinary-model",
+            "expected_provider_options": {
+              "store": false
+            }
+          },
+          {
+            "api": "chat",
+            "model": "GPT-5.2",
+            "expected_provider_options": {
+              "store": false,
+              "reasoningEffort": "medium",
+              "reasoningSummary": "auto",
+              "include": [
+                "reasoning.encrypted_content"
+              ]
+            }
+          },
+          {
+            "api": "chat",
+            "model": "gpt-5-chat",
+            "expected_provider_options": {
+              "store": false
+            }
+          },
+          {
+            "api": "chat",
+            "model": "gpt-5-pro",
+            "expected_provider_options": {
+              "store": false
+            }
+          },
+          {
+            "api": "chat",
+            "model": "GPT-5.2",
+            "input_provider_options": {
+              "store": true,
+              "include": []
+            },
+            "expected_provider_options": {
+              "store": true,
+              "reasoningEffort": "medium",
+              "reasoningSummary": "auto",
+              "include": []
+            }
+          }
+        ],
+        "gpt_predicate": "lowercase modelID contains gpt-5, excludes any containing gpt-5-chat or gpt-5-pro; not a strict prefix match",
+        "no_auto_textVerbosity": true,
+        "provider_options_precedence": "model defaults then explicit options; arrays replace; response route initial encrypted include persists unless explicitly replaced",
+        "direct_config_merge": {
+          "input": {
+            "headers": {
+              "x-route": "v"
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "http": {
+              "body": {
+                "new": 1
+              },
+              "headers": {
+                "x-http": "v"
+              },
+              "query": {
+                "q": "1"
+              }
+            }
+          },
+          "expected_common_defaults": {
+            "headers": {
+              "x-route": "v"
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "new": 1
+              },
+              "headers": {
+                "x-http": "v",
+                "x-route": "v"
+              },
+              "query": {
+                "q": "1"
+              }
+            }
+          },
+          "expected_provider_options_responses": {
+            "store": false,
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "marker": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "SETTINGS_CONFIG_DISPATCH",
+      "requirements": [
+        "AMR03"
+      ],
+      "claims": {
+        "excluded_exactly": [
+          "apiKey",
+          "auth",
+          "baseURL",
+          "body",
+          "credentials",
+          "headers",
+          "profile",
+          "region",
+          "topP"
+        ],
+        "case": {
+          "input": {
+            "topP": 0,
+            "generation": {
+              "temperature": 1
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "x": 1
+            },
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_generation_default": {
+            "topP": 0
+          },
+          "expected_HTTP_body": {
+            "new": 1
+          },
+          "expected_responses_provider_options": {
+            "store": false,
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "generation": {
+              "temperature": 1
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "x": 1
+            }
+          }
+        },
+        "headers_body": "copied if supplied; no reference-identity observation",
+        "rest_dispatch": "all remaining Settings keys, including route-control names, go only into providerOptions; no generation/http/descriptor effect from those nested rest keys",
+        "direct_config_rest": "applied after configured endpoint/auth via withOpenAIOptions and route.with; consumed connection/auth/location removed first",
+        "reserved_case": {
+          "kind": "symbolic compatible untyped Config-extra bindings, not validated stored configuration",
+          "extra_input": {
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://fixture.example/v1"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "expected_direct_config": {
+            "route_id": "fixture-route",
+            "provider": "fixture-provider",
+            "metadata_key": "fixture-meta",
+            "baseURL": "https://fixture.example/v1",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction",
+            "factory_id": "amazon-bedrock",
+            "auth": "Mantle resolved auth retained"
+          },
+          "expected_Settings": "those original extra keys are providerOptions only; standard Mantle descriptor slots remain"
+        },
+        "compact": "Config extra absent preserves previous compact, own property with undefined clears it; no callback invoked",
+        "metadata_cases": [
+          {
+            "extra_provider": "fixture-provider",
+            "metadataKey": "omitted",
+            "expected": "fixture-provider"
+          },
+          {
+            "extra_provider": "fixture-provider",
+            "metadataKey": "explicit-meta",
+            "expected": "explicit-meta"
+          },
+          {
+            "extra_provider": "amazon-bedrock",
+            "metadataKey": "omitted",
+            "expected": "mantle"
+          }
+        ],
+        "ordinary_config_rest": "unconsumed ordinary keys may persist as default-rest metadata; cannot replace protocol/body implementations",
+        "symbolic_limits": "compatible values only; no arbitrary malformed-JavaScript census or serialization/service-support claim"
+      }
+    },
+    {
+      "id": "AUTH_TIMING",
+      "requirements": [
+        "AMR04"
+      ],
+      "claims": {
+        "strategy_reuse": {
+          "path": "specs/evidence/rust-m0r2-bedrock-config/reference2.json",
+          "pointer": "/groups/3/claims",
+          "use": "automatic token precedence, missing/empty behavior, static resolved-region override, profile/default-chain and eager/deferred timing ONLY; do not reuse service/name/error messages"
+        },
+        "signing_service": "bedrock-mantle",
+        "signing_name": "Bedrock Mantle",
+        "errors": [
+          {
+            "condition": "bearer with no option or hypothetical ambient bearer",
+            "expected": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "amazon-bedrock",
+              "message": "Amazon Bedrock Mantle bearer auth requires apiKey"
+            }
+          },
+          {
+            "condition": "sigv4 with defined apiKey, empty included",
+            "expected": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "amazon-bedrock",
+              "message": "Amazon Bedrock Mantle SigV4 auth does not accept apiKey"
+            }
+          }
+        ],
+        "cases": [
+          [
+            "defined option token",
+            "bearer from option"
+          ],
+          [
+            "absent option, defined ambient bearer",
+            "bearer from hypothetical binding"
+          ],
+          [
+            "no bearer, static credentials",
+            "SigV4 with resolved region"
+          ],
+          [
+            "no bearer/static credentials",
+            "deferred default chain"
+          ],
+          [
+            "empty selected bearer",
+            "deferred missing-credential failure, no SigV4 fallback"
+          ],
+          [
+            "explicit sigv4, option absent, ambient bearer present",
+            "ignore ambient bearer"
+          ]
+        ],
+        "timing": "provider=configure() declaration eagerly selects region/bearer under hypothetical construction bindings; later binding mutation does not refresh configured selection; loading/signing deferred, fresh chain declared per request",
+        "limits": "no imports, real binding reads, credential loads, callbacks, signatures or application error-envelope observations"
+      }
+    },
+    {
+      "id": "CORE_LEGACY_MAPPING",
+      "requirements": [
+        "AMR05"
+      ],
+      "claims": {
+        "package_cases": [
+          {
+            "specifier": "@ai-sdk/amazon-bedrock/mantle",
+            "modelID": "[[undefined]]",
+            "expected_package": "@opencode/ai/providers/amazon-bedrock/mantle"
+          },
+          {
+            "specifier": "@ai-sdk/amazon-bedrock/mantle",
+            "modelID": "openai.gpt-oss-120b",
+            "expected_package": "@opencode/ai/providers/amazon-bedrock/mantle/chat"
+          },
+          {
+            "specifier": "@ai-sdk/amazon-bedrock/mantle",
+            "modelID": "OPENAI.GPT-OSS-120B",
+            "expected_package": "@opencode/ai/providers/amazon-bedrock/mantle/responses"
+          },
+          {
+            "specifier": "@ai-sdk/amazon-bedrock/mantle",
+            "modelID": "ordinary-model",
+            "expected_package": "@opencode/ai/providers/amazon-bedrock/mantle/responses"
+          },
+          {
+            "specifier": "@opencode/ai/providers/amazon-bedrock/mantle",
+            "modelID": "[[undefined]]",
+            "expected_package": "@opencode/ai/providers/amazon-bedrock/mantle"
+          },
+          {
+            "specifier": "@opencode/ai/providers/amazon-bedrock/mantle",
+            "modelID": "openai.gpt-oss-120b",
+            "expected_package": "@opencode/ai/providers/amazon-bedrock/mantle/chat"
+          },
+          {
+            "specifier": "@opencode/ai/providers/amazon-bedrock/mantle",
+            "modelID": "OPENAI.GPT-OSS-120B",
+            "expected_package": "@opencode/ai/providers/amazon-bedrock/mantle/responses"
+          },
+          {
+            "specifier": "@opencode/ai/providers/amazon-bedrock/mantle",
+            "modelID": "ordinary-model",
+            "expected_package": "@opencode/ai/providers/amazon-bedrock/mantle/responses"
+          },
+          {
+            "specifier": "@opencode/ai/providers/amazon-bedrock/mantle/chat",
+            "modelID": "ordinary-model",
+            "expected_package": "@opencode/ai/providers/amazon-bedrock/mantle/chat"
+          },
+          {
+            "specifier": "@opencode/ai/providers/amazon-bedrock/mantle/responses",
+            "modelID": "openai.gpt-oss-120b",
+            "expected_package": "@opencode/ai/providers/amazon-bedrock/mantle/responses"
+          },
+          {
+            "specifier": "@opencode/ai/providers/amazon-bedrock-mantle",
+            "expected": "not a native alias recognized by this AISDKNative selector; no package rewrite from this helper",
+            "limits": "public flat-module existence is separate; generic Provider.loadPackage may handle a supplied native specifier, no unavailable/import-failure claim"
+          }
+        ],
+        "selector_predicate": "defined model ID includes case-sensitive gpt-oss; undefined retains generic wrapper",
+        "shared_plugin": {
+          "path": "specs/evidence/rust-m0r2-bedrock-config/reference2.json",
+          "pointer": "/groups/4/claims",
+          "use": "same prefix-based Bedrock plugin stage and generic Core/model/template/native-filter rules apply to Mantle-prefixed package under same existing-provider/model conditions",
+          "limits": "not Converse API selection, not final provider availability"
+        },
+        "legacy_decoder_and_removals": {
+          "path": "specs/evidence/rust-m0r2-bedrock-config/reference2.json",
+          "pointer": "/groups/5/claims/removal_sets",
+          "COMMON": [
+            "headers",
+            "extraBody",
+            "useCompletionUrls",
+            "appName",
+            "appUrl",
+            "api_keys",
+            "compatibility"
+          ],
+          "BEDROCK": [
+            "bearerToken",
+            "endpoint",
+            "credentials",
+            "credentialProvider",
+            "accessKeyId",
+            "secretAccessKey",
+            "sessionToken"
+          ],
+          "CONVERSE_active": false,
+          "retained_converse_keys": [
+            "additionalModelRequestFields",
+            "reasoningConfig",
+            "anthropicBeta",
+            "serviceTier"
+          ]
+        },
+        "decoder_shapes": {
+          "path": "specs/evidence/rust-m0r2-bedrock-config/reference2.json",
+          "pointer": "/groups/0/fields/LegacyDecoder",
+          "same_decode_semantics": true
+        },
+        "connection_translation": {
+          "path": "specs/evidence/rust-m0r2-bedrock-config/reference2.json",
+          "pointer": "/groups/5/claims/connection_rules",
+          "use": "region,baseURL/endpoint/token/static credentials projections unchanged; package-specific API/body differences separately stated"
+        },
+        "no_converse_body_case": {
+          "modelID": "openai.gpt-oss-120b",
+          "input_settings": {
+            "extraBody": {
+              "raw": 1
+            },
+            "reasoningConfig": {
+              "maxReasoningEffort": "high"
+            },
+            "serviceTier": "priority"
+          },
+          "expected_translated_body": {
+            "raw": 1
+          },
+          "expected_retained_settings": {
+            "reasoningConfig": {
+              "maxReasoningEffort": "high"
+            },
+            "serviceTier": "priority"
+          },
+          "not_generated": [
+            "reasoning_effort",
+            "reasoning.effort",
+            "additionalModelRequestFields.reasoningConfig",
+            "body.serviceTier"
+          ]
+        },
+        "target_overlay_case": {
+          "translated_body": {
+            "nested": {
+              "a": 1,
+              "b": 1
+            }
+          },
+          "target_body": {
+            "nested": {
+              "b": 2
+            }
+          },
+          "expected": {
+            "nested": {
+              "a": 1,
+              "b": 2
+            }
+          }
+        },
+        "target_variant_rules": {
+          "path": "specs/evidence/rust-m0r2-bedrock-config/reference2.json",
+          "pointer": "/groups/5/claims/overlay_conflicts",
+          "use": "same target headers/body win and same per-variant decoding/overlay; no Converse-specific body generation"
+        },
+        "conditional_scope": "existing/resolvable provider record and selected model/variant; templates hypothetical, no real registry/catalog/activation execution"
+      }
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/amazon-bedrock-mantle.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/amazon-bedrock-mantle.ts",
+      "sha256": "66bf0f0623056c1eb7793b3c9f4573d0d73b34f6081f1550cb59866da971ab42",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/amazon-bedrock/mantle.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/amazon-bedrock/mantle.ts",
+      "sha256": "fc9a2cabacfd70e9f52f564572020f8922a8e8e1a0eb95e6378204a92362c277",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/amazon-bedrock/mantle/chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/amazon-bedrock/mantle/chat.ts",
+      "sha256": "eacfabf71069bcd624ec739e3863596ee1d86a2c2bec19087363cedd5226b979",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/amazon-bedrock/mantle/responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/amazon-bedrock/mantle/responses.ts",
+      "sha256": "7862be0144db44c138120dd994cf050969a8873a6b254fbe34a72a4a85871779",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/openai-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/openai-options.ts",
+      "sha256": "f68dc6ab6fcfe58911fd3d53a84dc020dad4bcd5710ce70061ddfcc005dc707c",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/open-responses-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/open-responses-options.ts",
+      "sha256": "a11876363cfa3a18cd7d932c2cc75e934badc3fa8ac5e0e8db387c8746f4904d",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/openai-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/openai-options.ts",
+      "sha256": "cb7cfc86c08dbd497661bdf080a33e53b6cdd5a3c9eded98509cee5807db4b8f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-responses.ts",
+      "sha256": "a67b465c24c8602200cd62cb61901e497bce0766a14257f32d28e0907dbce9c9",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/open-responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/open-responses.ts",
+      "sha256": "3d76fde0480b93ac6dfc720c11d92ef90781153273f6028a43d610793775e9ce",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/bedrock-auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/bedrock-auth.ts",
+      "sha256": "31b6010a70bf76e4954df511598ab90c42879766349d9447e1182caaf19097b6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider/amazon-bedrock.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/amazon-bedrock.ts",
+      "sha256": "fb9d88050b09757f9983264388dcc8f3e5330a880b85747345aa8009aaea4009",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/test/provider/bedrock-mantle.test.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/test/provider/bedrock-mantle.test.ts",
+      "sha256": "374147037055b23e504f4717a4aa2cf1b1854e504849afadcb54df217b903728",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/rust-m0r2-bedrock-config-qualification.json": "d1826276f9f0f2b2f323cc0294214c4c0986976a416f3cfc6447800c829faacf",
+    "specs/evidence/rust-m0r2-bedrock-config/reference2.json": "8ff645d3df8d95552ee29138d30d43f660165174863710a051d4907a1bdf73ce",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6"
+  },
+  "documentation_scope": "README contains general provider/API statements only; Mantle-specific assertions come from pinned module declarations and helpers.",
+  "tests": {
+    "path": "packages/ai/test/provider/bedrock-mantle.test.ts",
+    "scope": "default/selectors,topP,service/auth expectations read, not executed; recordings not read"
+  },
+  "limits": [
+    "Distinct namespace profile, shared provider ID does not qualify Converse or other namespaces.",
+    "All cases unevaluated/hypothetical/symbolic; no real environment/credentials/signature/HTTP/catalog execution.",
+    "Declared input types and default projections do not prove protocol validation, serialization or service support.",
+    "Only r01 native config component; auth lifecycle/model catalog/wire/runtime and wholeM0.32 stay open."
+  ],
+  "unresolved_config_classes": [],
+  "config_component_complete_if_gates_pass": true,
+  "new_application_calls": 0
+}

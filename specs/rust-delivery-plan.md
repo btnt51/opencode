@@ -1,5 +1,11 @@
 # Порядок завершения Rust migration
 
+**Текущий checkpoint:** принят [конфигурационный source-профиль Mantle](rust-m0r2-mantle-config-status.md):
+собственные API/defaults/Settings, Mantle auth и Core/legacy selector. С Alibaba и Converse
+приняты3профиля из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
+Далее — следующий provider source inventory; прежние checkpoints ниже — история.
+
+
 **Текущий checkpoint:** принят [конфигурационный source-профиль Amazon Bedrock](rust-m0r2-bedrock-config-status.md):
 Config/Settings, region/auth, Core plugin и legacy/native projections; Mantle не включён.
 Вместе с Alibaba это два профиля; весь r01/M0.32 открыт. M0 — 30/65; родители43/58/92; матрица968/1/969.
