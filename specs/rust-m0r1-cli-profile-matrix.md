@@ -1,12 +1,14 @@
 # M0.02 — конечная матрица CLI-профилей
 
-[M0.31.r02 принят](rust-m0r1-media-declaration-reconciliation-status.md):23media declarations/public shapes; далее M0.31.r03. M0.31 остаётся partial.
+[M0.31.r03 принят](rust-m0r1-ai-subpath-reconciliation-status.md):4manifest entries/196pattern targets/197concrete keys; далее M0.31.r04. M0.31 остаётся partial.
 
-[M0.31.r01 принят](rust-m0r1-provider-export-reconciliation-status.md):43provider namespace/value-export mappings; далее M0.31.r03. M0.31 остаётся partial.
+[M0.31.r02 принят](rust-m0r1-media-declaration-reconciliation-status.md):23media declarations/public shapes; далее M0.31.r04. M0.31 остаётся partial.
+
+[M0.31.r01 принят](rust-m0r1-provider-export-reconciliation-status.md):43provider namespace/value-export mappings; далее M0.31.r04. M0.31 остаётся partial.
 
 Актуальный checkpoint: [connections принят](rust-m0r1-connections-profile-status.md),
 **968/1/969**. Принят профиль 15 владельцев/30 объявлений/11 групп сравнений,
-без новых запусков. Открыт только platforms/M0.36; [M0.29 принят](rust-m0r1-option-rules-closeout-status.md); [M0.30.r03 принят](rust-m0r1-combination-reconciliation-status.md); [M0.30.r02 принят](rust-m0r1-option-reconciliation-status.md); [M0.30.r01 принят](rust-m0r1-command-reconciliation-status.md); следующий M0.31.r03.
+без новых запусков. Открыт только platforms/M0.36; [M0.29 принят](rust-m0r1-option-rules-closeout-status.md); [M0.30.r03 принят](rust-m0r1-combination-reconciliation-status.md); [M0.30.r02 принят](rust-m0r1-option-reconciliation-status.md); [M0.30.r01 принят](rust-m0r1-command-reconciliation-status.md); следующий M0.31.r04.
 M0 —29/65. Старые таблицы и датированные counts ниже сохраняют inventory и историю.
 
 Статус: принят документационный результат; [акт](rust-m0r1-cli-matrix-status.md), [qualification](rust-m0r1-cli-matrix-qualification.json). Это инвентарь оставшихся работ, не приёмка CLI/Rust parity.
@@ -219,4 +221,4 @@ M0.03: [qualification](rust-m0r1-root-tui-qualification.json), [акт](rust-m0r
 [Акт](rust-m0r1-option-dispatch-status.md): four authentic source targets, exact usage/errors, private network/process tracing, accepted child/help reuse, independently audited recovered evidence. Only two handler cells accepted;846/123, all969 IDs/operations/variants preserved. Parent M0.29 partial;120parameter records/391variants and2profiles remain.
 
 Текущая зависимость: M0.30.r04 ждёт M0.36; r05 ждёт r04. Следующий исполняемый
-M0.31.r03 использует source manifests и export declarations; весь M0 остаётся открыт.
+M0.31.r04 использует source imports и loading entrypoints; весь M0 остаётся открыт.
