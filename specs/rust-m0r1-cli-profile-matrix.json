@@ -4689,18 +4689,23 @@
         "accepted:plugin:U01:U01-04",
         "accepted:plugin:U02:U02-04"
       ],
-      "missing_cases": [
-        "remaining:cli:plugin/update:param:target"
-      ],
+      "missing_cases": [],
       "cross_cutting_case": "profile:option-rules",
       "owner_task": "M0.29",
       "original_owner_task": "M0.26",
-      "scope_status": "partial",
+      "scope_status": "parameter_cases_accepted",
       "accepted_usage_references": [
         {
           "artifact": "specs/rust-m0r1-plugin-remote-qualification.json",
           "pointer": ""
+        },
+        {
+          "artifact": "specs/rust-m0r1-option-plugin-update-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
         }
+      ],
+      "accepted_parameter_cases": [
+        "remaining:cli:plugin/update:param:target"
       ]
     },
     {
@@ -36579,7 +36584,7 @@
     },
     {
       "id": "remaining:cli:plugin/update:param:target",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:plugin/update",
       "owner_task": "M0.29",
@@ -36600,9 +36605,15 @@
       "inventory_ids": [
         "cli:plugin/update:param:target"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-option-plugin-update-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
-      "original_owner_task": "M0.26"
+      "original_owner_task": "M0.26",
+      "scope_status": "Finite plugin-update target3variants4inputs, actual G04/R04 installed transitions in distinct fixtures, source-derivedempty/503/cold/helper scopes retained; no wholecommand/profile/Rust acceptance."
     },
     {
       "id": "remaining:cli:reload:param:standalone",
@@ -39816,8 +39827,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 954,
-    "missing_cases": 15,
+    "accepted_cases": 955,
+    "missing_cases": 14,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
