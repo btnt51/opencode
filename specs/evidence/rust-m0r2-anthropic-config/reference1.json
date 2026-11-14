@@ -1,0 +1,1117 @@
+{
+  "tasks": {
+    "anthropic": "M0.32.r01.provider-anthropic.config-coverage",
+    "anthropic-compatible": "M0.32.r01.provider-anthropic-compatible.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-anthropic.config-coverage": 1,
+    "M0.32.r01.provider-anthropic-compatible.config-coverage": 1
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "protocol": {
+      "fields": [
+        "contextManagement",
+        "thinking",
+        "effort",
+        "service_tier",
+        "serviceTier",
+        "metadata",
+        "container",
+        "inference_geo",
+        "inferenceGeo",
+        "cache_control",
+        "cacheControl",
+        "output_config",
+        "outputConfig"
+      ],
+      "declaration": {
+        "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/329",
+        "id": "decl:ai:protocols/anthropic-messages#ProviderOptionsInput"
+      },
+      "open_domain": "caller-facing Record<string,unknown> accepts unknown keys, no wire-support promise",
+      "validation_scope": "declared types only, protocol decoding/lowering not executed"
+    },
+    "nested_shapes": {
+      "thinking": {
+        "optional": true,
+        "enabled_forms": [
+          {
+            "type": "enabled",
+            "budgetTokens": "required number"
+          },
+          {
+            "type": "enabled",
+            "budget_tokens": "required number"
+          }
+        ],
+        "enabled_and_adaptive_optional_fields": {
+          "display": "extensible string",
+          "block_binding": {
+            "prefix_mismatch_behavior": "optional extensible string"
+          }
+        },
+        "adaptive": {
+          "type": "adaptive"
+        },
+        "disabled": {
+          "type": "disabled"
+        },
+        "not_claimed": [
+          "strict XOR",
+          "rejection of both aliases",
+          "both-alias priority",
+          "unknown-key rejection"
+        ],
+        "declaration": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "pointer": "/declarations/327",
+          "id": "decl:ai:protocols/anthropic-messages#ThinkingInput"
+        }
+      },
+      "contextManagement": {
+        "optional": true,
+        "edits": "required array",
+        "edit": {
+          "type": "required literal compact_20260112",
+          "trigger": {
+            "optional": true,
+            "type": "required literal input_tokens",
+            "value": "required integer>=50000"
+          },
+          "pauseAfterCompaction": "optional boolean",
+          "instructions": "optional string"
+        },
+        "declaration": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "pointer": "/declarations/330",
+          "id": "decl:ai:protocols/anthropic-messages#ContextManagement"
+        }
+      },
+      "metadata": {
+        "optional": true,
+        "user_id": "optional string|null"
+      },
+      "container": {
+        "optional": true,
+        "union": [
+          "string",
+          {
+            "id": "optional string|null",
+            "skills": "optional Record<string,unknown>[]|null"
+          }
+        ]
+      },
+      "cache_control/cacheControl": {
+        "optional": true,
+        "type": "required literal ephemeral",
+        "ttl": "optional 5m|1h"
+      },
+      "output_config/outputConfig": {
+        "optional": true,
+        "effort": "optional string|null",
+        "format": {
+          "optional_nullable": true,
+          "type": "required literal json_schema",
+          "schema": "required Record<string,unknown>"
+        }
+      },
+      "effort/service_tier/serviceTier": "optional extensible string",
+      "inference_geo/inferenceGeo": "optional string|null"
+    },
+    "common_shapes": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointers": [
+        "/nested_public_shapes/GenerationOptions",
+        "/nested_public_shapes/HttpOptions"
+      ]
+    },
+    "raw_shared_route_export": {
+      "route": "anthropic-messages",
+      "protocol": "anthropic-messages",
+      "provider": "anthropic",
+      "providerMetadataKey": "anthropic",
+      "baseURL": "https://api.anthropic.com/v1",
+      "auth": "Auth.none declaration; not configured factory auth",
+      "headers_callback_result": {
+        "anthropic-version": "2023-06-01"
+      },
+      "callback_invoked": false
+    },
+    "deferred_path_cases": [
+      {
+        "request_model_provider": "anthropic",
+        "expected_path": "/messages?beta=true"
+      },
+      {
+        "request_model_provider": "fixture",
+        "expected_path": "/messages"
+      }
+    ],
+    "boundary": "configured factory differs from raw routes export; Core may later update model provider; deferred path uses actual request.model.provider, not namespace",
+    "downstream_only": {
+      "DEFAULT_MAX_TOKENS": 32000,
+      "transition_default_effort": "high",
+      "owners": [
+        "M0.33 protocol lowering",
+        "Session compaction/transition tasks"
+      ],
+      "not_factory_injected": true
+    }
+  },
+  "profiles": [
+    {
+      "task": "M0.32.r01.provider-anthropic.config-coverage",
+      "profile": "anthropic",
+      "attempt": 1,
+      "evidence_kind": "K_source_contract",
+      "N_observed": false,
+      "fields": {
+        "Config": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/912",
+            "id": "decl:ai:providers/anthropic#Config"
+          },
+          "baseURL_required": false,
+          "dispositions": {
+            "apiKey": "typed credential strategy/connection",
+            "auth": "typed credential strategy/connection",
+            "baseURL": "typed credential strategy/connection",
+            "headers": "route default or provider-option dispatch, protocol validation deferred",
+            "generation": "route default or provider-option dispatch, protocol validation deferred",
+            "providerOptions": "route default or provider-option dispatch, protocol validation deferred",
+            "http": "route default or provider-option dispatch, protocol validation deferred"
+          }
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "authToken",
+            "baseURL",
+            "headers",
+            "body",
+            "contextManagement",
+            "thinking",
+            "effort",
+            "service_tier",
+            "serviceTier",
+            "metadata",
+            "container",
+            "inference_geo",
+            "inferenceGeo",
+            "cache_control",
+            "cacheControl",
+            "output_config",
+            "outputConfig"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/913",
+            "id": "decl:ai:providers/anthropic#Settings"
+          },
+          "baseURL_required": false,
+          "dispositions": {
+            "apiKey": "typed credential strategy/connection",
+            "authToken": "typed credential strategy/connection",
+            "baseURL": "typed credential strategy/connection",
+            "headers": "route default or provider-option dispatch, protocol validation deferred",
+            "body": "route default or provider-option dispatch, protocol validation deferred",
+            "contextManagement": "route default or provider-option dispatch, protocol validation deferred",
+            "thinking": "route default or provider-option dispatch, protocol validation deferred",
+            "effort": "route default or provider-option dispatch, protocol validation deferred",
+            "service_tier": "route default or provider-option dispatch, protocol validation deferred",
+            "serviceTier": "route default or provider-option dispatch, protocol validation deferred",
+            "metadata": "route default or provider-option dispatch, protocol validation deferred",
+            "container": "route default or provider-option dispatch, protocol validation deferred",
+            "inference_geo": "route default or provider-option dispatch, protocol validation deferred",
+            "inferenceGeo": "route default or provider-option dispatch, protocol validation deferred",
+            "cache_control": "route default or provider-option dispatch, protocol validation deferred",
+            "cacheControl": "route default or provider-option dispatch, protocol validation deferred",
+            "output_config": "route default or provider-option dispatch, protocol validation deferred",
+            "outputConfig": "route default or provider-option dispatch, protocol validation deferred"
+          },
+          "open_keys": "all keys remaining after named connection peel become providerOptions only"
+        },
+        "typed_alternatives": {
+          "Config": "auth versus apiKey, explicit never alternatives",
+          "Settings": "apiKey versus authToken, explicit never alternatives plus eager untyped conflict guard"
+        }
+      },
+      "endpoint_identity": {
+        "route": "anthropic-messages",
+        "protocol": "anthropic-messages",
+        "model_id_unchanged": true,
+        "cases": [
+          {
+            "input": {},
+            "expected_factory_id": "anthropic",
+            "expected_model_provider": "anthropic",
+            "baseURL": "https://api.anthropic.com/v1",
+            "deferred_path": "/messages?beta=true",
+            "credentials_loaded": false
+          },
+          {
+            "input": {
+              "baseURL": ""
+            },
+            "configure_error": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "anthropic",
+              "message": "Anthropic-compatible providers require a baseURL"
+            },
+            "no_conflicting_credentials": true
+          }
+        ]
+      },
+      "dispatch_defaults": {
+        "direct_config_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "body": {
+                "extension": true
+              },
+              "headers": {
+                "x-http": "v"
+              },
+              "query": {
+                "q": "1"
+              }
+            }
+          },
+          "expected_defaults": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "body": {
+                "extension": true
+              },
+              "headers": {
+                "x-http": "v",
+                "x-route": "v"
+              },
+              "query": {
+                "q": "1"
+              }
+            }
+          }
+        },
+        "settings_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "body": {
+              "new": 1
+            },
+            "headers": {
+              "x-fixture": "yes"
+            }
+          },
+          "expected_HTTP_defaults": {
+            "body": {
+              "new": 1
+            },
+            "headers": {
+              "x-fixture": "yes"
+            }
+          },
+          "expected_header_defaults": {
+            "x-fixture": "yes"
+          },
+          "expected_provider_options": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          },
+          "expected_generation_default": "unset, not temperature0"
+        },
+        "excluded_Settings_keys": [
+          "apiKey",
+          "authToken",
+          "baseURL",
+          "headers",
+          "body"
+        ],
+        "unconsumed_settings_keys": "providerOptions only; named generation/http/providerOptions stay nested, no descriptor-rest semantics",
+        "reserved_case": {
+          "kind": "compatible symbolic Config-extra values, not validated serialized configuration",
+          "extra_input": {
+            "id": "fixture-route",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "expected": {
+            "route_id": "fixture-route",
+            "provider": "anthropic",
+            "providerMetadataKey": "fixture-meta",
+            "baseURL": "https://api.anthropic.com/v1",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "same_Settings_extras": "only provider options; Compatible declared provider remains a connection field"
+        },
+        "provider_rule": "native wrapper overwrites any extra provider with anthropic",
+        "metadata_fallback": "explicit non-nullish metadata wins; selected provider change updates omitted metadata to that provider; unchanged provider preserves original anthropic metadata",
+        "compact_presence": "Config extra absent preserves existing compact, own undefined clears; no callback invoked",
+        "no_factory_thinking_effort_defaults": true
+      },
+      "auth": {
+        "explicit_auth": "valid explicit Auth.Definition selected immediately as strategy; not executed",
+        "key_strategy": "lazy option then ANTHROPIC_API_KEY on any credential failure, render x-api-key",
+        "symbolic_cases": [
+          {
+            "condition": "key nonempty resolves",
+            "expected": "x-api-key strategy from option"
+          },
+          {
+            "condition": "option undefined, empty or load failure",
+            "expected": "try ANTHROPIC_API_KEY"
+          },
+          {
+            "condition": "Settings authToken defined including empty",
+            "expected": "bearer selected, no key fallback; empty fails on deferred load"
+          }
+        ],
+        "settings_fixture_required_base": {},
+        "conflict_cases": [
+          {
+            "input": {
+              "apiKey": "fixture-key",
+              "authToken": "fixture-token"
+            },
+            "typing": "deliberately untyped conflict specimen, forbidden by typed alternatives",
+            "expected": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "anthropic",
+              "message": "Anthropic apiKey cannot be combined with authToken"
+            }
+          },
+          {
+            "input": {
+              "apiKey": "",
+              "authToken": ""
+            },
+            "typing": "untyped conflict specimen",
+            "expected": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "anthropic",
+              "message": "Anthropic apiKey cannot be combined with authToken"
+            }
+          }
+        ],
+        "timing": "strategy construction does not load credentials; native provider=configure() allocates configured factory, Compatible provider export only contains id/configure",
+        "not_observed": [
+          "actual key/token/environment",
+          "headers application",
+          "application error envelope",
+          "network response"
+        ]
+      },
+      "core": {
+        "generic_reuse": {
+          "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+          "pointer": "/groups/6/claims",
+          "use": "conditional generic config ingestion/model precedence/nativefilter/hypothetical URL templates only; substitute selected provider/model context"
+        },
+        "credential_mapping": {
+          "specifier": "@opencode/ai/providers/anthropic",
+          "key": "apiKey from credential.key",
+          "nonkey": "authToken from credential.access",
+          "precondition": "credential source already selected; no actual credential resolution",
+          "mapped_conflict_prevention": "Core removes mapped accessToken/apiKey/authToken when credential exists before native credential fields are supplied"
+        },
+        "provider_specific_plugin": "no Anthropic-specific entry in inspected built-in ProviderPlugins list; generic ingestion still applies, no exclusion of dynamic user plugins",
+        "alias_case": {
+          "specifier": "@ai-sdk/anthropic",
+          "context_provider_id": "anthropic",
+          "expected_native": "@opencode/ai/providers/anthropic",
+          "scope": "these profile default contexts only, not arbitrary other provider HOSTS overrides"
+        },
+        "native_compatible_boundary": "direct Compatible module is not this alias or an automatically recognized native rewrite; generic native module loader fallback separate, no import-unavailable claim",
+        "common_removals": [
+          "headers",
+          "extraBody",
+          "useCompletionUrls",
+          "appName",
+          "appUrl",
+          "api_keys",
+          "compatibility"
+        ],
+        "common_projection_case": {
+          "scope": "recognized native Anthropic rewrite only; not unrecognized Compatible direct specifier",
+          "input_settings": {
+            "headers": {
+              "x": "translated",
+              "y": "keep"
+            },
+            "extraBody": {
+              "nested": {
+                "a": 1,
+                "b": 1
+              }
+            },
+            "marker": 1
+          },
+          "target_headers": {
+            "x": "target"
+          },
+          "target_body": {
+            "nested": {
+              "b": 2
+            }
+          },
+          "expected_settings": {
+            "marker": 1
+          },
+          "expected_headers": {
+            "x": "target",
+            "y": "keep"
+          },
+          "expected_body": {
+            "nested": {
+              "a": 1,
+              "b": 2
+            }
+          }
+        },
+        "limits": "no final registry/catalog/model/credential/runtime availability, no wire behavior acceptance"
+      },
+      "proof": {
+        "facade": "packages/ai/src/providers/anthropic.ts",
+        "protocol": "packages/ai/src/protocols/anthropic-messages.ts",
+        "core": [
+          "packages/core/src/aisdk-native.ts",
+          "packages/core/src/model-resolver.ts",
+          "packages/core/src/plugin/provider.ts"
+        ]
+      },
+      "unresolved_config_classes": [],
+      "complete_if_gates_pass": true
+    },
+    {
+      "task": "M0.32.r01.provider-anthropic-compatible.config-coverage",
+      "profile": "anthropic-compatible",
+      "attempt": 1,
+      "evidence_kind": "K_source_contract",
+      "N_observed": false,
+      "fields": {
+        "Config": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http",
+            "provider"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/901",
+            "id": "decl:ai:providers/anthropic-compatible#Config"
+          },
+          "baseURL_required": true,
+          "dispositions": {
+            "apiKey": "typed credential strategy/connection",
+            "auth": "typed credential strategy/connection",
+            "baseURL": "typed credential strategy/connection",
+            "headers": "route default or provider-option dispatch, protocol validation deferred",
+            "generation": "route default or provider-option dispatch, protocol validation deferred",
+            "providerOptions": "route default or provider-option dispatch, protocol validation deferred",
+            "http": "route default or provider-option dispatch, protocol validation deferred",
+            "provider": "typed credential strategy/connection"
+          }
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "authToken",
+            "baseURL",
+            "headers",
+            "body",
+            "provider",
+            "contextManagement",
+            "thinking",
+            "effort",
+            "service_tier",
+            "serviceTier",
+            "metadata",
+            "container",
+            "inference_geo",
+            "inferenceGeo",
+            "cache_control",
+            "cacheControl",
+            "output_config",
+            "outputConfig"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/902",
+            "id": "decl:ai:providers/anthropic-compatible#Settings"
+          },
+          "baseURL_required": true,
+          "dispositions": {
+            "apiKey": "typed credential strategy/connection",
+            "authToken": "typed credential strategy/connection",
+            "baseURL": "typed credential strategy/connection",
+            "headers": "route default or provider-option dispatch, protocol validation deferred",
+            "body": "route default or provider-option dispatch, protocol validation deferred",
+            "provider": "typed credential strategy/connection",
+            "contextManagement": "route default or provider-option dispatch, protocol validation deferred",
+            "thinking": "route default or provider-option dispatch, protocol validation deferred",
+            "effort": "route default or provider-option dispatch, protocol validation deferred",
+            "service_tier": "route default or provider-option dispatch, protocol validation deferred",
+            "serviceTier": "route default or provider-option dispatch, protocol validation deferred",
+            "metadata": "route default or provider-option dispatch, protocol validation deferred",
+            "container": "route default or provider-option dispatch, protocol validation deferred",
+            "inference_geo": "route default or provider-option dispatch, protocol validation deferred",
+            "inferenceGeo": "route default or provider-option dispatch, protocol validation deferred",
+            "cache_control": "route default or provider-option dispatch, protocol validation deferred",
+            "cacheControl": "route default or provider-option dispatch, protocol validation deferred",
+            "output_config": "route default or provider-option dispatch, protocol validation deferred",
+            "outputConfig": "route default or provider-option dispatch, protocol validation deferred"
+          },
+          "open_keys": "all keys remaining after named connection peel become providerOptions only"
+        },
+        "typed_alternatives": {
+          "Config": "auth versus apiKey, explicit never alternatives",
+          "Settings": "apiKey versus authToken, explicit never alternatives plus eager untyped conflict guard"
+        }
+      },
+      "endpoint_identity": {
+        "route": "anthropic-messages",
+        "protocol": "anthropic-messages",
+        "model_id_unchanged": true,
+        "cases": [
+          {
+            "input": {
+              "baseURL": "https://fixture.example/v1"
+            },
+            "expected_factory_id": "anthropic-compatible",
+            "expected_model_provider": "anthropic-compatible",
+            "deferred_path": "/messages"
+          },
+          {
+            "input": {
+              "provider": "fixture",
+              "baseURL": "https://fixture.example/v1"
+            },
+            "expected_factory_id": "fixture",
+            "expected_model_provider": "fixture",
+            "deferred_path": "/messages"
+          },
+          {
+            "input": {
+              "provider": "anthropic",
+              "baseURL": "https://fixture.example/v1"
+            },
+            "expected_model_provider": "anthropic",
+            "deferred_path": "/messages?beta=true"
+          },
+          {
+            "input": {
+              "provider": "",
+              "baseURL": "https://fixture.example/v1"
+            },
+            "expected_factory_id": "",
+            "model_id": "fixture-model",
+            "model_error": {
+              "class": "Error",
+              "message": "Route.model(anthropic-messages) requires a provider"
+            },
+            "typing": "provider empty is declared string input, not malformed JS"
+          },
+          {
+            "input": {},
+            "typing": "untyped missing-required-base guard specimen",
+            "configure_error": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "anthropic-compatible",
+              "message": "Anthropic-compatible providers require a baseURL"
+            }
+          },
+          {
+            "input": {
+              "baseURL": ""
+            },
+            "configure_error": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "anthropic-compatible",
+              "message": "Anthropic-compatible providers require a baseURL"
+            },
+            "no_conflicting_credentials": true
+          }
+        ]
+      },
+      "dispatch_defaults": {
+        "direct_config_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "body": {
+                "extension": true
+              },
+              "headers": {
+                "x-http": "v"
+              },
+              "query": {
+                "q": "1"
+              }
+            },
+            "baseURL": "https://fixture.example/v1"
+          },
+          "expected_defaults": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "body": {
+                "extension": true
+              },
+              "headers": {
+                "x-http": "v",
+                "x-route": "v"
+              },
+              "query": {
+                "q": "1"
+              }
+            }
+          }
+        },
+        "settings_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "body": {
+              "new": 1
+            },
+            "headers": {
+              "x-fixture": "yes"
+            },
+            "baseURL": "https://fixture.example/v1"
+          },
+          "expected_HTTP_defaults": {
+            "body": {
+              "new": 1
+            },
+            "headers": {
+              "x-fixture": "yes"
+            }
+          },
+          "expected_header_defaults": {
+            "x-fixture": "yes"
+          },
+          "expected_provider_options": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          },
+          "expected_generation_default": "unset, not temperature0"
+        },
+        "excluded_Settings_keys": [
+          "apiKey",
+          "authToken",
+          "baseURL",
+          "headers",
+          "body",
+          "provider"
+        ],
+        "unconsumed_settings_keys": "providerOptions only; named generation/http/providerOptions stay nested, no descriptor-rest semantics",
+        "reserved_case": {
+          "kind": "compatible symbolic Config-extra values, not validated serialized configuration",
+          "extra_input": {
+            "id": "fixture-route",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "expected": {
+            "route_id": "fixture-route",
+            "provider": "anthropic-compatible",
+            "providerMetadataKey": "fixture-meta",
+            "baseURL": "https://fixture.example/v1",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "same_Settings_extras": "only provider options; Compatible declared provider remains a connection field"
+        },
+        "provider_rule": "declared Compatible provider controls identity; native extra provider cannot override fixed anthropic",
+        "metadata_fallback": "explicit non-nullish metadata wins; selected provider change updates omitted metadata to that provider; unchanged provider preserves original anthropic metadata",
+        "compact_presence": "Config extra absent preserves existing compact, own undefined clears; no callback invoked",
+        "no_factory_thinking_effort_defaults": true
+      },
+      "auth": {
+        "explicit_auth": "valid explicit Auth.Definition selected immediately as strategy; not executed",
+        "key_strategy": "lazy option-only x-api-key, no ambient fallback",
+        "symbolic_cases": [
+          {
+            "condition": "key nonempty resolves",
+            "expected": "x-api-key strategy from option"
+          },
+          {
+            "condition": "option undefined, empty or load failure",
+            "expected": "deferred missing/failed credential, no ambient fallback"
+          },
+          {
+            "condition": "Settings authToken defined including empty",
+            "expected": "bearer selected, no key fallback; empty fails on deferred load"
+          }
+        ],
+        "settings_fixture_required_base": {
+          "baseURL": "https://fixture.example/v1"
+        },
+        "conflict_cases": [
+          {
+            "input": {
+              "baseURL": "https://fixture.example/v1",
+              "apiKey": "fixture-key",
+              "authToken": "fixture-token"
+            },
+            "typing": "deliberately untyped conflict specimen, forbidden by typed alternatives",
+            "expected": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "anthropic-compatible",
+              "message": "Anthropic-compatible apiKey cannot be combined with authToken"
+            }
+          },
+          {
+            "input": {
+              "baseURL": "https://fixture.example/v1",
+              "apiKey": "",
+              "authToken": ""
+            },
+            "typing": "untyped conflict specimen",
+            "expected": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "anthropic-compatible",
+              "message": "Anthropic-compatible apiKey cannot be combined with authToken"
+            }
+          }
+        ],
+        "timing": "strategy construction does not load credentials; native provider=configure() allocates configured factory, Compatible provider export only contains id/configure",
+        "not_observed": [
+          "actual key/token/environment",
+          "headers application",
+          "application error envelope",
+          "network response"
+        ],
+        "error_order_case": {
+          "input": {
+            "baseURL": "",
+            "apiKey": "fixture-key",
+            "authToken": "fixture-token"
+          },
+          "expected": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "anthropic-compatible",
+            "message": "Anthropic-compatible apiKey cannot be combined with authToken"
+          },
+          "priority": "Settings conflict before configure/baseURL guard"
+        },
+        "custom_provider_conflict": {
+          "input": {
+            "baseURL": "https://fixture.example/v1",
+            "provider": "fixture",
+            "apiKey": "fixture-key",
+            "authToken": "fixture-token"
+          },
+          "expected": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "fixture",
+            "message": "Anthropic-compatible apiKey cannot be combined with authToken"
+          }
+        }
+      },
+      "core": {
+        "generic_reuse": {
+          "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+          "pointer": "/groups/6/claims",
+          "use": "conditional generic config ingestion/model precedence/nativefilter/hypothetical URL templates only; substitute selected provider/model context"
+        },
+        "credential_mapping": {
+          "specifier": "@opencode/ai/providers/anthropic-compatible",
+          "key": "apiKey from credential.key",
+          "nonkey": "authToken from credential.access",
+          "precondition": "credential source already selected; no actual credential resolution",
+          "mapped_conflict_prevention": "Core removes mapped accessToken/apiKey/authToken when credential exists before native credential fields are supplied"
+        },
+        "provider_specific_plugin": "no Anthropic-specific entry in inspected built-in ProviderPlugins list; generic ingestion still applies, no exclusion of dynamic user plugins",
+        "alias_case": {
+          "specifier": "@ai-sdk/anthropic",
+          "context_provider_id": "anthropic-compatible",
+          "expected_native": "@opencode/ai/providers/anthropic",
+          "scope": "these profile default contexts only, not arbitrary other provider HOSTS overrides"
+        },
+        "native_compatible_boundary": "direct Compatible module is not this alias or an automatically recognized native rewrite; generic native module loader fallback separate, no import-unavailable claim",
+        "common_removals": [
+          "headers",
+          "extraBody",
+          "useCompletionUrls",
+          "appName",
+          "appUrl",
+          "api_keys",
+          "compatibility"
+        ],
+        "common_projection_case": {
+          "scope": "recognized native Anthropic rewrite only; not unrecognized Compatible direct specifier",
+          "input_settings": {
+            "headers": {
+              "x": "translated",
+              "y": "keep"
+            },
+            "extraBody": {
+              "nested": {
+                "a": 1,
+                "b": 1
+              }
+            },
+            "marker": 1
+          },
+          "target_headers": {
+            "x": "target"
+          },
+          "target_body": {
+            "nested": {
+              "b": 2
+            }
+          },
+          "expected_settings": {
+            "marker": 1
+          },
+          "expected_headers": {
+            "x": "target",
+            "y": "keep"
+          },
+          "expected_body": {
+            "nested": {
+              "a": 1,
+              "b": 2
+            }
+          }
+        },
+        "limits": "no final registry/catalog/model/credential/runtime availability, no wire behavior acceptance"
+      },
+      "proof": {
+        "facade": "packages/ai/src/providers/anthropic-compatible.ts",
+        "protocol": "packages/ai/src/protocols/anthropic-messages.ts",
+        "core": [
+          "packages/core/src/aisdk-native.ts",
+          "packages/core/src/model-resolver.ts",
+          "packages/core/src/plugin/provider.ts"
+        ]
+      },
+      "unresolved_config_classes": [],
+      "complete_if_gates_pass": true
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/anthropic.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/anthropic.ts",
+      "sha256": "9d028e767fa52e727f732c8e28f6a32d522079c86281b8319e472efc5d663ee1",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/anthropic-compatible.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/anthropic-compatible.ts",
+      "sha256": "686d87ab69ee148978be52334ff5fb9f0dac8772c31b9fbc34005136ff85ddbc",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/anthropic-messages.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/anthropic-messages.ts",
+      "sha256": "3ed8502b9a68dce8ffbb9a0b14654dcefdf83dd82f4688e6cbed02da9e24c0c1",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/shared.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/shared.ts",
+      "sha256": "658ae37efedc706fafc33493e196c1557d16eb25b1ef9df76a3d8e333f9e5d63",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/test/provider-options/anthropic.types.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/test/provider-options/anthropic.types.ts",
+      "sha256": "c1b01be9d5797fac3e8b34141247b7dab6586695b6dd2a6c1518363f3b713ef6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/test/provider-options/anthropic-compatible.types.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/test/provider-options/anthropic-compatible.types.ts",
+      "sha256": "db9f18a2428ab43e2818b30fc713af4c2ecfbb93cd08bcca8a0c41f7425452e7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48",
+    "specs/rust-m0r2-mantle-config-qualification.json": "5ce3863c995c24e5f9339d318139485f0ad8e8e9a729be9f08e2ab6190fcae6e",
+    "specs/evidence/rust-m0r2-bedrock-config/reference2.json": "8ff645d3df8d95552ee29138d30d43f660165174863710a051d4907a1bdf73ce"
+  },
+  "limits": [
+    "Both profiles source-config only, independent verdicts and14-attempt budgets.",
+    "All cases unevaluated expectations/symbolic bindings; no credentials/environment/config/module/effects/API execution.",
+    "Declared input unions do not assert strict XOR/unknown-key runtime decoding; protocol validation/lowering remain downstream.",
+    "Prior profiles unchanged; all43r01/M0.32/auth lifecycle/catalog/wire/runtime not accepted."
+  ],
+  "documentation": "README general Messages/compaction guidance; specific facade contracts follow pinned declarations.",
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-anthropic.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-anthropic-compatible.config-coverage": "pending_QA_review"
+  }
+}

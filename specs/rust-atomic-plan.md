@@ -1,5 +1,11 @@
 # Атомарный план оставшейся работы
 
+**Текущий checkpoint:** приняты [конфигурационные source-профили Anthropic и Compatible](rust-m0r2-anthropic-config-status.md):
+два независимых результата ANT01–06; ключи/auth, Config/Settings, endpoint/identity и Core mappings.
+Приняты5профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
+Далее — следующий provider из source inventory; предыдущие checkpoints ниже — история.
+
+
 **Текущий checkpoint:** принят [конфигурационный source-профиль Mantle](rust-m0r2-mantle-config-status.md):
 собственные API/defaults/Settings, Mantle auth и Core/legacy selector. С Alibaba и Converse
 приняты3профиля из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
