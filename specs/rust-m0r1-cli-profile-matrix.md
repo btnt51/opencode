@@ -1,5 +1,11 @@
 # M0.02 — конечная матрица CLI-профилей
 
+**Текущий checkpoint:** приняты [конфигурационные source-профили Baseten и BlackForestLabs](rust-m0r2-baseten-bfl-config-status.md):
+два независимых результата BBL01–06; LLM/image границы, defaults без GPT5 injection, Config/Settings и endpoint guards.
+Приняты9профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
+Далее — следующий provider из source inventory; предыдущие checkpoints ниже — история.
+
+
 **Текущий checkpoint:** приняты [конфигурационные source-профили AssemblyAI и Azure](rust-m0r2-assembly-azure-config-status.md):
 два независимых результата AAZ01–06; media/LLM границы, Config/Settings и Azure endpoint/channel predicates.
 Приняты7профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
