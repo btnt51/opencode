@@ -1,0 +1,717 @@
+{
+  "task": "M0.29.r04.upgrade-target-parameters",
+  "attempt": 2,
+  "source_evidence_attempt": 1,
+  "capture_attempt": 1,
+  "status": "ready_for_review",
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 4,
+    "dimensions": 20,
+    "new_Original_target_calls": 1,
+    "new_supporting_version_probes": 2,
+    "reused_cases": 2
+  },
+  "case_contracts": [
+    {
+      "input_id": "remaining:cli:upgrade:param:target#variant-0:omitted",
+      "record_id": "remaining:cli:upgrade:param:target",
+      "variant_id": "remaining:cli:upgrade:param:target#variant-0",
+      "frozen_argv": [
+        "upgrade"
+      ],
+      "resolved_argv": [
+        "upgrade"
+      ],
+      "classification": "K_plus_literal_latest_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "updater",
+        "documentation",
+        "offeredVersion",
+        "historical_latest"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "normalized_text": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n◇  Upgrade complete\n│\n└  Done\n\n",
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/cases/LATEST",
+              "kind": "identity"
+            },
+            "literal_argv_observed": true,
+            "classification": "accepted_literal_latest_N",
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/cases/LATEST",
+              "kind": "identity"
+            }
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "reaped": true,
+            "timed_out": false,
+            "fallback_claimed": false,
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/cases/LATEST",
+              "kind": "identity"
+            },
+            "kind": "upgrade_completed"
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "target_option": {
+              "kind": "none"
+            },
+            "declared_default": {
+              "kind": "absent"
+            },
+            "declared_aliases": [],
+            "requested_target": null,
+            "resolution": "latest",
+            "resolved_version": "9.8.8",
+            "method_option": {
+              "kind": "none"
+            },
+            "selected_method": "curl",
+            "offeredVersion_binding": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/offeredVersion_binding",
+              "kind": "identity"
+            },
+            "platform": "Linuxarm64",
+            "channel": "dev",
+            "version_before": "9.8.7"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/cases/LATEST",
+              "kind": "identity"
+            },
+            "binary_replaced": true,
+            "expected_binary_after_sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+            "expected_version_after": "9.8.8",
+            "shim_regular": true,
+            "shim_absent": false,
+            "HTTP_requests": 5,
+            "metadata_requests": 2,
+            "config_sentinel_shell_preserved": true,
+            "whole_tree_DB_byte_equality_claimed": false,
+            "generalized_rollback_claimed": false,
+            "service_restart_claimed": false,
+            "inherited_observer_coverage_claimed": false,
+            "readbacks_before_following_probe": true
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:upgrade:param:target#variant-1:valid",
+      "record_id": "remaining:cli:upgrade:param:target",
+      "variant_id": "remaining:cli:upgrade:param:target#variant-1",
+      "frozen_argv": [
+        "upgrade",
+        {
+          "binding": "offeredVersion",
+          "type": "string"
+        }
+      ],
+      "resolved_argv": [
+        "upgrade",
+        "9.8.8"
+      ],
+      "classification": "K_normalization_and_method_equivalence_plus_explicit_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "updater",
+        "documentation",
+        "offeredVersion",
+        "historical_explicit"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "normalized_text": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n◇  Upgrade complete\n│\n└  Done\n\n",
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/cases/EXPLICIT",
+              "kind": "identity"
+            },
+            "literal_argv_observed": false,
+            "classification": "accepted_explicit_N_plus_K_vprefix_and_auto_curl_equivalence",
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/cases/EXPLICIT",
+              "kind": "identity"
+            }
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "reaped": true,
+            "timed_out": false,
+            "fallback_claimed": false,
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/cases/EXPLICIT",
+              "kind": "identity"
+            },
+            "kind": "upgrade_completed"
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "target_option": {
+              "kind": "some",
+              "value": "9.8.8"
+            },
+            "declared_default": {
+              "kind": "absent"
+            },
+            "declared_aliases": [],
+            "requested_target": "9.8.8",
+            "resolution": "explicit",
+            "resolved_version": "9.8.8",
+            "method_option": {
+              "kind": "none"
+            },
+            "selected_method": "curl",
+            "offeredVersion_binding": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/offeredVersion_binding",
+              "kind": "identity"
+            },
+            "platform": "Linuxarm64",
+            "channel": "dev",
+            "version_before": "9.8.7"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/cases/EXPLICIT",
+              "kind": "identity"
+            },
+            "binary_replaced": true,
+            "expected_binary_after_sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+            "expected_version_after": "9.8.8",
+            "shim_regular": true,
+            "shim_absent": false,
+            "HTTP_requests": 4,
+            "metadata_requests": 1,
+            "config_sentinel_shell_preserved": true,
+            "whole_tree_DB_byte_equality_claimed": false,
+            "generalized_rollback_claimed": false,
+            "service_restart_claimed": false,
+            "inherited_observer_coverage_claimed": false,
+            "readbacks_before_following_probe": true
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:upgrade:param:target#variant-2:empty",
+      "record_id": "remaining:cli:upgrade:param:target",
+      "variant_id": "remaining:cli:upgrade:param:target#variant-2",
+      "frozen_argv": [
+        "upgrade",
+        ""
+      ],
+      "resolved_argv": [
+        "upgrade",
+        ""
+      ],
+      "classification": "new_empty_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "updater",
+        "documentation",
+        "offeredVersion",
+        "empty_observed"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "normalized_text": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → \n│\n■  Upgrade failed\n│\n■  Invalid version: \n│\n└  Failed\n\n",
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/empty-public2.json",
+              "sha256": "696d70b21b959f9aa46f20b98e5f6e65abd25e09ae5f4622bc7fef6ee49b7516",
+              "pointer": "",
+              "kind": "identity"
+            },
+            "literal_argv_observed": true,
+            "classification": "new_empty_N",
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/empty-public2.json",
+              "sha256": "696d70b21b959f9aa46f20b98e5f6e65abd25e09ae5f4622bc7fef6ee49b7516",
+              "pointer": "",
+              "kind": "identity"
+            }
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 1,
+            "signal": null,
+            "reaped": true,
+            "timed_out": false,
+            "fallback_claimed": false,
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/empty-public2.json",
+              "sha256": "696d70b21b959f9aa46f20b98e5f6e65abd25e09ae5f4622bc7fef6ee49b7516",
+              "pointer": "",
+              "kind": "identity"
+            },
+            "kind": "handled_invalid_empty_version_not_parser_error"
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "target_option": {
+              "kind": "some",
+              "value": ""
+            },
+            "declared_default": {
+              "kind": "absent"
+            },
+            "declared_aliases": [],
+            "requested_target": "",
+            "resolution": "invalid_present_empty",
+            "resolved_version": "",
+            "method_option": {
+              "kind": "none"
+            },
+            "selected_method": "curl",
+            "offeredVersion_binding": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/offeredVersion_binding",
+              "kind": "identity"
+            },
+            "platform": "Linuxarm64",
+            "channel": "dev",
+            "version_before": "9.8.7"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/empty-public2.json",
+              "sha256": "696d70b21b959f9aa46f20b98e5f6e65abd25e09ae5f4622bc7fef6ee49b7516",
+              "pointer": "",
+              "kind": "identity"
+            },
+            "binary_replaced": false,
+            "expected_binary_after_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+            "expected_version_after": "9.8.7",
+            "shim_regular": false,
+            "shim_absent": true,
+            "HTTP_requests": 0,
+            "metadata_requests": 0,
+            "config_sentinel_shell_preserved": true,
+            "whole_tree_DB_byte_equality_claimed": false,
+            "generalized_rollback_claimed": false,
+            "service_restart_claimed": false,
+            "inherited_observer_coverage_claimed": false,
+            "readbacks_before_following_probe": true
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:upgrade:param:target#variant-2:missing",
+      "record_id": "remaining:cli:upgrade:param:target",
+      "variant_id": "remaining:cli:upgrade:param:target#variant-2",
+      "frozen_argv": [
+        "upgrade"
+      ],
+      "resolved_argv": [
+        "upgrade"
+      ],
+      "classification": "K_plus_literal_latest_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "effect_param",
+        "effect_parser",
+        "handler",
+        "updater",
+        "documentation",
+        "offeredVersion",
+        "historical_latest"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "normalized_text": "┌  Upgrade\n│\n●  Using method: curl\n│\n●  From 9.8.7 → 9.8.8\n│\n◇  Upgrade complete\n│\n└  Done\n\n",
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/cases/LATEST",
+              "kind": "identity"
+            },
+            "literal_argv_observed": true,
+            "classification": "accepted_literal_latest_N",
+            "raw_recovery_claimed": false
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "expected_empty": true,
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/cases/LATEST",
+              "kind": "identity"
+            }
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "reaped": true,
+            "timed_out": false,
+            "fallback_claimed": false,
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/cases/LATEST",
+              "kind": "identity"
+            },
+            "kind": "upgrade_completed"
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "target_option": {
+              "kind": "none"
+            },
+            "declared_default": {
+              "kind": "absent"
+            },
+            "declared_aliases": [],
+            "requested_target": null,
+            "resolution": "latest",
+            "resolved_version": "9.8.8",
+            "method_option": {
+              "kind": "none"
+            },
+            "selected_method": "curl",
+            "offeredVersion_binding": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/offeredVersion_binding",
+              "kind": "identity"
+            },
+            "platform": "Linuxarm64",
+            "channel": "dev",
+            "version_before": "9.8.7"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "observed_component": {
+              "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+              "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+              "pointer": "/cases/LATEST",
+              "kind": "identity"
+            },
+            "binary_replaced": true,
+            "expected_binary_after_sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+            "expected_version_after": "9.8.8",
+            "shim_regular": true,
+            "shim_absent": false,
+            "HTTP_requests": 5,
+            "metadata_requests": 2,
+            "config_sentinel_shell_preserved": true,
+            "whole_tree_DB_byte_equality_claimed": false,
+            "generalized_rollback_claimed": false,
+            "service_restart_claimed": false,
+            "inherited_observer_coverage_claimed": false,
+            "readbacks_before_following_probe": true
+          }
+        }
+      },
+      "remaining_gaps": []
+    }
+  ],
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:upgrade:param:target",
+      "parameter_id": "cli:upgrade:param:target",
+      "verdict": "proposed_accept",
+      "variants": [
+        {
+          "id": "remaining:cli:upgrade:param:target#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "input_ids": [
+            "remaining:cli:upgrade:param:target#variant-0:omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:upgrade:param:target#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "input_ids": [
+            "remaining:cli:upgrade:param:target#variant-1:valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:upgrade:param:target#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "input_ids": [
+            "remaining:cli:upgrade:param:target#variant-2:empty",
+            "remaining:cli:upgrade:param:target#variant-2:missing"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "evidence_catalog": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "60-72 upgrade optional target/method"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Primitive.js",
+      "sha256": "e405f0bc33e7646d7331df43aba1306eb78a8b947661f93416b61f9686411f9b",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "String primitive including presentempty"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "parsePositional/optional use arraylength,Someempty notmissing"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "Positionalstring optionalpresence"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "showHelp843-853; reject1068-1085"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "InvalidValue rendering 327-336"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "main/exitCode"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/upgrade.ts",
+      "sha256": "c9730a7fbf7c0f51c5024e845457d4fe32e39bf1339dede626219028adda3e09",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "Nullishlatest,trim/leadingv display versus originalupdatertarget,methodselection/errorchannels"
+    },
+    "updater": {
+      "path": "rust/target/v2-baseline/packages/cli/src/services/updater.ts",
+      "sha256": "573d4c9d4d3a26ecd9f4511a2211304552f3cd8c3c5e6d7e270ebd848ecff363",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "344-346 emptyparseReleaseVersion guard before release/network/install;curlmethodetection"
+    },
+    "documentation": {
+      "path": "rust/target/v2-baseline/packages/web/src/content/docs/cli.mdx",
+      "sha256": "be85062122b551eab4cc24f51545910b874fd98227e4315bd6d8645ef4ab4f2e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "634-658 latestversusspecificversion"
+    },
+    "historical_latest": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+      "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+      "pointer": "/cases/LATEST",
+      "kind": "accepted_latest_N"
+    },
+    "historical_explicit": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+      "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+      "pointer": "/cases/EXPLICIT",
+      "kind": "accepted_explicit_N_plus_K_equivalence"
+    },
+    "offeredVersion": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+      "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+      "pointer": "/offeredVersion_binding",
+      "kind": "accepted_metadata_binding"
+    },
+    "empty_observed": {
+      "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/empty-public2.json",
+      "sha256": "696d70b21b959f9aa46f20b98e5f6e65abd25e09ae5f4622bc7fef6ee49b7516",
+      "pointer": "",
+      "kind": "new_empty_compiled_N"
+    }
+  },
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/historical-public2.json",
+    "sha256": "b98059240a443e4f9ac6094517809598aaf23a084196a82ffb7995dee9efc840",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "empty_public": {
+    "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/empty-public2.json",
+    "sha256": "696d70b21b959f9aa46f20b98e5f6e65abd25e09ae5f4622bc7fef6ee49b7516",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-upgrade-target-parameters/attempt-history2.json",
+    "sha256": "a489c8c7b67e16c9a4b6f8e7a2fd65efbd61530b30d7f39dd311508d88232027",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "matrix_before": [
+    964,
+    5,
+    969
+  ],
+  "matrix_proposed": [
+    965,
+    4,
+    969
+  ],
+  "remaining_parameters": 1,
+  "remaining_variants": 5,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "limits": [
+    "Empty actualpresentdomainfailure distinctfrommissing/latest/SAMEskip.",
+    "ExplicitofferedVersion no-v/auto-method currentargv derived, not newliteralcase.",
+    "Newoneemptytarget+2probes only,acceptedLATEST/EXPLICITreused;no broadrollback/service/inheritedobserver claims."
+  ]
+}
