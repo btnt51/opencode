@@ -1,5 +1,11 @@
 # Порядок завершения Rust migration
 
+**Текущий checkpoint:** принят [конфигурационный source-контракт Alibaba](rust-m0r2-alibaba-config-coverage-status.md):
+семь конечных групп, включая Settings collisions, lazy auth strategy и Core URL templates.
+Это один provider-профиль; весь r01/M0.32 открыт. M0 — 30/65; родители — 43/58/92; матрица — 968/1/969.
+Далее — конфигурационные профили остальных providers; прежние checkpoints ниже — история.
+
+
 **Текущий checkpoint:** принята [граница Alibaba Core/settings](rust-m0r2-alibaba-core-settings-status.md):
 пять декларативных карточек объединения, package mapping, фильтрации и Settings API.
 M0 — 30/65; родители — 43/58/92; матрица — 968/1/969. M0.32 и семейство provider открыты.
