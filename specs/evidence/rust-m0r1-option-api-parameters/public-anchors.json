@@ -1,0 +1,1169 @@
+{
+  "task": "M0.29.r04.api-parameters",
+  "original_records": [
+    {
+      "id": "remaining:cli:api:param:standalone",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:api:param:standalone",
+        "owner": "cli:api",
+        "name": "standalone",
+        "kind": "flag",
+        "type": "boolean",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "literal",
+          "value": false
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "API: accepted owned loopback authenticated server, current healthy version, seeded session/location and OpenAPI operation IDs; reset mutations between cases.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:api:param:standalone#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:standalone#variant-0:omitted",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:standalone#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:standalone#variant-1:valid",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--standalone"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:standalone#variant-2",
+          "literal_variant": "explicit true/false and documented negation syntax; record unsupported syntax as diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:standalone#variant-2:true",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--standalone"
+              ],
+              "form": "true",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:api:param:standalone#variant-2:false",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--standalone=false"
+              ],
+              "form": "false",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:api:param:standalone#variant-2:negated",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--no-standalone"
+              ],
+              "form": "negated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:api:param:server",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:api:param:server",
+        "owner": "cli:api",
+        "name": "server",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "API: accepted owned loopback authenticated server, current healthy version, seeded session/location and OpenAPI operation IDs; reset mutations between cases.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:api:param:server#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:server#variant-0:omitted",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:server#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:server#variant-1:valid",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--server",
+                {
+                  "binding": "selectedServerURL",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:server#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:server#variant-2:empty",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--server",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:api:param:server#variant-2:missing",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--server"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:api:param:request",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:api:param:request",
+        "owner": "cli:api",
+        "name": "operation | method path",
+        "kind": "argument",
+        "type": "string",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": {
+          "max": 2,
+          "min": 1,
+          "modifier": "variadic"
+        }
+      },
+      "fixture": "API: accepted owned loopback authenticated server, current healthy version, seeded session/location and OpenAPI operation IDs; reset mutations between cases.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:api:param:request#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:request#variant-0:omitted",
+              "argv": [
+                "api"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:request#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:request#variant-1:valid",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info"
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:request#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:request#variant-2:empty",
+              "argv": [
+                "api",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:api:param:request#variant-2:missing",
+              "argv": [
+                "api"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:request#variant-3",
+          "literal_variant": "declared repeated/cardinality forms and one boundary violation; do not infer variadic status from name",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:request#variant-3:count0",
+              "argv": [
+                "api"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:api:param:request#variant-3:count1",
+              "argv": [
+                "api",
+                "server.info"
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:api:param:request#variant-3:count2",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info"
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:api:param:request#variant-3:count3",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "extra"
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:api:param:data",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:api:param:data",
+        "owner": "cli:api",
+        "name": "data",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [
+          "d"
+        ],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "API: accepted owned loopback authenticated server, current healthy version, seeded session/location and OpenAPI operation IDs; reset mutations between cases.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:api:param:data#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:data#variant-0:omitted",
+              "argv": [
+                "api",
+                "POST",
+                "/api/session"
+              ],
+              "form": "omitted",
+              "intended_condition": "POST /api/session deliberately lacks the target data token/body; resolve the server/body outcome. Other siblings remain the valid session-create route and selected location fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:data#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:data#variant-1:valid",
+              "argv": [
+                "api",
+                "POST",
+                "/api/session",
+                "--data",
+                {
+                  "binding": "apiCreateBody",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:data#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:data#variant-2:empty",
+              "argv": [
+                "api",
+                "POST",
+                "/api/session",
+                "--data",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:api:param:data#variant-2:missing",
+              "argv": [
+                "api",
+                "POST",
+                "/api/session",
+                "--data"
+              ],
+              "form": "missing",
+              "intended_condition": "POST /api/session deliberately lacks the target data token/body; resolve the server/body outcome. Other siblings remain the valid session-create route and selected location fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:data#variant-3",
+          "literal_variant": "declared aliases: d",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:data#variant-3:alias-d",
+              "argv": [
+                "api",
+                "POST",
+                "/api/session",
+                "-d",
+                {
+                  "binding": "apiCreateBody",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:api:param:header",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:api:param:header",
+        "owner": "cli:api",
+        "name": "header",
+        "kind": "flag",
+        "type": "string",
+        "aliases": [
+          "H"
+        ],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": {
+          "max": 100,
+          "min": null,
+          "modifier": "atMost"
+        }
+      },
+      "fixture": "API: accepted owned loopback authenticated server, current healthy version, seeded session/location and OpenAPI operation IDs; reset mutations between cases.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:api:param:header#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:header#variant-0:omitted",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:header#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:header#variant-1:valid",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--header",
+                "x-r04: owned"
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:header#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:header#variant-2:empty",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--header",
+                ""
+              ],
+              "form": "value",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:api:param:header#variant-2:missing",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--header"
+              ],
+              "form": "missing",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:header#variant-3",
+          "literal_variant": "declared aliases: H",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:header#variant-3:alias-H",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "-H",
+                "x-r04: owned"
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:header#variant-4",
+          "literal_variant": "declared repeated/cardinality forms and one boundary violation; do not infer variadic status from name",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:header#variant-4:count0",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info"
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            },
+            {
+              "id": "remaining:cli:api:param:header#variant-4:count1",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--header",
+                "x-r04: owned"
+              ],
+              "form": "repeated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:api:param:header#variant-4:count2",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned"
+              ],
+              "form": "repeated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:api:param:header#variant-4:count100",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned"
+              ],
+              "form": "repeated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:api:param:header#variant-4:count101",
+              "argv": [
+                "api",
+                "GET",
+                "/api/info",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned",
+                "--header",
+                "x-r04: owned"
+              ],
+              "form": "repeated",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:api:param:param",
+      "batch": "d",
+      "declaration": {
+        "id": "cli:api:param:param",
+        "owner": "cli:api",
+        "name": "param",
+        "kind": "flag",
+        "type": "keyValuePair",
+        "aliases": [],
+        "hidden": false,
+        "default": {
+          "resolution": "absent",
+          "value": null
+        },
+        "choices": [],
+        "cardinality": null
+      },
+      "fixture": "API: accepted owned loopback authenticated server, current healthy version, seeded session/location and OpenAPI operation IDs; reset mutations between cases.",
+      "binding_preconditions": {
+        "session": "Selected dataset and project own the seeded ID; for continue it is the newest eligible top-level session. Fork selects this ID explicitly; replay uses its nonempty history.",
+        "transfer": "Schema-valid transfer, destination identity fixed; use fresh IDs for success and explicitly retained duplicate ID only for conflict behavior.",
+        "permission": "For a permission-effect claim, the controlled loopback provider/PTY script produces the accepted permission-requesting operation; otherwise acceptance is limited to selected option forwarding.",
+        "installation": "All install/remove/update targets are disposable accepted owned fixture copies; package installability, configured target and offered version/tool conditions are resolved separately."
+      },
+      "variants": [
+        {
+          "id": "remaining:cli:api:param:param#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:param#variant-0:omitted",
+              "argv": [
+                "api",
+                {
+                  "binding": "apiGetOperationID",
+                  "type": "string"
+                }
+              ],
+              "form": "omitted",
+              "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:param#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:param#variant-1:valid",
+              "argv": [
+                "api",
+                {
+                  "binding": "apiGetOperationID",
+                  "type": "string"
+                },
+                "--param",
+                {
+                  "binding": "sessionParam",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        },
+        {
+          "id": "remaining:cli:api:param:param#variant-2",
+          "literal_variant": "k=v, repeated distinct k=v pairs, malformed token without separator",
+          "scenario_inputs": [
+            {
+              "id": "remaining:cli:api:param:param#variant-2:one-pair",
+              "argv": [
+                "api",
+                {
+                  "binding": "apiGetOperationID",
+                  "type": "string"
+                },
+                "--param",
+                {
+                  "binding": "sessionParam",
+                  "type": "string"
+                }
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            },
+            {
+              "id": "remaining:cli:api:param:param#variant-2:distinct-pairs",
+              "argv": [
+                "api",
+                "session.list",
+                "--param",
+                {
+                  "binding": "directoryParam",
+                  "type": "string"
+                },
+                "--param",
+                {
+                  "binding": "limitParam",
+                  "type": "string"
+                }
+              ],
+              "form": "repeated",
+              "intended_condition": "Two declared session.list query values: directory and limit. Session-get path interpolation is the separate one-pair case."
+            },
+            {
+              "id": "remaining:cli:api:param:param#variant-2:malformed",
+              "argv": [
+                "api",
+                {
+                  "binding": "apiGetOperationID",
+                  "type": "string"
+                },
+                "--param",
+                "broken"
+              ],
+              "form": "value",
+              "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "matrix_before": [
+    897,
+    72,
+    969
+  ],
+  "matrix_proposed": [
+    903,
+    66,
+    969
+  ],
+  "M0": [
+    28,
+    65
+  ],
+  "remaining_parameters_after_proposal": 63,
+  "remaining_variants_after_proposal": 207,
+  "remaining_profiles": 2,
+  "parent": "partial",
+  "proposed_only": true,
+  "new_Original_target_executions": 2
+}

@@ -1,0 +1,52 @@
+{
+  "task": "M0.29.r04.api-parameters",
+  "attempt": 3,
+  "status": "CHANGES_REQUESTED",
+  "reviewer": "source_triage_review",
+  "requirements": [
+    "API01",
+    "API02",
+    "API03",
+    "API04"
+  ],
+  "proposed_matrix": {
+    "path": "rust/target/qualification/m0r1-option-api-parameters-r1/proposed-matrix.json",
+    "sha256": "5474529484a0c8cfedce93327558c201b666b2e0010fa7fdb35d185dc47d5784"
+  },
+  "proposed_ledger": {
+    "path": "rust/target/qualification/m0r1-option-api-parameters-r1/proposed-ledger.json",
+    "sha256": "6f40ee9c97fa26c68a8e6b85578a593b69ec3bd53ae564ba7e0ac6a6dee6daff"
+  },
+  "findings": [
+    {
+      "id": "API-REVIEW-01",
+      "requirements": [
+        "API01",
+        "API02"
+      ],
+      "defect": "Parser rejected cases9/12/13 inherit nonexistent GET request; case16 loses supplied extra token. Preserve supplied request tokens separately; handler values unavailable for parser rejection."
+    },
+    {
+      "id": "API-REVIEW-02",
+      "requirements": [
+        "API02",
+        "API03"
+      ],
+      "defect": "Explicit-empty server case7 incorrectly retains managed-service reuse text; explicit endpoint preparation fails without managed fallback."
+    }
+  ],
+  "verified_unaffected": [
+    "Complete body capture/public bindings, all15archive members",
+    "HistoricalAPI/archiveprovenance",
+    "All22sourcehashes",
+    "Exact6proposedprojection",
+    "PrivateGETcomposition appropriatelyqualified"
+  ],
+  "runtime_action": "No rerun required.",
+  "superseded_coverage_identity": {
+    "original_path": "specs/rust-m0r1-option-api-parameter-public-coverage.json",
+    "sha256_at_review": "643934b9015bd7e03d4dae9cf850cdeb8c2ce0aaf91dd58f35a52d391c62cf8c",
+    "exact_bytes_available": false,
+    "scope": "Superseded rejected workingfile version, not current acceptance evidence. Original findings remain preserved."
+  }
+}

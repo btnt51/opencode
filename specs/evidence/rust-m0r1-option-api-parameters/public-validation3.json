@@ -1,0 +1,54 @@
+{
+  "task": "M0.29.r04.api-parameters",
+  "attempt": 3,
+  "status": "PASS",
+  "tester": "api_parameter_public",
+  "requirements": [
+    "API01",
+    "API02",
+    "API03",
+    "API04"
+  ],
+  "inputs": [
+    {
+      "path": "specs/evidence/rust-m0r1-option-api-parameters/public-anchors.json",
+      "sha256": "f10d76a6e01a73bb9d1a5275c854b10aa66a554aa0c9661f4847562f5843785f"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-option-api-parameters/historical-public.json",
+      "sha256": "7455f5b0ce727ab90d5df001ff6adf8aa0de2f6bd7079930ac7f33704b3808d0"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-option-api-parameters/body-public.json",
+      "sha256": "88359defccfb2e31dd087ac6fc50781a3291b0bc70995cdc31ae097e29a5f3c4"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-option-api-parameters/projection-check3.json",
+      "sha256": "38782b20d14aeadc8118aab7e87e9c9dc309a59ee10498d825a5eb56e45e19b8"
+    }
+  ],
+  "checks": [
+    "Exact6records22variants37inputargvmappings, no duplicates/missing/extra",
+    "All185dimensions present with supported references",
+    "25publiccatalogpointers resolved;23opaqueidentities not opened",
+    "Bothactualbody400outcomes,contenttypedistinction,completeinventories,sentinelreadbacksandno-deltas",
+    "Cleanup complete,samplingnotexhaustive",
+    "Explicitpaircontractbroken/a=b=c/=value/key=source-derived andboundbyall5parammappings",
+    "Candidate903/66/969;remaining63/207+2;M028/65partial;13protectedsections"
+  ],
+  "findings": [],
+  "limits": [
+    "No application execution,test writing or source/private inspection.",
+    "23externalidentities underlying contracts and actual proposed diff require reviewer.",
+    "Unchanged passing checks from attempts1/2 reused; attempt3 checksaddedpaircontract/bindings, unchanged37/22/185,updatedprojection3.",
+    "Candidate-only until independent review CLEAR."
+  ],
+  "superseded_input_identities": [
+    {
+      "original_path": "specs/rust-m0r1-option-api-parameter-public-coverage.json",
+      "sha256_at_validation": "643934b9015bd7e03d4dae9cf850cdeb8c2ce0aaf91dd58f35a52d391c62cf8c",
+      "exact_bytes_available": false,
+      "scope": "Historical public check before rejected review3; current acceptance uses validation4."
+    }
+  ]
+}
