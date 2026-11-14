@@ -1,0 +1,521 @@
+{
+  "task": "M0.29.r04.plugin-check-parameters",
+  "attempt": 1,
+  "status": "ready_for_review",
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 4,
+    "dimensions": 20,
+    "new_Original_calls": 0,
+    "reused_remote_checks": 2
+  },
+  "bindings": {
+    "configuredPluginTarget": "m0r1-remote-plugin@^1.0.0"
+  },
+  "case_contracts": [
+    {
+      "input_id": "remaining:cli:plugin/check:param:target#variant-0:omitted",
+      "record_id": "remaining:cli:plugin/check:param:target",
+      "variant_id": "remaining:cli:plugin/check:param:target#variant-0",
+      "argv": [
+        "plugin",
+        "check"
+      ],
+      "resolved_argv": [
+        "plugin",
+        "check"
+      ],
+      "fixture_epoch": "R02",
+      "classification": "K_plus_accepted_exact_omitted_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "handler",
+        "inventory",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "accepted_observations"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "text": "Server\n  fixture.remote.registry 1.0.0 (current)\n",
+            "bytes": 49,
+            "sha256": "4824c8d000c924f43c6834c5ffcac544b401217c99f1a37efadb4a7f97399dad"
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "target": null,
+            "target_option": "None",
+            "selection": "all eligible package plugins",
+            "selected_targets": [
+              "m0r1-remote-plugin@^1.0.0"
+            ],
+            "installed_version": "1.0.0",
+            "registry_offer": "1.0.0",
+            "epoch": "R02"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "service_ensure_reached": true,
+            "catalogue_listing_reached": true,
+            "package_status_refresh": true,
+            "selected_configuration": "/sandbox/config/opencode.json",
+            "captured_state_preserved": {
+              "configuration": true,
+              "sentinel_files": true,
+              "markers": true,
+              "installed": true
+            },
+            "before_after_ref": "/cases/0",
+            "installation_or_version_replacement_claimed": false,
+            "scope": "Exact accepted check and declared before/after state. Registry requests/read/status refresh possible; no universal no-write claim."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:plugin/check:param:target#variant-1:valid",
+      "record_id": "remaining:cli:plugin/check:param:target",
+      "variant_id": "remaining:cli:plugin/check:param:target#variant-1",
+      "argv": [
+        "plugin",
+        "check",
+        {
+          "binding": "configuredPluginTarget",
+          "type": "string"
+        }
+      ],
+      "resolved_argv": [
+        "plugin",
+        "check",
+        "m0r1-remote-plugin@^1.0.0"
+      ],
+      "fixture_epoch": "R03",
+      "classification": "K_plus_accepted_exact_bound_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "handler",
+        "inventory",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "accepted_observations"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "text": "Server\n  fixture.remote.registry 1.0.0 (update available)\n",
+            "bytes": 58,
+            "sha256": "f6a3a5dfb7ae2056b5a11018cb2cdc6509fc11ffa13f91677f5997f6c7adeaad"
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "target": "m0r1-remote-plugin@^1.0.0",
+            "target_option": "Some exact configured specifier",
+            "selection": "exact configured source target, not displayID",
+            "selected_targets": [
+              "m0r1-remote-plugin@^1.0.0"
+            ],
+            "installed_version": "1.0.0",
+            "registry_offer": "1.1.0",
+            "epoch": "R03"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "service_ensure_reached": true,
+            "catalogue_listing_reached": true,
+            "package_status_refresh": true,
+            "selected_configuration": "/sandbox/config/opencode.json",
+            "captured_state_preserved": {
+              "configuration": true,
+              "sentinel_files": true,
+              "markers": true,
+              "installed": true
+            },
+            "before_after_ref": "/cases/1",
+            "installation_or_version_replacement_claimed": false,
+            "scope": "Exact accepted check and declared before/after state. Registry requests/read/status refresh possible; no universal no-write claim."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:plugin/check:param:target#variant-2:empty",
+      "record_id": "remaining:cli:plugin/check:param:target",
+      "variant_id": "remaining:cli:plugin/check:param:target#variant-2",
+      "argv": [
+        "plugin",
+        "check",
+        ""
+      ],
+      "resolved_argv": [
+        "plugin",
+        "check",
+        ""
+      ],
+      "fixture_epoch": "R03",
+      "classification": "K_with_related_unknown_error_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "handler",
+        "inventory",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "accepted_observations"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "text": ""
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "logical_error": "Error: Plugin is not configured: ",
+            "literal_stack_path_bytes_claimed": false
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 1
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "target": "",
+            "target_option": "Some empty string",
+            "eligible_matches": [],
+            "boundary": "post service/list no-items guard",
+            "not_omitted": true
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "service_ensure_reached": true,
+            "catalogue_listing_reached": true,
+            "package_status_checks_reached": false,
+            "formatting_reached": false,
+            "scope": "Source control-flow with related unknown-target error; earlier service/plugin/catalogue effects possible. No literal new global preservation/cleanup observation."
+          }
+        }
+      },
+      "remaining_gaps": []
+    },
+    {
+      "input_id": "remaining:cli:plugin/check:param:target#variant-2:missing",
+      "record_id": "remaining:cli:plugin/check:param:target",
+      "variant_id": "remaining:cli:plugin/check:param:target#variant-2",
+      "argv": [
+        "plugin",
+        "check"
+      ],
+      "resolved_argv": [
+        "plugin",
+        "check"
+      ],
+      "fixture_epoch": "R02",
+      "classification": "K_plus_accepted_exact_omitted_N",
+      "evidence_ids": [
+        "declarations",
+        "primitive",
+        "handler",
+        "inventory",
+        "cli_index",
+        "effect_runtime",
+        "node_runtime",
+        "accepted_observations"
+      ],
+      "dimensions": {
+        "stdout": {
+          "verdict": "supported",
+          "expected": {
+            "text": "Server\n  fixture.remote.registry 1.0.0 (current)\n",
+            "bytes": 49,
+            "sha256": "4824c8d000c924f43c6834c5ffcac544b401217c99f1a37efadb4a7f97399dad"
+          }
+        },
+        "stderr": {
+          "verdict": "supported",
+          "expected": {
+            "text": "",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "exit": {
+          "verdict": "supported",
+          "expected": {
+            "code": 0,
+            "signal": null,
+            "timed_out": false,
+            "reaped": true
+          }
+        },
+        "selected_value": {
+          "verdict": "supported",
+          "expected": {
+            "handler_admitted": true,
+            "target": null,
+            "target_option": "None",
+            "selection": "all eligible package plugins",
+            "selected_targets": [
+              "m0r1-remote-plugin@^1.0.0"
+            ],
+            "installed_version": "1.0.0",
+            "registry_offer": "1.0.0",
+            "epoch": "R02"
+          }
+        },
+        "effects": {
+          "verdict": "supported",
+          "expected": {
+            "service_ensure_reached": true,
+            "catalogue_listing_reached": true,
+            "package_status_refresh": true,
+            "selected_configuration": "/sandbox/config/opencode.json",
+            "captured_state_preserved": {
+              "configuration": true,
+              "sentinel_files": true,
+              "markers": true,
+              "installed": true
+            },
+            "before_after_ref": "/cases/0",
+            "installation_or_version_replacement_claimed": false,
+            "scope": "Exact accepted check and declared before/after state. Registry requests/read/status refresh possible; no universal no-write claim."
+          }
+        }
+      },
+      "remaining_gaps": []
+    }
+  ],
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:plugin/check:param:target",
+      "parameter_id": "cli:plugin/check:param:target",
+      "verdict": "proposed_accept",
+      "variants": [
+        {
+          "id": "remaining:cli:plugin/check:param:target#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "input_ids": [
+            "remaining:cli:plugin/check:param:target#variant-0:omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:plugin/check:param:target#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "input_ids": [
+            "remaining:cli:plugin/check:param:target#variant-1:valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:plugin/check:param:target#variant-2",
+          "literal_variant": "empty quoted token and missing value where syntax distinguishes them",
+          "input_ids": [
+            "remaining:cli:plugin/check:param:target#variant-2:empty",
+            "remaining:cli:plugin/check:param:target#variant-2:missing"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3"
+          ],
+          "verdict": "proposed_accept",
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "evidence_catalog": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "plugin/check optional target argument"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/src/unstable/cli/Primitive.ts",
+      "sha256": "ac68b37a80117b7fd7369173c0619ab59801809c55c5d9dff2190c1dfd03c909",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "mapTryCatch 837-849"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "showHelp843-853; reject1068-1085"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "InvalidValue rendering 327-336"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "main/exitCode"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/plugin/check.ts",
+      "sha256": "b688c3029c986c3c49c3a408210a02283c7ce48d52cc50fdc0bb078ac12ee5bb",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "9-12 pass target; inspect then format"
+    },
+    "inventory": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/plugin/inventory.ts",
+      "sha256": "c3470878f3e62a60b8eb28bc89f93a351a532e56d131d2f34c545e5fe9ef0a39",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "18-34 service/list;49-79 exact selection/no-items error; formatting"
+    },
+    "accepted_observations": {
+      "path": "specs/evidence/rust-m0r1-option-plugin-check-parameters/historical-public1.json",
+      "sha256": "f2d43a1335a790f2e9c55e670201c479f471f52c5e0c82f401c2e3816f0a9b16",
+      "pointer": "",
+      "kind": "accepted_N_and_scoped_related_N"
+    }
+  },
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-plugin-check-parameters/historical-public1.json",
+    "sha256": "f2d43a1335a790f2e9c55e670201c479f471f52c5e0c82f401c2e3816f0a9b16",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-plugin-check-parameters/attempt-history1.json",
+    "sha256": "92c7c83dd9d4eefaaf1181fabe59fa447c7f505372e624807c831ff94d3d7cb6",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "matrix_before": [
+    951,
+    18,
+    969
+  ],
+  "matrix_proposed": [
+    952,
+    17,
+    969
+  ],
+  "remaining_parameters": 14,
+  "remaining_variants": 48,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "limits": [
+    "No new Original calls. Remote per-input epochs remain distinct.",
+    "Four declared state categories preserved in captured successful checks; not universal no-write/network/cache claim.",
+    "Empty target K contract plus related unknown error witness; service/catalogue access precedes failure.",
+    "No installation/version replacement/full CLI/profile/Rust/fullM0 acceptance."
+  ]
+}

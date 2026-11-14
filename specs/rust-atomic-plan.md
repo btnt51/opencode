@@ -26,8 +26,9 @@ Goal M0 возобновлён пользователем; действуют н
 11параметров/36вариантов/54входа; [M0.29.r04.run-parameters принят](rust-m0r1-option-run-parameter-status.md):
 15параметров/52варианта/81вход; [pair URL принят](rust-m0r1-option-pair-parameter-status.md):
 1параметр/3варианта/4входа; [plugin add package принят](rust-m0r1-option-plugin-add-parameter-status.md):
-1параметр/3варианта/4входа. Сейчас15параметров/51вариант и2профиля; далее
-M0.29.r04.plugin-check-parameters —1target/3варианта/4входа, затем остаток группыf.
+1параметр/3варианта/4входа; [plugin check target принят](rust-m0r1-option-plugin-check-parameter-status.md):
+1параметр/3варианта/4входа. Сейчас14параметров/48вариантов и2профиля; далее
+M0.29.r04.plugin-list-parameters —1builtin/3варианта/5входов, затем остаток группыf.
 Новый Original-запуск выбирается только по доказанному
 пробелу, а не автоматически из прежней маски execute.
 
