@@ -1,5 +1,13 @@
 # План переноса OpenCode V2 на Rust
 
+**Текущий checkpoint:** приняты четыре [Alibaba placement/API case](rust-m0r2-alibaba-placement-api-status.md):
+missing-location-error, unmapped-region-error, messages-default, responses-default.
+Вместе с четырьмя ранее принятыми случаями это восемь конкретных исходов по исходникам (К).
+M0 — 30/65; родители — 43 принято /58 частично /92 открыто; матрица — 968/1/969.
+M0.32 и семейство provider остаются незавершёнными. Далее — граница Core overlay/settings.
+Предыдущие checkpoints ниже сохранены как история.
+
+
 **Текущий checkpoint:** приняты3 [Alibaba override cases](rust-m0r2-alibaba-config-overrides-status.md):
 explicit-base-url,base-url-over-region,workspace-derived-host — отдельныеatomicIDs/Konly.
 С ранее принятым default-config это4исхода, не всёM032/r01/providerfamily.
