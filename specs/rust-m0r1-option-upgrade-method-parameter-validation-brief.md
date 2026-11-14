@@ -1,0 +1,51 @@
+# Upgrade method — public tester brief v1.2
+
+Task `M0.29.r04.upgrade-method-parameters`, shared attempt 1/14. First return a
+test plan. Current deliverable combines preparation and two genuine npm/Bun
+observations, not full method qualification. Inspect only the absolute public allowlist,
+with standard readers/hash/archive-list tools; no new checker programs, application
+execution, private operators or production source inspection.
+
+Public allowlist after creation (both JSON objects):
+`/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-option-upgrade-method-parameters/npm-bun-preparation1.json`
+and `/home/btnt51/ai/opencode/specs/evidence/rust-m0r1-option-upgrade-method-parameters/npm-bun-observations1.json`.
+Observations cases is an object keyed npm/bun; records is an object keyed
+version_before/target/version_after. Missing executions are `not_run`.
+
+- **UPGM01:** overall scope remains 5 variants / 11 inputs / 55 dimensions.
+  Frozen `offeredVersion` resolves to 9.8.8; prefix `upgrade 9.8.8`, suffixes:
+  omitted; valid `--method curl`; distinct choices curl/npm/pnpm/bun/yarn/vp/brew;
+  `--method __invalid__`; `-m curl`. Duplicate argv keep their separate IDs.
+  Method optional, alias m, no declared default. No replacement with installed
+  9.8.7 or skip. Current preparation does not promote any method input.
+- **UPGM02:** public artifacts identify a synthetic owned package, not the
+  published upstream distribution: `@opencode/cli`, versions 9.8.7/A and 9.8.8/B,
+  `bin.opencode=bin/opencode`, executable exact accepted A/B content hashes.
+  No dependencies, lifecycle scripts or binary wrapper. Metadata selects 9.8.8;
+  packument/version/tarball identities and integrity agree. Archive tree/modes
+  and package manifests are included in the preparation manifest.
+- **UPGM03:** manager entries identify genuine npm/Bun and Node. Seed A is explicitly
+  prepared, not an observed manager installation. npm package/bin destinations
+  are under owned prefix; Bun package/bin/cache destinations are explicitly owned.
+  HOME/XDG/tmp/config/cache never target the host installation. Standard layout
+  references: https://docs.npmjs.com/cli/v11/configuring-npm/folders/ and
+  https://bun.com/docs/runtime/bunfig . Their effectiveness remains unobserved.
+- **UPGM04:** controlled metadata/packument/version/tarball resources have pinned
+  payloads; TLS fixture never forwards upstream and rejects unknown requests.
+  Manifest/configuration claims alone are not observed network isolation.
+- **UPGM05:** combined evidence must show actual manager, A before, frozen upgrade
+  target, installed B/bin/hash/version, preservation and cleanup; exit 0 alone
+  is insufficient. Omitted/curl reuse requires stated applicability; command
+  alias `update` must not stand in for option alias `-m`.
+
+Exactly one target per method: `upgrade 9.8.8 --method npm|bun`. Probes are separate.
+Target bound 120s/probes 30s; own PGID/three separate streams. Lifecycle/partials
+retained; natural completion requires reap without timeout/fallback. Cleanup only
+owned processes, 2s per action; fixture stop 10s. Before/after target file facts
+precede the next supporting CLI; version-after phase is distinct. Verify actual
+package/bin resolution/mode/hash/version and config/sentinel/shell witnesses,
+not only summary booleans. Actual stdout/stderr have no invented byte oracle.
+
+First failed setup/check: stop/report, no silent correction or retry. No separate
+preparation PASS required. pnpm/yarn/vp/brew and the whole 11/55 record remain open
+even if both observed npm/Bun cases pass; no budget reset or whole-record promotion.
