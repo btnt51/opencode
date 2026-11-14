@@ -1,0 +1,143 @@
+{
+  "task": "M0.29.r04.serve-port-parameters",
+  "attempt": 1,
+  "original_record": {
+    "id": "remaining:cli:serve:param:port",
+    "batch": "f",
+    "declaration": {
+      "id": "cli:serve:param:port",
+      "owner": "cli:serve",
+      "name": "port",
+      "kind": "flag",
+      "type": "integer",
+      "aliases": [],
+      "hidden": false,
+      "default": {
+        "resolution": "absent",
+        "value": null
+      },
+      "choices": [],
+      "cardinality": null
+    }
+  },
+  "variants": [
+    {
+      "id": "remaining:cli:serve:param:port#variant-0",
+      "literal_variant": "omitted/default or required-argument diagnostic",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:serve:param:port#variant-0:omitted",
+          "argv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1"
+          ],
+          "form": "omitted",
+          "intended_condition": "Intentional omitted, missing or empty target parameter; determine its default, parser diagnostic or target-dependent domain failure. Success is not assumed."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:serve:param:port#variant-1",
+      "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:serve:param:port#variant-1:valid",
+          "argv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port",
+            "0"
+          ],
+          "form": "value",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        }
+      ]
+    },
+    {
+      "id": "remaining:cli:serve:param:port#variant-2",
+      "literal_variant": "0,1,-1 inline, non-integer token; domain-specific bound from public contract",
+      "scenario_inputs": [
+        {
+          "id": "remaining:cli:serve:param:port#variant-2:integer-0",
+          "argv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port=0"
+          ],
+          "form": "inline",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        },
+        {
+          "id": "remaining:cli:serve:param:port#variant-2:integer-1",
+          "argv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port=1"
+          ],
+          "form": "inline",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        },
+        {
+          "id": "remaining:cli:serve:param:port#variant-2:integer--1",
+          "argv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port=-1"
+          ],
+          "form": "inline",
+          "intended_condition": "Vary this parameter only; sibling arguments satisfy the selected owned fixture."
+        },
+        {
+          "id": "remaining:cli:serve:param:port#variant-2:integer-1.5",
+          "argv": [
+            "serve",
+            "--hostname",
+            "127.0.0.1",
+            "--port=1.5"
+          ],
+          "form": "inline",
+          "intended_condition": "Intentional non-integer parser rejection."
+        }
+      ]
+    }
+  ],
+  "inventory_identity": {
+    "path": "specs/rust-m0r1-option-def-inventory.json",
+    "sha256": "8767695cd25896152331fe5c2fdf1e5734d274f096eea80cb561e9dde588af1c",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 6,
+    "dimensions": 30,
+    "new_Original_targets": 3,
+    "supporting_new_CLI": 9,
+    "reused_foreground_targets": 1
+  },
+  "matrix_before": [
+    956,
+    13,
+    969
+  ],
+  "matrix_proposed": [
+    957,
+    12,
+    969
+  ],
+  "remaining_parameters": 9,
+  "remaining_variants": 33,
+  "remaining_profiles": 2,
+  "M0": [
+    28,
+    65
+  ],
+  "parent": "partial",
+  "candidate_only": true
+}

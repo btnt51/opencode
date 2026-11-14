@@ -1,0 +1,251 @@
+{
+  "task": "M0.29.r04.serve-port-parameters",
+  "attempt": 1,
+  "brief_version": "v1.2",
+  "status": "accepted",
+  "accepted": true,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "inputs": {
+    "inventory": {
+      "path": "specs/rust-m0r1-option-def-inventory.json",
+      "sha256": "8767695cd25896152331fe5c2fdf1e5734d274f096eea80cb561e9dde588af1c",
+      "pointer": "",
+      "kind": "identity"
+    },
+    "accepted_serve": {
+      "path": "specs/rust-m0r1-serve-qualification.json",
+      "sha256": "e45d6aa8e19947bf45f07ea078598571a1f97eddd059bdc6bdd914afd458f0bc",
+      "pointer": "",
+      "kind": "identity"
+    }
+  },
+  "sources": {
+    "declarations": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/commands.ts",
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "serve port: commands.ts:519 optional integer"
+    },
+    "primitive": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Primitive.js",
+      "sha256": "e405f0bc33e7646d7331df43aba1306eb78a8b947661f93416b61f9686411f9b",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "Primitive.integer with Schema.Int safe integer validation, no unsigned bound"
+    },
+    "effect_param": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Param.js",
+      "sha256": "fe33c3d3aa67af389273e49e5b4422d3f5e05cd21e92048bc600d2b7cd19c05e",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "mapTryCatch 837-849"
+    },
+    "effect_parser": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/internal/parser.js",
+      "sha256": "b036909816ba5346137e46893863405dfb9ebf76cbf68b87f4fa9e00676344d0",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "inline flag value extraction and integer primitive parsing"
+    },
+    "cli_command": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/Command.js",
+      "sha256": "f15f5452d6b3289fbe04696a43369156edcaf11dad316d64ec0d270356614b21",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "showHelp843-853; reject1068-1085"
+    },
+    "cli_error": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliError.js",
+      "sha256": "3a970943831914e9b256730b4879483b3d8e598b42daf4b009674109b5efe686",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "InvalidValue rendering 327-336"
+    },
+    "cli_output": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/unstable/cli/CliOutput.js",
+      "sha256": "47fcab3310a47c8bcfbc90f6ab7b1275c13a5ba02c4edeca4120b1fa40a08e8b",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "cli_index": {
+      "path": "rust/target/v2-baseline/packages/cli/src/index.ts",
+      "sha256": "945f05e141557b7f178dc7e5a0887129201e933bd385e91147adc39267b91964",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "main/exitCode"
+    },
+    "effect_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/Runtime.js",
+      "sha256": "2a1fd796d1b3f639421ba73dea784ff684d89b7289789fc47181247b2ac55d8f",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "node_runtime": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node-shared@4.0.0-rc.112+11eac7cfbf53fc55/node_modules/@effect/platform-node-shared/dist/NodeRuntime.js",
+      "sha256": "fe647e48acc0bd60f49070a306e4aa88b4749af7ef8668ed33aae7970a753fa5",
+      "pointer": "",
+      "kind": "K_source_identity"
+    },
+    "handler": {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/serve.ts",
+      "sha256": "b136a083952d0b281f068183e2886652e3fe6271473a1b50b0ddf3fdbd86dc55",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "serve port optional value forwarded"
+    },
+    "cli_process": {
+      "path": "rust/target/v2-baseline/packages/cli/src/server-process.ts",
+      "sha256": "4d6cfc459c379010eef4e6d01ac819a3db22333f0e13487aabe42fc7d436f017",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "foreground port passed directly; service config only inservice mode58-62"
+    },
+    "server_process": {
+      "path": "rust/target/v2-baseline/packages/server/src/process.ts",
+      "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "138-155: absent scan4096/EADDRINUSE; explicit0/1/-1directlisten"
+    },
+    "node_http": {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/NodeHttpServer.js",
+      "sha256": "6b745bdec4e4379e65b2157fbbc8078cc0ec6f7425ef14af3836923b97d82b5d",
+      "pointer": "",
+      "kind": "K_source_identity",
+      "anchor": "79 server.listen(options)"
+    },
+    "documentation": {
+      "path": "rust/target/v2-baseline/packages/web/src/content/docs/server.mdx",
+      "sha256": "bb2f2aabd10053c016e5bf7b6b1d7c14ad2d647ac7ddc7818df048b7cc7cb90a",
+      "anchor": "23 documenteddefault4096",
+      "kind": "K_versioned_document"
+    }
+  },
+  "public_coverage": {
+    "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/coverage-attempt1.json",
+    "sha256": "69d46b0d91c65dcf778b0268572609cda58443a70b45818e22d36407fb6a8216",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "canonical_coverage_alias": "specs/rust-m0r1-option-serve-port-parameter-public-coverage.json",
+  "historical_public": {
+    "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/historical-public1.json",
+    "sha256": "eee353b351e02bf9e10e05b1ef3fc92bc329e98c866cc124270d25d7af8ffeb0",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "native_public": {
+    "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/native-public1.json",
+    "sha256": "d0772a2249f216787342bf9962ff869f39ebee64bc65519909719a938875bc45",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "native_adjudication": {
+    "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/native-adjudication1.json",
+    "sha256": "e2d17709ac93940e2a21ea9268dad1af2368dfe499fe86d7884129b0a1ae2f59",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "attempt_history": {
+    "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/attempt-history1.json",
+    "sha256": "17bc20c1f513ae9875d72c420d6346ee4c72d5ff98eb1cd2978a91e6a9e603e1",
+    "pointer": "",
+    "kind": "identity"
+  },
+  "counts": {
+    "records": 1,
+    "variants": 3,
+    "inputs": 6,
+    "dimensions": 30,
+    "new_Original_targets": 3,
+    "supporting_new_CLI": 9,
+    "reused_foreground_targets": 1,
+    "accepted_promotions": 1
+  },
+  "parameter_verdicts": [
+    {
+      "id": "remaining:cli:serve:param:port",
+      "parameter_id": "cli:serve:param:port",
+      "verdict": "accepted",
+      "variants": [
+        {
+          "id": "remaining:cli:serve:param:port#variant-0",
+          "literal_variant": "omitted/default or required-argument diagnostic",
+          "input_ids": [
+            "remaining:cli:serve:param:port#variant-0:omitted"
+          ],
+          "case_pointers": [
+            "/case_contracts/0"
+          ],
+          "verdict": "accepted",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:serve:param:port#variant-1",
+          "literal_variant": "one valid explicit value with fixture-valid sibling arguments",
+          "input_ids": [
+            "remaining:cli:serve:param:port#variant-1:valid"
+          ],
+          "case_pointers": [
+            "/case_contracts/1"
+          ],
+          "verdict": "accepted",
+          "remaining_gaps": []
+        },
+        {
+          "id": "remaining:cli:serve:param:port#variant-2",
+          "literal_variant": "0,1,-1 inline, non-integer token; domain-specific bound from public contract",
+          "input_ids": [
+            "remaining:cli:serve:param:port#variant-2:integer-0",
+            "remaining:cli:serve:param:port#variant-2:integer-1",
+            "remaining:cli:serve:param:port#variant-2:integer--1",
+            "remaining:cli:serve:param:port#variant-2:integer-1.5"
+          ],
+          "case_pointers": [
+            "/case_contracts/2",
+            "/case_contracts/3",
+            "/case_contracts/4",
+            "/case_contracts/5"
+          ],
+          "verdict": "accepted",
+          "remaining_gaps": []
+        }
+      ]
+    }
+  ],
+  "review": {
+    "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/review1.json",
+    "sha256": "e61a9050149f91d53ad4b0ba7ddd92f09efaa501f157705c044f2f1957de760d",
+    "status": "CLEAR"
+  },
+  "scope_limits": [
+    "Onlyfiniteportparameter; failurestderrprojections sanitized, rawhashes retained.",
+    "Sampling errors/unknowncauses retained; independentphaseclosure, notexhaustive/neverlistener/globalguarantees.",
+    "Nativeport1permissions reflectisolatedenvironment. Parser1.5K notnewliteralruntime."
+  ],
+  "public_validation": {
+    "path": "specs/evidence/rust-m0r1-option-serve-port-parameters/public-validation1.json",
+    "sha256": "da303e40ffbca1fe9269bf98b51cfb148ff1960a5f8fddc012f7b248e8a3932e"
+  },
+  "final_review_path": "specs/evidence/rust-m0r1-option-serve-port-parameters/final-review1.json",
+  "promotion": {
+    "before": {
+      "matrix": {
+        "path": "specs/rust-m0r1-cli-profile-matrix.json",
+        "sha256": "feafc718d9e6b6ad37c9d6afa3de2bc2297152d7509ccb32a7d27aa610503526",
+        "pointer": "",
+        "kind": "identity"
+      },
+      "ledger": {
+        "path": "specs/fixtures/rust-m0r1-option-rules/ledger.json",
+        "sha256": "581448f8c8959ece7de2e37b8437df329c00ff4566fb0b6241cf639353ffb2de",
+        "pointer": "",
+        "kind": "identity"
+      }
+    },
+    "matrix_after_sha256": "7242a4711d4e617e2854a64ffdbf899958d485886e5871ba8fdce426c72ff0b2",
+    "ledger_after_sha256": "386b563eadd103b5eb84c21a9d68a5303536f3c8072be08a60aa92fd2213436f",
+    "scope": "Exactly1serveport3variants6inputs30dimensions;3actualnativecases+9supportCLI. Samplingerrors/phase/timestamp/privacy/platformlimits retained; no wholecommand/profile/Rust/parent acceptance."
+  }
+}

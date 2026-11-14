@@ -5468,18 +5468,23 @@
       "accepted_owner_cases": [
         "remaining:cli:serve:handler"
       ],
-      "missing_cases": [
-        "remaining:cli:serve:param:port"
-      ],
+      "missing_cases": [],
       "cross_cutting_case": "profile:option-rules",
       "owner_task": "M0.29",
       "handler_owner_task": "M0.14",
-      "scope_status": "partial",
+      "scope_status": "parameter_cases_accepted",
       "accepted_usage_references": [
         {
           "artifact": "specs/rust-m0r1-serve-qualification.json",
           "pointer": "/parameter_usage/port"
+        },
+        {
+          "artifact": "specs/rust-m0r1-option-serve-port-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
         }
+      ],
+      "accepted_parameter_cases": [
+        "remaining:cli:serve:param:port"
       ]
     },
     {
@@ -37349,7 +37354,7 @@
     },
     {
       "id": "remaining:cli:serve:param:port",
-      "status": "missing",
+      "status": "accepted",
       "coverage_kind": "parameter_residual",
       "command_id": "cli:serve",
       "owner_task": "M0.29",
@@ -37370,7 +37375,12 @@
       "inventory_ids": [
         "cli:serve:param:port"
       ],
-      "evidence_references": [],
+      "evidence_references": [
+        {
+          "artifact": "specs/rust-m0r1-option-serve-port-parameter-qualification.json",
+          "pointer": "/parameter_verdicts/0"
+        }
+      ],
       "scope_rule": "Capture only residual conditions not already established by the accepted exact fixture cases linked to this member. Existing accepted fixtures remain accepted and are not rerun solely for this matrix.",
       "original_owner_task": "M0.14",
       "accepted_usage_references": [
@@ -37379,7 +37389,7 @@
           "pointer": "/parameter_usage/port"
         }
       ],
-      "scope_status": "partial; original input_variants retained, not all accepted",
+      "scope_status": "Finiteport3variants6inputs30dimensions:3actualnativecases/defaultscan4097/nativepermission1/nativeRangeError-1;literalacceptedzero/inlineequivalence/floatparserK. Samplingerrorsretained independentclosure.",
       "residual_selection_rule": "Subtract unchanged accepted parser fixtures and exact new uses before choosing generic variants. No repeat of accepted forms required."
     },
     {
@@ -39837,8 +39847,8 @@
     "declared_globals": 1,
     "advertised_globals": 6,
     "release_targets": 12,
-    "accepted_cases": 956,
-    "missing_cases": 13,
+    "accepted_cases": 957,
+    "missing_cases": 12,
     "cross_cutting_profiles": 10,
     "whole_commands_accepted": 0
   },
