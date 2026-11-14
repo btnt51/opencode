@@ -1,0 +1,1855 @@
+{
+  "task": "M0.29.r04.api-parameters",
+  "api_results": [
+    {
+      "id": "API01_CREATE",
+      "argv": [
+        "api",
+        "session.create",
+        "--data",
+        "{\"title\": \"API_OWNED\", \"location\": {\"directory\": \"/tmp/mcp-list-d28aex82/project\"}, \"metadata\": {\"fixture\": \"API_DATA\"}}",
+        "--header",
+        "Content-Type: application/json",
+        "--header",
+        "X-API-Fixture: owned"
+      ],
+      "cwd": "/tmp/mcp-list-d28aex82/project",
+      "result": {
+        "stdout": {
+          "bytes": 357,
+          "sha256": "dce0f53d70e1392639688a511e826e95ff4fc839912b62655998bf1859e91e3f",
+          "text": "{\"data\":{\"id\":\"ses_e34d495ccffeOM31hIkoPisLLu\",\"projectID\":\"879b8025b7e71ea5fb211dad6125620ea2a4cd0f\",\"cost\":0,\"tokens\":{\"input\":0,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":0,\"write\":0}},\"time\":{\"created\":1794409982539,\"updated\":1794409982539},\"title\":\"API_OWNED\",\"metadata\":{\"fixture\":\"API_DATA\"},\"location\":{\"directory\":\"/tmp/mcp-list-d28aex82/project\"}}}\n"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "safe_diagnostics": []
+        },
+        "exit": 0,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true
+      },
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/results/4",
+        "kind": "accepted_N"
+      },
+      "accepted_qualification": {
+        "path": "specs/rust-m0r1-api-qualification.json",
+        "sha256": "1f1b95d9101e066d653f5400cd759845c540fad13e08a65b7bd2f89264107cd8",
+        "pointer": "/cases/0",
+        "kind": "accepted_N"
+      }
+    },
+    {
+      "id": "API02_GET",
+      "argv": [
+        "api",
+        "--server",
+        "http://127.0.0.1:60083",
+        "session.get",
+        "--param",
+        "sessionID=ses_e34d495ccffeOM31hIkoPisLLu"
+      ],
+      "cwd": "/tmp/mcp-list-d28aex82/project",
+      "result": {
+        "stdout": {
+          "bytes": 357,
+          "sha256": "dce0f53d70e1392639688a511e826e95ff4fc839912b62655998bf1859e91e3f",
+          "text": "{\"data\":{\"id\":\"ses_e34d495ccffeOM31hIkoPisLLu\",\"projectID\":\"879b8025b7e71ea5fb211dad6125620ea2a4cd0f\",\"cost\":0,\"tokens\":{\"input\":0,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":0,\"write\":0}},\"time\":{\"created\":1794409982539,\"updated\":1794409982539},\"title\":\"API_OWNED\",\"metadata\":{\"fixture\":\"API_DATA\"},\"location\":{\"directory\":\"/tmp/mcp-list-d28aex82/project\"}}}\n"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "safe_diagnostics": []
+        },
+        "exit": 0,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true
+      },
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/results/5",
+        "kind": "accepted_N"
+      },
+      "accepted_qualification": {
+        "path": "specs/rust-m0r1-api-qualification.json",
+        "sha256": "1f1b95d9101e066d653f5400cd759845c540fad13e08a65b7bd2f89264107cd8",
+        "pointer": "/cases/1",
+        "kind": "accepted_N"
+      }
+    },
+    {
+      "id": "API03_LIST",
+      "argv": [
+        "api",
+        "session.list",
+        "--param",
+        "directory=/tmp/mcp-list-d28aex82/project",
+        "--param",
+        "parentID=null",
+        "--param",
+        "order=desc",
+        "--param",
+        "limit=1"
+      ],
+      "cwd": "/tmp/mcp-list-d28aex82/project",
+      "result": {
+        "stdout": {
+          "bytes": 848,
+          "sha256": "d3292c1ea614b61565305b4911f2c2973eeff625898861674479ae9f36ea6c29",
+          "text": "{\"data\":[{\"id\":\"ses_e34d495ccffeOM31hIkoPisLLu\",\"projectID\":\"879b8025b7e71ea5fb211dad6125620ea2a4cd0f\",\"cost\":0,\"tokens\":{\"input\":0,\"output\":0,\"reasoning\":0,\"cache\":{\"read\":0,\"write\":0}},\"time\":{\"created\":1794409982539,\"updated\":1794409982539},\"title\":\"API_OWNED\",\"metadata\":{\"fixture\":\"API_DATA\"},\"location\":{\"directory\":\"/tmp/mcp-list-d28aex82/project\"}}],\"cursor\":{\"previous\":\"eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJkaXJlY3RvcnkiOiIvdG1wL21jcC1saXN0LWQyOGFleDgyL3Byb2plY3QiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM0ZDQ5NWNjZmZlT00zMWhJa29QaXNMTHUiLCJ0aW1lIjoxNzk0NDA5OTgyNTM5LCJkaXJlY3Rpb24iOiJwcmV2aW91cyJ9fQ\",\"next\":\"eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJkaXJlY3RvcnkiOiIvdG1wL21jcC1saXN0LWQyOGFleDgyL3Byb2plY3QiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM0ZDQ5NWNjZmZlT00zMWhJa29QaXNMTHUiLCJ0aW1lIjoxNzk0NDA5OTgyNTM5LCJkaXJlY3Rpb24iOiJuZXh0In19\"}}\n"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "safe_diagnostics": []
+        },
+        "exit": 0,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true
+      },
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/results/6",
+        "kind": "accepted_N"
+      },
+      "accepted_qualification": {
+        "path": "specs/rust-m0r1-api-qualification.json",
+        "sha256": "1f1b95d9101e066d653f5400cd759845c540fad13e08a65b7bd2f89264107cd8",
+        "pointer": "/cases/2",
+        "kind": "accepted_N"
+      }
+    },
+    {
+      "id": "API04_DELETE",
+      "argv": [
+        "api",
+        "DELETE",
+        "/api/session/ses_e34d495ccffeOM31hIkoPisLLu"
+      ],
+      "cwd": "/tmp/mcp-list-d28aex82/project",
+      "result": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "safe_diagnostics": []
+        },
+        "exit": 0,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true
+      },
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/results/7",
+        "kind": "accepted_N"
+      },
+      "accepted_qualification": {
+        "path": "specs/rust-m0r1-api-qualification.json",
+        "sha256": "1f1b95d9101e066d653f5400cd759845c540fad13e08a65b7bd2f89264107cd8",
+        "pointer": "/cases/3",
+        "kind": "accepted_N"
+      }
+    },
+    {
+      "id": "API05_NOT_FOUND",
+      "argv": [
+        "api",
+        "GET",
+        "/api/session/ses_e34d495ccffeOM31hIkoPisLLu"
+      ],
+      "cwd": "/tmp/mcp-list-d28aex82/project",
+      "result": {
+        "stdout": {
+          "bytes": 139,
+          "sha256": "d2a02f07512285df6d5746b982380448e83b3be17e9bddc386cae3f42df5f313",
+          "text": "{\"_tag\":\"SessionNotFoundError\",\"sessionID\":\"ses_e34d495ccffeOM31hIkoPisLLu\",\"message\":\"Session not found: ses_e34d495ccffeOM31hIkoPisLLu\"}\n"
+        },
+        "stderr": {
+          "bytes": 19,
+          "sha256": "3c3973a1fbfe603975e00207c83a11431d8b739797b791f10bf8326af4efdead",
+          "safe_diagnostics": [
+            "HTTP 404 Not Found"
+          ]
+        },
+        "exit": 1,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true
+      },
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/results/8",
+        "kind": "accepted_N"
+      },
+      "accepted_qualification": {
+        "path": "specs/rust-m0r1-api-qualification.json",
+        "sha256": "1f1b95d9101e066d653f5400cd759845c540fad13e08a65b7bd2f89264107cd8",
+        "pointer": "/cases/4",
+        "kind": "accepted_N"
+      }
+    },
+    {
+      "id": "API06_UNAUTHORIZED",
+      "argv": [
+        "api",
+        "GET",
+        "/api/info",
+        "--header",
+        "Authorization: <synthetic wrong password; value withheld>"
+      ],
+      "cwd": "/tmp/mcp-list-d28aex82/project",
+      "result": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 22,
+          "sha256": "34d705b5d4f745ea122c7709ce495bc3b8e5cfec85768f9613751cb8c2f80220",
+          "safe_diagnostics": [
+            "HTTP 401 Unauthorized"
+          ]
+        },
+        "exit": 1,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true
+      },
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/results/9",
+        "kind": "accepted_N"
+      },
+      "accepted_qualification": {
+        "path": "specs/rust-m0r1-api-qualification.json",
+        "sha256": "1f1b95d9101e066d653f5400cd759845c540fad13e08a65b7bd2f89264107cd8",
+        "pointer": "/cases/5",
+        "kind": "accepted_N"
+      }
+    },
+    {
+      "id": "API07_UNKNOWN_OPERATION",
+      "argv": [
+        "api",
+        "fixture.operation.missing"
+      ],
+      "cwd": "/tmp/mcp-list-d28aex82/project",
+      "result": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 1050,
+          "sha256": "744f0b0940dce3a1741f7d84b968307321cd5315b69b78634d2434a5518be96e",
+          "safe_diagnostics": [
+            "UnknownError: An error occurred in Effect.tryPromise",
+            "[cause]: Error: Operation not found: fixture.operation.missing"
+          ]
+        },
+        "exit": 1,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true
+      },
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/results/10",
+        "kind": "accepted_N"
+      },
+      "accepted_qualification": {
+        "path": "specs/rust-m0r1-api-qualification.json",
+        "sha256": "1f1b95d9101e066d653f5400cd759845c540fad13e08a65b7bd2f89264107cd8",
+        "pointer": "/cases/6",
+        "kind": "accepted_N"
+      }
+    },
+    {
+      "id": "MISSING_PARAM",
+      "argv": [
+        "api",
+        "session.get"
+      ],
+      "cwd": "/tmp/mcp-list-d28aex82/project",
+      "result": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 1306,
+          "sha256": "79cadd28ea2dd81f7075e27256ac668d93c21587dff017b66bbee4d1992aad1a",
+          "safe_diagnostics": [
+            "UnknownError: An error occurred in Effect.tryPromise",
+            "[cause]: Error: Missing path parameter: sessionID"
+          ]
+        },
+        "exit": 1,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true
+      },
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/results/11",
+        "kind": "accepted_N"
+      },
+      "accepted_qualification": {
+        "path": "specs/rust-m0r1-api-qualification.json",
+        "sha256": "1f1b95d9101e066d653f5400cd759845c540fad13e08a65b7bd2f89264107cd8",
+        "pointer": "/cases/7",
+        "kind": "accepted_N"
+      }
+    },
+    {
+      "id": "BROKEN_HEADER",
+      "argv": [
+        "api",
+        "GET",
+        "/api/info",
+        "--header",
+        "BrokenHeader"
+      ],
+      "cwd": "/tmp/mcp-list-d28aex82/project",
+      "result": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 413,
+          "sha256": "d7d471502213710c6efd1140f1bd1d733dd32d1d838b10f642b3d3303936307e",
+          "safe_diagnostics": [
+            "Error: Invalid header, expected name:value: BrokenHeader"
+          ]
+        },
+        "exit": 1,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true
+      },
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/results/12",
+        "kind": "accepted_N"
+      },
+      "accepted_qualification": {
+        "path": "specs/rust-m0r1-api-qualification.json",
+        "sha256": "1f1b95d9101e066d653f5400cd759845c540fad13e08a65b7bd2f89264107cd8",
+        "pointer": "/cases/8",
+        "kind": "accepted_N"
+      }
+    }
+  ],
+  "api_http": [
+    {
+      "method": "GET",
+      "path": "/api/info",
+      "status": 200,
+      "body": {
+        "bytes": 124,
+        "sha256": "de14546e32b12d3e7a9a5f2ec06b4e8184ebea9bd07c0d52ece20b066a2f6733",
+        "json": {
+          "version": "local",
+          "pid": 887068,
+          "urls": [
+            "http://127.0.0.1:60083"
+          ],
+          "paths": {
+            "tmp": "/tmp/mcp-list-d28aex82/env/tmp/opencode"
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/0",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/openapi.json",
+      "status": 200,
+      "body": {
+        "bytes": 253576,
+        "sha256": "da9e69591aeb7da1062a76640ddcb9ecd888dc111b7ce14808b5eb55945fbd03",
+        "selected_operations": {
+          "get /api/info": "server.info",
+          "get /api/session": "session.list",
+          "post /api/session": "session.create",
+          "get /api/session/{sessionID}": "session.get"
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/1",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/session",
+      "status": 200,
+      "body": {
+        "bytes": 320,
+        "sha256": "052f2e954ade9ba1d45538d2e350e7ffac7abfa36c7c72e4637f0d87ea8c7bd9",
+        "json": {
+          "data": {
+            "id": "ses_e34d4a663ffea3yUEGMc289wG4",
+            "projectID": "879b8025b7e71ea5fb211dad6125620ea2a4cd0f",
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794409978350,
+              "updated": 1794409978350
+            },
+            "title": "API_OLD",
+            "location": {
+              "directory": "/tmp/mcp-list-d28aex82/project"
+            }
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/2",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/ses_e34d495ccffeOM31hIkoPisLLu",
+      "status": 200,
+      "body": {
+        "bytes": 356,
+        "sha256": "3c1de2da25c4f3e557bdff78821177bc99c35d0c30798c46e8e077832eb96198",
+        "json": {
+          "data": {
+            "id": "ses_e34d495ccffeOM31hIkoPisLLu",
+            "projectID": "879b8025b7e71ea5fb211dad6125620ea2a4cd0f",
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794409982539,
+              "updated": 1794409982539
+            },
+            "title": "API_OWNED",
+            "metadata": {
+              "fixture": "API_DATA"
+            },
+            "location": {
+              "directory": "/tmp/mcp-list-d28aex82/project"
+            }
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/3",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/session",
+      "status": 200,
+      "body": {
+        "bytes": 328,
+        "sha256": "71986f202d1105570ab6351d004aa86c941d39af0843b042b3359332c4aa7ed7",
+        "json": {
+          "data": {
+            "id": "ses_e34d494d7ffeVVTN8EA0zqj98z",
+            "projectID": "3c29150eec7b4fba7e7c4bfad2deeac45a6fc7d1",
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1794409982784,
+              "updated": 1794409982784
+            },
+            "title": "API_OUTSIDE",
+            "location": {
+              "directory": "/tmp/mcp-list-d28aex82/api-outside"
+            }
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/4",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/ses_e34d4a663ffea3yUEGMc289wG4/export",
+      "status": 200,
+      "body": {
+        "bytes": 343,
+        "sha256": "b13d221bf9417af12fbf1a8f6c7f624d8c11f7ca6657d6217553b650714116b3",
+        "json": {
+          "data": {
+            "info": {
+              "id": "ses_e34d4a663ffea3yUEGMc289wG4",
+              "projectID": "879b8025b7e71ea5fb211dad6125620ea2a4cd0f",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409978350,
+                "updated": 1794409978350
+              },
+              "title": "API_OLD",
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/project"
+              }
+            },
+            "messages": []
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/5",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/ses_e34d494d7ffeVVTN8EA0zqj98z/export",
+      "status": 200,
+      "body": {
+        "bytes": 351,
+        "sha256": "0423377675c76d19245265ff4164327f0795f37e815df910a0dffdc1d360dcd1",
+        "json": {
+          "data": {
+            "info": {
+              "id": "ses_e34d494d7ffeVVTN8EA0zqj98z",
+              "projectID": "3c29150eec7b4fba7e7c4bfad2deeac45a6fc7d1",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409982784,
+                "updated": 1794409982784
+              },
+              "title": "API_OUTSIDE",
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/api-outside"
+              }
+            },
+            "messages": []
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/6",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/session?parentID=null&order=desc&limit=20&directory=%2Ftmp%2Fmcp-list-d28aex82%2Fproject",
+      "status": 200,
+      "body": {
+        "bytes": 1159,
+        "sha256": "69eb3ea48a5cbc0500e4a3635b9b4dc27320a0f79793c07386b134f94f5d01be",
+        "json": {
+          "data": [
+            {
+              "id": "ses_e34d495ccffeOM31hIkoPisLLu",
+              "projectID": "879b8025b7e71ea5fb211dad6125620ea2a4cd0f",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409982539,
+                "updated": 1794409982539
+              },
+              "title": "API_OWNED",
+              "metadata": {
+                "fixture": "API_DATA"
+              },
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/project"
+              }
+            },
+            {
+              "id": "ses_e34d4a663ffea3yUEGMc289wG4",
+              "projectID": "879b8025b7e71ea5fb211dad6125620ea2a4cd0f",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409978350,
+                "updated": 1794409978350
+              },
+              "title": "API_OLD",
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/project"
+              }
+            }
+          ],
+          "cursor": {
+            "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJkaXJlY3RvcnkiOiIvdG1wL21jcC1saXN0LWQyOGFleDgyL3Byb2plY3QiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM0ZDQ5NWNjZmZlT00zMWhJa29QaXNMTHUiLCJ0aW1lIjoxNzk0NDA5OTgyNTM5LCJkaXJlY3Rpb24iOiJwcmV2aW91cyJ9fQ",
+            "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJkaXJlY3RvcnkiOiIvdG1wL21jcC1saXN0LWQyOGFleDgyL3Byb2plY3QiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM0ZDRhNjYzZmZlYTN5VUVHTWMyODl3RzQiLCJ0aW1lIjoxNzk0NDA5OTc4MzUwLCJkaXJlY3Rpb24iOiJuZXh0In19"
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/7",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/session?parentID=null&order=desc&limit=20",
+      "status": 200,
+      "body": {
+        "bytes": 1359,
+        "sha256": "f3ea0373b734060e869864f6c462630ea88464210a26b0e78c3bc3cc8abfac12",
+        "json": {
+          "data": [
+            {
+              "id": "ses_e34d494d7ffeVVTN8EA0zqj98z",
+              "projectID": "3c29150eec7b4fba7e7c4bfad2deeac45a6fc7d1",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409982784,
+                "updated": 1794409982784
+              },
+              "title": "API_OUTSIDE",
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/api-outside"
+              }
+            },
+            {
+              "id": "ses_e34d495ccffeOM31hIkoPisLLu",
+              "projectID": "879b8025b7e71ea5fb211dad6125620ea2a4cd0f",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409982539,
+                "updated": 1794409982539
+              },
+              "title": "API_OWNED",
+              "metadata": {
+                "fixture": "API_DATA"
+              },
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/project"
+              }
+            },
+            {
+              "id": "ses_e34d4a663ffea3yUEGMc289wG4",
+              "projectID": "879b8025b7e71ea5fb211dad6125620ea2a4cd0f",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409978350,
+                "updated": 1794409978350
+              },
+              "title": "API_OLD",
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/project"
+              }
+            }
+          ],
+          "cursor": {
+            "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM0ZDQ5NGQ3ZmZlVlZUTjhFQTB6cWo5OHoiLCJ0aW1lIjoxNzk0NDA5OTgyNzg0LCJkaXJlY3Rpb24iOiJwcmV2aW91cyJ9fQ",
+            "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM0ZDRhNjYzZmZlYTN5VUVHTWMyODl3RzQiLCJ0aW1lIjoxNzk0NDA5OTc4MzUwLCJkaXJlY3Rpb24iOiJuZXh0In19"
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/8",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/ses_e34d495ccffeOM31hIkoPisLLu/export",
+      "status": 200,
+      "body": {
+        "bytes": 379,
+        "sha256": "95d60c3f96cd4f4fefe27d8de9039c5f4cd33bf5405cc1eaffe6e238da1b7f73",
+        "json": {
+          "data": {
+            "info": {
+              "id": "ses_e34d495ccffeOM31hIkoPisLLu",
+              "projectID": "879b8025b7e71ea5fb211dad6125620ea2a4cd0f",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409982539,
+                "updated": 1794409982539
+              },
+              "title": "API_OWNED",
+              "metadata": {
+                "fixture": "API_DATA"
+              },
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/project"
+              }
+            },
+            "messages": []
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/9",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/ses_e34d4a663ffea3yUEGMc289wG4/export",
+      "status": 200,
+      "body": {
+        "bytes": 343,
+        "sha256": "b13d221bf9417af12fbf1a8f6c7f624d8c11f7ca6657d6217553b650714116b3",
+        "json": {
+          "data": {
+            "info": {
+              "id": "ses_e34d4a663ffea3yUEGMc289wG4",
+              "projectID": "879b8025b7e71ea5fb211dad6125620ea2a4cd0f",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409978350,
+                "updated": 1794409978350
+              },
+              "title": "API_OLD",
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/project"
+              }
+            },
+            "messages": []
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/10",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/ses_e34d494d7ffeVVTN8EA0zqj98z/export",
+      "status": 200,
+      "body": {
+        "bytes": 351,
+        "sha256": "0423377675c76d19245265ff4164327f0795f37e815df910a0dffdc1d360dcd1",
+        "json": {
+          "data": {
+            "info": {
+              "id": "ses_e34d494d7ffeVVTN8EA0zqj98z",
+              "projectID": "3c29150eec7b4fba7e7c4bfad2deeac45a6fc7d1",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409982784,
+                "updated": 1794409982784
+              },
+              "title": "API_OUTSIDE",
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/api-outside"
+              }
+            },
+            "messages": []
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/11",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/ses_e34d4a663ffea3yUEGMc289wG4/export",
+      "status": 200,
+      "body": {
+        "bytes": 343,
+        "sha256": "b13d221bf9417af12fbf1a8f6c7f624d8c11f7ca6657d6217553b650714116b3",
+        "json": {
+          "data": {
+            "info": {
+              "id": "ses_e34d4a663ffea3yUEGMc289wG4",
+              "projectID": "879b8025b7e71ea5fb211dad6125620ea2a4cd0f",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409978350,
+                "updated": 1794409978350
+              },
+              "title": "API_OLD",
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/project"
+              }
+            },
+            "messages": []
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/12",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/ses_e34d494d7ffeVVTN8EA0zqj98z/export",
+      "status": 200,
+      "body": {
+        "bytes": 351,
+        "sha256": "0423377675c76d19245265ff4164327f0795f37e815df910a0dffdc1d360dcd1",
+        "json": {
+          "data": {
+            "info": {
+              "id": "ses_e34d494d7ffeVVTN8EA0zqj98z",
+              "projectID": "3c29150eec7b4fba7e7c4bfad2deeac45a6fc7d1",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409982784,
+                "updated": 1794409982784
+              },
+              "title": "API_OUTSIDE",
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/api-outside"
+              }
+            },
+            "messages": []
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/13",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/ses_e34d495ccffeOM31hIkoPisLLu",
+      "status": 404,
+      "body": {
+        "bytes": 138,
+        "sha256": "5da27959225c527badf75bc5ec159872b072760f4b6052540415401a85558d03",
+        "json": {
+          "_tag": "SessionNotFoundError",
+          "sessionID": "ses_e34d495ccffeOM31hIkoPisLLu",
+          "message": "Session not found: ses_e34d495ccffeOM31hIkoPisLLu"
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/14",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/ses_e34d495ccffeOM31hIkoPisLLu/export",
+      "status": 404,
+      "body": {
+        "bytes": 138,
+        "sha256": "5da27959225c527badf75bc5ec159872b072760f4b6052540415401a85558d03",
+        "json": {
+          "_tag": "SessionNotFoundError",
+          "sessionID": "ses_e34d495ccffeOM31hIkoPisLLu",
+          "message": "Session not found: ses_e34d495ccffeOM31hIkoPisLLu"
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/15",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/session?parentID=null&order=desc&limit=20",
+      "status": 200,
+      "body": {
+        "bytes": 1011,
+        "sha256": "430c24df495ee6ba6ca4d05bd70e95b065a1730372e9eb5ceaeaa7485893b629",
+        "json": {
+          "data": [
+            {
+              "id": "ses_e34d494d7ffeVVTN8EA0zqj98z",
+              "projectID": "3c29150eec7b4fba7e7c4bfad2deeac45a6fc7d1",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409982784,
+                "updated": 1794409982784
+              },
+              "title": "API_OUTSIDE",
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/api-outside"
+              }
+            },
+            {
+              "id": "ses_e34d4a663ffea3yUEGMc289wG4",
+              "projectID": "879b8025b7e71ea5fb211dad6125620ea2a4cd0f",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409978350,
+                "updated": 1794409978350
+              },
+              "title": "API_OLD",
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/project"
+              }
+            }
+          ],
+          "cursor": {
+            "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM0ZDQ5NGQ3ZmZlVlZUTjhFQTB6cWo5OHoiLCJ0aW1lIjoxNzk0NDA5OTgyNzg0LCJkaXJlY3Rpb24iOiJwcmV2aW91cyJ9fQ",
+            "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM0ZDRhNjYzZmZlYTN5VUVHTWMyODl3RzQiLCJ0aW1lIjoxNzk0NDA5OTc4MzUwLCJkaXJlY3Rpb24iOiJuZXh0In19"
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/16",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/session?parentID=null&order=desc&limit=20",
+      "status": 200,
+      "body": {
+        "bytes": 1011,
+        "sha256": "430c24df495ee6ba6ca4d05bd70e95b065a1730372e9eb5ceaeaa7485893b629",
+        "json": {
+          "data": [
+            {
+              "id": "ses_e34d494d7ffeVVTN8EA0zqj98z",
+              "projectID": "3c29150eec7b4fba7e7c4bfad2deeac45a6fc7d1",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409982784,
+                "updated": 1794409982784
+              },
+              "title": "API_OUTSIDE",
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/api-outside"
+              }
+            },
+            {
+              "id": "ses_e34d4a663ffea3yUEGMc289wG4",
+              "projectID": "879b8025b7e71ea5fb211dad6125620ea2a4cd0f",
+              "cost": 0,
+              "tokens": {
+                "input": 0,
+                "output": 0,
+                "reasoning": 0,
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                }
+              },
+              "time": {
+                "created": 1794409978350,
+                "updated": 1794409978350
+              },
+              "title": "API_OLD",
+              "location": {
+                "directory": "/tmp/mcp-list-d28aex82/project"
+              }
+            }
+          ],
+          "cursor": {
+            "previous": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM0ZDQ5NGQ3ZmZlVlZUTjhFQTB6cWo5OHoiLCJ0aW1lIjoxNzk0NDA5OTgyNzg0LCJkaXJlY3Rpb24iOiJwcmV2aW91cyJ9fQ",
+            "next": "eyJvcmRlciI6ImRlc2MiLCJwYXJlbnRJRCI6Im51bGwiLCJhbmNob3IiOnsiaWQiOiJzZXNfZTM0ZDRhNjYzZmZlYTN5VUVHTWMyODl3RzQiLCJ0aW1lIjoxNzk0NDA5OTc4MzUwLCJkaXJlY3Rpb24iOiJuZXh0In19"
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/17",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/active",
+      "status": 200,
+      "body": {
+        "bytes": 11,
+        "sha256": "7fb9d166d1a15bce0b9f085f3818946fd9297e4513a4a034a0ceb749292b4c0d",
+        "json": {
+          "data": {}
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/18",
+        "kind": "accepted_related_N"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/info",
+      "status": 200,
+      "body": {
+        "bytes": 124,
+        "sha256": "de14546e32b12d3e7a9a5f2ec06b4e8184ebea9bd07c0d52ece20b066a2f6733",
+        "json": {
+          "version": "local",
+          "pid": 887068,
+          "urls": [
+            "http://127.0.0.1:60083"
+          ],
+          "paths": {
+            "tmp": "/tmp/mcp-list-d28aex82/env/tmp/opencode"
+          }
+        }
+      },
+      "error": null,
+      "private_capture": {
+        "path": "rust/target/qualification/m0r1-api-v104-r2/observations/api-public-evidence.json",
+        "sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da",
+        "pointer": "/api/http/19",
+        "kind": "accepted_related_N"
+      }
+    }
+  ],
+  "session_ids": {
+    "old": "ses_e34d4a663ffea3yUEGMc289wG4",
+    "owned": "ses_e34d495ccffeOM31hIkoPisLLu",
+    "outside": "ses_e34d494d7ffeVVTN8EA0zqj98z"
+  },
+  "info": {
+    "version": "local",
+    "pid": 887068,
+    "urls": [
+      "http://127.0.0.1:60083"
+    ]
+  },
+  "bootstrap_config_sha256_before": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+  "bootstrap_config_sha256_after": "1424d58a9ccf7684682a1d9ba4eea514c767259f966defd7326d048ea138d3b6",
+  "parser_results": [
+    {
+      "id": "api-missing-request",
+      "argv": [
+        "api"
+      ],
+      "result": {
+        "stdout": {
+          "bytes": 1272,
+          "sha256": "70d0c1990db00c8da64d311989d5093736ffea4c8732ac338e376e4665bbce7c",
+          "text": "DESCRIPTION\n  Make a request to the running server\n\nUSAGE\n  opencode api [flags] <operation | method path...>\n\nARGUMENTS\n  operation | method path... string OpenAPI operation ID, or an HTTP method followed by a path\n\nFLAGS\n  --standalone           Run with a private server instead of the background service\n  --server string        Connect to a server URL instead of the background service\n  --data, -d string      Request body\n  --header, -H string    Request header in name:value form\n  --param key=value      OpenAPI path or query parameter\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n  --print-logs                                                        Print logs to stderr (server logs require --standalone)\n"
+        },
+        "stderr": {
+          "bytes": 102,
+          "sha256": "0465e46e42547413288fa3ca552d33c242d1cfca64b250c8b106703a6fad6e93",
+          "text": "\nERROR\n  Invalid value for argument <operation | method path>: \"0 values\". Expected: at least 1 value\n"
+        },
+        "exit": 1,
+        "signal": null,
+        "timed_out": false
+      },
+      "capture": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/capture_observation/cases/39",
+        "kind": "accepted_N"
+      },
+      "approval": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/judgments/46",
+        "kind": "accepted_N"
+      }
+    },
+    {
+      "id": "api-invalid-param",
+      "argv": [
+        "api",
+        "GET",
+        "/m0r1",
+        "--param",
+        "m0r1-invalid"
+      ],
+      "result": {
+        "stdout": {
+          "bytes": 1272,
+          "sha256": "70d0c1990db00c8da64d311989d5093736ffea4c8732ac338e376e4665bbce7c",
+          "text": "DESCRIPTION\n  Make a request to the running server\n\nUSAGE\n  opencode api [flags] <operation | method path...>\n\nARGUMENTS\n  operation | method path... string OpenAPI operation ID, or an HTTP method followed by a path\n\nFLAGS\n  --standalone           Run with a private server instead of the background service\n  --server string        Connect to a server URL instead of the background service\n  --data, -d string      Request body\n  --header, -H string    Request header in name:value form\n  --param key=value      OpenAPI path or query parameter\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n  --print-logs                                                        Print logs to stderr (server logs require --standalone)\n"
+        },
+        "stderr": {
+          "bytes": 139,
+          "sha256": "be025e4be75d149714e8b09d840cd131abef5213f7f9d082f5961b789497bff6",
+          "text": "\nERROR\n  Invalid value for flag --param: \"m0r1-invalid\". Expected: Invalid key=value format. Expected format: key=value, got: m0r1-invalid\n"
+        },
+        "exit": 1,
+        "signal": null,
+        "timed_out": false
+      },
+      "capture": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/capture_observation/cases/54",
+        "kind": "accepted_N"
+      },
+      "approval": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/judgments/61",
+        "kind": "accepted_N"
+      }
+    },
+    {
+      "id": "api-header-overflow",
+      "argv": [
+        "api",
+        "GET",
+        "/m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1",
+        "--header",
+        "m0r1"
+      ],
+      "result": {
+        "stdout": {
+          "bytes": 1272,
+          "sha256": "70d0c1990db00c8da64d311989d5093736ffea4c8732ac338e376e4665bbce7c",
+          "text": "DESCRIPTION\n  Make a request to the running server\n\nUSAGE\n  opencode api [flags] <operation | method path...>\n\nARGUMENTS\n  operation | method path... string OpenAPI operation ID, or an HTTP method followed by a path\n\nFLAGS\n  --standalone           Run with a private server instead of the background service\n  --server string        Connect to a server URL instead of the background service\n  --data, -d string      Request body\n  --header, -H string    Request header in name:value form\n  --param key=value      OpenAPI path or query parameter\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n  --print-logs                                                        Print logs to stderr (server logs require --standalone)\n"
+        },
+        "stderr": {
+          "bytes": 90,
+          "sha256": "9535cb7979795f76bf3ff1d1e24a80bf990e7cc5ef426a2357f231dcf7ba3e2d",
+          "text": "\nERROR\n  Invalid value for flag --header: \"101 occurrences\". Expected: at most 100 values\n"
+        },
+        "exit": 1,
+        "signal": null,
+        "timed_out": false
+      },
+      "capture": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/capture_observation/cases/57",
+        "kind": "accepted_N"
+      },
+      "approval": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/judgments/64",
+        "kind": "accepted_N"
+      }
+    },
+    {
+      "id": "api-request-overflow",
+      "argv": [
+        "api",
+        "GET",
+        "/m0r1",
+        "m0r1-extra"
+      ],
+      "result": {
+        "stdout": {
+          "bytes": 1272,
+          "sha256": "70d0c1990db00c8da64d311989d5093736ffea4c8732ac338e376e4665bbce7c",
+          "text": "DESCRIPTION\n  Make a request to the running server\n\nUSAGE\n  opencode api [flags] <operation | method path...>\n\nARGUMENTS\n  operation | method path... string OpenAPI operation ID, or an HTTP method followed by a path\n\nFLAGS\n  --standalone           Run with a private server instead of the background service\n  --server string        Connect to a server URL instead of the background service\n  --data, -d string      Request body\n  --header, -H string    Request header in name:value form\n  --param key=value      OpenAPI path or query parameter\n\nGLOBAL FLAGS\n  --help, -h                                                          Show help information\n  --version, -v                                                       Show version information\n  --wizard                                                            Start wizard mode for a command\n  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)\n  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)\n  --print-logs                                                        Print logs to stderr (server logs require --standalone)\n"
+        },
+        "stderr": {
+          "bytes": 54,
+          "sha256": "700240fb694b31c3305d3d6b29651e1e38b99223d45b7ccf39ef5f6b44865167",
+          "text": "\nERROR\n  Unexpected positional argument: \"m0r1-extra\"\n"
+        },
+        "exit": 1,
+        "signal": null,
+        "timed_out": false
+      },
+      "capture": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/capture_observation/cases/61",
+        "kind": "accepted_N"
+      },
+      "approval": {
+        "path": "specs/rust-m0r1-cli-qualification.json",
+        "sha256": "4b0551bd7942ad31b116fe4cf94fce448ea2f307400e4ea182935befa777fd8d",
+        "pointer": "/judgments/68",
+        "kind": "accepted_N"
+      }
+    }
+  ],
+  "route_results": [
+    {
+      "id": "AU-C01",
+      "argv": [
+        "auth",
+        "list",
+        "--format",
+        "json"
+      ],
+      "cwd": "/sandbox/cwd",
+      "process_identity": {
+        "namespace_pid": 57,
+        "host_pid": 1259795,
+        "start_identity": "40957621"
+      },
+      "result": {
+        "exit": 0,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true
+      },
+      "route_observations": {
+        "connections": [
+          {
+            "namespace_pid": 74,
+            "port": 49376,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "76d1083340d60d628e9143f8351db3dac9836852c0c623433a40578d4642a9f8"
+          }
+        ],
+        "private_listeners": []
+      },
+      "source_capture": {
+        "path": "specs/fixtures/rust-m0r1-option-readonly/auth-list-captures-v1.json",
+        "sha256": "083aebb78f3f67871d1a6626921859b6140836ed4f303ecdca7f73cfb270c7eb",
+        "pointer": "/captures/0",
+        "kind": "accepted_related_N"
+      },
+      "approval": {
+        "path": "specs/rust-m0r1-option-readonly-qualification.json",
+        "sha256": "86df7e58c70b18c4ac9e1db884a8ff444e698293583c921034267b799458a4ca",
+        "pointer": "",
+        "kind": "accepted_related_N"
+      },
+      "limit": "Actual auth-list route, not literal API-private execution or API output."
+    },
+    {
+      "id": "AU-C02",
+      "argv": [
+        "auth",
+        "list",
+        "--format",
+        "json",
+        "--standalone=true"
+      ],
+      "cwd": "/sandbox/cwd",
+      "process_identity": {
+        "namespace_pid": 76,
+        "host_pid": 1259816,
+        "start_identity": "40958498"
+      },
+      "result": {
+        "exit": 0,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true
+      },
+      "route_observations": {
+        "connections": [
+          {
+            "namespace_pid": 110,
+            "port": 43873,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "724576af6050248a78f149e6fb1490b95b15f07559ac0010ac3244c586d8f224"
+          },
+          {
+            "namespace_pid": 111,
+            "port": 1234,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "4d66f67459f5b04c8ce9220fdb6372d55338ca1443be529aef80f59bc3799375"
+          },
+          {
+            "namespace_pid": 111,
+            "port": 11434,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "c7f0f544000516f51ccee267b589bd842f924f0f2d5332cf839759e2c591f924"
+          },
+          {
+            "namespace_pid": 111,
+            "port": 8000,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "7cea59ef9159dd2e2278b3891d5d014f758ba2e4d82bf00fcc6e6f9e94d90f5b"
+          }
+        ],
+        "private_listeners": [
+          {
+            "namespace_pid": 93,
+            "port": 43873,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "78a881c45bbb2b8834a5f54b3d6fa4f7a4b6f8cd0ff12cdf6e1df2d0cfeb7570"
+          },
+          {
+            "namespace_pid": 93,
+            "port": 49712,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "c9988156f3051ba39bb039a1e0c5527ba534c770853d2e8601974cb5f8fab887"
+          }
+        ]
+      },
+      "source_capture": {
+        "path": "specs/fixtures/rust-m0r1-option-readonly/auth-list-captures-v1.json",
+        "sha256": "083aebb78f3f67871d1a6626921859b6140836ed4f303ecdca7f73cfb270c7eb",
+        "pointer": "/captures/1",
+        "kind": "accepted_related_N"
+      },
+      "approval": {
+        "path": "specs/rust-m0r1-option-readonly-qualification.json",
+        "sha256": "86df7e58c70b18c4ac9e1db884a8ff444e698293583c921034267b799458a4ca",
+        "pointer": "",
+        "kind": "accepted_related_N"
+      },
+      "limit": "Actual auth-list route, not literal API-private execution or API output."
+    },
+    {
+      "id": "AU-C03",
+      "argv": [
+        "auth",
+        "list",
+        "--format",
+        "json",
+        "--server",
+        "http://127.0.0.1:49378",
+        "--standalone=false"
+      ],
+      "cwd": "/sandbox/cwd",
+      "process_identity": {
+        "namespace_pid": 115,
+        "host_pid": 1259863,
+        "start_identity": "40960813"
+      },
+      "result": {
+        "exit": 0,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true
+      },
+      "route_observations": {
+        "connections": [
+          {
+            "namespace_pid": 133,
+            "port": 49378,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "a01e86d3d6cc92c09cb4f8b1fcb3f6f67af1343eed0bd1462090dc9d69b18efd"
+          },
+          {
+            "namespace_pid": 133,
+            "port": 49378,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "a01e86d3d6cc92c09cb4f8b1fcb3f6f67af1343eed0bd1462090dc9d69b18efd"
+          },
+          {
+            "namespace_pid": 133,
+            "port": 49378,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "a01e86d3d6cc92c09cb4f8b1fcb3f6f67af1343eed0bd1462090dc9d69b18efd"
+          }
+        ],
+        "private_listeners": []
+      },
+      "source_capture": {
+        "path": "specs/fixtures/rust-m0r1-option-readonly/auth-list-captures-v1.json",
+        "sha256": "083aebb78f3f67871d1a6626921859b6140836ed4f303ecdca7f73cfb270c7eb",
+        "pointer": "/captures/2",
+        "kind": "accepted_related_N"
+      },
+      "approval": {
+        "path": "specs/rust-m0r1-option-readonly-qualification.json",
+        "sha256": "86df7e58c70b18c4ac9e1db884a8ff444e698293583c921034267b799458a4ca",
+        "pointer": "",
+        "kind": "accepted_related_N"
+      },
+      "limit": "Actual auth-list route, not literal API-private execution or API output."
+    },
+    {
+      "id": "AU-C04",
+      "argv": [
+        "auth",
+        "list",
+        "--format",
+        "json",
+        "--server",
+        "http://127.0.0.1:49378",
+        "--no-standalone"
+      ],
+      "cwd": "/sandbox/cwd",
+      "process_identity": {
+        "namespace_pid": 137,
+        "host_pid": 1259891,
+        "start_identity": "40961607"
+      },
+      "result": {
+        "exit": 0,
+        "signal": null,
+        "timed_out": false,
+        "reaped": true
+      },
+      "route_observations": {
+        "connections": [
+          {
+            "namespace_pid": 155,
+            "port": 49378,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "ed2f112c12f3625b90f6b961b81a5d0bd4efc621ea8cb49e66ed83f628c67595"
+          },
+          {
+            "namespace_pid": 155,
+            "port": 49378,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "ed2f112c12f3625b90f6b961b81a5d0bd4efc621ea8cb49e66ed83f628c67595"
+          },
+          {
+            "namespace_pid": 155,
+            "port": 49378,
+            "address": "127.0.0.1",
+            "raw_line_sha256": "ed2f112c12f3625b90f6b961b81a5d0bd4efc621ea8cb49e66ed83f628c67595"
+          }
+        ],
+        "private_listeners": []
+      },
+      "source_capture": {
+        "path": "specs/fixtures/rust-m0r1-option-readonly/auth-list-captures-v1.json",
+        "sha256": "083aebb78f3f67871d1a6626921859b6140836ed4f303ecdca7f73cfb270c7eb",
+        "pointer": "/captures/3",
+        "kind": "accepted_related_N"
+      },
+      "approval": {
+        "path": "specs/rust-m0r1-option-readonly-qualification.json",
+        "sha256": "86df7e58c70b18c4ac9e1db884a8ff444e698293583c921034267b799458a4ca",
+        "pointer": "",
+        "kind": "accepted_related_N"
+      },
+      "limit": "Actual auth-list route, not literal API-private execution or API output."
+    }
+  ],
+  "readonly_cleanup": {
+    "supervisor_complete": true,
+    "independent_observed": 37,
+    "independent_nonrunning": 37
+  },
+  "archive_provenance": {
+    "archive": {
+      "path": "specs/evidence/rust-m0r1-api/public-observations.tar.gz",
+      "sha256": "2e27fdceb7ddd3b989e43c8797a26efe1fca3becf3fb924c1bcbb6fff8ab1393",
+      "pointer": "",
+      "kind": "identity"
+    },
+    "public_member": "m0r1-api-v104-r2/public-projections/observations/api-public-evidence.json",
+    "public_member_sha256": "c7c8a814deb45b203e50e57951e811d142901451b72edcd8babaec96d193bd9f",
+    "raw_member_sha256": "1c93f8817cff110f751822b71f65d59062a64289845a371660157175f42aa0da"
+  },
+  "limits": [
+    "Published stdout and public HTTP bodies are selected API data; private stderr retained only as hash and safe diagnostics.",
+    "Support HTTP calls do not become CLI invocations.",
+    "Related auth-list routing does not prove an API mutation or literal private API result."
+  ]
+}
