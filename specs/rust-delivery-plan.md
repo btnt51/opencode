@@ -14,7 +14,7 @@
 126 исходных ID,120 остаточных параметров/391 вариант,121 локальное объявление,
 6 логических globals и оба профиля; проверки PASS/review CLEAR, новых запусков нет.
 Матрица **968 принятых /1 открытая /969** не изменена: открыт platforms/M0.36.
-Текущий результат — **M0.30.r03**, сверка env/config/channel/global сочетаний; [r02 принят](rust-m0r1-option-reconciliation-status.md); [r01 принят](rust-m0r1-command-reconciliation-status.md). M0.30 и весь M0 открыты;
+Текущий результат — **M0.31.r01**, сверка43 Provider exports; [r03 принят](rust-m0r1-combination-reconciliation-status.md); [r02 принят](rust-m0r1-option-reconciliation-status.md); [r01 принят](rust-m0r1-command-reconciliation-status.md). M0.30 и весь M0 открыты;
 платформенная полнота M0.30 зависит от M0.36. Прежние акты/counts сохранены как история.
 
 [Детальный атомарный план](rust-atomic-plan.md) раскрывает все незавершённые
@@ -44,8 +44,8 @@
 атомарный результат до приёмки и коммита. Блокирующую зависимость показывать явно;
 не менять порядок самостоятельно и не объявлять частичный профиль полным этапом.
 
-**Текущая атомарная задача: M0.30.r03 — сверка env/config/channel/global сочетаний M0.02.**
-[r02 принят](rust-m0r1-option-reconciliation-status.md); [r01 принят](rust-m0r1-command-reconciliation-status.md):45 canonical/1alias, конечные memberships и scope.
+**Текущая атомарная задача: M0.31.r01 — сверка43 Provider exports M0.02.**
+[r03 принят](rust-m0r1-combination-reconciliation-status.md); [r02 принят](rust-m0r1-option-reconciliation-status.md); [r01 принят](rust-m0r1-command-reconciliation-status.md):45 canonical/1alias, конечные memberships и scope.
 [M0.29 принят](rust-m0r1-option-rules-closeout-status.md); весь M0 остаётся открыт.
 [r07 принят](rust-m0r1-option-rule-completeness-status.md):76 записей/250 вариантов/381 вход. Следующий абзац сохраняет checkpoint M0.29.b, не текущие counts.
 [M0.29.b принят](rust-m0r1-option-readonly-qualification.json): 23 записи, авторский и независимый прогоны 64/64 PASS, ревью CLEAR; коммит `bcef8310`. Матрица: 869 принятых, 100 открытых, 969 всего. Родитель M0.29 остаётся partial: 97 записей параметров и 2 профиля открыты. Подготовка входных данных M0.29.c ещё не означает приёмку его параметров.
@@ -102,3 +102,6 @@ M4.07.c3, sandbox и прочие незавершённые пункты ост
 следующий запрос в том же агенте обязан работать. Pipe не объявляется sandbox.
 
 Историческая проверка M0.29.c: входной пакет подготовлен, прогон8/8 PASS; ревью выявило пять пробелов проверяющего кода. По новому правилу сначала сопоставить все вопросы с источниками и выделить необходимый остаток; общий gate подготовки 72 запусков заменён этой сверкой. [Актуальное состояние группы](rust-m0r1-option-auth-mcp-status.md). Принятые M0.29.a/b не переоткрываются.
+
+Текущая зависимость: M0.30.r04 ждёт M0.36; r05 ждёт r04. Следующий исполняемый
+M0.31.r01 использует существующий export inventory; весь M0 остаётся открыт.
