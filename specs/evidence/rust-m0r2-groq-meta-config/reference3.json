@@ -1,0 +1,1548 @@
+{
+  "tasks": {
+    "groq": "M0.32.r01.provider-groq.config-coverage",
+    "meta": "M0.32.r01.provider-meta.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-groq.config-coverage": 3,
+    "M0.32.r01.provider-meta.config-coverage": 3
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "OpenResponses": {
+      "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+      "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6",
+      "pointer": "/shared/protocols/responses",
+      "scope": "14 option fields/shapes only, not Vertex endpoints/auth/defaults"
+    },
+    "OpenResponses_shapes": {
+      "store": "optional boolean",
+      "metadata": "optional Record<string,string>",
+      "safetyIdentifier": "optional string",
+      "streamOptions": {
+        "optional": true,
+        "fields": {
+          "includeObfuscation": "optional boolean"
+        },
+        "public_pointer": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "pointer": "/declarations/713",
+          "id": "decl:ai:protocols/utils/open-responses-options#StreamOptions"
+        }
+      },
+      "topLogprobs": "optional integer, inclusive minimum0/maximum20",
+      "reasoningEffort": "optional extensible string",
+      "reasoningSummary": "optional auto|concise|detailed",
+      "include": "optional extensible string[]",
+      "textVerbosity": "optional extensible string",
+      "serviceTier": {
+        "optional": true,
+        "type": "extensible string",
+        "known": [
+          "auto",
+          "default",
+          "flex",
+          "priority"
+        ]
+      },
+      "truncation": "optional auto|disabled",
+      "allowedTools": {
+        "optional": true,
+        "fields": {
+          "toolNames": "required string[]",
+          "mode": "optional auto|none|required"
+        },
+        "public_pointer": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "pointer": "/declarations/712",
+          "id": "decl:ai:protocols/utils/open-responses-options#AllowedTools"
+        }
+      },
+      "maxToolCalls": "optional integer",
+      "parallelToolCalls": "optional boolean"
+    },
+    "Anthropic": {
+      "path": "specs/evidence/rust-m0r2-anthropic-config/reference1.json",
+      "sha256": "5701db445edb88a00fb56b298cf1d30c14fec9de71157286e3b3f4527a16b229",
+      "pointer": "/shared",
+      "scope": "protocol and nested_shapes only, not named Anthropic defaults/headers/auth/endpoint"
+    },
+    "Anthropic_nested_shapes": {
+      "thinking": {
+        "optional": true,
+        "enabled_forms": [
+          {
+            "type": "enabled",
+            "budgetTokens": "required number"
+          },
+          {
+            "type": "enabled",
+            "budget_tokens": "required number"
+          }
+        ],
+        "enabled_and_adaptive_optional_fields": {
+          "display": "extensible string",
+          "block_binding": {
+            "prefix_mismatch_behavior": "optional extensible string"
+          }
+        },
+        "adaptive": {
+          "type": "adaptive"
+        },
+        "disabled": {
+          "type": "disabled"
+        },
+        "not_claimed": [
+          "strict XOR",
+          "rejection of both aliases",
+          "both-alias priority",
+          "unknown-key rejection"
+        ],
+        "declaration": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "pointer": "/declarations/327",
+          "id": "decl:ai:protocols/anthropic-messages#ThinkingInput"
+        }
+      },
+      "contextManagement": {
+        "optional": true,
+        "edits": "required array",
+        "edit": {
+          "type": "required literal compact_20260112",
+          "trigger": {
+            "optional": true,
+            "type": "required literal input_tokens",
+            "value": "required integer>=50000"
+          },
+          "pauseAfterCompaction": "optional boolean",
+          "instructions": "optional string"
+        },
+        "declaration": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "pointer": "/declarations/330",
+          "id": "decl:ai:protocols/anthropic-messages#ContextManagement"
+        }
+      },
+      "metadata": {
+        "optional": true,
+        "user_id": "optional string|null"
+      },
+      "container": {
+        "optional": true,
+        "union": [
+          "string",
+          {
+            "id": "optional string|null",
+            "skills": "optional Record<string,unknown>[]|null"
+          }
+        ]
+      },
+      "cache_control/cacheControl": {
+        "optional": true,
+        "type": "required literal ephemeral",
+        "ttl": "optional 5m|1h"
+      },
+      "output_config/outputConfig": {
+        "optional": true,
+        "effort": "optional string|null",
+        "format": {
+          "optional_nullable": true,
+          "type": "required literal json_schema",
+          "schema": "required Record<string,unknown>"
+        }
+      },
+      "effort/service_tier/serviceTier": "optional extensible string",
+      "inference_geo/inferenceGeo": "optional string|null"
+    },
+    "common_shapes": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointer": "/nested_public_shapes",
+      "scope": "GenerationOptions and HttpOptions"
+    },
+    "conditional_Core": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+      "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+      "pointer": "/groups/6/claims",
+      "scope": "generic config ingestion/model variant precedence/filtering/templates under matched hypotheses only"
+    },
+    "typed_credentials": {
+      "direct": "auth:Auth.Definition versus optional apiKey:string|Redacted<string>|Config<string|Redacted<string>>, typed never alternatives",
+      "Settings": "apiKey optional string; rest auth only providerOptions"
+    },
+    "auth": "truthy explicit auth wins; otherwise lazy apiKey optional then failure fallback environment config, bearer header. Undefined/empty direct key can fall back when loaded. No actual credential loading.",
+    "http_scope": "Direct LLM generation/headers/http/providerOptions defaults; media forwarding only where named. Deferred HTTP body merge/validation/serialization downstream.",
+    "K_source_contract": true,
+    "N_observed": false
+  },
+  "profiles": [
+    {
+      "profile": "groq",
+      "task": "M0.32.r01.provider-groq.config-coverage",
+      "attempt": 3,
+      "requirements": [
+        "GM01",
+        "GM02",
+        "GM03",
+        "GM04",
+        "GM05",
+        "GM06"
+      ],
+      "fields": {
+        "LanguageModelOptions": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1077",
+            "id": "decl:ai:providers/groq#LanguageModelOptions"
+          },
+          "all_optional": true,
+          "named_type": "LanguageModelOptions, not Config",
+          "credentials": "auth:Auth.Definition versus optional apiKey:string|Redacted<string>|Config<string|Redacted<string>>, typed never alternatives",
+          "headers": "Record<string,string>",
+          "providerOptions": "own declared provider options",
+          "common_types": "shared.common_shapes"
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "reasoningEffort",
+            "includeReasoning",
+            "parallelToolCalls",
+            "serviceTier",
+            "user"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1078",
+            "id": "decl:ai:providers/groq#Settings"
+          },
+          "all_optional": true,
+          "apiKey": "string",
+          "baseURL": "string",
+          "headers": "Record<string,string>",
+          "body": "Record<string,unknown>",
+          "open_string_keys": true,
+          "auth": "rest providerOptions only"
+        },
+        "ProviderOptions": {
+          "fields": [
+            "reasoningEffort",
+            "includeReasoning",
+            "parallelToolCalls",
+            "serviceTier",
+            "user"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1076",
+            "id": "decl:ai:providers/groq#ProviderOptions"
+          },
+          "all_optional": true,
+          "open_string_keys": false,
+          "shapes": {
+            "reasoningEffort": "extensible string (ReasoningEffort)",
+            "includeReasoning": "boolean",
+            "parallelToolCalls": "boolean",
+            "serviceTier": {
+              "type": "extensible string",
+              "known": [
+                "on_demand",
+                "flex",
+                "auto",
+                "performance"
+              ]
+            },
+            "user": "string"
+          }
+        }
+      },
+      "identity": {
+        "provider": "groq",
+        "baseURL": "https://api.groq.com/openai/v1",
+        "model_ids_unchanged": true,
+        "configure_argument": "optional default {}",
+        "provider_export": "configure() initializer, configured facade; not executed by this analysis",
+        "raw_auth": "Auth.none",
+        "built_in_compaction": "absent",
+        "metadata": "openai",
+        "raw_route_export": "route",
+        "route": "groq-chat",
+        "protocol": "groq-chat",
+        "path": "/chat/completions",
+        "raw_baseURL": "https://api.groq.com/openai/v1",
+        "configured_compatibility": {
+          "maxTokensField": "max_completion_tokens",
+          "reasoningField": "reasoning",
+          "requireReasoning": false,
+          "supportsStore": false,
+          "supportsStrictMode": false
+        },
+        "default_options": {}
+      },
+      "endpoints": [
+        {
+          "API": "groq-chat",
+          "input": {},
+          "expected_baseURL": "https://api.groq.com/openai/v1",
+          "stage": "configured model descriptor, no request"
+        },
+        {
+          "API": "groq-chat",
+          "input": {
+            "baseURL": "https://fixture.example/prefix"
+          },
+          "expected_baseURL": "https://fixture.example/prefix"
+        },
+        {
+          "API": "groq-chat",
+          "input": {
+            "baseURL": ""
+          },
+          "configure": "facade created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "groq",
+            "message": "Route.model(groq-chat) requires an endpoint baseURL — configure it on the route first"
+          }
+        }
+      ],
+      "dispatch": {
+        "direct_removed": [
+          "apiKey",
+          "auth",
+          "baseURL"
+        ],
+        "direct_order": "rest before fixed endpoint/auth; route defaults merge with each selected route defaults",
+        "direct_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "body": {
+                "extension": 1
+              },
+              "headers": {
+                "x-http": "v"
+              }
+            },
+            "providerOptions": {
+              "includeReasoning": true
+            }
+          },
+          "expected_default_model": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "includeReasoning": true
+            },
+            "HTTP_body": {
+              "extension": 1
+            },
+            "HTTP_headers": {
+              "x-http": "v",
+              "x-route": "v"
+            }
+          }
+        },
+        "reserved_case": {
+          "typing": "untyped compatible direct extra controls",
+          "input": {
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "LLM_expected": {
+            "route_id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "baseURL": "https://api.groq.com/openai/v1",
+            "auth": "configured bearer strategy",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "metadata_fallback": "changed extra provider supplies omitted metadata key; own compact undefined clears, absent preserves",
+          "scope": "built-in HTTP/SSE/default/no-compaction declarations do not prohibit compatible untyped explicit transport/compact overrides"
+        },
+        "Settings_removed": [
+          "apiKey",
+          "baseURL",
+          "body",
+          "headers"
+        ],
+        "Settings_case": {
+          "input": {
+            "body": {
+              "new": 1
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_providerOptions": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "generation_default": "unset",
+          "old_HTTP_default": "unset",
+          "auth": "rest auth does not become strategy"
+        },
+        "Settings_headers": "shallow copied by adapter",
+        "Settings_body": "shallow copied into http.body",
+        "no_automatic_GPT5_options": true
+      },
+      "auth": {
+        "explicit": "truthy auth override wins",
+        "deferred_fallback": [
+          "optional apiKey",
+          "GROQ_API_KEY"
+        ],
+        "fallback_semantics": "failure-based, including undefined/empty credential; construction does not load credentials",
+        "header": "authorization: Bearer <credential>",
+        "strategy_lifetime": "one created strategy per configure; Meta image reuses this strategy",
+        "environment": "No actual env read; no missing/invalid credential runtime result claimed"
+      },
+      "Core": {
+        "global_alias": {
+          "@ai-sdk/groq": "@opencode/ai/providers/groq"
+        },
+        "native_builtin_loader": true,
+        "native_credential_projection": "key->apiKey credential.key; non-key->apiKey credential.access",
+        "dedicated_built_in_plugin": "no Groq-specific registration located in pinned provider plugin registry; user plugins not excluded",
+        "generic_ingestion": "shared.conditional_Core under matching native hypotheses"
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false,
+      "deferred_protocol": {
+        "scope": "body source projections after inherited OpenAIChat body, no decoding/lowering executed",
+        "own_fields": [
+          "reasoning_format",
+          "include_reasoning",
+          "parallel_tool_calls",
+          "service_tier",
+          "user"
+        ],
+        "cases": [
+          {
+            "modelID": "openai/gpt-oss-fixture",
+            "options": {
+              "includeReasoning": true
+            },
+            "expected_defined": {
+              "include_reasoning": true
+            },
+            "undefined": [
+              "reasoning_format"
+            ]
+          },
+          {
+            "modelID": "OPENAI/GPT-OSS-fixture",
+            "options": {
+              "includeReasoning": true
+            },
+            "expected_defined": {
+              "reasoning_format": "parsed"
+            },
+            "undefined": [
+              "include_reasoning"
+            ]
+          },
+          {
+            "modelID": "fixture",
+            "options": {
+              "includeReasoning": false,
+              "parallelToolCalls": false,
+              "serviceTier": "flex",
+              "user": "u"
+            },
+            "expected_defined": {
+              "reasoning_format": "parsed",
+              "parallel_tool_calls": false,
+              "service_tier": "flex",
+              "user": "u"
+            },
+            "undefined": [
+              "include_reasoning"
+            ]
+          }
+        ],
+        "prefix": "case-sensitive startsWith openai/gpt-oss-",
+        "reasoningEffort": "inherited OpenAIChat lowering; not one of the own Options schema four fields"
+      }
+    },
+    {
+      "profile": "meta",
+      "task": "M0.32.r01.provider-meta.config-coverage",
+      "attempt": 3,
+      "requirements": [
+        "GM01",
+        "GM02",
+        "GM03",
+        "GM04",
+        "GM05",
+        "GM06"
+      ],
+      "fields": {
+        "LanguageModelOptions": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1092",
+            "id": "decl:ai:providers/meta#LanguageModelOptions"
+          },
+          "all_optional": true,
+          "named_type": "LanguageModelOptions, not Config",
+          "credentials": "auth:Auth.Definition versus optional apiKey:string|Redacted<string>|Config<string|Redacted<string>>, typed never alternatives",
+          "headers": "Record<string,string>",
+          "providerOptions": "own declared provider options",
+          "common_types": "shared.common_shapes"
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls",
+            "thinking",
+            "effort"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1093",
+            "id": "decl:ai:providers/meta#Settings"
+          },
+          "all_optional": true,
+          "apiKey": "string",
+          "baseURL": "string",
+          "headers": "Record<string,string>",
+          "body": "Record<string,unknown>",
+          "open_string_keys": true,
+          "auth": "rest providerOptions only"
+        },
+        "ProviderOptions": {
+          "fields": [
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls",
+            "thinking",
+            "effort"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1085",
+            "id": "decl:ai:providers/meta#ProviderOptionsInput"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "store": "optional boolean",
+            "metadata": "optional Record<string,string>",
+            "safetyIdentifier": "optional string",
+            "streamOptions": {
+              "optional": true,
+              "fields": {
+                "includeObfuscation": "optional boolean"
+              },
+              "public_pointer": {
+                "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+                "pointer": "/declarations/713",
+                "id": "decl:ai:protocols/utils/open-responses-options#StreamOptions"
+              }
+            },
+            "topLogprobs": "optional integer, inclusive minimum0/maximum20",
+            "reasoningEffort": "optional extensible string",
+            "reasoningSummary": "optional auto|concise|detailed",
+            "include": "optional extensible string[]",
+            "textVerbosity": "optional extensible string",
+            "serviceTier": {
+              "optional": true,
+              "type": "extensible string",
+              "known": [
+                "auto",
+                "default",
+                "flex",
+                "priority"
+              ]
+            },
+            "truncation": "optional auto|disabled",
+            "allowedTools": {
+              "optional": true,
+              "fields": {
+                "toolNames": "required string[]",
+                "mode": "optional auto|none|required"
+              },
+              "public_pointer": {
+                "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+                "pointer": "/declarations/712",
+                "id": "decl:ai:protocols/utils/open-responses-options#AllowedTools"
+              }
+            },
+            "maxToolCalls": "optional integer",
+            "parallelToolCalls": "optional boolean",
+            "thinking": {
+              "optional": true,
+              "enabled_forms": [
+                {
+                  "type": "enabled",
+                  "budgetTokens": "required number"
+                },
+                {
+                  "type": "enabled",
+                  "budget_tokens": "required number"
+                }
+              ],
+              "enabled_and_adaptive_optional_fields": {
+                "display": "extensible string",
+                "block_binding": {
+                  "prefix_mismatch_behavior": "optional extensible string"
+                }
+              },
+              "adaptive": {
+                "type": "adaptive"
+              },
+              "disabled": {
+                "type": "disabled"
+              },
+              "not_claimed": [
+                "strict XOR",
+                "rejection of both aliases",
+                "both-alias priority",
+                "unknown-key rejection"
+              ],
+              "declaration": {
+                "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+                "pointer": "/declarations/327",
+                "id": "decl:ai:protocols/anthropic-messages#ThinkingInput"
+              }
+            },
+            "effort": "optional extensible string"
+          },
+          "metadata": "OpenResponses Record<string,string>; Messages selector option metadata shape is separate"
+        },
+        "Responses_Chat_result_options": {
+          "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+          "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6",
+          "pointer": "/shared/protocols/responses",
+          "scope": "OpenResponses14 result option type; no thinking/effort/contextManagement named fields"
+        },
+        "Messages_result_options": {
+          "fields": [
+            "thinking",
+            "effort",
+            "outputConfig",
+            "output_config",
+            "serviceTier",
+            "service_tier",
+            "metadata"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1086",
+            "id": "decl:ai:providers/meta#MessagesOptionsInput"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "thinking": {
+              "optional": true,
+              "enabled_forms": [
+                {
+                  "type": "enabled",
+                  "budgetTokens": "required number"
+                },
+                {
+                  "type": "enabled",
+                  "budget_tokens": "required number"
+                }
+              ],
+              "enabled_and_adaptive_optional_fields": {
+                "display": "extensible string",
+                "block_binding": {
+                  "prefix_mismatch_behavior": "optional extensible string"
+                }
+              },
+              "adaptive": {
+                "type": "adaptive"
+              },
+              "disabled": {
+                "type": "disabled"
+              },
+              "not_claimed": [
+                "strict XOR",
+                "rejection of both aliases",
+                "both-alias priority",
+                "unknown-key rejection"
+              ],
+              "declaration": {
+                "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+                "pointer": "/declarations/327",
+                "id": "decl:ai:protocols/anthropic-messages#ThinkingInput"
+              }
+            },
+            "metadata": {
+              "optional": true,
+              "user_id": "optional string|null"
+            },
+            "output_config/outputConfig": {
+              "optional": true,
+              "effort": "optional string|null",
+              "format": {
+                "optional_nullable": true,
+                "type": "required literal json_schema",
+                "schema": "required Record<string,unknown>"
+              }
+            }
+          },
+          "string_aliases": [
+            "effort",
+            "serviceTier",
+            "service_tier"
+          ]
+        }
+      },
+      "identity": {
+        "provider": "meta",
+        "baseURL": "https://api.meta.ai/v1",
+        "model_ids_unchanged": true,
+        "configure_argument": "optional default {}",
+        "provider_export": "configure() initializer, configured facade; not executed by this analysis",
+        "raw_auth": "Auth.none",
+        "built_in_compaction": "absent",
+        "metadata": "meta",
+        "raw_routes_export": "routes",
+        "default_API": "model=responses",
+        "selectors": [
+          "model",
+          "responses",
+          "chat",
+          "messages",
+          "image"
+        ],
+        "Settings_APIs": {
+          "model": "responses",
+          "chatModel": "chat",
+          "messagesModel": "messages"
+        },
+        "direct_top_level_aliases": [
+          "responses",
+          "chat",
+          "messages",
+          "image"
+        ],
+        "routes": [
+          {
+            "API": "responses",
+            "route": "meta-responses",
+            "protocol": "meta-responses",
+            "path": "/responses",
+            "defaults": {
+              "store": false,
+              "include": [
+                "reasoning.encrypted_content"
+              ]
+            },
+            "transport": "MetaResponses.httpTransport HTTP/SSE-only built-in"
+          },
+          {
+            "API": "chat",
+            "route": "meta-chat",
+            "protocol": "openai-chat",
+            "path": "/chat/completions",
+            "defaults": {},
+            "compatibility": {
+              "maxTokensField": "max_completion_tokens",
+              "supportsStore": false,
+              "supportsPromptCacheKey": true
+            }
+          },
+          {
+            "API": "messages",
+            "route": "meta-messages",
+            "protocol": "meta-messages",
+            "path": "/messages",
+            "defaults": {
+              "thinking": {
+                "type": "adaptive",
+                "display": "omitted"
+              }
+            },
+            "compatibility": {
+              "requireSignature": false
+            },
+            "headers_callback": "absent; fresh route does not inherit Anthropic-version header"
+          }
+        ]
+      },
+      "endpoints": [
+        {
+          "API": "meta-responses",
+          "input": {},
+          "expected_baseURL": "https://api.meta.ai/v1",
+          "stage": "configured model descriptor, no request"
+        },
+        {
+          "API": "meta-responses",
+          "input": {
+            "baseURL": "https://fixture.example/prefix"
+          },
+          "expected_baseURL": "https://fixture.example/prefix"
+        },
+        {
+          "API": "meta-responses",
+          "input": {
+            "baseURL": ""
+          },
+          "configure": "facade created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "meta",
+            "message": "Route.model(meta-responses) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "API": "meta-chat",
+          "input": {},
+          "expected_baseURL": "https://api.meta.ai/v1",
+          "stage": "configured model descriptor, no request"
+        },
+        {
+          "API": "meta-chat",
+          "input": {
+            "baseURL": "https://fixture.example/prefix"
+          },
+          "expected_baseURL": "https://fixture.example/prefix"
+        },
+        {
+          "API": "meta-chat",
+          "input": {
+            "baseURL": ""
+          },
+          "configure": "facade created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "meta",
+            "message": "Route.model(meta-chat) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "API": "meta-messages",
+          "input": {},
+          "expected_baseURL": "https://api.meta.ai/v1",
+          "stage": "configured model descriptor, no request"
+        },
+        {
+          "API": "meta-messages",
+          "input": {
+            "baseURL": "https://fixture.example/prefix"
+          },
+          "expected_baseURL": "https://fixture.example/prefix"
+        },
+        {
+          "API": "meta-messages",
+          "input": {
+            "baseURL": ""
+          },
+          "configure": "facade created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "meta",
+            "message": "Route.model(meta-messages) requires an endpoint baseURL — configure it on the route first"
+          }
+        }
+      ],
+      "dispatch": {
+        "direct_removed": [
+          "apiKey",
+          "auth",
+          "baseURL"
+        ],
+        "direct_order": "rest before fixed endpoint/auth; route defaults merge with each selected route defaults",
+        "direct_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "body": {
+                "extension": 1
+              },
+              "headers": {
+                "x-http": "v"
+              }
+            },
+            "providerOptions": {
+              "reasoningEffort": "low"
+            }
+          },
+          "expected_default_model": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "store": false,
+              "include": [
+                "reasoning.encrypted_content"
+              ],
+              "reasoningEffort": "low"
+            },
+            "HTTP_body": {
+              "extension": 1
+            },
+            "HTTP_headers": {
+              "x-http": "v",
+              "x-route": "v"
+            }
+          }
+        },
+        "reserved_case": {
+          "typing": "untyped compatible direct extra controls",
+          "input": {
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "LLM_expected": {
+            "route_id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "baseURL": "https://api.meta.ai/v1",
+            "auth": "configured bearer strategy",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "metadata_fallback": "changed extra provider supplies omitted metadata key; own compact undefined clears, absent preserves",
+          "scope": "built-in HTTP/SSE/default/no-compaction declarations do not prohibit compatible untyped explicit transport/compact overrides"
+        },
+        "Settings_removed": [
+          "apiKey",
+          "baseURL",
+          "body",
+          "headers"
+        ],
+        "Settings_case": {
+          "input": {
+            "body": {
+              "new": 1
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_providerOptions": {
+            "store": false,
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "generation_default": "unset",
+          "old_HTTP_default": "unset",
+          "auth": "rest auth does not become strategy"
+        },
+        "Settings_headers": "passed directly by adapter; no adapter copy claim",
+        "Settings_body": "shallow copied into http.body",
+        "no_automatic_GPT5_options": true,
+        "all_LLMs": "same direct/Settings forwarding, over each own raw route defaults (Responses encrypted/store; Chat none; Messages adaptive thinking)",
+        "Settings_messages_case": {
+          "input": {
+            "body": {
+              "new": 1
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "expected_providerOptions": {
+            "thinking": {
+              "type": "adaptive",
+              "display": "omitted"
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "generation_default": "unset"
+        }
+      },
+      "auth": {
+        "explicit": "truthy auth override wins",
+        "deferred_fallback": [
+          "optional apiKey",
+          "META_API_KEY"
+        ],
+        "fallback_semantics": "failure-based, including undefined/empty credential; construction does not load credentials",
+        "header": "authorization: Bearer <credential>",
+        "strategy_lifetime": "one created strategy per configure; Meta image reuses this strategy",
+        "environment": "No actual env read; no missing/invalid credential runtime result claimed"
+      },
+      "Core": {
+        "context_aliases": {
+          "providerID": "meta",
+          "@ai-sdk/openai-compatible": "@opencode/ai/providers/meta/chat",
+          "@ai-sdk/anthropic": "@opencode/ai/providers/meta/messages",
+          "@ai-sdk/openai": "@opencode/ai/providers/meta/responses"
+        },
+        "wrappers": {
+          "/meta/chat": "chatModel",
+          "/meta/messages": "messagesModel",
+          "/meta/responses": "model"
+        },
+        "built_in_slash_loaders": true,
+        "flat_root": "no built-in root meta entry or automatic flat rewrite entry; generic @opencode/ai/ loading remains, so import failure not inferred",
+        "native_credential_projection": "key->apiKey credential.key; non-key->apiKey credential.access",
+        "generic_ingestion": "shared.conditional_Core for matched slash native rewrite; do not generalize automatic rewrite to flat root",
+        "dedicated_built_in_plugin": "no Meta-specific registration located in pinned provider plugin registry; user plugins not excluded"
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false,
+      "default_override_cases": [
+        {
+          "API": "responses",
+          "providerOptions": {
+            "store": true,
+            "include": [
+              "message.output_text.logprobs"
+            ]
+          },
+          "expected_defaults": {
+            "store": true,
+            "include": [
+              "message.output_text.logprobs"
+            ]
+          }
+        },
+        {
+          "API": "messages",
+          "providerOptions": {
+            "thinking": {
+              "type": "disabled"
+            }
+          },
+          "expected_defaults": {
+            "thinking": {
+              "type": "disabled",
+              "display": "omitted"
+            }
+          },
+          "scope": "recursive provider-option merge retains existing display key even when type changes; declared source projection, not protocol validation or execution"
+        }
+      ],
+      "image": {
+        "options": {
+          "fields": [
+            "responseFormat",
+            "reasoningStrength",
+            "toolEnablement"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1087",
+            "id": "decl:ai:providers/meta#ImageOptions"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "responseFormat": "extensible string, known b64_json|url",
+            "reasoningStrength": "extensible string, known low|high",
+            "toolEnablement": {
+              "optional": true,
+              "fields": {
+                "enable_image_search": "optional boolean",
+                "enable_web_search": "optional boolean",
+                "enable_shell": "optional boolean"
+              }
+            }
+          }
+        },
+        "route": "meta-images",
+        "protocol": "meta-images",
+        "provider": "meta",
+        "kind": "inline",
+        "baseURL": "https://api.meta.ai/v1",
+        "forwarded": [
+          "id",
+          "baseURL",
+          "options.auth",
+          "input.headers",
+          "HttpOptions.make(input.http) when defined"
+        ],
+        "ignored_Config_defaults": [
+          "generation",
+          "providerOptions",
+          "compatible extra descriptor controls"
+        ],
+        "direct_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "body": {
+                "extension": 1
+              }
+            }
+          },
+          "expected_descriptor": {
+            "generation": "unset",
+            "providerOptions": "unset",
+            "headers": {
+              "x-route": "v"
+            },
+            "http_body": {
+              "extension": 1
+            }
+          }
+        },
+        "empty_baseURL": "retained in media descriptor; no LLM endpoint guard at selection",
+        "path_cases": [
+          {
+            "images": "absent or []",
+            "expected": "/images/generations"
+          },
+          {
+            "images": "nonempty",
+            "expected": "/images/edits"
+          }
+        ],
+        "unsupported_declaration": [
+          "mask",
+          "aspectRatio",
+          "seed"
+        ],
+        "scope": "request defaults/validation/body/framing/asset decode/runtime downstream, not executed"
+      },
+      "native_tools": {
+        "scope": "declarative ToolDefinition specs only; no hosted execution or new authority from enableShell flag",
+        "common_input_schema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "webSearch": {
+          "options": {
+            "fields": [
+              "searchContextSize",
+              "userLocation"
+            ],
+            "declaration": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/1088",
+              "id": "decl:ai:providers/meta#WebSearchOptions"
+            },
+            "all_optional": true,
+            "shapes": {
+              "searchContextSize": "extensible string, known low|medium|high",
+              "userLocation": {
+                "optional": true,
+                "city": "optional string",
+                "region": "optional string",
+                "country": "optional string",
+                "timezone": "optional string"
+              }
+            }
+          },
+          "name": "web_search",
+          "defined_case": {
+            "input": {
+              "searchContextSize": "low",
+              "userLocation": {
+                "city": "X"
+              }
+            },
+            "native": {
+              "meta": {
+                "type": "web_search",
+                "search_context_size": "low",
+                "user_location": {
+                  "type": "approximate",
+                  "city": "X"
+                }
+              }
+            }
+          }
+        },
+        "imageGeneration": {
+          "options": {
+            "fields": [
+              "size",
+              "outputFormat",
+              "reasoningStrength",
+              "enableImageSearch",
+              "enableWebSearch",
+              "enableShell"
+            ],
+            "declaration": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/1090",
+              "id": "decl:ai:providers/meta#ImageGenerationOptions"
+            },
+            "all_optional": true,
+            "shapes": {
+              "size": "string",
+              "outputFormat": "extensible string, known webp|png|jpeg",
+              "reasoningStrength": "extensible string, known low|high",
+              "enableImageSearch": "boolean",
+              "enableWebSearch": "boolean",
+              "enableShell": "boolean"
+            }
+          },
+          "name": "image_generation",
+          "defined_case": {
+            "input": {
+              "size": "1:1",
+              "outputFormat": "png",
+              "reasoningStrength": "low",
+              "enableImageSearch": false,
+              "enableWebSearch": true,
+              "enableShell": false
+            },
+            "native": {
+              "meta": {
+                "type": "image_generation",
+                "size": "1:1",
+                "output_format": "png",
+                "reasoning_strength": "low",
+                "enable_image_search": false,
+                "enable_web_search": true,
+                "enable_shell": false
+              }
+            }
+          }
+        },
+        "undefined_limit": "object literals may contain undefined-valued properties; JSON omission/normalization not executed or claimed; defined cards show only defined projection",
+        "protocol_boundary": "Meta Messages source rejects searchContextSize if supplied, and hosts web_search only; helper configuration does not prove support on every API. Image-generation hosted tool belongs Responses; wire details M0.33."
+      }
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/groq.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/groq.ts",
+      "sha256": "d39c700c47b094fe6393dbd01449c61d8d732c7ddf5447abb21f24b52eab93ee",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/meta.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/meta.ts",
+      "sha256": "092fc5fa43cb8ec202b8aa9fbeea2814f57f1aa794cae29c3be3a66f5ebd5268",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/meta/chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/meta/chat.ts",
+      "sha256": "8d4462697645441dbc88d97190127424a79cff295f2190103f85d5949bb33e53",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/meta/responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/meta/responses.ts",
+      "sha256": "0073e913ba20e8c0e759142e842ada4c343e92e50f9f9b69b01a805d92d98c65",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/meta/messages.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/meta/messages.ts",
+      "sha256": "5de1fabe02cf7b7dd453b2432198506e554f99dfa42e389f1724cb2e3ed3ed28",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/openai-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/openai-options.ts",
+      "sha256": "f68dc6ab6fcfe58911fd3d53a84dc020dad4bcd5710ce70061ddfcc005dc707c",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/open-responses-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/open-responses-options.ts",
+      "sha256": "8c70faa34209379f600e8f13f5195958009f66e96493d79e9912dc0d2e3a5f70",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-chat.ts",
+      "sha256": "97afbf69d16e06cbf35d92ae064c000fc3622cd96afbb95e784ecb786eda2019",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/open-responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/open-responses.ts",
+      "sha256": "3d76fde0480b93ac6dfc720c11d92ef90781153273f6028a43d610793775e9ce",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/meta-responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/meta-responses.ts",
+      "sha256": "7ea043c459c4ec6813f0aed65b97fc4d1e82e40e163ada693233af0f0a1cef91",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/meta-messages.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/meta-messages.ts",
+      "sha256": "44723f2729277f085a938fec49bdd9b87e676f5d3ba1061ed8f6d7096d741564",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/meta-images.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/meta-images.ts",
+      "sha256": "bd68810628a04ba8d3d560545755ca5d540e2c0f7ce5cef518a323579c71cb22",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/anthropic-messages.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/anthropic-messages.ts",
+      "sha256": "3ed8502b9a68dce8ffbb9a0b14654dcefdf83dd82f4688e6cbed02da9e24c0c1",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/shared.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/shared.ts",
+      "sha256": "658ae37efedc706fafc33493e196c1557d16eb25b1ef9df76a3d8e333f9e5d63",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/open-responses-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/open-responses-options.ts",
+      "sha256": "a11876363cfa3a18cd7d932c2cc75e934badc3fa8ac5e0e8db387c8746f4904d",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/image.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/image.ts",
+      "sha256": "d3467177330c082ed79fb4ad0fd6b403c982fdfdefa2e31cf45ac8ba0543eeee",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/media-model.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/media-model.ts",
+      "sha256": "5bf87af990e58c7388fdd96a8e1fc04837a5299ab42ce0dd9a02530974b564c6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/media.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/media.ts",
+      "sha256": "e544fe32e05049662163c0e689ef883fee4bde5c3e1ca450441ca134257234b4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48",
+    "specs/evidence/rust-m0r2-vertex-children-config/reference1.json": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6",
+    "specs/rust-m0r2-vertex-children-config-qualification.json": "fbd2e837886898950fdc81a2abd364674308abc115c7fb75534eadb41bea337d",
+    "specs/evidence/rust-m0r2-anthropic-config/reference1.json": "5701db445edb88a00fb56b298cf1d30c14fec9de71157286e3b3f4527a16b229",
+    "specs/rust-m0r2-anthropic-config-qualification.json": "a22e4cc1c1132c6179826e0621d0b63cc14273573e461a254ae4b545889dc9ab"
+  },
+  "documentation": "Pinned README Meta API/media/tool examples and named-provider guidance first. Own facades/protocol/header/type and Core source resolves missing exact distinctions. Sufficient source proof for bounded K scope; no new Original execution needed.",
+  "tests": "No application/tests executed; expected source projections only, not validation/serialization or runtime results.",
+  "limits": [
+    "Config component only, full r01/M0.32 remains open.",
+    "Auth, wire/body lowering, framing/decoder/media/tool lifecycle/catalog/runtime not accepted.",
+    "No imports/config/effects/actualenv/credentials/.aws/recordings/network/models/apps/tests."
+  ],
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-groq.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-meta.config-coverage": "pending_QA_review"
+  }
+}
