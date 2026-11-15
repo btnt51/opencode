@@ -1,0 +1,785 @@
+{
+  "tasks": {
+    "deepgram": "M0.32.r01.provider-deepgram.config-coverage",
+    "elevenlabs": "M0.32.r01.provider-elevenlabs.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-deepgram.config-coverage": 1,
+    "M0.32.r01.provider-elevenlabs.config-coverage": 1
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "HTTP_shapes": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointer": "/nested_public_shapes/HttpOptions",
+      "optional_fields": {
+        "body": "Record<string,unknown>",
+        "headers": "Record<string,string>",
+        "query": "Record<string,string>"
+      },
+      "scope": "HTTP only, no Generation or LLM integration inherited"
+    },
+    "credential_types": {
+      "apiKey": "optional string | Redacted<string> | Config<string | Redacted<string>>",
+      "auth": "Auth.Definition; typed auth/apiKey never alternatives"
+    },
+    "HTTP_precedence": "deployment headers -> model HTTP -> request HTTP; later colliding keys win; auth application deferred after header assembly",
+    "HTTP_case": {
+      "deployment_headers": {
+        "x": "deployment",
+        "keep": "d"
+      },
+      "model_HTTP": {
+        "headers": {
+          "x": "model",
+          "model": "m"
+        },
+        "body": {
+          "extension": 1
+        }
+      },
+      "request_HTTP": {
+        "headers": {
+          "x": "request"
+        }
+      },
+      "expected_HTTP": {
+        "headers": {
+          "x": "request",
+          "keep": "d",
+          "model": "m"
+        },
+        "body": {
+          "extension": 1
+        }
+      },
+      "stage": "deferred request merge, not executed"
+    },
+    "kind": "K_source_contract",
+    "N_observed": false
+  },
+  "profiles": [
+    {
+      "profile": "deepgram",
+      "task": "M0.32.r01.provider-deepgram.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "DE01",
+        "DE02",
+        "DE03",
+        "DE04",
+        "DE05",
+        "DE06"
+      ],
+      "fields": {
+        "Config": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/980",
+            "id": "decl:ai:providers/deepgram#Config"
+          },
+          "all_optional": true,
+          "types": {
+            "baseURL": "string",
+            "headers": "Record<string,string>",
+            "http": "HttpOptions.Input",
+            "apiKey/auth": "shared typed credential alternatives"
+          },
+          "absent_surfaces": [
+            "Settings",
+            "LLM model facade",
+            "Config generation",
+            "Config providerOptions"
+          ]
+        },
+        "RequestOptions": {
+          "speech": {
+            "fields": [
+              "encoding",
+              "container",
+              "sampleRate",
+              "bitRate",
+              "mip_opt_out",
+              "tag"
+            ],
+            "declaration": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/373",
+              "id": "decl:ai:protocols/deepgram-speech#DeepgramSpeechOptions"
+            },
+            "all_optional": true,
+            "open_string_keys": true,
+            "shapes": {
+              "encoding": {
+                "type": "extensible string",
+                "known": [
+                  "linear16",
+                  "mulaw",
+                  "alaw",
+                  "mp3",
+                  "opus",
+                  "flac",
+                  "aac"
+                ],
+                "declaration": {
+                  "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+                  "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+                  "pointer": "/declarations/372",
+                  "id": "decl:ai:protocols/deepgram-speech#DeepgramEncoding"
+                }
+              },
+              "container": {
+                "type": "extensible string",
+                "known": [
+                  "wav",
+                  "ogg",
+                  "none"
+                ]
+              },
+              "sampleRate": "number",
+              "bitRate": "number",
+              "mip_opt_out": "boolean",
+              "tag": "string"
+            },
+            "scope": "request options, not Config/model defaults"
+          },
+          "transcription": {
+            "fields": [
+              "smart_format",
+              "punctuate",
+              "paragraphs",
+              "utterances",
+              "detect_language",
+              "keyterm",
+              "diarize_model",
+              "filler_words",
+              "numerals",
+              "mip_opt_out",
+              "tag"
+            ],
+            "declaration": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/380",
+              "id": "decl:ai:protocols/deepgram-transcription#DeepgramTranscriptionOptions"
+            },
+            "all_optional": true,
+            "open_string_keys": true,
+            "shapes": {
+              "smart_format": "boolean",
+              "punctuate": "boolean",
+              "paragraphs": "boolean",
+              "utterances": "boolean",
+              "filler_words": "boolean",
+              "numerals": "boolean",
+              "mip_opt_out": "boolean",
+              "detect_language": "boolean | readonly string[]",
+              "keyterm": "readonly string[]",
+              "diarize_model": {
+                "type": "extensible string",
+                "known": [
+                  "latest",
+                  "v1",
+                  "v2"
+                ]
+              },
+              "tag": "string | readonly string[]"
+            },
+            "scope": "request options, not Config/model defaults"
+          }
+        }
+      },
+      "identity": {
+        "provider": "deepgram",
+        "selectors": [
+          {
+            "selector": "speech",
+            "modelID": "aura-2-thalia-en",
+            "route": "deepgram-speech",
+            "protocol": "deepgram-speech",
+            "kind": "stream",
+            "path": "/v1/speak"
+          },
+          {
+            "selector": "transcription",
+            "modelID": "nova-3",
+            "route": "deepgram-transcription",
+            "protocol": "deepgram-transcription",
+            "kind": "inline",
+            "path": "/v1/listen"
+          }
+        ],
+        "model_ids_unchanged": true,
+        "automatic_model_or_catalog_selection": false
+      },
+      "endpoint_cases": [
+        {
+          "input": {},
+          "expected_baseURL": "https://api.deepgram.com"
+        },
+        {
+          "input": {
+            "baseURL": "https://fixture.example/v1"
+          },
+          "expected_baseURL": "https://fixture.example/v1"
+        },
+        {
+          "input": {
+            "baseURL": ""
+          },
+          "expected_baseURL": "",
+          "stage": "media-model descriptor retains empty base; no LLM endpoint guard, URL or request success"
+        }
+      ],
+      "dispatch": {
+        "configure_argument": "optional default {}",
+        "provider_declaration": "provider=configure() builds selector facade only",
+        "selector_stage": "construct lazy auth, choose base nullishly, HttpOptions.make when supplied, compose media route/model HTTP",
+        "extra_Config_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "id": "ignored-route",
+            "provider": "ignored-provider",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$ignored",
+            "compact": "$ignored"
+          },
+          "typing": "untyped extra keys outside declared Config",
+          "expected": "all ignored; actual selected media route/provider preserved, no generation/providerOptions defaults"
+        }
+      },
+      "auth": {
+        "explicit": "truthy Auth.Definition wins",
+        "failure_fallback": "optional apiKey -> DEEPGRAM_API_KEY",
+        "empty_undefined": "deferred option failure permits config fallback; final failure not observed",
+        "render": "Authorization Token <key>",
+        "credentials_loaded": false
+      },
+      "Core": {
+        "LLM_Settings": "no located native Core LLM mapping/Settings adapter/dedicated built-in plugin",
+        "boundary": "media facade declaration only, not categorical import/runtime unavailable; generic loader separate",
+        "not_inherited": "LLM ConfigProvider/model resolution proof"
+      },
+      "source_bindings": {
+        "facade": "packages/ai/src/providers/deepgram.ts",
+        "construction": [
+          "packages/ai/src/speech.ts",
+          "packages/ai/src/transcription.ts",
+          "packages/ai/src/media-model.ts"
+        ],
+        "HTTP_auth": [
+          "packages/ai/src/route/media.ts",
+          "packages/ai/src/route/auth.ts",
+          "packages/ai/src/route/auth-options.ts"
+        ],
+        "Core_boundary": [
+          "packages/core/src/aisdk-native.ts",
+          "packages/core/src/plugin/provider.ts"
+        ]
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false,
+      "request_only_projections": {
+        "speech": {
+          "omitted_format_options": {
+            "expected_injected_encoding": "none",
+            "note": "MP3 comment/provider response default is not request/config encoding injection"
+          },
+          "format_mapping": {
+            "mp3": {
+              "encoding": "mp3"
+            },
+            "wav": {
+              "encoding": "linear16",
+              "container": "wav"
+            },
+            "pcm": {
+              "encoding": "linear16",
+              "container": "none"
+            },
+            "opus": {
+              "encoding": "opus"
+            },
+            "flac": {
+              "encoding": "flac"
+            },
+            "aac": {
+              "encoding": "aac"
+            }
+          },
+          "option_precedence_case": {
+            "format": "wav",
+            "providerOptions": {
+              "encoding": "custom",
+              "container": "none"
+            },
+            "expected": {
+              "encoding": "custom",
+              "container": "none"
+            }
+          },
+          "query_order": "native options extras then fixed model/audioFormat/sample_rate/bit_rate/speed; fixed undefined may omit query key, not restore conflicting native key",
+          "query_case": {
+            "modelID": "aura-2-thalia-en",
+            "speed": 1.2,
+            "providerOptions": {
+              "model": "ignored",
+              "encoding": "linear16",
+              "sampleRate": 8000,
+              "sample_rate": 999,
+              "speed": 999,
+              "tag": "fixture"
+            },
+            "expected_preencoding_parameters": {
+              "model": "aura-2-thalia-en",
+              "encoding": "linear16",
+              "sample_rate": 8000,
+              "speed": 1.2,
+              "tag": "fixture"
+            }
+          },
+          "unsupported_declaration": [
+            "voice",
+            "language",
+            "instructions",
+            "timestamps"
+          ]
+        },
+        "transcription": {
+          "default_case": {
+            "language": "absent",
+            "providerOptions": {},
+            "expected_defaults": {
+              "smart_format": true,
+              "detect_language": true
+            }
+          },
+          "override_case": {
+            "providerOptions": {
+              "smart_format": false,
+              "detect_language": false
+            },
+            "expected": {
+              "smart_format": false,
+              "detect_language": false
+            }
+          },
+          "order": "request-derived model/language/diarize/utterances defaults then providerOptions overlay; these are preencoding parameter projections",
+          "unsupported_declaration": [
+            "prompt",
+            "speakers"
+          ]
+        },
+        "limits": "request-only source projections; format/unsupported validation, body/query serialization, frames/decoder/lifecycle/runtime not executed or accepted"
+      }
+    },
+    {
+      "profile": "elevenlabs",
+      "task": "M0.32.r01.provider-elevenlabs.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "DE01",
+        "DE02",
+        "DE03",
+        "DE04",
+        "DE05",
+        "DE06"
+      ],
+      "fields": {
+        "Config": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1002",
+            "id": "decl:ai:providers/elevenlabs#Config"
+          },
+          "all_optional": true,
+          "types": {
+            "baseURL": "string",
+            "headers": "Record<string,string>",
+            "http": "HttpOptions.Input",
+            "apiKey/auth": "shared typed credential alternatives"
+          },
+          "absent_surfaces": [
+            "Settings",
+            "LLM model facade",
+            "Config generation",
+            "Config providerOptions"
+          ]
+        },
+        "RequestOptions": {
+          "speech": {
+            "fields": [
+              "outputFormat",
+              "voice_settings",
+              "seed",
+              "apply_text_normalization"
+            ],
+            "declaration": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/389",
+              "id": "decl:ai:protocols/elevenlabs-speech#ElevenLabsSpeechOptions"
+            },
+            "all_optional": true,
+            "open_string_keys": true,
+            "shapes": {
+              "outputFormat": {
+                "type": "extensible string",
+                "known": [
+                  "mp3_22050_32",
+                  "mp3_24000_48",
+                  "mp3_44100_32",
+                  "mp3_44100_64",
+                  "mp3_44100_96",
+                  "mp3_44100_128",
+                  "mp3_44100_192",
+                  "pcm_8000",
+                  "pcm_16000",
+                  "pcm_22050",
+                  "pcm_24000",
+                  "pcm_32000",
+                  "pcm_44100",
+                  "pcm_48000",
+                  "wav_8000",
+                  "wav_16000",
+                  "wav_22050",
+                  "wav_24000",
+                  "wav_32000",
+                  "wav_44100",
+                  "wav_48000",
+                  "ulaw_8000",
+                  "alaw_8000",
+                  "opus_48000_32",
+                  "opus_48000_64",
+                  "opus_48000_96",
+                  "opus_48000_128",
+                  "opus_48000_192"
+                ],
+                "declaration": {
+                  "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+                  "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+                  "pointer": "/declarations/388",
+                  "id": "decl:ai:protocols/elevenlabs-speech#ElevenLabsOutputFormat"
+                }
+              },
+              "voice_settings": {
+                "stability": "optional number",
+                "similarity_boost": "optional number",
+                "style": "optional number",
+                "use_speaker_boost": "optional boolean"
+              },
+              "seed": "number",
+              "apply_text_normalization": {
+                "type": "extensible string",
+                "known": [
+                  "auto",
+                  "on",
+                  "off"
+                ]
+              }
+            },
+            "scope": "request options, not Config/model defaults"
+          }
+        }
+      },
+      "identity": {
+        "provider": "elevenlabs",
+        "selectors": [
+          {
+            "selector": "speech",
+            "modelID": "eleven_multilingual_v2",
+            "route": "elevenlabs-speech",
+            "protocol": "elevenlabs-speech",
+            "kind": "stream",
+            "deferred_path": "/v1/text-to-speech/<encoded voice>[/stream][/with-timestamps]"
+          }
+        ],
+        "model_ids_unchanged": true,
+        "automatic_model_or_catalog_selection": false
+      },
+      "endpoint_cases": [
+        {
+          "input": {},
+          "expected_baseURL": "https://api.elevenlabs.io"
+        },
+        {
+          "input": {
+            "baseURL": "https://fixture.example/v1"
+          },
+          "expected_baseURL": "https://fixture.example/v1"
+        },
+        {
+          "input": {
+            "baseURL": ""
+          },
+          "expected_baseURL": "",
+          "stage": "media-model descriptor retains empty base; no LLM endpoint guard, URL or request success"
+        }
+      ],
+      "dispatch": {
+        "configure_argument": "optional default {}",
+        "provider_declaration": "provider=configure() builds selector facade only",
+        "selector_stage": "construct lazy auth, choose base nullishly, HttpOptions.make when supplied, compose media route/model HTTP",
+        "extra_Config_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "id": "ignored-route",
+            "provider": "ignored-provider",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$ignored",
+            "compact": "$ignored"
+          },
+          "typing": "untyped extra keys outside declared Config",
+          "expected": "all ignored; actual selected media route/provider preserved, no generation/providerOptions defaults"
+        }
+      },
+      "auth": {
+        "explicit": "truthy Auth.Definition wins",
+        "failure_fallback": "optional apiKey -> ELEVENLABS_API_KEY",
+        "empty_undefined": "deferred option failure permits config fallback; final failure not observed",
+        "render": "xi-api-key: <key>, raw without scheme",
+        "credentials_loaded": false
+      },
+      "Core": {
+        "LLM_Settings": "no located native Core LLM mapping/Settings adapter/dedicated built-in plugin",
+        "boundary": "media facade declaration only, not categorical import/runtime unavailable; generic loader separate",
+        "not_inherited": "LLM ConfigProvider/model resolution proof"
+      },
+      "source_bindings": {
+        "facade": "packages/ai/src/providers/elevenlabs.ts",
+        "construction": [
+          "packages/ai/src/speech.ts",
+          "packages/ai/src/transcription.ts",
+          "packages/ai/src/media-model.ts"
+        ],
+        "HTTP_auth": [
+          "packages/ai/src/route/media.ts",
+          "packages/ai/src/route/auth.ts",
+          "packages/ai/src/route/auth-options.ts"
+        ],
+        "Core_boundary": [
+          "packages/core/src/aisdk-native.ts",
+          "packages/core/src/plugin/provider.ts"
+        ]
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false,
+      "request_only_projections": {
+        "path_cases": [
+          {
+            "voice": "a/b",
+            "mode": "generate",
+            "timestamps": false,
+            "expected_path": "/v1/text-to-speech/a%2Fb"
+          },
+          {
+            "voice": "a/b",
+            "mode": "stream",
+            "timestamps": false,
+            "expected_path": "/v1/text-to-speech/a%2Fb/stream"
+          },
+          {
+            "voice": "a/b",
+            "mode": "generate",
+            "timestamps": true,
+            "expected_path": "/v1/text-to-speech/a%2Fb/with-timestamps"
+          },
+          {
+            "voice": "a/b",
+            "mode": "stream",
+            "timestamps": true,
+            "expected_path": "/v1/text-to-speech/a%2Fb/stream/with-timestamps"
+          }
+        ],
+        "outputFormat_cases": [
+          {
+            "format": "absent",
+            "expected": "mp3_44100_128"
+          },
+          {
+            "format": "pcm",
+            "expected": "pcm_24000"
+          },
+          {
+            "format": "wav",
+            "expected": "wav_24000",
+            "mode": "generate"
+          },
+          {
+            "format": "opus",
+            "expected": "opus_48000_64"
+          },
+          {
+            "format": "mp3",
+            "providerOptions": {
+              "outputFormat": "pcm_16000"
+            },
+            "expected": "pcm_16000"
+          }
+        ],
+        "validation_ownership": {
+          "unsupported_declaration": [
+            "instructions"
+          ],
+          "voice": "required at request body preparation",
+          "streaming_WAV": "outputFormat beginning wav_ rejected for stream mode; not at model construction"
+        },
+        "limits": "request-only deferred path/outputformat/validation ownership; no speech request/headers/framing/decoder/lifecycle/runtime executed or accepted"
+      }
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/deepgram.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/deepgram.ts",
+      "sha256": "a1ffd76702b1aee39b701698fcb4f5112b956b8d9f7ce293007ad7da472b38b2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/elevenlabs.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/elevenlabs.ts",
+      "sha256": "0d3d234cf45fb5c83ea3231339ecaf3958bbdc9b80066b8630467bb7785346ed",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/deepgram-speech.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/deepgram-speech.ts",
+      "sha256": "b035b8257af9f3e6b456c250d03357c77293bad63602ed7681abc831490baaf3",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/deepgram-transcription.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/deepgram-transcription.ts",
+      "sha256": "ddea96e54d64d239bbf33329064db94cd130d63383df5969132987a127eca7e6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/elevenlabs-speech.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/elevenlabs-speech.ts",
+      "sha256": "d41d010da5b2ed54cbb1be8f1e35df6cd5e462adb5280db9bb4c5f6f878eb54e",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/speech-stream.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/speech-stream.ts",
+      "sha256": "99fbe7dbd1bbd770ae7ac35d208979f1295c54ed5b89f250fad5191b8f29a885",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/media-input.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/media-input.ts",
+      "sha256": "7dd4cb3c0b1b4a102920e198c7580c3d13bd68d130efc944fd71e307349944cf",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/speech.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/speech.ts",
+      "sha256": "4184d8011c7fb1a04e2ae5e86ecef77cb0dbff5c6b010461025d2e5c674fa19b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/transcription.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/transcription.ts",
+      "sha256": "8fd61878a513fc30b9c0d5361d278c65264bf837454086c1e997efde9b015da3",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/media-model.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/media-model.ts",
+      "sha256": "5bf87af990e58c7388fdd96a8e1fc04837a5299ab42ce0dd9a02530974b564c6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/media.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/media.ts",
+      "sha256": "e544fe32e05049662163c0e689ef883fee4bde5c3e1ca450441ca134257234b4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/media-protocol.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/media-protocol.ts",
+      "sha256": "348e2dc7c01d2b206869cd5bf62fa561843463c83a0c4b7f70940ef50a22ac74",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48"
+  },
+  "documentation": "README Speech/Transcription provider details first; exact facades/protocols separate config construction from deferred request-only defaults and validation.",
+  "tests": "No app/test execution. Pinned declarations/source sufficient for bounded source-config component; actual speech/transcription/wire lifecycle remains downstream.",
+  "limits": [
+    "Two independent source-config components only, not fullr01/M0.32.",
+    "All source K, N unobserved; no imports/config/effects/env/credentials/network/models/apps/tests.",
+    "Request body/query/unsupported/decoder/lifecycle execution not qualified by descriptive stage projections."
+  ],
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-deepgram.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-elevenlabs.config-coverage": "pending_QA_review"
+  }
+}
