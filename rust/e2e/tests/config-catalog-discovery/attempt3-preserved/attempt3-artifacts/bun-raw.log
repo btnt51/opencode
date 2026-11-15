@@ -1,0 +1,115 @@
+bun test v1.4.2 (744846f84)
+
+../../config-catalog.test.ts:
+[07:10:18.373] INFO (#3): database schema bootstrap started {
+  migrations: 48,
+}
+[07:10:18.449] INFO (#3): database schema bootstrap completed {
+  migrations: 48,
+  durationMs: 77,
+}
+[07:10:18.784] INFO (#161) http.span=46ms: spawning process {
+  command: "git",
+  args: [ "rev-parse", "--git-dir", "--git-common-dir", "--show-toplevel" ],
+  cwd: "/home/btnt51/ai/opencode",
+}
+[07:10:18.846] INFO (#161) http.span=108ms: spawning process {
+  command: "git",
+  args: [ "remote", "get-url", "origin" ],
+  cwd: "/home/btnt51/ai/opencode",
+}
+[07:10:19.162] INFO (#161) http.span=424ms: location services booted {
+  directory: "/home/btnt51/ai/opencode/rust/e2e/tests/config-catalog-discovery/attempt3-runtime-home/project",
+  workspaceID: undefined,
+  durationMs: 412,
+}
+[07:10:20.827] INFO (#273) http.span=2089ms: event {
+  event: {
+    id: "evt_1de0aee9b001JaIV4022NsA04O",
+    created: 1794726620827,
+    type: "provider.updated",
+    location: {
+      directory: "/home/btnt51/ai/opencode/rust/e2e/tests/config-catalog-discovery/attempt3-runtime-home/project",
+      workspaceID: undefined,
+    },
+    data: {},
+  },
+}
+[07:10:20.890] INFO (#277) http.span=2152ms: event {
+  event: {
+    id: "evt_1de0aeed9001PJkKNyXpLcvQ6U",
+    created: 1794726620890,
+    type: "model.updated",
+    location: {
+      directory: "/home/btnt51/ai/opencode/rust/e2e/tests/config-catalog-discovery/attempt3-runtime-home/project",
+      workspaceID: undefined,
+    },
+    data: {},
+  },
+}
+[07:10:20.907] INFO (#642) http.span=2169ms: spawning process {
+  command: "git",
+  args: [
+    "--no-optional-locks", "-c", "core.autocrlf=false", "-c", "core.fsmonitor=false", "-c", "core.longpaths=true",
+    "-c", "core.symlinks=true", "-c", "core.quotepath=false", "symbolic-ref", "--quiet", "--short",
+    "HEAD"
+  ],
+  cwd: "/home/btnt51/ai/opencode/rust/e2e/tests/config-catalog-discovery/attempt3-runtime-home/project",
+}
+[07:10:20.914] INFO (#643) http.span=2176ms: spawning process {
+  command: "git",
+  args: [
+    "--no-optional-locks", "-c", "core.autocrlf=false", "-c", "core.fsmonitor=false", "-c", "core.longpaths=true",
+    "-c", "core.symlinks=true", "-c", "core.quotepath=false", "remote"
+  ],
+  cwd: "/home/btnt51/ai/opencode/rust/e2e/tests/config-catalog-discovery/attempt3-runtime-home/project",
+}
+[07:10:20.932] INFO (#643) http.span=2194ms: spawning process {
+  command: "git",
+  args: [
+    "--no-optional-locks", "-c", "core.autocrlf=false", "-c", "core.fsmonitor=false", "-c", "core.longpaths=true",
+    "-c", "core.symlinks=true", "-c", "core.quotepath=false", "symbolic-ref", "refs/remotes/origin/HEAD"
+  ],
+  cwd: "/home/btnt51/ai/opencode/rust/e2e/tests/config-catalog-discovery/attempt3-runtime-home/project",
+}
+[07:10:20.949] INFO (#513) http.span=2211ms: event {
+  event: {
+    id: "evt_1de0aef140010brbA5jmZxJxcm",
+    created: 1794726620949,
+    type: "agent.updated",
+    location: {
+      directory: "/home/btnt51/ai/opencode/rust/e2e/tests/config-catalog-discovery/attempt3-runtime-home/project",
+      workspaceID: undefined,
+    },
+    data: {},
+  },
+}
+[07:10:20.953] INFO (#513) http.span=2215ms: event {
+  event: {
+    id: "evt_1de0aef19001eOXs0DHO2blqgv",
+    created: 1794726620953,
+    type: "command.updated",
+    location: {
+      directory: "/home/btnt51/ai/opencode/rust/e2e/tests/config-catalog-discovery/attempt3-runtime-home/project",
+      workspaceID: undefined,
+    },
+    data: {},
+  },
+}
+[07:10:21.000] INFO (#513) http.span=2262ms: spawning process {
+  command: "git",
+  args: [ "rev-parse", "--git-dir", "--git-common-dir", "--show-toplevel" ],
+  cwd: "/home/btnt51/ai/opencode",
+}
+199 |     } catch {
+200 |       listenerClosed = true
+201 |     }
+202 |   }
+203 |   await writeFile(path.join(artifacts, "listener-cleanup.json"), JSON.stringify({ serverListenerClosed: listenerClosed }))
+204 |   if (failure) throw new Error("public observation failed; sanitized public result is in the retained artifacts")
+                               ^
+error: public observation failed; sanitized public result is in the retained artifacts
+      at <anonymous> (/home/btnt51/ai/opencode/rust/e2e/tests/config-catalog-discovery/config-catalog.test.ts:204:26)
+(fail) CG01–06 observe the public Config integration catalog [3141.86ms]
+Ran 1 test across 1 file. [7.83s]
+Bailed out after 1 failure
