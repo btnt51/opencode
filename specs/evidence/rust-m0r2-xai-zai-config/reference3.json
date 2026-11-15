@@ -1,0 +1,1255 @@
+{
+  "tasks": {
+    "xai": "M0.32.r01.provider-xai.config-coverage",
+    "zai": "M0.32.r01.provider-zai.config-coverage",
+    "zai-coding-plan": "M0.32.r01.provider-zai-coding-plan.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-xai.config-coverage": 3,
+    "M0.32.r01.provider-zai.config-coverage": 3,
+    "M0.32.r01.provider-zai-coding-plan.config-coverage": 3
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "credentials": {
+      "alternatives": [
+        {
+          "auth": "required Auth.Definition",
+          "apiKey": "optional never"
+        },
+        {
+          "apiKey": "optional string|Redacted<string>|Config<string|Redacted<string>>",
+          "auth": "optional never"
+        }
+      ],
+      "baseURL": "optional string",
+      "headers": "optional Record<string,string>",
+      "generation": "optional GenerationOptions.Input",
+      "http": "optional HttpOptions.Input"
+    },
+    "Generation_HTTP": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointer": "/nested_public_shapes",
+      "scope": "common types only; media uses HTTP but not generation defaults"
+    },
+    "OpenAI_types": {
+      "path": "specs/evidence/rust-m0r2-mantle-config/reference1.json",
+      "sha256": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+      "pointer": "/groups/0/fields",
+      "scope": "OpenAIOptions/option_shapes except contextManagement only for XAI; own contextManagement?:never overrides that field; no Mantle defaults/auth/endpoint/compaction inheritance"
+    },
+    "conditional_Core": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+      "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+      "pointer": "/groups/6/claims",
+      "scope": "matching generic config/model/filter/credential/template source chain, not provider-specific endpoints or actual execution"
+    },
+    "auth_common": {
+      "explicit_auth": "truthy explicit auth returned unchanged before optional credential path",
+      "fallback": "lazy optional apiKey credential, provider config variable on credential failure, bearer afterward",
+      "empty_key": "empty/undefined/redacted/config-result empty permits fallback",
+      "scope": "source definitions only, no actual credentials/env/Config effects evaluated"
+    },
+    "Settings_semantics": {
+      "base_fields": {
+        "apiKey": "optional string",
+        "baseURL": "optional string",
+        "headers": "optional Record<string,string>",
+        "body": "optional Record<string,unknown>"
+      },
+      "open_string_keys": true,
+      "dispatch": "peel apiKey/baseURL/body/headers; other entries only providerOptions; body shallow copied, headers passed into configure",
+      "nested_card": {
+        "input": {
+          "body": {
+            "source": "body"
+          },
+          "generation": {
+            "temperature": 0
+          },
+          "http": {
+            "body": {
+              "source": "nested-http"
+            }
+          },
+          "providerOptions": {
+            "fixture": true
+          }
+        },
+        "expected": {
+          "HTTP_body": {
+            "source": "body"
+          },
+          "route_generation": "not set by this Settings field",
+          "providerOptions": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "source": "nested-http"
+              }
+            },
+            "providerOptions": {
+              "fixture": true
+            }
+          }
+        }
+      },
+      "limits": "own provider route defaults still apply independently; no deep-copy or wire normalization claim"
+    },
+    "direct_semantics": {
+      "typed_default_card": {
+        "input": {
+          "generation": {
+            "temperature": 0
+          }
+        },
+        "expected": "route.defaults.generation.temperature=0 for LLM, media receives no generation"
+      },
+      "reserved_card": {
+        "hypothetical_untyped_input": {
+          "id": "fixture-route",
+          "provider": "fixture-provider",
+          "providerMetadataKey": "fixture-meta",
+          "transport": "fixture-transport",
+          "compact": "fixture-compaction",
+          "endpoint": {
+            "baseURL": "https://ignored.example"
+          }
+        },
+        "expected": "route ID/provider/metadata/transport/compact can be patched; endpoint/auth set afterward by selected API; facade.id remains original namespace",
+        "scope": "untyped descriptor controls, not declared Config fields. Media ignores these extras and keeps protocol provider/route."
+      },
+      "header_card": {
+        "input": {
+          "headers": {
+            "same": "config"
+          },
+          "http": {
+            "headers": {
+              "same": "http",
+              "x-http": "h"
+            }
+          }
+        },
+        "expected_LLM_default_HTTP_headers": {
+          "same": "config",
+          "x-http": "h"
+        },
+        "expected_media_HTTP_before_request": {
+          "same": "http",
+          "x-http": "h"
+        },
+        "reason": "LLM Route.with hoists Config headers after HTTP; media deployment headers precede model HTTP"
+      },
+      "request_layers": "route/model/request generation/options/HTTP merge later; source projection only"
+    },
+    "model_ids": "unchanged selector arguments; no model prefix selects another API or endpoint",
+    "raw_auth": "all exported LLM raw routes use Auth.none; configured routes use their provider bearer/explicit auth",
+    "K_source_contract": true,
+    "N_observed": false
+  },
+  "profiles": [
+    {
+      "profile": "xai",
+      "task": "M0.32.r01.provider-xai.config-coverage",
+      "attempt": 3,
+      "requirements": [
+        "XZ01",
+        "XZ02",
+        "XZ03",
+        "XZ04",
+        "XZ05",
+        "XZ06"
+      ],
+      "fields": {
+        "LanguageModelOptions": {
+          "fields": [
+            "auth",
+            "apiKey",
+            "baseURL",
+            "headers",
+            "generation",
+            "http",
+            "providerOptions"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1243",
+            "id": "decl:ai:providers/xai#LanguageModelOptions"
+          },
+          "optional_input": true,
+          "defaults": {},
+          "common_types": "shared.credentials/Generation_HTTP",
+          "providerOptions": "own XAIProviderOptionsInput"
+        },
+        "XAIProviderOptionsInput": {
+          "fields": [
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls",
+            "contextManagement"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1242",
+            "id": "decl:ai:providers/xai#XAIProviderOptionsInput"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "common_shapes": "shared.OpenAI_types excluding contextManagement",
+          "contextManagement": "optional never, not a configurable in-band compaction object",
+          "type_binding": "OpenAIOptionsInput & {readonly contextManagement?:never}",
+          "runtime_boundary": "XAIResponses request converter rejects non-undefined contextManagement; no conversion or error observed"
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls",
+            "contextManagement"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1244",
+            "id": "decl:ai:providers/xai#Settings"
+          },
+          "semantics": "shared.Settings_semantics; XAI contextManagement?:never remains"
+        },
+        "XAIImageOptions": {
+          "fields": [
+            "resolution",
+            "responseFormat",
+            "response_format"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/783",
+            "id": "decl:ai:protocols/xai-images#XAIImageOptions"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "resolution": "open string; known 1k|2k",
+            "responseFormat": "open string; known url|b64_json",
+            "response_format": "open string; known url|b64_json"
+          }
+        },
+        "XAIVideoOptions": {
+          "fields": [
+            "mode",
+            "reference_audios"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/795",
+            "id": "decl:ai:protocols/xai-video#XAIVideoOptions"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "mode": "edit|extend",
+            "reference_audios": "readonly array of objects with required voice_id:string"
+          }
+        }
+      },
+      "identity": {
+        "provider": "xai",
+        "configure_result": "selector object, not callable model/image function",
+        "model_ids": "shared.model_ids",
+        "selectors": [
+          "model=responses",
+          "responses",
+          "chat",
+          "image",
+          "video"
+        ],
+        "default_API": "Responses",
+        "metadata": "xai",
+        "baseURL": "https://api.x.ai/v1",
+        "routes_export_order": [
+          "Responses",
+          "Chat"
+        ]
+      },
+      "routes": [
+        {
+          "route": "openai-responses",
+          "protocol": "xai-responses",
+          "baseURL": "https://api.x.ai/v1",
+          "path": "/responses",
+          "providerMetadataKey": "xai",
+          "raw_auth": "Auth.none",
+          "configured_compatibility": "no explicit model compatibility patch",
+          "providerOptions": {
+            "store": false,
+            "include": [
+              "reasoning.encrypted_content"
+            ]
+          },
+          "compact": "endpoint only, no trigger"
+        },
+        {
+          "route": "openai-compatible-chat",
+          "protocol": "openai-chat",
+          "baseURL": "https://api.x.ai/v1",
+          "path": "/chat/completions",
+          "providerMetadataKey": "xai",
+          "raw_auth": "Auth.none",
+          "configured_compatibility": "no explicit model compatibility patch",
+          "providerOptions": {},
+          "compact": "absent"
+        }
+      ],
+      "auth": {
+        "fallbacks": [
+          "XAI_API_KEY"
+        ],
+        "semantics": "shared.auth_common",
+        "construction_timing": "both LLM routes during configure, media per selector"
+      },
+      "forwarding": {
+        "direct": "shared.direct_semantics; rest then selected endpoint/auth",
+        "Settings": "shared.Settings_semantics",
+        "endpoint_override_rule": "XAI nullish input.baseURL ?? default; ZAI/Coding only undefined leaves raw route base, explicit string replaces complete base",
+        "media": "named auth/base/headers/HTTP only, not generation/providerOptions or descriptor controls",
+        "factory_option_defaults": "only XAI Responses store:false/encrypted include; no GPT helper or provider-model reasoning defaults injected"
+      },
+      "media": {
+        "baseURL": "https://api.x.ai/v1; named override shared with LLM",
+        "empty_base": "retained during image/video construction, no LLM guard",
+        "image": {
+          "route": "xai-images",
+          "provider": "xai",
+          "kind": "inline",
+          "deferred_path_cards": [
+            {
+              "images": "absent or empty",
+              "path": "/images/generations"
+            },
+            {
+              "images": "nonempty",
+              "path": "/images/edits"
+            }
+          ],
+          "native_alias_card": "when both responseFormat and response_format supplied, native snake-case value overlays camel-case conversion during deferred body conversion; not executed"
+        },
+        "video": {
+          "route": "xai-video",
+          "provider": "xai",
+          "kind": "queued",
+          "deferred_path_cards": [
+            {
+              "video": "undefined",
+              "path": "/videos/generations"
+            },
+            {
+              "video": "present",
+              "mode": "extend",
+              "path": "/videos/extensions"
+            },
+            {
+              "video": "present",
+              "mode": "omitted or edit/other untyped value",
+              "path": "/videos/edits"
+            }
+          ],
+          "token": {
+            "requestID": "string"
+          },
+          "status": "/videos/<requestID>",
+          "result": "/videos/<requestID>",
+          "cancel": "not declared"
+        },
+        "config_generation_and_providerOptions": "not copied into media models or request defaults; request options supplied separately"
+      },
+      "Core": {
+        "global_alias": {
+          "@ai-sdk/xai": "@opencode/ai/providers/xai"
+        },
+        "built_in_loader": true,
+        "generic_chain": "shared.conditional_Core; filtering/loading/key-auth predicate separate",
+        "plugin_configuration_card": {
+          "condition": "provider registry has ID xai, independent of native facade configure",
+          "input_transport_absent": "websocket",
+          "input_transport_http": "http retained",
+          "input_transport_websocket": "websocket retained",
+          "rule": "existing transport ?? websocket via settings merge"
+        },
+        "limits": "native facade does not inject Core transport policy; actual WebSocket connection, OAuth browser→device credential migration, method registration effects and login/refresh/logout remain unqualified"
+      },
+      "downstream": [
+        {
+          "class": "LLM request and route effects",
+          "owner": "M0.33",
+          "scope": "body/schema/options validation, contextManagement guard, actual transport/framing/tools/usage/errors/stream/cancel/compaction"
+        },
+        {
+          "class": "media request/lifecycle",
+          "owner": "M0.34",
+          "scope": "media option/body/asset conversion, validation, network/decode/status/result/resume/output retention; not applicable to Coding facade"
+        },
+        {
+          "class": "auth/discovery/catalog/loading",
+          "owner": "M0.32 r02–r06",
+          "scope": "actual credentials, package/module loading, catalog/model selection, OAuth migration/login/refresh/logout; unobserved"
+        }
+      ],
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false,
+      "Responses_transport": {
+        "kind": "OpenResponsesChannel optional WebSocket transport, not forced by facade",
+        "rotateAfterMs": 1440000,
+        "continuation_cards": [
+          {
+            "input": {
+              "store": false,
+              "instructions": "fixture",
+              "marker": "kept"
+            },
+            "expected": "undefined, no continuation"
+          },
+          {
+            "input": {
+              "store": true,
+              "instructions": "fixture",
+              "marker": "kept"
+            },
+            "expected": {
+              "store": true,
+              "marker": "kept"
+            }
+          }
+        ],
+        "scope": "source channel configuration/projection only; no connection rotation, continuation acceptance or compaction executed"
+      },
+      "Chat_header_cards": [
+        {
+          "promptCacheKey": "fixture-key",
+          "declared_header": {
+            "x-grok-conv-id": "fixture-key"
+          }
+        },
+        {
+          "promptCacheKey": "",
+          "declared_header": {}
+        }
+      ],
+      "Chat_header_scope": "route-generated header is merged before already resolved request HTTP; request overlay may override same exact key, no wire result observed",
+      "base_cases": [
+        {
+          "input": "omitted",
+          "expected": "selected API default unchanged"
+        },
+        {
+          "input": "https://fixture.example/full/v2",
+          "expected": "complete selected base override; no path suffix repair or model-prefix rewrite"
+        },
+        {
+          "input": "",
+          "selector_route": "openai-responses",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "xai",
+            "message": "Route.model(openai-responses) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "input": "",
+          "selector_route": "openai-compatible-chat",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "xai",
+            "message": "Route.model(openai-compatible-chat) requires an endpoint baseURL — configure it on the route first"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "zai",
+      "task": "M0.32.r01.provider-zai.config-coverage",
+      "attempt": 3,
+      "requirements": [
+        "XZ01",
+        "XZ02",
+        "XZ03",
+        "XZ04",
+        "XZ05",
+        "XZ06"
+      ],
+      "fields": {
+        "Config": {
+          "fields": [
+            "auth",
+            "apiKey",
+            "baseURL",
+            "headers",
+            "generation",
+            "http",
+            "providerOptions"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1272",
+            "id": "decl:ai:providers/zai#Config"
+          },
+          "optional_input": true,
+          "defaults": {},
+          "common_types": "shared.credentials/Generation_HTTP",
+          "providerOptions": "own ChatOptionsInput"
+        },
+        "ChatOptionsInput": {
+          "fields": [
+            "reasoningEffort",
+            "thinking",
+            "toolStream",
+            "doSample",
+            "responseFormat",
+            "requestID",
+            "userID"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1271",
+            "id": "decl:ai:providers/zai#ChatOptionsInput"
+          },
+          "all_optional": true,
+          "shapes": {
+            "reasoningEffort": "optional open string; known none|minimal|low|medium|high|xhigh|max",
+            "thinking": {
+              "optional": true,
+              "type": "optional open string; known enabled|disabled",
+              "clear_thinking": "optional boolean"
+            },
+            "toolStream": "optional boolean",
+            "doSample": "optional boolean",
+            "responseFormat": {
+              "optional": true,
+              "type": "required open string; known text|json_object"
+            },
+            "requestID": "optional string",
+            "userID": "optional string"
+          },
+          "declared_open_index": false,
+          "scope": "declaration shapes, not a runtime closed-object guarantee"
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "reasoningEffort",
+            "thinking",
+            "toolStream",
+            "doSample",
+            "responseFormat",
+            "requestID",
+            "userID"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1273",
+            "id": "decl:ai:providers/zai#Settings"
+          },
+          "semantics": "shared.Settings_semantics, own Chat options only"
+        },
+        "ZAIImageOptions": {
+          "fields": [
+            "quality",
+            "userID"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/809",
+            "id": "decl:ai:protocols/zai-images#ZAIImageOptions"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "quality": "open string; known hd|standard",
+            "userID": "string"
+          }
+        }
+      },
+      "identity": {
+        "provider": "zai",
+        "configure_result": "selector object, not callable model/image function",
+        "model_ids": "shared.model_ids",
+        "selectors": [
+          "model=chat",
+          "chat",
+          "image"
+        ],
+        "default_API": "Chat",
+        "metadata": "zai",
+        "baseURL": "https://api.z.ai/api/paas/v4"
+      },
+      "routes": [
+        {
+          "route": "zai-chat",
+          "protocol": "zai-chat",
+          "baseURL": "https://api.z.ai/api/paas/v4",
+          "path": "/chat/completions",
+          "providerMetadataKey": "zai",
+          "raw_auth": "Auth.none",
+          "configured_compatibility": {
+            "maxTokensField": "max_tokens",
+            "supportsStore": false,
+            "supportsStrictMode": false,
+            "reasoningField": "reasoning_content",
+            "zaiToolStream": false
+          },
+          "providerOptions": {},
+          "compact": "absent"
+        }
+      ],
+      "auth": {
+        "fallbacks": [
+          "ZAI_API_KEY"
+        ],
+        "semantics": "shared.auth_common",
+        "construction_timing": "Chat route and auth per selector, captured Chat base/rest at configure; image named input at selection"
+      },
+      "forwarding": {
+        "direct": "shared.direct_semantics; rest then selected endpoint/auth",
+        "Settings": "shared.Settings_semantics",
+        "endpoint_override_rule": "XAI nullish input.baseURL ?? default; ZAI/Coding only undefined leaves raw route base, explicit string replaces complete base",
+        "media": "named auth/base/headers/HTTP only, not generation/providerOptions or descriptor controls",
+        "factory_option_defaults": "only XAI Responses store:false/encrypted include; no GPT helper or provider-model reasoning defaults injected"
+      },
+      "media": {
+        "baseURL": "protocol default https://api.z.ai/api/paas/v4 if named override undefined",
+        "empty_base": "retained during model construction",
+        "image": {
+          "route": "zai-images",
+          "provider": "zai",
+          "kind": "inline",
+          "deferred_path": "/images/generations"
+        },
+        "config_generation_and_providerOptions": "not copied into media models; own request options separate"
+      },
+      "Core": {
+        "global_alias": "no global @ai-sdk/zai mapping declared",
+        "context_aliases": {
+          "zai": {
+            "@ai-sdk/openai-compatible": "@opencode/ai/providers/zai/chat"
+          },
+          "zhipuai": {
+            "@ai-sdk/openai-compatible": "@opencode/ai/providers/zai/chat"
+          }
+        },
+        "wrapper": "zai/chat re-exports root model/Settings",
+        "built_in_wrapper_loader": true,
+        "generic_chain": "shared.conditional_Core; not automatic media integration",
+        "dedicated_plugin": "none registered"
+      },
+      "downstream": [
+        {
+          "class": "LLM request and route effects",
+          "owner": "M0.33",
+          "scope": "body/schema/options validation, contextManagement guard, actual transport/framing/tools/usage/errors/stream/cancel/compaction"
+        },
+        {
+          "class": "media request/lifecycle",
+          "owner": "M0.34",
+          "scope": "media option/body/asset conversion, validation, network/decode/status/result/resume/output retention; not applicable to Coding facade"
+        },
+        {
+          "class": "auth/discovery/catalog/loading",
+          "owner": "M0.32 r02–r06",
+          "scope": "actual credentials, package/module loading, catalog/model selection, OAuth migration/login/refresh/logout; unobserved"
+        }
+      ],
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false,
+      "base_cases": [
+        {
+          "input": "omitted",
+          "expected": "selected API default unchanged"
+        },
+        {
+          "input": "https://fixture.example/full/v2",
+          "expected": "complete selected base override; no path suffix repair or model-prefix rewrite"
+        },
+        {
+          "input": "",
+          "selector_route": "zai-chat",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "zai",
+            "message": "Route.model(zai-chat) requires an endpoint baseURL — configure it on the route first"
+          }
+        }
+      ]
+    },
+    {
+      "profile": "zai-coding-plan",
+      "task": "M0.32.r01.provider-zai-coding-plan.config-coverage",
+      "attempt": 3,
+      "requirements": [
+        "XZ01",
+        "XZ02",
+        "XZ03",
+        "XZ04",
+        "XZ05",
+        "XZ06"
+      ],
+      "fields": {
+        "Config": {
+          "fields": [
+            "auth",
+            "apiKey",
+            "baseURL",
+            "headers",
+            "generation",
+            "http",
+            "providerOptions"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1257",
+            "id": "decl:ai:providers/zai-coding-plan#Config"
+          },
+          "optional_input": true,
+          "defaults": {},
+          "common_types": "shared.credentials/Generation_HTTP",
+          "providerOptions": "ChatOptionsInput | MessagesOptionsInput | ResponsesOptionsInput"
+        },
+        "ChatOptionsInput": {
+          "fields": [
+            "reasoningEffort",
+            "thinking",
+            "toolStream",
+            "doSample",
+            "responseFormat",
+            "requestID",
+            "userID"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1254",
+            "id": "decl:ai:providers/zai-coding-plan#ChatOptionsInput"
+          },
+          "all_optional": true,
+          "shapes": {
+            "reasoningEffort": "optional open string; known none|minimal|low|medium|high|xhigh|max",
+            "thinking": {
+              "optional": true,
+              "type": "optional open string; known enabled|disabled",
+              "clear_thinking": "optional boolean"
+            },
+            "toolStream": "optional boolean",
+            "doSample": "optional boolean",
+            "responseFormat": {
+              "optional": true,
+              "type": "required open string; known text|json_object"
+            },
+            "requestID": "optional string",
+            "userID": "optional string"
+          },
+          "declared_open_index": false,
+          "scope": "declaration shapes, not a runtime closed-object guarantee"
+        },
+        "Settings_generic": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1258",
+            "id": "decl:ai:providers/zai-coding-plan#Settings"
+          },
+          "type": "ProviderPackage.Settings & Options & optional apiKey/baseURL",
+          "default_type_argument": "ChatOptionsInput",
+          "default_instantiated_fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "reasoningEffort",
+            "thinking",
+            "toolStream",
+            "doSample",
+            "responseFormat",
+            "requestID",
+            "userID"
+          ],
+          "alternatives": [
+            "Settings<MessagesOptionsInput>",
+            "Settings<ResponsesOptionsInput>"
+          ],
+          "limits": "generic witness exposes base4; does not erase instantiated Options fields; root model defaults to Chat"
+        },
+        "MessagesOptionsInput": {
+          "fields": [
+            "effort",
+            "thinking"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1255",
+            "id": "decl:ai:providers/zai-coding-plan#MessagesOptionsInput"
+          },
+          "all_optional": true,
+          "declared_open_index": false,
+          "shapes": {
+            "effort": "open reasoning-effort string",
+            "thinking": {
+              "type": "required open string; known enabled|adaptive|disabled"
+            }
+          },
+          "no_required_token_budget": true
+        },
+        "ResponsesOptionsInput": {
+          "fields": [
+            "reasoningEffort"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1256",
+            "id": "decl:ai:providers/zai-coding-plan#ResponsesOptionsInput"
+          },
+          "all_optional": true,
+          "shapes": {
+            "reasoningEffort": "open reasoning-effort string"
+          },
+          "declared_open_index": false
+        }
+      },
+      "identity": {
+        "provider": "zai-coding-plan",
+        "configure_result": "selector object, not callable model/image function",
+        "model_ids": "shared.model_ids",
+        "selectors": [
+          "model=chat",
+          "chat",
+          "messages",
+          "responses"
+        ],
+        "default_API": "Chat",
+        "metadata": "zai",
+        "no_media": true,
+        "routes_export_order": [
+          "Chat",
+          "Messages",
+          "Responses"
+        ]
+      },
+      "routes": [
+        {
+          "route": "zai-coding-chat",
+          "protocol": "zai-chat",
+          "baseURL": "https://api.z.ai/api/coding/paas/v4",
+          "path": "/chat/completions",
+          "providerMetadataKey": "zai",
+          "raw_auth": "Auth.none",
+          "configured_compatibility": {
+            "maxTokensField": "max_tokens",
+            "supportsStore": false,
+            "supportsStrictMode": false,
+            "reasoningField": "reasoning_content",
+            "zaiToolStream": false
+          },
+          "providerOptions": {},
+          "compact": "absent"
+        },
+        {
+          "route": "zai-coding-messages",
+          "protocol": "zai-messages",
+          "baseURL": "https://api.z.ai/api/anthropic/v1",
+          "path": "/messages",
+          "providerMetadataKey": "zai",
+          "raw_auth": "Auth.none",
+          "configured_compatibility": {
+            "requireSignature": false
+          },
+          "providerOptions": {},
+          "compact": "absent"
+        },
+        {
+          "route": "zai-coding-responses",
+          "protocol": "open-responses",
+          "baseURL": "https://api.z.ai/api/v1",
+          "path": "/responses",
+          "providerMetadataKey": "zai",
+          "raw_auth": "Auth.none",
+          "configured_compatibility": "no explicit model compatibility patch",
+          "providerOptions": {},
+          "compact": "absent"
+        }
+      ],
+      "auth": {
+        "fallbacks": [
+          "ZAI_API_KEY"
+        ],
+        "semantics": "shared.auth_common",
+        "construction_timing": "one strategy/default patch at configure; Route.with/normalization per API selector"
+      },
+      "forwarding": {
+        "direct": "shared.direct_semantics; rest then selected endpoint/auth",
+        "Settings": "shared.Settings_semantics",
+        "endpoint_override_rule": "XAI nullish input.baseURL ?? default; ZAI/Coding only undefined leaves raw route base, explicit string replaces complete base",
+        "media": "no media facade",
+        "factory_option_defaults": "only XAI Responses store:false/encrypted include; no GPT helper or provider-model reasoning defaults injected"
+      },
+      "media": {
+        "applicable": false,
+        "reason": "no media selector in this facade"
+      },
+      "Core": {
+        "global_alias": "no global @ai-sdk/zai-coding-plan mapping declared",
+        "context_aliases": {
+          "zai-coding-plan": {
+            "@ai-sdk/openai-compatible": "@opencode/ai/providers/zai-coding-plan/chat",
+            "@ai-sdk/anthropic": "@opencode/ai/providers/zai-coding-plan/messages",
+            "@ai-sdk/openai": "@opencode/ai/providers/zai-coding-plan/responses"
+          },
+          "zhipuai-coding-plan": {
+            "@ai-sdk/openai-compatible": "@opencode/ai/providers/zai-coding-plan/chat",
+            "@ai-sdk/anthropic": "@opencode/ai/providers/zai-coding-plan/messages",
+            "@ai-sdk/openai": "@opencode/ai/providers/zai-coding-plan/responses"
+          }
+        },
+        "wrappers": "Chat re-exports root model/Settings; Messages/Responses wrappers use respective Settings specialization and selector, not prefix inference",
+        "built_in_wrapper_loaders": true,
+        "generic_chain": "shared.conditional_Core; credential projection uses generic apiKey path, not Anthropic root authToken solely due messages protocol",
+        "dedicated_plugin": "none registered"
+      },
+      "downstream": [
+        {
+          "class": "LLM request and route effects",
+          "owner": "M0.33",
+          "scope": "body/schema/options validation, contextManagement guard, actual transport/framing/tools/usage/errors/stream/cancel/compaction"
+        },
+        {
+          "class": "media request/lifecycle",
+          "owner": "M0.34",
+          "scope": "media option/body/asset conversion, validation, network/decode/status/result/resume/output retention; not applicable to Coding facade"
+        },
+        {
+          "class": "auth/discovery/catalog/loading",
+          "owner": "M0.32 r02–r06",
+          "scope": "actual credentials, package/module loading, catalog/model selection, OAuth migration/login/refresh/logout; unobserved"
+        }
+      ],
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false,
+      "Messages_headers": {
+        "generated": {
+          "anthropic-version": "2023-06-01"
+        },
+        "source_priority": "generated header before resolved request HTTP; Config/request exact-key overlays may replace it",
+        "auth": "same ZAI bearer or explicit override, not Anthropic api-key strategy"
+      },
+      "base_cases": [
+        {
+          "input": "omitted",
+          "expected": "selected API default unchanged"
+        },
+        {
+          "input": "https://fixture.example/full/v2",
+          "expected": "complete selected base override; no path suffix repair or model-prefix rewrite"
+        },
+        {
+          "input": "",
+          "selector_route": "zai-coding-chat",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "zai-coding-plan",
+            "message": "Route.model(zai-coding-chat) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "input": "",
+          "selector_route": "zai-coding-messages",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "zai-coding-plan",
+            "message": "Route.model(zai-coding-messages) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "input": "",
+          "selector_route": "zai-coding-responses",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "zai-coding-plan",
+            "message": "Route.model(zai-coding-responses) requires an endpoint baseURL — configure it on the route first"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/xai.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/xai.ts",
+      "sha256": "97298d0b1ababd974fd7b352a4b8e4cb152e9f34c6e2fd67677102aaab55ba41",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/zai.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/zai.ts",
+      "sha256": "e641ac645f0ace2af119051dbb4b103396a877ee626152b10d27d63c305fce8e",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/zai-coding-plan.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/zai-coding-plan.ts",
+      "sha256": "315617d81178618f550e040dc1654d52627e9b64311b426ca9f80e8c58c85b1b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/zai/chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/zai/chat.ts",
+      "sha256": "b02ea5833ff11ae72a855f74891812a9ac572b0dd03a4823024a1f94003dc7d3",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/zai-coding-plan/chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/zai-coding-plan/chat.ts",
+      "sha256": "100058ee3b7f19d0e4f45cdcd6f3541f7b3df217f2181aa30be53e0924a3d98f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/zai-coding-plan/messages.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/zai-coding-plan/messages.ts",
+      "sha256": "8fd6c1132a84a5f7d5385672bcb5ea76a8219d77ab47222d26d95e91cf869fe7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/zai-coding-plan/responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/zai-coding-plan/responses.ts",
+      "sha256": "929c5c286b9e33b19f999ac9437714594ab85d933e6a694f2992c727b0c2868e",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/openai-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/openai-options.ts",
+      "sha256": "f68dc6ab6fcfe58911fd3d53a84dc020dad4bcd5710ce70061ddfcc005dc707c",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/xai-responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/xai-responses.ts",
+      "sha256": "a26d2834cd138f221705c20de584748eb8be448becd7d2edc0fb064ba5609729",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/xai-images.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/xai-images.ts",
+      "sha256": "c69ae0f82a58b55968d230686fc6b9249fa2ee03bebeb8a1dacbec47c0e13ace",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/xai-video.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/xai-video.ts",
+      "sha256": "33c3a343ca93e4a0c1a6a6d32d54bdc45eb668fb06a75fde01ab0b2071fc6bd7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/zai-chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/zai-chat.ts",
+      "sha256": "11b7e8e1a507a58712fdc307615c72be6afe13c1c2e0bd411d4b7d2483bc97e9",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/zai-messages.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/zai-messages.ts",
+      "sha256": "a91021a64ede0aad9f288ed3f74bd3a973a63cfc4cbf97ddceea676b28c2a0cb",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/zai-images.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/zai-images.ts",
+      "sha256": "11b628850c0ef08ea9ff476128e055a59c0dbc8bf05b5aab791a2346fdbff1b0",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-chat.ts",
+      "sha256": "97afbf69d16e06cbf35d92ae064c000fc3622cd96afbb95e784ecb786eda2019",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/open-responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/open-responses.ts",
+      "sha256": "3d76fde0480b93ac6dfc720c11d92ef90781153273f6028a43d610793775e9ce",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/open-responses-channel.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/open-responses-channel.ts",
+      "sha256": "47598926c62a84007a758e57c0fd6b57b413b9ff472dfd403d3706ad14ac91e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/anthropic-messages.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/anthropic-messages.ts",
+      "sha256": "3ed8502b9a68dce8ffbb9a0b14654dcefdf83dd82f4688e6cbed02da9e24c0c1",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/image.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/image.ts",
+      "sha256": "d3467177330c082ed79fb4ad0fd6b403c982fdfdefa2e31cf45ac8ba0543eeee",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/video.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/video.ts",
+      "sha256": "e53d9cf7d884231ccd23e3b0e02db0b1ff278aa872ee3792480703bab22edeed",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/media-model.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/media-model.ts",
+      "sha256": "5bf87af990e58c7388fdd96a8e1fc04837a5299ab42ce0dd9a02530974b564c6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/media.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/media.ts",
+      "sha256": "e544fe32e05049662163c0e689ef883fee4bde5c3e1ca450441ca134257234b4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/ids.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/ids.ts",
+      "sha256": "317fdf138b783b9e8c1428940e6957669b542ab98e24a599c5b8a6166b6f2b87",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider/xai.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/xai.ts",
+      "sha256": "bf339489b1779abfb2671343f17317d78b5b43f04e52b2b0130e71146faf994d",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48",
+    "specs/evidence/rust-m0r2-mantle-config/reference1.json": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+    "specs/rust-m0r2-mantle-config-qualification.json": "5ce3863c995c24e5f9339d318139485f0ad8e8e9a729be9f08e2ab6190fcae6e"
+  },
+  "documentation": {
+    "read_first": "Pinned README ZAI API/option table, media and compaction guidance",
+    "contradictions": [
+      {
+        "README": "media examples show configure({...})(id)",
+        "source_contract": "configure returns an object, image model comes from its image selector"
+      },
+      {
+        "README": "provider summary says ZAI image-only",
+        "source_contract": "ZAI module exposes Chat and image; dedicated README ZAI table agrees"
+      }
+    ],
+    "resolution": "exact module exports/types and traced factory paths resolve the stale wording for this baseline; no speculative Original run needed"
+  },
+  "tests": "No application/tests/source imports/config/effects/actualenv/credentials/recordings/network/models executed; fixture-like inputs synthetic.",
+  "limits": [
+    "Final three config source components only;43/43 is source inventory coverage, not fullr01/M0.32/M0 acceptance.",
+    "Config/descriptor/request-shape and deferred routing cards do not prove runtime schema, wire, model availability, lifecycle or server support.",
+    "OAuth credential migration/auth lifecycle excluded; only conditional plugin transport config stage qualified."
+  ],
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-xai.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-zai.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-zai-coding-plan.config-coverage": "pending_QA_review"
+  }
+}
