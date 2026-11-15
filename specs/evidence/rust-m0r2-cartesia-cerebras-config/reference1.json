@@ -1,0 +1,846 @@
+{
+  "tasks": {
+    "cartesia": "M0.32.r01.provider-cartesia.config-coverage",
+    "cerebras": "M0.32.r01.provider-cerebras.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-cartesia.config-coverage": 1,
+    "M0.32.r01.provider-cerebras.config-coverage": 1
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "common_shapes": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointers": [
+        "/nested_public_shapes/GenerationOptions",
+        "/nested_public_shapes/HttpOptions"
+      ],
+      "scope": "HTTP both profiles; Generation Cerebras only"
+    },
+    "OpenAI_fields_shapes": {
+      "path": "specs/evidence/rust-m0r2-mantle-config/reference1.json",
+      "sha256": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+      "pointers": [
+        "/groups/0/fields/OpenAIOptions",
+        "/groups/0/fields/option_shapes"
+      ],
+      "scope": "Cerebras OpenAI option types only; no Mantle defaults/auth/selector inheritance"
+    },
+    "credential_shapes": {
+      "apiKey": "optional string | Redacted<string> | Config<string | Redacted<string>>",
+      "auth": "Auth.Definition; auth/apiKey typed never alternatives",
+      "baseURL": "optional string",
+      "headers": "optional Record<string,string>",
+      "http": "optional HttpOptions.Input"
+    },
+    "generic_Core": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+      "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+      "pointer": "/groups/6/claims",
+      "scope": "Cerebras conditional ingestion/model/variant/credential/filter/hypothetical URL templates only; not Cartesia LLM adapter"
+    },
+    "kind": "K_source_contract",
+    "N_observed": false
+  },
+  "profiles": [
+    {
+      "profile": "cartesia",
+      "task": "M0.32.r01.provider-cartesia.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "CC01",
+        "CC02",
+        "CC03",
+        "CC04",
+        "CC05",
+        "CC06"
+      ],
+      "fields": {
+        "Config": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/945",
+            "id": "decl:ai:providers/cartesia#Config"
+          },
+          "all_optional": true,
+          "absent_surfaces": [
+            "Settings",
+            "LLM model facade",
+            "generation defaults",
+            "Config providerOptions"
+          ]
+        },
+        "SpeechRequestOptions": {
+          "fields": [
+            "sampleRate",
+            "bitRate",
+            "encoding",
+            "generation_config",
+            "pronunciation_dict_id"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/364",
+            "id": "decl:ai:protocols/cartesia-speech#CartesiaSpeechOptions"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "sampleRate": [
+              8000,
+              16000,
+              22050,
+              24000,
+              44100,
+              48000
+            ],
+            "bitRate": [
+              32000,
+              64000,
+              96000,
+              128000,
+              192000
+            ],
+            "encoding": {
+              "literals": [
+                "pcm_s16le",
+                "pcm_f32le",
+                "pcm_mulaw",
+                "pcm_alaw"
+              ],
+              "public_declarations": [
+                {
+                  "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+                  "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+                  "pointer": "/declarations/363",
+                  "id": "decl:ai:protocols/cartesia-speech#CartesiaEncoding"
+                },
+                {
+                  "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+                  "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+                  "pointer": "/declarations/758",
+                  "id": "decl:ai:protocols/utils/speech-stream#PcmEncoding"
+                }
+              ]
+            },
+            "generation_config": {
+              "volume": "optional number",
+              "emotion": "optional extensible string; suggested neutral/calm/angry/content/sad/scared"
+            },
+            "pronunciation_dict_id": "string"
+          },
+          "scope": "request options, not Config/model defaults"
+        }
+      },
+      "identity": {
+        "provider": "cartesia",
+        "selector": "speech",
+        "modelID": "fixture",
+        "model_id_unchanged": true,
+        "route": "cartesia-speech",
+        "protocol": "cartesia-speech",
+        "kind": "stream",
+        "no_automatic_model_or_catalog_selection": true
+      },
+      "endpoints": {
+        "cases": [
+          {
+            "input": {},
+            "baseURL": "https://api.cartesia.ai"
+          },
+          {
+            "input": {
+              "baseURL": "https://fixture.example"
+            },
+            "baseURL": "https://fixture.example"
+          },
+          {
+            "input": {
+              "baseURL": ""
+            },
+            "baseURL": "",
+            "stage": "speech-model construction retains empty, no LLM endpoint guard; not request success"
+          }
+        ],
+        "deferred_path_rule": "mode === stream OR timestamps === true -> /tts/sse; otherwise /tts/bytes",
+        "request_only_cases": [
+          {
+            "input": {
+              "mode": "generate"
+            },
+            "absent_fields": [
+              "timestamps",
+              "format"
+            ],
+            "expected_path": "/tts/bytes",
+            "expected_output_format": {
+              "container": "mp3",
+              "sample_rate": 44100,
+              "bit_rate": 128000
+            }
+          },
+          {
+            "input": {
+              "mode": "stream"
+            },
+            "absent_fields": [
+              "format"
+            ],
+            "expected_path": "/tts/sse",
+            "expected_output_format": {
+              "container": "raw",
+              "encoding": "pcm_s16le",
+              "sample_rate": 44100
+            }
+          },
+          {
+            "input": {
+              "mode": "generate",
+              "timestamps": true
+            },
+            "absent_fields": [
+              "format"
+            ],
+            "expected_path": "/tts/sse",
+            "expected_output_format": {
+              "container": "raw",
+              "encoding": "pcm_s16le",
+              "sample_rate": 44100
+            }
+          }
+        ],
+        "limits": "symbolic request-derived paths/defaults only; voice/format validation/body/framing/decoding/lifecycle not executed or qualified"
+      },
+      "dispatch": {
+        "configure_argument": "optional default {}",
+        "module_declaration": "provider=configure() builds facade only",
+        "selection_stage": "lazy auth strategy, nullish base selection, HttpOptions.make when supplied, speech route and model HTTP composition",
+        "extra_Config_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "id": "ignored-route",
+            "provider": "ignored-provider",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$ignored",
+            "compact": "$ignored"
+          },
+          "typing": "untyped extras outside Config",
+          "expected": "all ignored; cartesia/cartesia-speech preserved; no generation/providerOptions defaults"
+        },
+        "deployment_headers_default": {
+          "Cartesia-Version": "2026-08-14"
+        },
+        "HTTP_precedence": "protocol headers -> deployment headers -> model HTTP -> request HTTP; later same-key values win",
+        "HTTP_cases": [
+          {
+            "deployment_headers": {},
+            "expected_composed_headers": {
+              "Cartesia-Version": "2026-08-14"
+            }
+          },
+          {
+            "deployment_headers": {
+              "Cartesia-Version": "deployment",
+              "x-other": "keep"
+            },
+            "expected_composed_headers": {
+              "Cartesia-Version": "deployment",
+              "x-other": "keep"
+            }
+          },
+          {
+            "deployment_headers": {
+              "Cartesia-Version": "deployment",
+              "x-other": "keep"
+            },
+            "model_HTTP": {
+              "headers": {
+                "Cartesia-Version": "model"
+              }
+            },
+            "request_HTTP": {
+              "headers": {
+                "Cartesia-Version": "request"
+              }
+            },
+            "expected_merged_HTTP": {
+              "headers": {
+                "Cartesia-Version": "request",
+                "x-other": "keep"
+              }
+            },
+            "stage": "deferred HTTP overlay, not sent"
+          }
+        ]
+      },
+      "auth": {
+        "explicit": "truthy Auth.Definition wins",
+        "fallback": "lazy apiKey option -> CARTESIA_API_KEY on failure",
+        "render": "Authorization Bearer <key>",
+        "empty_missing": "option empty/undefined/failure permits fallback; final failure deferred",
+        "credentials_loaded": false
+      },
+      "Core": {
+        "LLM_Settings": "no located native LLM model/Settings adapter; speech declaration boundary only",
+        "not_claimed": [
+          "categorical import/runtime unavailable",
+          "generic loader cannot load module"
+        ],
+        "loader_boundary": "generic module fallback independent from absent LLM adapter"
+      },
+      "source_bindings": {
+        "facade": "packages/ai/src/providers/cartesia.ts",
+        "options_path_headers": "packages/ai/src/protocols/cartesia-speech.ts",
+        "PCM_encoding": "packages/ai/src/protocols/utils/speech-stream.ts",
+        "construction": [
+          "packages/ai/src/speech.ts",
+          "packages/ai/src/media-model.ts"
+        ],
+        "HTTP": [
+          "packages/ai/src/route/media.ts",
+          "packages/ai/src/schema/options.ts"
+        ],
+        "auth": "packages/ai/src/route/auth-options.ts"
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    },
+    {
+      "profile": "cerebras",
+      "task": "M0.32.r01.provider-cerebras.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "CC01",
+        "CC02",
+        "CC03",
+        "CC04",
+        "CC05",
+        "CC06"
+      ],
+      "fields": {
+        "LanguageModelOptions": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/950",
+            "id": "decl:ai:providers/cerebras#LanguageModelOptions"
+          }
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls",
+            "contextManagement"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/951",
+            "id": "decl:ai:providers/cerebras#Settings"
+          }
+        },
+        "Config": "no declared Config alias",
+        "Settings_open_keys": "rest becomes providerOptions only",
+        "additional_types": {
+          "generation": "GenerationOptions.Input",
+          "providerOptions": "OpenAIProviderOptionsInput; optional/openkeys",
+          "body": "Settings optional Record<string,unknown>"
+        }
+      },
+      "identity": {
+        "provider": "cerebras",
+        "providerMetadataKey": "cerebras",
+        "selector": "configure(input).model",
+        "Settings_API": "exported model(id,settings)",
+        "route": "cerebras-chat",
+        "protocol": "openai-chat",
+        "path": "/chat/completions",
+        "model_id_unchanged": true,
+        "raw_route_export": "same baseline route, no configure auth/defaults; routes=[route]",
+        "compatibility": {
+          "maxTokensField": "max_tokens",
+          "reasoningField": "reasoning",
+          "supportsStore": false,
+          "supportsPromptCacheKey": true
+        }
+      },
+      "endpoint_cases": [
+        {
+          "input": {},
+          "modelID": "fixture",
+          "baseURL": "https://api.cerebras.ai/v1"
+        },
+        {
+          "input": {
+            "baseURL": "https://fixture.example/v1"
+          },
+          "modelID": "fixture",
+          "baseURL": "https://fixture.example/v1"
+        },
+        {
+          "input": {
+            "baseURL": ""
+          },
+          "configure": "factory created with empty endpoint",
+          "modelID": "fixture",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "cerebras",
+            "message": "Route.model(cerebras-chat) requires an endpoint baseURL — configure it on the route first"
+          },
+          "no_credential_load": true
+        }
+      ],
+      "dispatch_defaults": {
+        "configure_argument": "optional default {}",
+        "route_construction": "configure eagerly composes route/defaults/endpoint/auth strategy; model selector builds descriptor without credentials",
+        "Config_removed": [
+          "apiKey",
+          "auth",
+          "baseURL"
+        ],
+        "Config_rest": "route defaults/Route.with patch BEFORE fixed endpoint and auth; no defaults helper",
+        "model_default_cases": [
+          {
+            "modelID": "fixture",
+            "expected_providerOptions": "unset"
+          },
+          {
+            "modelID": "gpt-5.2",
+            "expected_providerOptions": "unset"
+          },
+          {
+            "modelID": "gpt-5.2",
+            "input_providerOptions": {
+              "store": true,
+              "reasoningEffort": "high",
+              "include": []
+            },
+            "expected_providerOptions": {
+              "store": true,
+              "reasoningEffort": "high",
+              "include": []
+            }
+          }
+        ],
+        "no_automatic_options": [
+          "store",
+          "reasoningEffort",
+          "reasoningSummary",
+          "include",
+          "textVerbosity"
+        ],
+        "direct_config_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "headers": {
+                "x-http": "v"
+              },
+              "body": {
+                "new": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          },
+          "expected_defaults": {
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "HTTP": {
+              "headers": {
+                "x-http": "v",
+                "x-route": "v"
+              },
+              "body": {
+                "new": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          }
+        },
+        "Settings_removed": [
+          "apiKey",
+          "baseURL",
+          "body",
+          "headers"
+        ],
+        "Settings_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_providerOptions": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          },
+          "generation_default": "unset; not temperature0",
+          "old_HTTP_default": "unset"
+        },
+        "Settings_copying": "headers and body shallow-copied when defined; headers become defaults/HTTP headers; rest only options",
+        "reserved_case": {
+          "typing": "untyped extra Config slots with compatible symbolic callbacks",
+          "extra_input": {
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompact"
+          },
+          "expected": {
+            "route_id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "baseURL": "https://api.cerebras.ai/v1",
+            "auth": "configured auth strategy, not an endpoint/rest override",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompact"
+          },
+          "same_Settings_extras": "only provider options"
+        },
+        "metadata_cases": [
+          {
+            "extra_provider": "fixture-provider",
+            "metadata_omitted": true,
+            "expected_metadata": "fixture-provider"
+          },
+          {
+            "extra_provider": "cerebras",
+            "metadata_omitted": true,
+            "expected_metadata": "cerebras"
+          }
+        ],
+        "compact_presence": "extra compact absent preserves raw route value; own undefined clears; callbacks not invoked"
+      },
+      "auth": {
+        "explicit": "truthy Auth.Definition wins",
+        "fallback": "lazy apiKey option -> CEREBRAS_API_KEY on credential failure",
+        "render": "Authorization Bearer <key>",
+        "empty_missing": "option empty/undefined/failure triggers config fallback; final missing deferred",
+        "credentials_loaded": false
+      },
+      "Core": {
+        "alias_case": {
+          "specifier": "@ai-sdk/cerebras",
+          "expected": "@opencode/ai/providers/cerebras",
+          "boundary": "global PACKAGES alias, not Baseten HOSTS openai-compatible mapping"
+        },
+        "generic_proof": {
+          "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+          "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+          "pointer": "/groups/6/claims",
+          "scope": "Cerebras conditional ingestion/model/variant/credential/filter/hypothetical URL templates only; not Cartesia LLM adapter"
+        },
+        "common_removed": [
+          "headers",
+          "extraBody",
+          "useCompletionUrls",
+          "appName",
+          "appUrl",
+          "api_keys",
+          "compatibility"
+        ],
+        "native_filter": [
+          "chunkTimeout",
+          "compaction",
+          "fetch",
+          "timeout",
+          "transport"
+        ],
+        "overlay_case": {
+          "input_settings": {
+            "headers": {
+              "x": "translated",
+              "y": "keep"
+            },
+            "extraBody": {
+              "nested": {
+                "a": 1,
+                "b": 1
+              }
+            },
+            "marker": 1
+          },
+          "target_headers": {
+            "x": "target"
+          },
+          "target_body": {
+            "nested": {
+              "b": 2
+            }
+          },
+          "expected_settings": {
+            "marker": 1
+          },
+          "expected_headers": {
+            "x": "target",
+            "y": "keep"
+          },
+          "expected_body": {
+            "nested": {
+              "a": 1,
+              "b": 2
+            }
+          }
+        },
+        "credential_mapping": "selected key -> apiKey credential.key; nonkey -> apiKey credential.access; no runtime resolution",
+        "plugin_boundary": "actual built-in CerebrasPlugin applies the following stage projection; no execution claim",
+        "plugin_header_cases": [
+          {
+            "package": "@opencode/ai/providers/cerebras",
+            "input_headers": {
+              "X-Cerebras-3rd-Party-Integration": "old",
+              "x-other": "keep"
+            },
+            "expected_headers": {
+              "X-Cerebras-3rd-Party-Integration": "opencode",
+              "x-other": "keep"
+            },
+            "stage": "provider transform; not final request"
+          },
+          {
+            "package": "@opencode/ai/providers/cerebras",
+            "input_headers": null,
+            "expected_headers": {
+              "X-Cerebras-3rd-Party-Integration": "opencode"
+            }
+          },
+          {
+            "package": "@opencode/ai/providers/openai-compatible",
+            "input_headers": {
+              "X-Cerebras-3rd-Party-Integration": "old"
+            },
+            "expected_headers": {
+              "X-Cerebras-3rd-Party-Integration": "old"
+            },
+            "boundary": "nonmatching package skipped, even when provider ID cerebras"
+          }
+        ]
+      },
+      "source_bindings": {
+        "facade": "packages/ai/src/providers/cerebras.ts",
+        "descriptor_guards_defaults": "packages/ai/src/route/client.ts",
+        "auth": "packages/ai/src/route/auth-options.ts",
+        "Core": [
+          "packages/core/src/aisdk-native.ts",
+          "packages/core/src/model-resolver.ts"
+        ],
+        "plugin": "packages/core/src/plugin/provider/cerebras.ts"
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false,
+      "reused_equivalent_cards": {
+        "path": "specs/evidence/rust-m0r2-baseten-bfl-config/reference2.json",
+        "sha256": "d1ed055e6439c44ffda91965e1b2bbffadcc4d793c6f3d3c8d299efecd803ba8",
+        "pointer": "/profiles/0/dispatch_defaults",
+        "scope": "direct route-default/Settings-rest rules identical in inspected facade except model compatibility; endpoint/provider/auth names rebound to Cerebras, identity/alias/plugin source checked independently"
+      }
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/cartesia.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/cartesia.ts",
+      "sha256": "5ff69cd16a927de2d60ba58dc445e938c55076f4acf2d77889189e7c60649289",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/cerebras.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/cerebras.ts",
+      "sha256": "d67185bbc7bc1f39121a32972254be97bcc68e358258d2ab4590bf9d6d4c0ff2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/cartesia-speech.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/cartesia-speech.ts",
+      "sha256": "a291dcd7cc1f22a6ecef08d47759d7ef20ac9d83cf8507f838d6ab75b10dc874",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/speech-stream.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/speech-stream.ts",
+      "sha256": "99fbe7dbd1bbd770ae7ac35d208979f1295c54ed5b89f250fad5191b8f29a885",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/speech.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/speech.ts",
+      "sha256": "4184d8011c7fb1a04e2ae5e86ecef77cb0dbff5c6b010461025d2e5c674fa19b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/media-model.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/media-model.ts",
+      "sha256": "5bf87af990e58c7388fdd96a8e1fc04837a5299ab42ce0dd9a02530974b564c6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/media.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/media.ts",
+      "sha256": "e544fe32e05049662163c0e689ef883fee4bde5c3e1ca450441ca134257234b4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider/cerebras.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/cerebras.ts",
+      "sha256": "246049fcf522df32eb8b0ad0db4e321a857da65f617b628d760ba50eb083695e",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48",
+    "specs/evidence/rust-m0r2-mantle-config/reference1.json": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+    "specs/rust-m0r2-mantle-config-qualification.json": "5ce3863c995c24e5f9339d318139485f0ad8e8e9a729be9f08e2ab6190fcae6e",
+    "specs/evidence/rust-m0r2-baseten-bfl-config/reference2.json": "d1ed055e6439c44ffda91965e1b2bbffadcc4d793c6f3d3c8d299efecd803ba8",
+    "specs/rust-m0r2-baseten-bfl-config-qualification.json": "7faa49d7606afec9b6159d8eeedb4fc06357d6dc93acd948daf4d7da9067f8e2"
+  },
+  "documentation": "README speech Cartesia section and presets migration first; exact facade/protocol/compatibility and actual Cerebras plugin resolve details.",
+  "tests": "No app/test execution; accepted public declarations index reused, no matching dedicated provider-options test file located.",
+  "limits": [
+    "Independent source-config only; no fullr01/M0.32 acceptance.",
+    "All cards symbolic source K, N unobserved; auth lifecycle/catalog/model selection/wire/media runtime remain downstream.",
+    "No application/module/config/effect/env/credential/network/model/test calls."
+  ],
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-cartesia.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-cerebras.config-coverage": "pending_QA_review"
+  }
+}
