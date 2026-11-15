@@ -1,5 +1,11 @@
 # Rust migration: исполняемый план M0–M8
 
+**Текущий checkpoint:** приняты [source-профили Moonshot и OpenAI](rust-m0r2-moonshot-openai-config-status.md):
+два независимых MO01–06; Moonshot API domains и OpenAI staged defaults/query/media/Core configuration.
+Приняты30профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
+Далее — следующий provider из source inventory; предыдущие checkpoints ниже — история.
+
+
 **Текущий checkpoint:** приняты [source-профили MiniMax и Mistral](rust-m0r2-minimax-mistral-config-status.md):
 два независимых MM01–06; MiniMax Messages/Chat/Responses domains и Mistral own7 options/protocol.
 Приняты28профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
