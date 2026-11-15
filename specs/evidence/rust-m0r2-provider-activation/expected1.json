@@ -1,0 +1,177 @@
+{
+  "task": "M0.32.r02.activation",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "component": {
+    "ids": [
+      "av-d",
+      "av-e",
+      "av-a",
+      "av-i",
+      "av-m",
+      "av-b"
+    ],
+    "phases": [
+      {
+        "id": "none0",
+        "env": {},
+        "available": [
+          "av-e",
+          "av-i"
+        ]
+      },
+      {
+        "id": "A",
+        "env": {
+          "AV_A": "A"
+        },
+        "available": [
+          "av-a",
+          "av-b",
+          "av-e",
+          "av-i"
+        ]
+      },
+      {
+        "id": "B",
+        "env": {
+          "AV_B": "B"
+        },
+        "available": [
+          "av-a",
+          "av-e",
+          "av-i"
+        ]
+      },
+      {
+        "id": "none1",
+        "env": {},
+        "available": [
+          "av-e",
+          "av-i"
+        ]
+      }
+    ]
+  },
+  "server": [
+    {
+      "phase": "F0",
+      "targets": {
+        "alibaba": {
+          "activation": "auto",
+          "listed": false
+        },
+        "google-vertex": {
+          "activation": "auto",
+          "listed": false
+        },
+        "amazon-bedrock": {
+          "activation": "auto",
+          "listed": false
+        }
+      }
+    },
+    {
+      "phase": "F1",
+      "targets": {
+        "alibaba": {
+          "activation": "auto",
+          "listed": true
+        },
+        "google-vertex": {
+          "activation": "auto",
+          "listed": false
+        },
+        "amazon-bedrock": {
+          "activation": "auto",
+          "listed": false
+        }
+      }
+    },
+    {
+      "phase": "F2",
+      "targets": {
+        "alibaba": {
+          "activation": "auto",
+          "listed": false
+        },
+        "google-vertex": {
+          "activation": "auto",
+          "listed": false
+        },
+        "amazon-bedrock": {
+          "activation": "auto",
+          "listed": false
+        }
+      }
+    },
+    {
+      "phase": "F3",
+      "targets": {
+        "alibaba": {
+          "activation": "enabled",
+          "listed": true
+        },
+        "google-vertex": {
+          "activation": "auto",
+          "listed": false
+        },
+        "amazon-bedrock": {
+          "activation": "auto",
+          "listed": false
+        }
+      }
+    },
+    {
+      "phase": "F4",
+      "targets": {
+        "alibaba": {
+          "activation": "auto",
+          "listed": false
+        },
+        "google-vertex": {
+          "activation": "enabled",
+          "listed": true
+        },
+        "amazon-bedrock": {
+          "activation": "auto",
+          "listed": false
+        }
+      }
+    },
+    {
+      "phase": "F5",
+      "targets": {
+        "alibaba": {
+          "activation": "auto",
+          "listed": false
+        },
+        "google-vertex": {
+          "activation": "auto",
+          "listed": false
+        },
+        "amazon-bedrock": {
+          "activation": "enabled",
+          "listed": true
+        }
+      }
+    },
+    {
+      "phase": "F6",
+      "targets": {
+        "alibaba": {
+          "activation": "auto",
+          "listed": false
+        },
+        "google-vertex": {
+          "activation": "auto",
+          "listed": false
+        },
+        "amazon-bedrock": {
+          "activation": "auto",
+          "listed": false
+        }
+      }
+    }
+  ],
+  "field_scope": "Activation+list presence for three targeted IDs; definitionGET200 separate fromeligibility. F3Alibaba nameAVAlibaba; Configentryenabled. No model/authcalls."
+}

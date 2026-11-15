@@ -1,0 +1,29 @@
+{
+  "task": "M0.32.r02.activation",
+  "attempt": 5,
+  "kind": "K causaloperationreadiness",
+  "primary_sources": [
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/handlers/integration.ts",
+      "sha256": "738a60e91fdc7821eb184162a76a261c1b8e1a1bdfb981a4ca057c7a6786226c",
+      "claim": "31-35: integration list awaits Plugin.awaitActivation before service.list"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/handlers/provider.ts",
+      "sha256": "e538d919d47e160cf0c6949ff26fb6ca75265c5a6515425be41cfc5341502ab9",
+      "claim": "15-30: provider list/get lack activation barrier"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/supervisor.ts",
+      "sha256": "fcada5fdd3ae945e174d1a17b600c2ac574ca8a3701ee009f1df89555f46da3e",
+      "claim": "127-128,225-236: readiness latch and forked activation consumer"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/internal.ts",
+      "sha256": "8668867422169fbe1dbd160b47e1621826116d5e31aea6c2f1889d31a96c3c28",
+      "claim": "230,268: catalog pre/config post ordering"
+    }
+  ],
+  "conclusion": "Immediate Provider reads mayobserve seeded auto/name beforeConfig overlay; integrationlist ispublic activation barrier. No arbitraryfilename rejection diagnosed. Same-location settled-activation isrequired AV03 precondition.",
+  "old_N": "F3pre-barrier seededstate observed3/4, nondeterministicintermediate notuniversalbaselineguarantee; neverreinterpret asPASS."
+}
