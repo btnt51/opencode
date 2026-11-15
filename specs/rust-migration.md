@@ -1,5 +1,11 @@
 # План переноса OpenCode V2 на Rust
 
+**Текущий checkpoint:** приняты [source-профили Groq и Meta](rust-m0r2-groq-meta-config-status.md):
+два независимых GM01–06; собственные options/compatibility, Meta API/media/native-tool declarations.
+Приняты26профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
+Далее — следующий provider из source inventory; предыдущие checkpoints ниже — история.
+
+
 **Текущий checkpoint:** приняты [source-профили Vertex Chat, Messages и Responses](rust-m0r2-vertex-children-config-status.md):
 три независимых VC01–06; eager configure, OAuth-only и собственные protocol/default/Core boundaries.
 Приняты24профиля из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
