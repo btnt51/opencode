@@ -1,0 +1,2522 @@
+{
+  "task": "M0.32.r02.discovery-applicability",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "inputs": [
+    {
+      "path": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+      "sha256": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+      "sha256": "36b4af8efd5ed4173decff10481f4c498be31e5f98f9d3d51e53439b1404aadb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-config-profile-reconciliation/paths3.json",
+      "sha256": "4462fe1342d3ff1f7e2b15c8e523705d3002974ca3fbd6cd6b833bef7246bae6"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-config-profile-reconciliation/boundaries3.json",
+      "sha256": "8974562b5311d15386ca52deb3f64410f857a2df89cc79d3c0cfdbc4cbec82aa"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "sha256": "9663083ad7040bf93a40a80e336a1315d829f3a49662cc3a533b78ce5ccf944c"
+    },
+    {
+      "path": "specs/rust-m0r2-alibaba-credential-discovery-qualification.json",
+      "sha256": "8df0f9286eb95c82d0abbc7c45cde6a2ec303a98373c5e57f7925fe32c010615"
+    },
+    {
+      "path": "specs/rust-m0r1-auth-route-switch-v-qualification.json",
+      "sha256": "156b3604a8fae4ab24943bc19e70cdf88b7d544ce8be3553b625dbb502abb6ee"
+    }
+  ],
+  "primary_sources": [
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/models-dev/snapshot.txt",
+      "sha256": "984c34c7a7da6854221edcea2d7f979808aa90adf94c43cf4b514df32809d700"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/models-dev.ts",
+      "sha256": "5179bf1de7cfdf5d3210bb2196d8edea50aa7d3b3b0708e07f14e4c60ce64f57"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/models-dev.ts",
+      "sha256": "808470db329b3f6b036de23b6d5a320993e78638a4d3b198ed64cb20a58b953e"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/config/plugin/provider.ts",
+      "sha256": "473062aa2ddf6ee3b06fea19b3b7d072ef4ca8e2328909e8fc87d26326d92999"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/provider.ts",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/integration.ts",
+      "sha256": "f89817cd8ecf67cbb3b53ae4b84f979b03c1f8f70f0d56ba55ecd1729fac01f0"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/credential.ts",
+      "sha256": "86f79858c1d7642da62eab521ee5e102316603e23cfa12e693c8be39e4472537"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/schema/src/integration.ts",
+      "sha256": "dc220442b053ddf0ef342e547314ad3a6ced5985c329fb406bffbf3e68333c2b"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/schema/src/credential.ts",
+      "sha256": "18afc88d8e8174c663fd4bfa5432232e04ee526435ebe844eefdc23006f73341"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/providers/google-vertex-shared.ts",
+      "sha256": "45271b9fb0f73c34d552a7d98b0aabef8d4fd57fd4058499f78f6e4a2608ba1f"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/protocols/utils/bedrock-auth.ts",
+      "sha256": "31b6010a70bf76e4954df511598ab90c42879766349d9447e1182caaf19097b6"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "provider:Alibaba",
+      "module": "packages/ai/src/providers/alibaba.ts",
+      "sha256": "9b449d30c8a302ab3ebc287e2b7308fe7fb1f143e4fce49aebc2c8c5ead5e4c4",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/0",
+        "auth_facets": [
+          "/groups/5"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+        "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/0/declared_id"
+      }
+    },
+    {
+      "id": "provider:AmazonBedrock",
+      "module": "packages/ai/src/providers/amazon-bedrock.ts",
+      "sha256": "beb4d682a7c2a077048e8f9187719dfd0a4a8899923d5521e7e51851ea8e7439",
+      "auth_helpers": [
+        "packages/ai/src/protocols/utils/bedrock-auth.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/1",
+        "auth_facets": [
+          "/groups/3"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-bedrock-config/reference2.json",
+        "sha256": "8ff645d3df8d95552ee29138d30d43f660165174863710a051d4907a1bdf73ce"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/1/declared_id"
+      }
+    },
+    {
+      "id": "provider:AmazonBedrockMantle",
+      "module": "packages/ai/src/providers/amazon-bedrock-mantle.ts",
+      "sha256": "66bf0f0623056c1eb7793b3c9f4573d0d73b34f6081f1550cb59866da971ab42",
+      "auth_helpers": [
+        "packages/ai/src/protocols/utils/bedrock-auth.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/2",
+        "auth_facets": [
+          "/groups/4"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-mantle-config/reference1.json",
+        "sha256": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/2/declared_id"
+      }
+    },
+    {
+      "id": "provider:Anthropic",
+      "module": "packages/ai/src/providers/anthropic.ts",
+      "sha256": "9d028e767fa52e727f732c8e28f6a32d522079c86281b8319e472efc5d663ee1",
+      "auth_helpers": [],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/3",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-anthropic-config/reference1.json",
+        "sha256": "5701db445edb88a00fb56b298cf1d30c14fec9de71157286e3b3f4527a16b229"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/3/declared_id"
+      }
+    },
+    {
+      "id": "provider:AnthropicCompatible",
+      "module": "packages/ai/src/providers/anthropic-compatible.ts",
+      "sha256": "686d87ab69ee148978be52334ff5fb9f0dac8772c31b9fbc34005136ff85ddbc",
+      "auth_helpers": [],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/4",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-anthropic-config/reference1.json",
+        "sha256": "5701db445edb88a00fb56b298cf1d30c14fec9de71157286e3b3f4527a16b229"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/4/declared_id"
+      }
+    },
+    {
+      "id": "provider:AssemblyAI",
+      "module": "packages/ai/src/providers/assemblyai.ts",
+      "sha256": "4c0afacbe4a38de29e3a496aefcd7eb69476815d2a65c987bc72f7a9e04d9b4e",
+      "auth_helpers": [],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/5",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-assembly-azure-config/reference1.json",
+        "sha256": "ac47907b4d818ee93684ba7478005ba1109a4a93ba156315edf580f7063d0fc6"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/5/declared_id"
+      }
+    },
+    {
+      "id": "provider:Azure",
+      "module": "packages/ai/src/providers/azure.ts",
+      "sha256": "7522aa4b2ee2b43b97b096f277357db55e8c31c462848bf0d234b5867749a0f0",
+      "auth_helpers": [],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/6",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-assembly-azure-config/reference1.json",
+        "sha256": "ac47907b4d818ee93684ba7478005ba1109a4a93ba156315edf580f7063d0fc6"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/6/declared_id"
+      }
+    },
+    {
+      "id": "provider:Baseten",
+      "module": "packages/ai/src/providers/baseten.ts",
+      "sha256": "69e236f7f95770b8d72beae84bd6fabdeb0d49aca860715fb981d50fa28ef299",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/7",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-baseten-bfl-config/reference2.json",
+        "sha256": "d1ed055e6439c44ffda91965e1b2bbffadcc4d793c6f3d3c8d299efecd803ba8"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/7/declared_id"
+      }
+    },
+    {
+      "id": "provider:BlackForestLabs",
+      "module": "packages/ai/src/providers/black-forest-labs.ts",
+      "sha256": "400b43e95dc7b46b3936de150b436043514a5657f95520d1d163e0c92f55bebd",
+      "auth_helpers": [],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/8",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-baseten-bfl-config/reference2.json",
+        "sha256": "d1ed055e6439c44ffda91965e1b2bbffadcc4d793c6f3d3c8d299efecd803ba8"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/8/declared_id"
+      }
+    },
+    {
+      "id": "provider:Cartesia",
+      "module": "packages/ai/src/providers/cartesia.ts",
+      "sha256": "5ff69cd16a927de2d60ba58dc445e938c55076f4acf2d77889189e7c60649289",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/9",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-cartesia-cerebras-config/reference2.json",
+        "sha256": "430ac2f3c2f74edeb7f85f2590460dfdcbe33ff2fd2d2d0cbca32cb2d872a4c4"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/9/declared_id"
+      }
+    },
+    {
+      "id": "provider:Cerebras",
+      "module": "packages/ai/src/providers/cerebras.ts",
+      "sha256": "d67185bbc7bc1f39121a32972254be97bcc68e358258d2ab4590bf9d6d4c0ff2",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/10",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-cartesia-cerebras-config/reference2.json",
+        "sha256": "430ac2f3c2f74edeb7f85f2590460dfdcbe33ff2fd2d2d0cbca32cb2d872a4c4"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/10/declared_id"
+      }
+    },
+    {
+      "id": "provider:CloudflareAIGateway",
+      "module": "packages/ai/src/providers/cloudflare-ai-gateway.ts",
+      "sha256": "e534404fc4a31cecd95f141e51a353dda3e647bf7a5dab2320e16165d21500b3",
+      "auth_helpers": [],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/11",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-cloudflare-config/reference1.json",
+        "sha256": "b622a4604f0fa16222b77209e7ac33de93c341512f4b032cad78495b84b8a515"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/11/declared_id"
+      }
+    },
+    {
+      "id": "provider:CloudflareWorkersAI",
+      "module": "packages/ai/src/providers/cloudflare-workers-ai.ts",
+      "sha256": "fb95efa16ddc6443a687f02ac87f94c0f3f3da2029d64b13bf4e151a3826bdd0",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/12",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-cloudflare-config/reference1.json",
+        "sha256": "b622a4604f0fa16222b77209e7ac33de93c341512f4b032cad78495b84b8a515"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/12/declared_id"
+      }
+    },
+    {
+      "id": "provider:DeepInfra",
+      "module": "packages/ai/src/providers/deepinfra.ts",
+      "sha256": "ec35f8aacdfeb629ad4eaac1580eb7c46c72b0666b1d6cf9933abd9b917b484c",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/13",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-deep-config/reference2.json",
+        "sha256": "6932e7e370c36c90beabee00c7fd2a45ee0026b5e2f6b4fc36098994cfb2c4c8"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/13/declared_id"
+      }
+    },
+    {
+      "id": "provider:DeepSeek",
+      "module": "packages/ai/src/providers/deepseek.ts",
+      "sha256": "8b09f98bef92a1813dbd6cb1b40eabba24014803c61807a7b8d15e46ab956767",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/14",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-deep-config/reference2.json",
+        "sha256": "6932e7e370c36c90beabee00c7fd2a45ee0026b5e2f6b4fc36098994cfb2c4c8"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/14/declared_id"
+      }
+    },
+    {
+      "id": "provider:Deepgram",
+      "module": "packages/ai/src/providers/deepgram.ts",
+      "sha256": "a1ffd76702b1aee39b701698fcb4f5112b956b8d9f7ce293007ad7da472b38b2",
+      "auth_helpers": [],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/15",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-deepgram-eleven-config/reference2.json",
+        "sha256": "c7d3f9afffb7b5e31e58bfd923b0176e1a7785495323b2fe1821eddffddbf1da"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/15/declared_id"
+      }
+    },
+    {
+      "id": "provider:ElevenLabs",
+      "module": "packages/ai/src/providers/elevenlabs.ts",
+      "sha256": "0d3d234cf45fb5c83ea3231339ecaf3958bbdc9b80066b8630467bb7785346ed",
+      "auth_helpers": [],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/16",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-deepgram-eleven-config/reference2.json",
+        "sha256": "c7d3f9afffb7b5e31e58bfd923b0176e1a7785495323b2fe1821eddffddbf1da"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/16/declared_id"
+      }
+    },
+    {
+      "id": "provider:Fal",
+      "module": "packages/ai/src/providers/fal.ts",
+      "sha256": "ad2f95ce4b71b9d645af67af5c3f9348c19f7fff92b25164b8d89679fc1e28b4",
+      "auth_helpers": [],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/17",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-fal-fireworks-config/reference2.json",
+        "sha256": "fa6d3eec9c79a0272783e01e7be90e7fbc4365da8a6a8ceaad270e0e1305d660"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/17/declared_id"
+      }
+    },
+    {
+      "id": "provider:Fireworks",
+      "module": "packages/ai/src/providers/fireworks.ts",
+      "sha256": "777548303be8ac94a8202ebf88d1d87644e66f868b3d5fdf8890b0c830da08be",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/18",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-fal-fireworks-config/reference2.json",
+        "sha256": "fa6d3eec9c79a0272783e01e7be90e7fbc4365da8a6a8ceaad270e0e1305d660"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/18/declared_id"
+      }
+    },
+    {
+      "id": "provider:Google",
+      "module": "packages/ai/src/providers/google.ts",
+      "sha256": "86856bada2afc48cd1b6fce708f79214d4ec4c4b81d81d4c18f25081647008fd",
+      "auth_helpers": [],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/19",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-google-config/reference2.json",
+        "sha256": "6811496e9ac075d24f1ee97eaf2e032bf6885ba5257d92c73cbebb86d9714906"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/19/declared_id"
+      }
+    },
+    {
+      "id": "provider:GoogleVertex",
+      "module": "packages/ai/src/providers/google-vertex.ts",
+      "sha256": "c537b34106d8d7498bbd3ccf18fa66a689ca2668586e03915befd8ebd2a5c533",
+      "auth_helpers": [
+        "packages/ai/src/providers/google-vertex-shared.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/20",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-google-config/reference2.json",
+        "sha256": "6811496e9ac075d24f1ee97eaf2e032bf6885ba5257d92c73cbebb86d9714906"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/20/declared_id"
+      }
+    },
+    {
+      "id": "provider:GoogleVertexChat",
+      "module": "packages/ai/src/providers/google-vertex-chat.ts",
+      "sha256": "fb06f818172b014c1b6062a70a886ba58287b532dae69df1270512f8d913f225",
+      "auth_helpers": [
+        "packages/ai/src/providers/google-vertex-shared.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/21",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+        "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/21/declared_id"
+      }
+    },
+    {
+      "id": "provider:GoogleVertexMessages",
+      "module": "packages/ai/src/providers/google-vertex-messages.ts",
+      "sha256": "0279dad72dac213d4951c14a01d3b8f33c9dc343a9bc91c6a84eccfa940e974f",
+      "auth_helpers": [
+        "packages/ai/src/providers/google-vertex-shared.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/22",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+        "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/22/declared_id"
+      }
+    },
+    {
+      "id": "provider:GoogleVertexResponses",
+      "module": "packages/ai/src/providers/google-vertex-responses.ts",
+      "sha256": "ff9e8fd3c18930dc884cbefa214f6624d43a4af5e1137b28a986b1b65dacb5db",
+      "auth_helpers": [
+        "packages/ai/src/providers/google-vertex-shared.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/23",
+        "auth_facets": [
+          "/profiles/2/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+        "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/23/declared_id"
+      }
+    },
+    {
+      "id": "provider:Groq",
+      "module": "packages/ai/src/providers/groq.ts",
+      "sha256": "d39c700c47b094fe6393dbd01449c61d8d732c7ddf5447abb21f24b52eab93ee",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/24",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-groq-meta-config/reference4.json",
+        "sha256": "c448481be810916385c6422dda7cc0cb3cf96103d6ba2435be68c9dae3863d9f"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/24/declared_id"
+      }
+    },
+    {
+      "id": "provider:Meta",
+      "module": "packages/ai/src/providers/meta.ts",
+      "sha256": "092fc5fa43cb8ec202b8aa9fbeea2814f57f1aa794cae29c3be3a66f5ebd5268",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/25",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-groq-meta-config/reference4.json",
+        "sha256": "c448481be810916385c6422dda7cc0cb3cf96103d6ba2435be68c9dae3863d9f"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/25/declared_id"
+      }
+    },
+    {
+      "id": "provider:MiniMax",
+      "module": "packages/ai/src/providers/minimax.ts",
+      "sha256": "5ac1a971bfc0f6798b129f857614da3ad7eed25aa11af4541a4b7cf0131fa43b",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/26",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-minimax-mistral-config/reference1.json",
+        "sha256": "f2492153ed3a6120592158fdc6a5c8e3e332a5db470a8f6bf61e7e6701b51533"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/26/declared_id"
+      }
+    },
+    {
+      "id": "provider:Mistral",
+      "module": "packages/ai/src/providers/mistral.ts",
+      "sha256": "d47053c455b10e8bac5ffebe831c114280de9be17e9397712c39f4d3d59b5865",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/27",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-minimax-mistral-config/reference1.json",
+        "sha256": "f2492153ed3a6120592158fdc6a5c8e3e332a5db470a8f6bf61e7e6701b51533"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/27/declared_id"
+      }
+    },
+    {
+      "id": "provider:Moonshot",
+      "module": "packages/ai/src/providers/moonshot.ts",
+      "sha256": "13494fcd5dccbd194b1cd928f3169a84a689f3b22d49c980e7ea7262ea5753d5",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/28",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-moonshot-openai-config/reference1.json",
+        "sha256": "f337b5eae682e375c53a326724ba912631d1fbeac510eb5e80b84256403cc4cd"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/28/declared_id"
+      }
+    },
+    {
+      "id": "provider:OpenAI",
+      "module": "packages/ai/src/providers/openai.ts",
+      "sha256": "04d4074840d1f381a14858cf53b25242534cd873b78f59c814fa58930f2e305b",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/29",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-moonshot-openai-config/reference1.json",
+        "sha256": "f337b5eae682e375c53a326724ba912631d1fbeac510eb5e80b84256403cc4cd"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/29/declared_id"
+      }
+    },
+    {
+      "id": "provider:OpenAICompatible",
+      "module": "packages/ai/src/providers/openai-compatible.ts",
+      "sha256": "035d2a12f88d83f99fc9f48e57c4dc686d4309b70fef58cb957b7c73b8e1e61f",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/30",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-compatible-config/reference1.json",
+        "sha256": "5bf9b42e435cc0310f623b748a110ff38bc67e4e71b4357f9edcd2e72e628417"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/30/declared_id"
+      }
+    },
+    {
+      "id": "provider:OpenAICompatibleResponses",
+      "module": "packages/ai/src/providers/openai-compatible-responses.ts",
+      "sha256": "d6bf073c9be60ec5f468b0633c3cb32ac95747a0ff4b9740e52ca5a4c46bc71a",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/31",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-compatible-config/reference1.json",
+        "sha256": "5bf9b42e435cc0310f623b748a110ff38bc67e4e71b4357f9edcd2e72e628417"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/31/declared_id"
+      }
+    },
+    {
+      "id": "provider:OpenCodeZen",
+      "module": "packages/ai/src/providers/opencode-zen.ts",
+      "sha256": "34f3e60ce91b39f227bcaa6deb436f4e41145a9fcf80d2862e026ee1a0e71050",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/32",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-zen-openrouter-config/reference1.json",
+        "sha256": "3cde2b4104ecf3cb18ebe48c8bb0cb5606cfa7983ab9b0f86e165193f07e45db"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/32/declared_id"
+      }
+    },
+    {
+      "id": "provider:OpenRouter",
+      "module": "packages/ai/src/providers/openrouter.ts",
+      "sha256": "2fd116a68efe4561c16bba9095361c702f201de5a0e06fc8413c8e439ddd3906",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/33",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-zen-openrouter-config/reference1.json",
+        "sha256": "3cde2b4104ecf3cb18ebe48c8bb0cb5606cfa7983ab9b0f86e165193f07e45db"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/33/declared_id"
+      }
+    },
+    {
+      "id": "provider:Replicate",
+      "module": "packages/ai/src/providers/replicate.ts",
+      "sha256": "49be82a6f59647af6e80b4955e3abbf4c2c2d2eef3333cc68d522a4f4b7a1a1f",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/34",
+        "auth_facets": [
+          "/profiles/0/auth",
+          "/profiles/0/normalization_timing"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-replicate-runway-stability-config/reference1.json",
+        "sha256": "e5a83527a9926f1d4096d3c1a9cb5bf74a49466d00bad68e4df20fc844c8e6b8"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/34/declared_id"
+      }
+    },
+    {
+      "id": "provider:Runway",
+      "module": "packages/ai/src/providers/runway.ts",
+      "sha256": "bb117c0bd943098c31023160ad3297d435884235274ceeab05ce375ba7591d66",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/35",
+        "auth_facets": [
+          "/profiles/1/auth",
+          "/profiles/1/normalization_timing"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-replicate-runway-stability-config/reference1.json",
+        "sha256": "e5a83527a9926f1d4096d3c1a9cb5bf74a49466d00bad68e4df20fc844c8e6b8"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/35/declared_id"
+      }
+    },
+    {
+      "id": "provider:Stability",
+      "module": "packages/ai/src/providers/stability.ts",
+      "sha256": "766f7e2626e70404b693f247c4b4ddb2f7ae8147752f8a58904fa676eed8094a",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/36",
+        "auth_facets": [
+          "/profiles/2/auth",
+          "/profiles/2/normalization_timing"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-replicate-runway-stability-config/reference1.json",
+        "sha256": "e5a83527a9926f1d4096d3c1a9cb5bf74a49466d00bad68e4df20fc844c8e6b8"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/36/declared_id"
+      }
+    },
+    {
+      "id": "provider:TogetherAI",
+      "module": "packages/ai/src/providers/togetherai.ts",
+      "sha256": "aa932e9787fdc1479b9f079ef50912f55aa53183957eb1c0b0d6cd1ebb8d15e2",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/37",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-together-typesafe-vercel-config/reference1.json",
+        "sha256": "1f5cf33873fc15d02c60d2d914342c63ccbdcdf9d8b9f4f7ec8bd656e5ce5f19"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/37/declared_id"
+      }
+    },
+    {
+      "id": "provider:TypeSafeAI",
+      "module": "packages/ai/src/providers/typesafe-ai.ts",
+      "sha256": "c326e5cd53734b8f7605d8f941280887963ead778d610fe12aa111fc02e1a15b",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/38",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-together-typesafe-vercel-config/reference1.json",
+        "sha256": "1f5cf33873fc15d02c60d2d914342c63ccbdcdf9d8b9f4f7ec8bd656e5ce5f19"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/38/declared_id"
+      }
+    },
+    {
+      "id": "provider:VercelAIGateway",
+      "module": "packages/ai/src/providers/vercel-ai-gateway.ts",
+      "sha256": "167d0e25dc10f7562cfde99f4042b8e57467fe05b19dadfb7a32463b753fbc7a",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/39",
+        "auth_facets": [
+          "/profiles/2/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-together-typesafe-vercel-config/reference1.json",
+        "sha256": "1f5cf33873fc15d02c60d2d914342c63ccbdcdf9d8b9f4f7ec8bd656e5ce5f19"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/39/declared_id"
+      }
+    },
+    {
+      "id": "provider:XAI",
+      "module": "packages/ai/src/providers/xai.ts",
+      "sha256": "97298d0b1ababd974fd7b352a4b8e4cb152e9f34c6e2fd67677102aaab55ba41",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/40",
+        "auth_facets": [
+          "/profiles/0/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-xai-zai-config/reference3.json",
+        "sha256": "078be68e695343d91063b0dc4b6a4d7241ff88b3eb9e24e9c992220cb981ea22"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/40/declared_id"
+      }
+    },
+    {
+      "id": "provider:ZAI",
+      "module": "packages/ai/src/providers/zai.ts",
+      "sha256": "e641ac645f0ace2af119051dbb4b103396a877ee626152b10d27d63c305fce8e",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/41",
+        "auth_facets": [
+          "/profiles/1/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-xai-zai-config/reference3.json",
+        "sha256": "078be68e695343d91063b0dc4b6a4d7241ff88b3eb9e24e9c992220cb981ea22"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/41/declared_id"
+      }
+    },
+    {
+      "id": "provider:ZAICodingPlan",
+      "module": "packages/ai/src/providers/zai-coding-plan.ts",
+      "sha256": "315617d81178618f550e040dc1654d52627e9b64311b426ca9f80e8c58c85b1b",
+      "auth_helpers": [
+        "packages/ai/src/route/auth-options.ts"
+      ],
+      "accepted_profile": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/42",
+        "auth_facets": [
+          "/profiles/2/auth"
+        ]
+      },
+      "accepted_config_reference": {
+        "path": "specs/evidence/rust-m0r2-xai-zai-config/reference3.json",
+        "sha256": "078be68e695343d91063b0dc4b6a4d7241ff88b3eb9e24e9c992220cb981ea22"
+      },
+      "declared_id_authority": {
+        "artifact": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+        "pointer": "/provider_rows/42/declared_id"
+      }
+    }
+  ],
+  "paths": [
+    {
+      "key": "./providers",
+      "accepted_RC_row": 0,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/clauses3.json",
+        "pointer": "/barrels",
+        "clause_id": "BARREL:providers"
+      },
+      "source": {
+        "path": "packages/ai/src/providers.ts",
+        "sha256": "9b08078eb1ac2c122234c9d2baf5daa9a51b7016e5f187d860f2df7640b8ceb3"
+      }
+    },
+    {
+      "key": "./providers/alibaba",
+      "accepted_RC_row": 1,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/0",
+        "qualification": "specs/rust-m0r2-alibaba-config-coverage-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/alibaba.ts",
+        "sha256": "9b449d30c8a302ab3ebc287e2b7308fe7fb1f143e4fce49aebc2c8c5ead5e4c4"
+      }
+    },
+    {
+      "key": "./providers/alibaba/chat",
+      "accepted_RC_row": 2,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/alibaba/chat",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/0"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/alibaba/chat.ts",
+        "sha256": "afada4fa3f29347f0dc960a168f68ee00de360711f0c1841f72fcd7fc538d492"
+      }
+    },
+    {
+      "key": "./providers/alibaba/messages",
+      "accepted_RC_row": 3,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/alibaba/messages",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/0"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/alibaba/messages.ts",
+        "sha256": "fcd5f871b98e182b5eca0f1589386ac6c8ae28d65c901b7511069729cac964f3"
+      }
+    },
+    {
+      "key": "./providers/alibaba/responses",
+      "accepted_RC_row": 4,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/alibaba/responses",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/0"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/alibaba/responses.ts",
+        "sha256": "b5855eac47ac9f20fdc3e53be57fffec2426faa1283dd16d8c8b6bc0bddce32f"
+      }
+    },
+    {
+      "key": "./providers/amazon-bedrock",
+      "accepted_RC_row": 5,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/1",
+        "qualification": "specs/rust-m0r2-bedrock-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/amazon-bedrock.ts",
+        "sha256": "beb4d682a7c2a077048e8f9187719dfd0a4a8899923d5521e7e51851ea8e7439"
+      }
+    },
+    {
+      "key": "./providers/amazon-bedrock-mantle",
+      "accepted_RC_row": 6,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/2",
+        "qualification": "specs/rust-m0r2-mantle-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/amazon-bedrock-mantle.ts",
+        "sha256": "66bf0f0623056c1eb7793b3c9f4573d0d73b34f6081f1550cb59866da971ab42"
+      }
+    },
+    {
+      "key": "./providers/amazon-bedrock/mantle",
+      "accepted_RC_row": 7,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/amazon-bedrock/mantle",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/2"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/amazon-bedrock/mantle.ts",
+        "sha256": "fc9a2cabacfd70e9f52f564572020f8922a8e8e1a0eb95e6378204a92362c277"
+      }
+    },
+    {
+      "key": "./providers/amazon-bedrock/mantle/chat",
+      "accepted_RC_row": 8,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/amazon-bedrock/mantle/chat",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/2"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/amazon-bedrock/mantle/chat.ts",
+        "sha256": "eacfabf71069bcd624ec739e3863596ee1d86a2c2bec19087363cedd5226b979"
+      }
+    },
+    {
+      "key": "./providers/amazon-bedrock/mantle/responses",
+      "accepted_RC_row": 9,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/amazon-bedrock/mantle/responses",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/2"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/amazon-bedrock/mantle/responses.ts",
+        "sha256": "7862be0144db44c138120dd994cf050969a8873a6b254fbe34a72a4a85871779"
+      }
+    },
+    {
+      "key": "./providers/anthropic",
+      "accepted_RC_row": 10,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/3",
+        "qualification": "specs/rust-m0r2-anthropic-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/anthropic.ts",
+        "sha256": "9d028e767fa52e727f732c8e28f6a32d522079c86281b8319e472efc5d663ee1"
+      }
+    },
+    {
+      "key": "./providers/anthropic-compatible",
+      "accepted_RC_row": 11,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/4",
+        "qualification": "specs/rust-m0r2-anthropic-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/anthropic-compatible.ts",
+        "sha256": "686d87ab69ee148978be52334ff5fb9f0dac8772c31b9fbc34005136ff85ddbc"
+      }
+    },
+    {
+      "key": "./providers/assemblyai",
+      "accepted_RC_row": 12,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/5",
+        "qualification": "specs/rust-m0r2-assembly-azure-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/assemblyai.ts",
+        "sha256": "4c0afacbe4a38de29e3a496aefcd7eb69476815d2a65c987bc72f7a9e04d9b4e"
+      }
+    },
+    {
+      "key": "./providers/azure",
+      "accepted_RC_row": 13,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/6",
+        "qualification": "specs/rust-m0r2-assembly-azure-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/azure.ts",
+        "sha256": "7522aa4b2ee2b43b97b096f277357db55e8c31c462848bf0d234b5867749a0f0"
+      }
+    },
+    {
+      "key": "./providers/azure/chat",
+      "accepted_RC_row": 14,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/azure/chat",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/6"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/azure/chat.ts",
+        "sha256": "c76825f45cadfc4d4a9d771b68e97614f4dd3e8de0bc67d31288ff309cf06771"
+      }
+    },
+    {
+      "key": "./providers/azure/responses",
+      "accepted_RC_row": 15,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/azure/responses",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/6"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/azure/responses.ts",
+        "sha256": "fea09fea5da52a77a1e87ea02c444d1b638a23a33915c2492cb00cc18db35a53"
+      }
+    },
+    {
+      "key": "./providers/baseten",
+      "accepted_RC_row": 16,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/7",
+        "qualification": "specs/rust-m0r2-baseten-bfl-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/baseten.ts",
+        "sha256": "69e236f7f95770b8d72beae84bd6fabdeb0d49aca860715fb981d50fa28ef299"
+      }
+    },
+    {
+      "key": "./providers/black-forest-labs",
+      "accepted_RC_row": 17,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/8",
+        "qualification": "specs/rust-m0r2-baseten-bfl-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/black-forest-labs.ts",
+        "sha256": "400b43e95dc7b46b3936de150b436043514a5657f95520d1d163e0c92f55bebd"
+      }
+    },
+    {
+      "key": "./providers/cartesia",
+      "accepted_RC_row": 18,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/9",
+        "qualification": "specs/rust-m0r2-cartesia-cerebras-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/cartesia.ts",
+        "sha256": "5ff69cd16a927de2d60ba58dc445e938c55076f4acf2d77889189e7c60649289"
+      }
+    },
+    {
+      "key": "./providers/cerebras",
+      "accepted_RC_row": 19,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/10",
+        "qualification": "specs/rust-m0r2-cartesia-cerebras-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/cerebras.ts",
+        "sha256": "d67185bbc7bc1f39121a32972254be97bcc68e358258d2ab4590bf9d6d4c0ff2"
+      }
+    },
+    {
+      "key": "./providers/cloudflare-ai-gateway",
+      "accepted_RC_row": 20,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/11",
+        "qualification": "specs/rust-m0r2-cloudflare-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/cloudflare-ai-gateway.ts",
+        "sha256": "e534404fc4a31cecd95f141e51a353dda3e647bf7a5dab2320e16165d21500b3"
+      }
+    },
+    {
+      "key": "./providers/cloudflare-workers-ai",
+      "accepted_RC_row": 21,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/12",
+        "qualification": "specs/rust-m0r2-cloudflare-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/cloudflare-workers-ai.ts",
+        "sha256": "fb95efa16ddc6443a687f02ac87f94c0f3f3da2029d64b13bf4e151a3826bdd0"
+      }
+    },
+    {
+      "key": "./providers/deepgram",
+      "accepted_RC_row": 22,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/15",
+        "qualification": "specs/rust-m0r2-deepgram-eleven-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/deepgram.ts",
+        "sha256": "a1ffd76702b1aee39b701698fcb4f5112b956b8d9f7ce293007ad7da472b38b2"
+      }
+    },
+    {
+      "key": "./providers/deepinfra",
+      "accepted_RC_row": 23,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/13",
+        "qualification": "specs/rust-m0r2-deep-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/deepinfra.ts",
+        "sha256": "ec35f8aacdfeb629ad4eaac1580eb7c46c72b0666b1d6cf9933abd9b917b484c"
+      }
+    },
+    {
+      "key": "./providers/deepseek",
+      "accepted_RC_row": 24,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/14",
+        "qualification": "specs/rust-m0r2-deep-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/deepseek.ts",
+        "sha256": "8b09f98bef92a1813dbd6cb1b40eabba24014803c61807a7b8d15e46ab956767"
+      }
+    },
+    {
+      "key": "./providers/elevenlabs",
+      "accepted_RC_row": 25,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/16",
+        "qualification": "specs/rust-m0r2-deepgram-eleven-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/elevenlabs.ts",
+        "sha256": "0d3d234cf45fb5c83ea3231339ecaf3958bbdc9b80066b8630467bb7785346ed"
+      }
+    },
+    {
+      "key": "./providers/fal",
+      "accepted_RC_row": 26,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/17",
+        "qualification": "specs/rust-m0r2-fal-fireworks-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/fal.ts",
+        "sha256": "ad2f95ce4b71b9d645af67af5c3f9348c19f7fff92b25164b8d89679fc1e28b4"
+      }
+    },
+    {
+      "key": "./providers/fireworks",
+      "accepted_RC_row": 27,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/18",
+        "qualification": "specs/rust-m0r2-fal-fireworks-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/fireworks.ts",
+        "sha256": "777548303be8ac94a8202ebf88d1d87644e66f868b3d5fdf8890b0c830da08be"
+      }
+    },
+    {
+      "key": "./providers/google",
+      "accepted_RC_row": 28,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/19",
+        "qualification": "specs/rust-m0r2-google-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/google.ts",
+        "sha256": "86856bada2afc48cd1b6fce708f79214d4ec4c4b81d81d4c18f25081647008fd"
+      }
+    },
+    {
+      "key": "./providers/google-vertex",
+      "accepted_RC_row": 29,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/20",
+        "qualification": "specs/rust-m0r2-google-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/google-vertex.ts",
+        "sha256": "c537b34106d8d7498bbd3ccf18fa66a689ca2668586e03915befd8ebd2a5c533"
+      }
+    },
+    {
+      "key": "./providers/google-vertex-chat",
+      "accepted_RC_row": 30,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/21",
+        "qualification": "specs/rust-m0r2-vertex-children-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/google-vertex-chat.ts",
+        "sha256": "fb06f818172b014c1b6062a70a886ba58287b532dae69df1270512f8d913f225"
+      }
+    },
+    {
+      "key": "./providers/google-vertex-messages",
+      "accepted_RC_row": 31,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/22",
+        "qualification": "specs/rust-m0r2-vertex-children-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/google-vertex-messages.ts",
+        "sha256": "0279dad72dac213d4951c14a01d3b8f33c9dc343a9bc91c6a84eccfa940e974f"
+      }
+    },
+    {
+      "key": "./providers/google-vertex-responses",
+      "accepted_RC_row": 32,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/23",
+        "qualification": "specs/rust-m0r2-vertex-children-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/google-vertex-responses.ts",
+        "sha256": "ff9e8fd3c18930dc884cbefa214f6624d43a4af5e1137b28a986b1b65dacb5db"
+      }
+    },
+    {
+      "key": "./providers/google-vertex-shared",
+      "accepted_RC_row": 33,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/clauses3.json",
+        "clause_id": "HELPER:google-vertex-shared"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/google-vertex-shared.ts",
+        "sha256": "45271b9fb0f73c34d552a7d98b0aabef8d4fd57fd4058499f78f6e4a2608ba1f"
+      }
+    },
+    {
+      "key": "./providers/google-vertex/chat",
+      "accepted_RC_row": 34,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/google-vertex/chat",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/21"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/google-vertex/chat.ts",
+        "sha256": "7937a212317655ee0214b8b0b49607b9d108b158e3136549f5ccecc9ed653096"
+      }
+    },
+    {
+      "key": "./providers/google-vertex/gemini",
+      "accepted_RC_row": 35,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/google-vertex/gemini",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/20"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/google-vertex/gemini.ts",
+        "sha256": "69c5962850d5db81a3b8e9d6dbd8956cad9346dcebff0f3147a7cc088cd1e8ac"
+      }
+    },
+    {
+      "key": "./providers/google-vertex/messages",
+      "accepted_RC_row": 36,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/google-vertex/messages",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/22"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/google-vertex/messages.ts",
+        "sha256": "37f358afca223a55ab0549cd9b407466e02d8e8048b2cb4f41b49455c3ce9a17"
+      }
+    },
+    {
+      "key": "./providers/google-vertex/responses",
+      "accepted_RC_row": 37,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/google-vertex/responses",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/23"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/google-vertex/responses.ts",
+        "sha256": "038dc9dcb98d5a747c9c6723884fa03b6ea71182ecf0d41a3bd74a0432e6411d"
+      }
+    },
+    {
+      "key": "./providers/groq",
+      "accepted_RC_row": 38,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/24",
+        "qualification": "specs/rust-m0r2-groq-meta-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/groq.ts",
+        "sha256": "d39c700c47b094fe6393dbd01449c61d8d732c7ddf5447abb21f24b52eab93ee"
+      }
+    },
+    {
+      "key": "./providers/index",
+      "accepted_RC_row": 39,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/clauses3.json",
+        "pointer": "/barrels",
+        "clause_id": "BARREL:providers"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/index.ts",
+        "sha256": "32904760350bc2883588613c451dd13a3a12a31ff5be49c2b8cd19f745109b2e"
+      }
+    },
+    {
+      "key": "./providers/meta",
+      "accepted_RC_row": 40,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/25",
+        "qualification": "specs/rust-m0r2-groq-meta-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/meta.ts",
+        "sha256": "092fc5fa43cb8ec202b8aa9fbeea2814f57f1aa794cae29c3be3a66f5ebd5268"
+      }
+    },
+    {
+      "key": "./providers/meta/chat",
+      "accepted_RC_row": 41,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/meta/chat",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/25"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/meta/chat.ts",
+        "sha256": "8d4462697645441dbc88d97190127424a79cff295f2190103f85d5949bb33e53"
+      }
+    },
+    {
+      "key": "./providers/meta/messages",
+      "accepted_RC_row": 42,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/meta/messages",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/25"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/meta/messages.ts",
+        "sha256": "5de1fabe02cf7b7dd453b2432198506e554f99dfa42e389f1724cb2e3ed3ed28"
+      }
+    },
+    {
+      "key": "./providers/meta/responses",
+      "accepted_RC_row": 43,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/meta/responses",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/25"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/meta/responses.ts",
+        "sha256": "0073e913ba20e8c0e759142e842ada4c343e92e50f9f9b69b01a805d92d98c65"
+      }
+    },
+    {
+      "key": "./providers/minimax",
+      "accepted_RC_row": 44,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/26",
+        "qualification": "specs/rust-m0r2-minimax-mistral-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/minimax.ts",
+        "sha256": "5ac1a971bfc0f6798b129f857614da3ad7eed25aa11af4541a4b7cf0131fa43b"
+      }
+    },
+    {
+      "key": "./providers/minimax/chat",
+      "accepted_RC_row": 45,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/minimax/chat",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/26"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/minimax/chat.ts",
+        "sha256": "af4dbf75e911063841dfd4d0e6932980caf5364234edc8409815beef85bf7186"
+      }
+    },
+    {
+      "key": "./providers/minimax/messages",
+      "accepted_RC_row": 46,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/minimax/messages",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/26"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/minimax/messages.ts",
+        "sha256": "59a5345976656dc2b41d4d8c6aa956d1be42e7e56ac76bab5c84fa649738b3a9"
+      }
+    },
+    {
+      "key": "./providers/minimax/responses",
+      "accepted_RC_row": 47,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/minimax/responses",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/26"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/minimax/responses.ts",
+        "sha256": "45fa0c51a037f7b7c9b1b72a4a3cc6ccbeca215a0dbbad11bf58e0669c5d290b"
+      }
+    },
+    {
+      "key": "./providers/mistral",
+      "accepted_RC_row": 48,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/27",
+        "qualification": "specs/rust-m0r2-minimax-mistral-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/mistral.ts",
+        "sha256": "d47053c455b10e8bac5ffebe831c114280de9be17e9397712c39f4d3d59b5865"
+      }
+    },
+    {
+      "key": "./providers/moonshot",
+      "accepted_RC_row": 49,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/28",
+        "qualification": "specs/rust-m0r2-moonshot-openai-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/moonshot.ts",
+        "sha256": "13494fcd5dccbd194b1cd928f3169a84a689f3b22d49c980e7ea7262ea5753d5"
+      }
+    },
+    {
+      "key": "./providers/moonshot/chat",
+      "accepted_RC_row": 50,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/moonshot/chat",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/28"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/moonshot/chat.ts",
+        "sha256": "8d4d5ee06063521a15aa2a7d1e2842912aaa26207594d539c1c5ec7653e9206f"
+      }
+    },
+    {
+      "key": "./providers/moonshot/messages",
+      "accepted_RC_row": 51,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/moonshot/messages",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/28"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/moonshot/messages.ts",
+        "sha256": "884c49a39f561ff1a0122011c7eef3095449e0b1f8c24a5c1a1125f0e7ebf6aa"
+      }
+    },
+    {
+      "key": "./providers/moonshot/responses",
+      "accepted_RC_row": 52,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/moonshot/responses",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/28"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/moonshot/responses.ts",
+        "sha256": "583a002dc9407093055d6fe953c5e6faef5050c2d0a7a4692570c8c61655bb3d"
+      }
+    },
+    {
+      "key": "./providers/open-responses-options",
+      "accepted_RC_row": 53,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/clauses3.json",
+        "clause_id": "HELPER:open-responses-options"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/open-responses-options.ts",
+        "sha256": "8c70faa34209379f600e8f13f5195958009f66e96493d79e9912dc0d2e3a5f70"
+      }
+    },
+    {
+      "key": "./providers/openai",
+      "accepted_RC_row": 54,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/29",
+        "qualification": "specs/rust-m0r2-moonshot-openai-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/openai.ts",
+        "sha256": "04d4074840d1f381a14858cf53b25242534cd873b78f59c814fa58930f2e305b"
+      }
+    },
+    {
+      "key": "./providers/openai-compatible",
+      "accepted_RC_row": 55,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/30",
+        "qualification": "specs/rust-m0r2-compatible-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/openai-compatible.ts",
+        "sha256": "035d2a12f88d83f99fc9f48e57c4dc686d4309b70fef58cb957b7c73b8e1e61f"
+      }
+    },
+    {
+      "key": "./providers/openai-compatible-responses",
+      "accepted_RC_row": 56,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/31",
+        "qualification": "specs/rust-m0r2-compatible-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/openai-compatible-responses.ts",
+        "sha256": "d6bf073c9be60ec5f468b0633c3cb32ac95747a0ff4b9740e52ca5a4c46bc71a"
+      }
+    },
+    {
+      "key": "./providers/openai-compatible/responses",
+      "accepted_RC_row": 57,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/openai-compatible/responses",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/31"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/openai-compatible/responses.ts",
+        "sha256": "d62c6e8735c6f9273e1760c46a30523b9838d92e8682f9e7e68048deff4e56df"
+      }
+    },
+    {
+      "key": "./providers/openai-options",
+      "accepted_RC_row": 58,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/clauses3.json",
+        "clause_id": "HELPER:openai-options"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/openai-options.ts",
+        "sha256": "f68dc6ab6fcfe58911fd3d53a84dc020dad4bcd5710ce70061ddfcc005dc707c"
+      }
+    },
+    {
+      "key": "./providers/openai/chat",
+      "accepted_RC_row": 59,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/openai/chat",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/29"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/openai/chat.ts",
+        "sha256": "fb3978e4277b1ad4eb82ab6e484d99a7794d657faaf775d6179d1b652d2bdc08"
+      }
+    },
+    {
+      "key": "./providers/openai/responses",
+      "accepted_RC_row": 60,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/openai/responses",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/29"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/openai/responses.ts",
+        "sha256": "5b1484442086e4c29277457d4f9c0f5b47c9588d2a1e24a8f1e0af72c64219b8"
+      }
+    },
+    {
+      "key": "./providers/opencode-zen",
+      "accepted_RC_row": 61,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/32",
+        "qualification": "specs/rust-m0r2-zen-openrouter-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/opencode-zen.ts",
+        "sha256": "34f3e60ce91b39f227bcaa6deb436f4e41145a9fcf80d2862e026ee1a0e71050"
+      }
+    },
+    {
+      "key": "./providers/openrouter",
+      "accepted_RC_row": 62,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/33",
+        "qualification": "specs/rust-m0r2-zen-openrouter-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/openrouter.ts",
+        "sha256": "2fd116a68efe4561c16bba9095361c702f201de5a0e06fc8413c8e439ddd3906"
+      }
+    },
+    {
+      "key": "./providers/replicate",
+      "accepted_RC_row": 63,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/34",
+        "qualification": "specs/rust-m0r2-replicate-runway-stability-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/replicate.ts",
+        "sha256": "49be82a6f59647af6e80b4955e3abbf4c2c2d2eef3333cc68d522a4f4b7a1a1f"
+      }
+    },
+    {
+      "key": "./providers/runway",
+      "accepted_RC_row": 64,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/35",
+        "qualification": "specs/rust-m0r2-replicate-runway-stability-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/runway.ts",
+        "sha256": "bb117c0bd943098c31023160ad3297d435884235274ceeab05ce375ba7591d66"
+      }
+    },
+    {
+      "key": "./providers/stability",
+      "accepted_RC_row": 65,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/36",
+        "qualification": "specs/rust-m0r2-replicate-runway-stability-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/stability.ts",
+        "sha256": "766f7e2626e70404b693f247c4b4ddb2f7ae8147752f8a58904fa676eed8094a"
+      }
+    },
+    {
+      "key": "./providers/togetherai",
+      "accepted_RC_row": 66,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/37",
+        "qualification": "specs/rust-m0r2-together-typesafe-vercel-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/togetherai.ts",
+        "sha256": "aa932e9787fdc1479b9f079ef50912f55aa53183957eb1c0b0d6cd1ebb8d15e2"
+      }
+    },
+    {
+      "key": "./providers/typesafe-ai",
+      "accepted_RC_row": 67,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/38",
+        "qualification": "specs/rust-m0r2-together-typesafe-vercel-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/typesafe-ai.ts",
+        "sha256": "c326e5cd53734b8f7605d8f941280887963ead778d610fe12aa111fc02e1a15b"
+      }
+    },
+    {
+      "key": "./providers/vercel-ai-gateway",
+      "accepted_RC_row": 68,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/39",
+        "qualification": "specs/rust-m0r2-together-typesafe-vercel-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/vercel-ai-gateway.ts",
+        "sha256": "167d0e25dc10f7562cfde99f4042b8e57467fe05b19dadfb7a32463b753fbc7a"
+      }
+    },
+    {
+      "key": "./providers/xai",
+      "accepted_RC_row": 69,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/40",
+        "qualification": "specs/rust-m0r2-xai-zai-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/xai.ts",
+        "sha256": "97298d0b1ababd974fd7b352a4b8e4cb152e9f34c6e2fd67677102aaab55ba41"
+      }
+    },
+    {
+      "key": "./providers/zai",
+      "accepted_RC_row": 70,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/41",
+        "qualification": "specs/rust-m0r2-xai-zai-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/zai.ts",
+        "sha256": "e641ac645f0ace2af119051dbb4b103396a877ee626152b10d27d63c305fce8e"
+      }
+    },
+    {
+      "key": "./providers/zai-coding-plan",
+      "accepted_RC_row": 71,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+        "pointer": "/rows/42",
+        "qualification": "specs/rust-m0r2-xai-zai-config-qualification.json"
+      },
+      "source": {
+        "path": "packages/ai/src/providers/zai-coding-plan.ts",
+        "sha256": "315617d81178618f550e040dc1654d52627e9b64311b426ca9f80e8c58c85b1b"
+      }
+    },
+    {
+      "key": "./providers/zai-coding-plan/chat",
+      "accepted_RC_row": 72,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/zai-coding-plan/chat",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/42"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/zai-coding-plan/chat.ts",
+        "sha256": "100058ee3b7f19d0e4f45cdcd6f3541f7b3df217f2181aa30be53e0924a3d98f"
+      }
+    },
+    {
+      "key": "./providers/zai-coding-plan/messages",
+      "accepted_RC_row": 73,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/zai-coding-plan/messages",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/42"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/zai-coding-plan/messages.ts",
+        "sha256": "8fd6c1132a84a5f7d5385672bcb5ea76a8219d77ab47222d26d95e91cf869fe7"
+      }
+    },
+    {
+      "key": "./providers/zai-coding-plan/responses",
+      "accepted_RC_row": 74,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/zai-coding-plan/responses",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/42"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/zai-coding-plan/responses.ts",
+        "sha256": "929c5c286b9e33b19f999ac9437714594ab85d933e6a694f2992c727b0c2868e"
+      }
+    },
+    {
+      "key": "./providers/zai/chat",
+      "accepted_RC_row": 75,
+      "accepted_proof": {
+        "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/wrapper-clauses3.json",
+        "clause_id": "WRAPPER:./providers/zai/chat",
+        "owner_profile": {
+          "artifact": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+          "pointer": "/rows/41"
+        }
+      },
+      "source": {
+        "path": "packages/ai/src/providers/zai/chat.ts",
+        "sha256": "b02ea5833ff11ae72a855f74891812a9ac572b0dd03a4823024a1f94003dc7d3"
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "AUTH-GOOGLE",
+      "RC_pointer": "/rows/0",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/0"
+    },
+    {
+      "id": "AUTH-AWS",
+      "RC_pointer": "/rows/1",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/1"
+    },
+    {
+      "id": "NATIVE-BUILTINS",
+      "RC_pointer": "/rows/2",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/2"
+    },
+    {
+      "id": "NATIVE-NORMALIZE",
+      "RC_pointer": "/rows/3",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/3"
+    },
+    {
+      "id": "NATIVE-RESOLVE",
+      "RC_pointer": "/rows/4",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/4"
+    },
+    {
+      "id": "NATIVE-CACHE",
+      "RC_pointer": "/rows/5",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/5"
+    },
+    {
+      "id": "SDK-FACTORY",
+      "RC_pointer": "/rows/6",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/6"
+    },
+    {
+      "id": "PROVIDER-SDK-CALLBACK",
+      "RC_pointer": "/rows/7",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/7"
+    },
+    {
+      "id": "PROVIDER-DEFERRED",
+      "RC_pointer": "/rows/8",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/8"
+    },
+    {
+      "id": "PROVIDER-AUTH-HELPERS",
+      "RC_pointer": "/rows/9",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/9"
+    },
+    {
+      "id": "PLUGIN-ENTRY",
+      "RC_pointer": "/rows/10",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/10"
+    },
+    {
+      "id": "PLUGIN-LOAD",
+      "RC_pointer": "/rows/11",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/11"
+    },
+    {
+      "id": "PLUGIN-DEFINITION",
+      "RC_pointer": "/rows/12",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/12"
+    },
+    {
+      "id": "PLUGIN-SOURCE",
+      "RC_pointer": "/rows/13",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/13"
+    },
+    {
+      "id": "RUNTIME-MAPPING",
+      "RC_pointer": "/rows/14",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/14"
+    },
+    {
+      "id": "RUNTIME-BUN",
+      "RC_pointer": "/rows/15",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/15"
+    },
+    {
+      "id": "RUNTIME-NODE",
+      "RC_pointer": "/rows/16",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/16"
+    },
+    {
+      "id": "RUNTIME-WORKERD",
+      "RC_pointer": "/rows/17",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/17"
+    },
+    {
+      "id": "SOURCE-BUN",
+      "RC_pointer": "/rows/18",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/18"
+    },
+    {
+      "id": "SOURCE-NODE",
+      "RC_pointer": "/rows/19",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/19"
+    },
+    {
+      "id": "SOURCE-PACKAGE",
+      "RC_pointer": "/rows/20",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/20"
+    },
+    {
+      "id": "SDK-MEMORY",
+      "RC_pointer": "/rows/21",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/21"
+    },
+    {
+      "id": "SDK-EFFECT",
+      "RC_pointer": "/rows/22",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/22"
+    },
+    {
+      "id": "SDK-PROMISE",
+      "RC_pointer": "/rows/23",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/23"
+    },
+    {
+      "id": "SDK-DISPATCH",
+      "RC_pointer": "/rows/24",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/24"
+    },
+    {
+      "id": "NPM-DEPENDENCIES",
+      "RC_pointer": "/rows/25",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/25"
+    },
+    {
+      "id": "PROMISE-ADAPTER-IMPORTS",
+      "RC_pointer": "/rows/26",
+      "accepted_loading_authority": "specs/evidence/rust-m0r1-provider-loading-boundaries/contracts2.json",
+      "pointer": "/boundaries/26"
+    }
+  ],
+  "plugins": [
+    {
+      "plugin_id": "opencode.provider.amazon.bedrock",
+      "registry_binding": "AmazonBedrockPlugin",
+      "source": "packages/core/src/plugin/provider/amazon-bedrock.ts",
+      "sha256": "fb9d88050b09757f9983264388dcc8f3e5330a880b85747345aa8009aaea4009",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.azure",
+      "registry_binding": "AzurePlugin",
+      "source": "packages/core/src/plugin/provider/azure.ts",
+      "sha256": "2a385af52d0f56b968f3880f2bd72cd13f21dde6c999590b9c534edee02fa459",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.cerebras",
+      "registry_binding": "CerebrasPlugin",
+      "source": "packages/core/src/plugin/provider/cerebras.ts",
+      "sha256": "246049fcf522df32eb8b0ad0db4e321a857da65f617b628d760ba50eb083695e",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.cloudflare.ai.gateway",
+      "registry_binding": "CloudflareAIGatewayPlugin",
+      "source": "packages/core/src/plugin/provider/cloudflare-ai-gateway.ts",
+      "sha256": "7608fc4212659ce50cf27b8ee36e895e664891dc95e29ed9a991a12cf38f0deb",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.cloudflare.workers.ai",
+      "registry_binding": "CloudflareWorkersAIPlugin",
+      "source": "packages/core/src/plugin/provider/cloudflare-workers-ai.ts",
+      "sha256": "a4e50011593673b3780d230b84da06c38f826eca3225faf8e4442466701d09e7",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.cohere",
+      "registry_binding": "CoherePlugin",
+      "source": "packages/core/src/plugin/provider/cohere.ts",
+      "sha256": "2cfc36a6310a9142003651a85d80aee05aafef86b2f0a87c0611fc45919c8af9",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.digitalocean",
+      "registry_binding": "DigitalOceanPlugin",
+      "source": "packages/core/src/plugin/provider/digitalocean.ts",
+      "sha256": "e4705bbc402d8adef07b1b5d58d8674f67c05a525e886d82cfb7c894e5372705",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.gateway",
+      "registry_binding": "GatewayPlugin",
+      "source": "packages/core/src/plugin/provider/gateway.ts",
+      "sha256": "eb63692e16b37e04ca9fb3927213fa02724742e10f9a10bc0aaed3aff456de2f",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.github.copilot",
+      "registry_binding": "GithubCopilotPlugin",
+      "source": "packages/core/src/plugin/provider/github-copilot.ts",
+      "sha256": "5eb98dbb8d45d7eff29c34a99f6a4c0d28a9da43d25a016f9936fa292e47fcc3",
+      "method_addition_note": "key removed, not added"
+    },
+    {
+      "plugin_id": "opencode.provider.gitlab",
+      "registry_binding": "GitLabPlugin",
+      "source": "packages/core/src/plugin/provider/gitlab.ts",
+      "sha256": "ca9bfd9b266f57f31759b3c5d75cb78f3dd7e14cf397f0450f3a421270e63c0c",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.google.vertex",
+      "registry_binding": "GoogleVertexPlugin",
+      "source": "packages/core/src/plugin/provider/google-vertex.ts",
+      "sha256": "78126d0fd955344edeb4dd4bc432ec846e8d3f39934cc8cfcd7be2f2403a55fc",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.kilo",
+      "registry_binding": "KiloPlugin",
+      "source": "packages/core/src/plugin/provider/kilo.ts",
+      "sha256": "5cf1a322a5d5499a67520513284453a7456d23057e67e8259053820753a1f90d",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.llmgateway",
+      "registry_binding": "LLMGatewayPlugin",
+      "source": "packages/core/src/plugin/provider/llmgateway.ts",
+      "sha256": "b46768d3fe5e1ead7f6c78f23257c048a3713c37e5b27e9babfb314b9dcd9e2d",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.lmstudio",
+      "registry_binding": "LMStudioPlugin",
+      "source": "packages/core/src/plugin/provider/lmstudio.ts",
+      "sha256": "c30f74763afd6fdcd2b5ab97e2c2328fab90c0d95273547ee4f5a1a4772358bc",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.modal",
+      "registry_binding": "ModalPlugin",
+      "source": "packages/core/src/plugin/provider/modal.ts",
+      "sha256": "d6a2079c7f031db7e59a328d6b1f85e19409e6af6e56d59c233b8178678bc459",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.nvidia",
+      "registry_binding": "NvidiaPlugin",
+      "source": "packages/core/src/plugin/provider/nvidia.ts",
+      "sha256": "a84e399046b004db9ec94066643dfc92f39457ae9fcc0bad4bb8a53786fa0f81",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.ollama",
+      "registry_binding": "OllamaPlugin",
+      "source": "packages/core/src/plugin/provider/ollama.ts",
+      "sha256": "1ea3a9ff4936fed6bd886ba0d3fffffb8f2b1d51d944ff086d4f2d6fef2b558b",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.opencode",
+      "registry_binding": "OpencodePlugin",
+      "source": "packages/core/src/plugin/provider/opencode.ts",
+      "sha256": "f9867552252b9569e05a43ff600c52c7130bd745312f714f9d1c82d88dc53a27",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.snowflake.cortex",
+      "registry_binding": "SnowflakeCortexPlugin",
+      "source": "packages/core/src/plugin/provider/snowflake-cortex.ts",
+      "sha256": "f13da5a7e55d7c9b4de5adf4404a69518d0b39e29a02af448e359ee400c6d060",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.openai",
+      "registry_binding": "OpenAIPlugin",
+      "source": "packages/core/src/plugin/provider/openai.ts",
+      "sha256": "6fd847cad685742859925cb7e564e8bd22c6ddfba14e1803ab70fbe68c7e818d",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.openrouter",
+      "registry_binding": "OpenRouterPlugin",
+      "source": "packages/core/src/plugin/provider/openrouter.ts",
+      "sha256": "0c9f17445d7d776a637e4e8330b9147600553de8ae207c9d4620dd62a10acda5",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.perplexity",
+      "registry_binding": "PerplexityPlugin",
+      "source": "packages/core/src/plugin/provider/perplexity.ts",
+      "sha256": "645e4afa57368e4dc4e75e0c491620e9d74f940e173922856d82b1c98642c697",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.poe",
+      "registry_binding": "PoePlugin",
+      "source": "packages/core/src/plugin/provider/poe.ts",
+      "sha256": "54773ca765882ee5eada84215a87ca71c94fb29ad32e27f7856b26e94521a40d",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.prompt-cache-key",
+      "registry_binding": "PromptCacheKeyPlugin",
+      "source": "packages/core/src/plugin/provider/prompt-cache-key.ts",
+      "sha256": "ea45bd7e4d77bc38c06111dfffd0212f5a74a2e31d22abda6f200784d05fb8be",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.sap.ai.core",
+      "registry_binding": "SapAICorePlugin",
+      "source": "packages/core/src/plugin/provider/sap-ai-core.ts",
+      "sha256": "f610e82c37b75ebb528bccc388d9842ccdbc9b1b5edad8bc693cf94f1e5af061",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.vercel",
+      "registry_binding": "VercelPlugin",
+      "source": "packages/core/src/plugin/provider/vercel.ts",
+      "sha256": "84c9f8d97dcd09c562f110881349f3286f5c2c7bfd2eb68cd5fce0f5a7aae0dd",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.venice",
+      "registry_binding": "VenicePlugin",
+      "source": "packages/core/src/plugin/provider/venice.ts",
+      "sha256": "e474a7cb799adccbc0dcc517f3dd254b06541cce7a072525a91586bc317e34a9",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.vllm",
+      "registry_binding": "VLLMPlugin",
+      "source": "packages/core/src/plugin/provider/vllm.ts",
+      "sha256": "cb3ed83a94bf9e085fac09ba5526035ecb7a48a1c65449cbbe9e51ced715a422",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.xai",
+      "registry_binding": "XAIPlugin",
+      "source": "packages/core/src/plugin/provider/xai.ts",
+      "sha256": "bf339489b1779abfb2671343f17317d78b5b43f04e52b2b0130e71146faf994d",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.zenmux",
+      "registry_binding": "ZenmuxPlugin",
+      "source": "packages/core/src/plugin/provider/zenmux.ts",
+      "sha256": "2e90104adb1036a314862beb78c404df330f16ef07b5fc4c67c8cd57c151c06b",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    },
+    {
+      "plugin_id": "opencode.provider.dynamic",
+      "registry_binding": "DynamicProviderPlugin",
+      "source": "packages/core/src/plugin/provider/dynamic.ts",
+      "sha256": "3042e3b62fb2ffded4f704ff390d47e75611c2c730b1fe596fb35e63929d535d",
+      "method_addition_note": "Additions distinguished from method removal and credential value type."
+    }
+  ],
+  "catalog_mapping_scope": "ModelsDev source nativePackage with bare provider npm/providerID; no modelID, per-model npm or Config setting overrides. HOSTS precedes PACKAGES, unknown mapping retains aisdk: external route. No Original module imports/evaluation.",
+  "coverage_limits": "Identity/applicability map, not a fresh auth semantic review of all accepted profile cases or observed runtime."
+}

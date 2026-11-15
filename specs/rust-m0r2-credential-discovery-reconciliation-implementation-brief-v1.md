@@ -1,0 +1,58 @@
+# Implementation brief v1 — discovery applicability
+
+Task `M0.32.r02.discovery-applicability`, D01–06, общий budget14.
+Один конечный source/applicability map и предметный residual; Production/tests NONE.
+До writers резервируется attempt. Не назначать43 одинаковых runs, не повышать r02
+только по количеству строк. Координатор владеет этим prefix в specs, matching
+evidence, собственной записью counter и одной atomic leaf-строкой.
+
+- **D01.** Разделить43 namespace/module profiles и38literal provider IDs: shared
+  Bedrock×2, Vertex×4, compatible×2. Отдельно76providerpaths,27loadingcontracts,
+  catalog223/filtered221 (исключены azure-cognitive-services и google-vertex-anthropic),
+  24из38ID в bundledcatalog/14вне его и31actual Core providerplugins. Catalog absence
+  не равна unavailable/import failure; Config IDs — открытый домен.
+- **D02.** Каждому43namespace дать отдельный join: accepted r01 authority, public
+  paths/aliases, literal ID, package-dependent Core mapping, catalog/config applicability,
+  discovery classes, credential sources/evidence/limits. Всем76paths/27boundaries —
+  disposition/owner. Переиспользовать RC profiles3/paths3/boundaries3 и принятые M0.31
+  inventories, не копировать accepted corpus.
+- **D03.** Различать группы: registered key/env +saved/absence; Config/catalog declaration,
+  env overrides/availability; configured/direct native explicit/fallback/no-auth;
+  Vertex express key/accessToken/custom-auth/ADC (root/children отдельно);
+  Bedrock bearer/static/provider/default IAM chain (Mantle отдельно);
+  plugin-specific OAuth/command/activation/local-no-key/ambient inputs.
+  Это coverage groups, не новые универсальные алгоритмы. Methods env/key/oauth/command;
+  stored values key/oauth. Публиковать точные provider-specific env sets; declarations
+  не connections. NativeAI fallback отдельно от Core active connection.
+- **D04.** Alibaba CD N01–05 reuse только registered env absence/presence/disappearance/
+  empty replacement/order. Generic accepted CLI store/list/switch N имеет собственную
+  применимость. Tests expectations не executed. Не объявлять observed Config bootstrap,
+  activation, ADC/IAM discovery по source или generic N.
+- **D05.** Каждый residual: точный вопрос, K/related N и его недостаточность, минимальное
+  наблюдение/owner. Отдельно actual Config/catalog registration/override→connections/
+  availability; ADC supplied/custom/absent/default initial discovery; IAM bearer/static/
+  provider/default-chain selection/failure. Сейчас не запускать. Сначала accepted matching N,
+  при необходимости отдельный settled isolated operation contract. Login/refresh/logout —
+  r03/r04; enumeration — r05; selected-model/errors — r06; signing/wire/media — M0.33/34;
+  external loading — его owner. Передача владельцу не закрывает пробел.
+- **D06.** Проверять scopes/pointers, не accepted boolean. Допустим verdict complete
+  source/applicability map + finite runtime residual, whole r02 unproved. Принять r02
+  можно лишь после разрешения обязательных residual. Parent/matrix counts,11guards,
+  histories/budgets неизменны. Никаких runtime/import/env/credential/network операций.
+
+Fresh public QA: только sanitized public map/summary/qualification и own atomic row;
+никаких private helper names/source locators. Reviewer получает BOTH briefs, полный
+source-map и diff. Coordinator checks independent QA и source review до acceptance.
+
+Technical inputs: `specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json#/provider_rows`;
+RC `profiles3.json`, `paths3.json`, `boundaries3.json`; loading `contracts2.json#/boundaries`.
+Pinned source: Core `plugin/models-dev.ts`, `config/plugin/provider.ts`, `provider.ts`,
+`plugin/provider.ts` registry и его31entry; schemas integration/credential; AI Vertex
+shared/Bedrock auth helpers. Baseline3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a.
+Accepted N: Alibaba credential-discovery qualification и generic auth-v15/exact switch-V.
+
+Public D04 clarification (analyst, same contract): accepted switch-V also proves
+partial owned Config/plugin bootstrap: published key/env/oauth/command methods and
+OWNED_AUTH_TOKEN env connection. Config used plugins only, no providers/env. This
+does not close provider-config ingestion, catalog bootstrap, empty-list Config
+override, activation or credential resolve. It narrows the residual, not the goal.

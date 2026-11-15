@@ -1,0 +1,130 @@
+{
+  "task": "M0.32.r02.discovery-applicability",
+  "groups": [
+    {
+      "id": "G1",
+      "subject": "Registered Integration key/env connections, saved credentials and absence",
+      "K": "Declared names, active connection selection and resolve are separate from integration registration. Methods env/key/oauth/command; stored values key/oauth.",
+      "N_reuse": [
+        "N-ALIBABA-ENV",
+        "N-CLI-SWITCH"
+      ],
+      "remaining": "New stored-order resolution/exhaustive absence claims are not established by a generic accepted boolean."
+    },
+    {
+      "id": "G2",
+      "subject": "Config/catalog method registration, env override and provider availability",
+      "K": "Catalog seed and explicit Config override are different sources; declaration does not imply a populated connection.",
+      "N_reuse": [
+        "N-OWNED-BOOT"
+      ],
+      "remaining": "GAP-CONFIG-CATALOG and GAP-ACTIVATION remain; owned-plugin bootstrap is narrower."
+    },
+    {
+      "id": "G3",
+      "subject": "Direct native configured auth, options and env fallback",
+      "K": "Public native key env names in profiles are declared fallback candidates; Core active credentials and native fallback are distinct. Explicit no-auth, where supported, is an auth strategy, not absence.",
+      "N_reuse": [],
+      "remaining": "GAP-DIRECT; no native token-resolution/request result promoted from source."
+    },
+    {
+      "id": "G4",
+      "subject": "Vertex root express key versus root/child custom auth, access token and ADC",
+      "K": "Root may select express API key; Chat/Messages/Responses use OAuth/custom/access-token/ADC, not express-key fallback. Conflicting option checks remain in accepted configuration authorities.",
+      "N_reuse": [],
+      "remaining": "GAP-ADC; project/location/credential-file variables are not key connections."
+    },
+    {
+      "id": "G5",
+      "subject": "Bedrock bearer versus static/default IAM credentials; Mantle separate",
+      "K": "Bearer candidate is AWS_BEARER_TOKEN_BEDROCK when mode permits; static credentials and default chain are separate. Native static credentials, lower-level Effect-valued source and legacy credentialProvider normalization are different APIs.",
+      "N_reuse": [],
+      "remaining": "GAP-IAM; mode sigv4 suppresses ambient bearer and does not accept explicit apiKey in native Config."
+    },
+    {
+      "id": "G6",
+      "subject": "Provider-plugin methods, ambient activation and local provider discovery",
+      "K": "31 registered built-in plugins are not all files, all catalog providers or arbitrary configured plugins. Additional OAuth/command declarations do not prove login or command execution.",
+      "N_reuse": [
+        "N-OWNED-BOOT"
+      ],
+      "remaining": "GAP-PLUGIN-BOOT, GAP-LOCAL and applicable GAP-EXTERNAL; callback effects not executed by this map."
+    }
+  ],
+  "common_cards": {
+    "CORE-REGISTRATION": "Catalog and Config identities own Integration registration. Catalog IDs can select a native package whose literal module ID differs. Seed env methods require nonempty raw catalog environment; three catalog substitutions and two provider-plugin overrides are separate stages. Explicit Config env replaces the list including []; omitted env preserves it. Config identity/package is an open domain. G6 on a namespace is conditional Core-registry context, not proof every built-in plugin applies to that module or any plugin ran. Replacement describes the Config transformer at its application point, not a claim it runs last over every provider-plugin override. Final composition/order remains part of GAP-CONFIG-CATALOG.",
+    "REGISTERED-ONLY": "Related common-service N never means every native module, catalog/plugin bootstrap or credential dependency was executed. Same literal ID cannot merge modules.",
+    "DECLARATION-ONLY": "All native_key_env_names and catalog env lists are source declarations/conditional fallback candidates, not discovered connections or resolved credentials. Empty native env list means no automatic native key env fallback, not no-auth.",
+    "PACKAGE-DEFAULTS": "Catalog default_package is the bare provider npm/providerID mapping without per-model npm, model IDs or Config overrides. Those later stages may select another API/package and belong to r05/r06. Unknown native mapping stays an external aisdk package. This is the seed before provider-plugin/config transforms, not the effective package after every stage.",
+    "PLUGIN-LIMIT": "Plugin direct ambient inputs list only module-level declared/direct reads; no claim that dependencies have no other ambient sources. New method kinds exclude removed methods. Arbitrary external plugins are open-domain and retain their own compatibility/lifecycle owner.",
+    "AVAILABILITY": "Provider availability depends on activation, connection presence, integration identity and connection-bound discovery state. Catalog absence is not an availability or auth-error observation. OAuth resolution belongs to execution, not presence metadata."
+  },
+  "special_declarations": {
+    "Vertex_catalog_key_declaration": [
+      "GOOGLE_VERTEX_API_KEY"
+    ],
+    "Bedrock_provider_plugin_key_declaration": [
+      "AWS_BEARER_TOKEN_BEDROCK"
+    ],
+    "Workers_catalog_key_declaration": [
+      "CLOUDFLARE_API_KEY",
+      "CLOUDFLARE_WORKERS_AI_TOKEN",
+      "CLOUDFLARE_API_TOKEN"
+    ],
+    "Azure_catalog_key_rule": "raw names ending _API_KEY, then AZURE_COGNITIVE_SERVICES_API_KEY",
+    "Snowflake_provider_plugin_key_declaration": [
+      "SNOWFLAKE_CORTEX_TOKEN",
+      "SNOWFLAKE_CORTEX_PAT"
+    ]
+  },
+  "accepted_N": [
+    {
+      "id": "N-ALIBABA-ENV",
+      "qualification": "specs/rust-m0r2-alibaba-credential-discovery-qualification.json",
+      "observations": "rust/e2e/tests/provider-discovery/results/attempt2/observations.json",
+      "scope": "Manually registered Alibaba Integration, synthetic env, no saved credentials: absent/present/disappeared/empty names/declared B,A order.",
+      "not_proven": [
+        "Config/catalog ingestion",
+        "stored SQL ordering",
+        "native Auth effect",
+        "provider availability",
+        "ADC/IAM",
+        "model request"
+      ],
+      "new_run": false
+    },
+    {
+      "id": "N-CLI-SWITCH",
+      "qualification": "specs/rust-m0r1-auth-route-switch-v-qualification.json",
+      "observations": "specs/evidence/rust-m0r1-option-auth-mcp/switch-v/observation-v1.json",
+      "scope": "Exact owned managed CLI auth switch; saved credential order/preservation and env connection retained in before/after response.",
+      "not_proven": [
+        "provider-config env replacement",
+        "all SQL tie cases",
+        "credential resolve",
+        "ADC/IAM",
+        "native package behavior"
+      ],
+      "new_run": false
+    },
+    {
+      "id": "N-OWNED-BOOT",
+      "qualification": "specs/rust-m0r1-auth-route-switch-v-qualification.json",
+      "observations": "specs/evidence/rust-m0r1-option-auth-mcp/switch-v/observation-v1.json",
+      "scope": "Owned Config file loads one auth fixture plugin; public Integration response exposes key/env/oauth/command methods and OWNED_AUTH_TOKEN env connection, before and after switch.",
+      "not_proven": [
+        "Config providers/env property ingestion",
+        "default catalog registration",
+        "empty Config env override",
+        "all built-in plugin initialization",
+        "provider activation",
+        "OAuth/command execution",
+        "credential resolve"
+      ],
+      "new_run": false
+    }
+  ],
+  "new_Original_runs": 0,
+  "source_expected_tests_are_not_executed": true,
+  "whole_r02_accepted": false
+}
