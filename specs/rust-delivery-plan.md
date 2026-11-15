@@ -1,5 +1,11 @@
 # Порядок завершения Rust migration
 
+**Текущий checkpoint:** приняты [source-профили XAI, ZAI и ZAICodingPlan](rust-m0r2-xai-zai-config-status.md):
+три независимых XZ01–06; точные API/options/media selectors/defaults и условные Core stages.
+Приняты43профиля из43 source inventory; это не приёмка всего r01/M0.32. M0 30/65; родители43/58/92; матрица968/1/969.
+Далее — сверка достаточности всего r01 и его оставшихся границ; предыдущие checkpoints ниже — история.
+
+
 **Текущий checkpoint:** приняты [source-профили TogetherAI, TypeSafeAI и VercelAIGateway](rust-m0r2-together-typesafe-vercel-config-status.md):
 три независимых TV01–06; Chat и два отдельных evaluation-контракта, HTTP/auth timing и границы Core.
 Приняты40профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
