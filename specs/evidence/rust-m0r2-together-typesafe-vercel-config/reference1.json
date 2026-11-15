@@ -1,0 +1,908 @@
+{
+  "tasks": {
+    "togetherai": "M0.32.r01.provider-togetherai.config-coverage",
+    "typesafe-ai": "M0.32.r01.provider-typesafe-ai.config-coverage",
+    "vercel-ai-gateway": "M0.32.r01.provider-vercel-ai-gateway.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-togetherai.config-coverage": 1,
+    "M0.32.r01.provider-typesafe-ai.config-coverage": 1,
+    "M0.32.r01.provider-vercel-ai-gateway.config-coverage": 1
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "credentials": {
+      "alternatives": [
+        {
+          "auth": "required Auth.Definition",
+          "apiKey": "optional never"
+        },
+        {
+          "apiKey": "optional string|Redacted<string>|Config<string|Redacted<string>>",
+          "auth": "optional never"
+        }
+      ],
+      "baseURL": "optional string",
+      "headers": "optional Record<string,string>",
+      "http": "optional HttpOptions.Input"
+    },
+    "Generation_HTTP": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointer": "/nested_public_shapes",
+      "scope": "HTTP all profiles; Generation only TogetherAI LanguageModelOptions, not evaluation defaults"
+    },
+    "OpenAI15": {
+      "path": "specs/evidence/rust-m0r2-mantle-config/reference1.json",
+      "sha256": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+      "pointer": "/groups/0/fields",
+      "scope": "OpenAIOptions/option_shapes only for TogetherAI; no Mantle endpoint/auth/default/compaction inheritance"
+    },
+    "conditional_Core": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+      "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+      "pointer": "/groups/6/claims",
+      "scope": "matching TogetherAI generic config/model/filter/credential/template source chain only; no media/evaluation wiring or actual loading"
+    },
+    "auth_common": {
+      "explicit_auth": "truthy explicit auth returned unchanged before apiKey path",
+      "fallback": "lazy option credential first; on credential failure, ordered config variable fallbacks; bearer afterward",
+      "empty_or_undefined_key": "missing credential allows fallback, including empty redacted/config result",
+      "scope": "definitions/order only; no actual Config/env/credentials loaded or header sent"
+    },
+    "evaluation_model_fields": {
+      "fields": [
+        "id",
+        "provider",
+        "route",
+        "http"
+      ],
+      "declaration": {
+        "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/13",
+        "id": "decl:ai:experimental/evaluation#EvaluationModel"
+      }
+    },
+    "SystemOne_input": {
+      "fields": [
+        "id",
+        "provider",
+        "providerMetadataKey",
+        "auth",
+        "baseURL",
+        "headers",
+        "http"
+      ],
+      "declaration": {
+        "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/38",
+        "id": "decl:ai:experimental/system-one#ModelInput"
+      }
+    },
+    "generic_evaluation_options": {
+      "fields": [],
+      "declaration": {
+        "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/24",
+        "id": "decl:ai:experimental/evaluation#EvaluationOptions"
+      }
+    },
+    "evaluation_common": {
+      "options": "generic EvaluationOptions is Record<string,unknown>, not an empty closed domain; own Vercel request option type below",
+      "HTTP_precedence": [
+        "model.http",
+        "request.http merges/overlays model HTTP in EvaluationClient",
+        "deployment Config.headers then merged HTTP headers",
+        "encoding/auth afterward"
+      ],
+      "HTTP_case": {
+        "model_HTTP": {
+          "body": {
+            "same": "model",
+            "nested": {
+              "m": 1
+            }
+          },
+          "headers": {
+            "same": "model",
+            "x-model": "m"
+          },
+          "query": {
+            "same": "model",
+            "m": "1"
+          }
+        },
+        "request_HTTP": {
+          "body": {
+            "same": "request",
+            "nested": {
+              "r": 1
+            }
+          },
+          "headers": {
+            "same": "request",
+            "x-request": "r"
+          },
+          "query": {
+            "same": "request",
+            "r": "1"
+          }
+        },
+        "deployment_headers": {
+          "same": "deployment",
+          "x-deploy": "d"
+        },
+        "expected_HTTP": {
+          "body": {
+            "same": "request",
+            "nested": {
+              "m": 1,
+              "r": 1
+            }
+          },
+          "headers": {
+            "same": "request",
+            "x-model": "m",
+            "x-request": "r"
+          },
+          "query": {
+            "same": "request",
+            "m": "1",
+            "r": "1"
+          }
+        },
+        "expected_headers_before_auth": {
+          "same": "request",
+          "x-deploy": "d",
+          "x-model": "m",
+          "x-request": "r"
+        }
+      },
+      "URL_rule": "remove exactly ONE trailing slash, append provider route suffix inside deferred evaluate; no model-construction LLM endpoint guard",
+      "ignored_Options_extras": [
+        "generation",
+        "providerOptions",
+        "provider",
+        "id",
+        "endpoint",
+        "protocol",
+        "route"
+      ],
+      "scope": "named Options only; request options are not Config defaults; all HTTP/body/URL cards are unexecuted source projections"
+    },
+    "K_source_contract": true,
+    "N_observed": false
+  },
+  "profiles": [
+    {
+      "profile": "togetherai",
+      "task": "M0.32.r01.provider-togetherai.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "TV01",
+        "TV02",
+        "TV03",
+        "TV04",
+        "TV05",
+        "TV06"
+      ],
+      "fields": {
+        "LanguageModelOptions": {
+          "fields": [
+            "auth",
+            "apiKey",
+            "baseURL",
+            "headers",
+            "http",
+            "generation",
+            "providerOptions"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1223",
+            "id": "decl:ai:providers/togetherai#LanguageModelOptions"
+          }
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls",
+            "contextManagement"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1224",
+            "id": "decl:ai:providers/togetherai#Settings"
+          }
+        },
+        "providerOptions": "shared.OpenAI15 exact optional/nested shapes and open keys"
+      },
+      "identity": {
+        "provider": "togetherai",
+        "providerMetadataKey": "togetherai",
+        "selectors": [
+          "model"
+        ],
+        "model_ids_unchanged": true,
+        "absent_surfaces": [
+          "Config type",
+          "media/evaluation selectors"
+        ],
+        "default_baseURL": "https://api.together.xyz/v1",
+        "raw_route": {
+          "exports": [
+            "route",
+            "routes=[route]"
+          ],
+          "route": "togetherai-chat",
+          "protocol": "openai-chat",
+          "provider": "togetherai",
+          "metadata": "togetherai",
+          "path": "/chat/completions",
+          "baseURL": "https://api.together.xyz/v1",
+          "auth": "Auth.none",
+          "providerOptions": {},
+          "compact": "absent"
+        },
+        "configured_compatibility": {
+          "maxTokensField": "max_tokens",
+          "supportsStore": false,
+          "supportsStrictMode": false
+        },
+        "no_factory_defaults": [
+          "GPT-5 option helper",
+          "store false option",
+          "include usage option",
+          "compaction"
+        ]
+      },
+      "input_defaults": {
+        "configure_input": "optional, {}",
+        "Config_credentials": "shared.credentials",
+        "LanguageModelOptions_nested": "shared.Generation_HTTP and shared.OpenAI15",
+        "Settings": "all optional declared apiKey/baseURL strings, headers string record/body unknown-value record, plus OpenAI15/open keys; no typed auth override"
+      },
+      "base_cases": [
+        {
+          "input": "omitted",
+          "baseURL": "https://api.together.xyz/v1"
+        },
+        {
+          "input": "https://fixture.example/v2",
+          "baseURL": "https://fixture.example/v2"
+        },
+        {
+          "input": "",
+          "configure": "factory created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "togetherai",
+            "message": "Route.model(togetherai-chat) requires an endpoint baseURL — configure it on the route first"
+          }
+        }
+      ],
+      "dispatch": {
+        "direct": "peel apiKey/auth/baseURL; all rest forwarded as Route.with patch before fixed endpoint/auth",
+        "direct_default_card": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "metadata": {
+                "source": "direct"
+              }
+            },
+            "http": {
+              "body": {
+                "source": "direct"
+              }
+            }
+          },
+          "expected_route_defaults": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "metadata": {
+                "source": "direct"
+              }
+            },
+            "http_body": {
+              "source": "direct"
+            }
+          }
+        },
+        "Settings_card": {
+          "input": {
+            "body": {
+              "source": "body"
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "source": "nested-http"
+              }
+            },
+            "providerOptions": {
+              "metadata": {
+                "source": "nested-options"
+              }
+            }
+          },
+          "expected_route_defaults": {
+            "generation": "undefined; nested Settings generation is not lifted",
+            "HTTP_body": {
+              "source": "body"
+            },
+            "providerOptions": {
+              "generation": {
+                "temperature": 0
+              },
+              "http": {
+                "body": {
+                  "source": "nested-http"
+                }
+              },
+              "providerOptions": {
+                "metadata": {
+                  "source": "nested-options"
+                }
+              }
+            }
+          }
+        },
+        "Settings_copy": "apiKey/baseURL/body/headers peeled; headers and body each shallow-copied if defined; only remaining entries become providerOptions; no deep-copy identity claim",
+        "direct_controls_card": {
+          "hypothetical_untyped_input": {
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "fixture-transport-definition",
+            "compact": "fixture-compaction-definition"
+          },
+          "expected": {
+            "facade_id": "togetherai",
+            "route_id": "fixture-route",
+            "model_provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint_baseURL": "https://api.together.xyz/v1",
+            "transport": "supplied definition",
+            "compact": "supplied definition",
+            "auth": "fixed explicit-auth or Together bearer strategy"
+          },
+          "limits": "undeclared direct extras, not a supported typed Config surface; protocol remains openai-chat"
+        },
+        "provider_only_metadata_card": {
+          "hypothetical_untyped_input": {
+            "provider": "fixture-provider"
+          },
+          "expected_model_provider": "fixture-provider",
+          "expected_metadata_key": "fixture-provider",
+          "facade_id": "togetherai"
+        },
+        "direct_header_card": {
+          "input": {
+            "headers": {
+              "same": "config",
+              "x-config": "c"
+            },
+            "http": {
+              "headers": {
+                "same": "http",
+                "x-http": "h"
+              }
+            }
+          },
+          "expected_route_default_HTTP_headers": {
+            "same": "config",
+            "x-config": "c",
+            "x-http": "h"
+          },
+          "reason": "Route defaults merge hoists Config headers after direct HTTP; unlike evaluation deployment-header layering"
+        },
+        "request_precedence": "route defaults then model defaults then request generation/options/HTTP; source chain only, request compilation and wire lowering downstream"
+      },
+      "auth": {
+        "fallbacks": [
+          "TOGETHER_API_KEY",
+          "TOGETHER_AI_API_KEY"
+        ],
+        "scope": "shared.auth_common; strategy constructed at configure, not loaded"
+      },
+      "Core": {
+        "global_alias": {
+          "@ai-sdk/togetherai": "@opencode/ai/providers/togetherai"
+        },
+        "built_in_loader": true,
+        "conditional_chain": "shared.conditional_Core",
+        "generic_non_AISDK_filter": [
+          "chunkTimeout",
+          "compaction",
+          "fetch",
+          "timeout",
+          "transport"
+        ],
+        "key_auth_predicate": "usesAPIKeyAuth recognizes native and legacy TogetherAI, independent from filtering/import sets",
+        "credential_projection": "applicable key->apiKey credential.key, non-key->apiKey credential.access; no discovery/loading",
+        "dedicated_plugin": "none registered for TogetherAI in ProviderPlugins",
+        "downstream": [
+          "credential/discovery/lifecycle",
+          "actual package loading/catalog/model selection",
+          "LLM body/schema/wire/tool/stream/cancel/usage behavior"
+        ]
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    },
+    {
+      "profile": "typesafe-ai",
+      "task": "M0.32.r01.provider-typesafe-ai.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "TV01",
+        "TV02",
+        "TV03",
+        "TV04",
+        "TV05",
+        "TV06"
+      ],
+      "fields": {
+        "Options": {
+          "fields": [
+            "auth",
+            "apiKey",
+            "baseURL",
+            "headers",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1231",
+            "id": "decl:ai:providers/typesafe-ai#Options"
+          },
+          "optional_input": true,
+          "defaults": {},
+          "types": "shared.credentials/Generation_HTTP HTTP only"
+        }
+      },
+      "identity": {
+        "provider": "typesafe-ai",
+        "route": "system-one",
+        "default_baseURL": "https://api.typesafe.ai/v1",
+        "selector": "experimental.evaluation",
+        "module_experimental": "provider.experimental alias",
+        "provider_export": "configure() default facade",
+        "model_ids_unchanged": true,
+        "absent_surfaces": [
+          "Config",
+          "Settings",
+          "LLM model/routes",
+          "media selectors"
+        ],
+        "captured_response_metadata_key": "typesafe"
+      },
+      "evaluation": {
+        "default_URL_projection": "https://api.typesafe.ai/v1/systemone",
+        "URL_cases": [
+          {
+            "input_baseURL": "https://fixture.example/v1/",
+            "expected_URL": "https://fixture.example/v1/systemone"
+          },
+          {
+            "input_baseURL": "https://fixture.example/v1//",
+            "expected_URL": "https://fixture.example/v1//systemone"
+          }
+        ],
+        "empty_base": "model construction retains empty base; URL creation deferred to evaluate, no LLM guard or actual URL error envelope asserted",
+        "request_options": "open record; not Config defaults",
+        "HTTP": "shared.evaluation_common",
+        "named_forwarding": [
+          "modelID argument",
+          "fixed provider typesafe-ai",
+          "captured metadata typesafe",
+          "baseURL ?? default",
+          "headers",
+          "auth strategy",
+          "normalized model HTTP"
+        ],
+        "normalization_timing": "selection captures base/auth/HTTP/headers; no credentials loaded",
+        "partial_body_card": {
+          "request_options": {
+            "marker": "option"
+          },
+          "merged_HTTP_body": {
+            "marker": "http",
+            "model": "attempt"
+          },
+          "request_model": "jev-fixture",
+          "request_state": "fixture-state",
+          "request_questions": {
+            "ok": {
+              "type": "boolean",
+              "instructions": "fixture-question"
+            }
+          },
+          "expected_preencoding": {
+            "marker": "http",
+            "model": "jev-fixture",
+            "state": "fixture-state",
+            "questions": {
+              "ok": {
+                "type": "noul",
+                "instructions": "fixture-question"
+              }
+            }
+          },
+          "scope": "partial source projection: options then HTTP recursive merge, then fixed fields and boolean type lowering; no Schema execution"
+        }
+      },
+      "auth": {
+        "fallbacks": [
+          "TYPESAFE_API_KEY"
+        ],
+        "strategy_timing": "selection",
+        "scope": "shared.auth_common"
+      },
+      "Core": {
+        "native_alias": "none named",
+        "built_in_loader": "none named",
+        "dedicated_plugin": "none registered",
+        "generic_loading": "@opencode/ai import fallback distinct from module.model LLM invocation; this facade has no model export",
+        "limits": "not an unavailable-import claim or automatic evaluation integration; actual loading/lifecycle unqualified"
+      },
+      "downstream": [
+        "evaluation question/request/response validation",
+        "actual URL creation/body encoding/auth/send/response decode",
+        "usage/rounding/metadata output runtime",
+        "credential/discovery/lifecycle/catalog/package loading and evaluation integration"
+      ],
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    },
+    {
+      "profile": "vercel-ai-gateway",
+      "task": "M0.32.r01.provider-vercel-ai-gateway.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "TV01",
+        "TV02",
+        "TV03",
+        "TV04",
+        "TV05",
+        "TV06"
+      ],
+      "fields": {
+        "Options": {
+          "fields": [
+            "auth",
+            "apiKey",
+            "baseURL",
+            "headers",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1237",
+            "id": "decl:ai:providers/vercel-ai-gateway#Options"
+          },
+          "optional_input": true,
+          "defaults": {},
+          "types": "shared.credentials/Generation_HTTP HTTP only"
+        },
+        "EvaluationOptions": {
+          "fields": [
+            "gateway"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1236",
+            "id": "decl:ai:providers/vercel-ai-gateway#EvaluationOptions"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "gateway": {
+              "optional": true,
+              "readonly": true,
+              "open_string_keys": true,
+              "zeroDataRetention": "optional boolean",
+              "only": "optional readonly string[]"
+            }
+          },
+          "stage": "request.options only, not Config defaults"
+        }
+      },
+      "identity": {
+        "provider": "vercel-ai-gateway",
+        "route": "vercel-evaluation",
+        "default_baseURL": "https://ai-gateway.vercel.sh/v1",
+        "selector": "experimental.evaluation",
+        "module_experimental": "provider.experimental alias",
+        "provider_export": "configure() default facade",
+        "model_ids_unchanged": true,
+        "absent_surfaces": [
+          "Config",
+          "Settings",
+          "LLM model/routes",
+          "media selectors"
+        ]
+      },
+      "evaluation": {
+        "default_URL_projection": "https://ai-gateway.vercel.sh/v1/evaluate",
+        "URL_cases": [
+          {
+            "input_baseURL": "https://fixture.example/v1/",
+            "expected_URL": "https://fixture.example/v1/evaluate"
+          },
+          {
+            "input_baseURL": "https://fixture.example/v1//",
+            "expected_URL": "https://fixture.example/v1//evaluate"
+          }
+        ],
+        "empty_base": "model construction retains empty base; URL creation deferred to evaluate, no LLM guard or actual URL error envelope asserted",
+        "request_options": "own EvaluationOptions, outer gateway domain plus open keys",
+        "HTTP": "shared.evaluation_common",
+        "normalization_timing": "selection normalizes/stores HTTP; inside deferred evaluate: URL construction, then body encoding, then auth construction/application, then send",
+        "named_Options_reads": [
+          "http at selection",
+          "baseURL/headers/auth input inside deferred evaluate"
+        ],
+        "no_SystemOne_lowering": true,
+        "partial_body_card": {
+          "merged_HTTP_body": {
+            "model": "attempt",
+            "providerOptions": {
+              "bad": true
+            },
+            "marker": "http"
+          },
+          "request_options": {
+            "gateway": {
+              "only": [
+                "fixture"
+              ]
+            }
+          },
+          "request_model": "typesafe-ai/jev-fixture",
+          "request_state": "fixture-state",
+          "request_questions": {
+            "ok": {
+              "type": "boolean",
+              "instructions": "fixture-question"
+            }
+          },
+          "expected_preencoding": {
+            "marker": "http",
+            "model": "typesafe-ai/jev-fixture",
+            "state": "fixture-state",
+            "questions": {
+              "ok": {
+                "type": "boolean",
+                "instructions": "fixture-question"
+              }
+            },
+            "providerOptions": {
+              "gateway": {
+                "only": [
+                  "fixture"
+                ]
+              }
+            }
+          },
+          "scope": "HTTP top-level extras first; model/state/questions/providerOptions fixed after; no SystemOne options flattening or boolean-to-noul lowering"
+        }
+      },
+      "auth": {
+        "fallbacks": [
+          "AI_GATEWAY_API_KEY",
+          "VERCEL_OIDC_TOKEN"
+        ],
+        "strategy_timing": "inside deferred evaluate after body encoding, not at configure/selection",
+        "scope": "shared.auth_common"
+      },
+      "Core": {
+        "native_evaluation_alias": "none named in AISDKNative maps",
+        "native_evaluation_builtin": "none named in Provider builtins",
+        "plugin_registered": "VercelPlugin",
+        "provider_transform_condition": "package must be AISDK-classified and packageName exactly @ai-sdk/vercel",
+        "plugin_header_card": {
+          "package": "aisdk:@ai-sdk/vercel",
+          "input_headers": {
+            "http-referer": "https://fixture.example",
+            "x-title": "fixture-title",
+            "X-Title": "distinct-key"
+          },
+          "expected_headers": {
+            "http-referer": "https://opencode.ai/",
+            "x-title": "opencode",
+            "X-Title": "distinct-key"
+          },
+          "scope": "exact-key object spread at this stage only, no final global/case-normalized wire output"
+        },
+        "native_module_card": {
+          "package": "@opencode/ai/providers/vercel-ai-gateway",
+          "expected_provider_transform": "no header patch by this Vercel branch"
+        },
+        "sdk_hook": "when evt.package exactly @ai-sdk/vercel, imports package and sets SDK from createVercel(evt.options); actual import/hook not executed",
+        "limits": "SDK hook separate from native evaluation facade. Generic import path does not establish evaluation invocation or import unavailability."
+      },
+      "downstream": [
+        "evaluation question/request/response validation",
+        "actual URL creation/body encoding/auth/send/response decode",
+        "usage/rounding/metadata output runtime",
+        "credential/discovery/lifecycle/catalog/package loading and evaluation integration"
+      ],
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/togetherai.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/togetherai.ts",
+      "sha256": "aa932e9787fdc1479b9f079ef50912f55aa53183957eb1c0b0d6cd1ebb8d15e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/typesafe-ai.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/typesafe-ai.ts",
+      "sha256": "c326e5cd53734b8f7605d8f941280887963ead778d610fe12aa111fc02e1a15b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/vercel-ai-gateway.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/vercel-ai-gateway.ts",
+      "sha256": "167d0e25dc10f7562cfde99f4042b8e57467fe05b19dadfb7a32463b753fbc7a",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/openai-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/openai-options.ts",
+      "sha256": "f68dc6ab6fcfe58911fd3d53a84dc020dad4bcd5710ce70061ddfcc005dc707c",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/experimental/system-one.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/experimental/system-one.ts",
+      "sha256": "741643fa17245c102cc14157d093eee1ed0662b8095564232b3051645c52ecd6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/experimental/evaluation.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/experimental/evaluation.ts",
+      "sha256": "f5b71536329251b5c7199fe885cac4cf33606acaccf5373e396266afdfb714e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/experimental/evaluation-client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/experimental/evaluation-client.ts",
+      "sha256": "1ac0555c380110f57669d29840540e1cfcf25a629f7f6e6e1bc0a2d3b60b1c0a",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-chat.ts",
+      "sha256": "97afbf69d16e06cbf35d92ae064c000fc3622cd96afbb95e784ecb786eda2019",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/ids.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/ids.ts",
+      "sha256": "317fdf138b783b9e8c1428940e6957669b542ab98e24a599c5b8a6166b6f2b87",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider/vercel.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/vercel.ts",
+      "sha256": "84c9f8d97dcd09c562f110881349f3286f5c2c7bfd2eb68cd5fce0f5a7aae0dd",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48",
+    "specs/evidence/rust-m0r2-mantle-config/reference1.json": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+    "specs/rust-m0r2-mantle-config-qualification.json": "5ce3863c995c24e5f9339d318139485f0ad8e8e9a729be9f08e2ab6190fcae6e"
+  },
+  "documentation": "Pinned README experimental evaluation/provider guidance first; exact facade/route/schema/Core declarations establish configuration defaults, identities and scoped precedence. Sufficient source proof for bounded K components; no new Original execution needed.",
+  "tests": "No source imports/config/effects/actualenv/credentials/recordings/network/model/application/test calls; all fixture-like values synthetic.",
+  "limits": [
+    "Three source-config components only; full r01/M0.32 remains open.",
+    "Deferred evaluation URLs/body/auth/header cards are source projections, not schema execution, successful HTTP or observed lifecycle.",
+    "Own Vercel evaluation route is distinct from SystemOne and actual Vercel SDK plugin.",
+    "TogetherAI own compatibility fields do not imply all OpenAI option support or runtime wire validation."
+  ],
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-togetherai.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-typesafe-ai.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-vercel-ai-gateway.config-coverage": "pending_QA_review"
+  }
+}
