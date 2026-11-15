@@ -1,0 +1,1506 @@
+{
+  "tasks": {
+    "openai-compatible": "M0.32.r01.provider-openai-compatible.config-coverage",
+    "openai-compatible-responses": "M0.32.r01.provider-openai-compatible-responses.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-openai-compatible.config-coverage": 1,
+    "M0.32.r01.provider-openai-compatible-responses.config-coverage": 1
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "credentials": {
+      "declarations": [
+        {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+          "pointer": "/declarations/1305",
+          "id": "decl:ai:route/auth-options#AuthOverride"
+        },
+        {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+          "pointer": "/declarations/1335",
+          "id": "decl:ai:route/auth-options#OptionalApiKeyAuth"
+        },
+        {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+          "pointer": "/declarations/1306",
+          "id": "decl:ai:route/auth-options#ProviderAuthOption"
+        }
+      ],
+      "alternatives": [
+        {
+          "auth": "required Auth.Definition",
+          "apiKey": "optional never"
+        },
+        {
+          "apiKey": "optional string|Redacted<string>|Config<string|Redacted<string>>",
+          "auth": "optional never"
+        }
+      ],
+      "Settings_apiKey": "optional string; Settings auth is only rest options"
+    },
+    "Generation_HTTP": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointer": "/nested_public_shapes",
+      "scope": "GenerationOptions/HttpOptions only"
+    },
+    "Chat_options": {
+      "fields": [
+        "store",
+        "metadata",
+        "safetyIdentifier",
+        "streamOptions",
+        "topLogprobs",
+        "reasoningEffort",
+        "reasoningSummary",
+        "include",
+        "textVerbosity",
+        "serviceTier",
+        "truncation",
+        "allowedTools",
+        "maxToolCalls",
+        "parallelToolCalls",
+        "contextManagement"
+      ],
+      "declaration": {
+        "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/1165",
+        "id": "decl:ai:providers/openai-options#OpenAIProviderOptionsInput"
+      }
+    },
+    "Chat_shapes": {
+      "store": "optional boolean",
+      "metadata": "optional Record<string,string>",
+      "safetyIdentifier": "optional string",
+      "streamOptions": {
+        "optional": true,
+        "fields": {
+          "includeObfuscation": "optional boolean"
+        },
+        "public_pointer": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "pointer": "/declarations/713",
+          "id": "decl:ai:protocols/utils/open-responses-options#StreamOptions"
+        }
+      },
+      "topLogprobs": "optional integer, inclusive minimum0/maximum20",
+      "reasoningEffort": "optional extensible string",
+      "reasoningSummary": "optional auto|concise|detailed",
+      "include": "optional extensible string[]",
+      "textVerbosity": "optional extensible string",
+      "serviceTier": "optional extensible string, including scale",
+      "truncation": "optional auto|disabled",
+      "allowedTools": {
+        "optional": true,
+        "fields": {
+          "toolNames": "required string[]",
+          "mode": "optional auto|none|required"
+        },
+        "public_pointer": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "pointer": "/declarations/712",
+          "id": "decl:ai:protocols/utils/open-responses-options#AllowedTools"
+        }
+      },
+      "maxToolCalls": "optional integer",
+      "parallelToolCalls": "optional boolean",
+      "contextManagement": {
+        "optional": true,
+        "array_item": {
+          "type": "required literal compaction",
+          "compactThreshold": "optional positive integer"
+        },
+        "public_pointer": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "pointer": "/declarations/541",
+          "id": "decl:ai:protocols/openai-responses#ContextManagement"
+        }
+      }
+    },
+    "Chat_authority": {
+      "path": "specs/evidence/rust-m0r2-mantle-config/reference1.json",
+      "sha256": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+      "pointer": "/groups/0/fields",
+      "scope": "OpenAI15 and option_shapes only; no Mantle config/auth/defaults"
+    },
+    "Responses_options": {
+      "fields": [
+        "store",
+        "metadata",
+        "safetyIdentifier",
+        "streamOptions",
+        "topLogprobs",
+        "reasoningEffort",
+        "reasoningSummary",
+        "include",
+        "textVerbosity",
+        "serviceTier",
+        "truncation",
+        "allowedTools",
+        "maxToolCalls",
+        "parallelToolCalls"
+      ],
+      "declaration": {
+        "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/1149",
+        "id": "decl:ai:providers/open-responses-options#OpenResponsesProviderOptionsInput"
+      }
+    },
+    "Responses_shapes": {
+      "store": "optional boolean",
+      "metadata": "optional Record<string,string>",
+      "safetyIdentifier": "optional string",
+      "streamOptions": {
+        "optional": true,
+        "fields": {
+          "includeObfuscation": "optional boolean"
+        },
+        "public_pointer": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "pointer": "/declarations/713",
+          "id": "decl:ai:protocols/utils/open-responses-options#StreamOptions"
+        }
+      },
+      "topLogprobs": "optional integer, inclusive minimum0/maximum20",
+      "reasoningEffort": "optional extensible string",
+      "reasoningSummary": "optional auto|concise|detailed",
+      "include": "optional extensible string[]",
+      "textVerbosity": "optional extensible string",
+      "serviceTier": {
+        "optional": true,
+        "type": "extensible string",
+        "known": [
+          "auto",
+          "default",
+          "flex",
+          "priority"
+        ]
+      },
+      "truncation": "optional auto|disabled",
+      "allowedTools": {
+        "optional": true,
+        "fields": {
+          "toolNames": "required string[]",
+          "mode": "optional auto|none|required"
+        },
+        "public_pointer": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "pointer": "/declarations/712",
+          "id": "decl:ai:protocols/utils/open-responses-options#AllowedTools"
+        }
+      },
+      "maxToolCalls": "optional integer",
+      "parallelToolCalls": "optional boolean"
+    },
+    "Responses_authority": {
+      "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+      "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6",
+      "pointer": "/shared/protocols/responses",
+      "scope": "OpenResponses14/shapes only; no Vertex auth/endpoint/defaults"
+    },
+    "contextManagement_scope": "Chat declares it, Responses does not; both open unknown option keys, no rejection or wire/compaction support inferred",
+    "conditional_Core": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+      "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+      "pointer": "/groups/6/claims",
+      "scope": "generic config/model overlay/filtering/template chain, source hypotheses only; not Alibaba-specific records/endpoints"
+    },
+    "metadata_rule": {
+      "explicit": "non-nullish providerMetadataKey patch wins",
+      "otherwise": "if provider is defined and String(provider) differs from String(previousProvider), use String(provider); else previous metadata remains",
+      "raw_previous_provider": "undefined, not a string",
+      "exception": "literal selected provider string undefined compares equal to String(undefined); raw openai/openresponses metadata remains"
+    },
+    "historical_terminology": {
+      "artifact": "specs/evidence/rust-m0r2-moonshot-openai-config/reference1.json",
+      "sha256": "f337b5eae682e375c53a326724ba912631d1fbeac510eb5e80b84256403cc4cd",
+      "pointer": "/profiles/1/Core/classification",
+      "clarification": "The earlier loose native-model-resolver recognition label refers to usesAPIKeyAuth, a credential-related predicate, not generic filtering eligibility. Native-settings filtering occurs for resolvable non-AISDK packages independently. No historical filtering-dependent behavior was asserted or altered.",
+      "history": "immutable accepted historical artifact preserved"
+    },
+    "Core_distinct_authorities": {
+      "key_auth_predicate": "usesAPIKeyAuth recognizes Chat root, not flat/slash Responses; credential discovery/selection outcomes remain r02/r06",
+      "generic_filter": "resolvable non-AISDK path always calls Provider.nativeSettings(configured) before package load, independently of key-auth predicate",
+      "filter_keys": [
+        "chunkTimeout",
+        "compaction",
+        "fetch",
+        "timeout",
+        "transport"
+      ],
+      "loading": "Chat root built-in; Responses spellings generic @opencode/ai/ loading path, no success/failure observed",
+      "rewrite": "only recognized replacements; no equivalence with loading or key-auth recognition",
+      "credential_projection": "generic key credential.key or non-key credential.access -> apiKey, without loading credentials"
+    },
+    "rewrite": {
+      "removed": [
+        "headers",
+        "extraBody",
+        "useCompletionUrls",
+        "appName",
+        "appUrl",
+        "api_keys",
+        "compatibility"
+      ],
+      "overlays": "translated headers/body before existing target header/recursive body overlays; matching recognized rewrite only",
+      "provider_injection_conditions": [
+        "target.settings !== undefined",
+        "replacement === @opencode/ai/providers/openai-compatible",
+        "original input.specifier absent from recognized-native rewrite set"
+      ],
+      "provider_injection_value": "input.canonical ?? input.providerID, using original specifier for set membership",
+      "not_sole_identity_rule": "generic model resolver also provides resolved.canonical when defined and updates resulting model identity; no actual model resolution executed",
+      "injection_cases": [
+        {
+          "original": "@ai-sdk/openai-compatible",
+          "replacement": "@opencode/ai/providers/openai-compatible",
+          "target_settings": {},
+          "canonical": "canonical-fixture",
+          "providerID": "fixture",
+          "expected_settings": {
+            "provider": "canonical-fixture"
+          }
+        },
+        {
+          "original": "@ai-sdk/openai-compatible",
+          "replacement": "@opencode/ai/providers/openai-compatible",
+          "target_settings": {},
+          "canonical_absent": true,
+          "providerID": "fixture",
+          "expected_settings": {
+            "provider": "fixture"
+          }
+        },
+        {
+          "original": "@ai-sdk/openai-compatible",
+          "replacement": "@opencode/ai/providers/openai-compatible",
+          "target_settings": {},
+          "canonical": "",
+          "providerID": "fixture",
+          "expected_settings": {
+            "provider": ""
+          },
+          "reason": "empty canonical is non-nullish, no actual model invoked"
+        },
+        {
+          "original": "@ai-sdk/openai-compatible",
+          "replacement": "@opencode/ai/providers/openai-compatible",
+          "target_settings_absent": true,
+          "canonical": "canonical-fixture",
+          "providerID": "fixture",
+          "expected_settings": "undefined, not newly created"
+        },
+        {
+          "original": "@opencode/ai/providers/openai-compatible",
+          "replacement": "@opencode/ai/providers/openai-compatible",
+          "target_settings": {},
+          "canonical": "canonical-fixture",
+          "providerID": "fixture",
+          "expected_settings": {},
+          "reason": "original in native rewrite set, no injection"
+        },
+        {
+          "original": "@ai-sdk/openai-compatible",
+          "providerID": "minimax",
+          "replacement": "@opencode/ai/providers/minimax/chat",
+          "target_settings": {},
+          "canonical": "canonical-fixture",
+          "expected_settings": {},
+          "reason": "context override replacement differs, no compatible injection"
+        }
+      ]
+    },
+    "evidence_scope": "Declared shapes and expected source projections only; no actual validation/serialization/config/env/secret/app execution.",
+    "K_source_contract": true,
+    "N_observed": false
+  },
+  "profiles": [
+    {
+      "profile": "openai-compatible",
+      "task": "M0.32.r01.provider-openai-compatible.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "OC01",
+        "OC02",
+        "OC03",
+        "OC04",
+        "OC05",
+        "OC06"
+      ],
+      "fields": {
+        "configure_input": {
+          "fields": [
+            "provider",
+            "baseURL",
+            "apiKey",
+            "auth",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/3451",
+            "id": "decl:ai:providers/openai-compatible#GenericModelOptions"
+          },
+          "exported": false,
+          "public_through": "configure argument shape",
+          "required": [
+            "baseURL"
+          ],
+          "baseURL": "string",
+          "provider": "optional string",
+          "typed_credentials": "shared.credentials",
+          "common_types": "shared.Generation_HTTP",
+          "providerOptions": "OpenAI15",
+          "other_fields_optional_except_auth_alternative": true
+        },
+        "Settings": {
+          "fields": [
+            "provider",
+            "baseURL",
+            "apiKey",
+            "headers",
+            "body",
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls",
+            "contextManagement"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1159",
+            "id": "decl:ai:providers/openai-compatible#Settings"
+          },
+          "required": [
+            "baseURL"
+          ],
+          "baseURL": "string",
+          "provider": "optional string",
+          "apiKey": "optional string",
+          "headers": "optional Record<string,string>",
+          "body": "optional Record<string,unknown>",
+          "open_string_keys": true,
+          "rest_auth": "not a strategy, only providerOptions.auth"
+        },
+        "options": "shared.Chat_options/Chat_shapes"
+      },
+      "identity": {
+        "declared_module_id": "openai-compatible",
+        "factory_provider": "input.provider ?? openai-compatible",
+        "factory_id": "ProviderID.make(selected provider)",
+        "provider_export": "id/configure descriptor, not preconfigured facade",
+        "model_ids_unchanged": true,
+        "configure_argument": "required, no default; missing argument itself outside typed contract",
+        "selector": "model only",
+        "raw_route": {
+          "API": "routes[0]",
+          "route": "openai-compatible-chat",
+          "protocol": "openai-chat",
+          "provider": "absent",
+          "baseURL": "absent",
+          "providerMetadataKey": "openai",
+          "auth": "Auth.none",
+          "providerOptions": {},
+          "compact": "absent"
+        },
+        "path": "/chat/completions",
+        "configured_compatibility": "no facade override",
+        "raw_mapped_compatibility": "separate public RouteRoutedLanguageModelInput, not a Config default",
+        "mapped_provider": "Chat supplies selected provider in model input as well as route"
+      },
+      "cases": [
+        {
+          "id": "default-provider",
+          "input": {
+            "baseURL": "https://fixture.example/v1"
+          },
+          "expected": {
+            "factory_id": "openai-compatible",
+            "model_provider": "openai-compatible",
+            "metadata": "openai-compatible",
+            "baseURL": "https://fixture.example/v1",
+            "providerOptions": {}
+          }
+        },
+        {
+          "id": "custom-provider",
+          "input": {
+            "provider": "fixture",
+            "baseURL": "https://fixture.example/custom/version"
+          },
+          "expected": {
+            "factory_id": "fixture",
+            "model_provider": "fixture",
+            "metadata": "fixture",
+            "baseURL": "https://fixture.example/custom/version"
+          }
+        },
+        {
+          "id": "literal-undefined-provider",
+          "input": {
+            "provider": "undefined",
+            "baseURL": "https://fixture.example"
+          },
+          "expected": {
+            "factory_id": "undefined",
+            "model_provider": "undefined",
+            "metadata": "openai"
+          },
+          "reason": "literal string, not omitted; exact common metadata comparison rule"
+        },
+        {
+          "id": "explicit-metadata",
+          "typing": "untyped compatible direct metadata patch",
+          "input": {
+            "provider": "fixture",
+            "baseURL": "https://fixture.example",
+            "providerMetadataKey": "fixture-meta"
+          },
+          "expected": {
+            "factory_id": "fixture",
+            "model_provider": "fixture",
+            "metadata": "fixture-meta"
+          }
+        },
+        {
+          "id": "empty-base",
+          "input": {
+            "baseURL": ""
+          },
+          "configure": "factory created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "openai-compatible",
+            "message": "Route.model(openai-compatible-chat) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "id": "omitted-base",
+          "typing": "deliberately untyped omitted required field; argument is an object",
+          "input": {},
+          "configure": "factory created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "openai-compatible",
+            "message": "Route.model(openai-compatible-chat) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "id": "custom-provider-base-error",
+          "input": {
+            "provider": "fixture",
+            "baseURL": ""
+          },
+          "configure": "factory created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "fixture",
+            "message": "Route.model(openai-compatible-chat) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "id": "empty-provider",
+          "input": {
+            "provider": "",
+            "baseURL": "https://fixture.example"
+          },
+          "configure": "empty-ID factory created",
+          "model_error": {
+            "class": "Error",
+            "message": "Route.model(openai-compatible-chat) requires a provider",
+            "scope": "ordinary Error before endpoint guard, not ProviderConfigurationError"
+          }
+        },
+        {
+          "id": "empty-provider-and-base",
+          "input": {
+            "provider": "",
+            "baseURL": ""
+          },
+          "configure": "empty-ID factory created",
+          "model_error": {
+            "class": "Error",
+            "message": "Route.model(openai-compatible-chat) requires a provider",
+            "scope": "ordinary Error before endpoint guard, not ProviderConfigurationError"
+          }
+        },
+        {
+          "id": "nonURL-base",
+          "input": {
+            "baseURL": "not-a-url"
+          },
+          "configure": "factory created",
+          "expected_baseURL": "not-a-url",
+          "stage": "model descriptor, no eager URL rendering/validation"
+        },
+        {
+          "id": "raw-no-provider",
+          "API": "routes[0].model",
+          "mapped_input": {
+            "id": "fixture"
+          },
+          "model_error": {
+            "class": "Error",
+            "message": "Route.model(openai-compatible-chat) requires a provider",
+            "scope": "ordinary Error before endpoint guard, not ProviderConfigurationError"
+          }
+        },
+        {
+          "id": "raw-mapped-provider-no-base",
+          "API": "routes[0].model",
+          "mapped_input": {
+            "id": "fixture",
+            "provider": "mapped"
+          },
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "mapped",
+            "message": "Route.model(openai-compatible-chat) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "id": "gpt5-no-helper",
+          "input": {
+            "baseURL": "https://fixture.example"
+          },
+          "modelID": "gpt-5.1",
+          "expected_providerOptions": {},
+          "injected_reasoningEffort": "absent",
+          "injected_textVerbosity": "absent"
+        }
+      ],
+      "dispatch": {
+        "direct_removed": [
+          "provider",
+          "baseURL",
+          "apiKey",
+          "auth"
+        ],
+        "direct_order": "rest before selected provider, fixed endpoint and selected bearer auth; normalization at configure",
+        "direct_case": {
+          "input": {
+            "baseURL": "https://fixture.example",
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "body": {
+                "extension": 1
+              },
+              "headers": {
+                "x-http": "v"
+              }
+            },
+            "providerOptions": {
+              "metadata": {
+                "team": "x"
+              }
+            }
+          },
+          "expected_defaults": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "metadata": {
+                "team": "x"
+              }
+            },
+            "HTTP_body": {
+              "extension": 1
+            },
+            "HTTP_headers": {
+              "x-http": "v",
+              "x-route": "v"
+            }
+          }
+        },
+        "reserved_case": {
+          "typing": "untyped compatible direct descriptor controls",
+          "input": {
+            "provider": "fixture-provider",
+            "baseURL": "https://configured.example",
+            "id": "fixture-route",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "expected": {
+            "factory_id": "fixture-provider",
+            "model_provider": "fixture-provider",
+            "route_id": "fixture-route",
+            "metadata": "fixture-meta",
+            "baseURL": "https://configured.example",
+            "auth": "selected bearer strategy",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "scope": "compatible override only, no promise for arbitrary invalid values"
+        },
+        "Settings_removed": [
+          "provider",
+          "baseURL",
+          "apiKey",
+          "body",
+          "headers"
+        ],
+        "Settings_case": {
+          "input": {
+            "baseURL": "https://fixture.example",
+            "body": {
+              "new": 1
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_providerOptions": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "generation_default": "unset",
+          "old_HTTP_default": "unset",
+          "auth": "rest auth does not become route strategy"
+        },
+        "Settings_control_case": {
+          "input": {
+            "baseURL": "https://fixture.example",
+            "id": "ignored-route",
+            "providerMetadataKey": "ignored-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$IgnoredTransport",
+            "compact": "$IgnoredCompact"
+          },
+          "expected_providerOptions": {
+            "id": "ignored-route",
+            "providerMetadataKey": "ignored-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$IgnoredTransport",
+            "compact": "$IgnoredCompact"
+          },
+          "expected_route": "openai-compatible-chat",
+          "expected_metadata": "openai-compatible",
+          "expected_baseURL": "https://fixture.example",
+          "control_effect": "none, all extras are providerOptions"
+        },
+        "headers_body_copy": "Settings defined headers/body shallow copied",
+        "metadata_rule": "shared.metadata_rule, including literal undefined provider exception",
+        "no_facade_compatibility_override": true,
+        "no_GPT5_helper": true,
+        "explicit_options_override": {
+          "input": {
+            "baseURL": "https://fixture.example",
+            "providerOptions": {
+              "store": true,
+              "include": []
+            }
+          },
+          "expected_providerOptions": {
+            "store": true,
+            "include": []
+          },
+          "scope": "factory merge, not decoder normalization or wire support"
+        }
+      },
+      "auth": {
+        "explicit": "truthy caller auth Definition wins",
+        "fallbacks": [],
+        "optional_secret": "apiKey with source label apiKey, bearer",
+        "ambient": "no automatic OPENAI_API_KEY or other environment fallback",
+        "caller_Config_limit": "a caller-provided Config secret may perform its own deferred lookup; no such lookup executed",
+        "cases": [
+          {
+            "input": {
+              "baseURL": "https://fixture.example"
+            },
+            "hypothetical_env": {
+              "OPENAI_API_KEY": "ignored"
+            },
+            "configure": "factory created",
+            "model": "descriptor created",
+            "deferred_missing_if_loaded": {
+              "class": "MissingCredentialError",
+              "_tag": "MissingCredentialError",
+              "source": "apiKey",
+              "message": "Missing auth credential: apiKey"
+            }
+          },
+          {
+            "input": {
+              "baseURL": "https://fixture.example",
+              "apiKey": ""
+            },
+            "hypothetical_env": {
+              "OPENAI_API_KEY": "ignored"
+            },
+            "configure": "factory created",
+            "deferred_missing_if_loaded": {
+              "class": "MissingCredentialError",
+              "_tag": "MissingCredentialError",
+              "source": "apiKey",
+              "message": "Missing auth credential: apiKey"
+            }
+          },
+          {
+            "input": {
+              "baseURL": "https://fixture.example",
+              "auth": "$AuthDefinition"
+            },
+            "selected": "explicit strategy, no optional credential/fallback loaded"
+          }
+        ],
+        "order": "model provider/base guards occur before any later auth application; no actual credential loading"
+      },
+      "Core": {
+        "key_auth_predicate": "usesAPIKeyAuth true for Chat root",
+        "generic_non_AISDK_filter": "always applies Provider.nativeSettings on this branch; independent of key-auth predicate",
+        "credential_projection": "applicable key->apiKey credential.key, non-key->apiKey credential.access; no actual discovery/loading",
+        "loading": {
+          "flat_specifier": "@opencode/ai/providers/openai-compatible",
+          "built_in": true,
+          "generic_path": "@opencode/ai/ subpath loading remains; no import success/failure claimed"
+        },
+        "rewrite": "global @ai-sdk/openai-compatible -> Chat unless contextual alias changes replacement; only recognized rewrites receive translation",
+        "dedicated_plugin": "no compatible-specific built-in configuration plugin located; generic config pipeline and user plugins not excluded",
+        "limits": "conditional source config/module mapping only; actual discovery/init/selection/catalog/auth/wire/runtime remain downstream"
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    },
+    {
+      "profile": "openai-compatible-responses",
+      "task": "M0.32.r01.provider-openai-compatible-responses.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "OC01",
+        "OC02",
+        "OC03",
+        "OC04",
+        "OC05",
+        "OC06"
+      ],
+      "fields": {
+        "configure_input": {
+          "fields": [
+            "provider",
+            "baseURL",
+            "apiKey",
+            "auth",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1152",
+            "id": "decl:ai:providers/openai-compatible-responses#Config"
+          },
+          "exported": true,
+          "public_through": "configure argument shape",
+          "required": [
+            "baseURL"
+          ],
+          "baseURL": "string",
+          "provider": "optional string",
+          "typed_credentials": "shared.credentials",
+          "common_types": "shared.Generation_HTTP",
+          "providerOptions": "OpenResponses14",
+          "other_fields_optional_except_auth_alternative": true
+        },
+        "Settings": {
+          "fields": [
+            "provider",
+            "baseURL",
+            "apiKey",
+            "headers",
+            "body",
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1153",
+            "id": "decl:ai:providers/openai-compatible-responses#Settings"
+          },
+          "required": [
+            "baseURL"
+          ],
+          "baseURL": "string",
+          "provider": "optional string",
+          "apiKey": "optional string",
+          "headers": "optional Record<string,string>",
+          "body": "optional Record<string,unknown>",
+          "open_string_keys": true,
+          "rest_auth": "not a strategy, only providerOptions.auth"
+        },
+        "options": "shared.Responses_options/Responses_shapes"
+      },
+      "identity": {
+        "declared_module_id": "openai-compatible",
+        "factory_provider": "input.provider ?? openai-compatible",
+        "factory_id": "ProviderID.make(selected provider)",
+        "provider_export": "id/configure descriptor, not preconfigured facade",
+        "model_ids_unchanged": true,
+        "configure_argument": "required, no default; missing argument itself outside typed contract",
+        "selector": "model only",
+        "raw_route": {
+          "API": "routes[0]",
+          "route": "openai-compatible-responses",
+          "protocol": "open-responses",
+          "provider": "absent",
+          "baseURL": "absent",
+          "providerMetadataKey": "openresponses",
+          "auth": "Auth.none",
+          "providerOptions": {
+            "store": false,
+            "include": [
+              "reasoning.encrypted_content"
+            ]
+          },
+          "compact": "absent"
+        },
+        "path": "/responses",
+        "configured_compatibility": "no facade override",
+        "raw_mapped_compatibility": "separate public RouteRoutedLanguageModelInput, not a Config default",
+        "mapped_provider": "Responses model input id only, provider comes from configured route"
+      },
+      "cases": [
+        {
+          "id": "default-provider",
+          "input": {
+            "baseURL": "https://fixture.example/v1"
+          },
+          "expected": {
+            "factory_id": "openai-compatible",
+            "model_provider": "openai-compatible",
+            "metadata": "openai-compatible",
+            "baseURL": "https://fixture.example/v1",
+            "providerOptions": {
+              "store": false,
+              "include": [
+                "reasoning.encrypted_content"
+              ]
+            }
+          }
+        },
+        {
+          "id": "custom-provider",
+          "input": {
+            "provider": "fixture",
+            "baseURL": "https://fixture.example/custom/version"
+          },
+          "expected": {
+            "factory_id": "fixture",
+            "model_provider": "fixture",
+            "metadata": "fixture",
+            "baseURL": "https://fixture.example/custom/version"
+          }
+        },
+        {
+          "id": "literal-undefined-provider",
+          "input": {
+            "provider": "undefined",
+            "baseURL": "https://fixture.example"
+          },
+          "expected": {
+            "factory_id": "undefined",
+            "model_provider": "undefined",
+            "metadata": "openresponses"
+          },
+          "reason": "literal string, not omitted; exact common metadata comparison rule"
+        },
+        {
+          "id": "explicit-metadata",
+          "typing": "untyped compatible direct metadata patch",
+          "input": {
+            "provider": "fixture",
+            "baseURL": "https://fixture.example",
+            "providerMetadataKey": "fixture-meta"
+          },
+          "expected": {
+            "factory_id": "fixture",
+            "model_provider": "fixture",
+            "metadata": "fixture-meta"
+          }
+        },
+        {
+          "id": "empty-base",
+          "input": {
+            "baseURL": ""
+          },
+          "configure": "factory created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "openai-compatible",
+            "message": "Route.model(openai-compatible-responses) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "id": "omitted-base",
+          "typing": "deliberately untyped omitted required field; argument is an object",
+          "input": {},
+          "configure": "factory created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "openai-compatible",
+            "message": "Route.model(openai-compatible-responses) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "id": "custom-provider-base-error",
+          "input": {
+            "provider": "fixture",
+            "baseURL": ""
+          },
+          "configure": "factory created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "fixture",
+            "message": "Route.model(openai-compatible-responses) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "id": "empty-provider",
+          "input": {
+            "provider": "",
+            "baseURL": "https://fixture.example"
+          },
+          "configure": "empty-ID factory created",
+          "model_error": {
+            "class": "Error",
+            "message": "Route.model(openai-compatible-responses) requires a provider",
+            "scope": "ordinary Error before endpoint guard, not ProviderConfigurationError"
+          }
+        },
+        {
+          "id": "empty-provider-and-base",
+          "input": {
+            "provider": "",
+            "baseURL": ""
+          },
+          "configure": "empty-ID factory created",
+          "model_error": {
+            "class": "Error",
+            "message": "Route.model(openai-compatible-responses) requires a provider",
+            "scope": "ordinary Error before endpoint guard, not ProviderConfigurationError"
+          }
+        },
+        {
+          "id": "nonURL-base",
+          "input": {
+            "baseURL": "not-a-url"
+          },
+          "configure": "factory created",
+          "expected_baseURL": "not-a-url",
+          "stage": "model descriptor, no eager URL rendering/validation"
+        },
+        {
+          "id": "raw-no-provider",
+          "API": "routes[0].model",
+          "mapped_input": {
+            "id": "fixture"
+          },
+          "model_error": {
+            "class": "Error",
+            "message": "Route.model(openai-compatible-responses) requires a provider",
+            "scope": "ordinary Error before endpoint guard, not ProviderConfigurationError"
+          }
+        },
+        {
+          "id": "raw-mapped-provider-no-base",
+          "API": "routes[0].model",
+          "mapped_input": {
+            "id": "fixture",
+            "provider": "mapped"
+          },
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "mapped",
+            "message": "Route.model(openai-compatible-responses) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "id": "gpt5-no-helper",
+          "input": {
+            "baseURL": "https://fixture.example"
+          },
+          "modelID": "gpt-5.1",
+          "expected_providerOptions": {
+            "store": false,
+            "include": [
+              "reasoning.encrypted_content"
+            ]
+          },
+          "injected_reasoningEffort": "absent",
+          "injected_textVerbosity": "absent"
+        }
+      ],
+      "dispatch": {
+        "direct_removed": [
+          "provider",
+          "baseURL",
+          "apiKey",
+          "auth"
+        ],
+        "direct_order": "rest before selected provider, fixed endpoint and selected bearer auth; normalization at configure",
+        "direct_case": {
+          "input": {
+            "baseURL": "https://fixture.example",
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "body": {
+                "extension": 1
+              },
+              "headers": {
+                "x-http": "v"
+              }
+            },
+            "providerOptions": {
+              "metadata": {
+                "team": "x"
+              }
+            }
+          },
+          "expected_defaults": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "store": false,
+              "include": [
+                "reasoning.encrypted_content"
+              ],
+              "metadata": {
+                "team": "x"
+              }
+            },
+            "HTTP_body": {
+              "extension": 1
+            },
+            "HTTP_headers": {
+              "x-http": "v",
+              "x-route": "v"
+            }
+          }
+        },
+        "reserved_case": {
+          "typing": "untyped compatible direct descriptor controls",
+          "input": {
+            "provider": "fixture-provider",
+            "baseURL": "https://configured.example",
+            "id": "fixture-route",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "expected": {
+            "factory_id": "fixture-provider",
+            "model_provider": "fixture-provider",
+            "route_id": "fixture-route",
+            "metadata": "fixture-meta",
+            "baseURL": "https://configured.example",
+            "auth": "selected bearer strategy",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "scope": "compatible override only, no promise for arbitrary invalid values"
+        },
+        "Settings_removed": [
+          "provider",
+          "baseURL",
+          "apiKey",
+          "body",
+          "headers"
+        ],
+        "Settings_case": {
+          "input": {
+            "baseURL": "https://fixture.example",
+            "body": {
+              "new": 1
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_providerOptions": {
+            "store": false,
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "generation_default": "unset",
+          "old_HTTP_default": "unset",
+          "auth": "rest auth does not become route strategy"
+        },
+        "Settings_control_case": {
+          "input": {
+            "baseURL": "https://fixture.example",
+            "id": "ignored-route",
+            "providerMetadataKey": "ignored-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$IgnoredTransport",
+            "compact": "$IgnoredCompact"
+          },
+          "expected_providerOptions": {
+            "store": false,
+            "include": [
+              "reasoning.encrypted_content"
+            ],
+            "id": "ignored-route",
+            "providerMetadataKey": "ignored-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$IgnoredTransport",
+            "compact": "$IgnoredCompact"
+          },
+          "expected_route": "openai-compatible-responses",
+          "expected_metadata": "openai-compatible",
+          "expected_baseURL": "https://fixture.example",
+          "control_effect": "none, all extras are providerOptions"
+        },
+        "headers_body_copy": "Settings defined headers/body shallow copied",
+        "metadata_rule": "shared.metadata_rule, including literal undefined provider exception",
+        "no_facade_compatibility_override": true,
+        "no_GPT5_helper": true,
+        "explicit_options_override": {
+          "input": {
+            "baseURL": "https://fixture.example",
+            "providerOptions": {
+              "store": true,
+              "include": []
+            }
+          },
+          "expected_providerOptions": {
+            "store": true,
+            "include": []
+          },
+          "scope": "factory merge, not decoder normalization or wire support"
+        }
+      },
+      "auth": {
+        "explicit": "truthy caller auth Definition wins",
+        "fallbacks": [],
+        "optional_secret": "apiKey with source label apiKey, bearer",
+        "ambient": "no automatic OPENAI_API_KEY or other environment fallback",
+        "caller_Config_limit": "a caller-provided Config secret may perform its own deferred lookup; no such lookup executed",
+        "cases": [
+          {
+            "input": {
+              "baseURL": "https://fixture.example"
+            },
+            "hypothetical_env": {
+              "OPENAI_API_KEY": "ignored"
+            },
+            "configure": "factory created",
+            "model": "descriptor created",
+            "deferred_missing_if_loaded": {
+              "class": "MissingCredentialError",
+              "_tag": "MissingCredentialError",
+              "source": "apiKey",
+              "message": "Missing auth credential: apiKey"
+            }
+          },
+          {
+            "input": {
+              "baseURL": "https://fixture.example",
+              "apiKey": ""
+            },
+            "hypothetical_env": {
+              "OPENAI_API_KEY": "ignored"
+            },
+            "configure": "factory created",
+            "deferred_missing_if_loaded": {
+              "class": "MissingCredentialError",
+              "_tag": "MissingCredentialError",
+              "source": "apiKey",
+              "message": "Missing auth credential: apiKey"
+            }
+          },
+          {
+            "input": {
+              "baseURL": "https://fixture.example",
+              "auth": "$AuthDefinition"
+            },
+            "selected": "explicit strategy, no optional credential/fallback loaded"
+          }
+        ],
+        "order": "model provider/base guards occur before any later auth application; no actual credential loading"
+      },
+      "Core": {
+        "key_auth_predicate": "usesAPIKeyAuth false for flat and slash Responses, not a filter/import classification",
+        "generic_non_AISDK_filter": "always applies Provider.nativeSettings on this branch; independent of key-auth predicate",
+        "credential_projection": "applicable key->apiKey credential.key, non-key->apiKey credential.access; no actual discovery/loading",
+        "loading": {
+          "flat_specifier": "@opencode/ai/providers/openai-compatible-responses",
+          "built_in": false,
+          "generic_path": "@opencode/ai/ subpath loading remains; no import success/failure claimed"
+        },
+        "rewrite": "flat/slash Responses no recognized rewrite entry, no global generic Responses replacement inferred",
+        "dedicated_plugin": "no compatible-specific built-in configuration plugin located; generic config pipeline and user plugins not excluded",
+        "limits": "conditional source config/module mapping only; actual discovery/init/selection/catalog/auth/wire/runtime remain downstream",
+        "slash": {
+          "specifier": "@opencode/ai/providers/openai-compatible/responses",
+          "built_in": false,
+          "wrapper": "export * from ../openai-compatible-responses.js, entire flat module",
+          "generic_loading": "separate from automatic rewrite, remains possible without a builtin"
+        }
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/openai-compatible.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/openai-compatible.ts",
+      "sha256": "035d2a12f88d83f99fc9f48e57c4dc686d4309b70fef58cb957b7c73b8e1e61f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/openai-compatible-responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/openai-compatible-responses.ts",
+      "sha256": "d6bf073c9be60ec5f468b0633c3cb32ac95747a0ff4b9740e52ca5a4c46bc71a",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/openai-compatible/responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/openai-compatible/responses.ts",
+      "sha256": "d62c6e8735c6f9273e1760c46a30523b9838d92e8682f9e7e68048deff4e56df",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-compatible-chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-compatible-chat.ts",
+      "sha256": "9dada2acf6128c5f4711d2116d1a54a62a694521a2f36b7a69455f1c1d7cdedb",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-compatible-responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-compatible-responses.ts",
+      "sha256": "27c78aa4ca8a00a060446855aefd4a593661ae06383962cc1a318f61aab1d9a9",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-chat.ts",
+      "sha256": "97afbf69d16e06cbf35d92ae064c000fc3622cd96afbb95e784ecb786eda2019",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/open-responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/open-responses.ts",
+      "sha256": "3d76fde0480b93ac6dfc720c11d92ef90781153273f6028a43d610793775e9ce",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/openai-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/openai-options.ts",
+      "sha256": "f68dc6ab6fcfe58911fd3d53a84dc020dad4bcd5710ce70061ddfcc005dc707c",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/open-responses-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/open-responses-options.ts",
+      "sha256": "8c70faa34209379f600e8f13f5195958009f66e96493d79e9912dc0d2e3a5f70",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/ids.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/ids.ts",
+      "sha256": "317fdf138b783b9e8c1428940e6957669b542ab98e24a599c5b8a6166b6f2b87",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-moonshot-openai-config/reference1.json": "f337b5eae682e375c53a326724ba912631d1fbeac510eb5e80b84256403cc4cd",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48",
+    "specs/evidence/rust-m0r2-mantle-config/reference1.json": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+    "specs/rust-m0r2-mantle-config-qualification.json": "5ce3863c995c24e5f9339d318139485f0ad8e8e9a729be9f08e2ab6190fcae6e",
+    "specs/evidence/rust-m0r2-vertex-children-config/reference1.json": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6",
+    "specs/rust-m0r2-vertex-children-config-qualification.json": "fbd2e837886898950fdc81a2abd364674308abc115c7fb75534eadb41bea337d"
+  },
+  "documentation": "Pinned README explicit-base generic API guidance first, then exact facade/route/auth/endpoint/Core declarations. Source proves bounded config component; no fresh Original execution needed.",
+  "tests": "No apps/tests/source evaluation/imports/config/effects/actualenv/credentials/recordings/network/model activity.",
+  "limits": [
+    "Distinct source config components despite common declared provider ID; whole r01/M0.32 remains open.",
+    "No ambient fallback means no facade-added environment source; explicit caller Config secret remains its own deferred source.",
+    "Key-auth predicate/loading/filtering/rewrite/credential projection separate; discovery/selection/lifecycle/wire/runtime unqualified.",
+    "Historical wording reconciled without rewriting accepted historical evidence."
+  ],
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-openai-compatible.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-openai-compatible-responses.config-coverage": "pending_QA_review"
+  }
+}
