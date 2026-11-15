@@ -1,0 +1,1395 @@
+{
+  "tasks": {
+    "google": "M0.32.r01.provider-google.config-coverage",
+    "google-vertex": "M0.32.r01.provider-google-vertex.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-google.config-coverage": 2,
+    "M0.32.r01.provider-google-vertex.config-coverage": 2
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "Gemini_options": {
+      "fields": [
+        "cachedContent",
+        "safetySettings",
+        "serviceTier",
+        "thinkingConfig"
+      ],
+      "declaration": {
+        "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/407",
+        "id": "decl:ai:protocols/gemini#ProviderOptionsInput"
+      },
+      "all_optional": true,
+      "open_string_keys": true,
+      "shapes": {
+        "cachedContent": "string",
+        "serviceTier": {
+          "type": "extensible string",
+          "known": [
+            "standard",
+            "flex",
+            "priority"
+          ]
+        },
+        "safetySettings": {
+          "type": "readonly array",
+          "item": {
+            "category": {
+              "required": true,
+              "type": "extensible string",
+              "known": [
+                "HARM_CATEGORY_UNSPECIFIED",
+                "HARM_CATEGORY_HATE_SPEECH",
+                "HARM_CATEGORY_DANGEROUS_CONTENT",
+                "HARM_CATEGORY_HARASSMENT",
+                "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                "HARM_CATEGORY_CIVIC_INTEGRITY"
+              ]
+            },
+            "threshold": {
+              "required": true,
+              "type": "extensible string",
+              "known": [
+                "HARM_BLOCK_THRESHOLD_UNSPECIFIED",
+                "BLOCK_LOW_AND_ABOVE",
+                "BLOCK_MEDIUM_AND_ABOVE",
+                "BLOCK_ONLY_HIGH",
+                "BLOCK_NONE",
+                "OFF"
+              ]
+            }
+          }
+        },
+        "thinkingConfig": {
+          "thinkingBudget": "optional number",
+          "includeThoughts": "optional boolean",
+          "thinkingLevel": {
+            "optional": true,
+            "type": "extensible string",
+            "known": [
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        }
+      },
+      "scope": "declared/expected option shapes; lenient protocol decoding/default includeThoughts happens downstream, not factory validation or injected defaults"
+    },
+    "Vertex_options": {
+      "fields": [
+        "labels",
+        "cachedContent",
+        "safetySettings",
+        "serviceTier",
+        "thinkingConfig"
+      ],
+      "declaration": {
+        "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/1054",
+        "id": "decl:ai:providers/google-vertex#GeminiProviderOptionsInput"
+      },
+      "common_Gemini_shape": "shared Gemini declarations, plus labels",
+      "labels": "optional Readonly<Record<string,string>>",
+      "open_string_keys": true
+    },
+    "common_shapes": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointers": [
+        "/nested_public_shapes/GenerationOptions",
+        "/nested_public_shapes/HttpOptions"
+      ],
+      "scope": "Generation LLM only; HTTP applies where called"
+    },
+    "generic_Core": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+      "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+      "pointer": "/groups/6/claims",
+      "scope": "conditional config ingestion/model/variant precedence/native filtering/hypothetical URL templates, no actual catalog/credential/runtime proof"
+    },
+    "common_rewrite": {
+      "removed": [
+        "headers",
+        "extraBody",
+        "useCompletionUrls",
+        "appName",
+        "appUrl",
+        "api_keys",
+        "compatibility"
+      ],
+      "native_filter": [
+        "chunkTimeout",
+        "compaction",
+        "fetch",
+        "timeout",
+        "transport"
+      ],
+      "overlay": "translated headers/body first, existing target recursive/header overlays win; conditional recognized native rewrite"
+    },
+    "synthetic_environment": "each hypothetical_env map is complete for these examples: missing named variables mean absent; no actual environment consulted",
+    "evidence_kind": "K_source_contract",
+    "N_observed": false
+  },
+  "profiles": [
+    {
+      "profile": "google",
+      "task": "M0.32.r01.provider-google.config-coverage",
+      "attempt": 2,
+      "requirements": [
+        "GG01",
+        "GG02",
+        "GG03",
+        "GG04",
+        "GG05",
+        "GG06"
+      ],
+      "fields": {
+        "Config": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1066",
+            "id": "decl:ai:providers/google#Config"
+          },
+          "all_optional": true,
+          "credential_alternatives": "Auth.Definition versus apiKey string|Redacted<string>|Config<string|Redacted<string>>, typed never alternatives",
+          "providerOptions": "Gemini ProviderOptionsInput"
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "cachedContent",
+            "safetySettings",
+            "serviceTier",
+            "thinkingConfig"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1067",
+            "id": "decl:ai:providers/google#Settings"
+          },
+          "all_optional": true,
+          "apiKey": "string",
+          "rest_open": true
+        },
+        "MediaRequestOptions": {
+          "image": {
+            "fields": [
+              "imageSize",
+              "thinkingLevel",
+              "includeThoughts"
+            ],
+            "declaration": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/413",
+              "id": "decl:ai:protocols/google-images#GoogleImageOptions"
+            },
+            "all_top_level_optional": true,
+            "open_string_keys": true,
+            "shapes": {
+              "imageSize": {
+                "type": "extensible string",
+                "known": [
+                  "1K",
+                  "2K",
+                  "4K"
+                ]
+              },
+              "thinkingLevel": {
+                "type": "extensible string",
+                "known": [
+                  "MINIMAL",
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH"
+                ]
+              },
+              "includeThoughts": "boolean"
+            },
+            "scope": "request options, not inherited Config providerOptions/generation"
+          },
+          "video": {
+            "fields": [
+              "personGeneration"
+            ],
+            "declaration": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/432",
+              "id": "decl:ai:protocols/google-video#GoogleVideoOptions"
+            },
+            "all_top_level_optional": true,
+            "open_string_keys": true,
+            "shapes": {
+              "personGeneration": {
+                "type": "extensible string",
+                "known": [
+                  "allow_all",
+                  "allow_adult",
+                  "dont_allow"
+                ]
+              }
+            },
+            "scope": "request options, not inherited Config providerOptions/generation"
+          },
+          "speech": {
+            "fields": [
+              "temperature",
+              "seed",
+              "speechConfig"
+            ],
+            "declaration": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/419",
+              "id": "decl:ai:protocols/google-speech#GoogleSpeechOptions"
+            },
+            "all_top_level_optional": true,
+            "open_string_keys": true,
+            "shapes": {
+              "temperature": "number",
+              "seed": "number",
+              "speechConfig": {
+                "multiSpeakerVoiceConfig": {
+                  "optional": true,
+                  "speakerVoiceConfigs": {
+                    "required": true,
+                    "type": "readonly array",
+                    "item": {
+                      "speaker": "required string",
+                      "voiceConfig": {
+                        "required": true,
+                        "prebuiltVoiceConfig": {
+                          "required": true,
+                          "voiceName": "required string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "scope": "request options, not inherited Config providerOptions/generation"
+          },
+          "transcription": {
+            "fields": [
+              "audioTranscriptionConfig"
+            ],
+            "declaration": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/425",
+              "id": "decl:ai:protocols/google-transcription#GoogleTranscriptionOptions"
+            },
+            "all_top_level_optional": true,
+            "open_string_keys": true,
+            "shapes": {
+              "audioTranscriptionConfig": {
+                "mode": {
+                  "optional": true,
+                  "type": "extensible string",
+                  "known": [
+                    "VERBATIM",
+                    "SMART"
+                  ]
+                },
+                "customVocabulary": "optional readonly string[]",
+                "languageCodes": "optional readonly string[]"
+              }
+            },
+            "scope": "request options, not inherited Config providerOptions/generation"
+          }
+        }
+      },
+      "identity": {
+        "provider": "google",
+        "providerMetadataKey": "google",
+        "LLM": {
+          "route": "gemini",
+          "protocol": "gemini",
+          "path": "/models/<id>:streamGenerateContent?alt=sse"
+        },
+        "model_ids_unchanged": true,
+        "configure_argument": "optional default {}",
+        "selectors": [
+          "model",
+          "image",
+          "video",
+          "speech",
+          "transcription"
+        ],
+        "exported_model_API": "model(id,Settings), unlike configure(input).model(id)",
+        "raw_routes": [
+          {
+            "API": "Google.routes[0]",
+            "route": "gemini",
+            "baseURL": "https://generativelanguage.googleapis.com/v1beta",
+            "auth": "Auth.none",
+            "compaction": "absent"
+          }
+        ]
+      },
+      "endpoints": [
+        {
+          "input": {},
+          "expected_baseURL": "https://generativelanguage.googleapis.com/v1beta",
+          "credentials_loaded": false
+        },
+        {
+          "input": {
+            "baseURL": "https://fixture.example/prefix"
+          },
+          "expected_baseURL": "https://fixture.example/prefix"
+        },
+        {
+          "input": {
+            "baseURL": ""
+          },
+          "API": "configure(input).model(fixture)",
+          "configure": "factory created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "google",
+            "message": "Route.model(gemini) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "input": {
+            "baseURL": ""
+          },
+          "API": "all four media selectors",
+          "expected_baseURL": "",
+          "stage": "media descriptor retained; no LLM guard or request success"
+        }
+      ],
+      "dispatch": {
+        "direct_removed": [
+          "apiKey",
+          "auth",
+          "baseURL"
+        ],
+        "direct_LLM_rest": "rest before fixed endpoint/auth, so generation/http/headers/providerOptions defaults preserved; compatible extra id/provider/providerMetadataKey/transport/compact may affect descriptor",
+        "direct_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "cachedContent": "fixture-cache"
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "body": {
+                "extension": 1
+              },
+              "headers": {
+                "x-http": "v"
+              }
+            }
+          },
+          "LLM_expected": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "cachedContent": "fixture-cache"
+            },
+            "HTTP": {
+              "body": {
+                "extension": 1
+              },
+              "headers": {
+                "x-http": "v",
+                "x-route": "v"
+              }
+            }
+          },
+          "media_expected": {
+            "generation_default": "unset",
+            "providerOptions_default": "unset",
+            "HTTP_body": {
+              "extension": 1
+            },
+            "deployment_headers": {
+              "x-route": "v"
+            },
+            "HTTP_headers": {
+              "x-http": "v"
+            }
+          }
+        },
+        "media_named": [
+          "id",
+          "auth(input)",
+          "input.baseURL",
+          "input.headers",
+          "mergeHttpOptions(HttpOptions.make(input.http))"
+        ],
+        "media_ignores": [
+          "generation",
+          "providerOptions",
+          "extra route controls"
+        ],
+        "Settings_removed": [
+          "apiKey",
+          "baseURL",
+          "body",
+          "headers"
+        ],
+        "Settings_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_providerOptions": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          },
+          "generation_default": "unset",
+          "old_HTTP_default": "unset"
+        },
+        "reserved_case": {
+          "typing": "untyped compatible direct Config extras",
+          "extra_input": {
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "LLM_expected": {
+            "route_id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "baseURL": "https://generativelanguage.googleapis.com/v1beta",
+            "auth": "configured key strategy"
+          },
+          "media_expected": "all extra controls ignored; fixed Google media route/provider"
+        },
+        "metadata_fallback": "changed extra provider updates omitted metadata key; own compact undefined clears, absent preserves",
+        "no_factory_injected_thinking_or_compaction": true
+      },
+      "media": {
+        "common_baseURL": "https://generativelanguage.googleapis.com/v1beta",
+        "HTTP_order": "deployment headers -> model HTTP -> request HTTP",
+        "selectors": [
+          {
+            "selector": "image",
+            "route": "google-images",
+            "protocol": "google-images",
+            "kind": "inline",
+            "deferred_path": "/models/<id>:generateContent",
+            "unsupported_declaration": [
+              "mask",
+              "size",
+              "format"
+            ]
+          },
+          {
+            "selector": "video",
+            "route": "google-video",
+            "protocol": "google-video",
+            "kind": "queued",
+            "deferred_path": "/models/<id>:predictLongRunning",
+            "token": {
+              "operation": "string"
+            },
+            "status_result_path": "/<token.operation>"
+          },
+          {
+            "selector": "speech",
+            "route": "google-speech",
+            "protocol": "google-speech",
+            "kind": "stream",
+            "generate_path": "/models/<id>:generateContent",
+            "stream_path": "/models/<id>:streamGenerateContent?alt=sse",
+            "unsupported_declaration": [
+              "instructions",
+              "speed",
+              "timestamps"
+            ]
+          },
+          {
+            "selector": "transcription",
+            "route": "google-transcription",
+            "protocol": "google-transcription",
+            "kind": "stream",
+            "generate_path": "/models/<id>:generateContent",
+            "stream_path": "/models/<id>:streamGenerateContent?alt=sse",
+            "unsupported_declaration": [
+              "prompt",
+              "speakers"
+            ]
+          }
+        ],
+        "limits": "path/capability declarations only; bodies, framing, validation, poll/download/decoder/lifecycle not executed or qualified"
+      },
+      "auth": {
+        "explicit": "truthy Auth.Definition wins",
+        "failure_fallback": "optional apiKey -> GOOGLE_GENERATIVE_AI_API_KEY",
+        "header": "x-goog-api-key, raw",
+        "construction": "LLM at configure, media new strategy at each selector",
+        "loading": "deferred, no actual credential/environment read"
+      },
+      "Core": {
+        "alias": {
+          "specifier": "@ai-sdk/google",
+          "expected": "@opencode/ai/providers/google"
+        },
+        "credential_mapping": "selected key -> apiKey credential.key; nonkey -> apiKey credential.access by generic native mapping",
+        "generic_proof": {
+          "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+          "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+          "pointer": "/groups/6/claims",
+          "scope": "conditional config ingestion/model/variant precedence/native filtering/hypothetical URL templates, no actual catalog/credential/runtime proof"
+        },
+        "built_in_plugin": "no Google-specific built-in entry located; generic ingestion still conditional, dynamic user plugins not excluded"
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    },
+    {
+      "profile": "google-vertex",
+      "task": "M0.32.r01.provider-google-vertex.config-coverage",
+      "attempt": 2,
+      "requirements": [
+        "GG01",
+        "GG02",
+        "GG03",
+        "GG04",
+        "GG05",
+        "GG06"
+      ],
+      "fields": {
+        "Config": {
+          "fields": [
+            "accessToken",
+            "apiKey",
+            "auth",
+            "baseURL",
+            "location",
+            "project",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1056",
+            "id": "decl:ai:providers/google-vertex#Config"
+          },
+          "all_optional": true,
+          "apiKey": "string",
+          "accessToken": "string",
+          "credential_alternatives": "apiKey versus OAuth(accessToken versus Auth.Definition), typed never alternatives",
+          "providerOptions": "Vertex Gemini options + labels"
+        },
+        "Settings": {
+          "fields": [
+            "accessToken",
+            "apiKey",
+            "baseURL",
+            "location",
+            "project",
+            "headers",
+            "body",
+            "labels",
+            "cachedContent",
+            "safetySettings",
+            "serviceTier",
+            "thinkingConfig"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1057",
+            "id": "decl:ai:providers/google-vertex#Settings"
+          },
+          "all_optional": true,
+          "apiKey": "string",
+          "accessToken": "string",
+          "credential_alternatives": "apiKey versus accessToken, typed never alternatives; unknown auth is providerOptions only",
+          "rest_open": true
+        }
+      },
+      "identity": {
+        "provider": "google-vertex",
+        "providerMetadataKey": "vertex",
+        "route": "google-vertex-gemini",
+        "protocol": "gemini",
+        "configure_argument": "optional default {}; constructs facade only",
+        "selectors": [
+          "model"
+        ],
+        "model_ids_unchanged": true,
+        "raw_routes": [
+          {
+            "API": "GoogleVertex.routes[0].model({id:fixture})",
+            "baseURL": "absent",
+            "auth": "Auth.none",
+            "model_error": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "google-vertex",
+              "message": "Route.model(google-vertex-gemini) requires an endpoint baseURL — configure it on the route first"
+            }
+          }
+        ],
+        "deferred_paths": {
+          "ordinary": "/models/<id>:streamGenerateContent?alt=sse",
+          "tuned": "/<endpoints/id>:streamGenerateContent?alt=sse"
+        },
+        "compaction": "absent",
+        "child_profiles": "GoogleVertexChat/Messages/Responses remain separate inventory namespaces, not accepted by this rootprofile"
+      },
+      "selector_cases": [
+        {
+          "id": "default-project",
+          "input": {
+            "project": "p"
+          },
+          "modelID": "gemini-fixture",
+          "hypothetical_env": {},
+          "expected_baseURL": "https://us-central1-aiplatform.googleapis.com/v1beta1/projects/p/locations/us-central1/publishers/google",
+          "auth": "lazy ADC definition, not loaded"
+        },
+        {
+          "id": "tuned-oauth",
+          "input": {
+            "project": "p"
+          },
+          "modelID": "endpoints/x",
+          "hypothetical_env": {},
+          "expected_baseURL": "https://us-central1-aiplatform.googleapis.com/v1beta1/projects/p/locations/us-central1",
+          "deferred_path": "/endpoints/x:streamGenerateContent?alt=sse"
+        },
+        {
+          "id": "global",
+          "input": {
+            "project": "p",
+            "location": "global"
+          },
+          "hypothetical_env": {},
+          "expected_baseURL": "https://aiplatform.googleapis.com/v1beta1/projects/p/locations/global/publishers/google"
+        },
+        {
+          "id": "eu",
+          "input": {
+            "project": "p",
+            "location": "eu"
+          },
+          "hypothetical_env": {},
+          "expected_baseURL": "https://aiplatform.eu.rep.googleapis.com/v1beta1/projects/p/locations/eu/publishers/google"
+        },
+        {
+          "id": "us",
+          "input": {
+            "project": "p",
+            "location": "us"
+          },
+          "hypothetical_env": {},
+          "expected_baseURL": "https://aiplatform.us.rep.googleapis.com/v1beta1/projects/p/locations/us/publishers/google"
+        },
+        {
+          "id": "Express",
+          "input": {
+            "apiKey": "fixture-key"
+          },
+          "hypothetical_env": {},
+          "expected_baseURL": "https://aiplatform.googleapis.com/v1/publishers/google",
+          "auth": "x-goog-api-key"
+        },
+        {
+          "id": "ambient-Express",
+          "input": {},
+          "hypothetical_env": {
+            "GOOGLE_VERTEX_API_KEY": "fixture-key"
+          },
+          "expected_baseURL": "https://aiplatform.googleapis.com/v1/publishers/google",
+          "auth": "x-goog-api-key"
+        },
+        {
+          "id": "empty-key-project",
+          "input": {
+            "apiKey": "",
+            "project": "p"
+          },
+          "hypothetical_env": {},
+          "expected_baseURL": "https://us-central1-aiplatform.googleapis.com/v1beta1/projects/p/locations/us-central1/publishers/google",
+          "auth": "key strategy selected, deferred empty credential failure; no OAuth fallback"
+        },
+        {
+          "id": "empty-key-missing-project",
+          "input": {
+            "apiKey": ""
+          },
+          "hypothetical_env": {},
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "google-vertex",
+            "message": "Google Vertex requires a project when baseURL is not configured"
+          }
+        },
+        {
+          "id": "missing-project",
+          "input": {},
+          "hypothetical_env": {},
+          "typing": "typed Config defaults valid; no supplied/environment project",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "google-vertex",
+            "message": "Google Vertex requires a project when baseURL is not configured"
+          }
+        },
+        {
+          "id": "custom-base-no-project",
+          "input": {
+            "baseURL": "https://fixture.example/prefix"
+          },
+          "hypothetical_env": {},
+          "expected_baseURL": "https://fixture.example/prefix",
+          "auth": "ADC definition without project, not loaded"
+        },
+        {
+          "id": "empty-base",
+          "input": {
+            "baseURL": ""
+          },
+          "modelID": "gemini-fixture",
+          "hypothetical_env": {},
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "google-vertex",
+            "message": "Route.model(google-vertex-gemini) requires an endpoint baseURL — configure it on the route first"
+          },
+          "reason": "defined base bypasses requireProject, later endpoint guard"
+        },
+        {
+          "id": "nonURL-base",
+          "input": {
+            "baseURL": "not-a-url"
+          },
+          "hypothetical_env": {},
+          "expected_baseURL": "not-a-url",
+          "stage": "model descriptor, actual URL rendering deferred"
+        },
+        {
+          "id": "tuned-defined-empty-key",
+          "input": {
+            "baseURL": "https://fixture.example",
+            "apiKey": ""
+          },
+          "modelID": "endpoints/x",
+          "hypothetical_env": {},
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "google-vertex",
+            "message": "Google Vertex tuned models do not support Express Mode API keys"
+          },
+          "reason": "defined key, before default URL/project even with override"
+        },
+        {
+          "id": "direct-key-auth-conflict",
+          "input": {
+            "apiKey": "fixture-key",
+            "auth": "$AuthDefinition",
+            "baseURL": ""
+          },
+          "typing": "deliberately untyped direct Config conflict",
+          "hypothetical_env": {},
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "google-vertex",
+            "message": "Google Vertex apiKey cannot be combined with accessToken or auth"
+          }
+        },
+        {
+          "id": "direct-token-auth-conflict",
+          "input": {
+            "accessToken": "fixture-token",
+            "auth": "$AuthDefinition",
+            "baseURL": "https://fixture.example"
+          },
+          "typing": "deliberately untyped direct Config conflict",
+          "hypothetical_env": {},
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "google-vertex",
+            "message": "Google Vertex accessToken cannot be combined with auth"
+          }
+        },
+        {
+          "id": "project-before-OAuth-conflict",
+          "input": {
+            "accessToken": "fixture-token",
+            "auth": "$AuthDefinition"
+          },
+          "typing": "deliberately untyped direct Config conflict",
+          "hypothetical_env": {},
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "google-vertex",
+            "message": "Google Vertex requires a project when baseURL is not configured"
+          }
+        },
+        {
+          "id": "Settings-key-token-conflict",
+          "API": "exported model(id,Settings)",
+          "input": {
+            "apiKey": "",
+            "accessToken": ""
+          },
+          "typing": "deliberately untyped Settings conflict",
+          "hypothetical_env": {},
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "google-vertex",
+            "message": "Google Vertex apiKey cannot be combined with accessToken or auth"
+          },
+          "reason": "Settings guard before configure/selector"
+        },
+        {
+          "id": "token-suppresses-ambient-key",
+          "input": {
+            "accessToken": "fixture-token",
+            "project": "p"
+          },
+          "hypothetical_env": {
+            "GOOGLE_VERTEX_API_KEY": "ignored-key"
+          },
+          "expected_baseURL": "https://us-central1-aiplatform.googleapis.com/v1beta1/projects/p/locations/us-central1/publishers/google",
+          "auth": "bearer accessToken, not key"
+        },
+        {
+          "id": "auth-suppresses-ambient-key",
+          "input": {
+            "auth": "$AuthDefinition",
+            "baseURL": "https://fixture.example"
+          },
+          "hypothetical_env": {
+            "GOOGLE_VERTEX_API_KEY": "ignored-key"
+          },
+          "expected_baseURL": "https://fixture.example",
+          "auth": "explicit strategy"
+        },
+        {
+          "id": "empty-token-no-ADC",
+          "input": {
+            "accessToken": "",
+            "baseURL": "https://fixture.example"
+          },
+          "hypothetical_env": {
+            "GOOGLE_VERTEX_API_KEY": "ignored-key"
+          },
+          "expected_baseURL": "https://fixture.example",
+          "auth": "empty bearer strategy, no ADC or ambient key fallback"
+        }
+      ],
+      "error_order": [
+        "Settings key/token guard when using Settings API",
+        "shared.apiKey direct conflict/ambient selection",
+        "defined key rejects endpoints/ model",
+        "location/project resolution and default URL requireProject",
+        "OAuth token/auth conflict/strategy construction",
+        "route model endpoint guard"
+      ],
+      "location_project": {
+        "project_chain": [
+          "explicit",
+          "GOOGLE_VERTEX_PROJECT",
+          "GOOGLE_CLOUD_PROJECT",
+          "GCP_PROJECT",
+          "GCLOUD_PROJECT"
+        ],
+        "location_chain": [
+          "explicit",
+          "GOOGLE_VERTEX_LOCATION",
+          "GOOGLE_CLOUD_LOCATION",
+          "VERTEX_LOCATION",
+          "us-central1"
+        ],
+        "semantics": "nullish, explicit/ambient empty strings retained, requireProject rejects falsy only when default project URL needed",
+        "direct_host": {
+          "global": "aiplatform.googleapis.com",
+          "eu": "aiplatform.eu.rep.googleapis.com",
+          "us": "aiplatform.us.rep.googleapis.com",
+          "other": "<location>-aiplatform.googleapis.com"
+        },
+        "priority_case": {
+          "input": {
+            "project": "p",
+            "location": "global"
+          },
+          "hypothetical_env": {
+            "GOOGLE_VERTEX_PROJECT": "ignored",
+            "GOOGLE_VERTEX_LOCATION": "ignored"
+          },
+          "expected": {
+            "project": "p",
+            "location": "global"
+          }
+        },
+        "environment_fallback_case": {
+          "input": {},
+          "hypothetical_env": {
+            "GOOGLE_CLOUD_PROJECT": "p",
+            "VERTEX_LOCATION": "eu"
+          },
+          "expected": {
+            "project": "p",
+            "location": "eu"
+          }
+        }
+      },
+      "dispatch": {
+        "direct_removed": [
+          "accessToken",
+          "apiKey",
+          "auth",
+          "baseURL",
+          "location",
+          "project"
+        ],
+        "direct_rest": "generation/http/headers/providerOptions preserved before fixedendpoint/auth; other compatible descriptor controls follow common Route.with rules",
+        "direct_case": {
+          "input": {
+            "baseURL": "https://fixture.example",
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "cachedContent": "fixture-cache",
+              "labels": {
+                "team": "x"
+              }
+            }
+          },
+          "expected_defaults": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "cachedContent": "fixture-cache",
+              "labels": {
+                "team": "x"
+              }
+            }
+          }
+        },
+        "reserved_case": {
+          "typing": "untyped compatible extra descriptor controls",
+          "input": {
+            "baseURL": "https://fixture.example",
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "expected": {
+            "route_id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "baseURL": "https://fixture.example",
+            "auth": "configured strategy",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          }
+        },
+        "Settings_removed": [
+          "accessToken",
+          "apiKey",
+          "baseURL",
+          "body",
+          "headers",
+          "location",
+          "project"
+        ],
+        "Settings_case": {
+          "input": {
+            "baseURL": "https://fixture.example",
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "body": {
+              "new": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_providerOptions": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "generation_default": "unset",
+          "old_HTTP_default": "unset",
+          "auth": "not overridden by Settings rest auth"
+        },
+        "headers_body_copy": "Settings shallow copies when defined",
+        "metadata_fallback": "changed extra provider updates omitted metadata; own compact undefined clears, absent preserves"
+      },
+      "deferred_body_headers": {
+        "typed_labels": "Readonly<Record<string,string>>",
+        "untyped_projection": {
+          "providerOptions": {
+            "labels": {
+              "team": "x",
+              "count": 1
+            },
+            "serviceTier": "flex"
+          },
+          "expected_labels": {
+            "team": "x"
+          },
+          "body_serviceTier": "removed",
+          "expected_headers": {
+            "x-vertex-ai-llm-shared-request-type": "flex"
+          }
+        },
+        "stage": "after inherited Gemini body preparation; no body/header operation executed or serialized",
+        "nonstring_tier": "no generated header",
+        "labels_nonrecord": "no labels value; malformed specimen only, not claimed typed-valid"
+      },
+      "auth": {
+        "apiKey": "defined key strategy, x-goog-api-key, no Google Generative API key fallback",
+        "OAuth": "explicit truthy Auth.Definition then defined accessToken bearer else ADC auth definition",
+        "ADC_scope": "https://www.googleapis.com/auth/cloud-platform",
+        "ADC_client_cache": "promise cached per created auth definition, new definition per selector; not global/factory cache",
+        "loading": "SDK import/GoogleAuth/getClient/getAccessToken entirely inside deferred credential effect, not executed",
+        "deferred_failure_descriptor": "ADC failures mapped to MissingCredentialError(Google Application Default Credentials), no actual failure observed"
+      },
+      "Core": {
+        "aliases": [
+          {
+            "specifier": "@ai-sdk/google-vertex",
+            "expected": "@opencode/ai/providers/google-vertex"
+          },
+          {
+            "specifier": "@ai-sdk/google-vertex/anthropic",
+            "expected": "@opencode/ai/providers/google-vertex/messages",
+            "boundary": "separate child configuration"
+          },
+          {
+            "provider_context": "google-vertex",
+            "specifier": "@ai-sdk/openai-compatible",
+            "expected": "@opencode/ai/providers/google-vertex/chat",
+            "boundary": "separate child configuration"
+          }
+        ],
+        "/gemini": "reexports root Settings/model",
+        "credential_mapping": "selected key -> apiKey credential.key; nonkey for root or /child specifier -> accessToken credential.access",
+        "generic_proof": {
+          "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+          "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+          "pointer": "/groups/6/claims",
+          "scope": "conditional config ingestion/model/variant precedence/native filtering/hypothetical URL templates, no actual catalog/credential/runtime proof"
+        },
+        "plugin": {
+          "scope": "package prefix @opencode/ai/providers/google-vertex OR providerIDgoogle-vertex + genericopenai-compatible package",
+          "resolution": "same nullish project/location chains; plugin String(location), unlike direct stringtyped helper",
+          "host": {
+            "global": "aiplatform.googleapis.com",
+            "eu": "eu-aiplatform.googleapis.com",
+            "us": "us-aiplatform.googleapis.com",
+            "other": "<location>-aiplatform.googleapis.com"
+          },
+          "template_keys": [
+            "${GOOGLE_VERTEX_PROJECT}",
+            "${GOOGLE_VERTEX_LOCATION}",
+            "${GOOGLE_VERTEX_ENDPOINT}"
+          ],
+          "provider_stage": "truthy project + activation auto -> enabled; preserve other activation;add truthy project,alwayslocation,expand stringbaseURL",
+          "model_stage": "expand model stringbaseURL using provider-resolved project/location, not model-local project/location",
+          "missing_project_template": "project placeholder retained when undefined",
+          "language_hook": "for Vertex providerID, sdk.languageModel(String(modelID??id).trim()), declaration only",
+          "cases": [
+            {
+              "settings": {
+                "project": "p",
+                "location": "eu",
+                "baseURL": "https://${GOOGLE_VERTEX_ENDPOINT}/projects/${GOOGLE_VERTEX_PROJECT}/locations/${GOOGLE_VERTEX_LOCATION}"
+              },
+              "activation": "auto",
+              "hypothetical_env": {},
+              "expected": {
+                "activation": "enabled",
+                "baseURL": "https://eu-aiplatform.googleapis.com/projects/p/locations/eu"
+              },
+              "direct_helper_host_for_same_region": "aiplatform.eu.rep.googleapis.com"
+            },
+            {
+              "settings": {
+                "location": "global",
+                "baseURL": "https://${GOOGLE_VERTEX_ENDPOINT}/${GOOGLE_VERTEX_PROJECT}"
+              },
+              "activation": "auto",
+              "hypothetical_env": {},
+              "expected": {
+                "activation": "auto",
+                "baseURL": "https://aiplatform.googleapis.com/${GOOGLE_VERTEX_PROJECT}"
+              }
+            }
+          ],
+          "limits": "activation/template/hook projections only, not provider usability/ADC/login/transport/runtime proof"
+        }
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/google.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/google.ts",
+      "sha256": "86856bada2afc48cd1b6fce708f79214d4ec4c4b81d81d4c18f25081647008fd",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/google-vertex.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/google-vertex.ts",
+      "sha256": "c537b34106d8d7498bbd3ccf18fa66a689ca2668586e03915befd8ebd2a5c533",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/google-vertex-shared.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/google-vertex-shared.ts",
+      "sha256": "45271b9fb0f73c34d552a7d98b0aabef8d4fd57fd4058499f78f6e4a2608ba1f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/google-vertex/gemini.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/google-vertex/gemini.ts",
+      "sha256": "69c5962850d5db81a3b8e9d6dbd8956cad9346dcebff0f3147a7cc088cd1e8ac",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/gemini.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/gemini.ts",
+      "sha256": "3788454b93a6b3a8084769f8865dc2dcb8d1c0097b8f254de4c409490fe367cd",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/google-images.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/google-images.ts",
+      "sha256": "e8bd638ac183fb37eba04addcea8933c01befd31c35ad3b23535461dd3807d27",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/google-video.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/google-video.ts",
+      "sha256": "eb55722acf1ba08a0966c96b4a407abc03a6f4733638751718d56cb72f47467e",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/google-speech.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/google-speech.ts",
+      "sha256": "43222d4d17c2429cd771a1b0e6b94279f3e46203d962d9501109ef0532c1ad50",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/google-transcription.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/google-transcription.ts",
+      "sha256": "52e4165ec028dcd1705ce492a41c89daaaef7eb4461a869d1481f699c3bce60a",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/gemini-generate-content.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/gemini-generate-content.ts",
+      "sha256": "07984253d9078f4c168bdafb2fafd034d33a08b3fec378dc9be6409857c96e1c",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/shared.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/shared.ts",
+      "sha256": "658ae37efedc706fafc33493e196c1557d16eb25b1ef9df76a3d8e333f9e5d63",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/image.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/image.ts",
+      "sha256": "d3467177330c082ed79fb4ad0fd6b403c982fdfdefa2e31cf45ac8ba0543eeee",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/video.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/video.ts",
+      "sha256": "e53d9cf7d884231ccd23e3b0e02db0b1ff278aa872ee3792480703bab22edeed",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/speech.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/speech.ts",
+      "sha256": "4184d8011c7fb1a04e2ae5e86ecef77cb0dbff5c6b010461025d2e5c674fa19b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/transcription.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/transcription.ts",
+      "sha256": "8fd61878a513fc30b9c0d5361d278c65264bf837454086c1e997efde9b015da3",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/media-model.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/media-model.ts",
+      "sha256": "5bf87af990e58c7388fdd96a8e1fc04837a5299ab42ce0dd9a02530974b564c6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/media.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/media.ts",
+      "sha256": "e544fe32e05049662163c0e689ef883fee4bde5c3e1ca450441ca134257234b4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider/google-vertex.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/google-vertex.ts",
+      "sha256": "78126d0fd955344edeb4dd4bc432ec846e8d3f39934cc8cfcd7be2f2403a55fc",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48"
+  },
+  "documentation": "README Gemini/provider/media guidance first; exact facades/VertexShared/Coreplugin resolve source stage distinctions. Sufficient source proof,no fresh Original run.",
+  "tests": "No app/test execution; source declarations suffice bounded Kcomponent; no ADC/Google SDK import or actual environment read.",
+  "limits": [
+    "Independent source-config components only,not fullr01/M0.32.",
+    "All environment fixtures synthetic and complete; no actualenv/credentials/.aws/recordings/network/models/apps/tests.",
+    "Body/query/framing/decoder/labels/header/auth/ADC/compaction/media lifecycle execution remains downstream; related Vertex childprofiles separate."
+  ],
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-google.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-google-vertex.config-coverage": "pending_QA_review"
+  }
+}
