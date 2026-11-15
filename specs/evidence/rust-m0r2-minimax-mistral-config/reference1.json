@@ -1,0 +1,1122 @@
+{
+  "tasks": {
+    "minimax": "M0.32.r01.provider-minimax.config-coverage",
+    "mistral": "M0.32.r01.provider-mistral.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-minimax.config-coverage": 1,
+    "M0.32.r01.provider-mistral.config-coverage": 1
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "credentials": {
+      "declarations": [
+        {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+          "pointer": "/declarations/1305",
+          "id": "decl:ai:route/auth-options#AuthOverride"
+        },
+        {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+          "pointer": "/declarations/1335",
+          "id": "decl:ai:route/auth-options#OptionalApiKeyAuth"
+        },
+        {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+          "pointer": "/declarations/1306",
+          "id": "decl:ai:route/auth-options#ProviderAuthOption"
+        }
+      ],
+      "alternatives": [
+        {
+          "auth": "required Auth.Definition",
+          "apiKey": "optional never"
+        },
+        {
+          "apiKey": "optional string|Redacted<string>|Config<string|Redacted<string>>",
+          "auth": "optional never"
+        }
+      ],
+      "Settings_apiKey": "optional string; rest auth is only providerOptions"
+    },
+    "Generation_HTTP": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointer": "/nested_public_shapes",
+      "scope": "GenerationOptions and HttpOptions only"
+    },
+    "Messages_metadata": {
+      "path": "specs/evidence/rust-m0r2-anthropic-config/reference1.json",
+      "sha256": "5701db445edb88a00fb56b298cf1d30c14fec9de71157286e3b3f4527a16b229",
+      "pointer": "/shared/nested_shapes/metadata",
+      "scope": "metadata.user_id?:string|null only, not Anthropic thinking/options/defaults/auth"
+    },
+    "conditional_Core": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+      "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+      "pointer": "/groups/6/claims",
+      "scope": "generic config precedence/model/variant/native filtering and symbolic URL templates under matching hypotheses; no Alibaba-specific endpoint or credential/catalog proof"
+    },
+    "rewrite": {
+      "removed": [
+        "headers",
+        "extraBody",
+        "useCompletionUrls",
+        "appName",
+        "appUrl",
+        "api_keys",
+        "compatibility"
+      ],
+      "Core_only_filter": [
+        "chunkTimeout",
+        "compaction",
+        "fetch",
+        "timeout",
+        "transport"
+      ],
+      "overlays": "translated headers/body first; existing target header/recursive body overlays win; recognized native route only"
+    },
+    "boundary": "Declared field shapes/source projections only. No actual type validation, imports, config/effects/env/credentials/network/models/apps/tests.",
+    "K_source_contract": true,
+    "N_observed": false
+  },
+  "profiles": [
+    {
+      "profile": "minimax",
+      "task": "M0.32.r01.provider-minimax.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "MM01",
+        "MM02",
+        "MM03",
+        "MM04",
+        "MM05",
+        "MM06"
+      ],
+      "fields": {
+        "Config": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1109",
+            "id": "decl:ai:providers/minimax#Config"
+          },
+          "optional_input": true,
+          "typed_credentials": "shared.credentials",
+          "providerOptions": "union of three own option domains",
+          "Generation_HTTP": "shared.Generation_HTTP"
+        },
+        "Settings_generic": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1110",
+            "id": "decl:ai:providers/minimax#Settings"
+          },
+          "public_signature": "Settings<Options=MessagesOptionsInput>",
+          "witness_scope": "uninstantiated generic retains four members, does not expand Options",
+          "effective_default_messages": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "thinking",
+            "metadata"
+          ],
+          "effective_options_authority": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1105",
+            "id": "decl:ai:providers/minimax#MessagesOptionsInput"
+          },
+          "open_string_keys": true,
+          "apiKey": "optional string",
+          "baseURL": "optional string",
+          "headers": "optional Record<string,string>",
+          "body": "optional Record<string,unknown>"
+        },
+        "Settings_chat": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "thinking",
+            "reasoningSplit"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1118",
+            "id": "decl:ai:providers/minimax/chat#Settings"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "apiKey": "string",
+          "baseURL": "string",
+          "headers": "Record<string,string>",
+          "body": "Record<string,unknown>"
+        },
+        "Settings_responses": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "reasoningEffort"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1120",
+            "id": "decl:ai:providers/minimax/responses#Settings"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "apiKey": "string",
+          "baseURL": "string",
+          "headers": "Record<string,string>",
+          "body": "Record<string,unknown>"
+        },
+        "ProviderOptions_union": {
+          "fields": [],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1108",
+            "id": "decl:ai:providers/minimax#ProviderOptionsInput"
+          },
+          "kind": "union of MessagesOptionsInput|ChatOptionsInput|ResponsesOptionsInput, not empty effective options",
+          "alternatives": [
+            {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/1105",
+              "id": "decl:ai:providers/minimax#MessagesOptionsInput"
+            },
+            {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/1106",
+              "id": "decl:ai:providers/minimax#ChatOptionsInput"
+            },
+            {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/1107",
+              "id": "decl:ai:providers/minimax#ResponsesOptionsInput"
+            }
+          ],
+          "limits": "no strict XOR/excess-key runtime rejection inferred"
+        },
+        "MessagesOptions": {
+          "fields": [
+            "thinking",
+            "metadata"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1105",
+            "id": "decl:ai:providers/minimax#MessagesOptionsInput"
+          },
+          "all_optional": true,
+          "open_string_keys": false,
+          "shapes": {
+            "thinking": {
+              "type": "required closed literal adaptive|disabled"
+            },
+            "metadata": {
+              "user_id": "optional string|null"
+            }
+          },
+          "metadata_authority": {
+            "path": "specs/evidence/rust-m0r2-anthropic-config/reference1.json",
+            "sha256": "5701db445edb88a00fb56b298cf1d30c14fec9de71157286e3b3f4527a16b229",
+            "pointer": "/shared/nested_shapes/metadata",
+            "scope": "metadata.user_id?:string|null only, not Anthropic thinking/options/defaults/auth"
+          }
+        },
+        "ChatOptions": {
+          "fields": [
+            "thinking",
+            "reasoningSplit"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1106",
+            "id": "decl:ai:providers/minimax#ChatOptionsInput"
+          },
+          "all_optional": true,
+          "open_string_keys": false,
+          "shapes": {
+            "thinking": {
+              "type": "required extensible string",
+              "known": [
+                "adaptive",
+                "disabled"
+              ]
+            },
+            "reasoningSplit": "boolean"
+          }
+        },
+        "ResponsesOptions": {
+          "fields": [
+            "reasoningEffort"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1107",
+            "id": "decl:ai:providers/minimax#ResponsesOptionsInput"
+          },
+          "all_optional": true,
+          "open_string_keys": false,
+          "shapes": {
+            "reasoningEffort": {
+              "type": "extensible string",
+              "known": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          }
+        }
+      },
+      "identity": {
+        "provider": "minimax",
+        "providerMetadataKey": "minimax",
+        "model_ids_unchanged": true,
+        "default_API": "model=messages",
+        "selectors": [
+          "model",
+          "messages",
+          "chat",
+          "responses"
+        ],
+        "top_level_direct_aliases": [
+          "messages",
+          "chat",
+          "responses"
+        ],
+        "top_level_Settings_API": "model(id,Settings<MessagesOptionsInput>), distinct from direct aliases",
+        "raw_routes": "routes=[messages,chat,responses], each Auth.none; no factory defaults/compaction",
+        "routes": [
+          {
+            "API": "messages",
+            "route": "minimax-messages",
+            "protocol": "anthropic-messages",
+            "baseURL": "https://api.minimax.io/anthropic/v1",
+            "path": "/messages",
+            "headers_callback": {
+              "anthropic-version": "2023-06-01"
+            },
+            "compatibility_override": {},
+            "factory_provider_options": {}
+          },
+          {
+            "API": "chat",
+            "route": "minimax-chat",
+            "protocol": "minimax-chat",
+            "baseURL": "https://api.minimax.io/v1",
+            "path": "/chat/completions",
+            "compatibility_override": {
+              "supportsStore": false,
+              "supportsStrictMode": false
+            },
+            "factory_provider_options": {}
+          },
+          {
+            "API": "responses",
+            "route": "minimax-responses",
+            "protocol": "open-responses",
+            "baseURL": "https://api.minimax.io/v1",
+            "path": "/responses",
+            "framing": "Framing.sse",
+            "compatibility_override": {},
+            "factory_provider_options": {},
+            "transport_note": "fresh raw OpenResponses protocol route, not named OpenAI/Responses facade; no encrypted include/store defaults/compact helper"
+          }
+        ]
+      },
+      "endpoints": [
+        {
+          "API": "messages",
+          "input": {},
+          "expected_baseURL": "https://api.minimax.io/anthropic/v1",
+          "stage": "source model descriptor, no request/auth execution"
+        },
+        {
+          "API": "messages",
+          "input": {
+            "baseURL": "https://fixture.example/custom/version"
+          },
+          "expected_baseURL": "https://fixture.example/custom/version",
+          "path": "/messages"
+        },
+        {
+          "API": "messages",
+          "input": {
+            "baseURL": ""
+          },
+          "configure": "facade created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "minimax",
+            "message": "Route.model(minimax-messages) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "API": "messages",
+          "input": {
+            "baseURL": "not-a-url"
+          },
+          "expected_baseURL": "not-a-url",
+          "stage": "descriptor only; actual URL rendering deferred"
+        },
+        {
+          "API": "chat",
+          "input": {},
+          "expected_baseURL": "https://api.minimax.io/v1",
+          "stage": "source model descriptor, no request/auth execution"
+        },
+        {
+          "API": "chat",
+          "input": {
+            "baseURL": "https://fixture.example/custom/version"
+          },
+          "expected_baseURL": "https://fixture.example/custom/version",
+          "path": "/chat/completions"
+        },
+        {
+          "API": "chat",
+          "input": {
+            "baseURL": ""
+          },
+          "configure": "facade created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "minimax",
+            "message": "Route.model(minimax-chat) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "API": "chat",
+          "input": {
+            "baseURL": "not-a-url"
+          },
+          "expected_baseURL": "not-a-url",
+          "stage": "descriptor only; actual URL rendering deferred"
+        },
+        {
+          "API": "responses",
+          "input": {},
+          "expected_baseURL": "https://api.minimax.io/v1",
+          "stage": "source model descriptor, no request/auth execution"
+        },
+        {
+          "API": "responses",
+          "input": {
+            "baseURL": "https://fixture.example/custom/version"
+          },
+          "expected_baseURL": "https://fixture.example/custom/version",
+          "path": "/responses"
+        },
+        {
+          "API": "responses",
+          "input": {
+            "baseURL": ""
+          },
+          "configure": "facade created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "minimax",
+            "message": "Route.model(minimax-responses) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "API": "responses",
+          "input": {
+            "baseURL": "not-a-url"
+          },
+          "expected_baseURL": "not-a-url",
+          "stage": "descriptor only; actual URL rendering deferred"
+        }
+      ],
+      "dispatch": {
+        "configure_argument": "optional default {}",
+        "direct_removed": [
+          "apiKey",
+          "auth",
+          "baseURL"
+        ],
+        "default_application": "route.with at each selector; generation/http normalization then",
+        "direct_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "body": {
+                "extension": 1
+              },
+              "headers": {
+                "x-http": "v"
+              }
+            },
+            "providerOptions": {
+              "thinking": {
+                "type": "adaptive"
+              }
+            }
+          },
+          "expected_defaults": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "thinking": {
+                "type": "adaptive"
+              }
+            },
+            "HTTP_body": {
+              "extension": 1
+            },
+            "HTTP_headers": {
+              "x-http": "v",
+              "x-route": "v"
+            }
+          }
+        },
+        "Settings_removed": [
+          "apiKey",
+          "baseURL",
+          "body",
+          "headers"
+        ],
+        "Settings_case": {
+          "input": {
+            "body": {
+              "new": 1
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_providerOptions": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "generation_default": "unset",
+          "old_HTTP_default": "unset",
+          "auth": "Settings rest auth does not replace bearer strategy"
+        },
+        "Settings_body": "shallow copy into http.body",
+        "Settings_headers": "passed directly at adapter boundary",
+        "reserved_case": {
+          "typing": "untyped compatible direct descriptor controls",
+          "input": {
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "expected": {
+            "route_id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "baseURL": "selected default API base (above)",
+            "auth": "configured bearer strategy",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "default_base_case": "MiniMax no base override fixes patch.endpoint to undefined so original selected route remains; Mistral fixes patch.endpoint.baseURL to own default",
+          "common_rules": "changed extra provider supplies omitted metadata key; own compact undefined clears, absent preserves; built-in no-compaction does not prohibit untyped compatible override"
+        },
+        "no_GPT5_default_helper": true
+      },
+      "auth": {
+        "explicit": "truthy auth override wins",
+        "deferred_fallback": [
+          "optional apiKey",
+          "MINIMAX_API_KEY"
+        ],
+        "header": "authorization: Bearer <credential>",
+        "empty_undefined": "optional credential failure permits environment fallback, not an eagerly observed error",
+        "lifetime": "one auth definition at configure shared by selected models, no credential loading; separate configure/Settings calls create definitions",
+        "typed_constraints": "shared.credentials; Settings auth only options",
+        "execution": "no actual environment/config/credential effects or requests"
+      },
+      "Core": {
+        "contexts": [
+          "minimax",
+          "minimax-cn",
+          "minimax-coding-plan",
+          "minimax-cn-coding-plan"
+        ],
+        "context_aliases": {
+          "@ai-sdk/openai-compatible": "@opencode/ai/providers/minimax/chat",
+          "@ai-sdk/anthropic": "@opencode/ai/providers/minimax/messages",
+          "@ai-sdk/openai": "@opencode/ai/providers/minimax/responses"
+        },
+        "wrapper_Settings": {
+          "/messages": "root model and generic default Messages settings",
+          "/chat": "Settings<ChatOptionsInput> and own selected chat model",
+          "/responses": "Settings<ResponsesOptionsInput> and own selected responses model"
+        },
+        "built_in_slash_loaders": true,
+        "flat_root": "not a built-in/rewrite entry; generic @opencode/ai/ loader remains, so import failure not inferred",
+        "CN_limit": "context aliases map to same module; no automatic CN endpoint inferred. Explicit base override remains possible.",
+        "credential_projection": "key->apiKey credential.key; non-key->apiKey credential.access; no Anthropic authToken rule for minimax/messages",
+        "generic_proof": "shared.conditional_Core for recognized native spellings; do not generalize flat root rewrite",
+        "dedicated_plugin": "no MiniMax-specific built-in provider registration located; dynamic user plugins not excluded"
+      },
+      "deferred_Chat": {
+        "scope": "body source projections, no decoding or protocol execution",
+        "cases": [
+          {
+            "providerOptions": {},
+            "expected_defined": {
+              "reasoning_split": true
+            },
+            "thinking": "undefined, no factory/default thinking"
+          },
+          {
+            "providerOptions": {
+              "reasoningSplit": false,
+              "thinking": {
+                "type": "disabled"
+              }
+            },
+            "expected_defined": {
+              "reasoning_split": false,
+              "thinking": {
+                "type": "disabled"
+              }
+            }
+          }
+        ],
+        "mapping": "own thinking plus reasoning_split added after inherited OpenAIChat body; stream reused",
+        "not_claimed": "no provider-side M3/M2 execution/default observation"
+      },
+      "documented_model_behavior": {
+        "source": "packages/ai/README.md MiniMax section",
+        "Messages_M3": "documented off unless adaptive",
+        "Chat_M3": "documented on",
+        "Responses_M3": "documented off; non-none enables without depth change",
+        "M2x": "documented always thinking even with disabling control",
+        "evidence_kind": "K_provider_documentation",
+        "factory_injected": false,
+        "observed": false
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    },
+    {
+      "profile": "mistral",
+      "task": "M0.32.r01.provider-mistral.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "MM01",
+        "MM02",
+        "MM03",
+        "MM04",
+        "MM05",
+        "MM06"
+      ],
+      "fields": {
+        "LanguageModelOptions": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1124",
+            "id": "decl:ai:providers/mistral#LanguageModelOptions"
+          },
+          "named_type": "LanguageModelOptions, not Config",
+          "optional_input": true,
+          "typed_credentials": "shared.credentials",
+          "providerOptions": "own7 Mistral options",
+          "Generation_HTTP": "shared.Generation_HTTP"
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "safePrompt",
+            "documentImageLimit",
+            "documentPageLimit",
+            "parallelToolCalls",
+            "reasoningEffort",
+            "promptMode",
+            "promptCacheKey"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1125",
+            "id": "decl:ai:providers/mistral#Settings"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "apiKey": "string",
+          "baseURL": "string",
+          "headers": "Record<string,string>",
+          "body": "Record<string,unknown>"
+        },
+        "ProviderOptions": {
+          "fields": [
+            "safePrompt",
+            "documentImageLimit",
+            "documentPageLimit",
+            "parallelToolCalls",
+            "reasoningEffort",
+            "promptMode",
+            "promptCacheKey"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1123",
+            "id": "decl:ai:providers/mistral#ProviderOptions"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "safePrompt": "boolean",
+            "documentImageLimit": "number, no range declared here",
+            "documentPageLimit": "number, no range declared here",
+            "parallelToolCalls": "boolean",
+            "reasoningEffort": {
+              "type": "extensible string",
+              "known": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            },
+            "promptMode": "closed literal reasoning",
+            "promptCacheKey": "string"
+          },
+          "protocol_declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/453",
+            "id": "decl:ai:protocols/mistral-chat#ProviderOptionsInput"
+          }
+        }
+      },
+      "identity": {
+        "provider": "mistral",
+        "providerMetadataKey": "mistral",
+        "model_ids_unchanged": true,
+        "default_API": "model",
+        "selectors": [
+          "model"
+        ],
+        "raw_exports": [
+          "route",
+          "routes=[route]"
+        ],
+        "raw_auth": "Auth.none",
+        "route": "mistral-chat",
+        "protocol": "mistral-chat",
+        "baseURL": "https://api.mistral.ai/v1",
+        "path": "/chat/completions",
+        "transport": "MistralChat.httpTransport with Framing.sseWithDone",
+        "compatibility_override": {},
+        "factory_provider_options": {},
+        "built_in_compaction": "absent",
+        "protocol_note": "own Mistral protocol/lifecycle, not OpenAIChat wire behavior; all lowering/framing/decoder execution downstream"
+      },
+      "endpoints": [
+        {
+          "API": "model",
+          "input": {},
+          "expected_baseURL": "https://api.mistral.ai/v1",
+          "stage": "source model descriptor, no request/auth execution"
+        },
+        {
+          "API": "model",
+          "input": {
+            "baseURL": "https://fixture.example/custom/version"
+          },
+          "expected_baseURL": "https://fixture.example/custom/version",
+          "path": "/chat/completions"
+        },
+        {
+          "API": "model",
+          "input": {
+            "baseURL": ""
+          },
+          "configure": "facade created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "mistral",
+            "message": "Route.model(mistral-chat) requires an endpoint baseURL — configure it on the route first"
+          }
+        },
+        {
+          "API": "model",
+          "input": {
+            "baseURL": "not-a-url"
+          },
+          "expected_baseURL": "not-a-url",
+          "stage": "descriptor only; actual URL rendering deferred"
+        }
+      ],
+      "dispatch": {
+        "configure_argument": "optional default {}",
+        "direct_removed": [
+          "apiKey",
+          "auth",
+          "baseURL"
+        ],
+        "default_application": "route.with at configure; selected models share configured route",
+        "direct_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "body": {
+                "extension": 1
+              },
+              "headers": {
+                "x-http": "v"
+              }
+            },
+            "providerOptions": {
+              "safePrompt": false
+            }
+          },
+          "expected_defaults": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "safePrompt": false
+            },
+            "HTTP_body": {
+              "extension": 1
+            },
+            "HTTP_headers": {
+              "x-http": "v",
+              "x-route": "v"
+            }
+          }
+        },
+        "Settings_removed": [
+          "apiKey",
+          "baseURL",
+          "body",
+          "headers"
+        ],
+        "Settings_case": {
+          "input": {
+            "body": {
+              "new": 1
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_providerOptions": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "auth": "$IgnoredStrategy"
+          },
+          "generation_default": "unset",
+          "old_HTTP_default": "unset",
+          "auth": "Settings rest auth does not replace bearer strategy"
+        },
+        "Settings_body": "shallow copy into http.body",
+        "Settings_headers": "shallow copied at adapter boundary",
+        "reserved_case": {
+          "typing": "untyped compatible direct descriptor controls",
+          "input": {
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "expected": {
+            "route_id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "baseURL": "selected default API base (above)",
+            "auth": "configured bearer strategy",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "default_base_case": "MiniMax no base override fixes patch.endpoint to undefined so original selected route remains; Mistral fixes patch.endpoint.baseURL to own default",
+          "common_rules": "changed extra provider supplies omitted metadata key; own compact undefined clears, absent preserves; built-in no-compaction does not prohibit untyped compatible override"
+        },
+        "no_GPT5_default_helper": true
+      },
+      "auth": {
+        "explicit": "truthy auth override wins",
+        "deferred_fallback": [
+          "optional apiKey",
+          "MISTRAL_API_KEY"
+        ],
+        "header": "authorization: Bearer <credential>",
+        "empty_undefined": "optional credential failure permits environment fallback, not an eagerly observed error",
+        "lifetime": "one auth definition at configure shared by selected models, no credential loading; separate configure/Settings calls create definitions",
+        "typed_constraints": "shared.credentials; Settings auth only options",
+        "execution": "no actual environment/config/credential effects or requests"
+      },
+      "Core": {
+        "global_alias": {
+          "@ai-sdk/mistral": "@opencode/ai/providers/mistral"
+        },
+        "built_in_loader": true,
+        "credential_projection": "key->apiKey credential.key; non-key->apiKey credential.access",
+        "generic_proof": "shared.conditional_Core under matched native hypotheses",
+        "dedicated_plugin": "no Mistral-specific built-in provider registration located; dynamic user plugins not excluded"
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/minimax.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/minimax.ts",
+      "sha256": "5ac1a971bfc0f6798b129f857614da3ad7eed25aa11af4541a4b7cf0131fa43b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/minimax/messages.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/minimax/messages.ts",
+      "sha256": "59a5345976656dc2b41d4d8c6aa956d1be42e7e56ac76bab5c84fa649738b3a9",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/minimax/chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/minimax/chat.ts",
+      "sha256": "af4dbf75e911063841dfd4d0e6932980caf5364234edc8409815beef85bf7186",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/minimax/responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/minimax/responses.ts",
+      "sha256": "45fa0c51a037f7b7c9b1b72a4a3cc6ccbeca215a0dbbad11bf58e0669c5d290b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/mistral.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/mistral.ts",
+      "sha256": "d47053c455b10e8bac5ffebe831c114280de9be17e9397712c39f4d3d59b5865",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/mistral-chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/mistral-chat.ts",
+      "sha256": "6ea3f1c55c74e60981c83e949208da7b45abd5262dbcba2a9835b6bfd477b767",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/anthropic-messages.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/anthropic-messages.ts",
+      "sha256": "3ed8502b9a68dce8ffbb9a0b14654dcefdf83dd82f4688e6cbed02da9e24c0c1",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-chat.ts",
+      "sha256": "97afbf69d16e06cbf35d92ae064c000fc3622cd96afbb95e784ecb786eda2019",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/open-responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/open-responses.ts",
+      "sha256": "3d76fde0480b93ac6dfc720c11d92ef90781153273f6028a43d610793775e9ce",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/shared.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/shared.ts",
+      "sha256": "658ae37efedc706fafc33493e196c1557d16eb25b1ef9df76a3d8e333f9e5d63",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/framing.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/framing.ts",
+      "sha256": "67b2234dd9a861dbef54c8b007eeaa9acaa5f1927add10dee8b2c0aa972ef290",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48",
+    "specs/evidence/rust-m0r2-anthropic-config/reference1.json": "5701db445edb88a00fb56b298cf1d30c14fec9de71157286e3b3f4527a16b229",
+    "specs/rust-m0r2-anthropic-config-qualification.json": "a22e4cc1c1132c6179826e0621d0b63cc14273573e461a254ae4b545889dc9ab"
+  },
+  "documentation": "Pinned README MiniMax API/default documentation and named-provider guidance first; own source/type/Core facades resolve factory versus provider-side claims and timing. Sufficient source proof for bounded K scope; no new Original execution.",
+  "tests": "No apps/tests executed. Source contract/default projections only, not protocol/auth/runtime validation.",
+  "limits": [
+    "Independent configuration source components only; whole r01/M0.32 remains open.",
+    "Provider-side documented M3/M2 defaults are not factory injections or observed model behavior.",
+    "Wire/auth/catalog/framing/decoder/tool/runtime execution downstream. No actual env/credentials/config/imports/effects/network/models/apps/tests."
+  ],
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-minimax.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-mistral.config-coverage": "pending_QA_review"
+  }
+}
