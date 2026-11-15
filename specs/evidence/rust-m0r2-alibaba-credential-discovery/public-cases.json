@@ -1,0 +1,163 @@
+{
+  "task": "M0.32.r02.provider-alibaba.credential-discovery",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "K": [
+    {
+      "id": "K01",
+      "classification": "K",
+      "expected_public_behavior": "Bundled Alibaba declares only DASHSCOPE_API_KEY as its default discovery environment variable.",
+      "runtime_claim": false
+    },
+    {
+      "id": "K02",
+      "classification": "K",
+      "expected_public_behavior": "An explicit provider env-list replaces the discovery list, including an empty list; omission leaves it unchanged.",
+      "runtime_claim": false
+    },
+    {
+      "id": "K03",
+      "classification": "K",
+      "expected_public_behavior": "Without saved credentials, absent or empty declared env values expose no connections and no active connection.",
+      "runtime_claim": false
+    },
+    {
+      "id": "K04",
+      "classification": "K",
+      "expected_public_behavior": "Declared populated environment names are discovered in declaration order; an undeclared fallback name is not added to Core discovery.",
+      "runtime_claim": false
+    },
+    {
+      "id": "K05",
+      "classification": "K",
+      "expected_public_behavior": "Stored credentials precede environment connections; their ordering is a source-derived contract, not a new stored-order execution observation.",
+      "runtime_claim": false
+    },
+    {
+      "id": "K06",
+      "classification": "K",
+      "expected_public_behavior": "Resolving a previously selected environment connection after its value disappears returns undefined; that resolve call does not select another connection.",
+      "runtime_claim": false
+    },
+    {
+      "id": "K07",
+      "classification": "K",
+      "expected_public_behavior": "Resolving a nonexistent stored connection returns undefined; an existing stored key resolves to its saved value. No refresh execution is claimed.",
+      "runtime_claim": false
+    },
+    {
+      "id": "K08",
+      "classification": "K",
+      "expected_public_behavior": "A resolved key supplies native model API-key settings. This source contract is not execution of model selection, package loading or request authentication.",
+      "runtime_claim": false
+    },
+    {
+      "id": "K09",
+      "classification": "K",
+      "expected_public_behavior": "AI Alibaba auth supports explicit auth override or apiKey, then DASHSCOPE_API_KEY, then ALIBABA_API_KEY; this separate lazy fallback does not expand the Core discovery declaration.",
+      "runtime_claim": false
+    },
+    {
+      "id": "K10",
+      "classification": "K",
+      "expected_public_behavior": "Absent credentials alone do not establish an immediate authentication error or an unauthenticated request. Enabled activation, configured auth and provider package affect the route.",
+      "runtime_claim": false
+    },
+    {
+      "id": "K11",
+      "classification": "K",
+      "expected_public_behavior": "The bundled legacy openai-compatible package and native Alibaba package have different applicability for the conditional unauthenticated route; neither actual model run is observed here.",
+      "runtime_claim": false
+    }
+  ],
+  "N": [
+    {
+      "id": "N01",
+      "classification": "N",
+      "phase": "a-absent",
+      "expected": {
+        "connections": [],
+        "active": {
+          "kind": "undefined"
+        }
+      }
+    },
+    {
+      "id": "N02",
+      "classification": "N",
+      "phase": "a-present",
+      "expected": {
+        "connections": [
+          {
+            "type": "env",
+            "name": "CD_ALIBABA_A"
+          }
+        ],
+        "active": {
+          "type": "env",
+          "name": "CD_ALIBABA_A"
+        },
+        "resolved": {
+          "type": "key",
+          "key": "ENV_A"
+        }
+      }
+    },
+    {
+      "id": "N03",
+      "classification": "N",
+      "phase": "a-removed",
+      "expected": {
+        "kind": "undefined"
+      }
+    },
+    {
+      "id": "N04",
+      "classification": "N",
+      "phase": "names-empty",
+      "expected": {
+        "connections": [],
+        "active": {
+          "kind": "undefined"
+        }
+      }
+    },
+    {
+      "id": "N05",
+      "classification": "N",
+      "phase": "names-b-a",
+      "expected": {
+        "connections": [
+          {
+            "type": "env",
+            "name": "CD_ALIBABA_B"
+          },
+          {
+            "type": "env",
+            "name": "CD_ALIBABA_A"
+          }
+        ],
+        "active": {
+          "type": "env",
+          "name": "CD_ALIBABA_B"
+        },
+        "resolved": {
+          "type": "key",
+          "key": "ENV_B"
+        }
+      }
+    }
+  ],
+  "applicability": "Five N phases use manually registered Alibaba Integration with synthetic names and no saved credentials; Config/catalog ingestion and model requests do not run. K semantics are separately source-reviewed; public QA checks consistency and does not inspect source.",
+  "not_accepted": [
+    "full r02",
+    "M0.32 parent",
+    "runtime Config/catalog ingestion",
+    "catalog availability",
+    "login/OAuth/refresh",
+    "model selection",
+    "provider request authentication",
+    "new stored SQL ordering",
+    "media"
+  ],
+  "generic_reuse": "Existing accepted generic stored-credential CLI switch only, not evidence for the five new N phases."
+}

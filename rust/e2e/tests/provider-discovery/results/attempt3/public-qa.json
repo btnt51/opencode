@@ -1,0 +1,87 @@
+{
+  "task": "M0.32.r02.provider-alibaba.credential-discovery",
+  "receiptAttempt": 3,
+  "briefVersion": "1.4",
+  "overallAttempt2": "unsuccessful: receipt2 JSON was invalid; original bytes preserved unchanged",
+  "runtimeEvidence": {
+    "attempt": 2,
+    "result": "PASS",
+    "tests": 1,
+    "assertions": 11,
+    "phasesObserved": 5,
+    "timeout": false,
+    "scopeSettled": true,
+    "ownedRootRemoved": true,
+    "reusedWithoutRerun": true
+  },
+  "requirements": {
+    "CD01": {
+      "verdict": "PASS_WITH_BOUNDARY",
+      "basis": "Public K01/K02/K09 cases are source-derived and runtime_claim=false. The reused run does not execute default DASHSCOPE declaration, omission behavior, Config/catalog loading or AI fallback. Source semantics remain for reviewer."
+    },
+    "CD02": {
+      "verdict": "PASS_WITH_BOUNDARY",
+      "basis": "The documented LayerNode scoped fixture ran and its Promise settled; cleanup evidence records owned-root removal. This QA reuses runtime2 evidence and does not inspect implementation or independently characterize storage internals."
+    },
+    "CD03": {
+      "verdict": "PASS",
+      "basis": "All five reused actual phases N01-N05 match the unchanged public expected outcomes exactly."
+    },
+    "CD04": {
+      "verdict": "PASS_WITH_BOUNDARY",
+      "basis": "No stored credential ordering, saved-ID lookup or stored-key resolution is claimed. Five phases use a manually registered Integration and synthetic environment values only."
+    },
+    "CD05": {
+      "verdict": "PASS_WITH_BOUNDARY",
+      "basis": "No model credential injection, model selection, package loading, request authentication, login/OAuth/refresh or immediate auth-error behavior is claimed."
+    },
+    "CD06": {
+      "verdict": "PASS",
+      "basis": "Runtime2 metadata records the single authorized Bun 1.4.2 command, pinned baseline, explicit safe child environment, exit code 0, timeout false, and cleanup. No runtime rerun occurred in attempt3."
+    }
+  },
+  "publicNCardComparison": [
+    { "id": "N01", "phase": "a-absent", "verdict": "PASS", "actual": { "connections": [], "active": { "kind": "undefined" } } },
+    { "id": "N02", "phase": "a-present", "verdict": "PASS", "actual": { "connections": [{ "type": "env", "name": "CD_ALIBABA_A" }], "active": { "type": "env", "name": "CD_ALIBABA_A" }, "resolved": { "type": "key", "key": "ENV_A" } } },
+    { "id": "N03", "phase": "a-removed", "verdict": "PASS", "actual": { "kind": "undefined" } },
+    { "id": "N04", "phase": "names-empty", "verdict": "PASS", "actual": { "connections": [], "active": { "kind": "undefined" } } },
+    { "id": "N05", "phase": "names-b-a", "verdict": "PASS", "actual": { "connections": [{ "type": "env", "name": "CD_ALIBABA_B" }, { "type": "env", "name": "CD_ALIBABA_A" }], "active": { "type": "env", "name": "CD_ALIBABA_B" }, "resolved": { "type": "key", "key": "ENV_B" } } }
+  ],
+  "K01_K11_boundaries": {
+    "K01": "Declaration is source-derived; no default-name runtime claim.",
+    "K02": "Source-derived omission behavior; runtime phases exercise explicit replacement with A, empty, and B/A lists only.",
+    "K03": "N01 covers absent synthetic declared env with no saved credentials; no saved-credential scenario.",
+    "K04": "N05 covers the declared synthetic B/A order; no undeclared fallback test.",
+    "K05": "No stored credential ordering observation.",
+    "K06": "N03 resolves the previously selected environment connection after removal; no other-connection selection claim.",
+    "K07": "No saved connection lookup/resolution observation.",
+    "K08": "No model API-key injection or model execution.",
+    "K09": "Source-derived AI auth fallback only; no fallback execution.",
+    "K10": "No request route or immediate authentication-error inference.",
+    "K11": "No package applicability or model run observation."
+  },
+  "linkAudit": {
+    "policy": "The public-cases file and candidate3/qualification metadata were read as authorized. The atomic plan was read only for the task row. Reference and source-map were checked by hash only, never opened. No source-review or production contents were opened.",
+    "hashes": {
+      "runtime2Test": "2d400abcc3e8d383c9ecdda1511797bfcddd5e9ce790f8f3deeff267c368499f",
+      "runtime2Config": "a17e459ba423910e820f19c874b4b42fb44fd2a12023f8dc6a78e5abe4b8c322",
+      "runtime2Observations": "17606ca8328b866d2790f75b40507f5e399ac2a57fe368c1c3b4f67e1f9f23ea",
+      "runtime2Run": "2522f1a67d23a3544a4b056775223a80b5e1d1936c28ea48b4e972d16dc73877",
+      "runtime2Cleanup": "da42cbd896f39504b0daa0cad542f5b1a18d0a995719cdc23123f8712a467cf5",
+      "publicCases": "47f301f4f3bf2a27faa6dfd49c6b6c4d07bc870c7b3cf25850bb8429f2fddb28",
+      "candidate3Metadata": "ca78e69c4dfee12b5af26fcbfb976ca47bedcda738660d27af0a07c77ca29215",
+      "canonicalQualificationMetadata": "ca78e69c4dfee12b5af26fcbfb976ca47bedcda738660d27af0a07c77ca29215",
+      "referenceLink": "1cb07182a481f25df3651d054b2c2fd257c8b2efb5d76edf8a10a24c5fcb03aa",
+      "sourceMapLink": "c54bb1a04f8598b80cb9f0285f2623016e61f87991692ec2dc35da8654cde578",
+      "genericQualificationLink": "156b3604a8fae4ab24943bc19e70cdf88b7d544ce8be3553b625dbb502abb6ee",
+      "diagnosticLink": "167d1606c78400705db4a2cdcc09ed915de1a19cb92660ecea2dd4b74ad31a3a",
+      "failure1Link": "3d3cba23995a162dd9d907b61b09a54ba24d65fa9c68ad9f0622e895db34e15e",
+      "failure2Link": "46ed1dd9a5ca501fa1b81aaa63319baf3f58a4ae2103f6c9988d3bd07e53f154",
+      "runtime2Stdout": "81bd4f052f9997eb07a104ab336721e04e31a995ef8c569dffcd4976370910a6",
+      "runtime2Stderr": "9e15522a5a5c3d06c58a7bf36837043a913b2c36a96022f0cf071bf574a1cb43",
+      "invalidAttempt2ReceiptPreserved": "c696bccf167e70a067d1fe3f6ee30d96811ae4b96dde0847df3408c77f1d7e40"
+    },
+    "attempt2ReceiptWasNotModified": true,
+    "sourceReviewLink": "not present in the permitted metadata; not searched or opened"
+  }
+}
