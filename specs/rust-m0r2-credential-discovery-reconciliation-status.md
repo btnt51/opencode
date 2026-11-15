@@ -1,0 +1,19 @@
+# Credential discovery — карта применимости принята
+
+`M0.32.r02.discovery-applicability`, attempt4/14, D01–06 PASS/CLEAR.
+Связаны43namespace/38literalIDs,76paths/27boundaries,223→221catalogIDs и31Coreplugins.
+Shared IDs не объединяют разные API; catalog absence не означает unavailable.
+
+[Карта и границы](rust-m0r2-credential-discovery-reconciliation-reference.md),
+[канонический акт](rust-m0r2-credential-discovery-reconciliation-qualification.json).
+Новых запусков Original нет. Переиспользованы принятые Alibaba env-наблюдения,
+точный CLI switch и частичный owned Config/plugin bootstrap.
+
+Восемь runtime residual classes остаются открытыми: Config/catalog registration,
+activation, direct native credential resolution, ADC, IAM, built-in plugin bootstrap,
+local discovery и external loading. Далее — `GAP-CONFIG-CATALOG`: реальная регистрация
+и env overrides через Config/catalog с соблюдением области прежних наблюдений.
+
+Whole r02 и M0.32 не приняты. M0 **30/65**; родители **43accepted/58partial/92open**;
+CLI matrix **968/1/969**. Все прежние бюджеты/акты и11посторонних файлов сохранены.
+Failed attempts1–3 сохранены; они касались операций публичной проверки/отчётности.

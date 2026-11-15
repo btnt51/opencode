@@ -1,0 +1,91 @@
+{
+  "scope": "Partial owned Config/plugin bootstrap N only, not providers.env ingestion",
+  "qualification": "specs/rust-m0r1-auth-route-switch-v-qualification.json",
+  "observation": {
+    "path": "specs/evidence/rust-m0r1-option-auth-mcp/switch-v/observation-v1.json",
+    "sha256": "e0582c7091a46aaf6ea992ebf2b53509df8f5227c387b6950a55d1532aa2b67e"
+  },
+  "fixture": {
+    "path": "specs/fixtures/rust-m0r1-option-auth-mcp/v3/fixtures.json",
+    "pointer": "/reset_recipes/20/profiles/1/files/0",
+    "sha256": "bc43f7874f01f9b399c29b737497d32dcf76574cae83ac201ab156dc4cdfa943",
+    "owned_config_bytes_sha256": "9663994011d2f9a8f3e63bea467c47bc61c1be198d32622c2c66b0f3f1084336",
+    "owned_config_keys": [
+      "plugins"
+    ]
+  },
+  "matching_actual_file_records": [
+    {
+      "pointer": "/files/11",
+      "path": "/sandbox/cases/auth-switch-connection-omitted/V/config/opencode.json",
+      "phase": "before",
+      "presence": true,
+      "mode": 384,
+      "sha256": "9663994011d2f9a8f3e63bea467c47bc61c1be198d32622c2c66b0f3f1084336",
+      "byte_count": 97
+    },
+    {
+      "pointer": "/files/46",
+      "path": "/sandbox/cases/auth-switch-connection-omitted/V/config/opencode.json",
+      "phase": "after",
+      "presence": true,
+      "mode": 384,
+      "sha256": "9663994011d2f9a8f3e63bea467c47bc61c1be198d32622c2c66b0f3f1084336",
+      "byte_count": 97
+    }
+  ],
+  "actual_response_summaries": [
+    {
+      "phase": "before",
+      "body_sha256": "c6f4ed150252ee9c79a6bf9c3ce868beaba24c5e56bb6a5303f7fb95cb2fa49c",
+      "pointer": "/profiles/V/before/raw/body_base64 decoded /data[id=owned-auth]",
+      "method_types": [
+        "command",
+        "env",
+        "key",
+        "oauth"
+      ],
+      "env_methods": [
+        {
+          "type": "env",
+          "names": [
+            "OWNED_AUTH_TOKEN"
+          ]
+        }
+      ],
+      "env_connections": [
+        {
+          "type": "env",
+          "name": "OWNED_AUTH_TOKEN"
+        }
+      ]
+    },
+    {
+      "phase": "after",
+      "body_sha256": "ad4efa433f1984eb41c82bcc9ebafc61a7b2e14ffe9847c458d34657f6bdafb9",
+      "pointer": "/profiles/V/after/raw/body_base64 decoded /data[id=owned-auth]",
+      "method_types": [
+        "command",
+        "env",
+        "key",
+        "oauth"
+      ],
+      "env_methods": [
+        {
+          "type": "env",
+          "names": [
+            "OWNED_AUTH_TOKEN"
+          ]
+        }
+      ],
+      "env_connections": [
+        {
+          "type": "env",
+          "name": "OWNED_AUTH_TOKEN"
+        }
+      ]
+    }
+  ],
+  "file_attestation_pointer": "/file_attestation",
+  "search_limits": "Explorer searched qualification JSON and small provider/auth/discovery metadata indices. No additional matching ADC/IAM/activation N found there; bounded search is not universal absence proof."
+}
