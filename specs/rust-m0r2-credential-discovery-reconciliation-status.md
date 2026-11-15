@@ -15,10 +15,15 @@ Shared IDs не объединяют разные API; catalog absence не оз
 Также закрыт [bounded GAP-ACTIVATION](rust-m0r2-provider-activation-status.md):
 shared eligibility/connection identity и ready Config/Vertex/Bedrock cases PASS/CLEAR5.
 Integration list — readiness barrier; Provider list/get сами activation не ожидают.
-Открыты шесть runtime classes: direct native credential resolution, ADC, IAM,
-built-in plugin bootstrap, local discovery и external loading. Перед следующим запуском
-сверить точные требования оставшегося r02 с К/применимыми Н; по одному запуску на
-provider не назначать. Замороженный residual1 сохраняет первоначальные восемь пробелов.
+[Claim-level сверка RC01–06 принята](rust-m0r2-discovery-closeout-status.md): исходный
+bounded GAP-PLUGIN-BOOT закрыт CG5+AV reuse (published methods/selected ambient),
+без all31callbacks/OAuth/command execution.18claims:9covered/5openN/4ownedelsewhere.
+Открыты пять residual IDs: DIRECT, ADC, IAM, LOCAL, EXTERNAL. G1 отдельно сохранён:
+exact env/saved-selection N и deterministic lookup/tie rules K; lifecycle у r03/r04.
+27boundaries разделены на2AUTHinitial/5r02SDKinitial/20broader owners без циклических
+prerequisites. Далее — bounded DIRECT firstnative-auth resolution/absence с отдельными
+settled briefs/budget; новые запуски текущей сверкой не разрешены. По одному запуску
+на provider не назначать. Замороженный residual1 сохраняет первоначальные восемь пробелов.
 
 Whole r02 и M0.32 не приняты. M0 **30/65**; родители **43accepted/58partial/92open**;
 CLI matrix **968/1/969**. Все прежние бюджеты/акты и11посторонних файлов сохранены.
