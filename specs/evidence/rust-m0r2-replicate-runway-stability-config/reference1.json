@@ -1,0 +1,865 @@
+{
+  "tasks": {
+    "replicate": "M0.32.r01.provider-replicate.config-coverage",
+    "runway": "M0.32.r01.provider-runway.config-coverage",
+    "stability": "M0.32.r01.provider-stability.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-replicate.config-coverage": 1,
+    "M0.32.r01.provider-runway.config-coverage": 1,
+    "M0.32.r01.provider-stability.config-coverage": 1
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "Config_credentials": {
+      "alternatives": [
+        {
+          "auth": "required Auth.Definition",
+          "apiKey": "optional never"
+        },
+        {
+          "apiKey": "optional string|Redacted<string>|Config<string|Redacted<string>>",
+          "auth": "optional never"
+        }
+      ],
+      "baseURL": "optional string",
+      "headers": "optional Record<string,string>",
+      "http": "optional HttpOptions.Input"
+    },
+    "HTTP_shape_authority": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointer": "/nested_public_shapes/HttpOptions",
+      "scope": "HttpOptions only; GenerationOptions not a media Config field"
+    },
+    "HTTP_input": {
+      "body": "optional Record<string,unknown>",
+      "headers": "optional Record<string,string>",
+      "query": "optional Record<string,string>",
+      "make": "existing HttpOptions instance retained, other input constructs HttpOptions; schema construction may reject malformed values; no validator executed"
+    },
+    "named_forwarding": {
+      "forwarded": [
+        "selector modelID or fixed upscale id",
+        "auth strategy",
+        "input.baseURL ?? protocol default",
+        "input.headers",
+        "HttpOptions.make(input.http) when defined"
+      ],
+      "ignored_untyped_extras": [
+        "generation",
+        "providerOptions",
+        "provider",
+        "id",
+        "endpoint",
+        "protocol",
+        "route"
+      ],
+      "limits": "Config types do not declare extra keys; these hypothetical untyped extras are not validated or forwarded as descriptor controls"
+    },
+    "base_cases": [
+      {
+        "input": "omitted",
+        "expected": "protocol default"
+      },
+      {
+        "input": "https://fixture.example/v2",
+        "expected": "https://fixture.example/v2"
+      },
+      {
+        "input": "",
+        "expected": "empty base retained in descriptor endpoint; no LanguageModel-style guard during construction, no successful URL/request asserted"
+      }
+    ],
+    "HTTP_precedence": [
+      "protocol required headers",
+      "same-key Config.headers object-spread overlay",
+      "model.http overlay",
+      "request.http overlay",
+      "encoding/auth later"
+    ],
+    "HTTP_merge": "body recursively merges record values; headers/query merge exact string keys; later defined values win. Case-insensitive final wire behavior is not inferred from an object-stage card.",
+    "auth_common": {
+      "explicit_auth": "truthy explicit auth returned unchanged before apiKey fallback path",
+      "apiKey": "lazy optional option credential, then provider-specific config variable on credential failure, then bearer",
+      "empty_apiKey": "missing credential failure permits fallback, including empty redacted/config result",
+      "definition_only": "no credentials loaded, effects run or headers sent",
+      "hypothetical_cases": [
+        {
+          "input": "explicit Auth.none plus undeclared apiKey",
+          "expected": "explicit auth wins; untyped conflict not a supported typed combination"
+        },
+        {
+          "input": "apiKey fixture-key, fallback fixture-env",
+          "expected": "option succeeds first when applied"
+        },
+        {
+          "input": "apiKey empty or undefined, fallback fixture-env",
+          "expected": "option missing permits fallback when applied"
+        }
+      ]
+    },
+    "Core_boundary": {
+      "native_alias": "none of these three named packages/providers appears in AISDKNative mapping tables",
+      "built_in_loader": "no named entry for these media modules in Provider builtins; generic @opencode/ai import path remains",
+      "plugin": "no provider-specific Replicate/Runway/Stability plugin registration in ProviderPlugins",
+      "resolver": "non-AISDK path loads a module and invokes module.model as a LanguageModel; these facades expose image/video/upscale, not an LLM model function",
+      "key_auth_predicate": "no named membership in usesAPIKeyAuth; this predicate is not a native-settings filter or module loader",
+      "limits": "No actual import/loading, availability error or automatic Core media integration established; generic importability and modality invocation are distinct"
+    },
+    "scope": "K_source_contract only; request paths and HTTP examples are deferred source projections, not observed network/media/lifecycle outcomes",
+    "N_observed": false
+  },
+  "profiles": [
+    {
+      "profile": "replicate",
+      "task": "M0.32.r01.provider-replicate.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "RS01",
+        "RS02",
+        "RS03",
+        "RS04",
+        "RS05",
+        "RS06"
+      ],
+      "Config": {
+        "fields": [
+          "auth",
+          "apiKey",
+          "baseURL",
+          "headers",
+          "http"
+        ],
+        "declaration": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+          "pointer": "/declarations/1207",
+          "id": "decl:ai:providers/replicate#Config"
+        },
+        "optional_input": true,
+        "defaults": {},
+        "types": "shared.Config_credentials and shared.HTTP_input"
+      },
+      "identity": {
+        "provider": "replicate",
+        "selectors": [
+          "image"
+        ],
+        "default_baseURL": "https://api.replicate.com",
+        "top_level_selectors": "aliases of provider selectors; provider = configure(); returned configure is module factory, not captured-input merge",
+        "absent_surfaces": [
+          "Settings",
+          "LLM model facade",
+          "Config generation/providerOptions defaults"
+        ],
+        "model_id": "selector argument unchanged; only Stability upscale has a fixed ID"
+      },
+      "auth": {
+        "env_variable_name": "REPLICATE_API_TOKEN",
+        "semantics": "shared.auth_common"
+      },
+      "base_cases": "shared.base_cases",
+      "HTTP": "shared.HTTP_precedence",
+      "request_options": {
+        "fields": [],
+        "declaration": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+          "pointer": "/declarations/564",
+          "id": "decl:ai:protocols/replicate-images#ReplicateImageOptions"
+        },
+        "kind": "Record<string,unknown>, not an empty closed domain",
+        "stage": "request providerOptions; no Config defaults"
+      },
+      "descriptor_cards": [
+        {
+          "selector": "image",
+          "id": "owner/name",
+          "route": "replicate-images",
+          "protocol": "replicate-images",
+          "kind": "queued",
+          "deferred_start_path": "/v1/models/owner/name/predictions"
+        },
+        {
+          "selector": "image",
+          "id": "owner/name:version",
+          "route": "replicate-images",
+          "kind": "queued",
+          "deferred_start_path": "/v1/predictions",
+          "deferred_version": "owner/name:version"
+        },
+        {
+          "selector": "image",
+          "id": "bare-version",
+          "route": "replicate-images",
+          "kind": "queued",
+          "deferred_start_path": "/v1/predictions",
+          "deferred_version": "bare-version"
+        }
+      ],
+      "deferred_routing": {
+        "official_rule": "exact owner/name: nonempty parts, no slash or colon inside either part; no prefix stripping/ID normalization",
+        "token": {
+          "id": "string",
+          "getURL": "string",
+          "cancelURL": "string"
+        },
+        "status": "token.getURL",
+        "result": "token.getURL",
+        "cancel": {
+          "method": "POST",
+          "path": "token.cancelURL"
+        },
+        "version_scope": "non-official model ID forwarded unchanged as body.version during request conversion, not at model construction",
+        "default_headers": {},
+        "Prefer": "wait=60 is a caller-supplied Config.headers or HTTP.headers option, not an injected default"
+      },
+      "downstream": [
+        {
+          "class": "request conversion/validation",
+          "owner": "M0.34",
+          "scope": "prompt plus model-defined providerOptions; Media.Asset lowering/256KB bound; unsupported common fields; no effects or actual errors accepted"
+        },
+        {
+          "class": "queued lifecycle/output",
+          "owner": "M0.34",
+          "scope": "submit/status/result/cancel/resume, output URL decoding/download and one-hour retention; unobserved"
+        },
+        {
+          "class": "Core/auth/catalog/loading",
+          "owner": "M0.32 r02–r06",
+          "scope": "actual discovery, credential loading/lifecycle, catalog/model selection and generic module import; not established by media facade source"
+        }
+      ],
+      "unresolved_config_classes": [],
+      "evidence_kind": "K_source_contract",
+      "N_observed": false,
+      "normalization_timing": "auth definition and HttpOptions normalization at each image/video selector; configure creates selector closures",
+      "HTTP_conflict_card": {
+        "protocol_headers": {},
+        "Config_headers": {
+          "Prefer": "fixture-config",
+          "x-config": "c"
+        },
+        "model_HTTP": {
+          "headers": {
+            "Prefer": "fixture-model",
+            "x-model": "m"
+          },
+          "body": {
+            "same": "model",
+            "nested": {
+              "m": 1
+            }
+          },
+          "query": {
+            "same": "model",
+            "m": "1"
+          }
+        },
+        "request_HTTP": {
+          "headers": {
+            "Prefer": "fixture-request"
+          },
+          "body": {
+            "same": "request",
+            "nested": {
+              "r": 1
+            }
+          },
+          "query": {
+            "same": "request",
+            "r": "1"
+          }
+        },
+        "expected_before_encoding_auth": {
+          "headers": {
+            "Prefer": "fixture-request",
+            "x-config": "c",
+            "x-model": "m"
+          },
+          "body": {
+            "same": "request",
+            "nested": {
+              "m": 1,
+              "r": 1
+            }
+          },
+          "query": {
+            "same": "request",
+            "m": "1",
+            "r": "1"
+          }
+        },
+        "scope": "exact-key hypothetical object/merge projection; request processing not executed. Multipart content-type removal and bearer/auth overlay occur later."
+      },
+      "Core": "shared.Core_boundary; applies to this namespace only, no inherited LLM adapter"
+    },
+    {
+      "profile": "runway",
+      "task": "M0.32.r01.provider-runway.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "RS01",
+        "RS02",
+        "RS03",
+        "RS04",
+        "RS05",
+        "RS06"
+      ],
+      "Config": {
+        "fields": [
+          "auth",
+          "apiKey",
+          "baseURL",
+          "headers",
+          "http"
+        ],
+        "declaration": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+          "pointer": "/declarations/1212",
+          "id": "decl:ai:providers/runway#Config"
+        },
+        "optional_input": true,
+        "defaults": {},
+        "types": "shared.Config_credentials and shared.HTTP_input"
+      },
+      "identity": {
+        "provider": "runway",
+        "selectors": [
+          "video"
+        ],
+        "default_baseURL": "https://api.dev.runwayml.com/v1",
+        "top_level_selectors": "aliases of provider selectors; provider = configure(); returned configure is module factory, not captured-input merge",
+        "absent_surfaces": [
+          "Settings",
+          "LLM model facade",
+          "Config generation/providerOptions defaults"
+        ],
+        "model_id": "selector argument unchanged; only Stability upscale has a fixed ID"
+      },
+      "auth": {
+        "env_variable_name": "RUNWAYML_API_SECRET",
+        "semantics": "shared.auth_common"
+      },
+      "base_cases": "shared.base_cases",
+      "HTTP": "shared.HTTP_precedence",
+      "request_options": {
+        "fields": [
+          "contentModeration",
+          "outputFormat"
+        ],
+        "declaration": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+          "pointer": "/declarations/577",
+          "id": "decl:ai:protocols/runway-video#RunwayVideoOptions"
+        },
+        "all_optional": true,
+        "open_string_keys": true,
+        "shapes": {
+          "contentModeration": {
+            "publicFigureThreshold": "optional open string; known auto|low"
+          },
+          "outputFormat": "open string; known mp4|prores|png_sequence"
+        },
+        "stage": "request providerOptions; no Config defaults"
+      },
+      "descriptor_cards": [
+        {
+          "id": "gen-fixture",
+          "request": "no video/frames",
+          "route": "runway-video",
+          "kind": "queued",
+          "deferred_start_path": "/text_to_video"
+        },
+        {
+          "id": "gen-fixture",
+          "request": "first frame, no video",
+          "route": "runway-video",
+          "kind": "queued",
+          "deferred_start_path": "/image_to_video"
+        },
+        {
+          "id": "gen-fixture",
+          "request": "last frame, no video",
+          "route": "runway-video",
+          "kind": "queued",
+          "deferred_start_path": "/image_to_video"
+        },
+        {
+          "id": "gen-fixture",
+          "request": "video plus first/last frames",
+          "route": "runway-video",
+          "kind": "queued",
+          "deferred_start_path": "/video_to_video"
+        }
+      ],
+      "deferred_routing": {
+        "precedence": "video !== undefined before either frame !== undefined before text path; no model-ID API switching",
+        "token": {
+          "taskID": "string"
+        },
+        "status": "/tasks/<taskID>",
+        "result": "/tasks/<taskID>",
+        "cancel": {
+          "method": "DELETE",
+          "path": "/tasks/<taskID>"
+        },
+        "default_headers": {
+          "X-Runway-Version": "2024-11-06"
+        }
+      },
+      "downstream": [
+        {
+          "class": "request conversion/validation",
+          "owner": "M0.34",
+          "scope": "frames/video/references/media URI lowering, common-field mapping and HTTP body overlay, unsupported n; unobserved"
+        },
+        {
+          "class": "queued lifecycle/output",
+          "owner": "M0.34",
+          "scope": "submit/status/result/cancel/resume, safety/failure decoding, progress/cost and output retention; unobserved"
+        },
+        {
+          "class": "Core/auth/catalog/loading",
+          "owner": "M0.32 r02–r06",
+          "scope": "actual discovery, credential loading/lifecycle, catalog/model selection and generic module import; not established by media facade source"
+        }
+      ],
+      "unresolved_config_classes": [],
+      "evidence_kind": "K_source_contract",
+      "N_observed": false,
+      "normalization_timing": "auth definition and HttpOptions normalization at each image/video selector; configure creates selector closures",
+      "HTTP_conflict_card": {
+        "protocol_headers": {
+          "X-Runway-Version": "2024-11-06"
+        },
+        "Config_headers": {
+          "X-Runway-Version": "fixture-config",
+          "x-config": "c"
+        },
+        "model_HTTP": {
+          "headers": {
+            "X-Runway-Version": "fixture-model",
+            "x-model": "m"
+          },
+          "body": {
+            "same": "model",
+            "nested": {
+              "m": 1
+            }
+          },
+          "query": {
+            "same": "model",
+            "m": "1"
+          }
+        },
+        "request_HTTP": {
+          "headers": {
+            "X-Runway-Version": "fixture-request"
+          },
+          "body": {
+            "same": "request",
+            "nested": {
+              "r": 1
+            }
+          },
+          "query": {
+            "same": "request",
+            "r": "1"
+          }
+        },
+        "expected_before_encoding_auth": {
+          "headers": {
+            "X-Runway-Version": "fixture-request",
+            "x-config": "c",
+            "x-model": "m"
+          },
+          "body": {
+            "same": "request",
+            "nested": {
+              "m": 1,
+              "r": 1
+            }
+          },
+          "query": {
+            "same": "request",
+            "m": "1",
+            "r": "1"
+          }
+        },
+        "scope": "exact-key hypothetical object/merge projection; request processing not executed. Multipart content-type removal and bearer/auth overlay occur later."
+      },
+      "Core": "shared.Core_boundary; applies to this namespace only, no inherited LLM adapter"
+    },
+    {
+      "profile": "stability",
+      "task": "M0.32.r01.provider-stability.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "RS01",
+        "RS02",
+        "RS03",
+        "RS04",
+        "RS05",
+        "RS06"
+      ],
+      "Config": {
+        "fields": [
+          "auth",
+          "apiKey",
+          "baseURL",
+          "headers",
+          "http"
+        ],
+        "declaration": {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+          "pointer": "/declarations/1217",
+          "id": "decl:ai:providers/stability#Config"
+        },
+        "optional_input": true,
+        "defaults": {},
+        "types": "shared.Config_credentials and shared.HTTP_input"
+      },
+      "identity": {
+        "provider": "stability",
+        "selectors": [
+          "image",
+          "upscale"
+        ],
+        "default_baseURL": "https://api.stability.ai",
+        "top_level_selectors": "aliases of provider selectors; provider = configure(); returned configure is module factory, not captured-input merge",
+        "absent_surfaces": [
+          "Settings",
+          "LLM model facade",
+          "Config generation/providerOptions defaults"
+        ],
+        "model_id": "selector argument unchanged; only Stability upscale has a fixed ID"
+      },
+      "auth": {
+        "env_variable_name": "STABILITY_API_KEY",
+        "semantics": "shared.auth_common"
+      },
+      "base_cases": "shared.base_cases",
+      "HTTP": "shared.HTTP_precedence",
+      "request_options": {
+        "image": {
+          "fields": [
+            "negative_prompt",
+            "style_preset",
+            "strength",
+            "cfg_scale"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/627",
+            "id": "decl:ai:protocols/stability-images#StabilityImageOptions"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "negative_prompt": "string",
+            "style_preset": "StabilityStylePreset",
+            "strength": "number",
+            "cfg_scale": "number"
+          }
+        },
+        "upscale": {
+          "fields": [
+            "negative_prompt",
+            "style_preset",
+            "creativity"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/628",
+            "id": "decl:ai:protocols/stability-images#StabilityUpscaleOptions"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "negative_prompt": "string",
+            "style_preset": "StabilityStylePreset",
+            "creativity": "number"
+          }
+        },
+        "StabilityStylePreset": {
+          "open_string": true,
+          "known_suggestions": [
+            "enhance",
+            "anime",
+            "photographic",
+            "digital-art",
+            "comic-book",
+            "fantasy-art",
+            "line-art",
+            "analog-film",
+            "neon-punk",
+            "isometric",
+            "low-poly",
+            "origami",
+            "modeling-compound",
+            "cinematic",
+            "3d-model",
+            "pixel-art",
+            "tile-texture"
+          ]
+        },
+        "stage": "request providerOptions, not Config defaults or executed validation"
+      },
+      "descriptor_cards": [
+        {
+          "selector": "image",
+          "id": "sd3.5-fixture",
+          "route": "stability-images",
+          "protocol": "stability-images",
+          "kind": "inline",
+          "deferred_start_path": "/v2beta/stable-image/generate/sd3",
+          "deferred_model_field": "sd3.5-fixture"
+        },
+        {
+          "selector": "image",
+          "id": "core",
+          "route": "stability-images",
+          "kind": "inline",
+          "deferred_start_path": "/v2beta/stable-image/generate/core"
+        },
+        {
+          "selector": "upscale()",
+          "id": "creative",
+          "route": "stability-upscale",
+          "protocol": "stability-upscale",
+          "kind": "queued",
+          "deferred_start_path": "/v2beta/stable-image/upscale/creative"
+        }
+      ],
+      "deferred_routing": {
+        "image_rule": "any string starting sd3 uses sd3 endpoint suffix, including unknown sd3-prefixed strings; this is routing, not model validity",
+        "upscale_id": "creative fixed without an ID parameter",
+        "token": {
+          "id": "string"
+        },
+        "status": "/v2beta/results/<id>",
+        "result": "/v2beta/results/<id>",
+        "cancel": "not declared; no runtime cancel result accepted",
+        "default_headers": {
+          "accept": "application/json"
+        }
+      },
+      "downstream": [
+        {
+          "class": "request conversion/validation",
+          "owner": "M0.34",
+          "scope": "multipart image input, model-specific form fields/one-source and n limits; reserved form fields; HTTP body overlay; unobserved"
+        },
+        {
+          "class": "inline and upscale lifecycle/output",
+          "owner": "M0.34",
+          "scope": "inline decode, upscale submit/status/result/resume, no cancel declaration, image/base64/finish reason/seed/error decoding; unobserved"
+        },
+        {
+          "class": "Core/auth/catalog/loading",
+          "owner": "M0.32 r02–r06",
+          "scope": "actual discovery, credential loading/lifecycle, catalog/model selection and generic module import; not established by media facade source"
+        }
+      ],
+      "unresolved_config_classes": [],
+      "evidence_kind": "K_source_contract",
+      "N_observed": false,
+      "normalization_timing": "auth definition and HttpOptions normalization during configure; deployment shared by image/upscale selectors, not inherited by returned configure factory",
+      "HTTP_conflict_card": {
+        "protocol_headers": {
+          "accept": "application/json"
+        },
+        "Config_headers": {
+          "accept": "fixture-config",
+          "x-config": "c"
+        },
+        "model_HTTP": {
+          "headers": {
+            "accept": "fixture-model",
+            "x-model": "m"
+          },
+          "body": {
+            "same": "model",
+            "nested": {
+              "m": 1
+            }
+          },
+          "query": {
+            "same": "model",
+            "m": "1"
+          }
+        },
+        "request_HTTP": {
+          "headers": {
+            "accept": "fixture-request"
+          },
+          "body": {
+            "same": "request",
+            "nested": {
+              "r": 1
+            }
+          },
+          "query": {
+            "same": "request",
+            "r": "1"
+          }
+        },
+        "expected_before_encoding_auth": {
+          "headers": {
+            "accept": "fixture-request",
+            "x-config": "c",
+            "x-model": "m"
+          },
+          "body": {
+            "same": "request",
+            "nested": {
+              "m": 1,
+              "r": 1
+            }
+          },
+          "query": {
+            "same": "request",
+            "m": "1",
+            "r": "1"
+          }
+        },
+        "scope": "exact-key hypothetical object/merge projection; request processing not executed. Multipart content-type removal and bearer/auth overlay occur later."
+      },
+      "Core": "shared.Core_boundary; applies to this namespace only, no inherited LLM adapter"
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/replicate.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/replicate.ts",
+      "sha256": "49be82a6f59647af6e80b4955e3abbf4c2c2d2eef3333cc68d522a4f4b7a1a1f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/runway.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/runway.ts",
+      "sha256": "bb117c0bd943098c31023160ad3297d435884235274ceeab05ce375ba7591d66",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/stability.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/stability.ts",
+      "sha256": "766f7e2626e70404b693f247c4b4ddb2f7ae8147752f8a58904fa676eed8094a",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/replicate-images.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/replicate-images.ts",
+      "sha256": "b3b00e1a3dc7919b0fd818241c4c9c4d4c03cf76cc4fde048cbe7d434e8b637b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/runway-video.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/runway-video.ts",
+      "sha256": "92e51b06db75afd75b16248bd8bddd2d46f44f77094a67357a84afedbbd0b2ed",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/stability-images.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/stability-images.ts",
+      "sha256": "11c11f4ff2899cd109b87ea116f6f27028998b0e7c3524c74486bb462a842036",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/image.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/image.ts",
+      "sha256": "d3467177330c082ed79fb4ad0fd6b403c982fdfdefa2e31cf45ac8ba0543eeee",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/video.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/video.ts",
+      "sha256": "e53d9cf7d884231ccd23e3b0e02db0b1ff278aa872ee3792480703bab22edeed",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/media-model.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/media-model.ts",
+      "sha256": "5bf87af990e58c7388fdd96a8e1fc04837a5299ab42ce0dd9a02530974b564c6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/media.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/media.ts",
+      "sha256": "e544fe32e05049662163c0e689ef883fee4bde5c3e1ca450441ca134257234b4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/media-protocol.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/media-protocol.ts",
+      "sha256": "348e2dc7c01d2b206869cd5bf62fa561843463c83a0c4b7f70940ef50a22ac74",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/ids.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/ids.ts",
+      "sha256": "317fdf138b783b9e8c1428940e6957669b542ab98e24a599c5b8a6166b6f2b87",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48"
+  },
+  "documentation": "Pinned README queued-image/video media guidance first; provider/protocol/model/transport and Core declarations establish exact configuration/descriptor contracts. No unresolved mandatory source question for these bounded K components; new Original execution not needed.",
+  "tests": "No imports/config/effects/env/credential/network/model/application/test calls. Expected outcomes are source projections only.",
+  "limits": [
+    "Three source config components, not full r01/M0.32 or M0.34 runtime.",
+    "Request-dependent paths/options do not establish request validity, server support or successful lifecycle.",
+    "Hypothetical fixtures contain no actual credentials; no recordings or environment read."
+  ],
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-replicate.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-runway.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-stability.config-coverage": "pending_QA_review"
+  }
+}
