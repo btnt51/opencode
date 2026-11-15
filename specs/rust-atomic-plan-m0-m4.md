@@ -1,5 +1,11 @@
 # Детализация атомарных задач M0–M4
 
+**Текущий checkpoint:** приняты [конфигурационные source-профили Fal и Fireworks](rust-m0r2-fal-fireworks-config-status.md):
+два независимых результата FF01–06; Fal image/video queue paths и Fireworks compatibility/Settings/Core context.
+Приняты19профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
+Далее — следующий provider из source inventory; предыдущие checkpoints ниже — история.
+
+
 **Текущий checkpoint:** приняты [конфигурационные source-профили Deepgram и ElevenLabs](rust-m0r2-deepgram-eleven-config-status.md):
 два независимых результата DE01–06; два Deepgram media selectors, Eleven speech и отдельные request-only defaults/auth schemes.
 Приняты17профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
@@ -148,6 +154,8 @@ M0.32 частично; M0 **30/65**,193parents **43принято/58части�
 | `M0.32.r01.provider-deepseek.config-coverage` | Принято: DD01–06, source config/default/precedence deepseek | M0.31.r05 | [Эталон и границы](rust-m0r2-deep-config-reference.md); [акт](rust-m0r2-deep-config-qualification.json). Независимый профиль, auth/catalog/wire/runtime и весь r01 открыты |
 | `M0.32.r01.provider-deepgram.config-coverage` | Принято: DE01–06, source config/default/precedence deepgram | M0.31.r05 | [Эталон и границы](rust-m0r2-deepgram-eleven-config-reference.md); [акт](rust-m0r2-deepgram-eleven-config-qualification.json). Независимый профиль, auth/catalog/wire/runtime и весь r01 открыты |
 | `M0.32.r01.provider-elevenlabs.config-coverage` | Принято: DE01–06, source config/default/precedence elevenlabs | M0.31.r05 | [Эталон и границы](rust-m0r2-deepgram-eleven-config-reference.md); [акт](rust-m0r2-deepgram-eleven-config-qualification.json). Независимый профиль, auth/catalog/wire/runtime и весь r01 открыты |
+| `M0.32.r01.provider-fal.config-coverage` | Принято: FF01–06, source config/default/precedence fal | M0.31.r05 | [Эталон и границы](rust-m0r2-fal-fireworks-config-reference.md); [акт](rust-m0r2-fal-fireworks-config-qualification.json). Независимый профиль, auth/catalog/wire/runtime и весь r01 открыты |
+| `M0.32.r01.provider-fireworks.config-coverage` | Принято: FF01–06, source config/default/precedence fireworks | M0.31.r05 | [Эталон и границы](rust-m0r2-fal-fireworks-config-reference.md); [акт](rust-m0r2-fal-fireworks-config-qualification.json). Независимый профиль, auth/catalog/wire/runtime и весь r01 открыты |
 | `M0.32.r02` | Credential discovery для одного provider, включая отсутствие credentials. | M0.32.r01 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Credential discovery для одного provider, включая отсутствие credentials.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
 | `M0.32.r03` | Login/token/refresh по одному provider lifecycle. | M0.32.r02 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Login/token/refresh по одному provider lifecycle.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
 | `M0.32.r04` | Logout/removal и последующее состояние. | M0.32.r03 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Logout/removal и последующее состояние.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |

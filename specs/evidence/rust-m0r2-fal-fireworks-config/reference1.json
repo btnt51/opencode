@@ -1,0 +1,883 @@
+{
+  "tasks": {
+    "fal": "M0.32.r01.provider-fal.config-coverage",
+    "fireworks": "M0.32.r01.provider-fireworks.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-fal.config-coverage": 1,
+    "M0.32.r01.provider-fireworks.config-coverage": 1
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "common_shapes": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointers": [
+        "/nested_public_shapes/GenerationOptions",
+        "/nested_public_shapes/HttpOptions"
+      ],
+      "scope": "HTTP both profiles; Generation Fireworks only"
+    },
+    "OpenAI_fields_shapes": {
+      "path": "specs/evidence/rust-m0r2-mantle-config/reference1.json",
+      "sha256": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+      "pointers": [
+        "/groups/0/fields/OpenAIOptions",
+        "/groups/0/fields/option_shapes"
+      ],
+      "scope": "Fireworks option declarations only, no Mantle defaults/auth/endpoint inheritance"
+    },
+    "credential_shapes": {
+      "apiKey": "optional string | Redacted<string> | Config<string | Redacted<string>>",
+      "auth": "Auth.Definition; auth/apiKey typed never alternatives",
+      "baseURL": "optional string",
+      "headers": "optional Record<string,string>",
+      "http": "optional HttpOptions.Input"
+    },
+    "generic_Core": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+      "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+      "pointer": "/groups/6/claims",
+      "scope": "Fireworks conditional generic config/model/variant/credential/filter/hypothetical URL templates only; not Fal LLM integration"
+    },
+    "kind": "K_source_contract",
+    "N_observed": false
+  },
+  "profiles": [
+    {
+      "profile": "fal",
+      "task": "M0.32.r01.provider-fal.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "FF01",
+        "FF02",
+        "FF03",
+        "FF04",
+        "FF05",
+        "FF06"
+      ],
+      "fields": {
+        "Config": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1007",
+            "id": "decl:ai:providers/fal#Config"
+          },
+          "all_optional": true,
+          "types": {
+            "apiKey/auth": "shared typed credential alternatives",
+            "baseURL": "string",
+            "headers": "Record<string,string>",
+            "http": "HttpOptions.Input"
+          },
+          "absent_surfaces": [
+            "Settings",
+            "LLM model facade",
+            "Config generation",
+            "Config providerOptions"
+          ]
+        },
+        "RequestOptions": {
+          "image": {
+            "fields": [
+              "image_size",
+              "enable_safety_checker"
+            ],
+            "declaration": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/394",
+              "id": "decl:ai:protocols/fal-images#FalImageOptions"
+            },
+            "all_optional": true,
+            "open_string_keys": true,
+            "shapes": {
+              "image_size": {
+                "type": "extensible string",
+                "known": [
+                  "square_hd",
+                  "square",
+                  "portrait_4_3",
+                  "portrait_16_9",
+                  "landscape_4_3",
+                  "landscape_16_9"
+                ]
+              },
+              "enable_safety_checker": "boolean"
+            },
+            "scope": "request options, not Config defaults; declared image_size is string, common request.size lowering separate"
+          },
+          "video": {
+            "fields": [
+              "duration"
+            ],
+            "declaration": {
+              "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+              "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+              "pointer": "/declarations/400",
+              "id": "decl:ai:protocols/fal-video#FalVideoOptions"
+            },
+            "all_optional": true,
+            "open_string_keys": true,
+            "shapes": {
+              "duration": {
+                "type": "extensible string",
+                "known": [
+                  "4s",
+                  "6s",
+                  "8s",
+                  "5",
+                  "10"
+                ]
+              }
+            },
+            "scope": "request options, not Config defaults; model-native strings, not common durationSeconds conversion"
+          }
+        }
+      },
+      "identity": {
+        "provider": "fal",
+        "selectors": [
+          {
+            "selector": "image",
+            "route": "fal-images",
+            "protocol": "fal-images",
+            "kind": "queued"
+          },
+          {
+            "selector": "video",
+            "route": "fal-video",
+            "protocol": "fal-video",
+            "kind": "queued"
+          }
+        ],
+        "model_ids_unchanged": true,
+        "automatic_model_selection": false
+      },
+      "endpoints": {
+        "cases": [
+          {
+            "input": {},
+            "expected_baseURL": "https://queue.fal.run"
+          },
+          {
+            "input": {
+              "baseURL": "https://fixture.example/root"
+            },
+            "expected_baseURL": "https://fixture.example/root"
+          },
+          {
+            "input": {
+              "baseURL": ""
+            },
+            "expected_baseURL": "",
+            "stage": "media descriptor retains empty, no LLM guard or request success"
+          }
+        ],
+        "deferred_submit": {
+          "modelID": "fal-ai/fixture",
+          "expected_path": "/fal-ai/fixture",
+          "rule": "/${request.model.id}, no prefix stripping or path encoding in declaration"
+        },
+        "queue_token": {
+          "requestID": "string",
+          "statusURL": "string",
+          "responseURL": "string",
+          "cancelURL": "string"
+        },
+        "followup_path_declarations": {
+          "status": "token.statusURL",
+          "result": "token.responseURL",
+          "cancel": "token.cancelURL",
+          "cancel_method": "PUT"
+        },
+        "followup_cases": [
+          {
+            "token": {
+              "requestID": "fixture",
+              "statusURL": "https://status.example/custom?x=1",
+              "responseURL": "https://result.example/result",
+              "cancelURL": "https://cancel.example/cancel"
+            },
+            "expected_paths": {
+              "status": "https://status.example/custom?x=1",
+              "result": "https://result.example/result",
+              "cancel": "https://cancel.example/cancel"
+            }
+          },
+          {
+            "token_statusURL": "/custom/status",
+            "path_declaration": "/custom/status",
+            "transport_baseURL": "https://fixture.example/root",
+            "expected_transport_URL_before_HTTP_query": "https://fixture.example/root/custom/status"
+          }
+        ],
+        "transport_boundary": "common media follow-up call recognizes lowercase http:// or https:// as absolute; other paths compose with model base then URL/query handling; declaration is not execution or safe-URL policy acceptance"
+      },
+      "dispatch": {
+        "configure_argument": "optional default {}",
+        "provider_declaration": "provider=configure() builds selector facade only",
+        "selector_stage": "construct lazy auth/base/nullish HTTP normalization through shared media input; no credential load",
+        "extra_Config_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "id": "ignored-route",
+            "provider": "ignored-provider",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$ignored",
+            "compact": "$ignored"
+          },
+          "typing": "untyped extras outside declared Config",
+          "expected": "all ignored; selected Fal route/provider retained, no generation/providerOptions defaults"
+        },
+        "HTTP_order": "deployment headers -> model HTTP -> request HTTP; later colliding keys win",
+        "HTTP_case": {
+          "deployment_headers": {
+            "x": "deployment",
+            "keep": "d"
+          },
+          "model_HTTP": {
+            "headers": {
+              "x": "model",
+              "model": "m"
+            },
+            "body": {
+              "extension": 1
+            }
+          },
+          "request_HTTP": {
+            "headers": {
+              "x": "request"
+            }
+          },
+          "expected_HTTP": {
+            "headers": {
+              "x": "request",
+              "keep": "d",
+              "model": "m"
+            },
+            "body": {
+              "extension": 1
+            }
+          },
+          "stage": "deferred HTTP overlay, not sent"
+        }
+      },
+      "request_only_dispositions": {
+        "body_order": "common generated media body -> request providerOptions -> request HTTP body, later collisions win",
+        "body_case": {
+          "generated": {
+            "prompt": "generated"
+          },
+          "providerOptions": {
+            "prompt": "option"
+          },
+          "http_body": {
+            "prompt": "http"
+          },
+          "expected_body_prompt": "http"
+        },
+        "image_sizing_classes": [
+          {
+            "model_prefix_regex": "^fal-ai/(nano-banana|flux-pro/v1\\.1-ultra)",
+            "sizing": "aspect_ratio"
+          },
+          {
+            "otherwise_model_prefix": "fal-ai/flux",
+            "sizing": "image_size"
+          },
+          {
+            "otherwise": true,
+            "sizing": "undefined; no family-specific size/aspect refusal from these branches"
+          }
+        ],
+        "image_validation_order": [
+          "both size and aspectRatio -> invalid request",
+          "size with aspect_ratio family -> unsupported size",
+          "aspectRatio with image_size family -> unsupported aspectRatio",
+          "more than one image and not /edit suffix -> unsupported images"
+        ],
+        "edit_boundary": {
+          "predicate": "modelID.endsWith('/edit')",
+          "edit": "image_urls list",
+          "nonedit": "image_url first only; multiple common images refused"
+        },
+        "video": {
+          "unsupported_declaration": [
+            "n",
+            "durationSeconds",
+            "references"
+          ],
+          "frames_last": "request body preparation explicitly refuses; pass model-specific native option instead",
+          "duration": "native string only, no common seconds lowering"
+        },
+        "limits": "finite validation/merge ownership only, no body serialization/poll/result/download/decoder/lifecycle/model capability runtime qualification"
+      },
+      "auth": {
+        "explicit": "truthy Auth.Definition wins",
+        "failure_fallback": "optional apiKey -> FAL_KEY",
+        "render": "Authorization Key <key>",
+        "empty_undefined": "option failure permits lazy config fallback; final missing failure not observed",
+        "credentials_loaded": false
+      },
+      "Core": {
+        "LLM_Settings": "no located native Core LLM model/Settings adapter/dedicated built-in plugin",
+        "boundary": "declaration only, not categorical import/runtime unavailable; generic loader separate",
+        "no_LLM_proof_inherited": true
+      },
+      "source_bindings": {
+        "facade": "packages/ai/src/providers/fal.ts",
+        "protocols": [
+          "packages/ai/src/protocols/fal-images.ts",
+          "packages/ai/src/protocols/fal-video.ts",
+          "packages/ai/src/protocols/utils/fal-queue.ts"
+        ],
+        "media": [
+          "packages/ai/src/image.ts",
+          "packages/ai/src/video.ts",
+          "packages/ai/src/media-model.ts",
+          "packages/ai/src/route/media.ts"
+        ]
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    },
+    {
+      "profile": "fireworks",
+      "task": "M0.32.r01.provider-fireworks.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "FF01",
+        "FF02",
+        "FF03",
+        "FF04",
+        "FF05",
+        "FF06"
+      ],
+      "fields": {
+        "LanguageModelOptions": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1013",
+            "id": "decl:ai:providers/fireworks#LanguageModelOptions"
+          }
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls",
+            "contextManagement"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1014",
+            "id": "decl:ai:providers/fireworks#Settings"
+          }
+        },
+        "Config": "no declared Config alias",
+        "Settings_open_keys": "rest becomes providerOptions only",
+        "additional_types": {
+          "generation": "GenerationOptions.Input",
+          "providerOptions": "OpenAIProviderOptionsInput; optional/openkeys",
+          "body": "Settings optional Record<string,unknown>"
+        }
+      },
+      "identity": {
+        "provider": "fireworks",
+        "providerMetadataKey": "fireworks",
+        "selector": "configure(input).model",
+        "Settings_API": "exported model(id,settings)",
+        "route": "fireworks-chat",
+        "protocol": "openai-chat",
+        "path": "/chat/completions",
+        "model_id_unchanged": true,
+        "raw_route_export": "same baseline route, no configure auth/defaults; routes=[route]"
+      },
+      "endpoint_cases": [
+        {
+          "input": {},
+          "modelID": "fixture",
+          "baseURL": "https://api.fireworks.ai/inference/v1"
+        },
+        {
+          "input": {
+            "baseURL": "https://fixture.example/v1"
+          },
+          "modelID": "fixture",
+          "baseURL": "https://fixture.example/v1"
+        },
+        {
+          "input": {
+            "baseURL": ""
+          },
+          "configure": "factory created with empty endpoint",
+          "modelID": "fixture",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "fireworks",
+            "message": "Route.model(fireworks-chat) requires an endpoint baseURL — configure it on the route first"
+          },
+          "no_credential_load": true
+        }
+      ],
+      "dispatch_defaults": {
+        "configure_argument": "optional default {}",
+        "route_construction": "configure eagerly composes route/defaults/endpoint/auth strategy; model selector builds descriptor without credentials",
+        "Config_removed": [
+          "apiKey",
+          "auth",
+          "baseURL"
+        ],
+        "Config_rest": "route defaults/Route.with patch BEFORE fixed endpoint and auth; no defaults helper",
+        "model_default_cases": [
+          {
+            "modelID": "fixture",
+            "expected_providerOptions": "unset"
+          },
+          {
+            "modelID": "gpt-5.2",
+            "expected_providerOptions": "unset"
+          },
+          {
+            "modelID": "gpt-5.2",
+            "input_providerOptions": {
+              "store": true,
+              "reasoningEffort": "high",
+              "include": []
+            },
+            "expected_providerOptions": {
+              "store": true,
+              "reasoningEffort": "high",
+              "include": []
+            }
+          }
+        ],
+        "no_automatic_options": [
+          "store",
+          "reasoningEffort",
+          "reasoningSummary",
+          "include",
+          "textVerbosity"
+        ],
+        "direct_config_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "headers": {
+                "x-http": "v"
+              },
+              "body": {
+                "new": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          },
+          "expected_defaults": {
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "HTTP": {
+              "headers": {
+                "x-http": "v",
+                "x-route": "v"
+              },
+              "body": {
+                "new": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          }
+        },
+        "Settings_removed": [
+          "apiKey",
+          "baseURL",
+          "body",
+          "headers"
+        ],
+        "Settings_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_providerOptions": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          },
+          "generation_default": "unset; not temperature0",
+          "old_HTTP_default": "unset"
+        },
+        "Settings_copying": "headers and body shallow-copied when defined; headers become defaults/HTTP headers; rest only options",
+        "reserved_case": {
+          "typing": "untyped extra Config slots with compatible symbolic callbacks",
+          "extra_input": {
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompact"
+          },
+          "expected": {
+            "route_id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "baseURL": "https://api.fireworks.ai/inference/v1",
+            "auth": "configured auth strategy, not an endpoint/rest override",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompact"
+          },
+          "same_Settings_extras": "only provider options"
+        },
+        "metadata_cases": [
+          {
+            "extra_provider": "fixture-provider",
+            "metadata_omitted": true,
+            "expected_metadata": "fixture-provider"
+          },
+          {
+            "extra_provider": "fireworks",
+            "metadata_omitted": true,
+            "expected_metadata": "fireworks"
+          }
+        ],
+        "compact_presence": "extra compact absent preserves raw route value; own undefined clears; callbacks not invoked"
+      },
+      "auth": {
+        "explicit": "truthy Auth.Definition wins",
+        "fallback": "lazy apiKey option -> FIREWORKS_API_KEY on credential failure",
+        "render": "Authorization Bearer <key>",
+        "empty_missing": "option empty/undefined/failure triggers config fallback; final missing deferred",
+        "credentials_loaded": false
+      },
+      "Core": {
+        "alias_case": {
+          "provider_context": "fireworks-ai",
+          "specifier": "@ai-sdk/openai-compatible",
+          "expected": "@opencode/ai/providers/fireworks",
+          "factory_id": "fireworks",
+          "boundary": "context-specific HOSTS entry, no global alias or identity-equivalence claim"
+        },
+        "generic_proof": {
+          "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+          "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+          "pointer": "/groups/6/claims",
+          "scope": "Fireworks conditional generic config/model/variant/credential/filter/hypothetical URL templates only; not Fal LLM integration"
+        },
+        "common_removed": [
+          "headers",
+          "extraBody",
+          "useCompletionUrls",
+          "appName",
+          "appUrl",
+          "api_keys",
+          "compatibility"
+        ],
+        "native_filter": [
+          "chunkTimeout",
+          "compaction",
+          "fetch",
+          "timeout",
+          "transport"
+        ],
+        "overlay_case": {
+          "input_settings": {
+            "headers": {
+              "x": "translated",
+              "y": "keep"
+            },
+            "extraBody": {
+              "nested": {
+                "a": 1,
+                "b": 1
+              }
+            },
+            "marker": 1
+          },
+          "target_headers": {
+            "x": "target"
+          },
+          "target_body": {
+            "nested": {
+              "b": 2
+            }
+          },
+          "expected_settings": {
+            "marker": 1
+          },
+          "expected_headers": {
+            "x": "target",
+            "y": "keep"
+          },
+          "expected_body": {
+            "nested": {
+              "a": 1,
+              "b": 2
+            }
+          }
+        },
+        "credential_mapping": "selected key -> apiKey credential.key; nonkey -> apiKey credential.access; no runtime resolution",
+        "plugin_boundary": "no dedicated Fireworks entry in inspected built-in ProviderPlugins; generic ingestion/loading conditional and dynamic user plugins not excluded"
+      },
+      "source_bindings": {
+        "facade": "packages/ai/src/providers/fireworks.ts",
+        "descriptor_guards_defaults": "packages/ai/src/route/client.ts",
+        "auth": "packages/ai/src/route/auth-options.ts",
+        "Core": [
+          "packages/core/src/aisdk-native.ts",
+          "packages/core/src/model-resolver.ts"
+        ]
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false,
+      "configured_model_compatibility_overrides": {
+        "supportsPromptCacheKey": true
+      },
+      "compatibility_scope": "only this explicit configured-model override; unspecified fields not asserted false, no observed lowering",
+      "raw_route_card": {
+        "provider": "fireworks",
+        "providerMetadataKey": "fireworks",
+        "route": "fireworks-chat",
+        "baseURL": "https://api.fireworks.ai/inference/v1",
+        "auth": "Auth.none",
+        "configured_compatibility_overrides_applied": false,
+        "boundary": "raw Route.make differs from configure().model, neither executed"
+      },
+      "reused_equivalent_cards": {
+        "path": "specs/evidence/rust-m0r2-baseten-bfl-config/reference2.json",
+        "sha256": "d1ed055e6439c44ffda91965e1b2bbffadcc4d793c6f3d3c8d299efecd803ba8",
+        "pointer": "/profiles/0/dispatch_defaults",
+        "scope": "matching direct defaults/Settings rest/HTTP/header/auth dispatch only; own factory/endpoint/compatibility/aliases checked separately"
+      }
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/fal.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/fal.ts",
+      "sha256": "ad2f95ce4b71b9d645af67af5c3f9348c19f7fff92b25164b8d89679fc1e28b4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/fireworks.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/fireworks.ts",
+      "sha256": "777548303be8ac94a8202ebf88d1d87644e66f868b3d5fdf8890b0c830da08be",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/fal-images.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/fal-images.ts",
+      "sha256": "d52caa5f2364d39bc5585d61321cca76c1585cb1c39cc1b22f40f9c0279dd3c2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/fal-video.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/fal-video.ts",
+      "sha256": "9767cd813f162fae25fe11e603d20bec5bd30f9a31ba0d213b7bfe15a3afc252",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/fal-queue.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/fal-queue.ts",
+      "sha256": "9a889df3f0233b23735051e18b9b7c534178ee101585164e15923782a707cb4d",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-chat.ts",
+      "sha256": "97afbf69d16e06cbf35d92ae064c000fc3622cd96afbb95e784ecb786eda2019",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/media-input.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/media-input.ts",
+      "sha256": "7dd4cb3c0b1b4a102920e198c7580c3d13bd68d130efc944fd71e307349944cf",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/openai-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/openai-options.ts",
+      "sha256": "f68dc6ab6fcfe58911fd3d53a84dc020dad4bcd5710ce70061ddfcc005dc707c",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/image.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/image.ts",
+      "sha256": "d3467177330c082ed79fb4ad0fd6b403c982fdfdefa2e31cf45ac8ba0543eeee",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/video.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/video.ts",
+      "sha256": "e53d9cf7d884231ccd23e3b0e02db0b1ff278aa872ee3792480703bab22edeed",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/media-model.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/media-model.ts",
+      "sha256": "5bf87af990e58c7388fdd96a8e1fc04837a5299ab42ce0dd9a02530974b564c6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/media.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/media.ts",
+      "sha256": "e544fe32e05049662163c0e689ef883fee4bde5c3e1ca450441ca134257234b4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/media-protocol.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/media-protocol.ts",
+      "sha256": "348e2dc7c01d2b206869cd5bf62fa561843463c83a0c4b7f70940ef50a22ac74",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48",
+    "specs/evidence/rust-m0r2-mantle-config/reference1.json": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+    "specs/rust-m0r2-mantle-config-qualification.json": "5ce3863c995c24e5f9339d318139485f0ad8e8e9a729be9f08e2ab6190fcae6e",
+    "specs/evidence/rust-m0r2-baseten-bfl-config/reference2.json": "d1ed055e6439c44ffda91965e1b2bbffadcc4d793c6f3d3c8d299efecd803ba8",
+    "specs/rust-m0r2-baseten-bfl-config-qualification.json": "7faa49d7606afec9b6159d8eeedb4fc06357d6dc93acd948daf4d7da9067f8e2"
+  },
+  "documentation": "README queued image/video and named-provider composition guidance first; own facades/protocols/queue/route source resolves configuration versus deferred request/lifecycle boundaries.",
+  "tests": "No app/test execution; accepted declarations/source sufficient for bounded source-config components, actual media/LLM wire/auth lifecycle downstream.",
+  "limits": [
+    "Independent source-config components only, not fullr01/M0.32.",
+    "No module/config/effects/env/credentials/network/models/apps/tests.",
+    "Queue followup paths/method and request-validation dispositions are K projections, not observed protocol/lifecycle/security-policy behavior."
+  ],
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-fal.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-fireworks.config-coverage": "pending_QA_review"
+  }
+}
