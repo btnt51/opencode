@@ -1,5 +1,11 @@
 # Rust migration: исполняемый план M0–M8
 
+**Текущий checkpoint:** приняты [source-профили MiniMax и Mistral](rust-m0r2-minimax-mistral-config-status.md):
+два независимых MM01–06; MiniMax Messages/Chat/Responses domains и Mistral own7 options/protocol.
+Приняты28профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
+Далее — следующий provider из source inventory; предыдущие checkpoints ниже — история.
+
+
 **Текущий checkpoint:** приняты [source-профили Groq и Meta](rust-m0r2-groq-meta-config-status.md):
 два независимых GM01–06; собственные options/compatibility, Meta API/media/native-tool declarations.
 Приняты26профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.

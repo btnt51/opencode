@@ -1,5 +1,11 @@
 # Детализация атомарных задач M0–M4
 
+**Текущий checkpoint:** приняты [source-профили MiniMax и Mistral](rust-m0r2-minimax-mistral-config-status.md):
+два независимых MM01–06; MiniMax Messages/Chat/Responses domains и Mistral own7 options/protocol.
+Приняты28профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
+Далее — следующий provider из source inventory; предыдущие checkpoints ниже — история.
+
+
 **Текущий checkpoint:** приняты [source-профили Groq и Meta](rust-m0r2-groq-meta-config-status.md):
 два независимых GM01–06; собственные options/compatibility, Meta API/media/native-tool declarations.
 Приняты26профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
@@ -181,6 +187,8 @@ M0.32 частично; M0 **30/65**,193parents **43принято/58части�
 | `M0.32.r01.provider-google-vertex-responses.config-coverage` | Принято: VC01–06, source config/default/precedence google-vertex-responses | M0.31.r05 | [Эталон и границы](rust-m0r2-vertex-children-config-reference.md); [акт](rust-m0r2-vertex-children-config-qualification.json). Независимый профиль; auth/catalog/wire/runtime и весь r01 открыты |
 | `M0.32.r01.provider-groq.config-coverage` | Принято: GM01–06, source config/default/precedence groq | M0.31.r05 | [Эталон и границы](rust-m0r2-groq-meta-config-reference.md); [акт](rust-m0r2-groq-meta-config-qualification.json). Независимый профиль; auth/catalog/wire/runtime и весь r01 открыты |
 | `M0.32.r01.provider-meta.config-coverage` | Принято: GM01–06, source config/default/precedence meta | M0.31.r05 | [Эталон и границы](rust-m0r2-groq-meta-config-reference.md); [акт](rust-m0r2-groq-meta-config-qualification.json). Независимый профиль; auth/catalog/wire/runtime и весь r01 открыты |
+| `M0.32.r01.provider-minimax.config-coverage` | Принято: MM01–06, source config/default/precedence minimax | M0.31.r05 | [Эталон и границы](rust-m0r2-minimax-mistral-config-reference.md); [акт](rust-m0r2-minimax-mistral-config-qualification.json). Независимый профиль; auth/catalog/wire/runtime и весь r01 открыты |
+| `M0.32.r01.provider-mistral.config-coverage` | Принято: MM01–06, source config/default/precedence mistral | M0.31.r05 | [Эталон и границы](rust-m0r2-minimax-mistral-config-reference.md); [акт](rust-m0r2-minimax-mistral-config-qualification.json). Независимый профиль; auth/catalog/wire/runtime и весь r01 открыты |
 | `M0.32.r02` | Credential discovery для одного provider, включая отсутствие credentials. | M0.32.r01 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Credential discovery для одного provider, включая отсутствие credentials.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
 | `M0.32.r03` | Login/token/refresh по одному provider lifecycle. | M0.32.r02 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Login/token/refresh по одному provider lifecycle.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
 | `M0.32.r04` | Logout/removal и последующее состояние. | M0.32.r03 | **Источники:** документация provider, config/auth/model selection, adapter tests/акты. **Выход для данного case:** таблица config/credential/model → выбранный маршрут, результат/ошибка и auth state; оставить только относящиеся к исходу строки поля. **Запуск:** только недоказанный контракт или необходимое наблюдение по «Logout/removal и последующее состояние.». Правила — К, фактические эффекты — Н. [Порядок/карточка](rust-original-evidence-policy.md#mixed) |
