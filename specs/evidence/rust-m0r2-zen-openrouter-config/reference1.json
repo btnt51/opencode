@@ -1,0 +1,1198 @@
+{
+  "tasks": {
+    "opencode-zen": "M0.32.r01.provider-opencode-zen.config-coverage",
+    "openrouter": "M0.32.r01.provider-openrouter.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-opencode-zen.config-coverage": 1,
+    "M0.32.r01.provider-openrouter.config-coverage": 1
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "credentials": {
+      "declarations": [
+        {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+          "pointer": "/declarations/1305",
+          "id": "decl:ai:route/auth-options#AuthOverride"
+        },
+        {
+          "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+          "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+          "pointer": "/declarations/1335",
+          "id": "decl:ai:route/auth-options#OptionalApiKeyAuth"
+        }
+      ],
+      "alternatives": [
+        {
+          "auth": "required Auth.Definition",
+          "apiKey": "optional never"
+        },
+        {
+          "apiKey": "optional string|Redacted<string>|Config<string|Redacted<string>>",
+          "auth": "optional never"
+        }
+      ]
+    },
+    "Generation_HTTP": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointer": "/nested_public_shapes",
+      "scope": "HttpOptions for both; GenerationOptions only OpenRouter LLM, not Zen/evaluation defaults"
+    },
+    "conditional_Core": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+      "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+      "pointer": "/groups/6/claims",
+      "scope": "matching generic config/model/filter/template chain only, not prior provider endpoints/auth/catalog"
+    },
+    "SystemOne_input": {
+      "fields": [
+        "id",
+        "provider",
+        "providerMetadataKey",
+        "auth",
+        "baseURL",
+        "headers",
+        "http"
+      ],
+      "declaration": {
+        "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/38",
+        "id": "decl:ai:experimental/system-one#ModelInput"
+      }
+    },
+    "Evaluation_options": {
+      "fields": [],
+      "declaration": {
+        "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+        "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+        "pointer": "/declarations/24",
+        "id": "decl:ai:experimental/evaluation#EvaluationOptions"
+      }
+    },
+    "evaluation_common": {
+      "options_type": "Record<string,unknown>, not an empty closed domain",
+      "selector_result": "EvaluationModel has id/provider/route/http; metadata key is captured SystemOne config for response interpretation, not a top-level model property",
+      "route": "system-one",
+      "path_projection": "remove ONE final slash from cfg.baseURL then append /systemone inside evaluate; no model-construction URL guard",
+      "HTTP_layers": [
+        "model.http",
+        "request.http overrides/merges model HTTP in EvaluationClient",
+        "deployment cfg.headers before merged HTTP headers",
+        "auth application afterward"
+      ],
+      "HTTP_case": {
+        "model_HTTP": {
+          "body": {
+            "model": 1,
+            "same": "model"
+          },
+          "query": {
+            "same": "model",
+            "m": "1"
+          },
+          "headers": {
+            "same": "model",
+            "x-model": "m"
+          }
+        },
+        "request_HTTP": {
+          "body": {
+            "request": 1,
+            "same": "request"
+          },
+          "query": {
+            "same": "request",
+            "r": "1"
+          },
+          "headers": {
+            "same": "request",
+            "x-request": "r"
+          }
+        },
+        "deployment_headers": {
+          "same": "deployment",
+          "x-deploy": "d"
+        },
+        "expected_merged_HTTP": {
+          "body": {
+            "model": 1,
+            "request": 1,
+            "same": "request"
+          },
+          "query": {
+            "same": "request",
+            "m": "1",
+            "r": "1"
+          },
+          "headers": {
+            "same": "request",
+            "x-model": "m",
+            "x-request": "r"
+          }
+        },
+        "expected_headers_before_auth": {
+          "same": "request",
+          "x-deploy": "d",
+          "x-model": "m",
+          "x-request": "r"
+        },
+        "scope": "source projection only, no client/evaluation/body/auth effect invoked"
+      },
+      "runtime_owners": [
+        "evaluation question validation/boolean-noul lowering",
+        "URL/body encoding/auth/send/response decoding",
+        "usage/rounding/metadata/lifecycle"
+      ]
+    },
+    "scope": "Source K contracts only, no request/type validation/config/effects/env/credential/network/model execution.",
+    "K_source_contract": true,
+    "N_observed": false
+  },
+  "profiles": [
+    {
+      "profile": "opencode-zen",
+      "task": "M0.32.r01.provider-opencode-zen.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "ZR01",
+        "ZR02",
+        "ZR03",
+        "ZR04",
+        "ZR05",
+        "ZR06"
+      ],
+      "fields": {
+        "Options": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1186",
+            "id": "decl:ai:providers/opencode-zen#Options"
+          },
+          "optional_input": true,
+          "baseURL": "optional string",
+          "headers": "optional Record<string,string>",
+          "http": "HttpOptions.Input",
+          "typed_credentials": "shared.credentials",
+          "no_declared_generation_or_providerOptions": true
+        },
+        "evaluation_request_options": "shared.Evaluation_options open record"
+      },
+      "identity": {
+        "provider": "opencode",
+        "SystemOne_input_metadata_key": "opencode",
+        "default_baseURL": "https://opencode.ai/zen/v1",
+        "selectors": [
+          "experimental.evaluation"
+        ],
+        "module_experimental": "provider.experimental alias",
+        "provider_export": "configure() default evaluation facade",
+        "absent_exports": [
+          "Config",
+          "Settings",
+          "model",
+          "routes",
+          "media selectors"
+        ],
+        "model_ids_unchanged": true,
+        "route": "system-one",
+        "response_metadata_key": "opencode, captured in deferred route configuration"
+      },
+      "evaluation": {
+        "route": "system-one",
+        "provider": "opencode",
+        "captured_response_metadata_key": "opencode",
+        "baseURL": "https://opencode.ai/zen/v1",
+        "default_URL_projection": "https://opencode.ai/zen/v1/systemone",
+        "URL_cases": [
+          {
+            "input_baseURL": "https://fixture.example/v1/",
+            "deferred_URL": "https://fixture.example/v1/systemone"
+          },
+          {
+            "input_baseURL": "https://fixture.example/v1//",
+            "deferred_URL": "https://fixture.example/v1//systemone",
+            "reason": "only one trailing slash removed before appended slash"
+          }
+        ],
+        "empty_base": "model construction retains empty base; URL constructor deferred to evaluate, no LLM endpoint guard",
+        "selector_forwarded": [
+          "id argument",
+          "fixed provider and metadata key",
+          "auth strategy",
+          "input.baseURL ?? own base",
+          "input.headers",
+          "HttpOptions.make(input.http) when defined"
+        ],
+        "ignored_Config_extras": [
+          "generation",
+          "providerOptions",
+          "id",
+          "provider",
+          "providerMetadataKey",
+          "transport",
+          "compact",
+          "endpoint"
+        ],
+        "direct_case": {
+          "typing": "extra descriptor controls deliberately untyped for both; OpenRouter generation/providerOptions are declared but ignored on evaluation",
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "usage": false
+            },
+            "provider": "fixture-provider",
+            "id": "fixture-route",
+            "headers": {
+              "x-deploy": "v"
+            },
+            "http": {
+              "body": {
+                "extension": 1
+              }
+            }
+          },
+          "expected": {
+            "provider": "opencode",
+            "route": "system-one",
+            "model_id": "argument retained",
+            "model_HTTP_body": {
+              "extension": 1
+            },
+            "deployment_headers": {
+              "x-deploy": "v"
+            },
+            "generation_default": "absent",
+            "request_options_defaults": "absent"
+          }
+        },
+        "request_options": "generic open record",
+        "HTTP_precedence": "shared.evaluation_common",
+        "runtime_status": "all projections source-only; no evaluate/client/send/auth/URL execution"
+      },
+      "auth": {
+        "explicit": "truthy auth strategy wins",
+        "deferred_fallback": [
+          "optional apiKey",
+          "OPENCODE_API_KEY"
+        ],
+        "empty_undefined": "failure-based fallback allowed, no actual credential load",
+        "header": "authorization Bearer credential",
+        "creation": "at each evaluation selection",
+        "caller_Config_limit": "explicit Config secret may perform its own deferred lookup; no lookup executed",
+        "no_native_public_default": true
+      },
+      "Core": {
+        "separate_registry": "OpencodePlugin registered; shared opencode ID does not prove automatic wiring to native evaluation facade or an LLM model export",
+        "provider_stage": "given already supplied remote snapshot provider config, current/remote settings strip top-level apiKey/authToken/accessToken before recursive merge; incoming headers/body overlay; integrationID opencode, optional canonical/name/package assignment; source cloning preserves addressed provider ID",
+        "remote_projection_case": {
+          "condition": "existing target provider record, supplied snapshot with connection marker; no fetch or credential resolve",
+          "current_settings": {
+            "apiKey": "fixture-local",
+            "authToken": "fixture-local",
+            "accessToken": "fixture-local",
+            "nested": {
+              "local": 1
+            }
+          },
+          "remote_settings": {
+            "apiKey": "fixture-remote",
+            "authToken": "fixture-remote",
+            "accessToken": "fixture-remote",
+            "nested": {
+              "remote": 1
+            }
+          },
+          "expected_settings": {
+            "nested": {
+              "local": 1,
+              "remote": 1
+            }
+          },
+          "addressed_provider_id": "preserved"
+        },
+        "public_key_provider_stage": {
+          "predicate": "Boolean(hypothetical OPENCODE_API_KEY || supplied snapshot.connection || existing registry settings.apiKey)",
+          "false_case": {
+            "hypothetical_env": {},
+            "snapshot_connection": "absent",
+            "existing_settings": {},
+            "expected_activation": "enabled",
+            "expected_settings": {
+              "apiKey": "public"
+            }
+          },
+          "true_case": {
+            "hypothetical_env": {
+              "OPENCODE_API_KEY": "fixture-present"
+            },
+            "snapshot_connection": "absent",
+            "existing_settings": {},
+            "expected": "no public-key/activation patch by this branch"
+          },
+          "limit": "truthy existing public string counts in provider-stage predicate; later model filtering uses a distinct condition, unqualified here"
+        },
+        "no_facade_fallback_inference": "native Zen configure does not insert public; its auth helper still uses provided option then OPENCODE_API_KEY",
+        "global_module_alias": "no automatic Zen experimental-module mapping inferred from shared registry ID",
+        "downstream": [
+          "remote console config retrieval/validation",
+          "credential discovery/OAuth refresh/logout",
+          "catalog/model/variant/cost/limit transformations",
+          "policy publication/websearch requests/session lifecycle",
+          "credential switch/periodic reload",
+          "actual generic package loading and model selection"
+        ]
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    },
+    {
+      "profile": "openrouter",
+      "task": "M0.32.r01.provider-openrouter.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "ZR01",
+        "ZR02",
+        "ZR03",
+        "ZR04",
+        "ZR05",
+        "ZR06"
+      ],
+      "fields": {
+        "LanguageModelOptions": {
+          "fields": [
+            "apiKey",
+            "auth",
+            "baseURL",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1196",
+            "id": "decl:ai:providers/openrouter#LanguageModelOptions"
+          },
+          "optional_input": true,
+          "typed_credentials": "shared.credentials",
+          "common_types": "shared.Generation_HTTP",
+          "providerOptions": "own OpenRouter8 options, not OpenAI15"
+        },
+        "Settings": {
+          "fields": [
+            "apiKey",
+            "baseURL",
+            "headers",
+            "body",
+            "debug",
+            "models",
+            "plugins",
+            "provider",
+            "reasoning",
+            "usage",
+            "user",
+            "web_search_options"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1197",
+            "id": "decl:ai:providers/openrouter#Settings"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "apiKey": "string",
+          "baseURL": "string",
+          "headers": "Record<string,string>",
+          "body": "Record<string,unknown>",
+          "provider": "routing option, not descriptor identity control"
+        },
+        "OpenRouterOptions": {
+          "fields": [
+            "debug",
+            "models",
+            "plugins",
+            "provider",
+            "reasoning",
+            "usage",
+            "user",
+            "web_search_options"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1193",
+            "id": "decl:ai:providers/openrouter#OpenRouterOptions"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "debug": {
+              "echo_upstream_body": "optional boolean"
+            },
+            "models": "readonly string[]",
+            "plugins": "readonly OpenRouterPlugin[]",
+            "provider": "OpenRouterProviderRouting",
+            "reasoning": {
+              "enabled": "optional boolean",
+              "exclude": "optional boolean",
+              "effort": "optional extensible none|minimal|low|medium|high|xhigh|max",
+              "max_tokens": "optional number"
+            },
+            "usage": "boolean or readonly object with required include:boolean",
+            "user": "string",
+            "web_search_options": {
+              "max_results": "optional number",
+              "search_prompt": "optional string",
+              "engine": "optional extensible native|exa"
+            }
+          }
+        },
+        "ProviderOptionsInput_alias": {
+          "fields": [
+            "debug",
+            "models",
+            "plugins",
+            "provider",
+            "reasoning",
+            "usage",
+            "user",
+            "web_search_options"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1194",
+            "id": "decl:ai:providers/openrouter#OpenRouterProviderOptionsInput"
+          }
+        },
+        "ProviderRouting": {
+          "fields": [
+            "order",
+            "allow_fallbacks",
+            "require_parameters",
+            "data_collection",
+            "only",
+            "ignore",
+            "quantizations",
+            "sort",
+            "max_price",
+            "zdr"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1191",
+            "id": "decl:ai:providers/openrouter#OpenRouterProviderRouting"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "order": "readonly string[]",
+            "allow_fallbacks": "boolean",
+            "require_parameters": "boolean",
+            "data_collection": "extensible allow|deny",
+            "only": "readonly string[]",
+            "ignore": "readonly string[]",
+            "quantizations": "readonly string[]",
+            "sort": "extensible price|throughput|latency",
+            "max_price": {
+              "prompt": "optional number|string",
+              "completion": "optional number|string",
+              "image": "optional number|string",
+              "audio": "optional number|string",
+              "request": "optional number|string"
+            },
+            "zdr": "boolean"
+          }
+        },
+        "Plugin": {
+          "fields": [
+            "id"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1192",
+            "id": "decl:ai:providers/openrouter#OpenRouterPlugin"
+          },
+          "kind": "readonly union, common id witness only",
+          "variants": [
+            {
+              "id": "web",
+              "max_results": "optional number",
+              "search_prompt": "optional string",
+              "engine": "optional extensible native|exa"
+            },
+            {
+              "id": "file-parser",
+              "max_files": "optional number",
+              "pdf": {
+                "engine": "optional string"
+              }
+            },
+            {
+              "id": "moderation"
+            },
+            {
+              "id": "response-healing"
+            },
+            {
+              "id": "auto-router",
+              "allowed_models": "optional readonly string[]"
+            },
+            {
+              "id": "arbitrary string",
+              "open_string_keys": true
+            }
+          ],
+          "limits": "future branch overlaps string IDs; no strict closed-discriminant validation or XOR inferred"
+        },
+        "EvaluationOptions": {
+          "fields": [
+            "provider",
+            "session_id",
+            "trace",
+            "user"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/1195",
+            "id": "decl:ai:providers/openrouter#OpenRouterEvaluationOptions"
+          },
+          "all_optional": true,
+          "open_string_keys": true,
+          "shapes": {
+            "provider": "OpenRouterProviderRouting",
+            "session_id": "string",
+            "trace": "Readonly<Record<string,unknown>>",
+            "user": "string"
+          },
+          "stage": "request options, not Config/evaluation-model defaults"
+        }
+      },
+      "identity": {
+        "provider": "openrouter",
+        "providerMetadataKey": "openrouter",
+        "default_baseURL": "https://openrouter.ai/api/v1",
+        "selectors": [
+          "model",
+          "experimental.evaluation"
+        ],
+        "model_selector": "always Chat, no model-prefix/API switch",
+        "top_level_model": "model(id,Settings), distinct from experimental alias",
+        "provider_export": "configure() default facade",
+        "absent_surfaces": [
+          "media selectors",
+          "OpenAI-style API switches"
+        ],
+        "model_ids_unchanged": true,
+        "raw_route": {
+          "API": "route and routes[0]",
+          "route": "openrouter",
+          "protocol": "openrouter-chat",
+          "provider": "openrouter",
+          "providerMetadataKey": "openrouter",
+          "baseURL": "https://openrouter.ai/api/v1",
+          "path": "/chat/completions",
+          "auth": "Auth.none",
+          "providerOptions": {},
+          "compact": "absent"
+        },
+        "configured_compatibility": {
+          "supportsPromptCacheKey": true
+        },
+        "factory_defaults": "no GPT5/store/usage/compaction helper options"
+      },
+      "LLM_endpoints": [
+        {
+          "input": {},
+          "expected_baseURL": "https://openrouter.ai/api/v1"
+        },
+        {
+          "input": {
+            "baseURL": "https://fixture.example/v2"
+          },
+          "expected_baseURL": "https://fixture.example/v2"
+        },
+        {
+          "input": {
+            "baseURL": ""
+          },
+          "configure": "factory created",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "openrouter",
+            "message": "Route.model(openrouter) requires an endpoint baseURL — configure it on the route first"
+          }
+        }
+      ],
+      "dispatch": {
+        "direct_removed": [
+          "apiKey",
+          "auth",
+          "baseURL"
+        ],
+        "direct_order": "rest before fixed endpoint/auth, route.with at configure",
+        "direct_case": {
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "usage": false,
+              "provider": {
+                "order": [
+                  "fixture"
+                ]
+              }
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "body": {
+                "extension": 1
+              }
+            }
+          },
+          "expected_LLM_defaults": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "usage": false,
+              "provider": {
+                "order": [
+                  "fixture"
+                ]
+              }
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "HTTP_body": {
+              "extension": 1
+            }
+          },
+          "scope": "usage remains false option at descriptor stage; wire usage normalization deferred"
+        },
+        "reserved_case": {
+          "typing": "untyped compatible direct descriptor controls",
+          "input": {
+            "baseURL": "https://configured.example",
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "expected": {
+            "facade_id": "openrouter",
+            "route_id": "fixture-route",
+            "model_provider": "fixture-provider",
+            "metadata": "fixture-meta",
+            "baseURL": "https://configured.example",
+            "auth": "configured strategy",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "scope": "built-in no-compaction does not prohibit compatible explicit untyped override"
+        },
+        "Settings_removed": [
+          "apiKey",
+          "baseURL",
+          "body",
+          "headers"
+        ],
+        "Settings_case": {
+          "input": {
+            "body": {
+              "new": 1
+            },
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "provider": {
+              "order": [
+                "fixture"
+              ]
+            }
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_providerOptions": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "provider": {
+              "order": [
+                "fixture"
+              ]
+            }
+          },
+          "generation_default": "unset",
+          "old_HTTP_default": "unset",
+          "model_provider": "openrouter, routing provider object is not descriptor identity"
+        },
+        "Settings_headers": "passed directly at adapter boundary",
+        "Settings_body": "shallow copied into HTTP body"
+      },
+      "evaluation": {
+        "route": "system-one",
+        "provider": "openrouter",
+        "captured_response_metadata_key": "openrouter",
+        "baseURL": "https://openrouter.ai/api/v1",
+        "default_URL_projection": "https://openrouter.ai/api/v1/systemone",
+        "URL_cases": [
+          {
+            "input_baseURL": "https://fixture.example/v1/",
+            "deferred_URL": "https://fixture.example/v1/systemone"
+          },
+          {
+            "input_baseURL": "https://fixture.example/v1//",
+            "deferred_URL": "https://fixture.example/v1//systemone",
+            "reason": "only one trailing slash removed before appended slash"
+          }
+        ],
+        "empty_base": "model construction retains empty base; URL constructor deferred to evaluate, no LLM endpoint guard",
+        "selector_forwarded": [
+          "id argument",
+          "fixed provider and metadata key",
+          "auth strategy",
+          "input.baseURL ?? own base",
+          "input.headers",
+          "HttpOptions.make(input.http) when defined"
+        ],
+        "ignored_Config_extras": [
+          "generation",
+          "providerOptions",
+          "id",
+          "provider",
+          "providerMetadataKey",
+          "transport",
+          "compact",
+          "endpoint"
+        ],
+        "direct_case": {
+          "typing": "extra descriptor controls deliberately untyped for both; OpenRouter generation/providerOptions are declared but ignored on evaluation",
+          "input": {
+            "generation": {
+              "temperature": 0
+            },
+            "providerOptions": {
+              "usage": false
+            },
+            "provider": "fixture-provider",
+            "id": "fixture-route",
+            "headers": {
+              "x-deploy": "v"
+            },
+            "http": {
+              "body": {
+                "extension": 1
+              }
+            }
+          },
+          "expected": {
+            "provider": "openrouter",
+            "route": "system-one",
+            "model_id": "argument retained",
+            "model_HTTP_body": {
+              "extension": 1
+            },
+            "deployment_headers": {
+              "x-deploy": "v"
+            },
+            "generation_default": "absent",
+            "request_options_defaults": "absent"
+          }
+        },
+        "request_options": "OpenRouterEvaluationOptions provider/session_id/trace/user/openkeys, provided on evaluation request not selector",
+        "HTTP_precedence": "shared.evaluation_common",
+        "runtime_status": "all projections source-only; no evaluate/client/send/auth/URL execution"
+      },
+      "auth": {
+        "explicit": "truthy auth strategy wins",
+        "deferred_fallback": [
+          "optional apiKey",
+          "OPENROUTER_API_KEY"
+        ],
+        "empty_undefined": "failure-based fallback allowed, no actual credential load",
+        "header": "authorization Bearer credential",
+        "creation": "LLM at configure, new evaluation strategy at each selection",
+        "caller_Config_limit": "explicit Config secret may perform its own deferred lookup; no lookup executed",
+        "no_native_public_default": true
+      },
+      "Core": {
+        "global_alias": {
+          "@openrouter/ai-sdk-provider": "@opencode/ai/providers/openrouter"
+        },
+        "built_in_loader": true,
+        "key_auth_predicate": "usesAPIKeyAuth recognizes OpenRouter root, not a filtering/loader classification",
+        "generic_non_AISDK_filter": [
+          "chunkTimeout",
+          "compaction",
+          "fetch",
+          "timeout",
+          "transport"
+        ],
+        "credential_projection": "applicable key->apiKey credential.key, non-key->apiKey credential.access; no actual discovery/loading",
+        "conditional_chain": "shared.conditional_Core, matching native rewrite only",
+        "legacy_header_stage": {
+          "removed_legacy_keys": [
+            "appName",
+            "appUrl",
+            "api_keys",
+            "compatibility"
+          ],
+          "input_settings": {
+            "appName": "fixture-app",
+            "appUrl": "https://fixture.example",
+            "api_keys": {
+              "fixture-provider": "fixture-key"
+            },
+            "headers": {
+              "HTTP-Referer": "https://explicit.example"
+            }
+          },
+          "target_headers": {
+            "X-OpenRouter-Title": "target-title"
+          },
+          "expected_after_rewrite_headers": {
+            "X-OpenRouter-Title": "target-title",
+            "HTTP-Referer": "https://explicit.example",
+            "X-Provider-API-Keys": "{\"fixture-provider\":\"fixture-key\"}"
+          },
+          "precedence": "legacy generated headers < explicit settings.headers < target.headers, case-insensitive merge with last entry spelling retained",
+          "empty_api_keys": "no generated X-Provider-API-Keys for empty record"
+        },
+        "actual_plugin_stage": {
+          "condition": "each provider whose package exactly @opencode/ai/providers/openrouter, not an ID-only match",
+          "input_headers": {
+            "HTTP-Referer": "https://custom.example",
+            "X-Title": "custom",
+            "X-OpenRouter-Title": "legacy"
+          },
+          "expected_headers": {
+            "HTTP-Referer": "https://opencode.ai/",
+            "X-Title": "opencode",
+            "X-OpenRouter-Title": "legacy"
+          },
+          "scope": "object-spread exact-key stage output; no final combined pipeline/case-normalization result asserted"
+        },
+        "downstream": [
+          "plugin catalog disabling of two OpenRouter chat aliases",
+          "credential/lifecycle/discovery",
+          "actual model selection/wire/evaluation runtime"
+        ]
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false,
+      "deferred_protocol": {
+        "stage": "bodyOptions source projections, not factory defaults/full HTTP body or decoding execution",
+        "cases": [
+          {
+            "input": {},
+            "expected": {
+              "usage": {
+                "include": true
+              }
+            }
+          },
+          {
+            "input": {
+              "usage": true
+            },
+            "expected": {
+              "usage": {
+                "include": true
+              }
+            }
+          },
+          {
+            "input": {
+              "usage": false
+            },
+            "expected": {
+              "usage": {
+                "include": false
+              }
+            }
+          },
+          {
+            "input": {
+              "usage": {
+                "include": false
+              }
+            },
+            "expected": {
+              "usage": {
+                "include": false
+              }
+            }
+          },
+          {
+            "input": {
+              "models": [
+                "fixture"
+              ],
+              "provider": {
+                "only": [
+                  "fixture"
+                ]
+              },
+              "plugins": [
+                {
+                  "id": "moderation"
+                }
+              ],
+              "user": "fixture-user",
+              "reasoning": {
+                "effort": "low"
+              },
+              "debug": {
+                "echo_upstream_body": true
+              },
+              "web_search_options": {
+                "max_results": 1
+              },
+              "promptCacheKey": "removed",
+              "custom": 1
+            },
+            "expected": {
+              "usage": {
+                "include": true
+              },
+              "models": [
+                "fixture"
+              ],
+              "provider": {
+                "only": [
+                  "fixture"
+                ]
+              },
+              "plugins": [
+                {
+                  "id": "moderation"
+                }
+              ],
+              "user": "fixture-user",
+              "reasoning": {
+                "effort": "low"
+              },
+              "debug": {
+                "echo_upstream_body": true
+              },
+              "web_search_options": {
+                "max_results": 1
+              },
+              "custom": 1
+            }
+          },
+          {
+            "typing": "deliberately untyped malformed recognized fields",
+            "input": {
+              "usage": 7,
+              "models": {},
+              "provider": [],
+              "plugins": {},
+              "user": 3,
+              "reasoning": [],
+              "debug": [],
+              "web_search_options": [],
+              "custom": 1
+            },
+            "expected": {
+              "custom": 1
+            }
+          }
+        ],
+        "guards": {
+          "models/plugins": "Array.isArray",
+          "provider/web_search_options/debug/reasoning": "isRecord",
+          "user": "typeof string",
+          "usage": "undefined/true/false/record; other values omitted"
+        },
+        "unknown_rest": "retained as last options overlay; no promise that reserved wire names are protected",
+        "promptCacheKey_scope": "camel-case option removed by bodyOptions; inherited OpenAIChat may independently produce snake-case prompt_cache_key",
+        "reasoning_history": "assistant source reasoning text concatenated; reasoning_content/reasoning_text undefined; reasoning retained only with nonempty reasoning_details array and nonempty source text; details preserved",
+        "cache": "per body preparation calls cacheControl/newBreakpoints(4); only 1h ttlBucket adds explicit ttl; no cache/lifecycle execution accepted",
+        "owners": "M0.33 protocol/body/cache/reasoning/wire execution remains open"
+      }
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/opencode-zen.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/opencode-zen.ts",
+      "sha256": "34f3e60ce91b39f227bcaa6deb436f4e41145a9fcf80d2862e026ee1a0e71050",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/openrouter.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/openrouter.ts",
+      "sha256": "2fd116a68efe4561c16bba9095361c702f201de5a0e06fc8413c8e439ddd3906",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/experimental/system-one.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/experimental/system-one.ts",
+      "sha256": "741643fa17245c102cc14157d093eee1ed0662b8095564232b3051645c52ecd6",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/experimental/evaluation.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/experimental/evaluation.ts",
+      "sha256": "f5b71536329251b5c7199fe885cac4cf33606acaccf5373e396266afdfb714e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/experimental/evaluation-client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/experimental/evaluation-client.ts",
+      "sha256": "1ac0555c380110f57669d29840540e1cfcf25a629f7f6e6e1bc0a2d3b60b1c0a",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-chat.ts",
+      "sha256": "97afbf69d16e06cbf35d92ae064c000fc3622cd96afbb95e784ecb786eda2019",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/cache.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/cache.ts",
+      "sha256": "599159e3c99d354f238683db9e19d8608596960efbc505b0f36fa7d034daf01d",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/ids.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/ids.ts",
+      "sha256": "317fdf138b783b9e8c1428940e6957669b542ab98e24a599c5b8a6166b6f2b87",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/provider.ts",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider/opencode.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/opencode.ts",
+      "sha256": "f9867552252b9569e05a43ff600c52c7130bd745312f714f9d1c82d88dc53a27",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider/openrouter.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/openrouter.ts",
+      "sha256": "0c9f17445d7d776a637e4e8330b9147600553de8ae207c9d4620dd62a10acda5",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48"
+  },
+  "documentation": "Pinned README evaluation/provider guidance first; exact namespace/source/Core declarations establish actual surfaces, named-only forwarding and registry-vs-facade distinctions. Sufficient source proof for bounded config component; no new Original run.",
+  "tests": "No app/tests/evaluation/source import/config/effects/actualenv/credential/recording/network/model execution. All environment/secret-like inputs synthetic fixtures.",
+  "limits": [
+    "Two config source components only, whole r01/M0.32 remains open.",
+    "Native Zen evaluation surface is not automatic Core LLM/public-key wiring.",
+    "Deferred options/body/header examples are source projections, not provider support, client execution, JSON serialization or observed runtime.",
+    "Registry/provider-stage outputs do not establish remote retrieval/auth/catalog/model/websearch/policy/lifecycle results."
+  ],
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-opencode-zen.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-openrouter.config-coverage": "pending_QA_review"
+  }
+}
