@@ -1,0 +1,75 @@
+{
+  "task": "M0.32.r02.activation",
+  "attempt": 4,
+  "brief_version": "1.4",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "status": "unsuccessful_attempt4_F3_reproduced_with_input_proof",
+  "accepted": false,
+  "requirements": [
+    "AV01",
+    "AV02",
+    "AV03",
+    "AV04",
+    "AV05",
+    "AV06"
+  ],
+  "expected_index": {
+    "path": "specs/evidence/rust-m0r2-provider-activation/expected1.json",
+    "sha256": "005627fa9dea9f264f74160ee79715888ed3914d63ef1217214c863bffd84ba0"
+  },
+  "source_proof": "specs/evidence/rust-m0r2-provider-activation/source-proof1.json",
+  "actual_runtime": {
+    "task": "M0.32.r02.activation",
+    "attempt": 4,
+    "status": "unsuccessful",
+    "reason": "server_F3_mismatch_with_proven_canonical_config_input",
+    "first_failure": {
+      "phase": "F3",
+      "check": "F3/alibaba/activation",
+      "actual": "auto",
+      "expected": "enabled",
+      "category": "mismatch"
+    },
+    "input_evidence": [
+      "rust/e2e/tests/provider-activation/artifacts/attempt4/run/server-actual/server-options.json",
+      "rust/e2e/tests/provider-activation/artifacts/attempt4/run/server-actual/startup-config.json",
+      "rust/e2e/tests/provider-activation/artifacts/attempt4/run/server-actual/F3-config.json"
+    ],
+    "input_observation": "Canonical opencode.json options/provider JSON write+readback matched SHA; reload204 but Provider activation auto. Filename change did not resolve failure; no basename rejection claim.",
+    "actual_Server_runs": 1,
+    "component": "Reused3, not rerun",
+    "server_scope_ms": 245.744384765625,
+    "listener": "ECONNREFUSED",
+    "cleanup": {
+      "server": {
+        "processExited": true,
+        "rootRemoved": true,
+        "forcedTermination": false,
+        "signals": []
+      }
+    },
+    "recorded_at": "2026-11-15T08:52:08.318869+00:00"
+  },
+  "public_validation": null,
+  "review": null,
+  "limits": {
+    "gap": "GAP-ACTIVATION",
+    "whole_r02_accepted": false,
+    "whole_M032_accepted": false,
+    "M0": "30/65",
+    "parents": {
+      "accepted": 43,
+      "partial": 58,
+      "open": 92
+    },
+    "CLI_matrix": "968/1/969"
+  },
+  "prior_unsuccessful_attempts": [
+    "specs/evidence/rust-m0r2-provider-activation/failure1.json",
+    "specs/evidence/rust-m0r2-provider-activation/failure2.json",
+    "specs/evidence/rust-m0r2-provider-activation/failure3.json",
+    "specs/evidence/rust-m0r2-provider-activation/failure4.json"
+  ],
+  "reuse_component_from_attempt": 3,
+  "unqualified_observation": "Attempt3F3 ignoredconfiguredstate withconfig.json; exactcauseunproved. No claimarbitraryexplicitfilenamequalified."
+}

@@ -1,0 +1,25 @@
+{
+  "task": "M0.32.r02.activation",
+  "attempt": 1,
+  "status": "unsuccessful",
+  "first_failure": "own_namespace_launcher_python_syntax",
+  "check": "Coordinator read-only pre-execution ast.parse of own launcher bytes; no imports/namespace/application execution.",
+  "diagnostic": {
+    "type": "IndentationError",
+    "line": 145,
+    "reason": "expected an indented block after 'with' statement on line 144"
+  },
+  "launcher": {
+    "path": "rust/e2e/tests/provider-activation/namespace-launcher.py",
+    "sha256": "c07369cdaefabd3d969bf460c54ef77219bb9ce1e52c01685ede9cc110a2e1da"
+  },
+  "other_static_readiness_findings": [
+    "Blocking stdout.readline/final drain defeats child and close deadlines.",
+    "No enforced total390s deadline.",
+    "Owned child/root cleanup is not in per-case finally.",
+    "Scope timing/markers and listener-before-process-exit require explicit evidence, not process exit alone."
+  ],
+  "actual_Original_runs": 0,
+  "actual_namespaces": 0,
+  "recorded_at": "2026-11-15T08:10:38.528509+00:00"
+}

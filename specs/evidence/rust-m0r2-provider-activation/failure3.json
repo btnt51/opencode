@@ -1,0 +1,44 @@
+{
+  "task": "M0.32.r02.activation",
+  "attempt": 3,
+  "status": "unsuccessful",
+  "reason": "server_F3_config_not_applied",
+  "first_failure": {
+    "phase": "F3",
+    "check": "F3/alibaba/activation",
+    "actual": "auto",
+    "expected": "enabled",
+    "category": "mismatch"
+  },
+  "actual_Original_runs": {
+    "component": 1,
+    "server": 1
+  },
+  "partial_positive_evidence": {
+    "component": "PASS 4freshenvphases/exactsixdefinitions/getdisabled/availability;29checks",
+    "server_completed": [
+      "F0",
+      "F1",
+      "F2"
+    ],
+    "component_scope_ms": 29.92041015625,
+    "server_scope_ms": 229.52734375,
+    "listener": "ECONNREFUSED insidechildafterscope",
+    "cleanup": {
+      "component": {
+        "processExited": true,
+        "rootRemoved": true,
+        "forcedTermination": false,
+        "signals": []
+      },
+      "server": {
+        "processExited": true,
+        "rootRemoved": true,
+        "forcedTermination": false,
+        "signals": []
+      }
+    }
+  },
+  "next_diagnosis": "F3GET alibaba auto/nameAlibaba/listabsent afterreload204; owned launcher uses config.json, publicoperationrecipe says opencode.json. Analysttracefilename selection before nextattempt. Do not alter expectedwithoutcausalproof.",
+  "recorded_at": "2026-11-15T08:37:21.879275+00:00"
+}

@@ -1,0 +1,95 @@
+{
+  "task": "M0.32.r02.activation",
+  "attempt": 2,
+  "status": "unsuccessful",
+  "reason": "own_preflight_rejected_valid_loopback_broadcast_route",
+  "first_failure": "Launcher required route.type=local and rejected broadcast127.255.255.255 onlo. Actualnamespace lo-only withlocal loopback routes andazabsent; no child/appimports occurred.",
+  "actual_preflight": {
+    "namespaces": {
+      "user": "user:[4026532825]",
+      "mnt": "mnt:[4026532826]",
+      "pid": "pid:[4026532827]",
+      "net": "net:[4026532828]"
+    },
+    "links": [
+      {
+        "ifindex": 1,
+        "ifname": "lo",
+        "flags": [
+          "LOOPBACK",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 65536,
+        "qdisc": "noqueue",
+        "operstate": "UNKNOWN",
+        "linkmode": "DEFAULT",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "loopback",
+        "address": "00:00:00:00:00:00",
+        "broadcast": "00:00:00:00:00:00"
+      }
+    ],
+    "routes": [
+      {
+        "type": "local",
+        "dst": "127.0.0.0/8",
+        "dev": "lo",
+        "table": "local",
+        "protocol": "kernel",
+        "scope": "host",
+        "prefsrc": "127.0.0.1",
+        "flags": []
+      },
+      {
+        "type": "local",
+        "dst": "127.0.0.1",
+        "dev": "lo",
+        "table": "local",
+        "protocol": "kernel",
+        "scope": "host",
+        "prefsrc": "127.0.0.1",
+        "flags": []
+      },
+      {
+        "type": "broadcast",
+        "dst": "127.255.255.255",
+        "dev": "lo",
+        "table": "local",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "127.0.0.1",
+        "flags": []
+      },
+      {
+        "type": "local",
+        "dst": "::1",
+        "dev": "lo",
+        "table": "local",
+        "protocol": "kernel",
+        "metric": 0,
+        "flags": [],
+        "pref": "medium"
+      }
+    ],
+    "az": {
+      "/usr/bin/az": false,
+      "/bin/az": false,
+      "/usr/sbin/az": false
+    },
+    "azWhich": null,
+    "loopbackSetup": "ok"
+  },
+  "launcher_verdict": {
+    "firstFailure": {
+      "stage": "preflight",
+      "category": "operation_error"
+    },
+    "cleanup": {},
+    "elapsedMs": 13
+  },
+  "actual_namespace_runs": 1,
+  "actual_Original_runs": 0,
+  "recorded_at": "2026-11-15T08:23:33.911945+00:00"
+}

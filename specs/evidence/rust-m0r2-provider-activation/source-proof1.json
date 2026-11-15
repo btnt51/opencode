@@ -1,0 +1,76 @@
+{
+  "task": "M0.32.r02.activation",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence_kind": "K beforetarget; not runtime PASS",
+  "primary_sources": [
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/provider.ts",
+      "sha256": "1a65da992d966211f242bddc4356bf3b9f8b3bc9a424ae22da5ee9e2d1930177",
+      "claim": "AV01/02:359-380,412-419,209-220,296-304 eligibility/editor/public arrays"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/handlers/provider.ts",
+      "sha256": "e538d919d47e160cf0c6949ff26fb6ca75265c5a6515425be41cfc5341502ab9",
+      "claim": "AV03: list available; get definition even ineligible"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/schema/src/provider.ts",
+      "sha256": "de17e4760a6be5402a5dc5968bc4dd9f03e1677a92687e5dddf06c2542c58e3d",
+      "claim": "AV01/03 public Info and activation enum"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/config/plugin/provider.ts",
+      "sha256": "473062aa2ddf6ee3b06fea19b3b7d072ef4ca8e2328909e8fc87d26326d92999",
+      "claim": "AV03:67 configured entries enabled"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/amazon-bedrock.ts",
+      "sha256": "fb9d88050b09757f9983264388dcc8f3e5330a880b85747345aa8009aaea4009",
+      "claim": "AV04:5-13,35-39 ambient presence only beforemetadata"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/google-vertex.ts",
+      "sha256": "78126d0fd955344edeb4dd4bc432ec846e8d3f39934cc8cfcd7be2f2403a55fc",
+      "claim": "AV04:46-60 supplied project presence beforemetadata"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/database/database.ts",
+      "sha256": "e6497d316724d466e9450c7fc1ced25dd1270ebe24d0745ee72206c04894aeb3",
+      "claim": "AV02 actual configured memory DB publicAPI"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/integration.ts",
+      "sha256": "f89817cd8ecf67cbb3b53ae4b84f979b03c1f8f70f0d56ba55ecd1729fac01f0",
+      "claim": "AV02 actual env connections and active selection"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/test/plugin/provider-google-vertex.test.ts",
+      "sha256": "b03073d75050d7cb80ee6ef89ae1cd63e2a77c35ae85aa3bafa9731a7ea45ee8",
+      "claim": "existing expectedprojectenablement, not executedN"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/test/plugin/provider-amazon-bedrock.test.ts",
+      "sha256": "d9648c52e2dc7614ac95b8dd2521f45f2074fe814e6c62653247a11f51b1ac44",
+      "claim": "existing expectedchainenablement, not executedN"
+    }
+  ],
+  "expected_index": {
+    "path": "specs/evidence/rust-m0r2-provider-activation/expected1.json",
+    "sha256": "005627fa9dea9f264f74160ee79715888ed3914d63ef1217214c863bffd84ba0"
+  },
+  "accepted_reuse": [
+    {
+      "path": "specs/rust-m0r2-config-catalog-discovery-qualification.json",
+      "sha256": "0b8e54c2533284aeabe1d0faab56b75f943340db6c36ab456c8cc2e9005a6b5e",
+      "scope": "Registration/config N only, doesnotobserveeligibility"
+    },
+    {
+      "path": "specs/rust-m0r2-alibaba-credential-discovery-qualification.json",
+      "sha256": "8df0f9286eb95c82d0abbc7c45cde6a2ec303a98373c5e57f7925fe32c010615",
+      "scope": "Registration/config N only, doesnotobserveeligibility"
+    }
+  ],
+  "gap": "Actualshared eligibility/sourcedConnection matching and realConfig+twoambientpredicate outcomes have no applicable acceptedN; finite newobservations required.",
+  "limits": "Othernativeprovider predicates remain K; no ADC/IAM/credential-file acquisition, auth/model/wire readiness or whole r02 acceptance."
+}

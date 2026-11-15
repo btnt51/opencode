@@ -6,15 +6,19 @@ Shared IDs не объединяют разные API; catalog absence не оз
 
 [Карта и границы](rust-m0r2-credential-discovery-reconciliation-reference.md),
 [канонический акт](rust-m0r2-credential-discovery-reconciliation-qualification.json).
-Новых запусков Original нет. Переиспользованы принятые Alibaba env-наблюдения,
+При составлении исходной карты новых запусков Original не было. Переиспользованы принятые Alibaba env-наблюдения,
 точный CLI switch и частичный owned Config/plugin bootstrap.
 
 После исходной карты закрыт [GAP-CONFIG-CATALOG](rust-m0r2-config-catalog-discovery-status.md):
 реальный Config/catalog, семь случаев env/config/reload, CG01–06 PASS/CLEAR5.
 Замороженные residual1/candidate3 описывают восемь пробелов на момент карты и не переписаны.
-Открыты семь runtime classes: activation, direct native credential resolution, ADC,
-IAM, built-in plugin bootstrap, local discovery и external loading. Далее — GAP-ACTIVATION,
-начиная с источников и повторного использования применимых принятых наблюдений.
+Также закрыт [bounded GAP-ACTIVATION](rust-m0r2-provider-activation-status.md):
+shared eligibility/connection identity и ready Config/Vertex/Bedrock cases PASS/CLEAR5.
+Integration list — readiness barrier; Provider list/get сами activation не ожидают.
+Открыты шесть runtime classes: direct native credential resolution, ADC, IAM,
+built-in plugin bootstrap, local discovery и external loading. Перед следующим запуском
+сверить точные требования оставшегося r02 с К/применимыми Н; по одному запуску на
+provider не назначать. Замороженный residual1 сохраняет первоначальные восемь пробелов.
 
 Whole r02 и M0.32 не приняты. M0 **30/65**; родители **43accepted/58partial/92open**;
 CLI matrix **968/1/969**. Все прежние бюджеты/акты и11посторонних файлов сохранены.

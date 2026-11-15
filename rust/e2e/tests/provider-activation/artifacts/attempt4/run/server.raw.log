@@ -1,0 +1,45 @@
+bun test v1.4.2 (744846f84)
+
+../../../home/btnt51/ai/opencode/rust/e2e/tests/provider-activation/server.test.ts:
+[08:49:17.632] INFO (#3): database schema bootstrap started {
+  migrations: 48,
+}
+[08:49:17.711] INFO (#3): database schema bootstrap completed {
+  migrations: 48,
+  durationMs: 80,
+}
+[08:49:18.040] INFO (#161) http.span=42ms: spawning process {
+  command: "git",
+  args: [ "rev-parse", "--git-dir", "--git-common-dir", "--show-toplevel" ],
+  cwd: "/tmp",
+}
+[08:49:18.368] INFO (#161) http.span=370ms: location services booted {
+  directory: "/tmp/av-server-lyeq1izf/cwd",
+  workspaceID: undefined,
+  durationMs: 359,
+}
+[08:49:20.508] INFO (#1201) http.span=242ms: spawning process {
+  command: "git",
+  args: [ "rev-parse", "--git-dir", "--git-common-dir", "--show-toplevel" ],
+  cwd: "/tmp",
+}
+[08:49:20.629] INFO (#1201) http.span=363ms: location services booted {
+  directory: "/tmp/av-server-lyeq1izf/cwd",
+  workspaceID: undefined,
+  durationMs: 130,
+}
+[08:49:20.630] INFO (#632) http.span=364ms: location services reloaded {
+  count: 1,
+}
+192 |     if (!Bun.file(path.join(artifacts, "first-failure.json")).size) {
+193 |       writeFileSync(path.join(artifacts, "first-failure.json"), JSON.stringify({ phase: "server", check: "listener-closed", actual: listenerResult, expected: "ECONNREFUSED", category: "listener_not_closed" }))
+194 |     }
+195 |     failed = true
+196 |   }
+197 |   if (failed || !settled) throw new Error("server operation failed")
+                                          ^
+error: server operation failed
+      at <anonymous> (/home/btnt51/ai/opencode/rust/e2e/tests/provider-activation/server.test.ts:197:37)
+(fail) provider HTTP activation follows key, config, and environment changes [3910.71ms]
+Ran 1 test across 1 file. [8.65s]
+Bailed out after 1 failure
