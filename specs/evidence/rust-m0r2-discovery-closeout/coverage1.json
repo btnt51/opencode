@@ -1,0 +1,299 @@
+{
+  "task": "M0.32.r02.discovery-reconciliation",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "requirements": [
+    "RC01",
+    "RC02",
+    "RC03",
+    "RC04",
+    "RC05",
+    "RC06"
+  ],
+  "historical_gap_ids": [
+    "GAP-CONFIG-CATALOG",
+    "GAP-ACTIVATION",
+    "GAP-DIRECT",
+    "GAP-ADC",
+    "GAP-IAM",
+    "GAP-PLUGIN-BOOT",
+    "GAP-LOCAL",
+    "GAP-EXTERNAL"
+  ],
+  "covered_gap_ids": [
+    "GAP-CONFIG-CATALOG",
+    "GAP-ACTIVATION",
+    "GAP-PLUGIN-BOOT"
+  ],
+  "residual_gap_ids": [
+    "GAP-DIRECT",
+    "GAP-ADC",
+    "GAP-IAM",
+    "GAP-LOCAL",
+    "GAP-EXTERNAL"
+  ],
+  "claims": [
+    {
+      "id": "G1.ENV",
+      "historical_gap_id": null,
+      "subject": "Registered env discovery, active connection, disappearance and empty names",
+      "status": "covered_N",
+      "applicability": "Core registered Integration",
+      "evidence_refs": [
+        "N-ALIBABA-CD"
+      ],
+      "owner": "M0.32.r02",
+      "next_minimal_step": "none",
+      "limits": "Five exact synthetic registered-env observations, not native fallback resolution."
+    },
+    {
+      "id": "G1.SAVED",
+      "historical_gap_id": null,
+      "subject": "Saved account selection/order and retained env connection",
+      "status": "covered_N",
+      "applicability": "Core saved credentials",
+      "evidence_refs": [
+        "N-CLI-SWITCH-V"
+      ],
+      "owner": "M0.32.r02",
+      "next_minimal_step": "none",
+      "limits": "Exact A,B to B,A; both accounts/env retained. Not literal Core resolve or all SQL ties."
+    },
+    {
+      "id": "G1.RULES",
+      "historical_gap_id": null,
+      "subject": "Saved lookup, missing ID, ordering/tie rules and resolve delegation",
+      "status": "covered_K",
+      "applicability": "Core registered Integration/Credential",
+      "evidence_refs": [
+        "K-G1"
+      ],
+      "owner": "M0.32.r02",
+      "next_minimal_step": "none for deterministic source rules",
+      "limits": "No actual literal stored resolve/exhaustive ties N claimed."
+    },
+    {
+      "id": "G1.LIFECYCLE",
+      "historical_gap_id": null,
+      "subject": "Actual OAuth refresh and logout/removal consequences",
+      "status": "owned_elsewhere",
+      "applicability": "Core auth lifecycle",
+      "evidence_refs": [
+        "K-G1"
+      ],
+      "owner": "M0.32.r03 / M0.32.r04",
+      "next_minimal_step": "Observe actual refresh/logout under their settled contracts",
+      "limits": "Delegation K is not actual refresh; downstream owners are not cyclic r02 prerequisites."
+    },
+    {
+      "id": "CONFIG.PUBLICATION",
+      "historical_gap_id": "GAP-CONFIG-CATALOG",
+      "subject": "Real catalog/config registration and env replacement",
+      "status": "covered_K_N",
+      "applicability": "Core catalog221 +search5 +customConfigID",
+      "evidence_refs": [
+        "K-GROUPS",
+        "N-CG5"
+      ],
+      "owner": "M0.32.r02",
+      "next_minimal_step": "none in accepted scope",
+      "limits": "Seven states/1584projections; not all arbitrary Config values or auth execution."
+    },
+    {
+      "id": "ACTIVATION.ELIGIBILITY",
+      "historical_gap_id": "GAP-ACTIVATION",
+      "subject": "Shared eligibility, source-bound connection identity, ready Config/ambient branches",
+      "status": "covered_K_N",
+      "applicability": "Six synthetic definitions and alibaba/google-vertex/amazon-bedrock",
+      "evidence_refs": [
+        "K-GROUPS",
+        "N-AV-COMPONENT3",
+        "N-AV-SERVER5"
+      ],
+      "owner": "M0.32.r02",
+      "next_minimal_step": "none in accepted scope",
+      "limits": "Component3 reused;21targetedstates only; not remote readiness or all provider predicates N."
+    },
+    {
+      "id": "BOOT.PUBLICATION",
+      "historical_gap_id": "GAP-PLUGIN-BOOT",
+      "subject": "Published builtin methods and representative ambient activation",
+      "status": "covered_K_N",
+      "applicability": "31registered Core plugin declarations; published methods/selected branches",
+      "evidence_refs": [
+        "K-GROUPS",
+        "N-CG5",
+        "N-AV-SERVER5"
+      ],
+      "owner": "M0.32.r02",
+      "next_minimal_step": "none for original bounded bootstrap claim",
+      "limits": "No claim all31callbacks, OAuth/command bodies or every provider-specific effect executed."
+    },
+    {
+      "id": "DIRECT.RULES",
+      "historical_gap_id": "GAP-DIRECT",
+      "subject": "Declared native strategy/option/env/absence selection and forwarding",
+      "status": "covered_K",
+      "applicability": "GAP-DIRECT",
+      "evidence_refs": [
+        "K-PROFILES43"
+      ],
+      "owner": "M0.32.r02",
+      "next_minimal_step": "none for accepted deterministic facets",
+      "limits": "43namespaces/38IDs; supported options vary, no native load N inferred from Core."
+    },
+    {
+      "id": "DIRECT.RESOLUTION",
+      "historical_gap_id": "GAP-DIRECT",
+      "subject": "First native auth load/result/absence for distinct direct mechanisms",
+      "status": "open_N",
+      "applicability": "GAP-DIRECT",
+      "evidence_refs": [
+        "K-PROFILES43"
+      ],
+      "owner": "M0.32.r02",
+      "next_minimal_step": "Settle synthetic public native-auth first-resolution/absence fixture by distinct shared mechanism; no model/network",
+      "limits": "Core connection metadata/resolve does not execute native Config facade; no43same-runs requirement."
+    },
+    {
+      "id": "ADC.RULES",
+      "historical_gap_id": "GAP-ADC",
+      "subject": "Vertex root express versus token/custom/default ADC selection",
+      "status": "covered_K",
+      "applicability": "GAP-ADC",
+      "evidence_refs": [
+        "K-PROFILES43",
+        "K-BOUNDARIES27"
+      ],
+      "owner": "M0.32.r02",
+      "next_minimal_step": "none for accepted declarations",
+      "limits": "Root versus children remain distinct APIs; no native capability inferred from helper superset."
+    },
+    {
+      "id": "ADC.RESOLUTION",
+      "historical_gap_id": "GAP-ADC",
+      "subject": "Initial ADC/token/custom auth result or missing-credential failure",
+      "status": "open_N",
+      "applicability": "GAP-ADC",
+      "evidence_refs": [
+        "K-PROFILES43",
+        "K-BOUNDARIES27"
+      ],
+      "owner": "M0.32.r02; later lifecycle M0.55/r03",
+      "next_minimal_step": "Settle owned dependency-boundary first acquisition/failure with user credentials and external network excluded",
+      "limits": "AV project enablement is not ADC. Required initial operation can qualify locally without whole lifecycle acceptance."
+    },
+    {
+      "id": "IAM.RULES",
+      "historical_gap_id": "GAP-IAM",
+      "subject": "Bedrock/Mantle bearer, static and default IAM branch selection",
+      "status": "covered_K",
+      "applicability": "GAP-IAM",
+      "evidence_refs": [
+        "K-PROFILES43",
+        "K-BOUNDARIES27"
+      ],
+      "owner": "M0.32.r02",
+      "next_minimal_step": "none for accepted declarations",
+      "limits": "Native static Config, low-level Effect source and legacy normalization differ; sigv4 suppresses ambient bearer as declared."
+    },
+    {
+      "id": "IAM.RESOLUTION",
+      "historical_gap_id": "GAP-IAM",
+      "subject": "First bearer/static/default IAM result or missing/invalid failure",
+      "status": "open_N",
+      "applicability": "GAP-IAM",
+      "evidence_refs": [
+        "K-PROFILES43",
+        "K-BOUNDARIES27"
+      ],
+      "owner": "M0.32.r02; later lifecycle M0.55/r03",
+      "next_minimal_step": "Settle synthetic bearer/static/owned-chain initial credential operation with metadata/network isolation",
+      "limits": "AV AWS_PROFILE presence is not IAM acquisition; no real user AWS files or legacy callback widening."
+    },
+    {
+      "id": "LOCAL.INITIAL",
+      "historical_gap_id": "GAP-LOCAL",
+      "subject": "Initial local no-key discovery/availability/failure",
+      "status": "open_N",
+      "applicability": "GAP-LOCAL",
+      "evidence_refs": [
+        "K-GROUPS"
+      ],
+      "owner": "M0.32.r02",
+      "next_minimal_step": "Use owned endpoints for each distinct LMStudio/Ollama/vLLM public discovery shape, no user service/model",
+      "limits": "Generic implicit AV provider does not execute these callbacks; zero native profiles is not unsupported."
+    },
+    {
+      "id": "LOCAL.CATALOG",
+      "historical_gap_id": "GAP-LOCAL",
+      "subject": "Complete local catalog/model metadata content",
+      "status": "owned_elsewhere",
+      "applicability": "GAP-LOCAL",
+      "evidence_refs": [
+        "K-GROUPS"
+      ],
+      "owner": "M0.32.r05",
+      "next_minimal_step": "Observe catalog content under r05 contract",
+      "limits": "Initial r02 discovery remains open without a dependency on prior whole r05 acceptance."
+    },
+    {
+      "id": "EXTERNAL.INITIAL",
+      "historical_gap_id": "GAP-EXTERNAL",
+      "subject": "Initial provider-registration/SDK import and credential-selection contexts",
+      "status": "open_N",
+      "applicability": "GAP-EXTERNAL",
+      "evidence_refs": [
+        "K-BOUNDARIES27"
+      ],
+      "owner": "M0.32.r02",
+      "next_minimal_step": "Settle initial selection/import outcome for each applicable distinct one of five provider-related boundaries",
+      "limits": "Do not infer these results from source contracts or one owned fixture; no arbitrary plugin enumeration."
+    },
+    {
+      "id": "EXTERNAL.BROADER",
+      "historical_gap_id": "GAP-EXTERNAL",
+      "subject": "Broader loading/cache/lifetime/runtime/platform conditions",
+      "status": "owned_elsewhere",
+      "applicability": "GAP-EXTERNAL",
+      "evidence_refs": [
+        "K-BOUNDARIES27"
+      ],
+      "owner": "Per-boundary M0.36 / M0.53-M0.56",
+      "next_minimal_step": "Keep all20 concrete broader boundary owners and qualify actual outcomes there",
+      "limits": "Owner routing is not PASS; complete lifecycle is not a blanket prerequisite for initial r02 selection."
+    },
+    {
+      "id": "OTHER.OWNERS",
+      "historical_gap_id": null,
+      "subject": "Login/refresh/logout, model selection, signing/wire/media",
+      "status": "owned_elsewhere",
+      "applicability": "Existing downstream plan scopes",
+      "evidence_refs": [
+        "K-GROUPS"
+      ],
+      "owner": "M0.32.r03/r04/r05/r06; M0.33/M0.34",
+      "next_minimal_step": "Follow existing atomic contracts and source-first policy",
+      "limits": "Required effects stay owned, not deleted or promoted by this reconciliation."
+    }
+  ],
+  "claim_status_counts": {
+    "covered_N": 2,
+    "covered_K": 4,
+    "owned_elsewhere": 4,
+    "covered_K_N": 3,
+    "open_N": 5
+  },
+  "new_Original_runs": 0,
+  "new_tests": 0,
+  "whole_r02_accepted": false,
+  "whole_M032_accepted": false,
+  "counts": {
+    "M0": "30/65",
+    "parents": {
+      "accepted": 43,
+      "partial": 58,
+      "open": 92
+    },
+    "CLI_matrix": "968/1/969"
+  }
+}

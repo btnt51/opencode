@@ -1,0 +1,980 @@
+{
+  "task": "M0.32.r02.discovery-reconciliation",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "scope": "Reviewer-only exact source/evidence bindings; never provide to public tester",
+  "authority_hashes": [
+    {
+      "path": "specs/evidence/rust-m0r2-credential-discovery-reconciliation/profiles1.json",
+      "sha256": "eff4b5098b70aad48699f4b60041e5cbdfa34f5097a385c8032e76b75a4e9cd5"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-credential-discovery-reconciliation/paths1.json",
+      "sha256": "52979246737de06ce1232a0d7611bfe42f2e4dff4b3031229de9b3cbc4b7b21b"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-credential-discovery-reconciliation/boundaries1.json",
+      "sha256": "03d304f3275474b3ef4d982792ced6b8243a22a2460c149b702984152b351522"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-credential-discovery-reconciliation/catalog1.json",
+      "sha256": "03e5aed239f8abb4b65b2b949de0369341da461c2f52da8186197501ea31bbf4"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-credential-discovery-reconciliation/plugins1.json",
+      "sha256": "adb9ab7de1fd5a6aee3f656e71501fa269ae5e99aa2541209a9a61c3453dc597"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-credential-discovery-reconciliation/classes-reuse1.json",
+      "sha256": "8d5037505451abbb0d29781d0b34aa7c85ba129445933855f887eb52f2142f30"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-credential-discovery-reconciliation/residual1.json",
+      "sha256": "2815e8b69ec54660250b6cbac06ff654534d49440f8a847b911aac283f099e73"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+      "sha256": "36b4af8efd5ed4173decff10481f4c498be31e5f98f9d3d51e53439b1404aadb"
+    }
+  ],
+  "native_auth_facets": [
+    {
+      "id": "provider:Alibaba",
+      "namespace": "Alibaba",
+      "qualification": {
+        "path": "specs/rust-m0r2-alibaba-config-coverage-qualification.json",
+        "sha256": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+        "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82"
+      },
+      "profile_pointer": "/groups",
+      "auth_facet_pointers": [
+        "/groups/5"
+      ],
+      "limit_pointers": [
+        "/groups/5",
+        "/groups/6",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:AmazonBedrock",
+      "namespace": "AmazonBedrock",
+      "qualification": {
+        "path": "specs/rust-m0r2-bedrock-config-qualification.json",
+        "sha256": "d1826276f9f0f2b2f323cc0294214c4c0986976a416f3cfc6447800c829faacf"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-bedrock-config/reference2.json",
+        "sha256": "8ff645d3df8d95552ee29138d30d43f660165174863710a051d4907a1bdf73ce"
+      },
+      "profile_pointer": "/groups",
+      "auth_facet_pointers": [
+        "/groups/3"
+      ],
+      "limit_pointers": [
+        "/groups/3",
+        "/groups/4",
+        "/groups/5",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:AmazonBedrockMantle",
+      "namespace": "AmazonBedrockMantle",
+      "qualification": {
+        "path": "specs/rust-m0r2-mantle-config-qualification.json",
+        "sha256": "5ce3863c995c24e5f9339d318139485f0ad8e8e9a729be9f08e2ab6190fcae6e"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-mantle-config/reference1.json",
+        "sha256": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a"
+      },
+      "profile_pointer": "/groups",
+      "auth_facet_pointers": [
+        "/groups/4"
+      ],
+      "limit_pointers": [
+        "/groups/4",
+        "/groups/5",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Anthropic",
+      "namespace": "Anthropic",
+      "qualification": {
+        "path": "specs/rust-m0r2-anthropic-config-qualification.json",
+        "sha256": "a22e4cc1c1132c6179826e0621d0b63cc14273573e461a254ae4b545889dc9ab"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-anthropic-config/reference1.json",
+        "sha256": "5701db445edb88a00fb56b298cf1d30c14fec9de71157286e3b3f4527a16b229"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:AnthropicCompatible",
+      "namespace": "AnthropicCompatible",
+      "qualification": {
+        "path": "specs/rust-m0r2-anthropic-config-qualification.json",
+        "sha256": "a22e4cc1c1132c6179826e0621d0b63cc14273573e461a254ae4b545889dc9ab"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-anthropic-config/reference1.json",
+        "sha256": "5701db445edb88a00fb56b298cf1d30c14fec9de71157286e3b3f4527a16b229"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:AssemblyAI",
+      "namespace": "AssemblyAI",
+      "qualification": {
+        "path": "specs/rust-m0r2-assembly-azure-config-qualification.json",
+        "sha256": "9c797864a01c5af50c03855c287497762b06a35f17d2bfb3eafdc979fceb9292"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-assembly-azure-config/reference1.json",
+        "sha256": "ac47907b4d818ee93684ba7478005ba1109a4a93ba156315edf580f7063d0fc6"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Azure",
+      "namespace": "Azure",
+      "qualification": {
+        "path": "specs/rust-m0r2-assembly-azure-config-qualification.json",
+        "sha256": "9c797864a01c5af50c03855c287497762b06a35f17d2bfb3eafdc979fceb9292"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-assembly-azure-config/reference1.json",
+        "sha256": "ac47907b4d818ee93684ba7478005ba1109a4a93ba156315edf580f7063d0fc6"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Baseten",
+      "namespace": "Baseten",
+      "qualification": {
+        "path": "specs/rust-m0r2-baseten-bfl-config-qualification.json",
+        "sha256": "7faa49d7606afec9b6159d8eeedb4fc06357d6dc93acd948daf4d7da9067f8e2"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-baseten-bfl-config/reference2.json",
+        "sha256": "d1ed055e6439c44ffda91965e1b2bbffadcc4d793c6f3d3c8d299efecd803ba8"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:BlackForestLabs",
+      "namespace": "BlackForestLabs",
+      "qualification": {
+        "path": "specs/rust-m0r2-baseten-bfl-config-qualification.json",
+        "sha256": "7faa49d7606afec9b6159d8eeedb4fc06357d6dc93acd948daf4d7da9067f8e2"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-baseten-bfl-config/reference2.json",
+        "sha256": "d1ed055e6439c44ffda91965e1b2bbffadcc4d793c6f3d3c8d299efecd803ba8"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Cartesia",
+      "namespace": "Cartesia",
+      "qualification": {
+        "path": "specs/rust-m0r2-cartesia-cerebras-config-qualification.json",
+        "sha256": "445bd5a8c4268020b210e1d5d8bc4381fd95e2e8eb9bcaafec7557ad9aab31f4"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-cartesia-cerebras-config/reference2.json",
+        "sha256": "430ac2f3c2f74edeb7f85f2590460dfdcbe33ff2fd2d2d0cbca32cb2d872a4c4"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Cerebras",
+      "namespace": "Cerebras",
+      "qualification": {
+        "path": "specs/rust-m0r2-cartesia-cerebras-config-qualification.json",
+        "sha256": "445bd5a8c4268020b210e1d5d8bc4381fd95e2e8eb9bcaafec7557ad9aab31f4"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-cartesia-cerebras-config/reference2.json",
+        "sha256": "430ac2f3c2f74edeb7f85f2590460dfdcbe33ff2fd2d2d0cbca32cb2d872a4c4"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:CloudflareAIGateway",
+      "namespace": "CloudflareAIGateway",
+      "qualification": {
+        "path": "specs/rust-m0r2-cloudflare-config-qualification.json",
+        "sha256": "4116b637e93512e6af7900460119ce2295b25bb44149c4662999296c57873d43"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-cloudflare-config/reference1.json",
+        "sha256": "b622a4604f0fa16222b77209e7ac33de93c341512f4b032cad78495b84b8a515"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:CloudflareWorkersAI",
+      "namespace": "CloudflareWorkersAI",
+      "qualification": {
+        "path": "specs/rust-m0r2-cloudflare-config-qualification.json",
+        "sha256": "4116b637e93512e6af7900460119ce2295b25bb44149c4662999296c57873d43"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-cloudflare-config/reference1.json",
+        "sha256": "b622a4604f0fa16222b77209e7ac33de93c341512f4b032cad78495b84b8a515"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:DeepInfra",
+      "namespace": "DeepInfra",
+      "qualification": {
+        "path": "specs/rust-m0r2-deep-config-qualification.json",
+        "sha256": "c4ed3ceb719a9430177817b315de91a3b99e5bbccacf89e9eab909222ff7a29d"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-deep-config/reference2.json",
+        "sha256": "6932e7e370c36c90beabee00c7fd2a45ee0026b5e2f6b4fc36098994cfb2c4c8"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:DeepSeek",
+      "namespace": "DeepSeek",
+      "qualification": {
+        "path": "specs/rust-m0r2-deep-config-qualification.json",
+        "sha256": "c4ed3ceb719a9430177817b315de91a3b99e5bbccacf89e9eab909222ff7a29d"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-deep-config/reference2.json",
+        "sha256": "6932e7e370c36c90beabee00c7fd2a45ee0026b5e2f6b4fc36098994cfb2c4c8"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Deepgram",
+      "namespace": "Deepgram",
+      "qualification": {
+        "path": "specs/rust-m0r2-deepgram-eleven-config-qualification.json",
+        "sha256": "a38dfabd4d896e01b57b4a2d1e516aa3c29e98a2d71aac9bf0fa378cb200f77c"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-deepgram-eleven-config/reference2.json",
+        "sha256": "c7d3f9afffb7b5e31e58bfd923b0176e1a7785495323b2fe1821eddffddbf1da"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:ElevenLabs",
+      "namespace": "ElevenLabs",
+      "qualification": {
+        "path": "specs/rust-m0r2-deepgram-eleven-config-qualification.json",
+        "sha256": "a38dfabd4d896e01b57b4a2d1e516aa3c29e98a2d71aac9bf0fa378cb200f77c"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-deepgram-eleven-config/reference2.json",
+        "sha256": "c7d3f9afffb7b5e31e58bfd923b0176e1a7785495323b2fe1821eddffddbf1da"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Fal",
+      "namespace": "Fal",
+      "qualification": {
+        "path": "specs/rust-m0r2-fal-fireworks-config-qualification.json",
+        "sha256": "3a850597ecbccb4efd8c802c0584bf830039082eb6d61c61fe29b7e49a735cc7"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-fal-fireworks-config/reference2.json",
+        "sha256": "fa6d3eec9c79a0272783e01e7be90e7fbc4365da8a6a8ceaad270e0e1305d660"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Fireworks",
+      "namespace": "Fireworks",
+      "qualification": {
+        "path": "specs/rust-m0r2-fal-fireworks-config-qualification.json",
+        "sha256": "3a850597ecbccb4efd8c802c0584bf830039082eb6d61c61fe29b7e49a735cc7"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-fal-fireworks-config/reference2.json",
+        "sha256": "fa6d3eec9c79a0272783e01e7be90e7fbc4365da8a6a8ceaad270e0e1305d660"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Google",
+      "namespace": "Google",
+      "qualification": {
+        "path": "specs/rust-m0r2-google-config-qualification.json",
+        "sha256": "320a1927c821d9ac1f8b0876c075b829ca6690ace326dfac61f673d50e1451c5"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-google-config/reference2.json",
+        "sha256": "6811496e9ac075d24f1ee97eaf2e032bf6885ba5257d92c73cbebb86d9714906"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:GoogleVertex",
+      "namespace": "GoogleVertex",
+      "qualification": {
+        "path": "specs/rust-m0r2-google-config-qualification.json",
+        "sha256": "320a1927c821d9ac1f8b0876c075b829ca6690ace326dfac61f673d50e1451c5"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-google-config/reference2.json",
+        "sha256": "6811496e9ac075d24f1ee97eaf2e032bf6885ba5257d92c73cbebb86d9714906"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:GoogleVertexChat",
+      "namespace": "GoogleVertexChat",
+      "qualification": {
+        "path": "specs/rust-m0r2-vertex-children-config-qualification.json",
+        "sha256": "fbd2e837886898950fdc81a2abd364674308abc115c7fb75534eadb41bea337d"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+        "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:GoogleVertexMessages",
+      "namespace": "GoogleVertexMessages",
+      "qualification": {
+        "path": "specs/rust-m0r2-vertex-children-config-qualification.json",
+        "sha256": "fbd2e837886898950fdc81a2abd364674308abc115c7fb75534eadb41bea337d"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+        "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:GoogleVertexResponses",
+      "namespace": "GoogleVertexResponses",
+      "qualification": {
+        "path": "specs/rust-m0r2-vertex-children-config-qualification.json",
+        "sha256": "fbd2e837886898950fdc81a2abd364674308abc115c7fb75534eadb41bea337d"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+        "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6"
+      },
+      "profile_pointer": "/profiles/2",
+      "auth_facet_pointers": [
+        "/profiles/2/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/2/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Groq",
+      "namespace": "Groq",
+      "qualification": {
+        "path": "specs/rust-m0r2-groq-meta-config-qualification.json",
+        "sha256": "633ffbb32cbef100f5e13eec4dd3d7e6d7c051173b8f8750f5e207c2928304da"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-groq-meta-config/reference4.json",
+        "sha256": "c448481be810916385c6422dda7cc0cb3cf96103d6ba2435be68c9dae3863d9f"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Meta",
+      "namespace": "Meta",
+      "qualification": {
+        "path": "specs/rust-m0r2-groq-meta-config-qualification.json",
+        "sha256": "633ffbb32cbef100f5e13eec4dd3d7e6d7c051173b8f8750f5e207c2928304da"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-groq-meta-config/reference4.json",
+        "sha256": "c448481be810916385c6422dda7cc0cb3cf96103d6ba2435be68c9dae3863d9f"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:MiniMax",
+      "namespace": "MiniMax",
+      "qualification": {
+        "path": "specs/rust-m0r2-minimax-mistral-config-qualification.json",
+        "sha256": "b42a151d4ba6a365d558d72a54080d4d4f01e921d2a249cc4d78481c013802e6"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-minimax-mistral-config/reference1.json",
+        "sha256": "f2492153ed3a6120592158fdc6a5c8e3e332a5db470a8f6bf61e7e6701b51533"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Mistral",
+      "namespace": "Mistral",
+      "qualification": {
+        "path": "specs/rust-m0r2-minimax-mistral-config-qualification.json",
+        "sha256": "b42a151d4ba6a365d558d72a54080d4d4f01e921d2a249cc4d78481c013802e6"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-minimax-mistral-config/reference1.json",
+        "sha256": "f2492153ed3a6120592158fdc6a5c8e3e332a5db470a8f6bf61e7e6701b51533"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Moonshot",
+      "namespace": "Moonshot",
+      "qualification": {
+        "path": "specs/rust-m0r2-moonshot-openai-config-qualification.json",
+        "sha256": "27e5e906d2ab0c175b4bd5979de3ce5bdd92594471d38efe673d46edaa73eb62"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-moonshot-openai-config/reference1.json",
+        "sha256": "f337b5eae682e375c53a326724ba912631d1fbeac510eb5e80b84256403cc4cd"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:OpenAI",
+      "namespace": "OpenAI",
+      "qualification": {
+        "path": "specs/rust-m0r2-moonshot-openai-config-qualification.json",
+        "sha256": "27e5e906d2ab0c175b4bd5979de3ce5bdd92594471d38efe673d46edaa73eb62"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-moonshot-openai-config/reference1.json",
+        "sha256": "f337b5eae682e375c53a326724ba912631d1fbeac510eb5e80b84256403cc4cd"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:OpenAICompatible",
+      "namespace": "OpenAICompatible",
+      "qualification": {
+        "path": "specs/rust-m0r2-compatible-config-qualification.json",
+        "sha256": "dea3c58d5ffb0635b98c02559d574306066bfe2fb26115bdbed03f5a0023eab5"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-compatible-config/reference1.json",
+        "sha256": "5bf9b42e435cc0310f623b748a110ff38bc67e4e71b4357f9edcd2e72e628417"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:OpenAICompatibleResponses",
+      "namespace": "OpenAICompatibleResponses",
+      "qualification": {
+        "path": "specs/rust-m0r2-compatible-config-qualification.json",
+        "sha256": "dea3c58d5ffb0635b98c02559d574306066bfe2fb26115bdbed03f5a0023eab5"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-compatible-config/reference1.json",
+        "sha256": "5bf9b42e435cc0310f623b748a110ff38bc67e4e71b4357f9edcd2e72e628417"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:OpenCodeZen",
+      "namespace": "OpenCodeZen",
+      "qualification": {
+        "path": "specs/rust-m0r2-zen-openrouter-config-qualification.json",
+        "sha256": "9785a9fe0de84310e5f614bcfe506723b334a79f85d613869ea353fdb22f34d9"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-zen-openrouter-config/reference1.json",
+        "sha256": "3cde2b4104ecf3cb18ebe48c8bb0cb5606cfa7983ab9b0f86e165193f07e45db"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:OpenRouter",
+      "namespace": "OpenRouter",
+      "qualification": {
+        "path": "specs/rust-m0r2-zen-openrouter-config-qualification.json",
+        "sha256": "9785a9fe0de84310e5f614bcfe506723b334a79f85d613869ea353fdb22f34d9"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-zen-openrouter-config/reference1.json",
+        "sha256": "3cde2b4104ecf3cb18ebe48c8bb0cb5606cfa7983ab9b0f86e165193f07e45db"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Replicate",
+      "namespace": "Replicate",
+      "qualification": {
+        "path": "specs/rust-m0r2-replicate-runway-stability-config-qualification.json",
+        "sha256": "c93128eff593cdca5802a2f1de6e5e9e1b28258a318898f9bfe08c1a53c56f11"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-replicate-runway-stability-config/reference1.json",
+        "sha256": "e5a83527a9926f1d4096d3c1a9cb5bf74a49466d00bad68e4df20fc844c8e6b8"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth",
+        "/profiles/0/normalization_timing"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/profiles/0/downstream",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Runway",
+      "namespace": "Runway",
+      "qualification": {
+        "path": "specs/rust-m0r2-replicate-runway-stability-config-qualification.json",
+        "sha256": "c93128eff593cdca5802a2f1de6e5e9e1b28258a318898f9bfe08c1a53c56f11"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-replicate-runway-stability-config/reference1.json",
+        "sha256": "e5a83527a9926f1d4096d3c1a9cb5bf74a49466d00bad68e4df20fc844c8e6b8"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth",
+        "/profiles/1/normalization_timing"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/profiles/1/downstream",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:Stability",
+      "namespace": "Stability",
+      "qualification": {
+        "path": "specs/rust-m0r2-replicate-runway-stability-config-qualification.json",
+        "sha256": "c93128eff593cdca5802a2f1de6e5e9e1b28258a318898f9bfe08c1a53c56f11"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-replicate-runway-stability-config/reference1.json",
+        "sha256": "e5a83527a9926f1d4096d3c1a9cb5bf74a49466d00bad68e4df20fc844c8e6b8"
+      },
+      "profile_pointer": "/profiles/2",
+      "auth_facet_pointers": [
+        "/profiles/2/auth",
+        "/profiles/2/normalization_timing"
+      ],
+      "limit_pointers": [
+        "/profiles/2/unresolved_config_classes",
+        "/profiles/2/downstream",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:TogetherAI",
+      "namespace": "TogetherAI",
+      "qualification": {
+        "path": "specs/rust-m0r2-together-typesafe-vercel-config-qualification.json",
+        "sha256": "31030bb311e5385ff01903fb7a58333d3000308052e6f75d7689ced8cf56d72d"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-together-typesafe-vercel-config/reference1.json",
+        "sha256": "1f5cf33873fc15d02c60d2d914342c63ccbdcdf9d8b9f4f7ec8bd656e5ce5f19"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:TypeSafeAI",
+      "namespace": "TypeSafeAI",
+      "qualification": {
+        "path": "specs/rust-m0r2-together-typesafe-vercel-config-qualification.json",
+        "sha256": "31030bb311e5385ff01903fb7a58333d3000308052e6f75d7689ced8cf56d72d"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-together-typesafe-vercel-config/reference1.json",
+        "sha256": "1f5cf33873fc15d02c60d2d914342c63ccbdcdf9d8b9f4f7ec8bd656e5ce5f19"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/profiles/1/downstream",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:VercelAIGateway",
+      "namespace": "VercelAIGateway",
+      "qualification": {
+        "path": "specs/rust-m0r2-together-typesafe-vercel-config-qualification.json",
+        "sha256": "31030bb311e5385ff01903fb7a58333d3000308052e6f75d7689ced8cf56d72d"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-together-typesafe-vercel-config/reference1.json",
+        "sha256": "1f5cf33873fc15d02c60d2d914342c63ccbdcdf9d8b9f4f7ec8bd656e5ce5f19"
+      },
+      "profile_pointer": "/profiles/2",
+      "auth_facet_pointers": [
+        "/profiles/2/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/2/unresolved_config_classes",
+        "/profiles/2/downstream",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:XAI",
+      "namespace": "XAI",
+      "qualification": {
+        "path": "specs/rust-m0r2-xai-zai-config-qualification.json",
+        "sha256": "1c3405ffa7b387ead5907f1d231505e2af3bf1d3414858d00fbab5952868e6dc"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-xai-zai-config/reference3.json",
+        "sha256": "078be68e695343d91063b0dc4b6a4d7241ff88b3eb9e24e9c992220cb981ea22"
+      },
+      "profile_pointer": "/profiles/0",
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/0/unresolved_config_classes",
+        "/profiles/0/downstream",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:ZAI",
+      "namespace": "ZAI",
+      "qualification": {
+        "path": "specs/rust-m0r2-xai-zai-config-qualification.json",
+        "sha256": "1c3405ffa7b387ead5907f1d231505e2af3bf1d3414858d00fbab5952868e6dc"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-xai-zai-config/reference3.json",
+        "sha256": "078be68e695343d91063b0dc4b6a4d7241ff88b3eb9e24e9c992220cb981ea22"
+      },
+      "profile_pointer": "/profiles/1",
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/1/unresolved_config_classes",
+        "/profiles/1/downstream",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    },
+    {
+      "id": "provider:ZAICodingPlan",
+      "namespace": "ZAICodingPlan",
+      "qualification": {
+        "path": "specs/rust-m0r2-xai-zai-config-qualification.json",
+        "sha256": "1c3405ffa7b387ead5907f1d231505e2af3bf1d3414858d00fbab5952868e6dc"
+      },
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-xai-zai-config/reference3.json",
+        "sha256": "078be68e695343d91063b0dc4b6a4d7241ff88b3eb9e24e9c992220cb981ea22"
+      },
+      "profile_pointer": "/profiles/2",
+      "auth_facet_pointers": [
+        "/profiles/2/auth"
+      ],
+      "limit_pointers": [
+        "/profiles/2/unresolved_config_classes",
+        "/profiles/2/downstream",
+        "/limits"
+      ],
+      "runtime_not_accepted_by_K": true
+    }
+  ],
+  "G1_source": [
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/credential.ts",
+      "sha256": "86f79858c1d7642da62eab521ee5e102316603e23cfa12e693c8be39e4472537",
+      "binding": "66-98: raw order asc(active,time_created,id), get missing undefined; source K, no new execution"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/integration.ts",
+      "sha256": "f89817cd8ecf67cbb3b53ae4b84f979b03c1f8f70f0d56ba55ecd1729fac01f0",
+      "binding": "358-372 reverse saved order then env;678-700 active first,envresolve,keylookup/missing andOAuthrefresh delegation K"
+    }
+  ],
+  "G1_rules": "Credential all/list asc(active,time_created,id); Integration saved.toReversed gives descending priority and places saved before declared truthy env names. active first; env deleted/empty gives undefined; missing stored ID undefined; stored key value returned; OAuth no refresh or expiry>now+5min returns current value, else delegates refresh+update. These are K, literal saved resolve/ties/refresh N not claimed.",
+  "authorities": {
+    "K-PROFILES43": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json#/rows/*/facets/auth_strategy_timing",
+    "K-G1": "G1_source entries above",
+    "K-GROUPS": "specs/evidence/rust-m0r2-credential-discovery-reconciliation/classes-reuse1.json",
+    "K-BOUNDARIES27": "specs/evidence/rust-m0r2-credential-discovery-reconciliation/boundaries1.json"
+  },
+  "new_Original_runs": 0,
+  "limits": "No new native-facade execution inferred from accepted Core/common N; no all31callback execution."
+}

@@ -1,0 +1,228 @@
+{
+  "task": "M0.32.r02.discovery-reconciliation",
+  "observations": [
+    {
+      "id": "N-ALIBABA-CD",
+      "authority": "specs/rust-m0r2-alibaba-credential-discovery-qualification.json",
+      "sha256": "8df0f9286eb95c82d0abbc7c45cde6a2ec303a98373c5e57f7925fe32c010615",
+      "accepted": true,
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "cases": [
+        {
+          "id": "N01",
+          "phase": "a-absent",
+          "actual": {
+            "connections": [],
+            "active": {
+              "kind": "undefined"
+            }
+          }
+        },
+        {
+          "id": "N02",
+          "phase": "a-present",
+          "actual": {
+            "connections": [
+              {
+                "type": "env",
+                "name": "CD_ALIBABA_A"
+              }
+            ],
+            "active": {
+              "type": "env",
+              "name": "CD_ALIBABA_A"
+            },
+            "resolved": {
+              "type": "key",
+              "key": "ENV_A"
+            }
+          }
+        },
+        {
+          "id": "N03",
+          "phase": "a-removed",
+          "actual": {
+            "kind": "undefined"
+          }
+        },
+        {
+          "id": "N04",
+          "phase": "names-empty",
+          "actual": {
+            "connections": [],
+            "active": {
+              "kind": "undefined"
+            }
+          }
+        },
+        {
+          "id": "N05",
+          "phase": "names-b-a",
+          "actual": {
+            "connections": [
+              {
+                "type": "env",
+                "name": "CD_ALIBABA_B"
+              },
+              {
+                "type": "env",
+                "name": "CD_ALIBABA_A"
+              }
+            ],
+            "active": {
+              "type": "env",
+              "name": "CD_ALIBABA_B"
+            },
+            "resolved": {
+              "type": "key",
+              "key": "ENV_B"
+            }
+          }
+        }
+      ],
+      "actual_scope": "Registered Alibaba Integration with CD_ALIBABA_A/B, not native default auth or Config/catalog.",
+      "literal_stored_resolve_observed": false
+    },
+    {
+      "id": "N-CLI-SWITCH-V",
+      "authority": "specs/rust-m0r1-auth-route-switch-v-qualification.json",
+      "sha256": "156b3604a8fae4ab24943bc19e70cdf88b7d544ce8be3553b625dbb502abb6ee",
+      "accepted": true,
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "case": "auth-switch-connection-omitted",
+      "pointer": "/profiles/V",
+      "before": [
+        "A",
+        "B",
+        {
+          "env": "OWNED_AUTH_TOKEN"
+        }
+      ],
+      "after": [
+        "B",
+        "A",
+        {
+          "env": "OWNED_AUTH_TOKEN"
+        }
+      ],
+      "both_accounts_retained": true,
+      "env_retained": true,
+      "literal_Core_resolve_observed": false,
+      "all_SQL_ties_observed": false
+    },
+    {
+      "id": "N-CG5",
+      "authority": "specs/rust-m0r2-config-catalog-discovery-qualification.json",
+      "sha256": "0b8e54c2533284aeabe1d0faab56b75f943340db6c36ab456c8cc2e9005a6b5e",
+      "accepted": true,
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "pointer": "/actual_runtime",
+      "actual_scope": "Real bundled catalog/config+five search declarations; integration LIST readiness.",
+      "cases": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "case_projections": [
+        226,
+        226,
+        226,
+        226,
+        226,
+        227,
+        227
+      ],
+      "projections": 1584,
+      "GET_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "reload_statuses": [
+        204,
+        204,
+        204,
+        204,
+        204
+      ],
+      "cleanup": {
+        "process_exited": true,
+        "runtime_root_removed": true,
+        "forced_termination": false,
+        "scope_markers_present": true,
+        "scope_elapsed_ms": 102
+      },
+      "not_claimed": [
+        "all31callbacks",
+        "OAuth/command execution",
+        "native auth",
+        "all label/form behaviors"
+      ]
+    },
+    {
+      "id": "N-AV-COMPONENT3",
+      "authority": "specs/rust-m0r2-provider-activation-qualification.json",
+      "sha256": "a7c8937328dea1e44835f861f59ef629534efc03ab6e755cd636590c7abd2f0c",
+      "accepted": true,
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "pointer": "/actual_runtime",
+      "executed_attempt": 3,
+      "reused_in_finalization": 5,
+      "executed_in_5": false,
+      "definitions": 6,
+      "phases": 4,
+      "checks": 29,
+      "scope_ms": 29.92041015625,
+      "scope": "Shared public component eligibility and source-bound env identity; no local discovery/native auth."
+    },
+    {
+      "id": "N-AV-SERVER5",
+      "authority": "specs/rust-m0r2-provider-activation-qualification.json",
+      "sha256": "a7c8937328dea1e44835f861f59ef629534efc03ab6e755cd636590c7abd2f0c",
+      "accepted": true,
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "pointer": "/actual_runtime",
+      "executed_attempt": 5,
+      "phases": 7,
+      "targeted_states": 21,
+      "targets": [
+        "alibaba",
+        "google-vertex",
+        "amazon-bedrock"
+      ],
+      "HTTP": {
+        "provider_200": 28,
+        "readiness_200": 5,
+        "reload_204": 4
+      },
+      "scope_ms": 97.329345703125,
+      "cleanup": {
+        "component": {
+          "processExited": true,
+          "rootRemoved": true,
+          "forcedTermination": false,
+          "signals": []
+        },
+        "server": {
+          "processExited": true,
+          "rootRemoved": true,
+          "forcedTermination": false,
+          "signals": []
+        },
+        "server_listener_before_child_exit": "ECONNREFUSED"
+      },
+      "scope": "Ready Config and representative project/profile enablement, not credential acquisition or remote health.",
+      "failed3_4_remain_failed": true
+    }
+  ],
+  "new_Original_runs": 0,
+  "limits": "Accepted booleans are accompanied by exact case/scope bindings; existing results are reused, not executed again."
+}
