@@ -9,10 +9,12 @@ Shared IDs не объединяют разные API; catalog absence не оз
 Новых запусков Original нет. Переиспользованы принятые Alibaba env-наблюдения,
 точный CLI switch и частичный owned Config/plugin bootstrap.
 
-Восемь runtime residual classes остаются открытыми: Config/catalog registration,
-activation, direct native credential resolution, ADC, IAM, built-in plugin bootstrap,
-local discovery и external loading. Далее — `GAP-CONFIG-CATALOG`: реальная регистрация
-и env overrides через Config/catalog с соблюдением области прежних наблюдений.
+После исходной карты закрыт [GAP-CONFIG-CATALOG](rust-m0r2-config-catalog-discovery-status.md):
+реальный Config/catalog, семь случаев env/config/reload, CG01–06 PASS/CLEAR5.
+Замороженные residual1/candidate3 описывают восемь пробелов на момент карты и не переписаны.
+Открыты семь runtime classes: activation, direct native credential resolution, ADC,
+IAM, built-in plugin bootstrap, local discovery и external loading. Далее — GAP-ACTIVATION,
+начиная с источников и повторного использования применимых принятых наблюдений.
 
 Whole r02 и M0.32 не приняты. M0 **30/65**; родители **43accepted/58partial/92open**;
 CLI matrix **968/1/969**. Все прежние бюджеты/акты и11посторонних файлов сохранены.

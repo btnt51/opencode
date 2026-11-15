@@ -1,0 +1,103 @@
+{
+  "task": "M0.32.r02.config-catalog-observation",
+  "attempt": 2,
+  "stage": "CG05 OS isolation prerequisite only, identical command with sandbox permission override",
+  "argv": [
+    "/usr/bin/unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--net",
+    "--mount-proc",
+    "/usr/bin/python3",
+    "-c",
+    "import os,json,subprocess\nnames={k:os.readlink('/proc/self/ns/'+k) for k in ['user','mnt','pid','net']}\nup=subprocess.run(['/usr/sbin/ip','link','set','dev','lo','up'],capture_output=True,text=True)\nif up.returncode: print(json.dumps({'namespace_ids':names,'lo_up_exit':up.returncode,'error':up.stderr}));raise SystemExit(up.returncode)\nlinks=json.loads(subprocess.run(['/usr/sbin/ip','-j','link','show'],capture_output=True,text=True,check=True).stdout)\nroutes=json.loads(subprocess.run(['/usr/sbin/ip','-j','route','show','table','all'],capture_output=True,text=True,check=True).stdout)\nprint(json.dumps({'namespace_ids':names,'uid_inside':os.getuid(),'pid_inside':os.getpid(),'links':links,'routes':routes,'loopback_only':all(x['ifname']=='lo' for x in links) and all(x.get('dev')=='lo' for x in routes)}))\n"
+  ],
+  "parent_namespace_ids": {
+    "user": "user:[4026531837]",
+    "mnt": "mnt:[4026531832]",
+    "pid": "pid:[4026531836]",
+    "net": "net:[4026531833]"
+  },
+  "exit": 0,
+  "stdout_artifact": "specs/evidence/rust-m0r2-config-catalog-discovery/namespace-preflight2.stdout.txt",
+  "stderr_artifact": "specs/evidence/rust-m0r2-config-catalog-discovery/namespace-preflight2.stderr.txt",
+  "new_Original_runs": 0,
+  "Original_modules_imported": 0,
+  "pass": true,
+  "observed": {
+    "namespace_ids": {
+      "user": "user:[4026532825]",
+      "mnt": "mnt:[4026532826]",
+      "pid": "pid:[4026532827]",
+      "net": "net:[4026532828]"
+    },
+    "uid_inside": 0,
+    "pid_inside": 1,
+    "links": [
+      {
+        "ifindex": 1,
+        "ifname": "lo",
+        "flags": [
+          "LOOPBACK",
+          "UP",
+          "LOWER_UP"
+        ],
+        "mtu": 65536,
+        "qdisc": "noqueue",
+        "operstate": "UNKNOWN",
+        "linkmode": "DEFAULT",
+        "group": "default",
+        "txqlen": 1000,
+        "link_type": "loopback",
+        "address": "00:00:00:00:00:00",
+        "broadcast": "00:00:00:00:00:00"
+      }
+    ],
+    "routes": [
+      {
+        "type": "local",
+        "dst": "127.0.0.0/8",
+        "dev": "lo",
+        "table": "local",
+        "protocol": "kernel",
+        "scope": "host",
+        "prefsrc": "127.0.0.1",
+        "flags": []
+      },
+      {
+        "type": "local",
+        "dst": "127.0.0.1",
+        "dev": "lo",
+        "table": "local",
+        "protocol": "kernel",
+        "scope": "host",
+        "prefsrc": "127.0.0.1",
+        "flags": []
+      },
+      {
+        "type": "broadcast",
+        "dst": "127.255.255.255",
+        "dev": "lo",
+        "table": "local",
+        "protocol": "kernel",
+        "scope": "link",
+        "prefsrc": "127.0.0.1",
+        "flags": []
+      },
+      {
+        "type": "local",
+        "dst": "::1",
+        "dev": "lo",
+        "table": "local",
+        "protocol": "kernel",
+        "metric": 0,
+        "flags": [],
+        "pref": "medium"
+      }
+    ],
+    "loopback_only": true
+  }
+}

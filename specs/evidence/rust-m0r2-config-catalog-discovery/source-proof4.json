@@ -1,0 +1,97 @@
+{
+  "task": "M0.32.r02.config-catalog-observation",
+  "attempt": 4,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence_kind": "K; analyst independent source sanity review, not derived from C1",
+  "expected_index": "specs/evidence/rust-m0r2-config-catalog-discovery/expected-index2.json",
+  "supplements": "specs/evidence/rust-m0r2-config-catalog-discovery/source-proof2.json",
+  "primary_sources": [
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/openai.ts",
+      "sha256": "6fd847cad685742859925cb7e564e8bd22c6ddfba14e1803ab70fbe68c7e818d",
+      "source_claim": "21-22,54,173,250-251: registers chatgpt-browser/chatgpt-headless"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/opencode.ts",
+      "sha256": "f9867552252b9569e05a43ff600c52c7130bd745312f714f9d1c82d88dc53a27",
+      "source_claim": "20,53,174-175: device; retains seeded key"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/github-copilot.ts",
+      "sha256": "5eb98dbb8d45d7eff29c34a99f6a4c0d28a9da43d25a016f9936fa292e47fcc3",
+      "source_claim": "19,49,208-209: device; removes key"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/gitlab.ts",
+      "sha256": "ca9bfd9b266f57f31759b3c5d75cb78f3dd7e14cf397f0450f3a421270e63c0c",
+      "source_claim": "20,126-130: pkce"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/digitalocean.ts",
+      "sha256": "e4705bbc402d8adef07b1b5d58d8674f67c05a525e886d82cfb7c894e5372705",
+      "source_claim": "17,42-44,155-156: browser"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/snowflake-cortex.ts",
+      "sha256": "f13da5a7e55d7c9b4de5adf4404a69518d0b39e29a02af448e359ee400c6d060",
+      "source_claim": "15,83-96: browser/key/env"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/poe.ts",
+      "sha256": "54773ca765882ee5eada84215a87ca71c94fb29ad32e27f7856b26e94521a40d",
+      "source_claim": "10,29-31: browser"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/xai.ts",
+      "sha256": "bf339489b1779abfb2671343f17317d78b5b43f04e52b2b0130e71146faf994d",
+      "source_claim": "15,44,95-96: device only; declared browser not registered"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/azure.ts",
+      "sha256": "2a385af52d0f56b968f3880f2bd72cd13f21dde6c999590b9c534edee02fa459",
+      "source_claim": "17,59,75-84: key; azure-cli conditional on which(az)"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/websearch/exa.ts",
+      "sha256": "80f62dcc8ff5e87880334f70a08ca9b919ca0a4999f32f67af52a4029b5b03e4",
+      "source_claim": "30-37: key + EXA_API_KEY env"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/websearch/firecrawl.ts",
+      "sha256": "bad6d98a40a6d259a293cc4e8701a93dfe809c69bdd56aa7164884b8f41e356f",
+      "source_claim": "41-48: key + FIRECRAWL_API_KEY env"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/websearch/parallel.ts",
+      "sha256": "d1c39b1d7991472017020591a21bbba763aa710e999983a6f01dafcc2be09346",
+      "source_claim": "56-63: key + PARALLEL_API_KEY env"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/websearch/tavily.ts",
+      "sha256": "525d2d4d6ff8872bf18b069c759d6503bda71429ed859b13ecd43e110209a410",
+      "source_claim": "32-39: key + TAVILY_API_KEY env"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/websearch/tinyfish.ts",
+      "sha256": "4507dd887e23e1bc80de0870e55a14fea904a82ca6954890a9a12a9ca1cb27a4",
+      "source_claim": "37-44: key + TINYFISH_API_KEY env"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/websearch/index.ts",
+      "sha256": "ecb2bca3f1e8914d321f01d32f877a8ae17c51ef2aecaca156c3bf4bd5690cac",
+      "source_claim": "7-13: builtin search membership"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/internal.ts",
+      "sha256": "8668867422169fbe1dbd160b47e1621826116d5e31aea6c2f1889d31a96c3c28",
+      "source_claim": "230,232-233,268: builtin registration chain"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/models-dev.ts",
+      "sha256": "5179bf1de7cfdf5d3210bb2196d8edea50aa7d3b3b0708e07f14e4c60ce64f57",
+      "source_claim": "39-42: catalog key seed"
+    }
+  ],
+  "command_ids": "No builtin command registration in reviewed registration paths; fresh fixture has no well-known/custom plugins adding methods.",
+  "conclusion": "Expected OAuth/key and five builtin-search env projections confirmed; xai registers device only, azure-cli requires az which is absent in declared test PATH."
+}

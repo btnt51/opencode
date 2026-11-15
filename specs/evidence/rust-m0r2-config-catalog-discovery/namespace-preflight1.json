@@ -1,0 +1,30 @@
+{
+  "task": "M0.32.r02.config-catalog-observation",
+  "attempt": 1,
+  "stage": "CG05 OS isolation prerequisite only",
+  "argv": [
+    "/usr/bin/unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--net",
+    "--mount-proc",
+    "/usr/bin/python3",
+    "-c",
+    "import os,json,subprocess\nnames={k:os.readlink('/proc/self/ns/'+k) for k in ['user','mnt','pid','net']}\nup=subprocess.run(['/usr/sbin/ip','link','set','dev','lo','up'],capture_output=True,text=True)\nif up.returncode: print(json.dumps({'namespace_ids':names,'lo_up_exit':up.returncode,'error':up.stderr}));raise SystemExit(up.returncode)\nlinks=json.loads(subprocess.run(['/usr/sbin/ip','-j','link','show'],capture_output=True,text=True,check=True).stdout)\nroutes=json.loads(subprocess.run(['/usr/sbin/ip','-j','route','show','table','all'],capture_output=True,text=True,check=True).stdout)\nprint(json.dumps({'namespace_ids':names,'uid_inside':os.getuid(),'pid_inside':os.getpid(),'links':links,'routes':routes,'loopback_only':all(x['ifname']=='lo' for x in links) and all(x.get('dev')=='lo' for x in routes)}))\n"
+  ],
+  "parent_namespace_ids": {
+    "user": "user:[4026532827]",
+    "mnt": "mnt:[4026532984]",
+    "pid": "pid:[4026532987]",
+    "net": "net:[4026532988]"
+  },
+  "exit": 1,
+  "stdout_artifact": "specs/evidence/rust-m0r2-config-catalog-discovery/namespace-preflight1.stdout.txt",
+  "stderr_artifact": "specs/evidence/rust-m0r2-config-catalog-discovery/namespace-preflight1.stderr.txt",
+  "new_Original_runs": 0,
+  "Original_modules_imported": 0,
+  "pass": false
+}

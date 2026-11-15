@@ -1,0 +1,86 @@
+# Implementation brief v1.2 — actual Config/catalog discovery
+
+Task `M0.32.r02.config-catalog-observation`, CG01–06, common budget14.
+Production NONE. Tester owns only `rust/e2e/tests/config-catalog-discovery/`:
+test/launcher/config/dependency links/runtime artifacts. Coordinator owns this
+specs prefix/evidence/counter/leaf; final QA verdict is returned as a message.
+
+- **CG01.** Observe actual bundled catalog and provider Config ingestion through
+  full public ServerProcess boot; no mocks, synthetic catalog, service replacements
+  or manual Integration editor. Accepted registered-env/plugin-bootstrap N is narrower.
+- **CG02.** Public `@opencode/server/process` ServerProcess and matching `effect`.
+  `ServerProcess.start<never,never>(options)` requires only Scope; no extra Layer.
+  Execute via `Effect.runPromise(Effect.gen(...).pipe(Effect.scoped))`, HTTP inside
+  `Effect.promise`. Result `address.port` builds origin; shutdown waits, not dispose.
+  Options: hostname127.0.0.1,port0,password CG_PASSWORD,database.path=:memory:,
+  models.fetch=false/snapshot=true,config.directory/file owned/project=false,
+  fs.filewatcher=false/fff=false. Do not set models.file/url.
+  Before imports safe explicit env, owned XDG_DATA/CACHE/CONFIG/STATE_HOME,TMPDIR,
+  OPENCODE_TEST_HOME. Never assign HOME/CODEX_HOME/inherit secrets. Config only providers.
+- **CG03.** One scoped real server, seven complete Config-file states. C1/C2={}.
+  C3 providers.alibaba={name:CG Alibaba}; C4 same+env[CG_OVERRIDE]; C5 same+env[].
+  C6 providers.cg-owned-provider={name:CG Owned}; C7 same+env[CG_MISSING,CG_OVERRIDE].
+  C1 synthetic keys absent; C2–C7 DASHSCOPE_API_KEY=CATALOG_A; C4–C7 also
+  CG_OVERRIDE=OVERRIDE_A; CG_MISSING always absent. C2 env-only change. C3–C7:
+  finish file write→POST /api/location/reload→204→GET. Source confirms reload
+  invalidates Location-scoped Config/Integration and rereads explicit file without watcher.
+- **CG04.** Before run publish221 exact expected projections plus5builtin search
+  integrations; no total-count221 assumption. Presence/env absent versus present[]/
+  key presence/OAuth+command ID sets; labels/forms not asserted, full responses kept.
+  Catalog seed221 all have nonempty env lists; provider overrides/new methods apply.
+  github-copilot loses key. Azure azure-cli only if az exists in allowed PATH, never run az.
+  Compare all projections/connections under current synthetic bindings; shared names
+  may affect multiple IDs. C3 must name CG Alibaba. C6 removes Alibaba override and
+  restores catalog name/env. Siblings compared against baseline/current full Config,
+  not previous case. Custom omitted env creates key/no env/empty connections.
+- **CG05.** Real private user/mount/PID/net namespaces, lo-only/no external route.
+  OS-only prerequisite first; failure1 lo-up/netlink denied, zero Original imports.
+  Identical permission-corrected prerequisite2 PASS; actual target needs same permission
+  mode and fresh actual preflight before imports. No fidelity-reducing fallback.
+  Total240s; first location request60s, others/reload30s, scope close10s. Then only
+  owned process/listener/root cleanup. No model/login/token/provider/remote requests.
+- **CG06.** All221+extras and seven cases observed/validated; actual scope/process/
+  listener/root cleanup, independent public verdict and reviewer CLEAR. First failure
+  ends attempt. Preserve failed outputs; do not expose private source traces to tester.
+  Availability remains r02 GAP-ACTIVATION; ADC/IAM/refresh/model execution unaccepted.
+
+Primary locators (reviewer only): server process.ts/options.ts/routes.ts/auth.ts;
+protocol groups integration/location; Config configured node/config/plugin/provider;
+server handlers/location; core location-service-map; models-dev; plugin/internal
+registration order; provider registry and websearch registrations. Pin3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a.
+Public expected data reuse discovery-reconciliation catalog1/plugins1; supplement
+actual method IDs/forms disposition from pinned registration sources.
+
+## Operational clarification (same CG01–06)
+
+Actual OS prerequisite2 PASS: require_escalated is needed because default sandbox
+blocks netlink. Actual target must recreate isolation before imports, not reuse IDs
+from the completed probe. Exact prefix: /usr/bin/unshare --user --map-root-user
+--mount --pid --fork --net --mount-proc /usr/bin/python3 <own namespace launcher>.
+Inside: absolute /usr/sbin/ip link set dev lo up; record /proc/self/ns/{user,mnt,pid,net},
+ip -j link show and ip -j route show table all; then exec absolute Bun command.
+PATH is exactly /usr/bin:/bin:/usr/sbin; az absent there (stat/which only, not run),
+so expected azure OAuth set is empty. Source expected index published separately.
+One command-first Bun test with own --config, --no-env-file/--no-install and
+--timeout240000/--bail1, outer240s bound. Use only own process group for cleanup.
+Test initiates loopback metadata HTTP only. Genuine full-boot local discovery probes
+may fail inside private lo-only namespace; do not replace or disable functional
+services to avoid them. No user service, real provider/model/login or external
+network destination may be reached. Preserve raw output without printing private
+source snippets/tracebacks; report sanitized public phase/status/errors.
+
+## Analyst public wire supplement v1.2 — CG03–04 unchanged
+
+Response {location:{directory:string},data:IntegrationInfo[]}. Info has id/name,
+optional metadata, methods[], connections[]. Methods: env{type:"env",names:string[]};
+key{type:"key",label?,form?}; oauth{type:"oauth",id:string,label:string,form?};
+command{type:"command",id:string,label:string,command:string[]}. Connections:
+env{type:"env",name:string}; credential{type:"credential",id:string,label:string,
+method:"key"|"oauth"}. New memory DB has no saved connections expected.
+Projection presence is whether Info exists; env_method is absent or present+names;
+key_present uses type discriminator, not id. OAuth/command IDs compare as sets.
+Absent Info, absent env method and present empty names[] are distinct. Connections[]
+is separate. C1 compares declared221 defaults/5extras, no synthetic credential values.
+C2 declarations unchanged; all entries declaring DASHSCOPE_API_KEY receive its env
+connection, not just Alibaba. Expected declarations come from public index, never
+actual responses. Labels/forms unasserted, full responses retained.
