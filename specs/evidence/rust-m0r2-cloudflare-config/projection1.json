@@ -1,0 +1,83 @@
+{
+  "tasks": {
+    "cloudflare-ai-gateway": "M0.32.r01.provider-cloudflare-ai-gateway.config-coverage",
+    "cloudflare-workers-ai": "M0.32.r01.provider-cloudflare-workers-ai.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-cloudflare-ai-gateway.config-coverage": 1,
+    "M0.32.r01.provider-cloudflare-workers-ai.config-coverage": 1
+  },
+  "state": "not_applied_before_gates",
+  "changes": [
+    {
+      "path": "specs/rust-migration-tasks.md",
+      "before_sha256": "d7f1e9eeda9ad84a0a928e898beeffe1606ca7a709afffaf9499568c0e64afb5",
+      "proposed_sha256": "90bf931b1c18a33ab8550b701a3c493be3c33154d8ecbfb7d7fdec0fb559ffb3",
+      "scope": "notice only"
+    },
+    {
+      "path": "specs/rust-atomic-plan.md",
+      "before_sha256": "9ed9ac65c419311eb19355397d79b58bde3c84835ea7580e1956d2ac173a61a9",
+      "proposed_sha256": "63b81c9f6a127f6fdfd75e0486d3da2ed3b8c835f4c6e0b7ab0e9356116b111e",
+      "scope": "notice only"
+    },
+    {
+      "path": "specs/rust-delivery-plan.md",
+      "before_sha256": "451eb0f5e0072172812d24c7fa53d2c38d93aa0113db1789f98d4d3cffce6add",
+      "proposed_sha256": "1b63f64f40d0d8ad5cbc65646afa2b1d62688e746c0071c0b44ccdc46bf7815e",
+      "scope": "notice only"
+    },
+    {
+      "path": "specs/rust-migration.md",
+      "before_sha256": "fd38ca234e846b3329e627e32b8a0f532abc5cd9d49e857067311b7501621783",
+      "proposed_sha256": "d349ac1af05db35db3971da304fc1d4fa45e29d86da5dfcb4ce2af407cce9b50",
+      "scope": "notice only"
+    },
+    {
+      "path": "specs/rust-m0-closure-ledger.md",
+      "before_sha256": "a2edea50ba12c74a257ff45737644fc3f85c2d74c887c5c0c47f56d89b115049",
+      "proposed_sha256": "5733987d6d3d9b84e6f2f398d8db756d084ae6bc74d1c137279480c06e9ecc1f",
+      "scope": "notice only"
+    },
+    {
+      "path": "specs/rust-m0r1-cli-profile-matrix.md",
+      "before_sha256": "5dbaf81b0eba9807c8d8fdd49a7210f49b7879bffc8825296675e2ed8da65e48",
+      "proposed_sha256": "ba478b3c3e5c3f4a6eeb00818ea8027dd4393db5eb916362325e7b987f4c668f",
+      "scope": "notice only"
+    },
+    {
+      "path": "specs/rust-atomic-plan-m0-m4.md",
+      "before_sha256": "2596d59a596d54131fa0c112e685b5ca9b4953f1d52a39c66e9c08625df77fa7",
+      "proposed_sha256": "c47c7eed47a6d132f95afddd6375779d83aa642ee2fed97538a9e9773c4bcfe6",
+      "scope": "notice and two leaves"
+    }
+  ],
+  "notice": "**Текущий checkpoint:** приняты [конфигурационные source-профили Cloudflare AI Gateway и Workers AI](rust-m0r2-cloudflare-config-status.md):\nдва независимых результата CF01–06; raw/configured endpoints, Gateway selectors/headers и Workers Core plugin stages.\nПриняты13профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.\nДалее — следующий provider из source inventory; предыдущие checkpoints ниже — история.\n",
+  "concrete_rows": "| `M0.32.r01.provider-cloudflare-ai-gateway.config-coverage` | Принято: CF01–06, source config/default/precedence cloudflare-ai-gateway | M0.31.r05 | [Эталон и границы](rust-m0r2-cloudflare-config-reference.md); [акт](rust-m0r2-cloudflare-config-qualification.json). Независимый профиль, auth/catalog/wire/runtime и весь r01 открыты |\n| `M0.32.r01.provider-cloudflare-workers-ai.config-coverage` | Принято: CF01–06, source config/default/precedence cloudflare-workers-ai | M0.31.r05 | [Эталон и границы](rust-m0r2-cloudflare-config-reference.md); [акт](rust-m0r2-cloudflare-config-qualification.json). Независимый профиль, auth/catalog/wire/runtime и весь r01 открыты |\n",
+  "exact_allowed_transformations": true,
+  "parent_status_changes": [],
+  "expected_projection": {
+    "leaves": {
+      "M0.32.r01.provider-cloudflare-ai-gateway.config-coverage": "accepted",
+      "M0.32.r01.provider-cloudflare-workers-ai.config-coverage": "accepted"
+    },
+    "accepted_source_profiles": 13,
+    "all_profiles": 43,
+    "M0.32": "partial",
+    "m0": [
+      30,
+      65
+    ],
+    "parents": [
+      43,
+      58,
+      92
+    ],
+    "matrix": [
+      968,
+      1,
+      969
+    ],
+    "next": "next provider source inventory"
+  }
+}

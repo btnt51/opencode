@@ -1,0 +1,1371 @@
+{
+  "tasks": {
+    "cloudflare-ai-gateway": "M0.32.r01.provider-cloudflare-ai-gateway.config-coverage",
+    "cloudflare-workers-ai": "M0.32.r01.provider-cloudflare-workers-ai.config-coverage"
+  },
+  "attempts": {
+    "M0.32.r01.provider-cloudflare-ai-gateway.config-coverage": 1,
+    "M0.32.r01.provider-cloudflare-workers-ai.config-coverage": 1
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "shared": {
+    "common_shapes": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json",
+      "sha256": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+      "pointers": [
+        "/nested_public_shapes/GenerationOptions",
+        "/nested_public_shapes/HttpOptions"
+      ],
+      "scope": "declared Generation/HTTP both profiles; actual generation ignored by Gateway, retained by Workers"
+    },
+    "OpenAI_fields_shapes": {
+      "path": "specs/evidence/rust-m0r2-mantle-config/reference1.json",
+      "sha256": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+      "pointers": [
+        "/groups/0/fields/OpenAIOptions",
+        "/groups/0/fields/option_shapes"
+      ],
+      "scope": "wrapper-declared OpenAI option types only; selecting Messages does not guarantee protocol support for all OpenAI fields"
+    },
+    "credential_shapes": {
+      "apiKey": "optional string | Redacted<string> | Config<string | Redacted<string>>",
+      "auth": "Auth.Definition; typed auth/apiKey never alternatives",
+      "Gateway_gatewayApiKey": "optional string | Redacted.Redacted | Config.Config<string | Redacted.Redacted>, as declared",
+      "Settings_apiKey/gatewayApiKey": "optional string"
+    },
+    "location": {
+      "type": "AtLeastOne(accountId,baseURL) independently on LanguageModelOptions and Settings",
+      "baseURL/accountId": "string; type does not require nonempty",
+      "configure_argument": "required; no default",
+      "Config_alias": "not declared"
+    },
+    "generic_Core": {
+      "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+      "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+      "pointer": "/groups/6/claims",
+      "scope": "conditional config ingestion/model+variant/credential/filter/hypothetical URL templates; no final registry or auth lifecycle acceptance"
+    },
+    "common_rewrite": {
+      "removed": [
+        "headers",
+        "extraBody",
+        "useCompletionUrls",
+        "appName",
+        "appUrl",
+        "api_keys",
+        "compatibility"
+      ],
+      "native_filter": [
+        "chunkTimeout",
+        "compaction",
+        "fetch",
+        "timeout",
+        "transport"
+      ],
+      "overlay_case": {
+        "input_settings": {
+          "headers": {
+            "x": "translated",
+            "y": "keep"
+          },
+          "extraBody": {
+            "nested": {
+              "a": 1,
+              "b": 1
+            }
+          },
+          "marker": 1
+        },
+        "target_headers": {
+          "x": "target"
+        },
+        "target_body": {
+          "nested": {
+            "b": 2
+          }
+        },
+        "expected_settings": {
+          "marker": 1
+        },
+        "expected_headers": {
+          "x": "target",
+          "y": "keep"
+        },
+        "expected_body": {
+          "nested": {
+            "a": 1,
+            "b": 2
+          }
+        }
+      }
+    },
+    "kind": "K_source_contract",
+    "N_observed": false
+  },
+  "profiles": [
+    {
+      "profile": "cloudflare-ai-gateway",
+      "task": "M0.32.r01.provider-cloudflare-ai-gateway.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "CF01",
+        "CF02",
+        "CF03",
+        "CF04",
+        "CF05",
+        "CF06"
+      ],
+      "fields": {
+        "LanguageModelOptions": {
+          "fields": [
+            "accountId",
+            "baseURL",
+            "apiKey",
+            "auth",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http",
+            "gatewayApiKey",
+            "gatewayId",
+            "metadata",
+            "cacheTtl",
+            "cacheKey",
+            "skipCache",
+            "collectLog"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/959",
+            "id": "decl:ai:providers/cloudflare-ai-gateway#LanguageModelOptions"
+          }
+        },
+        "Settings": {
+          "fields": [
+            "accountId",
+            "baseURL",
+            "apiKey",
+            "headers",
+            "body",
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls",
+            "contextManagement",
+            "gatewayApiKey",
+            "gatewayId",
+            "cacheTtl",
+            "cacheKey",
+            "skipCache",
+            "collectLog"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/960",
+            "id": "decl:ai:providers/cloudflare-ai-gateway#Settings"
+          }
+        },
+        "Config": "not declared",
+        "location": {
+          "type": "AtLeastOne(accountId,baseURL) independently on LanguageModelOptions and Settings",
+          "baseURL/accountId": "string; type does not require nonempty",
+          "configure_argument": "required; no default",
+          "Config_alias": "not declared"
+        },
+        "types": {
+          "headers": "optional Record<string,string>; Settings readonly record",
+          "body": "Settings optional Readonly<Record<string,unknown>>",
+          "generation": "GenerationOptions.Input, direct only",
+          "http": "HttpOptions.Input, direct only",
+          "providerOptions": "OpenAIProviderOptionsInput direct; Settings rest open string keys"
+        },
+        "GatewayOptions": {
+          "fields": [
+            "gatewayId",
+            "metadata",
+            "cacheTtl",
+            "cacheKey",
+            "skipCache",
+            "collectLog"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/3290",
+            "id": "decl:ai:providers/cloudflare-ai-gateway#GatewayOptions"
+          },
+          "all_optional": true,
+          "types": {
+            "gatewayId": "string",
+            "metadata_direct": "unknown",
+            "metadata_Settings": "Record<string,string> by intersection with OpenAI options; consumed into header",
+            "cacheTtl": "number, no positive/integer guard in facade",
+            "cacheKey": "string",
+            "skipCache": "boolean",
+            "collectLog": "boolean"
+          }
+        }
+      },
+      "endpoints": [
+        {
+          "input": {
+            "accountId": "a/b"
+          },
+          "expected_baseURL": "https://api.cloudflare.com/client/v4/accounts/a%2Fb/ai/v1"
+        },
+        {
+          "input": {
+            "accountId": "ignored",
+            "baseURL": "https://gateway.example/v1"
+          },
+          "expected_baseURL": "https://gateway.example/v1"
+        },
+        {
+          "input": {
+            "accountId": "a",
+            "baseURL": ""
+          },
+          "API": "direct configure",
+          "expected_baseURL": "https://api.cloudflare.com/client/v4/accounts/a/ai/v1"
+        },
+        {
+          "input": {},
+          "typing": "untyped missing-required-location specimen",
+          "configure_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "cloudflare-ai-gateway",
+            "message": "CloudflareAIGateway.configure requires accountId unless baseURL is supplied"
+          }
+        },
+        {
+          "input": {
+            "accountId": "",
+            "baseURL": ""
+          },
+          "typing": "typed string location, empty values not excluded by type",
+          "configure_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "cloudflare-ai-gateway",
+            "message": "CloudflareAIGateway.configure requires accountId unless baseURL is supplied"
+          }
+        },
+        {
+          "input": {
+            "baseURL": "not-a-url"
+          },
+          "expected_baseURL": "not-a-url",
+          "stage": "descriptor retained; actual URL rendering deferred"
+        },
+        {
+          "input": {
+            "accountId": "a",
+            "baseURL": ""
+          },
+          "API": "exported model(id,Settings)",
+          "expected": {
+            "configure_error": {
+              "class": "ProviderConfigurationError",
+              "_tag": "ProviderConfiguration",
+              "provider": "cloudflare-ai-gateway",
+              "message": "CloudflareAIGateway.configure requires accountId unless baseURL is supplied"
+            }
+          },
+          "reason": "defined Settings base drops account branch"
+        }
+      ],
+      "identity_selectors": {
+        "selector": "configure(input).model; exported Settings model delegates to it",
+        "provider": "cloudflare-ai-gateway",
+        "providerMetadataKey": "cloudflare-ai-gateway",
+        "prefix_routing_uses": "original input string, case-sensitive",
+        "model_id_rule": "strip workers-ai/; replace all dots after anthropic/ prefix with hyphens; otherwise unchanged",
+        "cases": [
+          {
+            "input": "openai/x",
+            "wire_id": "openai/x",
+            "route": "cloudflare-ai-gateway-responses",
+            "protocol": "openai-responses",
+            "path": "/responses"
+          },
+          {
+            "input": "anthropic/claude.1",
+            "wire_id": "anthropic/claude-1",
+            "route": "cloudflare-ai-gateway-messages",
+            "protocol": "anthropic-messages",
+            "deferred_path": "/messages"
+          },
+          {
+            "input": "workers-ai/x",
+            "wire_id": "x",
+            "route": "cloudflare-ai-gateway-chat",
+            "protocol": "openai-chat",
+            "path": "/chat/completions"
+          },
+          {
+            "input": "x",
+            "wire_id": "x",
+            "route": "cloudflare-ai-gateway-chat",
+            "protocol": "openai-chat",
+            "path": "/chat/completions"
+          },
+          {
+            "input": "workers-ai/openai/x",
+            "wire_id": "openai/x",
+            "route": "cloudflare-ai-gateway-chat",
+            "reason": "routing uses original string before strip"
+          }
+        ]
+      },
+      "raw_exported_routes": [
+        {
+          "export": "responsesRoute",
+          "route": "cloudflare-ai-gateway-responses",
+          "provider": "cloudflare-ai-gateway",
+          "providerMetadataKey": "cloudflare-ai-gateway",
+          "baseURL": "https://api.openai.com/v1",
+          "auth": "Auth.none"
+        },
+        {
+          "export": "route",
+          "route": "cloudflare-ai-gateway-chat",
+          "provider": "cloudflare-ai-gateway",
+          "providerMetadataKey": "cloudflare-ai-gateway",
+          "baseURL": "https://api.openai.com/v1",
+          "auth": "Auth.none"
+        },
+        {
+          "export": "messagesRoute",
+          "route": "cloudflare-ai-gateway-messages",
+          "provider": "cloudflare-ai-gateway",
+          "providerMetadataKey": "cloudflare-ai-gateway",
+          "baseURL": "https://api.anthropic.com/v1",
+          "auth": "Auth.none"
+        }
+      ],
+      "raw_boundary": "raw descriptors do not carry configured auth/header choices; no raw API evaluated",
+      "dispatch_defaults": {
+        "direct": {
+          "input": {
+            "accountId": "a",
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "headers": {
+                "x-http": "v"
+              },
+              "body": {
+                "extension": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          },
+          "expected": {
+            "generation": "unset, declared direct input ignored",
+            "headers": {
+              "x-route": "v"
+            },
+            "HTTP": {
+              "headers": {
+                "x-http": "v",
+                "x-route": "v"
+              },
+              "body": {
+                "extension": 1
+              }
+            },
+            "providerOptions_marker": 1
+          }
+        },
+        "Settings": {
+          "input": {
+            "accountId": "a",
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_providerOptions": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          },
+          "generation_default": "unset, not temperature0",
+          "old_HTTP_default": "unset"
+        },
+        "Settings_copying": "body/headers shallow copied, rest becomes options only",
+        "reserved_case": {
+          "typing": "untyped direct extras with compatible symbolic descriptor callbacks",
+          "extra_input": {
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "expected": "all ignored by named dispatch; selected Gateway route/provider/meta/base/auth preserved",
+          "same_Settings_extras": "only provider options; Gateway named metadata is header, not descriptor metadata key"
+        },
+        "Settings_removed": [
+          "accountId",
+          "apiKey",
+          "baseURL",
+          "body",
+          "cacheKey",
+          "cacheTtl",
+          "collectLog",
+          "gatewayApiKey",
+          "gatewayId",
+          "headers",
+          "metadata",
+          "skipCache"
+        ],
+        "direct_named_only": [
+          "endpoint from baseURL helper",
+          "auth strategy",
+          "generated/explicit headers",
+          "http",
+          "providerOptions"
+        ]
+      },
+      "inherited_defaults_capabilities": {
+        "automatic_GPT5_helper": false,
+        "responses": {
+          "providerOptions": {
+            "store": false,
+            "include": [
+              "reasoning.encrypted_content"
+            ]
+          },
+          "compact": [
+            "endpoint",
+            "trigger"
+          ]
+        },
+        "chat": {
+          "providerOptions": "unset, no automatic store",
+          "compact": "absent"
+        },
+        "messages": {
+          "providerOptions": "unset",
+          "compact": "absent",
+          "deferred_headers": {
+            "anthropic-version": "2023-06-01"
+          },
+          "deferred_path_for_actual_Cloudflare_provider": "/messages"
+        },
+        "explicit_options_case": {
+          "input_model": "openai/gpt-5.2",
+          "input_providerOptions": {
+            "store": true,
+            "include": []
+          },
+          "expected_providerOptions": {
+            "store": true,
+            "include": []
+          },
+          "not_added": [
+            "reasoningEffort",
+            "reasoningSummary",
+            "textVerbosity"
+          ]
+        }
+      },
+      "auth": {
+        "explicit": "truthy Auth.Definition wins",
+        "bearer": true,
+        "credential_loading": "deferred, not observed",
+        "strategy_construction": "configure; after base helper selection",
+        "selected_option": "gatewayApiKey ?? apiKey",
+        "fallback_on_failure_order": [
+          "CLOUDFLARE_API_TOKEN",
+          "CF_AIG_TOKEN"
+        ],
+        "empty_missing": "option failure permits ordered environment strategy fallback, no actual environment read",
+        "selection_boundary_cases": [
+          {
+            "gatewayApiKey": "gateway-fixture",
+            "apiKey": "ordinary-fixture",
+            "expected_selected_option": "gateway-fixture"
+          },
+          {
+            "gatewayApiKey": "",
+            "apiKey": "ordinary-fixture",
+            "expected": "empty option fails -> env strategy chain, does not try ordinary-fixture"
+          },
+          {
+            "gatewayApiKey": "$failingConfig",
+            "apiKey": "ordinary-fixture",
+            "expected": "Config failure -> env strategy chain, not ordinary-fixture"
+          },
+          {
+            "gatewayApiKey": null,
+            "apiKey": "ordinary-fixture",
+            "typing": "untyped null specimen",
+            "expected_selected_option": "ordinary-fixture"
+          }
+        ]
+      },
+      "Core": {
+        "generic_proof": {
+          "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+          "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+          "pointer": "/groups/6/claims",
+          "scope": "conditional config ingestion/model+variant/credential/filter/hypothetical URL templates; no final registry or auth lifecycle acceptance"
+        },
+        "common_rewrite": {
+          "removed": [
+            "headers",
+            "extraBody",
+            "useCompletionUrls",
+            "appName",
+            "appUrl",
+            "api_keys",
+            "compatibility"
+          ],
+          "native_filter": [
+            "chunkTimeout",
+            "compaction",
+            "fetch",
+            "timeout",
+            "transport"
+          ],
+          "overlay_case": {
+            "input_settings": {
+              "headers": {
+                "x": "translated",
+                "y": "keep"
+              },
+              "extraBody": {
+                "nested": {
+                  "a": 1,
+                  "b": 1
+                }
+              },
+              "marker": 1
+            },
+            "target_headers": {
+              "x": "target"
+            },
+            "target_body": {
+              "nested": {
+                "b": 2
+              }
+            },
+            "expected_settings": {
+              "marker": 1
+            },
+            "expected_headers": {
+              "x": "target",
+              "y": "keep"
+            },
+            "expected_body": {
+              "nested": {
+                "a": 1,
+                "b": 2
+              }
+            }
+          }
+        },
+        "credential_mapping": "selected key -> apiKey credential.key, nonkey -> apiKey credential.access by generic mapping; no actual credential selection",
+        "aliases": [
+          {
+            "provider_context": "cloudflare-ai-gateway",
+            "specifier": "@ai-sdk/anthropic",
+            "expected": "@opencode/ai/providers/cloudflare-ai-gateway"
+          },
+          {
+            "provider_context": "cloudflare-ai-gateway",
+            "specifier": "@ai-sdk/openai",
+            "expected": "@opencode/ai/providers/cloudflare-ai-gateway"
+          },
+          {
+            "provider_context": "cloudflare-ai-gateway",
+            "specifier": "@ai-sdk/openai-compatible",
+            "expected": "@opencode/ai/providers/cloudflare-ai-gateway"
+          },
+          {
+            "provider_context": "cloudflare-ai-gateway",
+            "specifier": "ai-gateway-provider",
+            "expected": "@opencode/ai/providers/cloudflare-ai-gateway"
+          }
+        ],
+        "global_alias": {
+          "specifier": "ai-gateway-provider",
+          "expected": "@opencode/ai/providers/cloudflare-ai-gateway",
+          "scope": "PACKAGES mapping subject to contextual HOSTS resolution"
+        },
+        "plugin": {
+          "source": "packages/core/src/plugin/provider/cloudflare-ai-gateway.ts",
+          "method_type": "key",
+          "label": "Gateway API token",
+          "base_bypass": "typeof configured.baseURL === string, even empty",
+          "account_resolution": "hypothetical env.CLOUDFLARE_ACCOUNT_ID || configured string accountId",
+          "gateway_resolution": "hypothetical env.CLOUDFLARE_GATEWAY_ID || configured string gatewayId || configured string gateway",
+          "form_rule": "ask only missing accountId/gatewayId, both required when missing; no form when both truthy",
+          "cases": [
+            {
+              "configured": {
+                "baseURL": ""
+              },
+              "hypothetical_env": {},
+              "expected_form": "none"
+            },
+            {
+              "configured": {},
+              "hypothetical_env": {},
+              "expected_fields": [
+                "accountId",
+                "gatewayId"
+              ]
+            },
+            {
+              "configured": {
+                "accountId": "a"
+              },
+              "hypothetical_env": {},
+              "expected_fields": [
+                "gatewayId"
+              ]
+            },
+            {
+              "configured": {
+                "gateway": "legacy"
+              },
+              "hypothetical_env": {},
+              "expected_fields": [
+                "accountId"
+              ]
+            },
+            {
+              "configured": {
+                "accountId": "configured",
+                "gatewayId": "g"
+              },
+              "hypothetical_env": {
+                "CLOUDFLARE_ACCOUNT_ID": ""
+              },
+              "expected_form": "none",
+              "resolved_account": "configured"
+            }
+          ],
+          "no_provider_transform_in_this_plugin": true
+        }
+      },
+      "proof": {
+        "facade": "packages/ai/src/providers/cloudflare-ai-gateway.ts",
+        "Core_plugin": "packages/core/src/plugin/provider/cloudflare-ai-gateway.ts",
+        "raw_endpoint_merge": "packages/ai/src/route/endpoint.ts"
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false,
+      "headers": {
+        "stage": "configure, base helper before auth/header construction; credentials not loaded",
+        "ordinary_case": {
+          "input": {
+            "accountId": "a",
+            "gatewayId": " ",
+            "cacheTtl": 0,
+            "cacheKey": "fixture-key",
+            "skipCache": false,
+            "collectLog": true
+          },
+          "expected_generated_headers": {
+            "cf-aig-gateway-id": "default",
+            "cf-aig-cache-ttl": "0",
+            "cf-aig-cache-key": "fixture-key",
+            "cf-aig-skip-cache": "false",
+            "cf-aig-collect-log": "true"
+          }
+        },
+        "absent_gatewayId": "no generated gateway-id header",
+        "trim_case": {
+          "input_gatewayId": " fixture ",
+          "expected_gatewayId": "fixture"
+        },
+        "metadata_cases": [
+          {
+            "input": "undefined",
+            "expected": "no generated metadata header"
+          },
+          {
+            "input": null,
+            "expected": "null",
+            "typing": "direct config"
+          },
+          {
+            "input": 1,
+            "expected": "1",
+            "typing": "direct config"
+          },
+          {
+            "input": false,
+            "expected": "false",
+            "typing": "direct config"
+          },
+          {
+            "input": "fixture",
+            "expected": "\"fixture\"",
+            "typing": "direct config"
+          },
+          {
+            "input": {
+              "x": "1"
+            },
+            "expected": "{\"x\":\"1\"}",
+            "typing": "direct and typed Settings"
+          },
+          {
+            "input": {
+              "x": 1
+            },
+            "expected": "{\"x\":1}",
+            "typing": "direct config or explicitly untyped Settings only"
+          }
+        ],
+        "explicit_header_override_case": {
+          "input": {
+            "accountId": "a",
+            "gatewayId": "generated",
+            "headers": {
+              "cf-aig-gateway-id": "explicit"
+            }
+          },
+          "expected_headers": {
+            "cf-aig-gateway-id": "explicit"
+          }
+        },
+        "metadata_failure": {
+          "delegated_codec": "Schema.encodeSync(Schema.fromJsonString(Schema.Unknown))",
+          "stage": "configure if encoding fails",
+          "not_claimed": [
+            "exact exception class/envelope",
+            "all malformed input outcomes",
+            "observed encoding execution"
+          ]
+        },
+        "Settings_metadata_consumed": "metadata goes to cf-aig-metadata header, not providerOptions.metadata; direct providerOptions.metadata remains an option"
+      }
+    },
+    {
+      "profile": "cloudflare-workers-ai",
+      "task": "M0.32.r01.provider-cloudflare-workers-ai.config-coverage",
+      "attempt": 1,
+      "requirements": [
+        "CF01",
+        "CF02",
+        "CF03",
+        "CF04",
+        "CF05",
+        "CF06"
+      ],
+      "fields": {
+        "LanguageModelOptions": {
+          "fields": [
+            "accountId",
+            "baseURL",
+            "apiKey",
+            "auth",
+            "headers",
+            "generation",
+            "providerOptions",
+            "http"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/971",
+            "id": "decl:ai:providers/cloudflare-workers-ai#LanguageModelOptions"
+          }
+        },
+        "Settings": {
+          "fields": [
+            "accountId",
+            "baseURL",
+            "apiKey",
+            "headers",
+            "body",
+            "store",
+            "metadata",
+            "safetyIdentifier",
+            "streamOptions",
+            "topLogprobs",
+            "reasoningEffort",
+            "reasoningSummary",
+            "include",
+            "textVerbosity",
+            "serviceTier",
+            "truncation",
+            "allowedTools",
+            "maxToolCalls",
+            "parallelToolCalls",
+            "contextManagement"
+          ],
+          "declaration": {
+            "path": "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json",
+            "sha256": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+            "pointer": "/declarations/972",
+            "id": "decl:ai:providers/cloudflare-workers-ai#Settings"
+          }
+        },
+        "Config": "not declared",
+        "location": {
+          "type": "AtLeastOne(accountId,baseURL) independently on LanguageModelOptions and Settings",
+          "baseURL/accountId": "string; type does not require nonempty",
+          "configure_argument": "required; no default",
+          "Config_alias": "not declared"
+        },
+        "types": {
+          "headers": "optional Record<string,string>; Settings readonly record",
+          "body": "Settings optional Readonly<Record<string,unknown>>",
+          "generation": "GenerationOptions.Input, direct only",
+          "http": "HttpOptions.Input, direct only",
+          "providerOptions": "OpenAIProviderOptionsInput direct; Settings rest open string keys"
+        }
+      },
+      "endpoints": [
+        {
+          "input": {
+            "accountId": "a/b"
+          },
+          "expected_baseURL": "https://api.cloudflare.com/client/v4/accounts/a%2Fb/ai/v1"
+        },
+        {
+          "input": {
+            "accountId": "ignored",
+            "baseURL": "https://gateway.example/v1"
+          },
+          "expected_baseURL": "https://gateway.example/v1"
+        },
+        {
+          "input": {
+            "accountId": "a",
+            "baseURL": ""
+          },
+          "API": "direct configure",
+          "expected_baseURL": "https://api.cloudflare.com/client/v4/accounts/a/ai/v1"
+        },
+        {
+          "input": {},
+          "typing": "untyped missing-required-location specimen",
+          "configure_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "cloudflare-workers-ai",
+            "message": "CloudflareWorkersAI.configure requires accountId unless baseURL is supplied"
+          }
+        },
+        {
+          "input": {
+            "accountId": "",
+            "baseURL": ""
+          },
+          "typing": "typed string location, empty values not excluded by type",
+          "configure_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "cloudflare-workers-ai",
+            "message": "CloudflareWorkersAI.configure requires accountId unless baseURL is supplied"
+          }
+        },
+        {
+          "input": {
+            "baseURL": "not-a-url"
+          },
+          "expected_baseURL": "not-a-url",
+          "stage": "descriptor retained; actual URL rendering deferred"
+        },
+        {
+          "input": {
+            "accountId": "a",
+            "baseURL": ""
+          },
+          "API": "exported model(id,Settings)",
+          "expected": {
+            "baseURL": "https://api.cloudflare.com/client/v4/accounts/a/ai/v1"
+          },
+          "reason": "Settings calls base helper with both locations"
+        }
+      ],
+      "identity_selectors": {
+        "selector": "configure(input).model",
+        "Settings_API": "exported model(id,settings)",
+        "modelID": "fixture",
+        "model_id_unchanged": true,
+        "provider": "cloudflare-workers-ai",
+        "providerMetadataKey": "cloudflare-workers-ai",
+        "route": "cloudflare-workers-ai",
+        "protocol": "openai-chat",
+        "path": "/chat/completions"
+      },
+      "raw_exported_routes": [
+        {
+          "route": "cloudflare-workers-ai",
+          "provider": "cloudflare-workers-ai",
+          "providerMetadataKey": "cloudflare-workers-ai",
+          "baseURL": null,
+          "auth": "Auth.none",
+          "model_error": {
+            "class": "ProviderConfigurationError",
+            "_tag": "ProviderConfiguration",
+            "provider": "cloudflare-workers-ai",
+            "message": "Route.model(cloudflare-workers-ai) requires an endpoint baseURL — configure it on the route first"
+          }
+        }
+      ],
+      "raw_boundary": "raw descriptors do not carry configured auth/header choices; no raw API evaluated",
+      "dispatch_defaults": {
+        "direct": {
+          "input": {
+            "accountId": "a",
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "http": {
+              "headers": {
+                "x-http": "v"
+              },
+              "body": {
+                "extension": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          },
+          "expected": {
+            "generation": {
+              "temperature": 0
+            },
+            "headers": {
+              "x-route": "v"
+            },
+            "HTTP": {
+              "headers": {
+                "x-http": "v",
+                "x-route": "v"
+              },
+              "body": {
+                "extension": 1
+              }
+            },
+            "providerOptions_marker": 1
+          }
+        },
+        "Settings": {
+          "input": {
+            "accountId": "a",
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            },
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_HTTP": {
+            "body": {
+              "new": 1
+            }
+          },
+          "expected_providerOptions": {
+            "generation": {
+              "temperature": 0
+            },
+            "http": {
+              "body": {
+                "old": 1
+              }
+            },
+            "providerOptions": {
+              "marker": 1
+            }
+          },
+          "generation_default": "unset, not temperature0",
+          "old_HTTP_default": "unset"
+        },
+        "Settings_copying": "body/headers shallow copied, rest becomes options only",
+        "reserved_case": {
+          "typing": "untyped direct extras with compatible symbolic descriptor callbacks",
+          "extra_input": {
+            "id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "endpoint": {
+              "baseURL": "https://ignored.example"
+            },
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction"
+          },
+          "expected": {
+            "route_id": "fixture-route",
+            "provider": "fixture-provider",
+            "providerMetadataKey": "fixture-meta",
+            "transport": "$compatibleTransport",
+            "compact": "$compatibleCompaction",
+            "baseURL": "https://api.cloudflare.com/client/v4/accounts/a/ai/v1",
+            "auth": "configured bearer strategy"
+          },
+          "same_Settings_extras": "only provider options; Gateway named metadata is header, not descriptor metadata key"
+        },
+        "Settings_removed": [
+          "accountId",
+          "apiKey",
+          "baseURL",
+          "body",
+          "headers"
+        ],
+        "direct_removed": [
+          "accountId",
+          "apiKey",
+          "auth",
+          "baseURL"
+        ],
+        "direct_rest_order": "rest before fixed endpoint/auth; metadata fallback tracks changed provider unless explicit, own compact undefined clears"
+      },
+      "inherited_defaults_capabilities": {
+        "automatic_GPT5_helper": false,
+        "model_cases": [
+          {
+            "modelID": "fixture",
+            "expected_providerOptions": "unset"
+          },
+          {
+            "modelID": "gpt-5.2",
+            "expected_providerOptions": "unset"
+          }
+        ]
+      },
+      "auth": {
+        "explicit": "truthy Auth.Definition wins",
+        "bearer": true,
+        "credential_loading": "deferred, not observed",
+        "strategy_construction": "configure; after base helper selection",
+        "selected_option": "apiKey",
+        "fallback_on_failure_order": [
+          "CLOUDFLARE_API_KEY",
+          "CLOUDFLARE_WORKERS_AI_TOKEN",
+          "CLOUDFLARE_API_TOKEN"
+        ],
+        "empty_missing": "option failure permits ordered environment strategy fallback, no actual environment read"
+      },
+      "Core": {
+        "generic_proof": {
+          "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+          "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+          "pointer": "/groups/6/claims",
+          "scope": "conditional config ingestion/model+variant/credential/filter/hypothetical URL templates; no final registry or auth lifecycle acceptance"
+        },
+        "common_rewrite": {
+          "removed": [
+            "headers",
+            "extraBody",
+            "useCompletionUrls",
+            "appName",
+            "appUrl",
+            "api_keys",
+            "compatibility"
+          ],
+          "native_filter": [
+            "chunkTimeout",
+            "compaction",
+            "fetch",
+            "timeout",
+            "transport"
+          ],
+          "overlay_case": {
+            "input_settings": {
+              "headers": {
+                "x": "translated",
+                "y": "keep"
+              },
+              "extraBody": {
+                "nested": {
+                  "a": 1,
+                  "b": 1
+                }
+              },
+              "marker": 1
+            },
+            "target_headers": {
+              "x": "target"
+            },
+            "target_body": {
+              "nested": {
+                "b": 2
+              }
+            },
+            "expected_settings": {
+              "marker": 1
+            },
+            "expected_headers": {
+              "x": "target",
+              "y": "keep"
+            },
+            "expected_body": {
+              "nested": {
+                "a": 1,
+                "b": 2
+              }
+            }
+          }
+        },
+        "credential_mapping": "selected key -> apiKey credential.key, nonkey -> apiKey credential.access by generic mapping; no actual credential selection",
+        "aliases": [
+          {
+            "provider_context": "cloudflare-workers-ai",
+            "specifier": "@ai-sdk/openai-compatible",
+            "expected": "@opencode/ai/providers/cloudflare-workers-ai"
+          }
+        ],
+        "plugin": {
+          "source": "packages/core/src/plugin/provider/cloudflare-workers-ai.ts",
+          "method_type": "key",
+          "label": "API key",
+          "account_resolution": "hypothetical env.CLOUDFLARE_ACCOUNT_ID ?? configured string accountId",
+          "form_rule": "no form if typeof baseURL string or resolved account truthy; otherwise required accountId field",
+          "transform_scope": "evt.get fixed provider ID cloudflare-workers-ai only; no provider item means no change",
+          "transform_guard": "any string baseURL skips, including empty; falsy resolved account skips",
+          "cases": [
+            {
+              "configured": {
+                "baseURL": ""
+              },
+              "hypothetical_env": {},
+              "expected_form": "none",
+              "expected_transform": "skip"
+            },
+            {
+              "configured": {
+                "accountId": "configured"
+              },
+              "hypothetical_env": {
+                "CLOUDFLARE_ACCOUNT_ID": ""
+              },
+              "expected_fields": [
+                "accountId"
+              ],
+              "resolved_account": "",
+              "expected_transform": "skip"
+            },
+            {
+              "configured": {},
+              "hypothetical_env": {
+                "CLOUDFLARE_ACCOUNT_ID": "a/b"
+              },
+              "package": "@opencode/ai/providers/cloudflare-workers-ai",
+              "expected_form": "none",
+              "expected_settings": {
+                "accountId": "a/b"
+              },
+              "native_helper_later_baseURL": "https://api.cloudflare.com/client/v4/accounts/a%2Fb/ai/v1"
+            },
+            {
+              "configured": {},
+              "hypothetical_env": {
+                "CLOUDFLARE_ACCOUNT_ID": "a/b"
+              },
+              "package": "@ai-sdk/openai-compatible",
+              "expected_settings": {
+                "baseURL": "https://api.cloudflare.com/client/v4/accounts/a/b/ai/v1"
+              },
+              "stage": "unencoded legacy endpoint, not final request"
+            }
+          ]
+        }
+      },
+      "proof": {
+        "facade": "packages/ai/src/providers/cloudflare-workers-ai.ts",
+        "Core_plugin": "packages/core/src/plugin/provider/cloudflare-workers-ai.ts",
+        "raw_endpoint_merge": "packages/ai/src/route/endpoint.ts"
+      },
+      "unresolved_config_classes": [],
+      "K_source_contract": true,
+      "N_observed": false
+    }
+  ],
+  "sources": {
+    "packages/ai/README.md": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/README.md",
+      "sha256": "ece54bbc525878e6cbd85429e199cf56937f67ee29c39af9535d0d772800f5d7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/cloudflare-ai-gateway.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/cloudflare-ai-gateway.ts",
+      "sha256": "e534404fc4a31cecd95f141e51a353dda3e647bf7a5dab2320e16165d21500b3",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/cloudflare-workers-ai.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/cloudflare-workers-ai.ts",
+      "sha256": "fb95efa16ddc6443a687f02ac87f94c0f3f3da2029d64b13bf4e151a3826bdd0",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/providers/openai-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/openai-options.ts",
+      "sha256": "f68dc6ab6fcfe58911fd3d53a84dc020dad4bcd5710ce70061ddfcc005dc707c",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/utils/open-responses-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/utils/open-responses-options.ts",
+      "sha256": "a11876363cfa3a18cd7d932c2cc75e934badc3fa8ac5e0e8db387c8746f4904d",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-responses.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-responses.ts",
+      "sha256": "a67b465c24c8602200cd62cb61901e497bce0766a14257f32d28e0907dbce9c9",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/openai-chat.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/openai-chat.ts",
+      "sha256": "97afbf69d16e06cbf35d92ae064c000fc3622cd96afbb95e784ecb786eda2019",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/protocols/anthropic-messages.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/protocols/anthropic-messages.ts",
+      "sha256": "3ed8502b9a68dce8ffbb9a0b14654dcefdf83dd82f4688e6cbed02da9e24c0c1",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/auth-options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/client.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/route/endpoint.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/options.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/schema/errors.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/ai/src/provider-package.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/provider-package.ts",
+      "sha256": "3db36f2971b1a41724026f3982e0e26b8019cfea9b97cd4bf8462b20b8b4c92b",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/aisdk-native.ts",
+      "sha256": "d186d8cc662e30ed9db1d4e68566f0b56f272504141d953d6b921dcccc19d547",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/model-resolver.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/model-resolver.ts",
+      "sha256": "f68880764e93819a15196088c30039e30fd4af29c875b5877dcb4e61e26added",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider/cloudflare-ai-gateway.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/cloudflare-ai-gateway.ts",
+      "sha256": "7608fc4212659ce50cf27b8ee36e895e664891dc95e29ed9a991a12cf38f0deb",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider/cloudflare-workers-ai.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/cloudflare-workers-ai.ts",
+      "sha256": "a4e50011593673b3780d230b84da06c38f826eca3225faf8e4442466701d09e7",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    },
+    "packages/core/src/plugin/provider/configured.ts": {
+      "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/plugin/provider/configured.ts",
+      "sha256": "d22c7d9a000757bc229f4a06bde335b58ae605c9ae8d5c357f06bb52552ae924",
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+    }
+  },
+  "reused_authorities": {
+    "specs/evidence/rust-m0r1-provider-media-capabilities/exposures5.json": "ef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063",
+    "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/field-index3.json": "a5aa3e048ccdc3cde6f07f114e4078be683e228f54a2744af70ab5d8733d8391",
+    "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82",
+    "specs/rust-m0r2-alibaba-config-coverage-qualification.json": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48",
+    "specs/evidence/rust-m0r2-mantle-config/reference1.json": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a",
+    "specs/rust-m0r2-mantle-config-qualification.json": "5ce3863c995c24e5f9339d318139485f0ad8e8e9a729be9f08e2ab6190fcae6e"
+  },
+  "documentation": "README provider/gateway example first; exact facade/route/endpoint/Core plugin code resolves URL/header/selector/default boundaries.",
+  "tests": "No app/test execution; existing public declaration catalog used, source-derived expected outcomes only.",
+  "limits": [
+    "Independent source-config components only, no fullr01/M0.32 promotion.",
+    "No module/config/effects/env/credentials/network/models/apps/tests.",
+    "Malformed metadata codec/runtime, provider availability/catalog/auth lifecycle/wire/compaction execution remain downstream; delegated stage only documented."
+  ],
+  "new_application_calls": 0,
+  "independent_verdicts": {
+    "M0.32.r01.provider-cloudflare-ai-gateway.config-coverage": "pending_QA_review",
+    "M0.32.r01.provider-cloudflare-workers-ai.config-coverage": "pending_QA_review"
+  }
+}
