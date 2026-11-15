@@ -1,5 +1,11 @@
 # План переноса OpenCode V2 на Rust
 
+**Текущий checkpoint:** приняты [конфигурационные source-профили Fal и Fireworks](rust-m0r2-fal-fireworks-config-status.md):
+два независимых результата FF01–06; Fal image/video queue paths и Fireworks compatibility/Settings/Core context.
+Приняты19профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
+Далее — следующий provider из source inventory; предыдущие checkpoints ниже — история.
+
+
 **Текущий checkpoint:** приняты [конфигурационные source-профили Deepgram и ElevenLabs](rust-m0r2-deepgram-eleven-config-status.md):
 два независимых результата DE01–06; два Deepgram media selectors, Eleven speech и отдельные request-only defaults/auth schemes.
 Приняты17профилей из43; весь r01/M0.32 открыт. M0 30/65; родители43/58/92; матрица968/1/969.
