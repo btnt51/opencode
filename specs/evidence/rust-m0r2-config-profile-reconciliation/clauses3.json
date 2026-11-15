@@ -1,0 +1,274 @@
+{
+  "task": "M0.32.r01.config-profile-reconciliation",
+  "attempt": 3,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "helpers": [
+    {
+      "id": "HELPER:google-vertex-shared",
+      "module": "packages/ai/src/providers/google-vertex-shared.ts",
+      "symbols": [
+        "OAuthOptions",
+        "ApiKeyOptions",
+        "project",
+        "location",
+        "host",
+        "requireProject",
+        "apiKey",
+        "oauth"
+      ],
+      "proof_profiles": [
+        "google-vertex",
+        "google-vertex-chat",
+        "google-vertex-messages",
+        "google-vertex-responses"
+      ],
+      "scope": "Public helper defaults/precedence and declared errors, not actual environment/ADC/auth execution.",
+      "clauses": [
+        {
+          "symbol": "project",
+          "rule": "explicit value ?? GOOGLE_VERTEX_PROJECT ?? GOOGLE_CLOUD_PROJECT ?? GCP_PROJECT ?? GCLOUD_PROJECT",
+          "cases": [
+            {
+              "explicit": "fixture-project",
+              "hypothetical_env": {
+                "GOOGLE_VERTEX_PROJECT": "env-project"
+              },
+              "expected": "fixture-project"
+            },
+            {
+              "explicit": "",
+              "expected": "empty string retained; requireProject separately rejects it"
+            }
+          ]
+        },
+        {
+          "symbol": "location",
+          "rule": "explicit ?? GOOGLE_VERTEX_LOCATION ?? GOOGLE_CLOUD_LOCATION ?? VERTEX_LOCATION ?? fallback",
+          "case": {
+            "explicit": "",
+            "fallback": "us-central1",
+            "expected": "empty string retained"
+          }
+        },
+        {
+          "symbol": "host",
+          "cases": {
+            "global": "aiplatform.googleapis.com",
+            "eu": "aiplatform.eu.rep.googleapis.com",
+            "us": "aiplatform.us.rep.googleapis.com",
+            "fixture-region": "fixture-region-aiplatform.googleapis.com"
+          }
+        },
+        {
+          "symbol": "requireProject",
+          "truthy": "unchanged string",
+          "empty_or_undefined": {
+            "class": "ProviderConfigurationError",
+            "provider": "google-vertex",
+            "message": "Google Vertex requires a project when baseURL is not configured"
+          }
+        },
+        {
+          "symbol": "apiKey",
+          "conflict": "defined apiKey with defined accessToken or auth throws ProviderConfigurationError; empty strings still count as defined",
+          "selected_oauth": "defined accessToken/auth returns undefined key; no ambient API-key selection",
+          "otherwise": "input.apiKey ?? hypothetical GOOGLE_VERTEX_API_KEY"
+        },
+        {
+          "symbol": "oauth",
+          "conflict": "defined accessToken plus defined auth throws ProviderConfigurationError",
+          "selection": "truthy auth, else defined accessToken bearer, else deferred ADC definition",
+          "limits": "No ADC import/token retrieval observed. AUTH-GOOGLE accepted loading boundary supplies declared deferred/caching contract."
+        },
+        {
+          "symbol": "types",
+          "rule": "OAuthOptions alternatives accessToken/auth; ApiKeyOptions additionally exclusive apiKey branch; malformed untyped conflicts are declaration-owned guards, not runtime PASS."
+        }
+      ],
+      "source": {
+        "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/google-vertex-shared.ts",
+        "sha256": "45271b9fb0f73c34d552a7d98b0aabef8d4fd57fd4058499f78f6e4a2608ba1f",
+        "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+      }
+    },
+    {
+      "id": "HELPER:openai-options",
+      "module": "packages/ai/src/providers/openai-options.ts",
+      "symbols": [
+        "OpenAIOptionsInput",
+        "OpenAIProviderOptionsInput",
+        "gpt5DefaultOptions",
+        "openAIDefaultOptions",
+        "withOpenAIOptions"
+      ],
+      "proof_profiles": [
+        "openai",
+        "amazon-bedrock-mantle"
+      ],
+      "scope": "Pure source projections for public helper defaults; direct use need not equal every provider factory default.",
+      "clauses": [
+        {
+          "symbol": "types",
+          "rule": "OpenAIOptionsInput = OpenResponses Options except serviceTier + contextManagement + OpenAI serviceTier + unknown-value string index; ProviderOptionsInput alias same domain. Exact14+context nested types remain in accepted Mantle profile."
+        },
+        {
+          "symbol": "gpt5DefaultOptions",
+          "selector_rule": "lowercase ID contains gpt-5, excludes gpt-5-chat and gpt-5-pro substrings",
+          "cases": [
+            {
+              "id": "gpt-4-fixture",
+              "expected": "undefined"
+            },
+            {
+              "id": "GPT-5-CHAT-fixture",
+              "expected": "undefined"
+            },
+            {
+              "id": "gpt-5-pro-fixture",
+              "expected": "undefined"
+            },
+            {
+              "id": "gpt-5",
+              "expected": {
+                "reasoningEffort": "medium",
+                "reasoningSummary": "auto",
+                "include": [
+                  "reasoning.encrypted_content"
+                ]
+              }
+            },
+            {
+              "id": "gpt-5.2",
+              "options": {
+                "textVerbosity": true
+              },
+              "expected": {
+                "reasoningEffort": "medium",
+                "reasoningSummary": "auto",
+                "include": [
+                  "reasoning.encrypted_content"
+                ],
+                "textVerbosity": "low"
+              }
+            },
+            {
+              "id": "gpt-5.2-codex",
+              "options": {
+                "textVerbosity": true
+              },
+              "expected": "same reasoning/include, no textVerbosity; codex excluded only from verbosity"
+            }
+          ],
+          "omitted_textVerbosity": "no low verbosity injection; flag must be true and ID include gpt-5. and exclude codex/-chat"
+        },
+        {
+          "symbol": "openAIDefaultOptions",
+          "rule": "merge store:false then gpt5DefaultOptions; non-GPT5 still store:false"
+        },
+        {
+          "symbol": "withOpenAIOptions",
+          "rule": "retain top-level input properties; merge helper defaults then input.providerOptions, defined explicit values win",
+          "case": {
+            "id": "gpt-5",
+            "input": {
+              "generation": {
+                "temperature": 0
+              },
+              "providerOptions": {
+                "store": true,
+                "include": [
+                  "fixture"
+                ]
+              }
+            },
+            "expected": {
+              "generation": {
+                "temperature": 0
+              },
+              "providerOptions": {
+                "store": true,
+                "reasoningEffort": "medium",
+                "reasoningSummary": "auto",
+                "include": [
+                  "fixture"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/openai-options.ts",
+        "sha256": "f68dc6ab6fcfe58911fd3d53a84dc020dad4bcd5710ce70061ddfcc005dc707c",
+        "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+      }
+    },
+    {
+      "id": "HELPER:open-responses-options",
+      "module": "packages/ai/src/providers/open-responses-options.ts",
+      "symbols": [
+        "OpenResponsesOptionsInput",
+        "OpenResponsesProviderOptionsInput"
+      ],
+      "rule": "type alias to protocol Options plus unknown-value string index; Provider alias identical; no runtime Config/default helper",
+      "proof": {
+        "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+        "pointer": "/shared/protocols/responses"
+      },
+      "limits": "14 named fields and nested types; no OpenAI contextManagement extension or factory default inheritance.",
+      "source": {
+        "path": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/src/providers/open-responses-options.ts",
+        "sha256": "8c70faa34209379f600e8f13f5195958009f66e96493d79e9912dc0d2e3a5f70",
+        "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+      }
+    }
+  ],
+  "barrels": {
+    "id": "BARREL:providers",
+    "paths": [
+      "./providers",
+      "./providers/index"
+    ],
+    "expected_namespace_count": 43,
+    "inventory": {
+      "path": "specs/evidence/rust-m0r1-provider-export-reconciliation/catalog1.json",
+      "sha256": "b5ad30cb98d871495b9e71fa3a145b64b7c69fd7b5c6e93449f3bc5356076ee6"
+    },
+    "rule": "providers.ts re-exports providers/index.ts, which binds exact43 namespace exports to their modules; no new local Config/Settings conversion",
+    "limits": "Not a claim about module evaluation/availability/side effects."
+  },
+  "Core": {
+    "id": "CORE:PREDICATE-SEPARATION",
+    "source_refs": [
+      "packages/core/src/provider.ts",
+      "packages/core/src/aisdk-native.ts",
+      "packages/core/src/model-resolver.ts"
+    ],
+    "rules": {
+      "rewriting": "AISDKNative resolve/maps rewrite only recognized package/context targets",
+      "loading": "Provider.loadPackage normalizes then selects builtin or generic path; validates model export; actual import unobserved",
+      "filtering": "Every resolved non-AISDK ModelResolver path passes Provider.nativeSettings independently of usesAPIKeyAuth membership; strips chunkTimeout/compaction/fetch/timeout/transport",
+      "key_auth": "usesAPIKeyAuth is a credential behavior predicate, not loader/filter/rewrite allowlist",
+      "module_credential_projection": "applicable key->apiKey, non-key generic access->apiKey except exact Anthropic/Vertex special packages; a protocol name alone does not trigger those exceptions"
+    },
+    "proof": "Accepted generic Core cards plus later Compatible terminology clarification; existing historical inputs preserved.",
+    "historical_terminology": "Older loose native-recognition wording is read with this independent predicate/filter/loading distinction; no old artifact rewritten, no runtime acceptance added."
+  },
+  "limits": "All examples synthetic declarative projections; no source functions called, actual env/credential/network/import effects not evaluated.",
+  "HTTP_applicability": {
+    "id": "HTTP:APPLICABILITY",
+    "application_rule": "Only an actual factory/selector binding in its accepted profile establishes Route/Media/Evaluation applicability; mixed facades retain distinct branches. No namespace-only inheritance.",
+    "LLM": "Route.with mergeRouteDefaults merges direct HTTP then hoists Config headers into HTTP. Headers/query exact-string-key merge; body recursively merges records; route/model/request layers remain separate. This states merge semantics only, not factory endpoint/auth application order.",
+    "media": "protocol deployment headers then named Config headers, then model HTTP, then request HTTP; named media factories do not receive Config generation/providerOptions unless actual profile says otherwise.",
+    "evaluation": "model HTTP→request HTTP via EvaluationClient, deployment Config.headers before merged HTTP headers; URL/body/auth work deferred.",
+    "limits": "Query/body/headers source overlays, not successful URL rendering, encoding/auth/send or runtime schema validation. Header case normalization by later transport is not inferred from object-stage examples.",
+    "source_refs": [
+      "packages/ai/src/schema/options.ts",
+      "packages/ai/src/route/client.ts",
+      "packages/ai/src/media-model.ts",
+      "packages/ai/src/route/media.ts",
+      "packages/ai/src/experimental/evaluation-client.ts"
+    ],
+    "factory_order": "Exact factory/selector order comes from its accepted profile. OpenAI applies configured auth/endpoint before selector defaults-rest; a compatible untyped extra endpoint can override it. Do not infer that all other factories apply a universal opposite order."
+  }
+}

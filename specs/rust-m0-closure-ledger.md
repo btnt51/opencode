@@ -1,5 +1,11 @@
 # Full M0 closure ledger — 2026-11-09
 
+**Текущий checkpoint:** [M0.32.r01 source-config scope принят](rust-m0r2-config-profile-reconciliation-status.md):
+43 namespace profiles /76 provider paths /27 loading boundaries связаны с точными cases/clauses.
+Только Config/default/precedence baseline; runtime/auth/catalog остаются открытыми, M0.32 partial.
+M0 30/65; родители43/58/92; CLI matrix968/1/969. Далее — r02 credential discovery; предыдущие checkpoints — история.
+
+
 **Текущий checkpoint:** приняты [source-профили XAI, ZAI и ZAICodingPlan](rust-m0r2-xai-zai-config-status.md):
 три независимых XZ01–06; точные API/options/media selectors/defaults и условные Core stages.
 Приняты43профиля из43 source inventory; это не приёмка всего r01/M0.32. M0 30/65; родители43/58/92; матрица968/1/969.
