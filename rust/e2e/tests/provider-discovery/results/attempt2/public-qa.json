@@ -1,0 +1,66 @@
+{
+  "task": "M0.32.r02.provider-alibaba.credential-discovery",
+  "brief": "v1.3",
+  "attempt": "2/14",
+  "reviewMode": "public-contract consistency only; no source semantics independently asserted",
+  "requirements": {
+    "CD01": {
+      "verdict": "PASS_WITH_BOUNDARY",
+      "basis": "Public cases classify K01, K02 and K09 as source-derived, not runtime claims. The run does not test Config/catalog loading, default DASHSCOPE declaration or AI fallback execution. These semantics remain for source review."
+    },
+    "CD02": {
+      "verdict": "PASS",
+      "basis": "The single scoped fixture completed; cleanup.json records the scoped Effect Promise settled and the owned root removed. Test/config snapshots are preserved."
+    },
+    "CD03": {
+      "verdict": "PASS",
+      "basis": "All five actual observations match public N01-N05 expected values, including undefined sentinels and ordered connections."
+    },
+    "CD04": {
+      "verdict": "PASS_WITH_BOUNDARY",
+      "basis": "No saved-credential ordering, missing saved ID, or stored credential behavior is claimed. N phases use only manually registered Integration and synthetic environment values."
+    },
+    "CD05": {
+      "verdict": "PASS_WITH_BOUNDARY",
+      "basis": "No model credential injection, model selection, package loading, provider request, login/OAuth/refresh or authentication-error behavior is claimed. Missing credentials do not imply an auth error."
+    },
+    "CD06": {
+      "verdict": "PASS",
+      "basis": "One authorized Bun 1.4.2 command ran against the pinned baseline dependencies with --no-install in an explicit safe environment; exit 0, five observations, timeout false, owned root removed."
+    }
+  },
+  "publicNCardComparison": [
+    { "id": "N01", "phase": "a-absent", "verdict": "PASS", "actual": { "connections": [], "active": { "kind": "undefined" } } },
+    { "id": "N02", "phase": "a-present", "verdict": "PASS", "actual": { "connections": [{ "type": "env", "name": "CD_ALIBABA_A" }], "active": { "type": "env", "name": "CD_ALIBABA_A" }, "resolved": { "type": "key", "key": "ENV_A" } } },
+    { "id": "N03", "phase": "a-removed", "verdict": "PASS", "actual": { "kind": "undefined" } },
+    { "id": "N04", "phase": "names-empty", "verdict": "PASS", "actual": { "connections": [], "active": { "kind": "undefined" } } },
+    { "id": "N05", "phase": "names-b-a", "verdict": "PASS", "actual": { "connections": [{ "type": "env", "name": "CD_ALIBABA_B" }, { "type": "env", "name": "CD_ALIBABA_A" }], "active": { "type": "env", "name": "CD_ALIBABA_B" }, "resolved": { "type": "key", "key": "ENV_B" } }
+  ],
+  "K01_K11_boundary": "All K cards remain source-derived contracts with runtime_claim=false. This public QA checked applicability and bounded claims only; it did not inspect or validate source semantics. N01-N05 do not establish stored ordering, stored-key resolution, model API-key injection, AI fallback execution, model/request authentication, package applicability or Config/catalog ingestion.",
+  "actualCoverage": {
+    "runtime": ["N01", "N02", "N03", "N04", "N05"],
+    "sourceDerivedClaimValidation": [],
+    "outOfScope": ["Config/catalog ingestion", "saved credential ordering", "model selection", "provider request authentication", "login/OAuth/refresh", "package-dependent route execution"]
+  },
+  "linkAudit": {
+    "policy": "Existence and SHA-256 only; reference/source-map contents were not opened. Atomic plan was read only for the task row. No production targets were opened.",
+    "files": [
+      { "path": "specs/rust-m0r2-alibaba-credential-discovery-reference.md", "sha256": "b91067265b668dc847a31001c592413cdabe276646bf71cf5558f7ce35d9180a" },
+      { "path": "specs/evidence/rust-m0r2-alibaba-credential-discovery/sources1.json", "sha256": "c54bb1a04f8598b80cb9f0285f2623016e61f87991692ec2dc35da8654cde578" },
+      { "path": "specs/rust-m0r2-alibaba-credential-discovery-qualification.json", "sha256": "7dac6f424ed08624826e5396589d9c743c59572e3366159ebdc18d131e107cd3" },
+      { "path": "specs/rust-m0r1-auth-route-switch-v-qualification.json", "sha256": "156b3604a8fae4ab24943bc19e70cdf88b7d544ce8be3553b625dbb502abb6ee" },
+      { "path": "specs/evidence/rust-m0r2-alibaba-credential-discovery/diagnostic2.json", "sha256": "167d1606c78400705db4a2cdcc09ed915de1a19cb92660ecea2dd4b74ad31a3a" },
+      { "path": "specs/evidence/rust-m0r2-alibaba-credential-discovery/failure1.json", "sha256": "3d3cba23995a162dd9d907b61b09a54ba24d65fa9c68ad9f0622e895db34e15e" },
+      { "path": "specs/evidence/rust-m0r2-alibaba-credential-discovery/public-cases.json", "sha256": "47f301f4f3bf2a27faa6dfd49c6b6c4d07bc870c7b3cf25850bb8429f2fddb28" },
+      { "path": "rust/e2e/tests/provider-discovery/credential-discovery.test.ts", "sha256": "2d400abcc3e8d383c9ecdda1511797bfcddd5e9ce790f8f3deeff267c368499f" },
+      { "path": "rust/e2e/tests/provider-discovery/bunfig.toml", "sha256": "a17e459ba423910e820f19c874b4b42fb44fd2a12023f8dc6a78e5abe4b8c322" },
+      { "path": "rust/e2e/tests/provider-discovery/results/attempt2/observations.json", "sha256": "17606ca8328b866d2790f75b40507f5e399ac2a57fe368c1c3b4f67e1f9f23ea" },
+      { "path": "rust/e2e/tests/provider-discovery/results/attempt2/run.json", "sha256": "2522f1a67d23a3544a4b056775223a80b5e1d1936c28ea48b4e972d16dc73877" },
+      { "path": "rust/e2e/tests/provider-discovery/results/attempt2/cleanup.json", "sha256": "da42cbd896f39504b0daa0cad542f5b1a18d0a995719cdc23123f8712a467cf5" },
+      { "path": "rust/e2e/tests/provider-discovery/results/attempt2/stdout.txt", "sha256": "81bd4f052f9997eb07a104ab336721e04e31a995ef8c569dffcd4976370910a6" },
+      { "path": "rust/e2e/tests/provider-discovery/results/attempt2/stderr.txt", "sha256": "9e15522a5a5c3d06c58a7bf36837043a913b2c36a96022f0cf071bf574a1cb43" },
+      { "path": "rust/e2e/tests/provider-discovery/results/attempt2/credential-discovery.test.ts", "sha256": "2d400abcc3e8d383c9ecdda1511797bfcddd5e9ce790f8f3deeff267c368499f" },
+      { "path": "rust/e2e/tests/provider-discovery/results/attempt2/bunfig.toml", "sha256": "a17e459ba423910e820f19c874b4b42fb44fd2a12023f8dc6a78e5abe4b8c322" }
+    ]
+  }
+}
