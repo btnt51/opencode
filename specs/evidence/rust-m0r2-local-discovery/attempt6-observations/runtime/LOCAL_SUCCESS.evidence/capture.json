@@ -1,0 +1,112 @@
+[
+  {
+    "at": "2026-11-17T16:42:00.688Z",
+    "index": 0,
+    "method": "GET",
+    "path": "/lm/api/v1/models",
+    "query": "",
+    "headers": {
+      "accept": "application/json",
+      "accept-encoding": "gzip, deflate, br, zstd",
+      "b3": "4e51c0d136c81c3c5109e0f73865b53c-b4fd04f23b1c60ac-1-25dd9ad84814958e",
+      "connection": "keep-alive",
+      "host": "127.0.0.1:37363",
+      "traceparent": "00-4e51c0d136c81c3c5109e0f73865b53c-b4fd04f23b1c60ac-01",
+      "user-agent": "Bun/1.4.2"
+    },
+    "body": "",
+    "status": 200,
+    "responseHeaders": {
+      "content-type": "application/json"
+    },
+    "response": "{\"models\":[{\"type\":\"llm\",\"key\":\"local-lm-owned\",\"display_name\":\"Local LM\",\"loaded_instances\":[],\"max_context_length\":4096}]}"
+  },
+  {
+    "at": "2026-11-17T16:42:00.689Z",
+    "index": 1,
+    "method": "GET",
+    "path": "/ol/api/tags",
+    "query": "",
+    "headers": {
+      "accept": "application/json",
+      "accept-encoding": "gzip, deflate, br, zstd",
+      "b3": "36ff39ec9037fa8f402d9a36e717de16-b73e568022641ab3-1-9fa6c98ecea0f06c",
+      "connection": "keep-alive",
+      "host": "127.0.0.1:37363",
+      "traceparent": "00-36ff39ec9037fa8f402d9a36e717de16-b73e568022641ab3-01",
+      "user-agent": "Bun/1.4.2"
+    },
+    "body": "",
+    "status": 200,
+    "responseHeaders": {
+      "content-type": "application/json"
+    },
+    "response": "{\"models\":[{\"name\":\"local-ol-owned\",\"model\":\"local-ol-owned\",\"modified_at\":\"2026-01-01T00:00:00Z\",\"size\":1,\"digest\":\"owned-digest\",\"details\":{\"format\":\"gguf\",\"family\":\"owned\",\"parameter_size\":\"1B\",\"quantization_level\":\"Q4\"}}]}"
+  },
+  {
+    "at": "2026-11-17T16:42:00.742Z",
+    "index": 2,
+    "method": "POST",
+    "path": "/ol/api/show",
+    "query": "",
+    "headers": {
+      "accept": "application/json",
+      "accept-encoding": "gzip, deflate, br, zstd",
+      "b3": "36ff39ec9037fa8f402d9a36e717de16-3dee2c2209fefbe6-1-9fa6c98ecea0f06c",
+      "connection": "keep-alive",
+      "content-length": "26",
+      "content-type": "application/json",
+      "host": "127.0.0.1:37363",
+      "traceparent": "00-36ff39ec9037fa8f402d9a36e717de16-3dee2c2209fefbe6-01",
+      "user-agent": "Bun/1.4.2"
+    },
+    "body": "{\"model\":\"local-ol-owned\"}",
+    "status": 200,
+    "responseHeaders": {
+      "content-type": "application/json"
+    },
+    "response": "{\"capabilities\":[\"completion\"]}"
+  },
+  {
+    "at": "2026-11-17T16:42:00.743Z",
+    "index": 3,
+    "method": "GET",
+    "path": "/vl/health",
+    "query": "",
+    "headers": {
+      "accept": "application/json",
+      "accept-encoding": "gzip, deflate, br, zstd",
+      "b3": "a014b8369ff779062148026c04e87134-401fc7903a9f7684-1-84bbb941239790cc",
+      "connection": "keep-alive",
+      "host": "127.0.0.1:37363",
+      "traceparent": "00-a014b8369ff779062148026c04e87134-401fc7903a9f7684-01",
+      "user-agent": "Bun/1.4.2"
+    },
+    "body": "",
+    "status": 200,
+    "responseHeaders": {},
+    "response": ""
+  },
+  {
+    "at": "2026-11-17T16:42:00.772Z",
+    "index": 4,
+    "method": "GET",
+    "path": "/vl/v1/models",
+    "query": "",
+    "headers": {
+      "accept": "application/json",
+      "accept-encoding": "gzip, deflate, br, zstd",
+      "b3": "a014b8369ff779062148026c04e87134-df127808f332ba09-1-84bbb941239790cc",
+      "connection": "keep-alive",
+      "host": "127.0.0.1:37363",
+      "traceparent": "00-a014b8369ff779062148026c04e87134-df127808f332ba09-01",
+      "user-agent": "Bun/1.4.2"
+    },
+    "body": "",
+    "status": 200,
+    "responseHeaders": {
+      "content-type": "application/json"
+    },
+    "response": "{\"data\":[{\"id\":\"local-vl-owned\",\"owned_by\":\"vllm\",\"max_model_len\":4096}]}"
+  }
+]

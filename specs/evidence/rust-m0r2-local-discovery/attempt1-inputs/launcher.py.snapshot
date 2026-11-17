@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""Isolated operation wrapper for the LOCAL01–06 public test contract."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import uuid
+
+HERE = Path(__file__).resolve().parent
+EVIDENCE_BASE = Path("/tmp/opencode-local-discovery/story1-004/attempt1")
+NAMESPACE_NAMES = ("user", "mnt", "pid", "net")
+
+
+def persist(path: Path, value: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = json.dumps(value, sort_keys=True, indent=2) + "\n"
+    with path.open("x", encoding="utf-8") as stream:
+        stream.write(data)
+
+
+def input_hashes() -> dict[str, str]:
+    paths = [HERE / "runner.ts", HERE / "launcher.py", HERE / "test_cleanup.py", HERE / "package.json", HERE / "tsconfig.json"]
+    result = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+    for label, path in (("server-link", HERE / "node_modules/@opencode/server"), ("effect-link", HERE / "node_modules/effect"), ("bun-types-link", HERE / "node_modules/@types/bun")):
+        result[label] = hashlib.sha256(os.readlink(path).encode()).hexdigest()
+    return result
+
+
+def route_records(raw: list[dict[str, object]], family: str) -> list[dict[str, str]]:
+    rows = []
+    for item in raw:
+        destination = item.get("dst", "default")
+        device = item.get("dev")
+        if not isinstance(destination, str) or not isinstance(device, str):
+            rows.append({"malformed": json.dumps(item)})
+            continue
+        rows.append({"destination": destination, "device": device, "family": family})
+    return rows
+
+
+def route_ok(rows: list[dict[str, str]]) -> bool:
+    for row in rows:
+        if "malformed" in row or row.get("device") != "lo":
+            return False
+        destination = row.get("destination", "")
+        if destination in {"default", "0.0.0.0/0", "::/0"}:
+            return False
+        if row.get("family") == "inet" and not (destination.startswith("127.") or destination == "127.0.0.0/8"):
+            return False
+        if row.get("family") == "inet6" and destination != "::1/128":
+            return False
+    return True
+
+
+def link_address_ok(links: list[dict[str, object]], addresses4: list[dict[str, object]], addresses6: list[dict[str, object]]) -> bool:
+    up = [item for item in links if "UP" in item.get("flags", [])]
+    if len(up) != 1 or up[0].get("ifname") != "lo":
+        return False
+    seen4 = False
+    seen6 = False
+    for family, records in (("inet", addresses4), ("inet6", addresses6)):
+        for record in records:
+            if record.get("ifname") != "lo":
+                return False
+            for address in record.get("addr_info", []):
+                if not isinstance(address, dict):
+                    return False
+                local = address.get("local")
+                prefix = address.get("prefixlen")
+                allowed = (family == "inet" and isinstance(local, str) and local.startswith("127.") and prefix in range(8, 33)) or (family == "inet6" and local == "::1" and prefix == 128)
+                if not allowed:
+                    return False
+                seen4 = seen4 or family == "inet"
+                seen6 = seen6 or family == "inet6"
+    return seen4 and seen6
+
+
+def proof(evidence: Path) -> dict[str, object]:
+    commands = {
+        "links": ["ip", "-j", "link"],
+        "addresses4": ["ip", "-4", "-j", "address"],
+        "addresses6": ["ip", "-6", "-j", "address"],
+        "routes4": ["ip", "-4", "-j", "route"],
+        "routes6": ["ip", "-6", "-j", "route"],
+    }
+    output: dict[str, object] = {"at": time.time(), "pid": os.getpid(), "pid1": os.readlink("/proc/1/ns/pid")}
+    for name in NAMESPACE_NAMES:
+        output[f"ns_{name}"] = os.readlink(f"/proc/self/ns/{name}")
+    raw: dict[str, object] = {}
+    for name, command in commands.items():
+        result = subprocess.run(command, check=False, capture_output=True, text=True, timeout=5)
+        raw[name] = {"argv": command, "returncode": result.returncode, "stdout": result.stdout, "stderr": result.stderr}
+    output["raw"] = raw
+    persist(evidence / "namespace-route-raw.json", output)
+    if any(raw[name]["returncode"] != 0 for name in commands):  # type: ignore[index]
+        raise RuntimeError("namespace route proof command failed")
+    links = json.loads(raw["links"]["stdout"])  # type: ignore[index]
+    addresses4 = json.loads(raw["addresses4"]["stdout"])  # type: ignore[index]
+    addresses6 = json.loads(raw["addresses6"]["stdout"])  # type: ignore[index]
+    route4 = json.loads(raw["routes4"]["stdout"])  # type: ignore[index]
+    route6 = json.loads(raw["routes6"]["stdout"])  # type: ignore[index]
+    output["link_address_acceptance"] = isinstance(links, list) and isinstance(addresses4, list) and isinstance(addresses6, list) and link_address_ok(links, addresses4, addresses6)
+    if not output["link_address_acceptance"]:
+        raise RuntimeError("network namespace is not restricted to an UP loopback link and addresses")
+    output["route_acceptance"] = isinstance(route4, list) and isinstance(route6, list) and route_ok(route_records(route4, "inet") + route_records(route6, "inet6"))
+    if not output["route_acceptance"]:
+        raise RuntimeError("network namespace is not loopback-only")
+    for name in NAMESPACE_NAMES:
+        host_namespace = os.environ.get(f"DR_HOST_NS_{name.upper()}")
+        if not host_namespace or host_namespace == output[f"ns_{name}"]:
+            raise RuntimeError(f"{name} namespace is the host namespace")
+    if output["ns_pid"] != output["pid1"]:
+        raise RuntimeError("current PID namespace does not match private PID1")
+    return output
+
+
+def cleanup_root(root: Path, prior_error: str | None = None) -> dict[str, object]:
+    started = time.monotonic()
+    cleanup_error = prior_error
+    if root.exists():
+        try:
+            shutil.rmtree(root)
+        except Exception as error:  # preserve the first failure separately
+            cleanup_error = cleanup_error or f"{type(error).__name__}: {error}"
+    return {"root": str(root), "removed": not root.exists(), "elapsed_seconds": time.monotonic() - started, "cleanup_error": cleanup_error}
+
+
+def supervised_cleanup(root: Path) -> dict[str, object]:
+    remover = subprocess.Popen([sys.executable, str(HERE / "launcher.py"), "--remove-root", str(root)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    try:
+        stdout, stderr = remover.communicate(timeout=15)
+        report = json.loads(stdout) if stdout else {}
+        report["remover_pid"] = remover.pid
+        report["remover_exit"] = remover.returncode
+        report["remover_stderr"] = stderr
+        return report
+    except subprocess.TimeoutExpired:
+        os.killpg(remover.pid, signal.SIGKILL)
+        remover.communicate(timeout=5)
+        return {"root": str(root), "removed": not root.exists(), "cleanup_error": "independently supervised remover exceeded 15 seconds", "remover_pid": remover.pid, "remover_exit": remover.returncode}
+
+
+def run_case(evidence: Path, case: str, parent_deadline: float, remaining_cases: int) -> dict[str, object]:
+    root = Path(tempfile.mkdtemp(prefix=f"opencode-local-{case.lower()}-", dir="/tmp"))
+    started = time.monotonic()
+    child: subprocess.Popen[str] | None = None
+    operation_error: str | None = None
+    cleanup: dict[str, object] = {}
+    case_root = root / case
+    try:
+        case_root.mkdir()
+        for directory in ("config", "data", "cache", "state", "tmp", "home", "bin", "logs", "repos"):
+            (case_root / directory).mkdir()
+        clean_env = {
+            "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+            "OPENCODE_TEST_ROOT": str(root),
+            "XDG_DATA_HOME": str(case_root / "data"),
+            "XDG_CACHE_HOME": str(case_root / "cache"),
+            "XDG_STATE_HOME": str(case_root / "state"),
+            "XDG_CONFIG_HOME": str(case_root / "config"),
+            "TMPDIR": str(case_root / "tmp"),
+            "OPENCODE_TEST_HOME": str(case_root / "home"),
+        }
+        # The owned child creates the isolated directory tree before starting the server.
+        command = ["/home/btnt51/.bun/bin/bun", "run", str(HERE / "runner.ts"), case]
+        child = subprocess.Popen(command, cwd=HERE, env=clean_env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+        child_budget = min(120, max(1, (parent_deadline - time.monotonic() - 15 * remaining_cases) / remaining_cases))
+        child_deadline = time.monotonic() + child_budget
+        scope_deadline = None
+        lifecycle = case_root / "lifecycle.jsonl"
+        seen_markers = 0
+        while child.poll() is None:
+            if time.monotonic() >= child_deadline:
+                os.killpg(child.pid, signal.SIGKILL)
+                child.communicate(timeout=5)
+                raise TimeoutError("LOCAL child exceeded the 120 second bound")
+            if lifecycle.exists():
+                try:
+                    lines = lifecycle.read_text(encoding="utf-8").splitlines()
+                    for line in lines[seen_markers:]:
+                        event = json.loads(line)["event"]
+                        if event == "before-app-disposal":
+                            scope_deadline = time.monotonic() + 10
+                        if event == "after-app-disposal":
+                            scope_deadline = None
+                    seen_markers = len(lines)
+                except (OSError, ValueError, KeyError):
+                    pass
+            if scope_deadline is not None and time.monotonic() >= scope_deadline:
+                os.killpg(child.pid, signal.SIGKILL)
+                child.communicate(timeout=5)
+                raise TimeoutError("app scope teardown exceeded the independent 10 second bound")
+            time.sleep(0.05)
+        child.communicate(timeout=5)
+        if child.returncode:
+            raise RuntimeError(f"LOCAL child exited with status {child.returncode}")
+    except Exception as error:
+        operation_error = f"{type(error).__name__}: {error}"
+    finally:
+        if case_root.exists():
+            try:
+                shutil.copytree(case_root, evidence / f"{case}.evidence")
+            except Exception as error:
+                if operation_error is None:
+                    operation_error = f"evidence copy failed: {type(error).__name__}: {error}"
+        cleanup = supervised_cleanup(root)
+    result = {"case": case, "pid": child.pid if child else None, "elapsed_seconds": time.monotonic() - started, "operation_error": operation_error, "cleanup": cleanup}
+    persist(evidence / f"{case}.parent.json", result)
+    if operation_error:
+        raise RuntimeError(operation_error)
+    if not cleanup["removed"] or cleanup["cleanup_error"]:
+        raise RuntimeError("case root cleanup failed")
+    return result
+
+
+def check_setup_collision(evidence: Path) -> None:
+    root = Path(tempfile.mkdtemp(prefix="opencode-local-collision-", dir="/tmp"))
+    collision = root / "child"
+    collision.write_text("collision", encoding="utf-8")
+    children = 0
+    operation_error = None
+    try:
+        collision.mkdir()
+    except Exception as error:
+        operation_error = f"{type(error).__name__}: {error}"
+    cleanup = supervised_cleanup(root)
+    result = {"setup_error": operation_error, "target_children": children, "cleanup": cleanup, "evidence_outside_root": str(evidence)}
+    persist(evidence / "setup-collision.json", result)
+    if not operation_error or children or not cleanup["removed"]:
+        raise RuntimeError("setup collision regression failed")
+
+
+def check_route_cases() -> None:
+    accepted = [
+        {"destination": "127.0.0.0/8", "device": "lo", "family": "inet"},
+        {"destination": "127.0.0.1/32", "device": "lo", "family": "inet"},
+        {"destination": "127.255.255.255/32", "device": "lo", "family": "inet"},
+        {"destination": "::1/128", "device": "lo", "family": "inet6"},
+    ]
+    rejected = [
+        {"destination": "10.0.0.0/8", "device": "lo", "family": "inet"},
+        {"destination": "default", "device": "lo", "family": "inet"},
+        {"destination": "0.0.0.0/0", "device": "lo", "family": "inet"},
+        {"destination": "::/0", "device": "lo", "family": "inet6"},
+        {"destination": "ff00::/8", "device": "lo", "family": "inet6"},
+        {"malformed": "bad", "device": "lo", "family": "inet"},
+        {"destination": "::1/128", "device": "lo", "family": "inet"},
+        {"destination": "127.0.0.1/32", "device": "eth0", "family": "inet"},
+    ]
+    if not all(route_ok([row]) for row in accepted) or any(route_ok([row]) for row in rejected):
+        raise RuntimeError("finite route validation cases failed")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--check", action="store_true")
+    group.add_argument("--run", action="store_true")
+    parser.add_argument("--attempt1", action="store_const", const=1, dest="attempt")
+    parser.add_argument("--remove-root")
+    args = parser.parse_args()
+    if args.remove_root:
+        print(json.dumps(cleanup_root(Path(args.remove_root))))
+        return 0
+    if args.attempt != 1:
+        raise SystemExit("this launcher is reserved for attempt 1")
+    if args.check == args.run:
+        raise SystemExit("select exactly one of --check or --run")
+    if args.attempt != 1:
+        raise SystemExit("this launcher is reserved for attempt 1")
+    evidence = EVIDENCE_BASE / ("readiness" if args.check else "runtime")
+    evidence.mkdir(parents=True, exist_ok=True)
+    if args.check:
+        check_route_cases()
+        proof(evidence)
+        check_setup_collision(evidence)
+        persist(evidence / "input-hashes.json", input_hashes())
+        persist(evidence / "PASS.json", {"attempt": args.attempt, "completed_at": time.time(), "input_hashes": input_hashes()})
+        return 0
+    ready = EVIDENCE_BASE / "readiness"
+    recorded = json.loads((ready / "PASS.json").read_text(encoding="utf-8"))
+    current = input_hashes()
+    if recorded.get("attempt") != args.attempt or recorded.get("input_hashes") != current:
+        raise RuntimeError("readiness evidence is missing or does not cover current inputs")
+    persist(evidence / "runtime-claim.json", {"attempt": args.attempt, "claimed_at": time.time(), "input_hashes": current})
+    total_deadline = time.monotonic() + 510
+    proof(evidence)
+    cases = ("LOCAL_SUCCESS", "LOCAL_EMPTY", "LOCAL_HTTP_FAILURE", "LOCAL_DECODE_SHOW_FAILURE")
+    for index, case in enumerate(cases):
+        if time.monotonic() >= total_deadline:
+            raise TimeoutError("LOCAL parent operation exceeded the 510 second bound")
+        run_case(evidence, case, total_deadline, len(cases) - index)
+    if time.monotonic() > total_deadline:
+        raise TimeoutError("LOCAL parent operation exceeded the 510 second bound")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

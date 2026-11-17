@@ -1,0 +1,112 @@
+[
+  {
+    "at": "2026-11-17T16:42:30.161Z",
+    "index": 0,
+    "method": "GET",
+    "path": "/lm/api/v1/models",
+    "query": "",
+    "headers": {
+      "accept": "application/json",
+      "accept-encoding": "gzip, deflate, br, zstd",
+      "b3": "d35b2f3dda6f4c5726d154cf51ce2003-b6ab8f76665055ea-1-7f94da03295a29b0",
+      "connection": "keep-alive",
+      "host": "127.0.0.1:34345",
+      "traceparent": "00-d35b2f3dda6f4c5726d154cf51ce2003-b6ab8f76665055ea-01",
+      "user-agent": "Bun/1.4.2"
+    },
+    "body": "",
+    "status": 200,
+    "responseHeaders": {
+      "content-type": "application/json"
+    },
+    "response": "{\"models\":\"invalid\"}"
+  },
+  {
+    "at": "2026-11-17T16:42:30.162Z",
+    "index": 1,
+    "method": "GET",
+    "path": "/ol/api/tags",
+    "query": "",
+    "headers": {
+      "accept": "application/json",
+      "accept-encoding": "gzip, deflate, br, zstd",
+      "b3": "f60a2053d9ac42588b46ecc5eec542b3-c64219e45c8ee18e-1-3bf5548cba286e5c",
+      "connection": "keep-alive",
+      "host": "127.0.0.1:34345",
+      "traceparent": "00-f60a2053d9ac42588b46ecc5eec542b3-c64219e45c8ee18e-01",
+      "user-agent": "Bun/1.4.2"
+    },
+    "body": "",
+    "status": 200,
+    "responseHeaders": {
+      "content-type": "application/json"
+    },
+    "response": "{\"models\":[{\"name\":\"local-ol-owned\",\"model\":\"local-ol-owned\",\"modified_at\":\"2026-01-01T00:00:00Z\",\"size\":1,\"digest\":\"owned-digest\",\"details\":{\"format\":\"gguf\",\"family\":\"owned\",\"parameter_size\":\"1B\",\"quantization_level\":\"Q4\"}}]}"
+  },
+  {
+    "at": "2026-11-17T16:42:30.209Z",
+    "index": 2,
+    "method": "POST",
+    "path": "/ol/api/show",
+    "query": "",
+    "headers": {
+      "accept": "application/json",
+      "accept-encoding": "gzip, deflate, br, zstd",
+      "b3": "f60a2053d9ac42588b46ecc5eec542b3-b3e2fc5fbdb82676-1-3bf5548cba286e5c",
+      "connection": "keep-alive",
+      "content-length": "26",
+      "content-type": "application/json",
+      "host": "127.0.0.1:34345",
+      "traceparent": "00-f60a2053d9ac42588b46ecc5eec542b3-b3e2fc5fbdb82676-01",
+      "user-agent": "Bun/1.4.2"
+    },
+    "body": "{\"model\":\"local-ol-owned\"}",
+    "status": 500,
+    "responseHeaders": {
+      "content-type": "application/json"
+    },
+    "response": "owned show failure"
+  },
+  {
+    "at": "2026-11-17T16:42:30.210Z",
+    "index": 3,
+    "method": "GET",
+    "path": "/vl/health",
+    "query": "",
+    "headers": {
+      "accept": "application/json",
+      "accept-encoding": "gzip, deflate, br, zstd",
+      "b3": "395c3414c171939781ecd641f36e29bd-29a19a001e37cca6-1-f971649973dca053",
+      "connection": "keep-alive",
+      "host": "127.0.0.1:34345",
+      "traceparent": "00-395c3414c171939781ecd641f36e29bd-29a19a001e37cca6-01",
+      "user-agent": "Bun/1.4.2"
+    },
+    "body": "",
+    "status": 200,
+    "responseHeaders": {},
+    "response": ""
+  },
+  {
+    "at": "2026-11-17T16:42:30.239Z",
+    "index": 4,
+    "method": "GET",
+    "path": "/vl/v1/models",
+    "query": "",
+    "headers": {
+      "accept": "application/json",
+      "accept-encoding": "gzip, deflate, br, zstd",
+      "b3": "395c3414c171939781ecd641f36e29bd-d21266de40fbe268-1-f971649973dca053",
+      "connection": "keep-alive",
+      "host": "127.0.0.1:34345",
+      "traceparent": "00-395c3414c171939781ecd641f36e29bd-d21266de40fbe268-01",
+      "user-agent": "Bun/1.4.2"
+    },
+    "body": "",
+    "status": 200,
+    "responseHeaders": {
+      "content-type": "application/json"
+    },
+    "response": "{\"data\":\"invalid\"}"
+  }
+]

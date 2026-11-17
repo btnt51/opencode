@@ -1,0 +1,56 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from launcher import cleanup_root
+
+
+class CleanupContract(unittest.TestCase):
+    def test_removes_allocated_root_and_preserves_prior_cleanup_error(self):
+        with tempfile.TemporaryDirectory(prefix="local-discovery-cleanup-") as parent:
+            root = Path(parent) / "allocated"
+            root.mkdir()
+            (root / "fixture").write_text("temporary", encoding="utf-8")
+            prior_error = None
+            try:
+                (root / "missing").unlink()
+            except FileNotFoundError as error:
+                prior_error = f"{type(error).__name__}: {error}"
+
+            result = cleanup_root(root, prior_error)
+
+            self.assertTrue(result["allocated"])
+            self.assertTrue(result["removed"])
+            self.assertIn("FileNotFoundError", result["cleanup_error"])
+            self.assertFalse(root.exists())
+
+    def test_reports_unallocated_root_as_not_removed(self):
+        with tempfile.TemporaryDirectory(prefix="local-discovery-unallocated-") as parent:
+            root = Path(parent) / "never-allocated"
+
+            result = cleanup_root(root)
+
+            self.assertFalse(result["allocated"])
+            self.assertFalse(result["removed"])
+            self.assertIsNone(result["cleanup_error"])
+
+    def test_reports_allocated_root_that_remains_present(self):
+        with tempfile.TemporaryDirectory(prefix="local-discovery-remains-") as parent:
+            target = Path(parent) / "target"
+            target.write_text("temporary", encoding="utf-8")
+            root = Path(parent) / "allocated-link"
+            root.symlink_to(target)
+
+            try:
+                result = cleanup_root(root)
+
+                self.assertTrue(result["allocated"])
+                self.assertFalse(result["removed"])
+                self.assertTrue(root.is_symlink())
+                self.assertIsNotNone(result["cleanup_error"])
+            finally:
+                root.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    unittest.main()
