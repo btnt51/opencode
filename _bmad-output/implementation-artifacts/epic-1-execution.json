@@ -56,7 +56,70 @@
       "legacy_task_id": "M0.32.r03",
       "title": "Login/token/refresh по одному provider lifecycle.",
       "status": "in_progress",
-      "qualification": null
+      "qualification": null,
+      "leaf_inventory": "specs/evidence/rust-m0r3-shared-key-env/inventory-v1.json",
+      "leaves": [
+        {
+          "id": "M0.32.r03.shared-key-env",
+          "status": "accepted",
+          "qualification": "specs/rust-m0r3-shared-key-env-qualification.json",
+          "accepted_attempt": 1
+        },
+        {
+          "id": "M0.32.r03.provider-azure.azure-cli",
+          "status": "pending"
+        },
+        {
+          "id": "M0.32.r03.provider-digitalocean.browser",
+          "status": "pending"
+        },
+        {
+          "id": "M0.32.r03.provider-github-copilot.device",
+          "status": "pending"
+        },
+        {
+          "id": "M0.32.r03.provider-gitlab.pkce",
+          "status": "pending"
+        },
+        {
+          "id": "M0.32.r03.provider-opencode.device",
+          "status": "pending"
+        },
+        {
+          "id": "M0.32.r03.provider-openai.chatgpt-browser",
+          "status": "pending"
+        },
+        {
+          "id": "M0.32.r03.provider-openai.chatgpt-headless",
+          "status": "pending"
+        },
+        {
+          "id": "M0.32.r03.provider-poe.browser",
+          "status": "pending"
+        },
+        {
+          "id": "M0.32.r03.provider-snowflake-cortex.browser",
+          "status": "pending"
+        },
+        {
+          "id": "M0.32.r03.provider-xai.device",
+          "status": "pending"
+        },
+        {
+          "id": "M0.32.r03.provider-xai.browser-credential-migration",
+          "status": "pending"
+        },
+        {
+          "id": "M0.32.r03.native-vertex.adc-renewal",
+          "status": "pending"
+        },
+        {
+          "id": "M0.32.r03.native-bedrock.credential-rotation",
+          "status": "pending"
+        }
+      ],
+      "completed_leaves": 1,
+      "total_leaves": 14
     },
     {
       "id": "1-007",
@@ -1239,18 +1302,19 @@
   "total": 174,
   "current_story": "1-006",
   "constraints": "14attempts per inherited logical task; one atomic outcome at a time; dependencies not bypassed; unavailable mandatory proof is not acceptance.",
-  "updated_at": "2026-11-17T19:32:28.243816+00:00",
+  "updated_at": "2026-11-17T19:58:37.074042+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
-  "next_atomic": "M0.32.r03.shared-key-env",
-  "next_atomic_reason": "r02 aggregate accepted; settle and execute provider lifecycle leaves without blanket cloud-completion requirements",
+  "next_atomic": "M0.32.r03.provider-opencode.device",
+  "next_atomic_reason": "Owned Console refresh wire/persistence N is the distinct missing shared lifecycle effect; other providers reuse source/shared evidence where sufficient",
   "current_atomic": null,
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
-    "accepted_attempt": 2
+    "accepted_attempt": 2,
+    "commit": "318359739375bbf15b4e1f533231d4a31000b7f7"
   }
 }

@@ -1,0 +1,18 @@
+import datetime,hashlib,json,os,signal,subprocess,time
+from pathlib import Path
+repo=Path('/home/btnt51/ai/opencode');base=repo/'specs/evidence/rust-m0r3-shared-key-env';argv=['bun','run','check'];start=datetime.datetime.now(datetime.timezone.utc).isoformat();clock=time.monotonic();timed=False
+with (base/'canonical-check1.stdout').open('x') as out,(base/'canonical-check1.stderr').open('x') as err:
+ p=subprocess.Popen(argv,cwd=repo,env=dict(os.environ,PATH='/home/btnt51/.bun/bin:'+os.environ.get('PATH','')),stdout=out,stderr=err,start_new_session=True)
+ try:p.wait(timeout=180)
+ except subprocess.TimeoutExpired:
+  timed=True
+  try:os.killpg(p.pid,signal.SIGTERM)
+  except ProcessLookupError:pass
+  try:p.wait(timeout=2)
+  except subprocess.TimeoutExpired:
+   try:os.killpg(p.pid,signal.SIGKILL)
+   except ProcessLookupError:pass
+   p.wait(timeout=3)
+code=124 if timed else p.returncode;names=['inventory-v1.json','accepted-profile-projection1.json','accepted-core-projection1.json','accepted-authority-projection1.json'];record={'task':'M0.32.r03.shared-key-env','attempt':1,'stage':'canonical-static-check','argv':argv,'cwd':str(repo),'startedAt':start,'completedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'elapsed_seconds':round(time.monotonic()-clock,3),'exitCode':p.returncode if p.returncode>=0 else None,'exitSignal':-p.returncode if p.returncode<0 else None,'timedOut':timed,'verdict':'PASS' if code==0 else 'FAIL','static_only':True,'new_Original_runs':0,'new_runtime_tests':0,'inputHashes':{name:hashlib.sha256((base/name).read_bytes()).hexdigest() for name in names},'stdout':(base/'canonical-check1.stdout').read_text(),'stderr':(base/'canonical-check1.stderr').read_text()}
+with (base/'canonical-check1.json').open('x') as f:json.dump(record,f,indent=2)
+print(json.dumps({k:v for k,v in record.items() if k not in ('stdout','stderr','inputHashes')}));raise SystemExit(code)

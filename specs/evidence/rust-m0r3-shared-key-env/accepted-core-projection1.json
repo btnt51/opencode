@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "sourceAuthorities": [
+    {
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+    },
+    {
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a"
+    },
+    {
+      "path": "specs/rust-m0r2-alibaba-credential-discovery-qualification.json",
+      "sha256": "8df0f9286eb95c82d0abbc7c45cde6a2ec303a98373c5e57f7925fe32c010615"
+    },
+    {
+      "path": "specs/rust-m0r2-credential-discovery-reconciliation-qualification.json",
+      "sha256": "dc750b90d3519d4f731297fc911361596dcbf6ca64a083b33fecfd6c2b1058be"
+    }
+  ],
+  "expectedCoreReuse": [
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "K01",
+      "kind": "N",
+      "scope": "Auth-v1.5 accepted bounded runtime case: K01 | PTY L(G,key), key A; label Owned Auth; generic owned integration only, no real-provider OAuth completion."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "K02",
+      "kind": "N",
+      "scope": "Auth-v1.5 accepted bounded runtime case: K02 | two PTY L(G,key), keys A then B; labels Owned Auth/Owned Auth 2,newest first; generic owned integration only, no real-provider OAuth completion."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "K03",
+      "kind": "N",
+      "scope": "Auth-v1.5 accepted bounded runtime case: K03 | key label Owned key; PTY method oWnEd KeY; key A at Owned key prompt; generic owned integration only, no real-provider OAuth completion."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "K04",
+      "kind": "N",
+      "scope": "Auth-v1.5 accepted bounded runtime case: K04 | PTY key,Q at input;130,Cancelled,no account; generic owned integration only, no real-provider OAuth completion."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "K05",
+      "kind": "N",
+      "scope": "Auth-v1.5 accepted bounded runtime case: K05 | PTY key,empty input,Required,then key A; one account; generic owned integration only, no real-provider OAuth completion."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "I07",
+      "kind": "N",
+      "scope": "Auth-v1.5 accepted bounded runtime case: I07 | no separate service; auth login owned-auth --method command --standalone then auth list --standalone --format json; persisted account,both0; generic owned integration only, no real-provider OAuth completion."
+    },
+    {
+      "authorityID": "ALIBABA_CD",
+      "caseID": "N01",
+      "kind": "N",
+      "scope": "Exact accepted synthetic registered-Integration environment phase; not native fallback or OAuth completion."
+    },
+    {
+      "authorityID": "ALIBABA_CD",
+      "caseID": "N02",
+      "kind": "N",
+      "scope": "Exact accepted synthetic registered-Integration environment phase; not native fallback or OAuth completion."
+    },
+    {
+      "authorityID": "ALIBABA_CD",
+      "caseID": "N03",
+      "kind": "N",
+      "scope": "Exact accepted synthetic registered-Integration environment phase; not native fallback or OAuth completion."
+    },
+    {
+      "authorityID": "ALIBABA_CD",
+      "caseID": "N04",
+      "kind": "N",
+      "scope": "Exact accepted synthetic registered-Integration environment phase; not native fallback or OAuth completion."
+    },
+    {
+      "authorityID": "ALIBABA_CD",
+      "caseID": "N05",
+      "kind": "N",
+      "scope": "Exact accepted synthetic registered-Integration environment phase; not native fallback or OAuth completion."
+    }
+  ],
+  "coreLookupKind": "K",
+  "limits": "I07 is command-method standalone persistence; Alibaba N01–05 are registered Integration only; no provider OAuth completion or native/Core equivalence."
+}
