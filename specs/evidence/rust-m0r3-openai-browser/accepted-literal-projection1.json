@@ -1,0 +1,80 @@
+{
+  "task": "M0.32.r03.provider-openai.chatgpt-browser",
+  "originAuthority": {
+    "id": "EXTERNAL",
+    "path": "specs/rust-m0r2-external-initial-qualification.json",
+    "sha256": "ad3cd45ba1c8dfdf26046c068dab499908e639d4cd635fa6f44c329274119376",
+    "accepted": true,
+    "scope": "Accepted8/runtime7 literal OpenAI browser begin/404/cancel/refusal/cleanup only; no grant/refresh."
+  },
+  "acceptanceAttempt": 8,
+  "runtimeAttempt": 7,
+  "observation": {
+    "id": "AUTH_OPENAI",
+    "scope": "literal current Linux arm64/Bun1.4.2 application construction; OAuth begin/cancel only",
+    "outcome": "Success",
+    "scope_close_ms": 221.0,
+    "child_exit_code": 0,
+    "child_reaped": true,
+    "root_removed": true,
+    "record": {
+      "path": "specs/evidence/rust-m0r2-external-initial/attempt7-observations/runtime/AUTH_OPENAI.external.json",
+      "sha256": "cabe8e1ecef434ad630e26e4a620945706803577d8458e624eaef3d9561d3040"
+    },
+    "result": {
+      "path": "specs/evidence/rust-m0r2-external-initial/attempt7-observations/runtime/AUTH_OPENAI.evidence/result.json",
+      "sha256": "12091d179543c97599b0c7956b50528a2330433fc74a763922ba3f3f4db96e98"
+    },
+    "parent": {
+      "path": "specs/evidence/rust-m0r2-external-initial/attempt7-observations/runtime/AUTH_OPENAI.parent.json",
+      "sha256": "6f2bb2585d2b2f426c82fab6f59bdd71f6b0c72e88f7f44cefe6ccea8feffa13"
+    },
+    "callback_endpoint": {
+      "address": "::1",
+      "family": 6,
+      "port": 1455
+    }
+  },
+  "publicOutcome": {
+    "_tag": "Success",
+    "attemptID": "con_1ead1b4af001Ul4DvfHFzr1tL4",
+    "mode": "auto",
+    "authorizationURL": "https://auth.openai.com/oauth/authorize?response_type=code&client_id=app_EMoamEEZ73f0CkXaXp7hrann&redirect_uri=http%3A%2F%2Flocalhost%3A1455%2Fauth%2Fcallback&scope=openid+profile+email+offline_access&code_challenge=KD6hCtORUgRSjk9fG_kMk2_lkjfODo7o5flL2vgSN-k&code_challenge_method=S256&id_token_add_organizations=true&codex_cli_simplified_flow=true&state=QXuhn969bGgcvB74qVYFhNTGIZkAXpI1fSvaZxKnhXo&originator=opencode",
+    "redirectURI": "http://localhost:1455/auth/callback"
+  },
+  "publicCallback": {
+    "name": "oauth-callback",
+    "port": 1455,
+    "redirectURI": "http://localhost:1455/auth/callback",
+    "probe404": {
+      "startedAt": "2026-11-17T18:42:54.282Z",
+      "observedAt": "2026-11-17T18:42:54.331Z",
+      "status": 404,
+      "endpoint": {
+        "address": "::1",
+        "family": 6,
+        "port": 1455
+      }
+    },
+    "cancelStartedAt": "2026-11-17T18:42:54.332Z",
+    "cancelledAt": "2026-11-17T18:42:54.334Z",
+    "refusal": {
+      "startedAt": "2026-11-17T18:42:54.335Z",
+      "observedAt": "2026-11-17T18:42:54.340Z",
+      "endpoint": {
+        "address": "::1",
+        "family": 6,
+        "port": 1455
+      },
+      "code": "ECONNREFUSED",
+      "error": null
+    }
+  },
+  "originalErrors": {
+    "operationError": null,
+    "cleanupError": null,
+    "cleanupErrors": []
+  },
+  "scope": "Literal owned begin/404/cancel/refusal/cleanup on Linux arm64/Bun1.4.2, no OpenAI grant/refresh/fallback-port/cloud completion.",
+  "newOriginalRuns": 0
+}
