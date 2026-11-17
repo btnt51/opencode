@@ -1,0 +1,39 @@
+{
+  "task": "M0.32.r03.provider-xai.device",
+  "namespace": "XAI",
+  "existing": true,
+  "nativeProfileID": "provider:XAI",
+  "originReference": {
+    "path": "specs/evidence/rust-m0r2-xai-zai-config/reference3.json",
+    "sha256": "078be68e695343d91063b0dc4b6a4d7241ff88b3eb9e24e9c992220cb981ea22"
+  },
+  "pointers": {
+    "auth": "/profiles/0/auth",
+    "Core": "/profiles/0/Core"
+  },
+  "auth": {
+    "fallbacks": [
+      "XAI_API_KEY"
+    ],
+    "semantics": "shared.auth_common",
+    "construction_timing": "both LLM routes during configure, media per selector"
+  },
+  "Core": {
+    "global_alias": {
+      "@ai-sdk/xai": "@opencode/ai/providers/xai"
+    },
+    "built_in_loader": true,
+    "generic_chain": "shared.conditional_Core; filtering/loading/key-auth predicate separate",
+    "plugin_configuration_card": {
+      "condition": "provider registry has ID xai, independent of native facade configure",
+      "input_transport_absent": "websocket",
+      "input_transport_http": "http retained",
+      "input_transport_websocket": "websocket retained",
+      "rule": "existing transport ?? websocket via settings merge"
+    },
+    "limits": "native facade does not inject Core transport policy; actual WebSocket connection, OAuth browser\u2192device credential migration, method registration effects and login/refresh/logout remain unqualified"
+  },
+  "defaultManagedOAuth": "source_not_applicable",
+  "callerAuthOwnership": "Native explicit/custom auth and key fallback are caller-owned; separate from managed Core device OAuth.",
+  "scope": "Accepted source configuration views only; Core device OAuth and native caller-auth distinct, no new native runtime or browser-migration acceptance."
+}

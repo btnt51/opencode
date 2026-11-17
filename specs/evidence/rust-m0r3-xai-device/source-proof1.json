@@ -1,0 +1,156 @@
+{
+  "task": "M0.32.r03.provider-xai.device",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "verdict": "PASS",
+  "sources": [
+    {
+      "id": "XAI",
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/xai.ts",
+      "sha256": "bf339489b1779abfb2671343f17317d78b5b43f04e52b2b0130e71146faf994d",
+      "symbol": "constants10\u201316/schemas18\u201338/device40\u201374/refresh109\u2013124/poll126\u2013170/request173\u2013181/decode190\u2013192/credential194\u2013212/expiry214\u2013225/headers228\u2013234/positiveSeconds237\u2013240"
+    },
+    {
+      "id": "CORE",
+      "path": "rust/target/v2-baseline/packages/core/src/integration.ts",
+      "sha256": "f89817cd8ecf67cbb3b53ae4b84f979b03c1f8f70f0d56ba55ecd1729fac01f0",
+      "symbol": "attemptcreation/expiry/resolve683\u2013700"
+    }
+  ],
+  "claims": [
+    {
+      "id": "XDK01",
+      "kind": "K",
+      "statement": "Core xai/device, label SuperGrok Subscription. Issuer https://auth.x.ai/oauth2, clientID b1a00492-073a-47ea-816f-4c329264a828. Native XAI separate; browser\u2192device stored-credential migration not accepted here.",
+      "sourceIDs": [
+        "XAI"
+      ]
+    },
+    {
+      "id": "XDK02",
+      "kind": "K",
+      "statement": "POST <issuer>/device/code, form Content-Type, JSON Accept/application UA, client_id=<fixedID>,scope=openid profile email offline_access grok-cli:access api:access, referrer=opencode. Device schema strings device_code/user_code/verification_uri, optional string verification_uri_complete and numeric expires_in/interval.",
+      "sourceIDs": [
+        "XAI"
+      ]
+    },
+    {
+      "id": "XDK03",
+      "kind": "K",
+      "statement": "Mode auto, URL=verification_uri_complete??verification_uri, empty/nullish semantics preserved. Instructions Open <verification_uri> on any device and enter code: <user_code>. No extra verification-URL scheme validation declared.",
+      "sourceIDs": [
+        "XAI"
+      ]
+    },
+    {
+      "id": "XDK04",
+      "kind": "K",
+      "statement": "positiveSeconds uses finite numeric>0, else supplied fallback. Positive device expires_in gives expiresAt=authorization-created-time+lifetime*1000; absent/nonpositive omits expiresAt, leaves shared Core default attempt lifetime.",
+      "sourceIDs": [
+        "XAI",
+        "CORE"
+      ]
+    },
+    {
+      "id": "XDK05",
+      "kind": "K",
+      "statement": "Poll deadline=poll-start+positiveSeconds(device.expires_in,300)*1000. Before each request now>=deadline fails xAI device authorization timed out. Loop-boundary check, not fixed in-flight request timeout.",
+      "sourceIDs": [
+        "XAI"
+      ]
+    },
+    {
+      "id": "XDK06",
+      "kind": "K",
+      "statement": "First poll immediate. POST <issuer>/token same headers, grant_type=urn:ietf:params:oauth:grant-type:device_code,client_id=<fixedID>,device_code=<code>. Initial interval=max(positiveSeconds(device.interval,5)*1000,1000)ms.",
+      "sourceIDs": [
+        "XAI"
+      ]
+    },
+    {
+      "id": "XDK07",
+      "kind": "K",
+      "statement": "Successful HTTP polling decodes token schema. Non-success parses optional string error/error_description. authorization_pending sleeps interval+3000ms, keeps interval. slow_down increases interval5000ms and sleeps newinterval+3000ms, retaining increased interval. access_denied/authorization_denied: xAI device authorization was denied. expired_token: xAI device code expired - please re-run login. Other: xAI device token exchange failed (<status>), plus : <detail> if nullish-selected error_description/error truthy. HTTP200error body is not non-success polling branch.",
+      "sourceIDs": [
+        "XAI"
+      ]
+    },
+    {
+      "id": "XDK08",
+      "kind": "K",
+      "statement": "Device-init/refresh non-success xAI request failed (<status>), plus : <response text> if nonempty. Success JSON/schema decoded. No additional fixed invalid-response string.",
+      "sourceIDs": [
+        "XAI"
+      ]
+    },
+    {
+      "id": "XDK09",
+      "kind": "K",
+      "statement": "Token string access_token, optional string refresh_token/numeric expires_in. Refresh token uses nullish previous fallback; falsy selected value fails xAI token response is missing refresh_token. Refresh omission may reuse old token, explicit empty string fails; initial no previous fallback.",
+      "sourceIDs": [
+        "XAI"
+      ]
+    },
+    {
+      "id": "XDK10",
+      "kind": "K",
+      "statement": "OAuth/device access/selectedrefresh/calculatedexpiry; initial metadata absent, refresh preserves old metadata. Truthy expires_in: now+positiveSeconds(expires_in,3600)*1000. Else decode access-token middle-segment base64url JSON, truthy numeric exp*1000; absent/unusable/falsy exp defaults now+3600000ms. No signature verification/positive JWT expiry validation/general lifetime clamp established.",
+      "sourceIDs": [
+        "XAI"
+      ]
+    },
+    {
+      "id": "XDK11",
+      "kind": "K",
+      "statement": "Refresh POST <issuer>/token same headers, grant_type=refresh_token, refresh_token=<stored>,client_id=<fixedID>. Device methodID, selected refresh fallback, metadata retained. Core reuses OAuth strictly >now+300000ms; otherwise success persisted, failure retains previous stored value.",
+      "sourceIDs": [
+        "XAI",
+        "CORE"
+      ]
+    },
+    {
+      "id": "XDK12",
+      "kind": "K",
+      "statement": "Shared attempt expiry distinct from provider poll deadline. Auth O03 generic attempt-expiry N, not literal XAI deadline. Requests get cancellation signals; literal XAI init/poll/expiry/refresh unobserved. Browsermigration/transport/WebSocket/model separate.",
+      "sourceIDs": [
+        "XAI",
+        "CORE"
+      ]
+    }
+  ],
+  "publicContract": {
+    "path": "specs/rust-m0r3-xai-device-public-contract-v1.md",
+    "sha256": "aabf4d9421cee4cfa3c7794290d0dcff044828ba47604a4aadb4f4c83b18b249"
+  },
+  "acceptedProjections": [
+    {
+      "path": "specs/evidence/rust-m0r3-xai-device/accepted-shared-projection1.json",
+      "sha256": "666421a21c918b43214e1377282e3420ffcbfdf7fb6de13a6849dac65c9c818f"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-xai-device/accepted-native-projection1.json",
+      "sha256": "868870ee39cf04b1112159d0119adcfe7e639c1c4810e9fa28ec4c1280986023"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-xai-device/accepted-roster-ids1.json",
+      "sha256": "933287a2cd1c2a4ede6b587c087822f559a6442ed4850a669de1dc72207d5466"
+    }
+  ],
+  "nativeAuthority": {
+    "reference": {
+      "path": "specs/evidence/rust-m0r2-xai-zai-config/reference3.json",
+      "sha256": "078be68e695343d91063b0dc4b6a4d7241ff88b3eb9e24e9c992220cb981ea22"
+    },
+    "inventory": {
+      "path": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+      "sha256": "36b4af8efd5ed4173decff10481f4c498be31e5f98f9d3d51e53439b1404aadb"
+    },
+    "rowIndex": 40,
+    "field": "inventory_id",
+    "id": "provider:XAI"
+  },
+  "decision": "Deterministic device K plus generic Auth/owned Console N suffice bounded source_composed qualification; no named remaining unknown/contradiction needs new Original. No EXTERNAL XAI literal case or browser migration acceptance inferred.",
+  "browserMigrationAccepted": false,
+  "newOriginalRuns": 0,
+  "checkedAt": "2026-11-17T23:15:11.809329+00:00"
+}

@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.32.r03.provider-xai.device",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "classification": "source_composed",
+  "literalXAIDeviceObserved": false,
+  "literalXAIRefreshObserved": false,
+  "browserMigrationAccepted": false,
+  "primaryIntegrationRefresh": "source_defined",
+  "authorities": [
+    {
+      "id": "AUTH_V15",
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+      "accepted": true,
+      "scope": "Generic synthetic OAuth/command persistence/failure/cancel only."
+    },
+    {
+      "id": "AUTH_CONTRACT",
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a",
+      "accepted": true,
+      "scope": "Public descriptions bound by accepted Authv15."
+    },
+    {
+      "id": "CONSOLE_QUAL7",
+      "path": "specs/rust-m0r3-opencode-device-qualification.json",
+      "sha256": "d4b94ba1e5196776ec31ed317612e8b22f82f45e42b8c40abd63dd74be088eb3",
+      "accepted": true,
+      "scope": "OwnedConsole/sharedCore refresh replacement/failure-retention N, actualorigins4/5."
+    },
+    {
+      "id": "SHARED_QUAL",
+      "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+      "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+      "accepted": true,
+      "scope": "Frozen43native applicability and14family roster, distinct from Core."
+    }
+  ],
+  "facts": [
+    {
+      "id": "XDK01",
+      "kind": "K",
+      "statement": "Core xai/device, label SuperGrok Subscription. Issuer https://auth.x.ai/oauth2, clientID b1a00492-073a-47ea-816f-4c329264a828. Native XAI separate; browser\u2192device stored-credential migration not accepted here.",
+      "referenceIDs": [
+        "source-proof1:XDK01"
+      ]
+    },
+    {
+      "id": "XDK02",
+      "kind": "K",
+      "statement": "POST <issuer>/device/code, form Content-Type, JSON Accept/application UA, client_id=<fixedID>,scope=openid profile email offline_access grok-cli:access api:access, referrer=opencode. Device schema strings device_code/user_code/verification_uri, optional string verification_uri_complete and numeric expires_in/interval.",
+      "referenceIDs": [
+        "source-proof1:XDK02"
+      ]
+    },
+    {
+      "id": "XDK03",
+      "kind": "K",
+      "statement": "Mode auto, URL=verification_uri_complete??verification_uri, empty/nullish semantics preserved. Instructions Open <verification_uri> on any device and enter code: <user_code>. No extra verification-URL scheme validation declared.",
+      "referenceIDs": [
+        "source-proof1:XDK03"
+      ]
+    },
+    {
+      "id": "XDK04",
+      "kind": "K",
+      "statement": "positiveSeconds uses finite numeric>0, else supplied fallback. Positive device expires_in gives expiresAt=authorization-created-time+lifetime*1000; absent/nonpositive omits expiresAt, leaves shared Core default attempt lifetime.",
+      "referenceIDs": [
+        "source-proof1:XDK04"
+      ]
+    },
+    {
+      "id": "XDK05",
+      "kind": "K",
+      "statement": "Poll deadline=poll-start+positiveSeconds(device.expires_in,300)*1000. Before each request now>=deadline fails xAI device authorization timed out. Loop-boundary check, not fixed in-flight request timeout.",
+      "referenceIDs": [
+        "source-proof1:XDK05"
+      ]
+    },
+    {
+      "id": "XDK06",
+      "kind": "K",
+      "statement": "First poll immediate. POST <issuer>/token same headers, grant_type=urn:ietf:params:oauth:grant-type:device_code,client_id=<fixedID>,device_code=<code>. Initial interval=max(positiveSeconds(device.interval,5)*1000,1000)ms.",
+      "referenceIDs": [
+        "source-proof1:XDK06"
+      ]
+    },
+    {
+      "id": "XDK07",
+      "kind": "K",
+      "statement": "Successful HTTP polling decodes token schema. Non-success parses optional string error/error_description. authorization_pending sleeps interval+3000ms, keeps interval. slow_down increases interval5000ms and sleeps newinterval+3000ms, retaining increased interval. access_denied/authorization_denied: xAI device authorization was denied. expired_token: xAI device code expired - please re-run login. Other: xAI device token exchange failed (<status>), plus : <detail> if nullish-selected error_description/error truthy. HTTP200error body is not non-success polling branch.",
+      "referenceIDs": [
+        "source-proof1:XDK07"
+      ]
+    },
+    {
+      "id": "XDK08",
+      "kind": "K",
+      "statement": "Device-init/refresh non-success xAI request failed (<status>), plus : <response text> if nonempty. Success JSON/schema decoded. No additional fixed invalid-response string.",
+      "referenceIDs": [
+        "source-proof1:XDK08"
+      ]
+    },
+    {
+      "id": "XDK09",
+      "kind": "K",
+      "statement": "Token string access_token, optional string refresh_token/numeric expires_in. Refresh token uses nullish previous fallback; falsy selected value fails xAI token response is missing refresh_token. Refresh omission may reuse old token, explicit empty string fails; initial no previous fallback.",
+      "referenceIDs": [
+        "source-proof1:XDK09"
+      ]
+    },
+    {
+      "id": "XDK10",
+      "kind": "K",
+      "statement": "OAuth/device access/selectedrefresh/calculatedexpiry; initial metadata absent, refresh preserves old metadata. Truthy expires_in: now+positiveSeconds(expires_in,3600)*1000. Else decode access-token middle-segment base64url JSON, truthy numeric exp*1000; absent/unusable/falsy exp defaults now+3600000ms. No signature verification/positive JWT expiry validation/general lifetime clamp established.",
+      "referenceIDs": [
+        "source-proof1:XDK10"
+      ]
+    },
+    {
+      "id": "XDK11",
+      "kind": "K",
+      "statement": "Refresh POST <issuer>/token same headers, grant_type=refresh_token, refresh_token=<stored>,client_id=<fixedID>. Device methodID, selected refresh fallback, metadata retained. Core reuses OAuth strictly >now+300000ms; otherwise success persisted, failure retains previous stored value.",
+      "referenceIDs": [
+        "source-proof1:XDK11"
+      ]
+    },
+    {
+      "id": "XDK12",
+      "kind": "K",
+      "statement": "Shared attempt expiry distinct from provider poll deadline. Auth O03 generic attempt-expiry N, not literal XAI deadline. Requests get cancellation signals; literal XAI init/poll/expiry/refresh unobserved. Browsermigration/transport/WebSocket/model separate.",
+      "referenceIDs": [
+        "source-proof1:XDK12"
+      ]
+    }
+  ],
+  "sourceProofRef": {
+    "path": "specs/evidence/rust-m0r3-xai-device/source-proof1.json",
+    "sha256": "1f0761071f5d84929cdd5b615d6d5d0a4347b377bed8b64b3e35dbcc546eb2a5"
+  },
+  "sourceProofAccess": "Private provenance bytehash-only for public QA; independently reviewed.",
+  "reuse": [
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O01",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 offline capture",
+      "scope": "Generic automatic OAuth completion/persistence, not literal XAI device.",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/58"
+      },
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-xai-device/accepted-shared-projection1.json",
+        "sha256": "666421a21c918b43214e1377282e3420ffcbfdf7fb6de13a6849dac65c9c818f"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O02",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 offline capture",
+      "scope": "Generic callback rejection leaves no account, not literal XAI polling failure.",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/59"
+      },
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-xai-device/accepted-shared-projection1.json",
+        "sha256": "666421a21c918b43214e1377282e3420ffcbfdf7fb6de13a6849dac65c9c818f"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O03",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 offline capture",
+      "scope": "Generic authorization-attempt expiry, not stored-token renewal or literal headless timing.",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/60"
+      },
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-xai-device/accepted-shared-projection1.json",
+        "sha256": "666421a21c918b43214e1377282e3420ffcbfdf7fb6de13a6849dac65c9c818f"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O04",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 offline capture",
+      "scope": "Generic pending authorization cancellation, not literal XAI request cancellation.",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/61"
+      },
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-xai-device/accepted-shared-projection1.json",
+        "sha256": "666421a21c918b43214e1377282e3420ffcbfdf7fb6de13a6849dac65c9c818f"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O05",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 offline capture",
+      "scope": "Generic code-mode OAuth completion/persistence, not literal XAI device.",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/62"
+      },
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-xai-device/accepted-shared-projection1.json",
+        "sha256": "666421a21c918b43214e1377282e3420ffcbfdf7fb6de13a6849dac65c9c818f"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "I07",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 offline capture",
+      "scope": "Generic command-method credential cross-invocation persistence, not XAI OAuth restart.",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/81"
+      },
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-xai-device/accepted-shared-projection1.json",
+        "sha256": "666421a21c918b43214e1377282e3420ffcbfdf7fb6de13a6849dac65c9c818f"
+      }
+    },
+    {
+      "authorityID": "CONSOLE_QUAL7",
+      "caseID": "OC01",
+      "kind": "N",
+      "acceptanceAttempt": 7,
+      "runtimeAttempt": 4,
+      "scope": "Owned Console/shared Core successful refresh replacement persistence only. Not literal XAI device initiation/poll/exchange/refresh.",
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-xai-device/accepted-shared-projection1.json",
+        "sha256": "666421a21c918b43214e1377282e3420ffcbfdf7fb6de13a6849dac65c9c818f"
+      }
+    },
+    {
+      "authorityID": "CONSOLE_QUAL7",
+      "caseID": "OC05",
+      "kind": "N",
+      "acceptanceAttempt": 7,
+      "runtimeAttempt": 5,
+      "scope": "Owned Console/shared Core failed refresh retains exact stored expired credential only. Not literal XAI device initiation/poll/exchange/refresh.",
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-xai-device/accepted-shared-projection1.json",
+        "sha256": "666421a21c918b43214e1377282e3420ffcbfdf7fb6de13a6849dac65c9c818f"
+      }
+    }
+  ],
+  "acceptedSharedProjection": {
+    "path": "specs/evidence/rust-m0r3-xai-device/accepted-shared-projection1.json",
+    "sha256": "666421a21c918b43214e1377282e3420ffcbfdf7fb6de13a6849dac65c9c818f"
+  },
+  "acceptedNativeProjection": {
+    "path": "specs/evidence/rust-m0r3-xai-device/accepted-native-projection1.json",
+    "sha256": "868870ee39cf04b1112159d0119adcfe7e639c1c4810e9fa28ec4c1280986023"
+  },
+  "publicRosterProjection": {
+    "path": "specs/evidence/rust-m0r3-xai-device/accepted-roster-ids1.json",
+    "sha256": "933287a2cd1c2a4ede6b587c087822f559a6442ed4850a669de1dc72207d5466"
+  },
+  "familyRosterRef": {
+    "path": "specs/evidence/rust-m0r3-shared-key-env/inventory-v1.json",
+    "sha256": "6e9b737c366669c4ad71c239988f0240c94b61ec946d572b4c343c35b5bb8e69"
+  },
+  "familyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "nativeProfileIDs": [
+    "provider:Alibaba",
+    "provider:Anthropic",
+    "provider:AnthropicCompatible",
+    "provider:AssemblyAI",
+    "provider:Azure",
+    "provider:Baseten",
+    "provider:BlackForestLabs",
+    "provider:Cartesia",
+    "provider:Cerebras",
+    "provider:CloudflareAIGateway",
+    "provider:CloudflareWorkersAI",
+    "provider:DeepInfra",
+    "provider:DeepSeek",
+    "provider:Deepgram",
+    "provider:ElevenLabs",
+    "provider:Fal",
+    "provider:Fireworks",
+    "provider:Google",
+    "provider:Groq",
+    "provider:Meta",
+    "provider:MiniMax",
+    "provider:Mistral",
+    "provider:Moonshot",
+    "provider:OpenAI",
+    "provider:OpenAICompatible",
+    "provider:OpenAICompatibleResponses",
+    "provider:OpenCodeZen",
+    "provider:OpenRouter",
+    "provider:Replicate",
+    "provider:Runway",
+    "provider:Stability",
+    "provider:TogetherAI",
+    "provider:TypeSafeAI",
+    "provider:VercelAIGateway",
+    "provider:XAI",
+    "provider:ZAI",
+    "provider:ZAICodingPlan",
+    "provider:AmazonBedrock",
+    "provider:AmazonBedrockMantle",
+    "provider:GoogleVertex",
+    "provider:GoogleVertexChat",
+    "provider:GoogleVertexMessages",
+    "provider:GoogleVertexResponses"
+  ],
+  "retainedOtherFamilyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "nativeXAIListed": true,
+  "limits": [
+    "No literal XAI device initiation/polling/expiry/refresh observed.",
+    "No EXTERNAL literal XAI observation exists or is substituted.",
+    "Generic Auth attempt-expiry N is not provider poll-deadline timing or stored-token renewal.",
+    "Auth/owned Console N retain shared mechanism scopes, not XAI cloud exchange/refresh.",
+    "Native XAI configuration/caller-owned auth is separate from Core managed device OAuth.",
+    "Browser credential migration remains separate and unaccepted by this leaf.",
+    "Model/WebSocket/transport/dependency lifecycles remain separately owned.",
+    "All13other obligations and false broader flags retained."
+  ],
+  "newOriginalRuns": 0,
+  "newRuntimeTests": 0,
+  "whole_r03_accepted": false,
+  "whole_M032_accepted": false,
+  "whole_epic_accepted": false
+}
