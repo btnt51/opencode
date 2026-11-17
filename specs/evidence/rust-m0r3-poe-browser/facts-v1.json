@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.32.r03.provider-poe.browser",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "classification": "source_composed",
+  "literalPoeCompletionObserved": false,
+  "literalPoeExpiryObserved": false,
+  "refreshHook": "expiry_guard",
+  "serverTokenRenewal": "source_not_applicable",
+  "authorities": [
+    {
+      "id": "EXTERNAL",
+      "path": "specs/rust-m0r2-external-initial-qualification.json",
+      "sha256": "ad3cd45ba1c8dfdf26046c068dab499908e639d4cd635fa6f44c329274119376",
+      "accepted": true,
+      "scope": "Accepted8/runtime7 literal Poe begin/404/cancel/refusal/cleanup only, no token completion/expiry."
+    },
+    {
+      "id": "AUTH_V15",
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+      "accepted": true,
+      "scope": "Generic synthetic OAuth/command persistence/failure/cancel only."
+    },
+    {
+      "id": "AUTH_CONTRACT",
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a",
+      "accepted": true,
+      "scope": "Public descriptions bound by accepted Authv15."
+    },
+    {
+      "id": "CONSOLE_QUAL7",
+      "path": "specs/rust-m0r3-opencode-device-qualification.json",
+      "sha256": "d4b94ba1e5196776ec31ed317612e8b22f82f45e42b8c40abd63dd74be088eb3",
+      "accepted": true,
+      "scope": "OwnedConsole/sharedCore refresh replacement/failure-retention N, actualorigins4/5."
+    },
+    {
+      "id": "SHARED_QUAL",
+      "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+      "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+      "accepted": true,
+      "scope": "Frozen43native applicability and14family roster, distinct from Core."
+    },
+    {
+      "id": "NATIVE_DISCOVERY",
+      "accepted": true,
+      "path": "specs/rust-m0r2-credential-discovery-reconciliation-qualification.json",
+      "sha256": "dc750b90d3519d4f731297fc911361596dcbf6ca64a083b33fecfd6c2b1058be",
+      "scope": "Accepted native source/catalog applicability only, not literal native Poe runtime."
+    }
+  ],
+  "facts": [
+    {
+      "id": "POK01",
+      "kind": "K",
+      "statement": "Core poe/browser, label Login with Poe (browser), issuer https://poe.com, clientID client_728290227fc048cc9262091a1ea197ea. No dedicated nativePoe namespace; source-derived generic compatibility applicability remains separate.",
+      "referenceIDs": [
+        "source-proof1:POK01"
+      ]
+    },
+    {
+      "id": "POK02",
+      "kind": "K",
+      "statement": "GeneratedPKCE verifier/challenge and independentstate. Bind127.0.0.1 ephemeral numericport; redirect http://127.0.0.1:<port>/callback. No numericaddress fails Missing OAuth callback port.",
+      "referenceIDs": [
+        "source-proof1:POK02"
+      ]
+    },
+    {
+      "id": "POK03",
+      "kind": "K",
+      "statement": "https://poe.com/oauth/authorize query response_type=code, client_id=<fixedID>, redirect_uri=<ownedredirect>, scope=apikey:create, code_challenge=<base64urlSHA256>, code_challenge_method=S256,state=<generatedstate>. Mode auto; instructions: Complete authorization in your browser. This window will close automatically.",
+      "referenceIDs": [
+        "source-proof1:POK03"
+      ]
+    },
+    {
+      "id": "POK04",
+      "kind": "K",
+      "statement": "Only GET /callback; others404. Validation order: statemismatch Invalid OAuth state; present iss unequal https://poe.com Invalid OAuth issuer; errorparameter truthy error_description/error/Authorization denied but detail containingstate replaced Poe authorization failed; otherwise missing/whitespace-onlycode Missing authorization code. Invalidcallback400HTML; duplicatevaliddelivery409 OAuth callback already received. Issuerparameter may be absent.",
+      "referenceIDs": [
+        "source-proof1:POK04"
+      ]
+    },
+    {
+      "id": "POK05",
+      "kind": "K",
+      "statement": "POST https://api.poe.com/token URL-form grant_type=authorization_code, client_id=<fixedID>,code=<originalreceivedcode>,redirect_uri=<same>,code_verifier=<captured>. Callback200HTML after successful exchange, exchangefailure400. Interrupted pending callback response released duringcleanup.",
+      "referenceIDs": [
+        "source-proof1:POK05"
+      ]
+    },
+    {
+      "id": "POK06",
+      "kind": "K",
+      "statement": "Transporterror Poe token exchange request failed. Non2xx truthyerror_description thenerror; if detailexists and containsneither code norverifier: Poe token exchange failed: <detail>; otherwise Poe token exchange failed (<status>). Invalidsuccessful token schema Invalid Poe token response.",
+      "referenceIDs": [
+        "source-proof1:POK06"
+      ]
+    },
+    {
+      "id": "POK07",
+      "kind": "K",
+      "statement": "api_key muststring, trimmed BEFORE nonempty/no-whitespace validation. api_key_expires_in absent/null or nonnegativeinteger. Surroundingwhitespace trimmed; emptyresult/internalwhitespace fails.",
+      "referenceIDs": [
+        "source-proof1:POK07"
+      ]
+    },
+    {
+      "id": "POK08",
+      "kind": "K",
+      "statement": "Absent/null lifetime expiry8640000000000000; else currentEpochMs+lifetime*1000, zero immediateexpiry. Require safeinteger<=8640000000000000 else Invalid Poe API key expiry. Credential oauth/browser,access=normalizedapi_key,refresh=\"\".",
+      "referenceIDs": [
+        "source-proof1:POK08"
+      ]
+    },
+    {
+      "id": "POK09",
+      "kind": "K",
+      "statement": "Refreshhook makesno tokenrequest. expiry>currenttime returns samecredential; otherwise Poe API key expired. Log in with Poe again. Serverrenewal sourceN/A while expiryguardhook applicable; expiry0fails.",
+      "referenceIDs": [
+        "source-proof1:POK09"
+      ]
+    },
+    {
+      "id": "POK10",
+      "kind": "K",
+      "statement": "Core bypassesrefresh only expiry>now+300000ms. Futurecredential withinwindow can enter Poe guard and succeedunchanged. Expiredguard failure becomes public Integration.Authorization with statedmessage. Persist successfulreplacement onlyafter success; failedrefresh itself doesn't change/delete storedcredential/removeconnection. Source/sharedmechanisms, not literal Poe expiry observation.",
+      "referenceIDs": [
+        "source-proof1:POK10"
+      ]
+    }
+  ],
+  "sourceProofRef": {
+    "path": "specs/evidence/rust-m0r3-poe-browser/source-proof1.json",
+    "sha256": "b0cc9c32abec5c410c8a84e85e86fb03eb1dd027b1677fa07f53ec4fe18009e0"
+  },
+  "sourceProofAccess": "Private provenance hash-only for public QA; independently reviewed.",
+  "reuse": [
+    {
+      "authorityID": "EXTERNAL",
+      "caseID": "AUTH_POE",
+      "kind": "N",
+      "acceptanceAttempt": 8,
+      "runtimeAttempt": 7,
+      "scope": "Literal Poe begin/404/cancel/refusal/cleanup only.",
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/accepted-literal-projection1.json",
+        "sha256": "058947ba873522343f05b108c59e41bb6e23a3e86a626b1622baa9d6fdce1862"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O01",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic automatic OAuth callback completion/persistence."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O05",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic code-mode OAuth completion/persistence, not literal Poe completion."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O02",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic callback failure leaves no account."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O04",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic pending OAuth cancellation leaves no account."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "I07",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic command-method cross-invocation credential persistence, not Poe OAuth restart."
+    },
+    {
+      "authorityID": "CONSOLE_QUAL7",
+      "caseID": "OC05",
+      "kind": "N",
+      "acceptanceAttempt": 7,
+      "runtimeAttempt": 5,
+      "scope": "Owned Console/shared Core failed-refresh stored-value retention only, not literal Poe expiry.",
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/accepted-console-projection1.json",
+        "sha256": "3a8bc25ea6c8404b7f3ef1fe839a76ccd063091ce77ad9be6c462c3165f9d09f"
+      }
+    }
+  ],
+  "acceptedLiteralProjection": {
+    "path": "specs/evidence/rust-m0r3-poe-browser/accepted-literal-projection1.json",
+    "sha256": "058947ba873522343f05b108c59e41bb6e23a3e86a626b1622baa9d6fdce1862"
+  },
+  "acceptedConsoleProjection": {
+    "path": "specs/evidence/rust-m0r3-poe-browser/accepted-console-projection1.json",
+    "sha256": "3a8bc25ea6c8404b7f3ef1fe839a76ccd063091ce77ad9be6c462c3165f9d09f"
+  },
+  "acceptedCompatibilityProjection": {
+    "path": "specs/evidence/rust-m0r3-poe-browser/accepted-compatibility-projection1.json",
+    "sha256": "3310f19f56913b061d66a16e002fb47925fa5025e4d61cc8fd9c29987e93281f"
+  },
+  "publicRosterProjection": {
+    "path": "specs/evidence/rust-m0r3-poe-browser/accepted-roster-ids1.json",
+    "sha256": "47b51bff04acb931f820ea0fd44b1c417966fd82c7e1b7018a5d5745b00a2489"
+  },
+  "familyRosterRef": {
+    "path": "specs/evidence/rust-m0r3-shared-key-env/inventory-v1.json",
+    "sha256": "6e9b737c366669c4ad71c239988f0240c94b61ec946d572b4c343c35b5bb8e69"
+  },
+  "familyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "nativeProfileIDs": [
+    "provider:Alibaba",
+    "provider:Anthropic",
+    "provider:AnthropicCompatible",
+    "provider:AssemblyAI",
+    "provider:Azure",
+    "provider:Baseten",
+    "provider:BlackForestLabs",
+    "provider:Cartesia",
+    "provider:Cerebras",
+    "provider:CloudflareAIGateway",
+    "provider:CloudflareWorkersAI",
+    "provider:DeepInfra",
+    "provider:DeepSeek",
+    "provider:Deepgram",
+    "provider:ElevenLabs",
+    "provider:Fal",
+    "provider:Fireworks",
+    "provider:Google",
+    "provider:Groq",
+    "provider:Meta",
+    "provider:MiniMax",
+    "provider:Mistral",
+    "provider:Moonshot",
+    "provider:OpenAI",
+    "provider:OpenAICompatible",
+    "provider:OpenAICompatibleResponses",
+    "provider:OpenCodeZen",
+    "provider:OpenRouter",
+    "provider:Replicate",
+    "provider:Runway",
+    "provider:Stability",
+    "provider:TogetherAI",
+    "provider:TypeSafeAI",
+    "provider:VercelAIGateway",
+    "provider:XAI",
+    "provider:ZAI",
+    "provider:ZAICodingPlan",
+    "provider:AmazonBedrock",
+    "provider:AmazonBedrockMantle",
+    "provider:GoogleVertex",
+    "provider:GoogleVertexChat",
+    "provider:GoogleVertexMessages",
+    "provider:GoogleVertexResponses"
+  ],
+  "retainedOtherFamilyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "dedicatedNativePoeListed": false,
+  "limits": [
+    "No literal Poe authorization completion/token exchange/expiry rejection observed.",
+    "Server renewal source N/A; applicable expiry guard is not absent or automatic deletion.",
+    "Expiry0 is expired, not unlimited. Failure does not remove connection/credential.",
+    "Shared Auth/Console N remain generic or owned Console, not literal Poe completion/expiry.",
+    "Historical callback127.0.0.1/family4/33519 one environment, not fixed-port/platform requirement.",
+    "No dedicated Poe native namespace; generic compatibility source/catalog applicability remains separate.",
+    "Transport/model/catalog/dependency obligations remain separately owned.",
+    "All13other family obligations and false broader flags retained."
+  ],
+  "newOriginalRuns": 0,
+  "newRuntimeTests": 0,
+  "whole_r03_accepted": false,
+  "whole_M032_accepted": false,
+  "whole_epic_accepted": false
+}

@@ -1,0 +1,147 @@
+{
+  "task": "M0.32.r03.provider-poe.browser",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "verdict": "PASS",
+  "sources": [
+    {
+      "id": "POE",
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/poe.ts",
+      "sha256": "54773ca765882ee5eada84215a87ca71c94fb29ad32e27f7856b26e94521a40d",
+      "symbol": "schema14\u201317/guard33\u201340/authorize42\u2013112/callback118\u2013127/exchange129\u2013163"
+    },
+    {
+      "id": "CORE",
+      "path": "rust/target/v2-baseline/packages/core/src/integration.ts",
+      "sha256": "f89817cd8ecf67cbb3b53ae4b84f979b03c1f8f70f0d56ba55ecd1729fac01f0",
+      "symbol": "resolve683\u2013700"
+    },
+    {
+      "id": "SCHEMA",
+      "path": "rust/target/v2-baseline/packages/server/node_modules/effect/src/Schema.ts",
+      "sha256": "9358710e2c0d613371d8feeeccb3716fe98a43f67e6aa1076b00d4079a258784",
+      "symbol": "Trim13345\u201313372 decode normalization"
+    }
+  ],
+  "claims": [
+    {
+      "id": "POK01",
+      "kind": "K",
+      "statement": "Core poe/browser, label Login with Poe (browser), issuer https://poe.com, clientID client_728290227fc048cc9262091a1ea197ea. No dedicated nativePoe namespace; source-derived generic compatibility applicability remains separate.",
+      "sourceIDs": [
+        "POE"
+      ]
+    },
+    {
+      "id": "POK02",
+      "kind": "K",
+      "statement": "GeneratedPKCE verifier/challenge and independentstate. Bind127.0.0.1 ephemeral numericport; redirect http://127.0.0.1:<port>/callback. No numericaddress fails Missing OAuth callback port.",
+      "sourceIDs": [
+        "POE"
+      ]
+    },
+    {
+      "id": "POK03",
+      "kind": "K",
+      "statement": "https://poe.com/oauth/authorize query response_type=code, client_id=<fixedID>, redirect_uri=<ownedredirect>, scope=apikey:create, code_challenge=<base64urlSHA256>, code_challenge_method=S256,state=<generatedstate>. Mode auto; instructions: Complete authorization in your browser. This window will close automatically.",
+      "sourceIDs": [
+        "POE"
+      ]
+    },
+    {
+      "id": "POK04",
+      "kind": "K",
+      "statement": "Only GET /callback; others404. Validation order: statemismatch Invalid OAuth state; present iss unequal https://poe.com Invalid OAuth issuer; errorparameter truthy error_description/error/Authorization denied but detail containingstate replaced Poe authorization failed; otherwise missing/whitespace-onlycode Missing authorization code. Invalidcallback400HTML; duplicatevaliddelivery409 OAuth callback already received. Issuerparameter may be absent.",
+      "sourceIDs": [
+        "POE"
+      ]
+    },
+    {
+      "id": "POK05",
+      "kind": "K",
+      "statement": "POST https://api.poe.com/token URL-form grant_type=authorization_code, client_id=<fixedID>,code=<originalreceivedcode>,redirect_uri=<same>,code_verifier=<captured>. Callback200HTML after successful exchange, exchangefailure400. Interrupted pending callback response released duringcleanup.",
+      "sourceIDs": [
+        "POE"
+      ]
+    },
+    {
+      "id": "POK06",
+      "kind": "K",
+      "statement": "Transporterror Poe token exchange request failed. Non2xx truthyerror_description thenerror; if detailexists and containsneither code norverifier: Poe token exchange failed: <detail>; otherwise Poe token exchange failed (<status>). Invalidsuccessful token schema Invalid Poe token response.",
+      "sourceIDs": [
+        "POE"
+      ]
+    },
+    {
+      "id": "POK07",
+      "kind": "K",
+      "statement": "api_key muststring, trimmed BEFORE nonempty/no-whitespace validation. api_key_expires_in absent/null or nonnegativeinteger. Surroundingwhitespace trimmed; emptyresult/internalwhitespace fails.",
+      "sourceIDs": [
+        "POE",
+        "SCHEMA"
+      ]
+    },
+    {
+      "id": "POK08",
+      "kind": "K",
+      "statement": "Absent/null lifetime expiry8640000000000000; else currentEpochMs+lifetime*1000, zero immediateexpiry. Require safeinteger<=8640000000000000 else Invalid Poe API key expiry. Credential oauth/browser,access=normalizedapi_key,refresh=\"\".",
+      "sourceIDs": [
+        "POE"
+      ]
+    },
+    {
+      "id": "POK09",
+      "kind": "K",
+      "statement": "Refreshhook makesno tokenrequest. expiry>currenttime returns samecredential; otherwise Poe API key expired. Log in with Poe again. Serverrenewal sourceN/A while expiryguardhook applicable; expiry0fails.",
+      "sourceIDs": [
+        "POE"
+      ]
+    },
+    {
+      "id": "POK10",
+      "kind": "K",
+      "statement": "Core bypassesrefresh only expiry>now+300000ms. Futurecredential withinwindow can enter Poe guard and succeedunchanged. Expiredguard failure becomes public Integration.Authorization with statedmessage. Persist successfulreplacement onlyafter success; failedrefresh itself doesn't change/delete storedcredential/removeconnection. Source/sharedmechanisms, not literal Poe expiry observation.",
+      "sourceIDs": [
+        "POE",
+        "CORE"
+      ]
+    }
+  ],
+  "publicContract": {
+    "path": "specs/rust-m0r3-poe-browser-public-contract-v1.md",
+    "sha256": "5eaec75828c1247996c985400f2fefb520373d6bf9bf1cbe4be9b53a52f65d16"
+  },
+  "acceptedProjections": [
+    {
+      "path": "specs/evidence/rust-m0r3-poe-browser/accepted-literal-projection1.json",
+      "sha256": "058947ba873522343f05b108c59e41bb6e23a3e86a626b1622baa9d6fdce1862"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-poe-browser/accepted-console-projection1.json",
+      "sha256": "3a8bc25ea6c8404b7f3ef1fe839a76ccd063091ce77ad9be6c462c3165f9d09f"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-poe-browser/accepted-compatibility-projection1.json",
+      "sha256": "3310f19f56913b061d66a16e002fb47925fa5025e4d61cc8fd9c29987e93281f"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-poe-browser/accepted-roster-ids1.json",
+      "sha256": "47b51bff04acb931f820ea0fd44b1c417966fd82c7e1b7018a5d5745b00a2489"
+    }
+  ],
+  "compatibilityAuthority": {
+    "reference": {
+      "path": "specs/evidence/rust-m0r2-credential-discovery-reconciliation/profiles1.json",
+      "sha256": "eff4b5098b70aad48699f4b60041e5cbdfa34f5097a385c8032e76b75a4e9cd5"
+    },
+    "acceptance": {
+      "path": "specs/rust-m0r2-credential-discovery-reconciliation-qualification.json",
+      "sha256": "dc750b90d3519d4f731297fc911361596dcbf6ca64a083b33fecfd6c2b1058be"
+    },
+    "identityPointer": "/rows/30",
+    "routePointer": "/rows/30/catalog_default_route_ids/111"
+  },
+  "decision": "Deterministic Poe K plus accepted literal begin/cancel/shared mechanisms suffice bounded source composition. No unresolved contract or contradiction requires new Original. Server renewal N/A distinct from applicable expiry guard.",
+  "newOriginalRuns": 0,
+  "checkedAt": "2026-11-17T22:58:48.641868+00:00"
+}
