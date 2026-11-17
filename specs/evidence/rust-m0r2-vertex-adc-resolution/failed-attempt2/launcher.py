@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""Task-specific readiness and isolated public-operation launcher."""
+
+import argparse
+import ast
+import hashlib
+import ipaddress
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = Path(__file__).resolve().parent
+IDS = (
+    "ROOT_FILE_OK", "CHAT_FILE_OK", "MESSAGES_FILE_OK", "RESPONSES_FILE_OK",
+    "ROOT_FILE_MISSING", "CHAT_FILE_MISSING", "MESSAGES_FILE_MISSING", "RESPONSES_FILE_MISSING",
+    "ROOT_FILE_EMPTY", "ROOT_FILE_REJECT", "ROOT_FILE_MALFORMED", "ROOT_FILE_TYPE",
+    "ROOT_METADATA_OK", "ROOT_METADATA_EMPTY", "ROOT_METADATA_MISSING", "ROOT_CUSTOM",
+)
+NAMESPACES = ("USER", "MNT", "PID", "NET")
+OWN_INPUTS = ("launcher.py", "runner.ts", "package.json", "tsconfig.json")
+TSGO = "/home/btnt51/ai/opencode/node_modules/@typescript/native-preview/bin/tsgo.js"
+ACTIVE_CHILD = None
+
+
+class GateFailure(Exception):
+    def __init__(self, stage, detail, case=None):
+        super().__init__(detail)
+        self.stage = stage
+        self.detail = detail
+        self.case = case
+
+
+class ParentInterrupted(Exception):
+    def __init__(self, signum):
+        self.signum = signum
+
+
+def signal_handler(signum, _frame):
+    raise ParentInterrupted(signum)
+
+
+def input_hashes():
+    return {name: hashlib.sha256((HERE / name).read_bytes()).hexdigest() for name in OWN_INPUTS}
+
+
+def attempt_args(parser):
+    for number in range(1, 15):
+        parser.add_argument(f"--attempt{number}", action="store_true")
+
+
+def selected_attempt(args):
+    selected = [number for number in range(1, 15) if getattr(args, f"attempt{number}")]
+    if len(selected) != 1:
+        raise GateFailure("arguments", "specify exactly one attempt flag")
+    return selected[0]
+
+
+def bun_path():
+    found = shutil.which("bun", path="/home/btnt51/.bun/bin:" + os.environ.get("PATH", ""))
+    if not found:
+        raise GateFailure("setup", "required Bun executable unavailable")
+    return found
+
+
+def check_input(attempt, bun):
+    try:
+        ast.parse((HERE / "launcher.py").read_text(), filename="launcher.py")
+    except (OSError, SyntaxError):
+        raise GateFailure("parse", "launcher Python syntax failed") from None
+    try:
+        parser = subprocess.run(
+            [bun, TSGO, "--noEmit", "--noCheck", "--noResolve", "--target", "ESNext", "--module", "Preserve", "--moduleResolution", "Bundler", str(HERE / "runner.ts")],
+            cwd=HERE,
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        raise GateFailure("parse", "runner TypeScript parser unavailable or timed out") from None
+    if parser.returncode:
+        raise GateFailure("parse", "runner TypeScript syntax failed")
+    links = {
+        HERE / "node_modules/@opencode/ai": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai",
+        HERE / "node_modules/effect": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/node_modules/effect",
+        HERE / "node_modules/@types/bun": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/ai/node_modules/@types/bun",
+    }
+    for path, target in links.items():
+        try:
+            if not path.is_symlink() or os.readlink(path) != target:
+                raise GateFailure("imports", f"required own import link is incorrect: {path.name}")
+        except OSError:
+            raise GateFailure("imports", f"required own import link is unavailable: {path.name}") from None
+    manifest = HERE / f".readiness-attempt{attempt}.json"
+    payload = {"status": "PASS", "attempt": attempt, "inputs": input_hashes()}
+    try:
+        with manifest.open("x", encoding="utf-8") as output:
+            output.write(json.dumps(payload, sort_keys=True) + "\n")
+            output.flush()
+            os.fsync(output.fileno())
+        manifest.chmod(0o444)
+    except FileExistsError:
+        raise GateFailure("manifest", "attempt readiness manifest already exists; refusing overwrite") from None
+    return manifest
+
+
+def matching_manifest(attempt):
+    manifest = HERE / f".readiness-attempt{attempt}.json"
+    try:
+        value = json.loads(manifest.read_text())
+    except (OSError, json.JSONDecodeError):
+        raise GateFailure("manifest", "matching passing readiness manifest unavailable") from None
+    if value.get("status") != "PASS" or value.get("attempt") != attempt or value.get("inputs") != input_hashes():
+        raise GateFailure("manifest", "readiness manifest does not match exact current inputs")
+    return manifest
+
+
+def command(argv, timeout=5):
+    try:
+        result = subprocess.run(argv, check=False, capture_output=True, text=True, timeout=timeout)
+    except (OSError, subprocess.TimeoutExpired):
+        raise GateFailure("setup", "required isolation command unavailable or timed out") from None
+    if result.returncode:
+        raise GateFailure("setup", "required isolation command failed")
+    return result.stdout
+
+
+def namespace_proof():
+    pairs = {}
+    for name in NAMESPACES:
+        key = f"DR_HOST_NS_{name}"
+        original = os.environ.get(key, "")
+        if not original.startswith(name.lower() + ":[") or not original.endswith("]"):
+            raise GateFailure("namespace", f"missing or malformed original {name} namespace ID")
+        try:
+            current_id = os.readlink(f"/proc/self/ns/{name.lower()}")
+        except OSError:
+            raise GateFailure("namespace", f"cannot read current {name} namespace ID") from None
+        if current_id == original:
+            raise GateFailure("namespace", f"{name} namespace is not isolated")
+        pairs[name.lower()] = {"original": original, "current": current_id}
+    try:
+        current_pid_ns = pairs["pid"]["current"]
+        proc_pid1_ns = os.readlink("/proc/1/ns/pid")
+    except OSError:
+        raise GateFailure("namespace", "proc does not expose the current PID namespace") from None
+    if proc_pid1_ns != current_pid_ns:
+        raise GateFailure("namespace", "proc view does not reflect the current PID namespace")
+    pairs["procPid1"] = proc_pid1_ns
+    return pairs
+
+
+def network_proof():
+    try:
+        links = json.loads(command(["ip", "-j", "link", "show"]))
+        addresses = json.loads(command(["ip", "-j", "address", "show"]))
+        routes4 = json.loads(command(["ip", "-j", "route", "show", "table", "all"]))
+        routes6 = json.loads(command(["ip", "-j", "-6", "route", "show", "table", "all"]))
+    except json.JSONDecodeError:
+        raise GateFailure("network", "ip JSON output could not be parsed") from None
+    if not isinstance(links, list) or [item.get("ifname") for item in links] != ["lo"]:
+        raise GateFailure("network", "network namespace has non-loopback interfaces")
+    if "UP" not in links[0].get("flags", []):
+        raise GateFailure("network", "loopback interface is not up")
+    allowed4 = ipaddress.ip_network("127.0.0.0/8")
+    allowed6 = ipaddress.ip_network("::1/128")
+    for interface in addresses:
+        if interface.get("ifname") != "lo":
+            raise GateFailure("network", "address inventory contains a non-loopback interface")
+        for info in interface.get("addr_info", []):
+            try:
+                address = ipaddress.ip_address(info.get("local", ""))
+            except ValueError:
+                raise GateFailure("network", "address value could not be parsed") from None
+            if not (address.version == 4 and address in allowed4 or address.version == 6 and address in allowed6):
+                raise GateFailure("network", "non-loopback address is configured")
+    for routes, version, allowed in ((routes4, 4, allowed4), (routes6, 6, allowed6)):
+        for route in routes:
+            destination = route.get("dst", "default")
+            if destination == "default" or route.get("dev") != "lo":
+                raise GateFailure("network", "default or non-loopback route is present")
+            try:
+                network = ipaddress.ip_network(destination, strict=False)
+            except ValueError:
+                raise GateFailure("network", "route destination could not be parsed") from None
+            if network.version != version or not network.subnet_of(allowed):
+                raise GateFailure("network", "route destination is outside loopback ranges")
+    return {"links": links, "addresses": addresses, "routes4": routes4, "routes6": routes6}
+
+
+def safe_environment(case_root):
+    return {
+        "PATH": "/home/btnt51/.bun/bin:" + os.environ.get("PATH", ""),
+        "TMPDIR": str(case_root),
+    }
+
+
+def append_evidence(path, record):
+    with path.open("a", encoding="utf-8") as output:
+        output.write(json.dumps(record, sort_keys=True) + "\n")
+        output.flush()
+        os.fsync(output.fileno())
+
+
+def stop_group(child):
+    if child is None or child.poll() is not None:
+        return
+    try:
+        os.killpg(child.pid, signal.SIGTERM)
+    except ProcessLookupError:
+        pass
+    try:
+        child.communicate(timeout=5)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(child.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        child.communicate()
+
+
+def safe_child_env(case_root):
+    env = safe_environment(case_root)
+    return env
+
+
+def run_cases(attempt, evidence_path, begun):
+    global ACTIVE_CHILD
+    bun = bun_path()
+    evidence = {"namespaces": namespace_proof(), "network": network_proof(), "bun": bun}
+    append_evidence(evidence_path, {"event": "setup", "proof": evidence})
+    root = Path(tempfile.mkdtemp(prefix=f"vertex-adc-attempt{attempt}-"))
+    cases = []
+    first_failure = None
+    cleanup_failure = None
+    total_deadline = begun + 180
+    try:
+        for case_id in IDS:
+            case_root = root / case_id
+            case_root.mkdir()
+            remaining = total_deadline - time.monotonic()
+            if remaining <= 0:
+                first_failure = {"stage": "deadline", "case": case_id, "detail": "target total deadline exceeded"}
+                break
+            ACTIVE_CHILD = subprocess.Popen(
+                [bun, str(HERE / "runner.ts"), case_id, str(case_root)],
+                cwd=HERE,
+                env=safe_child_env(case_root),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                start_new_session=True,
+            )
+            timed_out_stage = None
+            child_deadline = min(total_deadline, time.monotonic() + 20)
+            scope_deadline_epoch_ms = None
+            scope_marker = case_root / "scope-start.json"
+            while ACTIVE_CHILD.poll() is None:
+                if scope_deadline_epoch_ms is None and scope_marker.exists():
+                    try:
+                        scope_deadline_epoch_ms = json.loads(scope_marker.read_text()).get("startedAtEpochMs", 0) + 10000
+                    except (OSError, json.JSONDecodeError):
+                        scope_deadline_epoch_ms = 0
+                if scope_deadline_epoch_ms and time.time() * 1000 >= scope_deadline_epoch_ms:
+                    timed_out_stage = "scope-close-deadline"
+                    stop_group(ACTIVE_CHILD)
+                    break
+                if time.monotonic() >= child_deadline:
+                    timed_out_stage = "child-deadline"
+                    stop_group(ACTIVE_CHILD)
+                    break
+                time.sleep(0.05)
+            ACTIVE_CHILD.communicate()
+            child_status = ACTIVE_CHILD.returncode
+            ACTIVE_CHILD = None
+            try:
+                raw = (case_root / "result.json").read_bytes()
+                result = json.loads(raw)
+            except (OSError, json.JSONDecodeError):
+                result = None
+                raw = b""
+            try:
+                cleanup = json.loads((case_root / "receiver-cleanup.json").read_text())
+            except (OSError, json.JSONDecodeError):
+                cleanup = {}
+            record = {
+                "case": case_id,
+                "expected": result.get("expected") if result else None,
+                "actual": result.get("actual") if result else None,
+                "requests": result.get("requests") if result else None,
+                "expectedRequests": result.get("expectedRequests") if result else None,
+                "requestFailure": result.get("requestFailure") if result else None,
+                "captureCount": len(result.get("requests", [])) if result else None,
+                "scopeMs": result.get("scopeMs") if result else None,
+                "receiverCleanup": cleanup,
+                "evidenceSha256": hashlib.sha256(raw).hexdigest() if raw else None,
+            }
+            cases.append(record)
+            append_evidence(evidence_path, {"event": "case", **record})
+            if timed_out_stage:
+                first_failure = {"stage": timed_out_stage, "case": case_id, "detail": "case deadline exceeded"}
+            if not cleanup.get("stopped") or not cleanup.get("tcpRefused") or cleanup.get("tcpCode") != "ECONNREFUSED":
+                cleanup_failure = cleanup_failure or {"stage": "receiver-cleanup", "case": case_id, "detail": "receiver stop or TCP refusal not verified"}
+            if first_failure is None and result is None:
+                first_failure = {"stage": "evidence", "case": case_id, "detail": "public case evidence unavailable"}
+            elif first_failure is None and (result.get("id") != case_id or result.get("scopeMs", 999999) > 10000):
+                first_failure = {"stage": "scope", "case": case_id, "detail": "scope-close timing or case identity assertion failed"}
+            elif first_failure is None and (result.get("scopeCloseStartedAt", 0) <= 0 or result.get("scopeCloseEndedAt", 0) < result.get("scopeCloseStartedAt", 0) or result.get("tcpProbeStartedAt", 0) < result.get("receiverStopEndedAt", 0) or result.get("tcpProbeEndedAt", 0) < result.get("tcpProbeStartedAt", 0)):
+                first_failure = {"stage": "timing", "case": case_id, "detail": "scope or receiver cleanup timestamps are invalid"}
+            elif first_failure is None and (child_status or result.get("requestFailure") or len(result.get("requests", [])) != result.get("expectedRequests") or result.get("actual") != result.get("expected")):
+                first_failure = {"stage": "case", "case": case_id, "detail": "public projection or request assertion failed"}
+            if first_failure:
+                break
+        if first_failure is None and (len(cases) != len(IDS) or sum(case["captureCount"] or 0 for case in cases) != 9):
+            first_failure = {"stage": "coverage", "detail": "completed cases or aggregate capture count did not match the public operation"}
+        append_evidence(evidence_path, {"event": "firstFailure", "value": first_failure})
+    except ParentInterrupted as interruption:
+        first_failure = {"stage": "parent-signal", "detail": f"parent received signal {interruption.signum}"}
+        append_evidence(evidence_path, {"event": "firstFailure", "value": first_failure})
+    finally:
+        if ACTIVE_CHILD is not None:
+            stop_group(ACTIVE_CHILD)
+            ACTIVE_CHILD = None
+        try:
+            shutil.rmtree(root)
+        except OSError:
+            cleanup_failure = {"stage": "cleanup", "detail": "owned test root removal failed"}
+        if root.exists():
+            cleanup_failure = {"stage": "cleanup", "detail": "owned test root remains"}
+        append_evidence(evidence_path, {"event": "cleanup", "rootRemoved": not root.exists(), "cleanupFailure": cleanup_failure})
+    elapsed = time.monotonic() - begun
+    if elapsed > 210 and cleanup_failure is None:
+        cleanup_failure = {"stage": "deadline", "detail": "parent total including cleanup exceeded 210 seconds"}
+    return {"cases": cases, "firstFailure": first_failure, "cleanupFailure": cleanup_failure, "evidence": evidence, "elapsedSeconds": round(elapsed, 3), "ownedRootRemoved": not root.exists()}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--run", action="store_true")
+    attempt_args(parser)
+    args = parser.parse_args()
+    begun = time.monotonic()
+    try:
+        attempt = selected_attempt(args)
+        if args.check:
+            bun = bun_path()
+            manifest = check_input(attempt, bun)
+            print(json.dumps({"mode": "check", "attempt": attempt, "manifest": str(manifest), "manifestStatus": "PASS"}, sort_keys=True))
+            return 0
+        matching_manifest(attempt)
+        evidence_path = Path(tempfile.gettempdir()) / f"vertex-adc-resolution-attempt{attempt}-evidence.jsonl"
+        with evidence_path.open("x", encoding="utf-8"):
+            pass
+    except GateFailure as failure:
+        print(json.dumps({"mode": "run" if args.run else "check", "firstFailure": {"stage": failure.stage, "detail": failure.detail}}, sort_keys=True))
+        return 1
+    except OSError:
+        print(json.dumps({"mode": "run" if args.run else "check", "firstFailure": {"stage": "evidence", "detail": "immutable evidence path unavailable"}}, sort_keys=True))
+        return 1
+    if args.run:
+        signal.signal(signal.SIGTERM, signal_handler)
+        signal.signal(signal.SIGINT, signal_handler)
+        try:
+            result = run_cases(attempt, evidence_path, begun)
+        except GateFailure as failure:
+            append_evidence(evidence_path, {"event": "firstFailure", "value": {"stage": failure.stage, "case": failure.case, "detail": failure.detail}})
+            result = {"firstFailure": {"stage": failure.stage, "case": failure.case, "detail": failure.detail}, "cleanupFailure": None, "cases": [], "ownedRootRemoved": True}
+        except ParentInterrupted as interruption:
+            failure = {"stage": "parent-signal", "detail": f"parent received signal {interruption.signum}"}
+            append_evidence(evidence_path, {"event": "firstFailure", "value": failure})
+            result = {"firstFailure": failure, "cleanupFailure": None, "cases": [], "ownedRootRemoved": True}
+        raw_evidence = evidence_path.read_bytes()
+        result["evidencePath"] = str(evidence_path)
+        result["evidenceSha256"] = hashlib.sha256(raw_evidence).hexdigest()
+        print(json.dumps({"mode": "run", "attempt": attempt, **result}, sort_keys=True))
+        return 1 if result.get("firstFailure") or result.get("cleanupFailure") else 0
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

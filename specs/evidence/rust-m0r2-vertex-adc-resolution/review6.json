@@ -1,0 +1,25 @@
+{
+  "task": "M0.32.r02.GAP-ADC",
+  "attempt": 6,
+  "verdict": "corrections_required",
+  "reviewer": "reviewer",
+  "findings": [
+    {
+      "id": "ADC-R6-1",
+      "requirement": "ADC05",
+      "severity": "medium",
+      "path": "rust/e2e/tests/vertex-adc-resolution/launcher.py",
+      "line": 516,
+      "issue": "Root removal call short-circuits when earlier cleanup failure exists; owned root can remain after receiver or reap cleanup failure.",
+      "required_behavior": "Always execute bounded owned root removal, preserve earlier cleanup error separately."
+    }
+  ],
+  "runtime6_evidence_verified": {
+    "unique_cases": 16,
+    "captures": 9,
+    "TCP_cleanup": 16,
+    "hash_reuse_bindings": 19
+  },
+  "checks_rerun": false,
+  "at": "2026-11-17T13:46:49.602790+00:00"
+}

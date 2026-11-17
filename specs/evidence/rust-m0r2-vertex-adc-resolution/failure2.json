@@ -1,0 +1,43 @@
+{
+  "task": "M0.32.r02.GAP-ADC",
+  "attempt": 2,
+  "status": "unsuccessful",
+  "reason": "own_effect_entry_still_directory_and_unvalidated_TCP_port",
+  "exit_code": 2,
+  "command": "PATH=/home/btnt51/.bun/bin:$PATH bun run typecheck",
+  "cwd": "rust/e2e/tests/vertex-adc-resolution",
+  "target_executed": false,
+  "native_cases_completed": 0,
+  "log": {
+    "path": "specs/evidence/rust-m0r2-vertex-adc-resolution/typecheck2.log",
+    "sha256": "f737a5a9e2ee7fde666a2420387d344970c8867de13f0234165bfd9aacd16ed5"
+  },
+  "input_snapshots": [
+    {
+      "path": "specs/evidence/rust-m0r2-vertex-adc-resolution/failed-attempt2/runner.ts",
+      "sha256": "cfacaa7589882ac4cd1753247782e22aa2aefb3589da88ac1b778520ca301335"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-vertex-adc-resolution/failed-attempt2/launcher.py",
+      "sha256": "3c2baf64650009cfe980c84ca94a78227ecc0f223efab51bdc35bc71c38eb337"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-vertex-adc-resolution/failed-attempt2/package.json",
+      "sha256": "7565f9e482e0c450e42a30d9edd4416ba7ea4a2cd2d0f01108e7df87fa048cc1"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-vertex-adc-resolution/failed-attempt2/tsconfig.json",
+      "sha256": "20703242e7405f5a3e639c10b19b2062da9d54a110f9cede4ed3d0edb0489526"
+    }
+  ],
+  "own_diagnostics": [
+    "runner.ts(1,40): error TS2307: Cannot find module 'effect' or its corresponding type declarations.",
+    "runner.ts(2,25): error TS2307: Cannot find module 'effect/unstable/http' or its corresponding type declarations.",
+    "runner.ts(72,28): error TS2769: No overload matches this call.",
+    "  The last overload gave the following error.",
+    "    Argument of type 'number | undefined' is not assignable to parameter of type 'string'.",
+    "      Type 'undefined' is not assignable to type 'string'."
+  ],
+  "effect_entry_is_symlink": false,
+  "at": "2026-11-17T13:14:11.097294+00:00"
+}

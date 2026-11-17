@@ -1,0 +1,105 @@
+{
+  "task": "M0.32.r02.GAP-ADC",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "checks": [
+    {
+      "path": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+      "sha256": "36b4af8efd5ed4173decff10481f4c498be31e5f98f9d3d51e53439b1404aadb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-google-config/reference2.json",
+      "sha256": "6811496e9ac075d24f1ee97eaf2e032bf6885ba5257d92c73cbebb86d9714906"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+      "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6"
+    },
+    {
+      "path": "specs/rust-m0r2-google-config-qualification.json",
+      "sha256": "320a1927c821d9ac1f8b0876c075b829ca6690ace326dfac61f673d50e1451c5"
+    },
+    {
+      "path": "specs/rust-m0r2-vertex-children-config-qualification.json",
+      "sha256": "fbd2e837886898950fdc81a2abd364674308abc115c7fb75534eadb41bea337d"
+    },
+    {
+      "path": "specs/rust-m0r2-native-auth-resolution-qualification.json",
+      "sha256": "4a48ed0dc4c97ad9d583a662b3b7df8970131df7f959f9b02c0280d5bd1ba3c2"
+    },
+    {
+      "path": "rust/e2e/tests/native-auth-resolution/results/attempt9/public-cases.jsonl",
+      "sha256": "beba634ee44f4ed81cd7b86260281dcdeaaefd7a6da71d8793f385420dc9a3e6"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/providers/google-vertex-shared.ts",
+      "sha256": "45271b9fb0f73c34d552a7d98b0aabef8d4fd57fd4058499f78f6e4a2608ba1f"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/route/auth.ts",
+      "sha256": "2dab18a8e0653a3bda5560587b83d22950a38eed126892f70e8789690003498f"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/node_modules/google-auth-library/build/src/auth/googleauth.js",
+      "sha256": "206721dbc822433cf069bba86aa3b60702f4ca9d74b628666d7eab3dba1a3016"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/node_modules/google-auth-library/build/src/auth/baseexternalclient.js",
+      "sha256": "c8d2b1c21079e1d8129181a6a6109ddbc6b68188a0f0947a8f3485274bf415e4"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/node_modules/google-auth-library/build/src/auth/stscredentials.js",
+      "sha256": "360cbeac6f0de23865983b1a8f144ccd9f09e17f331f222b27a1025aa9a53e48"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/node_modules/google-auth-library/build/src/auth/computeclient.js",
+      "sha256": "daf665758158bbb211056070f194536441a717310bac858edd0d1847bb195c95"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/node_modules/google-auth-library/build/src/auth/oauth2client.js",
+      "sha256": "af1aeb78dcd8ac899f157686f07c7b492131605fbf940909890fe9a4eeb90fe1"
+    }
+  ],
+  "kind": "K/source-and-accepted-N reuse only",
+  "target_executed": false,
+  "accepted": false,
+  "covered_K": [
+    "ADC.RULES",
+    "shared native OAuth helper/error translation",
+    "google-auth-library10.5.0 dependency boundary",
+    "explicit project avoids project discovery",
+    "assume-present avoids metadata detection ping; no universe lookup in access-token path",
+    "no HOME/APPDATA excludes well-known user ADC files"
+  ],
+  "accepted_N_reuse_cases": [
+    "VR01",
+    "VR02",
+    "VR03",
+    "VR04",
+    "VC01",
+    "VC02",
+    "VC03",
+    "VM01",
+    "VM02",
+    "VS01",
+    "VS02"
+  ],
+  "missing_N": [
+    "ADC.RESOLUTION: native first default file/metadata token or missing/error through genuine SDK"
+  ],
+  "why_new_run": "Core CG/AV observes availability/config, DIRECT9 observes explicit token/Express/custom branches; none observes default ADC acquisition.",
+  "minimal_new_operation": {
+    "cases": 16,
+    "expected_loopback_requests": 9,
+    "separate_fresh_Bun_child_per_case": true,
+    "real_model_request": false,
+    "external_network": false,
+    "sdk_mocks": false
+  },
+  "retained_limits": [
+    "upstream completecredentialtype/platformmatrix",
+    "platform metadata autodetection",
+    "refresh/lifecycle",
+    "whole r02/M0.32"
+  ]
+}
