@@ -1,0 +1,50 @@
+{
+  "kind": "unit",
+  "attempt": 1,
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    ".",
+    "-p",
+    "test_*.py"
+  ],
+  "cwd": "/home/btnt51/ai/opencode/rust/e2e/tests/discovery-initial-closeout",
+  "started_at": "2026-11-17T19:19:28.049078+00:00",
+  "elapsed_seconds": 3.738,
+  "exit_code": 1,
+  "inputs": {
+    "test_validate.py": "11f982105861fd40a82150f94fc29e0fe9c432a3bf846fca957a4729e9266a87",
+    "validate.py": "1e423143be147a7fa2c3181d114884e98fce36ad931f7749697e622f95c90b42"
+  },
+  "stage": "unit",
+  "inputHashes": {
+    "test_validate.py": "11f982105861fd40a82150f94fc29e0fe9c432a3bf846fca957a4729e9266a87",
+    "validate.py": "1e423143be147a7fa2c3181d114884e98fce36ad931f7749697e622f95c90b42"
+  },
+  "startedAt": "2026-11-17T19:19:28.049078Z",
+  "completedAt": "2026-11-17T19:19:31.787466Z",
+  "argv": [
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    ".",
+    "-p",
+    "test_*.py"
+  ],
+  "exitCode": 1,
+  "exitSignal": null,
+  "timedOut": false,
+  "stdout": "",
+  "stderr": "............F........\n======================================================================\nFAIL: test_unaccepted_authority_fails (test_validate.PublicValidatorTests.test_unaccepted_authority_fails)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/btnt51/ai/opencode/rust/e2e/tests/discovery-initial-closeout/test_validate.py\", line 74, in test_unaccepted_authority_fails\n    self.assert_requirement_fails(lambda c: c[\"authorities\"][0].update(accepted=False), \"CL06\")\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/btnt51/ai/opencode/rust/e2e/tests/discovery-initial-closeout/test_validate.py\", line 51, in assert_requirement_fails\n    self.assertFalse(next(item[\"pass\"] for item in report[\"checks\"] if item[\"requirement\"] == requirement))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 21 tests in 3.509s\n\nFAILED (failures=1)\n",
+  "verdict": "FAIL",
+  "executedTests": 21,
+  "failedTests": 1,
+  "errorTests": 0,
+  "skippedTests": 0,
+  "passedTests": 20
+}

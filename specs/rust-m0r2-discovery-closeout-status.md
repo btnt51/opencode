@@ -8,3 +8,11 @@
 [Claim-level reference](rust-m0r2-discovery-closeout-reference.md),
 [канонический акт](rust-m0r2-discovery-closeout-qualification.json).
 Whole r02/M0.32 partial; M0 **30/65**, родители **43/58/92**, CLI **968/1/969**.
+
+## Актуальная сводная приёмка r02
+
+Начальный r02 принят новым [сводным актом](rust-m0r2-initial-closeout-qualification.json)
+после закрытия пяти residual N-вопросов. [Полная карта](rust-m0r2-initial-closeout-reference.md)
+сохраняет 18 строк, 20 downstream owners и общие счётчики. Новых запусков Original
+для сводки нет. Приведённые выше открытые residuals описывают прежний акт, который
+сохранён без изменения; M0.32 и эпик остаются незавершёнными. Далее — r03.

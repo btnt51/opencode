@@ -1,5 +1,11 @@
 # Атомарный план оставшейся работы
 
+**Текущий checkpoint:** [начальный M0.32.r02 принят](rust-m0r2-initial-closeout-reference.md):
+12 принятых актов, 18 строк покрытия, пять закрытых residual N-вопросов; 20 broader
+owners сохранены. Сводка не потребовала нового Original. M0.32 и эпик остаются
+открытыми; M0 30/65, родители 43/58/92, CLI 968/1/969. Далее — r03 provider lifecycle.
+Предыдущие checkpoints ниже — история.
+
 **Текущий checkpoint:** [M0.32.r01 source-config scope принят](rust-m0r2-config-profile-reconciliation-status.md):
 43 namespace profiles /76 provider paths /27 loading boundaries связаны с точными cases/clauses.
 Только Config/default/precedence baseline; runtime/auth/catalog остаются открытыми, M0.32 partial.

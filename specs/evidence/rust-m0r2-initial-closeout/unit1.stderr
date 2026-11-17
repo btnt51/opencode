@@ -1,0 +1,17 @@
+............F........
+======================================================================
+FAIL: test_unaccepted_authority_fails (test_validate.PublicValidatorTests.test_unaccepted_authority_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/discovery-initial-closeout/test_validate.py", line 74, in test_unaccepted_authority_fails
+    self.assert_requirement_fails(lambda c: c["authorities"][0].update(accepted=False), "CL06")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/discovery-initial-closeout/test_validate.py", line 51, in assert_requirement_fails
+    self.assertFalse(next(item["pass"] for item in report["checks"] if item["requirement"] == requirement))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 21 tests in 3.509s
+
+FAILED (failures=1)

@@ -1,0 +1,5 @@
+import datetime,json,subprocess,sys,time
+from pathlib import Path
+repo=Path('/home/btnt51/ai/opencode');base=repo/'specs/evidence/rust-m0r2-initial-closeout';attempt=int(sys.argv[1]);start=datetime.datetime.now(datetime.timezone.utc).isoformat();clock=time.monotonic();argv=['git','diff','--cached','--check'];r=subprocess.run(argv,cwd=repo,capture_output=True,text=True,timeout=30);record={'attempt':attempt,'stage':'git-format','argv':argv,'cwd':str(repo),'startedAt':start,'completedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'elapsed_seconds':round(time.monotonic()-clock,3),'exitCode':r.returncode,'stdout':r.stdout,'stderr':r.stderr,'verdict':'PASS' if r.returncode==0 else 'FAIL'}
+with (base/f'git-format{attempt}.json').open('x') as f:json.dump(record,f,indent=2)
+print(json.dumps({k:v for k,v in record.items() if k not in ('stdout','stderr')}));raise SystemExit(r.returncode)
