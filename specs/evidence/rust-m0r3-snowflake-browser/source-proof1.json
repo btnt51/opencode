@@ -1,0 +1,156 @@
+{
+  "task": "M0.32.r03.provider-snowflake-cortex.browser",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "verdict": "PASS",
+  "sources": [
+    {
+      "id": "SNOWFLAKE",
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/snowflake-cortex.ts",
+      "sha256": "f13da5a7e55d7c9b4de5adf4404a69518d0b39e29a02af448e359ee400c6d060",
+      "symbol": "schemas17\u201334/token50\u201377/refresh79\u201380/register83\u2013103/browser104\u2013171/settings175\u2013203/transport211\u2013244/normalize249\u2013256/issuer258\u2013260/endpoint262\u2013265/environment267\u2013269"
+    },
+    {
+      "id": "CORE",
+      "path": "rust/target/v2-baseline/packages/core/src/integration.ts",
+      "sha256": "f89817cd8ecf67cbb3b53ae4b84f979b03c1f8f70f0d56ba55ecd1729fac01f0",
+      "symbol": "resolve683\u2013700"
+    }
+  ],
+  "claims": [
+    {
+      "id": "SFK01",
+      "kind": "K",
+      "statement": "Core snowflake-cortex/browser, label Login with Snowflake (External Browser). Required account form, optional role. Separate pasted PAT/bearer methods and environment SNOWFLAKE_CORTEX_TOKEN/SNOWFLAKE_CORTEX_PAT. SNOWFLAKE_ACCOUNT configures account/endpoint, not a token.",
+      "sourceIDs": [
+        "SNOWFLAKE"
+      ]
+    },
+    {
+      "id": "SFK02",
+      "kind": "K",
+      "statement": "Account normalization trims strings, removes leading HTTP(S) prefix case-insensitively, all trailing slashes, then trailing .snowflakecomputing.com case-insensitively. Non-string becomes empty. String normalization, not arbitrary URL validation. Missing normalized authorization/token account: Snowflake account is required.",
+      "sourceIDs": [
+        "SNOWFLAKE"
+      ]
+    },
+    {
+      "id": "SFK03",
+      "kind": "K",
+      "statement": "Issuer always https://<normalizedAccount>.snowflakecomputing.com; clientID LOCAL_APPLICATION. Model baseURL does not change issuer. Role trimmed.",
+      "sourceIDs": [
+        "SNOWFLAKE"
+      ]
+    },
+    {
+      "id": "SFK04",
+      "kind": "K",
+      "statement": "Generate PKCE/state, bind127.0.0.1 ephemeral port, redirect http://127.0.0.1:<port>/. Missing numeric address: Missing OAuth callback port. <issuer>/oauth/authorize query client_id,response_type=code,redirect_uri,state,code_challenge,code_challenge_method=S256.",
+      "sourceIDs": [
+        "SNOWFLAKE"
+      ]
+    },
+    {
+      "id": "SFK05",
+      "kind": "K",
+      "statement": "Scope refresh_token without role. Role matching ^[-_A-Za-z0-9]+$ adds session:role:<role>; otherwise session:role-encoded:<encodeURIComponent(role)>. URL query encoding applied afterward. Mode auto; instructions: Complete Snowflake sign-in in your browser.",
+      "sourceIDs": [
+        "SNOWFLAKE"
+      ]
+    },
+    {
+      "id": "SFK06",
+      "kind": "K",
+      "statement": "Callback pathname / without method restriction; other paths404. State mismatch first Invalid OAuth state; otherwise truthy error_description, error, or missing/empty code supplies error. Missing code: Missing authorization code. Error400HTML, valid code/state200HTML releases code BEFORE exchange. No trimmed-code requirement.",
+      "sourceIDs": [
+        "SNOWFLAKE"
+      ]
+    },
+    {
+      "id": "SFK07",
+      "kind": "K",
+      "statement": "POST <issuer>/oauth/token-request URL-form, JSON Accept/User-Agent and Basic auth from UTF-8 LOCAL_APPLICATION:LOCAL_APPLICATION. Initial form grant_type=authorization_code, code=<callbackcode>,redirect_uri=<same>,code_verifier=<same>,client_id=LOCAL_APPLICATION.",
+      "sourceIDs": [
+        "SNOWFLAKE"
+      ]
+    },
+    {
+      "id": "SFK08",
+      "kind": "K",
+      "statement": "Nonempty access_token, optional string refresh_token and numeric expires_in. Select truthy returned refresh_token, else request form refresh_token. Neither truthy: Snowflake token response did not include refresh_token. Initial grant requires returned token; refresh may retain old token.",
+      "sourceIDs": [
+        "SNOWFLAKE"
+      ]
+    },
+    {
+      "id": "SFK09",
+      "kind": "K",
+      "statement": "OAuth/browser access/selected refresh, expiry=currentEpochMs+(expires_in??600)*1000, metadata {account:<normalizedaccount>}, no positive-lifetime clamp. Non2xx: Snowflake token request failed (<status>): <response text> No invented separate token-schema diagnostic.",
+      "sourceIDs": [
+        "SNOWFLAKE"
+      ]
+    },
+    {
+      "id": "SFK10",
+      "kind": "K",
+      "statement": "Environment selection TOKEN??PAT exactly; empty TOKEN masks PAT. Refresh bypass only if selected value truthy: return saved OAuth unchanged even expired. Otherwise normalized stored metadata.account and grant_type=refresh_token,refresh_token=<stored>, client_id=LOCAL_APPLICATION. Bypass does not replace stored credential by env token.",
+      "sourceIDs": [
+        "SNOWFLAKE"
+      ]
+    },
+    {
+      "id": "SFK11",
+      "kind": "K",
+      "statement": "Endpoint account nullish precedence SNOWFLAKE_ACCOUNT, then active saved key configuration.account/metadata.account or OAuth metadata.account, then configured account; normalize afterward. Empty defined values may block fallback. Endpoint/model settings separate from observed OAuth acquisition/model discovery.",
+      "sourceIDs": [
+        "SNOWFLAKE"
+      ]
+    },
+    {
+      "id": "SFK12",
+      "kind": "K",
+      "statement": "Core OAuth reuse strictly >now+300000ms, else applicable refresh, persist only success. Env bypass may return/persist unchanged expired value. Separate retry rule only401 on attempt2, no truthy selected env token, saved browser OAuth: refresh/persist then immediate retry. These are K, not literal Snowflake retry/rotation. No automatic credential removal established.",
+      "sourceIDs": [
+        "SNOWFLAKE",
+        "CORE"
+      ]
+    }
+  ],
+  "publicContract": {
+    "path": "specs/rust-m0r3-snowflake-browser-public-contract-v1.md",
+    "sha256": "a66b09b422cb6b041fe049ef5fb5007afe4371b81b9b08a231a962a2cef5ff4d"
+  },
+  "acceptedProjections": [
+    {
+      "path": "specs/evidence/rust-m0r3-snowflake-browser/accepted-literal-projection1.json",
+      "sha256": "b85981af8095bde71502e713379723b4614cedd9d5f3774c8a9b07223cc3a3c1"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-snowflake-browser/accepted-console-projection1.json",
+      "sha256": "74101a4df0f690bc15bb658c79ff70aaee94d97f60bc6407c13aba2a567aac09"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-snowflake-browser/accepted-compatibility-projection1.json",
+      "sha256": "261d61bbcbe599c152b35ac6ae2380a1ea7a3ab37e59a95c190f75f11ee3279f"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-snowflake-browser/accepted-roster-ids1.json",
+      "sha256": "f3870a70ab4dd57aac67eb7d988693fa4afc7df076fd7776bb76b7ef231115c8"
+    }
+  ],
+  "compatibilityAuthority": {
+    "reference": {
+      "path": "specs/evidence/rust-m0r2-credential-discovery-reconciliation/profiles1.json",
+      "sha256": "eff4b5098b70aad48699f4b60041e5cbdfa34f5097a385c8032e76b75a4e9cd5"
+    },
+    "acceptance": {
+      "path": "specs/rust-m0r2-credential-discovery-reconciliation-qualification.json",
+      "sha256": "dc750b90d3519d4f731297fc911361596dcbf6ca64a083b33fecfd6c2b1058be"
+    },
+    "identityPointer": "/rows/30",
+    "routePointer": "/rows/30/catalog_default_route_ids/128"
+  },
+  "decision": "Deterministic Snowflake K plus literal initial/shared mechanisms suffice bounded source_composed qualification. No unresolved contract/contradiction requires new Original. Fixed HTTPS issuer/model endpoint settings do not create a cloud/account prerequisite.",
+  "newOriginalRuns": 0,
+  "checkedAt": "2026-11-17T23:08:24.206980+00:00"
+}
