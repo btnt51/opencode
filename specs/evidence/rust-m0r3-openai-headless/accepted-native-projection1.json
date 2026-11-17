@@ -1,0 +1,94 @@
+{
+  "task": "M0.32.r03.provider-openai.chatgpt-headless",
+  "namespace": "OpenAI",
+  "existing": true,
+  "nativeProfileID": "provider:OpenAI",
+  "originReference": {
+    "path": "specs/evidence/rust-m0r2-moonshot-openai-config/reference1.json",
+    "sha256": "f337b5eae682e375c53a326724ba912631d1fbeac510eb5e80b84256403cc4cd"
+  },
+  "pointers": {
+    "auth": "/profiles/1/auth",
+    "Core": "/profiles/1/Core"
+  },
+  "auth": {
+    "explicit": "truthy auth override wins",
+    "deferred_fallback": [
+      "optional apiKey",
+      "OPENAI_API_KEY"
+    ],
+    "fallback_semantics": "failure-based, including empty/undefined or failing option Config; no actual environment read",
+    "header": "authorization: Bearer <credential>",
+    "creation": "helper called at configured LLM route construction and each media selection; explicit caller strategy may be shared",
+    "execution": "no credential loads, imports/effects or API requests"
+  },
+  "Core": {
+    "global_alias": {
+      "@ai-sdk/openai": "@opencode/ai/providers/openai"
+    },
+    "wrappers": {
+      "/openai/responses": "root model",
+      "/openai/chat": "chatModel"
+    },
+    "built_in_loaders": [
+      "root",
+      "/chat",
+      "/responses"
+    ],
+    "classification": "native model resolver recognizes root/prefix; automatic rewrite set differs, no child rewrite entry inferred solely from loader",
+    "credential_projection": "key->apiKey credential.key; non-key->apiKey credential.access",
+    "generic_proof": "shared.conditional_Core for matched root/legacy rewrite only",
+    "plugin_provider_stage": {
+      "registered": "OpenAIPlugin in built-in provider registry",
+      "condition": "provider openai exists; hypothetical already-resolved OAuth context from active openai connection with method chatgpt-browser or chatgpt-headless; no actual lookup/resolve executed",
+      "transport": "existing settings.transport ?? websocket (empty string/non-nullish existing value retained)",
+      "chatgpt_baseURL": "https://chatgpt.com/backend-api/codex",
+      "chatgpt_headers": {
+        "originator": "opencode",
+        "x-codex-beta-features": "remote_compaction_v2",
+        "chatgpt-account-id": "added when accountID metadata typeof string, including empty"
+      },
+      "cases": [
+        {
+          "chatgpt_context": false,
+          "input_settings": {
+            "baseURL": "https://fixture.example"
+          },
+          "expected_settings": {
+            "baseURL": "https://fixture.example",
+            "transport": "websocket"
+          },
+          "added_headers": {}
+        },
+        {
+          "chatgpt_context": true,
+          "accountID": "fixture-account",
+          "input_settings": {
+            "baseURL": "https://fixture.example",
+            "transport": "http"
+          },
+          "expected_settings": {
+            "baseURL": "https://chatgpt.com/backend-api/codex",
+            "transport": "http"
+          },
+          "added_headers": {
+            "originator": "opencode",
+            "x-codex-beta-features": "remote_compaction_v2",
+            "chatgpt-account-id": "fixture-account"
+          }
+        }
+      ]
+    },
+    "downstream_explicit": [
+      "M0.32.r02 credential discovery and actual active integration resolution",
+      "M0.32.r03/r04 OAuth authorization/token/refresh/logout lifecycle",
+      "M0.32.r05/r06 catalog gating/cost/limits/model selection",
+      "session model.request hook execution and credential switch/reload lifecycle",
+      "M0.33 actual HTTP/WebSocket/compaction/media runtime"
+    ],
+    "scope": "provider configuration source stage only, no OAuth/callback/network/catalog/session execution accepted"
+  },
+  "defaultManagedOAuth": "source_not_applicable",
+  "callerAuthOwnership": "Supported explicit/custom auth is caller-owned; no managed OAuth added by native declaration.",
+  "scope": "Accepted source configuration views only; Core headless OAuth and native caller-auth distinct, no new runtime."
+}
