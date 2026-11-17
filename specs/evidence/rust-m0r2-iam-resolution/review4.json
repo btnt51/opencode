@@ -1,0 +1,27 @@
+{
+  "attempt": 4,
+  "verdict": "CORRECTIONS",
+  "checked_at": "2026-11-17T14:53:03.610037+00:00",
+  "read_only": true,
+  "checks_rerun": false,
+  "findings": [
+    {
+      "id": "IAM-R4-1",
+      "requirement": "IAM05",
+      "severity": "medium",
+      "path": "rust/e2e/tests/iam-resolution/launcher.py",
+      "line": 213,
+      "finding": "Owned root created and child_environment writes files before protected try/finally; setup write failure bypasses root cleanup/structured failure."
+    },
+    {
+      "id": "IAM-R4-2",
+      "requirement": "IAM05",
+      "severity": "medium",
+      "path": "rust/e2e/tests/iam-resolution/launcher.py",
+      "line": 450,
+      "finding": "Route guard accepts non-loopback destination on lo, e.g.10.0.0.0/8 dev lo; required destinationranges127/8 and::1/128 not validated."
+    }
+  ],
+  "verified": "24source/input/strictbindings; runtime16unique/13credential/0model, successfulnormalcleanup; scopeaccurate",
+  "runtime_failure_paths_exercised": false
+}

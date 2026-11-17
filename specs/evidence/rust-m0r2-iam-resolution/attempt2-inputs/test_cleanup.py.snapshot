@@ -1,0 +1,31 @@
+import json
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+from launcher import finalize_root_cleanup
+
+
+class FinalizeRootCleanupTest(unittest.TestCase):
+    def test_removes_owned_root_and_preserves_prior_failure_in_evidence(self):
+        with tempfile.TemporaryDirectory() as parent_name:
+            parent = Path(parent_name)
+            root = parent / "owned-root"
+            root.mkdir()
+            (root / "marker").write_text("owned", encoding="utf-8")
+            evidence = parent / "cleanup-evidence.json"
+            prior = {"stage": "receiver-cleanup", "detail": "prior"}
+
+            result = finalize_root_cleanup(root, prior, evidence, deadline=time.monotonic() + 10)
+
+            self.assertFalse(root.exists())
+            self.assertTrue(result["rootRemoved"])
+            self.assertIsNone(result["rootFailure"])
+            self.assertTrue(result["rootRemoverReaped"])
+            self.assertEqual(result["cleanupFailure"], prior)
+            self.assertEqual(json.loads(evidence.read_text(encoding="utf-8")), result)
+
+
+if __name__ == "__main__":
+    unittest.main()

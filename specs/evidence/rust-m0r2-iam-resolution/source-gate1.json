@@ -1,0 +1,109 @@
+{
+  "task": "M0.32.r02.GAP-IAM",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "checks": [
+    {
+      "path": "specs/rust-m0r2-bedrock-config-qualification.json",
+      "sha256": "d1826276f9f0f2b2f323cc0294214c4c0986976a416f3cfc6447800c829faacf"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-bedrock-config/reference2.json",
+      "sha256": "8ff645d3df8d95552ee29138d30d43f660165174863710a051d4907a1bdf73ce"
+    },
+    {
+      "path": "specs/rust-m0r2-mantle-config-qualification.json",
+      "sha256": "5ce3863c995c24e5f9339d318139485f0ad8e8e9a729be9f08e2ab6190fcae6e"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-mantle-config/reference1.json",
+      "sha256": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a"
+    },
+    {
+      "path": "specs/rust-m0r2-native-auth-resolution-qualification.json",
+      "sha256": "4a48ed0dc4c97ad9d583a662b3b7df8970131df7f959f9b02c0280d5bd1ba3c2"
+    },
+    {
+      "path": "rust/e2e/tests/native-auth-resolution/results/attempt9/public-cases.jsonl",
+      "sha256": "beba634ee44f4ed81cd7b86260281dcdeaaefd7a6da71d8793f385420dc9a3e6"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/protocols/utils/bedrock-auth.ts",
+      "sha256": "31b6010a70bf76e4954df511598ab90c42879766349d9447e1182caaf19097b6"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/providers/amazon-bedrock.ts",
+      "sha256": "beb4d682a7c2a077048e8f9187719dfd0a4a8899923d5521e7e51851ea8e7439"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/providers/amazon-bedrock-mantle.ts",
+      "sha256": "66bf0f0623056c1eb7793b3c9f4573d0d73b34f6081f1550cb59866da971ab42"
+    },
+    {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@aws-sdk+credential-provider-node@3.972.80/node_modules/@aws-sdk/credential-provider-node/dist-cjs/index.js",
+      "sha256": "69fb5a842bb3426f2029149de0a123e2216f95540a7090823ddec2445a52e995"
+    },
+    {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@aws-sdk+credential-provider-http@3.972.71/node_modules/@aws-sdk/credential-provider-http/dist-cjs/index.js",
+      "sha256": "ae4626cb8c8948c8c3f4deef29c4db037d2464adcfb88d63ed2eab39f21e9a29"
+    },
+    {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@smithy+credential-provider-imds@4.5.2/node_modules/@smithy/credential-provider-imds/dist-cjs/index.js",
+      "sha256": "b26d7faec162460d7416db210743260b3bd1a6a3f3c565216feb75e9123d5cb7"
+    },
+    {
+      "path": "rust/target/v2-baseline/node_modules/.bun/@aws-sdk+credential-provider-ini@3.973.14/node_modules/@aws-sdk/credential-provider-ini/dist-cjs/index.js",
+      "sha256": "2d975f8114b17e1e96eea2735c7271f735f08bab35dc922384cd15735bbdd085"
+    },
+    {
+      "path": "rust/target/v2-baseline/node_modules/.bun/aws4fetch@1.0.20/node_modules/aws4fetch/dist/aws4fetch.esm.mjs",
+      "sha256": "3049cd99d00a2fb83ce0e77f0e6b3fb22c17d8e708b740821f906145a8f978e9"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/test/provider/bedrock-converse.test.ts",
+      "sha256": "eb06960bc5116ea0a88a0c6a289d6733d60f86e6aa11e40a7c761674a62b1420"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/node_modules/@aws-sdk/credential-providers/package.json",
+      "sha256": "b3b94876db0220d2b7e43f6daf55f07a1fc11aef7c88606fbc50dcbb5b7630d8"
+    }
+  ],
+  "kind": "K/source and accepted bounded N reuse; no IAM target yet",
+  "accepted": false,
+  "target_executed": false,
+  "covered_K": [
+    "Bedrock/Mantle authselection/native static Config",
+    "configured region precedence over credentials.region",
+    "deferred defaultChain acquisition",
+    "source-derived invalid ECS fromHttp4+legacy1 expectedrequests",
+    "own AWS credentials/config file controls exclude user profiles/SSO/process/web-identity; IMDS disabled"
+  ],
+  "accepted_N_reuse_cases": [
+    "BR01",
+    "BR02",
+    "BR03",
+    "BR04",
+    "BM01",
+    "BM02",
+    "BM03",
+    "BM04"
+  ],
+  "missing_N": [
+    "IAM.RESOLUTION: first native static/default env/profile/ECS credential result or missing/invalid failure"
+  ],
+  "why_new_run": "CG/AV observes config/availability; DIRECT9 bearer only. No accepted actual static/default IAM first-acquisition observations found.",
+  "new_operation": {
+    "cases": 16,
+    "expected_credential_requests": 13,
+    "model_requests": 0,
+    "fresh_Bun_child_per_case": true,
+    "SDK_mocks": false,
+    "external_network": false
+  },
+  "limits": [
+    "signing envelope only, not full cryptographic parity",
+    "remote credential validity not qualified",
+    "SDK expected retries are part of one first-resolution operation, not task retries",
+    "no refresh/rotation/lifecycle/upstreamplatformmatrix/parentphase acceptance"
+  ]
+}

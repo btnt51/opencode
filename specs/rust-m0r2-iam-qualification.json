@@ -1,0 +1,106 @@
+{
+  "task": "M0.32.r02.GAP-IAM",
+  "story_id": "1-003",
+  "attempt": 5,
+  "accepted": true,
+  "status": "accepted",
+  "claim": "IAM.RESOLUTION",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "source_gate": {
+    "path": "specs/evidence/rust-m0r2-iam-resolution/source-gate1.json",
+    "sha256": "de67b93faf5cf0336455062bff578403bdfe55a59b964d720ddc8cf7e79da3ec"
+  },
+  "runtime": {
+    "path": "specs/evidence/rust-m0r2-iam-resolution/runtime-result4.json",
+    "sha256": "1861620ba701fbd5eaf9c3b71a9618e9988da71b1ea5b7e4e37e811b15193e26"
+  },
+  "runtime_receipt": {
+    "path": "specs/evidence/rust-m0r2-iam-resolution/attempt4-observations/runtime/receipt.json",
+    "sha256": "8845f8615769dcf81f23915bc7307fec3915a66151607fc94b25ac628e2d5fda"
+  },
+  "public_verdict": {
+    "path": "specs/evidence/rust-m0r2-iam-resolution/public-verdict4.json",
+    "sha256": "846e8a8b33698b8b7dc4c71e5d7b3946814db9763c53adc1b4622374ef1d1749"
+  },
+  "canonical_check": {
+    "path": "specs/evidence/rust-m0r2-iam-resolution/canonical-check5.json",
+    "sha256": "9fdd4f712f0daaa4b77216bd6fa0f2eb55be7ff2b3e49377ac33cd37aeb85b5b"
+  },
+  "strict_typecheck_origin": 3,
+  "strict_reuse": {
+    "path": "specs/evidence/rust-m0r2-iam-resolution/strict-reuse5.json",
+    "sha256": "6e92a9a040ef6b60f37a8272ec4020fe7a76b8fcffecbd8410e08e249bf82777"
+  },
+  "readiness": {
+    "path": "specs/evidence/rust-m0r2-iam-resolution/attempt5-readiness/receipt.json",
+    "sha256": "6aa2a749ebf7c0b8d9da86bd950ea329f71b9f31017049f355091331a56fcdf1"
+  },
+  "cleanup_regression": {
+    "path": "specs/evidence/rust-m0r2-iam-resolution/cleanup-regression5.json",
+    "sha256": "266b2dbfcfc859a6577aa1bd6c971d787fc0b42a53aa6bb1c828a224d19fe9bf"
+  },
+  "case_count": 16,
+  "signed": 12,
+  "auth_failure": 4,
+  "capture_count": 13,
+  "model_requests": 0,
+  "parent_elapsed_ms": 29381,
+  "max_scope_close_ms": 2,
+  "scope_clock": "UTC epoch milliseconds; parent independent supervision",
+  "facades": [
+    {
+      "selector": "AmazonBedrock.model",
+      "cases": 7,
+      "service": "bedrock"
+    },
+    {
+      "selector": "AmazonBedrockMantle.responses",
+      "cases": 7,
+      "service": "bedrock-mantle"
+    },
+    {
+      "selector": "AmazonBedrockMantle.chat",
+      "cases": 2,
+      "service": "bedrock-mantle"
+    }
+  ],
+  "credential_paths": [
+    "static",
+    "static session",
+    "default environment",
+    "owned named profile",
+    "owned ECS",
+    "empty chain",
+    "invalid ECS response"
+  ],
+  "accepted_DIRECT_reuse_cases": [
+    "BR01",
+    "BR02",
+    "BR03",
+    "BR04",
+    "BM01",
+    "BM02",
+    "BM03",
+    "BM04"
+  ],
+  "retained_limits": [
+    "complete upstream credential/platform matrix",
+    "refresh/rotation/lifecycle",
+    "complete SigV4 algorithm or remote AWS validity",
+    "whole r02/M0.32/epic"
+  ],
+  "parent_M032_accepted": false,
+  "whole_r02_accepted": false,
+  "whole_epic_accepted": false,
+  "limits_of_cleanup_evidence": "Runtime4 normal/typed-error cleanup retained; regression5 exercises actual setup collision before child launch and prior-error root removal/reap with real filesystem, plus finite route guard positive/negative records. Forced process paths statically reviewed.",
+  "review": {
+    "path": "specs/evidence/rust-m0r2-iam-resolution/review5.json",
+    "sha256": "d1e7028642a566e77b413b3d5a4be7485592e784b57d1af171a1eb5444dd2ca3"
+  },
+  "runtime_attempt": 4,
+  "runtime_reuse": {
+    "path": "specs/evidence/rust-m0r2-iam-resolution/runtime-reuse5.json",
+    "sha256": "2eed52dc38b124cccacffc64637a1a9795562e5a13d0e8b519801ec43572557c"
+  },
+  "accepted_at": "2026-11-17T15:02:52.008874+00:00"
+}
