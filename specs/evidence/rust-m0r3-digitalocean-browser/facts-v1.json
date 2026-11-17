@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.32.r03.provider-digitalocean.browser",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "classification": "source_composed",
+  "literalDigitalOceanCompletionObserved": false,
+  "managedRenewal": "source_not_applicable",
+  "authorities": [
+    {
+      "id": "EXTERNAL",
+      "path": "specs/rust-m0r2-external-initial-qualification.json",
+      "sha256": "ad3cd45ba1c8dfdf26046c068dab499908e639d4cd635fa6f44c329274119376",
+      "accepted": true,
+      "scope": "Acceptance8/runtime7; literal DO begin/404/cancel/refusal/cleanup only, no token POST or cloud completion."
+    },
+    {
+      "id": "AUTH_V15",
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+      "accepted": true,
+      "scope": "Generic synthetic shared auth/persistence only; no literal DigitalOcean completion."
+    },
+    {
+      "id": "AUTH_CONTRACT",
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a",
+      "accepted": true,
+      "scope": "Public case descriptions bound by accepted Authv15."
+    },
+    {
+      "id": "SHARED_QUAL",
+      "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+      "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+      "accepted": true,
+      "scope": "Frozen14family roster and accepted43native-profile applicability; Core availability is distinct."
+    }
+  ],
+  "facts": [
+    {
+      "id": "D01",
+      "kind": "K",
+      "statement": "Authorization mode auto; https://cloud.digitalocean.com/v1/oauth/authorize with response_type=token, client_id=b1a6c5158156caac821fd1b30253ca8acb52454a48fa744420e41889cb589f82, scope=genai:read inference:query, generated state and redirect http://localhost:1456/auth/callback.",
+      "referenceIDs": [
+        "source-proof1:D01"
+      ]
+    },
+    {
+      "id": "D02",
+      "kind": "K",
+      "statement": "GET /auth/callback returns callback HTML; POST /auth/token processes JSON; unrelated paths/methods return404.",
+      "referenceIDs": [
+        "source-proof1:D02"
+      ]
+    },
+    {
+      "id": "D03",
+      "kind": "K",
+      "statement": "Callback JSON optional string fields: access_token, expires_in, state, error, error_description. Truthy error_description takes priority over error.",
+      "referenceIDs": [
+        "source-proof1:D03"
+      ]
+    },
+    {
+      "id": "D04",
+      "kind": "K",
+      "statement": "Error, missing/empty access token or mismatched state gives HTTP400 and failed callback. Message is supplied error; otherwise Invalid OAuth state when access exists, otherwise Missing access token.",
+      "referenceIDs": [
+        "source-proof1:D04"
+      ]
+    },
+    {
+      "id": "D05",
+      "kind": "K",
+      "statement": "Successful POST returns200 {ok:true}; base10 parseInt expires_in; positive finite parsed value is seconds, otherwise default2592000seconds.",
+      "referenceIDs": [
+        "source-proof1:D05"
+      ]
+    },
+    {
+      "id": "D06",
+      "kind": "K",
+      "statement": "Credential type oauth, methodID browser, supplied access, empty refresh, expiry=current epoch milliseconds+lifetime*1000.",
+      "referenceIDs": [
+        "source-proof1:D06"
+      ]
+    },
+    {
+      "id": "D07",
+      "kind": "K",
+      "statement": "No refresh hook is registered: managed renewal is source N/A. Shared Core resolution returns stored OAuth value without provider renewal; expiry does not imply automatic rejection/removal. Router/catalog synchronization has a separate expiry guard and owner.",
+      "referenceIDs": [
+        "source-proof1:D07"
+      ]
+    }
+  ],
+  "sourceProofRef": {
+    "path": "specs/evidence/rust-m0r3-digitalocean-browser/source-proof1.json",
+    "sha256": "aaf92349ca51d02eb26486bbc045f828ad5336c81b0bc68c683031b545a9b981"
+  },
+  "sourceProofAccess": "Private provenance, public QA bytehash only; canonical source checked independently.",
+  "reuse": [
+    {
+      "authorityID": "EXTERNAL",
+      "caseID": "AUTH_DIGITALOCEAN",
+      "kind": "N",
+      "acceptanceAttempt": 8,
+      "runtimeAttempt": 7,
+      "scope": "Literal Core DO begin/unmatched404/cancel/same-endpointTCPrefusal and scope/child/root cleanup only.",
+      "literalProjection": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/accepted-literal-projection1.json",
+        "sha256": "1f6525f4960eadb3367294a835f34e79cb06fe7d67c20d75cac867038148958f"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O01",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Auth-v1.5 fixed offline capture",
+      "scope": "Generic automatic OAuth callback completion/persistence."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O05",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Auth-v1.5 fixed offline capture",
+      "scope": "Generic code-mode OAuth completion/persistence, not a DigitalOcean method or browser completion."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O02",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Auth-v1.5 fixed offline capture",
+      "scope": "Generic failed OAuth callback leaves no account."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O04",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Auth-v1.5 fixed offline capture",
+      "scope": "Generic pending OAuth cancellation leaves no account."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "I07",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Auth-v1.5 fixed offline capture",
+      "scope": "Generic command-method credential persistence across separate standalone CLI invocations; not literal DigitalOcean OAuth restart."
+    }
+  ],
+  "acceptedLiteralObservation": {
+    "path": "specs/evidence/rust-m0r3-digitalocean-browser/accepted-literal-projection1.json",
+    "sha256": "1f6525f4960eadb3367294a835f34e79cb06fe7d67c20d75cac867038148958f"
+  },
+  "nativeProfileIDs": [
+    "provider:Alibaba",
+    "provider:Anthropic",
+    "provider:AnthropicCompatible",
+    "provider:AssemblyAI",
+    "provider:Azure",
+    "provider:Baseten",
+    "provider:BlackForestLabs",
+    "provider:Cartesia",
+    "provider:Cerebras",
+    "provider:CloudflareAIGateway",
+    "provider:CloudflareWorkersAI",
+    "provider:DeepInfra",
+    "provider:DeepSeek",
+    "provider:Deepgram",
+    "provider:ElevenLabs",
+    "provider:Fal",
+    "provider:Fireworks",
+    "provider:Google",
+    "provider:Groq",
+    "provider:Meta",
+    "provider:MiniMax",
+    "provider:Mistral",
+    "provider:Moonshot",
+    "provider:OpenAI",
+    "provider:OpenAICompatible",
+    "provider:OpenAICompatibleResponses",
+    "provider:OpenCodeZen",
+    "provider:OpenRouter",
+    "provider:Replicate",
+    "provider:Runway",
+    "provider:Stability",
+    "provider:TogetherAI",
+    "provider:TypeSafeAI",
+    "provider:VercelAIGateway",
+    "provider:XAI",
+    "provider:ZAI",
+    "provider:ZAICodingPlan",
+    "provider:AmazonBedrock",
+    "provider:AmazonBedrockMantle",
+    "provider:GoogleVertex",
+    "provider:GoogleVertexChat",
+    "provider:GoogleVertexMessages",
+    "provider:GoogleVertexResponses"
+  ],
+  "dedicatedNativeDigitalOceanListed": false,
+  "familyRosterRef": {
+    "path": "specs/evidence/rust-m0r3-shared-key-env/inventory-v1.json",
+    "sha256": "6e9b737c366669c4ad71c239988f0240c94b61ec946d572b4c343c35b5bb8e69"
+  },
+  "familyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "retainedOtherFamilyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "familyRosterScope": "Immutable roster IDs only, not current execution status.",
+  "limits": [
+    "No actual browser/cloud authorization, literal token POST completion, or DigitalOcean-specific credential persistence observed.",
+    "Router/catalog discovery has a separate owner and expiry guard; not accepted here.",
+    "Stored-value resolution does not establish token validity, renewal or automatic expiry removal.",
+    "Generic Auth cases retain synthetic operation scope; I07 is command-method cross-invocation persistence.",
+    "EXTERNAL callback ::1/family6/port1456 is one environment observation, not an IPv6 requirement or platform acceptance.",
+    "No dedicated DigitalOcean namespace in this frozen43native-profile inventory; Core availability does not create a native Config API.",
+    "All13other family obligations and false whole-r03/M0.32/Epic flags retained."
+  ],
+  "newOriginalRuns": 0,
+  "newRuntimeTests": 0,
+  "whole_r03_accepted": false,
+  "whole_M032_accepted": false,
+  "whole_epic_accepted": false
+}

@@ -1,0 +1,136 @@
+{
+  "task": "M0.32.r03.provider-digitalocean.browser",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "verdict": "PASS",
+  "sources": [
+    {
+      "id": "DO",
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/digitalocean.ts",
+      "sha256": "e4705bbc402d8adef07b1b5d58d8674f67c05a525e886d82cfb7c894e5372705",
+      "symbol": "oauth object/authorize, registration and router load"
+    },
+    {
+      "id": "CORE",
+      "path": "rust/target/v2-baseline/packages/core/src/integration.ts",
+      "sha256": "f89817cd8ecf67cbb3b53ae4b84f979b03c1f8f70f0d56ba55ecd1729fac01f0",
+      "symbol": "shared OAuth completion and connection.resolve"
+    },
+    {
+      "id": "CREDENTIAL",
+      "path": "rust/target/v2-baseline/packages/core/src/credential.ts",
+      "sha256": "86f79858c1d7642da62eab521ee5e102316603e23cfa12e693c8be39e4472537",
+      "symbol": "stored credential lifecycle"
+    }
+  ],
+  "claims": [
+    {
+      "id": "D01",
+      "kind": "K",
+      "statement": "Authorization mode auto; https://cloud.digitalocean.com/v1/oauth/authorize with response_type=token, client_id=b1a6c5158156caac821fd1b30253ca8acb52454a48fa744420e41889cb589f82, scope=genai:read inference:query, generated state and redirect http://localhost:1456/auth/callback.",
+      "sourceID": "DO",
+      "symbol": "constants and authorize URL"
+    },
+    {
+      "id": "D02",
+      "kind": "K",
+      "statement": "GET /auth/callback returns callback HTML; POST /auth/token processes JSON; unrelated paths/methods return404.",
+      "sourceID": "DO",
+      "symbol": "authorize HTTP callback routes"
+    },
+    {
+      "id": "D03",
+      "kind": "K",
+      "statement": "Callback JSON optional string fields: access_token, expires_in, state, error, error_description. Truthy error_description takes priority over error.",
+      "sourceID": "DO",
+      "symbol": "decodeCallback and error selection"
+    },
+    {
+      "id": "D04",
+      "kind": "K",
+      "statement": "Error, missing/empty access token or mismatched state gives HTTP400 and failed callback. Message is supplied error; otherwise Invalid OAuth state when access exists, otherwise Missing access token.",
+      "sourceID": "DO",
+      "symbol": "authorize callback token validation"
+    },
+    {
+      "id": "D05",
+      "kind": "K",
+      "statement": "Successful POST returns200 {ok:true}; base10 parseInt expires_in; positive finite parsed value is seconds, otherwise default2592000seconds.",
+      "sourceID": "DO",
+      "symbol": "authorize callback expiry conversion"
+    },
+    {
+      "id": "D06",
+      "kind": "K",
+      "statement": "Credential type oauth, methodID browser, supplied access, empty refresh, expiry=current epoch milliseconds+lifetime*1000.",
+      "sourceID": "DO",
+      "symbol": "authorize.callback Credential.OAuth.make"
+    },
+    {
+      "id": "D07",
+      "kind": "K",
+      "statement": "No refresh hook is registered: managed renewal is source N/A. Shared Core resolution returns stored OAuth value without provider renewal; expiry does not imply automatic rejection/removal. Router/catalog synchronization has a separate expiry guard and owner.",
+      "sourceID": "CORE",
+      "symbol": "connection.resolve missing-refresh branch plus DO registration/router"
+    }
+  ],
+  "nativeInventory": {
+    "reference": {
+      "path": "specs/evidence/rust-m0r3-shared-key-env/inventory-v1.json",
+      "sha256": "6e9b737c366669c4ad71c239988f0240c94b61ec946d572b4c343c35b5bb8e69"
+    },
+    "accepted43IDs": [
+      "provider:Alibaba",
+      "provider:Anthropic",
+      "provider:AnthropicCompatible",
+      "provider:AssemblyAI",
+      "provider:Azure",
+      "provider:Baseten",
+      "provider:BlackForestLabs",
+      "provider:Cartesia",
+      "provider:Cerebras",
+      "provider:CloudflareAIGateway",
+      "provider:CloudflareWorkersAI",
+      "provider:DeepInfra",
+      "provider:DeepSeek",
+      "provider:Deepgram",
+      "provider:ElevenLabs",
+      "provider:Fal",
+      "provider:Fireworks",
+      "provider:Google",
+      "provider:Groq",
+      "provider:Meta",
+      "provider:MiniMax",
+      "provider:Mistral",
+      "provider:Moonshot",
+      "provider:OpenAI",
+      "provider:OpenAICompatible",
+      "provider:OpenAICompatibleResponses",
+      "provider:OpenCodeZen",
+      "provider:OpenRouter",
+      "provider:Replicate",
+      "provider:Runway",
+      "provider:Stability",
+      "provider:TogetherAI",
+      "provider:TypeSafeAI",
+      "provider:VercelAIGateway",
+      "provider:XAI",
+      "provider:ZAI",
+      "provider:ZAICodingPlan",
+      "provider:AmazonBedrock",
+      "provider:AmazonBedrockMantle",
+      "provider:GoogleVertex",
+      "provider:GoogleVertexChat",
+      "provider:GoogleVertexMessages",
+      "provider:GoogleVertexResponses"
+    ],
+    "dedicatedDigitalOceanNamespaceListed": false
+  },
+  "acceptedLiteralObservation": {
+    "path": "specs/evidence/rust-m0r3-digitalocean-browser/accepted-literal-projection1.json",
+    "sha256": "1f6525f4960eadb3367294a835f34e79cb06fe7d67c20d75cac867038148958f"
+  },
+  "decision": "Bounded source+sharedN+literalbegin/cancelN sufficient; no unresolved deterministic question/contradiction requires new Original. Literal token completion remains unobserved, managed renewal nohook source N/A.",
+  "newOriginalRuns": 0,
+  "checkedAt": "2026-11-17T21:24:18.010816+00:00"
+}

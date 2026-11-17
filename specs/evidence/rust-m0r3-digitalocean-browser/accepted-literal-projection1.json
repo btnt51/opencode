@@ -1,0 +1,80 @@
+{
+  "task": "M0.32.r03.provider-digitalocean.browser",
+  "originAuthority": {
+    "id": "EXTERNAL",
+    "path": "specs/rust-m0r2-external-initial-qualification.json",
+    "sha256": "ad3cd45ba1c8dfdf26046c068dab499908e639d4cd635fa6f44c329274119376",
+    "accepted": true,
+    "scope": "Acceptance8/runtime7; literal DO begin/404/cancel/refusal/cleanup only, no token POST or cloud completion."
+  },
+  "acceptanceAttempt": 8,
+  "runtimeAttempt": 7,
+  "observation": {
+    "id": "AUTH_DIGITALOCEAN",
+    "scope": "literal current Linux arm64/Bun1.4.2 application construction; OAuth begin/cancel only",
+    "outcome": "Success",
+    "scope_close_ms": 256.0,
+    "child_exit_code": 0,
+    "child_reaped": true,
+    "root_removed": true,
+    "record": {
+      "path": "specs/evidence/rust-m0r2-external-initial/attempt7-observations/runtime/AUTH_DIGITALOCEAN.external.json",
+      "sha256": "e018eaf9625fbdac886965ff95453fd4e00a29e3534035c0c9ee91cfc440a9fc"
+    },
+    "result": {
+      "path": "specs/evidence/rust-m0r2-external-initial/attempt7-observations/runtime/AUTH_DIGITALOCEAN.evidence/result.json",
+      "sha256": "5b674aa9253573a3ddb3fefe1f58e7beee85721ea1718bfb13055166e716c007"
+    },
+    "parent": {
+      "path": "specs/evidence/rust-m0r2-external-initial/attempt7-observations/runtime/AUTH_DIGITALOCEAN.parent.json",
+      "sha256": "30bc077bbdd626ceda371ece9f1d409f53bf19665e492a2cb139c415af0a6baa"
+    },
+    "callback_endpoint": {
+      "address": "::1",
+      "family": 6,
+      "port": 1456
+    }
+  },
+  "publicOutcome": {
+    "_tag": "Success",
+    "attemptID": "con_1ead174de00183m0GkfmFtumWy",
+    "mode": "auto",
+    "authorizationURL": "https://cloud.digitalocean.com/v1/oauth/authorize?response_type=token&client_id=b1a6c5158156caac821fd1b30253ca8acb52454a48fa744420e41889cb589f82&redirect_uri=http%3A%2F%2Flocalhost%3A1456%2Fauth%2Fcallback&scope=genai%3Aread+inference%3Aquery&state=y5FvGpn4tvTjYIw0IlBu1FpdXG6dcCVVrsT9_2IXwRU",
+    "redirectURI": "http://localhost:1456/auth/callback"
+  },
+  "publicCallback": {
+    "name": "oauth-callback",
+    "port": 1456,
+    "redirectURI": "http://localhost:1456/auth/callback",
+    "probe404": {
+      "startedAt": "2026-11-17T18:42:37.947Z",
+      "observedAt": "2026-11-17T18:42:38.009Z",
+      "status": 404,
+      "endpoint": {
+        "address": "::1",
+        "family": 6,
+        "port": 1456
+      }
+    },
+    "cancelStartedAt": "2026-11-17T18:42:38.010Z",
+    "cancelledAt": "2026-11-17T18:42:38.013Z",
+    "refusal": {
+      "startedAt": "2026-11-17T18:42:38.013Z",
+      "observedAt": "2026-11-17T18:42:38.019Z",
+      "endpoint": {
+        "address": "::1",
+        "family": 6,
+        "port": 1456
+      },
+      "code": "ECONNREFUSED",
+      "error": null
+    }
+  },
+  "originalErrors": {
+    "operationError": null,
+    "cleanupError": null,
+    "cleanupErrors": []
+  },
+  "scope": "Literal begin/404/cancel/refusal and normal cleanup in one Linux arm64/Bun1.4.2 environment; no browser/cloud or token POST completion.",
+  "newOriginalRuns": 0
+}
