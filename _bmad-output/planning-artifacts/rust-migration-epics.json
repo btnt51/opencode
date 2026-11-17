@@ -1,0 +1,171 @@
+{
+  "mode": "unattended-documentation",
+  "structure_basis": "existing SPEC/user-defined M0–M8; no new implementation authorization",
+  "epics": [
+    {
+      "number": 1,
+      "legacy_phase": "M0",
+      "title": "Проверяемый эталон безопасного переноса",
+      "user_outcome": "Команда получает конечные доказанные контракты, чтобы Rust можно было принимать без догадок и повторного аудита уже принятого.",
+      "functional_requirements": [
+        "FR1",
+        "FR2",
+        "FR3",
+        "FR4",
+        "FR5",
+        "FR6",
+        "FR7",
+        "FR8",
+        "FR9",
+        "FR10",
+        "FR11",
+        "FR13",
+        "FR14",
+        "FR15",
+        "FR16",
+        "FR17",
+        "FR18",
+        "FR19",
+        "FR20",
+        "FR21",
+        "FR22",
+        "FR23",
+        "FR24",
+        "FR25"
+      ],
+      "depends_on": []
+    },
+    {
+      "number": 2,
+      "legacy_phase": "M1",
+      "title": "Существующие плагины продолжают работать",
+      "user_outcome": "Неизменённые sample Promise/Effect/legacy/TUI плагины работают через принятый compatibility bridge; готовая readiness сохраняется.",
+      "functional_requirements": [
+        "FR6",
+        "FR7",
+        "FR8",
+        "FR23"
+      ],
+      "depends_on": []
+    },
+    {
+      "number": 3,
+      "legacy_phase": "M2",
+      "title": "Автономный запрос от ввода до сохранённого ответа",
+      "user_outcome": "Пользователь отправляет prompt, получает поток и ответ после безопасного tool, прерывает и открывает историю после рестарта.",
+      "functional_requirements": [
+        "FR2",
+        "FR3",
+        "FR6",
+        "FR10",
+        "FR17",
+        "FR23"
+      ],
+      "depends_on": [
+        "M0",
+        "M1"
+      ]
+    },
+    {
+      "number": 4,
+      "legacy_phase": "M3",
+      "title": "Сессия продолжает работу после очередей и сбоев",
+      "user_outcome": "Пользователь сохраняет правильные inbox, контекст, продолжение и recovery при steering, restart и compaction.",
+      "functional_requirements": [
+        "FR2",
+        "FR3",
+        "FR4",
+        "FR5",
+        "FR6",
+        "FR23"
+      ],
+      "depends_on": [
+        "M2"
+      ]
+    },
+    {
+      "number": 5,
+      "legacy_phase": "M4",
+      "title": "Агент изменяет проект и переживает сбои команд",
+      "user_outcome": "Пользователь получает согласованные инструменты проекта, permissions и policy; crash команды не завершает агент.",
+      "functional_requirements": [
+        "FR12",
+        "FR13",
+        "FR14",
+        "FR23"
+      ],
+      "depends_on": [
+        "M3"
+      ]
+    },
+    {
+      "number": 6,
+      "legacy_phase": "M5",
+      "title": "Поддерживаемые модели и плагины доступны без переписывания",
+      "user_outcome": "Пользователь использует provider/media breadth, MCP, публичные domains, legacy adapters, skills/commands и /goal.",
+      "functional_requirements": [
+        "FR6",
+        "FR7",
+        "FR9",
+        "FR10",
+        "FR11",
+        "FR20",
+        "FR23",
+        "FR24",
+        "FR25"
+      ],
+      "depends_on": [
+        "M3",
+        "M4"
+      ]
+    },
+    {
+      "number": 7,
+      "legacy_phase": "M6",
+      "title": "Привычные интерфейсы и интеграции работают с Rust",
+      "user_outcome": "Пользователь сохраняет UI, clients/SDK, терминалы, CLI/service/ACP и уведомления без скрытого TS backend.",
+      "functional_requirements": [
+        "FR1",
+        "FR6",
+        "FR8",
+        "FR14",
+        "FR15",
+        "FR16",
+        "FR17",
+        "FR20",
+        "FR23"
+      ],
+      "depends_on": [
+        "M4",
+        "M5"
+      ]
+    },
+    {
+      "number": 8,
+      "legacy_phase": "M7",
+      "title": "Данные переносятся и возвращаются без потерь",
+      "user_outcome": "Пользователь переносит versioned данные, делает новые записи и возвращается на TS с их сохранением.",
+      "functional_requirements": [
+        "FR18",
+        "FR19"
+      ],
+      "depends_on": [
+        "M6"
+      ]
+    },
+    {
+      "number": 9,
+      "legacy_phase": "M8",
+      "title": "Rust устанавливается и становится основным backend",
+      "user_outcome": "Пользователь получает установленную платформенную поставку с измеренным performance, безопасным update и rollback.",
+      "functional_requirements": [
+        "FR21",
+        "FR22"
+      ],
+      "depends_on": [
+        "M6",
+        "M7"
+      ]
+    }
+  ]
+}
