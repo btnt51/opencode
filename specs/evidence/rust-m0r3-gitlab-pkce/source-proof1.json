@@ -1,0 +1,186 @@
+{
+  "task": "M0.32.r03.provider-gitlab.pkce",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "verdict": "PASS",
+  "sources": [
+    {
+      "id": "GITLAB",
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/gitlab.ts",
+      "sha256": "ca9bfd9b266f57f31759b3c5d75cb78f3dd7e14cf397f0450f3a421270e63c0c",
+      "symbol": "method/form/authorize/refresh, normalization/client/error helpers, exchange/credential/singleFlight/callback/listener"
+    },
+    {
+      "id": "CORE",
+      "path": "rust/target/v2-baseline/packages/core/src/integration.ts",
+      "sha256": "f89817cd8ecf67cbb3b53ae4b84f979b03c1f8f70f0d56ba55ecd1729fac01f0",
+      "symbol": "shared settlement/persistence and connection.resolve"
+    },
+    {
+      "id": "CREDENTIAL",
+      "path": "rust/target/v2-baseline/packages/core/src/credential.ts",
+      "sha256": "86f79858c1d7642da62eab521ee5e102316603e23cfa12e693c8be39e4472537",
+      "symbol": "stored credential lifecycle"
+    }
+  ],
+  "claims": [
+    {
+      "id": "L01",
+      "kind": "K",
+      "statement": "instanceUrl form default/placeholder is GITLAB_INSTANCE_URL when defined, otherwise https://gitlab.com; pattern ^https?://\\S+$. Trim a string answer and fall back when empty. Parse URL; keep origin+pathname with trailing slashes removed, discarding query/fragment.",
+      "sourceIDs": [
+        "GITLAB"
+      ]
+    },
+    {
+      "id": "L02",
+      "kind": "K",
+      "statement": "Each authorization captures trimmed GITLAB_OAUTH_CLIENT_ID once; otherwise bundled client fd180700a8f9c5d5557aca231632dd0611a1135a3bb510a741d5a988a3394fa7. Without override URL host must equal gitlab.com. Self-managed host requires its own application with the exact redirect, api scope and public (not Confidential) client.",
+      "sourceIDs": [
+        "GITLAB"
+      ]
+    },
+    {
+      "id": "L03",
+      "kind": "K",
+      "statement": "Exact redirect http://127.0.0.1:8080/callback. Authorization URL <instance>/oauth/authorize parameters client_id, redirect_uri, response_type=code, generated state, scope=api, code_challenge=base64url SHA-256 of generated verifier, code_challenge_method=S256. Mode auto; instructions: Complete authorization in your browser. This window will close automatically.",
+      "sourceIDs": [
+        "GITLAB"
+      ]
+    },
+    {
+      "id": "L04",
+      "kind": "K",
+      "statement": "Only GET /callback is callback, other combinations404. Error order: state mismatch \u2192 Invalid OAuth state; presence of error \u2192 error_description || error || Authorization denied; missing/whitespace-only code \u2192 Missing authorization code. Invalid callback400 HTML and failed authorization. Duplicate successful delivery409 OAuth callback already received.",
+      "sourceIDs": [
+        "GITLAB"
+      ]
+    },
+    {
+      "id": "L05",
+      "kind": "K",
+      "statement": "Successful callback POST <instance>/oauth/token, URL-form encoded grant_type=authorization_code, code=<original received code>, redirect_uri=<exact redirect>, code_verifier=<captured verifier>, client_id=<captured client>. Callback HTML200 after successful exchange/credential construction; exchange failure400.",
+      "sourceIDs": [
+        "GITLAB"
+      ]
+    },
+    {
+      "id": "L06",
+      "kind": "K",
+      "statement": "Nonempty access_token and refresh_token, optional numeric expires_in. OAuth method pkce, access/refresh from response, expiry=currentEpochMs+(expires_in??7200)*1000, metadata {instanceUrl:<normalized instance>,clientID:<issuing client>}. No positive-lifetime clamp. Default label is the host of credential instance URL.",
+      "sourceIDs": [
+        "GITLAB"
+      ]
+    },
+    {
+      "id": "L07",
+      "kind": "K",
+      "statement": "Refresh instance: truthy string metadata.instanceUrl, else default instance. Client: truthy string metadata.clientID, else trimmed GITLAB_OAUTH_CLIENT_ID, else legacy 1d89f9fdb23ee96d4e603201f6861dab6e143c5c3c00469a018a2d94bdc03d4e. Refresh POST URL-form grant_type=refresh_token, old refresh_token, exact redirect_uri, selected client_id. Returned tokens replace access/refresh/expiry, retain instance/client metadata.",
+      "sourceIDs": [
+        "GITLAB",
+        "CORE"
+      ]
+    },
+    {
+      "id": "L08",
+      "kind": "K",
+      "statement": "Concurrent refreshes share an exchange by instance+old refresh token. On invocation, entries whose until is strictly earlier than now are pruned. Success until=settledAt+60000ms; failure removed so a later caller can retry. These are declared rules, not measured concurrency, lifetime or cache performance.",
+      "sourceIDs": [
+        "GITLAB"
+      ]
+    },
+    {
+      "id": "L09",
+      "kind": "K",
+      "statement": "Transport failure: GitLab token exchange request failed. Invalid successful token schema: Invalid GitLab token response.",
+      "sourceIDs": [
+        "GITLAB"
+      ]
+    },
+    {
+      "id": "L10",
+      "kind": "K",
+      "statement": "Decode error bodies with optional-string error/error_description fields. Failed body read, malformed JSON or schema mismatch leaves no parsed error. Non-2xx detail is truthy parsed error_description, else error, else HTTP <status>. Only error invalid_grant/invalid_client adds diagnostics. In templates, \\n denotes a newline character. Grant template: <detail>\\n\\nLikely causes:\\n- <single-use/PKCE hint>\\n- <redirect hint>\\n- <client description> Single-use/PKCE hint: the authorization code was already used, or came from an older login attempt. Codes are single-use and bound to one PKCE verifier, so a stale browser tab or a reloaded callback page fails here. Start a completely fresh login. Redirect hint: redirect_uri sent: http://127.0.0.1:8080/callback \u2014 the application must register this exactly Client description: client_id used: <first12characters>... (<source>) where source is bundled default, opencode-gitlab-auth application, or from GITLAB_OAUTH_CLIENT_ID, selected by equality with bundled/legacy IDs or otherwise. For a non-bundled grant client append one more bullet: confirm that application registers the redirect URI above, grants the `api` scope, and is NOT marked \"Confidential\" (PKCE requires a public client). Unset GITLAB_OAUTH_CLIENT_ID to fall back to the bundled application. Refresh diagnostic template: <detail>\\n\\nThe GitLab refresh token was revoked, expired, or issued to a different OAuth application (<client description>). Sign in to GitLab again. These are source diagnostics, not an observed GitLab rejection. Verifier/code values are not included in the diagnostic projection.",
+      "sourceIDs": [
+        "GITLAB"
+      ]
+    },
+    {
+      "id": "L11",
+      "kind": "K",
+      "statement": "EADDRINUSE listener error: GitLab login needs local port 8080, but it is already in use. Stop the process using that port and try again. Declared finalization closes callback resources. Accepted literal cancellation/refusal is a separate N observation; no listener/cloud run is required for document QA.",
+      "sourceIDs": [
+        "GITLAB"
+      ]
+    }
+  ],
+  "publicContract": {
+    "path": "specs/rust-m0r3-gitlab-pkce-public-contract-v1.md",
+    "sha256": "210566435c6d0a06dbe51f2343e1161f131eb7d53a892b17684c3155209bff24"
+  },
+  "acceptedProjections": [
+    {
+      "path": "specs/evidence/rust-m0r3-gitlab-pkce/accepted-literal-projection1.json",
+      "sha256": "f7eff4bdabd83dec74f364a7a2d6584ccf8006e479b63e3a80cff159acad9237"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-gitlab-pkce/accepted-console-projection1.json",
+      "sha256": "bd0400efcb26bde603d9c60e439b5c16ee45ceddea26ff8152fadecdcfd6196a"
+    }
+  ],
+  "nativeInventory": {
+    "reference": {
+      "path": "specs/evidence/rust-m0r3-shared-key-env/inventory-v1.json",
+      "sha256": "6e9b737c366669c4ad71c239988f0240c94b61ec946d572b4c343c35b5bb8e69"
+    },
+    "accepted43IDs": [
+      "provider:Alibaba",
+      "provider:Anthropic",
+      "provider:AnthropicCompatible",
+      "provider:AssemblyAI",
+      "provider:Azure",
+      "provider:Baseten",
+      "provider:BlackForestLabs",
+      "provider:Cartesia",
+      "provider:Cerebras",
+      "provider:CloudflareAIGateway",
+      "provider:CloudflareWorkersAI",
+      "provider:DeepInfra",
+      "provider:DeepSeek",
+      "provider:Deepgram",
+      "provider:ElevenLabs",
+      "provider:Fal",
+      "provider:Fireworks",
+      "provider:Google",
+      "provider:Groq",
+      "provider:Meta",
+      "provider:MiniMax",
+      "provider:Mistral",
+      "provider:Moonshot",
+      "provider:OpenAI",
+      "provider:OpenAICompatible",
+      "provider:OpenAICompatibleResponses",
+      "provider:OpenCodeZen",
+      "provider:OpenRouter",
+      "provider:Replicate",
+      "provider:Runway",
+      "provider:Stability",
+      "provider:TogetherAI",
+      "provider:TypeSafeAI",
+      "provider:VercelAIGateway",
+      "provider:XAI",
+      "provider:ZAI",
+      "provider:ZAICodingPlan",
+      "provider:AmazonBedrock",
+      "provider:AmazonBedrockMantle",
+      "provider:GoogleVertex",
+      "provider:GoogleVertexChat",
+      "provider:GoogleVertexMessages",
+      "provider:GoogleVertexResponses"
+    ],
+    "dedicatedGitLabNamespaceListed": false
+  },
+  "decision": "Deterministic GitLab K plus accepted literalbegin/cancel and shared OAuth/Core N suffices bounded source composition. No unresolved contradiction or missing deterministic contract requires new Original; ownedinstance feasibility alone is not new-run justification.",
+  "newOriginalRuns": 0,
+  "checkedAt": "2026-11-17T22:12:25.938608+00:00"
+}

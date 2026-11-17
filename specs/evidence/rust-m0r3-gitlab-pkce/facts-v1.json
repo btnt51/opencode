@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.32.r03.provider-gitlab.pkce",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "classification": "source_composed",
+  "literalGitLabCompletionObserved": false,
+  "literalGitLabRefreshObserved": false,
+  "literalGitLabConcurrencyOrCacheObserved": false,
+  "primaryIntegrationRefresh": "source_defined",
+  "authorities": [
+    {
+      "id": "EXTERNAL",
+      "path": "specs/rust-m0r2-external-initial-qualification.json",
+      "sha256": "ad3cd45ba1c8dfdf26046c068dab499908e639d4cd635fa6f44c329274119376",
+      "accepted": true,
+      "scope": "Accepted8/runtime7 literalGitLabbegin/404/cancel/refusal/cleanup, no grant/rotation."
+    },
+    {
+      "id": "AUTH_V15",
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+      "accepted": true,
+      "scope": "Generic synthetic OAuth/command persistence/failure/cancel only."
+    },
+    {
+      "id": "AUTH_CONTRACT",
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a",
+      "accepted": true,
+      "scope": "Public descriptions bound by accepted Authv15."
+    },
+    {
+      "id": "CONSOLE_QUAL7",
+      "path": "specs/rust-m0r3-opencode-device-qualification.json",
+      "sha256": "d4b94ba1e5196776ec31ed317612e8b22f82f45e42b8c40abd63dd74be088eb3",
+      "accepted": true,
+      "scope": "OwnedConsole/sharedCore refresh replacement/failure-retention N, actualorigins4/5."
+    },
+    {
+      "id": "SHARED_QUAL",
+      "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+      "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+      "accepted": true,
+      "scope": "Frozen43native applicability and14family roster, distinct from Core."
+    }
+  ],
+  "facts": [
+    {
+      "id": "L01",
+      "kind": "K",
+      "statement": "instanceUrl form default/placeholder is GITLAB_INSTANCE_URL when defined, otherwise https://gitlab.com; pattern ^https?://\\S+$. Trim a string answer and fall back when empty. Parse URL; keep origin+pathname with trailing slashes removed, discarding query/fragment.",
+      "referenceIDs": [
+        "source-proof1:L01"
+      ]
+    },
+    {
+      "id": "L02",
+      "kind": "K",
+      "statement": "Each authorization captures trimmed GITLAB_OAUTH_CLIENT_ID once; otherwise bundled client fd180700a8f9c5d5557aca231632dd0611a1135a3bb510a741d5a988a3394fa7. Without override URL host must equal gitlab.com. Self-managed host requires its own application with the exact redirect, api scope and public (not Confidential) client.",
+      "referenceIDs": [
+        "source-proof1:L02"
+      ]
+    },
+    {
+      "id": "L03",
+      "kind": "K",
+      "statement": "Exact redirect http://127.0.0.1:8080/callback. Authorization URL <instance>/oauth/authorize parameters client_id, redirect_uri, response_type=code, generated state, scope=api, code_challenge=base64url SHA-256 of generated verifier, code_challenge_method=S256. Mode auto; instructions: Complete authorization in your browser. This window will close automatically.",
+      "referenceIDs": [
+        "source-proof1:L03"
+      ]
+    },
+    {
+      "id": "L04",
+      "kind": "K",
+      "statement": "Only GET /callback is callback, other combinations404. Error order: state mismatch \u2192 Invalid OAuth state; presence of error \u2192 error_description || error || Authorization denied; missing/whitespace-only code \u2192 Missing authorization code. Invalid callback400 HTML and failed authorization. Duplicate successful delivery409 OAuth callback already received.",
+      "referenceIDs": [
+        "source-proof1:L04"
+      ]
+    },
+    {
+      "id": "L05",
+      "kind": "K",
+      "statement": "Successful callback POST <instance>/oauth/token, URL-form encoded grant_type=authorization_code, code=<original received code>, redirect_uri=<exact redirect>, code_verifier=<captured verifier>, client_id=<captured client>. Callback HTML200 after successful exchange/credential construction; exchange failure400.",
+      "referenceIDs": [
+        "source-proof1:L05"
+      ]
+    },
+    {
+      "id": "L06",
+      "kind": "K",
+      "statement": "Nonempty access_token and refresh_token, optional numeric expires_in. OAuth method pkce, access/refresh from response, expiry=currentEpochMs+(expires_in??7200)*1000, metadata {instanceUrl:<normalized instance>,clientID:<issuing client>}. No positive-lifetime clamp. Default label is the host of credential instance URL.",
+      "referenceIDs": [
+        "source-proof1:L06"
+      ]
+    },
+    {
+      "id": "L07",
+      "kind": "K",
+      "statement": "Refresh instance: truthy string metadata.instanceUrl, else default instance. Client: truthy string metadata.clientID, else trimmed GITLAB_OAUTH_CLIENT_ID, else legacy 1d89f9fdb23ee96d4e603201f6861dab6e143c5c3c00469a018a2d94bdc03d4e. Refresh POST URL-form grant_type=refresh_token, old refresh_token, exact redirect_uri, selected client_id. Returned tokens replace access/refresh/expiry, retain instance/client metadata.",
+      "referenceIDs": [
+        "source-proof1:L07"
+      ]
+    },
+    {
+      "id": "L08",
+      "kind": "K",
+      "statement": "Concurrent refreshes share an exchange by instance+old refresh token. On invocation, entries whose until is strictly earlier than now are pruned. Success until=settledAt+60000ms; failure removed so a later caller can retry. These are declared rules, not measured concurrency, lifetime or cache performance.",
+      "referenceIDs": [
+        "source-proof1:L08"
+      ]
+    },
+    {
+      "id": "L09",
+      "kind": "K",
+      "statement": "Transport failure: GitLab token exchange request failed. Invalid successful token schema: Invalid GitLab token response.",
+      "referenceIDs": [
+        "source-proof1:L09"
+      ]
+    },
+    {
+      "id": "L10",
+      "kind": "K",
+      "statement": "Decode error bodies with optional-string error/error_description fields. Failed body read, malformed JSON or schema mismatch leaves no parsed error. Non-2xx detail is truthy parsed error_description, else error, else HTTP <status>. Only error invalid_grant/invalid_client adds diagnostics. In templates, \\n denotes a newline character. Grant template: <detail>\\n\\nLikely causes:\\n- <single-use/PKCE hint>\\n- <redirect hint>\\n- <client description> Single-use/PKCE hint: the authorization code was already used, or came from an older login attempt. Codes are single-use and bound to one PKCE verifier, so a stale browser tab or a reloaded callback page fails here. Start a completely fresh login. Redirect hint: redirect_uri sent: http://127.0.0.1:8080/callback \u2014 the application must register this exactly Client description: client_id used: <first12characters>... (<source>) where source is bundled default, opencode-gitlab-auth application, or from GITLAB_OAUTH_CLIENT_ID, selected by equality with bundled/legacy IDs or otherwise. For a non-bundled grant client append one more bullet: confirm that application registers the redirect URI above, grants the `api` scope, and is NOT marked \"Confidential\" (PKCE requires a public client). Unset GITLAB_OAUTH_CLIENT_ID to fall back to the bundled application. Refresh diagnostic template: <detail>\\n\\nThe GitLab refresh token was revoked, expired, or issued to a different OAuth application (<client description>). Sign in to GitLab again. These are source diagnostics, not an observed GitLab rejection. Verifier/code values are not included in the diagnostic projection.",
+      "referenceIDs": [
+        "source-proof1:L10"
+      ]
+    },
+    {
+      "id": "L11",
+      "kind": "K",
+      "statement": "EADDRINUSE listener error: GitLab login needs local port 8080, but it is already in use. Stop the process using that port and try again. Declared finalization closes callback resources. Accepted literal cancellation/refusal is a separate N observation; no listener/cloud run is required for document QA.",
+      "referenceIDs": [
+        "source-proof1:L11"
+      ]
+    }
+  ],
+  "sourceProofRef": {
+    "path": "specs/evidence/rust-m0r3-gitlab-pkce/source-proof1.json",
+    "sha256": "333e2435e8693a1095c6fcbf56bb02430b144786de7768cb954eca2ab83ab2ce"
+  },
+  "sourceProofAccess": "Private provenance bytehash-only for public QA; source independently reviewed.",
+  "reuse": [
+    {
+      "authorityID": "EXTERNAL",
+      "caseID": "AUTH_GITLAB",
+      "kind": "N",
+      "acceptanceAttempt": 8,
+      "runtimeAttempt": 7,
+      "scope": "Literal GitLab begin/404/cancel/refusal/scope/child/root cleanup only.",
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-gitlab-pkce/accepted-literal-projection1.json",
+        "sha256": "f7eff4bdabd83dec74f364a7a2d6584ccf8006e479b63e3a80cff159acad9237"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O01",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic automatic OAuth callback completion/persistence."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O05",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic code-mode OAuth completion/persistence, not literal GitLab PKCE completion."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O02",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic callback failure leaves no account."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O04",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic pending OAuth cancellation leaves no account."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "I07",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic command-method credential persistence across standalone invocations, not GitLab OAuth restart."
+    },
+    {
+      "authorityID": "CONSOLE_QUAL7",
+      "caseID": "OC01",
+      "kind": "N",
+      "acceptanceAttempt": 7,
+      "runtimeAttempt": 4,
+      "scope": "Owned Console shared Core successful replacement persistence. No literal GitLab grant/rotation/concurrency claim.",
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-gitlab-pkce/accepted-console-projection1.json",
+        "sha256": "bd0400efcb26bde603d9c60e439b5c16ee45ceddea26ff8152fadecdcfd6196a"
+      }
+    },
+    {
+      "authorityID": "CONSOLE_QUAL7",
+      "caseID": "OC05",
+      "kind": "N",
+      "acceptanceAttempt": 7,
+      "runtimeAttempt": 5,
+      "scope": "Owned Console shared Core failed-refresh stored-value retention. No literal GitLab grant/rotation/concurrency claim.",
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-gitlab-pkce/accepted-console-projection1.json",
+        "sha256": "bd0400efcb26bde603d9c60e439b5c16ee45ceddea26ff8152fadecdcfd6196a"
+      }
+    }
+  ],
+  "acceptedLiteralProjection": {
+    "path": "specs/evidence/rust-m0r3-gitlab-pkce/accepted-literal-projection1.json",
+    "sha256": "f7eff4bdabd83dec74f364a7a2d6584ccf8006e479b63e3a80cff159acad9237"
+  },
+  "acceptedConsoleProjection": {
+    "path": "specs/evidence/rust-m0r3-gitlab-pkce/accepted-console-projection1.json",
+    "sha256": "bd0400efcb26bde603d9c60e439b5c16ee45ceddea26ff8152fadecdcfd6196a"
+  },
+  "nativeProfileIDs": [
+    "provider:Alibaba",
+    "provider:Anthropic",
+    "provider:AnthropicCompatible",
+    "provider:AssemblyAI",
+    "provider:Azure",
+    "provider:Baseten",
+    "provider:BlackForestLabs",
+    "provider:Cartesia",
+    "provider:Cerebras",
+    "provider:CloudflareAIGateway",
+    "provider:CloudflareWorkersAI",
+    "provider:DeepInfra",
+    "provider:DeepSeek",
+    "provider:Deepgram",
+    "provider:ElevenLabs",
+    "provider:Fal",
+    "provider:Fireworks",
+    "provider:Google",
+    "provider:Groq",
+    "provider:Meta",
+    "provider:MiniMax",
+    "provider:Mistral",
+    "provider:Moonshot",
+    "provider:OpenAI",
+    "provider:OpenAICompatible",
+    "provider:OpenAICompatibleResponses",
+    "provider:OpenCodeZen",
+    "provider:OpenRouter",
+    "provider:Replicate",
+    "provider:Runway",
+    "provider:Stability",
+    "provider:TogetherAI",
+    "provider:TypeSafeAI",
+    "provider:VercelAIGateway",
+    "provider:XAI",
+    "provider:ZAI",
+    "provider:ZAICodingPlan",
+    "provider:AmazonBedrock",
+    "provider:AmazonBedrockMantle",
+    "provider:GoogleVertex",
+    "provider:GoogleVertexChat",
+    "provider:GoogleVertexMessages",
+    "provider:GoogleVertexResponses"
+  ],
+  "dedicatedNativeGitLabListed": false,
+  "familyRosterRef": {
+    "path": "specs/evidence/rust-m0r3-shared-key-env/inventory-v1.json",
+    "sha256": "6e9b737c366669c4ad71c239988f0240c94b61ec946d572b4c343c35b5bb8e69"
+  },
+  "familyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "retainedOtherFamilyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "familyRosterScope": "ImmutableIDs, not current executionstatus.",
+  "limits": [
+    "No literal GitLab code/token exchange, refresh rotation, concurrency, cache lifetime or cloud completion observed.",
+    "Declared60000ms retention and single-flight semantics are K, not measured runtime/performance.",
+    "Model/project/GraphQL discovery, protocol/transport/dependency and broader cache/embedding behavior remain separately owned/unqualified.",
+    "Generic Auth/Console cases retain synthetic or owned Console meanings, not GitLab completion/refresh.",
+    "Literal callback127.0.0.1/family4/8080 is one environment observation; no broader platform qualification.",
+    "Dedicated GitLab native namespace absent only from frozen43inventory, no universal unsupported-status inference.",
+    "All13other family obligations and false whole-r03/M0.32/Epic flags retained."
+  ],
+  "newOriginalRuns": 0,
+  "newRuntimeTests": 0,
+  "whole_r03_accepted": false,
+  "whole_M032_accepted": false,
+  "whole_epic_accepted": false
+}
