@@ -1,0 +1,29 @@
+import datetime, json, os, pathlib, subprocess, time, sys, hashlib
+attempt=int(sys.argv[1])
+repo=pathlib.Path('/home/btnt51/ai/opencode')
+evidence=repo/'specs/evidence/rust-m0r2-external-initial'
+host={name:os.readlink('/proc/self/ns/'+name) for name in ('user','mnt','pid','net')}
+env={'PATH':'/home/btnt51/.bun/bin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',**{'DR_HOST_NS_'+name.upper():value for name,value in host.items()}}
+inner='''import json,os,pathlib,subprocess
+subprocess.run(['ip','link','set','lo','up'],check=True,timeout=5)
+proof={'namespaceIDs':{n:os.readlink('/proc/self/ns/'+n) for n in ('user','mnt','pid','net')},'network':{}}
+for n,cmd in {'link':['ip','-j','link','show'],'address':['ip','-j','address','show'],'route4':['ip','-j','-4','route','show','table','all'],'route6':['ip','-j','-6','route','show','table','all']}.items():
+ r=subprocess.run(cmd,capture_output=True,text=True,timeout=5)
+ proof['network'][n]={'exitCode':r.returncode,'stdout':r.stdout,'stderr':r.stderr}
+p=pathlib.Path('/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-external-initial/namespace-preflight1.json')
+with p.open('x') as f:json.dump(proof,f,indent=2)
+os.chdir('/home/btnt51/ai/opencode/rust/e2e')
+os.execv('/usr/bin/python3',['python3','tests/external-initial/launcher.py','--run','--attempt','1'])
+'''
+inner=inner.replace('preflight1.json',f'preflight{attempt}.json').replace("'--attempt','1'",f"'--attempt','{attempt}'")
+command=['unshare','--user','--map-root-user','--mount','--pid','--fork','--net','--mount-proc','/usr/bin/python3','-c',inner]
+started=datetime.datetime.now(datetime.timezone.utc).isoformat(); clock=time.monotonic()
+with (evidence/f'runtime{attempt}.stdout').open('x') as out,(evidence/f'runtime{attempt}.stderr').open('x') as err:
+ try:
+  result=subprocess.run(command,env=env,stdout=out,stderr=err,timeout=770)
+  code=result.returncode
+ except subprocess.TimeoutExpired:code=124
+record={'attempt':attempt,'started_at':started,'elapsed_seconds':round(time.monotonic()-clock,3),'exit_code':code,'host_namespaces':host,'argv':command,'coordinator_sha256':hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()}
+with (evidence/f'runtime-outer{attempt}.json').open('x') as f:json.dump(record,f,indent=2)
+print(json.dumps({key:value for key,value in record.items() if key != "argv"}))
+raise SystemExit(code)

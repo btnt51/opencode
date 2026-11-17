@@ -1,0 +1,39 @@
+FFF
+======================================================================
+FAIL: test_malformed_result_fails_with_diagnostic_retained (test_adapter.ExternalAdapterProbeTest.test_malformed_result_fails_with_diagnostic_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/external-initial/test_adapter.py", line 360, in test_malformed_result_fails_with_diagnostic_retained
+    result = self.controller("malformed")
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/external-initial/test_adapter.py", line 340, in controller
+    self.assertEqual(completed.returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_missing_end_marker_escalates_and_cleans_up (test_adapter.ExternalAdapterProbeTest.test_missing_end_marker_escalates_and_cleans_up)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/external-initial/test_adapter.py", line 354, in test_missing_end_marker_escalates_and_cleans_up
+    self.assertEqual(result.get("verdict"), "PASS")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+
+
+======================================================================
+FAIL: test_valid_markers_and_result_pass (test_adapter.ExternalAdapterProbeTest.test_valid_markers_and_result_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/external-initial/test_adapter.py", line 347, in test_valid_markers_and_result_pass
+    result = self.controller("valid")
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/external-initial/test_adapter.py", line 340, in controller
+    self.assertEqual(completed.returncode, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 3 tests in 13.060s
+
+FAILED (failures=3)

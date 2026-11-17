@@ -1,0 +1,46 @@
+{
+  "task": "M0.32.r02.GAP-EXTERNAL",
+  "attempt": 7,
+  "verdict": "CLEAR",
+  "requirements": [
+    "EX01",
+    "EX02",
+    "EX03",
+    "EX04",
+    "EX05",
+    "EX06"
+  ],
+  "reviewer": "custom reviewer, read-only final staged diff",
+  "findings": [],
+  "evidence": {
+    "qualification_references_verified": 48,
+    "source_bindings_verified": 25,
+    "runner_sha256": "7bba6dbc99ff91cfca0785fb4eb9c0d8362da819bbbeed937c7441d83deb1f73",
+    "native_cases": "12/12 PASS",
+    "adapter_probes": "3/3 PASS",
+    "callback_pairs": 5,
+    "strict_readiness_canonical": "PASS"
+  },
+  "boundary_rationale": "AISDK.language strips aisdk: and dispatches @ai-sdk/cohere. factory.ts filters event package, not model providerID. CoherePlugin registers before DynamicProviderPlugin, so Cohere loader and deferred import execute; Dynamic returns when SDK is populated. Synthetic providerID external-cohere does not bypass these sites.",
+  "rationale_sources": [
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/factory.ts",
+      "sha256": "4b15a31dbb5edb890f783e26791325f71dfa27bf7dfd975ede40526f2d3c379e"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider.ts",
+      "sha256": "261ddab781f9c1b6fa4813e1785af8d21fe5029b08bcbf324539d63f8c662dc2"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/cohere.ts",
+      "sha256": "2cfc36a6310a9142003651a85d80aee05aafef86b2f0a87c0611fc45919c8af9"
+    }
+  ],
+  "cleanup_rationale": "acquireUseRelease guarantees OAuth cancellation; watchdog, owned signals, reap, copy and root-removal satisfy bounded contract",
+  "limits": [
+    "No rerun during review",
+    "Initial contexts and recorded platform only",
+    "Other provider sites remain source/composed; twenty broader owners unchanged"
+  ],
+  "completed_at": "2026-11-17T18:51:31.550105+00:00"
+}

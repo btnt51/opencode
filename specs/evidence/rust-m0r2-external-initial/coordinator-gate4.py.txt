@@ -1,0 +1,33 @@
+import datetime,hashlib,json,os,pathlib,re,signal,subprocess,sys,time
+repo=pathlib.Path('/home/btnt51/ai/opencode');own=repo/'rust/e2e/tests/external-initial';out=repo/'specs/evidence/rust-m0r2-external-initial'
+kind=sys.argv[1];attempt=sys.argv[2]
+commands={'strict':(['bun','run','typecheck'],own,120),'adapter-regression':(['/usr/bin/python3','-m','unittest','test_adapter.py'],own,75),'readiness':(['/usr/bin/python3','tests/external-initial/launcher.py','--check','--attempt',attempt],repo/'rust/e2e',100),'canonical-check':(['bun','run','check'],repo,180)}
+command,cwd,deadline=commands[kind]
+env=dict(os.environ,PATH='/home/btnt51/.bun/bin:'+os.environ.get('PATH',''),PYTHONDONTWRITEBYTECODE='1',OWN_TEST_ATTEMPT=attempt)
+started=datetime.datetime.now(datetime.timezone.utc);clock=time.monotonic();timed_out=False
+stdout_path=out/(kind+attempt+'.stdout');stderr_path=out/(kind+attempt+'.stderr')
+with stdout_path.open('x') as stdout,stderr_path.open('x') as stderr:
+ process=subprocess.Popen(command,cwd=cwd,env=env,stdout=stdout,stderr=stderr,start_new_session=True)
+ try:process.wait(timeout=deadline)
+ except subprocess.TimeoutExpired:
+  timed_out=True
+  try:os.killpg(process.pid,signal.SIGTERM)
+  except ProcessLookupError:pass
+  try:process.wait(timeout=2)
+  except subprocess.TimeoutExpired:
+   try:os.killpg(process.pid,signal.SIGKILL)
+   except ProcessLookupError:pass
+   process.wait(timeout=3)
+code=124 if timed_out else process.returncode
+executed_tests=None
+if kind=='adapter-regression':
+ match=re.search(r'Ran (\d+) tests?',stderr_path.read_text())
+ executed_tests=int(match.group(1)) if match else 0
+ if code==0 and executed_tests<3:code=1
+input_names=('runner.ts','package.json','tsconfig.json') if kind=='strict' else tuple(str(f.relative_to(own)) for f in sorted(own.rglob('*')) if f.is_file() and 'node_modules' not in f.parts and '__pycache__' not in f.parts)
+inputs={name:hashlib.sha256((own/name).read_bytes()).hexdigest() for name in input_names}
+record={'kind':kind,'attempt':int(attempt),'command':command,'cwd':str(cwd),'started_at':started.isoformat(),'elapsed_seconds':round(time.monotonic()-clock,3),'exit_code':code,'inputs':inputs,'stage':kind,'inputHashes':inputs,'startedAt':started.isoformat().replace('+00:00','Z'),'completedAt':datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z'),'argv':command,'exitCode':process.returncode if process.returncode>=0 else None,'exitSignal':-process.returncode if process.returncode<0 else None,'timedOut':timed_out,'stdout':stdout_path.read_text(),'stderr':stderr_path.read_text(),'verdict':'PASS' if code==0 else 'FAIL'}
+if executed_tests is not None:record['executedTests']=executed_tests
+with (out/(kind+attempt+'.json')).open('x') as f:json.dump(record,f,indent=2)
+print(json.dumps({k:v for k,v in record.items() if k not in ('stdout','stderr')}))
+raise SystemExit(code)

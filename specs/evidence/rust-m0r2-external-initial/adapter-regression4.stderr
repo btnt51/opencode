@@ -1,0 +1,16 @@
+.F.
+======================================================================
+FAIL: test_missing_end_marker_escalates_and_cleans_up (test_adapter.ExternalAdapterProbeTest.test_missing_end_marker_escalates_and_cleans_up)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/external-initial/test_adapter.py", line 457, in test_missing_end_marker_escalates_and_cleans_up
+    result = self.assert_controller_passed(self.controller("missing-end"), "missing-end")
+  File "/home/btnt51/ai/opencode/rust/e2e/tests/external-initial/test_adapter.py", line 442, in assert_controller_passed
+    self.assertEqual(receipt.get("exitCode"), 0, receipt.get("evidencePath"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : /home/btnt51/ai/opencode/specs/evidence/rust-m0r2-external-initial/attempt4-probes/missing-end.json
+
+----------------------------------------------------------------------
+Ran 3 tests in 13.045s
+
+FAILED (failures=1)

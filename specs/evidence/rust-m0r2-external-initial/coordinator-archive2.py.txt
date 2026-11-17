@@ -1,0 +1,19 @@
+import gzip,hashlib,json,pathlib,shutil,sys
+attempt=int(sys.argv[1]);base=pathlib.Path('specs/evidence/rust-m0r2-external-initial');src=pathlib.Path(f'/tmp/opencode-external-initial/story1-005/attempt{attempt}');dst=base/f'attempt{attempt}-observations';excluded=[]
+def ignore_cache(directory,names):
+ p=pathlib.Path(directory)
+ if p.name.endswith('.evidence') and 'cache' in names:
+  files=[f for f in (p/'cache').rglob('*') if f.is_file()]
+  excluded.append({'path':str((p/'cache').relative_to(src)),'files':len(files),'bytes':sum(f.stat().st_size for f in files),'reason':'Runtime transpiler cache, not qualification evidence'})
+  return ['cache']
+ return []
+shutil.copytree(src,dst,ignore=ignore_cache)
+entries=[]
+for p in sorted(dst.rglob('*')):
+ if not p.is_file() or p.stat().st_size<=262144:continue
+ raw=p.read_bytes();packed=gzip.compress(raw,mtime=0);assert gzip.decompress(packed)==raw
+ target=p.with_name(p.name+'.gz');assert not target.exists();target.write_bytes(packed)
+ entries.append({'original_path':str(p.relative_to(dst)),'original_bytes':len(raw),'original_sha256':hashlib.sha256(raw).hexdigest(),'archive_path':str(target.relative_to(dst)),'archive_bytes':len(packed),'archive_sha256':hashlib.sha256(packed).hexdigest()});p.unlink()
+record={'runtime_attempt':attempt,'encoding':'gzip,mtime0,lossless byte comparison before archival-copy replacement','original_immutable_source':str(src),'original_runtime_unchanged':True,'entries':entries,'excluded_non_evidence_cache':excluded}
+with (base/f'artifact-archive{attempt}.json').open('x') as f:json.dump(record,f,indent=2)
+print(json.dumps({'attempt':attempt,'archived_files':sum(p.is_file() for p in dst.rglob('*')),'compressed_artifacts':len(entries),'excluded_cache_files':sum(x['files'] for x in excluded)}))

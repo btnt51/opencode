@@ -1,0 +1,11 @@
+ 8 | export async function createOwned(options) {
+ 9 |   const latest = await readFile(countersPath, "utf8").then(JSON.parse)
+10 |   latest.factoryCalls += 1
+11 |   latest.receivedOptions.push(options)
+12 |   await writeFile(countersPath, JSON.stringify(latest))
+13 |   throw new Error("Owned factory failure")
+                 ^
+error: Owned factory failure
+      at createOwned (/tmp/opencode-local-external-88l970ys/FACTORY_THROWS/provider.mjs:13:13)
+
+Bun v1.4.2 (Linux arm64)

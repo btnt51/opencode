@@ -1,0 +1,6 @@
+import datetime,hashlib,json,sys
+from pathlib import Path
+attempt=int(sys.argv[1]);repo=Path('/home/btnt51/ai/opencode');base=repo/'specs/evidence/rust-m0r2-external-initial';own=repo/'rust/e2e/tests/external-initial';source=base/'strict3.json';origin=json.loads(source.read_text());current={name:hashlib.sha256((own/name).read_bytes()).hexdigest() for name in ('runner.ts','package.json','tsconfig.json')};assert origin['verdict']=='PASS' and origin['inputHashes']==current
+receipt={**origin,'attempt':attempt,'stdout':'','stderr':'','executed':False,'reused':True,'origin':{'path':str(source.relative_to(repo)),'sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'attempt':3,'compiler_executed':True},'validatedAt':datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00','Z')}
+with (base/f'strict{attempt}.json').open('x') as f:json.dump(receipt,f,indent=2)
+print(f'Strict{attempt} explicitly reuses actual strict3 and identical typed inputs.')

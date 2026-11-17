@@ -1,0 +1,6 @@
+import gzip,hashlib,json,sys
+from pathlib import Path
+attempt=int(sys.argv[1]);repo=Path('/home/btnt51/ai/opencode');base=repo/'specs/evidence/rust-m0r2-external-initial';path=base/f'canonical-check{attempt}.stdout';raw=path.read_bytes();packed=gzip.compress(raw,mtime=0);assert gzip.decompress(packed)==raw;target=path.with_name(path.name+'.gz');assert not target.exists();target.write_bytes(packed)
+record={'attempt':attempt,'encoding':'lossless gzip,mtime0','original_path':str(path.relative_to(repo)),'original_bytes':len(raw),'original_sha256':hashlib.sha256(raw).hexdigest(),'archive_path':str(target.relative_to(repo)),'archive_bytes':len(packed),'archive_sha256':hashlib.sha256(packed).hexdigest(),'verified_lossless':True,'reason':'Preserve authentic check output without treating log whitespace as active source'}
+with (base/f'canonical-log-archive{attempt}.json').open('x') as f:json.dump(record,f,indent=2)
+path.unlink();print(json.dumps({'attempt':attempt,'original_bytes':len(raw),'verified_lossless':True}))

@@ -1,0 +1,10 @@
+import datetime,gzip,hashlib,json,sys
+from pathlib import Path
+attempt=int(sys.argv[1]);cause=sys.argv[2];gate=sys.argv[3]
+repo=Path('/home/btnt51/ai/opencode');own=repo/'rust/e2e/tests/external-initial';base=repo/'specs/evidence/rust-m0r2-external-initial';dst=base/f'attempt{attempt}-stopped-inputs';dst.mkdir();rows=[]
+for p in sorted(own.rglob('*')):
+ if not p.is_file() or 'node_modules' in p.parts or '__pycache__' in p.parts:continue
+ rel=p.relative_to(own);target=dst/str(rel.parent)/(rel.name+'.gz');target.parent.mkdir(parents=True,exist_ok=True);raw=p.read_bytes();packed=gzip.compress(raw,mtime=0);assert gzip.decompress(packed)==raw;target.write_bytes(packed);rows.append({'original':str(rel),'original_sha256':hashlib.sha256(raw).hexdigest(),'archive':str(target.relative_to(dst)),'archive_sha256':hashlib.sha256(packed).hexdigest()})
+(base/f'attempt{attempt}-input-archive.json').write_text(json.dumps({'encoding':'lossless gzip mtime0','entries':rows},indent=2)+'\n')
+now=datetime.datetime.now(datetime.timezone.utc).isoformat();failure={'task':'M0.32.r02.GAP-EXTERNAL','attempt':attempt,'status':'unsuccessful','ended_at':now,'failed_gate':gate,'cause':cause,'runtime_executed':any(Path(f'/tmp/opencode-external-initial/story1-005/attempt{attempt}/runtime').glob('*.parent.json')),'preserved_inputs':str(dst.relative_to(repo))}
+(base/f'failure{attempt}.json').write_text(json.dumps(failure,indent=2)+'\n');p=repo/'specs/rust-task-attempts.json';j=json.loads(p.read_text());t=j['tasks']['M0.32.r02.GAP-EXTERNAL'];assert t['active_attempt']==attempt;t['attempts'][-1].update(status='unsuccessful',ended_at=now,evidence=f'specs/evidence/rust-m0r2-external-initial/failure{attempt}.json',cause=cause);t.update(active_attempt=None,state='open');p.write_text(json.dumps(j,ensure_ascii=False,indent=2)+'\n');print(f'Attempt{attempt} closed; complete inputs archived.')

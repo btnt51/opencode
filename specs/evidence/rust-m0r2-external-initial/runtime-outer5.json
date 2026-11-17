@@ -1,0 +1,26 @@
+{
+  "attempt": 5,
+  "started_at": "2026-11-17T18:26:56.733127+00:00",
+  "elapsed_seconds": 50.062,
+  "exit_code": 1,
+  "host_namespaces": {
+    "user": "user:[4026531837]",
+    "mnt": "mnt:[4026531832]",
+    "pid": "pid:[4026531836]",
+    "net": "net:[4026531833]"
+  },
+  "argv": [
+    "unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--net",
+    "--mount-proc",
+    "/usr/bin/python3",
+    "-c",
+    "import json,os,pathlib,subprocess\nsubprocess.run(['ip','link','set','lo','up'],check=True,timeout=5)\nproof={'namespaceIDs':{n:os.readlink('/proc/self/ns/'+n) for n in ('user','mnt','pid','net')},'network':{}}\nfor n,cmd in {'link':['ip','-j','link','show'],'address':['ip','-j','address','show'],'route4':['ip','-j','-4','route','show','table','all'],'route6':['ip','-j','-6','route','show','table','all']}.items():\n r=subprocess.run(cmd,capture_output=True,text=True,timeout=5)\n proof['network'][n]={'exitCode':r.returncode,'stdout':r.stdout,'stderr':r.stderr}\np=pathlib.Path('/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-external-initial/namespace-preflight5.json')\nwith p.open('x') as f:json.dump(proof,f,indent=2)\nos.chdir('/home/btnt51/ai/opencode/rust/e2e')\nos.execv('/usr/bin/python3',['python3','tests/external-initial/launcher.py','--run','--attempt','5'])\n"
+  ],
+  "coordinator_sha256": "389e8a78977d5d9bae2634502ad065627c16ea4764345cc62652c7c8aa3d4742"
+}
