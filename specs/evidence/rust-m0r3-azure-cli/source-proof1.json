@@ -1,0 +1,117 @@
+{
+  "task": "M0.32.r03.provider-azure.azure-cli",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "verdict": "PASS",
+  "newOriginalRuns": 0,
+  "sources": [
+    {
+      "id": "AZURE",
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/azure.ts",
+      "sha256": "2a385af52d0f56b968f3880f2bd72cd13f21dde6c999590b9c534edee02fa459",
+      "symbol": "AzurePlugin.effect, command, token, OAuth authorize/refresh"
+    },
+    {
+      "id": "CORE",
+      "path": "rust/target/v2-baseline/packages/core/src/integration.ts",
+      "sha256": "f89817cd8ecf67cbb3b53ae4b84f979b03c1f8f70f0d56ba55ecd1729fac01f0",
+      "symbol": "Integration connection.resolve and authorization completion"
+    },
+    {
+      "id": "PROCESS",
+      "path": "rust/target/v2-baseline/packages/util/src/process.ts",
+      "sha256": "44ea5d09fe3152e53ef15be750762d4a9162f70d833f340d17e1b95fccff62b1",
+      "symbol": "AppProcess.run/requireSuccess"
+    }
+  ],
+  "authorityBindings": [
+    {
+      "id": "AUTH_V15",
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+      "accepted": true,
+      "scope": "Accepted offline owned synthetic generic auth/process/persistence only; no az/Azure cache or cloud observations."
+    },
+    {
+      "id": "AUTH_CONTRACT",
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a",
+      "accepted": true,
+      "scope": "Public synthetic case descriptions bound by accepted Authv15; no additional runtime."
+    },
+    {
+      "id": "SHARED_QUAL",
+      "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+      "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+      "accepted": true,
+      "scope": "Native managed-OAuth applicability is distinct from Core Azure OAuth; retain14leaf roster and other obligations."
+    }
+  ],
+  "claims": [
+    {
+      "id": "A01",
+      "kind": "K",
+      "statement": "Register azure-cli OAuth only when Azure CLI is available; API-key method remains separate.",
+      "sourceID": "AZURE",
+      "symbol": "available and integration transform, lines59/75\u2013117"
+    },
+    {
+      "id": "A02",
+      "kind": "K",
+      "statement": "Authorization is automatic, URL empty, instructions: Sign in with `az login` before continuing.",
+      "sourceID": "AZURE",
+      "symbol": "authorize lines90\u2013108"
+    },
+    {
+      "id": "A03",
+      "kind": "K",
+      "statement": "Acquisition requires a resolved resource name. Missing or empty resource fails with Azure resource name is required before token acquisition.",
+      "sourceID": "AZURE",
+      "symbol": "authorize.callback resourceName lines95\u201399"
+    },
+    {
+      "id": "A04",
+      "kind": "K",
+      "statement": "Token acquisition invokes az account get-access-token --scope https://cognitiveservices.azure.com/.default --output json; stdin ignored, inherited environment, declared 10s timeout; require successful process result and JSON.",
+      "sourceID": "AZURE",
+      "symbol": "cognitiveScope, command/token lines36\u201350"
+    },
+    {
+      "id": "A05",
+      "kind": "K",
+      "statement": "Require nonempty accessToken. Prefer numeric expires_on * 1000 when supplied; otherwise parse expiresOn. Nonfinite expiry fails with Azure CLI returned an invalid token expiration.",
+      "sourceID": "AZURE",
+      "symbol": "Token schema/decodeToken and token lines44\u201357"
+    },
+    {
+      "id": "A06",
+      "kind": "K",
+      "statement": "An applicable cached token with remaining lifetime strictly greater than 5min is reused; at or below 5min another acquisition is required. This is source behavior, not observed cache timing.",
+      "sourceID": "AZURE",
+      "symbol": "tokens.get(scope), expiry threshold lines44\u201357"
+    },
+    {
+      "id": "A07",
+      "kind": "K",
+      "statement": "Successful credential is OAuth, method azure-cli, refresh sentinel azure-cli, acquired access/expiry and metadata containing resourceName.",
+      "sourceID": "AZURE",
+      "symbol": "authorize.callback credential lines100\u2013108"
+    },
+    {
+      "id": "A08",
+      "kind": "K",
+      "statement": "Refresh preserves existing credential fields while replacing access/expiry from the token operation. A still-fresh applicable token can be reused even when stored credential expiry triggers refresh dispatch.",
+      "sourceID": "AZURE",
+      "symbol": "refresh lines110\u2013116 plus token cache44\u201357"
+    },
+    {
+      "id": "A09",
+      "kind": "K",
+      "statement": "Shared Core resolution reuses credentials beyond its 5min threshold; applicable successful refresh is persisted after success. This source composition does not claim literal Azure persistence was observed.",
+      "sourceID": "CORE",
+      "symbol": "connection.resolve lines683\u2013700"
+    }
+  ],
+  "decision": "Existing shared process/persistence N plus source K suffices bounded composition; no unresolved deterministic contract or contradiction identified requiring new Original. Literal Azure execution remains unobserved, not N/A.",
+  "checkedAt": "2026-11-17T21:12:29.450359+00:00"
+}

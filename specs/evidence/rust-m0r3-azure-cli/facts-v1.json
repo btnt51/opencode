@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.32.r03.provider-azure.azure-cli",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "classification": "source_composed",
+  "literalAzureObserved": false,
+  "authorities": [
+    {
+      "id": "AUTH_V15",
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+      "accepted": true,
+      "scope": "Accepted offline owned synthetic generic auth/process/persistence only; no az/Azure cache or cloud observations."
+    },
+    {
+      "id": "AUTH_CONTRACT",
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a",
+      "accepted": true,
+      "scope": "Public synthetic case descriptions bound by accepted Authv15; no additional runtime."
+    },
+    {
+      "id": "SHARED_QUAL",
+      "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+      "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+      "accepted": true,
+      "scope": "Native managed-OAuth applicability is distinct from Core Azure OAuth; retain14leaf roster and other obligations."
+    }
+  ],
+  "facts": [
+    {
+      "id": "A01",
+      "kind": "K",
+      "statement": "Register azure-cli OAuth only when Azure CLI is available; API-key method remains separate.",
+      "referenceIDs": [
+        "source-proof1:A01"
+      ]
+    },
+    {
+      "id": "A02",
+      "kind": "K",
+      "statement": "Authorization is automatic, URL empty, instructions: Sign in with `az login` before continuing.",
+      "referenceIDs": [
+        "source-proof1:A02"
+      ]
+    },
+    {
+      "id": "A03",
+      "kind": "K",
+      "statement": "Acquisition requires a resolved resource name. Missing or empty resource fails with Azure resource name is required before token acquisition.",
+      "referenceIDs": [
+        "source-proof1:A03"
+      ]
+    },
+    {
+      "id": "A04",
+      "kind": "K",
+      "statement": "Token acquisition invokes az account get-access-token --scope https://cognitiveservices.azure.com/.default --output json; stdin ignored, inherited environment, declared 10s timeout; require successful process result and JSON.",
+      "referenceIDs": [
+        "source-proof1:A04"
+      ]
+    },
+    {
+      "id": "A05",
+      "kind": "K",
+      "statement": "Require nonempty accessToken. Prefer numeric expires_on * 1000 when supplied; otherwise parse expiresOn. Nonfinite expiry fails with Azure CLI returned an invalid token expiration.",
+      "referenceIDs": [
+        "source-proof1:A05"
+      ]
+    },
+    {
+      "id": "A06",
+      "kind": "K",
+      "statement": "An applicable cached token with remaining lifetime strictly greater than 5min is reused; at or below 5min another acquisition is required. This is source behavior, not observed cache timing.",
+      "referenceIDs": [
+        "source-proof1:A06"
+      ]
+    },
+    {
+      "id": "A07",
+      "kind": "K",
+      "statement": "Successful credential is OAuth, method azure-cli, refresh sentinel azure-cli, acquired access/expiry and metadata containing resourceName.",
+      "referenceIDs": [
+        "source-proof1:A07"
+      ]
+    },
+    {
+      "id": "A08",
+      "kind": "K",
+      "statement": "Refresh preserves existing credential fields while replacing access/expiry from the token operation. A still-fresh applicable token can be reused even when stored credential expiry triggers refresh dispatch.",
+      "referenceIDs": [
+        "source-proof1:A08"
+      ]
+    },
+    {
+      "id": "A09",
+      "kind": "K",
+      "statement": "Shared Core resolution reuses credentials beyond its 5min threshold; applicable successful refresh is persisted after success. This source composition does not claim literal Azure persistence was observed.",
+      "referenceIDs": [
+        "source-proof1:A09"
+      ]
+    }
+  ],
+  "sourceProofRef": {
+    "path": "specs/evidence/rust-m0r3-azure-cli/source-proof1.json",
+    "sha256": "608b1b62386b815d143509ebc4b26cd74397910308bdac755f72b6e8b380a712"
+  },
+  "sourceProofAccess": "Public QA may bytehash this private provenance proof, not decode it; canonical source checked separately.",
+  "reuse": [
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "C01",
+      "kind": "N",
+      "scope": "Generic owned command returns key account.",
+      "literalAzureObserved": false
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "C02",
+      "kind": "N",
+      "scope": "Generic owned command progress observed before success.",
+      "literalAzureObserved": false
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "C03",
+      "kind": "N",
+      "scope": "Generic nonzero command failure, no account.",
+      "literalAzureObserved": false
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "C04",
+      "kind": "N",
+      "scope": "Generic empty command credential failure, no account.",
+      "literalAzureObserved": false
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "C05",
+      "kind": "N",
+      "scope": "Generic missing-command authentication failure, no account.",
+      "literalAzureObserved": false
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "C06",
+      "kind": "N",
+      "scope": "Generic pending-command Ctrl-C cancellation, no account, child terminates.",
+      "literalAzureObserved": false
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "I07",
+      "kind": "N",
+      "scope": "Generic command-method credential persists across separate standalone CLI invocations; no separate managed-server launch.",
+      "literalAzureObserved": false
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O01",
+      "kind": "N",
+      "scope": "Generic automatic OAuth completion persists account.",
+      "literalAzureObserved": false
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O02",
+      "kind": "N",
+      "scope": "Generic failed OAuth callback leaves no account.",
+      "literalAzureObserved": false
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O04",
+      "kind": "N",
+      "scope": "Generic pending automatic OAuth cancellation leaves no account.",
+      "literalAzureObserved": false
+    }
+  ],
+  "limits": [
+    "No actual Azure CLI/account acquisition or rotation observed; no fabricated az executable used.",
+    "No actual Azure token-cache timing or Azure CLI timeout performance observed.",
+    "No literal Azure cloud authentication, transport/signing/model or platform acceptance.",
+    "Stored credential expiry mutation alone does not force az when applicable cached token remains fresh.",
+    "Native Azure managed-OAuth N/A does not apply to Core azure/azure-cli. CLI absence suppresses method availability, not general lifecycle applicability.",
+    "Shared Authv15 cases retain synthetic operations, not relabeled Azure executions.",
+    "All other family obligations retained; no whole-r03/M0.32/Epic acceptance."
+  ],
+  "familyRosterRef": {
+    "path": "specs/evidence/rust-m0r3-shared-key-env/inventory-v1.json",
+    "sha256": "6e9b737c366669c4ad71c239988f0240c94b61ec946d572b4c343c35b5bb8e69"
+  },
+  "familyRosterScope": "Exactly14logicalleaf IDs preserved; this is an immutable roster reference, not current execution status.",
+  "newOriginalRuns": 0,
+  "newRuntimeTests": 0,
+  "whole_r03_accepted": false,
+  "whole_M032_accepted": false,
+  "whole_epic_accepted": false,
+  "familyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "retainedOtherFamilyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "externalRequirements": [
+    "Azure CLI installed and available for OAuth method registration",
+    "Caller signs in with az login before acquisition",
+    "Resolved Azure resource name required"
+  ]
+}
