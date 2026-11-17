@@ -1,0 +1,77 @@
+{
+  "task": "M0.32.r03.provider-opencode.device",
+  "attempt": 7,
+  "verdict": "PASS",
+  "reviewer": "fresh public-only console_public_qa",
+  "requirements": {
+    "TERM143_receipt_no_continuation": "PASS",
+    "INT130_receipt_no_continuation": "PASS",
+    "null0_receipt_continuation": "PASS",
+    "subprocesses_under5s": "PASS",
+    "public_receipt_hashes": "PASS",
+    "current_setup_and_reuse": "PASS"
+  },
+  "reviewed_artifacts": [
+    {
+      "path": "specs/evidence/rust-m0r3-opencode-device/runtime-aggregate7.json",
+      "sha256": "67e4f4d675556a76997cae5c51ca01b8c48dba9f58d742f818827154b7ea2722"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-opencode-device/runtime-reuse7.json",
+      "sha256": "b5f101794da1ddd678e98c6bcbed1a5130c86fcdc0eec535f8b2d7733fea2f34"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-opencode-device/frozen-inputs7.json",
+      "sha256": "f0693122c556ac144f42816813fa5c73514880436e1786e60c97fdc370ae6e6d"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-opencode-device/strict7.public.json",
+      "sha256": "09082b5280a1dc9a4a72844b4ea0b17aaebe3fffcff987cdfbb882ab6e3b07b8"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-opencode-device/attempt7/readiness.json",
+      "sha256": "0a1b80b36feb17376f0fa92a6e749e0014913e274bf720f0f8b8bd20dd8c93ab"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-opencode-device/canonical-check7.public.json",
+      "sha256": "0e499890ef9effce2ad147aabe7a4b616362ce51e6c088130d32ee443880a618"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-opencode-device/signal-subprocess7.public.json",
+      "sha256": "31e94f42ebad24febcaee37b71d06c0c3395097fe4c65bbe4e2d9db72654b478"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-opencode-device/git-format7.json",
+      "sha256": "21eea84564c2f9fa41078f0f65c7b02046093df0736dd6d579adb053789f3548"
+    }
+  ],
+  "focused_processes": [
+    {
+      "case": "sigterm",
+      "returnCode": 143,
+      "seconds": 0.212,
+      "continued": false
+    },
+    {
+      "case": "sigint",
+      "returnCode": 130,
+      "seconds": 0.209,
+      "continued": false
+    },
+    {
+      "case": "none",
+      "returnCode": 0,
+      "seconds": 0.21,
+      "continued": true
+    }
+  ],
+  "Core_cases": 6,
+  "Core_requests": 21,
+  "new_Original_runs": 0,
+  "limits": [
+    "Receipt dispatch only; no new OS signal/SDK delivery observation",
+    "Public artifacts retain outputs but do not separately timestamp write-before-assert order; source order checked in affected code review",
+    "No production/test-source inspection or test execution by publicQA"
+  ],
+  "completedAt": "2026-11-17T21:07:47.124643+00:00"
+}

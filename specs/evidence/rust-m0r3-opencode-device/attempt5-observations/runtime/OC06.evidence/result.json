@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "kind": "OPENCODE_DEVICE",
+  "case": "OC06",
+  "pid": 31,
+  "statuses": [],
+  "wire": [
+    {
+      "sequence": 1,
+      "receivedAt": "2026-11-17T20:45:11.150Z",
+      "method": "POST",
+      "url": "http://127.0.0.1:42399/auth/device/code",
+      "headers": [
+        [
+          "accept",
+          "application/json"
+        ],
+        [
+          "accept-encoding",
+          "gzip, deflate, br, zstd"
+        ],
+        [
+          "b3",
+          "a96d3b11971cee5a72d1357c0785899e-33e5829049e2c88c-1-d68527b723ee7e5d"
+        ],
+        [
+          "connection",
+          "keep-alive"
+        ],
+        [
+          "content-length",
+          "54"
+        ],
+        [
+          "content-type",
+          "application/json"
+        ],
+        [
+          "host",
+          "127.0.0.1:42399"
+        ],
+        [
+          "traceparent",
+          "00-a96d3b11971cee5a72d1357c0785899e-33e5829049e2c88c-01"
+        ],
+        [
+          "user-agent",
+          "opencode/unknown/unknown/opencode"
+        ]
+      ],
+      "bodyText": "{\"client_id\":\"opencode-cli\",\"supports_org_scope\":true}",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ]
+        ],
+        "bodyText": "{\"device_code\":\"OC_DEVICE\",\"user_code\":\"OC_USER\",\"verification_uri_complete\":\"javascript:owned\",\"expires_in\":60,\"interval\":0}",
+        "completedAt": "2026-11-17T20:45:11.151Z"
+      }
+    }
+  ],
+  "credentials": {
+    "afterLogin": [],
+    "afterExpiry": [],
+    "afterResolve": []
+  },
+  "active": null,
+  "resolution": {
+    "valid": null,
+    "afterExpiry": null
+  },
+  "phaseBounds": {
+    "login": null,
+    "refresh": null
+  },
+  "attempt": {
+    "_tag": "Failure",
+    "error": {
+      "_tag": "Integration.Authorization",
+      "message": "Invalid device verification URL: expected HTTP(S)"
+    }
+  },
+  "attemptCleanup": {
+    "attemptID": null,
+    "startedAt": null,
+    "completedAt": null,
+    "result": null
+  },
+  "receiver": {
+    "port": 42399,
+    "stopStartedAt": "2026-11-17T20:45:11.364Z",
+    "stoppedAt": "2026-11-17T20:45:11.365Z",
+    "refusal": {
+      "startedAt": "2026-11-17T20:45:11.365Z",
+      "observedAt": "2026-11-17T20:45:11.379Z",
+      "code": "ECONNREFUSED"
+    }
+  },
+  "operationError": null,
+  "cleanupError": null,
+  "cleanupErrors": [],
+  "completedAt": "2026-11-17T20:45:11.379Z"
+}

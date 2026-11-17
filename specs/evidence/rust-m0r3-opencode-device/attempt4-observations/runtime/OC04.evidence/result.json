@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "kind": "OPENCODE_DEVICE",
+  "case": "OC04",
+  "pid": 67,
+  "statuses": [
+    {
+      "observedAt": "2026-11-17T20:37:53.284Z",
+      "status": {
+        "status": "pending",
+        "time": {
+          "created": 1794947873281,
+          "expires": 1794948473281
+        }
+      }
+    },
+    {
+      "observedAt": "2026-11-17T20:37:53.310Z",
+      "status": {
+        "status": "failed",
+        "message": "OpenCode organization not found: org-missing",
+        "time": {
+          "created": 1794947873281,
+          "expires": 1794948473281
+        }
+      }
+    }
+  ],
+  "wire": [
+    {
+      "sequence": 1,
+      "receivedAt": "2026-11-17T20:37:53.275Z",
+      "method": "POST",
+      "url": "http://127.0.0.1:35897/auth/device/code",
+      "headers": [
+        [
+          "accept",
+          "application/json"
+        ],
+        [
+          "accept-encoding",
+          "gzip, deflate, br, zstd"
+        ],
+        [
+          "b3",
+          "8606c1d8daf495794a40abef34f60d4f-86e18d748eeabb3e-1-f3b394f7f7f807fe"
+        ],
+        [
+          "connection",
+          "keep-alive"
+        ],
+        [
+          "content-length",
+          "54"
+        ],
+        [
+          "content-type",
+          "application/json"
+        ],
+        [
+          "host",
+          "127.0.0.1:35897"
+        ],
+        [
+          "traceparent",
+          "00-8606c1d8daf495794a40abef34f60d4f-86e18d748eeabb3e-01"
+        ],
+        [
+          "user-agent",
+          "opencode/unknown/unknown/opencode"
+        ]
+      ],
+      "bodyText": "{\"client_id\":\"opencode-cli\",\"supports_org_scope\":true}",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ]
+        ],
+        "bodyText": "{\"device_code\":\"OC_DEVICE\",\"user_code\":\"OC_USER\",\"verification_uri_complete\":\"http://127.0.0.1:35897/verify?user_code=OC_USER\",\"expires_in\":60,\"interval\":0}",
+        "completedAt": "2026-11-17T20:37:53.275Z"
+      }
+    },
+    {
+      "sequence": 2,
+      "receivedAt": "2026-11-17T20:37:53.286Z",
+      "method": "POST",
+      "url": "http://127.0.0.1:35897/auth/device/token",
+      "headers": [
+        [
+          "accept",
+          "application/json"
+        ],
+        [
+          "accept-encoding",
+          "gzip, deflate, br, zstd"
+        ],
+        [
+          "b3",
+          "8606c1d8daf495794a40abef34f60d4f-795cf00aae7a7ce1-1-f3b394f7f7f807fe"
+        ],
+        [
+          "connection",
+          "keep-alive"
+        ],
+        [
+          "content-length",
+          "114"
+        ],
+        [
+          "content-type",
+          "application/json"
+        ],
+        [
+          "host",
+          "127.0.0.1:35897"
+        ],
+        [
+          "traceparent",
+          "00-8606c1d8daf495794a40abef34f60d4f-795cf00aae7a7ce1-01"
+        ],
+        [
+          "user-agent",
+          "opencode/unknown/unknown/opencode"
+        ]
+      ],
+      "bodyText": "{\"grant_type\":\"urn:ietf:params:oauth:grant-type:device_code\",\"device_code\":\"OC_DEVICE\",\"client_id\":\"opencode-cli\"}",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ]
+        ],
+        "bodyText": "{\"access_token\":\"OC_ACCESS_1\",\"refresh_token\":\"OC_REFRESH_1\",\"expires_in\":3600,\"org_id\":\"org-missing\"}",
+        "completedAt": "2026-11-17T20:37:53.286Z"
+      }
+    },
+    {
+      "sequence": 3,
+      "receivedAt": "2026-11-17T20:37:53.292Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:35897/api/user",
+      "headers": [
+        [
+          "accept",
+          "application/json"
+        ],
+        [
+          "accept-encoding",
+          "gzip, deflate, br, zstd"
+        ],
+        [
+          "authorization",
+          "Bearer OC_ACCESS_1"
+        ],
+        [
+          "b3",
+          "8606c1d8daf495794a40abef34f60d4f-38e5856e7a9833d0-1-f3b394f7f7f807fe"
+        ],
+        [
+          "connection",
+          "keep-alive"
+        ],
+        [
+          "host",
+          "127.0.0.1:35897"
+        ],
+        [
+          "traceparent",
+          "00-8606c1d8daf495794a40abef34f60d4f-38e5856e7a9833d0-01"
+        ],
+        [
+          "user-agent",
+          "opencode/unknown/unknown/opencode"
+        ]
+      ],
+      "bodyText": "",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ]
+        ],
+        "bodyText": "{\"id\":\"user-owned\",\"email\":\"owned@example.invalid\"}",
+        "completedAt": "2026-11-17T20:37:53.292Z"
+      }
+    },
+    {
+      "sequence": 4,
+      "receivedAt": "2026-11-17T20:37:53.292Z",
+      "method": "GET",
+      "url": "http://127.0.0.1:35897/api/orgs",
+      "headers": [
+        [
+          "accept",
+          "application/json"
+        ],
+        [
+          "accept-encoding",
+          "gzip, deflate, br, zstd"
+        ],
+        [
+          "authorization",
+          "Bearer OC_ACCESS_1"
+        ],
+        [
+          "b3",
+          "8606c1d8daf495794a40abef34f60d4f-fbafd63469be9875-1-f3b394f7f7f807fe"
+        ],
+        [
+          "connection",
+          "keep-alive"
+        ],
+        [
+          "host",
+          "127.0.0.1:35897"
+        ],
+        [
+          "traceparent",
+          "00-8606c1d8daf495794a40abef34f60d4f-fbafd63469be9875-01"
+        ],
+        [
+          "user-agent",
+          "opencode/unknown/unknown/opencode"
+        ]
+      ],
+      "bodyText": "",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ]
+        ],
+        "bodyText": "[{\"id\":\"org-z\",\"name\":\"Zulu\"},{\"id\":\"org-a\",\"name\":\"Alpha\"}]",
+        "completedAt": "2026-11-17T20:37:53.292Z"
+      }
+    }
+  ],
+  "credentials": {
+    "afterLogin": [],
+    "afterExpiry": [],
+    "afterResolve": []
+  },
+  "active": null,
+  "resolution": {
+    "valid": null,
+    "afterExpiry": null
+  },
+  "phaseBounds": {
+    "login": null,
+    "refresh": null
+  },
+  "attempt": {
+    "_tag": "Success",
+    "value": {
+      "attemptID": "con_1eb3afa01001PqsHq5YkzKoKVz",
+      "url": "http://127.0.0.1:35897/verify?user_code=OC_USER",
+      "instructions": "Enter code: OC_USER",
+      "mode": "auto",
+      "time": {
+        "created": 1794947873281,
+        "expires": 1794948473281
+      }
+    }
+  },
+  "attemptCleanup": {
+    "attemptID": "con_1eb3afa01001PqsHq5YkzKoKVz",
+    "startedAt": "2026-11-17T20:37:53.313Z",
+    "completedAt": "2026-11-17T20:37:53.314Z",
+    "result": {
+      "_tag": "Success"
+    }
+  },
+  "receiver": {
+    "port": 35897,
+    "stopStartedAt": "2026-11-17T20:37:53.515Z",
+    "stoppedAt": "2026-11-17T20:37:53.516Z",
+    "refusal": {
+      "startedAt": "2026-11-17T20:37:53.516Z",
+      "observedAt": "2026-11-17T20:37:53.531Z",
+      "code": "ECONNREFUSED"
+    }
+  },
+  "operationError": null,
+  "cleanupError": null,
+  "cleanupErrors": [],
+  "completedAt": "2026-11-17T20:37:53.531Z"
+}

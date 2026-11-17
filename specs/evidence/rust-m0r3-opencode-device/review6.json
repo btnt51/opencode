@@ -1,0 +1,29 @@
+{
+  "task": "M0.32.r03.provider-opencode.device",
+  "attempt": 6,
+  "verdict": "CORRECTIONS_NEEDED",
+  "reviewer": "custom reviewer, read-only",
+  "findings": [
+    {
+      "id": "OC-SIGNAL-01",
+      "severity": "medium",
+      "confirmed": true,
+      "owner": "Python tester",
+      "requirement": "SIGTERM exit143 / SIGINT exit130 after cleanup, stop next cases",
+      "finding": "Accepted driver returns receivedSignal receipt after cleanup; Console normal validation raises FixtureError, main maps to exit1. Must propagate signal after watcher finalization/evidence persistence before normal validation.",
+      "required_validation": "Focused Console wrapper path, accepted driver probes alone insufficient",
+      "route": "patch"
+    }
+  ],
+  "verified": [
+    "61 hash refs",
+    "6cases21 orig4/5",
+    "EOF-only byte/AST equivalence6",
+    "all child exit0/reaped/rootremoved",
+    "strict/readiness/canonical/format6PASS",
+    "parent chronologyv1e correct"
+  ],
+  "tests_rerun": false,
+  "limitations": "Matching native observations remain reusable; no broader acceptance.",
+  "completedAt": "2026-11-17T20:53:53.664933+00:00"
+}

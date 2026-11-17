@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "kind": "OPENCODE_DEVICE",
+  "case": "OC02",
+  "pid": 31,
+  "statuses": [],
+  "wire": [
+    {
+      "sequence": 1,
+      "receivedAt": "2026-11-17T20:37:37.404Z",
+      "method": "POST",
+      "url": "http://127.0.0.1:42939/auth/device/code",
+      "headers": [
+        [
+          "accept",
+          "application/json"
+        ],
+        [
+          "accept-encoding",
+          "gzip, deflate, br, zstd"
+        ],
+        [
+          "b3",
+          "4b718489a7ce8e80a490daf93d1e1c5b-6ef47a0ea86079cb-1-123971e785acd882"
+        ],
+        [
+          "connection",
+          "keep-alive"
+        ],
+        [
+          "content-length",
+          "54"
+        ],
+        [
+          "content-type",
+          "application/json"
+        ],
+        [
+          "host",
+          "127.0.0.1:42939"
+        ],
+        [
+          "traceparent",
+          "00-4b718489a7ce8e80a490daf93d1e1c5b-6ef47a0ea86079cb-01"
+        ],
+        [
+          "user-agent",
+          "opencode/unknown/unknown/opencode"
+        ]
+      ],
+      "bodyText": "{\"client_id\":\"opencode-cli\",\"supports_org_scope\":true}",
+      "response": {
+        "status": 500,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ]
+        ],
+        "bodyText": "{\"error\":\"owned-device-failure\"}",
+        "completedAt": "2026-11-17T20:37:37.405Z"
+      }
+    }
+  ],
+  "credentials": {
+    "afterLogin": [],
+    "afterExpiry": [],
+    "afterResolve": []
+  },
+  "active": null,
+  "resolution": {
+    "valid": null,
+    "afterExpiry": null
+  },
+  "phaseBounds": {
+    "login": null,
+    "refresh": null
+  },
+  "attempt": {
+    "_tag": "Failure",
+    "error": {
+      "_tag": "Integration.Authorization",
+      "message": "StatusCode: non 2xx status code (500 POST http://127.0.0.1:42939/auth/device/code)"
+    }
+  },
+  "attemptCleanup": {
+    "attemptID": null,
+    "startedAt": null,
+    "completedAt": null,
+    "result": null
+  },
+  "receiver": {
+    "port": 42939,
+    "stopStartedAt": "2026-11-17T20:37:37.615Z",
+    "stoppedAt": "2026-11-17T20:37:37.616Z",
+    "refusal": {
+      "startedAt": "2026-11-17T20:37:37.616Z",
+      "observedAt": "2026-11-17T20:37:37.631Z",
+      "code": "ECONNREFUSED"
+    }
+  },
+  "operationError": null,
+  "cleanupError": null,
+  "cleanupErrors": [],
+  "completedAt": "2026-11-17T20:37:37.631Z"
+}

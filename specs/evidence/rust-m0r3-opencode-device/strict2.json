@@ -1,0 +1,27 @@
+{
+  "kind": "opencode-device-stage",
+  "attempt": 2,
+  "stage": "strict",
+  "verdict": "FAIL",
+  "exit_code": 2,
+  "exitCode": 2,
+  "exitSignal": null,
+  "timedOut": false,
+  "executed": true,
+  "startedAt": "2026-11-17T20:31:15.695560Z",
+  "completedAt": "2026-11-17T20:32:11.950743Z",
+  "elapsed_seconds": 56.255,
+  "argv": [
+    "bun",
+    "run",
+    "typecheck"
+  ],
+  "cwd": "/home/btnt51/ai/opencode/rust/e2e/tests/opencode-device-lifecycle",
+  "inputHashes": {
+    "runner.ts": "df3d882e36186a20b3d07d973266bf3fb39b45bc26bfe3e42c77f7651c61f91b",
+    "package.json": "d8e0f40feafbb8b2b894a3e11897f7284c9ee9b8717bf8f22aa4f2d9e0e10d90",
+    "tsconfig.json": "20703242e7405f5a3e639c10b19b2062da9d54a110f9cede4ed3d0edb0489526"
+  },
+  "stdout": "runner.ts(116,45): error TS18048: 'receiver.port' is possibly 'undefined'.\nrunner.ts(118,5): error TS2322: Type 'number | undefined' is not assignable to type 'number'.\n  Type 'undefined' is not assignable to type 'number'.\nrunner.ts(209,45): error TS2345: Argument of type 'Effect<Exit<void, AuthorizationError | Error | UnavailableError>, never, any>' is not assignable to parameter of type 'Effect<Exit<void, AuthorizationError | Error | UnavailableError>, never, never>'.\n  Type 'any' is not assignable to type 'never'.\n",
+  "stderr": "$ bun /home/btnt51/ai/opencode/node_modules/@typescript/native-preview/bin/tsgo.js --noEmit -p tsconfig.json\n"
+}

@@ -1,0 +1,120 @@
+{
+  "task": "M0.32.r03.provider-opencode.device",
+  "attempt": 1,
+  "stage": "source-contract",
+  "new_Original_runs": 0,
+  "completedAt": "2026-11-17T20:19:29.658675+00:00",
+  "claims": [
+    {
+      "id": "OC01",
+      "kind": "K",
+      "claim": "Device flow, org selection and refresh projection",
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "source": {
+        "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/opencode.ts",
+        "sha256": "f9867552252b9569e05a43ff600c52c7130bd745312f714f9d1c82d88dc53a27",
+        "symbol": "oauth.authorize / poll / refresh"
+      },
+      "remaining_N": {
+        "cases": "OC01",
+        "question": "Actual literal dispatch/wire/store and real cleanup, not established by source alone"
+      }
+    },
+    {
+      "id": "OC02",
+      "kind": "K",
+      "claim": "Device HTTP failure maps through public authorization error",
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "source": {
+        "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/opencode.ts",
+        "sha256": "f9867552252b9569e05a43ff600c52c7130bd745312f714f9d1c82d88dc53a27",
+        "symbol": "post"
+      },
+      "remaining_N": {
+        "cases": "OC02",
+        "question": "Actual literal dispatch/wire/store and real cleanup, not established by source alone"
+      }
+    },
+    {
+      "id": "OC03",
+      "kind": "K",
+      "claim": "access_denied terminal error",
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "source": {
+        "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/opencode.ts",
+        "sha256": "f9867552252b9569e05a43ff600c52c7130bd745312f714f9d1c82d88dc53a27",
+        "symbol": "poll"
+      },
+      "remaining_N": {
+        "cases": "OC03",
+        "question": "Actual literal dispatch/wire/store and real cleanup, not established by source alone"
+      }
+    },
+    {
+      "id": "OC04",
+      "kind": "K",
+      "claim": "Selected organization absent produces named failure",
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "source": {
+        "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/opencode.ts",
+        "sha256": "f9867552252b9569e05a43ff600c52c7130bd745312f714f9d1c82d88dc53a27",
+        "symbol": "poll"
+      },
+      "remaining_N": {
+        "cases": "OC04",
+        "question": "Actual literal dispatch/wire/store and real cleanup, not established by source alone"
+      }
+    },
+    {
+      "id": "OC05",
+      "kind": "K",
+      "claim": "Refresh failure precedes credentials.update; no replacement on failure",
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "source": {
+        "path": "rust/target/v2-baseline/packages/core/src/integration.ts",
+        "sha256": "f89817cd8ecf67cbb3b53ae4b84f979b03c1f8f70f0d56ba55ecd1729fac01f0",
+        "symbol": "Service.connection.resolve"
+      },
+      "remaining_N": {
+        "cases": "OC05",
+        "question": "Actual literal dispatch/wire/store and real cleanup, not established by source alone"
+      }
+    },
+    {
+      "id": "OC06",
+      "kind": "K",
+      "claim": "Verification URL permits only http/https",
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "source": {
+        "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/opencode.ts",
+        "sha256": "f9867552252b9569e05a43ff600c52c7130bd745312f714f9d1c82d88dc53a27",
+        "symbol": "oauth.authorize"
+      },
+      "remaining_N": {
+        "cases": "OC06",
+        "question": "Actual literal dispatch/wire/store and real cleanup, not established by source alone"
+      }
+    },
+    {
+      "id": "SHARED",
+      "kind": "K",
+      "claim": "Five-minute expiry threshold, optional refresh, persist successful result",
+      "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "source": {
+        "path": "rust/target/v2-baseline/packages/core/src/integration.ts",
+        "sha256": "f89817cd8ecf67cbb3b53ae4b84f979b03c1f8f70f0d56ba55ecd1729fac01f0",
+        "symbol": "Service.connection.resolve"
+      },
+      "remaining_N": {
+        "cases": "OC01/OC05",
+        "question": "Actual literal dispatch/wire/store and real cleanup, not established by source alone"
+      }
+    }
+  ],
+  "limits": [
+    "Only bounded Core Console behavior; native Zen separate",
+    "No real-cloud identity/browser login/model execution",
+    "No restart, global provider matrix, platform or performance acceptance"
+  ],
+  "reason_for_new_run": "Accepted generic auth and external begin/cancel observations do not establish stored Console-token refresh request, replacement persistence or failed-refresh retention."
+}

@@ -1,0 +1,32 @@
+{
+  "attempt": 5,
+  "startedAt": "2026-11-17T20:44:55.322868Z",
+  "completedAt": "2026-11-17T20:45:12.048804Z",
+  "elapsed_seconds": 16.726,
+  "exit_code": 0,
+  "exitCode": 0,
+  "timedOut": false,
+  "host_namespaces": {
+    "user": "user:[4026531837]",
+    "mnt": "mnt:[4026531832]",
+    "pid": "pid:[4026531836]",
+    "net": "net:[4026531833]"
+  },
+  "overallDeadline": 796347.877898041,
+  "argv": [
+    "unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--net",
+    "--mount-proc",
+    "/usr/bin/python3",
+    "-c",
+    "import json,os,pathlib,subprocess,sys,time\nout=pathlib.Path(sys.argv[1]);attempt=sys.argv[2]\nif time.monotonic()>=float(os.environ['OC_OVERALL_DEADLINE']):raise SystemExit(124)\nsubprocess.run(['ip','link','set','lo','up'],check=True,timeout=5)\nproof={'namespaceIDs':{n:os.readlink('/proc/self/ns/'+n) for n in ('user','mnt','pid','net')},'network':{}}\nfor n,cmd in {'link':['ip','-j','link','show'],'address':['ip','-j','address','show'],'route4':['ip','-j','-4','route','show','table','all'],'route6':['ip','-j','-6','route','show','table','all']}.items():\n r=subprocess.run(cmd,capture_output=True,text=True,timeout=min(5,max(.1,float(os.environ['OC_OVERALL_DEADLINE'])-time.monotonic())))\n proof['network'][n]={'exitCode':r.returncode,'stdout':r.stdout,'stderr':r.stderr}\nwith (out/('namespace-preflight'+attempt+'.json')).open('x') as f:json.dump(proof,f,indent=2)\nos.chdir('/home/btnt51/ai/opencode/rust/e2e')\nargs=['python3','tests/opencode-device-lifecycle/launcher.py','--run','--attempt',attempt]\nif int(attempt)>=5:args += ['--cases','OC05','OC06']\nos.execv('/usr/bin/python3',args)\n",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r3-opencode-device",
+    "5"
+  ],
+  "coordinator_sha256": "c616e0993be1539257a37bbb9128b806aa2726f2ca0f1d571bfd5fdc68343702"
+}

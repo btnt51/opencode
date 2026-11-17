@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "kind": "OPENCODE_DEVICE",
+  "case": "OC03",
+  "pid": 49,
+  "statuses": [
+    {
+      "observedAt": "2026-11-17T20:37:45.294Z",
+      "status": {
+        "status": "pending",
+        "time": {
+          "created": 1794947865290,
+          "expires": 1794948465290
+        }
+      }
+    },
+    {
+      "observedAt": "2026-11-17T20:37:45.320Z",
+      "status": {
+        "status": "failed",
+        "message": "Device authorization failed: access_denied",
+        "time": {
+          "created": 1794947865290,
+          "expires": 1794948465290
+        }
+      }
+    }
+  ],
+  "wire": [
+    {
+      "sequence": 1,
+      "receivedAt": "2026-11-17T20:37:45.284Z",
+      "method": "POST",
+      "url": "http://127.0.0.1:32821/auth/device/code",
+      "headers": [
+        [
+          "accept",
+          "application/json"
+        ],
+        [
+          "accept-encoding",
+          "gzip, deflate, br, zstd"
+        ],
+        [
+          "b3",
+          "75fd38580607f96c4505b52c056e4c45-8a9288c08f98f8b9-1-286ef733d0c0ee23"
+        ],
+        [
+          "connection",
+          "keep-alive"
+        ],
+        [
+          "content-length",
+          "54"
+        ],
+        [
+          "content-type",
+          "application/json"
+        ],
+        [
+          "host",
+          "127.0.0.1:32821"
+        ],
+        [
+          "traceparent",
+          "00-75fd38580607f96c4505b52c056e4c45-8a9288c08f98f8b9-01"
+        ],
+        [
+          "user-agent",
+          "opencode/unknown/unknown/opencode"
+        ]
+      ],
+      "bodyText": "{\"client_id\":\"opencode-cli\",\"supports_org_scope\":true}",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ]
+        ],
+        "bodyText": "{\"device_code\":\"OC_DEVICE\",\"user_code\":\"OC_USER\",\"verification_uri_complete\":\"http://127.0.0.1:32821/verify?user_code=OC_USER\",\"expires_in\":60,\"interval\":0}",
+        "completedAt": "2026-11-17T20:37:45.285Z"
+      }
+    },
+    {
+      "sequence": 2,
+      "receivedAt": "2026-11-17T20:37:45.296Z",
+      "method": "POST",
+      "url": "http://127.0.0.1:32821/auth/device/token",
+      "headers": [
+        [
+          "accept",
+          "application/json"
+        ],
+        [
+          "accept-encoding",
+          "gzip, deflate, br, zstd"
+        ],
+        [
+          "b3",
+          "75fd38580607f96c4505b52c056e4c45-125e489a6088eb53-1-286ef733d0c0ee23"
+        ],
+        [
+          "connection",
+          "keep-alive"
+        ],
+        [
+          "content-length",
+          "114"
+        ],
+        [
+          "content-type",
+          "application/json"
+        ],
+        [
+          "host",
+          "127.0.0.1:32821"
+        ],
+        [
+          "traceparent",
+          "00-75fd38580607f96c4505b52c056e4c45-125e489a6088eb53-01"
+        ],
+        [
+          "user-agent",
+          "opencode/unknown/unknown/opencode"
+        ]
+      ],
+      "bodyText": "{\"grant_type\":\"urn:ietf:params:oauth:grant-type:device_code\",\"device_code\":\"OC_DEVICE\",\"client_id\":\"opencode-cli\"}",
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "content-type",
+            "application/json"
+          ]
+        ],
+        "bodyText": "{\"error\":\"access_denied\"}",
+        "completedAt": "2026-11-17T20:37:45.296Z"
+      }
+    }
+  ],
+  "credentials": {
+    "afterLogin": [],
+    "afterExpiry": [],
+    "afterResolve": []
+  },
+  "active": null,
+  "resolution": {
+    "valid": null,
+    "afterExpiry": null
+  },
+  "phaseBounds": {
+    "login": null,
+    "refresh": null
+  },
+  "attempt": {
+    "_tag": "Success",
+    "value": {
+      "attemptID": "con_1eb3adaca001ubRFdK5UKhWcuF",
+      "url": "http://127.0.0.1:32821/verify?user_code=OC_USER",
+      "instructions": "Enter code: OC_USER",
+      "mode": "auto",
+      "time": {
+        "created": 1794947865290,
+        "expires": 1794948465290
+      }
+    }
+  },
+  "attemptCleanup": {
+    "attemptID": "con_1eb3adaca001ubRFdK5UKhWcuF",
+    "startedAt": "2026-11-17T20:37:45.323Z",
+    "completedAt": "2026-11-17T20:37:45.324Z",
+    "result": {
+      "_tag": "Success"
+    }
+  },
+  "receiver": {
+    "port": 32821,
+    "stopStartedAt": "2026-11-17T20:37:45.526Z",
+    "stoppedAt": "2026-11-17T20:37:45.526Z",
+    "refusal": {
+      "startedAt": "2026-11-17T20:37:45.527Z",
+      "observedAt": "2026-11-17T20:37:45.542Z",
+      "code": "ECONNREFUSED"
+    }
+  },
+  "operationError": null,
+  "cleanupError": null,
+  "cleanupErrors": [],
+  "completedAt": "2026-11-17T20:37:45.542Z"
+}
