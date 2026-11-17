@@ -1,0 +1,171 @@
+{
+  "task": "M0.32.r03.provider-github-copilot.device",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "verdict": "PASS",
+  "sources": [
+    {
+      "id": "COPILOT",
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/github-copilot.ts",
+      "sha256": "5eb98dbb8d45d7eff29c34a99f6a4c0d28a9da43d25a016f9936fa292e47fcc3",
+      "symbol": "OAuth method/schemas/authorize/poll/entitlement/domain/request/bearer"
+    },
+    {
+      "id": "CORE",
+      "path": "rust/target/v2-baseline/packages/core/src/integration.ts",
+      "sha256": "f89817cd8ecf67cbb3b53ae4b84f979b03c1f8f70f0d56ba55ecd1729fac01f0",
+      "symbol": "shared OAuth settlement and connection.resolve"
+    },
+    {
+      "id": "MODELS",
+      "path": "rust/target/v2-baseline/packages/core/src/github-copilot/models.ts",
+      "sha256": "718d69d3a6d5d9c3b181dfa714e5b79f8839971aeb1e571629210de05c5eebe0",
+      "symbol": "separate model loading boundary"
+    },
+    {
+      "id": "ADAPTER",
+      "path": "rust/target/v2-baseline/packages/core/src/github-copilot/copilot-provider.ts",
+      "sha256": "1fcae3a9f066bb48b72d6141b83c89c8f5b7646b855f251560b84b982136fda4",
+      "symbol": "selected owned OpenAI-compatible adapter construction"
+    }
+  ],
+  "claims": [
+    {
+      "id": "G01",
+      "kind": "K",
+      "statement": "Form deploymentType github.com|enterprise; enterprise requires enterpriseUrl, else Enterprise URL is required. Normalization strips a lowercase leading http:// or https://, then one trailing slash, case-sensitively. No general URL validation is implied.",
+      "sourceIDs": [
+        "COPILOT"
+      ]
+    },
+    {
+      "id": "G02",
+      "kind": "K",
+      "statement": "POST https://<domain>/login/device/code JSON {\"client_id\":\"Ov23li8tweQw6odWQebz\",\"scope\":\"read:user\"}. Default github.com; JSON Accept/Content-Type and application User-Agent.",
+      "sourceIDs": [
+        "COPILOT"
+      ]
+    },
+    {
+      "id": "G03",
+      "kind": "K",
+      "statement": "Device fields verification_uri/user_code/device_code are strings, interval numeric. Mode auto; URL=verification_uri; instructions Enter code: <user_code>. No provider attempt expiry is supplied; shared Core governs it separately.",
+      "sourceIDs": [
+        "COPILOT"
+      ]
+    },
+    {
+      "id": "G04",
+      "kind": "K",
+      "statement": "POST https://<domain>/login/oauth/access_token JSON {\"client_id\":\"Ov23li8tweQw6odWQebz\",\"device_code\":\"<device_code>\", \"grant_type\":\"urn:ietf:params:oauth:grant-type:device_code\"}. First request is immediate. Initial wait=max(interval,1)*1000ms. Pending sleeps wait+3000ms. slow_down uses positive returned interval*1000, otherwise wait+5000; then sleeps next+3000 and retains next.",
+      "sourceIDs": [
+        "COPILOT"
+      ]
+    },
+    {
+      "id": "G05",
+      "kind": "K",
+      "statement": "Truthy access_token takes success precedence. Otherwise terminal error is Device authorization failed, appending : <error> if truthy. Non-success HTTP gives Request failed: <status>.",
+      "sourceIDs": [
+        "COPILOT"
+      ]
+    },
+    {
+      "id": "G06",
+      "kind": "K",
+      "statement": "Token success GET https://api.github.com/copilot_internal/user, or enterprise https://api.<domain>/copilot_internal/user, bearer access, JSON Accept, application User-Agent and X-GitHub-Api-Version:2025-04-01.",
+      "sourceIDs": [
+        "COPILOT"
+      ]
+    },
+    {
+      "id": "G07",
+      "kind": "K",
+      "statement": "Failed/malformed entitlement lookup does not deny login. Only explicit chat_enabled=false denies. If can_signup_for_limited is truthy: This GitHub account is not signed up for GitHub Copilot. Sign up for Copilot Free at https://github.com/features/copilot/plans and connect again. Otherwise: This GitHub account does not have GitHub Copilot access. It needs an active Copilot subscription or a seat assigned by an organization.",
+      "sourceIDs": [
+        "COPILOT"
+      ]
+    },
+    {
+      "id": "G08",
+      "kind": "K",
+      "statement": "OAuth method device, access=refresh=returned token, expires0. Enterprise metadata has normalized enterpriseUrl. Strip all trailing slashes from endpoints.api, include apiEndpoint only if the normalized result is nonempty. Metadata may be absent when neither applies. Refresh field is not proof of a refresh-token grant.",
+      "sourceIDs": [
+        "COPILOT"
+      ]
+    },
+    {
+      "id": "G09",
+      "kind": "K",
+      "statement": "No primary Integration refresh hook; primaryIntegrationRefresh source_not_applicable. This does not prove server token validity or qualify downstream subscription/model/ transport/dependency behavior. Those retain separate owners.",
+      "sourceIDs": [
+        "COPILOT",
+        "CORE"
+      ]
+    }
+  ],
+  "publicContract": {
+    "path": "specs/rust-m0r3-github-copilot-device-public-contract-v1.md",
+    "sha256": "4c6c0b53577f684826f8c7fda39b7d8604d42a3fb110cd6c4699d694621abdf9"
+  },
+  "acceptedConsoleProjection": {
+    "path": "specs/evidence/rust-m0r3-github-copilot-device/accepted-console-projection1.json",
+    "sha256": "ed081c49cf672978a0b2b85101a9b35d5e75bd153188c11bbf4c68ee5f2e3e19"
+  },
+  "nativeInventory": {
+    "reference": {
+      "path": "specs/evidence/rust-m0r3-shared-key-env/inventory-v1.json",
+      "sha256": "6e9b737c366669c4ad71c239988f0240c94b61ec946d572b4c343c35b5bb8e69"
+    },
+    "accepted43IDs": [
+      "provider:Alibaba",
+      "provider:Anthropic",
+      "provider:AnthropicCompatible",
+      "provider:AssemblyAI",
+      "provider:Azure",
+      "provider:Baseten",
+      "provider:BlackForestLabs",
+      "provider:Cartesia",
+      "provider:Cerebras",
+      "provider:CloudflareAIGateway",
+      "provider:CloudflareWorkersAI",
+      "provider:DeepInfra",
+      "provider:DeepSeek",
+      "provider:Deepgram",
+      "provider:ElevenLabs",
+      "provider:Fal",
+      "provider:Fireworks",
+      "provider:Google",
+      "provider:Groq",
+      "provider:Meta",
+      "provider:MiniMax",
+      "provider:Mistral",
+      "provider:Moonshot",
+      "provider:OpenAI",
+      "provider:OpenAICompatible",
+      "provider:OpenAICompatibleResponses",
+      "provider:OpenCodeZen",
+      "provider:OpenRouter",
+      "provider:Replicate",
+      "provider:Runway",
+      "provider:Stability",
+      "provider:TogetherAI",
+      "provider:TypeSafeAI",
+      "provider:VercelAIGateway",
+      "provider:XAI",
+      "provider:ZAI",
+      "provider:ZAICodingPlan",
+      "provider:AmazonBedrock",
+      "provider:AmazonBedrockMantle",
+      "provider:GoogleVertex",
+      "provider:GoogleVertexChat",
+      "provider:GoogleVertexMessages",
+      "provider:GoogleVertexResponses"
+    ],
+    "dedicatedCopilotNamespaceListed": false
+  },
+  "selectedDownstreamBoundary": "Inspected selected Core SDK hook constructs its owned adapter and forwards a bearer. No copilot_internal/v2/token exchange/cache occurs in these inspected bindings; alternate dependency behavior remains unqualified.",
+  "decision": "Deterministic primary device K plus accepted shared-mechanism N suffices bounded source composition. No unresolved question requiring new Original identified.",
+  "newOriginalRuns": 0,
+  "checkedAt": "2026-11-17T21:47:30.890358+00:00"
+}

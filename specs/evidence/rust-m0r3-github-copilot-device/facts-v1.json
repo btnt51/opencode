@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.32.r03.provider-github-copilot.device",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "classification": "source_composed",
+  "literalGitHubCompletionObserved": false,
+  "primaryIntegrationRefresh": "source_not_applicable",
+  "downstreamLifecycle": "separately_owned_not_qualified",
+  "authorities": [
+    {
+      "id": "AUTH_V15",
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+      "accepted": true,
+      "scope": "Generic synthetic OAuth/command persistence, failure and cancellation only."
+    },
+    {
+      "id": "AUTH_CONTRACT",
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a",
+      "accepted": true,
+      "scope": "Public case descriptions bound by accepted Authv15."
+    },
+    {
+      "id": "CONSOLE_QUAL7",
+      "path": "specs/rust-m0r3-opencode-device-qualification.json",
+      "sha256": "d4b94ba1e5196776ec31ed317612e8b22f82f45e42b8c40abd63dd74be088eb3",
+      "accepted": true,
+      "scope": "Accepted owned Console and shared Core effects, no GitHub execution."
+    },
+    {
+      "id": "CONSOLE_AGG7",
+      "path": "specs/evidence/rust-m0r3-opencode-device/runtime-aggregate7.json",
+      "sha256": "67e4f4d675556a76997cae5c51ca01b8c48dba9f58d742f818827154b7ea2722",
+      "accepted": true,
+      "scope": "Accepted under Console qualification7; actual case origins4/5, no Original7."
+    },
+    {
+      "id": "SHARED_QUAL",
+      "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+      "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+      "accepted": true,
+      "scope": "Accepted43native profile inventory and frozen14family roster, distinct from Core integration."
+    }
+  ],
+  "facts": [
+    {
+      "id": "G01",
+      "kind": "K",
+      "statement": "Form deploymentType github.com|enterprise; enterprise requires enterpriseUrl, else Enterprise URL is required. Normalization strips a lowercase leading http:// or https://, then one trailing slash, case-sensitively. No general URL validation is implied.",
+      "referenceIDs": [
+        "source-proof1:G01"
+      ]
+    },
+    {
+      "id": "G02",
+      "kind": "K",
+      "statement": "POST https://<domain>/login/device/code JSON {\"client_id\":\"Ov23li8tweQw6odWQebz\",\"scope\":\"read:user\"}. Default github.com; JSON Accept/Content-Type and application User-Agent.",
+      "referenceIDs": [
+        "source-proof1:G02"
+      ]
+    },
+    {
+      "id": "G03",
+      "kind": "K",
+      "statement": "Device fields verification_uri/user_code/device_code are strings, interval numeric. Mode auto; URL=verification_uri; instructions Enter code: <user_code>. No provider attempt expiry is supplied; shared Core governs it separately.",
+      "referenceIDs": [
+        "source-proof1:G03"
+      ]
+    },
+    {
+      "id": "G04",
+      "kind": "K",
+      "statement": "POST https://<domain>/login/oauth/access_token JSON {\"client_id\":\"Ov23li8tweQw6odWQebz\",\"device_code\":\"<device_code>\", \"grant_type\":\"urn:ietf:params:oauth:grant-type:device_code\"}. First request is immediate. Initial wait=max(interval,1)*1000ms. Pending sleeps wait+3000ms. slow_down uses positive returned interval*1000, otherwise wait+5000; then sleeps next+3000 and retains next.",
+      "referenceIDs": [
+        "source-proof1:G04"
+      ]
+    },
+    {
+      "id": "G05",
+      "kind": "K",
+      "statement": "Truthy access_token takes success precedence. Otherwise terminal error is Device authorization failed, appending : <error> if truthy. Non-success HTTP gives Request failed: <status>.",
+      "referenceIDs": [
+        "source-proof1:G05"
+      ]
+    },
+    {
+      "id": "G06",
+      "kind": "K",
+      "statement": "Token success GET https://api.github.com/copilot_internal/user, or enterprise https://api.<domain>/copilot_internal/user, bearer access, JSON Accept, application User-Agent and X-GitHub-Api-Version:2025-04-01.",
+      "referenceIDs": [
+        "source-proof1:G06"
+      ]
+    },
+    {
+      "id": "G07",
+      "kind": "K",
+      "statement": "Failed/malformed entitlement lookup does not deny login. Only explicit chat_enabled=false denies. If can_signup_for_limited is truthy: This GitHub account is not signed up for GitHub Copilot. Sign up for Copilot Free at https://github.com/features/copilot/plans and connect again. Otherwise: This GitHub account does not have GitHub Copilot access. It needs an active Copilot subscription or a seat assigned by an organization.",
+      "referenceIDs": [
+        "source-proof1:G07"
+      ]
+    },
+    {
+      "id": "G08",
+      "kind": "K",
+      "statement": "OAuth method device, access=refresh=returned token, expires0. Enterprise metadata has normalized enterpriseUrl. Strip all trailing slashes from endpoints.api, include apiEndpoint only if the normalized result is nonempty. Metadata may be absent when neither applies. Refresh field is not proof of a refresh-token grant.",
+      "referenceIDs": [
+        "source-proof1:G08"
+      ]
+    },
+    {
+      "id": "G09",
+      "kind": "K",
+      "statement": "No primary Integration refresh hook; primaryIntegrationRefresh source_not_applicable. This does not prove server token validity or qualify downstream subscription/model/ transport/dependency behavior. Those retain separate owners.",
+      "referenceIDs": [
+        "source-proof1:G09"
+      ]
+    }
+  ],
+  "sourceProofRef": {
+    "path": "specs/evidence/rust-m0r3-github-copilot-device/source-proof1.json",
+    "sha256": "c06a27cccf9f2c3a7324a2ba236cc9e4fa55ab8185c86b933837555cc94ea877"
+  },
+  "sourceProofAccess": "Private provenance bytehash-only for public QA; source independently reviewed.",
+  "reuse": [
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O01",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic automatic OAuth callback completion/persistence."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O05",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic code-mode OAuth completion/persistence, not a Copilot device method."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O02",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic failed OAuth callback leaves no account."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "O04",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic pending OAuth cancellation leaves no account."
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "caseID": "I07",
+      "kind": "N",
+      "runtimeOrigin": "Accepted Authv1.5 fixed offline capture",
+      "scope": "Generic command-method credential persistence across separate standalone invocations, not a literal Copilot OAuth restart."
+    },
+    {
+      "authorityID": "CONSOLE_QUAL7",
+      "caseID": "OC01",
+      "kind": "N",
+      "acceptanceAttempt": 7,
+      "runtimeAttempt": 4,
+      "scope": "Owned Console pending/success, shared Core persistence, valid resolve and refresh rotation only. No literal GitHub or primary Copilot refresh coverage.",
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-github-copilot-device/accepted-console-projection1.json",
+        "sha256": "ed081c49cf672978a0b2b85101a9b35d5e75bd153188c11bbf4c68ee5f2e3e19"
+      }
+    },
+    {
+      "authorityID": "CONSOLE_QUAL7",
+      "caseID": "OC03",
+      "kind": "N",
+      "acceptanceAttempt": 7,
+      "runtimeAttempt": 4,
+      "scope": "Owned Console denied grant and shared Core failed status/no credential only. No literal GitHub or primary Copilot refresh coverage.",
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-github-copilot-device/accepted-console-projection1.json",
+        "sha256": "ed081c49cf672978a0b2b85101a9b35d5e75bd153188c11bbf4c68ee5f2e3e19"
+      }
+    },
+    {
+      "authorityID": "CONSOLE_QUAL7",
+      "caseID": "OC05",
+      "kind": "N",
+      "acceptanceAttempt": 7,
+      "runtimeAttempt": 5,
+      "scope": "Owned Console valid login followed by failed refresh and stored expired-value retention only. No literal GitHub or primary Copilot refresh coverage.",
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-github-copilot-device/accepted-console-projection1.json",
+        "sha256": "ed081c49cf672978a0b2b85101a9b35d5e75bd153188c11bbf4c68ee5f2e3e19"
+      }
+    }
+  ],
+  "acceptedConsoleProjection": {
+    "path": "specs/evidence/rust-m0r3-github-copilot-device/accepted-console-projection1.json",
+    "sha256": "ed081c49cf672978a0b2b85101a9b35d5e75bd153188c11bbf4c68ee5f2e3e19"
+  },
+  "limits": [
+    "No literal GitHub device authorization, account/entitlement lookup or GitHub-specific credential persistence observed.",
+    "Primary stored access and refresh equality does not establish a refresh-token grant or server token validity.",
+    "Primary no-hook classification is not blanket N/A for all Copilot credential lifecycles.",
+    "Subscription/model/transport/dependency mechanisms and alternate implementations remain separately owned and unqualified.",
+    "Shared Auth/Console observations keep exact synthetic or owned Console scopes, not GitHub executions.",
+    "Selected default built-in method is qualified; caller/plugin overrides require their own qualification.",
+    "No dedicated Copilot namespace in this frozen43native inventory; no universal unsupported-status inference.",
+    "All13other family obligations and false whole-r03/M0.32/Epic flags remain."
+  ],
+  "nativeProfileIDs": [
+    "provider:Alibaba",
+    "provider:Anthropic",
+    "provider:AnthropicCompatible",
+    "provider:AssemblyAI",
+    "provider:Azure",
+    "provider:Baseten",
+    "provider:BlackForestLabs",
+    "provider:Cartesia",
+    "provider:Cerebras",
+    "provider:CloudflareAIGateway",
+    "provider:CloudflareWorkersAI",
+    "provider:DeepInfra",
+    "provider:DeepSeek",
+    "provider:Deepgram",
+    "provider:ElevenLabs",
+    "provider:Fal",
+    "provider:Fireworks",
+    "provider:Google",
+    "provider:Groq",
+    "provider:Meta",
+    "provider:MiniMax",
+    "provider:Mistral",
+    "provider:Moonshot",
+    "provider:OpenAI",
+    "provider:OpenAICompatible",
+    "provider:OpenAICompatibleResponses",
+    "provider:OpenCodeZen",
+    "provider:OpenRouter",
+    "provider:Replicate",
+    "provider:Runway",
+    "provider:Stability",
+    "provider:TogetherAI",
+    "provider:TypeSafeAI",
+    "provider:VercelAIGateway",
+    "provider:XAI",
+    "provider:ZAI",
+    "provider:ZAICodingPlan",
+    "provider:AmazonBedrock",
+    "provider:AmazonBedrockMantle",
+    "provider:GoogleVertex",
+    "provider:GoogleVertexChat",
+    "provider:GoogleVertexMessages",
+    "provider:GoogleVertexResponses"
+  ],
+  "dedicatedNativeCopilotListed": false,
+  "familyRosterRef": {
+    "path": "specs/evidence/rust-m0r3-shared-key-env/inventory-v1.json",
+    "sha256": "6e9b737c366669c4ad71c239988f0240c94b61ec946d572b4c343c35b5bb8e69"
+  },
+  "familyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "retainedOtherFamilyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "familyRosterScope": "Immutable IDs, not current execution status.",
+  "newOriginalRuns": 0,
+  "newRuntimeTests": 0,
+  "whole_r03_accepted": false,
+  "whole_M032_accepted": false,
+  "whole_epic_accepted": false
+}
