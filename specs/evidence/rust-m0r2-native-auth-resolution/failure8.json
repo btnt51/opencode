@@ -1,0 +1,65 @@
+{
+  "task": "M0.32.r02.direct-auth-resolution",
+  "attempt": 8,
+  "status": "unsuccessful",
+  "stage": "standalone_typecheck",
+  "command": "PATH=/home/btnt51/.bun/bin:$PATH bun run typecheck",
+  "cwd": "rust/e2e/tests/native-auth-resolution",
+  "exit_code": 2,
+  "target_executed": false,
+  "own_diagnostics": [
+    "runner.ts(14,30): error TS2307: Cannot find module '@opencode/ai/schema' or its corresponding type declarations.",
+    "runner.ts(26,75): error TS2868: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `npm i --save-dev @types/bun` and then add 'bun' to the types field in your tsconfig.",
+    "runner.ts(140,21): error TS2345: Argument of type '{ AWS_BEARER_TOKEN_BEDROCK: string; } | { AWS_BEARER_TOKEN_BEDROCK?: undefined; }' is not assignable to parameter of type 'Record<string, string>'.",
+    "runner.ts(151,231): error TS2345: Argument of type '{ AWS_BEARER_TOKEN_BEDROCK: string; } | { AWS_BEARER_TOKEN_BEDROCK?: undefined; }' is not assignable to parameter of type 'Record<string, string>'.",
+    "runner.ts(164,23): error TS2367: This comparison appears to be unintentional because the types '\"stream\"' and '\"queued\"' have no overlap.",
+    "runner.ts(164,67): error TS2339: Property 'start' does not exist on type 'SpeechRoute<SpeechOptions>'.",
+    "runner.ts(202,33): error TS2868: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `npm i --save-dev @types/bun` and then add 'bun' to the types field in your tsconfig.",
+    "runner.ts(216,14): error TS2868: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `npm i --save-dev @types/bun` and then add 'bun' to the types field in your tsconfig.",
+    "runner.ts(216,64): error TS7006: Parameter 'request' implicitly has an 'any' type.",
+    "runner.ts(221,28): error TS2322: Type 'number | undefined' is not assignable to type 'number'.",
+    "runner.ts(281,22): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'FileHandle | PathLike'.",
+    "runner.ts(283,24): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'FileHandle | PathLike'."
+  ],
+  "log": {
+    "path": "specs/evidence/rust-m0r2-native-auth-resolution/typecheck8.log",
+    "sha256": "994a68ae0204f8603e9d058d1b157068700116d8955976fb05c05519083a2873"
+  },
+  "inputs": [
+    {
+      "path": "rust/e2e/tests/native-auth-resolution/runner.ts",
+      "sha256": "2a03b5e72df8c0759da0bf5d57c52559bc962135f6c493c46753515f5c25cd2a"
+    },
+    {
+      "path": "rust/e2e/tests/native-auth-resolution/launcher.py",
+      "sha256": "7929575cac249701a186ecaee0e99fe6d3872ebf764e86e7c7d59d7cd2cce98c"
+    },
+    {
+      "path": "rust/e2e/tests/native-auth-resolution/package.json",
+      "sha256": "bf5b8622d0abf9afd81e11ccda5a97c65dde7467ef6e82a1ba5bfcdb3bd27f0e"
+    },
+    {
+      "path": "rust/e2e/tests/native-auth-resolution/tsconfig.json",
+      "sha256": "6eeaf0119592c16ce95bb8cbbc25f9e222964f23c48e3ae9c83bf9e6dd110134"
+    }
+  ],
+  "at": "2026-11-17T09:20:26.471896+00:00",
+  "input_snapshots": [
+    {
+      "path": "specs/evidence/rust-m0r2-native-auth-resolution/failed-attempt8/runner.ts",
+      "sha256": "2a03b5e72df8c0759da0bf5d57c52559bc962135f6c493c46753515f5c25cd2a"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-native-auth-resolution/failed-attempt8/launcher.py",
+      "sha256": "7929575cac249701a186ecaee0e99fe6d3872ebf764e86e7c7d59d7cd2cce98c"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-native-auth-resolution/failed-attempt8/package.json",
+      "sha256": "bf5b8622d0abf9afd81e11ccda5a97c65dde7467ef6e82a1ba5bfcdb3bd27f0e"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-native-auth-resolution/failed-attempt8/tsconfig.json",
+      "sha256": "6eeaf0119592c16ce95bb8cbbc25f9e222964f23c48e3ae9c83bf9e6dd110134"
+    }
+  ]
+}

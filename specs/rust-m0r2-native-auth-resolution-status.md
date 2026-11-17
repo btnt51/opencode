@@ -1,44 +1,50 @@
-# DIRECT first resolution — in progress
+# Первое разрешение native auth — принято на попытке 9/14
 
-`M0.32.r02.direct-auth-resolution`, attempts **1/14 and2/14 unsuccessful**.
-Not accepted; native executions **0**.
-Paired briefs v1.2 and the public v1.1 appendix are saved before test writing.
-No target run or Rust parity is claimed by this checkpoint.
+История `1-001`, задача `M0.32.r02.direct-auth-resolution`: принят ограниченный
+результат `DIRECT.RESOLUTION`. [Акт приёмки](rust-m0r2-native-auth-resolution-qualification.json).
+Осталось 5 попыток исходного бюджета. Неуспешные попытки 1–8 сохранены в реестре.
 
-## Source/reuse decision
+## Проверенные результаты
 
-The accepted [claim matrix](evidence/rust-m0r2-discovery-closeout/coverage1.json)
-separates `DIRECT.RULES` (covered K) from `DIRECT.RESOLUTION` (open N).
-The accepted [43-profile facet map](evidence/rust-m0r2-config-profile-reconciliation/profiles3.json)
-provides strategy/forwarding/Config contracts. Do not repeat those profiles.
-Core CD, Config/catalog CG and activation AV establish their own boundaries;
-their [reuse scopes](evidence/rust-m0r2-discovery-closeout/reuse1.json) do not observe
-native-facade first credential resolution. That named missing outcome justifies
-one finite 78-case representative execution under the fixed public oracle.
+- Новый изолированный прогон №9: 78/78 точных assertions — 49 LLM auth-boundary
+  и 29 media/evaluation first-auth через настоящий transport к собственному HTTP 401 receiver.
+- Отдельные user/mount/PID/network namespaces и сеть только с loopback подтверждены.
+- Все 29 записей очистки успешны; закрытие scope заняло не более 3 мс.
+  Python launcher завершился за 2,240 с. Receiver остановлен, TCP-отказ подтверждён
+  до выхода дочернего процесса; процесс собран, временный каталог удалён.
+- Python AST, разбор TypeScript и отдельная строгая проверка типов runner прошли.
+- Корневой `PATH=/home/btnt51/.bun/bin:$PATH bun run check` прошёл: lint и все 35
+  задач typecheck успешны с использованием кэша. Runner дополнительно проверен
+  отдельно: общий workspace graph его не включает.
+- [Сверка применимости](evidence/rust-m0r2-native-auth-resolution/applicability9.json):
+  86 привязок хэшей источников, 43 namespace; 22 исполнены буквально, 21 покрыт
+  композицией контракта и применимого наблюдения.
+- [Независимое ревью](evidence/rust-m0r2-native-auth-resolution/review9.json): CLEAR.
+  Публичный тестировщик подтвердил набор 78 ID и все 29 результатов очистки.
 
-49 cases observe genuine public LLM auth application; 29 observe opaque
-media/evaluation initial auth through genuine transport to an owned 401 receiver.
-No inference or external network. Unexecuted native facades require exact accepted
-forwarding K plus applicable representative N; any unmatched mechanism stays open.
-Full 43-namespace composition and independent review are still required.
+## Применимость и ограничения
 
-## Acceptance limits
+Прежние контракты уже доказывали стратегии, forwarding и Config rules. Наблюдения
+Core CD/CG/AV не проверяли первое разрешение credentials в native facade. Этот
+конкретный пробел обосновал новый ограниченный прогон. Все 43 namespace заново
+не исполнялись; композиция не выдаётся за буквальное исполнение.
 
-Default ADC/IAM, LOCAL, EXTERNAL and auth lifecycle retain their owners. This
-checkpoint closes none of them or the whole r02/M0.32. Failed attempts remain failed.
-M0 **30/65**, parent counts **43/58/92**, CLI **968/1/969** unchanged.
+Serializer скрывает значения LLM headers. Точные сравнения выполнены в памяти
+неизменённым matcher без wildcard. Значения из redacted JSON не восстанавливаются
+и не выдаются за непосредственно видимые доказательства. Ветки принудительного
+завершения по сигналу и timeout проверены статически; прогон №9 подтверждает
+обычную ограниченную очистку указанного набора из 78 случаев.
 
-Attempt1 stopped at own TypeScript parse failure after Python AST passed.
-No target case executed; parser diagnostics were suppressed by the launcher.
-[Failure and limits](evidence/rust-m0r2-native-auth-resolution/failure1.json),
-including the exact own-fixture snapshot, are preserved. No retry occurred in1.
+ADC/IAM, LOCAL/EXTERNAL, refresh/signing/cache, полный wire/lifecycle и весь
+r02/M0.32 остаются открытыми. Эпик 1 не завершён. M0 **30/65**, родители
+**43/58/92**, CLI **968/1/969** не повышаются от приёмки этой истории.
 
-Attempt2 likewise stopped at own TypeScript parse after Python AST passed.
-[Failure2 and retained diagnostics](evidence/rust-m0r2-native-auth-resolution/failure2.json)
-are immutable. Analyst root recheck found a missing VE04 return-object brace and
-operational defects; DR01–06 and the 78 public cases remain unchanged. Read the
-paired operation supplements v1.3 before another correction.
+## История
 
-Next: correct tester-owned fixture/launcher under attempt3, then bounded target,
-public outcomes, applicability reconciliation and independent review. Neither
-preparation failure proves anything about native auth or Rust parity.
+Попытки 1–3 остановлены на синтаксисе стенда, целевые случаи не запускались.
+Прогон №4 прошёл 78 случаев, но попытки 4/5 завершены ошибками Bun PATH при общей
+проверке. Попытка 6 остановлена lint, который разбирал ошибочные архивные снимки;
+LH01 добавил узкие исключения только для архивов. Общая проверка №7 прошла,
+но ревью потребовало исправить типы runner. Попытка 8 остановлена строгой проверкой
+типов до целевого запуска. Уточнение публичных импортов и типов v1.8, исправления
+и новый прогон №9 прошли обязательные проверки и ревью. Архивы и ошибки сохранены.

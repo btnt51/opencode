@@ -1,0 +1,26 @@
+{
+  "task": "M0.32.r02.direct-auth-resolution",
+  "verification_attempt": 7,
+  "verdict": "corrections_required",
+  "findings": [
+    {
+      "id": "R7-1",
+      "requirements": [
+        "DR02",
+        "DR03"
+      ],
+      "severity": "medium",
+      "path": "rust/e2e/tests/native-auth-resolution/runner.ts",
+      "lines": [
+        60,
+        89,
+        94
+      ],
+      "issue": "Standalone fixture annotations fabricate incompatible model contract; auth missing from type used by apply, media route methods falsely all mandatory.",
+      "route": "tester_owner_via_public_contract"
+    }
+  ],
+  "runtime4_evidence": "consistent",
+  "scope": "one leaf, not full174story epic",
+  "checks_rerun": false
+}
