@@ -1,0 +1,1642 @@
+{
+  "task": "M0.32.r02.direct-auth-resolution",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "author": "analyst original_plan_contract; coordinator transcribes exact private composition guidance",
+  "count": 43,
+  "literal_facades_planned": 22,
+  "composed_facades_planned": 21,
+  "source_auth_pointer_checks": 46,
+  "no_unmatched_declared_direct_mechanism_found_by_analyst": true,
+  "target_executed": false,
+  "accepted": false,
+  "rows": [
+    {
+      "inventory_id": "provider:Alibaba",
+      "namespace": "Alibaba",
+      "declared_id": "alibaba",
+      "module": "packages/ai/src/providers/alibaba.ts",
+      "public_paths": [
+        "@opencode/ai/providers/alibaba",
+        "@opencode/ai/providers/alibaba/chat",
+        "@opencode/ai/providers/alibaba/messages",
+        "@opencode/ai/providers/alibaba/responses"
+      ],
+      "native_key_env_names": [
+        "DASHSCOPE_API_KEY",
+        "ALIBABA_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-alibaba-config-coverage/coverage3.json",
+        "sha256": "9e1ce6a13d42961c40d99921b643452aed54a602227a642ab2cf6036ed262a82"
+      },
+      "auth_facet_pointers": [
+        "/groups/5"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-alibaba-config-coverage-qualification.json",
+        "sha256": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:AmazonBedrock",
+      "namespace": "AmazonBedrock",
+      "declared_id": "amazon-bedrock",
+      "module": "packages/ai/src/providers/amazon-bedrock.ts",
+      "public_paths": [
+        "@opencode/ai/providers/amazon-bedrock"
+      ],
+      "native_key_env_names": [
+        "AWS_BEARER_TOKEN_BEDROCK"
+      ],
+      "mechanism": "eager-bearer",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-bedrock-config/reference2.json",
+        "sha256": "8ff645d3df8d95552ee29138d30d43f660165174863710a051d4907a1bdf73ce"
+      },
+      "auth_facet_pointers": [
+        "/groups/3"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-bedrock-config-qualification.json",
+        "sha256": "d1826276f9f0f2b2f323cc0294214c4c0986976a416f3cfc6447800c829faacf"
+      },
+      "required_cases": [
+        "BR01",
+        "BR02",
+        "BR03",
+        "BR04"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:AmazonBedrockMantle",
+      "namespace": "AmazonBedrockMantle",
+      "declared_id": "amazon-bedrock",
+      "module": "packages/ai/src/providers/amazon-bedrock-mantle.ts",
+      "public_paths": [
+        "@opencode/ai/providers/amazon-bedrock-mantle",
+        "@opencode/ai/providers/amazon-bedrock/mantle",
+        "@opencode/ai/providers/amazon-bedrock/mantle/chat",
+        "@opencode/ai/providers/amazon-bedrock/mantle/responses"
+      ],
+      "native_key_env_names": [
+        "AWS_BEARER_TOKEN_BEDROCK"
+      ],
+      "mechanism": "eager-bearer",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-mantle-config/reference1.json",
+        "sha256": "9aaf6a0138e212854612b5ccb8c7b6cc4d831a68ea98026fab14f32f54d7de1a"
+      },
+      "auth_facet_pointers": [
+        "/groups/4"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-mantle-config-qualification.json",
+        "sha256": "5ce3863c995c24e5f9339d318139485f0ad8e8e9a729be9f08e2ab6190fcae6e"
+      },
+      "required_cases": [
+        "BM01",
+        "BM02",
+        "BM03",
+        "BM04"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Anthropic",
+      "namespace": "Anthropic",
+      "declared_id": "anthropic",
+      "module": "packages/ai/src/providers/anthropic.ts",
+      "public_paths": [
+        "@opencode/ai/providers/anthropic"
+      ],
+      "native_key_env_names": [
+        "ANTHROPIC_API_KEY"
+      ],
+      "mechanism": "hybrid-x-api-key-and-settings-bearer",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-anthropic-config/reference1.json",
+        "sha256": "5701db445edb88a00fb56b298cf1d30c14fec9de71157286e3b3f4527a16b229"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-anthropic-config-qualification.json",
+        "sha256": "a22e4cc1c1132c6179826e0621d0b63cc14273573e461a254ae4b545889dc9ab"
+      },
+      "required_cases": [
+        "AN01",
+        "AN02",
+        "AC01",
+        "AC02",
+        "AC03",
+        "GO01",
+        "GO02",
+        "GO03"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "AN literal Settings token; default x-api-key lazy fallback composed from accepted K +AC/GO representative N",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:AnthropicCompatible",
+      "namespace": "AnthropicCompatible",
+      "declared_id": "anthropic-compatible",
+      "module": "packages/ai/src/providers/anthropic-compatible.ts",
+      "public_paths": [
+        "@opencode/ai/providers/anthropic-compatible"
+      ],
+      "native_key_env_names": [],
+      "mechanism": "required-x-api-key",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-anthropic-config/reference1.json",
+        "sha256": "5701db445edb88a00fb56b298cf1d30c14fec9de71157286e3b3f4527a16b229"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-anthropic-config-qualification.json",
+        "sha256": "a22e4cc1c1132c6179826e0621d0b63cc14273573e461a254ae4b545889dc9ab"
+      },
+      "required_cases": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AN01",
+        "AN02"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "AC literal option/header; Settings token branch K +AN related N",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:AssemblyAI",
+      "namespace": "AssemblyAI",
+      "declared_id": "assemblyai",
+      "module": "packages/ai/src/providers/assemblyai.ts",
+      "public_paths": [
+        "@opencode/ai/providers/assemblyai"
+      ],
+      "native_key_env_names": [
+        "ASSEMBLYAI_API_KEY"
+      ],
+      "mechanism": "raw-authorization",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-assembly-azure-config/reference1.json",
+        "sha256": "ac47907b4d818ee93684ba7478005ba1109a4a93ba156315edf580f7063d0fc6"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-assembly-azure-config-qualification.json",
+        "sha256": "9c797864a01c5af50c03855c287497762b06a35f17d2bfb3eafdc979fceb9292"
+      },
+      "required_cases": [
+        "AS01",
+        "AS02",
+        "AS03"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Azure",
+      "namespace": "Azure",
+      "declared_id": "azure",
+      "module": "packages/ai/src/providers/azure.ts",
+      "public_paths": [
+        "@opencode/ai/providers/azure",
+        "@opencode/ai/providers/azure/chat",
+        "@opencode/ai/providers/azure/responses"
+      ],
+      "native_key_env_names": [
+        "AZURE_OPENAI_API_KEY"
+      ],
+      "mechanism": "api-key-removes-authorization",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-assembly-azure-config/reference1.json",
+        "sha256": "ac47907b4d818ee93684ba7478005ba1109a4a93ba156315edf580f7063d0fc6"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-assembly-azure-config-qualification.json",
+        "sha256": "9c797864a01c5af50c03855c287497762b06a35f17d2bfb3eafdc979fceb9292"
+      },
+      "required_cases": [
+        "AZ01",
+        "AZ02",
+        "AZ03"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Baseten",
+      "namespace": "Baseten",
+      "declared_id": "baseten",
+      "module": "packages/ai/src/providers/baseten.ts",
+      "public_paths": [
+        "@opencode/ai/providers/baseten"
+      ],
+      "native_key_env_names": [
+        "BASETEN_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-baseten-bfl-config/reference2.json",
+        "sha256": "d1ed055e6439c44ffda91965e1b2bbffadcc4d793c6f3d3c8d299efecd803ba8"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-baseten-bfl-config-qualification.json",
+        "sha256": "7faa49d7606afec9b6159d8eeedb4fc06357d6dc93acd948daf4d7da9067f8e2"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:BlackForestLabs",
+      "namespace": "BlackForestLabs",
+      "declared_id": "black-forest-labs",
+      "module": "packages/ai/src/providers/black-forest-labs.ts",
+      "public_paths": [
+        "@opencode/ai/providers/black-forest-labs"
+      ],
+      "native_key_env_names": [
+        "BFL_API_KEY"
+      ],
+      "mechanism": "x-key",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-baseten-bfl-config/reference2.json",
+        "sha256": "d1ed055e6439c44ffda91965e1b2bbffadcc4d793c6f3d3c8d299efecd803ba8"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-baseten-bfl-config-qualification.json",
+        "sha256": "7faa49d7606afec9b6159d8eeedb4fc06357d6dc93acd948daf4d7da9067f8e2"
+      },
+      "required_cases": [
+        "BF01",
+        "BF02",
+        "BF03"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Cartesia",
+      "namespace": "Cartesia",
+      "declared_id": "cartesia",
+      "module": "packages/ai/src/providers/cartesia.ts",
+      "public_paths": [
+        "@opencode/ai/providers/cartesia"
+      ],
+      "native_key_env_names": [
+        "CARTESIA_API_KEY"
+      ],
+      "mechanism": "opaque-bearer",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-cartesia-cerebras-config/reference2.json",
+        "sha256": "430ac2f3c2f74edeb7f85f2590460dfdcbe33ff2fd2d2d0cbca32cb2d872a4c4"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-cartesia-cerebras-config-qualification.json",
+        "sha256": "445bd5a8c4268020b210e1d5d8bc4381fd95e2e8eb9bcaafec7557ad9aab31f4"
+      },
+      "required_cases": [
+        "CA01",
+        "CA02",
+        "CA03"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Cerebras",
+      "namespace": "Cerebras",
+      "declared_id": "cerebras",
+      "module": "packages/ai/src/providers/cerebras.ts",
+      "public_paths": [
+        "@opencode/ai/providers/cerebras"
+      ],
+      "native_key_env_names": [
+        "CEREBRAS_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-cartesia-cerebras-config/reference2.json",
+        "sha256": "430ac2f3c2f74edeb7f85f2590460dfdcbe33ff2fd2d2d0cbca32cb2d872a4c4"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-cartesia-cerebras-config-qualification.json",
+        "sha256": "445bd5a8c4268020b210e1d5d8bc4381fd95e2e8eb9bcaafec7557ad9aab31f4"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:CloudflareAIGateway",
+      "namespace": "CloudflareAIGateway",
+      "declared_id": "cloudflare-ai-gateway",
+      "module": "packages/ai/src/providers/cloudflare-ai-gateway.ts",
+      "public_paths": [
+        "@opencode/ai/providers/cloudflare-ai-gateway"
+      ],
+      "native_key_env_names": [
+        "CLOUDFLARE_API_TOKEN",
+        "CF_AIG_TOKEN"
+      ],
+      "mechanism": "nullish-key-ordered-env-bearer",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-cloudflare-config/reference1.json",
+        "sha256": "b622a4604f0fa16222b77209e7ac33de93c341512f4b032cad78495b84b8a515"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-cloudflare-config-qualification.json",
+        "sha256": "4116b637e93512e6af7900460119ce2295b25bb44149c4662999296c57873d43"
+      },
+      "required_cases": [
+        "CF01",
+        "CF02",
+        "CF03",
+        "CF04",
+        "CF05"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:CloudflareWorkersAI",
+      "namespace": "CloudflareWorkersAI",
+      "declared_id": "cloudflare-workers-ai",
+      "module": "packages/ai/src/providers/cloudflare-workers-ai.ts",
+      "public_paths": [
+        "@opencode/ai/providers/cloudflare-workers-ai"
+      ],
+      "native_key_env_names": [
+        "CLOUDFLARE_API_KEY",
+        "CLOUDFLARE_WORKERS_AI_TOKEN",
+        "CLOUDFLARE_API_TOKEN"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-cloudflare-config/reference1.json",
+        "sha256": "b622a4604f0fa16222b77209e7ac33de93c341512f4b032cad78495b84b8a515"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-cloudflare-config-qualification.json",
+        "sha256": "4116b637e93512e6af7900460119ce2295b25bb44149c4662999296c57873d43"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:DeepInfra",
+      "namespace": "DeepInfra",
+      "declared_id": "deepinfra",
+      "module": "packages/ai/src/providers/deepinfra.ts",
+      "public_paths": [
+        "@opencode/ai/providers/deepinfra"
+      ],
+      "native_key_env_names": [
+        "DEEPINFRA_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-deep-config/reference2.json",
+        "sha256": "6932e7e370c36c90beabee00c7fd2a45ee0026b5e2f6b4fc36098994cfb2c4c8"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-deep-config-qualification.json",
+        "sha256": "c4ed3ceb719a9430177817b315de91a3b99e5bbccacf89e9eab909222ff7a29d"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:DeepSeek",
+      "namespace": "DeepSeek",
+      "declared_id": "deepseek",
+      "module": "packages/ai/src/providers/deepseek.ts",
+      "public_paths": [
+        "@opencode/ai/providers/deepseek"
+      ],
+      "native_key_env_names": [
+        "DEEPSEEK_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-deep-config/reference2.json",
+        "sha256": "6932e7e370c36c90beabee00c7fd2a45ee0026b5e2f6b4fc36098994cfb2c4c8"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-deep-config-qualification.json",
+        "sha256": "c4ed3ceb719a9430177817b315de91a3b99e5bbccacf89e9eab909222ff7a29d"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Deepgram",
+      "namespace": "Deepgram",
+      "declared_id": "deepgram",
+      "module": "packages/ai/src/providers/deepgram.ts",
+      "public_paths": [
+        "@opencode/ai/providers/deepgram"
+      ],
+      "native_key_env_names": [
+        "DEEPGRAM_API_KEY"
+      ],
+      "mechanism": "token-scheme-and-none",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-deepgram-eleven-config/reference2.json",
+        "sha256": "c7d3f9afffb7b5e31e58bfd923b0176e1a7785495323b2fe1821eddffddbf1da"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-deepgram-eleven-config-qualification.json",
+        "sha256": "a38dfabd4d896e01b57b4a2d1e516aa3c29e98a2d71aac9bf0fa378cb200f77c"
+      },
+      "required_cases": [
+        "DG01",
+        "DG02",
+        "DG03",
+        "DG04"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:ElevenLabs",
+      "namespace": "ElevenLabs",
+      "declared_id": "elevenlabs",
+      "module": "packages/ai/src/providers/elevenlabs.ts",
+      "public_paths": [
+        "@opencode/ai/providers/elevenlabs"
+      ],
+      "native_key_env_names": [
+        "ELEVENLABS_API_KEY"
+      ],
+      "mechanism": "xi-api-key",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-deepgram-eleven-config/reference2.json",
+        "sha256": "c7d3f9afffb7b5e31e58bfd923b0176e1a7785495323b2fe1821eddffddbf1da"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-deepgram-eleven-config-qualification.json",
+        "sha256": "a38dfabd4d896e01b57b4a2d1e516aa3c29e98a2d71aac9bf0fa378cb200f77c"
+      },
+      "required_cases": [
+        "EL01",
+        "EL02",
+        "EL03"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Fal",
+      "namespace": "Fal",
+      "declared_id": "fal",
+      "module": "packages/ai/src/providers/fal.ts",
+      "public_paths": [
+        "@opencode/ai/providers/fal"
+      ],
+      "native_key_env_names": [
+        "FAL_KEY"
+      ],
+      "mechanism": "key-scheme",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-fal-fireworks-config/reference2.json",
+        "sha256": "fa6d3eec9c79a0272783e01e7be90e7fbc4365da8a6a8ceaad270e0e1305d660"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-fal-fireworks-config-qualification.json",
+        "sha256": "3a850597ecbccb4efd8c802c0584bf830039082eb6d61c61fe29b7e49a735cc7"
+      },
+      "required_cases": [
+        "FA01",
+        "FA02",
+        "FA03"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Fireworks",
+      "namespace": "Fireworks",
+      "declared_id": "fireworks",
+      "module": "packages/ai/src/providers/fireworks.ts",
+      "public_paths": [
+        "@opencode/ai/providers/fireworks"
+      ],
+      "native_key_env_names": [
+        "FIREWORKS_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-fal-fireworks-config/reference2.json",
+        "sha256": "fa6d3eec9c79a0272783e01e7be90e7fbc4365da8a6a8ceaad270e0e1305d660"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-fal-fireworks-config-qualification.json",
+        "sha256": "3a850597ecbccb4efd8c802c0584bf830039082eb6d61c61fe29b7e49a735cc7"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Google",
+      "namespace": "Google",
+      "declared_id": "google",
+      "module": "packages/ai/src/providers/google.ts",
+      "public_paths": [
+        "@opencode/ai/providers/google"
+      ],
+      "native_key_env_names": [
+        "GOOGLE_GENERATIVE_AI_API_KEY"
+      ],
+      "mechanism": "lazy-x-goog-api-key",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-google-config/reference2.json",
+        "sha256": "6811496e9ac075d24f1ee97eaf2e032bf6885ba5257d92c73cbebb86d9714906"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-google-config-qualification.json",
+        "sha256": "320a1927c821d9ac1f8b0876c075b829ca6690ace326dfac61f673d50e1451c5"
+      },
+      "required_cases": [
+        "GO01",
+        "GO02",
+        "GO03"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:GoogleVertex",
+      "namespace": "GoogleVertex",
+      "declared_id": "google-vertex",
+      "module": "packages/ai/src/providers/google-vertex.ts",
+      "public_paths": [
+        "@opencode/ai/providers/google-vertex",
+        "@opencode/ai/providers/google-vertex/gemini"
+      ],
+      "native_key_env_names": [
+        "GOOGLE_VERTEX_API_KEY"
+      ],
+      "mechanism": "eager-express-or-explicit-token",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-google-config/reference2.json",
+        "sha256": "6811496e9ac075d24f1ee97eaf2e032bf6885ba5257d92c73cbebb86d9714906"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-google-config-qualification.json",
+        "sha256": "320a1927c821d9ac1f8b0876c075b829ca6690ace326dfac61f673d50e1451c5"
+      },
+      "required_cases": [
+        "VR01",
+        "VR02",
+        "VR03",
+        "VR04"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:GoogleVertexChat",
+      "namespace": "GoogleVertexChat",
+      "declared_id": "google-vertex",
+      "module": "packages/ai/src/providers/google-vertex-chat.ts",
+      "public_paths": [
+        "@opencode/ai/providers/google-vertex-chat",
+        "@opencode/ai/providers/google-vertex/chat"
+      ],
+      "native_key_env_names": [],
+      "mechanism": "explicit-token-or-override",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+        "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-vertex-children-config-qualification.json",
+        "sha256": "fbd2e837886898950fdc81a2abd364674308abc115c7fb75534eadb41bea337d"
+      },
+      "required_cases": [
+        "VC01",
+        "VC02",
+        "VC03"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:GoogleVertexMessages",
+      "namespace": "GoogleVertexMessages",
+      "declared_id": "google-vertex",
+      "module": "packages/ai/src/providers/google-vertex-messages.ts",
+      "public_paths": [
+        "@opencode/ai/providers/google-vertex-messages",
+        "@opencode/ai/providers/google-vertex/messages"
+      ],
+      "native_key_env_names": [],
+      "mechanism": "explicit-token",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+        "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-vertex-children-config-qualification.json",
+        "sha256": "fbd2e837886898950fdc81a2abd364674308abc115c7fb75534eadb41bea337d"
+      },
+      "required_cases": [
+        "VM01",
+        "VM02",
+        "VC03"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal explicit token/empty; explicit override K +VC03 related N",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:GoogleVertexResponses",
+      "namespace": "GoogleVertexResponses",
+      "declared_id": "google-vertex",
+      "module": "packages/ai/src/providers/google-vertex-responses.ts",
+      "public_paths": [
+        "@opencode/ai/providers/google-vertex-responses",
+        "@opencode/ai/providers/google-vertex/responses"
+      ],
+      "native_key_env_names": [],
+      "mechanism": "explicit-token",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+        "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6"
+      },
+      "auth_facet_pointers": [
+        "/profiles/2/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-vertex-children-config-qualification.json",
+        "sha256": "fbd2e837886898950fdc81a2abd364674308abc115c7fb75534eadb41bea337d"
+      },
+      "required_cases": [
+        "VS01",
+        "VS02",
+        "VC03"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal explicit token/empty; explicit override K +VC03 related N",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Groq",
+      "namespace": "Groq",
+      "declared_id": "groq",
+      "module": "packages/ai/src/providers/groq.ts",
+      "public_paths": [
+        "@opencode/ai/providers/groq"
+      ],
+      "native_key_env_names": [
+        "GROQ_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-groq-meta-config/reference4.json",
+        "sha256": "c448481be810916385c6422dda7cc0cb3cf96103d6ba2435be68c9dae3863d9f"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-groq-meta-config-qualification.json",
+        "sha256": "633ffbb32cbef100f5e13eec4dd3d7e6d7c051173b8f8750f5e207c2928304da"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Meta",
+      "namespace": "Meta",
+      "declared_id": "meta",
+      "module": "packages/ai/src/providers/meta.ts",
+      "public_paths": [
+        "@opencode/ai/providers/meta",
+        "@opencode/ai/providers/meta/chat",
+        "@opencode/ai/providers/meta/messages",
+        "@opencode/ai/providers/meta/responses"
+      ],
+      "native_key_env_names": [
+        "META_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-groq-meta-config/reference4.json",
+        "sha256": "c448481be810916385c6422dda7cc0cb3cf96103d6ba2435be68c9dae3863d9f"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-groq-meta-config-qualification.json",
+        "sha256": "633ffbb32cbef100f5e13eec4dd3d7e6d7c051173b8f8750f5e207c2928304da"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:MiniMax",
+      "namespace": "MiniMax",
+      "declared_id": "minimax",
+      "module": "packages/ai/src/providers/minimax.ts",
+      "public_paths": [
+        "@opencode/ai/providers/minimax",
+        "@opencode/ai/providers/minimax/chat",
+        "@opencode/ai/providers/minimax/messages",
+        "@opencode/ai/providers/minimax/responses"
+      ],
+      "native_key_env_names": [
+        "MINIMAX_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-minimax-mistral-config/reference1.json",
+        "sha256": "f2492153ed3a6120592158fdc6a5c8e3e332a5db470a8f6bf61e7e6701b51533"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-minimax-mistral-config-qualification.json",
+        "sha256": "b42a151d4ba6a365d558d72a54080d4d4f01e921d2a249cc4d78481c013802e6"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Mistral",
+      "namespace": "Mistral",
+      "declared_id": "mistral",
+      "module": "packages/ai/src/providers/mistral.ts",
+      "public_paths": [
+        "@opencode/ai/providers/mistral"
+      ],
+      "native_key_env_names": [
+        "MISTRAL_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-minimax-mistral-config/reference1.json",
+        "sha256": "f2492153ed3a6120592158fdc6a5c8e3e332a5db470a8f6bf61e7e6701b51533"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-minimax-mistral-config-qualification.json",
+        "sha256": "b42a151d4ba6a365d558d72a54080d4d4f01e921d2a249cc4d78481c013802e6"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Moonshot",
+      "namespace": "Moonshot",
+      "declared_id": "moonshotai",
+      "module": "packages/ai/src/providers/moonshot.ts",
+      "public_paths": [
+        "@opencode/ai/providers/moonshot",
+        "@opencode/ai/providers/moonshot/chat",
+        "@opencode/ai/providers/moonshot/messages",
+        "@opencode/ai/providers/moonshot/responses"
+      ],
+      "native_key_env_names": [
+        "MOONSHOT_API_KEY",
+        "MOONSHOTAI_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-moonshot-openai-config/reference1.json",
+        "sha256": "f337b5eae682e375c53a326724ba912631d1fbeac510eb5e80b84256403cc4cd"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-moonshot-openai-config-qualification.json",
+        "sha256": "27e5e906d2ab0c175b4bd5979de3ce5bdd92594471d38efe673d46edaa73eb62"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:OpenAI",
+      "namespace": "OpenAI",
+      "declared_id": "openai",
+      "module": "packages/ai/src/providers/openai.ts",
+      "public_paths": [
+        "@opencode/ai/providers/openai",
+        "@opencode/ai/providers/openai/chat",
+        "@opencode/ai/providers/openai/responses"
+      ],
+      "native_key_env_names": [
+        "OPENAI_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-moonshot-openai-config/reference1.json",
+        "sha256": "f337b5eae682e375c53a326724ba912631d1fbeac510eb5e80b84256403cc4cd"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-moonshot-openai-config-qualification.json",
+        "sha256": "27e5e906d2ab0c175b4bd5979de3ce5bdd92594471d38efe673d46edaa73eb62"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:OpenAICompatible",
+      "namespace": "OpenAICompatible",
+      "declared_id": "openai-compatible",
+      "module": "packages/ai/src/providers/openai-compatible.ts",
+      "public_paths": [
+        "@opencode/ai/providers/openai-compatible"
+      ],
+      "native_key_env_names": [],
+      "mechanism": "shared-bearer-required-option",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-compatible-config/reference1.json",
+        "sha256": "5bf9b42e435cc0310f623b748a110ff38bc67e4e71b4357f9edcd2e72e628417"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-compatible-config-qualification.json",
+        "sha256": "dea3c58d5ffb0635b98c02559d574306066bfe2fb26115bdbed03f5a0023eab5"
+      },
+      "required_cases": [
+        "OC01",
+        "OC02",
+        "OC03",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "K+related N; no env fallback; explicit overrides composed",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:OpenAICompatibleResponses",
+      "namespace": "OpenAICompatibleResponses",
+      "declared_id": "openai-compatible",
+      "module": "packages/ai/src/providers/openai-compatible-responses.ts",
+      "public_paths": [
+        "@opencode/ai/providers/openai-compatible-responses",
+        "@opencode/ai/providers/openai-compatible/responses"
+      ],
+      "native_key_env_names": [],
+      "mechanism": "shared-bearer-required-option",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-compatible-config/reference1.json",
+        "sha256": "5bf9b42e435cc0310f623b748a110ff38bc67e4e71b4357f9edcd2e72e628417"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-compatible-config-qualification.json",
+        "sha256": "dea3c58d5ffb0635b98c02559d574306066bfe2fb26115bdbed03f5a0023eab5"
+      },
+      "required_cases": [
+        "OC01",
+        "OC02",
+        "OC03",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; no env fallback; explicit overrides composed",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:OpenCodeZen",
+      "namespace": "OpenCodeZen",
+      "declared_id": "opencode",
+      "module": "packages/ai/src/providers/opencode-zen.ts",
+      "public_paths": [
+        "@opencode/ai/providers/opencode-zen"
+      ],
+      "native_key_env_names": [
+        "OPENCODE_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-zen-openrouter-config/reference1.json",
+        "sha256": "3cde2b4104ecf3cb18ebe48c8bb0cb5606cfa7983ab9b0f86e165193f07e45db"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-zen-openrouter-config-qualification.json",
+        "sha256": "9785a9fe0de84310e5f614bcfe506723b334a79f85d613869ea353fdb22f34d9"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:OpenRouter",
+      "namespace": "OpenRouter",
+      "declared_id": "openrouter",
+      "module": "packages/ai/src/providers/openrouter.ts",
+      "public_paths": [
+        "@opencode/ai/providers/openrouter"
+      ],
+      "native_key_env_names": [
+        "OPENROUTER_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-zen-openrouter-config/reference1.json",
+        "sha256": "3cde2b4104ecf3cb18ebe48c8bb0cb5606cfa7983ab9b0f86e165193f07e45db"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-zen-openrouter-config-qualification.json",
+        "sha256": "9785a9fe0de84310e5f614bcfe506723b334a79f85d613869ea353fdb22f34d9"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Replicate",
+      "namespace": "Replicate",
+      "declared_id": "replicate",
+      "module": "packages/ai/src/providers/replicate.ts",
+      "public_paths": [
+        "@opencode/ai/providers/replicate"
+      ],
+      "native_key_env_names": [
+        "REPLICATE_API_TOKEN"
+      ],
+      "mechanism": "opaque-bearer-queued-composition",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-replicate-runway-stability-config/reference1.json",
+        "sha256": "e5a83527a9926f1d4096d3c1a9cb5bf74a49466d00bad68e4df20fc844c8e6b8"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth",
+        "/profiles/0/normalization_timing"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-replicate-runway-stability-config-qualification.json",
+        "sha256": "c93128eff593cdca5802a2f1de6e5e9e1b28258a318898f9bfe08c1a53c56f11"
+      },
+      "required_cases": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "ST01",
+        "ST02",
+        "ST03",
+        "FA01",
+        "FA02",
+        "FA03"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N bearer and queued boundary composition; not literal facade execution",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Runway",
+      "namespace": "Runway",
+      "declared_id": "runway",
+      "module": "packages/ai/src/providers/runway.ts",
+      "public_paths": [
+        "@opencode/ai/providers/runway"
+      ],
+      "native_key_env_names": [
+        "RUNWAYML_API_SECRET"
+      ],
+      "mechanism": "opaque-bearer-queued-composition",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-replicate-runway-stability-config/reference1.json",
+        "sha256": "e5a83527a9926f1d4096d3c1a9cb5bf74a49466d00bad68e4df20fc844c8e6b8"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth",
+        "/profiles/1/normalization_timing"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-replicate-runway-stability-config-qualification.json",
+        "sha256": "c93128eff593cdca5802a2f1de6e5e9e1b28258a318898f9bfe08c1a53c56f11"
+      },
+      "required_cases": [
+        "CA01",
+        "CA02",
+        "CA03",
+        "ST01",
+        "ST02",
+        "ST03",
+        "FA01",
+        "FA02",
+        "FA03"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N bearer and queued boundary composition; not literal facade execution",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:Stability",
+      "namespace": "Stability",
+      "declared_id": "stability",
+      "module": "packages/ai/src/providers/stability.ts",
+      "public_paths": [
+        "@opencode/ai/providers/stability"
+      ],
+      "native_key_env_names": [
+        "STABILITY_API_KEY"
+      ],
+      "mechanism": "opaque-bearer",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-replicate-runway-stability-config/reference1.json",
+        "sha256": "e5a83527a9926f1d4096d3c1a9cb5bf74a49466d00bad68e4df20fc844c8e6b8"
+      },
+      "auth_facet_pointers": [
+        "/profiles/2/auth",
+        "/profiles/2/normalization_timing"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-replicate-runway-stability-config-qualification.json",
+        "sha256": "c93128eff593cdca5802a2f1de6e5e9e1b28258a318898f9bfe08c1a53c56f11"
+      },
+      "required_cases": [
+        "ST01",
+        "ST02",
+        "ST03"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required cases plus accepted forwarding K",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:TogetherAI",
+      "namespace": "TogetherAI",
+      "declared_id": "togetherai",
+      "module": "packages/ai/src/providers/togetherai.ts",
+      "public_paths": [
+        "@opencode/ai/providers/togetherai"
+      ],
+      "native_key_env_names": [
+        "TOGETHER_API_KEY",
+        "TOGETHER_AI_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-together-typesafe-vercel-config/reference1.json",
+        "sha256": "1f5cf33873fc15d02c60d2d914342c63ccbdcdf9d8b9f4f7ec8bd656e5ce5f19"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-together-typesafe-vercel-config-qualification.json",
+        "sha256": "31030bb311e5385ff01903fb7a58333d3000308052e6f75d7689ced8cf56d72d"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:TypeSafeAI",
+      "namespace": "TypeSafeAI",
+      "declared_id": "typesafe-ai",
+      "module": "packages/ai/src/providers/typesafe-ai.ts",
+      "public_paths": [
+        "@opencode/ai/providers/typesafe-ai"
+      ],
+      "native_key_env_names": [
+        "TYPESAFE_API_KEY"
+      ],
+      "mechanism": "evaluation-bearer-deferred",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-together-typesafe-vercel-config/reference1.json",
+        "sha256": "1f5cf33873fc15d02c60d2d914342c63ccbdcdf9d8b9f4f7ec8bd656e5ce5f19"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-together-typesafe-vercel-config-qualification.json",
+        "sha256": "31030bb311e5385ff01903fb7a58333d3000308052e6f75d7689ced8cf56d72d"
+      },
+      "required_cases": [
+        "TS01",
+        "TS02",
+        "TS03"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required evaluation firstload; strategy created/loaded inside evaluate",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:VercelAIGateway",
+      "namespace": "VercelAIGateway",
+      "declared_id": "vercel-ai-gateway",
+      "module": "packages/ai/src/providers/vercel-ai-gateway.ts",
+      "public_paths": [
+        "@opencode/ai/providers/vercel-ai-gateway"
+      ],
+      "native_key_env_names": [
+        "AI_GATEWAY_API_KEY",
+        "VERCEL_OIDC_TOKEN"
+      ],
+      "mechanism": "evaluation-bearer-deferred",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-together-typesafe-vercel-config/reference1.json",
+        "sha256": "1f5cf33873fc15d02c60d2d914342c63ccbdcdf9d8b9f4f7ec8bd656e5ce5f19"
+      },
+      "auth_facet_pointers": [
+        "/profiles/2/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-together-typesafe-vercel-config-qualification.json",
+        "sha256": "31030bb311e5385ff01903fb7a58333d3000308052e6f75d7689ced8cf56d72d"
+      },
+      "required_cases": [
+        "VE01",
+        "VE02",
+        "VE03",
+        "VE04"
+      ],
+      "planned_literal_facade_execution": true,
+      "coverage_relation": "literal required evaluation firstload; strategy created/loaded inside evaluate",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:XAI",
+      "namespace": "XAI",
+      "declared_id": "xai",
+      "module": "packages/ai/src/providers/xai.ts",
+      "public_paths": [
+        "@opencode/ai/providers/xai"
+      ],
+      "native_key_env_names": [
+        "XAI_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-xai-zai-config/reference3.json",
+        "sha256": "078be68e695343d91063b0dc4b6a4d7241ff88b3eb9e24e9c992220cb981ea22"
+      },
+      "auth_facet_pointers": [
+        "/profiles/0/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-xai-zai-config-qualification.json",
+        "sha256": "1c3405ffa7b387ead5907f1d231505e2af3bf1d3414858d00fbab5952868e6dc"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:ZAI",
+      "namespace": "ZAI",
+      "declared_id": "zai",
+      "module": "packages/ai/src/providers/zai.ts",
+      "public_paths": [
+        "@opencode/ai/providers/zai",
+        "@opencode/ai/providers/zai/chat"
+      ],
+      "native_key_env_names": [
+        "ZAI_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-xai-zai-config/reference3.json",
+        "sha256": "078be68e695343d91063b0dc4b6a4d7241ff88b3eb9e24e9c992220cb981ea22"
+      },
+      "auth_facet_pointers": [
+        "/profiles/1/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-xai-zai-config-qualification.json",
+        "sha256": "1c3405ffa7b387ead5907f1d231505e2af3bf1d3414858d00fbab5952868e6dc"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    },
+    {
+      "inventory_id": "provider:ZAICodingPlan",
+      "namespace": "ZAICodingPlan",
+      "declared_id": "zai-coding-plan",
+      "module": "packages/ai/src/providers/zai-coding-plan.ts",
+      "public_paths": [
+        "@opencode/ai/providers/zai-coding-plan",
+        "@opencode/ai/providers/zai-coding-plan/chat",
+        "@opencode/ai/providers/zai-coding-plan/messages",
+        "@opencode/ai/providers/zai-coding-plan/responses"
+      ],
+      "native_key_env_names": [
+        "ZAI_API_KEY"
+      ],
+      "mechanism": "shared-bearer-lazy",
+      "source_reference": {
+        "path": "specs/evidence/rust-m0r2-xai-zai-config/reference3.json",
+        "sha256": "078be68e695343d91063b0dc4b6a4d7241ff88b3eb9e24e9c992220cb981ea22"
+      },
+      "auth_facet_pointers": [
+        "/profiles/2/auth"
+      ],
+      "source_qualification": {
+        "path": "specs/rust-m0r2-xai-zai-config-qualification.json",
+        "sha256": "1c3405ffa7b387ead5907f1d231505e2af3bf1d3414858d00fbab5952868e6dc"
+      },
+      "required_cases": [
+        "AL01",
+        "AL02",
+        "AL03",
+        "AL04",
+        "AL05",
+        "AL06",
+        "AL07",
+        "AL08",
+        "AL09",
+        "AL10",
+        "AL11"
+      ],
+      "planned_literal_facade_execution": false,
+      "coverage_relation": "K+related N; own names/order remain K, no literal execution except Alibaba",
+      "case_outcomes": "pending; expected cases are not observations",
+      "limits": "First direct resolution only. ADC/IAM, signing, refresh/cache, Core injection/hooks, full wire/lifecycle and remote credential validity not accepted."
+    }
+  ]
+}

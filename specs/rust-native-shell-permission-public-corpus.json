@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.2",
   "requirements": [
     "SHELLPERM01",
     "SHELLPERM02",
@@ -351,7 +351,17 @@
       "decision": "once",
       "outcome": "interrupt_running",
       "fresh_followup": true,
-      "late_marker_absent_after_seconds": 3
+      "late_marker_absent_after_seconds": 3,
+      "cancellation_evidence": {
+        "event": "tool.aborted",
+        "event_result_field": "output",
+        "durable_result_field": "output",
+        "durable_status": "aborted",
+        "durable_isError": true,
+        "model_content": "{\"error\":{\"type\":\"aborted\",\"message\":\"Tool execution interrupted\"},\"content\":[]}",
+        "ordinary_completed": false,
+        "before_interrupt": "current tool.started.pid AND stdout READY newline"
+      }
     },
     {
       "case": 17,

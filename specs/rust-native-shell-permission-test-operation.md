@@ -73,3 +73,23 @@ request immediately, then verify assistant.id/source.messageID and its
 tool_calls[].id/source.id in final session.history. Plain reject/interrupt do
 not require ordinary tool.completed or continuation. Final durable aborted tool
 message and fresh provider request carry the prescribed canonical aborted content.
+
+
+## Amendment v1.0.2 — configured running cancellation evidence
+
+Case16 approval ACK does not imply child launch. Wait for current call's
+tool.started.pid AND tool.output stdout READY\n before interrupting.
+Configured cancellation emits tool.aborted, not ordinary tool.completed.
+Retained subprocess result is tool.aborted.output and correlated durable
+tool row output. Require cancelled:true, preserve actual stdout/stderr and
+exit/signal/timedOut/truncated facts. Durable row has status:"aborted",
+isError:true, structured interruption error and exact canonical content:
+{"error":{"type":"aborted","message":"Tool execution interrupted"},"content":[]}
+No ordinary continuation. Keep owned descendant cleanup, no LATE marker and
+fresh same-process NEXT_DONE. Do not parse cancellation output from model content.
+Supersedes only case16's ambiguous result-encoding wording; trusted no-config
+encoding, pipes and all20 calls unchanged. No production workaround required.
+
+Existing restart requirement: case12 explicitly calls session.awaitIdle for
+the prior persisted Session11 after restart, requires ok:true/result:null
+before admitting its fresh case12 Session/item. Retain reply/timing.

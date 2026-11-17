@@ -134,6 +134,36 @@ def _reuse_purpose_matches(binding_id, purpose):
     return isinstance(purpose, str) and all(term in purpose for term in expected)
 
 
+def _reuse_qualification_matches(binding_id, contract, binding):
+    qualification = binding.get("qualification", {})
+    if contract.get("schema") == "legacy-cli-parser-process-descriptor":
+        witness = binding.get("source_witness", {})
+        judgment = witness.get("qualification_judgment", {})
+        judgment_value = judgment.get("value", {})
+        expected_pointer = {
+            "mcp-auth-missing-name": "/judgments/48",
+            "mcp-logout-missing-name": "/judgments/49",
+        }.get(binding_id)
+        return (
+            qualification.get("status") == "accepted"
+            and qualification.get("capture_case_qualification") == "unproven"
+            and _same_public_ref(qualification.get("source"), contract.get("qualification"))
+            and expected_pointer is not None
+            and judgment.get("pointer") == expected_pointer
+            and bool(judgment_value.get("id"))
+            and bool(judgment_value.get("owner"))
+            and judgment_value.get("reference_qualified") is True
+            and judgment_value.get("rust_qualified") is False
+            and (binding.get("qualification_judgment") is None or binding.get("qualification_judgment") == judgment)
+        )
+    if contract.get("schema") == "qualified-form-process-step":
+        return (
+            qualification.get("accepted") is contract.get("qualification_accepted")
+            and _same_public_ref(qualification.get("source"), contract.get("qualification"))
+        )
+    return False
+
+
 def load_public_bundle(manifest_path: str) -> dict:
     """Read the exact public allowlist and verify its frozen descriptors."""
     manifest_file = Path(manifest_path)
@@ -424,9 +454,11 @@ def validate_inputs(bundle: dict) -> None:
             if (
                 not readback_location
                 or readback_location["reset_id"].removesuffix(".reset") not in case_map
-                or readback_location["operation"].get("kind") != "mcp-list"
-                or selector.get("field") != "integrationID"
-                or selector.get("membership") != "sole-match"
+                or not binding.get("readback_operation", "").endswith(".mcp-list")
+                or readback_location["operation"].get("kind") != "http"
+                or readback_location["operation"].get("method") != "GET"
+                or readback_location["operation"].get("path") != "/api/mcp"
+                or selector != {"field": "integrationID", "membership": "sole-match", "name": "owned"}
                 or "producer_operation" in binding
             ):
                 _reject(binding.get("name", "typed_binding"), "OPTC02.SELECTION")
@@ -494,6 +526,7 @@ def validate_inputs(bundle: dict) -> None:
         marker_after = expected_marker.get("after") if expected_marker else None
         marker_projection = binding.get("marker")
         marker_snapshots = binding.get("marker_snapshots")
+        result_kind = "process" if contract.get("schema") == "qualified-form-process-step" else "legacy-process-descriptor"
         if marker_after is not None and marker_projection is not None:
             marker_projection_matches = all(marker_projection.get(key) == marker_after.get(key) for key in ("path", "mode")) and marker_projection.get("sha256") == (marker_after.get("body") or {}).get("sha256")
         else:
@@ -506,16 +539,16 @@ def validate_inputs(bundle: dict) -> None:
             or not _same_declared_locator(binding.get("artifact"), (contract.get("report_archive") or {}).get("path"))
             or binding.get("member") != (contract.get("report_member") or {}).get("name")
             or binding.get("original_environment") != contract.get("environment")
-            or binding.get("result_descriptor") != _result_projection(result)
+            or binding.get("result_descriptor", {}).get("kind") != result_kind
+            or {key: binding.get("result_descriptor", {}).get(key) for key in _result_projection(result)} != _result_projection(result)
             or binding.get("account_observations") != contract.get("account_observations")
             or binding.get("stream_descriptors") != {name: result.get(name) for name in ("stdout", "stderr") if name in result}
             or not marker_projection_matches
             or (expected_marker is not None and marker_snapshots != {"before": expected_marker.get("before"), "after": expected_marker.get("after")})
-            or binding.get("qualification", {}).get("accepted", binding.get("qualification", {}).get("status") == "accepted") is not contract.get("qualification_accepted")
+            or not _reuse_qualification_matches(binding_id, contract, binding)
             or (contract.get("qualification_pointer") is not None and binding.get("qualification_observation_pointer") != contract.get("qualification_pointer"))
             or (contract.get("report_member") is not None and not _same_declared_locator(binding.get("member"), contract.get("report_member", {}).get("name")))
             or (contract.get("report_archive") is not None and not _same_declared_locator(binding.get("artifact"), contract.get("report_archive", {}).get("path")))
-            or (binding.get("qualification_judgment") is not None and binding.get("qualification_judgment") != contract.get("qualification_judgment"))
             or binding.get("new_execution_claimed") is not False
             or binding.get("new_u_execution_claimed") is not False
         ):

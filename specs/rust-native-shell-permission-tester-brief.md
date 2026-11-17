@@ -1,4 +1,4 @@
-# M4.07.c2 public tester brief v1.0.1
+# M4.07.c2 public tester brief v1.0.2
 
 SHELLPERM01–06: parsed shell resources, pre-launch decisions, availability/errors, saved choices/restart, temporary external guards and20-call corpus in rust-native-shell-permission-public-corpus.json.
 
@@ -28,3 +28,19 @@ rust/e2e/tests/native-permission/test_permission.py. Preserve every other
 PERM01 assertion and the entire17-flow corpus; do not remove/weaken the guard.
 Root runs the full file-permission suite in addition to c2 checks. Tester static
 only. The new20-call c2 corpus and public behavior are unchanged.
+
+
+## Amendment v1.0.2 — configured running cancellation evidence
+
+Case16 approval ACK does not imply child launch. Wait for current call's
+tool.started.pid AND tool.output stdout READY\n before interrupting.
+Configured cancellation emits tool.aborted, not ordinary tool.completed.
+Retained subprocess result is tool.aborted.output and correlated durable
+tool row output. Require cancelled:true, preserve actual stdout/stderr and
+exit/signal/timedOut/truncated facts. Durable row has status:"aborted",
+isError:true, structured interruption error and exact canonical content:
+{"error":{"type":"aborted","message":"Tool execution interrupted"},"content":[]}
+No ordinary continuation. Keep owned descendant cleanup, no LATE marker and
+fresh same-process NEXT_DONE. Do not parse cancellation output from model content.
+Supersedes only case16's ambiguous result-encoding wording; trusted no-config
+encoding, pipes and all20 calls unchanged. No production workaround required.
