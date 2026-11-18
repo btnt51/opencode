@@ -1,0 +1,5 @@
+# Scope and ordering supplement v2a
+
+PI01–06 unchanged. Auxiliary scope does not reopen197 AI keys/257 roots. Freeze only67 accepted effective keys equal to ./protocols or beginning ./protocols/, /effective_keys/15 through /81 of specs/evidence/rust-m0r1-ai-subpath-reconciliation/catalog1.json SHA bbee51f4980c5b2936d78e8ac5eee3cc0caab6c43695236c4ad2744e3e65e9a6. Primary20protocols/43providers/23media/2aliases/3variants remain independently required, including four provider-local definitions/bridge outside the67-key subset. Keys may relate to several primary records; utilities are not protocols.
+
+Provider/media IDs from specs/evidence/rust-m0r1-provider-media-capabilities/mappings5.json SHA8e53b237dc3e1db56fe8d0e16c597fbdbdba8ed013756acfd3beaebe27704165, /providers/*/id and /media/*/id. Exposure relationships from exposures5.json SHAef2eedc1839c71bf1c612611df15a2bb40b28468de278f79f915ec6c78c64063. Root projects approvedIDs; raw inputs remain hash-only. No crawler/execution. All publication/oracle collections unordered; preserve procedural sequence within statement content, not array positions. Facts/conditions/ref IDs/question blocks are unique unordered sets.

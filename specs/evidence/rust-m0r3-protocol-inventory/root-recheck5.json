@@ -1,0 +1,20 @@
+{
+  "task": "M0.33.r01",
+  "after_unsuccessful_attempts": [
+    4,
+    5
+  ],
+  "verdict": "CONTRACT_UNCHANGED",
+  "root_cause": "Helper lookup normalization masks invalid duplicate evidence, not source/oracle ambiguity.",
+  "correction": "Check nonempty unique evidence IDs and all evidence classification/hash bindings before lookup normalization.",
+  "regressions": [
+    "N/bad-hash duplicate before original",
+    "N/bad-hash duplicate after original",
+    "identical duplicate",
+    "empty ID",
+    "valid frozen data"
+  ],
+  "source_data_unchanged": true,
+  "reviewer": "epic_analyst",
+  "completed_at": "2026-11-18T06:24:55.192320+00:00"
+}
