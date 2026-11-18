@@ -1,0 +1,11 @@
+# Private source card v1 — M0.34.r01
+
+Pinned source prefix rust/target/v2-baseline/. Accepted catalog `specs/evidence/rust-m0r1-media-declaration-reconciliation/catalog1.json` SHA b9f259a857b6d4ccc2ac9c6d8661ca7f610b70b7dd52c8e217f1493055610b33 gives23 media rows, adapter/provider/modality/kind/export, five path slots, lifecycle/unsupported declarations. Shapes1 SHA f501b70ce203e2a998422d4a2fe4751c9f516f3cfff3a2c2750b63840db14394. Qualification SHA aad609c1b05142058259583e48b961e78bed63703121ab6e97c6ea8e8319e859.
+
+Mappings `specs/evidence/rust-m0r1-provider-media-capabilities/mappings5.json` SHA8e53b237dc3e1db56fe8d0e16c597fbdbdba8ed013756acfd3beaebe27704165 confirms23 IDs/kinds/modules/exports and declared action_slots. Source closeout M0.31.r06 actual accepted2 SHA d2f277e09be03312bc96501164fb92b88801b0dd237c2a48a418879f3cf4548f.
+
+MediaProtocol SHA348e2dc7c01d2b206869cd5bf62fa561843463c83a0c4b7f70940ef50a22ac74 defines Inline/Queued/Streamed. Media route SHAe544fe32e05049662163c0e689ef883fee4bde5c3e1ca450441ca134257234b4. Stability protocols SHA11c11f4ff2899cd109b87ea116f6f27028998b0e7c3524c74486bb462a842036: protocol inline194; upscaleProtocol queued202; upscaleModel225 fixes creative. Provider stability SHA766f7e2626e70404b693f247c4b4ddb2f7ae8147752f8a58904fa676eed8094a. FalQueue helper SHA9a889df3f0233b23735051e18b9b7c534178ee101585164e15923782a707cb4d queued44–89 supplies shared actions.
+
+Inspect actual declared dynamic paths/body/model/mode conditions, not names or source tests. All9 queued have start.body.from/start.decode/status.path+decode/result.path+decode. Only AssemblyAI declares start.prepare; Fal images/video, Replicate, Runway declare cancel.path. Inline6 body.from/response.decode; stream8 body.from/frames/initial/step/finish. Serial token source declarations remain K. Recorded test source is not accepted execution.
+
+Raw accepted rows have internal source paths; public QA receives a sanitized projection and raw authority hashes only. Coordinator and analyst may inspect pinned fixed modules, route/media-protocol.ts, route/media.ts and shared Fal helper. No generic crawler/new capture infrastructure/Original execution. MI01–06 in paired briefs remain controlling.

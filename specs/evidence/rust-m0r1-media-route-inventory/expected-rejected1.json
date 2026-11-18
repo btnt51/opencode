@@ -1,0 +1,2420 @@
+{
+  "schema_version": 1,
+  "task": "M0.34.r01",
+  "story_id": "1-012",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependency": {
+    "task": "M0.31.r06",
+    "path": "specs/rust-m0r1-provider-media-closeout-qualification.json",
+    "sha256": "d2f277e09be03312bc96501164fb92b88801b0dd237c2a48a418879f3cf4548f",
+    "accepted": true
+  },
+  "source_only": true,
+  "routes": [
+    {
+      "id": "media:assemblyai-transcription",
+      "adapter_id": "assemblyai-transcription",
+      "provider_id": "assemblyai",
+      "modality": "transcription",
+      "kind": "queued",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/assemblyai-transcription",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:assemblyai-transcription",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.assemblyai.com",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/assemblyai-transcription.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "literal",
+          "value": "/v2/transcript",
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/assemblyai-transcription.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/v2/transcript/${token.transcriptID}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/assemblyai-transcription.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/v2/transcript/${token.transcriptID}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/assemblyai-transcription.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/assemblyai-transcription.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Queued start.prepare is selected.",
+          "rule": "Audio input is uploaded through /v2/upload before submitting /v2/transcript.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/assemblyai-transcription.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "result.decode",
+        "result.path",
+        "start.body.from",
+        "start.decode",
+        "start.prepare",
+        "status.decode",
+        "status.path",
+        "token"
+      ],
+      "unsupported_fields": [],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/assemblyai-transcription.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "Serializable token is a source contract; restart, cleanup and effects are not observed.",
+        "Absolute token-issued follow-up URLs are used verbatim; relative paths resolve against deployment baseURL."
+      ]
+    },
+    {
+      "id": "media:bfl-images",
+      "adapter_id": "bfl-images",
+      "provider_id": "black-forest-labs",
+      "modality": "image",
+      "kind": "queued",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/bfl-images",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:bfl-images",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.bfl.ai",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/bfl-images.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/v1/${request.model.id}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/bfl-images.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "Use token.pollingURL verbatim.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/bfl-images.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "Use token.pollingURL verbatim.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/bfl-images.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/bfl-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/v1/${request.model.id}",
+          "source_refs": [
+            "K:packages/ai/src/protocols/bfl-images.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "result.decode",
+        "result.path",
+        "start.body.from",
+        "start.decode",
+        "status.decode",
+        "status.path",
+        "token"
+      ],
+      "unsupported_fields": [],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/bfl-images.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "Serializable token is a source contract; restart, cleanup and effects are not observed.",
+        "Absolute token-issued follow-up URLs are used verbatim; relative paths resolve against deployment baseURL."
+      ]
+    },
+    {
+      "id": "media:cartesia-speech",
+      "adapter_id": "cartesia-speech",
+      "provider_id": "cartesia",
+      "modality": "speech",
+      "kind": "stream",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/cartesia-speech",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:cartesia-speech",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.cartesia.ai",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/cartesia-speech.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/tts/sse when request.mode is stream or request.timestamps is true; otherwise /tts/bytes.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/cartesia-speech.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/cartesia-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/cartesia-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/cartesia-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/tts/sse when request.mode is stream or request.timestamps is true; otherwise /tts/bytes.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/cartesia-speech.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "body.from",
+        "finish",
+        "frames",
+        "initial",
+        "step"
+      ],
+      "unsupported_fields": [
+        "instructions"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/cartesia-speech.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "A generate operation can collect the same stream; declared kind stays stream.",
+        "Physical cancellation and bounded stream cleanup are not qualified."
+      ]
+    },
+    {
+      "id": "media:deepgram-speech",
+      "adapter_id": "deepgram-speech",
+      "provider_id": "deepgram",
+      "modality": "speech",
+      "kind": "stream",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/deepgram-speech",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:deepgram-speech",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.deepgram.com",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/deepgram-speech.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "literal",
+          "value": "/v1/speak",
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/deepgram-speech.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/deepgram-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/deepgram-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/deepgram-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [],
+      "declared_actions": [
+        "body.from",
+        "finish",
+        "frames",
+        "initial",
+        "step"
+      ],
+      "unsupported_fields": [
+        "voice",
+        "language",
+        "instructions",
+        "timestamps"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/deepgram-speech.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "A generate operation can collect the same stream; declared kind stays stream.",
+        "Physical cancellation and bounded stream cleanup are not qualified."
+      ]
+    },
+    {
+      "id": "media:deepgram-transcription",
+      "adapter_id": "deepgram-transcription",
+      "provider_id": "deepgram",
+      "modality": "transcription",
+      "kind": "inline",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/deepgram-transcription",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:deepgram-transcription",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.deepgram.com",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/deepgram-transcription.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "literal",
+          "value": "/v1/listen",
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/deepgram-transcription.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/deepgram-transcription.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/deepgram-transcription.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/deepgram-transcription.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [],
+      "declared_actions": [
+        "body.from",
+        "response.decode"
+      ],
+      "unsupported_fields": [
+        "prompt",
+        "speakers"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/deepgram-transcription.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel."
+      ]
+    },
+    {
+      "id": "media:elevenlabs-speech",
+      "adapter_id": "elevenlabs-speech",
+      "provider_id": "elevenlabs",
+      "modality": "speech",
+      "kind": "stream",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/elevenlabs-speech",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:elevenlabs-speech",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.elevenlabs.io",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/elevenlabs-speech.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/v1/text-to-speech/${encodeURIComponent(SpeechStream.voiceID(request.voice) ?? \"\")}, followed by /stream when mode is stream, followed by /with-timestamps when timestamps is true.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/elevenlabs-speech.ts",
+            "K:packages/ai/src/protocols/utils/speech-stream.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/elevenlabs-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/elevenlabs-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/elevenlabs-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/v1/text-to-speech/${encodeURIComponent(SpeechStream.voiceID(request.voice) ?? \"\")}, followed by /stream when mode is stream, followed by /with-timestamps when timestamps is true.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/elevenlabs-speech.ts",
+            "K:packages/ai/src/protocols/utils/speech-stream.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "body.from",
+        "finish",
+        "frames",
+        "initial",
+        "step"
+      ],
+      "unsupported_fields": [
+        "instructions"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/elevenlabs-speech.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts",
+        "K:packages/ai/src/protocols/utils/speech-stream.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "A generate operation can collect the same stream; declared kind stays stream.",
+        "Physical cancellation and bounded stream cleanup are not qualified."
+      ]
+    },
+    {
+      "id": "media:fal-images",
+      "adapter_id": "fal-images",
+      "provider_id": "fal",
+      "modality": "image",
+      "kind": "queued",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/fal-images",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:fal-images",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://queue.fal.run",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/fal-images.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/${request.model.id}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/fal-images.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "Use token.statusURL verbatim.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/utils/fal-queue.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "Use token.responseURL verbatim.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/utils/fal-queue.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "Use token.cancelURL verbatim.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/utils/fal-queue.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/${request.model.id}",
+          "source_refs": [
+            "K:packages/ai/src/protocols/fal-images.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "cancel.method",
+        "cancel.path",
+        "result.decode",
+        "result.path",
+        "start.body.from",
+        "start.decode",
+        "status.decode",
+        "status.path",
+        "token"
+      ],
+      "unsupported_fields": [],
+      "cancel_method": "PUT",
+      "derivation": "shared-helper",
+      "source_refs": [
+        "K:packages/ai/src/protocols/fal-images.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts",
+        "K:packages/ai/src/protocols/utils/fal-queue.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "Serializable token is a source contract; restart, cleanup and effects are not observed.",
+        "Absolute token-issued follow-up URLs are used verbatim; relative paths resolve against deployment baseURL."
+      ]
+    },
+    {
+      "id": "media:fal-video",
+      "adapter_id": "fal-video",
+      "provider_id": "fal",
+      "modality": "video",
+      "kind": "queued",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/fal-video",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:fal-video",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://queue.fal.run",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/fal-video.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/${request.model.id}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/fal-video.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "Use token.statusURL verbatim.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/utils/fal-queue.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "Use token.responseURL verbatim.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/utils/fal-queue.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "Use token.cancelURL verbatim.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/utils/fal-queue.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/${request.model.id}",
+          "source_refs": [
+            "K:packages/ai/src/protocols/fal-video.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "cancel.method",
+        "cancel.path",
+        "result.decode",
+        "result.path",
+        "start.body.from",
+        "start.decode",
+        "status.decode",
+        "status.path",
+        "token"
+      ],
+      "unsupported_fields": [
+        "n",
+        "durationSeconds",
+        "references"
+      ],
+      "cancel_method": "PUT",
+      "derivation": "shared-helper",
+      "source_refs": [
+        "K:packages/ai/src/protocols/fal-video.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts",
+        "K:packages/ai/src/protocols/utils/fal-queue.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "Serializable token is a source contract; restart, cleanup and effects are not observed.",
+        "Absolute token-issued follow-up URLs are used verbatim; relative paths resolve against deployment baseURL."
+      ]
+    },
+    {
+      "id": "media:google-images",
+      "adapter_id": "google-images",
+      "provider_id": "google",
+      "modality": "image",
+      "kind": "inline",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/google-images",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:google-images",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://generativelanguage.googleapis.com/v1beta",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-images.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/models/${request.model.id}:generateContent",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-images.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/models/${request.model.id}:generateContent",
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-images.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "body.from",
+        "response.decode"
+      ],
+      "unsupported_fields": [
+        "mask",
+        "size",
+        "format"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/google-images.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel."
+      ]
+    },
+    {
+      "id": "media:google-speech",
+      "adapter_id": "google-speech",
+      "provider_id": "google",
+      "modality": "speech",
+      "kind": "stream",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/google-speech",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:google-speech",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://generativelanguage.googleapis.com/v1beta",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-speech.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/models/${request.model.id}:streamGenerateContent?alt=sse in stream mode; /models/${request.model.id}:generateContent in generate mode.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-speech.ts",
+            "K:packages/ai/src/protocols/utils/gemini-generate-content.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/models/${request.model.id}:streamGenerateContent?alt=sse in stream mode; /models/${request.model.id}:generateContent in generate mode.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-speech.ts",
+            "K:packages/ai/src/protocols/utils/gemini-generate-content.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "body.from",
+        "finish",
+        "frames",
+        "initial",
+        "step"
+      ],
+      "unsupported_fields": [
+        "instructions",
+        "speed",
+        "timestamps"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/google-speech.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts",
+        "K:packages/ai/src/protocols/utils/gemini-generate-content.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "A generate operation can collect the same stream; declared kind stays stream.",
+        "Physical cancellation and bounded stream cleanup are not qualified."
+      ]
+    },
+    {
+      "id": "media:google-transcription",
+      "adapter_id": "google-transcription",
+      "provider_id": "google",
+      "modality": "transcription",
+      "kind": "stream",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/google-transcription",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:google-transcription",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://generativelanguage.googleapis.com/v1beta",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-transcription.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/models/${request.model.id}:streamGenerateContent?alt=sse in stream mode; /models/${request.model.id}:generateContent in generate mode.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-transcription.ts",
+            "K:packages/ai/src/protocols/utils/gemini-generate-content.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-transcription.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-transcription.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-transcription.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/models/${request.model.id}:streamGenerateContent?alt=sse in stream mode; /models/${request.model.id}:generateContent in generate mode.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-transcription.ts",
+            "K:packages/ai/src/protocols/utils/gemini-generate-content.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "body.from",
+        "finish",
+        "frames",
+        "initial",
+        "step"
+      ],
+      "unsupported_fields": [
+        "prompt",
+        "speakers"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/google-transcription.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts",
+        "K:packages/ai/src/protocols/utils/gemini-generate-content.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "A generate operation can collect the same stream; declared kind stays stream.",
+        "Physical cancellation and bounded stream cleanup are not qualified."
+      ]
+    },
+    {
+      "id": "media:google-video",
+      "adapter_id": "google-video",
+      "provider_id": "google",
+      "modality": "video",
+      "kind": "queued",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/google-video",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:google-video",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://generativelanguage.googleapis.com/v1beta",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-video.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/models/${request.model.id}:predictLongRunning",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-video.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/${token.operation}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-video.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/${token.operation}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-video.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-video.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/models/${request.model.id}:predictLongRunning",
+          "source_refs": [
+            "K:packages/ai/src/protocols/google-video.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "result.decode",
+        "result.path",
+        "start.body.from",
+        "start.decode",
+        "status.decode",
+        "status.path",
+        "token"
+      ],
+      "unsupported_fields": [],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/google-video.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "Serializable token is a source contract; restart, cleanup and effects are not observed.",
+        "Absolute token-issued follow-up URLs are used verbatim; relative paths resolve against deployment baseURL."
+      ]
+    },
+    {
+      "id": "media:meta-images",
+      "adapter_id": "meta-images",
+      "provider_id": "meta",
+      "modality": "image",
+      "kind": "inline",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/meta-images",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:meta-images",
+      "paths": {
+        "base_url": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [
+            "No default base URL is declared; Meta image model input requires caller baseURL."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/meta-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/images/edits when request.images has entries; otherwise /images/generations.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/meta-images.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/meta-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/meta-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/meta-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/images/edits when request.images has entries; otherwise /images/generations.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/meta-images.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "body.from",
+        "response.decode"
+      ],
+      "unsupported_fields": [
+        "mask",
+        "aspectRatio",
+        "seed"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/meta-images.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel."
+      ]
+    },
+    {
+      "id": "media:openai-images",
+      "adapter_id": "openai-images",
+      "provider_id": "openai",
+      "modality": "image",
+      "kind": "stream",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/openai-images",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:openai-images",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.openai.com/v1",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-images.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/images/edits when request.images has entries; otherwise /images/generations.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-images.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/images/edits when request.images has entries; otherwise /images/generations.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-images.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "body.from",
+        "finish",
+        "frames",
+        "initial",
+        "step"
+      ],
+      "unsupported_fields": [
+        "aspectRatio",
+        "seed"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/openai-images.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "A generate operation can collect the same stream; declared kind stays stream.",
+        "Physical cancellation and bounded stream cleanup are not qualified."
+      ]
+    },
+    {
+      "id": "media:openai-speech",
+      "adapter_id": "openai-speech",
+      "provider_id": "openai",
+      "modality": "speech",
+      "kind": "stream",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/openai-speech",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:openai-speech",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.openai.com/v1",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-speech.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "literal",
+          "value": "/audio/speech",
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-speech.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-speech.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Body stream_format selects SSE versus audio bytes.",
+          "rule": "The initial path remains /audio/speech; response framing varies without changing the declared stream kind.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-speech.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "body.from",
+        "finish",
+        "frames",
+        "initial",
+        "step"
+      ],
+      "unsupported_fields": [
+        "language",
+        "timestamps"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/openai-speech.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "A generate operation can collect the same stream; declared kind stays stream.",
+        "Physical cancellation and bounded stream cleanup are not qualified."
+      ]
+    },
+    {
+      "id": "media:openai-transcription",
+      "adapter_id": "openai-transcription",
+      "provider_id": "openai",
+      "modality": "transcription",
+      "kind": "stream",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/openai-transcription",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:openai-transcription",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.openai.com/v1",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-transcription.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "literal",
+          "value": "/audio/transcriptions",
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-transcription.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-transcription.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-transcription.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/openai-transcription.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [],
+      "declared_actions": [
+        "body.from",
+        "finish",
+        "frames",
+        "initial",
+        "step"
+      ],
+      "unsupported_fields": [
+        "speakers"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/openai-transcription.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "A generate operation can collect the same stream; declared kind stays stream.",
+        "Physical cancellation and bounded stream cleanup are not qualified."
+      ]
+    },
+    {
+      "id": "media:replicate-images",
+      "adapter_id": "replicate-images",
+      "provider_id": "replicate",
+      "modality": "image",
+      "kind": "queued",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/replicate-images",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:replicate-images",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.replicate.com",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/replicate-images.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/v1/models/${request.model.id}/predictions when model ID matches ^[^/:]+/[^/:]+$; otherwise /v1/predictions.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/replicate-images.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "Use token.getURL verbatim.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/replicate-images.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "Use token.getURL verbatim.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/replicate-images.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "Use token.cancelURL verbatim.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/replicate-images.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/v1/models/${request.model.id}/predictions when model ID matches ^[^/:]+/[^/:]+$; otherwise /v1/predictions.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/replicate-images.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "cancel.method",
+        "cancel.path",
+        "result.decode",
+        "result.path",
+        "start.body.from",
+        "start.decode",
+        "status.decode",
+        "status.path",
+        "token"
+      ],
+      "unsupported_fields": [
+        "images",
+        "mask",
+        "n",
+        "size",
+        "aspectRatio",
+        "seed",
+        "format"
+      ],
+      "cancel_method": "POST",
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/replicate-images.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "Serializable token is a source contract; restart, cleanup and effects are not observed.",
+        "Absolute token-issued follow-up URLs are used verbatim; relative paths resolve against deployment baseURL."
+      ]
+    },
+    {
+      "id": "media:runway-video",
+      "adapter_id": "runway-video",
+      "provider_id": "runway",
+      "modality": "video",
+      "kind": "queued",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/runway-video",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:runway-video",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.dev.runwayml.com/v1",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/runway-video.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/video_to_video when video is defined; otherwise /image_to_video when frames.first or frames.last is set; otherwise /text_to_video.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/runway-video.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/tasks/${token.taskID}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/runway-video.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/tasks/${token.taskID}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/runway-video.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/tasks/${token.taskID}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/runway-video.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/video_to_video when video is defined; otherwise /image_to_video when frames.first or frames.last is set; otherwise /text_to_video.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/runway-video.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "cancel.method",
+        "cancel.path",
+        "result.decode",
+        "result.path",
+        "start.body.from",
+        "start.decode",
+        "status.decode",
+        "status.path",
+        "token"
+      ],
+      "unsupported_fields": [
+        "n"
+      ],
+      "cancel_method": "DELETE",
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/runway-video.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "Serializable token is a source contract; restart, cleanup and effects are not observed.",
+        "Absolute token-issued follow-up URLs are used verbatim; relative paths resolve against deployment baseURL."
+      ]
+    },
+    {
+      "id": "media:stability-images",
+      "adapter_id": "stability-images",
+      "provider_id": "stability",
+      "modality": "image",
+      "kind": "inline",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/stability-images",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:stability-images",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.stability.ai",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/stability-images.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/v2beta/stable-image/generate/${endpoint(request.model.id)}; endpoint maps IDs starting sd3 to sd3 and otherwise retains the model ID.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/stability-images.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/stability-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/stability-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/stability-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/v2beta/stable-image/generate/${endpoint(request.model.id)}; endpoint maps IDs starting sd3 to sd3 and otherwise retains the model ID.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/stability-images.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "body.from",
+        "response.decode"
+      ],
+      "unsupported_fields": [
+        "size",
+        "mask"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/stability-images.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel."
+      ]
+    },
+    {
+      "id": "media:stability-upscale",
+      "adapter_id": "stability-upscale",
+      "provider_id": "stability",
+      "modality": "image",
+      "kind": "queued",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/stability-images",
+        "entry": "upscaleProtocol"
+      },
+      "implementation_module_id": "media-module:stability-images",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.stability.ai",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/stability-images.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "literal",
+          "value": "/v2beta/stable-image/upscale/creative",
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/stability-images.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/v2beta/results/${token.id}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/stability-images.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/v2beta/results/${token.id}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/stability-images.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/stability-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Public Stability upscale constructor is selected.",
+          "rule": "Factory fixes model creative and literal creative-upscale path; no fast/conservative route or kind switch is declared by this factory.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/stability-images.ts",
+            "K:packages/ai/src/providers/stability.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "result.decode",
+        "result.path",
+        "start.body.from",
+        "start.decode",
+        "status.decode",
+        "status.path",
+        "token"
+      ],
+      "unsupported_fields": [
+        "n",
+        "size",
+        "aspectRatio",
+        "mask"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/stability-images.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts",
+        "K:packages/ai/src/providers/stability.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "Serializable token is a source contract; restart, cleanup and effects are not observed.",
+        "Absolute token-issued follow-up URLs are used verbatim; relative paths resolve against deployment baseURL."
+      ]
+    },
+    {
+      "id": "media:xai-images",
+      "adapter_id": "xai-images",
+      "provider_id": "xai",
+      "modality": "image",
+      "kind": "inline",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/xai-images",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:xai-images",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.x.ai/v1",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/xai-images.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/images/edits when request.images has entries; otherwise /images/generations.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/xai-images.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/xai-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/xai-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/xai-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/images/edits when request.images has entries; otherwise /images/generations.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/xai-images.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "body.from",
+        "response.decode"
+      ],
+      "unsupported_fields": [
+        "mask",
+        "size",
+        "seed",
+        "format"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/xai-images.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel."
+      ]
+    },
+    {
+      "id": "media:xai-video",
+      "adapter_id": "xai-video",
+      "provider_id": "xai",
+      "modality": "video",
+      "kind": "queued",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/xai-video",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:xai-video",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.x.ai/v1",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/xai-video.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/videos/generations without source video; with video and providerOptions.mode extend use /videos/extensions; otherwise with video use /videos/edits.",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/xai-video.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/videos/${token.requestID}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/xai-video.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "dynamic",
+          "value": null,
+          "rule": "/videos/${token.requestID}",
+          "conditions": [
+            "The request/model/mode or decoded queued token supplies the operands in this source rule."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/xai-video.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/xai-video.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [
+        {
+          "condition": "Initial request addressing uses the supplied model or mode.",
+          "rule": "/videos/generations without source video; with video and providerOptions.mode extend use /videos/extensions; otherwise with video use /videos/edits.",
+          "source_refs": [
+            "K:packages/ai/src/protocols/xai-video.ts"
+          ]
+        }
+      ],
+      "declared_actions": [
+        "result.decode",
+        "result.path",
+        "start.body.from",
+        "start.decode",
+        "status.decode",
+        "status.path",
+        "token"
+      ],
+      "unsupported_fields": [
+        "n",
+        "seed",
+        "negativePrompt"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/xai-video.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel.",
+        "Serializable token is a source contract; restart, cleanup and effects are not observed.",
+        "Absolute token-issued follow-up URLs are used verbatim; relative paths resolve against deployment baseURL."
+      ]
+    },
+    {
+      "id": "media:zai-images",
+      "adapter_id": "zai-images",
+      "provider_id": "zai",
+      "modality": "image",
+      "kind": "inline",
+      "public_protocol": {
+        "import": "@opencode/ai/protocols/zai-images",
+        "entry": "protocol"
+      },
+      "implementation_module_id": "media-module:zai-images",
+      "paths": {
+        "base_url": {
+          "resolution": "literal",
+          "value": "https://api.z.ai/api/paas/v4",
+          "rule": null,
+          "conditions": [
+            "Default declaration; ModelInput.baseURL overrides it per deployment."
+          ],
+          "source_refs": [
+            "K:packages/ai/src/protocols/zai-images.ts",
+            "K:packages/ai/src/media-model.ts"
+          ]
+        },
+        "start_path": {
+          "resolution": "literal",
+          "value": "/images/generations",
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/zai-images.ts"
+          ]
+        },
+        "status_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/zai-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "result_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/zai-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        },
+        "cancel_path": {
+          "resolution": "absent",
+          "value": null,
+          "rule": null,
+          "conditions": [],
+          "source_refs": [
+            "K:packages/ai/src/protocols/zai-images.ts",
+            "K:packages/ai/src/route/media-protocol.ts"
+          ]
+        }
+      },
+      "model_mode_branches": [],
+      "declared_actions": [
+        "body.from",
+        "response.decode"
+      ],
+      "unsupported_fields": [
+        "images",
+        "mask",
+        "n",
+        "aspectRatio",
+        "seed",
+        "format"
+      ],
+      "cancel_method": null,
+      "derivation": "direct",
+      "source_refs": [
+        "K:packages/ai/src/protocols/zai-images.ts",
+        "K:packages/ai/src/route/media-protocol.ts",
+        "K:packages/ai/src/route/media.ts",
+        "K:packages/ai/src/media-model.ts"
+      ],
+      "runtime_refs": [],
+      "limits": [
+        "Pinned source declarations only; no media request or job was executed.",
+        "Absent optional cancellation is not proof that a remote provider cannot cancel."
+      ]
+    }
+  ],
+  "counts": {
+    "routes": 23,
+    "implementation_modules": 22,
+    "kinds": {
+      "queued": 9,
+      "stream": 8,
+      "inline": 6
+    },
+    "modalities": {
+      "transcription": 4,
+      "image": 10,
+      "speech": 5,
+      "video": 4
+    }
+  },
+  "unresolved_identity_ids": [],
+  "runtime_handoffs": [
+    {
+      "owner": "M0.34.r02",
+      "route_ids": [
+        "media:deepgram-transcription",
+        "media:google-images",
+        "media:meta-images",
+        "media:stability-images",
+        "media:xai-images",
+        "media:zai-images"
+      ],
+      "required_scope": "Actual inline request, output and error witnesses.",
+      "accepted": false
+    },
+    {
+      "owner": "M0.34.r03",
+      "route_ids": [
+        "media:cartesia-speech",
+        "media:deepgram-speech",
+        "media:elevenlabs-speech",
+        "media:google-speech",
+        "media:google-transcription",
+        "media:openai-images",
+        "media:openai-speech",
+        "media:openai-transcription"
+      ],
+      "required_scope": "Actual stream framing, normal end, interruption and cleanup.",
+      "accepted": false
+    },
+    {
+      "owner": "M0.34.r04",
+      "route_ids": [
+        "media:assemblyai-transcription",
+        "media:bfl-images",
+        "media:fal-images",
+        "media:fal-video",
+        "media:google-video",
+        "media:replicate-images",
+        "media:runway-video",
+        "media:stability-upscale",
+        "media:xai-video"
+      ],
+      "required_scope": "Actual submit/poll/result/cancel, effects and restart lifecycle.",
+      "accepted": false
+    }
+  ],
+  "new_Original_runs": 0,
+  "new_runtime_tests": 0,
+  "Original_modules_imported": false,
+  "whole_M034_accepted": false,
+  "whole_M0_accepted": false,
+  "whole_epic_accepted": false
+}
