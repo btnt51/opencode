@@ -1,0 +1,537 @@
+{
+  "task": "M0.34.r02",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependency": {
+    "task": "M0.34.r01",
+    "accepted_attempt": 2,
+    "sha256": "1504cf7fa1bf8ac4e92742d0b795d30cbbd4095de94114cc96d1d9f4ec9e07be",
+    "inventory_sha256": "1b86e3a80f9bab248d36df84fd06a606e709922f763207c63e3b7dd2efb13f94"
+  },
+  "evidence_kind": "K",
+  "executed_original": false,
+  "accepted_runtime": false,
+  "fixture_origin": "source-constructed",
+  "counts": {
+    "routes": 6,
+    "successes": 6,
+    "errors": 6
+  },
+  "whole_M034_accepted": false,
+  "whole_M0_accepted": false,
+  "whole_epic_accepted": false,
+  "routes": [
+    {
+      "id": "media:deepgram-transcription",
+      "adapter_id": "deepgram-transcription",
+      "provider_id": "deepgram",
+      "model_id": "nova-3",
+      "modality": "transcription",
+      "kind": "inline",
+      "public_model": {
+        "import": "@opencode/ai/protocols/deepgram-transcription",
+        "export": "DeepgramTranscription",
+        "options": {
+          "id": "nova-3"
+        }
+      },
+      "input": {
+        "audio": {
+          "type": "url",
+          "url": "https://fixtures.test/audio.wav",
+          "mediaType": "audio/wav"
+        },
+        "language": "en"
+      },
+      "request": {
+        "method": "POST",
+        "url": "https://api.deepgram.com/v1/listen",
+        "query": {
+          "model": "nova-3",
+          "smart_format": "true",
+          "language": "en"
+        },
+        "body": {
+          "type": "json",
+          "value": {
+            "url": "https://fixtures.test/audio.wav"
+          }
+        }
+      },
+      "success": {
+        "response": {
+          "status": 200,
+          "content_type": "application/json",
+          "body": {
+            "metadata": {
+              "request_id": "dg-1",
+              "duration": 1.5
+            },
+            "results": {
+              "channels": [
+                {
+                  "detected_language": "EN",
+                  "alternatives": [
+                    {
+                      "transcript": "Hello.",
+                      "words": [
+                        {
+                          "word": "hello",
+                          "punctuated_word": "Hello.",
+                          "start": 0,
+                          "end": 1,
+                          "confidence": 0.9,
+                          "speaker": 2
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "result_projection": {
+          "text": "Hello.",
+          "words": [
+            {
+              "text": "Hello.",
+              "startSeconds": 0,
+              "endSeconds": 1,
+              "confidence": 0.9,
+              "speaker": "2"
+            }
+          ],
+          "language": "en",
+          "durationSeconds": 1.5,
+          "usage": {
+            "type": "seconds",
+            "seconds": 1.5
+          },
+          "providerMetadata": {
+            "deepgram": {
+              "requestId": "dg-1"
+            }
+          }
+        }
+      },
+      "error": {
+        "response": {
+          "status": 200,
+          "content_type": "application/json",
+          "body": {
+            "results": {
+              "channels": []
+            }
+          }
+        },
+        "expected": {
+          "outcome": "error",
+          "message": "Deepgram returned no transcript",
+          "reason": {
+            "_tag": "InvalidProviderOutput",
+            "route": "deepgram-transcription",
+            "message": "Deepgram returned no transcript",
+            "body": "{\"results\":{\"channels\":[]}}"
+          }
+        }
+      }
+    },
+    {
+      "id": "media:google-images",
+      "adapter_id": "google-images",
+      "provider_id": "google",
+      "model_id": "gemini-3.1-flash-image",
+      "modality": "image",
+      "kind": "inline",
+      "public_model": {
+        "import": "@opencode/ai/protocols/google-images",
+        "export": "GoogleImages",
+        "options": {
+          "id": "gemini-3.1-flash-image"
+        }
+      },
+      "input": {
+        "prompt": "A blue square."
+      },
+      "request": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent",
+        "query": {},
+        "body": {
+          "type": "json",
+          "value": {
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "A blue square."
+                  }
+                ]
+              }
+            ],
+            "generationConfig": {
+              "responseModalities": [
+                "IMAGE"
+              ]
+            }
+          }
+        }
+      },
+      "success": {
+        "response": {
+          "status": 200,
+          "content_type": "application/json",
+          "body": {
+            "candidates": [
+              {
+                "content": {
+                  "parts": [
+                    {
+                      "inlineData": {
+                        "mimeType": "image/png",
+                        "data": "AQID"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "result_projection": {
+          "assets": [
+            {
+              "mediaType": "image/png",
+              "source": {
+                "type": "bytes",
+                "data": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "error": {
+        "response": {
+          "status": 200,
+          "content_type": "application/json",
+          "body": {
+            "candidates": []
+          }
+        },
+        "expected": {
+          "outcome": "error",
+          "message": "Google Images returned no final images; inspect body for prompt feedback and candidate details",
+          "reason": {
+            "_tag": "InvalidProviderOutput",
+            "route": "google-images",
+            "message": "Google Images returned no final images; inspect body for prompt feedback and candidate details",
+            "body": "{\"candidates\":[]}"
+          }
+        }
+      }
+    },
+    {
+      "id": "media:meta-images",
+      "adapter_id": "meta-images",
+      "provider_id": "meta",
+      "model_id": "muse-image-1.0",
+      "modality": "image",
+      "kind": "inline",
+      "public_model": {
+        "import": "@opencode/ai/protocols/meta-images",
+        "export": "MetaImages",
+        "options": {
+          "id": "muse-image-1.0",
+          "baseURL": "https://meta.test/v1"
+        }
+      },
+      "input": {
+        "prompt": "A blue square."
+      },
+      "request": {
+        "method": "POST",
+        "url": "https://meta.test/v1/images/generations",
+        "query": {},
+        "body": {
+          "type": "json",
+          "value": {
+            "model": "muse-image-1.0",
+            "prompt": "A blue square."
+          }
+        }
+      },
+      "success": {
+        "response": {
+          "status": 200,
+          "content_type": "application/json",
+          "body": {
+            "data": [
+              {
+                "url": "https://fixtures.test/meta.webp"
+              }
+            ],
+            "output_format": "webp"
+          }
+        },
+        "result_projection": {
+          "assets": [
+            {
+              "mediaType": "image/webp",
+              "source": {
+                "type": "url",
+                "url": "https://fixtures.test/meta.webp"
+              },
+              "info": {
+                "format": "webp"
+              }
+            }
+          ]
+        }
+      },
+      "error": {
+        "response": {
+          "status": 200,
+          "content_type": "application/json",
+          "body": {
+            "data": []
+          }
+        },
+        "expected": {
+          "outcome": "error",
+          "message": "Meta Images returned no images",
+          "reason": {
+            "_tag": "InvalidProviderOutput",
+            "route": "meta-images",
+            "message": "Meta Images returned no images",
+            "body": "{\"data\":[]}"
+          }
+        }
+      }
+    },
+    {
+      "id": "media:stability-images",
+      "adapter_id": "stability-images",
+      "provider_id": "stability",
+      "model_id": "core",
+      "modality": "image",
+      "kind": "inline",
+      "public_model": {
+        "import": "@opencode/ai/protocols/stability-images",
+        "export": "StabilityImages",
+        "options": {
+          "id": "core"
+        }
+      },
+      "input": {
+        "prompt": "A blue square."
+      },
+      "request": {
+        "method": "POST",
+        "url": "https://api.stability.ai/v2beta/stable-image/generate/core",
+        "query": {},
+        "body": {
+          "type": "multipart",
+          "value": {
+            "prompt": "A blue square."
+          }
+        },
+        "headers": {
+          "accept": "application/json"
+        }
+      },
+      "success": {
+        "response": {
+          "status": 200,
+          "content_type": "application/json",
+          "body": {
+            "image": "AQID"
+          }
+        },
+        "result_projection": {
+          "assets": [
+            {
+              "mediaType": "application/octet-stream",
+              "source": {
+                "type": "bytes",
+                "data": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "error": {
+        "response": {
+          "status": 200,
+          "content_type": "application/json",
+          "body": {}
+        },
+        "expected": {
+          "outcome": "error",
+          "message": "Stability AI returned no image",
+          "reason": {
+            "_tag": "InvalidProviderOutput",
+            "route": "stability-images",
+            "message": "Stability AI returned no image",
+            "body": "{}"
+          }
+        }
+      }
+    },
+    {
+      "id": "media:xai-images",
+      "adapter_id": "xai-images",
+      "provider_id": "xai",
+      "model_id": "grok-imagine-image",
+      "modality": "image",
+      "kind": "inline",
+      "public_model": {
+        "import": "@opencode/ai/protocols/xai-images",
+        "export": "XAIImages",
+        "options": {
+          "id": "grok-imagine-image"
+        }
+      },
+      "input": {
+        "prompt": "A blue square."
+      },
+      "request": {
+        "method": "POST",
+        "url": "https://api.x.ai/v1/images/generations",
+        "query": {},
+        "body": {
+          "type": "json",
+          "value": {
+            "model": "grok-imagine-image",
+            "prompt": "A blue square."
+          }
+        }
+      },
+      "success": {
+        "response": {
+          "status": 200,
+          "content_type": "application/json",
+          "body": {
+            "data": [
+              {
+                "url": "https://fixtures.test/xai.jpg",
+                "mime_type": "image/jpeg"
+              }
+            ]
+          }
+        },
+        "result_projection": {
+          "assets": [
+            {
+              "mediaType": "image/jpeg",
+              "source": {
+                "type": "url",
+                "url": "https://fixtures.test/xai.jpg"
+              }
+            }
+          ]
+        }
+      },
+      "error": {
+        "response": {
+          "status": 200,
+          "content_type": "application/json",
+          "body": {
+            "data": []
+          }
+        },
+        "expected": {
+          "outcome": "error",
+          "message": "xAI Images returned no images",
+          "reason": {
+            "_tag": "InvalidProviderOutput",
+            "route": "xai-images",
+            "message": "xAI Images returned no images",
+            "body": "{\"data\":[]}"
+          }
+        }
+      }
+    },
+    {
+      "id": "media:zai-images",
+      "adapter_id": "zai-images",
+      "provider_id": "zai",
+      "model_id": "glm-image",
+      "modality": "image",
+      "kind": "inline",
+      "public_model": {
+        "import": "@opencode/ai/protocols/zai-images",
+        "export": "ZAIImages",
+        "options": {
+          "id": "glm-image"
+        }
+      },
+      "input": {
+        "prompt": "A blue square."
+      },
+      "request": {
+        "method": "POST",
+        "url": "https://api.z.ai/api/paas/v4/images/generations",
+        "query": {},
+        "body": {
+          "type": "json",
+          "value": {
+            "model": "glm-image",
+            "prompt": "A blue square."
+          }
+        }
+      },
+      "success": {
+        "response": {
+          "status": 200,
+          "content_type": "application/json",
+          "body": {
+            "data": [
+              {
+                "url": "https://fixtures.test/zai.png"
+              }
+            ]
+          }
+        },
+        "result_projection": {
+          "assets": [
+            {
+              "mediaType": "application/octet-stream",
+              "source": {
+                "type": "url",
+                "url": "https://fixtures.test/zai.png"
+              }
+            }
+          ]
+        }
+      },
+      "error": {
+        "response": {
+          "status": 200,
+          "content_type": "application/json",
+          "body": {
+            "data": []
+          }
+        },
+        "expected": {
+          "outcome": "error",
+          "message": "Z.ai Images returned no images",
+          "reason": {
+            "_tag": "InvalidProviderOutput",
+            "route": "zai-images",
+            "message": "Z.ai Images returned no images",
+            "body": "{\"data\":[]}"
+          }
+        }
+      }
+    }
+  ]
+}

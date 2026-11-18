@@ -1,0 +1,255 @@
+{
+  "routes": [
+    {
+      "id": "media:deepgram-transcription",
+      "fixture_origin": "source-constructed",
+      "request": {
+        "method": "POST",
+        "url": "https://api.deepgram.com/v1/listen",
+        "query": {
+          "model": "nova-3",
+          "smart_format": "true",
+          "language": "en"
+        },
+        "body": {
+          "type": "json",
+          "value": {
+            "url": "https://fixtures.test/audio.wav"
+          }
+        }
+      },
+      "success_response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "metadata": {
+            "request_id": "dg-1",
+            "duration": 1.5
+          },
+          "results": {
+            "channels": [
+              {
+                "detected_language": "EN",
+                "alternatives": [
+                  {
+                    "transcript": "Hello.",
+                    "words": [
+                      {
+                        "word": "hello",
+                        "punctuated_word": "Hello.",
+                        "start": 0,
+                        "end": 1,
+                        "confidence": 0.9,
+                        "speaker": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "error_response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "results": {
+            "channels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "media:google-images",
+      "fixture_origin": "source-constructed",
+      "request": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent",
+        "query": {},
+        "body": {
+          "type": "json",
+          "value": {
+            "contents": [
+              {
+                "role": "user",
+                "parts": [
+                  {
+                    "text": "A blue square."
+                  }
+                ]
+              }
+            ],
+            "generationConfig": {
+              "responseModalities": [
+                "IMAGE"
+              ]
+            }
+          }
+        }
+      },
+      "success_response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "inlineData": {
+                      "mimeType": "image/png",
+                      "data": "AQID"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "error_response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "candidates": []
+        }
+      }
+    },
+    {
+      "id": "media:meta-images",
+      "fixture_origin": "source-constructed",
+      "request": {
+        "method": "POST",
+        "url": "https://meta.test/v1/images/generations",
+        "query": {},
+        "body": {
+          "type": "json",
+          "value": {
+            "model": "muse-image-1.0",
+            "prompt": "A blue square."
+          }
+        }
+      },
+      "success_response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": [
+            {
+              "url": "https://fixtures.test/meta.webp"
+            }
+          ],
+          "output_format": "webp"
+        }
+      },
+      "error_response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": []
+        }
+      }
+    },
+    {
+      "id": "media:stability-images",
+      "fixture_origin": "source-constructed",
+      "request": {
+        "method": "POST",
+        "url": "https://api.stability.ai/v2beta/stable-image/generate/core",
+        "query": {},
+        "body": {
+          "type": "multipart",
+          "value": {
+            "prompt": "A blue square."
+          }
+        },
+        "headers": {
+          "accept": "application/json"
+        }
+      },
+      "success_response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "image": "AQID"
+        }
+      },
+      "error_response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {}
+      }
+    },
+    {
+      "id": "media:xai-images",
+      "fixture_origin": "source-constructed",
+      "request": {
+        "method": "POST",
+        "url": "https://api.x.ai/v1/images/generations",
+        "query": {},
+        "body": {
+          "type": "json",
+          "value": {
+            "model": "grok-imagine-image",
+            "prompt": "A blue square."
+          }
+        }
+      },
+      "success_response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": [
+            {
+              "url": "https://fixtures.test/xai.jpg",
+              "mime_type": "image/jpeg"
+            }
+          ]
+        }
+      },
+      "error_response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": []
+        }
+      }
+    },
+    {
+      "id": "media:zai-images",
+      "fixture_origin": "source-constructed",
+      "request": {
+        "method": "POST",
+        "url": "https://api.z.ai/api/paas/v4/images/generations",
+        "query": {},
+        "body": {
+          "type": "json",
+          "value": {
+            "model": "glm-image",
+            "prompt": "A blue square."
+          }
+        }
+      },
+      "success_response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": [
+            {
+              "url": "https://fixtures.test/zai.png"
+            }
+          ]
+        }
+      },
+      "error_response": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "data": []
+        }
+      }
+    }
+  ],
+  "fixture_origin": "source-constructed"
+}
