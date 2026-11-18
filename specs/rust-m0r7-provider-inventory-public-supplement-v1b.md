@@ -1,0 +1,3 @@
+# Authority identity v1b
+
+PR01–06 unchanged. Authority id is a lookup label; task is exact mapped task/leaf ID; optional qualificationTask is actual task in referenced qualification. Do not universally require qualification.task==card.task: accepted artifacts can bundle leaves. For43r01 profiles, join task/ref against approved profiles3 projection. Forr02 join12labels to approvedactualtasks/refs; labels are nottaskIDs. Requiretask equality only ifexplicitbinding promisesit. No inventedaliases/budgets. Publicpath phaseownership maydifferfrom sourceprovenance: r01 path canciteacceptedr02 source disposition withreason. ExactIDs/hashes/scopes/complete mapping unchanged.

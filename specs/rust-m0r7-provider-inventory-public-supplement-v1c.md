@@ -1,0 +1,3 @@
+# Manual scope assessment v1c
+
+PR01–06 unchanged. Assess free-text scopes/reasons manually by meaning, without substring assertions, case-sensitive matches or scriptedkeywordheuristics. Machinechecks only explicitlystructured IDs/sets/enums/counts/references/hashes. At /domains/nativeNamespaces/0/phaseBindings assess whether source-N/A is limited to native defaultmanagedOAuth, customauthremainscallerowned and CoreOAuth separate. Capitalization adds no requirement. Reuse101 matching-hash attempt2bindings andcompletedPR01–06structuredchecks/canonical/format; finishmanualsemantics/fullverdict. Preservefailures; firstfailedrequiredstepSTOP. No artifactchange/newexecution.
