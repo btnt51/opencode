@@ -1,0 +1,3 @@
+# Implementation supplement v1g
+
+BR01–06 unchanged. Resourcecleanupboundary BEFOREreceiverallocation coversport/model/setup/apps, immediatelyretainallocatedcleanuphandle. Bothactualauthapplies insideONEEffect.scoped withdisposal-startfinalizerattachedBEFOREfirstapp; lazytimestamp/typedtryPromise/void preserved,endaftersettlement. Afterguaranteedwatchjoin/persist/resourcecleanup pending143/130signalexit precedesordinarychild/setup/watcherrors, allerrorsretained. Runtime5rotation/HMACNvalid, changedrealresource/scopepathwarrantsONEfreshsamecaseaftercurrentstrict/readiness. ReuseacceptedsignaldispatchN+sourcewiringaudit, no genericprobes/helper/newcases.

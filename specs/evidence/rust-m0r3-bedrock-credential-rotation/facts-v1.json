@@ -1,0 +1,152 @@
+{
+  "task": "M0.32.r03.native-bedrock.credential-rotation",
+  "version": 1,
+  "classification": "source_only_pending_named_N",
+  "sourceProof": {
+    "path": "specs/evidence/rust-m0r3-bedrock-credential-rotation/source-proof1.json",
+    "sha256": "1bd42d51b9fc28402aa982810783dcf9a3f3b0c2d8b1d966a15173f71bb0e5d0"
+  },
+  "initialAuthority": {
+    "path": "specs/rust-m0r2-iam-qualification.json",
+    "sha256": "0eaac85604e99f23885711150318e458e25794665fb7ce4f258792acec422115"
+  },
+  "contracts": [
+    {
+      "id": "BRK01",
+      "statement": "Default credential resolution constructs a new fromNodeProviderChain on each public auth evaluation; retained public auth can acquire a replacement without expiry crossing."
+    },
+    {
+      "id": "BRK02",
+      "statement": "Per-created-chain memoization is scoped to that chain; this does not establish generic clearing of existing SDK caches."
+    },
+    {
+      "id": "BRK03",
+      "statement": "Owned loopback container credential HTTP supports token header and returns credentials with expiration; successful acquisition destroys its transport handler."
+    },
+    {
+      "id": "BRK04",
+      "statement": "Signing uses resolved access key, secret and session token for the fixed public input; no model or probe transport is invoked by applying auth."
+    },
+    {
+      "id": "BRK05",
+      "statement": "Mantle responses/chat share auth helper with bedrock-mantle service override; new rotation N is literal AmazonBedrock only."
+    },
+    {
+      "id": "BRK06",
+      "statement": "Shared INI loading caches file promises unless ignoreCache is supplied; no accepted hot-profile disk reload is derived from comments."
+    },
+    {
+      "id": "BRK07",
+      "statement": "Explicit static/custom auth and user credential ownership remain caller-controlled; default-chain whole upstream/platform/SigV4 parity is not established."
+    }
+  ],
+  "initialFacadeApplicability": [
+    {
+      "selector": "AmazonBedrock.model",
+      "cases": 7,
+      "service": "bedrock"
+    },
+    {
+      "selector": "AmazonBedrockMantle.responses",
+      "cases": 7,
+      "service": "bedrock-mantle"
+    },
+    {
+      "selector": "AmazonBedrockMantle.chat",
+      "cases": 2,
+      "service": "bedrock-mantle"
+    }
+  ],
+  "initialCredentialPaths": [
+    "static",
+    "static session",
+    "default environment",
+    "owned named profile",
+    "owned ECS",
+    "empty chain",
+    "invalid ECS response"
+  ],
+  "familyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "nativeProfileIDs": [
+    "provider:Alibaba",
+    "provider:Anthropic",
+    "provider:AnthropicCompatible",
+    "provider:AssemblyAI",
+    "provider:Azure",
+    "provider:Baseten",
+    "provider:BlackForestLabs",
+    "provider:Cartesia",
+    "provider:Cerebras",
+    "provider:CloudflareAIGateway",
+    "provider:CloudflareWorkersAI",
+    "provider:DeepInfra",
+    "provider:DeepSeek",
+    "provider:Deepgram",
+    "provider:ElevenLabs",
+    "provider:Fal",
+    "provider:Fireworks",
+    "provider:Google",
+    "provider:Groq",
+    "provider:Meta",
+    "provider:MiniMax",
+    "provider:Mistral",
+    "provider:Moonshot",
+    "provider:OpenAI",
+    "provider:OpenAICompatible",
+    "provider:OpenAICompatibleResponses",
+    "provider:OpenCodeZen",
+    "provider:OpenRouter",
+    "provider:Replicate",
+    "provider:Runway",
+    "provider:Stability",
+    "provider:TogetherAI",
+    "provider:TypeSafeAI",
+    "provider:VercelAIGateway",
+    "provider:XAI",
+    "provider:ZAI",
+    "provider:ZAICodingPlan",
+    "provider:AmazonBedrock",
+    "provider:AmazonBedrockMantle",
+    "provider:GoogleVertex",
+    "provider:GoogleVertexChat",
+    "provider:GoogleVertexMessages",
+    "provider:GoogleVertexResponses"
+  ],
+  "retainedOtherFamilyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal"
+  ],
+  "missingN": "Same-definition containerA-B acquisition and independentlyverified fixedrequest signatures pending.",
+  "limits": [
+    "No hotprofile disk reload.",
+    "No expiry/wait/recovery/completeSDKchain/platform/SigV4 orremoteAWSvalidity claim.",
+    "Onecase/model/auth/twoapply/twoownedcredentialHTTP; no model/cloud/usercredentials."
+  ],
+  "completedAt": "2026-11-18T01:40:20.420118+00:00"
+}

@@ -1,0 +1,16 @@
+15 |   AWS_CONTAINER_CREDENTIALS_FULL_URI: "",
+16 |   AWS_CONTAINER_AUTHORIZATION_TOKEN: "ROTATION_CONTAINER_AUTH",
+17 | }
+18 | for (const [key, value] of Object.entries(bindings)) process.env[key] = value
+19 | await write(bindings.AWS_SHARED_CREDENTIALS_FILE, "")
+20 | await write(bindings.AWS_CONFIG_FILE, "")
+           ^
+EISDIR: illegal operation on a directory, open '/tmp/opencode-local-external-lf4qnl5m/BEDROCK_ROTATION/config'
+    path: "/tmp/opencode-local-external-lf4qnl5m/BEDROCK_ROTATION/config",
+ syscall: "open",
+   errno: -21,
+    code: "EISDIR"
+
+      at /home/btnt51/ai/opencode/rust/e2e/tests/bedrock-credential-rotation/runner.ts:20:7
+
+Bun v1.4.2 (Linux arm64)

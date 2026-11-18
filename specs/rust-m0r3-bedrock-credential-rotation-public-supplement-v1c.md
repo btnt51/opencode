@@ -1,0 +1,3 @@
+# Public operational supplement v1c (revised)
+
+BR01–06 unchanged. --check --evidence CHECK_E requiresCHECK_Enotexist/parentexists; CLIcreatesE andpublishesE/readiness.json. --run --evidence RUNTIME_E --readiness ABSOLUTERECEIPT requiresRUNTIME_Ealreadyexists. RunMUSTACCEPTexistingdirectory/preservecoordinatornamespace-setup/prooffiles; noexclusive-recreate/clear/replace. Fixture-ownedimmutablefilecollisionguardsremain; existingdirectorydoesnotauthorizeoverwritingcontents. Freshattemptpaths/allfailedrecords preserved. Onecase/model/auth/twoapply/twocredentials unchanged. Minimalownlauncher runtime-directory correction; coordinatorrunsallgates.

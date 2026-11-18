@@ -1,0 +1,3 @@
+# Implementation supplement v1h
+
+BR01–06 unchanged. Postcleanupreceipts only: pending143/130 propagatesbeforeoptionalmarker arithmetic/ordinaryvalidation; missing/nullmarkerssecondary. Ownedpublicfinish_signal boundary actuallycalledrun AFTERcleanup/watchpersist BEFOREmetrics. ThreeactualPythonsubprocesses143/null,130/null,normal0/completemarkers testactualfunction/continuation. Finiteownedreceiptverification, no SDK/namespace/authcase/genericframework. Preservefailure7/N7rotation+normalcleanup; typedrunner/pkg/tsconfigunchanged explicitN7reuse. Currentlauncherparse/readiness+focusedreceipt; noOriginalneeded.

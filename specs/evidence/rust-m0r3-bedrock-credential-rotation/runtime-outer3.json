@@ -1,0 +1,52 @@
+{
+  "task": "M0.32.r03.native-bedrock.credential-rotation",
+  "attempt": 3,
+  "stage": "isolated-native",
+  "verdict": "FAIL",
+  "startedAt": "2026-11-18T01:57:24.729980+00:00",
+  "completedAt": "2026-11-18T01:57:25.440410+00:00",
+  "elapsed_seconds": 0.712,
+  "exit_code": 1,
+  "exitCode": 1,
+  "exitSignal": null,
+  "timedOut": false,
+  "outerReaped": true,
+  "outerErrors": [
+    {
+      "stage": "outer-root",
+      "message": "Owned root remained after isolated invocation"
+    }
+  ],
+  "root": "/tmp/opencode-local-external-x96imso0",
+  "rootAbsent": true,
+  "outerCleanupPerformed": true,
+  "nativeInvocations": 1,
+  "targetChildrenStarted": 0,
+  "new_Original_runs": 0,
+  "overallDeadline": 814857.284337006,
+  "host_namespaces": {
+    "user": "user:[4026531837]",
+    "mnt": "mnt:[4026531832]",
+    "pid": "pid:[4026531836]",
+    "net": "net:[4026531833]"
+  },
+  "argv": [
+    "unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--net",
+    "--mount-proc",
+    "/usr/bin/python3",
+    "-c",
+    "import datetime,json,os,pathlib,subprocess,sys,time\nE=pathlib.Path(sys.argv[1]);attempt=sys.argv[2];readiness=sys.argv[3]\nif time.monotonic()>=float(os.environ['BR_OVERALL_DEADLINE']):raise SystemExit(124)\ncmd=['ip','link','set','lo','up'];p=subprocess.run(cmd,capture_output=True,text=True,timeout=min(5,max(.1,float(os.environ['BR_OVERALL_DEADLINE'])-time.monotonic())))\nwith (E/'namespace-setup.json').open('x') as f:json.dump({'argv':cmd,'exitCode':p.returncode,'stdout':p.stdout,'stderr':p.stderr,'at':datetime.datetime.now(datetime.timezone.utc).isoformat()},f,indent=2)\nif p.returncode:raise SystemExit(p.returncode)\nos.chdir('/home/btnt51/ai/opencode/rust/e2e/tests/bedrock-credential-rotation')\nos.execv('/usr/bin/python3',['/usr/bin/python3','launcher.py','--run','--attempt',attempt,'--evidence',str(E),'--readiness',readiness])\n",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r3-bedrock-credential-rotation/attempt3-observations/runtime",
+    "3",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r3-bedrock-credential-rotation/attempt3-readiness/readiness.json"
+  ],
+  "runtimeEvidence": "specs/evidence/rust-m0r3-bedrock-credential-rotation/attempt3-observations/runtime",
+  "readiness": "specs/evidence/rust-m0r3-bedrock-credential-rotation/attempt3-readiness/readiness.json",
+  "coordinator_sha256": "e8575d63696740a1664e198b698545a2b37e3b227275cded965f6c39458231ad"
+}

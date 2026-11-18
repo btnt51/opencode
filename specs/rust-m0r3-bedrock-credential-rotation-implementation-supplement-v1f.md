@@ -1,0 +1,3 @@
+# Implementation supplement v1f
+
+BR01–06 unchanged. ExactownedAWSfiles R/BEDROCK_ROTATION/rotation-aws-config.ini androtation-aws-credentials.ini, preservedriverdirs. Protectownedsetup withprimarycapture/persistentfailureevidence/unconditionalcleanupallocatedresources, nofakemarkersforscope-notentered. Afterpersistwatch/signaldispatch child/setupfailureprimary, missingmarkerssecondarybothretained. Preserve4targetattempt/SDK0; currentreadiness/conditionaltargetafterreservation. No source/helper/oraclechanges.
