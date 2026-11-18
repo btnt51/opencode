@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/usr/bin/unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--kill-child=SIGTERM",
+    "--net",
+    "--mount-proc",
+    "/bin/sh",
+    "-c",
+    "ip link set lo up && exec \"$@\"",
+    "sc01",
+    "/usr/bin/python3",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r3-openai-stream/run-cancellation-case.py",
+    "isolated",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r3-openai-stream/runtime-attempt3",
+    "851553.520476594"
+  ],
+  "start_monotonic": 851513.520476594,
+  "deadline_monotonic": 851553.520476594,
+  "namespace_bindings": {
+    "PATH": "/home/btnt51/.bun/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "DR_HOST_NS_USER": "user:[4026531837]",
+    "DR_HOST_NS_MNT": "mnt:[4026531832]",
+    "DR_HOST_NS_PID": "pid:[4026531836]",
+    "DR_HOST_NS_NET": "net:[4026531833]"
+  }
+}

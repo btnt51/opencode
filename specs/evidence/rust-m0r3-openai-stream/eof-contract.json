@@ -1,0 +1,98 @@
+{
+  "task": "M0.33.r06",
+  "protocol": "protocol:openai-chat",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependency": {
+    "task": "M0.33.r01",
+    "accepted_attempt": 7,
+    "sha256": "b0fdec8b40b6e4fb553fb65b10f533910f6ace96b8835d7aa3c00b4f2be541c0"
+  },
+  "case": "SC01.EOF",
+  "evidence_kind": "K",
+  "executed": false,
+  "input": {
+    "frames": [
+      {
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "role": "assistant",
+              "content": "Hello"
+            },
+            "finish_reason": null
+          }
+        ]
+      },
+      {
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "content": " world"
+            },
+            "finish_reason": null
+          }
+        ]
+      },
+      {
+        "choices": [
+          {
+            "index": 0,
+            "delta": {},
+            "finish_reason": "stop"
+          }
+        ]
+      }
+    ],
+    "sentinel_present": false,
+    "terminal": "normal-eof",
+    "fixture_sha256": "e5d4c4e5ae7edb0eda8f86d0c1d8e269b9bb736fdfd35a1de26ddc2522e1ccc5"
+  },
+  "expected": {
+    "text": "Hello world",
+    "events": [
+      {
+        "type": "step-start",
+        "index": 0
+      },
+      {
+        "type": "text-start",
+        "id": "text-0"
+      },
+      {
+        "type": "text-delta",
+        "id": "text-0",
+        "text": "Hello"
+      },
+      {
+        "type": "text-delta",
+        "id": "text-0",
+        "text": " world"
+      },
+      {
+        "type": "text-end",
+        "id": "text-0"
+      },
+      {
+        "type": "step-finish",
+        "index": 0,
+        "reason": {
+          "normalized": "stop",
+          "raw": "stop"
+        }
+      },
+      {
+        "type": "finish",
+        "reason": {
+          "normalized": "stop",
+          "raw": "stop"
+        }
+      }
+    ],
+    "finishReason": {
+      "normalized": "stop",
+      "raw": "stop"
+    }
+  }
+}

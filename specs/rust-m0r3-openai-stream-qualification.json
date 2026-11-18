@@ -1,0 +1,52 @@
+{
+  "task": "M0.33.r06",
+  "story": "1-023",
+  "status": "accepted",
+  "accepted_attempt": 4,
+  "accepted_at": "2026-11-18T12:16:47.890204+00:00",
+  "protocol": "protocol:openai-chat",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependency": {
+    "task": "M0.33.r01",
+    "accepted_attempt": 7
+  },
+  "manifest": {
+    "path": "specs/evidence/rust-m0r3-openai-stream/manifest.json",
+    "sha256": "fe8ff4a10c1c4c4b1d4011320844c1e2f272cf34d0b89119221b754ee9dd406a"
+  },
+  "evidence": {
+    "EOF": {
+      "kind": "K",
+      "executed": false,
+      "events": 7
+    },
+    "cancellation": {
+      "kind": "N",
+      "runtime_attempt": 3,
+      "runtime_runner": "specs/evidence/rust-m0r3-openai-stream/runtime3-runner.ts.txt",
+      "runtime_runner_sha256": "e0a035dc9a06ad6e95e4eb6adabca1db5528c607238499bcc044c6887596cdc0",
+      "outer_exit": 0,
+      "child_exit": 0,
+      "child_reaped": true,
+      "owned_root_removed": true,
+      "elapsed_seconds": 1.6846975770313293,
+      "callbacks": [
+        "request-abort",
+        "response-body-cancel"
+      ],
+      "refusal": "ECONNREFUSED"
+    }
+  },
+  "verification": {
+    "source_review": "CLEAR",
+    "public_checks": "SC01–SC06 PASS",
+    "current_strict_exit": 0,
+    "current_parse_exit": 0,
+    "current_canonical_exit": 0,
+    "current_format_exit": 0,
+    "final_review": "CLEAR"
+  },
+  "unchanged_observation_policy": "Runtime3 is frozen. Comparator-only lint correction reviewed; no runtime4.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

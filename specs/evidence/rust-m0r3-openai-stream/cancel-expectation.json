@@ -1,0 +1,56 @@
+{
+  "task": "M0.33.r06",
+  "protocol": "protocol:openai-chat",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependency": {
+    "task": "M0.33.r01",
+    "accepted_attempt": 7,
+    "sha256": "b0fdec8b40b6e4fb553fb65b10f533910f6ace96b8835d7aa3c00b4f2be541c0"
+  },
+  "case": "SC01.CANCEL",
+  "request_count": 1,
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "body": {
+      "model": "gpt-4o-mini",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are concise."
+        },
+        {
+          "role": "user",
+          "content": "Say hello."
+        }
+      ],
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "max_completion_tokens": 20,
+      "temperature": 0,
+      "store": false
+    }
+  },
+  "events": [
+    {
+      "type": "step-start",
+      "index": 0
+    }
+  ],
+  "consumer_outcome": "success",
+  "deadlines_ms": {
+    "cancel_after_completion": 3000,
+    "scope": 10000,
+    "refusal": 3000,
+    "overall": 40000
+  },
+  "refusal_code": "ECONNREFUSED",
+  "parent": {
+    "exit_code": 0,
+    "child_exit_code": 0,
+    "child_reaped": true,
+    "owned_root_removed": true
+  }
+}

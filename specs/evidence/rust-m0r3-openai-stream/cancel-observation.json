@@ -1,0 +1,94 @@
+{
+  "task": "M0.33.r06",
+  "protocol": "protocol:openai-chat",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependency": {
+    "task": "M0.33.r01",
+    "accepted_attempt": 7,
+    "sha256": "b0fdec8b40b6e4fb553fb65b10f533910f6ace96b8835d7aa3c00b4f2be541c0"
+  },
+  "evidence_kind": "N",
+  "runtime_executed": true,
+  "runtime_attempt": 3,
+  "observation": {
+    "case": "SC01.CANCEL",
+    "protocol": "protocol:openai-chat",
+    "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "requestCount": 1,
+    "request": {
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "body": {
+        "model": "gpt-4o-mini",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are concise."
+          },
+          {
+            "role": "user",
+            "content": "Say hello."
+          }
+        ],
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "store": false,
+        "max_completion_tokens": 20,
+        "temperature": 0
+      }
+    },
+    "events": [
+      {
+        "type": "step-start",
+        "index": 0
+      }
+    ],
+    "consumerOutcome": "success",
+    "firstEventAt": 1795003762143,
+    "consumerCompletedAt": 1795003762143,
+    "receiver": {
+      "port": 43959,
+      "heldAt": 1795003762075,
+      "requestAbortedAt": 1795003762145,
+      "bodyCancelledAt": 1795003762145,
+      "stopStartedAt": 1795003762159,
+      "stoppedAt": 1795003762159
+    },
+    "scope": {
+      "beforeDisposalAt": 1795003762157,
+      "afterDisposalAt": 1795003762157
+    },
+    "refusal": {
+      "startedAt": 1795003762159,
+      "completedAt": 1795003762179,
+      "code": "ECONNREFUSED"
+    },
+    "primaryError": null,
+    "cleanupErrors": [],
+    "completedAt": 1795003762179
+  },
+  "isolation": {
+    "loopback_links_addresses": true,
+    "loopback_routes": true
+  },
+  "scope_watch": {
+    "startEpochMs": 1795003762157.0,
+    "endEpochMs": 1795003762157.0,
+    "signalsSent": [],
+    "error": null
+  },
+  "parent": {
+    "exit_code": 0,
+    "elapsed_seconds": 1.6846975770313293,
+    "child_exit_code": 0,
+    "child_exit_signal": null,
+    "child_reaped": true,
+    "owned_root_removed": true,
+    "operationError": null,
+    "cleanupErrors": []
+  },
+  "whole_parent_accepted": false,
+  "epic_complete": false
+}
