@@ -1,0 +1,192 @@
+{
+  "task": "M0.38.r02",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "operation": {
+    "id": "server.info",
+    "method": "GET",
+    "path": "/api/info"
+  },
+  "identitySchema": {
+    "version": "string",
+    "pid": "nonnegative integer",
+    "urls": "string[]",
+    "paths": {
+      "tmp": "string"
+    }
+  },
+  "requestValidation": {
+    "pathParameters": [],
+    "queryFields": [],
+    "payload": null,
+    "defaults": [],
+    "disposition": "no-operation-input-schema"
+  },
+  "inheritedSchemaError": {
+    "status": 400,
+    "tag": "InvalidRequestError",
+    "requiredFields": [
+      "message"
+    ],
+    "optionalFields": [
+      "kind",
+      "field"
+    ],
+    "operationSpecificWitness": null
+  },
+  "cases": {
+    "HV.READY": {
+      "id": "HV.READY",
+      "classification": "K",
+      "context": "ready-application-dispatch",
+      "status": 200,
+      "bodySchema": "ServerInfo",
+      "readinessRetryAfter": null,
+      "observed": false,
+      "authorityRefs": [
+        {
+          "path": "packages/protocol/src/groups/server.ts",
+          "sha256": "3f0a3318066cadfd2e0d43d5b93828a85f09c33fac9463ca6824e9dbdbf81fb7",
+          "pointer": "#ServerInfo"
+        },
+        {
+          "path": "packages/server/src/handlers/server.ts",
+          "sha256": "c8f1815f5387a4c504fe01036851bd3bef6e47065bef058bfa005de0ac4125a2",
+          "pointer": "#server.info"
+        }
+      ]
+    },
+    "HV.STARTING": {
+      "id": "HV.STARTING",
+      "classification": "K",
+      "context": "managed-readiness-starting",
+      "status": 503,
+      "bodySchema": "ServerInfo",
+      "readinessRetryAfter": "1",
+      "observed": false,
+      "authorityRefs": [
+        {
+          "path": "packages/protocol/src/groups/server.ts",
+          "sha256": "3f0a3318066cadfd2e0d43d5b93828a85f09c33fac9463ca6824e9dbdbf81fb7",
+          "pointer": "#ServerInfo"
+        },
+        {
+          "path": "packages/server/src/process.ts",
+          "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+          "pointer": "#dispatch"
+        },
+        {
+          "path": "packages/server/src/process.ts",
+          "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+          "pointer": "#infoResponse"
+        },
+        {
+          "path": "packages/server/src/service-status.ts",
+          "sha256": "8af6c5d8bbb5eb6d5f1db371c50b6d3cbf211cec637828cdcaa8ffb441e203da",
+          "pointer": "#State"
+        }
+      ]
+    },
+    "HV.FAILED": {
+      "id": "HV.FAILED",
+      "classification": "K",
+      "context": "managed-readiness-failed",
+      "status": 500,
+      "bodySchema": "ServerInfo",
+      "readinessRetryAfter": null,
+      "observed": false,
+      "authorityRefs": [
+        {
+          "path": "packages/protocol/src/groups/server.ts",
+          "sha256": "3f0a3318066cadfd2e0d43d5b93828a85f09c33fac9463ca6824e9dbdbf81fb7",
+          "pointer": "#ServerInfo"
+        },
+        {
+          "path": "packages/server/src/process.ts",
+          "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+          "pointer": "#dispatch"
+        },
+        {
+          "path": "packages/server/src/process.ts",
+          "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+          "pointer": "#infoResponse"
+        },
+        {
+          "path": "packages/server/src/service-status.ts",
+          "sha256": "8af6c5d8bbb5eb6d5f1db371c50b6d3cbf211cec637828cdcaa8ffb441e203da",
+          "pointer": "#State"
+        }
+      ]
+    },
+    "HV.STOPPING": {
+      "id": "HV.STOPPING",
+      "classification": "K",
+      "context": "managed-readiness-stopping",
+      "status": 503,
+      "bodySchema": "ServerInfo",
+      "readinessRetryAfter": "1",
+      "observed": false,
+      "authorityRefs": [
+        {
+          "path": "packages/protocol/src/groups/server.ts",
+          "sha256": "3f0a3318066cadfd2e0d43d5b93828a85f09c33fac9463ca6824e9dbdbf81fb7",
+          "pointer": "#ServerInfo"
+        },
+        {
+          "path": "packages/server/src/process.ts",
+          "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+          "pointer": "#dispatch"
+        },
+        {
+          "path": "packages/server/src/process.ts",
+          "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+          "pointer": "#infoResponse"
+        },
+        {
+          "path": "packages/server/src/service-status.ts",
+          "sha256": "8af6c5d8bbb5eb6d5f1db371c50b6d3cbf211cec637828cdcaa8ffb441e203da",
+          "pointer": "#State"
+        }
+      ]
+    },
+    "HV.READY_WITHOUT_APP": {
+      "id": "HV.READY_WITHOUT_APP",
+      "classification": "K",
+      "context": "managed-readiness-ready-without-application",
+      "status": 200,
+      "bodySchema": "ServerInfo",
+      "readinessRetryAfter": null,
+      "observed": false,
+      "authorityRefs": [
+        {
+          "path": "packages/protocol/src/groups/server.ts",
+          "sha256": "3f0a3318066cadfd2e0d43d5b93828a85f09c33fac9463ca6824e9dbdbf81fb7",
+          "pointer": "#ServerInfo"
+        },
+        {
+          "path": "packages/server/src/process.ts",
+          "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+          "pointer": "#dispatch"
+        },
+        {
+          "path": "packages/server/src/process.ts",
+          "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+          "pointer": "#infoResponse"
+        },
+        {
+          "path": "packages/server/src/service-status.ts",
+          "sha256": "8af6c5d8bbb5eb6d5f1db371c50b6d3cbf211cec637828cdcaa8ffb441e203da",
+          "pointer": "#State"
+        }
+      ]
+    }
+  },
+  "versionSources": {
+    "readyApplicationFallback": "unknown",
+    "managedReadiness": "supplied version"
+  },
+  "reusedSuccess": {
+    "path": "specs/evidence/rust-m0r1-http-success-witness/public-observation1.json",
+    "sha256": "dbbe181d26d887564514730a653f34253861d6763dc0bc1c27465900fb6a0a86",
+    "pointer": ""
+  }
+}
