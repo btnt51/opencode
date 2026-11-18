@@ -1,0 +1,5 @@
+# Alibaba/Qwen metadata reference
+
+The pinned bundled catalog contains 51 Qwen models and five other Alibaba models. This reference records the normalized Qwen metadata as source facts: identity, capabilities, release timestamps, limits, compatibility, ordered cost tiers and reasoning variants. Models inherit the Alibaba native package; absent model package/settings/headers/body/input-limit fields remain absent. Only two selected models carry reasoning-content compatibility. Four models have additional cost tiers.
+
+CG5 and AV5 retain their accepted registration, environment/reload and definition/availability observations. They do not establish literal serialized values for these 51 models, current cloud access or model execution. Selection/unknown-model behavior, wire behavior, remote freshness, platform support and performance remain separately owned. No new Original/runtime; whole M0.32/Epic and parent counts unchanged. Accepted on attempt2 after independent source verification, public QA, checks and review2 CLEAR.

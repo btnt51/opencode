@@ -1,0 +1,3309 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.32.r05",
+  "story_id": "1-008",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependency": {
+    "task": "M0.32.r04",
+    "path": "specs/rust-m0r4-removal-qualification.json",
+    "sha256": "72d248acc704e8827cb42794e51a10f9ce635d463383906e66a23145eca4bc8a",
+    "pointer": "",
+    "accepted": true
+  },
+  "sourceGate": {
+    "requirementTask": "M0.32.r01",
+    "task": "M0.32.r01.config-profile-reconciliation",
+    "path": "specs/rust-m0r2-config-profile-reconciliation-qualification.json",
+    "sha256": "129c8ee2226f9c681a045b462835541446e0e8867da8a0721215441f44379555",
+    "pointer": "",
+    "accepted": true,
+    "scope": "Accepted Config/default/precedence source baseline only."
+  },
+  "provider": {
+    "id": "alibaba",
+    "name": "Alibaba",
+    "environment": [
+      "DASHSCOPE_API_KEY"
+    ],
+    "baseURL": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "nativePackage": "@opencode/ai/providers/alibaba/chat"
+  },
+  "family": "qwen",
+  "modelIDs": [
+    "qwen-flash",
+    "qwen3.7-max",
+    "qwen2-5-32b-instruct",
+    "qwq-plus",
+    "qwen2-5-vl-72b-instruct",
+    "qwen3-vl-plus",
+    "qwen3.5-27b",
+    "qwen-max",
+    "qwen3-next-80b-a3b-thinking",
+    "qwen3.8-max",
+    "qwen-plus-character-ja",
+    "qwen3.5-plus",
+    "qwen3-livetranslate-flash-realtime",
+    "qwen2-5-72b-instruct",
+    "qwen3-32b",
+    "qwen-plus",
+    "qwen3-max",
+    "qwen-omni-turbo-realtime",
+    "qwen3-coder-480b-a35b-instruct",
+    "qwen-turbo",
+    "qwen3-coder-30b-a3b-instruct",
+    "qwen2-5-7b-instruct",
+    "qwen3-omni-flash",
+    "qwen-vl-max",
+    "qwen3-235b-a22b",
+    "qwen3-vl-30b-a3b",
+    "qwen3.5-122b-a10b",
+    "qwen3.6-35b-a3b",
+    "qwen3-next-80b-a3b-instruct",
+    "qwen-vl-plus",
+    "qwen3-coder-flash",
+    "qwen2-5-omni-7b",
+    "qwen-mt-plus",
+    "qwen3-vl-235b-a22b",
+    "qwen3-coder-plus",
+    "qwen2-5-14b-instruct",
+    "qwen3.8-flash",
+    "qwen2-5-vl-7b-instruct",
+    "qwen3.5-35b-a3b",
+    "qwen3.6-max-preview",
+    "qwen-mt-turbo",
+    "qwen3.5-397b-a17b",
+    "qwen3-8b",
+    "qwen-omni-turbo",
+    "qwen3-omni-flash-realtime",
+    "qwen3-asr-flash",
+    "qwen3.6-27b",
+    "qwen3.6-plus",
+    "qwen3-14b",
+    "qwen3.7-plus",
+    "qwen-vl-ocr"
+  ],
+  "models": [
+    {
+      "id": "qwen-flash",
+      "metadata": {
+        "id": "qwen-flash",
+        "modelID": "qwen-flash",
+        "providerID": "alibaba",
+        "name": "Qwen Flash",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 16384
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32767
+            }
+          }
+        ],
+        "time": {
+          "released": 1753660800000
+        },
+        "cost": [
+          {
+            "input": 0.05,
+            "output": 0.4,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 1000000,
+          "output": 32768
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3.7-max",
+      "metadata": {
+        "id": "qwen3.7-max",
+        "modelID": "qwen3.7-max",
+        "providerID": "alibaba",
+        "name": "Qwen3.7 Max",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32768
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 65535
+            }
+          }
+        ],
+        "time": {
+          "released": 1779321600000
+        },
+        "cost": [
+          {
+            "input": 2.5,
+            "output": 7.5,
+            "cache": {
+              "read": 0.5,
+              "write": 3.125
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 1000000,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen2-5-32b-instruct",
+      "metadata": {
+        "id": "qwen2-5-32b-instruct",
+        "modelID": "qwen2-5-32b-instruct",
+        "providerID": "alibaba",
+        "name": "Qwen2.5 32B Instruct",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1725148800000
+        },
+        "cost": [
+          {
+            "input": 0.7,
+            "output": 2.8,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwq-plus",
+      "metadata": {
+        "id": "qwq-plus",
+        "modelID": "qwq-plus",
+        "providerID": "alibaba",
+        "name": "QwQ Plus",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1741132800000
+        },
+        "cost": [
+          {
+            "input": 0.8,
+            "output": 2.4,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen2-5-vl-72b-instruct",
+      "metadata": {
+        "id": "qwen2-5-vl-72b-instruct",
+        "modelID": "qwen2-5-vl-72b-instruct",
+        "providerID": "alibaba",
+        "name": "Qwen2.5-VL 72B Instruct",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1725148800000
+        },
+        "cost": [
+          {
+            "input": 2.8,
+            "output": 8.4,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-vl-plus",
+      "metadata": {
+        "id": "qwen3-vl-plus",
+        "modelID": "qwen3-vl-plus",
+        "providerID": "alibaba",
+        "name": "Qwen3-VL Plus",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 16384
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32767
+            }
+          }
+        ],
+        "time": {
+          "released": 1758585600000
+        },
+        "cost": [
+          {
+            "input": 0.2,
+            "output": 1.6,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 262144,
+          "output": 32768
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3.5-27b",
+      "metadata": {
+        "id": "qwen3.5-27b",
+        "modelID": "qwen3.5-27b",
+        "providerID": "alibaba",
+        "name": "Qwen3.5 27B",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32768
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 65535
+            }
+          }
+        ],
+        "time": {
+          "released": 1771804800000
+        },
+        "cost": [
+          {
+            "input": 0.3,
+            "output": 2.4,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 262144,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen-max",
+      "metadata": {
+        "id": "qwen-max",
+        "modelID": "qwen-max",
+        "providerID": "alibaba",
+        "name": "Qwen Max",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1712102400000
+        },
+        "cost": [
+          {
+            "input": 1.6,
+            "output": 6.4,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 32768,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-next-80b-a3b-thinking",
+      "metadata": {
+        "id": "qwen3-next-80b-a3b-thinking",
+        "modelID": "qwen3-next-80b-a3b-thinking",
+        "providerID": "alibaba",
+        "name": "Qwen3-Next 80B-A3B (Thinking)",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 16384
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32767
+            }
+          }
+        ],
+        "time": {
+          "released": 1756684800000
+        },
+        "cost": [
+          {
+            "input": 0.5,
+            "output": 6,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 32768
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3.8-max",
+      "metadata": {
+        "id": "qwen3.8-max",
+        "modelID": "qwen3.8-max",
+        "providerID": "alibaba",
+        "name": "Qwen3.8 Max",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "low",
+            "settings": {
+              "enableThinking": true,
+              "reasoningEffort": "low"
+            }
+          },
+          {
+            "id": "medium",
+            "settings": {
+              "enableThinking": true,
+              "reasoningEffort": "medium"
+            }
+          },
+          {
+            "id": "xhigh",
+            "settings": {
+              "enableThinking": true,
+              "reasoningEffort": "xhigh"
+            }
+          }
+        ],
+        "time": {
+          "released": 1785715200000
+        },
+        "cost": [
+          {
+            "input": 2,
+            "output": 6,
+            "cache": {
+              "read": 0.25,
+              "write": 2.5
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 1000000,
+          "output": 131072
+        },
+        "compatibility": {
+          "reasoningField": "reasoning_content"
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen-plus-character-ja",
+      "metadata": {
+        "id": "qwen-plus-character-ja",
+        "modelID": "qwen-plus-character-ja",
+        "providerID": "alibaba",
+        "name": "Qwen Plus Character (Japanese)",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1704067200000
+        },
+        "cost": [
+          {
+            "input": 0.5,
+            "output": 1.4,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 8192,
+          "output": 512
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3.5-plus",
+      "metadata": {
+        "id": "qwen3.5-plus",
+        "modelID": "qwen3.5-plus",
+        "providerID": "alibaba",
+        "name": "Qwen3.5 Plus",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32768
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 65535
+            }
+          }
+        ],
+        "time": {
+          "released": 1771200000000
+        },
+        "cost": [
+          {
+            "input": 0.4,
+            "output": 2.4,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 1000000,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-livetranslate-flash-realtime",
+      "metadata": {
+        "id": "qwen3-livetranslate-flash-realtime",
+        "modelID": "qwen3-livetranslate-flash-realtime",
+        "providerID": "alibaba",
+        "name": "Qwen3-LiveTranslate Flash Realtime",
+        "family": "qwen",
+        "capabilities": {
+          "tools": false,
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1758499200000
+        },
+        "cost": [
+          {
+            "input": 10,
+            "output": 10,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 53248,
+          "output": 4096
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen2-5-72b-instruct",
+      "metadata": {
+        "id": "qwen2-5-72b-instruct",
+        "modelID": "qwen2-5-72b-instruct",
+        "providerID": "alibaba",
+        "name": "Qwen2.5 72B Instruct",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1725148800000
+        },
+        "cost": [
+          {
+            "input": 1.4,
+            "output": 5.6,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-32b",
+      "metadata": {
+        "id": "qwen3-32b",
+        "modelID": "qwen3-32b",
+        "providerID": "alibaba",
+        "name": "Qwen3 32B",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 8192
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 16383
+            }
+          }
+        ],
+        "time": {
+          "released": 1743465600000
+        },
+        "cost": [
+          {
+            "input": 0.7,
+            "output": 2.8,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 16384
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen-plus",
+      "metadata": {
+        "id": "qwen-plus",
+        "modelID": "qwen-plus",
+        "providerID": "alibaba",
+        "name": "Qwen Plus",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 16384
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32767
+            }
+          }
+        ],
+        "time": {
+          "released": 1706140800000
+        },
+        "cost": [
+          {
+            "input": 0.4,
+            "output": 1.2,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 1000000,
+          "output": 32768
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-max",
+      "metadata": {
+        "id": "qwen3-max",
+        "modelID": "qwen3-max",
+        "providerID": "alibaba",
+        "name": "Qwen3 Max",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1758585600000
+        },
+        "cost": [
+          {
+            "input": 1.2,
+            "output": 6,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 262144,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen-omni-turbo-realtime",
+      "metadata": {
+        "id": "qwen-omni-turbo-realtime",
+        "modelID": "qwen-omni-turbo-realtime",
+        "providerID": "alibaba",
+        "name": "Qwen-Omni Turbo Realtime",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1746662400000
+        },
+        "cost": [
+          {
+            "input": 0.27,
+            "output": 1.07,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 32768,
+          "output": 2048
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-coder-480b-a35b-instruct",
+      "metadata": {
+        "id": "qwen3-coder-480b-a35b-instruct",
+        "modelID": "qwen3-coder-480b-a35b-instruct",
+        "providerID": "alibaba",
+        "name": "Qwen3-Coder 480B-A35B Instruct",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1743465600000
+        },
+        "cost": [
+          {
+            "input": 1.5,
+            "output": 7.5,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          },
+          {
+            "tier": {
+              "type": "context",
+              "size": 32000
+            },
+            "input": 2.7,
+            "output": 13.5,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          },
+          {
+            "tier": {
+              "type": "context",
+              "size": 128000
+            },
+            "input": 4.5,
+            "output": 22.5,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 262144,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen-turbo",
+      "metadata": {
+        "id": "qwen-turbo",
+        "modelID": "qwen-turbo",
+        "providerID": "alibaba",
+        "name": "Qwen Turbo",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 8192
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 16383
+            }
+          }
+        ],
+        "time": {
+          "released": 1730419200000
+        },
+        "cost": [
+          {
+            "input": 0.05,
+            "output": 0.2,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 1000000,
+          "output": 16384
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-coder-30b-a3b-instruct",
+      "metadata": {
+        "id": "qwen3-coder-30b-a3b-instruct",
+        "modelID": "qwen3-coder-30b-a3b-instruct",
+        "providerID": "alibaba",
+        "name": "Qwen3-Coder 30B-A3B Instruct",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1743465600000
+        },
+        "cost": [
+          {
+            "input": 0.45,
+            "output": 2.25,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          },
+          {
+            "tier": {
+              "type": "context",
+              "size": 32000
+            },
+            "input": 0.75,
+            "output": 3.75,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          },
+          {
+            "tier": {
+              "type": "context",
+              "size": 128000
+            },
+            "input": 1.2,
+            "output": 6,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 262144,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen2-5-7b-instruct",
+      "metadata": {
+        "id": "qwen2-5-7b-instruct",
+        "modelID": "qwen2-5-7b-instruct",
+        "providerID": "alibaba",
+        "name": "Qwen2.5 7B Instruct",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1725148800000
+        },
+        "cost": [
+          {
+            "input": 0.175,
+            "output": 0.7,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-omni-flash",
+      "metadata": {
+        "id": "qwen3-omni-flash",
+        "modelID": "qwen3-omni-flash",
+        "providerID": "alibaba",
+        "name": "Qwen3-Omni Flash",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "thinking",
+            "settings": {
+              "enableThinking": true
+            }
+          }
+        ],
+        "time": {
+          "released": 1757894400000
+        },
+        "cost": [
+          {
+            "input": 0.43,
+            "output": 1.66,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 65536,
+          "output": 16384
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen-vl-max",
+      "metadata": {
+        "id": "qwen-vl-max",
+        "modelID": "qwen-vl-max",
+        "providerID": "alibaba",
+        "name": "Qwen-VL Max",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1712534400000
+        },
+        "cost": [
+          {
+            "input": 0.8,
+            "output": 3.2,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-235b-a22b",
+      "metadata": {
+        "id": "qwen3-235b-a22b",
+        "modelID": "qwen3-235b-a22b",
+        "providerID": "alibaba",
+        "name": "Qwen3 235B-A22B",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 8192
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 16383
+            }
+          }
+        ],
+        "time": {
+          "released": 1743465600000
+        },
+        "cost": [
+          {
+            "input": 0.7,
+            "output": 2.8,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 16384
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-vl-30b-a3b",
+      "metadata": {
+        "id": "qwen3-vl-30b-a3b",
+        "modelID": "qwen3-vl-30b-a3b",
+        "providerID": "alibaba",
+        "name": "Qwen3-VL 30B-A3B",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 16384
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32767
+            }
+          }
+        ],
+        "time": {
+          "released": 1743465600000
+        },
+        "cost": [
+          {
+            "input": 0.2,
+            "output": 0.8,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 32768
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3.5-122b-a10b",
+      "metadata": {
+        "id": "qwen3.5-122b-a10b",
+        "modelID": "qwen3.5-122b-a10b",
+        "providerID": "alibaba",
+        "name": "Qwen3.5 122B-A10B",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32768
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 65535
+            }
+          }
+        ],
+        "time": {
+          "released": 1771804800000
+        },
+        "cost": [
+          {
+            "input": 0.4,
+            "output": 3.2,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 262144,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3.6-35b-a3b",
+      "metadata": {
+        "id": "qwen3.6-35b-a3b",
+        "modelID": "qwen3.6-35b-a3b",
+        "providerID": "alibaba",
+        "name": "Qwen3.6 35B-A3B",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32768
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 65535
+            }
+          }
+        ],
+        "time": {
+          "released": 1776384000000
+        },
+        "cost": [
+          {
+            "input": 0.248,
+            "output": 1.485,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 262144,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-next-80b-a3b-instruct",
+      "metadata": {
+        "id": "qwen3-next-80b-a3b-instruct",
+        "modelID": "qwen3-next-80b-a3b-instruct",
+        "providerID": "alibaba",
+        "name": "Qwen3-Next 80B-A3B Instruct",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1756684800000
+        },
+        "cost": [
+          {
+            "input": 0.5,
+            "output": 2,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 32768
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen-vl-plus",
+      "metadata": {
+        "id": "qwen-vl-plus",
+        "modelID": "qwen-vl-plus",
+        "providerID": "alibaba",
+        "name": "Qwen-VL Plus",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1706140800000
+        },
+        "cost": [
+          {
+            "input": 0.21,
+            "output": 0.63,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-coder-flash",
+      "metadata": {
+        "id": "qwen3-coder-flash",
+        "modelID": "qwen3-coder-flash",
+        "providerID": "alibaba",
+        "name": "Qwen3 Coder Flash",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1753660800000
+        },
+        "cost": [
+          {
+            "input": 0.3,
+            "output": 1.5,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 1000000,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen2-5-omni-7b",
+      "metadata": {
+        "id": "qwen2-5-omni-7b",
+        "modelID": "qwen2-5-omni-7b",
+        "providerID": "alibaba",
+        "name": "Qwen2.5-Omni 7B",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1733011200000
+        },
+        "cost": [
+          {
+            "input": 0.1,
+            "output": 0.4,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 32768,
+          "output": 2048
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen-mt-plus",
+      "metadata": {
+        "id": "qwen-mt-plus",
+        "modelID": "qwen-mt-plus",
+        "providerID": "alibaba",
+        "name": "Qwen-MT Plus",
+        "family": "qwen",
+        "capabilities": {
+          "tools": false,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1735689600000
+        },
+        "cost": [
+          {
+            "input": 2.46,
+            "output": 7.37,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 16384,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-vl-235b-a22b",
+      "metadata": {
+        "id": "qwen3-vl-235b-a22b",
+        "modelID": "qwen3-vl-235b-a22b",
+        "providerID": "alibaba",
+        "name": "Qwen3-VL 235B-A22B",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 16384
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32767
+            }
+          }
+        ],
+        "time": {
+          "released": 1743465600000
+        },
+        "cost": [
+          {
+            "input": 0.7,
+            "output": 2.8,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 32768
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-coder-plus",
+      "metadata": {
+        "id": "qwen3-coder-plus",
+        "modelID": "qwen3-coder-plus",
+        "providerID": "alibaba",
+        "name": "Qwen3 Coder Plus",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1753228800000
+        },
+        "cost": [
+          {
+            "input": 1,
+            "output": 5,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 1048576,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen2-5-14b-instruct",
+      "metadata": {
+        "id": "qwen2-5-14b-instruct",
+        "modelID": "qwen2-5-14b-instruct",
+        "providerID": "alibaba",
+        "name": "Qwen2.5 14B Instruct",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1725148800000
+        },
+        "cost": [
+          {
+            "input": 0.35,
+            "output": 1.4,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3.8-flash",
+      "metadata": {
+        "id": "qwen3.8-flash",
+        "modelID": "qwen3.8-flash",
+        "providerID": "alibaba",
+        "name": "Qwen3.8 Flash",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "low",
+            "settings": {
+              "enableThinking": true,
+              "reasoningEffort": "low"
+            }
+          },
+          {
+            "id": "medium",
+            "settings": {
+              "enableThinking": true,
+              "reasoningEffort": "medium"
+            }
+          },
+          {
+            "id": "xhigh",
+            "settings": {
+              "enableThinking": true,
+              "reasoningEffort": "xhigh"
+            }
+          }
+        ],
+        "time": {
+          "released": 1787702400000
+        },
+        "cost": [
+          {
+            "input": 0.15,
+            "output": 0.47,
+            "cache": {
+              "read": 0.016,
+              "write": 0.2
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 1000000,
+          "output": 131072
+        },
+        "compatibility": {
+          "reasoningField": "reasoning_content"
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen2-5-vl-7b-instruct",
+      "metadata": {
+        "id": "qwen2-5-vl-7b-instruct",
+        "modelID": "qwen2-5-vl-7b-instruct",
+        "providerID": "alibaba",
+        "name": "Qwen2.5-VL 7B Instruct",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1725148800000
+        },
+        "cost": [
+          {
+            "input": 0.35,
+            "output": 1.05,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3.5-35b-a3b",
+      "metadata": {
+        "id": "qwen3.5-35b-a3b",
+        "modelID": "qwen3.5-35b-a3b",
+        "providerID": "alibaba",
+        "name": "Qwen3.5 35B-A3B",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32768
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 65535
+            }
+          }
+        ],
+        "time": {
+          "released": 1771804800000
+        },
+        "cost": [
+          {
+            "input": 0.25,
+            "output": 2,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 262144,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3.6-max-preview",
+      "metadata": {
+        "id": "qwen3.6-max-preview",
+        "modelID": "qwen3.6-max-preview",
+        "providerID": "alibaba",
+        "name": "Qwen3.6 Max Preview",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32768
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 65535
+            }
+          }
+        ],
+        "time": {
+          "released": 1776643200000
+        },
+        "cost": [
+          {
+            "input": 1.3,
+            "output": 7.8,
+            "cache": {
+              "read": 0.13,
+              "write": 1.625
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 262144,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen-mt-turbo",
+      "metadata": {
+        "id": "qwen-mt-turbo",
+        "modelID": "qwen-mt-turbo",
+        "providerID": "alibaba",
+        "name": "Qwen-MT Turbo",
+        "family": "qwen",
+        "capabilities": {
+          "tools": false,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1735689600000
+        },
+        "cost": [
+          {
+            "input": 0.16,
+            "output": 0.49,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 16384,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3.5-397b-a17b",
+      "metadata": {
+        "id": "qwen3.5-397b-a17b",
+        "modelID": "qwen3.5-397b-a17b",
+        "providerID": "alibaba",
+        "name": "Qwen3.5 397B-A17B",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32768
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 65535
+            }
+          }
+        ],
+        "time": {
+          "released": 1771113600000
+        },
+        "cost": [
+          {
+            "input": 0.6,
+            "output": 3.6,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 262144,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-8b",
+      "metadata": {
+        "id": "qwen3-8b",
+        "modelID": "qwen3-8b",
+        "providerID": "alibaba",
+        "name": "Qwen3 8B",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 4096
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 8191
+            }
+          }
+        ],
+        "time": {
+          "released": 1743465600000
+        },
+        "cost": [
+          {
+            "input": 0.18,
+            "output": 0.7,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen-omni-turbo",
+      "metadata": {
+        "id": "qwen-omni-turbo",
+        "modelID": "qwen-omni-turbo",
+        "providerID": "alibaba",
+        "name": "Qwen-Omni Turbo",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1737244800000
+        },
+        "cost": [
+          {
+            "input": 0.07,
+            "output": 0.27,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 32768,
+          "output": 2048
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-omni-flash-realtime",
+      "metadata": {
+        "id": "qwen3-omni-flash-realtime",
+        "modelID": "qwen3-omni-flash-realtime",
+        "providerID": "alibaba",
+        "name": "Qwen3-Omni Flash Realtime",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "audio",
+            "video"
+          ],
+          "output": [
+            "text",
+            "audio"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1757894400000
+        },
+        "cost": [
+          {
+            "input": 0.52,
+            "output": 1.99,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 65536,
+          "output": 16384
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-asr-flash",
+      "metadata": {
+        "id": "qwen3-asr-flash",
+        "modelID": "qwen3-asr-flash",
+        "providerID": "alibaba",
+        "name": "Qwen3-ASR Flash",
+        "family": "qwen",
+        "capabilities": {
+          "tools": false,
+          "input": [
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1757289600000
+        },
+        "cost": [
+          {
+            "input": 0.035,
+            "output": 0.035,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 53248,
+          "output": 4096
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3.6-27b",
+      "metadata": {
+        "id": "qwen3.6-27b",
+        "modelID": "qwen3.6-27b",
+        "providerID": "alibaba",
+        "name": "Qwen3.6 27B",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32768
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 65535
+            }
+          }
+        ],
+        "time": {
+          "released": 1776816000000
+        },
+        "cost": [
+          {
+            "input": 0.6,
+            "output": 3.6,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 262144,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3.6-plus",
+      "metadata": {
+        "id": "qwen3.6-plus",
+        "modelID": "qwen3.6-plus",
+        "providerID": "alibaba",
+        "name": "Qwen3.6 Plus",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32768
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 65535
+            }
+          }
+        ],
+        "time": {
+          "released": 1775088000000
+        },
+        "cost": [
+          {
+            "input": 0.5,
+            "output": 3,
+            "cache": {
+              "read": 0.05,
+              "write": 0.625
+            }
+          },
+          {
+            "tier": {
+              "type": "context",
+              "size": 256000
+            },
+            "input": 2,
+            "output": 6,
+            "cache": {
+              "read": 0.2,
+              "write": 2.5
+            }
+          },
+          {
+            "tier": {
+              "type": "context",
+              "size": 200000
+            },
+            "input": 2,
+            "output": 6,
+            "cache": {
+              "read": 0.2,
+              "write": 2.5
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 1000000,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3-14b",
+      "metadata": {
+        "id": "qwen3-14b",
+        "modelID": "qwen3-14b",
+        "providerID": "alibaba",
+        "name": "Qwen3 14B",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 4096
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 8191
+            }
+          }
+        ],
+        "time": {
+          "released": 1743465600000
+        },
+        "cost": [
+          {
+            "input": 0.35,
+            "output": 1.4,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 131072,
+          "output": 8192
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen3.7-plus",
+      "metadata": {
+        "id": "qwen3.7-plus",
+        "modelID": "qwen3.7-plus",
+        "providerID": "alibaba",
+        "name": "Qwen3.7 Plus",
+        "family": "qwen",
+        "capabilities": {
+          "tools": true,
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [
+          {
+            "id": "none",
+            "settings": {
+              "enableThinking": false
+            }
+          },
+          {
+            "id": "high",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 32768
+            }
+          },
+          {
+            "id": "max",
+            "settings": {
+              "enableThinking": true,
+              "thinkingBudget": 65535
+            }
+          }
+        ],
+        "time": {
+          "released": 1780358400000
+        },
+        "cost": [
+          {
+            "input": 0.5,
+            "output": 3,
+            "cache": {
+              "read": 0.05,
+              "write": 0.625
+            }
+          },
+          {
+            "tier": {
+              "type": "context",
+              "size": 256000
+            },
+            "input": 2,
+            "output": 6,
+            "cache": {
+              "read": 0.2,
+              "write": 2.5
+            }
+          },
+          {
+            "tier": {
+              "type": "context",
+              "size": 200000
+            },
+            "input": 2,
+            "output": 6,
+            "cache": {
+              "read": 0.2,
+              "write": 2.5
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 1000000,
+          "output": 65536
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    },
+    {
+      "id": "qwen-vl-ocr",
+      "metadata": {
+        "id": "qwen-vl-ocr",
+        "modelID": "qwen-vl-ocr",
+        "providerID": "alibaba",
+        "name": "Qwen-VL OCR",
+        "family": "qwen",
+        "capabilities": {
+          "tools": false,
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "variants": [],
+        "time": {
+          "released": 1730073600000
+        },
+        "cost": [
+          {
+            "input": 0.72,
+            "output": 0.72,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          }
+        ],
+        "status": "active",
+        "enabled": true,
+        "limit": {
+          "context": 34096,
+          "output": 4096
+        }
+      },
+      "claimIDs": [
+        "K:MODEL_FIELDS",
+        "K:COSTS",
+        "K:VARIANTS",
+        "K:FILTERING"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "K:PROVIDER",
+      "kind": "K",
+      "scope": "Alibaba provider catalog declaration and native package translation; no availability assertion.",
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r5-alibaba-qwen/source-proof1.json",
+          "sha256": "c88e6f376b563fb1b7bdb4df6e1ed2cf2176720991156180126702dae5f49467",
+          "pointer": "/mapping/package"
+        }
+      ]
+    },
+    {
+      "id": "K:MODEL_FIELDS",
+      "kind": "K",
+      "scope": "51 normalized identity/capability/time/status/limit fields and absent inherited optional fields.",
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r5-alibaba-qwen/source-proof1.json",
+          "sha256": "c88e6f376b563fb1b7bdb4df6e1ed2cf2176720991156180126702dae5f49467",
+          "pointer": "/mapping/modelFields"
+        }
+      ]
+    },
+    {
+      "id": "K:COSTS",
+      "kind": "K",
+      "scope": "Ordered base and declared tiers; missing cache amounts default zero; source-only audio/reasoning costs excluded by normalization.",
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r5-alibaba-qwen/source-proof1.json",
+          "sha256": "c88e6f376b563fb1b7bdb4df6e1ed2cf2176720991156180126702dae5f49467",
+          "pointer": "/mapping/cost"
+        }
+      ]
+    },
+    {
+      "id": "K:VARIANTS",
+      "kind": "K",
+      "scope": "Ordered Alibaba reasoning variants; source supports and first-ID deduplication, not model execution.",
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r5-alibaba-qwen/source-proof1.json",
+          "sha256": "c88e6f376b563fb1b7bdb4df6e1ed2cf2176720991156180126702dae5f49467",
+          "pointer": "/mapping/variants"
+        }
+      ]
+    },
+    {
+      "id": "K:FILTERING",
+      "kind": "K",
+      "scope": "Exact selected family and source filters; no deprecated or mode-expanded selected entries.",
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r5-alibaba-qwen/source-proof1.json",
+          "sha256": "c88e6f376b563fb1b7bdb4df6e1ed2cf2176720991156180126702dae5f49467",
+          "pointer": "/mapping/filter"
+        }
+      ]
+    },
+    {
+      "id": "N:CG5",
+      "kind": "N",
+      "scope": "Accepted catalog registration, provider naming/environment overrides and reload only. No literal normalized model values, availability or model calls.",
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r5-alibaba-qwen/accepted-authorities1.json",
+          "sha256": "27bef9153d1efcff17a722fe89980be0b96d6c51d6b6f7708de9766f23aff806",
+          "pointer": "/authorities/0"
+        }
+      ]
+    },
+    {
+      "id": "N:AV5",
+      "kind": "N",
+      "scope": "Accepted server provider definition/availability after activation barrier only. Reused component3 stays distinct; not model metadata, cloud credentials or model calls.",
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r5-alibaba-qwen/accepted-authorities1.json",
+          "sha256": "27bef9153d1efcff17a722fe89980be0b96d6c51d6b6f7708de9766f23aff806",
+          "pointer": "/authorities/1"
+        }
+      ]
+    }
+  ],
+  "acceptedReuse": [
+    {
+      "authorityID": "CG5",
+      "qualification": {
+        "path": "specs/rust-m0r2-config-catalog-discovery-qualification.json",
+        "sha256": "0b8e54c2533284aeabe1d0faab56b75f943340db6c36ab456c8cc2e9005a6b5e",
+        "pointer": ""
+      },
+      "accepted": true,
+      "acceptedAttempt": 5,
+      "runtimeAttempt": 5,
+      "caseIDs": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "kind": "N",
+      "scope": "Accepted catalog registration, provider naming/environment overrides and reload only. No literal normalized model values, availability or model calls."
+    },
+    {
+      "authorityID": "AV5",
+      "qualification": {
+        "path": "specs/rust-m0r2-provider-activation-qualification.json",
+        "sha256": "a7c8937328dea1e44835f861f59ef629534efc03ab6e755cd636590c7abd2f0c",
+        "pointer": ""
+      },
+      "accepted": true,
+      "acceptedAttempt": 5,
+      "runtimeAttempt": 5,
+      "caseIDs": [
+        "F0",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "kind": "N",
+      "scope": "Accepted server provider definition/availability after activation barrier only. Reused component3 stays distinct; not model metadata, cloud credentials or model calls."
+    }
+  ],
+  "retainedOwners": [
+    {
+      "id": "NATIVE-BUILTINS",
+      "owner": "actual import/error/cache/lifetime M0.55/M0.56; catalog selection r05/r06"
+    },
+    {
+      "id": "NATIVE-CACHE",
+      "owner": "actual import/error/cache/lifetime M0.55/M0.56; catalog selection r05/r06"
+    },
+    {
+      "id": "NATIVE-NORMALIZE",
+      "owner": "actual import/error/cache/lifetime M0.55/M0.56; catalog selection r05/r06"
+    },
+    {
+      "id": "NATIVE-RESOLVE",
+      "owner": "actual import/error/cache/lifetime M0.55/M0.56; catalog selection r05/r06"
+    },
+    {
+      "id": "NPM-DEPENDENCIES",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "PLUGIN-DEFINITION",
+      "owner": "M0.53\u2013M0.56 plugin/instance/embedding lifecycle"
+    },
+    {
+      "id": "PLUGIN-ENTRY",
+      "owner": "M0.53\u2013M0.56 plugin/instance/embedding lifecycle"
+    },
+    {
+      "id": "PLUGIN-LOAD",
+      "owner": "M0.53\u2013M0.56 plugin/instance/embedding lifecycle"
+    },
+    {
+      "id": "PLUGIN-SOURCE",
+      "owner": "M0.53\u2013M0.56 plugin/instance/embedding lifecycle"
+    },
+    {
+      "id": "PROMISE-ADAPTER-IMPORTS",
+      "owner": "M0.53/M0.55/M0.56 plugin/embedding runtime"
+    },
+    {
+      "id": "RUNTIME-BUN",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "RUNTIME-MAPPING",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "RUNTIME-NODE",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "RUNTIME-WORKERD",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "SDK-EFFECT",
+      "owner": "M0.53/M0.55/M0.56 plugin/embedding runtime"
+    },
+    {
+      "id": "SDK-MEMORY",
+      "owner": "M0.53/M0.55/M0.56 plugin/embedding runtime"
+    },
+    {
+      "id": "SDK-PROMISE",
+      "owner": "M0.53/M0.55/M0.56 plugin/embedding runtime"
+    },
+    {
+      "id": "SOURCE-BUN",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "SOURCE-NODE",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "SOURCE-PACKAGE",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    }
+  ],
+  "retainedTaskOwners": [
+    "M0.32.r06 selection/unknown-model",
+    "wire/model execution",
+    "remote catalog freshness and cloud credential validity",
+    "platform support",
+    "performance"
+  ],
+  "counts": {
+    "M0": "30/65",
+    "parents": {
+      "accepted": 43,
+      "partial": 58,
+      "open": 92
+    },
+    "CLI_matrix": "968/1/969"
+  },
+  "roster": {
+    "path": "specs/evidence/rust-m0r5-alibaba-qwen/roster1.json",
+    "sha256": "59f6045f98b6fb3393bfca26102aa5a9918cf030a69e58bdeb81e7ffd1c01c66",
+    "pointer": ""
+  },
+  "expected": {
+    "path": "specs/evidence/rust-m0r5-alibaba-qwen/expected1.json",
+    "sha256": "65a0184a8b826f5133e6b70b160c647f93433a9ae4cd448384cd4cd8108d2c68",
+    "pointer": ""
+  },
+  "countsOwners": {
+    "path": "specs/evidence/rust-m0r5-alibaba-qwen/counts-owners1.json",
+    "sha256": "6603987b89de3325a314b0d1eb8a34019607b99fcbed32183e86656e39016d0c",
+    "pointer": ""
+  },
+  "requiredOpenGaps": [],
+  "new_Original_runs": 0,
+  "new_runtime_tests": 0,
+  "whole_M032_accepted": false,
+  "whole_epic_accepted": false,
+  "decisionState": "proposed source metadata acceptance pending independent source verification/public QA/checks/review"
+}

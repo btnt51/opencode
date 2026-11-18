@@ -1,0 +1,3 @@
+# MC01 source gate implementation supplement v1a
+
+MC01–06 unchanged. Source dependency is bounded accepted Config/default/precedence task M0.32.r01.config-profile-reconciliation accepted3, qualification specs/rust-m0r2-config-profile-reconciliation-qualification.json SHA129c8ee2226f9c681a045b462835541446e0e8867da8a0721215441f44379555. Atomicplanr01 sourceaccepted43namespaces/76paths/27boundaries; ledgeragrees. No missingparent sourcecloseout. runtime_acceptedfalse intentional; no observedcatalog/modelinference. Separately require acceptedr04 dispatch. Fieldmapping guide inprivate sourcecard; rootderiveexpected bysourcearithmetic/no execution, independent51row sourceverification beforeQA, finalreviewafterQA.
