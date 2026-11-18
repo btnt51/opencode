@@ -1,0 +1,12 @@
+# Implementation brief v1.1 — M0.35.r01 / story1-013
+
+Pin historical legacy dev source/version/entrypoints; LP01–LP06. Source history is the dependency; no Original execution is needed.
+
+- LP01: Immutable commit e51fc3232e41bfaa73e7d324f0d40112337b04a0, tree84d6f72829128f6b2f08fbd0578cd53e96acf3ce, committed2026-09-23T12:15:45+03:00. dev/origin/dev matched during discovery; mutable refs are provenance, never baseline. M1D's limited plugin pin corroborates selection without accepting M035.
+- LP02: Historical packages/opencode/package.json declares name opencode, version1.18.31, private true. Manifest version is not a tag, release, binary observation or immutable version-to-commit mapping. No local tag points at pin.
+- LP03: Preserve five exact entrypoint/export declarations from public contract: root dev, package dev, temporary TUI, executable wrapper and wildcard source exports. Source roles remain distinct.
+- LP04: Separate same-version V2 CLI from legacy. Preserve finite SDK/plugin subpath lanes. Plugin root/tool are legacy-facing, root includes V2 types, ./tui is V2-facing. No whole-package purity claim.
+- LP05: Eight primary source identities plus exactly two supporting identities, commit/blob/SHA/К and explicit claim associations. Supporting plugin root/TUI sources substantiate bounded V2-type claims. One M1D documentation identity at its distinct immutable documentation commit is limited corroboration only. Independently source-review/freeze expected1.json before source-pin1.json.
+- LP06: Reconcile exact/alias/output/budget history before reservation. Root owns specs/rust-m0r1-legacy-source-pin-*; specs/evidence/rust-m0r1-legacy-source-pin/**; specs/spec-legacy-source-pin.md and necessary trackers. Production/test/helper writes NONE. Require fresh read-only public QA, provenance/hash/link checks, formatting, canonical bun run check and final review. First required failure stops attempt.
+
+Exclude installation/network/import/execution, capture/test frameworks, behavior/API inventory, compatibility implementation, full lifecycle qualification, M035r02–r06/M054 execution. Missing source objects/histories/conflicting identities block acceptance, not speculative execution. Source evidence К differs from observed Н. Parent M035/M0/Epic remain open. Sourcecard-v1.1 contains exact identities; publiccontract-v1.1 controls metadata. Coordinator saves briefs/settings; writers do not modify them.
