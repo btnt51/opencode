@@ -1,0 +1,714 @@
+{
+  "task": "M0.35.r03",
+  "sourcePin": "e51fc3232e41bfaa73e7d324f0d40112337b04a0",
+  "counts": {
+    "leaves": 35,
+    "hooks": 21,
+    "options": 2,
+    "entrypoints": 7,
+    "tools": 5
+  },
+  "leaves": {
+    "legacy-plugin:hook:dispose": {
+      "category": "hook",
+      "publicPath": "Hooks.dispose",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "3ad4eb551fff87bffe95097766424fc06e0ed5ee1234d36ee5921e84f9ab4bfb"
+    },
+    "legacy-plugin:hook:event": {
+      "category": "hook",
+      "publicPath": "Hooks.event",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:@opencode-ai/sdk:Event",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "5048a3a94055f89e2518a650ad9c53aa2edc877c3e48413f96a04fea45b06201"
+    },
+    "legacy-plugin:hook:config": {
+      "category": "hook",
+      "publicPath": "Hooks.config",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "Config",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "ff48c7fa4ddd554f1d92c5185ba3333f3db60e3d47cc72a4e7293138d77a6f62"
+    },
+    "legacy-plugin:hook:tool": {
+      "category": "hook",
+      "publicPath": "Hooks.tool",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "ToolDefinition"
+      ],
+      "constraintIDs": [
+        "dispatch",
+        "tool"
+      ],
+      "signatureSha256": "750cdfe39606757ba98b1cbeea5285a2f74fe7c651a1ea9be793773ca3e2a498"
+    },
+    "legacy-plugin:hook:auth": {
+      "category": "hook",
+      "publicPath": "Hooks.auth",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "AuthHook"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "e8b97fa14d01d02cb22b233714caf94e656e7f118225196806ff51f89a126c64"
+    },
+    "legacy-plugin:hook:provider": {
+      "category": "hook",
+      "publicPath": "Hooks.provider",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "ProviderHook"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "05845d49d7b1472fa1b73d4f72a21b991aaec36d1cc497651368764c0496f356"
+    },
+    "legacy-plugin:hook:chat.message": {
+      "category": "hook",
+      "publicPath": "Hooks.chat.message",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:@opencode-ai/sdk:Part",
+        "external:@opencode-ai/sdk:UserMessage",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "ed243a65281578a7ef047d4d43dd02d5240b3925a5df0024822248ae54268b2b"
+    },
+    "legacy-plugin:hook:chat.params": {
+      "category": "hook",
+      "publicPath": "Hooks.chat.params",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "ProviderContext",
+        "external:@opencode-ai/sdk:Model",
+        "external:@opencode-ai/sdk:UserMessage",
+        "external:typescript/globals:Promise",
+        "external:typescript/globals:Record"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "639f40cb2cf53d096af205576141cd7875374715c4d951f45ab2670c1f4c5421"
+    },
+    "legacy-plugin:hook:chat.headers": {
+      "category": "hook",
+      "publicPath": "Hooks.chat.headers",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "ProviderContext",
+        "external:@opencode-ai/sdk:Model",
+        "external:@opencode-ai/sdk:UserMessage",
+        "external:typescript/globals:Promise",
+        "external:typescript/globals:Record"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "89769b460a4886fcbaaee7158ae9ffc68616b5cfccf395fc49c737650bafc4aa"
+    },
+    "legacy-plugin:hook:permission.ask": {
+      "category": "hook",
+      "publicPath": "Hooks.permission.ask",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:@opencode-ai/sdk:Permission",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "09f2f1d88f8657f3ca3e1603117043bc9d62ea16fd0ab5966ca396626e204aa1"
+    },
+    "legacy-plugin:hook:command.execute.before": {
+      "category": "hook",
+      "publicPath": "Hooks.command.execute.before",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:@opencode-ai/sdk:Part",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "4c9ecdd572c2a5d58e3967115fe2e95ca5f8f72dff526173cf3496b040f69376"
+    },
+    "legacy-plugin:hook:tool.execute.before": {
+      "category": "hook",
+      "publicPath": "Hooks.tool.execute.before",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch",
+        "tool"
+      ],
+      "signatureSha256": "81df2558efa2d246badab967f07c31b2efeab394ceeaaf3305319dffe4d1b6f9"
+    },
+    "legacy-plugin:hook:shell.env": {
+      "category": "hook",
+      "publicPath": "Hooks.shell.env",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:typescript/globals:Promise",
+        "external:typescript/globals:Record"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "c3eb000ebdddb1c4827507dd9bafa0186e8226c3a7196539f64ee1413a709dae"
+    },
+    "legacy-plugin:hook:tool.execute.after": {
+      "category": "hook",
+      "publicPath": "Hooks.tool.execute.after",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch",
+        "tool"
+      ],
+      "signatureSha256": "621b438613961cca12810f61ddd31b5aa7b1f4f5adb7e4877c996300fd672391"
+    },
+    "legacy-plugin:hook:experimental.chat.messages.transform": {
+      "category": "hook",
+      "publicPath": "Hooks.experimental.chat.messages.transform",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:@opencode-ai/sdk:Message",
+        "external:@opencode-ai/sdk:Part",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "b872135b4bc8371f8948b1b811a83963d4bdb1a6e102a934a8f6f464e8869ca3"
+    },
+    "legacy-plugin:hook:experimental.chat.system.transform": {
+      "category": "hook",
+      "publicPath": "Hooks.experimental.chat.system.transform",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:@opencode-ai/sdk:Model",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "0c8b09032a1cbb8ddb8ebfe4ab7317a346e62088ed72262ccc896129481aafa2"
+    },
+    "legacy-plugin:hook:experimental.provider.small_model": {
+      "category": "hook",
+      "publicPath": "Hooks.experimental.provider.small_model",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:@opencode-ai/sdk/v2:Model",
+        "external:@opencode-ai/sdk/v2:Provider",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "b604b78f296a781a570f22288ed543b318293e5b3a5bbdc7d20cf1caf3082470"
+    },
+    "legacy-plugin:hook:experimental.session.compacting": {
+      "category": "hook",
+      "publicPath": "Hooks.experimental.session.compacting",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "c54fed90251b411aa8d27c1acd3baeb03f3561393aaeb48dc7e2eb9c18eee260"
+    },
+    "legacy-plugin:hook:experimental.compaction.autocontinue": {
+      "category": "hook",
+      "publicPath": "Hooks.experimental.compaction.autocontinue",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "ProviderContext",
+        "external:@opencode-ai/sdk:Model",
+        "external:@opencode-ai/sdk:UserMessage",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "3bea796aa58437f62519ca9565853dca112070ceee0d7a1179eb32afb0b5faa3"
+    },
+    "legacy-plugin:hook:experimental.text.complete": {
+      "category": "hook",
+      "publicPath": "Hooks.experimental.text.complete",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "signatureSha256": "3e82fb8f119e752d8eb131b3452d7fdeb929a9b178d5db480045d8dc4896bb28"
+    },
+    "legacy-plugin:hook:tool.definition": {
+      "category": "hook",
+      "publicPath": "Hooks.tool.definition",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch",
+        "tool"
+      ],
+      "signatureSha256": "49debccec260340dbd8dcde89fc78645819f1658e051c0deb2ff4e63a1d5cb37"
+    },
+    "legacy-plugin:option:PluginOptions": {
+      "category": "option",
+      "publicPath": "PluginOptions",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": null,
+      "typeRefs": [
+        "external:typescript/globals:Record"
+      ],
+      "constraintIDs": [
+        "options"
+      ],
+      "signatureSha256": "2d125cf2380b3d0941c7c510ca02825174cc9a2c0d98b7d8c3105c402d087c96"
+    },
+    "legacy-plugin:option:Config.plugin": {
+      "category": "option",
+      "publicPath": "Config.plugin",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "typeRefs": [
+        "PluginOptions",
+        "external:typescript/globals:Array"
+      ],
+      "constraintIDs": [
+        "options"
+      ],
+      "signatureSha256": "46048d3c707fda08b36f9ced8e6cd273c74c680056ca324ab691997d72ebd7aa"
+    },
+    "legacy-plugin:entry:Plugin": {
+      "category": "entrypoint",
+      "publicPath": "Plugin",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": null,
+      "typeRefs": [
+        "Hooks",
+        "PluginInput",
+        "PluginOptions",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "registration",
+        "options",
+        "loading",
+        "delegation"
+      ],
+      "signatureSha256": "b41502cb1d888080dfc03f6cc55862c64b989b4a9191584359a8d3215581c7a3"
+    },
+    "legacy-plugin:entry:PluginModule.server": {
+      "category": "entrypoint",
+      "publicPath": "PluginModule.server",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": false,
+      "typeRefs": [
+        "Plugin"
+      ],
+      "constraintIDs": [
+        "registration",
+        "loading"
+      ],
+      "signatureSha256": "aff765bb75c499e053c6ceac350641c23574903e3e08d90ff8d6812f2f6d56e0"
+    },
+    "legacy-plugin:entry:PluginInput.experimental_workspace.register": {
+      "category": "entrypoint",
+      "publicPath": "PluginInput.experimental_workspace.register",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": false,
+      "typeRefs": [
+        "WorkspaceAdapter"
+      ],
+      "constraintIDs": [
+        "registration"
+      ],
+      "signatureSha256": "f56f646a83a261c06b547e4003996533c8869d415568621f40fdf1db1baba642"
+    },
+    "legacy-plugin:entry:WorkspaceAdapter.configure": {
+      "category": "entrypoint",
+      "publicPath": "WorkspaceAdapter.configure",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": false,
+      "typeRefs": [
+        "WorkspaceInfo",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "registration"
+      ],
+      "signatureSha256": "156fca2ad0b1346608911aff009acb119d1a56fa6b63251313f5c126c28b4d8f"
+    },
+    "legacy-plugin:entry:WorkspaceAdapter.create": {
+      "category": "entrypoint",
+      "publicPath": "WorkspaceAdapter.create",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": false,
+      "typeRefs": [
+        "WorkspaceInfo",
+        "external:typescript/globals:Promise",
+        "external:typescript/globals:Record"
+      ],
+      "constraintIDs": [
+        "registration"
+      ],
+      "signatureSha256": "8dee789fb0770dcfedb24d32ad00efed7b7f0082c6c2fa0b1f9c072a2192f9d3"
+    },
+    "legacy-plugin:entry:WorkspaceAdapter.remove": {
+      "category": "entrypoint",
+      "publicPath": "WorkspaceAdapter.remove",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": false,
+      "typeRefs": [
+        "WorkspaceInfo",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "registration"
+      ],
+      "signatureSha256": "63be7c118653e0fc1517934437c2d3fa157500e7e53bc0947a205dd30a0ad69e"
+    },
+    "legacy-plugin:entry:WorkspaceAdapter.target": {
+      "category": "entrypoint",
+      "publicPath": "WorkspaceAdapter.target",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": false,
+      "typeRefs": [
+        "WorkspaceInfo",
+        "WorkspaceTarget",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "registration"
+      ],
+      "signatureSha256": "d984f929413856d16136c129aa0d0cbc8920aa43d71ec669879da195bf8886b3"
+    },
+    "legacy-plugin:tool:tool": {
+      "category": "tool",
+      "publicPath": "tool",
+      "importPaths": [
+        "@opencode-ai/plugin",
+        "@opencode-ai/plugin/tool"
+      ],
+      "optional": null,
+      "typeRefs": [
+        "ToolContext",
+        "ToolResult",
+        "external:typescript/globals:Promise",
+        "external:zod:z.ZodObject",
+        "external:zod:z.ZodRawShape",
+        "external:zod:z.infer"
+      ],
+      "constraintIDs": [
+        "tool",
+        "delegation"
+      ],
+      "signatureSha256": "7ca05cc61db02804012997fddb60b48c18c0ea68a9ee1feae255fed0ab56894c"
+    },
+    "legacy-plugin:tool:tool.schema": {
+      "category": "tool",
+      "publicPath": "tool.schema",
+      "importPaths": [
+        "@opencode-ai/plugin",
+        "@opencode-ai/plugin/tool"
+      ],
+      "optional": false,
+      "typeRefs": [
+        "external:zod:z"
+      ],
+      "constraintIDs": [
+        "tool",
+        "delegation"
+      ],
+      "signatureSha256": "9b1282f906bc7ee3ac1e89c31ac1b814a773c5ad78bc6c20c1acfe1339bb63cc"
+    },
+    "legacy-plugin:tool:ToolDefinition.execute": {
+      "category": "tool",
+      "publicPath": "ToolDefinition.execute",
+      "importPaths": [
+        "@opencode-ai/plugin",
+        "@opencode-ai/plugin/tool"
+      ],
+      "optional": false,
+      "typeRefs": [
+        "ToolContext",
+        "ToolResult",
+        "external:typescript/globals:Promise",
+        "external:zod:z.ZodObject",
+        "external:zod:z.infer"
+      ],
+      "constraintIDs": [
+        "tool"
+      ],
+      "signatureSha256": "ea73b9ccd72dc28c8bc63b58bad078b55f416fe4511b5d6e66598547be5c9d8e"
+    },
+    "legacy-plugin:tool:ToolContext.metadata": {
+      "category": "tool",
+      "publicPath": "ToolContext.metadata",
+      "importPaths": [
+        "@opencode-ai/plugin",
+        "@opencode-ai/plugin/tool"
+      ],
+      "optional": false,
+      "typeRefs": [],
+      "constraintIDs": [
+        "tool"
+      ],
+      "signatureSha256": "c96a457a23de0bba182b20b028fcc06468c362cdca8b822922a20a261995d116"
+    },
+    "legacy-plugin:tool:ToolContext.ask": {
+      "category": "tool",
+      "publicPath": "ToolContext.ask",
+      "importPaths": [
+        "@opencode-ai/plugin",
+        "@opencode-ai/plugin/tool"
+      ],
+      "optional": false,
+      "typeRefs": [
+        "AskInput",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "tool"
+      ],
+      "signatureSha256": "5ca360ae6d6408591ff41abcd355f53361200eddca82fa9229591bca8f94318b"
+    }
+  },
+  "typeGraphSha256": {
+    "ProviderContext": "bbf0cf490fd62ac645de93daa47498ac599a39655f03ac508710b6849daeda3a",
+    "WorkspaceInfo": "a1e6b0520af61726d3a49b3ccc78d5e0ca59517e2ca2ed7ccc6e380fb25a08ed",
+    "WorkspaceTarget": "b2dcced481488ff542f289e8fbe363551550ca6d8e393172807d5411695a5263",
+    "WorkspaceAdapter": "e29a2175d8cc222e22b5830604fef450994e7173a21f36d20b113d5ec0cf3937",
+    "PluginInput": "e776f4b50fabccaace5babd7a2b69aceb3989c1d484c6973c04ca1a11e855346",
+    "PluginOptions": "c488bd1b8e8d6cf9b67bc68c3415035d4e4e3a8a3b07bc320337331ade727fd8",
+    "Config": "492b24ac3b85d919a29eec927c23247bb61151b0fa9f18b5bbc92c9449751218",
+    "Plugin": "dcd39aa8962d13a0c36ea541b9ebdbbe61f647e53a82be287c4dd5a7bcb6ecc1",
+    "PluginModule": "3569f7e6e969ef4b17df73dcd06e1bb37fa2fa5f9cff3ca13d98f03cce0e9e4e",
+    "Rule": "8bc0b587e22e173c5af0217f76dc4e97cb558459e80b13a63f4e9f922a28771f",
+    "AuthHook": "c264d0e1360b729984408bf0ec7e589e23a97ae4d5cc559ed8e7ae80eb69289a",
+    "AuthOAuthResult": "51ad4ee618e7de9e5c197f80c783a9235d7b32cff12b4c90aa1c6008f8686641",
+    "ProviderHookContext": "ee4182d222e1fd0c5bda2ec55b5347b65e9c5f0a03b48e4c5cac198431583883",
+    "ProviderHook": "4ce564095f78c9e4b1083398218158d582bb94bcd60140fee07307dba76242da",
+    "AuthOuathResult": "e9b49e70d5937978f8d97677f7d081974e7ad710da2157106aca3232f51e2877",
+    "Hooks": "113fa3fc9962a82eabccad687aa30a88896dc35a04713a5e101c1a7277764cc6",
+    "ToolContext": "942c6450ba99f733644f31237a913000593a2ecb05f2d2943e510a8fe5498919",
+    "AskInput": "c5e8c30b97b3c34ef391b596c77402fe6c090f44d7017404acbbb68a02d3aa27",
+    "ToolAttachment": "a5b8cca315f526c7ff0309c5f39cadf2039e6378b2c4ad960c0410f5dba6a23c",
+    "ToolResult": "6040353f60760714ea7677741b218f267c9457e503abb7474292f9485b1da998",
+    "tool": "4385bce17fae5cf991acbd095da525734b95fe0b32360993be6f0ea703dc52e9",
+    "ToolDefinition": "10bb6924501f8d75936137e0ab57e5adfd073def925dec1f9a884a2560b9317d"
+  },
+  "exports": [
+    {
+      "subpath": ".",
+      "lane": "legacy-server",
+      "leafIDs": [
+        "legacy-plugin:hook:dispose",
+        "legacy-plugin:hook:event",
+        "legacy-plugin:hook:config",
+        "legacy-plugin:hook:tool",
+        "legacy-plugin:hook:auth",
+        "legacy-plugin:hook:provider",
+        "legacy-plugin:hook:chat.message",
+        "legacy-plugin:hook:chat.params",
+        "legacy-plugin:hook:chat.headers",
+        "legacy-plugin:hook:permission.ask",
+        "legacy-plugin:hook:command.execute.before",
+        "legacy-plugin:hook:tool.execute.before",
+        "legacy-plugin:hook:shell.env",
+        "legacy-plugin:hook:tool.execute.after",
+        "legacy-plugin:hook:experimental.chat.messages.transform",
+        "legacy-plugin:hook:experimental.chat.system.transform",
+        "legacy-plugin:hook:experimental.provider.small_model",
+        "legacy-plugin:hook:experimental.session.compacting",
+        "legacy-plugin:hook:experimental.compaction.autocontinue",
+        "legacy-plugin:hook:experimental.text.complete",
+        "legacy-plugin:hook:tool.definition",
+        "legacy-plugin:option:PluginOptions",
+        "legacy-plugin:option:Config.plugin",
+        "legacy-plugin:entry:Plugin",
+        "legacy-plugin:entry:PluginModule.server",
+        "legacy-plugin:entry:PluginInput.experimental_workspace.register",
+        "legacy-plugin:entry:WorkspaceAdapter.configure",
+        "legacy-plugin:entry:WorkspaceAdapter.create",
+        "legacy-plugin:entry:WorkspaceAdapter.remove",
+        "legacy-plugin:entry:WorkspaceAdapter.target",
+        "legacy-plugin:tool:tool",
+        "legacy-plugin:tool:tool.schema",
+        "legacy-plugin:tool:ToolDefinition.execute",
+        "legacy-plugin:tool:ToolContext.metadata",
+        "legacy-plugin:tool:ToolContext.ask"
+      ],
+      "limits": "Legacy root and shared tool exposure."
+    },
+    {
+      "subpath": "./tool",
+      "lane": "legacy-server",
+      "leafIDs": [
+        "legacy-plugin:tool:tool",
+        "legacy-plugin:tool:tool.schema",
+        "legacy-plugin:tool:ToolDefinition.execute",
+        "legacy-plugin:tool:ToolContext.metadata",
+        "legacy-plugin:tool:ToolContext.ask"
+      ],
+      "limits": "Same tool identities as the root re-export."
+    },
+    {
+      "subpath": "./tui",
+      "lane": "related-tui",
+      "leafIDs": [],
+      "limits": "Related TUI declaration lane, detailed in M0.35.r05."
+    },
+    {
+      "subpath": "./v2/effect",
+      "lane": "v2",
+      "leafIDs": [],
+      "limits": "Separate V2 export lane."
+    },
+    {
+      "subpath": "./v2/effect/integration",
+      "lane": "v2",
+      "leafIDs": [],
+      "limits": "Separate V2 export lane."
+    },
+    {
+      "subpath": "./v2/effect/plugin",
+      "lane": "v2",
+      "leafIDs": [],
+      "limits": "Separate V2 export lane."
+    },
+    {
+      "subpath": "./v2/promise",
+      "lane": "v2",
+      "leafIDs": [],
+      "limits": "Separate V2 export lane."
+    }
+  ],
+  "canonicalJson": {
+    "sortKeys": true,
+    "ensureAscii": false,
+    "separators": [
+      ",",
+      ":"
+    ],
+    "encoding": "utf-8",
+    "newline": false
+  }
+}

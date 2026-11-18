@@ -1,0 +1,1335 @@
+{
+  "task": "M0.35.r03",
+  "sourcePin": "e51fc3232e41bfaa73e7d324f0d40112337b04a0",
+  "evidenceKind": "K",
+  "counts": {
+    "leaves": 35,
+    "hooks": 21,
+    "options": 2,
+    "entrypoints": 7,
+    "tools": 5
+  },
+  "leaves": [
+    {
+      "id": "legacy-plugin:hook:dispose",
+      "category": "hook",
+      "publicPath": "Hooks.dispose",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "dispose?: () => Promise<void>",
+      "typeRefs": [
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/223-223"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:event",
+      "category": "hook",
+      "publicPath": "Hooks.event",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "event?: (input: { event: Event }) => Promise<void>",
+      "typeRefs": [
+        "external:@opencode-ai/sdk:Event",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/224-224"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:config",
+      "category": "hook",
+      "publicPath": "Hooks.config",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "config?: (input: Config) => Promise<void>",
+      "typeRefs": [
+        "Config",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/225-225"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:tool",
+      "category": "hook",
+      "publicPath": "Hooks.tool",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "tool?: {\n    [key: string]: ToolDefinition\n  }",
+      "typeRefs": [
+        "ToolDefinition"
+      ],
+      "constraintIDs": [
+        "dispatch",
+        "tool"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/226-228"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:auth",
+      "category": "hook",
+      "publicPath": "Hooks.auth",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "auth?: AuthHook",
+      "typeRefs": [
+        "AuthHook"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/229-229"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:provider",
+      "category": "hook",
+      "publicPath": "Hooks.provider",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "provider?: ProviderHook",
+      "typeRefs": [
+        "ProviderHook"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/230-230"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:chat.message",
+      "category": "hook",
+      "publicPath": "Hooks.chat.message",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"chat.message\"?: (\n    input: {\n      sessionID: string\n      agent?: string\n      model?: { providerID: string; modelID: string }\n      messageID?: string\n      variant?: string\n    },\n    output: { message: UserMessage; parts: Part[] },\n  ) => Promise<void>",
+      "typeRefs": [
+        "external:@opencode-ai/sdk:Part",
+        "external:@opencode-ai/sdk:UserMessage",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/234-243"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:chat.params",
+      "category": "hook",
+      "publicPath": "Hooks.chat.params",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"chat.params\"?: (\n    input: { sessionID: string; agent: string; model: Model; provider: ProviderContext; message: UserMessage },\n    output: {\n      temperature: number\n      topP: number\n      topK: number\n      maxOutputTokens: number | undefined\n      options: Record<string, any>\n    },\n  ) => Promise<void>",
+      "typeRefs": [
+        "ProviderContext",
+        "external:@opencode-ai/sdk:Model",
+        "external:@opencode-ai/sdk:UserMessage",
+        "external:typescript/globals:Promise",
+        "external:typescript/globals:Record"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/247-256"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:chat.headers",
+      "category": "hook",
+      "publicPath": "Hooks.chat.headers",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"chat.headers\"?: (\n    input: { sessionID: string; agent: string; model: Model; provider: ProviderContext; message: UserMessage },\n    output: { headers: Record<string, string> },\n  ) => Promise<void>",
+      "typeRefs": [
+        "ProviderContext",
+        "external:@opencode-ai/sdk:Model",
+        "external:@opencode-ai/sdk:UserMessage",
+        "external:typescript/globals:Promise",
+        "external:typescript/globals:Record"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/257-260"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:permission.ask",
+      "category": "hook",
+      "publicPath": "Hooks.permission.ask",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"permission.ask\"?: (input: Permission, output: { status: \"ask\" | \"deny\" | \"allow\" }) => Promise<void>",
+      "typeRefs": [
+        "external:@opencode-ai/sdk:Permission",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/261-261"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:command.execute.before",
+      "category": "hook",
+      "publicPath": "Hooks.command.execute.before",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"command.execute.before\"?: (\n    input: { command: string; sessionID: string; arguments: string },\n    output: { parts: Part[] },\n  ) => Promise<void>",
+      "typeRefs": [
+        "external:@opencode-ai/sdk:Part",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/262-265"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:tool.execute.before",
+      "category": "hook",
+      "publicPath": "Hooks.tool.execute.before",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"tool.execute.before\"?: (\n    input: { tool: string; sessionID: string; callID: string },\n    output: { args: any },\n  ) => Promise<void>",
+      "typeRefs": [
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch",
+        "tool"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/266-269"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:shell.env",
+      "category": "hook",
+      "publicPath": "Hooks.shell.env",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"shell.env\"?: (\n    input: { cwd: string; sessionID?: string; callID?: string },\n    output: { env: Record<string, string> },\n  ) => Promise<void>",
+      "typeRefs": [
+        "external:typescript/globals:Promise",
+        "external:typescript/globals:Record"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/270-273"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:tool.execute.after",
+      "category": "hook",
+      "publicPath": "Hooks.tool.execute.after",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"tool.execute.after\"?: (\n    input: { tool: string; sessionID: string; callID: string; args: any },\n    output: {\n      title: string\n      output: string\n      metadata: any\n    },\n  ) => Promise<void>",
+      "typeRefs": [
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch",
+        "tool"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/274-281"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:experimental.chat.messages.transform",
+      "category": "hook",
+      "publicPath": "Hooks.experimental.chat.messages.transform",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"experimental.chat.messages.transform\"?: (\n    input: {},\n    output: {\n      messages: {\n        info: Message\n        parts: Part[]\n      }[]\n    },\n  ) => Promise<void>",
+      "typeRefs": [
+        "external:@opencode-ai/sdk:Message",
+        "external:@opencode-ai/sdk:Part",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/282-290"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:experimental.chat.system.transform",
+      "category": "hook",
+      "publicPath": "Hooks.experimental.chat.system.transform",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"experimental.chat.system.transform\"?: (\n    input: { sessionID?: string; model: Model },\n    output: {\n      system: string[]\n    },\n  ) => Promise<void>",
+      "typeRefs": [
+        "external:@opencode-ai/sdk:Model",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/291-296"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:experimental.provider.small_model",
+      "category": "hook",
+      "publicPath": "Hooks.experimental.provider.small_model",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"experimental.provider.small_model\"?: (input: { provider: ProviderV2 }, output: { model?: ModelV2 }) => Promise<void>",
+      "typeRefs": [
+        "external:@opencode-ai/sdk/v2:Model",
+        "external:@opencode-ai/sdk/v2:Provider",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/297-297"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:experimental.session.compacting",
+      "category": "hook",
+      "publicPath": "Hooks.experimental.session.compacting",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"experimental.session.compacting\"?: (\n    input: { sessionID: string },\n    output: { context: string[]; prompt?: string },\n  ) => Promise<void>",
+      "typeRefs": [
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/305-308"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:experimental.compaction.autocontinue",
+      "category": "hook",
+      "publicPath": "Hooks.experimental.compaction.autocontinue",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"experimental.compaction.autocontinue\"?: (\n    input: {\n      sessionID: string\n      agent: string\n      model: Model\n      provider: ProviderContext\n      message: UserMessage\n      overflow: boolean\n    },\n    output: { enabled: boolean },\n  ) => Promise<void>",
+      "typeRefs": [
+        "ProviderContext",
+        "external:@opencode-ai/sdk:Model",
+        "external:@opencode-ai/sdk:UserMessage",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/316-326"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:experimental.text.complete",
+      "category": "hook",
+      "publicPath": "Hooks.experimental.text.complete",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"experimental.text.complete\"?: (\n    input: { sessionID: string; messageID: string; partID: string },\n    output: { text: string },\n  ) => Promise<void>",
+      "typeRefs": [
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/327-330"
+      }
+    },
+    {
+      "id": "legacy-plugin:hook:tool.definition",
+      "category": "hook",
+      "publicPath": "Hooks.tool.definition",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "\"tool.definition\"?: (input: { toolID: string }, output: { description: string; parameters: any }) => Promise<void>",
+      "typeRefs": [
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "dispatch",
+        "tool"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/334-334"
+      }
+    },
+    {
+      "id": "legacy-plugin:option:PluginOptions",
+      "category": "option",
+      "publicPath": "PluginOptions",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": null,
+      "signatureText": "export type PluginOptions = Record<string, unknown>",
+      "typeRefs": [
+        "external:typescript/globals:Record"
+      ],
+      "constraintIDs": [
+        "options"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/68-68"
+      }
+    },
+    {
+      "id": "legacy-plugin:option:Config.plugin",
+      "category": "option",
+      "publicPath": "Config.plugin",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": true,
+      "signatureText": "plugin?: Array<string | [string, PluginOptions]>",
+      "typeRefs": [
+        "PluginOptions",
+        "external:typescript/globals:Array"
+      ],
+      "constraintIDs": [
+        "options"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/71-71"
+      }
+    },
+    {
+      "id": "legacy-plugin:entry:Plugin",
+      "category": "entrypoint",
+      "publicPath": "Plugin",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": null,
+      "signatureText": "export type Plugin = (input: PluginInput, options?: PluginOptions) => Promise<Hooks>",
+      "typeRefs": [
+        "Hooks",
+        "PluginInput",
+        "PluginOptions",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "registration",
+        "options",
+        "loading",
+        "delegation"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/74-74"
+      }
+    },
+    {
+      "id": "legacy-plugin:entry:PluginModule.server",
+      "category": "entrypoint",
+      "publicPath": "PluginModule.server",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": false,
+      "signatureText": "server: Plugin",
+      "typeRefs": [
+        "Plugin"
+      ],
+      "constraintIDs": [
+        "registration",
+        "loading"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/78-78"
+      }
+    },
+    {
+      "id": "legacy-plugin:entry:PluginInput.experimental_workspace.register",
+      "category": "entrypoint",
+      "publicPath": "PluginInput.experimental_workspace.register",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": false,
+      "signatureText": "register(type: string, adapter: WorkspaceAdapter): void",
+      "typeRefs": [
+        "WorkspaceAdapter"
+      ],
+      "constraintIDs": [
+        "registration"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/62-62"
+      }
+    },
+    {
+      "id": "legacy-plugin:entry:WorkspaceAdapter.configure",
+      "category": "entrypoint",
+      "publicPath": "WorkspaceAdapter.configure",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": false,
+      "signatureText": "configure(config: WorkspaceInfo): WorkspaceInfo | Promise<WorkspaceInfo>",
+      "typeRefs": [
+        "WorkspaceInfo",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "registration"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/50-50"
+      }
+    },
+    {
+      "id": "legacy-plugin:entry:WorkspaceAdapter.create",
+      "category": "entrypoint",
+      "publicPath": "WorkspaceAdapter.create",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": false,
+      "signatureText": "create(config: WorkspaceInfo, env: Record<string, string | undefined>, from?: WorkspaceInfo): Promise<void>",
+      "typeRefs": [
+        "WorkspaceInfo",
+        "external:typescript/globals:Promise",
+        "external:typescript/globals:Record"
+      ],
+      "constraintIDs": [
+        "registration"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/51-51"
+      }
+    },
+    {
+      "id": "legacy-plugin:entry:WorkspaceAdapter.remove",
+      "category": "entrypoint",
+      "publicPath": "WorkspaceAdapter.remove",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": false,
+      "signatureText": "remove(config: WorkspaceInfo): Promise<void>",
+      "typeRefs": [
+        "WorkspaceInfo",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "registration"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/52-52"
+      }
+    },
+    {
+      "id": "legacy-plugin:entry:WorkspaceAdapter.target",
+      "category": "entrypoint",
+      "publicPath": "WorkspaceAdapter.target",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "optional": false,
+      "signatureText": "target(config: WorkspaceInfo): WorkspaceTarget | Promise<WorkspaceTarget>",
+      "typeRefs": [
+        "WorkspaceInfo",
+        "WorkspaceTarget",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "registration"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/index.ts",
+        "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+        "pointer": "/lines/53-53"
+      }
+    },
+    {
+      "id": "legacy-plugin:tool:tool",
+      "category": "tool",
+      "publicPath": "tool",
+      "importPaths": [
+        "@opencode-ai/plugin",
+        "@opencode-ai/plugin/tool"
+      ],
+      "optional": null,
+      "signatureText": "export function tool<Args extends z.ZodRawShape>(input: {\n  description: string\n  args: Args\n  execute(args: z.infer<z.ZodObject<Args>>, context: ToolContext): Promise<ToolResult>\n})",
+      "typeRefs": [
+        "ToolContext",
+        "ToolResult",
+        "external:typescript/globals:Promise",
+        "external:zod:z.ZodObject",
+        "external:zod:z.ZodRawShape",
+        "external:zod:z.infer"
+      ],
+      "constraintIDs": [
+        "tool",
+        "delegation"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/tool.ts",
+        "sha256": "f7914ce59e6598c75b1a7f14133246902681c681478d5a6c8466e1b555d52afd",
+        "pointer": "/lines/45-51"
+      }
+    },
+    {
+      "id": "legacy-plugin:tool:tool.schema",
+      "category": "tool",
+      "publicPath": "tool.schema",
+      "importPaths": [
+        "@opencode-ai/plugin",
+        "@opencode-ai/plugin/tool"
+      ],
+      "optional": false,
+      "signatureText": "tool.schema = z",
+      "typeRefs": [
+        "external:zod:z"
+      ],
+      "constraintIDs": [
+        "tool",
+        "delegation"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/tool.ts",
+        "sha256": "f7914ce59e6598c75b1a7f14133246902681c681478d5a6c8466e1b555d52afd",
+        "pointer": "/lines/52-52"
+      }
+    },
+    {
+      "id": "legacy-plugin:tool:ToolDefinition.execute",
+      "category": "tool",
+      "publicPath": "ToolDefinition.execute",
+      "importPaths": [
+        "@opencode-ai/plugin",
+        "@opencode-ai/plugin/tool"
+      ],
+      "optional": false,
+      "signatureText": "execute(args: z.infer<z.ZodObject<Args>>, context: ToolContext): Promise<ToolResult>",
+      "typeRefs": [
+        "ToolContext",
+        "ToolResult",
+        "external:typescript/globals:Promise",
+        "external:zod:z.ZodObject",
+        "external:zod:z.infer"
+      ],
+      "constraintIDs": [
+        "tool"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/tool.ts",
+        "sha256": "f7914ce59e6598c75b1a7f14133246902681c681478d5a6c8466e1b555d52afd",
+        "pointer": "/lines/48-48"
+      }
+    },
+    {
+      "id": "legacy-plugin:tool:ToolContext.metadata",
+      "category": "tool",
+      "publicPath": "ToolContext.metadata",
+      "importPaths": [
+        "@opencode-ai/plugin",
+        "@opencode-ai/plugin/tool"
+      ],
+      "optional": false,
+      "signatureText": "metadata(input: { title?: string; metadata?: { [key: string]: any } }): void",
+      "typeRefs": [],
+      "constraintIDs": [
+        "tool"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/tool.ts",
+        "sha256": "f7914ce59e6598c75b1a7f14133246902681c681478d5a6c8466e1b555d52afd",
+        "pointer": "/lines/18-18"
+      }
+    },
+    {
+      "id": "legacy-plugin:tool:ToolContext.ask",
+      "category": "tool",
+      "publicPath": "ToolContext.ask",
+      "importPaths": [
+        "@opencode-ai/plugin",
+        "@opencode-ai/plugin/tool"
+      ],
+      "optional": false,
+      "signatureText": "ask(input: AskInput): Promise<void>",
+      "typeRefs": [
+        "AskInput",
+        "external:typescript/globals:Promise"
+      ],
+      "constraintIDs": [
+        "tool"
+      ],
+      "origin": {
+        "path": "packages/plugin/src/tool.ts",
+        "sha256": "f7914ce59e6598c75b1a7f14133246902681c681478d5a6c8466e1b555d52afd",
+        "pointer": "/lines/19-19"
+      }
+    }
+  ],
+  "typeGraph": {
+    "ProviderContext": {
+      "declarationText": "export type ProviderContext = {\n  source: \"env\" | \"config\" | \"custom\" | \"api\"\n  info: Provider\n  options: Record<string, any>\n}",
+      "typeRefs": [],
+      "externalRefs": [
+        "external:@opencode-ai/sdk:Provider",
+        "external:typescript/globals:Record"
+      ]
+    },
+    "WorkspaceInfo": {
+      "declarationText": "export type WorkspaceInfo = {\n  id: string\n  type: string\n  name: string\n  branch: string | null\n  directory: string | null\n  extra: unknown | null\n  projectID: string\n}",
+      "typeRefs": [],
+      "externalRefs": []
+    },
+    "WorkspaceTarget": {
+      "declarationText": "export type WorkspaceTarget =\n  | {\n      type: \"local\"\n      directory: string\n    }\n  | {\n      type: \"remote\"\n      url: string | URL\n      headers?: HeadersInit\n    }",
+      "typeRefs": [],
+      "externalRefs": [
+        "external:typescript/globals:HeadersInit",
+        "external:typescript/globals:URL"
+      ]
+    },
+    "WorkspaceAdapter": {
+      "declarationText": "export type WorkspaceAdapter = {\n  name: string\n  description: string\n  configure(config: WorkspaceInfo): WorkspaceInfo | Promise<WorkspaceInfo>\n  create(config: WorkspaceInfo, env: Record<string, string | undefined>, from?: WorkspaceInfo): Promise<void>\n  remove(config: WorkspaceInfo): Promise<void>\n  target(config: WorkspaceInfo): WorkspaceTarget | Promise<WorkspaceTarget>\n}",
+      "typeRefs": [
+        "WorkspaceInfo",
+        "WorkspaceTarget"
+      ],
+      "externalRefs": [
+        "external:typescript/globals:Promise",
+        "external:typescript/globals:Record"
+      ]
+    },
+    "PluginInput": {
+      "declarationText": "export type PluginInput = {\n  client: ReturnType<typeof createOpencodeClient>\n  project: Project\n  directory: string\n  worktree: string\n  experimental_workspace: {\n    register(type: string, adapter: WorkspaceAdapter): void\n  }\n  serverUrl: URL\n  $: BunShell\n}",
+      "typeRefs": [
+        "WorkspaceAdapter"
+      ],
+      "externalRefs": [
+        "external:./shell.js:BunShell",
+        "external:@opencode-ai/sdk:Project",
+        "external:@opencode-ai/sdk:createOpencodeClient",
+        "external:typescript/globals:ReturnType",
+        "external:typescript/globals:URL"
+      ]
+    },
+    "PluginOptions": {
+      "declarationText": "export type PluginOptions = Record<string, unknown>",
+      "typeRefs": [],
+      "externalRefs": [
+        "external:typescript/globals:Record"
+      ]
+    },
+    "Config": {
+      "declarationText": "export type Config = Omit<SDKConfig, \"plugin\"> & {\n  plugin?: Array<string | [string, PluginOptions]>\n}",
+      "typeRefs": [
+        "PluginOptions"
+      ],
+      "externalRefs": [
+        "external:@opencode-ai/sdk:Config",
+        "external:typescript/globals:Array",
+        "external:typescript/globals:Omit"
+      ]
+    },
+    "Plugin": {
+      "declarationText": "export type Plugin = (input: PluginInput, options?: PluginOptions) => Promise<Hooks>",
+      "typeRefs": [
+        "Hooks",
+        "PluginInput",
+        "PluginOptions"
+      ],
+      "externalRefs": [
+        "external:typescript/globals:Promise"
+      ]
+    },
+    "PluginModule": {
+      "declarationText": "export type PluginModule = {\n  id?: string\n  server: Plugin\n  tui?: never\n}",
+      "typeRefs": [
+        "Plugin"
+      ],
+      "externalRefs": []
+    },
+    "Rule": {
+      "declarationText": "type Rule = {\n  key: string\n  op: \"eq\" | \"neq\"\n  value: string\n}",
+      "typeRefs": [],
+      "externalRefs": []
+    },
+    "AuthHook": {
+      "declarationText": "export type AuthHook = {\n  provider: string\n  loader?: (auth: () => Promise<Auth>, provider: Provider) => Promise<Record<string, any>>\n  methods: (\n    | {\n        type: \"oauth\"\n        label: string\n        prompts?: Array<\n          | {\n              type: \"text\"\n              key: string\n              message: string\n              placeholder?: string\n              validate?: (value: string) => string | undefined\n              /** @deprecated Use `when` instead */\n              condition?: (inputs: Record<string, string>) => boolean\n              when?: Rule\n            }\n          | {\n              type: \"select\"\n              key: string\n              message: string\n              options: Array<{\n                label: string\n                value: string\n                hint?: string\n              }>\n              /** @deprecated Use `when` instead */\n              condition?: (inputs: Record<string, string>) => boolean\n              when?: Rule\n            }\n        >\n        authorize(inputs?: Record<string, string>): Promise<AuthOAuthResult>\n      }\n    | {\n        type: \"api\"\n        label: string\n        prompts?: Array<\n          | {\n              type: \"text\"\n              key: string\n              message: string\n              placeholder?: string\n              validate?: (value: string) => string | undefined\n              /** @deprecated Use `when` instead */\n              condition?: (inputs: Record<string, string>) => boolean\n              when?: Rule\n            }\n          | {\n              type: \"select\"\n              key: string\n              message: string\n              options: Array<{\n                label: string\n                value: string\n                hint?: string\n              }>\n              /** @deprecated Use `when` instead */\n              condition?: (inputs: Record<string, string>) => boolean\n              when?: Rule\n            }\n        >\n        authorize?(inputs?: Record<string, string>): Promise<\n          | {\n              type: \"success\"\n              key: string\n              provider?: string\n              metadata?: Record<string, string>\n            }\n          | {\n              type: \"failed\"\n            }\n        >\n      }\n  )[]\n}",
+      "typeRefs": [
+        "AuthOAuthResult",
+        "Rule"
+      ],
+      "externalRefs": [
+        "external:@opencode-ai/sdk/v2:Auth",
+        "external:@opencode-ai/sdk:Provider",
+        "external:typescript/globals:Array",
+        "external:typescript/globals:Promise",
+        "external:typescript/globals:Record"
+      ]
+    },
+    "AuthOAuthResult": {
+      "declarationText": "export type AuthOAuthResult = { url: string; instructions: string } & (\n  | {\n      method: \"auto\"\n      callback(): Promise<\n        | ({\n            type: \"success\"\n            provider?: string\n          } & (\n            | {\n                refresh: string\n                access: string\n                expires: number\n                accountId?: string\n                enterpriseUrl?: string\n              }\n            | { key: string; metadata?: Record<string, string> }\n          ))\n        | {\n            type: \"failed\"\n          }\n      >\n    }\n  | {\n      method: \"code\"\n      callback(code: string): Promise<\n        | ({\n            type: \"success\"\n            provider?: string\n          } & (\n            | {\n                refresh: string\n                access: string\n                expires: number\n                accountId?: string\n                enterpriseUrl?: string\n              }\n            | { key: string; metadata?: Record<string, string> }\n          ))\n        | {\n            type: \"failed\"\n          }\n      >\n    }\n)",
+      "typeRefs": [],
+      "externalRefs": [
+        "external:typescript/globals:Promise",
+        "external:typescript/globals:Record"
+      ]
+    },
+    "ProviderHookContext": {
+      "declarationText": "export type ProviderHookContext = {\n  auth?: Auth\n}",
+      "typeRefs": [],
+      "externalRefs": [
+        "external:@opencode-ai/sdk/v2:Auth"
+      ]
+    },
+    "ProviderHook": {
+      "declarationText": "export type ProviderHook = {\n  id: string\n  models?: (provider: ProviderV2, ctx: ProviderHookContext) => Promise<Record<string, ModelV2>>\n}",
+      "typeRefs": [
+        "ProviderHookContext"
+      ],
+      "externalRefs": [
+        "external:@opencode-ai/sdk/v2:Model",
+        "external:@opencode-ai/sdk/v2:Provider",
+        "external:typescript/globals:Promise",
+        "external:typescript/globals:Record"
+      ]
+    },
+    "AuthOuathResult": {
+      "declarationText": "/** @deprecated Use AuthOAuthResult instead. */\nexport type AuthOuathResult = AuthOAuthResult",
+      "typeRefs": [
+        "AuthOAuthResult"
+      ],
+      "externalRefs": []
+    },
+    "Hooks": {
+      "declarationText": "export interface Hooks {\n  dispose?: () => Promise<void>\n  event?: (input: { event: Event }) => Promise<void>\n  config?: (input: Config) => Promise<void>\n  tool?: {\n    [key: string]: ToolDefinition\n  }\n  auth?: AuthHook\n  provider?: ProviderHook\n  /**\n   * Called when a new message is received\n   */\n  \"chat.message\"?: (\n    input: {\n      sessionID: string\n      agent?: string\n      model?: { providerID: string; modelID: string }\n      messageID?: string\n      variant?: string\n    },\n    output: { message: UserMessage; parts: Part[] },\n  ) => Promise<void>\n  /**\n   * Modify parameters sent to LLM\n   */\n  \"chat.params\"?: (\n    input: { sessionID: string; agent: string; model: Model; provider: ProviderContext; message: UserMessage },\n    output: {\n      temperature: number\n      topP: number\n      topK: number\n      maxOutputTokens: number | undefined\n      options: Record<string, any>\n    },\n  ) => Promise<void>\n  \"chat.headers\"?: (\n    input: { sessionID: string; agent: string; model: Model; provider: ProviderContext; message: UserMessage },\n    output: { headers: Record<string, string> },\n  ) => Promise<void>\n  \"permission.ask\"?: (input: Permission, output: { status: \"ask\" | \"deny\" | \"allow\" }) => Promise<void>\n  \"command.execute.before\"?: (\n    input: { command: string; sessionID: string; arguments: string },\n    output: { parts: Part[] },\n  ) => Promise<void>\n  \"tool.execute.before\"?: (\n    input: { tool: string; sessionID: string; callID: string },\n    output: { args: any },\n  ) => Promise<void>\n  \"shell.env\"?: (\n    input: { cwd: string; sessionID?: string; callID?: string },\n    output: { env: Record<string, string> },\n  ) => Promise<void>\n  \"tool.execute.after\"?: (\n    input: { tool: string; sessionID: string; callID: string; args: any },\n    output: {\n      title: string\n      output: string\n      metadata: any\n    },\n  ) => Promise<void>\n  \"experimental.chat.messages.transform\"?: (\n    input: {},\n    output: {\n      messages: {\n        info: Message\n        parts: Part[]\n      }[]\n    },\n  ) => Promise<void>\n  \"experimental.chat.system.transform\"?: (\n    input: { sessionID?: string; model: Model },\n    output: {\n      system: string[]\n    },\n  ) => Promise<void>\n  \"experimental.provider.small_model\"?: (input: { provider: ProviderV2 }, output: { model?: ModelV2 }) => Promise<void>\n  /**\n   * Called before session compaction starts. Allows plugins to customize\n   * the compaction prompt.\n   *\n   * - `context`: Additional context strings appended to the default prompt\n   * - `prompt`: If set, replaces the default compaction prompt entirely\n   */\n  \"experimental.session.compacting\"?: (\n    input: { sessionID: string },\n    output: { context: string[]; prompt?: string },\n  ) => Promise<void>\n  /**\n   * Called after compaction succeeds and before a synthetic user\n   * auto-continue message is added.\n   *\n   * - `enabled`: Defaults to `true`. Set to `false` to skip the synthetic\n   *   user \"continue\" turn.\n   */\n  \"experimental.compaction.autocontinue\"?: (\n    input: {\n      sessionID: string\n      agent: string\n      model: Model\n      provider: ProviderContext\n      message: UserMessage\n      overflow: boolean\n    },\n    output: { enabled: boolean },\n  ) => Promise<void>\n  \"experimental.text.complete\"?: (\n    input: { sessionID: string; messageID: string; partID: string },\n    output: { text: string },\n  ) => Promise<void>\n  /**\n   * Modify tool definitions (description and parameters) sent to LLM\n   */\n  \"tool.definition\"?: (input: { toolID: string }, output: { description: string; parameters: any }) => Promise<void>\n}",
+      "typeRefs": [
+        "AuthHook",
+        "Config",
+        "ProviderContext",
+        "ProviderHook",
+        "ToolDefinition"
+      ],
+      "externalRefs": [
+        "external:@opencode-ai/sdk/v2:Model",
+        "external:@opencode-ai/sdk/v2:Provider",
+        "external:@opencode-ai/sdk:Event",
+        "external:@opencode-ai/sdk:Message",
+        "external:@opencode-ai/sdk:Model",
+        "external:@opencode-ai/sdk:Part",
+        "external:@opencode-ai/sdk:Permission",
+        "external:@opencode-ai/sdk:UserMessage",
+        "external:typescript/globals:Promise",
+        "external:typescript/globals:Record"
+      ]
+    },
+    "ToolContext": {
+      "declarationText": "export type ToolContext = {\n  sessionID: string\n  messageID: string\n  agent: string\n  /**\n   * Current project directory for this session.\n   * Prefer this over process.cwd() when resolving relative paths.\n   */\n  directory: string\n  /**\n   * Project worktree root for this session.\n   * Useful for generating stable relative paths (e.g. path.relative(worktree, absPath)).\n   */\n  worktree: string\n  abort: AbortSignal\n  metadata(input: { title?: string; metadata?: { [key: string]: any } }): void\n  ask(input: AskInput): Promise<void>\n}",
+      "typeRefs": [
+        "AskInput"
+      ],
+      "externalRefs": [
+        "external:typescript/globals:AbortSignal",
+        "external:typescript/globals:Promise"
+      ]
+    },
+    "AskInput": {
+      "declarationText": "type AskInput = {\n  permission: string\n  patterns: string[]\n  always: string[]\n  metadata: { [key: string]: any }\n}",
+      "typeRefs": [],
+      "externalRefs": []
+    },
+    "ToolAttachment": {
+      "declarationText": "export type ToolAttachment = {\n  type: \"file\"\n  mime: string\n  url: string\n  filename?: string\n}",
+      "typeRefs": [],
+      "externalRefs": []
+    },
+    "ToolResult": {
+      "declarationText": "export type ToolResult =\n  | string\n  | {\n      title?: string\n      output: string\n      metadata?: { [key: string]: any }\n      attachments?: ToolAttachment[]\n    }",
+      "typeRefs": [
+        "ToolAttachment"
+      ],
+      "externalRefs": []
+    },
+    "tool": {
+      "declarationText": "export function tool<Args extends z.ZodRawShape>(input: {\n  description: string\n  args: Args\n  execute(args: z.infer<z.ZodObject<Args>>, context: ToolContext): Promise<ToolResult>\n})",
+      "typeRefs": [
+        "ToolContext",
+        "ToolResult"
+      ],
+      "externalRefs": [
+        "external:typescript/globals:Promise",
+        "external:zod:z.ZodObject",
+        "external:zod:z.ZodRawShape",
+        "external:zod:z.infer"
+      ]
+    },
+    "ToolDefinition": {
+      "declarationText": "export type ToolDefinition = ReturnType<typeof tool>",
+      "typeRefs": [
+        "tool"
+      ],
+      "externalRefs": [
+        "external:typescript/globals:ReturnType"
+      ]
+    }
+  },
+  "externalRefs": {
+    "external:typescript/globals:Promise": {
+      "module": "typescript/globals",
+      "name": "Promise",
+      "disposition": "delegated-dependency"
+    },
+    "external:@opencode-ai/sdk:Event": {
+      "module": "@opencode-ai/sdk",
+      "name": "Event",
+      "disposition": "delegated-r05"
+    },
+    "external:@opencode-ai/sdk:UserMessage": {
+      "module": "@opencode-ai/sdk",
+      "name": "UserMessage",
+      "disposition": "delegated-r05"
+    },
+    "external:@opencode-ai/sdk:Part": {
+      "module": "@opencode-ai/sdk",
+      "name": "Part",
+      "disposition": "delegated-r05"
+    },
+    "external:@opencode-ai/sdk:Model": {
+      "module": "@opencode-ai/sdk",
+      "name": "Model",
+      "disposition": "delegated-r05"
+    },
+    "external:typescript/globals:Record": {
+      "module": "typescript/globals",
+      "name": "Record",
+      "disposition": "delegated-dependency"
+    },
+    "external:@opencode-ai/sdk:Permission": {
+      "module": "@opencode-ai/sdk",
+      "name": "Permission",
+      "disposition": "delegated-r05"
+    },
+    "external:@opencode-ai/sdk:Message": {
+      "module": "@opencode-ai/sdk",
+      "name": "Message",
+      "disposition": "delegated-r05"
+    },
+    "external:@opencode-ai/sdk/v2:Provider": {
+      "module": "@opencode-ai/sdk/v2",
+      "name": "Provider",
+      "disposition": "delegated-r05"
+    },
+    "external:@opencode-ai/sdk/v2:Model": {
+      "module": "@opencode-ai/sdk/v2",
+      "name": "Model",
+      "disposition": "delegated-r05"
+    },
+    "external:typescript/globals:Array": {
+      "module": "typescript/globals",
+      "name": "Array",
+      "disposition": "delegated-dependency"
+    },
+    "external:zod:z.ZodRawShape": {
+      "module": "zod",
+      "name": "z.ZodRawShape",
+      "disposition": "delegated-dependency"
+    },
+    "external:zod:z.infer": {
+      "module": "zod",
+      "name": "z.infer",
+      "disposition": "delegated-dependency"
+    },
+    "external:zod:z.ZodObject": {
+      "module": "zod",
+      "name": "z.ZodObject",
+      "disposition": "delegated-dependency"
+    },
+    "external:zod:z": {
+      "module": "zod",
+      "name": "z",
+      "disposition": "delegated-dependency"
+    },
+    "external:@opencode-ai/sdk:Provider": {
+      "module": "@opencode-ai/sdk",
+      "name": "Provider",
+      "disposition": "delegated-r05"
+    },
+    "external:typescript/globals:URL": {
+      "module": "typescript/globals",
+      "name": "URL",
+      "disposition": "delegated-dependency"
+    },
+    "external:typescript/globals:HeadersInit": {
+      "module": "typescript/globals",
+      "name": "HeadersInit",
+      "disposition": "delegated-dependency"
+    },
+    "external:typescript/globals:ReturnType": {
+      "module": "typescript/globals",
+      "name": "ReturnType",
+      "disposition": "delegated-dependency"
+    },
+    "external:@opencode-ai/sdk:createOpencodeClient": {
+      "module": "@opencode-ai/sdk",
+      "name": "createOpencodeClient",
+      "disposition": "delegated-r05"
+    },
+    "external:@opencode-ai/sdk:Project": {
+      "module": "@opencode-ai/sdk",
+      "name": "Project",
+      "disposition": "delegated-r05"
+    },
+    "external:./shell.js:BunShell": {
+      "module": "./shell.js",
+      "name": "BunShell",
+      "disposition": "delegated-r05"
+    },
+    "external:typescript/globals:Omit": {
+      "module": "typescript/globals",
+      "name": "Omit",
+      "disposition": "delegated-dependency"
+    },
+    "external:@opencode-ai/sdk:Config": {
+      "module": "@opencode-ai/sdk",
+      "name": "Config",
+      "disposition": "delegated-r05"
+    },
+    "external:@opencode-ai/sdk/v2:Auth": {
+      "module": "@opencode-ai/sdk/v2",
+      "name": "Auth",
+      "disposition": "delegated-r05"
+    },
+    "external:typescript/globals:AbortSignal": {
+      "module": "typescript/globals",
+      "name": "AbortSignal",
+      "disposition": "delegated-dependency"
+    }
+  },
+  "exports": [
+    {
+      "subpath": ".",
+      "lane": "legacy-server",
+      "leafIDs": [
+        "legacy-plugin:hook:dispose",
+        "legacy-plugin:hook:event",
+        "legacy-plugin:hook:config",
+        "legacy-plugin:hook:tool",
+        "legacy-plugin:hook:auth",
+        "legacy-plugin:hook:provider",
+        "legacy-plugin:hook:chat.message",
+        "legacy-plugin:hook:chat.params",
+        "legacy-plugin:hook:chat.headers",
+        "legacy-plugin:hook:permission.ask",
+        "legacy-plugin:hook:command.execute.before",
+        "legacy-plugin:hook:tool.execute.before",
+        "legacy-plugin:hook:shell.env",
+        "legacy-plugin:hook:tool.execute.after",
+        "legacy-plugin:hook:experimental.chat.messages.transform",
+        "legacy-plugin:hook:experimental.chat.system.transform",
+        "legacy-plugin:hook:experimental.provider.small_model",
+        "legacy-plugin:hook:experimental.session.compacting",
+        "legacy-plugin:hook:experimental.compaction.autocontinue",
+        "legacy-plugin:hook:experimental.text.complete",
+        "legacy-plugin:hook:tool.definition",
+        "legacy-plugin:option:PluginOptions",
+        "legacy-plugin:option:Config.plugin",
+        "legacy-plugin:entry:Plugin",
+        "legacy-plugin:entry:PluginModule.server",
+        "legacy-plugin:entry:PluginInput.experimental_workspace.register",
+        "legacy-plugin:entry:WorkspaceAdapter.configure",
+        "legacy-plugin:entry:WorkspaceAdapter.create",
+        "legacy-plugin:entry:WorkspaceAdapter.remove",
+        "legacy-plugin:entry:WorkspaceAdapter.target",
+        "legacy-plugin:tool:tool",
+        "legacy-plugin:tool:tool.schema",
+        "legacy-plugin:tool:ToolDefinition.execute",
+        "legacy-plugin:tool:ToolContext.metadata",
+        "legacy-plugin:tool:ToolContext.ask"
+      ],
+      "limits": "Legacy root and shared tool exposure."
+    },
+    {
+      "subpath": "./tool",
+      "lane": "legacy-server",
+      "leafIDs": [
+        "legacy-plugin:tool:tool",
+        "legacy-plugin:tool:tool.schema",
+        "legacy-plugin:tool:ToolDefinition.execute",
+        "legacy-plugin:tool:ToolContext.metadata",
+        "legacy-plugin:tool:ToolContext.ask"
+      ],
+      "limits": "Same tool identities as the root re-export."
+    },
+    {
+      "subpath": "./tui",
+      "lane": "related-tui",
+      "leafIDs": [],
+      "limits": "Related TUI declaration lane, detailed in M0.35.r05."
+    },
+    {
+      "subpath": "./v2/effect",
+      "lane": "v2",
+      "leafIDs": [],
+      "limits": "Separate V2 export lane."
+    },
+    {
+      "subpath": "./v2/effect/integration",
+      "lane": "v2",
+      "leafIDs": [],
+      "limits": "Separate V2 export lane."
+    },
+    {
+      "subpath": "./v2/effect/plugin",
+      "lane": "v2",
+      "leafIDs": [],
+      "limits": "Separate V2 export lane."
+    },
+    {
+      "subpath": "./v2/promise",
+      "lane": "v2",
+      "leafIDs": [],
+      "limits": "Separate V2 export lane."
+    }
+  ],
+  "constraints": [
+    {
+      "id": "registration",
+      "scope": "Plugin and workspace registration",
+      "statement": "Legacy Plugin receives PluginInput and optional PluginOptions. Workspace registration receives a type and a WorkspaceAdapter with the declared operations.",
+      "authorityRefs": [
+        {
+          "path": "packages/plugin/src/index.ts",
+          "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+          "pointer": "/lines/26-81"
+        },
+        {
+          "path": "packages/opencode/src/plugin/index.ts",
+          "sha256": "47c62b7cfae891d268e6b239edb0f1c46df5cb35eb11ccfd8bd4186c156024e9",
+          "pointer": "/lines/220-247"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "scope": "Config entries and forwarded options",
+      "statement": "Entries accept a specifier or a specifier and options tuple. Option keys are open. The loader retains config-relative resolution and load-identity deduplication.",
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/config/plugin.ts",
+          "sha256": "8c450d5c8fdee1811bb93788462958c7e58ea551c73e18a4173c19917c734f6e",
+          "pointer": ""
+        },
+        {
+          "path": "packages/core/src/v1/config/plugin.ts",
+          "sha256": "b45a25d030b253b92449050538433c8ab4dd53db9d2c81228cd6133f4d94837c",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/plugin/index.ts",
+          "sha256": "47c62b7cfae891d268e6b239edb0f1c46df5cb35eb11ccfd8bd4186c156024e9",
+          "pointer": "/lines/220-247"
+        }
+      ]
+    },
+    {
+      "id": "loading",
+      "scope": "Structured default module and legacy fallback",
+      "statement": "Structured server and legacy function-export fallback forms are distinct. A structured module cannot expose both server and tui. Path-based structured modules require an ID. npm identity may fall back to the package name.",
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/plugin/index.ts",
+          "sha256": "47c62b7cfae891d268e6b239edb0f1c46df5cb35eb11ccfd8bd4186c156024e9",
+          "pointer": "/lines/90-125"
+        },
+        {
+          "path": "packages/opencode/src/plugin/shared.ts",
+          "sha256": "1ada9e15915e47bbb7b16436f0018c9b86845a66e687d89d037be896b9663140",
+          "pointer": "/lines/272-325"
+        }
+      ]
+    },
+    {
+      "id": "dispatch",
+      "scope": "Generic trigger and lifecycle paths",
+      "statement": "Registration and generic input/output trigger processing are sequential. Config, event and disposal paths each have their own handling. Declared optional hooks do not attest to dispatch.",
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/plugin/index.ts",
+          "sha256": "47c62b7cfae891d268e6b239edb0f1c46df5cb35eb11ccfd8bd4186c156024e9",
+          "pointer": "/lines/220-303"
+        }
+      ]
+    },
+    {
+      "id": "tool",
+      "scope": "Tool factory and context",
+      "statement": "The factory returns its supplied definition and exposes Zod through tool.schema. Execute, context callbacks and result types are declarations. No tool invocation or permission effect was observed.",
+      "authorityRefs": [
+        {
+          "path": "packages/plugin/src/tool.ts",
+          "sha256": "f7914ce59e6598c75b1a7f14133246902681c681478d5a6c8466e1b555d52afd",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "delegation",
+      "scope": "SDK, shell and TUI type boundaries",
+      "statement": "Legacy root declarations retain both SDK and SDK/v2 type identities. Detailed shell, SDK and TUI surfaces are delegated to M0.35.r05. Zod and platform types remain external.",
+      "authorityRefs": [
+        {
+          "path": "packages/plugin/src/index.ts",
+          "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+          "pointer": ""
+        },
+        {
+          "path": "packages/plugin/package.json",
+          "sha256": "1b74f583f64ad4dfc329a1e0f3a0e8e8d07333cf6a6387d6f23d7c35e890ca60",
+          "pointer": "/exports"
+        }
+      ]
+    }
+  ],
+  "newOriginalRuns": 0,
+  "runtimeObserved": false,
+  "unchangedPluginCompatibilityObserved": false,
+  "wholeM035Accepted": false,
+  "wholeM0Accepted": false,
+  "wholeEpicAccepted": false
+}
