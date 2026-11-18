@@ -1,0 +1,206 @@
+{
+  "task": "M0.32.r03.provider-xai.browser-credential-migration",
+  "story_id": "1-006",
+  "attempt": 9,
+  "status": "accepted",
+  "accepted": true,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "classification": "source_and_native_observation",
+  "named_missing_N": "Real XAI plugin activation changes persisted legacy browser method to device and survives fully closed application graph readback. Generic Auth persistence does not observe actual activation migration.",
+  "planned_case": "XAI_MIGRATION_PERSIST",
+  "expected_seed_records": 5,
+  "expected_migrated_records": 2,
+  "expected_unchanged_controls": 3,
+  "planned_application_graphs": 2,
+  "actualMigrationObserved": true,
+  "persistentReadbackObserved": true,
+  "new_Original_runs": 1,
+  "new_runtime_tests": 1,
+  "cloud_or_model_calls": 0,
+  "public_contract": {
+    "path": "specs/rust-m0r3-xai-browser-migration-public-contract-v1.md",
+    "sha256": "f50001d9eef59ded3139a6ebe1470e52bc51b8b4856cb49f37108da113bf32bf"
+  },
+  "limits": {
+    "disposal_ms_each": 10000,
+    "native_child_seconds": 60,
+    "overall_seconds_before_isolation": 90,
+    "cleanup_reserve_seconds": 15
+  },
+  "retained_other_leaves": 13,
+  "whole_r03_accepted": false,
+  "whole_M032_accepted": false,
+  "whole_epic_accepted": false,
+  "counts": {
+    "M0": "30/65",
+    "parents": {
+      "accepted": 43,
+      "partial": 58,
+      "open": 92
+    },
+    "CLI": "968/1/969"
+  },
+  "startedAt": "2026-11-17T23:26:41.533378+00:00",
+  "operation_contract": "settled-v1l",
+  "public_contract_supplements": [
+    {
+      "path": "specs/rust-m0r3-xai-browser-migration-public-supplement-v1a.md",
+      "sha256": "0596e98b0c228f25bd0e64c4450833f33b5a9de8ce427616dbe98440bb86b6ae"
+    },
+    {
+      "path": "specs/rust-m0r3-xai-browser-migration-public-supplement-v1b.md",
+      "sha256": "0162b8966c13e0db596e2adc35af021de3864657bd6dc05f79335b286581a3a4"
+    },
+    {
+      "path": "specs/rust-m0r3-xai-browser-migration-public-supplement-v1c.md",
+      "sha256": "3b9d7ce730e4977bd6f5ce6f533c36214ee379d313dabfa2c3baa709efeea5b7"
+    },
+    {
+      "path": "specs/rust-m0r3-xai-browser-migration-public-supplement-v1d.md",
+      "sha256": "9aaa18b55016699986978f9d0f2f5dbe5dfecd263f104626e766be4081cba68d"
+    },
+    {
+      "path": "specs/rust-m0r3-xai-browser-migration-public-supplement-v1e.md",
+      "sha256": "16ba7199ab9ce42fde0414d8ca12fdd52c214b5b321e9c08d43b38c79849de04"
+    },
+    {
+      "path": "specs/rust-m0r3-xai-browser-migration-public-supplement-v1f.md",
+      "sha256": "37af7cbc0b50ed0ec437637841df724085de9fabd889251fc7a1534760706a83"
+    },
+    {
+      "path": "specs/rust-m0r3-xai-browser-migration-public-supplement-v1g.md",
+      "sha256": "08417654758119eac0c1c78d20f6a55b5f5bdd3f63005e1060f66e8f5a7f7175"
+    },
+    {
+      "path": "specs/rust-m0r3-xai-browser-migration-public-supplement-v1h.md",
+      "sha256": "bfb703f4abefa849eb4e8dc11113fc04bba7130aba18e2f5966c2b5b1fdcce3d"
+    },
+    {
+      "path": "specs/rust-m0r3-xai-browser-migration-public-supplement-v1i.md",
+      "sha256": "05c851ad147818773f483afbaf1f259ff0a53771f9f7f7cb7a2e37e07b25042c"
+    },
+    {
+      "path": "specs/rust-m0r3-xai-browser-migration-public-supplement-v1j.md",
+      "sha256": "4ab3bf74334c4dc4f474796bb478ad43d87363d106b724b886611a42f3feb840"
+    },
+    {
+      "path": "specs/rust-m0r3-xai-browser-migration-public-supplement-v1k.md",
+      "sha256": "3880bb0309f84b1f379e6edcb709d66f3536ab37f5cfa5ebd4bb0fe8c863bdc9"
+    },
+    {
+      "path": "specs/rust-m0r3-xai-browser-migration-public-supplement-v1l.md",
+      "sha256": "25d92f25ed9a443d55fb213b4294a2f548f5603ade4998fc034bf8d6c848d193"
+    }
+  ],
+  "source_proof": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/source-proof1.json",
+    "sha256": "d9d5c4df7a9d29703e8935f55fab65668b0e6c07b1f3de2d367968c69cf54586"
+  },
+  "native_invocations": 2,
+  "raw_runtime_observation": {
+    "attempt": 5,
+    "child_exit_code": 0,
+    "result": {
+      "path": "specs/evidence/rust-m0r3-xai-browser-migration/attempt5-observations/runtime/XAI_MIGRATION_PERSIST.evidence/result.json",
+      "sha256": "d4a4a23ccaf13584de1ff59170b3ec3f12bd92bb0bb69200a9c801ceec3fa642"
+    },
+    "graphs": "Both Success",
+    "watch_scope_ms": {
+      "migration": 210,
+      "readback": 19
+    },
+    "owned_root_removed": true,
+    "post_validator_failure": "NameError case_dir not defined",
+    "acceptance_pending_corrected_saved_validation": false,
+    "corrected_saved_validation": "attempt9 PASS"
+  },
+  "runtime_origin": 5,
+  "runtime": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/runtime-aggregate9.json",
+    "sha256": "1c0f9a868270aa2c1bb057a4f79d77fa021a27e363260ccb93d0878c9826994e"
+  },
+  "saved_validation": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/attempt9-saved-validation/receipt.json",
+    "sha256": "1140bca7bfee3b2fce766bd52b55210c07581b2a4e3c96992da2b92ff0d39f14"
+  },
+  "public_verdict": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/public-verdict9.json",
+    "sha256": "79923586a4cc8731634eda5cd4908f24553e23c55106d5496b39adba3bc40190"
+  },
+  "helper_reuse": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/helper-reuse7.json",
+    "sha256": "ac203ffd90255c0ff816a85720401695fdef01975efeb72d6a6722a9c77698ed"
+  },
+  "public_roster_projection": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/roster-ids7.json",
+    "sha256": "dd7cf7e01752732b3e26bc76deace7ad3c8b57faecd9ff5c5986b6ba1d34958a"
+  },
+  "current_check": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/check9.json",
+    "sha256": "34b4828832bc665c616bddc12fb8fb5e896e4090f2dceab02700ed4d368ec0fb"
+  },
+  "canonical_check": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/canonical-check9.json",
+    "sha256": "fb88f766bb679f2dbdc846dae005138bb3a5bcad6b8579265f400b47def7542a"
+  },
+  "prior_unsuccessful_attempts": [
+    {
+      "path": "specs/evidence/rust-m0r3-xai-browser-migration/failure1.json",
+      "sha256": "7be749839875151c223b8efa20a41f1da96010d66fd0a61715bba25181fc9adb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-xai-browser-migration/failure2.json",
+      "sha256": "f4303d580cbe371cfb4309029d9354542367900b703e482259551699043b9d5a"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-xai-browser-migration/failure3.json",
+      "sha256": "2b79deb3a5c380fd285bd82931c715eb179dd45fb8e0f93d8d9bba0c75fe2f07"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-xai-browser-migration/failure4.json",
+      "sha256": "245b45a00e82aa3248a6dca52e4fe2b8cdfbd1a55ca142855a0b9d30d71163a4"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-xai-browser-migration/failure5.json",
+      "sha256": "fcb27fc0ad5118f88285713231c7857f7a6033bd9430886f772b3f117a411777"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-xai-browser-migration/failure6.json",
+      "sha256": "1b94f368dc149fbc1042ba5e91e5a9d8ac229e90ea010ee81315b12fd6c87cea"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-xai-browser-migration/failure7.json",
+      "sha256": "88f5b2b423d0c2825b05b36fea79407eb3d5068cca951279cb2fefa5455430d7"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-xai-browser-migration/failure8.json",
+      "sha256": "8951bd8aebb344259c3bbb4059e2b5021248e7975ec37fa10592cd335a00e99e"
+    }
+  ],
+  "review_attempt8": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/review8.json",
+    "sha256": "cf0d5dc8cdbb0e5c8831de70c8068b66acf304c048694dad429486d88954c57b"
+  },
+  "readiness": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/attempt9-readiness/readiness-attempt9.json",
+    "sha256": "9166a895b7ffc755c687a95b260d2368ea578b254a5fa392ab6d602672b7616d"
+  },
+  "historical_positive_check_reuse_attempt8": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/positive-check-reuse8.json",
+    "sha256": "58466613f677bd4e48c0748b7c169dc0c7e3392176041b8d035030d2ba3b5ed3"
+  },
+  "historical_metadata_verdict_attempt8": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/metadata-verdict8.json",
+    "sha256": "daf25bf78ff70b61d661876302ded1025dabd68a47dbade59a76ed42331adc12"
+  },
+  "accepted_attempt": 9,
+  "accepted_at": "2026-11-18T01:00:21.505298+00:00",
+  "review": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/review9.json",
+    "sha256": "71cd3eabc98e459184f079b970862922b07f0b9cf452a7d7fa306282e7db3d41"
+  },
+  "format": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/git-format9.json",
+    "sha256": "53bc0f5d62fb5849006bd70ce16cd59fe13758dd59c7bd0f0956976065550a54"
+  }
+}

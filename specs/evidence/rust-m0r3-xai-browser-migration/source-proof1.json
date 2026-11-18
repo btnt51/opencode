@@ -1,0 +1,50 @@
+{
+  "task": "M0.32.r03.provider-xai.browser-credential-migration",
+  "attempt": 1,
+  "stage": "source-pinning",
+  "verdict": "PASS",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "sources": [
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/plugin/provider/xai.ts",
+      "sha256": "bf339489b1779abfb2671343f17317d78b5b43f04e52b2b0130e71146faf994d",
+      "expectedSha256": "bf339489b1779abfb2671343f17317d78b5b43f04e52b2b0130e71146faf994d",
+      "matches": true,
+      "scope": "Activation migration77\u201394 changes legacy method only."
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/credential.ts",
+      "sha256": "86f79858c1d7642da62eab521ee5e102316603e23cfa12e693c8be39e4472537",
+      "expectedSha256": "86f79858c1d7642da62eab521ee5e102316603e23cfa12e693c8be39e4472537",
+      "matches": true,
+      "scope": "Public CRUD and list/readback APIs."
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/routes.ts",
+      "sha256": "9d874bdcf7d3a234740eab520ac306fc364e30dc90ffd234b60c4e81bf5f0108",
+      "expectedSha256": "9d874bdcf7d3a234740eab520ac306fc364e30dc90ffd234b60c4e81bf5f0108",
+      "matches": true,
+      "scope": "Embedded application/global service public Layer."
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/database/database.ts",
+      "sha256": "e6497d316724d466e9450c7fc1ced25dd1270ebe24d0745ee72206c04894aeb3",
+      "expectedSha256": "e6497d316724d466e9450c7fc1ced25dd1270ebe24d0745ee72206c04894aeb3",
+      "matches": true,
+      "scope": "Configured file-backed scoped database source contract."
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/schema/src/credential.ts",
+      "sha256": "18afc88d8e8174c663fd4bfa5432232e04ee526435ebe844eefdc23006f73341",
+      "expectedSha256": "18afc88d8e8174c663fd4bfa5432232e04ee526435ebe844eefdc23006f73341",
+      "matches": true,
+      "scope": "Public credential record/value shapes."
+    }
+  ],
+  "semanticAuthority": "Analyst implementation brief v1 plus operationalv1a/v1b/v1c; final independent source review pending.",
+  "actualMigrationObserved": false,
+  "persistentReadbackObserved": false,
+  "newOriginalRuns": 0,
+  "scope": "Static source hashes only; not runtime migration/persistence/cleanup acceptance.",
+  "completedAt": "2026-11-17T23:33:10.921238+00:00"
+}

@@ -1,0 +1,3 @@
+# Public tester supplement v1l — XM06
+
+--check must actually execute Python standard-library AST parsing of current owned Python inputs and Bun.Transpiler.transformSync parsing of owned TypeScript/JavaScript inputs without importing/evaluating target modules. Persist each stage stdout, stderr, exit status, timestamps and exact input hashes BEFORE asserting success. Readiness references both receipt hashes. Strict checking does not substitute for these stages. Preserve native origin5 and saved-validation provenance. No new case/runtime/Original/generic probe. Stop on first failed required stage. Return plan first. Own launcher only; runner/oracle unchanged. Attempt9 reserved by coordinator; coordinator executes gates.
