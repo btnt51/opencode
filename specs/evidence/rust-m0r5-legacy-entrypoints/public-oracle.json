@@ -1,0 +1,509 @@
+{
+  "task": "M0.35.r05",
+  "sourcePin": "e51fc3232e41bfaa73e7d324f0d40112337b04a0",
+  "leaves": {
+    "legacy-entry:shell:PluginInput.$": {
+      "id": "legacy-entry:shell:PluginInput.$",
+      "category": "shell-binding",
+      "lane": "legacy-server",
+      "publicPath": "PluginInput.$",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "$: BunShell",
+      "signatureSha256": "7128570f63d98bbea3075932cdc55de0e5fdf6b605dd9cacf668d69a8e1c9754",
+      "typeRefs": [
+        "shell:BunShell"
+      ],
+      "constraintIDs": [
+        "shell-availability",
+        "shell-contract"
+      ]
+    },
+    "legacy-entry:shell:BunShell.call": {
+      "id": "legacy-entry:shell:BunShell.call",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.call",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "(strings: TemplateStringsArray, ...expressions: ShellExpression[]): BunShellPromise",
+      "signatureSha256": "34fedecf8a91abb90b01fbc198bca01eb14634ad005d5106a231befd64751580",
+      "typeRefs": [
+        "external:typescript:TemplateStringsArray",
+        "shell:BunShellPromise",
+        "shell:ShellExpression"
+      ],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    "legacy-entry:shell:BunShell.braces": {
+      "id": "legacy-entry:shell:BunShell.braces",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.braces",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "/**\n   * Perform bash-like brace expansion on the given pattern.\n   * @param pattern - Brace pattern to expand\n   */\n  braces(pattern: string): string[]",
+      "signatureSha256": "d51c44e236f9ca21b886008e56d50793c0de7b8657c6afb8535ebf413ebf34b1",
+      "typeRefs": [],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    "legacy-entry:shell:BunShell.escape": {
+      "id": "legacy-entry:shell:BunShell.escape",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.escape",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "/**\n   * Escape strings for input into shell commands.\n   */\n  escape(input: string): string",
+      "signatureSha256": "bdd4f531da3db59445a24eb474cba03450c4e07c4444ac62da20924022dfe152",
+      "typeRefs": [],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    "legacy-entry:shell:BunShell.env": {
+      "id": "legacy-entry:shell:BunShell.env",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.env",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "/**\n   * Change the default environment variables for shells created by this instance.\n   */\n  env(newEnv?: Record<string, string | undefined>): BunShell",
+      "signatureSha256": "d7f265f51f28df8d947715f605e47dc6b8cda3c55efb0da81a1eb3c8af1b7133",
+      "typeRefs": [
+        "external:typescript:Record",
+        "shell:BunShell"
+      ],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    "legacy-entry:shell:BunShell.cwd": {
+      "id": "legacy-entry:shell:BunShell.cwd",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.cwd",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "/**\n   * Default working directory to use for shells created by this instance.\n   */\n  cwd(newCwd?: string): BunShell",
+      "signatureSha256": "d66e037b99a43acc9ebb8bf1baf14c49e3ed610e9cf8523f99f85f265a69ebb1",
+      "typeRefs": [
+        "shell:BunShell"
+      ],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    "legacy-entry:shell:BunShell.nothrow": {
+      "id": "legacy-entry:shell:BunShell.nothrow",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.nothrow",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "/**\n   * Configure the shell to not throw an exception on non-zero exit codes.\n   */\n  nothrow(): BunShell",
+      "signatureSha256": "109c8a4512602f16b9ee4a35759cc07c3253c73904d965eaf8bf7e1fcb925a8d",
+      "typeRefs": [
+        "shell:BunShell"
+      ],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    "legacy-entry:shell:BunShell.throws": {
+      "id": "legacy-entry:shell:BunShell.throws",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.throws",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "/**\n   * Configure whether or not the shell should throw an exception on non-zero exit codes.\n   */\n  throws(shouldThrow: boolean): BunShell",
+      "signatureSha256": "cb6c9577def9c05ce7f77b798b927c4c2a6d87da4c198f63f207ab151de726b2",
+      "typeRefs": [
+        "shell:BunShell"
+      ],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    "legacy-entry:sdk:createOpencode": {
+      "id": "legacy-entry:sdk:createOpencode",
+      "category": "sdk-function",
+      "lane": "legacy-sdk",
+      "publicPath": "createOpencode",
+      "importPaths": [
+        "@opencode-ai/sdk"
+      ],
+      "signatureText": "export async function createOpencode(options?: ServerOptions)",
+      "signatureSha256": "a03ff288bc269b0a6e8b12e1076209b2827099d0e5c916670a8f99a9228f29a8",
+      "typeRefs": [
+        "sdk:ComposedHandle",
+        "sdk:ServerOptions"
+      ],
+      "constraintIDs": [
+        "sdk-wrapper",
+        "sdk-server"
+      ]
+    },
+    "legacy-entry:sdk:createOpencodeClient": {
+      "id": "legacy-entry:sdk:createOpencodeClient",
+      "category": "sdk-function",
+      "lane": "legacy-sdk",
+      "publicPath": "createOpencodeClient",
+      "importPaths": [
+        "@opencode-ai/sdk",
+        "@opencode-ai/sdk/client"
+      ],
+      "signatureText": "export function createOpencodeClient(config?: Config & { directory?: string })",
+      "signatureSha256": "b3d91e2646556d93bbcd1de8619abd68032193fc1022e006355338db506d70e2",
+      "typeRefs": [
+        "external:@opencode-ai/sdk/gen/client/types.gen.js:Config",
+        "external:@opencode-ai/sdk/gen/sdk.gen.js:OpencodeClient"
+      ],
+      "constraintIDs": [
+        "sdk-client"
+      ]
+    },
+    "legacy-entry:sdk:createOpencodeServer": {
+      "id": "legacy-entry:sdk:createOpencodeServer",
+      "category": "sdk-function",
+      "lane": "legacy-sdk",
+      "publicPath": "createOpencodeServer",
+      "importPaths": [
+        "@opencode-ai/sdk",
+        "@opencode-ai/sdk/server"
+      ],
+      "signatureText": "export async function createOpencodeServer(options?: ServerOptions)",
+      "signatureSha256": "2a161fd68881b69b9448f0ad7253ff42ad841b033d50efe3be304ea0cb60431e",
+      "typeRefs": [
+        "sdk:ServerHandle",
+        "sdk:ServerOptions"
+      ],
+      "constraintIDs": [
+        "sdk-wrapper",
+        "sdk-server"
+      ]
+    },
+    "legacy-entry:sdk:createOpencodeTui": {
+      "id": "legacy-entry:sdk:createOpencodeTui",
+      "category": "sdk-function",
+      "lane": "legacy-sdk",
+      "publicPath": "createOpencodeTui",
+      "importPaths": [
+        "@opencode-ai/sdk",
+        "@opencode-ai/sdk/server"
+      ],
+      "signatureText": "export function createOpencodeTui(options?: TuiOptions)",
+      "signatureSha256": "86ac0a993d160d324d7259b2523328427ae2d391a4eab45f8faffcf8ae1a006a",
+      "typeRefs": [
+        "sdk:TuiHandle",
+        "sdk:TuiOptions"
+      ],
+      "constraintIDs": [
+        "sdk-wrapper",
+        "sdk-tui"
+      ]
+    },
+    "legacy-entry:tui:TuiPlugin": {
+      "id": "legacy-entry:tui:TuiPlugin",
+      "category": "tui-plugin",
+      "lane": "related-tui",
+      "publicPath": "TuiPlugin",
+      "importPaths": [
+        "@opencode-ai/plugin/tui"
+      ],
+      "signatureText": "export type TuiPlugin = (api: TuiPluginApi, options: PluginOptions | undefined, meta: TuiPluginMeta) => Promise<void>",
+      "signatureSha256": "e2aaa23ee932f4c8a89f208d94aaf4816e4983cf3d6c7c62073642eef8362e39",
+      "typeRefs": [
+        "tui:TuiPlugin"
+      ],
+      "constraintIDs": [
+        "tui-related",
+        "tui-command"
+      ]
+    },
+    "legacy-entry:tui:TuiPluginModule": {
+      "id": "legacy-entry:tui:TuiPluginModule",
+      "category": "tui-plugin",
+      "lane": "related-tui",
+      "publicPath": "TuiPluginModule",
+      "importPaths": [
+        "@opencode-ai/plugin/tui"
+      ],
+      "signatureText": "export type TuiPluginModule = {\n  id?: string\n  tui: TuiPlugin\n  server?: never\n}",
+      "signatureSha256": "5faeba2e682d153be7ab287c8a6d34a8c6916940170c90f7589a75b5681f730b",
+      "typeRefs": [
+        "tui:TuiPluginModule"
+      ],
+      "constraintIDs": [
+        "tui-related",
+        "tui-command"
+      ]
+    },
+    "legacy-entry:tui:TuiCommandApi.register": {
+      "id": "legacy-entry:tui:TuiCommandApi.register",
+      "category": "tui-command",
+      "lane": "related-tui",
+      "publicPath": "TuiCommandApi.register",
+      "importPaths": [
+        "@opencode-ai/plugin/tui"
+      ],
+      "signatureText": "/** @deprecated Use `api.keymap.registerLayer({ commands, bindings })` instead. */\n  register: (cb: () => TuiCommand[]) => () => void",
+      "signatureSha256": "a7fb7a2007cd5e8d728a186089b6ee4b7e5af678a399e4cad77052b98e2f7e6b",
+      "typeRefs": [
+        "tui:TuiCommand"
+      ],
+      "constraintIDs": [
+        "tui-command"
+      ]
+    },
+    "legacy-entry:tui:TuiCommandApi.trigger": {
+      "id": "legacy-entry:tui:TuiCommandApi.trigger",
+      "category": "tui-command",
+      "lane": "related-tui",
+      "publicPath": "TuiCommandApi.trigger",
+      "importPaths": [
+        "@opencode-ai/plugin/tui"
+      ],
+      "signatureText": "/** @deprecated Use `api.keymap.dispatchCommand(name)` instead. */\n  trigger: (value: string) => void",
+      "signatureSha256": "32d9abb82879ea5d788a1d08f9ab293f702711b75f4303c94d5f1a372d689b61",
+      "typeRefs": [],
+      "constraintIDs": [
+        "tui-command"
+      ]
+    },
+    "legacy-entry:tui:TuiCommandApi.show": {
+      "id": "legacy-entry:tui:TuiCommandApi.show",
+      "category": "tui-command",
+      "lane": "related-tui",
+      "publicPath": "TuiCommandApi.show",
+      "importPaths": [
+        "@opencode-ai/plugin/tui"
+      ],
+      "signatureText": "/** @deprecated Use `api.keymap.dispatchCommand(\"command.palette.show\")` instead. */\n  show: () => void",
+      "signatureSha256": "2c88d21c2349e20bfa511955c39bdc6cc28efdac77a78931c18e758245f4bb6e",
+      "typeRefs": [],
+      "constraintIDs": [
+        "tui-command"
+      ]
+    },
+    "legacy-entry:cli:root-tui": {
+      "id": "legacy-entry:cli:root-tui",
+      "category": "cli-entry",
+      "lane": "legacy-cli",
+      "publicPath": "root-tui",
+      "importPaths": [],
+      "signatureText": "command: \"$0 [project]\"",
+      "signatureSha256": "88e098b76478d9010d86210d89cfd99c97c0d33641c97e5c97475bb0d8df1d16",
+      "typeRefs": [],
+      "constraintIDs": [
+        "cli-tui"
+      ]
+    }
+  },
+  "typeGraphSignatures": {
+    "sdk:ComposedHandle": "aa3f0d02bbd579110698987becc5d556c6ce0e2d896a7357ad26ad13a8d2c5a1",
+    "sdk:ServerHandle": "04ae8c0e338d43f1f5d45a728a61bd78b1b4c5cbb0137f558288084c1460b10d",
+    "sdk:ServerOptions": "5169127e2ff8a6a996cc32f39ce87d456a96d30fadb65a7c7f42144e5c704875",
+    "sdk:TuiHandle": "544741d2373ac4e7b98bd2aba7da5b713a42a6dd6136f8ec2f52ee0b392b2ccb",
+    "sdk:TuiOptions": "4d04fbf9307d360d91d5f154453496e1716e97820b153c275b72a9230c449d4c",
+    "shell:BunShell": "a2e756a5b96dae28e1d7f6d7b4e88e3988c77c9bc3a3bbd6e28b3e96d3ee900d",
+    "shell:BunShellError": "097e81382d7d1c76faa926ebd1360146f83fffb1711228102ac9f570679ed0d5",
+    "shell:BunShellOutput": "a2c3ac991cb2b68f3fcc191e242205634ea923e0c2ecfe0a70de378eceafaf59",
+    "shell:BunShellPromise": "7bcad851ff980d478c098c9e3af3d555b75e338f88c98cda29b84d18f6380e13",
+    "shell:ShellExpression": "57819162ee9f73aaa9d4a7818937a98c1ba759ff093f74f8b1b15c50589c5c9e",
+    "tui:Frozen": "b6a977e5b6aa661fa00df9dfe3b6418a03b48702c55578485ed1953b2524e6cf",
+    "tui:SlotCore": "d0190cba241fdc86a2aeafe62ece469cfdeb730e41f7e2717a47ce978bb72512",
+    "tui:TuiApp": "e1e14d47b89de964162986db0704b141cc96054bcf7e942a049e7da507f1bdfc",
+    "tui:TuiAttention": "c1f926ac9a574bffca6d963fac069e8899b53b539740d6e8107941b44b41f2e6",
+    "tui:TuiAttentionConfigView": "d352ea5051df0900486e27ad0d371c8d5cd0bcbc3608bec57502512dd90e87a2",
+    "tui:TuiAttentionNotification": "4964b6e95de5fca7062f6ab2c3369763fb30eda475343626dd023bef7910b0e1",
+    "tui:TuiAttentionNotifyInput": "b43b2d130e6872a68e829b482d4399f9d5685ada5786af830e438dad02b0d243",
+    "tui:TuiAttentionNotifyResult": "b0f56008fd0cf54a8ebf74a5c02730deb63a70f1646fe759b190d88f66b4e8da",
+    "tui:TuiAttentionNotifySkipReason": "c36a77e36b8906e87b34badd38e787898b97c88163ed0139e34cf928b90b932a",
+    "tui:TuiAttentionSound": "e9d00663ff8152a871c32aec9705f3368455b6dcc08a7e7d1429a6cfe04493bc",
+    "tui:TuiAttentionSoundboard": "6af97c893fa3c0d7a8d7e13f0fb8c6f2d7692827f14d9cc35d5711e7b4819fa1",
+    "tui:TuiAttentionSoundboardActivateOptions": "981332a35fca8e83dc707f898c9d82bbfdbabd066e33a12ab42a15b68dfe1820",
+    "tui:TuiAttentionSoundName": "8c5ab67bdf23ee1560f27b410b064f6f0b96a592469bd71872953cf2f4f80cb2",
+    "tui:TuiAttentionSoundNames": "28f12f38a35ff07b8a5990f340f61e28fb24ae9b950aa560d44424ea7ef6317f",
+    "tui:TuiAttentionSoundPack": "86f86d31e2095e578189503b63f78d7eeb44e8beb61bae0ceb237fda919da520",
+    "tui:TuiAttentionSoundPackInfo": "712f5b0da0adccf9e29603dbf8f31e8d2426c83c1f3f982f2c39f39377c6e259",
+    "tui:TuiAttentionWhen": "d33fbae8438b0e040561dd8a91ae67eda0cac172ec3aadb536e956edaba65533",
+    "tui:TuiBindingLookupView": "d9c85993f7a9f8ed85bba5aa88a77bf2e0d579ff90f0028fe11ab6adb57b5502",
+    "tui:TuiCommand": "0e0169b7a7b3ea58d1c750a4ba6761112d61704f303c321e7f022570f61bee07",
+    "tui:TuiCommandApi": "9f39cec7fb36f9e667358635669b63bdbdd35572391ed441d169018a2e002de5",
+    "tui:TuiConfigView": "f5789f5d956eeabd47f21e395f6488a5e56ab6647039451c4d9257a71e43e4af",
+    "tui:TuiDialogAlertProps": "e5438bc1d1eaaa0b50c941c95f66905785137af7aeb12ebef1cc67ceadf2d75e",
+    "tui:TuiDialogConfirmProps": "ceb3565c7b0e7d81f957586c7d363eb9f2d1aeca259eea2074a3df241f0a62d9",
+    "tui:TuiDialogPromptProps": "8ffb3df4a14c62aa46eff435f6ece8317b6fd17a20d2ee940b5c3ab5a5bf8fc7",
+    "tui:TuiDialogProps": "f0e0057957116d9cae90f003d30785e7905cbe17ce90ebe0fa4534ab83ebb1c8",
+    "tui:TuiDialogSelectOption": "75e179dd17b0ef8aee32a424e6d2f9b257588f1839274270d80454790b27c927",
+    "tui:TuiDialogSelectProps": "53c272969e1c632b5777c6ed09872c26ef144fee46d09dd39852dfde104ee7c1",
+    "tui:TuiDialogStack": "660778dbc6821b01fbc1addbabfc6667d0546a29357e02cab5c1439864e7ef35",
+    "tui:TuiDispose": "821c281642ecd43a97635789fc0b91534ccc667322376b316636fa6ab47f2ca9",
+    "tui:TuiEventBus": "897949b3534f690d23df7006e4c01a4d61252a4b84494da7b4b8817717502b84",
+    "tui:TuiHostSlotMap": "5522f5e144062b068b53a5ced9886e0da2caa184a161ba98bce6f44c01a3db1d",
+    "tui:TuiKeymap": "55a0437b669e96508fb6a983cff695c28ef6dd5df3cb73cf4246d27e66e98a91",
+    "tui:TuiKeys": "eac6a67f88b44d4e6df5bba23a174643493551b3821ff0675c8106399ac45b83",
+    "tui:TuiKV": "0e6715bdc71118a599394a31c09db088a6ddd635a500e74976dde62b27ee276a",
+    "tui:TuiLifecycle": "c4b4755c04169e8d8ccf20afa74e789dcf2054c1e6273723f9735d8552e55f64",
+    "tui:TuiModeApi": "80e499b599ea372061472f03099b7581bcfe85ae6c14c3e1f193924bb4fcc6e3",
+    "tui:TuiPlugin": "e2aaa23ee932f4c8a89f208d94aaf4816e4983cf3d6c7c62073642eef8362e39",
+    "tui:TuiPluginApi": "21f42e280faa3f96b51f7c3e6615f128d257aef4fcc58c3b42e22765de86f057",
+    "tui:TuiPluginEntry": "d04ef097008628b92ca85bc9b7bddd54418b67eb876f7dfd7ba14f8010f1ae8c",
+    "tui:TuiPluginInstallOptions": "250919516901b04a1a43d8c3a384b41be0e8095a54af7af0e45b42e152b1e71e",
+    "tui:TuiPluginInstallResult": "caf10a026b4feb434e4b5ac7564e340afae6b244dad5c0508650dc5b84015d4e",
+    "tui:TuiPluginMeta": "ba835d476cc50dcdc30e0705c10af3554fd6b668f43bf61fd43f77377a5c7f84",
+    "tui:TuiPluginModule": "5faeba2e682d153be7ab287c8a6d34a8c6916940170c90f7589a75b5681f730b",
+    "tui:TuiPluginState": "9a9a1a2347dedc6d2eaee709b771a629a3f7dceccab95318fcc2ad4bb70c31b4",
+    "tui:TuiPluginStatus": "2ba28a671102a39c0519a620fc55c668f4433ea3629465541974435c2108aba2",
+    "tui:TuiPromptInfo": "36fe2f49904546103ac361504097046c059c8e0f14569f25c51c1ae30ae7bf83",
+    "tui:TuiPromptProps": "9d5913cb27360f58e312f1de2f448d7b0730b97be697c64c61820e729ca98e93",
+    "tui:TuiPromptRef": "f2a963e996815b2b362e67e2a8e7eef5ba9962b5b19c5d5373895f12000e5f4f",
+    "tui:TuiRouteCurrent": "bdad0dac8a6784b997fe8b4357a2a6f4c5f54c72acbcaa07a47604d8b3e1613e",
+    "tui:TuiRouteDefinition": "94a29886788b5360e5162057f6e140d4efba6b23000187fb59dc8673bf58113a",
+    "tui:TuiSidebarFileItem": "e4a9c4fd10e866e76cf222e239f8fc78e3c72a41b49b91d7e32834f52dcabcc9",
+    "tui:TuiSidebarLspItem": "89d71ffc53818bf418309b94179c2ec51cb43c1cd7abcb0efac9fd4b778f73e3",
+    "tui:TuiSidebarMcpItem": "2971f63f72e30d429fef38fb782a80bbd36d528e6085355484273929bef29354",
+    "tui:TuiSidebarTodoItem": "82b672431931c44723576d1ad0147193e532c1c9444eebd97b26085ce0cbb9d8",
+    "tui:TuiSlotContext": "824d794dde1e5994ead90fc8c2e9901c62ff7ceb43f9e55158556ffe8c1e1d7f",
+    "tui:TuiSlotMap": "0024d394a9492015f1f9b37580e304c2ce6188f5c7864aff549545b220c4f810",
+    "tui:TuiSlotPlugin": "4b8ae0f6052ba0450e14840140c769f4f1dea09ae1b34b6c12d409e06266fd2c",
+    "tui:TuiSlotProps": "a98ee62e6b87ad81c6c15f4a78f52d6ed696646031ea22c02096cfa784b78651",
+    "tui:TuiSlots": "972756ae37c10c2780f52dd6d9f833711b8e7767f329a49f514ededf721ba20d",
+    "tui:TuiSlotShape": "73e6ffe8d9a4fea2f2e6975e9a744c78e0edd38b949ecf7b2768db37a0163a1c",
+    "tui:TuiState": "9b0401b68fd63b60e9f14bed389b55d7c39c1b72e7c4626d024f4e5bca15078b",
+    "tui:TuiTheme": "b4242790c5bba9957c14357567c3db265963eaa87d7f8c968c5a8d2897ecf761",
+    "tui:TuiThemeCurrent": "cc8498b4bbedf9d6e7b9a7c38240650405598f40fe0a8ae7db3d4553cc1d55b2",
+    "tui:TuiToast": "d0d27bcfa20f3b8e591177467f35e09a9045530aa35cc96f22fecb9e4955c592"
+  },
+  "exports": [
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": ".",
+      "lane": "legacy-server",
+      "leafIDs": [
+        "legacy-entry:shell:PluginInput.$",
+        "legacy-entry:shell:BunShell.call",
+        "legacy-entry:shell:BunShell.braces",
+        "legacy-entry:shell:BunShell.escape",
+        "legacy-entry:shell:BunShell.env",
+        "legacy-entry:shell:BunShell.cwd",
+        "legacy-entry:shell:BunShell.nothrow",
+        "legacy-entry:shell:BunShell.throws"
+      ]
+    },
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": "./tool",
+      "lane": "legacy-server",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": "./tui",
+      "lane": "related-tui",
+      "leafIDs": [
+        "legacy-entry:tui:TuiPlugin",
+        "legacy-entry:tui:TuiPluginModule",
+        "legacy-entry:tui:TuiCommandApi.register",
+        "legacy-entry:tui:TuiCommandApi.trigger",
+        "legacy-entry:tui:TuiCommandApi.show"
+      ]
+    },
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": "./v2/effect",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": "./v2/effect/integration",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": "./v2/effect/plugin",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": "./v2/promise",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": ".",
+      "lane": "legacy-sdk",
+      "leafIDs": [
+        "legacy-entry:sdk:createOpencode",
+        "legacy-entry:sdk:createOpencodeClient",
+        "legacy-entry:sdk:createOpencodeServer",
+        "legacy-entry:sdk:createOpencodeTui"
+      ]
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./client",
+      "lane": "legacy-sdk",
+      "leafIDs": [
+        "legacy-entry:sdk:createOpencodeClient"
+      ]
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./server",
+      "lane": "legacy-sdk",
+      "leafIDs": [
+        "legacy-entry:sdk:createOpencodeServer",
+        "legacy-entry:sdk:createOpencodeTui"
+      ]
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./v2",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./v2/client",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./v2/gen/client",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./v2/server",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./v2/types",
+      "lane": "v2",
+      "leafIDs": []
+    }
+  ]
+}

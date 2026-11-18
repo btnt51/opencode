@@ -1,0 +1,1505 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.35.r05",
+  "story": "1-030",
+  "sourcePin": "e51fc3232e41bfaa73e7d324f0d40112337b04a0",
+  "evidenceKind": "K",
+  "runtimeOwner": "M0.54",
+  "dependencies": [
+    {
+      "task": "M0.35.r01",
+      "acceptedAttempt": 2
+    },
+    {
+      "task": "M0.35.r02",
+      "acceptedAttempt": 3
+    },
+    {
+      "task": "M0.35.r03",
+      "acceptedAttempt": 2
+    }
+  ],
+  "leaves": [
+    {
+      "id": "legacy-entry:shell:PluginInput.$",
+      "category": "shell-binding",
+      "lane": "legacy-server",
+      "publicPath": "PluginInput.$",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "$: BunShell",
+      "signatureSha256": "7128570f63d98bbea3075932cdc55de0e5fdf6b605dd9cacf668d69a8e1c9754",
+      "typeRefs": [
+        "shell:BunShell"
+      ],
+      "constraintIDs": [
+        "shell-availability",
+        "shell-contract"
+      ]
+    },
+    {
+      "id": "legacy-entry:shell:BunShell.call",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.call",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "(strings: TemplateStringsArray, ...expressions: ShellExpression[]): BunShellPromise",
+      "signatureSha256": "34fedecf8a91abb90b01fbc198bca01eb14634ad005d5106a231befd64751580",
+      "typeRefs": [
+        "external:typescript:TemplateStringsArray",
+        "shell:BunShellPromise",
+        "shell:ShellExpression"
+      ],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    {
+      "id": "legacy-entry:shell:BunShell.braces",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.braces",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "/**\n   * Perform bash-like brace expansion on the given pattern.\n   * @param pattern - Brace pattern to expand\n   */\n  braces(pattern: string): string[]",
+      "signatureSha256": "d51c44e236f9ca21b886008e56d50793c0de7b8657c6afb8535ebf413ebf34b1",
+      "typeRefs": [],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    {
+      "id": "legacy-entry:shell:BunShell.escape",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.escape",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "/**\n   * Escape strings for input into shell commands.\n   */\n  escape(input: string): string",
+      "signatureSha256": "bdd4f531da3db59445a24eb474cba03450c4e07c4444ac62da20924022dfe152",
+      "typeRefs": [],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    {
+      "id": "legacy-entry:shell:BunShell.env",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.env",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "/**\n   * Change the default environment variables for shells created by this instance.\n   */\n  env(newEnv?: Record<string, string | undefined>): BunShell",
+      "signatureSha256": "d7f265f51f28df8d947715f605e47dc6b8cda3c55efb0da81a1eb3c8af1b7133",
+      "typeRefs": [
+        "external:typescript:Record",
+        "shell:BunShell"
+      ],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    {
+      "id": "legacy-entry:shell:BunShell.cwd",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.cwd",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "/**\n   * Default working directory to use for shells created by this instance.\n   */\n  cwd(newCwd?: string): BunShell",
+      "signatureSha256": "d66e037b99a43acc9ebb8bf1baf14c49e3ed610e9cf8523f99f85f265a69ebb1",
+      "typeRefs": [
+        "shell:BunShell"
+      ],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    {
+      "id": "legacy-entry:shell:BunShell.nothrow",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.nothrow",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "/**\n   * Configure the shell to not throw an exception on non-zero exit codes.\n   */\n  nothrow(): BunShell",
+      "signatureSha256": "109c8a4512602f16b9ee4a35759cc07c3253c73904d965eaf8bf7e1fcb925a8d",
+      "typeRefs": [
+        "shell:BunShell"
+      ],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    {
+      "id": "legacy-entry:shell:BunShell.throws",
+      "category": "shell-call",
+      "lane": "legacy-server",
+      "publicPath": "BunShell.throws",
+      "importPaths": [
+        "@opencode-ai/plugin"
+      ],
+      "signatureText": "/**\n   * Configure whether or not the shell should throw an exception on non-zero exit codes.\n   */\n  throws(shouldThrow: boolean): BunShell",
+      "signatureSha256": "cb6c9577def9c05ce7f77b798b927c4c2a6d87da4c198f63f207ab151de726b2",
+      "typeRefs": [
+        "shell:BunShell"
+      ],
+      "constraintIDs": [
+        "shell-contract"
+      ]
+    },
+    {
+      "id": "legacy-entry:sdk:createOpencode",
+      "category": "sdk-function",
+      "lane": "legacy-sdk",
+      "publicPath": "createOpencode",
+      "importPaths": [
+        "@opencode-ai/sdk"
+      ],
+      "signatureText": "export async function createOpencode(options?: ServerOptions)",
+      "signatureSha256": "a03ff288bc269b0a6e8b12e1076209b2827099d0e5c916670a8f99a9228f29a8",
+      "typeRefs": [
+        "sdk:ComposedHandle",
+        "sdk:ServerOptions"
+      ],
+      "constraintIDs": [
+        "sdk-wrapper",
+        "sdk-server"
+      ]
+    },
+    {
+      "id": "legacy-entry:sdk:createOpencodeClient",
+      "category": "sdk-function",
+      "lane": "legacy-sdk",
+      "publicPath": "createOpencodeClient",
+      "importPaths": [
+        "@opencode-ai/sdk",
+        "@opencode-ai/sdk/client"
+      ],
+      "signatureText": "export function createOpencodeClient(config?: Config & { directory?: string })",
+      "signatureSha256": "b3d91e2646556d93bbcd1de8619abd68032193fc1022e006355338db506d70e2",
+      "typeRefs": [
+        "external:@opencode-ai/sdk/gen/client/types.gen.js:Config",
+        "external:@opencode-ai/sdk/gen/sdk.gen.js:OpencodeClient"
+      ],
+      "constraintIDs": [
+        "sdk-client"
+      ]
+    },
+    {
+      "id": "legacy-entry:sdk:createOpencodeServer",
+      "category": "sdk-function",
+      "lane": "legacy-sdk",
+      "publicPath": "createOpencodeServer",
+      "importPaths": [
+        "@opencode-ai/sdk",
+        "@opencode-ai/sdk/server"
+      ],
+      "signatureText": "export async function createOpencodeServer(options?: ServerOptions)",
+      "signatureSha256": "2a161fd68881b69b9448f0ad7253ff42ad841b033d50efe3be304ea0cb60431e",
+      "typeRefs": [
+        "sdk:ServerHandle",
+        "sdk:ServerOptions"
+      ],
+      "constraintIDs": [
+        "sdk-wrapper",
+        "sdk-server"
+      ]
+    },
+    {
+      "id": "legacy-entry:sdk:createOpencodeTui",
+      "category": "sdk-function",
+      "lane": "legacy-sdk",
+      "publicPath": "createOpencodeTui",
+      "importPaths": [
+        "@opencode-ai/sdk",
+        "@opencode-ai/sdk/server"
+      ],
+      "signatureText": "export function createOpencodeTui(options?: TuiOptions)",
+      "signatureSha256": "86ac0a993d160d324d7259b2523328427ae2d391a4eab45f8faffcf8ae1a006a",
+      "typeRefs": [
+        "sdk:TuiHandle",
+        "sdk:TuiOptions"
+      ],
+      "constraintIDs": [
+        "sdk-wrapper",
+        "sdk-tui"
+      ]
+    },
+    {
+      "id": "legacy-entry:tui:TuiPlugin",
+      "category": "tui-plugin",
+      "lane": "related-tui",
+      "publicPath": "TuiPlugin",
+      "importPaths": [
+        "@opencode-ai/plugin/tui"
+      ],
+      "signatureText": "export type TuiPlugin = (api: TuiPluginApi, options: PluginOptions | undefined, meta: TuiPluginMeta) => Promise<void>",
+      "signatureSha256": "e2aaa23ee932f4c8a89f208d94aaf4816e4983cf3d6c7c62073642eef8362e39",
+      "typeRefs": [
+        "tui:TuiPlugin"
+      ],
+      "constraintIDs": [
+        "tui-related",
+        "tui-command"
+      ]
+    },
+    {
+      "id": "legacy-entry:tui:TuiPluginModule",
+      "category": "tui-plugin",
+      "lane": "related-tui",
+      "publicPath": "TuiPluginModule",
+      "importPaths": [
+        "@opencode-ai/plugin/tui"
+      ],
+      "signatureText": "export type TuiPluginModule = {\n  id?: string\n  tui: TuiPlugin\n  server?: never\n}",
+      "signatureSha256": "5faeba2e682d153be7ab287c8a6d34a8c6916940170c90f7589a75b5681f730b",
+      "typeRefs": [
+        "tui:TuiPluginModule"
+      ],
+      "constraintIDs": [
+        "tui-related",
+        "tui-command"
+      ]
+    },
+    {
+      "id": "legacy-entry:tui:TuiCommandApi.register",
+      "category": "tui-command",
+      "lane": "related-tui",
+      "publicPath": "TuiCommandApi.register",
+      "importPaths": [
+        "@opencode-ai/plugin/tui"
+      ],
+      "signatureText": "/** @deprecated Use `api.keymap.registerLayer({ commands, bindings })` instead. */\n  register: (cb: () => TuiCommand[]) => () => void",
+      "signatureSha256": "a7fb7a2007cd5e8d728a186089b6ee4b7e5af678a399e4cad77052b98e2f7e6b",
+      "typeRefs": [
+        "tui:TuiCommand"
+      ],
+      "constraintIDs": [
+        "tui-command"
+      ]
+    },
+    {
+      "id": "legacy-entry:tui:TuiCommandApi.trigger",
+      "category": "tui-command",
+      "lane": "related-tui",
+      "publicPath": "TuiCommandApi.trigger",
+      "importPaths": [
+        "@opencode-ai/plugin/tui"
+      ],
+      "signatureText": "/** @deprecated Use `api.keymap.dispatchCommand(name)` instead. */\n  trigger: (value: string) => void",
+      "signatureSha256": "32d9abb82879ea5d788a1d08f9ab293f702711b75f4303c94d5f1a372d689b61",
+      "typeRefs": [],
+      "constraintIDs": [
+        "tui-command"
+      ]
+    },
+    {
+      "id": "legacy-entry:tui:TuiCommandApi.show",
+      "category": "tui-command",
+      "lane": "related-tui",
+      "publicPath": "TuiCommandApi.show",
+      "importPaths": [
+        "@opencode-ai/plugin/tui"
+      ],
+      "signatureText": "/** @deprecated Use `api.keymap.dispatchCommand(\"command.palette.show\")` instead. */\n  show: () => void",
+      "signatureSha256": "2c88d21c2349e20bfa511955c39bdc6cc28efdac77a78931c18e758245f4bb6e",
+      "typeRefs": [],
+      "constraintIDs": [
+        "tui-command"
+      ]
+    },
+    {
+      "id": "legacy-entry:cli:root-tui",
+      "category": "cli-entry",
+      "lane": "legacy-cli",
+      "publicPath": "root-tui",
+      "importPaths": [],
+      "signatureText": "command: \"$0 [project]\"",
+      "signatureSha256": "88e098b76478d9010d86210d89cfd99c97c0d33641c97e5c97475bb0d8df1d16",
+      "typeRefs": [],
+      "constraintIDs": [
+        "cli-tui"
+      ]
+    }
+  ],
+  "typeGraph": [
+    {
+      "id": "sdk:ComposedHandle",
+      "signatureText": "{ client: OpencodeClient; server: ServerHandle }",
+      "signatureSha256": "aa3f0d02bbd579110698987becc5d556c6ce0e2d896a7357ad26ad13a8d2c5a1",
+      "typeRefs": [
+        "external:@opencode-ai/sdk/gen/sdk.gen.js:OpencodeClient",
+        "sdk:ServerHandle"
+      ]
+    },
+    {
+      "id": "sdk:ServerHandle",
+      "signatureText": "{ url: string; close(): void }",
+      "signatureSha256": "04ae8c0e338d43f1f5d45a728a61bd78b1b4c5cbb0137f558288084c1460b10d",
+      "typeRefs": []
+    },
+    {
+      "id": "sdk:ServerOptions",
+      "signatureText": "export type ServerOptions = {\n  hostname?: string\n  port?: number\n  signal?: AbortSignal\n  timeout?: number\n  config?: Config\n}",
+      "signatureSha256": "5169127e2ff8a6a996cc32f39ce87d456a96d30fadb65a7c7f42144e5c704875",
+      "typeRefs": [
+        "external:@opencode-ai/sdk/gen/types.gen.js:Config",
+        "external:typescript:AbortSignal"
+      ]
+    },
+    {
+      "id": "sdk:TuiHandle",
+      "signatureText": "{ close(): void }",
+      "signatureSha256": "544741d2373ac4e7b98bd2aba7da5b713a42a6dd6136f8ec2f52ee0b392b2ccb",
+      "typeRefs": []
+    },
+    {
+      "id": "sdk:TuiOptions",
+      "signatureText": "export type TuiOptions = {\n  project?: string\n  model?: string\n  session?: string\n  agent?: string\n  signal?: AbortSignal\n  config?: Config\n}",
+      "signatureSha256": "4d04fbf9307d360d91d5f154453496e1716e97820b153c275b72a9230c449d4c",
+      "typeRefs": [
+        "external:@opencode-ai/sdk/gen/types.gen.js:Config",
+        "external:typescript:AbortSignal"
+      ]
+    },
+    {
+      "id": "shell:BunShell",
+      "signatureText": "export interface BunShell {\n  (strings: TemplateStringsArray, ...expressions: ShellExpression[]): BunShellPromise\n\n  /**\n   * Perform bash-like brace expansion on the given pattern.\n   * @param pattern - Brace pattern to expand\n   */\n  braces(pattern: string): string[]\n\n  /**\n   * Escape strings for input into shell commands.\n   */\n  escape(input: string): string\n\n  /**\n   * Change the default environment variables for shells created by this instance.\n   */\n  env(newEnv?: Record<string, string | undefined>): BunShell\n\n  /**\n   * Default working directory to use for shells created by this instance.\n   */\n  cwd(newCwd?: string): BunShell\n\n  /**\n   * Configure the shell to not throw an exception on non-zero exit codes.\n   */\n  nothrow(): BunShell\n\n  /**\n   * Configure whether or not the shell should throw an exception on non-zero exit codes.\n   */\n  throws(shouldThrow: boolean): BunShell\n}",
+      "signatureSha256": "a2e756a5b96dae28e1d7f6d7b4e88e3988c77c9bc3a3bbd6e28b3e96d3ee900d",
+      "typeRefs": [
+        "external:typescript:Record",
+        "external:typescript:TemplateStringsArray",
+        "shell:BunShellPromise",
+        "shell:ShellExpression"
+      ]
+    },
+    {
+      "id": "shell:BunShellError",
+      "signatureText": "export type BunShellError = Error & BunShellOutput",
+      "signatureSha256": "097e81382d7d1c76faa926ebd1360146f83fffb1711228102ac9f570679ed0d5",
+      "typeRefs": [
+        "external:typescript:Error",
+        "shell:BunShellOutput"
+      ]
+    },
+    {
+      "id": "shell:BunShellOutput",
+      "signatureText": "export interface BunShellOutput {\n  readonly stdout: Buffer\n  readonly stderr: Buffer\n  readonly exitCode: number\n\n  /**\n   * Read from stdout as a string\n   */\n  text(encoding?: BufferEncoding): string\n\n  /**\n   * Read from stdout as a JSON object\n   */\n  json(): any\n\n  /**\n   * Read from stdout as an ArrayBuffer\n   */\n  arrayBuffer(): ArrayBuffer\n\n  /**\n   * Read from stdout as an Uint8Array\n   */\n  bytes(): Uint8Array\n\n  /**\n   * Read from stdout as a Blob\n   */\n  blob(): Blob\n}",
+      "signatureSha256": "a2c3ac991cb2b68f3fcc191e242205634ea923e0c2ecfe0a70de378eceafaf59",
+      "typeRefs": [
+        "external:typescript:ArrayBuffer",
+        "external:typescript:Blob",
+        "external:typescript:Buffer",
+        "external:typescript:BufferEncoding",
+        "external:typescript:Uint8Array"
+      ]
+    },
+    {
+      "id": "shell:BunShellPromise",
+      "signatureText": "export interface BunShellPromise extends Promise<BunShellOutput> {\n  readonly stdin: WritableStream\n\n  /**\n   * Change the current working directory of the shell.\n   */\n  cwd(newCwd: string): this\n\n  /**\n   * Set environment variables for the shell.\n   */\n  env(newEnv: Record<string, string> | undefined): this\n\n  /**\n   * By default, the shell will write to the current process's stdout and stderr, as well as buffering that output.\n   * This configures the shell to only buffer the output.\n   */\n  quiet(): this\n\n  /**\n   * Read from stdout as a string, line by line\n   * Automatically calls quiet() to disable echoing to stdout.\n   */\n  lines(): AsyncIterable<string>\n\n  /**\n   * Read from stdout as a string.\n   * Automatically calls quiet() to disable echoing to stdout.\n   */\n  text(encoding?: BufferEncoding): Promise<string>\n\n  /**\n   * Read from stdout as a JSON object\n   * Automatically calls quiet()\n   */\n  json(): Promise<any>\n\n  /**\n   * Read from stdout as an ArrayBuffer\n   * Automatically calls quiet()\n   */\n  arrayBuffer(): Promise<ArrayBuffer>\n\n  /**\n   * Read from stdout as a Blob\n   * Automatically calls quiet()\n   */\n  blob(): Promise<Blob>\n\n  /**\n   * Configure the shell to not throw an exception on non-zero exit codes.\n   */\n  nothrow(): this\n\n  /**\n   * Configure whether or not the shell should throw an exception on non-zero exit codes.\n   */\n  throws(shouldThrow: boolean): this\n}",
+      "signatureSha256": "7bcad851ff980d478c098c9e3af3d555b75e338f88c98cda29b84d18f6380e13",
+      "typeRefs": [
+        "external:typescript:ArrayBuffer",
+        "external:typescript:AsyncIterable",
+        "external:typescript:Blob",
+        "external:typescript:BufferEncoding",
+        "external:typescript:Promise",
+        "external:typescript:Record",
+        "external:typescript:WritableStream",
+        "shell:BunShellOutput"
+      ]
+    },
+    {
+      "id": "shell:ShellExpression",
+      "signatureText": "export type ShellExpression =\n  | { toString(): string }\n  | Array<ShellExpression>\n  | string\n  | { raw: string }\n  | ReadableStream",
+      "signatureSha256": "57819162ee9f73aaa9d4a7818937a98c1ba759ff093f74f8b1b15c50589c5c9e",
+      "typeRefs": [
+        "external:typescript:Array",
+        "external:typescript:ReadableStream"
+      ]
+    },
+    {
+      "id": "tui:Frozen",
+      "signatureText": "type Frozen<Value> = Value extends (...args: never[]) => unknown\n  ? Value\n  : Value extends ReadonlyArray<infer Item>\n    ? ReadonlyArray<Frozen<Item>>\n    : Value extends object\n      ? { readonly [Key in keyof Value]: Frozen<Value[Key]> }\n      : Value",
+      "signatureSha256": "b6a977e5b6aa661fa00df9dfe3b6418a03b48702c55578485ed1953b2524e6cf",
+      "typeRefs": [
+        "external:typescript:ReadonlyArray"
+      ]
+    },
+    {
+      "id": "tui:SlotCore",
+      "signatureText": "type SlotCore<Slots extends Record<string, object> = {}> = SolidPlugin<TuiSlotMap<Slots>, TuiSlotContext>",
+      "signatureSha256": "d0190cba241fdc86a2aeafe62ece469cfdeb730e41f7e2717a47ce978bb72512",
+      "typeRefs": [
+        "external:@opentui/solid:SolidPlugin",
+        "external:typescript:Record",
+        "tui:TuiSlotContext",
+        "tui:TuiSlotMap"
+      ]
+    },
+    {
+      "id": "tui:TuiApp",
+      "signatureText": "export type TuiApp = {\n  readonly version: string\n}",
+      "signatureSha256": "e1e14d47b89de964162986db0704b141cc96054bcf7e942a049e7da507f1bdfc",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiAttention",
+      "signatureText": "export type TuiAttention = {\n  notify(input: TuiAttentionNotifyInput): Promise<TuiAttentionNotifyResult>\n  soundboard: TuiAttentionSoundboard\n}",
+      "signatureSha256": "c1f926ac9a574bffca6d963fac069e8899b53b539740d6e8107941b44b41f2e6",
+      "typeRefs": [
+        "external:typescript:Promise",
+        "tui:TuiAttentionNotifyInput",
+        "tui:TuiAttentionNotifyResult",
+        "tui:TuiAttentionSoundboard"
+      ]
+    },
+    {
+      "id": "tui:TuiAttentionConfigView",
+      "signatureText": "type TuiAttentionConfigView = {\n  enabled: boolean\n  notifications: boolean\n  sound: boolean\n  volume: number\n  sound_pack: string\n  sounds: Partial<Record<TuiAttentionSoundName, string>>\n}",
+      "signatureSha256": "d352ea5051df0900486e27ad0d371c8d5cd0bcbc3608bec57502512dd90e87a2",
+      "typeRefs": [
+        "external:typescript:Partial",
+        "external:typescript:Record",
+        "tui:TuiAttentionSoundName"
+      ]
+    },
+    {
+      "id": "tui:TuiAttentionNotification",
+      "signatureText": "export type TuiAttentionNotification =\n  | boolean\n  | {\n      when?: TuiAttentionWhen\n    }",
+      "signatureSha256": "4964b6e95de5fca7062f6ab2c3369763fb30eda475343626dd023bef7910b0e1",
+      "typeRefs": [
+        "tui:TuiAttentionWhen"
+      ]
+    },
+    {
+      "id": "tui:TuiAttentionNotifyInput",
+      "signatureText": "export type TuiAttentionNotifyInput = {\n  title?: string\n  message: string\n  notification?: TuiAttentionNotification\n  sound?: TuiAttentionSound\n}",
+      "signatureSha256": "b43b2d130e6872a68e829b482d4399f9d5685ada5786af830e438dad02b0d243",
+      "typeRefs": [
+        "tui:TuiAttentionNotification",
+        "tui:TuiAttentionSound"
+      ]
+    },
+    {
+      "id": "tui:TuiAttentionNotifyResult",
+      "signatureText": "export type TuiAttentionNotifyResult = {\n  ok: boolean\n  notification: boolean\n  sound: boolean\n  skipped?: TuiAttentionNotifySkipReason\n}",
+      "signatureSha256": "b0f56008fd0cf54a8ebf74a5c02730deb63a70f1646fe759b190d88f66b4e8da",
+      "typeRefs": [
+        "tui:TuiAttentionNotifySkipReason"
+      ]
+    },
+    {
+      "id": "tui:TuiAttentionNotifySkipReason",
+      "signatureText": "export type TuiAttentionNotifySkipReason =\n  | \"attention_disabled\"\n  | \"empty_message\"\n  | \"blurred\"\n  | \"focused\"\n  | \"focus_unknown\"\n  | \"renderer_destroyed\"",
+      "signatureSha256": "c36a77e36b8906e87b34badd38e787898b97c88163ed0139e34cf928b90b932a",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiAttentionSound",
+      "signatureText": "export type TuiAttentionSound =\n  | boolean\n  | {\n      name?: TuiAttentionSoundName\n      volume?: number\n      when?: TuiAttentionWhen\n    }",
+      "signatureSha256": "e9d00663ff8152a871c32aec9705f3368455b6dcc08a7e7d1429a6cfe04493bc",
+      "typeRefs": [
+        "tui:TuiAttentionSoundName",
+        "tui:TuiAttentionWhen"
+      ]
+    },
+    {
+      "id": "tui:TuiAttentionSoundboard",
+      "signatureText": "export type TuiAttentionSoundboard = {\n  registerPack(pack: TuiAttentionSoundPack): () => void\n  activate(id: string, options?: TuiAttentionSoundboardActivateOptions): boolean\n  current(): string\n  list(): ReadonlyArray<TuiAttentionSoundPackInfo>\n}",
+      "signatureSha256": "6af97c893fa3c0d7a8d7e13f0fb8c6f2d7692827f14d9cc35d5711e7b4819fa1",
+      "typeRefs": [
+        "external:typescript:ReadonlyArray",
+        "tui:TuiAttentionSoundPack",
+        "tui:TuiAttentionSoundPackInfo",
+        "tui:TuiAttentionSoundboardActivateOptions"
+      ]
+    },
+    {
+      "id": "tui:TuiAttentionSoundboardActivateOptions",
+      "signatureText": "export type TuiAttentionSoundboardActivateOptions = {\n  persist?: boolean\n}",
+      "signatureSha256": "981332a35fca8e83dc707f898c9d82bbfdbabd066e33a12ab42a15b68dfe1820",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiAttentionSoundName",
+      "signatureText": "export type TuiAttentionSoundName = (typeof TuiAttentionSoundNames)[number]",
+      "signatureSha256": "8c5ab67bdf23ee1560f27b410b064f6f0b96a592469bd71872953cf2f4f80cb2",
+      "typeRefs": [
+        "tui:TuiAttentionSoundNames"
+      ]
+    },
+    {
+      "id": "tui:TuiAttentionSoundNames",
+      "signatureText": "TuiAttentionSoundNames = [\"default\", \"question\", \"permission\", \"error\", \"done\", \"subagent_done\"] as const",
+      "signatureSha256": "28f12f38a35ff07b8a5990f340f61e28fb24ae9b950aa560d44424ea7ef6317f",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiAttentionSoundPack",
+      "signatureText": "export type TuiAttentionSoundPack = {\n  id: string\n  name?: string\n  sounds: Partial<Record<TuiAttentionSoundName, string>>\n}",
+      "signatureSha256": "86f86d31e2095e578189503b63f78d7eeb44e8beb61bae0ceb237fda919da520",
+      "typeRefs": [
+        "external:typescript:Partial",
+        "external:typescript:Record",
+        "tui:TuiAttentionSoundName"
+      ]
+    },
+    {
+      "id": "tui:TuiAttentionSoundPackInfo",
+      "signatureText": "export type TuiAttentionSoundPackInfo = {\n  id: string\n  name?: string\n  active: boolean\n  builtin: boolean\n}",
+      "signatureSha256": "712f5b0da0adccf9e29603dbf8f31e8d2426c83c1f3f982f2c39f39377c6e259",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiAttentionWhen",
+      "signatureText": "export type TuiAttentionWhen = \"always\" | \"focused\" | \"blurred\"",
+      "signatureSha256": "d33fbae8438b0e040561dd8a91ae67eda0cac172ec3aadb536e956edaba65533",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiBindingLookupView",
+      "signatureText": "type TuiBindingLookupView = {\n  readonly bindings: ReadonlyArray<Binding<Renderable, KeyEvent>>\n  get: (command: string) => ReadonlyArray<Binding<Renderable, KeyEvent>>\n  has: (command: string) => boolean\n  gather: (name: string, commands: readonly string[]) => ReadonlyArray<Binding<Renderable, KeyEvent>>\n  pick: (name: string, commands: readonly string[]) => Binding<Renderable, KeyEvent>[]\n  omit: (name: string, commands: readonly string[]) => Binding<Renderable, KeyEvent>[]\n}",
+      "signatureSha256": "d9c85993f7a9f8ed85bba5aa88a77bf2e0d579ff90f0028fe11ab6adb57b5502",
+      "typeRefs": [
+        "external:@opentui/core:KeyEvent",
+        "external:@opentui/core:Renderable",
+        "external:@opentui/keymap:Binding",
+        "external:typescript:ReadonlyArray"
+      ]
+    },
+    {
+      "id": "tui:TuiCommand",
+      "signatureText": "/**\n * Legacy `api.command` shape kept so v1 plugins can initialize. Remove in v2.\n *\n * @deprecated Use `api.keymap.registerLayer({ commands, bindings })` instead.\n */\nexport type TuiCommand = {\n  title: string\n  value: string\n  description?: string\n  category?: string\n  keybind?: string\n  suggested?: boolean\n  hidden?: boolean\n  enabled?: boolean\n  slash?: {\n    name: string\n    aliases?: string[]\n  }\n  onSelect?: (dialog?: TuiDialogStack) => void | Promise<void>\n}",
+      "signatureSha256": "0e0169b7a7b3ea58d1c750a4ba6761112d61704f303c321e7f022570f61bee07",
+      "typeRefs": [
+        "external:typescript:Promise",
+        "tui:TuiDialogStack"
+      ]
+    },
+    {
+      "id": "tui:TuiCommandApi",
+      "signatureText": "/**\n * Legacy `api.command` API kept so v1 plugins can initialize. Remove in v2.\n *\n * @deprecated Use `api.keymap.registerLayer`, `api.keymap.dispatchCommand`, and\n * `api.keymap.dispatchCommand(\"command.palette.show\")` instead.\n */\nexport type TuiCommandApi = {\n  /** @deprecated Use `api.keymap.registerLayer({ commands, bindings })` instead. */\n  register: (cb: () => TuiCommand[]) => () => void\n  /** @deprecated Use `api.keymap.dispatchCommand(name)` instead. */\n  trigger: (value: string) => void\n  /** @deprecated Use `api.keymap.dispatchCommand(\"command.palette.show\")` instead. */\n  show: () => void\n}",
+      "signatureSha256": "9f39cec7fb36f9e667358635669b63bdbdd35572391ed441d169018a2e002de5",
+      "typeRefs": [
+        "tui:TuiCommand"
+      ]
+    },
+    {
+      "id": "tui:TuiConfigView",
+      "signatureText": "type TuiConfigView = Pick<PluginConfig, \"$schema\" | \"theme\" | \"plugin\"> &\n  NonNullable<PluginConfig[\"tui\"]> & {\n    leader_timeout: number\n    attention: TuiAttentionConfigView\n    plugin_enabled?: Record<string, boolean>\n    keybinds: TuiBindingLookupView\n  }",
+      "signatureSha256": "f5789f5d956eeabd47f21e395f6488a5e56ab6647039451c4d9257a71e43e4af",
+      "typeRefs": [
+        "external:@opencode-ai/plugin:Config",
+        "external:typescript:NonNullable",
+        "external:typescript:Pick",
+        "external:typescript:Record",
+        "tui:TuiAttentionConfigView",
+        "tui:TuiBindingLookupView"
+      ]
+    },
+    {
+      "id": "tui:TuiDialogAlertProps",
+      "signatureText": "export type TuiDialogAlertProps = {\n  title: string\n  message: string\n  onConfirm?: () => void\n}",
+      "signatureSha256": "e5438bc1d1eaaa0b50c941c95f66905785137af7aeb12ebef1cc67ceadf2d75e",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiDialogConfirmProps",
+      "signatureText": "export type TuiDialogConfirmProps = {\n  title: string\n  message: string\n  onConfirm?: () => void\n  onCancel?: () => void\n}",
+      "signatureSha256": "ceb3565c7b0e7d81f957586c7d363eb9f2d1aeca259eea2074a3df241f0a62d9",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiDialogPromptProps",
+      "signatureText": "export type TuiDialogPromptProps = {\n  title: string\n  description?: () => JSX.Element\n  placeholder?: string\n  value?: string\n  busy?: boolean\n  busyText?: string\n  onConfirm?: (value: string) => void\n  onCancel?: () => void\n}",
+      "signatureSha256": "8ffb3df4a14c62aa46eff435f6ece8317b6fd17a20d2ee940b5c3ab5a5bf8fc7",
+      "typeRefs": [
+        "external:@opentui/solid:JSX.Element"
+      ]
+    },
+    {
+      "id": "tui:TuiDialogProps",
+      "signatureText": "export type TuiDialogProps = {\n  size?: \"medium\" | \"large\" | \"xlarge\"\n  onClose: () => void\n  children?: JSX.Element\n}",
+      "signatureSha256": "f0e0057957116d9cae90f003d30785e7905cbe17ce90ebe0fa4534ab83ebb1c8",
+      "typeRefs": [
+        "external:@opentui/solid:JSX.Element"
+      ]
+    },
+    {
+      "id": "tui:TuiDialogSelectOption",
+      "signatureText": "export type TuiDialogSelectOption<Value = unknown> = {\n  title: string\n  value: Value\n  description?: string\n  footer?: JSX.Element | string\n  category?: string\n  disabled?: boolean\n  onSelect?: () => void\n}",
+      "signatureSha256": "75e179dd17b0ef8aee32a424e6d2f9b257588f1839274270d80454790b27c927",
+      "typeRefs": [
+        "external:@opentui/solid:JSX.Element"
+      ]
+    },
+    {
+      "id": "tui:TuiDialogSelectProps",
+      "signatureText": "export type TuiDialogSelectProps<Value = unknown> = {\n  title: string\n  placeholder?: string\n  options: TuiDialogSelectOption<Value>[]\n  flat?: boolean\n  onMove?: (option: TuiDialogSelectOption<Value>) => void\n  onFilter?: (query: string) => void\n  onSelect?: (option: TuiDialogSelectOption<Value>) => void\n  skipFilter?: boolean\n  current?: Value\n}",
+      "signatureSha256": "53c272969e1c632b5777c6ed09872c26ef144fee46d09dd39852dfde104ee7c1",
+      "typeRefs": [
+        "tui:TuiDialogSelectOption"
+      ]
+    },
+    {
+      "id": "tui:TuiDialogStack",
+      "signatureText": "export type TuiDialogStack = {\n  replace: (render: () => JSX.Element, onClose?: () => void) => void\n  clear: () => void\n  setSize: (size: \"medium\" | \"large\" | \"xlarge\") => void\n  readonly size: \"medium\" | \"large\" | \"xlarge\"\n  readonly depth: number\n  readonly open: boolean\n}",
+      "signatureSha256": "660778dbc6821b01fbc1addbabfc6667d0546a29357e02cab5c1439864e7ef35",
+      "typeRefs": [
+        "external:@opentui/solid:JSX.Element"
+      ]
+    },
+    {
+      "id": "tui:TuiDispose",
+      "signatureText": "export type TuiDispose = () => void | Promise<void>",
+      "signatureSha256": "821c281642ecd43a97635789fc0b91534ccc667322376b316636fa6ab47f2ca9",
+      "typeRefs": [
+        "external:typescript:Promise"
+      ]
+    },
+    {
+      "id": "tui:TuiEventBus",
+      "signatureText": "export type TuiEventBus = {\n  on: <Type extends Event[\"type\"]>(type: Type, handler: (event: Extract<Event, { type: Type }>) => void) => () => void\n}",
+      "signatureSha256": "897949b3534f690d23df7006e4c01a4d61252a4b84494da7b4b8817717502b84",
+      "typeRefs": [
+        "external:@opencode-ai/sdk/v2:Event",
+        "external:typescript:Extract"
+      ]
+    },
+    {
+      "id": "tui:TuiHostSlotMap",
+      "signatureText": "export type TuiHostSlotMap = {\n  app: {}\n  app_bottom: {}\n  home_logo: {}\n  home_prompt: {\n    ref?: (ref: TuiPromptRef | undefined) => void\n  }\n  home_prompt_right: {}\n  session_prompt: {\n    session_id: string\n    visible?: boolean\n    disabled?: boolean\n    on_submit?: () => void\n    ref?: (ref: TuiPromptRef | undefined) => void\n  }\n  session_prompt_right: {\n    session_id: string\n  }\n  home_bottom: {}\n  home_footer: {}\n  sidebar_title: {\n    session_id: string\n    title: string\n    share_url?: string\n  }\n  sidebar_content: {\n    session_id: string\n  }\n  sidebar_footer: {\n    session_id: string\n  }\n}",
+      "signatureSha256": "5522f5e144062b068b53a5ced9886e0da2caa184a161ba98bce6f44c01a3db1d",
+      "typeRefs": [
+        "tui:TuiPromptRef"
+      ]
+    },
+    {
+      "id": "tui:TuiKeymap",
+      "signatureText": "export type TuiKeymap = Keymap<Renderable, KeyEvent>",
+      "signatureSha256": "55a0437b669e96508fb6a983cff695c28ef6dd5df3cb73cf4246d27e66e98a91",
+      "typeRefs": [
+        "external:@opentui/core:KeyEvent",
+        "external:@opentui/core:Renderable",
+        "external:@opentui/keymap:Keymap"
+      ]
+    },
+    {
+      "id": "tui:TuiKeys",
+      "signatureText": "export type TuiKeys = {\n  formatSequence: (parts: readonly KeySequenceFormatPart[] | undefined) => string\n  formatBindings: (bindings: readonly SequenceBindingLike[] | undefined) => string | undefined\n}",
+      "signatureSha256": "eac6a67f88b44d4e6df5bba23a174643493551b3821ff0675c8106399ac45b83",
+      "typeRefs": [
+        "external:@opentui/keymap/extras:KeySequenceFormatPart",
+        "external:@opentui/keymap/extras:SequenceBindingLike"
+      ]
+    },
+    {
+      "id": "tui:TuiKV",
+      "signatureText": "export type TuiKV = {\n  get: <Value = unknown>(key: string, fallback?: Value) => Value\n  set: (key: string, value: unknown) => void\n  readonly ready: boolean\n}",
+      "signatureSha256": "0e6715bdc71118a599394a31c09db088a6ddd635a500e74976dde62b27ee276a",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiLifecycle",
+      "signatureText": "export type TuiLifecycle = {\n  readonly signal: AbortSignal\n  onDispose: (fn: TuiDispose) => () => void\n}",
+      "signatureSha256": "c4b4755c04169e8d8ccf20afa74e789dcf2054c1e6273723f9735d8552e55f64",
+      "typeRefs": [
+        "external:typescript:AbortSignal",
+        "tui:TuiDispose"
+      ]
+    },
+    {
+      "id": "tui:TuiModeApi",
+      "signatureText": "export type TuiModeApi = {\n  current: () => string\n  push: (mode: string) => () => void\n}",
+      "signatureSha256": "80e499b599ea372061472f03099b7581bcfe85ae6c14c3e1f193924bb4fcc6e3",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiPlugin",
+      "signatureText": "export type TuiPlugin = (api: TuiPluginApi, options: PluginOptions | undefined, meta: TuiPluginMeta) => Promise<void>",
+      "signatureSha256": "e2aaa23ee932f4c8a89f208d94aaf4816e4983cf3d6c7c62073642eef8362e39",
+      "typeRefs": [
+        "external:@opencode-ai/plugin:PluginOptions",
+        "external:typescript:Promise",
+        "tui:TuiPluginApi",
+        "tui:TuiPluginMeta"
+      ]
+    },
+    {
+      "id": "tui:TuiPluginApi",
+      "signatureText": "export type TuiPluginApi = {\n  app: TuiApp\n  attention: TuiAttention\n  /**\n   * Legacy `api.command` API kept so v1 plugins can initialize. Remove in v2.\n   *\n   * @deprecated Use `api.keymap.registerLayer`, `api.keymap.dispatchCommand`, and\n   * `api.keymap.dispatchCommand(\"command.palette.show\")` instead.\n   */\n  command?: TuiCommandApi\n  keys: TuiKeys\n  keymap: TuiKeymap\n  mode: TuiModeApi\n  route: {\n    register: (routes: TuiRouteDefinition[]) => () => void\n    navigate: (name: string, params?: Record<string, unknown>) => void\n    readonly current: TuiRouteCurrent\n  }\n  ui: {\n    Dialog: (props: TuiDialogProps) => JSX.Element\n    DialogAlert: (props: TuiDialogAlertProps) => JSX.Element\n    DialogConfirm: (props: TuiDialogConfirmProps) => JSX.Element\n    DialogPrompt: (props: TuiDialogPromptProps) => JSX.Element\n    DialogSelect: <Value = unknown>(props: TuiDialogSelectProps<Value>) => JSX.Element\n    Slot: <Name extends string>(props: TuiSlotProps<Name>) => JSX.Element | null\n    Prompt: (props: TuiPromptProps) => JSX.Element\n    toast: (input: TuiToast) => void\n    dialog: TuiDialogStack\n  }\n  readonly tuiConfig: Frozen<TuiConfigView>\n  kv: TuiKV\n  state: TuiState\n  theme: TuiTheme\n  client: OpencodeClient\n  event: TuiEventBus\n  renderer: CliRenderer\n  slots: TuiSlots\n  plugins: {\n    list: () => ReadonlyArray<TuiPluginStatus>\n    activate: (id: string) => Promise<boolean>\n    deactivate: (id: string) => Promise<boolean>\n    add: (spec: string) => Promise<boolean>\n    install: (spec: string, options?: TuiPluginInstallOptions) => Promise<TuiPluginInstallResult>\n  }\n  lifecycle: TuiLifecycle\n}",
+      "signatureSha256": "21f42e280faa3f96b51f7c3e6615f128d257aef4fcc58c3b42e22765de86f057",
+      "typeRefs": [
+        "external:@opencode-ai/sdk/v2:OpencodeClient",
+        "external:@opentui/core:CliRenderer",
+        "external:@opentui/solid:JSX.Element",
+        "external:typescript:Promise",
+        "external:typescript:ReadonlyArray",
+        "external:typescript:Record",
+        "tui:Frozen",
+        "tui:TuiApp",
+        "tui:TuiAttention",
+        "tui:TuiCommandApi",
+        "tui:TuiConfigView",
+        "tui:TuiDialogAlertProps",
+        "tui:TuiDialogConfirmProps",
+        "tui:TuiDialogPromptProps",
+        "tui:TuiDialogProps",
+        "tui:TuiDialogSelectProps",
+        "tui:TuiDialogStack",
+        "tui:TuiEventBus",
+        "tui:TuiKV",
+        "tui:TuiKeymap",
+        "tui:TuiKeys",
+        "tui:TuiLifecycle",
+        "tui:TuiModeApi",
+        "tui:TuiPluginInstallOptions",
+        "tui:TuiPluginInstallResult",
+        "tui:TuiPluginStatus",
+        "tui:TuiPromptProps",
+        "tui:TuiRouteCurrent",
+        "tui:TuiRouteDefinition",
+        "tui:TuiSlotProps",
+        "tui:TuiSlots",
+        "tui:TuiState",
+        "tui:TuiTheme",
+        "tui:TuiToast"
+      ]
+    },
+    {
+      "id": "tui:TuiPluginEntry",
+      "signatureText": "export type TuiPluginEntry = {\n  id: string\n  source: \"file\" | \"npm\" | \"internal\"\n  spec: string\n  target: string\n  requested?: string\n  version?: string\n  modified?: number\n  first_time: number\n  last_time: number\n  time_changed: number\n  load_count: number\n  fingerprint: string\n}",
+      "signatureSha256": "d04ef097008628b92ca85bc9b7bddd54418b67eb876f7dfd7ba14f8010f1ae8c",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiPluginInstallOptions",
+      "signatureText": "export type TuiPluginInstallOptions = {\n  global?: boolean\n}",
+      "signatureSha256": "250919516901b04a1a43d8c3a384b41be0e8095a54af7af0e45b42e152b1e71e",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiPluginInstallResult",
+      "signatureText": "export type TuiPluginInstallResult =\n  | {\n      ok: true\n      dir: string\n      tui: boolean\n    }\n  | {\n      ok: false\n      message: string\n      missing?: boolean\n    }",
+      "signatureSha256": "caf10a026b4feb434e4b5ac7564e340afae6b244dad5c0508650dc5b84015d4e",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiPluginMeta",
+      "signatureText": "export type TuiPluginMeta = TuiPluginEntry & {\n  state: TuiPluginState\n}",
+      "signatureSha256": "ba835d476cc50dcdc30e0705c10af3554fd6b668f43bf61fd43f77377a5c7f84",
+      "typeRefs": [
+        "tui:TuiPluginEntry",
+        "tui:TuiPluginState"
+      ]
+    },
+    {
+      "id": "tui:TuiPluginModule",
+      "signatureText": "export type TuiPluginModule = {\n  id?: string\n  tui: TuiPlugin\n  server?: never\n}",
+      "signatureSha256": "5faeba2e682d153be7ab287c8a6d34a8c6916940170c90f7589a75b5681f730b",
+      "typeRefs": [
+        "tui:TuiPlugin"
+      ]
+    },
+    {
+      "id": "tui:TuiPluginState",
+      "signatureText": "export type TuiPluginState = \"first\" | \"updated\" | \"same\"",
+      "signatureSha256": "9a9a1a2347dedc6d2eaee709b771a629a3f7dceccab95318fcc2ad4bb70c31b4",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiPluginStatus",
+      "signatureText": "export type TuiPluginStatus = {\n  id: string\n  source: TuiPluginEntry[\"source\"]\n  spec: string\n  target: string\n  enabled: boolean\n  active: boolean\n}",
+      "signatureSha256": "2ba28a671102a39c0519a620fc55c668f4433ea3629465541974435c2108aba2",
+      "typeRefs": [
+        "tui:TuiPluginEntry"
+      ]
+    },
+    {
+      "id": "tui:TuiPromptInfo",
+      "signatureText": "export type TuiPromptInfo = {\n  input: string\n  mode?: \"normal\" | \"shell\"\n  parts: (\n    | Omit<FilePart, \"id\" | \"messageID\" | \"sessionID\">\n    | Omit<AgentPart, \"id\" | \"messageID\" | \"sessionID\">\n    | (Omit<TextPart, \"id\" | \"messageID\" | \"sessionID\"> & {\n        source?: {\n          text: {\n            start: number\n            end: number\n            value: string\n          }\n        }\n      })\n  )[]\n}",
+      "signatureSha256": "36fe2f49904546103ac361504097046c059c8e0f14569f25c51c1ae30ae7bf83",
+      "typeRefs": [
+        "external:@opencode-ai/sdk/v2:AgentPart",
+        "external:@opencode-ai/sdk/v2:FilePart",
+        "external:@opencode-ai/sdk/v2:TextPart",
+        "external:typescript:Omit"
+      ]
+    },
+    {
+      "id": "tui:TuiPromptProps",
+      "signatureText": "export type TuiPromptProps = {\n  sessionID?: string\n  visible?: boolean\n  disabled?: boolean\n  onSubmit?: () => void\n  ref?: (ref: TuiPromptRef | undefined) => void\n  hint?: JSX.Element\n  right?: JSX.Element\n  showPlaceholder?: boolean\n  placeholders?: {\n    normal?: string[]\n    shell?: string[]\n  }\n}",
+      "signatureSha256": "9d5913cb27360f58e312f1de2f448d7b0730b97be697c64c61820e729ca98e93",
+      "typeRefs": [
+        "external:@opentui/solid:JSX.Element",
+        "tui:TuiPromptRef"
+      ]
+    },
+    {
+      "id": "tui:TuiPromptRef",
+      "signatureText": "export type TuiPromptRef = {\n  focused: boolean\n  current: TuiPromptInfo\n  set(prompt: TuiPromptInfo): void\n  reset(): void\n  blur(): void\n  focus(): void\n  submit(): void\n}",
+      "signatureSha256": "f2a963e996815b2b362e67e2a8e7eef5ba9962b5b19c5d5373895f12000e5f4f",
+      "typeRefs": [
+        "tui:TuiPromptInfo"
+      ]
+    },
+    {
+      "id": "tui:TuiRouteCurrent",
+      "signatureText": "export type TuiRouteCurrent =\n  | {\n      name: \"home\"\n    }\n  | {\n      name: \"session\"\n      params: {\n        sessionID: string\n        prompt?: unknown\n      }\n    }\n  | {\n      name: string\n      params?: Record<string, unknown>\n    }",
+      "signatureSha256": "bdad0dac8a6784b997fe8b4357a2a6f4c5f54c72acbcaa07a47604d8b3e1613e",
+      "typeRefs": [
+        "external:typescript:Record"
+      ]
+    },
+    {
+      "id": "tui:TuiRouteDefinition",
+      "signatureText": "export type TuiRouteDefinition = {\n  name: string\n  render: (input: { params?: Record<string, unknown> }) => JSX.Element\n}",
+      "signatureSha256": "94a29886788b5360e5162057f6e140d4efba6b23000187fb59dc8673bf58113a",
+      "typeRefs": [
+        "external:@opentui/solid:JSX.Element",
+        "external:typescript:Record"
+      ]
+    },
+    {
+      "id": "tui:TuiSidebarFileItem",
+      "signatureText": "export type TuiSidebarFileItem = {\n  file: string\n  additions: number\n  deletions: number\n}",
+      "signatureSha256": "e4a9c4fd10e866e76cf222e239f8fc78e3c72a41b49b91d7e32834f52dcabcc9",
+      "typeRefs": []
+    },
+    {
+      "id": "tui:TuiSidebarLspItem",
+      "signatureText": "export type TuiSidebarLspItem = Pick<LspStatus, \"id\" | \"root\" | \"status\">",
+      "signatureSha256": "89d71ffc53818bf418309b94179c2ec51cb43c1cd7abcb0efac9fd4b778f73e3",
+      "typeRefs": [
+        "external:@opencode-ai/sdk/v2:LspStatus",
+        "external:typescript:Pick"
+      ]
+    },
+    {
+      "id": "tui:TuiSidebarMcpItem",
+      "signatureText": "export type TuiSidebarMcpItem = {\n  name: string\n  status: McpStatus[\"status\"]\n  error?: string\n}",
+      "signatureSha256": "2971f63f72e30d429fef38fb782a80bbd36d528e6085355484273929bef29354",
+      "typeRefs": [
+        "external:@opencode-ai/sdk/v2:McpStatus"
+      ]
+    },
+    {
+      "id": "tui:TuiSidebarTodoItem",
+      "signatureText": "export type TuiSidebarTodoItem = Pick<Todo, \"content\" | \"status\">",
+      "signatureSha256": "82b672431931c44723576d1ad0147193e532c1c9444eebd97b26085ce0cbb9d8",
+      "typeRefs": [
+        "external:@opencode-ai/sdk/v2:Todo",
+        "external:typescript:Pick"
+      ]
+    },
+    {
+      "id": "tui:TuiSlotContext",
+      "signatureText": "export type TuiSlotContext = {\n  theme: TuiTheme\n}",
+      "signatureSha256": "824d794dde1e5994ead90fc8c2e9901c62ff7ceb43f9e55158556ffe8c1e1d7f",
+      "typeRefs": [
+        "tui:TuiTheme"
+      ]
+    },
+    {
+      "id": "tui:TuiSlotMap",
+      "signatureText": "export type TuiSlotMap<Slots extends Record<string, object> = {}> = TuiHostSlotMap & Slots",
+      "signatureSha256": "0024d394a9492015f1f9b37580e304c2ce6188f5c7864aff549545b220c4f810",
+      "typeRefs": [
+        "external:typescript:Record",
+        "tui:TuiHostSlotMap"
+      ]
+    },
+    {
+      "id": "tui:TuiSlotPlugin",
+      "signatureText": "export type TuiSlotPlugin<Slots extends Record<string, object> = {}> = Omit<SlotCore<Slots>, \"id\"> & {\n  id?: never\n}",
+      "signatureSha256": "4b8ae0f6052ba0450e14840140c769f4f1dea09ae1b34b6c12d409e06266fd2c",
+      "typeRefs": [
+        "external:typescript:Omit",
+        "external:typescript:Record",
+        "tui:SlotCore"
+      ]
+    },
+    {
+      "id": "tui:TuiSlotProps",
+      "signatureText": "export type TuiSlotProps<Name extends string = string, Slots extends Record<string, object> = {}> = {\n  name: Name\n  mode?: SlotMode\n  children?: JSX.Element\n} & TuiSlotShape<Name, Slots>",
+      "signatureSha256": "a98ee62e6b87ad81c6c15f4a78f52d6ed696646031ea22c02096cfa784b78651",
+      "typeRefs": [
+        "external:@opentui/core:SlotMode",
+        "external:@opentui/solid:JSX.Element",
+        "external:typescript:Record",
+        "tui:TuiSlotShape"
+      ]
+    },
+    {
+      "id": "tui:TuiSlots",
+      "signatureText": "export type TuiSlots = {\n  register: {\n    (plugin: TuiSlotPlugin): string\n    <Slots extends Record<string, object>>(plugin: TuiSlotPlugin<Slots>): string\n  }\n}",
+      "signatureSha256": "972756ae37c10c2780f52dd6d9f833711b8e7767f329a49f514ededf721ba20d",
+      "typeRefs": [
+        "external:typescript:Record",
+        "tui:TuiSlotPlugin"
+      ]
+    },
+    {
+      "id": "tui:TuiSlotShape",
+      "signatureText": "type TuiSlotShape<Name extends string, Slots extends Record<string, object>> = Name extends keyof TuiHostSlotMap\n  ? TuiHostSlotMap[Name]\n  : Name extends keyof Slots\n    ? Slots[Name]\n    : Record<string, unknown>",
+      "signatureSha256": "73e6ffe8d9a4fea2f2e6975e9a744c78e0edd38b949ecf7b2768db37a0163a1c",
+      "typeRefs": [
+        "external:typescript:Record",
+        "tui:TuiHostSlotMap"
+      ]
+    },
+    {
+      "id": "tui:TuiState",
+      "signatureText": "export type TuiState = {\n  readonly ready: boolean\n  readonly config: SdkConfig\n  readonly provider: ReadonlyArray<Provider>\n  readonly path: {\n    state: string\n    config: string\n    worktree: string\n    directory: string\n  }\n  readonly vcs: { branch?: string; default_branch?: string } | undefined\n  session: {\n    count: () => number\n    get: (sessionID: string) => Session | undefined\n    diff: (sessionID: string) => ReadonlyArray<TuiSidebarFileItem>\n    todo: (sessionID: string) => ReadonlyArray<TuiSidebarTodoItem>\n    messages: (sessionID: string) => ReadonlyArray<Message>\n    status: (sessionID: string) => SessionStatus | undefined\n    permission: (sessionID: string) => ReadonlyArray<PermissionRequest>\n    question: (sessionID: string) => ReadonlyArray<QuestionRequest>\n  }\n  part: (messageID: string) => ReadonlyArray<Part>\n  lsp: () => ReadonlyArray<TuiSidebarLspItem>\n  mcp: () => ReadonlyArray<TuiSidebarMcpItem>\n}",
+      "signatureSha256": "9b0401b68fd63b60e9f14bed389b55d7c39c1b72e7c4626d024f4e5bca15078b",
+      "typeRefs": [
+        "external:@opencode-ai/sdk/v2:Config",
+        "external:@opencode-ai/sdk/v2:Message",
+        "external:@opencode-ai/sdk/v2:Part",
+        "external:@opencode-ai/sdk/v2:PermissionRequest",
+        "external:@opencode-ai/sdk/v2:Provider",
+        "external:@opencode-ai/sdk/v2:QuestionRequest",
+        "external:@opencode-ai/sdk/v2:Session",
+        "external:@opencode-ai/sdk/v2:SessionStatus",
+        "external:typescript:ReadonlyArray",
+        "tui:TuiSidebarFileItem",
+        "tui:TuiSidebarLspItem",
+        "tui:TuiSidebarMcpItem",
+        "tui:TuiSidebarTodoItem"
+      ]
+    },
+    {
+      "id": "tui:TuiTheme",
+      "signatureText": "export type TuiTheme = {\n  readonly current: TuiThemeCurrent\n  readonly selected: string\n  has: (name: string) => boolean\n  set: (name: string) => boolean\n  install: (jsonPath: string) => Promise<void>\n  mode: () => \"dark\" | \"light\"\n  readonly ready: boolean\n}",
+      "signatureSha256": "b4242790c5bba9957c14357567c3db265963eaa87d7f8c968c5a8d2897ecf761",
+      "typeRefs": [
+        "external:typescript:Promise",
+        "tui:TuiThemeCurrent"
+      ]
+    },
+    {
+      "id": "tui:TuiThemeCurrent",
+      "signatureText": "export type TuiThemeCurrent = {\n  readonly primary: RGBA\n  readonly secondary: RGBA\n  readonly accent: RGBA\n  readonly error: RGBA\n  readonly warning: RGBA\n  readonly success: RGBA\n  readonly info: RGBA\n  readonly text: RGBA\n  readonly textMuted: RGBA\n  readonly selectedListItemText: RGBA\n  readonly background: RGBA\n  readonly backgroundPanel: RGBA\n  readonly backgroundElement: RGBA\n  readonly backgroundMenu: RGBA\n  readonly border: RGBA\n  readonly borderActive: RGBA\n  readonly borderSubtle: RGBA\n  readonly diffAdded: RGBA\n  readonly diffRemoved: RGBA\n  readonly diffContext: RGBA\n  readonly diffHunkHeader: RGBA\n  readonly diffHighlightAdded: RGBA\n  readonly diffHighlightRemoved: RGBA\n  readonly diffAddedBg: RGBA\n  readonly diffRemovedBg: RGBA\n  readonly diffContextBg: RGBA\n  readonly diffLineNumber: RGBA\n  readonly diffAddedLineNumberBg: RGBA\n  readonly diffRemovedLineNumberBg: RGBA\n  readonly markdownText: RGBA\n  readonly markdownHeading: RGBA\n  readonly markdownLink: RGBA\n  readonly markdownLinkText: RGBA\n  readonly markdownCode: RGBA\n  readonly markdownBlockQuote: RGBA\n  readonly markdownEmph: RGBA\n  readonly markdownStrong: RGBA\n  readonly markdownHorizontalRule: RGBA\n  readonly markdownListItem: RGBA\n  readonly markdownListEnumeration: RGBA\n  readonly markdownImage: RGBA\n  readonly markdownImageText: RGBA\n  readonly markdownCodeBlock: RGBA\n  readonly syntaxComment: RGBA\n  readonly syntaxKeyword: RGBA\n  readonly syntaxFunction: RGBA\n  readonly syntaxVariable: RGBA\n  readonly syntaxString: RGBA\n  readonly syntaxNumber: RGBA\n  readonly syntaxType: RGBA\n  readonly syntaxOperator: RGBA\n  readonly syntaxPunctuation: RGBA\n  readonly thinkingOpacity: number\n}",
+      "signatureSha256": "cc8498b4bbedf9d6e7b9a7c38240650405598f40fe0a8ae7db3d4553cc1d55b2",
+      "typeRefs": [
+        "external:@opentui/core:RGBA"
+      ]
+    },
+    {
+      "id": "tui:TuiToast",
+      "signatureText": "export type TuiToast = {\n  variant?: \"info\" | \"success\" | \"warning\" | \"error\"\n  title?: string\n  message: string\n  duration?: number\n}",
+      "signatureSha256": "d0d27bcfa20f3b8e591177467f35e09a9045530aa35cc96f22fecb9e4955c592",
+      "typeRefs": []
+    }
+  ],
+  "externalRefs": [
+    {
+      "id": "external:@opencode-ai/plugin:Config",
+      "publicPath": "@opencode-ai/plugin:Config",
+      "lane": "legacy-server",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/plugin:PluginOptions",
+      "publicPath": "@opencode-ai/plugin:PluginOptions",
+      "lane": "legacy-server",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/gen/client/types.gen.js:Config",
+      "publicPath": "@opencode-ai/sdk/gen/client/types.gen.js:Config",
+      "lane": "legacy-sdk",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/gen/sdk.gen.js:OpencodeClient",
+      "publicPath": "@opencode-ai/sdk/gen/sdk.gen.js:OpencodeClient",
+      "lane": "legacy-sdk",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/gen/types.gen.js:Config",
+      "publicPath": "@opencode-ai/sdk/gen/types.gen.js:Config",
+      "lane": "legacy-sdk",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:AgentPart",
+      "publicPath": "@opencode-ai/sdk/v2:AgentPart",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:Config",
+      "publicPath": "@opencode-ai/sdk/v2:Config",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:Event",
+      "publicPath": "@opencode-ai/sdk/v2:Event",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:FilePart",
+      "publicPath": "@opencode-ai/sdk/v2:FilePart",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:LspStatus",
+      "publicPath": "@opencode-ai/sdk/v2:LspStatus",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:McpStatus",
+      "publicPath": "@opencode-ai/sdk/v2:McpStatus",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:Message",
+      "publicPath": "@opencode-ai/sdk/v2:Message",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:OpencodeClient",
+      "publicPath": "@opencode-ai/sdk/v2:OpencodeClient",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:Part",
+      "publicPath": "@opencode-ai/sdk/v2:Part",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:PermissionRequest",
+      "publicPath": "@opencode-ai/sdk/v2:PermissionRequest",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:Provider",
+      "publicPath": "@opencode-ai/sdk/v2:Provider",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:QuestionRequest",
+      "publicPath": "@opencode-ai/sdk/v2:QuestionRequest",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:Session",
+      "publicPath": "@opencode-ai/sdk/v2:Session",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:SessionStatus",
+      "publicPath": "@opencode-ai/sdk/v2:SessionStatus",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:TextPart",
+      "publicPath": "@opencode-ai/sdk/v2:TextPart",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opencode-ai/sdk/v2:Todo",
+      "publicPath": "@opencode-ai/sdk/v2:Todo",
+      "lane": "v2",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opentui/core:CliRenderer",
+      "publicPath": "@opentui/core:CliRenderer",
+      "lane": "related-tui",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opentui/core:KeyEvent",
+      "publicPath": "@opentui/core:KeyEvent",
+      "lane": "related-tui",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opentui/core:Renderable",
+      "publicPath": "@opentui/core:Renderable",
+      "lane": "related-tui",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opentui/core:RGBA",
+      "publicPath": "@opentui/core:RGBA",
+      "lane": "related-tui",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opentui/core:SlotMode",
+      "publicPath": "@opentui/core:SlotMode",
+      "lane": "related-tui",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opentui/keymap:Binding",
+      "publicPath": "@opentui/keymap:Binding",
+      "lane": "related-tui",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opentui/keymap:Keymap",
+      "publicPath": "@opentui/keymap:Keymap",
+      "lane": "related-tui",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opentui/keymap/extras:KeySequenceFormatPart",
+      "publicPath": "@opentui/keymap/extras:KeySequenceFormatPart",
+      "lane": "related-tui",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opentui/keymap/extras:SequenceBindingLike",
+      "publicPath": "@opentui/keymap/extras:SequenceBindingLike",
+      "lane": "related-tui",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opentui/solid:JSX.Element",
+      "publicPath": "@opentui/solid:JSX.Element",
+      "lane": "related-tui",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:@opentui/solid:SolidPlugin",
+      "publicPath": "@opentui/solid:SolidPlugin",
+      "lane": "related-tui",
+      "disposition": "Referenced external type; implementation is outside this inventory."
+    },
+    {
+      "id": "external:typescript:AbortSignal",
+      "publicPath": "TypeScript globals: AbortSignal",
+      "lane": "legacy-sdk",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:Array",
+      "publicPath": "TypeScript globals: Array",
+      "lane": "legacy-server",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:ArrayBuffer",
+      "publicPath": "TypeScript globals: ArrayBuffer",
+      "lane": "legacy-server",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:AsyncIterable",
+      "publicPath": "TypeScript globals: AsyncIterable",
+      "lane": "legacy-server",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:Blob",
+      "publicPath": "TypeScript globals: Blob",
+      "lane": "legacy-server",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:Buffer",
+      "publicPath": "TypeScript globals: Buffer",
+      "lane": "legacy-server",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:BufferEncoding",
+      "publicPath": "TypeScript globals: BufferEncoding",
+      "lane": "legacy-server",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:Error",
+      "publicPath": "TypeScript globals: Error",
+      "lane": "legacy-server",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:Extract",
+      "publicPath": "TypeScript globals: Extract",
+      "lane": "related-tui",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:NonNullable",
+      "publicPath": "TypeScript globals: NonNullable",
+      "lane": "related-tui",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:Omit",
+      "publicPath": "TypeScript globals: Omit",
+      "lane": "related-tui",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:Partial",
+      "publicPath": "TypeScript globals: Partial",
+      "lane": "related-tui",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:Pick",
+      "publicPath": "TypeScript globals: Pick",
+      "lane": "related-tui",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:Promise",
+      "publicPath": "TypeScript globals: Promise",
+      "lane": "legacy-server",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:ReadableStream",
+      "publicPath": "TypeScript globals: ReadableStream",
+      "lane": "legacy-server",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:ReadonlyArray",
+      "publicPath": "TypeScript globals: ReadonlyArray",
+      "lane": "related-tui",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:Record",
+      "publicPath": "TypeScript globals: Record",
+      "lane": "legacy-server",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:TemplateStringsArray",
+      "publicPath": "TypeScript globals: TemplateStringsArray",
+      "lane": "legacy-server",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:Uint8Array",
+      "publicPath": "TypeScript globals: Uint8Array",
+      "lane": "legacy-server",
+      "disposition": "Delegated platform or TypeScript standard type."
+    },
+    {
+      "id": "external:typescript:WritableStream",
+      "publicPath": "TypeScript globals: WritableStream",
+      "lane": "legacy-server",
+      "disposition": "Delegated platform or TypeScript standard type."
+    }
+  ],
+  "exports": [
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": ".",
+      "lane": "legacy-server",
+      "leafIDs": [
+        "legacy-entry:shell:PluginInput.$",
+        "legacy-entry:shell:BunShell.call",
+        "legacy-entry:shell:BunShell.braces",
+        "legacy-entry:shell:BunShell.escape",
+        "legacy-entry:shell:BunShell.env",
+        "legacy-entry:shell:BunShell.cwd",
+        "legacy-entry:shell:BunShell.nothrow",
+        "legacy-entry:shell:BunShell.throws"
+      ]
+    },
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": "./tool",
+      "lane": "legacy-server",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": "./tui",
+      "lane": "related-tui",
+      "leafIDs": [
+        "legacy-entry:tui:TuiPlugin",
+        "legacy-entry:tui:TuiPluginModule",
+        "legacy-entry:tui:TuiCommandApi.register",
+        "legacy-entry:tui:TuiCommandApi.trigger",
+        "legacy-entry:tui:TuiCommandApi.show"
+      ]
+    },
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": "./v2/effect",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": "./v2/effect/integration",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": "./v2/effect/plugin",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/plugin",
+      "subpath": "./v2/promise",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": ".",
+      "lane": "legacy-sdk",
+      "leafIDs": [
+        "legacy-entry:sdk:createOpencode",
+        "legacy-entry:sdk:createOpencodeClient",
+        "legacy-entry:sdk:createOpencodeServer",
+        "legacy-entry:sdk:createOpencodeTui"
+      ]
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./client",
+      "lane": "legacy-sdk",
+      "leafIDs": [
+        "legacy-entry:sdk:createOpencodeClient"
+      ]
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./server",
+      "lane": "legacy-sdk",
+      "leafIDs": [
+        "legacy-entry:sdk:createOpencodeServer",
+        "legacy-entry:sdk:createOpencodeTui"
+      ]
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./v2",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./v2/client",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./v2/gen/client",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./v2/server",
+      "lane": "v2",
+      "leafIDs": []
+    },
+    {
+      "package": "@opencode-ai/sdk",
+      "subpath": "./v2/types",
+      "lane": "v2",
+      "leafIDs": []
+    }
+  ],
+  "constraints": [
+    {
+      "id": "shell-availability",
+      "scope": "Injected native shell binding",
+      "statement": "PluginInput.$ declares BunShell. The host injects Bun.$ when Bun is present and otherwise supplies undefined. The package has no public /shell subpath.",
+      "evidenceKind": "K",
+      "runtimeOwner": "M0.54"
+    },
+    {
+      "id": "shell-contract",
+      "scope": "Shell effects described by declarations",
+      "statement": "The template tag, modifier methods, Promise inheritance, stdout/stderr/exitCode, conversions and error types are declared. The documentation describes echo, quiet and failure policy. No shell result or abort effect was observed.",
+      "evidenceKind": "K",
+      "runtimeOwner": "M0.54"
+    },
+    {
+      "id": "sdk-client",
+      "scope": "Legacy client and routing",
+      "statement": "createOpencodeClient accepts generated legacy Config with optional directory and returns OpencodeClient. For GET/HEAD, the request interceptor moves the directory header to the query when applicable and preserves an existing directory query. The accepted Legacy API catalog owns the generated HTTP breadth.",
+      "evidenceKind": "K",
+      "runtimeOwner": "M0.54"
+    },
+    {
+      "id": "sdk-wrapper",
+      "scope": "Process boundary shared by SDK wrappers",
+      "statement": "Server and TUI wrappers launch the opencode executable and forward environment/config. The source handles abort and close through process stop. A compatible installed executable is a precondition. Same-process embedding and process cleanup were not observed.",
+      "evidenceKind": "K",
+      "runtimeOwner": "M0.54"
+    },
+    {
+      "id": "sdk-server",
+      "scope": "Server startup and result",
+      "statement": "Defaults are hostname 127.0.0.1, port 4096 and timeout 5000 milliseconds. The wrapper parses the server listening line for the URL, handles startup parse, timeout, child exit/error and abort branches, and returns the URL and close handle.",
+      "evidenceKind": "K",
+      "runtimeOwner": "M0.54"
+    },
+    {
+      "id": "sdk-tui",
+      "scope": "TUI launcher",
+      "statement": "The TUI wrapper forms explicit project/model/session/agent options, inherits stdio and returns a close handle. Launch and abort effects belong to the runtime task.",
+      "evidenceKind": "K",
+      "runtimeOwner": "M0.54"
+    },
+    {
+      "id": "tui-related",
+      "scope": "Related TUI facade",
+      "statement": "The TuiPlugin and TuiPluginModule declarations use the related TUI lane, SDK/v2 and OpenTUI types. The module permits an optional ID and a tui function and declares server?: never. The six runtime helper exports belong to this related lane. The related runtime exports are stringifyKeySequence, stringifyKeyStroke, formatCommandBindings, formatKeySequence, createBindingLookup, TuiAttentionSoundNames.",
+      "evidenceKind": "K",
+      "runtimeOwner": "M0.54"
+    },
+    {
+      "id": "tui-command",
+      "scope": "TUI command compatibility",
+      "statement": "TuiPluginApi.command is optional and deprecated. register returns unregister and maps to keymap.registerLayer; trigger maps to keymap.dispatchCommand; show maps to dispatchCommand of command.palette.show. Terminal behavior was not observed.",
+      "evidenceKind": "K",
+      "runtimeOwner": "M0.54"
+    },
+    {
+      "id": "cli-tui",
+      "scope": "Root Legacy TUI CLI",
+      "statement": "The root command takes optional project and uses the pinned worker/host facade. The command declaration does not establish terminal, process or plugin compatibility.",
+      "evidenceKind": "K",
+      "runtimeOwner": "M0.54"
+    }
+  ],
+  "runtimeExecuted": false,
+  "unchangedCompatibilityObserved": false,
+  "parentAccepted": false,
+  "epicComplete": false
+}
