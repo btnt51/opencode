@@ -1,0 +1,274 @@
+{
+  "task": "M0.33.r05",
+  "case": "EC01",
+  "protocol": "protocol:openai-responses",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependency": {
+    "task": "M0.33.r01",
+    "accepted_attempt": 7,
+    "sha256": "b0fdec8b40b6e4fb553fb65b10f533910f6ace96b8835d7aa3c00b4f2be541c0"
+  },
+  "evidence_kind": "K",
+  "executed_original": false,
+  "accepted_runtime": false,
+  "parent_accepted": false,
+  "epic_complete": false,
+  "route": "openai-responses",
+  "composed_transport": "http-json/sse",
+  "selected_carrier": "websocket",
+  "checkpoint_protocol": "open-responses.websocket.v1",
+  "url": "wss://api.openai.com/v1/responses",
+  "retry_initiator": "caller",
+  "ordered_steps": [
+    {
+      "name": "initial",
+      "request": {
+        "origin": {
+          "pointer": "/interactions/0/events/0/body",
+          "utf8_bytes": 367,
+          "sha256": "b87091d071fbf0e9b82abdd5fcdcc2fe643d8100b8cf28dc4f1761cdd3421f7d"
+        },
+        "projection": {
+          "type": "response.create",
+          "model": "gpt-5.5",
+          "instructions": "Follow the user's exact reply instruction.",
+          "store": false,
+          "include": [
+            "reasoning.encrypted_content"
+          ],
+          "reasoning": {
+            "effort": "medium",
+            "summary": "auto"
+          },
+          "text": {
+            "verbosity": "low"
+          },
+          "max_output_tokens": 30,
+          "input": [
+            {
+              "type": "message",
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_text",
+                  "text": "Reply exactly: Ready."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "result": {
+        "outcome": "success",
+        "terminalType": "response.completed",
+        "response_id": "resp_01cc0cda24c36acf016aa8ca3c1d3c87d1853283f43675e411",
+        "text": "Ready.",
+        "text_fragments": [
+          "Ready",
+          "."
+        ],
+        "finishReason": {
+          "normalized": "stop"
+        },
+        "usage": {
+          "inputTokens": 22,
+          "outputTokens": 20,
+          "nonCachedInputTokens": 22,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "reasoningTokens": 12,
+          "totalTokens": 42,
+          "providerMetadata": {
+            "openai": {
+              "input_tokens": 22,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 20,
+              "output_tokens_details": {
+                "reasoning_tokens": 12
+              },
+              "total_tokens": 42
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "incremental",
+      "request": {
+        "origin": {
+          "pointer": "/interactions/1/events/0/body",
+          "utf8_bytes": 452,
+          "sha256": "0c105d0e001e9cfe0401b4a971a9968a67e7a2aa897ae28376d2060ba453f017"
+        },
+        "projection": {
+          "type": "response.create",
+          "model": "gpt-5.5",
+          "instructions": "Follow the user's exact reply instruction.",
+          "store": false,
+          "include": [
+            "reasoning.encrypted_content"
+          ],
+          "reasoning": {
+            "effort": "medium",
+            "summary": "auto"
+          },
+          "text": {
+            "verbosity": "low"
+          },
+          "max_output_tokens": 30,
+          "input": [
+            {
+              "type": "message",
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_text",
+                  "text": "Reply exactly: Recovered."
+                }
+              ]
+            }
+          ],
+          "previous_response_id": "resp_01cc0cda24c36acf016aa8ca3c1d3c87d1853283f43675e411"
+        }
+      },
+      "result": {
+        "outcome": "rejected",
+        "message": "previous_response_not_found: Previous response with id 'resp_01cc0cda24c36acf016aa8ca3c1d3c87d1853283f43675e411' not found.",
+        "reason": {
+          "_tag": "Transport",
+          "transport": "websocket",
+          "operation": "read",
+          "phase": "receive",
+          "delivery": "rejected",
+          "recovery": "retry-full"
+        },
+        "bodyOrigin": {
+          "pointer": "/interactions/1/events/1/body",
+          "utf8_bytes": 285,
+          "sha256": "3cd5067dd06e3c2780b3532acb286ca20739304659c30d38014bc0181cbd0a84"
+        }
+      }
+    },
+    {
+      "name": "retry",
+      "request": {
+        "origin": {
+          "pointer": "/interactions/1/events/2/body",
+          "utf8_bytes": 2034,
+          "sha256": "2bc35fcc703270b213739371d71147493f10234be26da41df058f65d53be3d5d"
+        },
+        "projection": {
+          "type": "response.create",
+          "model": "gpt-5.5",
+          "instructions": "Follow the user's exact reply instruction.",
+          "store": false,
+          "include": [
+            "reasoning.encrypted_content"
+          ],
+          "reasoning": {
+            "effort": "medium",
+            "summary": "auto"
+          },
+          "text": {
+            "verbosity": "low"
+          },
+          "max_output_tokens": 30,
+          "input": [
+            {
+              "type": "message",
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_text",
+                  "text": "Reply exactly: Ready."
+                }
+              ]
+            },
+            {
+              "type": "reasoning",
+              "id": "rs_01cc0cda24c36acf016aa8ca3ced8c87d1a14c5c6a2ced8544",
+              "summary": [],
+              "encrypted_content": {
+                "opaque": true,
+                "utf8_bytes": 1252,
+                "sha256": "1fcc7523485e8735e0e9baa0af406fbfd825869bbadb96a8e8d5a93faca38e87"
+              }
+            },
+            {
+              "type": "message",
+              "id": "msg_01cc0cda24c36acf016aa8ca3d4a0087d1950121aed4802434",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Ready."
+                }
+              ],
+              "phase": "final_answer",
+              "status": "completed"
+            },
+            {
+              "type": "message",
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_text",
+                  "text": "Reply exactly: Recovered."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "result": {
+        "outcome": "success",
+        "terminalType": "response.completed",
+        "response_id": "resp_01cc0cda24c36acf016aa8ca3de54c87d1b3f522e8bd2f6982",
+        "text": "Recovered.",
+        "text_fragments": [
+          "Recovered",
+          "."
+        ],
+        "finishReason": {
+          "normalized": "stop"
+        },
+        "usage": {
+          "inputTokens": 40,
+          "outputTokens": 17,
+          "nonCachedInputTokens": 40,
+          "cacheReadInputTokens": 0,
+          "cacheWriteInputTokens": 0,
+          "reasoningTokens": 9,
+          "totalTokens": 57,
+          "providerMetadata": {
+            "openai": {
+              "input_tokens": 40,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 17,
+              "output_tokens_details": {
+                "reasoning_tokens": 9
+              },
+              "total_tokens": 57
+            }
+          }
+        }
+      }
+    }
+  ],
+  "provider_error_frame": {
+    "type": "error",
+    "error": {
+      "type": "invalid_request_error",
+      "code": "previous_response_not_found",
+      "message": "Previous response with id 'resp_01cc0cda24c36acf016aa8ca3c1d3c87d1853283f43675e411' not found.",
+      "param": "previous_response_id"
+    },
+    "status": 400
+  }
+}
