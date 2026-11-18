@@ -1,0 +1,1335 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.35.r04",
+  "sourcePin": "e51fc3232e41bfaa73e7d324f0d40112337b04a0",
+  "evidenceKind": "K",
+  "contracts": [
+    {
+      "id": "legacy-import-auth:import.classify",
+      "domain": "import",
+      "input": {
+        "command": "opencode import <file>",
+        "positional": {
+          "name": "file",
+          "type": "string",
+          "required": true
+        }
+      },
+      "result": {
+        "urlPrefixes": [
+          "http://",
+          "https://"
+        ],
+        "otherwise": "file"
+      },
+      "errors": [],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Classification uses case-sensitive startsWith for the two lowercase prefixes."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/cli/cmd/import.ts",
+          "sha256": "79037908c195ab95e423dfc9a66f2102702b73d583fc9c2b0fd844d548b8220d",
+          "pointer": "#ImportCommand"
+        },
+        {
+          "path": "packages/opencode/src/cli/cmd/import.ts",
+          "sha256": "79037908c195ab95e423dfc9a66f2102702b73d583fc9c2b0fd844d548b8220d",
+          "pointer": "#runImport"
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:import.share-url",
+      "domain": "import",
+      "input": {
+        "pattern": "^https?:\\/\\/[^/]+\\/share\\/([a-zA-Z0-9_-]+)$"
+      },
+      "result": {
+        "match": "slug",
+        "otherwise": null
+      },
+      "errors": [
+        {
+          "condition": "URL prefix but no matching slug",
+          "outcome": "Invalid URL format. Expected: <configured-baseURL>/share/<slug>"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "The parser rejects /s/id, an empty slug, extra paths, query text and a trailing slash. The regex defines only this accepted shape."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/cli/cmd/import.ts",
+          "sha256": "79037908c195ab95e423dfc9a66f2102702b73d583fc9c2b0fd844d548b8220d",
+          "pointer": "#parseShareUrl"
+        },
+        {
+          "path": "packages/opencode/test/cli/import.test.ts",
+          "sha256": "e9191f081a046870fb26952c347f1e62be105b353ab78c3e89900c935c93a314",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:import.share-request",
+      "domain": "import",
+      "input": {
+        "originSource": "supplied share URL",
+        "accountPaths": [
+          "/api/share/<slug>/data",
+          "/api/shares/<slug>/data"
+        ],
+        "organizationHeaders": [
+          "authorization",
+          "x-org-id"
+        ]
+      },
+      "result": {
+        "headersCondition": "supplied URL origin equals configured account origin",
+        "fallback": {
+          "trigger": "selected plural path response non-OK",
+          "path": "/api/share/<slug>/data",
+          "maxAttempts": 1
+        }
+      },
+      "errors": [
+        {
+          "condition": "origin comparison cannot parse URL",
+          "outcome": "do not attach account headers"
+        },
+        {
+          "condition": "fetch rejects",
+          "outcome": "Failed to fetch share data: <error-message>",
+          "kind": "CliError"
+        },
+        {
+          "condition": "final HTTP response non-OK",
+          "outcome": "Failed to fetch share data: <statusText>"
+        },
+        {
+          "condition": "HTTP response JSON rejects",
+          "outcome": "Share data was not valid JSON",
+          "kind": "CliError"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Request follows the configured API data path on the supplied URL origin."
+        },
+        {
+          "id": "rule-2",
+          "statement": "Use no duplicate fallback on the selected singular path."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/cli/cmd/import.ts",
+          "sha256": "79037908c195ab95e423dfc9a66f2102702b73d583fc9c2b0fd844d548b8220d",
+          "pointer": "#runImport"
+        },
+        {
+          "path": "packages/opencode/src/cli/cmd/import.ts",
+          "sha256": "79037908c195ab95e423dfc9a66f2102702b73d583fc9c2b0fd844d548b8220d",
+          "pointer": "#shouldAttachShareAuthHeaders"
+        },
+        {
+          "path": "packages/opencode/src/share/share-next.ts",
+          "sha256": "d4cc90fcf80aa0adfd100eecf41676d095aeff5d8006ad540d46058aaa830710",
+          "pointer": "#request"
+        },
+        {
+          "path": "packages/opencode/test/cli/import.test.ts",
+          "sha256": "e9191f081a046870fb26952c347f1e62be105b353ab78c3e89900c935c93a314",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:import.share-transform",
+      "domain": "import",
+      "input": {
+        "flatTypes": [
+          "session",
+          "message",
+          "part",
+          "session_diff",
+          "model"
+        ]
+      },
+      "result": {
+        "shape": {
+          "info": "Session",
+          "messages": [
+            {
+              "info": "Message",
+              "parts": "Part[]"
+            }
+          ]
+        },
+        "withoutSessionOrMessages": null
+      },
+      "errors": [
+        {
+          "condition": "no session or no messages",
+          "outcome": "Share not found or empty: <slug>"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Use the first session. Deduplicate messages by ID using the last value at the first position."
+        },
+        {
+          "id": "rule-2",
+          "statement": "Group parts by messageID in input order; orphan parts and diff/model items do not become messages."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/cli/cmd/import.ts",
+          "sha256": "79037908c195ab95e423dfc9a66f2102702b73d583fc9c2b0fd844d548b8220d",
+          "pointer": "#transformShareData"
+        },
+        {
+          "path": "packages/opencode/test/cli/import.test.ts",
+          "sha256": "e9191f081a046870fb26952c347f1e62be105b353ab78c3e89900c935c93a314",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:import.file-errors",
+      "domain": "import",
+      "input": {
+        "operation": "FSUtil.readJson",
+        "path": "<file>"
+      },
+      "result": {
+        "expectedFileShape": "{info:Session,messages:[{info:Message,parts:Part[]}]}"
+      },
+      "errors": [
+        {
+          "condition": "platform NotFound",
+          "outcome": "File not found: <file>",
+          "kind": "CliError"
+        },
+        {
+          "condition": "platform PermissionDenied",
+          "outcome": "Failed to read file: Permission denied",
+          "kind": "CliError"
+        },
+        {
+          "condition": "other platform error",
+          "outcome": "Failed to read file: <message>",
+          "kind": "CliError"
+        },
+        {
+          "condition": "JSON/readJson error",
+          "outcome": "Invalid JSON in <file>: <detail>",
+          "kind": "CliError"
+        },
+        {
+          "condition": "falsy parsed file value",
+          "outcome": "Failed to read session data"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Open the supplied local file path."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/cli/cmd/import.ts",
+          "sha256": "79037908c195ab95e423dfc9a66f2102702b73d583fc9c2b0fd844d548b8220d",
+          "pointer": "#formatImportFileError"
+        },
+        {
+          "path": "packages/opencode/src/cli/cmd/import.ts",
+          "sha256": "79037908c195ab95e423dfc9a66f2102702b73d583fc9c2b0fd844d548b8220d",
+          "pointer": "#runImport"
+        },
+        {
+          "path": "packages/opencode/test/cli/import.test.ts",
+          "sha256": "e9191f081a046870fb26952c347f1e62be105b353ab78c3e89900c935c93a314",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:import.persist",
+      "domain": "import",
+      "input": {
+        "session": "decoded with current project ID and directory",
+        "path": "current worktree-relative directory with / separators"
+      },
+      "result": {
+        "sessionConflictUpdates": [
+          "project_id",
+          "directory",
+          "path"
+        ],
+        "messageConflict": "do nothing",
+        "partConflict": "do nothing",
+        "stdout": "Imported session: <original-info-id>",
+        "terminator": "platform EOL"
+      },
+      "errors": [],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Decode the exported session and sequentially insert the session, messages and their parts. This is not an atomic transaction declaration."
+        },
+        {
+          "id": "rule-2",
+          "statement": "Rebind message and part session IDs to the imported session, preserve part messageID, and use the message created time or current time."
+        },
+        {
+          "id": "rule-3",
+          "statement": "The schema and database failure branches do not declare a graceful result or a normalized exit code."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/cli/cmd/import.ts",
+          "sha256": "79037908c195ab95e423dfc9a66f2102702b73d583fc9c2b0fd844d548b8220d",
+          "pointer": "#runImport"
+        },
+        {
+          "path": "packages/opencode/test/cli/import.test.ts",
+          "sha256": "e9191f081a046870fb26952c347f1e62be105b353ab78c3e89900c935c93a314",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:auth.schema",
+      "domain": "auth-store",
+      "input": {
+        "variants": [
+          "oauth",
+          "api",
+          "wellknown"
+        ]
+      },
+      "result": {
+        "schema": {
+          "oauth": {
+            "type": "oauth",
+            "refresh": "string",
+            "access": "string",
+            "expires": "nonnegative integer",
+            "accountId?": "string",
+            "enterpriseUrl?": "string"
+          },
+          "api": {
+            "type": "api",
+            "key": "string",
+            "metadata?": "Record<string,string>"
+          },
+          "wellknown": {
+            "type": "wellknown",
+            "key": "string",
+            "token": "string"
+          }
+        },
+        "dummyOAuthKey": "opencode-oauth-dummy-key"
+      },
+      "errors": [],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "The source OAuth schema declares accountId; the generated Legacy SDK projection differs."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/auth/index.ts",
+          "sha256": "dc897ff4b04dba1ed81f3fe24cdce7289ae32acc6bac60bc430a884bb60ad5b0",
+          "pointer": ""
+        },
+        {
+          "path": "packages/sdk/js/src/gen/types.gen.ts",
+          "sha256": "2010a219eb0e506fa07f6b0a8373bdd0d47968c0f07f1de0eb454e1a3897bf7a",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:auth.read",
+      "domain": "auth-store",
+      "input": {
+        "environmentOverride": "OPENCODE_AUTH_CONTENT",
+        "file": "application data directory/auth.json"
+      },
+      "result": {
+        "precedence": [
+          "truthy valid JSON override",
+          "JSON file"
+        ],
+        "invalidFileRead": {},
+        "fileEntries": "decode each through Auth Info"
+      },
+      "errors": [
+        {
+          "condition": "override JSON parse fails",
+          "outcome": "read file"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "The parsed override value returns directly with no file schema filtering. A valid JSON override may have a non-record shape."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/auth/index.ts",
+          "sha256": "dc897ff4b04dba1ed81f3fe24cdce7289ae32acc6bac60bc430a884bb60ad5b0",
+          "pointer": "#all"
+        },
+        {
+          "path": "packages/opencode/test/auth/auth.test.ts",
+          "sha256": "750ea19def6d88f8c3edb99a21ec8be167ec9de0089e6870def4b49d6431a387",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:auth.get",
+      "domain": "auth-store",
+      "input": {
+        "key": "providerID"
+      },
+      "result": {
+        "lookup": "exact key in all()",
+        "missing": "undefined"
+      },
+      "errors": [],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Lookup does not strip trailing slashes."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/auth/index.ts",
+          "sha256": "dc897ff4b04dba1ed81f3fe24cdce7289ae32acc6bac60bc430a884bb60ad5b0",
+          "pointer": "#get"
+        },
+        {
+          "path": "packages/opencode/test/auth/auth.test.ts",
+          "sha256": "750ea19def6d88f8c3edb99a21ec8be167ec9de0089e6870def4b49d6431a387",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:auth.set",
+      "domain": "auth-store",
+      "input": {
+        "key": "<provider-key>",
+        "info": "Auth.Info"
+      },
+      "result": {
+        "normalized": "strip all terminal /",
+        "fileMode": "0600",
+        "keepOtherData": true
+      },
+      "errors": [
+        {
+          "condition": "write fails",
+          "outcome": "Failed to write auth data",
+          "kind": "AuthError"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Delete the original spelling when different, delete normalized key plus one slash, then write the value under the normalized key."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/auth/index.ts",
+          "sha256": "dc897ff4b04dba1ed81f3fe24cdce7289ae32acc6bac60bc430a884bb60ad5b0",
+          "pointer": "#set"
+        },
+        {
+          "path": "packages/opencode/test/auth/auth.test.ts",
+          "sha256": "750ea19def6d88f8c3edb99a21ec8be167ec9de0089e6870def4b49d6431a387",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:auth.remove",
+      "domain": "auth-store",
+      "input": {
+        "key": "<provider-key>"
+      },
+      "result": {
+        "normalized": "strip all terminal /",
+        "fileMode": "0600",
+        "keepOtherData": true
+      },
+      "errors": [
+        {
+          "condition": "write fails",
+          "outcome": "Failed to write auth data",
+          "kind": "AuthError"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Delete the supplied spelling and the normalized spelling. No extra removal of alternate slash variants is specified."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/auth/index.ts",
+          "sha256": "dc897ff4b04dba1ed81f3fe24cdce7289ae32acc6bac60bc430a884bb60ad5b0",
+          "pointer": "#remove"
+        },
+        {
+          "path": "packages/opencode/test/auth/auth.test.ts",
+          "sha256": "750ea19def6d88f8c3edb99a21ec8be167ec9de0089e6870def4b49d6431a387",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:cli.list",
+      "domain": "cli",
+      "input": {
+        "command": "providers",
+        "alias": "auth",
+        "subcommand": "list",
+        "subcommandAlias": "ls"
+      },
+      "result": {
+        "outputs": [
+          "credential provider display name and type",
+          "active provider environment variable names"
+        ],
+        "projectInstanceRequired": false
+      },
+      "errors": [],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Credential values are not part of the listed projection."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/cli/cmd/providers.ts",
+          "sha256": "e04e76a3411301b8587cb410e0eec54ec77786baa5726256d2e640ce8bee702e",
+          "pointer": "#ProvidersListCommand"
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:cli.login-selection",
+      "domain": "cli",
+      "input": {
+        "command": "providers login [url]",
+        "options": {
+          "provider": "--provider/-p",
+          "method": "--method/-m"
+        }
+      },
+      "result": {
+        "providerMatch": [
+          "exact ID",
+          "case-insensitive name"
+        ],
+        "methodMatch": "case-insensitive exact label"
+      },
+      "errors": [
+        {
+          "condition": "unknown selection",
+          "outcome": "explicit unknown-provider or unknown-method message"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Apply enabled/disabled filters. Plugin-only provider choices deduplicate and use configured display name or ID. The CLI login uses the last matching hook."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/cli/cmd/providers.ts",
+          "sha256": "e04e76a3411301b8587cb410e0eec54ec77786baa5726256d2e640ce8bee702e",
+          "pointer": "#resolvePluginProviders"
+        },
+        {
+          "path": "packages/opencode/test/cli/plugin-auth-picker.test.ts",
+          "sha256": "d7e19312c0666f58986553e82c725e2a5ca4f4ff8b29d27939ba4af90fe8c2d0",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:cli.plugin-prompts",
+      "domain": "cli",
+      "input": {
+        "promptTypes": [
+          "text",
+          "select"
+        ],
+        "whenOps": [
+          "eq",
+          "neq"
+        ]
+      },
+      "result": {
+        "inputs": "collected sequentially"
+      },
+      "errors": [
+        {
+          "condition": "prompt cancelled",
+          "outcome": "no successful login"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "The when rule requires the prior input to exist. A deprecated condition predicate may further gate the prompt. Text validators apply. Public method projection excludes executable functions."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/cli/cmd/providers.ts",
+          "sha256": "e04e76a3411301b8587cb410e0eec54ec77786baa5726256d2e640ce8bee702e",
+          "pointer": ""
+        },
+        {
+          "path": "packages/plugin/src/index.ts",
+          "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/provider/auth.ts",
+          "sha256": "7331fda8558fe517aa5a69a8aa78dcbb80af719f43caf16c8960f9c5ad7a0d2e",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:cli.plugin-oauth",
+      "domain": "cli",
+      "input": {
+        "authorizeInput": "collected inputs",
+        "authorization": {
+          "url": "string",
+          "instructions": "string",
+          "method": [
+            "auto",
+            "code"
+          ],
+          "callback": "function"
+        }
+      },
+      "result": {
+        "successProvider": "result.provider ?? selected provider",
+        "storedVariants": [
+          "oauth",
+          "api"
+        ]
+      },
+      "errors": [
+        {
+          "condition": "callback failure",
+          "outcome": "logs failure and stores nothing"
+        },
+        {
+          "condition": "authorize or callback promise rejects in CLI",
+          "outcome": "Failed to authorize: <error-message>",
+          "kind": "CliError"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Auto callback has no argument; code callback receives a prompted nonempty code. A successful OAuth result preserves refresh, access, expires and extra fields. A successful key result preserves key and metadata. No automatic refresh is established."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/cli/cmd/providers.ts",
+          "sha256": "e04e76a3411301b8587cb410e0eec54ec77786baa5726256d2e640ce8bee702e",
+          "pointer": ""
+        },
+        {
+          "path": "packages/plugin/src/index.ts",
+          "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:cli.plugin-api",
+      "domain": "cli",
+      "input": {
+        "password": "nonempty synthetic key",
+        "authorizeCallback": "optional"
+      },
+      "result": {
+        "storageProvider": "result.provider ?? selected provider",
+        "key": "returned key or prompted key",
+        "metadataOrder": [
+          "prompt input metadata",
+          "returned metadata"
+        ]
+      },
+      "errors": [
+        {
+          "condition": "authorize callback fails",
+          "outcome": "stores nothing"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "With no authorize callback, store the prompted key and include collected inputs as metadata when the dictionary has at least one key. With a callback, pass inputs and let returned metadata take precedence."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/cli/cmd/providers.ts",
+          "sha256": "e04e76a3411301b8587cb410e0eec54ec77786baa5726256d2e640ce8bee702e",
+          "pointer": ""
+        },
+        {
+          "path": "packages/plugin/src/index.ts",
+          "sha256": "7ce98ddab759903e6618b40a1c8beb1b621f0691f8f508ad2c07dba2041744e1",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:cli.wellknown",
+      "domain": "cli",
+      "input": {
+        "url": "strip terminal /",
+        "metadataPath": "/.well-known/opencode",
+        "response": {
+          "auth": {
+            "command": "string[]",
+            "env": "string"
+          }
+        }
+      },
+      "result": {
+        "record": {
+          "type": "wellknown",
+          "key": "<env-name>",
+          "token": "<trimmed stdout>"
+        },
+        "providerKey": "normalized URL"
+      },
+      "errors": [
+        {
+          "condition": "stdout missing or exit nonzero",
+          "outcome": "logs failure without storing credentials"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "The source spawns the advertised command and has an abort finalizer. No process execution or cleanup observation is recorded."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/cli/cmd/providers.ts",
+          "sha256": "e04e76a3411301b8587cb410e0eec54ec77786baa5726256d2e640ce8bee702e",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/auth/index.ts",
+          "sha256": "dc897ff4b04dba1ed81f3fe24cdce7289ae32acc6bac60bc430a884bb60ad5b0",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:cli.logout",
+      "domain": "cli",
+      "input": {
+        "command": "providers logout [provider]",
+        "providerMatch": [
+          "exact stored key",
+          "case-insensitive catalog name"
+        ]
+      },
+      "result": {
+        "success": "Logout successful",
+        "withoutProvider": "prompt",
+        "projectInstanceRequired": false
+      },
+      "errors": [
+        {
+          "condition": "no persisted credentials",
+          "outcome": "No credentials found"
+        },
+        {
+          "condition": "unknown configured provider",
+          "outcome": "explicit unknown-provider failure"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Remove only the selected provider credential."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/cli/cmd/providers.ts",
+          "sha256": "e04e76a3411301b8587cb410e0eec54ec77786baa5726256d2e640ce8bee702e",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/auth/index.ts",
+          "sha256": "dc897ff4b04dba1ed81f3fe24cdce7289ae32acc6bac60bc430a884bb60ad5b0",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:provider.methods",
+      "domain": "provider-auth",
+      "input": {
+        "http": {
+          "method": "GET",
+          "path": "/provider/auth",
+          "operationId": "provider.auth"
+        }
+      },
+      "result": {
+        "map": "Record<provider ID, method[]>",
+        "method": {
+          "type": [
+            "oauth",
+            "api"
+          ],
+          "label": "string",
+          "prompts?": [
+            "text",
+            "select"
+          ]
+        },
+        "textPrompt": {
+          "key": "string",
+          "message": "string",
+          "placeholder?": "string"
+        },
+        "selectPrompt": {
+          "key": "string",
+          "message": "string",
+          "options": [
+            {
+              "label": "string",
+              "value": "string",
+              "hint?": "string"
+            }
+          ]
+        },
+        "promptWhen?": {
+          "key": "string",
+          "op": [
+            "eq",
+            "neq"
+          ],
+          "value": "string"
+        }
+      },
+      "errors": [],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "The public projection excludes executable validation and condition callbacks."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/provider/auth.ts",
+          "sha256": "7331fda8558fe517aa5a69a8aa78dcbb80af719f43caf16c8960f9c5ad7a0d2e",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/groups/provider.ts",
+          "sha256": "9e9c382d2d7b69dda7a5bab87ed999e400534a268d3f29f7e95d5cd95032d246",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/handlers/provider.ts",
+          "sha256": "0a42588ae88dea589963f41f8a65c354a05e82c0a864b31896e1e50439fee077",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/test/server/httpapi-provider.test.ts",
+          "sha256": "1293f8a537f16e618d42a5e71c165ba7522d180c1b7ba1d881713295ef9cb103",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:provider.authorize",
+      "domain": "provider-auth",
+      "input": {
+        "http": {
+          "method": "POST",
+          "path": "/provider/{providerID}/oauth/authorize",
+          "operationId": "provider.oauth.authorize"
+        },
+        "payload": {
+          "method": "finite number",
+          "inputs?": "Record<string,string>"
+        }
+      },
+      "result": {
+        "oauth": {
+          "url": "string",
+          "method": [
+            "auto",
+            "code"
+          ],
+          "instructions": "string"
+        },
+        "nonOAuthInternal": "undefined",
+        "nonOAuthHttp": null,
+        "declaredHttpError": {
+          "status": 400,
+          "names": [
+            "BadRequest",
+            "ProviderAuthOauthMissing",
+            "ProviderAuthOauthCodeMissing",
+            "ProviderAuthOauthCallbackFailed",
+            "ProviderAuthValidationFailed"
+          ],
+          "optionalDataFields": [
+            "providerID",
+            "field",
+            "message",
+            "kind"
+          ]
+        }
+      },
+      "errors": [
+        {
+          "httpStatus": 400,
+          "body": {
+            "name": "ProviderAuthValidationFailed",
+            "data": {
+              "field": "<field>",
+              "message": "<message>"
+            }
+          }
+        },
+        {
+          "httpStatus": 400,
+          "body": {
+            "name": "BadRequest",
+            "data": {}
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Apply supplied text field validators when the corresponding input exists and report a truthy error. Store pending authorization under the requested provider."
+        },
+        {
+          "id": "rule-2",
+          "statement": "The source has no explicit guard for unknown provider or method index. A rejected plugin promise is not projected as a declared OAuth error."
+        },
+        {
+          "id": "declared-error-scope",
+          "statement": "The routes declare the same HTTP error union. The error examples on this card are the selected branches reachable through its operation."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/provider/auth.ts",
+          "sha256": "7331fda8558fe517aa5a69a8aa78dcbb80af719f43caf16c8960f9c5ad7a0d2e",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/groups/provider.ts",
+          "sha256": "9e9c382d2d7b69dda7a5bab87ed999e400534a268d3f29f7e95d5cd95032d246",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/handlers/provider.ts",
+          "sha256": "0a42588ae88dea589963f41f8a65c354a05e82c0a864b31896e1e50439fee077",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/test/server/httpapi-provider.test.ts",
+          "sha256": "1293f8a537f16e618d42a5e71c165ba7522d180c1b7ba1d881713295ef9cb103",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:provider.callback",
+      "domain": "provider-auth",
+      "input": {
+        "http": {
+          "method": "POST",
+          "path": "/provider/{providerID}/oauth/callback",
+          "operationId": "provider.oauth.callback"
+        },
+        "payload": {
+          "method": "finite number",
+          "code?": "string"
+        }
+      },
+      "result": {
+        "success": true,
+        "storageProvider": "requested provider",
+        "declaredHttpError": {
+          "status": 400,
+          "names": [
+            "BadRequest",
+            "ProviderAuthOauthMissing",
+            "ProviderAuthOauthCodeMissing",
+            "ProviderAuthOauthCallbackFailed",
+            "ProviderAuthValidationFailed"
+          ],
+          "optionalDataFields": [
+            "providerID",
+            "field",
+            "message",
+            "kind"
+          ]
+        }
+      },
+      "errors": [
+        {
+          "httpStatus": 400,
+          "body": {
+            "name": "ProviderAuthOauthMissing",
+            "data": {
+              "providerID": "<providerID>"
+            }
+          }
+        },
+        {
+          "httpStatus": 400,
+          "body": {
+            "name": "ProviderAuthOauthCodeMissing",
+            "data": {
+              "providerID": "<providerID>"
+            }
+          }
+        },
+        {
+          "httpStatus": 400,
+          "body": {
+            "name": "ProviderAuthOauthCallbackFailed",
+            "data": {}
+          }
+        },
+        {
+          "httpStatus": 400,
+          "body": {
+            "name": "BadRequest",
+            "data": {}
+          }
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Method index does not select the pending entry. Code-mode requires a truthy code. A falsy or unsuccessful callback result fails."
+        },
+        {
+          "id": "rule-2",
+          "statement": "The handler ignores the callback result provider override, tests key and refresh separately and leaves the pending result in the map. No refresh effect is asserted."
+        },
+        {
+          "id": "declared-error-scope",
+          "statement": "The routes declare the same HTTP error union. The error examples on this card are the selected branches reachable through its operation."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/provider/auth.ts",
+          "sha256": "7331fda8558fe517aa5a69a8aa78dcbb80af719f43caf16c8960f9c5ad7a0d2e",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/groups/provider.ts",
+          "sha256": "9e9c382d2d7b69dda7a5bab87ed999e400534a268d3f29f7e95d5cd95032d246",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/handlers/provider.ts",
+          "sha256": "0a42588ae88dea589963f41f8a65c354a05e82c0a864b31896e1e50439fee077",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/test/server/httpapi-provider.test.ts",
+          "sha256": "1293f8a537f16e618d42a5e71c165ba7522d180c1b7ba1d881713295ef9cb103",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:http.auth-set",
+      "domain": "http",
+      "input": {
+        "method": "PUT",
+        "path": "/auth/{providerID}",
+        "payload": "Auth.Info union",
+        "operationId": "auth.set"
+      },
+      "result": {
+        "success": true,
+        "declared": "boolean"
+      },
+      "errors": [
+        {
+          "condition": "request bad",
+          "outcome": "declared bad-request boundary"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Storage AuthError does not acquire a typed HTTP 400 mapping from this declaration."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/groups/control.ts",
+          "sha256": "7aab140cf95e65bd169ee2868fd56c649867ebae28ec8b70224feb4c2f5f825d",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/handlers/control.ts",
+          "sha256": "e63d08c21b019d21ebe91b7538453386d6a31b0495381b10fbd8454828b1f77f",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/auth/index.ts",
+          "sha256": "dc897ff4b04dba1ed81f3fe24cdce7289ae32acc6bac60bc430a884bb60ad5b0",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:http.auth-remove",
+      "domain": "http",
+      "input": {
+        "method": "DELETE",
+        "path": "/auth/{providerID}",
+        "operationId": "auth.remove"
+      },
+      "result": {
+        "success": true,
+        "declared": "boolean"
+      },
+      "errors": [
+        {
+          "condition": "request bad",
+          "outcome": "declared bad-request boundary"
+        }
+      ],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Successful handler returns true after the store operation. It does not promise a typed HTTP 400 mapping for storage failures."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/groups/control.ts",
+          "sha256": "7aab140cf95e65bd169ee2868fd56c649867ebae28ec8b70224feb4c2f5f825d",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/handlers/control.ts",
+          "sha256": "e63d08c21b019d21ebe91b7538453386d6a31b0495381b10fbd8454828b1f77f",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/auth/index.ts",
+          "sha256": "dc897ff4b04dba1ed81f3fe24cdce7289ae32acc6bac60bc430a884bb60ad5b0",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "legacy-import-auth:sdk.differences",
+      "domain": "sdk",
+      "input": {
+        "lane": "generated Legacy SDK declarations"
+      },
+      "result": {
+        "sourceOnlyOAuthField": "accountId",
+        "sourceOnlyAuthorizeInput": "inputs",
+        "httpNonOAuthAuthorize": null,
+        "sdkAuthorizeSuccess": "Authorization",
+        "bodyRequiredness": "metadata only"
+      },
+      "errors": [],
+      "rules": [
+        {
+          "id": "rule-1",
+          "statement": "Keep the generated declaration projection and source HTTP behavior distinct."
+        }
+      ],
+      "authorityRefs": [
+        {
+          "path": "packages/sdk/js/src/gen/types.gen.ts",
+          "sha256": "2010a219eb0e506fa07f6b0a8373bdd0d47968c0f07f1de0eb454e1a3897bf7a",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/provider/auth.ts",
+          "sha256": "7331fda8558fe517aa5a69a8aa78dcbb80af719f43caf16c8960f9c5ad7a0d2e",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/groups/provider.ts",
+          "sha256": "9e9c382d2d7b69dda7a5bab87ed999e400534a268d3f29f7e95d5cd95032d246",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/handlers/provider.ts",
+          "sha256": "0a42588ae88dea589963f41f8a65c354a05e82c0a864b31896e1e50439fee077",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/auth/index.ts",
+          "sha256": "dc897ff4b04dba1ed81f3fe24cdce7289ae32acc6bac60bc430a884bb60ad5b0",
+          "pointer": ""
+        }
+      ]
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "share-shorthand-doc",
+      "description": "CLI documentation shows a /s/abc123 example.",
+      "resolution": "The pinned parser and explicit test reject /s/ and accept /share/<slug>.",
+      "authorityRefs": [
+        {
+          "path": "packages/web/src/content/docs/cli.mdx",
+          "sha256": "165e6cc87ec2c3e05b8b0536e1ae460e6f3987c324dd67808ec8a94586636911",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/cli/cmd/import.ts",
+          "sha256": "79037908c195ab95e423dfc9a66f2102702b73d583fc9c2b0fd844d548b8220d",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/test/cli/import.test.ts",
+          "sha256": "e9191f081a046870fb26952c347f1e62be105b353ab78c3e89900c935c93a314",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "sdk-oauth-account-id",
+      "description": "The source OAuth credential schema declares optional accountId.",
+      "resolution": "The generated Legacy SDK OAuth declaration omits the field. Preserve both contracts.",
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/auth/index.ts",
+          "sha256": "dc897ff4b04dba1ed81f3fe24cdce7289ae32acc6bac60bc430a884bb60ad5b0",
+          "pointer": ""
+        },
+        {
+          "path": "packages/sdk/js/src/gen/types.gen.ts",
+          "sha256": "2010a219eb0e506fa07f6b0a8373bdd0d47968c0f07f1de0eb454e1a3897bf7a",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "sdk-authorize-inputs",
+      "description": "The source authorize payload can carry inputs.",
+      "resolution": "The generated Legacy SDK authorize input omits inputs. Preserve both contracts.",
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/provider/auth.ts",
+          "sha256": "7331fda8558fe517aa5a69a8aa78dcbb80af719f43caf16c8960f9c5ad7a0d2e",
+          "pointer": ""
+        },
+        {
+          "path": "packages/sdk/js/src/gen/types.gen.ts",
+          "sha256": "2010a219eb0e506fa07f6b0a8373bdd0d47968c0f07f1de0eb454e1a3897bf7a",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "sdk-authorize-null",
+      "description": "The HTTP handler returns JSON null for an internally undefined non-OAuth authorization.",
+      "resolution": "The generated Legacy SDK advertises Authorization as success. Preserve the HTTP alternative separately.",
+      "authorityRefs": [
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/handlers/provider.ts",
+          "sha256": "0a42588ae88dea589963f41f8a65c354a05e82c0a864b31896e1e50439fee077",
+          "pointer": ""
+        },
+        {
+          "path": "packages/sdk/js/src/gen/types.gen.ts",
+          "sha256": "2010a219eb0e506fa07f6b0a8373bdd0d47968c0f07f1de0eb454e1a3897bf7a",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "sdk-optional-body",
+      "description": "Generated Legacy SDK bodies are optional metadata.",
+      "resolution": "Payload validation is governed by server declarations. Do not infer runtime optionality.",
+      "authorityRefs": [
+        {
+          "path": "packages/sdk/js/src/gen/types.gen.ts",
+          "sha256": "2010a219eb0e506fa07f6b0a8373bdd0d47968c0f07f1de0eb454e1a3897bf7a",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/groups/provider.ts",
+          "sha256": "9e9c382d2d7b69dda7a5bab87ed999e400534a268d3f29f7e95d5cd95032d246",
+          "pointer": ""
+        },
+        {
+          "path": "packages/opencode/src/server/routes/instance/httpapi/groups/control.ts",
+          "sha256": "7aab140cf95e65bd169ee2868fd56c649867ebae28ec8b70224feb4c2f5f825d",
+          "pointer": ""
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Source declarations and recorded test intent describe the contracts. Placeholder data carries no credentials.",
+    "Actual import, authentication, network, process, persistence and cleanup effects belong to M0.54."
+  ],
+  "newOriginalRuns": 0,
+  "runtimeObserved": false,
+  "effectsOwner": "M0.54",
+  "wholeM035Accepted": false,
+  "wholeM0Accepted": false,
+  "wholeEpicAccepted": false
+}
