@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "kind": "VERTEX_ADC_RENEWAL",
+  "case": "ADC_RENEWAL",
+  "pid": 9,
+  "sameAuthDefinition": [
+    true,
+    true,
+    true
+  ],
+  "applications": [
+    {
+      "name": "initial",
+      "startedAtEpochMs": 1794965277069,
+      "completedAtEpochMs": 1794965277326,
+      "outcome": {
+        "_tag": "Success",
+        "headers": {
+          "authorization": "Bearer ADC_RENEW_1",
+          "x-adc-keep": "KEEP"
+        }
+      },
+      "requestsSoFar": 1
+    },
+    {
+      "name": "renewed",
+      "startedAtEpochMs": 1794965278430,
+      "completedAtEpochMs": 1794965278437,
+      "outcome": {
+        "_tag": "Success",
+        "headers": {
+          "authorization": "Bearer ADC_RENEW_2",
+          "x-adc-keep": "KEEP"
+        }
+      },
+      "requestsSoFar": 2
+    },
+    {
+      "name": "cached",
+      "startedAtEpochMs": 1794965278437,
+      "completedAtEpochMs": 1794965278438,
+      "outcome": {
+        "_tag": "Success",
+        "headers": {
+          "authorization": "Bearer ADC_RENEW_2",
+          "x-adc-keep": "KEEP"
+        }
+      },
+      "requestsSoFar": 2
+    }
+  ],
+  "realWait": {
+    "startedAtEpochMs": 1794965277326,
+    "completedAtEpochMs": 1794965278429
+  },
+  "requests": [
+    {
+      "sequence": 1,
+      "receivedAtEpochMs": 1794965277319,
+      "method": "POST",
+      "path": "/sts",
+      "query": "",
+      "headers": {
+        "accept": "*/*",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "connection": "keep-alive",
+        "content-length": "421",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8",
+        "host": "127.0.0.1:43811",
+        "user-agent": "Bun/1.4.2",
+        "x-goog-api-client": "gl-node/26.3.0 auth/10.5.0 google-byoid-sdk source/file sa-impersonation/false config-lifetime/false"
+      },
+      "bodyText": "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Atoken-exchange&audience=%2F%2Fiam.googleapis.com%2Fprojects%2F123456%2Flocations%2Fglobal%2FworkloadIdentityPools%2Fdr%2Fproviders%2Fdr&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform&requested_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Aaccess_token&subject_token=ADC_SUBJECT&subject_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Ajwt",
+      "response": {
+        "status": 200,
+        "body": "{\"access_token\":\"ADC_RENEW_1\",\"token_type\":\"Bearer\",\"expires_in\":1,\"issued_token_type\":\"urn:ietf:params:oauth:token-type:access_token\"}",
+        "completedAtEpochMs": 1794965277319
+      }
+    },
+    {
+      "sequence": 2,
+      "receivedAtEpochMs": 1794965278434,
+      "method": "POST",
+      "path": "/sts",
+      "query": "",
+      "headers": {
+        "accept": "*/*",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "connection": "keep-alive",
+        "content-length": "421",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8",
+        "host": "127.0.0.1:43811",
+        "user-agent": "Bun/1.4.2",
+        "x-goog-api-client": "gl-node/26.3.0 auth/10.5.0 google-byoid-sdk source/file sa-impersonation/false config-lifetime/false"
+      },
+      "bodyText": "grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Atoken-exchange&audience=%2F%2Fiam.googleapis.com%2Fprojects%2F123456%2Flocations%2Fglobal%2FworkloadIdentityPools%2Fdr%2Fproviders%2Fdr&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform&requested_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Aaccess_token&subject_token=ADC_SUBJECT&subject_token_type=urn%3Aietf%3Aparams%3Aoauth%3Atoken-type%3Ajwt",
+      "response": {
+        "status": 200,
+        "body": "{\"access_token\":\"ADC_RENEW_2\",\"token_type\":\"Bearer\",\"expires_in\":3600,\"issued_token_type\":\"urn:ietf:params:oauth:token-type:access_token\"}",
+        "completedAtEpochMs": 1794965278434
+      }
+    }
+  ],
+  "receiver": {
+    "port": 43811,
+    "stopStartedAt": "2026-11-18T01:27:58.442Z",
+    "stoppedAt": "2026-11-18T01:27:58.442Z",
+    "refusal": {
+      "startedAt": "2026-11-18T01:27:58.442Z",
+      "observedAt": "2026-11-18T01:27:58.468Z",
+      "code": "ECONNREFUSED"
+    }
+  },
+  "operationError": null,
+  "cleanupError": null,
+  "cleanupErrors": [],
+  "completedAt": "2026-11-18T01:27:58.468Z"
+}

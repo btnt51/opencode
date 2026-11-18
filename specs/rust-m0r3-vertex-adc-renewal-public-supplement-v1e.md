@@ -1,0 +1,3 @@
+# Public supplement v1e
+
+VR01–06 unchanged. Disposalmarker time sampled WHEN EFFECT EXECUTES. ALLFOUR timestampcapture, appendobservation, buildserializedtext, write INSIDE Effect.tryPromise callback. Do notsampletime/buildtimestampedmarker atEffect/programconstruction. Retainv1d typedfailure/actualteardown/awaitstop/TCP<=3s. Validatorrequires lastcachedapplicationcompletion<=before-app-disposal<=after-app-disposal<=receiverstopstart, UTCepochms parsingISO/equalityallowed. Bothmarkers matchchildPID/uniqueorderedpair/independent10scloseddeadline. OneunchangedADC_RENEWAL aftercurrentstrict/readiness observescorrectedboundary; preserveearlierevidence/attemptoutcomes.

@@ -1,0 +1,3 @@
+# Implementation supplement v1a — Vertex ADC renewal
+
+VR01–06/oracle unchanged. Fix only owned runner compilation/evidence state: Effect.provideService reference not callable; guard optional public AuthError source; capture/validate numeric receiverport reused aftershutdown; explicitlytyped applications/waitstate in finalserialization scope or typedreturn. No fabricated success/timestamps; preserve partialfailure evidence/actualscope/guaranteedcleanup/independenterrors. Production/helpers NONE. Attempts1/2unsuccessful/Original0. Coordinator reserve beforewriter/currentstrict/readiness/native; firstfailedgateSTOP.

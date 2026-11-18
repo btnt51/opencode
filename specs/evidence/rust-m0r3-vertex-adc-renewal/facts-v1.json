@@ -1,0 +1,186 @@
+{
+  "task": "M0.32.r03.native-vertex.adc-renewal",
+  "version": 1,
+  "classification": "source_only_with_explicit_pending_N",
+  "sourceProof": {
+    "path": "specs/evidence/rust-m0r3-vertex-adc-renewal/source-proof1.json",
+    "sha256": "1aab966e67959458989696d865a6d84a45b42588b85b80c94921ad4031413c5e"
+  },
+  "contracts": [
+    {
+      "id": "VRK01",
+      "statement": "One ADC auth definition lazily retains one GoogleAuth client promise and calls getAccessToken for each public apply."
+    },
+    {
+      "id": "VRK02",
+      "statement": "Explicit project is passed to GoogleAuth; cached project selection precedes discovery."
+    },
+    {
+      "id": "VRK03",
+      "statement": "External-account cached token refreshes when absent or now >= expiry_date minus eager threshold; default threshold300000ms. Positiveexpires yields expiry_date."
+    },
+    {
+      "id": "VRK04",
+      "statement": "Pending refresh promise coalesces concurrent loads; this case does not observe concurrency."
+    },
+    {
+      "id": "VRK05",
+      "statement": "STS transport retry configuration is source-derived; successful case specifies exactly2exchanges, no retry-failure N."
+    },
+    {
+      "id": "VRK06",
+      "statement": "Native ADC failures retain MissingCredential translation, composed with accepted initial-error observations; renewal-failure recovery is not observed."
+    }
+  ],
+  "initialAuthority": {
+    "path": "specs/rust-m0r2-vertex-adc-qualification.json",
+    "sha256": "30d4ca377c0424408e5a96db5bb519d6478256da2bc709e94d3adfd3ccb8bb76"
+  },
+  "facadeApplicability": [
+    {
+      "namespace": "GoogleVertex",
+      "file_cases": [
+        "ROOT_FILE_OK",
+        "ROOT_FILE_MISSING"
+      ],
+      "extra_literal_cases": [
+        "ROOT_FILE_EMPTY",
+        "ROOT_FILE_REJECT",
+        "ROOT_FILE_MALFORMED",
+        "ROOT_FILE_TYPE",
+        "ROOT_METADATA_OK",
+        "ROOT_METADATA_EMPTY",
+        "ROOT_METADATA_MISSING",
+        "ROOT_CUSTOM"
+      ],
+      "source_auth_pointer": "/profiles/1/auth",
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-google-config/reference2.json",
+        "sha256": "6811496e9ac075d24f1ee97eaf2e032bf6885ba5257d92c73cbebb86d9714906"
+      }
+    },
+    {
+      "namespace": "GoogleVertexChat",
+      "file_cases": [
+        "CHAT_FILE_OK",
+        "CHAT_FILE_MISSING"
+      ],
+      "composed_scope": "Other shared default-ADC mechanisms use exact shared helper K + root related N; not literal child metadata execution",
+      "source_auth_pointer": "/profiles/0/auth",
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+        "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6"
+      }
+    },
+    {
+      "namespace": "GoogleVertexMessages",
+      "file_cases": [
+        "MESSAGES_FILE_OK",
+        "MESSAGES_FILE_MISSING"
+      ],
+      "composed_scope": "Other shared default-ADC mechanisms use exact shared helper K + root related N; not literal child metadata execution",
+      "source_auth_pointer": "/profiles/1/auth",
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+        "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6"
+      }
+    },
+    {
+      "namespace": "GoogleVertexResponses",
+      "file_cases": [
+        "RESPONSES_FILE_OK",
+        "RESPONSES_FILE_MISSING"
+      ],
+      "composed_scope": "Other shared default-ADC mechanisms use exact shared helper K + root related N; not literal child metadata execution",
+      "source_auth_pointer": "/profiles/2/auth",
+      "reference": {
+        "path": "specs/evidence/rust-m0r2-vertex-children-config/reference1.json",
+        "sha256": "ef96f7fda5447a3930843d631f7ef85b926798903fb6c0c34538b8024844cdf6"
+      }
+    }
+  ],
+  "publicOwnership": "Explicit/custom auth and Vertex Express ownership remain with caller; this default ADC case does not supersede them.",
+  "familyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-vertex.adc-renewal",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "nativeProfileIDs": [
+    "provider:Alibaba",
+    "provider:Anthropic",
+    "provider:AnthropicCompatible",
+    "provider:AssemblyAI",
+    "provider:Azure",
+    "provider:Baseten",
+    "provider:BlackForestLabs",
+    "provider:Cartesia",
+    "provider:Cerebras",
+    "provider:CloudflareAIGateway",
+    "provider:CloudflareWorkersAI",
+    "provider:DeepInfra",
+    "provider:DeepSeek",
+    "provider:Deepgram",
+    "provider:ElevenLabs",
+    "provider:Fal",
+    "provider:Fireworks",
+    "provider:Google",
+    "provider:Groq",
+    "provider:Meta",
+    "provider:MiniMax",
+    "provider:Mistral",
+    "provider:Moonshot",
+    "provider:OpenAI",
+    "provider:OpenAICompatible",
+    "provider:OpenAICompatibleResponses",
+    "provider:OpenCodeZen",
+    "provider:OpenRouter",
+    "provider:Replicate",
+    "provider:Runway",
+    "provider:Stability",
+    "provider:TogetherAI",
+    "provider:TypeSafeAI",
+    "provider:VercelAIGateway",
+    "provider:XAI",
+    "provider:ZAI",
+    "provider:ZAICodingPlan",
+    "provider:AmazonBedrock",
+    "provider:AmazonBedrockMantle",
+    "provider:GoogleVertex",
+    "provider:GoogleVertexChat",
+    "provider:GoogleVertexMessages",
+    "provider:GoogleVertexResponses"
+  ],
+  "retainedOtherFamilyIDs": [
+    "M0.32.r03.shared-key-env",
+    "M0.32.r03.provider-azure.azure-cli",
+    "M0.32.r03.provider-digitalocean.browser",
+    "M0.32.r03.provider-github-copilot.device",
+    "M0.32.r03.provider-gitlab.pkce",
+    "M0.32.r03.provider-opencode.device",
+    "M0.32.r03.provider-openai.chatgpt-browser",
+    "M0.32.r03.provider-openai.chatgpt-headless",
+    "M0.32.r03.provider-poe.browser",
+    "M0.32.r03.provider-snowflake-cortex.browser",
+    "M0.32.r03.provider-xai.device",
+    "M0.32.r03.provider-xai.browser-credential-migration",
+    "M0.32.r03.native-bedrock.credential-rotation"
+  ],
+  "missingN": "Real same-definition expiry/replacement/cached thirdapply pending.",
+  "limits": [
+    "No literal4-facade renewal crossproduct.",
+    "No renewal-failure recovery/concurrency/retry/platform/performance claim.",
+    "No cloud/model/account/usercredentials."
+  ],
+  "completedAt": "2026-11-18T01:02:25.297345+00:00"
+}
