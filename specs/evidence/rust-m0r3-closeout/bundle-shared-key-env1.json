@@ -1,0 +1,684 @@
+{
+  "familyID": "M0.32.r03.shared-key-env",
+  "qualification": {
+    "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+    "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2"
+  },
+  "accepted": true,
+  "acceptedAttempt": 1,
+  "review": {
+    "path": "specs/evidence/rust-m0r3-shared-key-env/review1.json",
+    "sha256": "665f14d0222e5424ebd06c1fd286477caae2bef61d84f93b1f6227d016f79ebc"
+  },
+  "reviewVerdict": "CLEAR",
+  "publicQA": {
+    "path": "specs/evidence/rust-m0r3-shared-key-env/public-qa1.json",
+    "sha256": "bee0dd416a4a7f7c8db1fd8efd8e1fd3d002666afa004311b43aa0e3b2c6b669"
+  },
+  "publicQAVerdict": "PASS",
+  "scope": "Shared Core key/environment handling with generic Core N; 37 native default managed-OAuth source N/A, explicit/custom credentials caller-owned. Initial native resolution belongs to accepted r02.",
+  "localAuthorities": [
+    {
+      "id": "ALIBABA_CD",
+      "path": "specs/rust-m0r2-alibaba-credential-discovery-qualification.json",
+      "sha256": "8df0f9286eb95c82d0abbc7c45cde6a2ec303a98373c5e57f7925fe32c010615",
+      "accepted": true,
+      "scope": "Accepted exact synthetic registered-Integration environment phases N01–N05; no native fallback equivalence."
+    },
+    {
+      "id": "APPLICABILITY_QUAL",
+      "path": "specs/rust-m0r2-credential-discovery-reconciliation-qualification.json",
+      "sha256": "dc750b90d3519d4f731297fc911361596dcbf6ca64a083b33fecfd6c2b1058be",
+      "accepted": true,
+      "scope": "Accepted shared Core lookup/environment applicability rules remain K, not new literal resolve."
+    },
+    {
+      "id": "AUTH_CONTRACT",
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a",
+      "accepted": true,
+      "scope": "Public case descriptions bound by accepted Auth-v1.5; not another runtime run."
+    },
+    {
+      "id": "AUTH_V15",
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+      "accepted": true,
+      "scope": "Accepted offline generic CLI auth cases; key prefix K denotes runtime case IDs, not evidence kind."
+    },
+    {
+      "id": "CONFIG_PROFILES",
+      "path": "specs/evidence/rust-m0r2-config-profile-reconciliation/profiles3.json",
+      "sha256": "36b4af8efd5ed4173decff10481f4c498be31e5f98f9d3d51e53439b1404aadb",
+      "accepted": true,
+      "scope": "Accepted auth/limits facet mapping; per-profile qualifications and references retain their scopes."
+    },
+    {
+      "id": "CONFIG_QUAL",
+      "path": "specs/rust-m0r2-config-profile-reconciliation-qualification.json",
+      "sha256": "129c8ee2226f9c681a045b462835541446e0e8867da8a0721215441f44379555",
+      "accepted": true,
+      "scope": "Accepted source Config/default/precedence scope only."
+    },
+    {
+      "id": "DIRECT_APPLICABILITY",
+      "path": "specs/evidence/rust-m0r2-native-auth-resolution/applicability9.json",
+      "sha256": "bb39113f5bde3421b13bce419f40678e1a0ef03b60e31c3c491c741690b68615",
+      "accepted": true,
+      "scope": "Accepted per-namespace first-resolution case bindings; no renewal or repeat-env claim."
+    },
+    {
+      "id": "DIRECT_QUAL",
+      "path": "specs/rust-m0r2-native-auth-resolution-qualification.json",
+      "sha256": "4a48ed0dc4c97ad9d583a662b3b7df8970131df7f959f9b02c0280d5bd1ba3c2",
+      "accepted": true,
+      "scope": "Accepted first native resolution only, literal/composed distinctions preserved."
+    },
+    {
+      "id": "PROFILE:Alibaba",
+      "path": "specs/rust-m0r2-alibaba-config-coverage-qualification.json",
+      "sha256": "388782cbdda85c6038648bc69cb377b51d6bce6a96ca9528106eb83807c72e48",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Alibaba; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Anthropic",
+      "path": "specs/rust-m0r2-anthropic-config-qualification.json",
+      "sha256": "a22e4cc1c1132c6179826e0621d0b63cc14273573e461a254ae4b545889dc9ab",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Anthropic; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:AnthropicCompatible",
+      "path": "specs/rust-m0r2-anthropic-config-qualification.json",
+      "sha256": "a22e4cc1c1132c6179826e0621d0b63cc14273573e461a254ae4b545889dc9ab",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native AnthropicCompatible; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:AssemblyAI",
+      "path": "specs/rust-m0r2-assembly-azure-config-qualification.json",
+      "sha256": "9c797864a01c5af50c03855c287497762b06a35f17d2bfb3eafdc979fceb9292",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native AssemblyAI; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Azure",
+      "path": "specs/rust-m0r2-assembly-azure-config-qualification.json",
+      "sha256": "9c797864a01c5af50c03855c287497762b06a35f17d2bfb3eafdc979fceb9292",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Azure; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Baseten",
+      "path": "specs/rust-m0r2-baseten-bfl-config-qualification.json",
+      "sha256": "7faa49d7606afec9b6159d8eeedb4fc06357d6dc93acd948daf4d7da9067f8e2",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Baseten; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:BlackForestLabs",
+      "path": "specs/rust-m0r2-baseten-bfl-config-qualification.json",
+      "sha256": "7faa49d7606afec9b6159d8eeedb4fc06357d6dc93acd948daf4d7da9067f8e2",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native BlackForestLabs; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Cartesia",
+      "path": "specs/rust-m0r2-cartesia-cerebras-config-qualification.json",
+      "sha256": "445bd5a8c4268020b210e1d5d8bc4381fd95e2e8eb9bcaafec7557ad9aab31f4",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Cartesia; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Cerebras",
+      "path": "specs/rust-m0r2-cartesia-cerebras-config-qualification.json",
+      "sha256": "445bd5a8c4268020b210e1d5d8bc4381fd95e2e8eb9bcaafec7557ad9aab31f4",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Cerebras; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:CloudflareAIGateway",
+      "path": "specs/rust-m0r2-cloudflare-config-qualification.json",
+      "sha256": "4116b637e93512e6af7900460119ce2295b25bb44149c4662999296c57873d43",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native CloudflareAIGateway; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:CloudflareWorkersAI",
+      "path": "specs/rust-m0r2-cloudflare-config-qualification.json",
+      "sha256": "4116b637e93512e6af7900460119ce2295b25bb44149c4662999296c57873d43",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native CloudflareWorkersAI; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:DeepInfra",
+      "path": "specs/rust-m0r2-deep-config-qualification.json",
+      "sha256": "c4ed3ceb719a9430177817b315de91a3b99e5bbccacf89e9eab909222ff7a29d",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native DeepInfra; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:DeepSeek",
+      "path": "specs/rust-m0r2-deep-config-qualification.json",
+      "sha256": "c4ed3ceb719a9430177817b315de91a3b99e5bbccacf89e9eab909222ff7a29d",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native DeepSeek; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Deepgram",
+      "path": "specs/rust-m0r2-deepgram-eleven-config-qualification.json",
+      "sha256": "a38dfabd4d896e01b57b4a2d1e516aa3c29e98a2d71aac9bf0fa378cb200f77c",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Deepgram; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:ElevenLabs",
+      "path": "specs/rust-m0r2-deepgram-eleven-config-qualification.json",
+      "sha256": "a38dfabd4d896e01b57b4a2d1e516aa3c29e98a2d71aac9bf0fa378cb200f77c",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native ElevenLabs; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Fal",
+      "path": "specs/rust-m0r2-fal-fireworks-config-qualification.json",
+      "sha256": "3a850597ecbccb4efd8c802c0584bf830039082eb6d61c61fe29b7e49a735cc7",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Fal; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Fireworks",
+      "path": "specs/rust-m0r2-fal-fireworks-config-qualification.json",
+      "sha256": "3a850597ecbccb4efd8c802c0584bf830039082eb6d61c61fe29b7e49a735cc7",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Fireworks; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Google",
+      "path": "specs/rust-m0r2-google-config-qualification.json",
+      "sha256": "320a1927c821d9ac1f8b0876c075b829ca6690ace326dfac61f673d50e1451c5",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Google; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Groq",
+      "path": "specs/rust-m0r2-groq-meta-config-qualification.json",
+      "sha256": "633ffbb32cbef100f5e13eec4dd3d7e6d7c051173b8f8750f5e207c2928304da",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Groq; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Meta",
+      "path": "specs/rust-m0r2-groq-meta-config-qualification.json",
+      "sha256": "633ffbb32cbef100f5e13eec4dd3d7e6d7c051173b8f8750f5e207c2928304da",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Meta; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:MiniMax",
+      "path": "specs/rust-m0r2-minimax-mistral-config-qualification.json",
+      "sha256": "b42a151d4ba6a365d558d72a54080d4d4f01e921d2a249cc4d78481c013802e6",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native MiniMax; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Mistral",
+      "path": "specs/rust-m0r2-minimax-mistral-config-qualification.json",
+      "sha256": "b42a151d4ba6a365d558d72a54080d4d4f01e921d2a249cc4d78481c013802e6",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Mistral; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Moonshot",
+      "path": "specs/rust-m0r2-moonshot-openai-config-qualification.json",
+      "sha256": "27e5e906d2ab0c175b4bd5979de3ce5bdd92594471d38efe673d46edaa73eb62",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Moonshot; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:OpenAI",
+      "path": "specs/rust-m0r2-moonshot-openai-config-qualification.json",
+      "sha256": "27e5e906d2ab0c175b4bd5979de3ce5bdd92594471d38efe673d46edaa73eb62",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native OpenAI; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:OpenAICompatible",
+      "path": "specs/rust-m0r2-compatible-config-qualification.json",
+      "sha256": "dea3c58d5ffb0635b98c02559d574306066bfe2fb26115bdbed03f5a0023eab5",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native OpenAICompatible; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:OpenAICompatibleResponses",
+      "path": "specs/rust-m0r2-compatible-config-qualification.json",
+      "sha256": "dea3c58d5ffb0635b98c02559d574306066bfe2fb26115bdbed03f5a0023eab5",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native OpenAICompatibleResponses; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:OpenCodeZen",
+      "path": "specs/rust-m0r2-zen-openrouter-config-qualification.json",
+      "sha256": "9785a9fe0de84310e5f614bcfe506723b334a79f85d613869ea353fdb22f34d9",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native OpenCodeZen; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:OpenRouter",
+      "path": "specs/rust-m0r2-zen-openrouter-config-qualification.json",
+      "sha256": "9785a9fe0de84310e5f614bcfe506723b334a79f85d613869ea353fdb22f34d9",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native OpenRouter; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Replicate",
+      "path": "specs/rust-m0r2-replicate-runway-stability-config-qualification.json",
+      "sha256": "c93128eff593cdca5802a2f1de6e5e9e1b28258a318898f9bfe08c1a53c56f11",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Replicate; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Runway",
+      "path": "specs/rust-m0r2-replicate-runway-stability-config-qualification.json",
+      "sha256": "c93128eff593cdca5802a2f1de6e5e9e1b28258a318898f9bfe08c1a53c56f11",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Runway; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:Stability",
+      "path": "specs/rust-m0r2-replicate-runway-stability-config-qualification.json",
+      "sha256": "c93128eff593cdca5802a2f1de6e5e9e1b28258a318898f9bfe08c1a53c56f11",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native Stability; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:TogetherAI",
+      "path": "specs/rust-m0r2-together-typesafe-vercel-config-qualification.json",
+      "sha256": "31030bb311e5385ff01903fb7a58333d3000308052e6f75d7689ced8cf56d72d",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native TogetherAI; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:TypeSafeAI",
+      "path": "specs/rust-m0r2-together-typesafe-vercel-config-qualification.json",
+      "sha256": "31030bb311e5385ff01903fb7a58333d3000308052e6f75d7689ced8cf56d72d",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native TypeSafeAI; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:VercelAIGateway",
+      "path": "specs/rust-m0r2-together-typesafe-vercel-config-qualification.json",
+      "sha256": "31030bb311e5385ff01903fb7a58333d3000308052e6f75d7689ced8cf56d72d",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native VercelAIGateway; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:XAI",
+      "path": "specs/rust-m0r2-xai-zai-config-qualification.json",
+      "sha256": "1c3405ffa7b387ead5907f1d231505e2af3bf1d3414858d00fbab5952868e6dc",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native XAI; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:ZAI",
+      "path": "specs/rust-m0r2-xai-zai-config-qualification.json",
+      "sha256": "1c3405ffa7b387ead5907f1d231505e2af3bf1d3414858d00fbab5952868e6dc",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native ZAI; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE:ZAICodingPlan",
+      "path": "specs/rust-m0r2-xai-zai-config-qualification.json",
+      "sha256": "1c3405ffa7b387ead5907f1d231505e2af3bf1d3414858d00fbab5952868e6dc",
+      "accepted": true,
+      "scope": "Accepted source auth/limits for native ZAICodingPlan; not native managed OAuth execution."
+    },
+    {
+      "id": "PROFILE_INVENTORY",
+      "path": "specs/evidence/rust-m0r2-credential-discovery-reconciliation/profiles1.json",
+      "sha256": "eff4b5098b70aad48699f4b60041e5cbdfa34f5097a385c8032e76b75a4e9cd5",
+      "accepted": true,
+      "scope": "Accepted source applicability inventory; native/Core separation, not new runtime."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "K:default_native_managed_OAuth",
+      "authorityID": "SHARED_QUAL",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "source_not_applicable",
+      "ref": {
+        "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+        "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+        "pointer": "/default_native_managed_OAuth"
+      },
+      "scope": "Native37 default managed OAuth is source-N/A; not absence of custom auth."
+    },
+    {
+      "id": "K:caller_auth_limit",
+      "authorityID": "SHARED_QUAL",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+        "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+        "pointer": "/caller_auth_limit"
+      },
+      "scope": "Explicit custom auth remains caller-owned only where the accepted per-profile public API exposes it; no uniform override API, no default managed OAuth inference, and no equivalence with Core Azure/OpenAI/XAI integrations."
+    },
+    {
+      "id": "K:core_lookup_kind",
+      "authorityID": "SHARED_QUAL",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+        "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+        "pointer": "/core_lookup_kind"
+      },
+      "scope": "Shared Core lookup/environment contract is source K; generic Core observations stay separate."
+    },
+    {
+      "id": "N:AUTH_V15:K01",
+      "authorityID": "AUTH_V15",
+      "caseID": "K01",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-shared-key-env/accepted-core-projection1.json",
+        "sha256": "a0ff40d43e17da928336a53d47fa7c01c7339a4107d8095dc4243b733f90db64",
+        "pointer": "/expectedCoreReuse/0"
+      },
+      "scope": "Auth-v1.5 accepted bounded runtime case: K01 | PTY L(G,key), key A; label Owned Auth; generic owned integration only, no real-provider OAuth completion."
+    },
+    {
+      "id": "N:AUTH_V15:K02",
+      "authorityID": "AUTH_V15",
+      "caseID": "K02",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-shared-key-env/accepted-core-projection1.json",
+        "sha256": "a0ff40d43e17da928336a53d47fa7c01c7339a4107d8095dc4243b733f90db64",
+        "pointer": "/expectedCoreReuse/1"
+      },
+      "scope": "Auth-v1.5 accepted bounded runtime case: K02 | two PTY L(G,key), keys A then B; labels Owned Auth/Owned Auth 2,newest first; generic owned integration only, no real-provider OAuth completion."
+    },
+    {
+      "id": "N:AUTH_V15:K03",
+      "authorityID": "AUTH_V15",
+      "caseID": "K03",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-shared-key-env/accepted-core-projection1.json",
+        "sha256": "a0ff40d43e17da928336a53d47fa7c01c7339a4107d8095dc4243b733f90db64",
+        "pointer": "/expectedCoreReuse/2"
+      },
+      "scope": "Auth-v1.5 accepted bounded runtime case: K03 | key label Owned key; PTY method oWnEd KeY; key A at Owned key prompt; generic owned integration only, no real-provider OAuth completion."
+    },
+    {
+      "id": "N:AUTH_V15:K04",
+      "authorityID": "AUTH_V15",
+      "caseID": "K04",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-shared-key-env/accepted-core-projection1.json",
+        "sha256": "a0ff40d43e17da928336a53d47fa7c01c7339a4107d8095dc4243b733f90db64",
+        "pointer": "/expectedCoreReuse/3"
+      },
+      "scope": "Auth-v1.5 accepted bounded runtime case: K04 | PTY key,Q at input;130,Cancelled,no account; generic owned integration only, no real-provider OAuth completion."
+    },
+    {
+      "id": "N:AUTH_V15:K05",
+      "authorityID": "AUTH_V15",
+      "caseID": "K05",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-shared-key-env/accepted-core-projection1.json",
+        "sha256": "a0ff40d43e17da928336a53d47fa7c01c7339a4107d8095dc4243b733f90db64",
+        "pointer": "/expectedCoreReuse/4"
+      },
+      "scope": "Auth-v1.5 accepted bounded runtime case: K05 | PTY key,empty input,Required,then key A; one account; generic owned integration only, no real-provider OAuth completion."
+    },
+    {
+      "id": "N:AUTH_V15:I07",
+      "authorityID": "AUTH_V15",
+      "caseID": "I07",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-shared-key-env/accepted-core-projection1.json",
+        "sha256": "a0ff40d43e17da928336a53d47fa7c01c7339a4107d8095dc4243b733f90db64",
+        "pointer": "/expectedCoreReuse/5"
+      },
+      "scope": "Auth-v1.5 accepted bounded runtime case: I07 | no separate service; auth login owned-auth --method command --standalone then auth list --standalone --format json; persisted account,both0; generic owned integration only, no real-provider OAuth completion."
+    },
+    {
+      "id": "N:ALIBABA_CD:N01",
+      "authorityID": "ALIBABA_CD",
+      "caseID": "N01",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-shared-key-env/accepted-core-projection1.json",
+        "sha256": "a0ff40d43e17da928336a53d47fa7c01c7339a4107d8095dc4243b733f90db64",
+        "pointer": "/expectedCoreReuse/6"
+      },
+      "scope": "Exact accepted synthetic registered-Integration environment phase; not native fallback or OAuth completion."
+    },
+    {
+      "id": "N:ALIBABA_CD:N02",
+      "authorityID": "ALIBABA_CD",
+      "caseID": "N02",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-shared-key-env/accepted-core-projection1.json",
+        "sha256": "a0ff40d43e17da928336a53d47fa7c01c7339a4107d8095dc4243b733f90db64",
+        "pointer": "/expectedCoreReuse/7"
+      },
+      "scope": "Exact accepted synthetic registered-Integration environment phase; not native fallback or OAuth completion."
+    },
+    {
+      "id": "N:ALIBABA_CD:N03",
+      "authorityID": "ALIBABA_CD",
+      "caseID": "N03",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-shared-key-env/accepted-core-projection1.json",
+        "sha256": "a0ff40d43e17da928336a53d47fa7c01c7339a4107d8095dc4243b733f90db64",
+        "pointer": "/expectedCoreReuse/8"
+      },
+      "scope": "Exact accepted synthetic registered-Integration environment phase; not native fallback or OAuth completion."
+    },
+    {
+      "id": "N:ALIBABA_CD:N04",
+      "authorityID": "ALIBABA_CD",
+      "caseID": "N04",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-shared-key-env/accepted-core-projection1.json",
+        "sha256": "a0ff40d43e17da928336a53d47fa7c01c7339a4107d8095dc4243b733f90db64",
+        "pointer": "/expectedCoreReuse/9"
+      },
+      "scope": "Exact accepted synthetic registered-Integration environment phase; not native fallback or OAuth completion."
+    },
+    {
+      "id": "N:ALIBABA_CD:N05",
+      "authorityID": "ALIBABA_CD",
+      "caseID": "N05",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-shared-key-env/accepted-core-projection1.json",
+        "sha256": "a0ff40d43e17da928336a53d47fa7c01c7339a4107d8095dc4243b733f90db64",
+        "pointer": "/expectedCoreReuse/10"
+      },
+      "scope": "Exact accepted synthetic registered-Integration environment phase; not native fallback or OAuth completion."
+    }
+  ],
+  "runtimeOrigins": [
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "K01"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/32"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "K02"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/33"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "K03"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/34"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "K04"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/35"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "K05"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/36"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "I07"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/81"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "ALIBABA_CD",
+      "attempt": 2,
+      "caseIDs": [
+        "N01"
+      ]
+    },
+    {
+      "authorityID": "ALIBABA_CD",
+      "attempt": 2,
+      "caseIDs": [
+        "N02"
+      ]
+    },
+    {
+      "authorityID": "ALIBABA_CD",
+      "attempt": 2,
+      "caseIDs": [
+        "N03"
+      ]
+    },
+    {
+      "authorityID": "ALIBABA_CD",
+      "attempt": 2,
+      "caseIDs": [
+        "N04"
+      ]
+    },
+    {
+      "authorityID": "ALIBABA_CD",
+      "attempt": 2,
+      "caseIDs": [
+        "N05"
+      ]
+    }
+  ],
+  "limits": [
+    "First resolution only; unchanged literal/composed mapping, no renewal or repeated environment mutation",
+    "Explicit custom auth remains caller-owned only where the accepted per-profile public API exposes it; no uniform override API, no default managed OAuth inference, and no equivalence with Core Azure/OpenAI/XAI integrations."
+  ],
+  "classificationNote": "K is source-derived; N retains literal/composed accepted scope. Runtime capture and budget acceptance are distinct."
+}

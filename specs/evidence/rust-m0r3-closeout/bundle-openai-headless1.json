@@ -1,0 +1,428 @@
+{
+  "familyID": "M0.32.r03.provider-openai.chatgpt-headless",
+  "qualification": {
+    "path": "specs/rust-m0r3-openai-headless-qualification.json",
+    "sha256": "f07287fca967860afa89b1ebd989646c559d5ed4a9f07d667185d24a737d97ae"
+  },
+  "accepted": true,
+  "acceptedAttempt": 3,
+  "review": {
+    "path": "specs/evidence/rust-m0r3-openai-headless/review3.json",
+    "sha256": "f9f24f65a1333c9531cf94beedf1f337406a72af5c8bb31847dd5e669448f0d2"
+  },
+  "reviewVerdict": "CLEAR",
+  "publicQA": {
+    "path": "specs/evidence/rust-m0r3-openai-headless/public-verdict3.json",
+    "sha256": "fd7b5a0af6bea376ffea5338ae792c0e7b69ab1bcd7b2f888a8d30e33f99bbba"
+  },
+  "publicQAVerdict": "PASS",
+  "scope": "OpenAI headless polling/exchange/claims/refresh K + shared N; no literal headless execution. Attempt deadline and stored-token expiry remain distinct.",
+  "localAuthorities": [
+    {
+      "id": "AUTH_V15",
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+      "accepted": true,
+      "scope": "Generic synthetic OAuth/command persistence/failure/cancel only."
+    },
+    {
+      "id": "AUTH_CONTRACT",
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a",
+      "accepted": true,
+      "scope": "Public descriptions bound by accepted Authv15."
+    },
+    {
+      "id": "CONSOLE_QUAL7",
+      "path": "specs/rust-m0r3-opencode-device-qualification.json",
+      "sha256": "d4b94ba1e5196776ec31ed317612e8b22f82f45e42b8c40abd63dd74be088eb3",
+      "accepted": true,
+      "scope": "OwnedConsole/sharedCore refresh replacement/failure-retention N, actualorigins4/5."
+    },
+    {
+      "id": "SHARED_QUAL",
+      "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+      "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+      "accepted": true,
+      "scope": "Frozen43native applicability and14family roster, distinct from Core."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "K:OHK01",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/facts/0"
+      },
+      "scope": "Source K only: Core openai/chatgpt-headless, label ChatGPT Pro/Plus (headless), issuer https://auth.openai.com, clientID app_EMoamEEZ73f0CkXaXp7hrann. No local callback listener. Native OpenAI and browser applicability remain separate."
+    },
+    {
+      "id": "K:OHK02",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/facts/1"
+      },
+      "scope": "Source K only: POST https://auth.openai.com/api/accounts/deviceauth/usercode with JSON Content-Type/application User-Agent and body {\"client_id\":\"app_EMoamEEZ73f0CkXaXp7hrann\"}. Uses device_auth_id,user_code,interval. Non-success Request failed: <status>. JSON parsed, no separately declared runtime device-response-schema diagnostic."
+    },
+    {
+      "id": "K:OHK03",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/facts/2"
+      },
+      "scope": "Source K only: Mode auto; URL https://auth.openai.com/codex/device; instructions Enter code: <user_code>. Interval=max(Number.parseInt(interval)||5,1)*1000ms, parseInt without explicit radix. Parsed0/failure uses5s, negative clamps1s."
+    },
+    {
+      "id": "K:OHK04",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/facts/3"
+      },
+      "scope": "Source K only: First poll immediate. POST https://auth.openai.com/api/accounts/deviceauth/token, JSON headers/User-Agent, body {\"device_auth_id\":\"<device_auth_id>\",\"user_code\":\"<user_code>\"}. HTTP403/404 sleeps interval+3000ms then repeats. No JSON error-string pending or slow_down handling inferred."
+    },
+    {
+      "id": "K:OHK05",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/facts/4"
+      },
+      "scope": "Source K only: Other non-success polling HTTP fails Device authorization failed: <status>. Success parses authorization_code and code_verifier then separate exchange. No specific malformed-success-response diagnostic declared."
+    },
+    {
+      "id": "K:OHK06",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/facts/5"
+      },
+      "scope": "Source K only: POST https://auth.openai.com/oauth/token, form Content-Type/application UA; grant_type=authorization_code, code=<authorization_code>, redirect_uri=https://auth.openai.com/deviceauth/callback, client_id=<fixedID>, code_verifier=<returnedcode_verifier>. Non-success Request failed: <status>."
+    },
+    {
+      "id": "K:OHK07",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/facts/6"
+      },
+      "scope": "Source K only: OAuth method chatgpt-headless, access/refresh from access_token/refresh_token, expiry=currentEpochMs+(expires_in??3600)*1000, no positive-lifetime clamp. Metadata {accountID} only when extracted ID truthy."
+    },
+    {
+      "id": "K:OHK08",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/facts/7"
+      },
+      "scope": "Source K only: JWT middle segment base64url JSON decode, not signature verification. Within token nullish precedence top-level chatgpt_account_id, namespaced key https://api.openai.com/auth then property chatgpt_account_id, organizations[0].id. id_token extraction before access_token using nullish fallback. Empty-string versus absent values retain exact nullish semantics."
+    },
+    {
+      "id": "K:OHK09",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/facts/8"
+      },
+      "scope": "Source K only: Refresh POST same token endpoint/form headers: grant_type=refresh_token, refresh_token=<storedrefresh>, client_id=<fixedID>. Reconstruct headless method/access/ refresh/expiry. New metadata replaces old when present; otherwise old retained. Core reuses expiry strictly > now+300000ms; otherwise applicable successful refresh persisted after success; failure does not replace stored value."
+    },
+    {
+      "id": "K:OHK10",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/facts/9"
+      },
+      "scope": "Source K only: Method supplies no custom expiresAt or independent polling timeout. Shared Core created attempt default lifetime10minutes; pending/non-persisting expiry check expires<=now closes attempt scope, not exact wall-clock network timeout. Requests receive cancellation signals, no additional fixed HTTP timeout declared here. Auth O03 is generic attempt-expiry N, not literal headless timing/stored-token renewal."
+    },
+    {
+      "id": "N:AUTH_V15:O01",
+      "authorityID": "AUTH_V15",
+      "caseID": "O01",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/reuse/0"
+      },
+      "scope": "Generic automatic OAuth completion/persistence, not literal OpenAI headless."
+    },
+    {
+      "id": "N:AUTH_V15:O02",
+      "authorityID": "AUTH_V15",
+      "caseID": "O02",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/reuse/1"
+      },
+      "scope": "Generic callback rejection leaves no account, not literal OpenAI polling failure."
+    },
+    {
+      "id": "N:AUTH_V15:O03",
+      "authorityID": "AUTH_V15",
+      "caseID": "O03",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/reuse/2"
+      },
+      "scope": "Generic authorization-attempt expiry, not stored-token renewal or literal headless timing."
+    },
+    {
+      "id": "N:AUTH_V15:O04",
+      "authorityID": "AUTH_V15",
+      "caseID": "O04",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/reuse/3"
+      },
+      "scope": "Generic pending authorization cancellation, not literal OpenAI request cancellation."
+    },
+    {
+      "id": "N:AUTH_V15:O05",
+      "authorityID": "AUTH_V15",
+      "caseID": "O05",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/reuse/4"
+      },
+      "scope": "Generic code-mode OAuth completion/persistence, not literal OpenAI headless."
+    },
+    {
+      "id": "N:AUTH_V15:I07",
+      "authorityID": "AUTH_V15",
+      "caseID": "I07",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/reuse/5"
+      },
+      "scope": "Generic command-method credential cross-invocation persistence, not OpenAI OAuth restart."
+    },
+    {
+      "id": "N:CONSOLE_QUAL7:OC01",
+      "authorityID": "CONSOLE_QUAL7",
+      "caseID": "OC01",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/reuse/6"
+      },
+      "scope": "Owned Console/shared Core successful refresh replacement persistence only. Not literal OpenAI headless initiation/poll/exchange/refresh."
+    },
+    {
+      "id": "N:CONSOLE_QUAL7:OC05",
+      "authorityID": "CONSOLE_QUAL7",
+      "caseID": "OC05",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-openai-headless/facts-v1.json",
+        "sha256": "80542f4c27e26ad2bfcfbd6b2714528a9af48b53ebce4df58413d269fee81f70",
+        "pointer": "/reuse/7"
+      },
+      "scope": "Owned Console/shared Core failed refresh retains exact stored expired credential only. Not literal OpenAI headless initiation/poll/exchange/refresh."
+    }
+  ],
+  "runtimeOrigins": [
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O01"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/58"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O02"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/59"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O03"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/60"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O04"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/61"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O05"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/62"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "I07"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/81"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "CONSOLE_QUAL7",
+      "attempt": 4,
+      "caseIDs": [
+        "OC01"
+      ]
+    },
+    {
+      "authorityID": "CONSOLE_QUAL7",
+      "attempt": 5,
+      "caseIDs": [
+        "OC05"
+      ]
+    }
+  ],
+  "limits": [
+    "No literal OpenAI headless initiation/polling/exchange/refresh/timing observed.",
+    "No browser EXTERNAL AUTH_OPENAI callback evidence promoted to headless N.",
+    "Auth O03 generic attempt expiry does not establish stored-token renewal or exact headless request timing.",
+    "Auth/Console N preserve generic and owned Console/shared Core meanings.",
+    "Polling intervals/default attempt lifetime are declared K, not runtime/performance measures.",
+    "Native OpenAI config K/caller-owned auth distinct from Core managed OAuth.",
+    "Browser/model/transport/dependency lifecycles remain separately owned.",
+    "All13other obligations and false broader flags retained.",
+    "No literal headless execution; no per-provider/cloud crossproduct inferred."
+  ],
+  "classificationNote": "K is source-derived; N retains literal/composed accepted scope. Runtime capture and budget acceptance are distinct."
+}

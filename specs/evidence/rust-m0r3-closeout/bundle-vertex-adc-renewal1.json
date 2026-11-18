@@ -1,0 +1,168 @@
+{
+  "familyID": "M0.32.r03.native-vertex.adc-renewal",
+  "qualification": {
+    "path": "specs/rust-m0r3-vertex-adc-renewal-qualification.json",
+    "sha256": "d81a46c92cb7d5e017689ed041c2626802d371f1f229b44d3c46f942238fb343"
+  },
+  "accepted": true,
+  "acceptedAttempt": 8,
+  "review": {
+    "path": "specs/evidence/rust-m0r3-vertex-adc-renewal/review8.json",
+    "sha256": "85903b8baaba3c02b1544fba4fe29b41112c5424fd46aabe68d6b6ab388aa814"
+  },
+  "reviewVerdict": "CLEAR",
+  "publicQA": {
+    "path": "specs/evidence/rust-m0r3-vertex-adc-renewal/public-verdict8.json",
+    "sha256": "665ccd6c06deec6dcfd25cd2540560e4cb1dad99c1a66c078312fa51e6875db8"
+  },
+  "publicQAVerdict": "PASS",
+  "scope": "Same public GoogleVertex auth renews after real expiry and caches replacement (Native8); child facades are shared-helper composition, external ADC material caller-owned.",
+  "localAuthorities": [],
+  "evidence": [
+    {
+      "id": "K:VRK01",
+      "authorityID": "NATIVE_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-vertex-adc-renewal/facts-v1.json",
+        "sha256": "d256718a8f3647a38b7c7be7858695113441fea133aeff32b7a81da8ab3afcc7",
+        "pointer": "/contracts/0"
+      },
+      "scope": "Source K only: One ADC auth definition lazily retains one GoogleAuth client promise and calls getAccessToken for each public apply."
+    },
+    {
+      "id": "K:VRK02",
+      "authorityID": "NATIVE_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-vertex-adc-renewal/facts-v1.json",
+        "sha256": "d256718a8f3647a38b7c7be7858695113441fea133aeff32b7a81da8ab3afcc7",
+        "pointer": "/contracts/1"
+      },
+      "scope": "Source K only: Explicit project is passed to GoogleAuth; cached project selection precedes discovery."
+    },
+    {
+      "id": "K:VRK03",
+      "authorityID": "NATIVE_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-vertex-adc-renewal/facts-v1.json",
+        "sha256": "d256718a8f3647a38b7c7be7858695113441fea133aeff32b7a81da8ab3afcc7",
+        "pointer": "/contracts/2"
+      },
+      "scope": "Source K only: External-account cached token refreshes when absent or now >= expiry_date minus eager threshold; default threshold300000ms. Positiveexpires yields expiry_date."
+    },
+    {
+      "id": "K:VRK04",
+      "authorityID": "NATIVE_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-vertex-adc-renewal/facts-v1.json",
+        "sha256": "d256718a8f3647a38b7c7be7858695113441fea133aeff32b7a81da8ab3afcc7",
+        "pointer": "/contracts/3"
+      },
+      "scope": "Source K only: Pending refresh promise coalesces concurrent loads; this case does not observe concurrency."
+    },
+    {
+      "id": "K:VRK05",
+      "authorityID": "NATIVE_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-vertex-adc-renewal/facts-v1.json",
+        "sha256": "d256718a8f3647a38b7c7be7858695113441fea133aeff32b7a81da8ab3afcc7",
+        "pointer": "/contracts/4"
+      },
+      "scope": "Source K only: STS transport retry configuration is source-derived; successful case specifies exactly2exchanges, no retry-failure N."
+    },
+    {
+      "id": "K:VRK06",
+      "authorityID": "NATIVE_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-vertex-adc-renewal/facts-v1.json",
+        "sha256": "d256718a8f3647a38b7c7be7858695113441fea133aeff32b7a81da8ab3afcc7",
+        "pointer": "/contracts/5"
+      },
+      "scope": "Source K only: Native ADC failures retain MissingCredential translation, composed with accepted initial-error observations; renewal-failure recovery is not observed."
+    },
+    {
+      "id": "N:VERTEX_RENEWAL:ADC_RENEWAL",
+      "authorityID": "VERTEX_RENEWAL",
+      "caseID": "ADC_RENEWAL",
+      "kind": "N",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-vertex-adc-renewal/runtime-aggregate8.json",
+        "sha256": "da5277fee5929b7939979bd59b9df0a804a4d094cb310541984845a24dd16505",
+        "pointer": "/observed"
+      },
+      "scope": "Same public GoogleVertex auth renews after real expiry and caches replacement (Native8); child facades are shared-helper composition, external ADC material caller-owned."
+    },
+    {
+      "id": "N:ADC_INITIAL",
+      "authorityID": "ADC_INITIAL",
+      "caseID": null,
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/rust-m0r2-vertex-adc-qualification.json",
+        "sha256": "30d4ca377c0424408e5a96db5bb519d6478256da2bc709e94d3adfd3ccb8bb76",
+        "pointer": "/runtime"
+      },
+      "scope": "Accepted initial acquisition/error scope only,16boundedcases; no renewal/rotation/recovery inferred from initial N."
+    }
+  ],
+  "runtimeOrigins": [
+    {
+      "authorityID": "VERTEX_RENEWAL",
+      "attempt": 8,
+      "caseIDs": [
+        "ADC_RENEWAL"
+      ]
+    },
+    {
+      "authorityID": "ADC_INITIAL",
+      "attempt": 6,
+      "caseIDs": [
+        "ROOT_FILE_OK",
+        "ROOT_FILE_MISSING",
+        "ROOT_FILE_EMPTY",
+        "ROOT_FILE_REJECT",
+        "ROOT_FILE_MALFORMED",
+        "ROOT_FILE_TYPE",
+        "ROOT_METADATA_OK",
+        "ROOT_METADATA_EMPTY",
+        "ROOT_METADATA_MISSING",
+        "ROOT_CUSTOM",
+        "CHAT_FILE_OK",
+        "CHAT_FILE_MISSING",
+        "MESSAGES_FILE_OK",
+        "MESSAGES_FILE_MISSING",
+        "RESPONSES_FILE_OK",
+        "RESPONSES_FILE_MISSING"
+      ],
+      "authority": {
+        "path": "specs/rust-m0r2-vertex-adc-qualification.json",
+        "sha256": "30d4ca377c0424408e5a96db5bb519d6478256da2bc709e94d3adfd3ccb8bb76"
+      }
+    }
+  ],
+  "limits": [
+    "No literal4-facade renewal crossproduct.",
+    "No renewal-failure recovery/concurrency/retry/platform/performance claim.",
+    "No cloud/model/account/usercredentials."
+  ],
+  "classificationNote": "K is source-derived; N retains literal/composed accepted scope. Runtime capture and budget acceptance are distinct."
+}

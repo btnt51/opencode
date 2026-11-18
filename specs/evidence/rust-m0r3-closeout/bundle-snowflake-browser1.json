@@ -1,0 +1,454 @@
+{
+  "familyID": "M0.32.r03.provider-snowflake-cortex.browser",
+  "qualification": {
+    "path": "specs/rust-m0r3-snowflake-browser-qualification.json",
+    "sha256": "bdf12d860f7203635bfb3c0677087c10db3f53b927cc94f6eb80a9753f1faf3e"
+  },
+  "accepted": true,
+  "acceptedAttempt": 1,
+  "review": {
+    "path": "specs/evidence/rust-m0r3-snowflake-browser/review1.json",
+    "sha256": "b5c5bb3cf3c93de61245b791eb9f9efa2cfaac62ca4bdceb19d2fd7c1b7a4851"
+  },
+  "reviewVerdict": "CLEAR",
+  "publicQA": {
+    "path": "specs/evidence/rust-m0r3-snowflake-browser/public-verdict1.json",
+    "sha256": "30828bef7b988102a13e388001222366768d32f92dab1073eb3af32a961285d6"
+  },
+  "publicQAVerdict": "PASS",
+  "scope": "Snowflake account/PKCE/refresh/fallback/env-bypass K + literal begin/shared completion/retention N; no literal refresh/env-bypass execution.",
+  "localAuthorities": [
+    {
+      "id": "EXTERNAL",
+      "path": "specs/rust-m0r2-external-initial-qualification.json",
+      "sha256": "ad3cd45ba1c8dfdf26046c068dab499908e639d4cd635fa6f44c329274119376",
+      "accepted": true,
+      "scope": "Accepted8/runtime7 literal Snowflake begin/404/cancel/refusal/cleanup only, no exchange/refresh/environment bypass."
+    },
+    {
+      "id": "AUTH_V15",
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+      "accepted": true,
+      "scope": "Generic synthetic OAuth/command persistence/failure/cancel only."
+    },
+    {
+      "id": "AUTH_CONTRACT",
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a",
+      "accepted": true,
+      "scope": "Public descriptions bound by accepted Authv15."
+    },
+    {
+      "id": "CONSOLE_QUAL7",
+      "path": "specs/rust-m0r3-opencode-device-qualification.json",
+      "sha256": "d4b94ba1e5196776ec31ed317612e8b22f82f45e42b8c40abd63dd74be088eb3",
+      "accepted": true,
+      "scope": "OwnedConsole/sharedCore refresh replacement/failure-retention N, actualorigins4/5."
+    },
+    {
+      "id": "SHARED_QUAL",
+      "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+      "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+      "accepted": true,
+      "scope": "Frozen43native applicability and14family roster, distinct from Core."
+    },
+    {
+      "id": "NATIVE_DISCOVERY",
+      "accepted": true,
+      "path": "specs/rust-m0r2-credential-discovery-reconciliation-qualification.json",
+      "sha256": "dc750b90d3519d4f731297fc911361596dcbf6ca64a083b33fecfd6c2b1058be",
+      "scope": "Accepted native source/catalog applicability, not literal Snowflake runtime."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "K:SFK01",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/facts/0"
+      },
+      "scope": "Source K only: Core snowflake-cortex/browser, label Login with Snowflake (External Browser). Required account form, optional role. Separate pasted PAT/bearer methods and environment SNOWFLAKE_CORTEX_TOKEN/SNOWFLAKE_CORTEX_PAT. SNOWFLAKE_ACCOUNT configures account/endpoint, not a token."
+    },
+    {
+      "id": "K:SFK02",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/facts/1"
+      },
+      "scope": "Source K only: Account normalization trims strings, removes leading HTTP(S) prefix case-insensitively, all trailing slashes, then trailing .snowflakecomputing.com case-insensitively. Non-string becomes empty. String normalization, not arbitrary URL validation. Missing normalized authorization/token account: Snowflake account is required."
+    },
+    {
+      "id": "K:SFK03",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/facts/2"
+      },
+      "scope": "Source K only: Issuer always https://<normalizedAccount>.snowflakecomputing.com; clientID LOCAL_APPLICATION. Model baseURL does not change issuer. Role trimmed."
+    },
+    {
+      "id": "K:SFK04",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/facts/3"
+      },
+      "scope": "Source K only: Generate PKCE/state, bind127.0.0.1 ephemeral port, redirect http://127.0.0.1:<port>/. Missing numeric address: Missing OAuth callback port. <issuer>/oauth/authorize query client_id,response_type=code,redirect_uri,state,code_challenge,code_challenge_method=S256."
+    },
+    {
+      "id": "K:SFK05",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/facts/4"
+      },
+      "scope": "Source K only: Scope refresh_token without role. Role matching ^[-_A-Za-z0-9]+$ adds session:role:<role>; otherwise session:role-encoded:<encodeURIComponent(role)>. URL query encoding applied afterward. Mode auto; instructions: Complete Snowflake sign-in in your browser."
+    },
+    {
+      "id": "K:SFK06",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/facts/5"
+      },
+      "scope": "Source K only: Callback pathname / without method restriction; other paths404. State mismatch first Invalid OAuth state; otherwise truthy error_description, error, or missing/empty code supplies error. Missing code: Missing authorization code. Error400HTML, valid code/state200HTML releases code BEFORE exchange. No trimmed-code requirement."
+    },
+    {
+      "id": "K:SFK07",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/facts/6"
+      },
+      "scope": "Source K only: POST <issuer>/oauth/token-request URL-form, JSON Accept/User-Agent and Basic auth from UTF-8 LOCAL_APPLICATION:LOCAL_APPLICATION. Initial form grant_type=authorization_code, code=<callbackcode>,redirect_uri=<same>,code_verifier=<same>,client_id=LOCAL_APPLICATION."
+    },
+    {
+      "id": "K:SFK08",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/facts/7"
+      },
+      "scope": "Source K only: Nonempty access_token, optional string refresh_token and numeric expires_in. Select truthy returned refresh_token, else request form refresh_token. Neither truthy: Snowflake token response did not include refresh_token. Initial grant requires returned token; refresh may retain old token."
+    },
+    {
+      "id": "K:SFK09",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/facts/8"
+      },
+      "scope": "Source K only: OAuth/browser access/selected refresh, expiry=currentEpochMs+(expires_in??600)*1000, metadata {account:<normalizedaccount>}, no positive-lifetime clamp. Non2xx: Snowflake token request failed (<status>): <response text> No invented separate token-schema diagnostic."
+    },
+    {
+      "id": "K:SFK10",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/facts/9"
+      },
+      "scope": "Source K only: Environment selection TOKEN??PAT exactly; empty TOKEN masks PAT. Refresh bypass only if selected value truthy: return saved OAuth unchanged even expired. Otherwise normalized stored metadata.account and grant_type=refresh_token,refresh_token=<stored>, client_id=LOCAL_APPLICATION. Bypass does not replace stored credential by env token."
+    },
+    {
+      "id": "K:SFK11",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/facts/10"
+      },
+      "scope": "Source K only: Endpoint account nullish precedence SNOWFLAKE_ACCOUNT, then active saved key configuration.account/metadata.account or OAuth metadata.account, then configured account; normalize afterward. Empty defined values may block fallback. Endpoint/model settings separate from observed OAuth acquisition/model discovery."
+    },
+    {
+      "id": "K:SFK12",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/facts/11"
+      },
+      "scope": "Source K only: Core OAuth reuse strictly >now+300000ms, else applicable refresh, persist only success. Env bypass may return/persist unchanged expired value. Separate retry rule only401 on attempt2, no truthy selected env token, saved browser OAuth: refresh/persist then immediate retry. These are K, not literal Snowflake retry/rotation. No automatic credential removal established."
+    },
+    {
+      "id": "N:EXTERNAL:AUTH_SNOWFLAKE",
+      "authorityID": "EXTERNAL",
+      "caseID": "AUTH_SNOWFLAKE",
+      "kind": "N",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/reuse/0"
+      },
+      "scope": "Literal Snowflake begin/404/cancel/refusal/cleanup only."
+    },
+    {
+      "id": "N:AUTH_V15:O01",
+      "authorityID": "AUTH_V15",
+      "caseID": "O01",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/reuse/1"
+      },
+      "scope": "Generic automatic OAuth callback completion/persistence."
+    },
+    {
+      "id": "N:AUTH_V15:O05",
+      "authorityID": "AUTH_V15",
+      "caseID": "O05",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/reuse/2"
+      },
+      "scope": "Generic code-mode OAuth completion/persistence, not literal Snowflake completion."
+    },
+    {
+      "id": "N:AUTH_V15:O02",
+      "authorityID": "AUTH_V15",
+      "caseID": "O02",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/reuse/3"
+      },
+      "scope": "Generic callback failure leaves no account."
+    },
+    {
+      "id": "N:AUTH_V15:O04",
+      "authorityID": "AUTH_V15",
+      "caseID": "O04",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/reuse/4"
+      },
+      "scope": "Generic pending OAuth cancellation leaves no account."
+    },
+    {
+      "id": "N:AUTH_V15:I07",
+      "authorityID": "AUTH_V15",
+      "caseID": "I07",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/reuse/5"
+      },
+      "scope": "Generic command-method cross-invocation credential persistence, not Snowflake OAuth restart."
+    },
+    {
+      "id": "N:CONSOLE_QUAL7:OC01",
+      "authorityID": "CONSOLE_QUAL7",
+      "caseID": "OC01",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/reuse/6"
+      },
+      "scope": "Shared Core successful replacement persistence. Owned Console only, not literal Snowflake exchange/renewal/env bypass."
+    },
+    {
+      "id": "N:CONSOLE_QUAL7:OC05",
+      "authorityID": "CONSOLE_QUAL7",
+      "caseID": "OC05",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-snowflake-browser/facts-v1.json",
+        "sha256": "9800c5cf7a0df24ec2d8a15879840f246e6bcd018cb2a7558c1ea8f0ad47313b",
+        "pointer": "/reuse/7"
+      },
+      "scope": "Shared Core failed refresh retains exact stored value. Owned Console only, not literal Snowflake exchange/renewal/env bypass."
+    }
+  ],
+  "runtimeOrigins": [
+    {
+      "authorityID": "EXTERNAL",
+      "attempt": 7,
+      "caseIDs": [
+        "AUTH_SNOWFLAKE"
+      ]
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O01"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/58"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O05"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/62"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O02"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/59"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O04"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/61"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "I07"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/81"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "CONSOLE_QUAL7",
+      "attempt": 4,
+      "caseIDs": [
+        "OC01"
+      ]
+    },
+    {
+      "authorityID": "CONSOLE_QUAL7",
+      "attempt": 5,
+      "caseIDs": [
+        "OC05"
+      ]
+    }
+  ],
+  "limits": [
+    "No literal Snowflake authorization/token exchange/refresh/environment-bypass observed.",
+    "Retry401/attempt2 and env nullish/truthy rules are K, not literal transport outcomes.",
+    "Generic Auth/owned Console N retain shared meanings; no Snowflake grant/renewal claim.",
+    "Model baseURL does not redirect HTTPS OAuth issuer; endpoint/model/discovery qualification separate.",
+    "Historical127.0.0.1/family4/44685 one environment, not fixed-port/platform requirement.",
+    "Native generic source/catalog applicability separate from dedicated namespace and native runtime.",
+    "All13other obligations and false broader flags retained."
+  ],
+  "classificationNote": "K is source-derived; N retains literal/composed accepted scope. Runtime capture and budget acceptance are distinct."
+}

@@ -1,0 +1,3 @@
+# Closeout public supplement v1c
+
+LC01–06 unchanged. decode[] accessallowlist, notuniformJSON. Immutablemanifest2 formats:{"<exactpermittedrelativepath>":"json"|"markdown-utf8"}. json:UTF8decode+JSONparse. markdown-utf8:UTF8text/manualprosescope, NEVERJSONparse. Emptyrefpointer meansWHOLEDOCUMENT. specs/rust-m0r3-xai-browser-migration-public-contract-v1.md ISmarkdown-utf8. Resolvepaths against/home/btnt51/ai/opencode; formatkeysEXACTdecode.pathstrings. HashOnlybytesSHAONLYneverdecode/inspect; rawinventory/archive remainnodecode. Formatsdonotbroadenaccess. Preservemanifest1/candidate1/data; currentmanifest2/matchinghashreuse, finishLC01–06. No Original/runtime.

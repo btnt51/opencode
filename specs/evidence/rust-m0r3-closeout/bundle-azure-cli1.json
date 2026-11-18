@@ -1,0 +1,495 @@
+{
+  "familyID": "M0.32.r03.provider-azure.azure-cli",
+  "qualification": {
+    "path": "specs/rust-m0r3-azure-cli-qualification.json",
+    "sha256": "0c17c479153c3c638b9d7321f9f8aaecaef32416a4467241a3473e08df880d5f"
+  },
+  "accepted": true,
+  "acceptedAttempt": 1,
+  "review": {
+    "path": "specs/evidence/rust-m0r3-azure-cli/review1.json",
+    "sha256": "3ee68e003b74631e2a21a0aae77544a69d46779849f2feb8d1938aaac2612c64"
+  },
+  "reviewVerdict": "CLEAR",
+  "publicQA": {
+    "path": "specs/evidence/rust-m0r3-azure-cli/public-verdict1.json",
+    "sha256": "0d53211ceaaa71b135b285170af2b9652a891f86109c2e7080ca403aba99aba8"
+  },
+  "publicQAVerdict": "PASS",
+  "scope": "Azure Core OAuth invocation/conversion K + generic command/persistence N; az login and Azure CLI account/cache externally owned, not observed.",
+  "localAuthorities": [
+    {
+      "id": "AUTH_V15",
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+      "accepted": true,
+      "scope": "Accepted offline owned synthetic generic auth/process/persistence only; no az/Azure cache or cloud observations."
+    },
+    {
+      "id": "AUTH_CONTRACT",
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a",
+      "accepted": true,
+      "scope": "Public synthetic case descriptions bound by accepted Authv15; no additional runtime."
+    },
+    {
+      "id": "SHARED_QUAL",
+      "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+      "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+      "accepted": true,
+      "scope": "Native managed-OAuth applicability is distinct from Core Azure OAuth; retain14leaf roster and other obligations."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "K:A01",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/facts/0"
+      },
+      "scope": "Source K only: Register azure-cli OAuth only when Azure CLI is available; API-key method remains separate."
+    },
+    {
+      "id": "K:A02",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/facts/1"
+      },
+      "scope": "Source K only: Authorization is automatic, URL empty, instructions: Sign in with `az login` before continuing."
+    },
+    {
+      "id": "K:A03",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/facts/2"
+      },
+      "scope": "Source K only: Acquisition requires a resolved resource name. Missing or empty resource fails with Azure resource name is required before token acquisition."
+    },
+    {
+      "id": "K:A04",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/facts/3"
+      },
+      "scope": "Source K only: Token acquisition invokes az account get-access-token --scope https://cognitiveservices.azure.com/.default --output json; stdin ignored, inherited environment, declared 10s timeout; require successful process result and JSON."
+    },
+    {
+      "id": "K:A05",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/facts/4"
+      },
+      "scope": "Source K only: Require nonempty accessToken. Prefer numeric expires_on * 1000 when supplied; otherwise parse expiresOn. Nonfinite expiry fails with Azure CLI returned an invalid token expiration."
+    },
+    {
+      "id": "K:A06",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/facts/5"
+      },
+      "scope": "Source K only: An applicable cached token with remaining lifetime strictly greater than 5min is reused; at or below 5min another acquisition is required. This is source behavior, not observed cache timing."
+    },
+    {
+      "id": "K:A07",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/facts/6"
+      },
+      "scope": "Source K only: Successful credential is OAuth, method azure-cli, refresh sentinel azure-cli, acquired access/expiry and metadata containing resourceName."
+    },
+    {
+      "id": "K:A08",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/facts/7"
+      },
+      "scope": "Source K only: Refresh preserves existing credential fields while replacing access/expiry from the token operation. A still-fresh applicable token can be reused even when stored credential expiry triggers refresh dispatch."
+    },
+    {
+      "id": "K:A09",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/facts/8"
+      },
+      "scope": "Source K only: Shared Core resolution reuses credentials beyond its 5min threshold; applicable successful refresh is persisted after success. This source composition does not claim literal Azure persistence was observed."
+    },
+    {
+      "id": "N:AUTH_V15:C01",
+      "authorityID": "AUTH_V15",
+      "caseID": "C01",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/reuse/0"
+      },
+      "scope": "Generic owned command returns key account."
+    },
+    {
+      "id": "N:AUTH_V15:C02",
+      "authorityID": "AUTH_V15",
+      "caseID": "C02",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/reuse/1"
+      },
+      "scope": "Generic owned command progress observed before success."
+    },
+    {
+      "id": "N:AUTH_V15:C03",
+      "authorityID": "AUTH_V15",
+      "caseID": "C03",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/reuse/2"
+      },
+      "scope": "Generic nonzero command failure, no account."
+    },
+    {
+      "id": "N:AUTH_V15:C04",
+      "authorityID": "AUTH_V15",
+      "caseID": "C04",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/reuse/3"
+      },
+      "scope": "Generic empty command credential failure, no account."
+    },
+    {
+      "id": "N:AUTH_V15:C05",
+      "authorityID": "AUTH_V15",
+      "caseID": "C05",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/reuse/4"
+      },
+      "scope": "Generic missing-command authentication failure, no account."
+    },
+    {
+      "id": "N:AUTH_V15:C06",
+      "authorityID": "AUTH_V15",
+      "caseID": "C06",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/reuse/5"
+      },
+      "scope": "Generic pending-command Ctrl-C cancellation, no account, child terminates."
+    },
+    {
+      "id": "N:AUTH_V15:I07",
+      "authorityID": "AUTH_V15",
+      "caseID": "I07",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/reuse/6"
+      },
+      "scope": "Generic command-method credential persists across separate standalone CLI invocations; no separate managed-server launch."
+    },
+    {
+      "id": "N:AUTH_V15:O01",
+      "authorityID": "AUTH_V15",
+      "caseID": "O01",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/reuse/7"
+      },
+      "scope": "Generic automatic OAuth completion persists account."
+    },
+    {
+      "id": "N:AUTH_V15:O02",
+      "authorityID": "AUTH_V15",
+      "caseID": "O02",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/reuse/8"
+      },
+      "scope": "Generic failed OAuth callback leaves no account."
+    },
+    {
+      "id": "N:AUTH_V15:O04",
+      "authorityID": "AUTH_V15",
+      "caseID": "O04",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-azure-cli/facts-v1.json",
+        "sha256": "cc2e7de8056ed21d9abaf484a640c19901016e212f29794b6dcec19b86a1cb97",
+        "pointer": "/reuse/9"
+      },
+      "scope": "Generic pending automatic OAuth cancellation leaves no account."
+    }
+  ],
+  "runtimeOrigins": [
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "C01"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/68"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "C02"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/69"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "C03"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/70"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "C04"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/71"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "C05"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/72"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "C06"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/73"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "I07"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/81"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O01"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/58"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O02"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/59"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O04"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/61"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    }
+  ],
+  "limits": [
+    "No actual Azure CLI/account acquisition or rotation observed; no fabricated az executable used.",
+    "No actual Azure token-cache timing or Azure CLI timeout performance observed.",
+    "No literal Azure cloud authentication, transport/signing/model or platform acceptance.",
+    "Stored credential expiry mutation alone does not force az when applicable cached token remains fresh.",
+    "Native Azure managed-OAuth N/A does not apply to Core azure/azure-cli. CLI absence suppresses method availability, not general lifecycle applicability.",
+    "Shared Authv15 cases retain synthetic operations, not relabeled Azure executions.",
+    "All other family obligations retained; no whole-r03/M0.32/Epic acceptance.",
+    "Azure CLI account/login/cache persistence and literal token-cache rotation remain external/unobserved."
+  ],
+  "classificationNote": "K is source-derived; N retains literal/composed accepted scope. Runtime capture and budget acceptance are distinct."
+}

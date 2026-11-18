@@ -1,0 +1,5 @@
+# Closeout public supplement v1e
+
+LC01–06 unchanged. Candidate /families must match frozen roster in order. History preservedLeafBudgets and manifest authorityBundles have no corresponding positional-order requirement. Join by budget_id/task/id; resolve authorities by IDs/paths, never zip unrelated arrays. Accepted leaf attempt = accepted_attempt when present, otherwise accepted final attempt. Never infer runtime origins from acceptance attempt; preserve explicit origins or documented null-attempt capture alternative.
+
+Lifecycle evidence IDs resolve within containing family. Source N/A is operation-scoped, not provider-wide absence. Shared N remains shared/composed. Counts and broaderOwners equal approved r02 projection exactly. Manually assess free-text scopes; no substring assertions. Historical leaf flags remain historical; aggregate candidate acceptance proposed. Continue unchanged candidate1/manifest2 reusing111 positive bindings; preserve failures. First failed required step STOP.

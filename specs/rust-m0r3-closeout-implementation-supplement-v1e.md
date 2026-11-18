@@ -1,0 +1,3 @@
+# Closeout implementation supplement v1e
+
+Task M0.32.r03.closeout; LC01–06 unchanged. Root recheck: positional alignment was assumed between arrays with different ordering contracts. Only candidate family order must equal frozen roster. Join historical budget/authority records by explicit identifiers; do not zip families. Accepted leaf attempt is qualification accepted_attempt when present, otherwise accepted final attempt; runtime provenance independent. Preserve candidate1/manifest2/failures1–3. Explicitly reuse111 verified hash/format bindings; finish LC semantics. No artifact change/new execution/weakened criterion.

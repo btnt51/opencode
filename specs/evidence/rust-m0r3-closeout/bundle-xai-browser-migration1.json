@@ -1,0 +1,66 @@
+{
+  "familyID": "M0.32.r03.provider-xai.browser-credential-migration",
+  "qualification": {
+    "path": "specs/rust-m0r3-xai-browser-migration-qualification.json",
+    "sha256": "ff662f8479773d1dad86d67fce5c0b0ad71eea304db77f37ce35dc86d7cd9d66"
+  },
+  "accepted": true,
+  "acceptedAttempt": 9,
+  "review": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/review9.json",
+    "sha256": "71cd3eabc98e459184f079b970862922b07f0b9cf452a7d7fa306282e7db3d41"
+  },
+  "reviewVerdict": "CLEAR",
+  "publicQA": {
+    "path": "specs/evidence/rust-m0r3-xai-browser-migration/public-verdict9.json",
+    "sha256": "79923586a4cc8731634eda5cd4908f24553e23c55106d5496b39adba3bc40190"
+  },
+  "publicQAVerdict": "PASS",
+  "scope": "Real XAI activation changes exactly2 method IDs while preserving5records/3controls, then fully closed graph and fresh FILEDB readback. Same process, no new cross-process restart claim.",
+  "localAuthorities": [],
+  "evidence": [
+    {
+      "id": "K:MIGRATION_CONTRACT",
+      "authorityID": "MIGRATION_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/rust-m0r3-xai-browser-migration-public-contract-v1.md",
+        "sha256": "f50001d9eef59ded3139a6ebe1470e52bc51b8b4856cb49f37108da113bf32bf",
+        "pointer": ""
+      },
+      "scope": "Source-derived bounded public activation/method-preservation contract; no token exchange operation."
+    },
+    {
+      "id": "N:MIGRATION:XAI_MIGRATION_PERSIST",
+      "authorityID": "XAI_MIGRATION",
+      "caseID": "XAI_MIGRATION_PERSIST",
+      "kind": "N",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-xai-browser-migration/runtime-aggregate9.json",
+        "sha256": "1c0f9a868270aa2c1bb057a4f79d77fa021a27e363260ccb93d0878c9826994e",
+        "pointer": "/observed"
+      },
+      "scope": "Actual Native5 activation + two independent graphs on owned FILEDB,2changes/3controls/5preservedrecords, exactreadback/disposal/reap/root. No new cross-process restart."
+    }
+  ],
+  "runtimeOrigins": [
+    {
+      "authorityID": "XAI_MIGRATION",
+      "attempt": 5,
+      "caseIDs": [
+        "XAI_MIGRATION_PERSIST"
+      ]
+    }
+  ],
+  "limits": [
+    "Same-process independent application-graph readback on owned file DB; no new cross-process restart claim.",
+    "No cloud/model/login/token resolution operation.",
+    "One owned scenario/environment, no general platform or performance qualification.",
+    "Signal mechanisms reuse accepted helpers; no new migration-specific signal execution.",
+    "Other13families and broader owners retained."
+  ],
+  "classificationNote": "K is source-derived; N retains literal/composed accepted scope. Runtime capture and budget acceptance are distinct."
+}

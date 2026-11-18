@@ -1,0 +1,410 @@
+{
+  "familyID": "M0.32.r03.provider-poe.browser",
+  "qualification": {
+    "path": "specs/rust-m0r3-poe-browser-qualification.json",
+    "sha256": "135d9eb870a9cc77ebff8067b06e8a7e5af8114bda4dbb00652ee24ee19f9e32"
+  },
+  "accepted": true,
+  "acceptedAttempt": 2,
+  "review": {
+    "path": "specs/evidence/rust-m0r3-poe-browser/review2.json",
+    "sha256": "1b1c9409cd35e04ec80b98c04612dab12ad39a298c11a3424ecd302ea49537eb"
+  },
+  "reviewVerdict": "CLEAR",
+  "publicQA": {
+    "path": "specs/evidence/rust-m0r3-poe-browser/public-verdict2.json",
+    "sha256": "187681642ee8724039a1efae8c20b76421cf861c7f7a142a4d127d0ac8f01d82"
+  },
+  "publicQAVerdict": "PASS",
+  "scope": "Poe browser K + literal begin/shared completion; existing expiry guard, no server renewal hook. Generic compatibility is not a dedicated native facade.",
+  "localAuthorities": [
+    {
+      "id": "EXTERNAL",
+      "path": "specs/rust-m0r2-external-initial-qualification.json",
+      "sha256": "ad3cd45ba1c8dfdf26046c068dab499908e639d4cd635fa6f44c329274119376",
+      "accepted": true,
+      "scope": "Accepted8/runtime7 literal Poe begin/404/cancel/refusal/cleanup only, no token completion/expiry."
+    },
+    {
+      "id": "AUTH_V15",
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+      "accepted": true,
+      "scope": "Generic synthetic OAuth/command persistence/failure/cancel only."
+    },
+    {
+      "id": "AUTH_CONTRACT",
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a",
+      "accepted": true,
+      "scope": "Public descriptions bound by accepted Authv15."
+    },
+    {
+      "id": "CONSOLE_QUAL7",
+      "path": "specs/rust-m0r3-opencode-device-qualification.json",
+      "sha256": "d4b94ba1e5196776ec31ed317612e8b22f82f45e42b8c40abd63dd74be088eb3",
+      "accepted": true,
+      "scope": "OwnedConsole/sharedCore refresh replacement/failure-retention N, actualorigins4/5."
+    },
+    {
+      "id": "SHARED_QUAL",
+      "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+      "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+      "accepted": true,
+      "scope": "Frozen43native applicability and14family roster, distinct from Core."
+    },
+    {
+      "id": "NATIVE_DISCOVERY",
+      "accepted": true,
+      "path": "specs/rust-m0r2-credential-discovery-reconciliation-qualification.json",
+      "sha256": "dc750b90d3519d4f731297fc911361596dcbf6ca64a083b33fecfd6c2b1058be",
+      "scope": "Accepted native source/catalog applicability only, not literal native Poe runtime."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "K:POK01",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/facts/0"
+      },
+      "scope": "Source K only: Core poe/browser, label Login with Poe (browser), issuer https://poe.com, clientID client_728290227fc048cc9262091a1ea197ea. No dedicated nativePoe namespace; source-derived generic compatibility applicability remains separate."
+    },
+    {
+      "id": "K:POK02",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/facts/1"
+      },
+      "scope": "Source K only: GeneratedPKCE verifier/challenge and independentstate. Bind127.0.0.1 ephemeral numericport; redirect http://127.0.0.1:<port>/callback. No numericaddress fails Missing OAuth callback port."
+    },
+    {
+      "id": "K:POK03",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/facts/2"
+      },
+      "scope": "Source K only: https://poe.com/oauth/authorize query response_type=code, client_id=<fixedID>, redirect_uri=<ownedredirect>, scope=apikey:create, code_challenge=<base64urlSHA256>, code_challenge_method=S256,state=<generatedstate>. Mode auto; instructions: Complete authorization in your browser. This window will close automatically."
+    },
+    {
+      "id": "K:POK04",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/facts/3"
+      },
+      "scope": "Source K only: Only GET /callback; others404. Validation order: statemismatch Invalid OAuth state; present iss unequal https://poe.com Invalid OAuth issuer; errorparameter truthy error_description/error/Authorization denied but detail containingstate replaced Poe authorization failed; otherwise missing/whitespace-onlycode Missing authorization code. Invalidcallback400HTML; duplicatevaliddelivery409 OAuth callback already received. Issuerparameter may be absent."
+    },
+    {
+      "id": "K:POK05",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/facts/4"
+      },
+      "scope": "Source K only: POST https://api.poe.com/token URL-form grant_type=authorization_code, client_id=<fixedID>,code=<originalreceivedcode>,redirect_uri=<same>,code_verifier=<captured>. Callback200HTML after successful exchange, exchangefailure400. Interrupted pending callback response released duringcleanup."
+    },
+    {
+      "id": "K:POK06",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/facts/5"
+      },
+      "scope": "Source K only: Transporterror Poe token exchange request failed. Non2xx truthyerror_description thenerror; if detailexists and containsneither code norverifier: Poe token exchange failed: <detail>; otherwise Poe token exchange failed (<status>). Invalidsuccessful token schema Invalid Poe token response."
+    },
+    {
+      "id": "K:POK07",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/facts/6"
+      },
+      "scope": "Source K only: api_key muststring, trimmed BEFORE nonempty/no-whitespace validation. api_key_expires_in absent/null or nonnegativeinteger. Surroundingwhitespace trimmed; emptyresult/internalwhitespace fails."
+    },
+    {
+      "id": "K:POK08",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/facts/7"
+      },
+      "scope": "Source K only: Absent/null lifetime expiry8640000000000000; else currentEpochMs+lifetime*1000, zero immediateexpiry. Require safeinteger<=8640000000000000 else Invalid Poe API key expiry. Credential oauth/browser,access=normalizedapi_key,refresh=\"\"."
+    },
+    {
+      "id": "K:POK09",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/facts/8"
+      },
+      "scope": "Source K only: Refreshhook makesno tokenrequest. expiry>currenttime returns samecredential; otherwise Poe API key expired. Log in with Poe again. Serverrenewal sourceN/A while expiryguardhook applicable; expiry0fails."
+    },
+    {
+      "id": "K:POK10",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/facts/9"
+      },
+      "scope": "Source K only: Core bypassesrefresh only expiry>now+300000ms. Futurecredential withinwindow can enter Poe guard and succeedunchanged. Expiredguard failure becomes public Integration.Authorization with statedmessage. Persist successfulreplacement onlyafter success; failedrefresh itself doesn't change/delete storedcredential/removeconnection. Source/sharedmechanisms, not literal Poe expiry observation."
+    },
+    {
+      "id": "N:EXTERNAL:AUTH_POE",
+      "authorityID": "EXTERNAL",
+      "caseID": "AUTH_POE",
+      "kind": "N",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/reuse/0"
+      },
+      "scope": "Literal Poe begin/404/cancel/refusal/cleanup only."
+    },
+    {
+      "id": "N:AUTH_V15:O01",
+      "authorityID": "AUTH_V15",
+      "caseID": "O01",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/reuse/1"
+      },
+      "scope": "Generic automatic OAuth callback completion/persistence."
+    },
+    {
+      "id": "N:AUTH_V15:O05",
+      "authorityID": "AUTH_V15",
+      "caseID": "O05",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/reuse/2"
+      },
+      "scope": "Generic code-mode OAuth completion/persistence, not literal Poe completion."
+    },
+    {
+      "id": "N:AUTH_V15:O02",
+      "authorityID": "AUTH_V15",
+      "caseID": "O02",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/reuse/3"
+      },
+      "scope": "Generic callback failure leaves no account."
+    },
+    {
+      "id": "N:AUTH_V15:O04",
+      "authorityID": "AUTH_V15",
+      "caseID": "O04",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/reuse/4"
+      },
+      "scope": "Generic pending OAuth cancellation leaves no account."
+    },
+    {
+      "id": "N:AUTH_V15:I07",
+      "authorityID": "AUTH_V15",
+      "caseID": "I07",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/reuse/5"
+      },
+      "scope": "Generic command-method cross-invocation credential persistence, not Poe OAuth restart."
+    },
+    {
+      "id": "N:CONSOLE_QUAL7:OC05",
+      "authorityID": "CONSOLE_QUAL7",
+      "caseID": "OC05",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-poe-browser/facts-v1.json",
+        "sha256": "48d3803428e394539287bf12ed3148fa8c04a87bca362206bb1c152e9543716d",
+        "pointer": "/reuse/6"
+      },
+      "scope": "Owned Console/shared Core failed-refresh stored-value retention only, not literal Poe expiry."
+    }
+  ],
+  "runtimeOrigins": [
+    {
+      "authorityID": "EXTERNAL",
+      "attempt": 7,
+      "caseIDs": [
+        "AUTH_POE"
+      ]
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O01"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/58"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O05"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/62"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O02"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/59"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O04"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/61"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "I07"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/81"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "CONSOLE_QUAL7",
+      "attempt": 5,
+      "caseIDs": [
+        "OC05"
+      ]
+    }
+  ],
+  "limits": [
+    "No literal Poe authorization completion/token exchange/expiry rejection observed.",
+    "Server renewal source N/A; applicable expiry guard is not absent or automatic deletion.",
+    "Expiry0 is expired, not unlimited. Failure does not remove connection/credential.",
+    "Shared Auth/Console N remain generic or owned Console, not literal Poe completion/expiry.",
+    "Historical callback127.0.0.1/family4/33519 one environment, not fixed-port/platform requirement.",
+    "No dedicated Poe native namespace; generic compatibility source/catalog applicability remains separate.",
+    "Transport/model/catalog/dependency obligations remain separately owned.",
+    "All13other family obligations and false broader flags retained.",
+    "Expiry guard returns future credential unchanged and errors on expired credential; it does not remove credentials or renew server tokens."
+  ],
+  "classificationNote": "K is source-derived; N retains literal/composed accepted scope. Runtime capture and budget acceptance are distinct."
+}

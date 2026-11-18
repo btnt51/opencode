@@ -1,0 +1,335 @@
+{
+  "familyID": "M0.32.r03.provider-digitalocean.browser",
+  "qualification": {
+    "path": "specs/rust-m0r3-digitalocean-browser-qualification.json",
+    "sha256": "ab555b5f1841f789d7d43e31b4c915ff621a97a2ced0e7d5e5a06276095cbc42"
+  },
+  "accepted": true,
+  "acceptedAttempt": 3,
+  "review": {
+    "path": "specs/evidence/rust-m0r3-digitalocean-browser/review3.json",
+    "sha256": "9a7ddea7b7dac875b3859902a6779392a3c9933f7b9e20e90f69e98e25bc802d"
+  },
+  "reviewVerdict": "CLEAR",
+  "publicQA": {
+    "path": "specs/evidence/rust-m0r3-digitalocean-browser/public-verdict3.json",
+    "sha256": "0bba798ae5921213abb35528ebeacc06b5d2566c4b3a4e1abafadfe77ba3e073"
+  },
+  "publicQAVerdict": "PASS",
+  "scope": "DigitalOcean source browser lifecycle plus literal owned begin/404/cancel/refusal and generic completion/persistence; no literal remote grant.",
+  "localAuthorities": [
+    {
+      "id": "EXTERNAL",
+      "path": "specs/rust-m0r2-external-initial-qualification.json",
+      "sha256": "ad3cd45ba1c8dfdf26046c068dab499908e639d4cd635fa6f44c329274119376",
+      "accepted": true,
+      "scope": "Acceptance8/runtime7; literal DO begin/404/cancel/refusal/cleanup only, no token POST or cloud completion."
+    },
+    {
+      "id": "AUTH_V15",
+      "path": "specs/rust-m0r1-auth-v15-qualification.json",
+      "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+      "accepted": true,
+      "scope": "Generic synthetic shared auth/persistence only; no literal DigitalOcean completion."
+    },
+    {
+      "id": "AUTH_CONTRACT",
+      "path": "specs/rust-m0r1-auth-public-contract.md",
+      "sha256": "2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a",
+      "accepted": true,
+      "scope": "Public case descriptions bound by accepted Authv15."
+    },
+    {
+      "id": "SHARED_QUAL",
+      "path": "specs/rust-m0r3-shared-key-env-qualification.json",
+      "sha256": "fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2",
+      "accepted": true,
+      "scope": "Frozen14family roster and accepted43native-profile applicability; Core availability is distinct."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "K:D01",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/facts-v1.json",
+        "sha256": "427c449a1d778f90f298e31a59158822c2ae1eebb381d68459aed1780e282a97",
+        "pointer": "/facts/0"
+      },
+      "scope": "Source K only: Authorization mode auto; https://cloud.digitalocean.com/v1/oauth/authorize with response_type=token, client_id=b1a6c5158156caac821fd1b30253ca8acb52454a48fa744420e41889cb589f82, scope=genai:read inference:query, generated state and redirect http://localhost:1456/auth/callback."
+    },
+    {
+      "id": "K:D02",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/facts-v1.json",
+        "sha256": "427c449a1d778f90f298e31a59158822c2ae1eebb381d68459aed1780e282a97",
+        "pointer": "/facts/1"
+      },
+      "scope": "Source K only: GET /auth/callback returns callback HTML; POST /auth/token processes JSON; unrelated paths/methods return404."
+    },
+    {
+      "id": "K:D03",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/facts-v1.json",
+        "sha256": "427c449a1d778f90f298e31a59158822c2ae1eebb381d68459aed1780e282a97",
+        "pointer": "/facts/2"
+      },
+      "scope": "Source K only: Callback JSON optional string fields: access_token, expires_in, state, error, error_description. Truthy error_description takes priority over error."
+    },
+    {
+      "id": "K:D04",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/facts-v1.json",
+        "sha256": "427c449a1d778f90f298e31a59158822c2ae1eebb381d68459aed1780e282a97",
+        "pointer": "/facts/3"
+      },
+      "scope": "Source K only: Error, missing/empty access token or mismatched state gives HTTP400 and failed callback. Message is supplied error; otherwise Invalid OAuth state when access exists, otherwise Missing access token."
+    },
+    {
+      "id": "K:D05",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/facts-v1.json",
+        "sha256": "427c449a1d778f90f298e31a59158822c2ae1eebb381d68459aed1780e282a97",
+        "pointer": "/facts/4"
+      },
+      "scope": "Source K only: Successful POST returns200 {ok:true}; base10 parseInt expires_in; positive finite parsed value is seconds, otherwise default2592000seconds."
+    },
+    {
+      "id": "K:D06",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/facts-v1.json",
+        "sha256": "427c449a1d778f90f298e31a59158822c2ae1eebb381d68459aed1780e282a97",
+        "pointer": "/facts/5"
+      },
+      "scope": "Source K only: Credential type oauth, methodID browser, supplied access, empty refresh, expiry=current epoch milliseconds+lifetime*1000."
+    },
+    {
+      "id": "K:D07",
+      "authorityID": "LOCAL_K",
+      "caseID": null,
+      "kind": "K",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/facts-v1.json",
+        "sha256": "427c449a1d778f90f298e31a59158822c2ae1eebb381d68459aed1780e282a97",
+        "pointer": "/facts/6"
+      },
+      "scope": "Source K only: No refresh hook is registered: managed renewal is source N/A. Shared Core resolution returns stored OAuth value without provider renewal; expiry does not imply automatic rejection/removal. Router/catalog synchronization has a separate expiry guard and owner."
+    },
+    {
+      "id": "N:EXTERNAL:AUTH_DIGITALOCEAN",
+      "authorityID": "EXTERNAL",
+      "caseID": "AUTH_DIGITALOCEAN",
+      "kind": "N",
+      "applicability": "literal",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/facts-v1.json",
+        "sha256": "427c449a1d778f90f298e31a59158822c2ae1eebb381d68459aed1780e282a97",
+        "pointer": "/reuse/0"
+      },
+      "scope": "Literal Core DO begin/unmatched404/cancel/same-endpointTCPrefusal and scope/child/root cleanup only."
+    },
+    {
+      "id": "N:AUTH_V15:O01",
+      "authorityID": "AUTH_V15",
+      "caseID": "O01",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/facts-v1.json",
+        "sha256": "427c449a1d778f90f298e31a59158822c2ae1eebb381d68459aed1780e282a97",
+        "pointer": "/reuse/1"
+      },
+      "scope": "Generic automatic OAuth callback completion/persistence."
+    },
+    {
+      "id": "N:AUTH_V15:O05",
+      "authorityID": "AUTH_V15",
+      "caseID": "O05",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/facts-v1.json",
+        "sha256": "427c449a1d778f90f298e31a59158822c2ae1eebb381d68459aed1780e282a97",
+        "pointer": "/reuse/2"
+      },
+      "scope": "Generic code-mode OAuth completion/persistence, not a DigitalOcean method or browser completion."
+    },
+    {
+      "id": "N:AUTH_V15:O02",
+      "authorityID": "AUTH_V15",
+      "caseID": "O02",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/facts-v1.json",
+        "sha256": "427c449a1d778f90f298e31a59158822c2ae1eebb381d68459aed1780e282a97",
+        "pointer": "/reuse/3"
+      },
+      "scope": "Generic failed OAuth callback leaves no account."
+    },
+    {
+      "id": "N:AUTH_V15:O04",
+      "authorityID": "AUTH_V15",
+      "caseID": "O04",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/facts-v1.json",
+        "sha256": "427c449a1d778f90f298e31a59158822c2ae1eebb381d68459aed1780e282a97",
+        "pointer": "/reuse/4"
+      },
+      "scope": "Generic pending OAuth cancellation leaves no account."
+    },
+    {
+      "id": "N:AUTH_V15:I07",
+      "authorityID": "AUTH_V15",
+      "caseID": "I07",
+      "kind": "N",
+      "applicability": "composed",
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-digitalocean-browser/facts-v1.json",
+        "sha256": "427c449a1d778f90f298e31a59158822c2ae1eebb381d68459aed1780e282a97",
+        "pointer": "/reuse/5"
+      },
+      "scope": "Generic command-method credential persistence across separate standalone CLI invocations; not literal DigitalOcean OAuth restart."
+    }
+  ],
+  "runtimeOrigins": [
+    {
+      "authorityID": "EXTERNAL",
+      "attempt": 7,
+      "caseIDs": [
+        "AUTH_DIGITALOCEAN"
+      ]
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O01"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/58"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O05"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/62"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O02"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/59"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "O04"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/61"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    },
+    {
+      "authorityID": "AUTH_V15",
+      "attempt": null,
+      "caseIDs": [
+        "I07"
+      ],
+      "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+      "reference": {
+        "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+        "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3",
+        "member": "m0r1-auth-runtime-v15-r4.report.json",
+        "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+        "pointer": "/cases/81"
+      },
+      "authority": {
+        "path": "specs/rust-m0r1-auth-v15-qualification.json",
+        "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0"
+      }
+    }
+  ],
+  "limits": [
+    "No actual browser/cloud authorization, literal token POST completion, or DigitalOcean-specific credential persistence observed.",
+    "Router/catalog discovery has a separate owner and expiry guard; not accepted here.",
+    "Stored-value resolution does not establish token validity, renewal or automatic expiry removal.",
+    "Generic Auth cases retain synthetic operation scope; I07 is command-method cross-invocation persistence.",
+    "EXTERNAL callback ::1/family6/port1456 is one environment observation, not an IPv6 requirement or platform acceptance.",
+    "No dedicated DigitalOcean namespace in this frozen43native-profile inventory; Core availability does not create a native Config API.",
+    "All13other family obligations and false whole-r03/M0.32/Epic flags retained."
+  ],
+  "classificationNote": "K is source-derived; N retains literal/composed accepted scope. Runtime capture and budget acceptance are distinct."
+}

@@ -1,0 +1,3 @@
+# Closeout implementation supplement v1b
+
+LC01–06 unchanged. Runtimeoriginattempt:null allowed ONLYhistoricalauthoritywithoutnumericruntimeattempt, requireimmutablecaptureID/archive/memberhash/exactcasepointer. Authv15r4filename captureidentityNOTbudgetattempt4. Ledger/acceptance/runtimecapture distinct. ExplicitEXTERNAL7/Console4-5/migration5/Vertex8/finalBedrockorigin unchanged. No observation/scopechange.
