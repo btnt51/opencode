@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.38.r03",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "operation": {
+    "id": "server.info",
+    "method": "GET",
+    "path": "/api/info"
+  },
+  "provenance": {
+    "authorityTask": "M0.14",
+    "briefVersion": "1.0.4",
+    "captureLabel": "m0r1-serve-v104-r1",
+    "workflowAttempt": null,
+    "archive": {
+      "path": "specs/evidence/rust-m0r1-serve/public-observations.tar.gz",
+      "sha256": "1908208bedaef03bb2d3d8d5b9a0393875871b49aa0c7625d7326d0d3c8e2a6d"
+    },
+    "member": {
+      "name": "m0r1-serve-v104-r1/public-projections/observations/serve-public-evidence.json",
+      "sha256": "2d9f19e5304e26390d18b19a7b9038b1189360c064356de25299be8a7e77baf6"
+    }
+  },
+  "observations": [
+    {
+      "id": "HC.N01",
+      "originPointer": "/serve/operations/4/http/0",
+      "classification": "N",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:37583/api/info",
+        "authMode": "good",
+        "origin": null,
+        "preflightRequestedMethod": null,
+        "preflightRequestedHeaders": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "close",
+          "content-length": "124",
+          "content-type": "application/json",
+          "date": "Wed, 11 Nov 2026 14:30:00 GMT",
+          "vary": "Origin, Accept-Encoding"
+        },
+        "bodyBytes": 124,
+        "bodyComplete": true,
+        "publicJson": {
+          "version": "local",
+          "pid": 882003,
+          "urls": [
+            "http://127.0.0.1:37583"
+          ],
+          "paths": {
+            "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+          }
+        }
+      },
+      "timedOut": false,
+      "deadlineBreached": false,
+      "readError": null
+    },
+    {
+      "id": "HC.N02",
+      "originPointer": "/serve/operations/4/http/1",
+      "classification": "N",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:37583/api/info",
+        "authMode": "missing",
+        "origin": null,
+        "preflightRequestedMethod": null,
+        "preflightRequestedHeaders": null
+      },
+      "response": {
+        "status": 401,
+        "headers": {
+          "connection": "close",
+          "date": "Wed, 11 Nov 2026 14:30:00 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin",
+          "www-authenticate": "Basic realm=\"Secure Area\""
+        },
+        "bodyBytes": 0,
+        "bodyComplete": true,
+        "publicJson": null
+      },
+      "timedOut": false,
+      "deadlineBreached": false,
+      "readError": null
+    },
+    {
+      "id": "HC.N03",
+      "originPointer": "/serve/operations/4/http/2",
+      "classification": "N",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:37583/api/info",
+        "authMode": "wrong",
+        "origin": null,
+        "preflightRequestedMethod": null,
+        "preflightRequestedHeaders": null
+      },
+      "response": {
+        "status": 401,
+        "headers": {
+          "connection": "close",
+          "date": "Wed, 11 Nov 2026 14:30:00 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin",
+          "www-authenticate": "Basic realm=\"Secure Area\""
+        },
+        "bodyBytes": 0,
+        "bodyComplete": true,
+        "publicJson": null
+      },
+      "timedOut": false,
+      "deadlineBreached": false,
+      "readError": null
+    },
+    {
+      "id": "HC.N04",
+      "originPointer": "/serve/operations/4/http/4",
+      "classification": "N",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:37583/api/info",
+        "authMode": "good",
+        "origin": "https://serve-one.invalid",
+        "preflightRequestedMethod": null,
+        "preflightRequestedHeaders": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-origin": "https://serve-one.invalid",
+          "connection": "close",
+          "content-length": "124",
+          "content-type": "application/json",
+          "date": "Wed, 11 Nov 2026 14:30:00 GMT",
+          "vary": "Origin, Accept-Encoding"
+        },
+        "bodyBytes": 124,
+        "bodyComplete": true,
+        "publicJson": {
+          "version": "local",
+          "pid": 882003,
+          "urls": [
+            "http://127.0.0.1:37583"
+          ],
+          "paths": {
+            "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+          }
+        }
+      },
+      "timedOut": false,
+      "deadlineBreached": false,
+      "readError": null
+    },
+    {
+      "id": "HC.N05",
+      "originPointer": "/serve/operations/4/http/5",
+      "classification": "N",
+      "request": {
+        "method": "OPTIONS",
+        "url": "http://127.0.0.1:37583/api/info",
+        "authMode": "good",
+        "origin": "https://serve-one.invalid",
+        "preflightRequestedMethod": "GET",
+        "preflightRequestedHeaders": "authorization"
+      },
+      "response": {
+        "status": 204,
+        "headers": {
+          "access-control-allow-headers": "authorization",
+          "access-control-allow-methods": "GET, HEAD, PUT, PATCH, POST, DELETE",
+          "access-control-allow-origin": "https://serve-one.invalid",
+          "access-control-max-age": "86400",
+          "connection": "close",
+          "date": "Wed, 11 Nov 2026 14:30:00 GMT",
+          "vary": "Access-Control-Request-Headers"
+        },
+        "bodyBytes": 0,
+        "bodyComplete": true,
+        "publicJson": null
+      },
+      "timedOut": false,
+      "deadlineBreached": false,
+      "readError": null
+    },
+    {
+      "id": "HC.N06",
+      "originPointer": "/serve/operations/4/http/6",
+      "classification": "N",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:37583/api/info",
+        "authMode": "good",
+        "origin": "https://serve-two.invalid",
+        "preflightRequestedMethod": null,
+        "preflightRequestedHeaders": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-origin": "https://serve-two.invalid",
+          "connection": "close",
+          "content-length": "124",
+          "content-type": "application/json",
+          "date": "Wed, 11 Nov 2026 14:30:00 GMT",
+          "vary": "Origin, Accept-Encoding"
+        },
+        "bodyBytes": 124,
+        "bodyComplete": true,
+        "publicJson": {
+          "version": "local",
+          "pid": 882003,
+          "urls": [
+            "http://127.0.0.1:37583"
+          ],
+          "paths": {
+            "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+          }
+        }
+      },
+      "timedOut": false,
+      "deadlineBreached": false,
+      "readError": null
+    },
+    {
+      "id": "HC.N07",
+      "originPointer": "/serve/operations/4/http/7",
+      "classification": "N",
+      "request": {
+        "method": "OPTIONS",
+        "url": "http://127.0.0.1:37583/api/info",
+        "authMode": "good",
+        "origin": "https://serve-two.invalid",
+        "preflightRequestedMethod": "GET",
+        "preflightRequestedHeaders": "authorization"
+      },
+      "response": {
+        "status": 204,
+        "headers": {
+          "access-control-allow-headers": "authorization",
+          "access-control-allow-methods": "GET, HEAD, PUT, PATCH, POST, DELETE",
+          "access-control-allow-origin": "https://serve-two.invalid",
+          "access-control-max-age": "86400",
+          "connection": "close",
+          "date": "Wed, 11 Nov 2026 14:30:00 GMT",
+          "vary": "Access-Control-Request-Headers"
+        },
+        "bodyBytes": 0,
+        "bodyComplete": true,
+        "publicJson": null
+      },
+      "timedOut": false,
+      "deadlineBreached": false,
+      "readError": null
+    },
+    {
+      "id": "HC.N08",
+      "originPointer": "/serve/operations/4/http/8",
+      "classification": "N",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:37583/api/info",
+        "authMode": "good",
+        "origin": "https://serve-blocked.invalid",
+        "preflightRequestedMethod": null,
+        "preflightRequestedHeaders": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "connection": "close",
+          "content-length": "124",
+          "content-type": "application/json",
+          "date": "Wed, 11 Nov 2026 14:30:00 GMT",
+          "vary": "Accept-Encoding"
+        },
+        "bodyBytes": 124,
+        "bodyComplete": true,
+        "publicJson": {
+          "version": "local",
+          "pid": 882003,
+          "urls": [
+            "http://127.0.0.1:37583"
+          ],
+          "paths": {
+            "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+          }
+        }
+      },
+      "timedOut": false,
+      "deadlineBreached": false,
+      "readError": null
+    },
+    {
+      "id": "HC.N09",
+      "originPointer": "/serve/operations/4/http/9",
+      "classification": "N",
+      "request": {
+        "method": "OPTIONS",
+        "url": "http://127.0.0.1:37583/api/info",
+        "authMode": "good",
+        "origin": "https://serve-blocked.invalid",
+        "preflightRequestedMethod": "GET",
+        "preflightRequestedHeaders": "authorization"
+      },
+      "response": {
+        "status": 204,
+        "headers": {
+          "access-control-allow-headers": "authorization",
+          "access-control-allow-methods": "GET, HEAD, PUT, PATCH, POST, DELETE",
+          "access-control-max-age": "86400",
+          "connection": "close",
+          "date": "Wed, 11 Nov 2026 14:30:00 GMT",
+          "vary": "Access-Control-Request-Headers"
+        },
+        "bodyBytes": 0,
+        "bodyComplete": true,
+        "publicJson": null
+      },
+      "timedOut": false,
+      "deadlineBreached": false,
+      "readError": null
+    }
+  ],
+  "location": {
+    "requestResolution": "not-applicable",
+    "observedResponseHeaderPresent": false
+  },
+  "limits": [
+    "Selected operation and associated preflight only.",
+    "All policy predicates are K. All nine HTTP responses are reused N.",
+    "No browser enforcement, arbitrary supplied Location input or runtime parity.",
+    "No credentials, raw or base64 body bytes, or private causes."
+  ],
+  "newOriginalRuns": 0,
+  "newRuntimeTests": 0,
+  "wholeM038Accepted": false,
+  "wholeM0Accepted": false,
+  "wholeEpicAccepted": false
+}

@@ -1,0 +1,46 @@
+{
+  "classification": "K",
+  "auth": {
+    "managed": {
+      "context": "before application dispatch",
+      "unauthorizedStatus": 401,
+      "bodyBytes": 0,
+      "challenge": "Basic realm=\"Secure Area\""
+    },
+    "embedded": {
+      "requiredWhen": "password present and nonempty",
+      "defaultUsername": "opencode",
+      "unauthorizedStatus": 401,
+      "errorTag": "UnauthorizedError",
+      "message": "Authentication required",
+      "challenge": "Basic realm=\"Secure Area\""
+    },
+    "selection": {
+      "nonEmptyQueryFirst": "auth_token",
+      "fallback": "case-insensitive Basic followed by whitespace and Base64",
+      "separator": "first colon",
+      "invalid": "empty credentials",
+      "comparison": "exact username and password"
+    }
+  },
+  "cors": {
+    "missingOriginAllowed": true,
+    "prefixes": [
+      "http://localhost:",
+      "http://127.0.0.1:",
+      "oc://renderer"
+    ],
+    "exact": [
+      "tauri://localhost",
+      "http://tauri.localhost",
+      "https://tauri.localhost"
+    ],
+    "regex": "^https:\\/\\/([a-z0-9-]+\\.)*opencode\\.ai$",
+    "configuredOrigin": "exact membership",
+    "maxAge": 86400
+  },
+  "location": {
+    "requestResolution": "not-applicable",
+    "group": "ServerGroup"
+  }
+}

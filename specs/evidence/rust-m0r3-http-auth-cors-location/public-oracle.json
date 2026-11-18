@@ -1,0 +1,136 @@
+{
+  "task": "M0.38.r03",
+  "operation": {
+    "id": "server.info",
+    "method": "GET",
+    "path": "/api/info"
+  },
+  "observations": {
+    "HC.N01": {
+      "index": 0,
+      "method": "GET",
+      "authMode": "good",
+      "origin": null,
+      "status": 200,
+      "acao": null,
+      "vary": [
+        "Origin",
+        "Accept-Encoding"
+      ],
+      "bodyBytes": null
+    },
+    "HC.N02": {
+      "index": 1,
+      "method": "GET",
+      "authMode": "missing",
+      "origin": null,
+      "status": 401,
+      "acao": null,
+      "vary": [
+        "Origin"
+      ],
+      "bodyBytes": 0
+    },
+    "HC.N03": {
+      "index": 2,
+      "method": "GET",
+      "authMode": "wrong",
+      "origin": null,
+      "status": 401,
+      "acao": null,
+      "vary": [
+        "Origin"
+      ],
+      "bodyBytes": 0
+    },
+    "HC.N04": {
+      "index": 4,
+      "method": "GET",
+      "authMode": "good",
+      "origin": "https://serve-one.invalid",
+      "status": 200,
+      "acao": "https://serve-one.invalid",
+      "vary": [
+        "Origin",
+        "Accept-Encoding"
+      ],
+      "bodyBytes": null
+    },
+    "HC.N05": {
+      "index": 5,
+      "method": "OPTIONS",
+      "authMode": "good",
+      "origin": "https://serve-one.invalid",
+      "status": 204,
+      "acao": "https://serve-one.invalid",
+      "vary": [
+        "Access-Control-Request-Headers"
+      ],
+      "bodyBytes": 0
+    },
+    "HC.N06": {
+      "index": 6,
+      "method": "GET",
+      "authMode": "good",
+      "origin": "https://serve-two.invalid",
+      "status": 200,
+      "acao": "https://serve-two.invalid",
+      "vary": [
+        "Origin",
+        "Accept-Encoding"
+      ],
+      "bodyBytes": null
+    },
+    "HC.N07": {
+      "index": 7,
+      "method": "OPTIONS",
+      "authMode": "good",
+      "origin": "https://serve-two.invalid",
+      "status": 204,
+      "acao": "https://serve-two.invalid",
+      "vary": [
+        "Access-Control-Request-Headers"
+      ],
+      "bodyBytes": 0
+    },
+    "HC.N08": {
+      "index": 8,
+      "method": "GET",
+      "authMode": "good",
+      "origin": "https://serve-blocked.invalid",
+      "status": 200,
+      "acao": null,
+      "vary": [
+        "Accept-Encoding"
+      ],
+      "bodyBytes": null
+    },
+    "HC.N09": {
+      "index": 9,
+      "method": "OPTIONS",
+      "authMode": "good",
+      "origin": "https://serve-blocked.invalid",
+      "status": 204,
+      "acao": null,
+      "vary": [
+        "Access-Control-Request-Headers"
+      ],
+      "bodyBytes": 0
+    }
+  },
+  "challenge": "Basic realm=\"Secure Area\"",
+  "preflight": {
+    "requestedMethod": "GET",
+    "requestedHeaders": "authorization",
+    "allowHeaders": "authorization",
+    "allowMethods": [
+      "GET",
+      "HEAD",
+      "PUT",
+      "PATCH",
+      "POST",
+      "DELETE"
+    ],
+    "maxAge": "86400"
+  }
+}
