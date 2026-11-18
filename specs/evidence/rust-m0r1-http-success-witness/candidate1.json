@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "task": "story1-015",
+  "atomic_task": "M0.38.r01",
+  "oracle_version": "1.1",
+  "requirements": [
+    "HW01",
+    "HW02",
+    "HW03",
+    "HW04",
+    "HW05",
+    "HW06"
+  ],
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence_kind": "accepted_observation_reuse",
+  "operation": {
+    "id": "server.info",
+    "method": "GET",
+    "path": "/api/info"
+  },
+  "contract": {
+    "operation": {
+      "id": "server.info",
+      "method": "GET",
+      "path": "/api/info"
+    },
+    "request": {
+      "auth_mode": "good",
+      "origin": null,
+      "query": "absent",
+      "body": "absent-by-operation-and-accepted-fixture-contract",
+      "no_operation_input_defaults": true,
+      "auth_K_context": {
+        "scheme": "HTTP Basic",
+        "default_username": "opencode",
+        "transmitted_credentials_not_public": true
+      }
+    },
+    "response": {
+      "status": 200,
+      "body_complete": true,
+      "representation": "body.public_json",
+      "media_type": "application/json",
+      "vary_tokens": [
+        "Origin",
+        "Accept-Encoding"
+      ],
+      "absent_headers": [
+        "access-control-allow-origin",
+        "location",
+        "retry-after"
+      ],
+      "owned_fixture_identity": {
+        "owned_pid": 881973,
+        "announced_url": "http://127.0.0.1:40103",
+        "TMPDIR": "/tmp/mcp-list-g0r8_kgy/env/tmp",
+        "expected_tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+      }
+    },
+    "raw_body_independently_verified": false,
+    "source_fixture_version": "local",
+    "no_generic_HTTP_version_default_claimed": true
+  },
+  "observation": {
+    "id": "N01",
+    "classification": "N",
+    "operation": {
+      "id": "server.info",
+      "method": "GET",
+      "path": "/api/info"
+    },
+    "provenance": {
+      "authority_task": "M0.14",
+      "authority_brief_version": "1.0.4",
+      "workflow_attempt": null,
+      "capture_label": "m0r1-serve-v104-r1",
+      "qualification": {
+        "path": "specs/rust-m0r1-serve-qualification.json",
+        "sha256": "e45d6aa8e19947bf45f07ea078598571a1f97eddd059bdc6bdd914afd458f0bc",
+        "accepted": true
+      },
+      "manifest": {
+        "path": "specs/evidence/rust-m0r1-serve/manifest.json",
+        "sha256": "51985de6d27b7ee8bee6ab8db6e1a84d2610685ef5e41cd32f6fc28c44c9c795"
+      },
+      "archive_path": "specs/evidence/rust-m0r1-serve/public-observations.tar.gz",
+      "archive_sha256": "1908208bedaef03bb2d3d8d5b9a0393875871b49aa0c7625d7326d0d3c8e2a6d",
+      "member": "m0r1-serve-v104-r1/public-projections/observations/serve-public-evidence.json",
+      "member_sha256": "2d9f19e5304e26390d18b19a7b9038b1189360c064356de25299be8a7e77baf6",
+      "json_pointer": "/serve/operations/2/http/0",
+      "alias_pointer": "/serve/processes/0/http/0",
+      "alias_not_another_witness": true
+    },
+    "http": {
+      "auth_mode": "good",
+      "body": {
+        "private_bytes": 124,
+        "private_sha256": "1e5dbc7b76f830755669d2b946ec57c412f4cdeb1cb3d305d794c62bdb359153",
+        "public_json": {
+          "version": "local",
+          "pid": 881973,
+          "urls": [
+            "http://127.0.0.1:40103"
+          ],
+          "paths": {
+            "tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+          }
+        }
+      },
+      "body_base64": {
+        "private_bytes": 168,
+        "private_sha256": "3ddecf47280c7fe49f24bb86acafb8ae6552fb495477f5aeffe7f5039c1d1e54"
+      },
+      "body_bytes": 124,
+      "body_complete": true,
+      "completed_monotonic": 255142.866595681,
+      "deadline_breached": false,
+      "deadline_seconds": 10,
+      "elapsed_seconds": 0.07593208400066942,
+      "headers": {
+        "connection": "close",
+        "content-length": "124",
+        "content-type": "application/json",
+        "date": "Wed, 11 Nov 2026 14:29:50 GMT",
+        "vary": "Origin, Accept-Encoding"
+      },
+      "method": "GET",
+      "origin": null,
+      "preflight_requested_headers": null,
+      "preflight_requested_method": null,
+      "read_error": null,
+      "read_error_class": null,
+      "started_monotonic": 255142.790663597,
+      "status": 200,
+      "timed_out": false,
+      "url": "http://127.0.0.1:40103/api/info"
+    },
+    "owned_fixture_identity": {
+      "owned_pid": 881973,
+      "announced_url": "http://127.0.0.1:40103",
+      "TMPDIR": "/tmp/mcp-list-g0r8_kgy/env/tmp",
+      "expected_tmp": "/tmp/mcp-list-g0r8_kgy/env/tmp/opencode"
+    },
+    "parent_context": {
+      "name": "foreground",
+      "pid": 881973,
+      "exit": 130,
+      "reaped": true,
+      "cleanup_complete": true,
+      "cleanup_errors": [],
+      "timed_out": false,
+      "deadline_breached": false,
+      "actions": [
+        {
+          "action": "SIGINT",
+          "at_monotonic": 255142.901106305,
+          "result": "sent"
+        }
+      ]
+    },
+    "privacy": {
+      "credential_bytes_public": false,
+      "raw_body_independently_verified": false,
+      "raw_body_metadata_only": true
+    },
+    "new_execution": false
+  },
+  "source_anchors": [
+    {
+      "id": "K01",
+      "classification": "K",
+      "document_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "declared_baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob_oid": "1ccee77b0ad00b3ab8a1c850a95e7647d6cedb5d",
+      "sha256": "3f0a3318066cadfd2e0d43d5b93828a85f09c33fac9463ca6824e9dbdbf81fb7",
+      "fact": "Endpoint identity and flat response schema; no operation parameters or request payload."
+    },
+    {
+      "id": "K02",
+      "classification": "K",
+      "document_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "declared_baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob_oid": "15c6992d9163ca51f400d9f7c4d8790528850962",
+      "sha256": "c8f1815f5387a4c504fe01036851bd3bef6e47065bef058bfa005de0ac4125a2",
+      "fact": "Ready success returns version/pid/urls/paths.tmp; local identifies this source-development fixture, not a public input default."
+    },
+    {
+      "id": "K03",
+      "classification": "K",
+      "document_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "declared_baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob_oid": "e837cff1165362be72d04cdd14cfee039cb2d20b",
+      "sha256": "0ddc48c45b1e8fb188b1cfcfb3e115f85ec6bbf35d3831ad37c5f2b00fe76a76",
+      "fact": "Authentication applies to this operation; no Location input or resolution is required."
+    },
+    {
+      "id": "K04",
+      "classification": "K",
+      "document_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "declared_baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob_oid": "87a8c3912048bcfb6227fc0e8ecb0f3df1686afa",
+      "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+      "fact": "Ready info routing is distinct from startup health responses."
+    },
+    {
+      "id": "K05",
+      "classification": "K",
+      "document_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "declared_baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob_oid": "7124c72b5181b8123e12e06dfb963dc3cdbf9577",
+      "sha256": "91bc229970b2ddf688f2aa5b3e582229b8ac600a5232af1d8d4e4171a3757ab2",
+      "fact": "Source-development launch context supplies local version."
+    },
+    {
+      "id": "K06",
+      "classification": "K",
+      "document_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "declared_baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob_oid": "e6647fbd784edb6a3e9daff5429fabf7279c19d8",
+      "sha256": "278c66df3831c169756805391dca8fb6a2dc83b741ed58956d6cd353ee6ab3ef",
+      "fact": "HTTP Basic/default username opencode is source contract, not recovered transmitted credential bytes."
+    },
+    {
+      "id": "K07",
+      "classification": "K",
+      "document_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "declared_baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob_oid": "b4255f0276977420c9d805fc3f82c2f73540c7c8",
+      "sha256": "c84f217a02bd2d2a839673308f9e268a2a68a1ac9f8c47c9c9e52f7f666e1486",
+      "fact": "Global authorization applies despite operation OpenAPI security metadata."
+    },
+    {
+      "id": "K08",
+      "classification": "K",
+      "document_commit": "e2015c50a85436a992c0997bcd9259e6dd344692",
+      "declared_baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "git_blob_oid": "f3c9a0655092a80ce21d805316ba37456f9384e6",
+      "sha256": "b11020af1ca02f57d4563c6e18fdddbe07d8a7fbba122bbf863360d0616d517a",
+      "fact": "Accepted HTTP declaration inventory binds the selected method/path/operation ID."
+    }
+  ],
+  "new_Original_runs": 0,
+  "new_runtime_tests": 0,
+  "reused_runtime_witnesses": 1,
+  "Original_modules_imported": false,
+  "native_parity": false,
+  "whole_M038_accepted": false,
+  "whole_M0_accepted": false,
+  "whole_epic_accepted": false,
+  "limits": [
+    "Exactly one successful operation witness; error/CORS/Location variations remain for r02/r03.",
+    "Global operation reconciliation remains r04; no all-route execution claim.",
+    "Private body and credential bytes are not independently validated.",
+    "Dynamic Date/PID/port/path/byte counts describe this retained observation, not future constants."
+  ]
+}

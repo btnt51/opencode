@@ -1,0 +1,1023 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a"
+  },
+  "sources": [
+    {
+      "path": "packages/protocol/openapi.json",
+      "blob": "7ca75e0ec9bc8994bf0d8e74d4b684739f63923e"
+    },
+    {
+      "path": "V2_HTTP_API_AUDIT.md",
+      "blob": "ab850f81f397e1e8be15dd0162b01fc2c3d4803c"
+    }
+  ],
+  "summary": {
+    "openapi_operations": 136,
+    "openapi_paths": 113,
+    "audit_declared_endpoints": 139,
+    "audit_rows": 140,
+    "audit_route_rows": 136,
+    "audit_non_route_rows": 4,
+    "matched": 134,
+    "openapi_only": 2,
+    "audit_only": 2
+  },
+  "matched": [
+    {
+      "method": "DELETE",
+      "path": "/api/credential/{credentialID}",
+      "operation_id": "credential.remove",
+      "audit_label": "043",
+      "decision": "Change"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/debug/location",
+      "operation_id": "debug.location.evict",
+      "audit_label": "142",
+      "decision": "Keep"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/experimental/mcp/{server}",
+      "operation_id": "experimental.mcp.remove",
+      "audit_label": "038",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/experimental/persistent-pty/{ptyID}",
+      "operation_id": "server.experimental.persistentPty.remove",
+      "audit_label": "128",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/experimental/session/{sessionID}/instructions/entries/{key}",
+      "operation_id": "experimental.session.instructions.entry.remove",
+      "audit_label": "079",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/integration/{integrationID}/connect/command/{attemptID}",
+      "operation_id": "integration.command.cancel",
+      "audit_label": "035",
+      "decision": "Keep"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/integration/{integrationID}/connect/oauth/{attemptID}",
+      "operation_id": "integration.oauth.cancel",
+      "audit_label": "031",
+      "decision": "Keep"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/permission/saved/{id}",
+      "operation_id": "permission.saved.remove",
+      "audit_label": "096",
+      "decision": "Keep"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/pty/{ptyID}",
+      "operation_id": "pty.remove",
+      "audit_label": "118",
+      "decision": "Keep"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/session/{sessionID}",
+      "operation_id": "session.remove",
+      "audit_label": "052",
+      "decision": "Keep"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/session/{sessionID}/form/{formID}",
+      "operation_id": "session.form.cancel",
+      "audit_label": "093",
+      "decision": "Change"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/session/{sessionID}/inbox/{inboxID}",
+      "operation_id": "session.inbox.cancel",
+      "audit_label": "084",
+      "decision": "Change"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/session/{sessionID}/revert",
+      "operation_id": "session.revert.clear",
+      "audit_label": "073",
+      "decision": "Change"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/shell/{id}",
+      "operation_id": "shell.remove",
+      "audit_label": "135",
+      "decision": "Change"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/worktree",
+      "operation_id": "worktree.remove",
+      "audit_label": "107",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent",
+      "operation_id": "agent.list",
+      "audit_label": "008",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/agent/{agentID}",
+      "operation_id": "agent.get",
+      "audit_label": "009",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/command",
+      "operation_id": "command.list",
+      "audit_label": "018",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/config",
+      "operation_id": "config.get",
+      "audit_label": "021",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/config/shell",
+      "operation_id": "config.shells",
+      "audit_label": "024",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/debug/location",
+      "operation_id": "debug.location.list",
+      "audit_label": "141",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/event",
+      "operation_id": "event.subscribe",
+      "audit_label": "140",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/migration/v1",
+      "operation_id": "experimental.migration.v1.status",
+      "audit_label": "143",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/persistent-pty/{ptyID}",
+      "operation_id": "server.experimental.persistentPty.get",
+      "audit_label": "126",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/persistent-pty/{ptyID}/connect",
+      "operation_id": "persistentPty.connect",
+      "audit_label": "131",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/persistent-pty/{ptyID}/snapshot",
+      "operation_id": "server.experimental.persistentPty.snapshot",
+      "audit_label": "129",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/stats",
+      "operation_id": "experimental.session.stats",
+      "audit_label": "049",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/export",
+      "operation_id": "experimental.session.export",
+      "audit_label": "071",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/instructions/entries",
+      "operation_id": "experimental.session.instructions.entry.list",
+      "audit_label": "077",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/log",
+      "operation_id": "session.log",
+      "audit_label": "080",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/terminal",
+      "operation_id": "server.experimental.persistentPty.list",
+      "audit_label": "122",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/experimental/session/{sessionID}/terminal/read",
+      "operation_id": "server.experimental.persistentPty.read",
+      "audit_label": "121",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/form",
+      "operation_id": "form.list",
+      "audit_label": "087",
+      "decision": "Change"
+    },
+    {
+      "method": "GET",
+      "path": "/api/fs/find",
+      "operation_id": "fs.find",
+      "audit_label": "104",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/fs/list",
+      "operation_id": "fs.list",
+      "audit_label": "103",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/fs/read/*",
+      "operation_id": "fs.read",
+      "audit_label": "102",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/info",
+      "operation_id": "server.info",
+      "audit_label": "001–002",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/integration",
+      "operation_id": "integration.list",
+      "audit_label": "025",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/integration/{integrationID}",
+      "operation_id": "integration.get",
+      "audit_label": "026",
+      "decision": "Change"
+    },
+    {
+      "method": "GET",
+      "path": "/api/integration/{integrationID}/connect/command/{attemptID}",
+      "operation_id": "integration.command.status",
+      "audit_label": "034",
+      "decision": "Change"
+    },
+    {
+      "method": "GET",
+      "path": "/api/integration/{integrationID}/connect/oauth/{attemptID}",
+      "operation_id": "integration.oauth.status",
+      "audit_label": "030",
+      "decision": "Change"
+    },
+    {
+      "method": "GET",
+      "path": "/api/location",
+      "operation_id": "location.get",
+      "audit_label": "003",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mcp",
+      "operation_id": "mcp.list",
+      "audit_label": "036",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mcp/resource",
+      "operation_id": "mcp.resource.catalog",
+      "audit_label": "041",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/model",
+      "operation_id": "model.list",
+      "audit_label": "014",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/model/default",
+      "operation_id": "model.default",
+      "audit_label": "015",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/permission/request",
+      "operation_id": "permission.request.list",
+      "audit_label": "094",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/permission/saved",
+      "operation_id": "permission.saved.list",
+      "audit_label": "095",
+      "decision": "Change"
+    },
+    {
+      "method": "GET",
+      "path": "/api/plugin",
+      "operation_id": "plugin.list",
+      "audit_label": "010",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/project",
+      "operation_id": "project.list",
+      "audit_label": "004",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider",
+      "operation_id": "provider.list",
+      "audit_label": "016",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/provider/{providerID}",
+      "operation_id": "provider.get",
+      "audit_label": "017",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/pty",
+      "operation_id": "pty.list",
+      "audit_label": "114",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/pty/{ptyID}",
+      "operation_id": "pty.get",
+      "audit_label": "116",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/pty/{ptyID}/connect",
+      "operation_id": "pty.connect",
+      "audit_label": "120",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reference",
+      "operation_id": "reference.list",
+      "audit_label": "020",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session",
+      "operation_id": "session.list",
+      "audit_label": "047",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/active",
+      "operation_id": "session.active",
+      "audit_label": "050",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/{sessionID}",
+      "operation_id": "session.get",
+      "audit_label": "051",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/{sessionID}/context",
+      "operation_id": "session.context",
+      "audit_label": "075",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/{sessionID}/diff",
+      "operation_id": "session.diff",
+      "audit_label": "076",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/{sessionID}/form",
+      "operation_id": "session.form.list",
+      "audit_label": "088",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/{sessionID}/form/{formID}",
+      "operation_id": "session.form.get",
+      "audit_label": "090",
+      "decision": "Change"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/{sessionID}/inbox",
+      "operation_id": "session.inbox.list",
+      "audit_label": "083",
+      "decision": "Change"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/{sessionID}/message",
+      "operation_id": "session.message.list",
+      "audit_label": "082",
+      "decision": "Change"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/{sessionID}/message/{messageID}",
+      "operation_id": "session.message.get",
+      "audit_label": "081",
+      "decision": "Change"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/{sessionID}/permission",
+      "operation_id": "session.permission.list",
+      "audit_label": "098",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/session/{sessionID}/permission/{requestID}",
+      "operation_id": "session.permission.get",
+      "audit_label": "099",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/shell",
+      "operation_id": "shell.list",
+      "audit_label": "132",
+      "decision": "Change"
+    },
+    {
+      "method": "GET",
+      "path": "/api/shell/{id}",
+      "operation_id": "shell.get",
+      "audit_label": "134",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/shell/{id}/output",
+      "operation_id": "shell.output",
+      "audit_label": "137",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/skill",
+      "operation_id": "skill.list",
+      "audit_label": "019",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vcs",
+      "operation_id": "vcs.get",
+      "audit_label": "109",
+      "decision": "Change"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vcs/base",
+      "operation_id": "vcs.base",
+      "audit_label": "110",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vcs/branch",
+      "operation_id": "vcs.branch.list",
+      "audit_label": "112",
+      "decision": "Change"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vcs/diff",
+      "operation_id": "vcs.diff",
+      "audit_label": "113",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/vcs/status",
+      "operation_id": "vcs.status",
+      "audit_label": "111",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/websearch/provider",
+      "operation_id": "websearch.providers",
+      "audit_label": "045",
+      "decision": "Keep"
+    },
+    {
+      "method": "GET",
+      "path": "/api/worktree",
+      "operation_id": "worktree.list",
+      "audit_label": "105",
+      "decision": "Keep"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/credential/{credentialID}",
+      "operation_id": "credential.update",
+      "audit_label": "042",
+      "decision": "Change"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/experimental/config",
+      "operation_id": "experimental.config.update",
+      "audit_label": "024a",
+      "decision": "Change"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/project/{projectID}",
+      "operation_id": "project.update",
+      "audit_label": "005",
+      "decision": "Keep"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/session/{sessionID}",
+      "operation_id": "session.update",
+      "audit_label": "056",
+      "decision": "Change"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/session/{sessionID}/inbox/{inboxID}",
+      "operation_id": "session.inbox.update",
+      "audit_label": "085",
+      "decision": "Change"
+    },
+    {
+      "method": "POST",
+      "path": "/api/credential/{credentialID}/activate",
+      "operation_id": "credential.activate",
+      "audit_label": "044",
+      "decision": "Change"
+    },
+    {
+      "method": "POST",
+      "path": "/api/experimental/generate",
+      "operation_id": "experimental.generate.text",
+      "audit_label": "138",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/experimental/integration/wellknown",
+      "operation_id": "experimental.integration.wellknown.add",
+      "audit_label": "027",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/experimental/mcp/{server}/connect",
+      "operation_id": "experimental.mcp.connect",
+      "audit_label": "039",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/experimental/mcp/{server}/disconnect",
+      "operation_id": "experimental.mcp.disconnect",
+      "audit_label": "040",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/experimental/persistent-pty/handoff",
+      "operation_id": "server.experimental.persistentPty.handoff",
+      "audit_label": "125",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/experimental/persistent-pty/shutdown",
+      "operation_id": "server.experimental.persistentPty.shutdown",
+      "audit_label": "124",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/experimental/persistent-pty/{ptyID}/connect-token",
+      "operation_id": "server.experimental.persistentPty.connectToken",
+      "audit_label": "130",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/experimental/session/import",
+      "operation_id": "experimental.session.import",
+      "audit_label": "070",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/experimental/session/{sessionID}/skill",
+      "operation_id": "experimental.session.skill",
+      "audit_label": "061",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/experimental/session/{sessionID}/terminal",
+      "operation_id": "server.experimental.persistentPty.create",
+      "audit_label": "123",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/experimental/session/{sessionID}/wait",
+      "operation_id": "experimental.session.wait",
+      "audit_label": "065",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/command",
+      "operation_id": "integration.command.connect",
+      "audit_label": "033",
+      "decision": "Change"
+    },
+    {
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/key",
+      "operation_id": "integration.connect.key",
+      "audit_label": "028",
+      "decision": "Change"
+    },
+    {
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/oauth",
+      "operation_id": "integration.oauth.connect",
+      "audit_label": "029",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/integration/{integrationID}/connect/oauth/{attemptID}/complete",
+      "operation_id": "integration.oauth.complete",
+      "audit_label": "032",
+      "decision": "Change"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plugin/check",
+      "operation_id": "plugin.check",
+      "audit_label": "012",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/plugin/update",
+      "operation_id": "plugin.update",
+      "audit_label": "013",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/pty",
+      "operation_id": "pty.create",
+      "audit_label": "115",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/pty/{ptyID}/connect-token",
+      "operation_id": "pty.connect.token",
+      "audit_label": "119",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/rpc/{rpcID}/{method}",
+      "operation_id": "rpc.call",
+      "audit_label": "139",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session",
+      "operation_id": "session.create",
+      "audit_label": "048",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/agent",
+      "operation_id": "session.switchAgent",
+      "audit_label": "054",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/background",
+      "operation_id": "session.background",
+      "audit_label": "058",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/command",
+      "operation_id": "session.command",
+      "audit_label": "060",
+      "decision": "Change"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/compact",
+      "operation_id": "session.compact",
+      "audit_label": "064",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/fork",
+      "operation_id": "session.fork",
+      "audit_label": "053",
+      "decision": "Change"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/form",
+      "operation_id": "session.form.create",
+      "audit_label": "089",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/form/{formID}/reply",
+      "operation_id": "session.form.reply",
+      "audit_label": "092",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/generate",
+      "operation_id": "session.generate",
+      "audit_label": "066",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/interrupt",
+      "operation_id": "session.interrupt",
+      "audit_label": "067",
+      "decision": "Change"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/model",
+      "operation_id": "session.switchModel",
+      "audit_label": "055",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/move",
+      "operation_id": "session.move",
+      "audit_label": "057",
+      "decision": "Change"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/permission",
+      "operation_id": "session.permission.create",
+      "audit_label": "097",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/permission/{requestID}/reply",
+      "operation_id": "session.permission.reply",
+      "audit_label": "100",
+      "decision": "Change"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/prompt",
+      "operation_id": "session.prompt",
+      "audit_label": "059",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/revert/commit",
+      "operation_id": "session.revert.commit",
+      "audit_label": "074",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/revert/stage",
+      "operation_id": "session.revert.stage",
+      "audit_label": "072",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/shell",
+      "operation_id": "session.shell",
+      "audit_label": "063",
+      "decision": "Change"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/synthetic",
+      "operation_id": "session.synthetic",
+      "audit_label": "062",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/session/{sessionID}/view",
+      "operation_id": "session.view",
+      "audit_label": "069",
+      "decision": "Change"
+    },
+    {
+      "method": "POST",
+      "path": "/api/shell",
+      "operation_id": "shell.create",
+      "audit_label": "133",
+      "decision": "Change"
+    },
+    {
+      "method": "POST",
+      "path": "/api/websearch",
+      "operation_id": "websearch.query",
+      "audit_label": "046",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/worktree",
+      "operation_id": "worktree.create",
+      "audit_label": "106",
+      "decision": "Keep"
+    },
+    {
+      "method": "POST",
+      "path": "/api/worktree/refresh",
+      "operation_id": "worktree.refresh",
+      "audit_label": "108",
+      "decision": "Keep"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/experimental/mcp/{server}",
+      "operation_id": "experimental.mcp.add",
+      "audit_label": "037",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/experimental/persistent-pty/{ptyID}",
+      "operation_id": "server.experimental.persistentPty.update",
+      "audit_label": "127",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/experimental/session/{sessionID}/instructions/entries/{key}",
+      "operation_id": "experimental.session.instructions.entry.put",
+      "audit_label": "078",
+      "decision": "Experimental-only"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/pty/{ptyID}",
+      "operation_id": "pty.update",
+      "audit_label": "117",
+      "decision": "Keep"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/session/{sessionID}/environment",
+      "operation_id": "session.environment",
+      "audit_label": "068",
+      "decision": "Keep"
+    }
+  ],
+  "openapi_only": [
+    {
+      "method": "POST",
+      "path": "/api/experimental/fs/write",
+      "operation_id": "experimental.fs.write"
+    },
+    {
+      "method": "POST",
+      "path": "/api/location/reload",
+      "operation_id": "location.reload"
+    }
+  ],
+  "audit_only": [
+    {
+      "method": "GET",
+      "path": "/api/config/preferences",
+      "operation_id": "config.preferences",
+      "audit_label": "022",
+      "decision": "Remove"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/config/preferences",
+      "operation_id": "config.updatePreferences",
+      "audit_label": "023",
+      "decision": "Remove"
+    }
+  ],
+  "audit_non_routes": [
+    {
+      "audit_label": "086",
+      "decision": "Remove",
+      "notes": "Replaced by `session.inbox.update`."
+    },
+    {
+      "audit_label": "091",
+      "decision": "Remove",
+      "notes": "State is included by `session.form.get`."
+    },
+    {
+      "audit_label": "101",
+      "decision": "Remove",
+      "notes": "Permission rules are updated through `session.update`."
+    },
+    {
+      "audit_label": "136",
+      "decision": "Remove",
+      "notes": "Timeout mutation remains an internal Core shell operation."
+    }
+  ],
+  "limitations": [
+    "Reconciles only the pinned declared OpenAPI snapshot and audit checklist; audit labels and ranges are not operation counts.",
+    "Does not establish the assembled server route surface or live HTTP behavior.",
+    "Does not establish current consumer usage or Rust implementation parity.",
+    "Full M0 remains open; this reconciliation is one baseline deliverable."
+  ]
+}

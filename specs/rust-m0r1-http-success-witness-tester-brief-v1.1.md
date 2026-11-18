@@ -1,0 +1,14 @@
+# Public tester brief v1.1 — M0.38.r01 / story1-015
+
+Read-only public-evidence QA, HW01–HW06; plan first. No new Original/server/runtime calls or tests required. Coordinator supplies public oracle, selected accepted observation/provenance and expected owned PID/URL/tmp. Read only supplied public artifacts/access manifest; no production/introspection/private capture/other fixture source/implementation reports.
+
+- HW01: Operation exactlyserver.info GET /api/info, reference only.
+- HW02: Public request auth_mode good, GET, queryless URL, Origin absent. No credential bytes/password/transmitted username supplied or required. Basic/default username opencode is separately supplied K context, not independently recovered from N. No operation params/payload/defaults required.
+- HW03: Response200 flat JSON version string/pid nonnegative integer/urls string-array/paths.tmp string. Selected source fixture version local, positive PID881973 matching suppliedownedidentity, announcedloopbackURL http://127.0.0.1:40103 membership and ownedtmp /tmp/mcp-list-g0r8_kgy/env/tmp/opencode. Values are observed fixture metadata, not future constants. Compare JSON structurally, not property order.
+- HW04: application/json; absent allow-origin/Location/retry-after; Vary tokens Origin and Accept-Encoding case-insensitive/unordered. HTTP header normalization is wire semantics, not a prose keyword heuristic. Date/port/PID/path/bodylength/connection headers observation metadata.
+- HW05: Retained body.public_json plus accepted body_complete true, no timeout/readerror/deadline breach. Private rawbody/base64 hashes/lengths metadata only: do not reconstruct bytes/hash reserialized JSON as original or claim raw-body verification. This is validation of accepted evidence, no new HTTP test.
+- HW06: Report source/evidence documentary checks separately from newruntime0. Inherited workflow_attempt null, capture r1 not attempt1. Keep broader acceptance false and remaining scopes explicit.
+
+Malformed JSON/incomplete body/wrong types/PID/URL/tmp or missing evidence fail corresponding requirements. Startup503, invalidcredentials, Origin/Location variations/provider/restart outside selectedsuccess. Source-only expectedtests are not N; accepted capture has traceable authority/member/pointer. No new test files merely to restate old assertions.
+
+Use short standard-library JSON/tar/hash/read checks from authorized non-root directory. No writes/helperframework/app imports/commands/network. All unordered collections normalized consistently bothsides, uniqueness separately; scope prose manual. Follow actual manifest entries/Refs/pointers; roles descriptive, no guessed filenames/ownqualification/extra enums. Hash-only bytes never decoded. Only explicitly allowed archive member/pointer may be decoded if supplied. First failure stops without self-retry. Return HW01–06, actual hashes/case count/limits. No strict source isolation claim.

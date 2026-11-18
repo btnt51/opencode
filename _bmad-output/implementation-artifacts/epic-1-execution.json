@@ -244,14 +244,16 @@
       "title": "Freeze supported OS/architecture/runtime tuple list from release support.",
       "status": "accepted",
       "qualification": "specs/rust-m0r1-platform-support-qualification.json",
-      "accepted_attempt": 4
+      "accepted_attempt": 4,
+      "commit": "0b05a4c0cf5a59c438cb4e5bcbe1657a1b25e558"
     },
     {
       "id": "1-015",
       "legacy_task_id": "M0.38.r01",
       "title": "One HTTP operation \u00d7 successful request/result and defaults.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r1-http-success-witness-qualification.json",
+      "accepted_attempt": 4
     },
     {
       "id": "1-016",
@@ -1367,23 +1369,34 @@
       "qualification": null
     }
   ],
-  "completed": 14,
+  "completed": 15,
   "total": 174,
   "current_story": null,
   "constraints": "14attempts per inherited logical task; one atomic outcome at a time; dependencies not bypassed; unavailable mandatory proof is not acceptance.",
-  "updated_at": "2026-11-18T07:53:54.415334+00:00",
+  "updated_at": "2026-11-18T08:19:45.840191+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "\u0427\u0442\u043e \u043d\u0443\u0436\u043d\u043e \u0442\u043e \u0438 \u0434\u0435\u043b\u0430\u0439",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
-  "next_atomic": "M0.38.r01",
-  "next_atomic_reason": "Configured platform declaration accepted; characterize selected HTTP success using accepted serve observation.",
+  "next_atomic": "M0.49.r01",
+  "next_atomic_reason": "Selected HTTP success accepted; inventory supported source-schema revisions before anonymized fixtures.",
   "current_atomic": null,
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
     "accepted_attempt": 2,
     "commit": "318359739375bbf15b4e1f533231d4a31000b7f7"
+  },
+  "M038_operation_selection": {
+    "operation_id": "server.info",
+    "method": "GET",
+    "path": "/api/info",
+    "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "selected_in_story": "1-015",
+    "required_followups": [
+      "M0.38.r02",
+      "M0.38.r03"
+    ]
   }
 }

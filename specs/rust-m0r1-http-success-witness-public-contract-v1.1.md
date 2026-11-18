@@ -1,0 +1,19 @@
+# Public HTTP success oracle v1.1
+
+Task story1-015/atomic_task M0.38.r01/oracle_version1.1; HW01–06. Operation `{id:server.info,method:GET,path:/api/info}` at baseline3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a. Reference evidence for one operation, not Rust parity or global HTTP closure. Selection remains fixed for r02/r03.
+
+Authenticated no-query/no-body/no-Origin/no-Location success case. Endpoint declares no operation params or request payload; no operation-level defaulted inputs. Basic/default username opencode is K source context. N request records auth_mode good, not transmitted username/secret/Authorization bytes. No credential is supplied or required.
+
+Expected source fixture response200, body_complete true, no timeout/read_error/deadline breach. body.public_json flat object: version local; pid positive integer881973 matching owned process; urls string-array including announced http://127.0.0.1:40103; paths object tmp string /tmp/mcp-list-g0r8_kgy/env/tmp/opencode. These are retained observation values, not future fixed constants. JSON property order irrelevant. Source-development local version identifies fixture context, not a generic HTTP input default.
+
+Headers application/json; Vary Origin and Accept-Encoding unordered/case-insensitive; no access-control-allow-origin, Location or retry-after for the selected no-Origin request. Date, port, PID, paths, connection/content-length are observation metadata. Authentication applies despite OpenAPI security[]; no Location resolution required for this group. Errors/auth-negative/CORS/Location variations belong later same-operation stories.
+
+Accepted provenance: authority_task M0.14, authority_brief_version1.0.4, capture_label m0r1-serve-v104-r1, workflow_attempt null. Archive specs/evidence/rust-m0r1-serve/public-observations.tar.gz SHA1908208bedaef03bb2d3d8d5b9a0393875871b49aa0c7625d7326d0d3c8e2a6d. Approved member m0r1-serve-v104-r1/public-projections/observations/serve-public-evidence.json SHA2d9f19e5304e26390d18b19a7b9038b1189360c064356de25299be8a7e77baf6, pointer /serve/operations/2/http/0. Alias /serve/processes/0/http/0 is the same witness, not another execution. Foreground parent PID and accepted authority URL substantiate owned identity.
+
+Raw body/base64 are private. Body124-byte length and retained SHA are provenance metadata only; do not reconstruct bytes or hash reserialized JSON as the original wire body. Validate retained public JSON and accepted completeness markers. No newly executed HTTP test or Original run, no raw-body independent verification.
+
+Expected/publication data contain operation, baseline, K source contract, N observation/provenance, fixture identity, limits and nonpromotion flags. Fields for request query absence and operation params/body absence are distinct. Preserve source versus observed facts; capture r1 is not a workflow attempt number. Independently source/evidence-review expected before publication. Source mapping uses opaque approved IDs; no production code inspection for public QA.
+
+Access manifest explicitly lists public decode/hashOnly paths and formats plus candidate/expected Refs `{path,sha256,pointer}`; empty pointer whole document. An optional approved_archive record grants decoding only its exact member and selected pointer, after archive/member byte hashes match. No other archive member or fixture source may be read. Historical source paths are metadata, not read permission. role is descriptive; use actual exact paths/pointers, never guessed labels/own qualification. Unordered collections compared consistently both sides; scope prose manually reviewed. No extra closed-schema constraints.
+
+No new test/helper files or runtime commands are required; read-only standard-library JSON/tar/hash utilities from authorized non-root directory. Report HW01–06, actual archive/member/input hashes, reused witness count1/new executions0, limits and actual mismatches. First failure stops without self-retry.
