@@ -1,0 +1,101 @@
+{
+  "case_id": "historical:20260707010146_durable_session_inbox",
+  "cleanup": {
+    "terminal": "not-started"
+  },
+  "cli": [
+    {
+      "argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+        "service",
+        "status"
+      ],
+      "elapsed_seconds": 4.80198728304822,
+      "exit": 0,
+      "label": "preflight",
+      "stderr": "",
+      "stdout": "stopped\n",
+      "terminal": "completed"
+    },
+    {
+      "argv": [
+        "/home/btnt51/.bun/bin/bun",
+        "--no-env-file",
+        "--preload",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+        "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+        "--version"
+      ],
+      "elapsed_seconds": 3.643279930925928,
+      "exit": 0,
+      "label": "version",
+      "stderr": "",
+      "stdout": "opencode vlocal\n",
+      "terminal": "completed"
+    }
+  ],
+  "elapsed_seconds": 15.865744073991664,
+  "finished_utc": "2026-11-18T13:27:24.179018+00:00",
+  "fixture_id": "fixture-spec:historical:20260707010146_durable_session_inbox",
+  "foreground_rejection": {
+    "argv": [
+      "/home/btnt51/.bun/bin/bun",
+      "--no-env-file",
+      "--preload",
+      "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+      "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+      "serve",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "0"
+    ],
+    "elapsed_seconds": 7.348267073044553,
+    "exit": 1,
+    "logical_error_label": "SQLite duplicate column name: created",
+    "matched_diagnostic": "SQLiteError: duplicate column name: created",
+    "no_healthy_service": true,
+    "no_success_export": true,
+    "process_pid": 2031634,
+    "reaped": true,
+    "stderr": "SQLiteError: duplicate column name: created\n    at prepare (native)\n    at [prepareOwned] (bun:sqlite:330:37)\n    at query (bun:sqlite:347:31)\n    at <anonymous> (/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core/src/database/sqlite.bun.ts:29:34)\n    at runLoop (/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/internal/effect.js:462:98)\n    at evaluate (/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/internal/effect.js:422:23)\n    at <anonymous> (/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/internal/effect.js:781:15)\n    at processTicksAndRejections (native)\n    at ServerProcess.start (/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/server-process.ts:87:29)\n    at ServerProcess.start (definition) (/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/server/src/process.ts:45:29)\n",
+    "stdout": "",
+    "terminal": "completed"
+  },
+  "http": {},
+  "manifest_sha256": "ae41e010236a72a25de420e766aec3aafac215d805fff8122effddc815ce5db7",
+  "master_sha256_after": "7e599e10e84dd357f268254e6a50e4474bd30255468b61f9523442f535a3539e",
+  "master_sha256_before": "7e599e10e84dd357f268254e6a50e4474bd30255468b61f9523442f535a3539e",
+  "owned_port": 39475,
+  "path": "/home/btnt51/ai/opencode/rust/e2e/tests/source-schema-fixtures/runs/readback-20261118T132708.312926Z/result.json",
+  "preflight": {
+    "argv": [
+      "/home/btnt51/.bun/bin/bun",
+      "--no-env-file",
+      "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts",
+      "service",
+      "status"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout": "stopped\n"
+  },
+  "started_monotonic": 856180.868753976,
+  "started_utc": "2026-11-18T13:27:08.313293+00:00",
+  "supplement_sha256": "e96eb0a36362de74747e86eeeeb8e403557c730e749bab29eb2e5f1757cf12c7",
+  "terminal": "passed",
+  "test_command": "python3 -m unittest discover -s tests/source-schema-fixtures -p test_readback.py",
+  "workcopy_inputs": [
+    {
+      "name": "bunfig.toml",
+      "sha256": "a2d7f9a1a4cf00535c67be545ba87351ba98fc50c122a058aba2d021749331ca"
+    },
+    {
+      "name": "tsconfig.json",
+      "sha256": "9d9f145c6fc36c3c470760f2456e05fc25728718e8a8416bc0bf82554da05f92"
+    }
+  ],
+  "workcopy_sha256_before": "7e599e10e84dd357f268254e6a50e4474bd30255468b61f9523442f535a3539e"
+}

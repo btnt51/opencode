@@ -1,0 +1,116 @@
+{
+  "task": "M0.49.r01",
+  "story": "1-016",
+  "status": "accepted",
+  "accepted_attempt": 27,
+  "accepted_at": "2026-11-18T13:46:26.398340+00:00",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "budget": {
+    "id": "M0.49.r01",
+    "limit": 28,
+    "attempts_used": 27,
+    "approval": {
+      "path": "specs/evidence/rust-m0r1-source-schema-fixtures/budget-increase28.json",
+      "sha256": "1e8ad460f5e53ba5f31aebb044c40397b18a219d3bc94326af01bb3f9ea19805"
+    },
+    "prior_history_preserved": true
+  },
+  "corpus": {
+    "path": "specs/evidence/rust-m0r1-source-schema-fixtures/readback27-corpus.json",
+    "sha256": "faf02842590f775f2fd136cbea85eb186b0cccb629003804af23d0832c248f29"
+  },
+  "reference": {
+    "path": "specs/rust-m0r1-source-schema-fixtures-reference.md",
+    "sha256": "1e0b6350fd7dda9d2852e59046232051819478d6bfd512786a08a55cae4b6567"
+  },
+  "selection": {
+    "typed_schema_states": 118,
+    "empty_initial_state_fixture": false,
+    "supported_fixture_cases": 117
+  },
+  "structural": {
+    "ddl_only_runs": 351,
+    "structural_ddl_receipt": {
+      "path": "specs/evidence/rust-m0r1-source-schema-fixtures/phase-a/structural-validation-attempt7-terminal.json",
+      "sha256": "02e31991d94aa4ca8fa3248a66053d2e855ec3ee2a875f2df7b377e57a19b1f9"
+    },
+    "structural_master_receipt": {
+      "path": "rust/e2e/tests/source-schema-fixtures/structural-results.json",
+      "sha256": "c060f12c8a5875a0c11dd75aebe081f288df44b160213fa7898ccf4a8019ba8c"
+    },
+    "populated_master_rows": 4207,
+    "master_integrity_failures": 0,
+    "master_foreign_key_failures": 0,
+    "all_master_hashes_unchanged": true
+  },
+  "runtime": {
+    "attempt": 27,
+    "remaining_run": {
+      "cwd": "/home/btnt51/ai/opencode/rust/e2e",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/source-schema-fixtures",
+        "-p",
+        "test_readback.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5121.232,
+      "unittest_count": 1,
+      "cases": 111,
+      "positive_readbacks": 96,
+      "expected_rejections": 15
+    },
+    "retained_observations": {
+      "cases": 6,
+      "positive_readbacks": 5,
+      "expected_rejections": 1,
+      "earlier_diagnostic_receipt": {
+        "path": "specs/evidence/rust-m0r1-source-schema-fixtures/failure26.json",
+        "sha256": "5a2daae2386065036d06c87017675f151bed69af387b21f7d3257c8adcc55e56"
+      }
+    },
+    "totals": {
+      "positive_readback": 101,
+      "expected_rejection": 16
+    },
+    "by_lineage": {
+      "bridge": {
+        "positive_readback": 10
+      },
+      "current": {
+        "positive_readback": 48
+      },
+      "historical": {
+        "positive_readback": 41,
+        "expected_rejection": 16
+      },
+      "next": {
+        "positive_readback": 2
+      }
+    },
+    "cleanup_failures": 0,
+    "runtime_plan": {
+      "path": "rust/e2e/tests/source-schema-fixtures/runtime-plan.json",
+      "sha256": "595171c0b8da51cc877e0fd7130990c84f62ce1d0429019eab891d2035c1b86c"
+    }
+  },
+  "verification": {
+    "independent_case_reconciliation": "PASS",
+    "final_review": "CLEAR SF01–SF06; 241 corpus bindings",
+    "canonical": {
+      "path": "specs/evidence/rust-m0r1-source-schema-fixtures/canonical-check27.json",
+      "sha256": "380591bf7b5486a9b101846f89933fe81fe039442cc131be5481031fe672e91a"
+    },
+    "canonical_exit_code": 0,
+    "format_exit_code": 0,
+    "structural_phase_ddl_process_exit": "unknown; proof is the complete terminal record for 351 SQLite DDL executions",
+    "structural_populated_process_exit": 0
+  },
+  "scope": "Selected source-schema fixtures, their structural masters and their public Original readback or expected rejection. Other migration operations retain individual acceptance.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

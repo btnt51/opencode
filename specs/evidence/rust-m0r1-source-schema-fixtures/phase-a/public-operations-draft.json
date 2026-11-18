@@ -1,0 +1,157 @@
+{
+  "evidence_kind": "K",
+  "runtime_executed": false,
+  "status": "public operation contract for future isolated fixture phase; not an execution result",
+  "qualification_sources": [
+    {
+      "path": "specs/rust-m0r1-session-export-qualification.json",
+      "task": "M0.09",
+      "accepted": true,
+      "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "scope": "four piped explicit-ID CLI export calls: empty raw, seeded history raw, same history sanitized, valid-format missing ID"
+    },
+    {
+      "path": "specs/rust-m0r1-session-export-implementation-brief.md",
+      "version": "1.0.2",
+      "scope": "public CLI export shape, canonical HTTP comparison, no-creation readback, deadlines and cleanup"
+    },
+    {
+      "path": "specs/rust-m0r1-serve-qualification.json",
+      "task": "M0.14",
+      "accepted": true,
+      "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "scope": "foreground, stdio and managed service startup/readiness/shutdown"
+    },
+    {
+      "path": "specs/rust-m0r1-serve-implementation-brief.md",
+      "version": "1.0.4",
+      "scope": "bounded startup/readiness/shutdown deadlines and stream oracles"
+    }
+  ],
+  "fixture_startup": {
+    "operation": "Run baseline source CLI using an isolated workcopy and an owned managed local service; use captured M0.14 foreground/stdinEOF/service lifecycle profile as selected by fixture harness.",
+    "readiness": "Authenticated GET /global/health; accept authenticated 503 only as retryable with full health object, then require 200 within 90s of launch. Never treat announcement as readiness.",
+    "cleanup": "Stop only owned service; wait boundedly for stop and prove owned listener/process is gone. Retain partial streams and actual reap outcome.",
+    "limitations": "Qualification establishes lifecycle profiles, not data-directory override spelling or migration fixture startup result. Coordinator must bind the established isolated-workcopy environment before fixture writers run.",
+    "managed_service_control": "Use accepted M0.09 service control: `opencode service set hostname 127.0.0.1`; `opencode service set port OWNED_NONZERO_PORT`; `opencode service set password mcp-list-test-password`; then `opencode service start`; poll `opencode service status` for owned URL. Basic auth username opencode and the exact synthetic fixture password. These existing managed-service controls still require a separately isolated data-root binding.",
+    "isolated_data_root": {
+      "environment": "Use specs/rust-m0r1-source-runtime.md owned-root settings: OPENCODE_TEST_HOME, OPENCODE_CONFIG_DIR, XDG_CONFIG_HOME, XDG_DATA_HOME, XDG_STATE_HOME, XDG_CACHE_HOME, and TMPDIR under disposable roots; fresh owned cwd, supplied B dependency projection, no inherited credentials.",
+      "global_data_path": "XDG_DATA_HOME/opencode, from pinned packages/util/src/global-roots.ts; Global.Path.data is this path.",
+      "database_path": "XDG_DATA_HOME/opencode/opencode-local.db for the supplied vlocal source CLI: pinned packages/cli/src/database-path.ts uses `opencode-${OPENCODE_CHANNEL}.db` for channel local unless OPENCODE_DB overrides it. Leave OPENCODE_DB unset for the stated path.",
+      "other_roots": "config is OPENCODE_CONFIG_DIR when set, otherwise XDG_CONFIG_HOME/opencode; state is XDG_STATE_HOME/opencode; cache is XDG_CACHE_HOME/opencode; tmp is TMPDIR/opencode. OPENCODE_TEST_HOME supplies Global.home and service-mode cwd.",
+      "source_captures": [
+        "private-sources/current/packages/util/src/global-roots.ts.txt",
+        "private-sources/current/packages/util/src/global.ts.txt",
+        "private-sources/current/packages/cli/src/database-path.ts.txt",
+        "private-sources/current/packages/cli/src/server-process.ts.txt",
+        "private-sources/current/packages/cli/src/services/service-config.ts.txt"
+      ]
+    },
+    "database_path": "For source channel local, with OPENCODE_DB unset, the database is XDG_DATA_HOME/opencode/opencode-local.db. This is a static path derivation from pinned Global roots and databasePath sources, not a startup result.",
+    "readback": "After authenticated readiness, use the canonical HTTP export and explicit-ID CLI export for each seeded fixture Session, then no-creation/list check against the fixture’s own expected IDs. Shutdown only the owned service and prove owned process/listener cleanup."
+  },
+  "readback": {
+    "operation": "For each seeded Session ID in the applicable fixture spec, run `opencode session export SESSION_ID` through the accepted local managed service; raw output is the unwrapped {info,messages} JSON object, pretty-printed with indent 2, ensure_ascii false and trailing LF.",
+    "canonical_http": "GET /api/experimental/session/SESSION_ID/export returns 200 {data:{info,messages}}. Use it as the canonical baseline readback before comparing the public CLI export.",
+    "expected": "Derive expected session and message IDs, row fields, and order from that fixture spec and its `expected_application_mapping_K`; user message data contains only the exact populated text/time fields. This source-schema fixture set has no file attachment rows. Do not impose the M0.09 two-session or file-payload fixture on this deliverable.",
+    "session_list_no_creation": "Capture GET /api/session?project=ENCODED_PROJECT_ID&parentID=null&order=desc&limit=20 before and after. Compare against the exact Session IDs in the fixture spec; do not require a universal session count. GET /api/session/active returns {data:{}} and /api/info identity remains stable.",
+    "negative_case": "A separate valid-format absent ID export must fail without creating that Session; bind the absent ID, exact CLI stream expectation and following GET /api/session/ID => 404 in the future paired fixture brief.",
+    "deadline": "CLI invocation 30s; HTTP request 10s within the remaining startup scenario deadline; service startup 90s; stop 10s after public stop returns.",
+    "responses": "Raw export is CLI JSON object; HTTP transfer is wrapped {data:...}; session-list response is {data:[SessionInfo],cursor:{...}}."
+  },
+  "structural_vs_application": "Exact endpoint DDL/columns/keys/FKs/indexes from in-memory SQLite is a structural oracle only. Future source-fixture application readback is per-fixture public export after isolated startup; no file payload, fixed two-session count, or blanket preservation expectation is asserted. Known projection/reset/deleted rows follow inventory-draft.json and fixture-specifications-draft.json. Application result remains N until run.",
+  "fixture_specific_binding": {
+    "fixture_source": "fixture-specifications-draft.json; each fixture public_operations_K.source_session_ids is the exact export/list set for that fixture.",
+    "export_comparison": "Canonical HTTP then explicit-ID CLI export is compared with that fixture's source_application_outcomes_K and expected_application_mapping_K; message IDs, text/time data and order are fixture-specific.",
+    "session_list": "Compare membership with the exact IDs in that fixture; do not assume a fixed number of sessions.",
+    "absent_id": "ses_sf_absent; expected HTTP 404 and no new Session.",
+    "payload_scope": "Fixed user/text seed only; no file payload or assistant/tool union expectation."
+  },
+  "source_cli_binding": {
+    "environment_variable": "ROOT_TUI_COMMAND_JSON",
+    "argv": [
+      "/home/btnt51/.bun/bin/bun",
+      "--no-env-file",
+      "--preload",
+      "/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/@opentui+solid@0.5.10+b80727ad73327db2/node_modules/@opentui/solid/scripts/preload.js",
+      "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/cli/src/index.ts"
+    ],
+    "version_check_args": [
+      "--version"
+    ],
+    "version_check_stdout": "opencode vlocal\n",
+    "service_control_args": [
+      [
+        "service",
+        "set",
+        "hostname",
+        "127.0.0.1"
+      ],
+      [
+        "service",
+        "set",
+        "port",
+        "OWNED_NONZERO_PORT"
+      ],
+      [
+        "service",
+        "set",
+        "password",
+        "mcp-list-test-password"
+      ],
+      [
+        "service",
+        "start"
+      ],
+      [
+        "service",
+        "status"
+      ],
+      [
+        "service",
+        "stop"
+      ]
+    ],
+    "session_export_args": [
+      "session",
+      "export",
+      "SESSION_ID"
+    ],
+    "preflight": "Execute ROOT_TUI_SOURCE_PREFLIGHT_COMMAND_JSON alone as supplied; do not append it to this argv.",
+    "workcopy": "Use ROOT_TUI_SOURCE_RUNTIME_JSON; copy its hashed bunfig/tsconfig bytes to fresh owned cwd, symlink its B/packages/cli/node_modules projection, and pass no inherited credentials or dotenv."
+  },
+  "runtime_supplied_binding": {
+    "variable": "ROOT_TUI_SOURCE_RUNTIME_JSON",
+    "required_fields": [
+      "bunfig_path",
+      "bunfig_sha256",
+      "tsconfig_path",
+      "tsconfig_sha256",
+      "node_modules_path"
+    ],
+    "source": "specs/rust-m0r1-source-runtime.md",
+    "status": "Invocation-supplied exact paths and hashes; validate them before constructing the disposable workcopy."
+  },
+  "next_profile_two_file_setup": {
+    "data_root": "XDG_DATA_HOME/opencode under the owned disposable roots; never use a live production data directory.",
+    "source_database": "XDG_DATA_HOME/opencode/opencode-next.db; source CLI opens it readonly through nextPath(Global.Path.data).",
+    "destination_database": "XDG_DATA_HOME/opencode/opencode-local.db; use the vlocal P build, leave OPENCODE_DB and OPENCODE_DISABLE_CHANNEL_DB unset.",
+    "destination_fixture_state": "Create current baseline target DDL and complete current migration ledger from the pinned snapshot. Keep the legacy session table present but empty; seed kv key migration.v1-v2 with {\"phase\":\"sessions\"}. Phase completed is an early-return and must not be seeded.",
+    "construction_and_start_order": [
+      "Create exact next full/minimal source database at opencode-next.db with its declared project/session/session_message rows.",
+      "Create exact initialized local destination at opencode-local.db with the target schema, complete migration ledger, empty legacy session table, and unfinished sessions progress row.",
+      "With both owned files present, launch the local managed service using ROOT_TUI_COMMAND_JSON plus the documented service args. Database.layer applies/skips schema migrations before the server merges V1Migration.layer.",
+      "V1Migration.layer starts run immediately; run sees sessions progress and the legacy session table, opens opencode-next.db readonly, imports next projects/sessions/messages before processing legacy session rows, then stores completed.",
+      "After health readiness, poll GET /api/experimental/migration/v1 until status completed; fail on status error or a 90-second migration deadline, then perform public exports."
+    ],
+    "source_order_refs": [
+      "packages/core/src/database/database.ts:47",
+      "packages/server/src/routes.ts:186",
+      "packages/core/src/database/v1-migration.bun.ts:505-520",
+      "packages/core/src/database/v1-migration.bun.ts:534-580",
+      "packages/core/src/database/v1-migration.bun.ts:1130-1134",
+      "packages/protocol/src/groups/migration.ts:17-27"
+    ],
+    "runtime_executed": false
+  }
+}

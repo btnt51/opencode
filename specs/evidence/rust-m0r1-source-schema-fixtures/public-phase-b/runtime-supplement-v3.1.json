@@ -1,0 +1,43 @@
+{
+  "task": "M0.49.r01",
+  "supplement_version": "3.1",
+  "base_manifest_sha256": "ae41e010236a72a25de420e766aec3aafac215d805fff8122effddc815ce5db7",
+  "readiness": {
+    "method": "GET",
+    "path": "/api/info",
+    "ready": 200,
+    "retryable": 503,
+    "body_shape": {
+      "version": "string",
+      "pid": "positive integer",
+      "urls": "nonempty string array including owned URL",
+      "paths": {
+        "tmp": "string"
+      }
+    }
+  },
+  "service_status_stdout": "{owned_url}\n",
+  "migration": {
+    "endpoint": "/api/experimental/migration/v1",
+    "http_status": 200,
+    "status_field": "status",
+    "retry": [
+      "required",
+      "running"
+    ],
+    "ready": "completed",
+    "failure": "error",
+    "running_progress": {
+      "label": "string",
+      "numerator": "optional nonnegative integer",
+      "denominator": "optional nonnegative integer"
+    },
+    "error": "string"
+  },
+  "absent_http": {
+    "method": "GET",
+    "path": "/api/session/{id}",
+    "status": 404
+  },
+  "cli_args": "All argv elements are strings, including the selected nonzero port."
+}

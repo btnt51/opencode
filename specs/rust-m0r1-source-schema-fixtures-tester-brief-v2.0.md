@@ -1,0 +1,17 @@
+M0.49.r01 / story1-016 phase-A integration v2.0. SF01–SF06, bounded pins/inventory and priorv1.3 structuralvalidationauthority retained. Limit28,17attemptspreserved. No actualfixtures orOriginal/applicationexecution inphaseA; stageapproval notstorycompletion.
+SF01 Retainalltypedstates/conditionaladmission/preservation classifications. NoDDL/payload-onlyequivalencecollapse.
+SF02 EXACTexistingminimalrecipe, noAssistant/tool/unseededunionexpansion:
+V1message msg_sf_v1 created120 updated121, data={"role":"user","time":{"created":120},"agent":"build","model":{"providerID":"synthetic-provider","modelID":"synthetic-model"}}.
+V1Textpart prt_sf_text→msg_sf_v1 created120 updated121 data={"type":"text","text":"Synthetic user's message"}.
+Projectedmsg_sf_projected created120 updated121 data={"text":"Synthetic user's message","time":{"created":120}}; msg_sf_later created125 updated126 data={"text":"Later synthetic message","time":{"created":125}}; rowtype=user; seq1,4whereexists. StoredprojectedJSONomitsid/type; provewriteromission+readerreconstruction. V1row-ownedIDreconstructionseparate. Session/projectIDs/scalarcolumnsexactexistingfixtureSPEC. sandboxes=[]; commands={"start":"echo synthetic"}wherecolumnexists. NullableSessionJSON SQLnull; metadata/attachments/references/skillsabsent.
+Traceactualproducer/applicablefieldranges/changes; laterreaderacceptancealone insufficient. AbsentprojectedfieldNAonlythatfield. No inventedseeddefects.
+SF03 RetainendpointDDL/351memorySQLiteobservations; no newrununlessDDLchanges. Structuralacceptance notpopulatedmigration/appreadback. Freshschema precedeslaterseeding, no destructivehistoricalreplayoverdata.
+SF04 Per-fixtureexplicitapplicableoutcome(s), assignedfrompinnedcontrolflow, nevergenericlegacyrow→V1conversion:
+V1conversion yields msg_sf_v1 textabove/sequencewatermark0, model={id:"synthetic-model",providerID:"synthetic-provider",variant:"default"}, agentbuild, all declaredusagecounterszero, nullrevert/compaction.
+Projectedpreservation/nextimport yields orderedmsg_sf_projected,msg_sf_later withapplicablesourcesequences.
+Knownconditionalrejection exactcondition/logicalerror withnosuccessexportpromise. Unestablishedexplicitblocker failsreadiness.
+Handle resets/completedmarkerbypass/nextdestination+progressprerequisites. PerfixtureexactsessionIDs/counts/messages; no universal2sessions/fileattachments/preservation.
+SF05 ExactpublicCLI/HTTPstartup/admission/readback/shutdown, isolatedsource/workcopydatabasebinding/readiness/deadlines/cleanup. Sourceexpectedrecords separatepostadmissionexpected andpendingN; publicoutputs compareindependentlyfrozenexpectations.
+SF06 Completeactualrange/outcome/publicoperationcoverage beforeindependentreview/oraclefreeze. FirstACTUALrequiredsetup/read/assertionfailureSTOP no retry; normalnegativequerynotfailure. Actualfixtures/readback awaitrevisedoperationbrief/freshtester.
+
+PUBLIC TESTER: Planfirst; useONLYauthorizedpubliccontracts/independentlyfrozenexpectations. No production/private-source access, introspection, runtime, actualfixtures/testwrites inphaseA. Checkeveryrequiredstate/range/outcome/operation; missingassignments preventapproval. RowIDs/types reconstructedpublicly; fixturevaluesdon'tproveversionequivalence. StructuralemptyDBsuccess doesn'tprove migrationpreservation/populatedFKs/applicationreadback. Returntextfindings; futureactualfixture/testownership rust/e2e/tests/source-schema-fixtures/ afterseparateoperationdispatch. No strictOSsourceisolationclaim.

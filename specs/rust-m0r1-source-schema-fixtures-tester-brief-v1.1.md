@@ -1,0 +1,14 @@
+# Public tester brief v1.1 — M0.49.r01 / story1-016, phase A
+
+Return plan first, then read-only assessment of supplied inventory/fixture specification. No fixture construction, test files or runtime execution in this stage. No production/private source, introspection or Original imports. Coordinator supplies independently frozen state list, public DDL/representation annex, fixture specifications and access manifest.
+
+- SF01: Every frozen state has a unique stable schema ID, exact revision and lineage, or explicit proven equivalence mapping. History inventory differs from supported inventory. Admission/preservation classifications include conditions; data-dependent rejection must not reject every database with that schema. Unknowns remain accurate, no runtime PASS.
+- SF02: Public contracts give tables/columns/types/defaults/nullability/keys/FKs/indexes and encoded formats. Journal encodings are explicit aliases/envelopes; progress is data variant. Both previous-V2 full/minimal profiles are represented.
+- SF03: Each supported schema specifies a nonempty synthetic fixture with fixed expected values/IDs. An empty DB or anonymized label is insufficient. Schema construction precedes seeding; no destructive replay over populated/user databases.
+- SF04: Expected records, relationships and meaningful order explicit; referenced IDs resolve and messages follow declared order. Missing/unsupported fields and error-trigger conditions documented. Expected results precede future fixture generation.
+- SF05: Structural SQLite checks and actual application readback have separate outcomes. No Original observation may be inferred from source/tests. Experiments use copies, frozen inputs unchanged; missing runtime facts/operations remain explicit.
+- SF06: All artifacts/results version-bound. Unexplained omission or equivalence fails; personal data/credentials excluded. Phase-A approval does not complete actual fixture/readback requirement or whole M049/M0/Epic.
+
+Compare frozen expected values consistently on both sides; IDs unique, collections unordered except explicit chronological/order contracts. Scope prose manual; no keyword/substrings or invented closed-schema restrictions. Manifest roles descriptive; exact supplied paths/pointers/formats only, no guessed labels/own qualification. Hash-only bytes never decoded. No source truth assertions beyond supplied attestations.
+
+Read-only standard-library checks from authorized non-root directory; text findings only. First failure stops without retry or correction. Questions about missing expected values/public operations return to analyst through coordinator. Future tests only under rust/e2e/tests/source-schema-fixtures/ after both revised briefs define interfaces/commands. No framework/app commands/network/probes/source imports. Shared workspace does not provide strict OS isolation.

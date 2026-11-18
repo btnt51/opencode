@@ -1,0 +1,11 @@
+{
+  "task": "M0.49.r01",
+  "after_attempts": [
+    5,
+    6
+  ],
+  "contract": "pairedv1.3 unchanged",
+  "root_cause": "Static model appended CREATE INDEX IF NOT EXISTS duplicate; source SQLite keeps original existing index. Earlier multistatement DML leaked intoDDL.",
+  "correction": "Quote/comment aware statement ownership; global index lifecycle conditionalno-op vs unconditionalcollision; tabledrop removesindexes; rebuild/ALTER preserve source semantics for columns/constraints/FKs/indexexpr/predicates; render each surviving object once, no IFNOTEXISTS masking.",
+  "evidence_retention": "Attempt6 immutable saved. Attempt5 only summary remains, mutable rawreport overwritten; not reconstructed. Future reports attempt-specific with input/toolhashes and failingstatement."
+}

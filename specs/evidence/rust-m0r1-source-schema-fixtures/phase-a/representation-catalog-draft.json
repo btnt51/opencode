@@ -1,0 +1,486 @@
+{
+  "evidence_kind": "K",
+  "runtime_established": false,
+  "representations": [
+    {
+      "id": "json-v1-message-part",
+      "table": "message,part",
+      "column": "data",
+      "discriminator": "message.role / part.type",
+      "fields": "Exact SessionV1.User, Assistant and Part union fields in pinned declaration; row IDs override embedded id/sessionID/messageID during boundary decoding.",
+      "ordering": "decoded messages sort by time_created then JS localeCompare(id); decoded parts sort by JS localeCompare(id), group by message_id; projected output gets contiguous seq starting 0.",
+      "evidence": [
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/schema/src/v1/session.ts",
+          "sha256": "6771e331b2f3b6945263fc59968c5e901cfd90f730f4014d4ec241d75e12dc5e",
+          "git_blob": "293c68c96dace49c0746300c8ef77a837990fc6b",
+          "lines": [
+            1,
+            676
+          ],
+          "capture": "private-sources/current/packages/schema/src/v1/session.ts.txt"
+        },
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/src/database/v1-migration.bun.ts",
+          "sha256": "fbed51fe4f487f9031ad43ee38ef91e3700cf3fe712a739edf23bd8e93c2926e",
+          "git_blob": "2a78031ad3a57a6dd1f16980e00ab9b9ce1942d3",
+          "lines": [
+            224,
+            491
+          ],
+          "capture": "private-sources/current/packages/core/src/database/v1-migration.bun.ts.txt"
+        }
+      ],
+      "scope": "V1 source records; not equivalent to V2 projected JSON"
+    },
+    {
+      "id": "json-v2-projected",
+      "table": "session_message",
+      "column": "data",
+      "discriminator": "table.type; JSON omits id/type",
+      "fields": "Pinned SessionMessage.Info encoded union excluding id and type. time.created required by Base; per-type fields use exact declaration capture. This is final-pin contract, not proof every prefix already uses it.",
+      "ordering": "seq scoped to session_id; unique after 20260604172448; next import reads ORDER BY seq; V1 transform assigns contiguous seq.",
+      "evidence": [
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/src/session/sql.ts",
+          "sha256": "6818fb5cbb24ecb619989744bd2eb4a5a28064ce17ad69d8b1df7b3631a32997",
+          "git_blob": "4465d885b33aac614689f68ed8d8683a10729355",
+          "lines": [
+            21,
+            119
+          ],
+          "capture": "private-sources/current/packages/core/src/session/sql.ts.txt"
+        },
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/schema/src/session-message.ts",
+          "sha256": "9b5cfce6c69bb4987771bdbbb36f6af09c76c5d166ca9da764b052f7c92a4e1a",
+          "git_blob": "55ef745584dd9d59a1764bc3a6251f040d8a18fb",
+          "lines": [
+            1,
+            320
+          ],
+          "capture": "private-sources/current/packages/schema/src/session-message.ts.txt"
+        },
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/src/database/v1-migration.bun.ts",
+          "sha256": "fbed51fe4f487f9031ad43ee38ef91e3700cf3fe712a739edf23bd8e93c2926e",
+          "git_blob": "2a78031ad3a57a6dd1f16980e00ab9b9ce1942d3",
+          "lines": [
+            887,
+            905
+          ],
+          "capture": "private-sources/current/packages/core/src/database/v1-migration.bun.ts.txt"
+        }
+      ],
+      "scope": "baseline target and next import projected rows"
+    },
+    {
+      "id": "session-json-columns",
+      "table": "session/session_v2",
+      "column": "model,metadata,summary_diffs,revert,permission,fork_boundary",
+      "discriminator": "column-specific schema",
+      "fields": {
+        "model": [
+          "id",
+          "providerID",
+          "variant?"
+        ],
+        "metadata": "Session.Metadata",
+        "summary_diffs": "FileDiff.LegacyInfo[]",
+        "revert": "Session.Revert | RevertV1",
+        "permission": "Permission.Ruleset",
+        "fork_boundary": "Session.ForkBoundary"
+      },
+      "ordering": "none for object fields; array order retained",
+      "evidence": [
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/src/session/sql.ts",
+          "sha256": "6818fb5cbb24ecb619989744bd2eb4a5a28064ce17ad69d8b1df7b3631a32997",
+          "git_blob": "4465d885b33aac614689f68ed8d8683a10729355",
+          "lines": [
+            29,
+            83
+          ],
+          "capture": "private-sources/current/packages/core/src/session/sql.ts.txt"
+        }
+      ],
+      "scope": "only columns present in each snapshot; historical prefix shapes need revision-specific qualification"
+    },
+    {
+      "id": "project-paths",
+      "table": "project",
+      "column": "worktree,sandboxes,commands",
+      "discriminator": "column",
+      "fields": {
+        "worktree": "absolute path text",
+        "sandboxes": "JSON array of absolute-path strings",
+        "commands": "JSON object with optional start string"
+      },
+      "ordering": "sandboxes array order retained",
+      "evidence": [
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/src/project/sql.ts",
+          "sha256": "2dc4e1d5d78e4e479c3397fe6074a3b3fb5a9126ac55c87ac1481a362ad680e7",
+          "git_blob": "3a31acc50523f885985b73cc85c8693b2dd8e16e",
+          "lines": [
+            13,
+            33
+          ],
+          "capture": "private-sources/current/packages/core/src/project/sql.ts.txt"
+        },
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/src/database/path.ts",
+          "sha256": "8dd86df30de13cf8de387c1cc447b4d5da65e67f2e509cfbfb4d1126a2b4b3b7",
+          "git_blob": "66a130b46d0c1716762db457b3b77303e248df5d",
+          "lines": [
+            1,
+            95
+          ],
+          "capture": "private-sources/current/packages/core/src/database/path.ts.txt"
+        }
+      ],
+      "scope": "baseline read/write paths; Windows readback maps slash drive/UNC paths to platform separators"
+    },
+    {
+      "id": "instruction-json",
+      "table": "instruction_blob,instruction_entry,instruction_state",
+      "column": "value,initial_values,current_values",
+      "discriminator": "column",
+      "fields": "value is Schema.Json or SQL NULL; removed is integer-encoded boolean; state initial/current values are Instruction.Values (exact pinned declaration).",
+      "ordering": "entry composite PK(session_id,key); through_seq and epoch_start explicit",
+      "evidence": [
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/src/session/sql.ts",
+          "sha256": "6818fb5cbb24ecb619989744bd2eb4a5a28064ce17ad69d8b1df7b3631a32997",
+          "git_blob": "4465d885b33aac614689f68ed8d8683a10729355",
+          "lines": [
+            172,
+            218
+          ],
+          "capture": "private-sources/current/packages/core/src/session/sql.ts.txt"
+        },
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/schema/src/instruction.ts",
+          "sha256": "e28989cf16f783f10e03f50ce16f63d6e7c4e71f345ec77a49840b12c3233bdf",
+          "git_blob": "a2c1e93a1c9ddd3eb8cffd89015422fd3b0a08e5",
+          "lines": [
+            1,
+            21
+          ],
+          "capture": "private-sources/current/packages/schema/src/instruction.ts.txt"
+        }
+      ],
+      "scope": "baseline target; historical rewrites retained separately"
+    },
+    {
+      "id": "pending-and-inbox",
+      "table": "session_pending,session_inbox",
+      "column": "data,payload",
+      "discriminator": "table.type",
+      "fields": "pending: UserPayload | SyntheticPayload | empty record; inbox: UserPayload | SyntheticPayload | CompactionPayload | MovePayload; exact pinned schema capture.",
+      "ordering": "pending admitted_seq / inbox enqueued_seq scoped to session_id, delivery explicit",
+      "evidence": [
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/src/session/sql.ts",
+          "sha256": "6818fb5cbb24ecb619989744bd2eb4a5a28064ce17ad69d8b1df7b3631a32997",
+          "git_blob": "4465d885b33aac614689f68ed8d8683a10729355",
+          "lines": [
+            120,
+            171
+          ],
+          "capture": "private-sources/current/packages/core/src/session/sql.ts.txt"
+        },
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/schema/src/session-inbox.ts",
+          "sha256": "61f9b9fd57409e4c8982da998142563a5d9fbd2148c47c383ad48f3897b73d51",
+          "git_blob": "361c0c492ce81aaea18fa31d36d3b00dc8d13c7b",
+          "lines": [
+            1,
+            78
+          ],
+          "capture": "private-sources/current/packages/schema/src/session-inbox.ts.txt"
+        }
+      ],
+      "scope": "only tables/columns present in snapshot"
+    },
+    {
+      "id": "migration-progress",
+      "table": "kv",
+      "column": "value",
+      "discriminator": "phase",
+      "fields": {
+        "key": "migration.v1-v2",
+        "variants": [
+          null,
+          {
+            "phase": "sessions"
+          },
+          {
+            "phase": "sessions",
+            "cursor": "ses_sf_v1"
+          },
+          {
+            "phase": "completed"
+          }
+        ]
+      },
+      "ordering": "legacy session traversal descending id; durable cursor resumes strictly id < cursor",
+      "evidence": [
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/src/database/v1-migration.bun.ts",
+          "sha256": "fbed51fe4f487f9031ad43ee38ef91e3700cf3fe712a739edf23bd8e93c2926e",
+          "git_blob": "2a78031ad3a57a6dd1f16980e00ab9b9ce1942d3",
+          "lines": [
+            96,
+            101
+          ],
+          "capture": "private-sources/current/packages/core/src/database/v1-migration.bun.ts.txt"
+        },
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/src/database/v1-migration.bun.ts",
+          "sha256": "fbed51fe4f487f9031ad43ee38ef91e3700cf3fe712a739edf23bd8e93c2926e",
+          "git_blob": "2a78031ad3a57a6dd1f16980e00ab9b9ce1942d3",
+          "lines": [
+            493,
+            695
+          ],
+          "capture": "private-sources/current/packages/core/src/database/v1-migration.bun.ts.txt"
+        }
+      ],
+      "scope": "data variants, not separate physical schema versions"
+    }
+  ],
+  "transforms": [
+    {
+      "revision": "20260410174513_workspace-name",
+      "lineage": "current,historical",
+      "guards": [
+        "workspace columns contain name -> SELECT existing name; otherwise SELECT empty string"
+      ],
+      "effect": "rebuild workspace with name TEXT DEFAULT empty-string NOT NULL; other listed fields copied; drop old then rename; FK pragmas bracket source SQL",
+      "evidence": {
+        "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+        "path": "packages/core/src/database/migration/20260410174513_workspace-name.ts",
+        "sha256": "b6eaa0aa64105ddf14efda2f72613bbc0d93b8b2ee4fb16839dd789b1d9a2321",
+        "git_blob": "5081f2df2efe65aab4fe88fea632877b9f012d9e",
+        "lines": [
+          8,
+          29
+        ],
+        "capture": "private-sources/current/packages/core/src/database/migration/20260410174513_workspace-name.ts.txt"
+      }
+    },
+    {
+      "revision": "20260511173437_session-metadata",
+      "lineage": "current,historical",
+      "guards": [
+        "session.metadata already present -> return; otherwise ADD metadata text"
+      ],
+      "aliases": [
+        "20260530232709_lovely_romulus"
+      ],
+      "effect": "same column previously shipped under alias; named alias remains journal identity, not new baseline revision; unnamed alias timestamp has no baseline match",
+      "evidence": {
+        "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+        "path": "packages/core/src/database/migration/20260511173437_session-metadata.ts",
+        "sha256": "a77f2272cd0e58b34a9857ac6f804e3267275728daba83d1eada5b85cc70cb6e",
+        "git_blob": "9903f6399ccdab921d8ac8a933c85ed42e612726",
+        "lines": [
+          8,
+          13
+        ],
+        "capture": "private-sources/current/packages/core/src/database/migration/20260511173437_session-metadata.ts.txt"
+      }
+    },
+    {
+      "revision": "20260601010001_normalize_storage_paths",
+      "lineage": "current,historical",
+      "guards": [
+        "drive-letter-backslash or UNC worktree/directory; sandboxes/path normalization conditional on Windows-associated normalized parent"
+      ],
+      "effect": "four exact UPDATE predicates/replacements retained in revision-operations; POSIX paths containing backslashes are not globally rewritten",
+      "evidence": {
+        "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+        "path": "packages/core/src/database/migration/20260601010001_normalize_storage_paths.ts",
+        "sha256": "83e2d0e90796e67009a97bd7bdd8c18d0f6ca1f296ec842fabd2dfd5633c3e0f",
+        "git_blob": "1c704da2efe6af4f5b4a793934046ffc8f649ca3",
+        "lines": [
+          8,
+          19
+        ],
+        "capture": "private-sources/current/packages/core/src/database/migration/20260601010001_normalize_storage_paths.ts.txt"
+      }
+    },
+    {
+      "revision": "20260603040000_session_message_projection_order",
+      "lineage": "current,historical",
+      "guards": [],
+      "effect": "DELETE all projected messages before adding NOT NULL seq; order cannot be inferred truthfully from prelaunch projections; does not promise projection preservation",
+      "evidence": {
+        "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+        "path": "packages/core/src/database/migration/20260603040000_session_message_projection_order.ts",
+        "sha256": "92a66baac8602122f9f36e6cebb99404048df6ab03ec0bf5e4a5a72d50af8c16",
+        "git_blob": "fbe7bef415cd0bce9ec4cee2d237edb1d5215548",
+        "lines": [
+          8,
+          17
+        ],
+        "capture": "private-sources/current/packages/core/src/database/migration/20260603040000_session_message_projection_order.ts.txt"
+      }
+    },
+    {
+      "revision": "20260622170816_reset_v2_session_state",
+      "lineage": "current,historical",
+      "guards": [],
+      "effect": "DELETE session_context_epoch, session_input, session_message, event, event_sequence; no schema equivalence implies data preservation",
+      "evidence": {
+        "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+        "path": "packages/core/src/database/migration/20260622170816_reset_v2_session_state.ts",
+        "sha256": "d6581827d26895d50ba5d5a4ed8028e5aeca9daf6739ed009faf42ab7472c0db",
+        "git_blob": "e83f2c2373e252fdb796f5d872e9539c25104bee",
+        "lines": [
+          8,
+          12
+        ],
+        "capture": "private-sources/current/packages/core/src/database/migration/20260622170816_reset_v2_session_state.ts.txt"
+      }
+    },
+    {
+      "revision": "20260707120000_migrate_prelaunch_v2_state",
+      "lineage": "historical",
+      "guards": [
+        "queued compaction messages are deleted",
+        "message types skill/shell/assistant/compaction/synthetic decode synchronously; invalid JSON can fail",
+        "events ordered aggregate_id,seq track compaction reason per aggregate"
+      ],
+      "effect": {
+        "skill": "retain metadata,time,skill(data.skill ?? id ?? name),name,text",
+        "shell": "flatten shellID/command/status/exit from top-level ?? nested shell; keep output",
+        "assistant": "project allowed fields and normalize content/tool state",
+        "tool_state": "pending/streaming -> streaming input; running retains input,structured,content; completed adds result; error adds error/result",
+        "compaction": "failed gets generic error fallback; nonfailed retains status,reason,summary,recent; queued dropped",
+        "synthetic": "metadata,time,text,description only",
+        "events": "skill version normalized to .1; compaction started recent default empty; failed reason data ?? tracked ?? manual and generic error fallback; ended clears tracked reason without rewrite; compaction.delta.1 deleted; revert files file ?? path"
+      },
+      "exact_functions": "messageData,assistantContent,toolState,eventData,object,defined retained verbatim in capture; undefined properties omitted",
+      "evidence": {
+        "commit": "03e978906483c0547789c3cbbf1981428563c501",
+        "path": "packages/core/src/database/migration/20260707120000_migrate_prelaunch_v2_state.ts",
+        "sha256": "20e2f7b73d6c5c299490d2d3ff9a8da27052b74a799f156b2cf76110a56e80c9",
+        "git_blob": "e921d4090473dc70c18b857e8f9fe9f0bbee1cfd",
+        "lines": [
+          1,
+          227
+        ],
+        "capture": "private-sources/historical/packages/core/src/database/migration/20260707120000_migrate_prelaunch_v2_state.ts.txt"
+      }
+    },
+    {
+      "revision": "20260722170000_canonical_tool_results",
+      "lineage": "historical",
+      "guards": [
+        "assistant only; keyset id ascending batches 1000",
+        "undecodable JSON skipped with warning",
+        "content array tool parts with object state and running/completed/error plus structured or result only"
+      ],
+      "effect": {
+        "running": "state status,input object,metadata object(structured)",
+        "completed": "preserve nonempty content else text of pretty JSON(nonempty structured or unwrapped result); metadata nonempty JSON structured else JSON metadata",
+        "error": "status,input,error; preserve nonempty content only; metadata selection same",
+        "hosted": "executed=true and result object with value -> providerResultState merge result:value",
+        "durable_events": "intentionally unchanged"
+      },
+      "evidence": {
+        "commit": "03e978906483c0547789c3cbbf1981428563c501",
+        "path": "packages/core/src/database/migration/20260722170000_canonical_tool_results.ts",
+        "sha256": "a200d8b797c4a6d87259041110d3d767ad9ea754d2fbc52d7a7d7a3788e6f415",
+        "git_blob": "2cb656cd0265a5b86b6f9667912d12747c04ef8f",
+        "lines": [
+          1,
+          123
+        ],
+        "capture": "private-sources/historical/packages/core/src/database/migration/20260722170000_canonical_tool_results.ts.txt"
+      }
+    },
+    {
+      "revision": "20260804233008_loose_psylocke",
+      "lineage": "current,bridge",
+      "guards": [
+        "completed marker 20260730195856_optional_session_title -> bridge branch",
+        "bridge: any legacy message whose session has no projected message -> fail Previous V2 database contains V1-only session history"
+      ],
+      "effect": {
+        "bridge": "rename session -> session_v2; replace four session indexes; drop data_migration, session_context_epoch, session_input IF EXISTS; return",
+        "ordinary": "create canonical V2 tables IF NOT EXISTS; ADD event.created DEFAULT 0 NOT NULL; replace session_message without row copy; drop data_migration/session_context_epoch/session_input unconditionally"
+      },
+      "evidence": {
+        "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+        "path": "packages/core/src/database/migration/20260804233008_loose_psylocke.ts",
+        "sha256": "b98697ad197f66869c35d656233672fab3a8e6cb0ae9c13be1a16f01346c91e9",
+        "git_blob": "db553c959df8e470db66699f3f4da98d3bef2f30",
+        "lines": [
+          1,
+          173
+        ],
+        "capture": "private-sources/current/packages/core/src/database/migration/20260804233008_loose_psylocke.ts.txt"
+      }
+    },
+    {
+      "revision": "20260805200742_import_legacy_credentials",
+      "lineage": "current,bridge",
+      "guards": [
+        "missing/unreadable auth.json -> return",
+        "decoded JSON must be object excluding null/array or fail Legacy credential file must contain an object",
+        "invalid entry/empty trimmed integration ID skipped; existing credential integration ID skipped"
+      ],
+      "effect": "api -> key and optional metadata; wellknown token -> key plus ordered deduplicated wellknown:sources; oauth metadata accountId -> accountID and enterpriseUrl; method openai=chatgpt-browser, github-copilot/opencode/xai=device, else oauth. IDs and times generated at execution, not fixed source constants.",
+      "evidence": {
+        "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+        "path": "packages/core/src/database/migration/20260805200742_import_legacy_credentials.ts",
+        "sha256": "6942179c17f7a756a85d9b708fbe482eca60f5b855d75a6dfb886989647af97c",
+        "git_blob": "0da25f13041716336b07dbe44c8362dee40eb39d",
+        "lines": [
+          1,
+          109
+        ],
+        "capture": "private-sources/current/packages/core/src/database/migration/20260805200742_import_legacy_credentials.ts.txt"
+      }
+    },
+    {
+      "revision": "legacySessionV1",
+      "lineage": "V1",
+      "guards": [
+        "boundary decode invalid-message/invalid-part/orphan-part -> warning/skip",
+        "compaction requires completed successful paired assistant summary; otherwise omit",
+        "subtask-only user and matching task assistant omitted"
+      ],
+      "effect": "V1 user visible ordinary text + unavailable file notices; synthetic text separated; files/agents become attachments. Assistant content text/reasoning/tool migrated; snapshot/finish/error/tokens normalized; per-session usage sums all decoded assistants; latest eligible user supplies missing agent/model; revert/time_compacting cleared. Full function and tool/error/file helpers retained in pinned capture.",
+      "evidence": {
+        "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+        "path": "packages/core/src/database/v1-migration.bun.ts",
+        "sha256": "fbed51fe4f487f9031ad43ee38ef91e3700cf3fe712a739edf23bd8e93c2926e",
+        "git_blob": "2a78031ad3a57a6dd1f16980e00ab9b9ce1942d3",
+        "lines": [
+          224,
+          491
+        ],
+        "capture": "private-sources/current/packages/core/src/database/v1-migration.bun.ts.txt"
+      }
+    }
+  ],
+  "warning": "Final-pin declaration is not retroactively an exact JSON contract for every earlier prefix. Remaining prefix field/discriminator questions are explicit in inventory."
+}

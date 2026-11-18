@@ -1,0 +1,105 @@
+{
+  "envelopes": [
+    {
+      "id": "modern",
+      "ddl": "CREATE TABLE migration (id TEXT PRIMARY KEY, time_completed INTEGER NOT NULL)",
+      "record": "each ordered_revision_id has its own completed row; fixed specification time_completed=1700000000000",
+      "rule": "skip exact completed IDs; unknown named IDs do not globally reject; holes run missing input revisions in input order",
+      "evidence": {
+        "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+        "path": "packages/core/src/database/migration.ts",
+        "sha256": "4e19a855aa3bab07d3a770ef3c8c3a29e8f86478ff95b2be3815e2d8b2d3a82d",
+        "git_blob": "c7925b61ed1876728f08d05549e677d03e8112f4",
+        "lines": [
+          61,
+          163
+        ],
+        "capture": "private-sources/current/packages/core/src/database/migration.ts.txt"
+      }
+    },
+    {
+      "id": "drizzle-named",
+      "ddl": "CREATE TABLE __drizzle_migrations (id INTEGER PRIMARY KEY, hash text NOT NULL, created_at numeric, name text, applied_at TEXT)",
+      "rule": "only when modern journal empty: copy non-null name, INSERT OR IGNORE; timestamp not used when name column exists; named unknown/holey sets not universally rejected",
+      "evidence": [
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/src/database/migration.ts",
+          "sha256": "4e19a855aa3bab07d3a770ef3c8c3a29e8f86478ff95b2be3815e2d8b2d3a82d",
+          "git_blob": "c7925b61ed1876728f08d05549e677d03e8112f4",
+          "lines": [
+            70,
+            88
+          ],
+          "capture": "private-sources/current/packages/core/src/database/migration.ts.txt"
+        },
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/test/database-migration.test.ts",
+          "sha256": "09f2061cb72f8216b9b3ac093df511e686dcf208279ede9f602f05f2f0b4e7b8",
+          "git_blob": "33e350175856538ef2852e30d80c2c7895ca3b55",
+          "lines": [
+            590,
+            607
+          ],
+          "capture": "private-sources/current/packages/core/test/database-migration.test.ts.txt"
+        }
+      ]
+    },
+    {
+      "id": "drizzle-unnamed",
+      "ddl": "CREATE TABLE __drizzle_migrations (id integer PRIMARY KEY, hash text, created_at integer)",
+      "rule": "only when modern journal empty and name column absent: UTC strftime timestamp prefix must match a current input migration; unknown unnamed timestamp fails. null created_at ignored. Fixed timestamps derive UTC revision prefix, not arbitrary semantic version.",
+      "evidence": [
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/src/database/migration.ts",
+          "sha256": "4e19a855aa3bab07d3a770ef3c8c3a29e8f86478ff95b2be3815e2d8b2d3a82d",
+          "git_blob": "c7925b61ed1876728f08d05549e677d03e8112f4",
+          "lines": [
+            89,
+            111
+          ],
+          "capture": "private-sources/current/packages/core/src/database/migration.ts.txt"
+        },
+        {
+          "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+          "path": "packages/core/test/database-migration.test.ts",
+          "sha256": "09f2061cb72f8216b9b3ac093df511e686dcf208279ede9f602f05f2f0b4e7b8",
+          "git_blob": "33e350175856538ef2852e30d80c2c7895ca3b55",
+          "lines": [
+            97,
+            126
+          ],
+          "capture": "private-sources/current/packages/core/test/database-migration.test.ts.txt"
+        }
+      ]
+    }
+  ],
+  "alias_cases": [
+    {
+      "alias": "20260530232709_lovely_romulus",
+      "canonical_column_revision": "20260511173437_session-metadata",
+      "named": "metadata presence guard prevents duplicate column; no synthetic canonical journal alias asserted",
+      "unnamed": "not in current input timestamp prefixes, so unnamed timestamp is rejected if encountered during seeding"
+    }
+  ],
+  "negative_conditions": [
+    {
+      "condition": "nonempty nonunderscore table namespace without session or session_v2",
+      "error": "Database is not empty and has no session table"
+    },
+    {
+      "condition": "empty modern journal + unnamed Drizzle nonnull timestamp with no matching baseline revision prefix",
+      "error": "Legacy migration timestamp <created_at> does not match any known migration"
+    },
+    {
+      "condition": "completed previous V2 marker + any message session without projected session_message row",
+      "error": "Previous V2 database contains V1-only session history"
+    },
+    {
+      "condition": "unmarked historical endpoint with existing event.created and loose migration not completed",
+      "error": "duplicate ADD event.created in ordinary loose branch (SQLite diagnostic wording unestablished)"
+    }
+  ]
+}
