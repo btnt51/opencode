@@ -1,0 +1,95 @@
+{
+  "origin": {
+    "kind": "pinned-test-fixture",
+    "authority_sha256": "e033868ca68b0e59681a2f897ce86a53dd9f11b3359a342c2952fc31958df24d",
+    "selector": "parses text, reasoning, and usage stream fixtures"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://generativelanguage.test/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+    "content_type": "application/json",
+    "body": {
+      "contents": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Say hello."
+            }
+          ]
+        }
+      ],
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are concise."
+          }
+        ]
+      },
+      "generationConfig": {
+        "maxOutputTokens": 20,
+        "temperature": 0
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "content_type": "text/event-stream",
+    "frames": [
+      {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "thinking",
+                  "thought": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "Hello"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "!"
+                }
+              ]
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      {
+        "usageMetadata": {
+          "promptTokenCount": 5,
+          "candidatesTokenCount": 2,
+          "totalTokenCount": 7,
+          "thoughtsTokenCount": 1,
+          "cachedContentTokenCount": 1
+        }
+      },
+      "[DONE]"
+    ]
+  }
+}

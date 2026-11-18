@@ -1,0 +1,241 @@
+{
+  "task": "M0.33.r04",
+  "case": "GEMINI_USAGE_CACHE_REASONING_1",
+  "protocol": "protocol:gemini",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependency": {
+    "task": "M0.33.r01",
+    "accepted_attempt": 7,
+    "sha256": "b0fdec8b40b6e4fb553fb65b10f533910f6ace96b8835d7aa3c00b4f2be541c0"
+  },
+  "evidence_kind": "K",
+  "executed_original": false,
+  "accepted_runtime": false,
+  "parent_accepted": false,
+  "epic_complete": false,
+  "origin": {
+    "kind": "pinned-test-fixture",
+    "authority_sha256": "e033868ca68b0e59681a2f897ce86a53dd9f11b3359a342c2952fc31958df24d",
+    "selector": "parses text, reasoning, and usage stream fixtures"
+  },
+  "caller": {
+    "classification": "source-constructed",
+    "id": "req_1",
+    "model": {
+      "id": "gemini-2.5-flash",
+      "baseURL": "https://generativelanguage.test/v1beta/"
+    },
+    "system": "You are concise.",
+    "prompt": "Say hello.",
+    "generation": {
+      "maxTokens": 20,
+      "temperature": 0
+    }
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://generativelanguage.test/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+    "content_type": "application/json",
+    "body": {
+      "contents": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Say hello."
+            }
+          ]
+        }
+      ],
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are concise."
+          }
+        ]
+      },
+      "generationConfig": {
+        "maxOutputTokens": 20,
+        "temperature": 0
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "content_type": "text/event-stream",
+    "frames": [
+      {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "thinking",
+                  "thought": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "Hello"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "!"
+                }
+              ]
+            },
+            "finishReason": "STOP"
+          }
+        ]
+      },
+      {
+        "usageMetadata": {
+          "promptTokenCount": 5,
+          "candidatesTokenCount": 2,
+          "totalTokenCount": 7,
+          "thoughtsTokenCount": 1,
+          "cachedContentTokenCount": 1
+        }
+      },
+      "[DONE]"
+    ]
+  },
+  "terminal": {
+    "raw": "STOP",
+    "normalized": "stop",
+    "fixture_done_frame": "discarded",
+    "finalization_trigger": "normal-eof"
+  },
+  "result": {
+    "text": "Hello!",
+    "reasoning": "thinking",
+    "finishReason": {
+      "normalized": "stop",
+      "raw": "STOP"
+    },
+    "usage": {
+      "inputTokens": 5,
+      "outputTokens": 3,
+      "nonCachedInputTokens": 4,
+      "cacheReadInputTokens": 1,
+      "reasoningTokens": 1,
+      "totalTokens": 7,
+      "providerMetadata": {
+        "google": {
+          "promptTokenCount": 5,
+          "candidatesTokenCount": 2,
+          "totalTokenCount": 7,
+          "thoughtsTokenCount": 1,
+          "cachedContentTokenCount": 1
+        }
+      }
+    },
+    "events": [
+      {
+        "type": "step-start",
+        "index": 0
+      },
+      {
+        "type": "reasoning-start",
+        "id": "reasoning-0"
+      },
+      {
+        "type": "reasoning-delta",
+        "id": "reasoning-0",
+        "text": "thinking"
+      },
+      {
+        "type": "reasoning-end",
+        "id": "reasoning-0"
+      },
+      {
+        "type": "text-start",
+        "id": "text-0"
+      },
+      {
+        "type": "text-delta",
+        "id": "text-0",
+        "text": "Hello"
+      },
+      {
+        "type": "text-delta",
+        "id": "text-0",
+        "text": "!"
+      },
+      {
+        "type": "text-end",
+        "id": "text-0"
+      },
+      {
+        "type": "step-finish",
+        "index": 0,
+        "reason": {
+          "normalized": "stop",
+          "raw": "STOP"
+        },
+        "usage": {
+          "inputTokens": 5,
+          "outputTokens": 3,
+          "nonCachedInputTokens": 4,
+          "cacheReadInputTokens": 1,
+          "reasoningTokens": 1,
+          "totalTokens": 7,
+          "providerMetadata": {
+            "google": {
+              "promptTokenCount": 5,
+              "candidatesTokenCount": 2,
+              "totalTokenCount": 7,
+              "thoughtsTokenCount": 1,
+              "cachedContentTokenCount": 1
+            }
+          }
+        }
+      },
+      {
+        "type": "finish",
+        "reason": {
+          "normalized": "stop",
+          "raw": "STOP"
+        },
+        "usage": {
+          "inputTokens": 5,
+          "outputTokens": 3,
+          "nonCachedInputTokens": 4,
+          "cacheReadInputTokens": 1,
+          "reasoningTokens": 1,
+          "totalTokens": 7,
+          "providerMetadata": {
+            "google": {
+              "promptTokenCount": 5,
+              "candidatesTokenCount": 2,
+              "totalTokenCount": 7,
+              "thoughtsTokenCount": 1,
+              "cachedContentTokenCount": 1
+            }
+          }
+        }
+      }
+    ],
+    "classification": "source-derived"
+  }
+}
