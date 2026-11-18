@@ -1,0 +1,252 @@
+{
+  "task": "M0.33.r02",
+  "case": "TX01",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "protocol": "protocol:openai-chat",
+  "dependency": {
+    "task": "M0.33.r01",
+    "accepted_attempt": 7,
+    "sha256": "b0fdec8b40b6e4fb553fb65b10f533910f6ace96b8835d7aa3c00b4f2be541c0"
+  },
+  "evidence_kind": "K",
+  "executed_original": false,
+  "accepted_runtime": false,
+  "parent_accepted": false,
+  "epic_complete": false,
+  "caller": {
+    "id": "text-reference-1",
+    "model": {
+      "id": "gpt-4o-mini",
+      "compatibility": {
+        "maxTokensField": "max_tokens",
+        "supportsStore": false
+      }
+    },
+    "system": "You are concise.",
+    "prompt": "Say hello in one short sentence.",
+    "generation": {
+      "maxTokens": 20,
+      "temperature": 0
+    },
+    "classification": "source-constructed"
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://api.openai.com/v1/chat/completions",
+    "content_type": "application/json",
+    "body": {
+      "model": "gpt-4o-mini",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are concise."
+        },
+        {
+          "role": "user",
+          "content": "Say hello in one short sentence."
+        }
+      ],
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      },
+      "max_tokens": 20,
+      "temperature": 0
+    }
+  },
+  "response": {
+    "status": 200,
+    "content_type": "text/event-stream; charset=utf-8",
+    "frames": [
+      {
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "role": "assistant",
+              "content": "",
+              "refusal": null
+            },
+            "logprobs": null,
+            "finish_reason": null
+          }
+        ]
+      },
+      {
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "content": "Hello"
+            },
+            "logprobs": null,
+            "finish_reason": null
+          }
+        ]
+      },
+      {
+        "choices": [
+          {
+            "index": 0,
+            "delta": {
+              "content": "!"
+            },
+            "logprobs": null,
+            "finish_reason": null
+          }
+        ]
+      },
+      {
+        "choices": [
+          {
+            "index": 0,
+            "delta": {},
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ]
+      },
+      {
+        "choices": [],
+        "usage": {
+          "prompt_tokens": 22,
+          "completion_tokens": 2,
+          "total_tokens": 24,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      },
+      "[DONE]"
+    ]
+  },
+  "result": {
+    "text": "Hello!",
+    "finishReason": {
+      "normalized": "stop",
+      "raw": "stop"
+    },
+    "usage": {
+      "inputTokens": 22,
+      "outputTokens": 2,
+      "nonCachedInputTokens": 22,
+      "cacheReadInputTokens": 0,
+      "reasoningTokens": 0,
+      "totalTokens": 24,
+      "providerMetadata": {
+        "openai": {
+          "prompt_tokens": 22,
+          "completion_tokens": 2,
+          "total_tokens": 24,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    },
+    "events": [
+      {
+        "type": "step-start",
+        "index": 0
+      },
+      {
+        "type": "text-start",
+        "id": "text-0"
+      },
+      {
+        "type": "text-delta",
+        "id": "text-0",
+        "text": "Hello"
+      },
+      {
+        "type": "text-delta",
+        "id": "text-0",
+        "text": "!"
+      },
+      {
+        "type": "text-end",
+        "id": "text-0"
+      },
+      {
+        "type": "step-finish",
+        "index": 0,
+        "reason": {
+          "normalized": "stop",
+          "raw": "stop"
+        },
+        "usage": {
+          "inputTokens": 22,
+          "outputTokens": 2,
+          "nonCachedInputTokens": 22,
+          "cacheReadInputTokens": 0,
+          "reasoningTokens": 0,
+          "totalTokens": 24,
+          "providerMetadata": {
+            "openai": {
+              "prompt_tokens": 22,
+              "completion_tokens": 2,
+              "total_tokens": 24,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "finish",
+        "reason": {
+          "normalized": "stop",
+          "raw": "stop"
+        },
+        "usage": {
+          "inputTokens": 22,
+          "outputTokens": 2,
+          "nonCachedInputTokens": 22,
+          "cacheReadInputTokens": 0,
+          "reasoningTokens": 0,
+          "totalTokens": 24,
+          "providerMetadata": {
+            "openai": {
+              "prompt_tokens": 22,
+              "completion_tokens": 2,
+              "total_tokens": 24,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "audio_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "audio_tokens": 0,
+                "accepted_prediction_tokens": 0,
+                "rejected_prediction_tokens": 0
+              }
+            }
+          }
+        }
+      }
+    ],
+    "classification": "source-derived"
+  }
+}
