@@ -1,0 +1,785 @@
+{
+  "task": "M0.34.r03",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidenceKind": "K",
+  "prerequisite": {
+    "task": "M0.34.r01",
+    "acceptedAttempt": 2
+  },
+  "cards": [
+    {
+      "id": "MS01",
+      "identity": "media:cartesia-speech",
+      "model": "sonic-3",
+      "kind": "stream",
+      "request": {
+        "method": "POST",
+        "mode": "stream",
+        "url": "https://api.cartesia.ai/tts/sse",
+        "bodyKind": "json",
+        "body": {
+          "model_id": "sonic-3",
+          "transcript": "Hi",
+          "voice": "voice-1",
+          "output_format": {
+            "container": "raw",
+            "encoding": "pcm_s16le",
+            "sample_rate": 44100
+          }
+        },
+        "headers": {
+          "Cartesia-Version": "2026-08-14"
+        }
+      },
+      "response": {
+        "framing": "sse",
+        "terminal": "EOF",
+        "frames": [
+          {
+            "type": "chunk",
+            "data": "AQI="
+          },
+          {
+            "type": "done"
+          }
+        ],
+        "wire": "data: {\"type\":\"chunk\",\"data\":\"AQI=\"}\n\ndata: {\"type\":\"done\"}\n\n"
+      },
+      "events": [
+        {
+          "type": "audio-delta",
+          "chunk": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "finish",
+          "audio": {
+            "mediaType": "audio/pcm",
+            "bytes": [
+              1,
+              2
+            ],
+            "info": {
+              "format": "pcm",
+              "encoding": "pcm_s16le",
+              "sampleRate": 44100,
+              "channels": 1
+            }
+          }
+        }
+      ],
+      "normalEnd": "EOF after done",
+      "negative": {
+        "fixtureChange": "remove done frame",
+        "error": {
+          "tag": "InvalidProviderOutput",
+          "route": "cartesia-speech",
+          "message": "The provider response ended unexpectedly.",
+          "classification": "incomplete-stream"
+        }
+      },
+      "cancellation": {
+        "mechanismContract": "source-derived",
+        "protocolCancelOperation": false,
+        "earlyConsumerEnd": "skip normal finish; terminate upstream consumption",
+        "normalFinishTrigger": "normal upstream completion",
+        "literalRuntimeCase": null,
+        "sharedMechanismWitness": "MS07.CANCEL",
+        "compositionScope": "shared media HTTP consumption boundary only"
+      },
+      "result": {
+        "audio": {
+          "mediaType": "audio/pcm",
+          "bytes": [
+            1,
+            2
+          ],
+          "info": {
+            "format": "pcm",
+            "encoding": "pcm_s16le",
+            "sampleRate": 44100,
+            "channels": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "MS02",
+      "identity": "media:deepgram-speech",
+      "model": "aura-2-thalia-en",
+      "kind": "stream",
+      "request": {
+        "method": "POST",
+        "mode": "stream",
+        "url": "https://api.deepgram.com/v1/speak",
+        "bodyKind": "json",
+        "body": {
+          "text": "Hi"
+        },
+        "query": {
+          "model": "aura-2-thalia-en",
+          "encoding": "mp3"
+        }
+      },
+      "response": {
+        "framing": "raw",
+        "terminal": "EOF",
+        "frames": [
+          [
+            1,
+            2
+          ]
+        ],
+        "contentType": "audio/mpeg"
+      },
+      "events": [
+        {
+          "type": "audio-delta",
+          "chunk": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "finish",
+          "audio": {
+            "mediaType": "audio/mpeg",
+            "bytes": [
+              1,
+              2
+            ],
+            "info": {
+              "format": "mp3"
+            }
+          }
+        }
+      ],
+      "normalEnd": "EOF with audio",
+      "negative": {
+        "fixtureChange": "remove audio chunk",
+        "error": {
+          "tag": "InvalidProviderOutput",
+          "route": "deepgram-speech",
+          "message": "The provider returned no audio"
+        }
+      },
+      "cancellation": {
+        "mechanismContract": "source-derived",
+        "protocolCancelOperation": false,
+        "earlyConsumerEnd": "skip normal finish; terminate upstream consumption",
+        "normalFinishTrigger": "normal upstream completion",
+        "literalRuntimeCase": null,
+        "sharedMechanismWitness": "MS07.CANCEL",
+        "compositionScope": "shared media HTTP consumption boundary only"
+      },
+      "result": {
+        "audio": {
+          "mediaType": "audio/mpeg",
+          "bytes": [
+            1,
+            2
+          ],
+          "info": {
+            "format": "mp3"
+          }
+        }
+      }
+    },
+    {
+      "id": "MS03",
+      "identity": "media:elevenlabs-speech",
+      "model": "eleven_flash_v2_5",
+      "kind": "stream",
+      "request": {
+        "method": "POST",
+        "mode": "stream",
+        "url": "https://api.elevenlabs.io/v1/text-to-speech/voice-1/stream/with-timestamps",
+        "bodyKind": "json",
+        "body": {
+          "text": "Hi",
+          "model_id": "eleven_flash_v2_5"
+        },
+        "query": {
+          "output_format": "pcm_24000"
+        }
+      },
+      "response": {
+        "framing": "ndjson",
+        "terminal": "EOF",
+        "frames": [
+          {
+            "audio_base64": "AQI=",
+            "alignment": {
+              "characters": [
+                "H",
+                "i"
+              ],
+              "character_start_times_seconds": [
+                0,
+                0.1
+              ],
+              "character_end_times_seconds": [
+                0.1,
+                0.2
+              ]
+            }
+          }
+        ],
+        "wire": "{\"audio_base64\":\"AQI=\",\"alignment\":{\"characters\":[\"H\",\"i\"],\"character_start_times_seconds\":[0,0.1],\"character_end_times_seconds\":[0.1,0.2]}}\n"
+      },
+      "events": [
+        {
+          "type": "audio-delta",
+          "chunk": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "timestamps",
+          "items": [
+            {
+              "text": "H",
+              "startSeconds": 0,
+              "endSeconds": 0.1
+            },
+            {
+              "text": "i",
+              "startSeconds": 0.1,
+              "endSeconds": 0.2
+            }
+          ]
+        },
+        {
+          "type": "finish",
+          "audio": {
+            "mediaType": "audio/pcm",
+            "bytes": [
+              1,
+              2
+            ],
+            "info": {
+              "format": "pcm",
+              "encoding": "pcm_s16le",
+              "sampleRate": 24000,
+              "channels": 1
+            }
+          }
+        }
+      ],
+      "normalEnd": "EOF with audio",
+      "negative": {
+        "fixtureChange": "remove JSON record",
+        "error": {
+          "tag": "InvalidProviderOutput",
+          "route": "elevenlabs-speech",
+          "message": "The provider returned no audio"
+        }
+      },
+      "cancellation": {
+        "mechanismContract": "source-derived",
+        "protocolCancelOperation": false,
+        "earlyConsumerEnd": "skip normal finish; terminate upstream consumption",
+        "normalFinishTrigger": "normal upstream completion",
+        "literalRuntimeCase": null,
+        "sharedMechanismWitness": "MS07.CANCEL",
+        "compositionScope": "shared media HTTP consumption boundary only"
+      },
+      "result": {
+        "audio": {
+          "mediaType": "audio/pcm",
+          "bytes": [
+            1,
+            2
+          ],
+          "info": {
+            "format": "pcm",
+            "encoding": "pcm_s16le",
+            "sampleRate": 24000,
+            "channels": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "MS04",
+      "identity": "media:google-speech",
+      "model": "gemini-3.1-flash-tts-preview",
+      "kind": "stream",
+      "request": {
+        "method": "POST",
+        "mode": "stream",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-tts-preview:streamGenerateContent?alt=sse",
+        "bodyKind": "json",
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Hi"
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "responseModalities": [
+              "AUDIO"
+            ],
+            "speechConfig": {
+              "voiceConfig": {
+                "prebuiltVoiceConfig": {
+                  "voiceName": "Kore"
+                }
+              }
+            }
+          }
+        }
+      },
+      "response": {
+        "framing": "sse",
+        "terminal": "EOF",
+        "frames": [
+          {
+            "candidates": [
+              {
+                "content": {
+                  "parts": [
+                    {
+                      "inlineData": {
+                        "mimeType": "audio/L16;codec=pcm;rate=24000",
+                        "data": "AQI="
+                      }
+                    }
+                  ]
+                },
+                "finishReason": "STOP"
+              }
+            ]
+          }
+        ],
+        "wire": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"inlineData\":{\"mimeType\":\"audio/L16;codec=pcm;rate=24000\",\"data\":\"AQI=\"}}]},\"finishReason\":\"STOP\"}]}\n\n"
+      },
+      "events": [
+        {
+          "type": "audio-delta",
+          "chunk": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "finish",
+          "audio": {
+            "mediaType": "audio/L16;codec=pcm;rate=24000",
+            "bytes": [
+              1,
+              2
+            ],
+            "info": {
+              "format": "pcm",
+              "encoding": "pcm_s16le",
+              "sampleRate": 24000,
+              "channels": 1
+            }
+          }
+        }
+      ],
+      "normalEnd": "EOF with audio",
+      "negative": {
+        "fixtureChange": "remove audio part",
+        "error": {
+          "tag": "InvalidProviderOutput",
+          "route": "google-speech",
+          "message": "The provider returned no audio (finish reason: STOP)"
+        }
+      },
+      "cancellation": {
+        "mechanismContract": "source-derived",
+        "protocolCancelOperation": false,
+        "earlyConsumerEnd": "skip normal finish; terminate upstream consumption",
+        "normalFinishTrigger": "normal upstream completion",
+        "literalRuntimeCase": null,
+        "sharedMechanismWitness": "MS07.CANCEL",
+        "compositionScope": "shared media HTTP consumption boundary only"
+      },
+      "result": {
+        "audio": {
+          "mediaType": "audio/L16;codec=pcm;rate=24000",
+          "bytes": [
+            1,
+            2
+          ],
+          "info": {
+            "format": "pcm",
+            "encoding": "pcm_s16le",
+            "sampleRate": 24000,
+            "channels": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "MS05",
+      "identity": "media:google-transcription",
+      "model": "gemini-3.5-transcribe",
+      "kind": "stream",
+      "request": {
+        "method": "POST",
+        "mode": "stream",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-transcribe:streamGenerateContent?alt=sse",
+        "bodyKind": "json",
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "inlineData": {
+                    "mimeType": "audio/wav",
+                    "data": "AQI="
+                  }
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "audioTranscriptionConfig": {
+              "languageCodes": [
+                "en"
+              ]
+            }
+          }
+        }
+      },
+      "response": {
+        "framing": "sse",
+        "terminal": "EOF",
+        "frames": [
+          {
+            "candidates": [
+              {
+                "content": {
+                  "parts": [
+                    {
+                      "audioTranscription": {
+                        "text": "Hi"
+                      }
+                    }
+                  ]
+                },
+                "finishReason": "STOP"
+              }
+            ]
+          }
+        ],
+        "wire": "data: {\"candidates\":[{\"content\":{\"parts\":[{\"audioTranscription\":{\"text\":\"Hi\"}}]},\"finishReason\":\"STOP\"}]}\n\n"
+      },
+      "events": [
+        {
+          "type": "text-delta",
+          "delta": "Hi"
+        },
+        {
+          "type": "finish",
+          "text": "Hi"
+        }
+      ],
+      "normalEnd": "EOF after recorded finish reason",
+      "negative": {
+        "fixtureChange": "remove finishReason",
+        "error": {
+          "tag": "InvalidProviderOutput",
+          "route": "google-transcription",
+          "message": "The provider response ended unexpectedly.",
+          "classification": "incomplete-stream"
+        }
+      },
+      "cancellation": {
+        "mechanismContract": "source-derived",
+        "protocolCancelOperation": false,
+        "earlyConsumerEnd": "skip normal finish; terminate upstream consumption",
+        "normalFinishTrigger": "normal upstream completion",
+        "literalRuntimeCase": null,
+        "sharedMechanismWitness": "MS07.CANCEL",
+        "compositionScope": "shared media HTTP consumption boundary only"
+      },
+      "result": {
+        "text": "Hi"
+      }
+    },
+    {
+      "id": "MS06",
+      "identity": "media:openai-images",
+      "model": "gpt-image-1.5",
+      "kind": "stream",
+      "request": {
+        "method": "POST",
+        "mode": "stream",
+        "url": "https://api.openai.com/v1/images/generations",
+        "bodyKind": "json",
+        "body": {
+          "model": "gpt-image-1.5",
+          "prompt": "Hi",
+          "output_format": "png",
+          "stream": true,
+          "partial_images": 2
+        }
+      },
+      "response": {
+        "framing": "sse",
+        "terminal": "EOF",
+        "frames": [
+          {
+            "type": "image_generation.partial_image",
+            "b64_json": "AQI=",
+            "partial_image_index": 0,
+            "output_format": "png"
+          },
+          {
+            "type": "image_generation.completed",
+            "b64_json": "AQI=",
+            "output_format": "png"
+          }
+        ],
+        "wire": "data: {\"type\":\"image_generation.partial_image\",\"b64_json\":\"AQI=\",\"partial_image_index\":0,\"output_format\":\"png\"}\n\ndata: {\"type\":\"image_generation.completed\",\"b64_json\":\"AQI=\",\"output_format\":\"png\"}\n\n"
+      },
+      "events": [
+        {
+          "type": "image-partial",
+          "index": 0,
+          "image": {
+            "mediaType": "image/png",
+            "bytes": [
+              1,
+              2
+            ],
+            "info": {
+              "format": "png"
+            }
+          }
+        },
+        {
+          "type": "image",
+          "index": 0,
+          "image": {
+            "mediaType": "image/png",
+            "bytes": [
+              1,
+              2
+            ],
+            "info": {
+              "format": "png"
+            }
+          }
+        },
+        {
+          "type": "finish"
+        }
+      ],
+      "normalEnd": "EOF after completed image",
+      "negative": {
+        "fixtureChange": "remove completed image frame",
+        "error": {
+          "tag": "InvalidProviderOutput",
+          "route": "openai-images",
+          "message": "The provider response ended unexpectedly.",
+          "classification": "incomplete-stream"
+        }
+      },
+      "cancellation": {
+        "mechanismContract": "source-derived",
+        "protocolCancelOperation": false,
+        "earlyConsumerEnd": "skip normal finish; terminate upstream consumption",
+        "normalFinishTrigger": "normal upstream completion",
+        "literalRuntimeCase": null,
+        "sharedMechanismWitness": "MS07.CANCEL",
+        "compositionScope": "shared media HTTP consumption boundary only"
+      },
+      "result": {
+        "images": [
+          {
+            "mediaType": "image/png",
+            "bytes": [
+              1,
+              2
+            ],
+            "info": {
+              "format": "png"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "MS07",
+      "identity": "media:openai-speech",
+      "model": "gpt-4o-mini-tts",
+      "kind": "stream",
+      "request": {
+        "method": "POST",
+        "mode": "stream",
+        "url": "https://api.openai.com/v1/audio/speech",
+        "bodyKind": "json",
+        "body": {
+          "model": "gpt-4o-mini-tts",
+          "input": "Hi",
+          "voice": "alloy",
+          "response_format": "pcm",
+          "stream_format": "sse"
+        }
+      },
+      "response": {
+        "framing": "sse",
+        "terminal": "EOF",
+        "frames": [
+          {
+            "type": "speech.audio.delta",
+            "audio": "AQI="
+          },
+          {
+            "type": "speech.audio.done"
+          }
+        ],
+        "wire": "data: {\"type\":\"speech.audio.delta\",\"audio\":\"AQI=\"}\n\ndata: {\"type\":\"speech.audio.done\"}\n\n"
+      },
+      "events": [
+        {
+          "type": "audio-delta",
+          "chunk": [
+            1,
+            2
+          ]
+        },
+        {
+          "type": "finish",
+          "audio": {
+            "mediaType": "audio/pcm",
+            "bytes": [
+              1,
+              2
+            ],
+            "info": {
+              "format": "pcm",
+              "encoding": "pcm_s16le",
+              "sampleRate": 24000,
+              "channels": 1
+            }
+          }
+        }
+      ],
+      "normalEnd": "EOF after speech.audio.done",
+      "negative": {
+        "fixtureChange": "remove speech.audio.done frame",
+        "error": {
+          "tag": "InvalidProviderOutput",
+          "route": "openai-speech",
+          "message": "The provider response ended unexpectedly.",
+          "classification": "incomplete-stream"
+        }
+      },
+      "cancellation": {
+        "mechanismContract": "source-derived",
+        "protocolCancelOperation": false,
+        "earlyConsumerEnd": "skip normal finish; terminate upstream consumption",
+        "normalFinishTrigger": "normal upstream completion",
+        "literalRuntimeCase": "MS07.CANCEL",
+        "sharedMechanismWitness": "MS07.CANCEL",
+        "compositionScope": "shared media HTTP consumption boundary only"
+      },
+      "result": {
+        "audio": {
+          "mediaType": "audio/pcm",
+          "bytes": [
+            1,
+            2
+          ],
+          "info": {
+            "format": "pcm",
+            "encoding": "pcm_s16le",
+            "sampleRate": 24000,
+            "channels": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "MS08",
+      "identity": "media:openai-transcription",
+      "model": "gpt-4o-mini-transcribe",
+      "kind": "stream",
+      "request": {
+        "method": "POST",
+        "mode": "stream",
+        "url": "https://api.openai.com/v1/audio/transcriptions",
+        "bodyKind": "multipart-field-projection",
+        "body": {
+          "file": {
+            "filename": "audio.wav",
+            "mediaType": "audio/wav",
+            "bytes": [
+              1,
+              2
+            ]
+          },
+          "model": "gpt-4o-mini-transcribe",
+          "language": "en",
+          "stream": "true"
+        }
+      },
+      "response": {
+        "framing": "sse",
+        "terminal": "EOF",
+        "frames": [
+          {
+            "type": "transcript.text.delta",
+            "delta": "Hi"
+          },
+          {
+            "type": "transcript.text.done",
+            "text": "Hi",
+            "language": "EN"
+          }
+        ],
+        "wire": "data: {\"type\":\"transcript.text.delta\",\"delta\":\"Hi\"}\n\ndata: {\"type\":\"transcript.text.done\",\"text\":\"Hi\",\"language\":\"EN\"}\n\n"
+      },
+      "events": [
+        {
+          "type": "text-delta",
+          "delta": "Hi"
+        },
+        {
+          "type": "finish",
+          "text": "Hi",
+          "language": "en"
+        }
+      ],
+      "normalEnd": "EOF after done transcript",
+      "negative": {
+        "fixtureChange": "remove done transcript frame",
+        "error": {
+          "tag": "InvalidProviderOutput",
+          "route": "openai-transcription",
+          "message": "The provider response ended unexpectedly.",
+          "classification": "incomplete-stream"
+        }
+      },
+      "cancellation": {
+        "mechanismContract": "source-derived",
+        "protocolCancelOperation": false,
+        "earlyConsumerEnd": "skip normal finish; terminate upstream consumption",
+        "normalFinishTrigger": "normal upstream completion",
+        "literalRuntimeCase": null,
+        "sharedMechanismWitness": "MS07.CANCEL",
+        "compositionScope": "shared media HTTP consumption boundary only"
+      },
+      "result": {
+        "text": "Hi",
+        "language": "en"
+      }
+    }
+  ],
+  "projection": "Normalized events and results omit response and provider metadata, HTTP error envelope and undefined fields. Error tag, route, message and applicable classification are retained."
+}

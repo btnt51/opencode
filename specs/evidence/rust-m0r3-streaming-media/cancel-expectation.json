@@ -1,0 +1,27 @@
+{
+  "case": "MS07.CANCEL",
+  "protocol": "media:openai-speech",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "requestCount": 1,
+  "request": {
+    "method": "POST",
+    "path": "/v1/audio/speech",
+    "body": {
+      "model": "gpt-4o-mini-tts",
+      "input": "Hi",
+      "voice": "alloy",
+      "response_format": "pcm",
+      "stream_format": "sse"
+    }
+  },
+  "events": [
+    {
+      "type": "audio-delta",
+      "chunk": [
+        1,
+        2
+      ]
+    }
+  ],
+  "consumerOutcome": "success"
+}

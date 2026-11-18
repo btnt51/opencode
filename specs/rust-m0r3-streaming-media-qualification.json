@@ -1,0 +1,53 @@
+{
+  "task": "M0.34.r03",
+  "story": "1-025",
+  "status": "accepted",
+  "accepted_attempt": 3,
+  "accepted_at": "2026-11-18T12:45:37.742586+00:00",
+  "baseline_commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependency": {
+    "task": "M0.34.r01",
+    "accepted_attempt": 2
+  },
+  "manifest": {
+    "path": "specs/evidence/rust-m0r3-streaming-media/manifest.json",
+    "sha256": "5c06ef011dc35d087b482553f990517ca10b4dc0cac04487d1845d6581dbcd44"
+  },
+  "public_verdict": {
+    "path": "specs/evidence/rust-m0r3-streaming-media/public-verdict3.json",
+    "sha256": "1b8cc1595fff08d2e6860194b0475f35bae3f2e0bea52fbe55262a2fa198ab8a"
+  },
+  "evidence": {
+    "K": {
+      "routes": 8,
+      "error_projections": 8,
+      "shared_media_stream_cancellation_contract": true
+    },
+    "N": {
+      "case": "MS07.CANCEL",
+      "route": "media:openai-speech",
+      "runtime_attempt": 3,
+      "actual_loopback": true,
+      "attempt_elapsed_seconds": 1.9664208700414747,
+      "abort_after_consumer_ms": 1,
+      "body_cancel_after_consumer_ms": 2,
+      "scope_ms": 4,
+      "tcp_refusal_ms": 38,
+      "child_exit": 0,
+      "child_reaped": true,
+      "owned_root_removed": true
+    }
+  },
+  "verification": {
+    "source_review": "CLEAR",
+    "public_checks": "MSR01–06 PASS; 38 hashes matched",
+    "strict_exit_code": 0,
+    "parse_exit_code": 0,
+    "canonical_exit_code": 0,
+    "format_exit_code": 0,
+    "final_review": "CLEAR"
+  },
+  "seven_other_routes": "Source-composed applicability at the same HTTP boundary. Their route-specific physical effects are unobserved.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

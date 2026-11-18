@@ -1,0 +1,40 @@
+{
+  "task": "M0.34.r03",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "kind": "K",
+  "scope": "Coordinator checked all eight request, response, EOF, error and shared cancellation projections against the pinned source and accepted inventory. Independent review remains required.",
+  "stream_identities": [
+    "media:cartesia-speech",
+    "media:deepgram-speech",
+    "media:elevenlabs-speech",
+    "media:google-speech",
+    "media:google-transcription",
+    "media:openai-images",
+    "media:openai-speech",
+    "media:openai-transcription"
+  ],
+  "corrections": [
+    "OpenAI Images finish event omits final image array; result contains the accumulated completed image.",
+    "Google Speech empty-audio case retaining STOP includes the finish reason in its error.",
+    "Public OpenAISpeech model input requires explicit Auth.none for the loopback operation."
+  ],
+  "source_sha256": {
+    "rust/target/v2-baseline/packages/ai/src/protocols/cartesia-speech.ts": "a291dcd7cc1f22a6ecef08d47759d7ef20ac9d83cf8507f838d6ab75b10dc874",
+    "rust/target/v2-baseline/packages/ai/src/protocols/deepgram-speech.ts": "b035b8257af9f3e6b456c250d03357c77293bad63602ed7681abc831490baaf3",
+    "rust/target/v2-baseline/packages/ai/src/protocols/elevenlabs-speech.ts": "d41d010da5b2ed54cbb1be8f1e35df6cd5e462adb5280db9bb4c5f6f878eb54e",
+    "rust/target/v2-baseline/packages/ai/src/protocols/google-speech.ts": "43222d4d17c2429cd771a1b0e6b94279f3e46203d962d9501109ef0532c1ad50",
+    "rust/target/v2-baseline/packages/ai/src/protocols/google-transcription.ts": "52e4165ec028dcd1705ce492a41c89daaaef7eb4461a869d1481f699c3bce60a",
+    "rust/target/v2-baseline/packages/ai/src/protocols/openai-images.ts": "e474afb171c2f3ac81ca1c9ef0a48e52a832c7450380503a40e6bb2d2ec73dc3",
+    "rust/target/v2-baseline/packages/ai/src/protocols/openai-speech.ts": "b511cbcc89d8814fe9591301b844d67c3bdfdbca2c2189cd27101c652b7c8e7a",
+    "rust/target/v2-baseline/packages/ai/src/protocols/openai-transcription.ts": "6f87e71d7f4a78d7fadc23b18eb19b435a5284b76449cb2dd7718d4dd6e015b0",
+    "rust/target/v2-baseline/packages/ai/src/route/media.ts": "e544fe32e05049662163c0e689ef883fee4bde5c3e1ca450441ca134257234b4",
+    "rust/target/v2-baseline/packages/ai/src/route/media-protocol.ts": "348e2dc7c01d2b206869cd5bf62fa561843463c83a0c4b7f70940ef50a22ac74",
+    "rust/target/v2-baseline/packages/ai/src/route/executor.ts": "41e4d976a44ffac14abd00feebcb662a0bbdb8c9f23d69075a4b4b656c28621d",
+    "rust/target/v2-baseline/packages/ai/src/speech-client.ts": "a27e5a0cae8007bc2e2fa22081b6d65cc5152c4bdd9b85dbac5d13d5ed52e4ec",
+    "rust/target/v2-baseline/packages/ai/src/speech.ts": "4184d8011c7fb1a04e2ae5e86ecef77cb0dbff5c6b010461025d2e5c674fa19b",
+    "rust/target/v2-baseline/packages/ai/src/image.ts": "d3467177330c082ed79fb4ad0fd6b403c982fdfdefa2e31cf45ac8ba0543eeee",
+    "rust/target/v2-baseline/packages/ai/src/index.ts": "336cf886c45bd64f7cc196371f8605e20d107a5ccc9d9fcbf64608955e9efd5e",
+    "rust/target/v2-baseline/packages/ai/src/protocols/utils/speech-stream.ts": "99fbe7dbd1bbd770ae7ac35d208979f1295c54ed5b89f250fad5191b8f29a885",
+    "rust/target/v2-baseline/packages/ai/src/protocols/utils/gemini-generate-content.ts": "07984253d9078f4c168bdafb2fafd034d33a08b3fec378dc9be6409857c96e1c"
+  }
+}
