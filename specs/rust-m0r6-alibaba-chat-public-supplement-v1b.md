@@ -1,0 +1,3 @@
+# Descriptor projection supplement v1b
+
+MS01–06 unchanged. Flat expected.descriptor is a source-derived documentary projection, not an HTTP response or literal flat LanguageModel shape. provider ← model.provider; modelID ← model.id; routeID ← model.route.id; baseURL ← model.route.endpoint.baseURL; declaredPath ← model.route.endpoint.path. Here declaredPath is declared string /chat/completions, without endpoint rendering or request execution. Compare approved projections using these meanings. Do not demand captured/serialized models or add runtime calls. S01–S06 inputs and v1a expected-versus-visible auth distinction remain unchanged.

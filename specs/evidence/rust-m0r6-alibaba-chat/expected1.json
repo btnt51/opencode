@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "kind": "K",
+  "projectionSemantics": "Documentary projection specified by supplementv1b, not literal serialized model or HTTP response.",
+  "cases": [
+    {
+      "id": "S01",
+      "kind": "K",
+      "input": {
+        "language": "typescript",
+        "options": {
+          "region": "ap-southeast-1"
+        },
+        "selector": "model",
+        "modelID": "qwen3.8-max"
+      },
+      "expected": {
+        "stage": "descriptor",
+        "descriptor": {
+          "provider": "alibaba",
+          "modelID": "qwen3.8-max",
+          "routeID": "alibaba-chat",
+          "baseURL": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+          "declaredPath": "/chat/completions"
+        }
+      },
+      "refs": [
+        {
+          "path": "specs/rust-m0r6-alibaba-chat-public-contract-v1.md",
+          "sha256": "f60d04e316afb9e18e775a685cacaf9dcc5f2e20ab89c68d5ce1f8c8e4d396a4",
+          "pointer": ""
+        },
+        {
+          "path": "specs/rust-m0r6-alibaba-chat-public-supplement-v1b.md",
+          "sha256": "19d76baf019addc9ec73eda227a6255a448bd8cb83e12a9be6d562575cf8ba3e",
+          "pointer": ""
+        }
+      ],
+      "scope": "Source-derived documentary descriptor/configuration projection only; no model serialization, request rendering, Core lookup or cloud execution."
+    },
+    {
+      "id": "S02",
+      "kind": "K",
+      "input": {
+        "language": "typescript",
+        "options": {
+          "region": "ap-southeast-1"
+        },
+        "selector": "model",
+        "modelID": "owned-unknown-model"
+      },
+      "expected": {
+        "stage": "descriptor",
+        "descriptor": {
+          "provider": "alibaba",
+          "modelID": "owned-unknown-model",
+          "routeID": "alibaba-chat",
+          "baseURL": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+          "declaredPath": "/chat/completions"
+        }
+      },
+      "refs": [
+        {
+          "path": "specs/rust-m0r6-alibaba-chat-public-contract-v1.md",
+          "sha256": "f60d04e316afb9e18e775a685cacaf9dcc5f2e20ab89c68d5ce1f8c8e4d396a4",
+          "pointer": ""
+        },
+        {
+          "path": "specs/rust-m0r6-alibaba-chat-public-supplement-v1b.md",
+          "sha256": "19d76baf019addc9ec73eda227a6255a448bd8cb83e12a9be6d562575cf8ba3e",
+          "pointer": ""
+        }
+      ],
+      "scope": "Source-derived documentary descriptor/configuration projection only; no model serialization, request rendering, Core lookup or cloud execution."
+    },
+    {
+      "id": "S03",
+      "kind": "K",
+      "input": {
+        "language": "typescript",
+        "options": {
+          "region": "ap-southeast-1"
+        },
+        "selector": "chat",
+        "modelID": "qwen3.8-max"
+      },
+      "expected": {
+        "stage": "descriptor",
+        "descriptor": {
+          "provider": "alibaba",
+          "modelID": "qwen3.8-max",
+          "routeID": "alibaba-chat",
+          "baseURL": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+          "declaredPath": "/chat/completions"
+        }
+      },
+      "refs": [
+        {
+          "path": "specs/rust-m0r6-alibaba-chat-public-contract-v1.md",
+          "sha256": "f60d04e316afb9e18e775a685cacaf9dcc5f2e20ab89c68d5ce1f8c8e4d396a4",
+          "pointer": ""
+        },
+        {
+          "path": "specs/rust-m0r6-alibaba-chat-public-supplement-v1b.md",
+          "sha256": "19d76baf019addc9ec73eda227a6255a448bd8cb83e12a9be6d562575cf8ba3e",
+          "pointer": ""
+        }
+      ],
+      "scope": "Source-derived documentary descriptor/configuration projection only; no model serialization, request rendering, Core lookup or cloud execution."
+    },
+    {
+      "id": "S04",
+      "kind": "K",
+      "input": {
+        "language": "typescript",
+        "options": {
+          "region": "ap-southeast-1",
+          "baseURL": "https://owned.invalid/v1"
+        },
+        "selector": "model",
+        "modelID": "qwen3.8-max"
+      },
+      "expected": {
+        "stage": "descriptor",
+        "descriptor": {
+          "provider": "alibaba",
+          "modelID": "qwen3.8-max",
+          "routeID": "alibaba-chat",
+          "baseURL": "https://owned.invalid/v1",
+          "declaredPath": "/chat/completions"
+        }
+      },
+      "refs": [
+        {
+          "path": "specs/rust-m0r6-alibaba-chat-public-contract-v1.md",
+          "sha256": "f60d04e316afb9e18e775a685cacaf9dcc5f2e20ab89c68d5ce1f8c8e4d396a4",
+          "pointer": ""
+        },
+        {
+          "path": "specs/rust-m0r6-alibaba-chat-public-supplement-v1b.md",
+          "sha256": "19d76baf019addc9ec73eda227a6255a448bd8cb83e12a9be6d562575cf8ba3e",
+          "pointer": ""
+        }
+      ],
+      "scope": "Source-derived documentary descriptor/configuration projection only; no model serialization, request rendering, Core lookup or cloud execution."
+    },
+    {
+      "id": "S05",
+      "kind": "K",
+      "input": {
+        "language": "typescript",
+        "options": {
+          "region": "eu-central-1"
+        },
+        "selector": null,
+        "modelID": null
+      },
+      "expected": {
+        "stage": "configuration",
+        "error": {
+          "_tag": "ProviderConfiguration",
+          "provider": "alibaba",
+          "message": "Alibaba region eu-central-1 requires workspaceID or baseURL"
+        }
+      },
+      "refs": [
+        {
+          "path": "specs/rust-m0r6-alibaba-chat-public-contract-v1.md",
+          "sha256": "f60d04e316afb9e18e775a685cacaf9dcc5f2e20ab89c68d5ce1f8c8e4d396a4",
+          "pointer": ""
+        },
+        {
+          "path": "specs/rust-m0r6-alibaba-chat-public-supplement-v1b.md",
+          "sha256": "19d76baf019addc9ec73eda227a6255a448bd8cb83e12a9be6d562575cf8ba3e",
+          "pointer": ""
+        }
+      ],
+      "scope": "Source-derived documentary descriptor/configuration projection only; no model serialization, request rendering, Core lookup or cloud execution."
+    },
+    {
+      "id": "S06",
+      "kind": "K",
+      "input": {
+        "language": "javascript",
+        "options": {},
+        "selector": null,
+        "modelID": null
+      },
+      "expected": {
+        "stage": "configuration",
+        "error": {
+          "_tag": "ProviderConfiguration",
+          "provider": "alibaba",
+          "message": "Alibaba requires region or baseURL"
+        }
+      },
+      "refs": [
+        {
+          "path": "specs/rust-m0r6-alibaba-chat-public-contract-v1.md",
+          "sha256": "f60d04e316afb9e18e775a685cacaf9dcc5f2e20ab89c68d5ce1f8c8e4d396a4",
+          "pointer": ""
+        },
+        {
+          "path": "specs/rust-m0r6-alibaba-chat-public-supplement-v1b.md",
+          "sha256": "19d76baf019addc9ec73eda227a6255a448bd8cb83e12a9be6d562575cf8ba3e",
+          "pointer": ""
+        }
+      ],
+      "scope": "Source-derived documentary descriptor/configuration projection only; no model serialization, request rendering, Core lookup or cloud execution."
+    }
+  ]
+}

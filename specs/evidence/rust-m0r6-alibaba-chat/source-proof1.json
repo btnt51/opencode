@@ -1,0 +1,116 @@
+{
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "sources": [
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/providers/alibaba.ts",
+      "sha256": "9b449d30c8a302ab3ebc287e2b7308fe7fb1f143e4fce49aebc2c8c5ead5e4c4",
+      "pointer": ""
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/route/client.ts",
+      "sha256": "ae078b585428d50dd4f11c22059092a73dfb378eae3d8320b9f43ab34cad630b",
+      "pointer": ""
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/schema/options.ts",
+      "sha256": "34946edc5709618ce60d846fded1d29eab09d829ecac549dcf94e483abb30f30",
+      "pointer": ""
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/schema/ids.ts",
+      "sha256": "317fdf138b783b9e8c1428940e6957669b542ab98e24a599c5b8a6166b6f2b87",
+      "pointer": ""
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/schema/errors.ts",
+      "sha256": "6349ff53d1c2bfe6c949ecb412e1cff71b80355a0a5b1335828c3000cd92f4e4",
+      "pointer": ""
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/route/auth-options.ts",
+      "sha256": "189f8aec2ada1b0b28be4396088727ecffd1b3a59070d70d8ffad14b1fa075e2",
+      "pointer": ""
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/route/endpoint.ts",
+      "sha256": "114cc8c83317716a18d8da225d42db52df321c1c1a45b2cd7c41d9e3bec86ff7",
+      "pointer": ""
+    }
+  ],
+  "configurationAuthorities": [
+    {
+      "authorityID": "default",
+      "path": "specs/rust-m0r2-alibaba-default-config-qualification.json",
+      "sha256": "fe528e47a150c81de9ae5bc3887c37a1804447db4ac54bdf549b08ff776b354c",
+      "pointer": ""
+    },
+    {
+      "authorityID": "overrides",
+      "path": "specs/rust-m0r2-alibaba-config-overrides-qualification.json",
+      "sha256": "773e03aae5e0668ae6f87dab59aa2ddbfc99a93e9c25b870fe3b58081d2d4e4d",
+      "pointer": ""
+    },
+    {
+      "authorityID": "placement",
+      "path": "specs/rust-m0r2-alibaba-placement-api-qualification.json",
+      "sha256": "1aad2168edc17b02884861a582474ad11d4b423c73be93e69384e62a36696085",
+      "pointer": ""
+    },
+    {
+      "authorityID": "DIRECT9",
+      "path": "specs/rust-m0r2-native-auth-resolution-qualification.json",
+      "sha256": "4a48ed0dc4c97ad9d583a662b3b7df8970131df7f959f9b02c0280d5bd1ba3c2",
+      "pointer": ""
+    }
+  ],
+  "checks": [
+    "pinnedHEAD",
+    "sourceSHA:providers/alibaba.ts",
+    "sourceSHA:route/client.ts",
+    "sourceSHA:schema/options.ts",
+    "sourceSHA:schema/ids.ts",
+    "sourceSHA:schema/errors.ts",
+    "sourceSHA:route/auth-options.ts",
+    "endpointMatchesPinnedBlob",
+    "qualificationSHA:default",
+    "qualificationAccepted:default",
+    "qualificationSHA:overrides",
+    "qualificationAccepted:overrides",
+    "qualificationSHA:placement",
+    "qualificationAccepted:placement",
+    "qualificationSHA:DIRECT9",
+    "qualificationAccepted:DIRECT9",
+    "actualRuntimeOrigin9",
+    "r05Accepted",
+    "knownUnknownMembership",
+    "publicOracleSHA",
+    "publicRawJSONLSHA",
+    "completedRecord:AL01",
+    "approvedVisibleVsOracle:AL01",
+    "completedRecord:AL08",
+    "approvedVisibleVsOracle:AL08",
+    "acceptedApplicabilitySHA",
+    "acceptedPublicVerdictSHA"
+  ],
+  "expected": {
+    "path": "specs/evidence/rust-m0r6-alibaba-chat/expected1.json",
+    "sha256": "f30ea3764055900ecd0f9d8a88c67d1851b34c5344ac34cdb99a3f6b477870d8",
+    "pointer": ""
+  },
+  "projection": {
+    "path": "specs/evidence/rust-m0r6-alibaba-chat/accepted-direct-projection1.json",
+    "sha256": "99ef85e334b8ed767560c4801648912d622b3a08c763262f46271dc2bdcbc52e",
+    "pointer": ""
+  },
+  "bindings": {
+    "S01-S04": "providers/alibaba.ts configure/chat/model alias; route/client.ts; schema/options.ts; route/endpoint.ts merge preserves path/baseURL",
+    "S02": "schema/ids.ts string branding, LanguageModel.make; no Core catalog dependency",
+    "S05-S06": "providers/alibaba.ts synchronous missing/unmapped placement ProviderConfigurationError; schema/errors.ts",
+    "MS05": "route/auth-options.ts deferred auth; accepted DIRECT9 public operation/record lines2,16; exact oracle expected separate redacted visibleactual"
+  },
+  "verdict": "PASS",
+  "new_Original_runs": 0,
+  "new_runtime_tests": 0,
+  "completedAt": "2026-11-18T04:19:04.358234+00:00"
+}

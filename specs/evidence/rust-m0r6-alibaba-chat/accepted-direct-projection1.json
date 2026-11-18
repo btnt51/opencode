@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "authority": {
+    "path": "specs/rust-m0r2-native-auth-resolution-qualification.json",
+    "sha256": "4a48ed0dc4c97ad9d583a662b3b7df8970131df7f959f9b02c0280d5bd1ba3c2",
+    "pointer": "",
+    "accepted": true
+  },
+  "runtimeOrigin": 9,
+  "publicOracle": {
+    "path": "specs/rust-m0r2-native-auth-resolution-public-operation-v1.1.md",
+    "sha256": "1ab3a451a1c036e6a6d01e14006bfa357620792955b748f47342b0d97c91b619",
+    "pointer": ""
+  },
+  "records": [
+    {
+      "caseID": "AL01",
+      "input": {
+        "options": {
+          "baseURL": "<owned origin>",
+          "apiKey": "OPT"
+        },
+        "modelID": "qwen3.8-max",
+        "bindings": {
+          "DASHSCOPE_API_KEY": "ENV1",
+          "ALIBABA_API_KEY": "ENV2"
+        }
+      },
+      "expected": {
+        "tag": "Success",
+        "headers": {
+          "authorization": "Bearer OPT",
+          "x-dr-keep": "KEEP"
+        }
+      },
+      "visibleActual": {
+        "tag": "Success",
+        "headers": {
+          "authorization": "<redacted>",
+          "x-dr-keep": "KEEP"
+        }
+      },
+      "origin": {
+        "path": "rust/e2e/tests/native-auth-resolution/results/attempt9/public-cases.jsonl",
+        "sha256": "beba634ee44f4ed81cd7b86260281dcdeaaefd7a6da71d8793f385420dc9a3e6",
+        "lineNumber": 2
+      },
+      "acceptanceScope": "Accepted first route.auth.apply in-memory assertion against the complete public oracle; serialized authorization remains redacted, no independently visible Bearer OPT capture."
+    },
+    {
+      "caseID": "AL08",
+      "input": {
+        "options": {
+          "baseURL": "<owned origin>"
+        },
+        "modelID": "qwen3.8-max",
+        "bindings": {}
+      },
+      "expected": {
+        "tag": "ConfigError",
+        "name": "ConfigError"
+      },
+      "visibleActual": {
+        "tag": "ConfigError",
+        "name": "ConfigError"
+      },
+      "origin": {
+        "path": "rust/e2e/tests/native-auth-resolution/results/attempt9/public-cases.jsonl",
+        "sha256": "beba634ee44f4ed81cd7b86260281dcdeaaefd7a6da71d8793f385420dc9a3e6",
+        "lineNumber": 16
+      },
+      "acceptanceScope": "Accepted first auth missing-configuration failure with supplied baseURL; placement succeeds; error message unfixed; not S06 missing placement."
+    }
+  ]
+}
