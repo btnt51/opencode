@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "kind": "AUTH_V15_REMOVAL_PUBLIC_PROJECTION",
+  "authority": {
+    "path": "specs/rust-m0r1-auth-v15-qualification.json",
+    "sha256": "12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0",
+    "accepted": true
+  },
+  "capture": {
+    "archive": {
+      "path": "specs/evidence/rust-m0r1-auth-v15/result.tar.gz",
+      "sha256": "de37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3"
+    },
+    "member": "m0r1-auth-runtime-v15-r4.report.json",
+    "memberSha256": "a61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37",
+    "captureID": "m0r1-auth-runtime-v15-r4.report.json",
+    "runtimeAttempt": null
+  },
+  "cases": [
+    {
+      "caseID": "S11",
+      "kind": "N",
+      "classification": "generic_shared",
+      "operation": "Remove A then B by credential IDs",
+      "publicOutcome": "B remains after A removal, then no stored account; unrelated account preserved.",
+      "scope": "Accepted shared Core/CLI removal only; no literal cloud revocation, restart or provider-catalog convergence.",
+      "origin": {
+        "casePointer": "/cases/18",
+        "stepResultPointers": [
+          "/cases/18/steps/0/result",
+          "/cases/18/steps/1/result"
+        ]
+      },
+      "steps": [
+        {
+          "index": 0,
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false,
+          "outputLimited": false
+        },
+        {
+          "index": 1,
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false,
+          "outputLimited": false
+        }
+      ]
+    },
+    {
+      "caseID": "S12",
+      "kind": "N",
+      "classification": "generic_shared",
+      "operation": "Remove B then A by case-insensitive unique labels",
+      "publicOutcome": "A remains after B removal, then no stored account; unrelated account preserved.",
+      "scope": "Accepted shared Core/CLI removal only; no literal cloud revocation, restart or provider-catalog convergence.",
+      "origin": {
+        "casePointer": "/cases/19",
+        "stepResultPointers": [
+          "/cases/19/steps/0/result",
+          "/cases/19/steps/1/result"
+        ]
+      },
+      "steps": [
+        {
+          "index": 0,
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false,
+          "outputLimited": false
+        },
+        {
+          "index": 1,
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false,
+          "outputLimited": false
+        }
+      ]
+    },
+    {
+      "caseID": "S13",
+      "kind": "N",
+      "classification": "generic_shared",
+      "operation": "Select missing account for logout",
+      "publicOutcome": "Selection fails; stored authentication unchanged.",
+      "scope": "Accepted shared Core/CLI removal only; no literal cloud revocation, restart or provider-catalog convergence.",
+      "origin": {
+        "casePointer": "/cases/20",
+        "stepResultPointers": [
+          "/cases/20/steps/0/result"
+        ]
+      },
+      "steps": [
+        {
+          "index": 0,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "outputLimited": false
+        }
+      ]
+    },
+    {
+      "caseID": "S14",
+      "kind": "N",
+      "classification": "generic_shared",
+      "operation": "Select ambiguous account label for logout",
+      "publicOutcome": "Selection fails as ambiguous; stored authentication unchanged.",
+      "scope": "Accepted shared Core/CLI removal only; no literal cloud revocation, restart or provider-catalog convergence.",
+      "origin": {
+        "casePointer": "/cases/21",
+        "stepResultPointers": [
+          "/cases/21/steps/0/result"
+        ]
+      },
+      "steps": [
+        {
+          "index": 0,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "outputLimited": false
+        }
+      ]
+    },
+    {
+      "caseID": "S15",
+      "kind": "N",
+      "classification": "generic_shared",
+      "operation": "Logout with environment-only authentication",
+      "publicOutcome": "Fails with unset-environment instruction; environment authentication remains caller-owned.",
+      "scope": "Accepted shared Core/CLI removal only; no literal cloud revocation, restart or provider-catalog convergence.",
+      "origin": {
+        "casePointer": "/cases/22",
+        "stepResultPointers": [
+          "/cases/22/steps/0/result"
+        ]
+      },
+      "steps": [
+        {
+          "index": 0,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "outputLimited": false
+        }
+      ]
+    },
+    {
+      "caseID": "S16",
+      "kind": "N",
+      "classification": "generic_shared",
+      "operation": "Logout without stored accounts",
+      "publicOutcome": "Fails with no stored credentials.",
+      "scope": "Accepted shared Core/CLI removal only; no literal cloud revocation, restart or provider-catalog convergence.",
+      "origin": {
+        "casePointer": "/cases/23",
+        "stepResultPointers": [
+          "/cases/23/steps/0/result"
+        ]
+      },
+      "steps": [
+        {
+          "index": 0,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "outputLimited": false
+        }
+      ]
+    },
+    {
+      "caseID": "I03",
+      "kind": "N",
+      "classification": "generic_shared",
+      "operation": "Interactively remove active B",
+      "publicOutcome": "A becomes active remaining account; unrelated account preserved.",
+      "scope": "Accepted shared Core/CLI removal only; no literal cloud revocation, restart or provider-catalog convergence.",
+      "origin": {
+        "casePointer": "/cases/77",
+        "stepResultPointers": [
+          "/cases/77/steps/0/result"
+        ]
+      },
+      "steps": [
+        {
+          "index": 0,
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false,
+          "outputLimited": false
+        }
+      ]
+    }
+  ]
+}

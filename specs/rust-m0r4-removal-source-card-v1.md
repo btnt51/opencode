@@ -1,0 +1,30 @@
+# PRIVATE source/reuse card v1 — preparation only
+
+Root /home/btnt51/ai/opencode/. No execution/reservation performed by this card.
+Pinned source prefix rust/target/v2-baseline/:
+packages/core/src/credential.ts SHA86f79858c1d7642da62eab521ee5e102316603e23cfa12e693c8be39e4472537;
+packages/core/src/integration.ts SHAf89817cd8ecf67cbb3b53ae4b84f979b03c1f8f70f0d56ba55ecd1729fac01f0;
+packages/cli/src/commands/handlers/auth/account.ts SHA9ac5a36e78aa5473597a8c9d2e90aea5357ac94ee3fef4150d3bc371451973a2;
+packages/cli/src/commands/handlers/auth/logout.ts SHA2e98e96f288a31c49353fb031d5f36b5273b11e3a08912defd3efd8cdec58e6e;
+packages/server/src/handlers/credential.ts SHA277a656913416d117f0ff2b8286786e9cfbbd7cdbdde4d0183144f285c196f83;
+packages/protocol/src/groups/credential.ts SHAe41c4883f404700d5c32e9b97116dd75a3d6680c067e2a5c0e5504c62eb6c288.
+Provider prefix packages/core/src/plugin/provider/:
+azure.ts SHA2a385af52d0f56b968f3880f2bd72cd13f21dde6c999590b9c534edee02fa459 line177;
+digitalocean.ts SHAe4705bbc402d8adef07b1b5d58d8674f67c05a525e886d82cfb7c894e5372705 line172;
+github-copilot.ts SHA5eb98dbb8d45d7eff29c34a99f6a4c0d28a9da43d25a016f9936fa292e47fcc3 line241;
+gitlab.ts SHAca9bfd9b266f57f31759b3c5d75cb78f3dd7e14cf397f0450f3a421270e63c0c line286;
+modal.ts SHAd6a2079c7f031db7e59a328d6b1f85e19409e6af6e56d59c233b8178678bc459 line68;
+opencode.ts SHAf9867552252b9569e05a43ff600c52c7130bd745312f714f9d1c82d88dc53a27 line346;
+openai.ts SHA6fd847cad685742859925cb7e564e8bd22c6ddfba14e1803ab70fbe68c7e818d line311;
+snowflake-cortex.ts SHAf13da5a7e55d7c9b4de5adf4404a69518d0b39e29a02af448e359ee400c6d060 line205.
+
+Authqualification specs/rust-m0r1-auth-v15-qualification.json
+SHA12261c875ca433dd4991863dc3c48ada69c8464e50bb6a68a221bc4a7c30a3c0;
+publiccontract specs/rust-m0r1-auth-public-contract.md
+SHA2773290f51192567f790a60e12e27a8bca11ce12bafcb469088cadf3304c395a.
+Archive specs/evidence/rust-m0r1-auth-v15/result.tar.gz
+SHAde37fd8f03df415d6436c917dbe3def2c50de6e5f382c41e0e502d4c24ef4ec3;
+member m0r1-auth-runtime-v15-r4.report.json
+SHAa61f52ea6270068dffd085060838cbccef87e511b27aab96ceaf55d3ad0cdf37.
+Exactpointers S11/cases/18,S12/19,S13/20,S14/21,S15/22,S16/23,I03/77.
+Coordinatorprojectsapprovedpublicfieldsonly; testerhashonlyrawarchive/member/sourceproofs.

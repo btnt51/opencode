@@ -1,0 +1,3 @@
+# R04 implementation supplement v1a
+
+RM01–06 unchanged; dispatch blocked until accepted r03. Bind eventual closeout qualification hash. Native applicability binds shared-key-env qualification fe06bea80a1ada576dda411d9c3b84a10736576d7b3d6c16ed692452331df7f2 and approved profile projection. Verify accepted archive/member before projecting seven cases. No numeric runtime attempt for Auth capture. Sourcecard six shared service/CLI/HTTP sources and eight subscribers sufficient; async completion/catalog effects remain K/retained. Coordinator docs/projections only; production/test/helper writes NONE. No Original/runtime.

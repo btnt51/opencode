@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.32.r04",
+  "story_id": "1-007",
+  "attempt": 2,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependency": {
+    "task": "M0.32.r03.closeout",
+    "path": "specs/rust-m0r3-closeout-qualification.json",
+    "sha256": "abafa5549c37790212c497221b20253398e8a14ea854d310b2ec6c5c267f6300",
+    "accepted": true
+  },
+  "facts": [
+    {
+      "id": "RMK01",
+      "statement": "Core stored-account removal targets a credential ID.",
+      "kind": "K",
+      "refs": [
+        {
+          "path": "specs/rust-m0r4-removal-public-contract-v1.md",
+          "sha256": "b28b60380350a084b438ea77fa514a753400b9b49cd915d1468f6d1e7e7a4a52",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "RMK02",
+      "statement": "Removing an inactive account preserves the active account.",
+      "kind": "K",
+      "refs": [
+        {
+          "path": "specs/rust-m0r4-removal-public-contract-v1.md",
+          "sha256": "b28b60380350a084b438ea77fa514a753400b9b49cd915d1468f6d1e7e7a4a52",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "RMK03",
+      "statement": "Removing the active account selects the newest remaining same-integration stored account; no remaining account means no stored replacement.",
+      "kind": "K",
+      "refs": [
+        {
+          "path": "specs/rust-m0r4-removal-public-contract-v1.md",
+          "sha256": "b28b60380350a084b438ea77fa514a753400b9b49cd915d1468f6d1e7e7a4a52",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "RMK04",
+      "statement": "Removing an unknown ID through the direct public service is a no-op; CLI account selection can fail before removal.",
+      "kind": "K",
+      "refs": [
+        {
+          "path": "specs/rust-m0r4-removal-public-contract-v1.md",
+          "sha256": "b28b60380350a084b438ea77fa514a753400b9b49cd915d1468f6d1e7e7a4a52",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "RMK05",
+      "statement": "CLI matching supports exact credential ID or case-insensitive unique label; ambiguous/missing labels fail.",
+      "kind": "K",
+      "refs": [
+        {
+          "path": "specs/rust-m0r4-removal-public-contract-v1.md",
+          "sha256": "b28b60380350a084b438ea77fa514a753400b9b49cd915d1468f6d1e7e7a4a52",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "RMK06",
+      "statement": "An environment-only connection requires unsetting its environment variable; logout does not change that environment.",
+      "kind": "K",
+      "refs": [
+        {
+          "path": "specs/rust-m0r4-removal-public-contract-v1.md",
+          "sha256": "b28b60380350a084b438ea77fa514a753400b9b49cd915d1468f6d1e7e7a4a52",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "RMK07",
+      "statement": "Public HTTP removal is DELETE /api/credential/:credentialID, with NoContent success; this is a source contract, not a new HTTP observation.",
+      "kind": "K",
+      "refs": [
+        {
+          "path": "specs/rust-m0r4-removal-public-contract-v1.md",
+          "sha256": "b28b60380350a084b438ea77fa514a753400b9b49cd915d1468f6d1e7e7a4a52",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "RMK08",
+      "statement": "The exposed OAuth implementation contract has authorization, optional refresh and optional label behavior; no provider logout/revoke callback is exposed.",
+      "kind": "K",
+      "refs": [
+        {
+          "path": "specs/rust-m0r4-removal-public-contract-v1.md",
+          "sha256": "b28b60380350a084b438ea77fa514a753400b9b49cd915d1468f6d1e7e7a4a52",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "RMK09",
+      "statement": "The eight approved provider IDs react to stored-credential switching through reload work; actual asynchronous completion is not established here.",
+      "kind": "K",
+      "refs": [
+        {
+          "path": "specs/rust-m0r4-removal-public-contract-v1.md",
+          "sha256": "b28b60380350a084b438ea77fa514a753400b9b49cd915d1468f6d1e7e7a4a52",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "RMK10",
+      "statement": "Native caller/default-chain authentication is separate from Core stored-account ownership; no cloud revocation or SDK-cache clearing is qualified.",
+      "kind": "K",
+      "refs": [
+        {
+          "path": "specs/rust-m0r4-removal-public-contract-v1.md",
+          "sha256": "b28b60380350a084b438ea77fa514a753400b9b49cd915d1468f6d1e7e7a4a52",
+          "pointer": ""
+        }
+      ]
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "stored-removal",
+      "classification": "composed_K_N",
+      "caseIDs": [
+        "S11",
+        "S12",
+        "I03"
+      ],
+      "route": "Core stored-credential removal via CLI/public service",
+      "authState": "Inactive removal preserves active; active removal selects newest remaining same-integration account; final removal leaves no stored replacement.",
+      "modelEffects": "Owned by r05; no catalog convergence asserted."
+    },
+    {
+      "id": "selection-errors",
+      "classification": "composed_K_N",
+      "caseIDs": [
+        "S13",
+        "S14",
+        "S16"
+      ],
+      "route": "CLI selection before removal",
+      "authState": "Missing/ambiguous/empty selection fails without successful removal."
+    },
+    {
+      "id": "environment-ownership",
+      "classification": "composed_K_N",
+      "caseIDs": [
+        "S15"
+      ],
+      "route": "CLI environment-only selection guard",
+      "authState": "Unset instruction; environment not changed."
+    },
+    {
+      "id": "provider-reactions",
+      "classification": "source_K",
+      "providerIDs": [
+        "azure",
+        "digitalocean",
+        "github-copilot",
+        "gitlab",
+        "modal",
+        "opencode",
+        "openai",
+        "snowflake-cortex"
+      ],
+      "authState": "Credential switch schedules provider reload work; completion not observed here."
+    },
+    {
+      "id": "native-caller-ownership",
+      "classification": "source_K",
+      "rosterRef": {
+        "path": "specs/evidence/rust-m0r4-removal/native-applicability1.json",
+        "sha256": "86fb1b1771de53526c6c30017f0eac4592dc5ae587549c1d58450640343eb770",
+        "pointer": ""
+      },
+      "authState": "Caller/default chain credential material is outside Core stored-account ownership."
+    }
+  ],
+  "acceptedCases": [
+    {
+      "caseID": "S11",
+      "kind": "N",
+      "classification": "generic_shared",
+      "ref": {
+        "path": "specs/evidence/rust-m0r4-removal/accepted-auth-cases1.json",
+        "sha256": "b1ea015fbbc6b7f2368c0f64a24006c6f6bd741c707ea73ec70ffef5c8f0afa7",
+        "pointer": "/cases/0"
+      }
+    },
+    {
+      "caseID": "S12",
+      "kind": "N",
+      "classification": "generic_shared",
+      "ref": {
+        "path": "specs/evidence/rust-m0r4-removal/accepted-auth-cases1.json",
+        "sha256": "b1ea015fbbc6b7f2368c0f64a24006c6f6bd741c707ea73ec70ffef5c8f0afa7",
+        "pointer": "/cases/1"
+      }
+    },
+    {
+      "caseID": "S13",
+      "kind": "N",
+      "classification": "generic_shared",
+      "ref": {
+        "path": "specs/evidence/rust-m0r4-removal/accepted-auth-cases1.json",
+        "sha256": "b1ea015fbbc6b7f2368c0f64a24006c6f6bd741c707ea73ec70ffef5c8f0afa7",
+        "pointer": "/cases/2"
+      }
+    },
+    {
+      "caseID": "S14",
+      "kind": "N",
+      "classification": "generic_shared",
+      "ref": {
+        "path": "specs/evidence/rust-m0r4-removal/accepted-auth-cases1.json",
+        "sha256": "b1ea015fbbc6b7f2368c0f64a24006c6f6bd741c707ea73ec70ffef5c8f0afa7",
+        "pointer": "/cases/3"
+      }
+    },
+    {
+      "caseID": "S15",
+      "kind": "N",
+      "classification": "generic_shared",
+      "ref": {
+        "path": "specs/evidence/rust-m0r4-removal/accepted-auth-cases1.json",
+        "sha256": "b1ea015fbbc6b7f2368c0f64a24006c6f6bd741c707ea73ec70ffef5c8f0afa7",
+        "pointer": "/cases/4"
+      }
+    },
+    {
+      "caseID": "S16",
+      "kind": "N",
+      "classification": "generic_shared",
+      "ref": {
+        "path": "specs/evidence/rust-m0r4-removal/accepted-auth-cases1.json",
+        "sha256": "b1ea015fbbc6b7f2368c0f64a24006c6f6bd741c707ea73ec70ffef5c8f0afa7",
+        "pointer": "/cases/5"
+      }
+    },
+    {
+      "caseID": "I03",
+      "kind": "N",
+      "classification": "generic_shared",
+      "ref": {
+        "path": "specs/evidence/rust-m0r4-removal/accepted-auth-cases1.json",
+        "sha256": "b1ea015fbbc6b7f2368c0f64a24006c6f6bd741c707ea73ec70ffef5c8f0afa7",
+        "pointer": "/cases/6"
+      }
+    }
+  ],
+  "authorities": [
+    {
+      "authorityID": "AUTH_V15",
+      "path": "specs/evidence/rust-m0r4-removal/accepted-auth-cases1.json",
+      "sha256": "b1ea015fbbc6b7f2368c0f64a24006c6f6bd741c707ea73ec70ffef5c8f0afa7",
+      "pointer": "/capture",
+      "runtimeAttempt": null
+    },
+    {
+      "authorityID": "NATIVE_APPLICABILITY",
+      "path": "specs/evidence/rust-m0r4-removal/native-applicability1.json",
+      "sha256": "86fb1b1771de53526c6c30017f0eac4592dc5ae587549c1d58450640343eb770",
+      "pointer": ""
+    },
+    {
+      "authorityID": "R03",
+      "path": "specs/rust-m0r3-closeout-qualification.json",
+      "sha256": "abafa5549c37790212c497221b20253398e8a14ea854d310b2ec6c5c267f6300",
+      "pointer": ""
+    },
+    {
+      "authorityID": "PUBLIC_K_CONTRACT",
+      "path": "specs/rust-m0r4-removal-public-contract-v1.md",
+      "sha256": "b28b60380350a084b438ea77fa514a753400b9b49cd915d1468f6d1e7e7a4a52",
+      "pointer": ""
+    }
+  ],
+  "retainedOwners": [
+    {
+      "id": "NATIVE-BUILTINS",
+      "owner": "actual import/error/cache/lifetime M0.55/M0.56; catalog selection r05/r06"
+    },
+    {
+      "id": "NATIVE-CACHE",
+      "owner": "actual import/error/cache/lifetime M0.55/M0.56; catalog selection r05/r06"
+    },
+    {
+      "id": "NATIVE-NORMALIZE",
+      "owner": "actual import/error/cache/lifetime M0.55/M0.56; catalog selection r05/r06"
+    },
+    {
+      "id": "NATIVE-RESOLVE",
+      "owner": "actual import/error/cache/lifetime M0.55/M0.56; catalog selection r05/r06"
+    },
+    {
+      "id": "NPM-DEPENDENCIES",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "PLUGIN-DEFINITION",
+      "owner": "M0.53\u2013M0.56 plugin/instance/embedding lifecycle"
+    },
+    {
+      "id": "PLUGIN-ENTRY",
+      "owner": "M0.53\u2013M0.56 plugin/instance/embedding lifecycle"
+    },
+    {
+      "id": "PLUGIN-LOAD",
+      "owner": "M0.53\u2013M0.56 plugin/instance/embedding lifecycle"
+    },
+    {
+      "id": "PLUGIN-SOURCE",
+      "owner": "M0.53\u2013M0.56 plugin/instance/embedding lifecycle"
+    },
+    {
+      "id": "PROMISE-ADAPTER-IMPORTS",
+      "owner": "M0.53/M0.55/M0.56 plugin/embedding runtime"
+    },
+    {
+      "id": "RUNTIME-BUN",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "RUNTIME-MAPPING",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "RUNTIME-NODE",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "RUNTIME-WORKERD",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "SDK-EFFECT",
+      "owner": "M0.53/M0.55/M0.56 plugin/embedding runtime"
+    },
+    {
+      "id": "SDK-MEMORY",
+      "owner": "M0.53/M0.55/M0.56 plugin/embedding runtime"
+    },
+    {
+      "id": "SDK-PROMISE",
+      "owner": "M0.53/M0.55/M0.56 plugin/embedding runtime"
+    },
+    {
+      "id": "SOURCE-BUN",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "SOURCE-NODE",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    },
+    {
+      "id": "SOURCE-PACKAGE",
+      "owner": "M0.36 platform capabilities; M0.55/M0.56 loading/embedding lifecycle"
+    }
+  ],
+  "counts": {
+    "M0": "30/65",
+    "parents": {
+      "accepted": 43,
+      "partial": 58,
+      "open": 92
+    },
+    "CLI_matrix": "968/1/969"
+  },
+  "countsOwnersRef": {
+    "path": "specs/evidence/rust-m0r4-removal/r03-counts-owners1.json",
+    "sha256": "6603987b89de3325a314b0d1eb8a34019607b99fcbed32183e86656e39016d0c",
+    "pointer": ""
+  },
+  "new_Original_runs": 0,
+  "new_runtime_tests": 0,
+  "requiredOpenGaps": [],
+  "whole_r04_accepted": true,
+  "whole_M032_accepted": false,
+  "whole_epic_accepted": false,
+  "decisionState": "proposed until public QA/canonical/format/source review",
+  "limits": [
+    "Shared Core/CLI removal only; no literal per-provider cloud logout/revocation.",
+    "Subscriber reload completion/catalog/model convergence retained for r05/other owners.",
+    "No fresh-process logout persistence observation; no SDK cache clearing or caller environment/files/token mutation.",
+    "HTTP DELETE and OAuth no-revoke callback are source K, not new HTTP/runtime observations."
+  ]
+}
