@@ -1,0 +1,2355 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "commit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "version": "2.0.16",
+    "package_manager": "bun@1.4.2"
+  },
+  "packages": [
+    {
+      "path": "packages/ai/package.json",
+      "name": "@opencode/ai",
+      "scripts": {
+        "build": "tsc -p tsconfig.build.json",
+        "setup:recording-env": "bun run script/setup-recording-env.ts",
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "tsgo --noEmit && tsgo --noEmit -p tsconfig.types.json"
+      },
+      "exports": {
+        ".": "./src/index.ts",
+        "./promise": "./src/promise.ts",
+        "./testing": "./src/testing.ts",
+        "./*": "./src/*.ts"
+      }
+    },
+    {
+      "path": "packages/app/package.json",
+      "name": "@opencode/app",
+      "scripts": {
+        "bench:entry": "PLAYWRIGHT_BUILD=1 playwright test --config e2e/performance/playwright.config.ts timeline/session-entry-benchmark.spec.ts --repeat-each=20 --workers=1 --retries=0 --reporter=line,./e2e/performance/tab-switch-reporter.ts",
+        "bench:tabs": "PLAYWRIGHT_BUILD=1 playwright test --config e2e/performance/playwright.config.ts timeline/session-tab-switch-benchmark.spec.ts --repeat-each=20 --workers=1 --retries=0 --reporter=line,./e2e/performance/tab-switch-reporter.ts",
+        "build": "vite build",
+        "dev": "vite",
+        "serve": "vite preview",
+        "start": "vite",
+        "test": "bun run test:unit && bun run test:browser",
+        "test:bench": "bun test ./e2e/performance/unit && playwright test --config e2e/performance/playwright.config.ts",
+        "test:bench:devex": "bun test ./e2e/performance/unit/desktop-startup.test.ts && playwright test --config e2e/performance/devex/playwright.config.ts",
+        "test:browser": "bun test --conditions=browser --preload ./happydom.ts ./test-browser",
+        "test:components": "playwright test --config playwright.components.config.ts",
+        "test:components:ui": "playwright test --config playwright.components.config.ts --ui",
+        "test:e2e": "playwright test",
+        "test:e2e:built": "PLAYWRIGHT_BUILD=1 playwright test",
+        "test:e2e:local": "playwright test",
+        "test:e2e:report": "playwright show-report e2e/playwright-report",
+        "test:e2e:ui": "playwright test --ui",
+        "test:service-worker": "bun run build && playwright test --config e2e/service-worker/playwright.config.ts",
+        "test:stability": "bun test ./e2e/performance/unit/visual-stability.test.ts && playwright test --config e2e/performance/timeline-stability/playwright.config.ts",
+        "test:unit": "bun test --conditions=solid --only-failures --preload ./happydom.ts ./src",
+        "test:unit:watch": "bun test --conditions=solid --watch --preload ./happydom.ts ./src",
+        "typecheck": "tsgo -b",
+        "typecheck:e2e": "tsgo -p e2e/tsconfig.json"
+      },
+      "exports": {
+        ".": "./src/index.ts",
+        "./desktop": "./src/desktop.ts",
+        "./desktop-menu": "./src/shell/commands/desktop-menu.ts",
+        "./i18n/desktop-native": "./src/runtime/i18n/desktop-native.ts",
+        "./updater": "./src/shell/updates/types.ts",
+        "./wsl/types": "./src/servers/wsl/types.ts",
+        "./ssh": "./src/servers/ssh/types.ts",
+        "./vite": "./vite.js",
+        "./index.css": "./src/index.css"
+      }
+    },
+    {
+      "path": "packages/cli/package.json",
+      "name": "@opencode/cli",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "build:node": "bun run script/build-node.ts",
+        "dev": "bun run src/index.ts",
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": {
+        "./vite-host": "./dev/host.js",
+        "./run": "./src/run/index.ts",
+        "./server-process": "./src/server-process.ts"
+      }
+    },
+    {
+      "path": "packages/client/package.json",
+      "name": "@opencode/client",
+      "scripts": {
+        "build": "bun run script/build-package.ts",
+        "check:generated": "bun run generate && git diff --exit-code -- src/promise/generated src/effect/generated src/effect/api",
+        "generate": "bun run script/build.ts",
+        "test": "bun test --timeout 5000",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": {
+        ".": "./src/promise/index.ts",
+        "./promise": "./src/promise/index.ts",
+        "./promise/api": "./src/promise/api.ts",
+        "./service": "./src/promise/service.ts",
+        "./solid": "./src/solid/index.ts",
+        "./effect": "./src/effect/index.ts",
+        "./effect/api": "./src/effect/api.ts",
+        "./effect/service": "./src/effect/service.ts"
+      }
+    },
+    {
+      "path": "packages/codemode/package.json",
+      "name": "@opencode/codemode",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "test": "bun test",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": {
+        ".": "./src/index.ts"
+      }
+    },
+    {
+      "path": "packages/console/app/package.json",
+      "name": "@opencode/console-app",
+      "scripts": {
+        "build": "bun ./script/generate-sitemap.ts && vite build && bun ../../opencode/script/schema.ts ./.output/public/config.json ./.output/public/tui.json",
+        "dev": "vite dev --host 0.0.0.0",
+        "dev:remote": "VITE_AUTH_URL=https://auth.dev.opencode.ai VITE_STRIPE_PUBLISHABLE_KEY=pk_test_51RtuLNE7fOCwHSD4mewwzFejyytjdGoSDK7CAvhbffwaZnPbNb2rwJICw6LTOXCmWO320fSNXvb5NzI08RZVkAxd00syfqrW7t bun sst shell --stage=dev bun dev",
+        "start": "vite start",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": null
+    },
+    {
+      "path": "packages/console/core/package.json",
+      "name": "@opencode/console-core",
+      "scripts": {
+        "db": "sst shell drizzle-kit",
+        "db-dev": "sst shell --stage dev -- drizzle-kit",
+        "db-prod": "sst shell --stage production -- drizzle-kit",
+        "promote-limits-to-dev": "script/promote-limits.ts dev",
+        "promote-limits-to-prod": "script/promote-limits.ts production",
+        "promote-models-to-dev": "script/promote-models.ts dev",
+        "promote-models-to-prod": "script/promote-models.ts production",
+        "pull-models-from-dev": "script/pull-models.ts dev",
+        "pull-models-from-prod": "script/pull-models.ts production",
+        "shell": "sst shell",
+        "shell-dev": "sst shell --stage dev",
+        "shell-prod": "sst shell --stage production",
+        "typecheck": "tsgo --noEmit",
+        "update-limits": "script/update-limits.ts",
+        "update-models": "script/update-models.ts"
+      },
+      "exports": {
+        "./*.js": "./src/*.ts",
+        "./*": "./src/*"
+      }
+    },
+    {
+      "path": "packages/console/function/package.json",
+      "name": "@opencode/console-function",
+      "scripts": {
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": null
+    },
+    {
+      "path": "packages/console/mail/package.json",
+      "name": "@opencode/console-mail",
+      "scripts": {
+        "dev": "email preview emails/templates"
+      },
+      "exports": {
+        "./*": "./emails/templates/*"
+      }
+    },
+    {
+      "path": "packages/console/resource/package.json",
+      "name": "@opencode/console-resource",
+      "scripts": {},
+      "exports": {
+        ".": {
+          "production": {
+            "import": "./resource.cloudflare.ts"
+          },
+          "import": "./resource.node.ts"
+        }
+      }
+    },
+    {
+      "path": "packages/console/support/package.json",
+      "name": "@opencode/console-support",
+      "scripts": {
+        "dev": "sst shell --stage production -- vite dev",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": null
+    },
+    {
+      "path": "packages/core/package.json",
+      "name": "@opencode/core",
+      "scripts": {
+        "benchmark:location": "bun run script/benchmark-location.ts",
+        "benchmark:location-memory": "bun run script/benchmark-location-memory.ts",
+        "build": "bun run script/build.ts",
+        "db": "bun drizzle-kit",
+        "fix-node-pty": "bun run script/fix-node-pty.ts",
+        "migration": "bun run script/migration.ts",
+        "test": "bun run script/test.ts",
+        "typecheck": "tsgo -b tsconfig.json tsconfig.tests.json",
+        "update-models-snapshot": "bun run script/update-models-snapshot.ts"
+      },
+      "exports": {
+        "./*": "./src/*.ts"
+      }
+    },
+    {
+      "path": "packages/desktop/package.json",
+      "name": "@opencode/desktop",
+      "scripts": {
+        "bench:startup": "bun ./scripts/bench-startup.ts",
+        "build": "electron-vite build",
+        "dev": "bun ./scripts/dev.ts",
+        "migration": "bun ./scripts/migration.ts",
+        "package": "electron-builder --config electron-builder.config.ts",
+        "package:linux": "electron-builder --linux --config electron-builder.config.ts",
+        "package:mac": "electron-builder --mac --config electron-builder.config.ts",
+        "package:win": "electron-builder --win --config electron-builder.config.ts",
+        "prebuild": "bun ./scripts/prebuild.ts",
+        "preview": "electron-vite preview",
+        "test": "bun test --timeout 30000",
+        "typecheck": "tsgo -b"
+      },
+      "exports": null
+    },
+    {
+      "path": "packages/enterprise/package.json",
+      "name": "@opencode/enterprise",
+      "scripts": {
+        "build": "vite build",
+        "build:cloudflare": "OPENCODE_DEPLOYMENT_TARGET=cloudflare vite build",
+        "dev": "vite dev",
+        "shell-prod": "sst shell --target Teams --stage production",
+        "start": "vite start",
+        "typecheck": "tsgo -b"
+      },
+      "exports": null
+    },
+    {
+      "path": "packages/function/package.json",
+      "name": "@opencode/function",
+      "scripts": {
+        "test": "bun test"
+      },
+      "exports": null
+    },
+    {
+      "path": "packages/http-recorder/package.json",
+      "name": "@opencode/http-recorder",
+      "scripts": {
+        "build": "bun ./script/build.ts",
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "tsgo --noEmit && tsgo -p test/tsconfig.json --noEmit",
+        "verify:package": "bun ./script/verify-package.ts"
+      },
+      "exports": {
+        ".": "./src/index.ts"
+      }
+    },
+    {
+      "path": "packages/httpapi-codegen/package.json",
+      "name": "@opencode/httpapi-codegen",
+      "scripts": {
+        "test": "bun test --timeout 5000 --only-failures",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": {
+        ".": "./src/index.ts"
+      }
+    },
+    {
+      "path": "packages/latex/package.json",
+      "name": "@opencode/latex",
+      "scripts": {
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": {
+        "./markdown": "./src/markdown.ts",
+        "./plugin": "./src/plugin.ts"
+      }
+    },
+    {
+      "path": "packages/merman/package.json",
+      "name": "@opencode/merman",
+      "scripts": {
+        "audit:layouts": "bun run script/layout-audit.ts",
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": {
+        "./markdown": "./src/markdown.ts",
+        "./palette": "./src/palette.ts",
+        "./plugin": "./src/plugin.ts"
+      }
+    },
+    {
+      "path": "packages/plugin-browser/package.json",
+      "name": "@opencode/plugin-browser",
+      "scripts": {
+        "build": "tsc -p tsconfig.build.json",
+        "test": "bun test",
+        "typecheck": "tsgo --noEmit -p tsconfig.test.json"
+      },
+      "exports": {
+        ".": "./src/index.ts",
+        "./rpc": "./src/rpc.ts",
+        "./proxy": "./src/proxy.ts"
+      }
+    },
+    {
+      "path": "packages/plugin/package.json",
+      "name": "@opencode/plugin",
+      "scripts": {
+        "build": "tsc -p tsconfig.build.json",
+        "test": "bun test --only-failures",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": {
+        ".": "./src/promise/index.ts",
+        "./effect": "./src/effect/index.ts",
+        "./host": "./src/host.ts",
+        "./tui": "./src/tui/index.ts",
+        "./*": "./src/*.ts"
+      }
+    },
+    {
+      "path": "packages/posts/package.json",
+      "name": "@opencode/posts",
+      "scripts": {
+        "build": "astro build && bun script/prepare-cloudflare.ts",
+        "deploy": "wrangler deploy --config dist/server/wrangler.json",
+        "dev": "astro dev",
+        "typecheck": "astro check"
+      },
+      "exports": null
+    },
+    {
+      "path": "packages/protocol/package.json",
+      "name": "@opencode/protocol",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "check:generated": "bun run script/generate-openapi.ts --check",
+        "generate": "bun run script/generate-openapi.ts",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": {
+        "./simulation": "./src/simulation.ts",
+        "./*": "./src/*.ts"
+      }
+    },
+    {
+      "path": "packages/schema/package.json",
+      "name": "@opencode/schema",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": {
+        ".": "./src/index.ts",
+        "./*": "./src/*.ts"
+      }
+    },
+    {
+      "path": "packages/script/package.json",
+      "name": "@opencode/script",
+      "scripts": {},
+      "exports": {
+        ".": "./src/index.ts"
+      }
+    },
+    {
+      "path": "packages/sdk/package.json",
+      "name": "@opencode/sdk",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "test": "bun test --timeout 5000",
+        "typecheck": "tsgo -b",
+        "verify:package": "bun run script/verify-package.ts"
+      },
+      "exports": {
+        ".": "./src/index.ts",
+        "./effect": "./src/effect/index.ts",
+        "./workerd": "./src/workerd.ts",
+        "./workerd/effect": "./src/effect/workerd.ts"
+      }
+    },
+    {
+      "path": "packages/server/package.json",
+      "name": "@opencode/server",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "probe:workerd": "bun run script/workerd-probe.ts",
+        "test": "bun test --only-failures",
+        "typecheck": "tsgo -b"
+      },
+      "exports": {
+        "./*": "./src/*.ts"
+      }
+    },
+    {
+      "path": "packages/session-ui/package.json",
+      "name": "@opencode/session-ui",
+      "scripts": {
+        "generate:progress-indicator": "bun script/generate-session-progress-indicator.ts",
+        "test": "bun test src --only-failures",
+        "test:components": "playwright test --config playwright.components.config.ts",
+        "test:components:ui": "playwright test --config playwright.components.config.ts --ui",
+        "typecheck": "tsgo -b"
+      },
+      "exports": {
+        "./actions": "./src/actions.ts",
+        "./document": "./src/document.ts",
+        "./message": "./src/message/current-message.tsx",
+        "./timeline/projection": "./src/timeline/projection.ts",
+        "./timeline/detail": "./src/timeline/detail.ts",
+        "./timeline/row": "./src/timeline/session-timeline-row.tsx",
+        "./timeline": "./src/timeline/session-timeline.tsx",
+        "./basic-tool": "./src/components/basic-tool.tsx",
+        "./dock-prompt": "./src/components/dock-prompt.tsx",
+        "./file": "./src/components/file.tsx",
+        "./file-media": "./src/components/file-media.tsx",
+        "./file-search": "./src/components/file-search.tsx",
+        "./file-ssr": "./src/components/file-ssr.tsx",
+        "./line-comment": "./src/components/line-comment.tsx",
+        "./line-comment-annotations": "./src/components/line-comment-annotations.tsx",
+        "./markdown": "./src/components/markdown.tsx",
+        "./message-part": "./src/components/message-part.tsx",
+        "./message-nav": "./src/components/message-nav.tsx",
+        "./session-review": "./src/components/session-review.tsx",
+        "./session-retry": "./src/components/session-retry.tsx",
+        "./tool-count-label": "./src/components/tool-count-label.tsx",
+        "./tool-count-summary": "./src/components/tool-count-summary.tsx",
+        "./tool-error-card": "./src/components/tool-error-card.tsx",
+        "./tool-status-title": "./src/components/tool-status-title.tsx",
+        "./session-diff": "./src/components/session-diff.ts",
+        "./message-file": "./src/components/message-file.ts",
+        "./attachment-card": "./src/message/attachment-card.tsx",
+        "./comment-card": "./src/message/comment-card.tsx",
+        "./markdown-stream": "./src/components/markdown-stream.ts",
+        "./markdown-cache": "./src/components/markdown-cache.tsx",
+        "./line-comment-styles": "./src/components/line-comment-styles.ts",
+        "./pierre": "./src/pierre/index.ts",
+        "./pierre/*": "./src/pierre/*.ts",
+        "./context": "./src/context/index.ts",
+        "./context/*": "./src/context/*.tsx",
+        "./styles": "./src/styles/index.css",
+        "./storybook": "./src/storybook/index.ts",
+        "./v2/*.css": "./src/v2/components/*.css",
+        "./v2/*": "./src/v2/components/*.tsx"
+      }
+    },
+    {
+      "path": "packages/simulation/package.json",
+      "name": "@opencode/simulation",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "tsgo -b"
+      },
+      "exports": {
+        "./backend": "./src/backend/index.ts",
+        "./backend/*": "./src/backend/*.ts",
+        "./frontend": "./src/frontend/simulation.ts",
+        "./frontend/*": "./src/frontend/*.ts",
+        "./protocol": "./src/protocol/index.ts",
+        "./recording": "./src/recording.ts"
+      }
+    },
+    {
+      "path": "packages/stats/app/package.json",
+      "name": "@opencode/stats-app",
+      "scripts": {
+        "build": "vite build",
+        "dev": "vite dev --host 0.0.0.0",
+        "start": "vite start",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": null
+    },
+    {
+      "path": "packages/stats/core/package.json",
+      "name": "@opencode/stats-core",
+      "scripts": {
+        "db:check-unique-users": "bun src/ensure-unique-users.ts --check",
+        "db:ensure-unique-users": "bun src/ensure-unique-users.ts",
+        "db:generate": "drizzle-kit generate --config=drizzle.config.ts",
+        "db:migrate": "bun src/migrate.ts",
+        "db:push": "drizzle-kit push --config=drizzle.config.ts",
+        "db:studio": "drizzle-kit studio --config=drizzle.config.ts",
+        "honeycomb:backfill": "bun src/honeycomb-backfill.ts",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": {
+        ".": "./src/index.ts",
+        "./athena": "./src/athena.ts",
+        "./config": "./src/config.ts",
+        "./database": "./src/database.ts",
+        "./database/*": "./src/database/*.ts",
+        "./domain/*": "./src/domain/*.ts",
+        "./runtime": "./src/runtime.ts",
+        "./stat-sync": "./src/stat-sync.ts"
+      }
+    },
+    {
+      "path": "packages/stats/server/package.json",
+      "name": "@opencode/stats-server",
+      "scripts": {
+        "start": "bun src/server.ts",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": {
+        ".": "./src/server.ts"
+      }
+    },
+    {
+      "path": "packages/storybook/package.json",
+      "name": "@opencode/storybook",
+      "scripts": {
+        "build": "storybook build",
+        "storybook": "storybook dev -p 6006"
+      },
+      "exports": null
+    },
+    {
+      "path": "packages/theme/package.json",
+      "name": "@opencode/theme",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "test": "bun test --timeout 30000",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": {
+        "./tui": "./src/tui/index.ts",
+        "./tui/v1": "./src/tui/v1.ts"
+      }
+    },
+    {
+      "path": "packages/tui/package.json",
+      "name": "@opencode/tui",
+      "scripts": {
+        "test": "bun test --timeout 30000 --only-failures",
+        "typecheck": "tsgo -b"
+      },
+      "exports": {
+        ".": "./src/index.tsx",
+        "./config": "./src/config/index.tsx",
+        "./config/keybind": "./src/config/keybind.ts",
+        "./config/v1": "./src/config/v1/index.tsx",
+        "./config/v1/keybind": "./src/config/v1/keybind.ts",
+        "./context/args": "./src/context/args.tsx",
+        "./context/epilogue": "./src/context/epilogue.tsx",
+        "./context/exit": "./src/context/exit.tsx",
+        "./context/log": "./src/context/log.tsx",
+        "./context/runtime": "./src/context/runtime.tsx",
+        "./context/storage": "./src/context/storage.tsx",
+        "./context/client": "./src/context/client.tsx",
+        "./context/theme": "./src/context/theme.tsx",
+        "./theme/discovery": "./src/theme/discovery.ts",
+        "./plugin/discovery": "./src/plugin/discovery.ts",
+        "./context/editor": "./src/context/editor.ts",
+        "./context/clipboard": "./src/context/clipboard.tsx",
+        "./attention": "./src/attention.ts",
+        "./editor": "./src/editor.ts",
+        "./editor-zed": "./src/editor-zed.ts",
+        "./mini": "./src/mini/index.ts",
+        "./mini/tool": "./src/mini/tool.public.ts",
+        "./model-preference": "./src/model-preference.ts",
+        "./runtime": "./src/runtime.tsx",
+        "./terminal-win32": "./src/terminal-win32.ts",
+        "./context/keymap": "./src/context/keymap.tsx",
+        "./prompt/content": "./src/prompt/content.ts",
+        "./prompt/display": "./src/prompt/display.ts",
+        "./parsers-config": "./src/parsers-config.ts",
+        "./util/error": "./src/util/error.ts",
+        "./util/filetype": "./src/util/filetype.ts",
+        "./util/form": "./src/util/form.ts",
+        "./util/locale": "./src/util/locale.ts",
+        "./util/persistence": "./src/util/persistence.ts",
+        "./util/record": "./src/util/record.ts",
+        "./util/session": "./src/util/session.ts",
+        "./util/string-width": "./src/util/string-width.ts",
+        "./logo": "./src/logo.ts",
+        "./ui/dialog": "./src/ui/dialog.tsx",
+        "./ui/spinner": "./src/ui/spinner.ts",
+        "./ui/toast": "./src/ui/toast.tsx",
+        "./component/spinner": "./src/component/spinner.tsx",
+        "./component/register-spinner": "./src/component/register-spinner.ts"
+      }
+    },
+    {
+      "path": "packages/ui/package.json",
+      "name": "@opencode/ui",
+      "scripts": {
+        "build": "rm -rf dist && tsc -p tsconfig.build.json",
+        "dev": "vite",
+        "generate:tailwind": "bun run script/tailwind.ts",
+        "generate:v2-oc2": "bun run script/build-oc2-v2-overrides.ts",
+        "test": "bun test src --only-failures",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": {
+        "./package.json": "./package.json",
+        "./accordion": "./src/data-display/accordion/accordion.tsx",
+        "./avatar": "./src/data-display/avatar/avatar.tsx",
+        "./badge": "./src/data-display/badge/badge.tsx",
+        "./button": "./src/actions/button/button.tsx",
+        "./button.css": "./src/actions/button/button.css",
+        "./checkbox": "./src/forms/checkbox/checkbox.tsx",
+        "./dialog": "./src/overlays/dialog/dialog.tsx",
+        "./diff-changes": "./src/data-display/diff-changes/diff-changes.tsx",
+        "./divider": "./src/layout/divider/divider.tsx",
+        "./field": "./src/forms/field/field.tsx",
+        "./file-tree.css": "./src/styles/file-tree.css",
+        "./icon": "./src/icons/icon/icon.tsx",
+        "./icon-button": "./src/actions/icon-button/icon-button.tsx",
+        "./inline-input": "./src/forms/inline-input/inline-input.tsx",
+        "./keybind": "./src/data-display/keybind/keybind.tsx",
+        "./line-comment": "./src/data-display/line-comment/line-comment.tsx",
+        "./loader": "./src/feedback/loader/loader.tsx",
+        "./menu": "./src/navigation/menu/menu.tsx",
+        "./progress-circle": "./src/feedback/progress-circle/progress-circle.tsx",
+        "./project-avatar": "./src/data-display/project-avatar/project-avatar.tsx",
+        "./radio": "./src/forms/radio/radio.tsx",
+        "./segmented-control": "./src/navigation/segmented-control/segmented-control.tsx",
+        "./select": "./src/forms/select/select.tsx",
+        "./split-button": "./src/actions/split-button/split-button.tsx",
+        "./switch": "./src/forms/switch/switch.tsx",
+        "./tab-state-indicator": "./src/navigation/tab-state-indicator.tsx",
+        "./tabs": "./src/navigation/tabs/tabs.tsx",
+        "./text-input": "./src/forms/text-input/text-input.tsx",
+        "./text-input.css": "./src/forms/text-input/text-input.css",
+        "./textarea": "./src/forms/textarea/textarea.tsx",
+        "./text-shimmer": "./src/typography/text-shimmer/text-shimmer.tsx",
+        "./toast": "./src/feedback/toast/toast.tsx",
+        "./tooltip": "./src/overlays/tooltip/tooltip.tsx",
+        "./wordmark": "./src/typography/wordmark/wordmark.tsx",
+        "./*": "./src/components/*.tsx",
+        "./i18n/*": "./src/i18n/*.ts",
+        "./hooks": "./src/hooks/index.ts",
+        "./context": "./src/context/index.ts",
+        "./context/*": "./src/context/*.tsx",
+        "./storybook/scaffold": "./src/storybook/scaffold.tsx",
+        "./storybook/fixtures": "./src/storybook/fixtures.ts",
+        "./styles": "./src/styles/index.css",
+        "./styles/tokens": "./src/styles/tokens/index.css",
+        "./styles/tailwind": "./src/styles/tailwind/index.css",
+        "./theme": "./src/theme/index.ts",
+        "./theme/*": "./src/theme/*.ts",
+        "./theme/context": "./src/theme/context.tsx",
+        "./icons/provider": "./src/components/provider-icons/types.ts",
+        "./icons/file-type": "./src/components/file-icons/types.ts",
+        "./icons/app": "./src/components/app-icons/types.ts",
+        "./fonts/*": "./src/assets/fonts/*",
+        "./audio/*": "./src/assets/audio/*"
+      }
+    },
+    {
+      "path": "packages/util/package.json",
+      "name": "@opencode/util",
+      "scripts": {
+        "build": "bun run script/build.ts",
+        "test": "bun test --only-failures",
+        "typecheck": "tsgo --noEmit",
+        "typecheck:dist": "bun run build && bun typecheck --project tsconfig.dist.json"
+      },
+      "exports": {
+        "./effect/layer-node": "./src/effect/layer-node.ts",
+        "./*": "./src/*.ts"
+      }
+    },
+    {
+      "path": "packages/web/package.json",
+      "name": "@opencode/web",
+      "scripts": {
+        "astro": "astro",
+        "build": "astro build",
+        "dev": "astro dev",
+        "dev:remote": "VITE_API_URL=https://api.opencode.ai astro dev",
+        "preview": "astro preview",
+        "start": "astro dev"
+      },
+      "exports": null
+    },
+    {
+      "path": "services/files/package.json",
+      "name": "@opencode/files",
+      "scripts": {
+        "build": "wrangler deploy --dry-run --env dev --outdir dist",
+        "deploy": "wrangler deploy",
+        "dev": "wrangler dev --env dev",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": null
+    },
+    {
+      "path": "services/update/package.json",
+      "name": "@opencode/update",
+      "scripts": {
+        "db:migrate": "wrangler d1 migrations apply DB --remote",
+        "deploy": "wrangler deploy",
+        "dev": "wrangler dev",
+        "test": "bun test",
+        "typecheck": "tsgo --noEmit"
+      },
+      "exports": null
+    },
+    {
+      "path": "services/www/package.json",
+      "name": "@opencode/www",
+      "scripts": {
+        "build": "bun run generate && astro build && bun script/pagefind.ts && bun run validate && bun script/prepare-cloudflare.ts",
+        "check:generated": "bun script/generate-openapi.ts --check",
+        "deploy": "wrangler deploy --config dist/server/wrangler.json",
+        "dev": "bun run generate && astro dev --host --port 3000",
+        "generate": "bun script/generate-openapi.ts && bun --cwd ../../packages/cli script/schema.ts ../../services/www/public/cli.json",
+        "typecheck": "astro check",
+        "validate": "bun script/validate-links.ts"
+      },
+      "exports": null
+    }
+  ],
+  "http": {
+    "kind": "declaration_inventory",
+    "endpoints": [
+      {
+        "method": "GET",
+        "name": "agent.list",
+        "path": "/api/agent",
+        "operation_id": "agent.list",
+        "source": {
+          "path": "packages/protocol/src/groups/agent.ts",
+          "line": 10
+        }
+      },
+      {
+        "method": "GET",
+        "name": "agent.get",
+        "path": "/api/agent/:agentID",
+        "operation_id": "agent.get",
+        "source": {
+          "path": "packages/protocol/src/groups/agent.ts",
+          "line": 24
+        }
+      },
+      {
+        "method": "GET",
+        "name": "command.list",
+        "path": "/api/command",
+        "operation_id": "command.list",
+        "source": {
+          "path": "packages/protocol/src/groups/command.ts",
+          "line": 9
+        }
+      },
+      {
+        "method": "GET",
+        "name": "config.get",
+        "path": "/api/config",
+        "operation_id": "config.get",
+        "source": {
+          "path": "packages/protocol/src/groups/config.ts",
+          "line": 9
+        }
+      },
+      {
+        "method": "GET",
+        "name": "config.shells",
+        "path": "/api/config/shell",
+        "operation_id": "config.shells",
+        "source": {
+          "path": "packages/protocol/src/groups/config.ts",
+          "line": 24
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "credential.remove",
+        "path": "/api/credential/:credentialID",
+        "operation_id": "credential.remove",
+        "source": {
+          "path": "packages/protocol/src/groups/credential.ts",
+          "line": 35
+        }
+      },
+      {
+        "method": "PATCH",
+        "name": "credential.update",
+        "path": "/api/credential/:credentialID",
+        "operation_id": "credential.update",
+        "source": {
+          "path": "packages/protocol/src/groups/credential.ts",
+          "line": 7
+        }
+      },
+      {
+        "method": "POST",
+        "name": "credential.activate",
+        "path": "/api/credential/:credentialID/activate",
+        "operation_id": "credential.activate",
+        "source": {
+          "path": "packages/protocol/src/groups/credential.ts",
+          "line": 22
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "debug.location.evict",
+        "path": "/api/debug/location",
+        "operation_id": "debug.location.evict",
+        "source": {
+          "path": "packages/protocol/src/groups/debug.ts",
+          "line": 19
+        }
+      },
+      {
+        "method": "GET",
+        "name": "debug.location",
+        "path": "/api/debug/location",
+        "operation_id": "debug.location.list",
+        "source": {
+          "path": "packages/protocol/src/groups/debug.ts",
+          "line": 8
+        }
+      },
+      {
+        "method": "GET",
+        "name": "event.subscribe",
+        "path": "/api/event",
+        "operation_id": "event.subscribe",
+        "source": {
+          "path": "packages/protocol/src/groups/event.ts",
+          "line": 44
+        }
+      },
+      {
+        "method": "PATCH",
+        "name": "config.update",
+        "path": "/api/experimental/config",
+        "operation_id": "experimental.config.update",
+        "source": {
+          "path": "packages/protocol/src/groups/config.ts",
+          "line": 35
+        }
+      },
+      {
+        "method": "POST",
+        "name": "fs.write",
+        "path": "/api/experimental/fs/write",
+        "operation_id": "experimental.fs.write",
+        "source": {
+          "path": "packages/protocol/src/groups/fs.ts",
+          "line": 76
+        }
+      },
+      {
+        "method": "POST",
+        "name": "generate.text",
+        "path": "/api/experimental/generate",
+        "operation_id": "experimental.generate.text",
+        "source": {
+          "path": "packages/protocol/src/groups/generate.ts",
+          "line": 8
+        }
+      },
+      {
+        "method": "POST",
+        "name": "integration.wellknown.add",
+        "path": "/api/experimental/integration/wellknown",
+        "operation_id": "experimental.integration.wellknown.add",
+        "source": {
+          "path": "packages/protocol/src/groups/integration.ts",
+          "line": 46
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "mcp.remove",
+        "path": "/api/experimental/mcp/:server",
+        "operation_id": "experimental.mcp.remove",
+        "source": {
+          "path": "packages/protocol/src/groups/mcp.ts",
+          "line": 42
+        }
+      },
+      {
+        "method": "PUT",
+        "name": "mcp.add",
+        "path": "/api/experimental/mcp/:server",
+        "operation_id": "experimental.mcp.add",
+        "source": {
+          "path": "packages/protocol/src/groups/mcp.ts",
+          "line": 24
+        }
+      },
+      {
+        "method": "POST",
+        "name": "mcp.connect",
+        "path": "/api/experimental/mcp/:server/connect",
+        "operation_id": "experimental.mcp.connect",
+        "source": {
+          "path": "packages/protocol/src/groups/mcp.ts",
+          "line": 58
+        }
+      },
+      {
+        "method": "POST",
+        "name": "mcp.disconnect",
+        "path": "/api/experimental/mcp/:server/disconnect",
+        "operation_id": "experimental.mcp.disconnect",
+        "source": {
+          "path": "packages/protocol/src/groups/mcp.ts",
+          "line": 74
+        }
+      },
+      {
+        "method": "GET",
+        "name": "migration.v1.status",
+        "path": "/api/experimental/migration/v1",
+        "operation_id": "experimental.migration.v1.status",
+        "source": {
+          "path": "packages/protocol/src/groups/migration.ts",
+          "line": 18
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "persistentPty.remove",
+        "path": "/api/experimental/persistent-pty/:ptyID",
+        "operation_id": null,
+        "source": {
+          "path": "packages/protocol/src/groups/persistent-pty.ts",
+          "line": 88
+        }
+      },
+      {
+        "method": "GET",
+        "name": "persistentPty.get",
+        "path": "/api/experimental/persistent-pty/:ptyID",
+        "operation_id": null,
+        "source": {
+          "path": "packages/protocol/src/groups/persistent-pty.ts",
+          "line": 66
+        }
+      },
+      {
+        "method": "PUT",
+        "name": "persistentPty.update",
+        "path": "/api/experimental/persistent-pty/:ptyID",
+        "operation_id": null,
+        "source": {
+          "path": "packages/protocol/src/groups/persistent-pty.ts",
+          "line": 73
+        }
+      },
+      {
+        "method": "GET",
+        "name": "persistentPty.connect",
+        "path": "/api/experimental/persistent-pty/:ptyID/connect",
+        "operation_id": "persistentPty.connect",
+        "source": {
+          "path": "packages/protocol/src/groups/persistent-pty.ts",
+          "line": 103
+        }
+      },
+      {
+        "method": "POST",
+        "name": "persistentPty.connectToken",
+        "path": "/api/experimental/persistent-pty/:ptyID/connect-token",
+        "operation_id": null,
+        "source": {
+          "path": "packages/protocol/src/groups/persistent-pty.ts",
+          "line": 95
+        }
+      },
+      {
+        "method": "GET",
+        "name": "persistentPty.snapshot",
+        "path": "/api/experimental/persistent-pty/:ptyID/snapshot",
+        "operation_id": null,
+        "source": {
+          "path": "packages/protocol/src/groups/persistent-pty.ts",
+          "line": 81
+        }
+      },
+      {
+        "method": "POST",
+        "name": "persistentPty.handoff",
+        "path": "/api/experimental/persistent-pty/handoff",
+        "operation_id": null,
+        "source": {
+          "path": "packages/protocol/src/groups/persistent-pty.ts",
+          "line": 60
+        }
+      },
+      {
+        "method": "POST",
+        "name": "persistentPty.shutdown",
+        "path": "/api/experimental/persistent-pty/shutdown",
+        "operation_id": null,
+        "source": {
+          "path": "packages/protocol/src/groups/persistent-pty.ts",
+          "line": 54
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.export",
+        "path": "/api/experimental/session/:sessionID/export",
+        "operation_id": "experimental.session.export",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 257
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.instructions.entry.list",
+        "path": "/api/experimental/session/:sessionID/instructions/entries",
+        "operation_id": "experimental.session.instructions.entry.list",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 646
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "session.instructions.entry.remove",
+        "path": "/api/experimental/session/:sessionID/instructions/entries/:key",
+        "operation_id": "experimental.session.instructions.entry.remove",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 686
+        }
+      },
+      {
+        "method": "PUT",
+        "name": "session.instructions.entry.put",
+        "path": "/api/experimental/session/:sessionID/instructions/entries/:key",
+        "operation_id": "experimental.session.instructions.entry.put",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 665
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.log",
+        "path": "/api/experimental/session/:sessionID/log",
+        "operation_id": "session.log",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 724
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.skill",
+        "path": "/api/experimental/session/:sessionID/skill",
+        "operation_id": "experimental.session.skill",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 434
+        }
+      },
+      {
+        "method": "GET",
+        "name": "persistentPty.list",
+        "path": "/api/experimental/session/:sessionID/terminal",
+        "operation_id": null,
+        "source": {
+          "path": "packages/protocol/src/groups/persistent-pty.ts",
+          "line": 39
+        }
+      },
+      {
+        "method": "POST",
+        "name": "persistentPty.create",
+        "path": "/api/experimental/session/:sessionID/terminal",
+        "operation_id": null,
+        "source": {
+          "path": "packages/protocol/src/groups/persistent-pty.ts",
+          "line": 46
+        }
+      },
+      {
+        "method": "GET",
+        "name": "persistentPty.read",
+        "path": "/api/experimental/session/:sessionID/terminal/read",
+        "operation_id": null,
+        "source": {
+          "path": "packages/protocol/src/groups/persistent-pty.ts",
+          "line": 23
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.wait",
+        "path": "/api/experimental/session/:sessionID/wait",
+        "operation_id": "experimental.session.wait",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 516
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.import",
+        "path": "/api/experimental/session/import",
+        "operation_id": "experimental.session.import",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 240
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.stats",
+        "path": "/api/experimental/session/stats",
+        "operation_id": "experimental.session.stats",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 201
+        }
+      },
+      {
+        "method": "GET",
+        "name": "form.list",
+        "path": "/api/form",
+        "operation_id": "form.list",
+        "source": {
+          "path": "packages/protocol/src/groups/form.ts",
+          "line": 12
+        }
+      },
+      {
+        "method": "GET",
+        "name": "fs.find",
+        "path": "/api/fs/find",
+        "operation_id": "fs.find",
+        "source": {
+          "path": "packages/protocol/src/groups/fs.ts",
+          "line": 62
+        }
+      },
+      {
+        "method": "GET",
+        "name": "fs.list",
+        "path": "/api/fs/list",
+        "operation_id": "fs.list",
+        "source": {
+          "path": "packages/protocol/src/groups/fs.ts",
+          "line": 47
+        }
+      },
+      {
+        "method": "GET",
+        "name": "fs.read",
+        "path": "/api/fs/read/*",
+        "operation_id": "fs.read",
+        "source": {
+          "path": "packages/protocol/src/groups/fs.ts",
+          "line": 32
+        }
+      },
+      {
+        "method": "GET",
+        "name": "server.info",
+        "path": "/api/info",
+        "operation_id": "server.info",
+        "source": {
+          "path": "packages/protocol/src/groups/server.ts",
+          "line": 17
+        }
+      },
+      {
+        "method": "GET",
+        "name": "integration.list",
+        "path": "/api/integration",
+        "operation_id": "integration.list",
+        "source": {
+          "path": "packages/protocol/src/groups/integration.ts",
+          "line": 16
+        }
+      },
+      {
+        "method": "GET",
+        "name": "integration.get",
+        "path": "/api/integration/:integrationID",
+        "operation_id": "integration.get",
+        "source": {
+          "path": "packages/protocol/src/groups/integration.ts",
+          "line": 30
+        }
+      },
+      {
+        "method": "POST",
+        "name": "integration.command.connect",
+        "path": "/api/integration/:integrationID/connect/command",
+        "operation_id": "integration.command.connect",
+        "source": {
+          "path": "packages/protocol/src/groups/integration.ts",
+          "line": 156
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "integration.command.cancel",
+        "path": "/api/integration/:integrationID/connect/command/:attemptID",
+        "operation_id": "integration.command.cancel",
+        "source": {
+          "path": "packages/protocol/src/groups/integration.ts",
+          "line": 192
+        }
+      },
+      {
+        "method": "GET",
+        "name": "integration.command.status",
+        "path": "/api/integration/:integrationID/connect/command/:attemptID",
+        "operation_id": "integration.command.status",
+        "source": {
+          "path": "packages/protocol/src/groups/integration.ts",
+          "line": 176
+        }
+      },
+      {
+        "method": "POST",
+        "name": "integration.connect.key",
+        "path": "/api/integration/:integrationID/connect/key",
+        "operation_id": "integration.connect.key",
+        "source": {
+          "path": "packages/protocol/src/groups/integration.ts",
+          "line": 62
+        }
+      },
+      {
+        "method": "POST",
+        "name": "integration.oauth.connect",
+        "path": "/api/integration/:integrationID/connect/oauth",
+        "operation_id": "integration.oauth.connect",
+        "source": {
+          "path": "packages/protocol/src/groups/integration.ts",
+          "line": 83
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "integration.oauth.cancel",
+        "path": "/api/integration/:integrationID/connect/oauth/:attemptID",
+        "operation_id": "integration.oauth.cancel",
+        "source": {
+          "path": "packages/protocol/src/groups/integration.ts",
+          "line": 141
+        }
+      },
+      {
+        "method": "GET",
+        "name": "integration.oauth.status",
+        "path": "/api/integration/:integrationID/connect/oauth/:attemptID",
+        "operation_id": "integration.oauth.status",
+        "source": {
+          "path": "packages/protocol/src/groups/integration.ts",
+          "line": 104
+        }
+      },
+      {
+        "method": "POST",
+        "name": "integration.oauth.complete",
+        "path": "/api/integration/:integrationID/connect/oauth/:attemptID/complete",
+        "operation_id": "integration.oauth.complete",
+        "source": {
+          "path": "packages/protocol/src/groups/integration.ts",
+          "line": 120
+        }
+      },
+      {
+        "method": "GET",
+        "name": "location.get",
+        "path": "/api/location",
+        "operation_id": "location.get",
+        "source": {
+          "path": "packages/protocol/src/groups/location.ts",
+          "line": 36
+        }
+      },
+      {
+        "method": "POST",
+        "name": "location.reload",
+        "path": "/api/location/reload",
+        "operation_id": "location.reload",
+        "source": {
+          "path": "packages/protocol/src/groups/location.ts",
+          "line": 51
+        }
+      },
+      {
+        "method": "GET",
+        "name": "mcp.list",
+        "path": "/api/mcp",
+        "operation_id": "mcp.list",
+        "source": {
+          "path": "packages/protocol/src/groups/mcp.ts",
+          "line": 10
+        }
+      },
+      {
+        "method": "GET",
+        "name": "mcp.resource.catalog",
+        "path": "/api/mcp/resource",
+        "operation_id": "mcp.resource.catalog",
+        "source": {
+          "path": "packages/protocol/src/groups/mcp.ts",
+          "line": 90
+        }
+      },
+      {
+        "method": "GET",
+        "name": "model.list",
+        "path": "/api/model",
+        "operation_id": "model.list",
+        "source": {
+          "path": "packages/protocol/src/groups/model.ts",
+          "line": 10
+        }
+      },
+      {
+        "method": "GET",
+        "name": "model.default",
+        "path": "/api/model/default",
+        "operation_id": "model.default",
+        "source": {
+          "path": "packages/protocol/src/groups/model.ts",
+          "line": 26
+        }
+      },
+      {
+        "method": "GET",
+        "name": "permission.request.list",
+        "path": "/api/permission/request",
+        "operation_id": "permission.request.list",
+        "source": {
+          "path": "packages/protocol/src/groups/permission.ts",
+          "line": 23
+        }
+      },
+      {
+        "method": "GET",
+        "name": "permission.saved.list",
+        "path": "/api/permission/saved",
+        "operation_id": "permission.saved.list",
+        "source": {
+          "path": "packages/protocol/src/groups/permission.ts",
+          "line": 37
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "permission.saved.remove",
+        "path": "/api/permission/saved/:id",
+        "operation_id": "permission.saved.remove",
+        "source": {
+          "path": "packages/protocol/src/groups/permission.ts",
+          "line": 49
+        }
+      },
+      {
+        "method": "GET",
+        "name": "plugin.list",
+        "path": "/api/plugin",
+        "operation_id": "plugin.list",
+        "source": {
+          "path": "packages/protocol/src/groups/plugin.ts",
+          "line": 10
+        }
+      },
+      {
+        "method": "POST",
+        "name": "plugin.check",
+        "path": "/api/plugin/check",
+        "operation_id": "plugin.check",
+        "source": {
+          "path": "packages/protocol/src/groups/plugin.ts",
+          "line": 24
+        }
+      },
+      {
+        "method": "POST",
+        "name": "plugin.update",
+        "path": "/api/plugin/update",
+        "operation_id": "plugin.update",
+        "source": {
+          "path": "packages/protocol/src/groups/plugin.ts",
+          "line": 40
+        }
+      },
+      {
+        "method": "GET",
+        "name": "provider.list",
+        "path": "/api/provider",
+        "operation_id": "provider.list",
+        "source": {
+          "path": "packages/protocol/src/groups/provider.ts",
+          "line": 10
+        }
+      },
+      {
+        "method": "GET",
+        "name": "provider.get",
+        "path": "/api/provider/:providerID",
+        "operation_id": "provider.get",
+        "source": {
+          "path": "packages/protocol/src/groups/provider.ts",
+          "line": 25
+        }
+      },
+      {
+        "method": "GET",
+        "name": "pty.list",
+        "path": "/api/pty",
+        "operation_id": "pty.list",
+        "source": {
+          "path": "packages/protocol/src/groups/pty.ts",
+          "line": 23
+        }
+      },
+      {
+        "method": "POST",
+        "name": "pty.create",
+        "path": "/api/pty",
+        "operation_id": "pty.create",
+        "source": {
+          "path": "packages/protocol/src/groups/pty.ts",
+          "line": 37
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "pty.remove",
+        "path": "/api/pty/:ptyID",
+        "operation_id": "pty.remove",
+        "source": {
+          "path": "packages/protocol/src/groups/pty.ts",
+          "line": 85
+        }
+      },
+      {
+        "method": "GET",
+        "name": "pty.get",
+        "path": "/api/pty/:ptyID",
+        "operation_id": "pty.get",
+        "source": {
+          "path": "packages/protocol/src/groups/pty.ts",
+          "line": 52
+        }
+      },
+      {
+        "method": "PUT",
+        "name": "pty.update",
+        "path": "/api/pty/:ptyID",
+        "operation_id": "pty.update",
+        "source": {
+          "path": "packages/protocol/src/groups/pty.ts",
+          "line": 68
+        }
+      },
+      {
+        "method": "GET",
+        "name": "pty.connect",
+        "path": "/api/pty/:ptyID/connect",
+        "operation_id": "pty.connect",
+        "source": {
+          "path": "packages/protocol/src/groups/pty.ts",
+          "line": 120
+        }
+      },
+      {
+        "method": "POST",
+        "name": "pty.connectToken",
+        "path": "/api/pty/:ptyID/connect-token",
+        "operation_id": "pty.connect.token",
+        "source": {
+          "path": "packages/protocol/src/groups/pty.ts",
+          "line": 101
+        }
+      },
+      {
+        "method": "GET",
+        "name": "reference.list",
+        "path": "/api/reference",
+        "operation_id": "reference.list",
+        "source": {
+          "path": "packages/protocol/src/groups/reference.ts",
+          "line": 24
+        }
+      },
+      {
+        "method": "POST",
+        "name": "rpc.call",
+        "path": "/api/rpc/:rpcID/:method",
+        "operation_id": "rpc.call",
+        "source": {
+          "path": "packages/protocol/src/groups/rpc.ts",
+          "line": 14
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.list",
+        "path": "/api/session",
+        "operation_id": "session.list",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 181
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.create",
+        "path": "/api/session",
+        "operation_id": "session.create",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 220
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "session.remove",
+        "path": "/api/session/:sessionID",
+        "operation_id": "session.remove",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 296
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.get",
+        "path": "/api/session/:sessionID",
+        "operation_id": "session.get",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 283
+        }
+      },
+      {
+        "method": "PATCH",
+        "name": "session.update",
+        "path": "/api/session/:sessionID",
+        "operation_id": "session.update",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 358
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.switchAgent",
+        "path": "/api/session/:sessionID/agent",
+        "operation_id": "session.switchAgent",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 326
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.background",
+        "path": "/api/session/:sessionID/background",
+        "operation_id": "session.background",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 765
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.command",
+        "path": "/api/session/:sessionID/command",
+        "operation_id": "session.command",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 414
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.compact",
+        "path": "/api/session/:sessionID/compact",
+        "operation_id": "session.compact",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 496
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.context",
+        "path": "/api/session/:sessionID/context",
+        "operation_id": "session.context",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 567
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.diff",
+        "path": "/api/session/:sessionID/diff",
+        "operation_id": "session.diff",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 580
+        }
+      },
+      {
+        "method": "PUT",
+        "name": "session.environment",
+        "path": "/api/session/:sessionID/environment",
+        "operation_id": "session.environment",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 871
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.fork",
+        "path": "/api/session/:sessionID/fork",
+        "operation_id": "session.fork",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 309
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.form.list",
+        "path": "/api/session/:sessionID/form",
+        "operation_id": "session.form.list",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 794
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.form.create",
+        "path": "/api/session/:sessionID/form",
+        "operation_id": "session.form.create",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 809
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "session.form.cancel",
+        "path": "/api/session/:sessionID/form/:formID",
+        "operation_id": "session.form.cancel",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 856
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.form.get",
+        "path": "/api/session/:sessionID/form/:formID",
+        "operation_id": "session.form.get",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 825
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.form.reply",
+        "path": "/api/session/:sessionID/form/:formID/reply",
+        "operation_id": "session.form.reply",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 840
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.generate",
+        "path": "/api/session/:sessionID/generate",
+        "operation_id": "session.generate",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 706
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.inbox.list",
+        "path": "/api/session/:sessionID/inbox",
+        "operation_id": "session.inbox.list",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 605
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "session.inbox.cancel",
+        "path": "/api/session/:sessionID/inbox/:inboxID",
+        "operation_id": "session.inbox.cancel",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 619
+        }
+      },
+      {
+        "method": "PATCH",
+        "name": "session.inbox.update",
+        "path": "/api/session/:sessionID/inbox/:inboxID",
+        "operation_id": "session.inbox.update",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 632
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.interrupt",
+        "path": "/api/session/:sessionID/interrupt",
+        "operation_id": "session.interrupt",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 744
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.messages",
+        "path": "/api/session/:sessionID/message",
+        "operation_id": "session.message.list",
+        "source": {
+          "path": "packages/protocol/src/groups/message.ts",
+          "line": 68
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.message",
+        "path": "/api/session/:sessionID/message/:messageID",
+        "operation_id": "session.message.get",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 781
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.switchModel",
+        "path": "/api/session/:sessionID/model",
+        "operation_id": "session.switchModel",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 342
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.move",
+        "path": "/api/session/:sessionID/move",
+        "operation_id": "session.move",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 378
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.permission.list",
+        "path": "/api/session/:sessionID/permission",
+        "operation_id": "session.permission.list",
+        "source": {
+          "path": "packages/protocol/src/groups/permission.ts",
+          "line": 89
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.permission.create",
+        "path": "/api/session/:sessionID/permission",
+        "operation_id": "session.permission.create",
+        "source": {
+          "path": "packages/protocol/src/groups/permission.ts",
+          "line": 63
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.permission.get",
+        "path": "/api/session/:sessionID/permission/:requestID",
+        "operation_id": "session.permission.get",
+        "source": {
+          "path": "packages/protocol/src/groups/permission.ts",
+          "line": 102
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.permission.reply",
+        "path": "/api/session/:sessionID/permission/:requestID/reply",
+        "operation_id": "session.permission.reply",
+        "source": {
+          "path": "packages/protocol/src/groups/permission.ts",
+          "line": 117
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.prompt",
+        "path": "/api/session/:sessionID/prompt",
+        "operation_id": "session.prompt",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 392
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "session.revert.clear",
+        "path": "/api/session/:sessionID/revert",
+        "operation_id": "session.revert.clear",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 547
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.revert.commit",
+        "path": "/api/session/:sessionID/revert/commit",
+        "operation_id": "session.revert.commit",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 556
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.revert.stage",
+        "path": "/api/session/:sessionID/revert/stage",
+        "operation_id": "session.revert.stage",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 531
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.shell",
+        "path": "/api/session/:sessionID/shell",
+        "operation_id": "session.shell",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 476
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.synthetic",
+        "path": "/api/session/:sessionID/synthetic",
+        "operation_id": "session.synthetic",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 453
+        }
+      },
+      {
+        "method": "POST",
+        "name": "session.view",
+        "path": "/api/session/:sessionID/view",
+        "operation_id": "session.view",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 885
+        }
+      },
+      {
+        "method": "GET",
+        "name": "session.active",
+        "path": "/api/session/active",
+        "operation_id": "session.active",
+        "source": {
+          "path": "packages/protocol/src/groups/session.ts",
+          "line": 271
+        }
+      },
+      {
+        "method": "GET",
+        "name": "shell.list",
+        "path": "/api/shell",
+        "operation_id": "shell.list",
+        "source": {
+          "path": "packages/protocol/src/groups/shell.ts",
+          "line": 10
+        }
+      },
+      {
+        "method": "POST",
+        "name": "shell.create",
+        "path": "/api/shell",
+        "operation_id": "shell.create",
+        "source": {
+          "path": "packages/protocol/src/groups/shell.ts",
+          "line": 24
+        }
+      },
+      {
+        "method": "DELETE",
+        "name": "shell.remove",
+        "path": "/api/shell/:id",
+        "operation_id": "shell.remove",
+        "source": {
+          "path": "packages/protocol/src/groups/shell.ts",
+          "line": 72
+        }
+      },
+      {
+        "method": "GET",
+        "name": "shell.get",
+        "path": "/api/shell/:id",
+        "operation_id": "shell.get",
+        "source": {
+          "path": "packages/protocol/src/groups/shell.ts",
+          "line": 40
+        }
+      },
+      {
+        "method": "GET",
+        "name": "shell.output",
+        "path": "/api/shell/:id/output",
+        "operation_id": "shell.output",
+        "source": {
+          "path": "packages/protocol/src/groups/shell.ts",
+          "line": 56
+        }
+      },
+      {
+        "method": "GET",
+        "name": "skill.list",
+        "path": "/api/skill",
+        "operation_id": "skill.list",
+        "source": {
+          "path": "packages/protocol/src/groups/skill.ts",
+          "line": 9
+        }
+      },
+      {
+        "method": "GET",
+        "name": "vcs.get",
+        "path": "/api/vcs",
+        "operation_id": "vcs.get",
+        "source": {
+          "path": "packages/protocol/src/groups/vcs.ts",
+          "line": 25
+        }
+      },
+      {
+        "method": "GET",
+        "name": "vcs.base",
+        "path": "/api/vcs/base",
+        "operation_id": "vcs.base",
+        "source": {
+          "path": "packages/protocol/src/groups/vcs.ts",
+          "line": 39
+        }
+      },
+      {
+        "method": "GET",
+        "name": "vcs.branch.list",
+        "path": "/api/vcs/branch",
+        "operation_id": "vcs.branch.list",
+        "source": {
+          "path": "packages/protocol/src/groups/vcs.ts",
+          "line": 69
+        }
+      },
+      {
+        "method": "GET",
+        "name": "vcs.diff",
+        "path": "/api/vcs/diff",
+        "operation_id": "vcs.diff",
+        "source": {
+          "path": "packages/protocol/src/groups/vcs.ts",
+          "line": 83
+        }
+      },
+      {
+        "method": "GET",
+        "name": "vcs.status",
+        "path": "/api/vcs/status",
+        "operation_id": "vcs.status",
+        "source": {
+          "path": "packages/protocol/src/groups/vcs.ts",
+          "line": 55
+        }
+      },
+      {
+        "method": "POST",
+        "name": "websearch.query",
+        "path": "/api/websearch",
+        "operation_id": "websearch.query",
+        "source": {
+          "path": "packages/protocol/src/groups/websearch.ts",
+          "line": 25
+        }
+      },
+      {
+        "method": "GET",
+        "name": "websearch.providers",
+        "path": "/api/websearch/provider",
+        "operation_id": "websearch.providers",
+        "source": {
+          "path": "packages/protocol/src/groups/websearch.ts",
+          "line": 10
+        }
+      }
+    ],
+    "unresolved": [
+      {
+        "source": {
+          "path": "packages/protocol/src/groups/project.ts",
+          "line": 11
+        },
+        "reason": "non_literal_endpoint"
+      },
+      {
+        "source": {
+          "path": "packages/protocol/src/groups/project.ts",
+          "line": 22
+        },
+        "reason": "non_literal_endpoint"
+      },
+      {
+        "source": {
+          "path": "packages/protocol/src/groups/worktree.ts",
+          "line": 22
+        },
+        "reason": "non_literal_endpoint"
+      },
+      {
+        "source": {
+          "path": "packages/protocol/src/groups/worktree.ts",
+          "line": 36
+        },
+        "reason": "non_literal_endpoint"
+      },
+      {
+        "source": {
+          "path": "packages/protocol/src/groups/worktree.ts",
+          "line": 50
+        },
+        "reason": "non_literal_endpoint"
+      },
+      {
+        "source": {
+          "path": "packages/protocol/src/groups/worktree.ts",
+          "line": 64
+        },
+        "reason": "non_literal_endpoint"
+      }
+    ]
+  },
+  "cli": {
+    "commands": [
+      "acp",
+      "add",
+      "agents",
+      "api",
+      "auth",
+      "check",
+      "config",
+      "debug",
+      "delete",
+      "export",
+      "get",
+      "import",
+      "list",
+      "login",
+      "logout",
+      "mcp",
+      "mini",
+      "models",
+      "pair",
+      "paths",
+      "plugin",
+      "reload",
+      "remove",
+      "restart",
+      "run",
+      "serve",
+      "service",
+      "session",
+      "set",
+      "start",
+      "stats",
+      "status",
+      "stop",
+      "switch",
+      "uninstall",
+      "unset",
+      "update",
+      "upgrade"
+    ],
+    "source": {
+      "path": "packages/cli/src/commands/commands.ts",
+      "line": 38
+    }
+  },
+  "release_targets": [
+    {
+      "os": "darwin",
+      "arch": "arm64",
+      "abi": null,
+      "avx2": null
+    },
+    {
+      "os": "darwin",
+      "arch": "x64",
+      "abi": null,
+      "avx2": false
+    },
+    {
+      "os": "darwin",
+      "arch": "x64",
+      "abi": null,
+      "avx2": null
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "abi": null,
+      "avx2": null
+    },
+    {
+      "os": "linux",
+      "arch": "arm64",
+      "abi": "musl",
+      "avx2": null
+    },
+    {
+      "os": "linux",
+      "arch": "x64",
+      "abi": null,
+      "avx2": false
+    },
+    {
+      "os": "linux",
+      "arch": "x64",
+      "abi": null,
+      "avx2": null
+    },
+    {
+      "os": "linux",
+      "arch": "x64",
+      "abi": "musl",
+      "avx2": false
+    },
+    {
+      "os": "linux",
+      "arch": "x64",
+      "abi": "musl",
+      "avx2": null
+    },
+    {
+      "os": "win32",
+      "arch": "arm64",
+      "abi": null,
+      "avx2": null
+    },
+    {
+      "os": "win32",
+      "arch": "x64",
+      "abi": null,
+      "avx2": false
+    },
+    {
+      "os": "win32",
+      "arch": "x64",
+      "abi": null,
+      "avx2": null
+    }
+  ],
+  "evidence": [
+    {
+      "category": "checks",
+      "path": "AGENTS.md",
+      "blob": "257175fc05c78f94239e3a5b086faefd89ce1b14"
+    },
+    {
+      "category": "checks",
+      "path": "README_RU.md",
+      "blob": "ccca8b4a6b095594b5c79a638cb89fc160a542ae"
+    },
+    {
+      "category": "checks",
+      "path": "package.json",
+      "blob": "dd2eec9ba472968c01731bc3dd45380a274504b1"
+    },
+    {
+      "category": "checks",
+      "path": "packages/core/script/test.ts",
+      "blob": "cc6f1f6f17786740722ffeb9e5ed24206f911e83"
+    },
+    {
+      "category": "plugin",
+      "path": "packages/plugin/package.json",
+      "blob": "bbaf94d0b97121fa55600935bbb6e76dbd3137bd"
+    },
+    {
+      "category": "plugin",
+      "path": "packages/plugin/src/effect/plugin.ts",
+      "blob": "b19fac7e572d8b4356cd2cbf339d719434e81d16"
+    },
+    {
+      "category": "plugin",
+      "path": "packages/plugin/src/host.ts",
+      "blob": "80a2b03972cac37753cdb825cab1127aacb9e5d2"
+    },
+    {
+      "category": "plugin",
+      "path": "packages/plugin/src/promise/plugin.ts",
+      "blob": "ed94b0930201dcf33e09774303cfe44e95ed4e9a"
+    },
+    {
+      "category": "plugin",
+      "path": "packages/plugin/src/tui/index.ts",
+      "blob": "8772be00e88826ca00b76fb0f85aa94493d9612d"
+    },
+    {
+      "category": "plugin",
+      "path": "packages/sdk/package.json",
+      "blob": "4a3b7b6de23f72e7bf630d3479002825522d3a00"
+    },
+    {
+      "category": "security",
+      "path": "packages/core/src/notification.ts",
+      "blob": "e4d24ffc26fed3db21be3c53ce3d6847a6725cd1"
+    },
+    {
+      "category": "security",
+      "path": "packages/core/src/plugin/command.ts",
+      "blob": "c376a3513fc8dd7b172f355df6401f1b5f37aae7"
+    },
+    {
+      "category": "security",
+      "path": "packages/core/src/sandbox.ts",
+      "blob": "12d9b91653300715495d115cf8ce4ded50c9a28c"
+    },
+    {
+      "category": "security",
+      "path": "packages/core/src/sandbox/network.ts",
+      "blob": "61daef6c89b002473fda220fca46faa04180b35d"
+    },
+    {
+      "category": "security",
+      "path": "packages/core/test/notification.test.ts",
+      "blob": "9fe079beb0b4683c244fd99d4f4ad357dfb56f8e"
+    },
+    {
+      "category": "security",
+      "path": "packages/core/test/plugin/command.test.ts",
+      "blob": "0b892565c97d3985f44e396ac69d105e1aec3889"
+    },
+    {
+      "category": "security",
+      "path": "packages/core/test/sandbox-network.test.ts",
+      "blob": "71cae187b22b21ee0cd044d31d701292040782b1"
+    },
+    {
+      "category": "security",
+      "path": "packages/core/test/sandbox.test.ts",
+      "blob": "e6ac73b4af51100e98260a5be219480e79024130"
+    },
+    {
+      "category": "session",
+      "path": "packages/core/src/instructions/index.ts",
+      "blob": "315f8b785067d6276186126fa02065a807ae3991"
+    },
+    {
+      "category": "session",
+      "path": "packages/core/src/session.ts",
+      "blob": "253661d087ea3e899820e8897fab1f4b5f27fb5c"
+    },
+    {
+      "category": "session",
+      "path": "packages/core/src/session/execution.ts",
+      "blob": "557065f74e08ce602d3c795215a437f67339533e"
+    },
+    {
+      "category": "session",
+      "path": "packages/core/src/session/execution/restart.ts",
+      "blob": "dde339301837fe7e7244dcc8ac4d2fc617f850b6"
+    },
+    {
+      "category": "session",
+      "path": "packages/core/src/session/inbox.ts",
+      "blob": "3688575e2e9333055c19b4c029c8de5ddd6df2fe"
+    },
+    {
+      "category": "session",
+      "path": "packages/core/src/session/instruction-entry.ts",
+      "blob": "517e77667433773c5cc476500d06b191716c12db"
+    },
+    {
+      "category": "session",
+      "path": "packages/core/src/session/instruction-state.ts",
+      "blob": "27064fe60bbefc03c859c84080163b56b2551da1"
+    },
+    {
+      "category": "session",
+      "path": "packages/core/src/session/instructions.ts",
+      "blob": "1165ea6e6d1cb08ce46d038f9c7bbb9607bee79b"
+    },
+    {
+      "category": "storage",
+      "path": "packages/core/src/database/migration.gen.ts",
+      "blob": "722d13682fa53cc8503bacbe383d3485f863939c"
+    },
+    {
+      "category": "storage",
+      "path": "packages/core/src/database/migration.ts",
+      "blob": "c7925b61ed1876728f08d05549e677d03e8112f4"
+    },
+    {
+      "category": "storage",
+      "path": "packages/core/src/database/schema.gen.ts",
+      "blob": "8461e542e5d468b5a82676349570e03673c18e08"
+    },
+    {
+      "category": "storage",
+      "path": "packages/core/src/session/sql.ts",
+      "blob": "4465d885b33aac614689f68ed8d8683a10729355"
+    }
+  ],
+  "pending_m1": [
+    "unchanged_promise_effect_plugins",
+    "synchronous_transform_order_snapshots_reload",
+    "registration_disposal_scope_cleanup",
+    "callback_reentry",
+    "aisdk_object_handles_stream_cancel",
+    "host_failure_instance_lifetime",
+    "legacy_opencode_ai_plugin_adapters"
+  ]
+}
