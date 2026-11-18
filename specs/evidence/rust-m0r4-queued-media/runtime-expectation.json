@@ -1,0 +1,73 @@
+{
+  "case": "MQ-FAL-RESUME-1",
+  "route": "media:fal-images",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "submitSnapshot": {
+    "id": "j1",
+    "status": "queued",
+    "position": 1
+  },
+  "resumeSnapshot": {
+    "id": "j1",
+    "status": "running"
+  },
+  "completedSnapshot": {
+    "id": "j1",
+    "status": "completed"
+  },
+  "resultAsset": {
+    "mediaType": "image/png",
+    "source": {
+      "type": "url",
+      "url": "{origin}/asset.png"
+    }
+  },
+  "tokenShape": {
+    "requestID": "j1",
+    "statusURL": "{origin}/status/j1",
+    "responseURL": "{origin}/result/j1",
+    "cancelURL": "{origin}/cancel/j1"
+  },
+  "workerPhases": [
+    "submit",
+    "resume"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/fal-ai/flux/schnell",
+      "body": {
+        "prompt": "Hi"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/status/j1",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/status/j1",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/result/j1",
+      "body": null
+    },
+    {
+      "method": "PUT",
+      "path": "/cancel/j1",
+      "body": null
+    }
+  ],
+  "cancelOutcome": "success",
+  "remoteCancellationOutcome": "not-observed",
+  "deadlinesMs": {
+    "worker": 8000,
+    "orchestrator": 30000,
+    "scope": 10000,
+    "refusal": 3000,
+    "outer": 50000
+  }
+}

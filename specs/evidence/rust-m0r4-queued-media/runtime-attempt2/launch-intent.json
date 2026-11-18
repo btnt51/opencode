@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/usr/bin/unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--kill-child=SIGTERM",
+    "--net",
+    "--mount-proc",
+    "/bin/sh",
+    "-c",
+    "ip link set lo up && exec \"$@\"",
+    "mq-fal-resume-1",
+    "/usr/bin/python3",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r4-queued-media/run-queue-lifecycle.py",
+    "isolated",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r4-queued-media/runtime-attempt2",
+    "855105.554661846"
+  ],
+  "start_monotonic": 855055.554661846,
+  "deadline_monotonic": 855105.554661846,
+  "namespace_bindings": {
+    "PATH": "/home/btnt51/.bun/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "DR_HOST_NS_USER": "user:[4026531837]",
+    "DR_HOST_NS_MNT": "mnt:[4026531832]",
+    "DR_HOST_NS_PID": "pid:[4026531836]",
+    "DR_HOST_NS_NET": "net:[4026531833]"
+  }
+}

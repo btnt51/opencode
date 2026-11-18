@@ -1,0 +1,31 @@
+{
+  "task": "M0.34.r04",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidenceKind": "K",
+  "inventory": {
+    "path": "specs/evidence/rust-m0r1-media-route-inventory/candidate1.json",
+    "sha256": "1b86e3a80f9bab248d36df84fd06a606e709922f763207c63e3b7dd2efb13f94"
+  },
+  "source_sha256": {
+    "rust/target/v2-baseline/packages/ai/src/generation.ts": "4c0d5f395d5fa34bbcb0f35b6d023bea14721fd06e06a9c985d2c838ecf22023",
+    "rust/target/v2-baseline/packages/ai/src/route/media.ts": "e544fe32e05049662163c0e689ef883fee4bde5c3e1ca450441ca134257234b4",
+    "rust/target/v2-baseline/packages/ai/src/route/media-protocol.ts": "348e2dc7c01d2b206869cd5bf62fa561843463c83a0c4b7f70940ef50a22ac74",
+    "rust/target/v2-baseline/packages/ai/src/route/executor.ts": "41e4d976a44ffac14abd00feebcb662a0bbdb8c9f23d69075a4b4b656c28621d",
+    "rust/target/v2-baseline/packages/ai/src/image.ts": "d3467177330c082ed79fb4ad0fd6b403c982fdfdefa2e31cf45ac8ba0543eeee",
+    "rust/target/v2-baseline/packages/ai/src/image-client.ts": "49e47bc627f6ed793d2bd98ac4276f6ff738b5b3d12c7836577fdcc56239bdc7",
+    "rust/target/v2-baseline/packages/ai/src/media.ts": "bdab40e60279d955c556a8b05bb169d8e8d6877f6f8b709aff4bb21ccc871e14",
+    "rust/target/v2-baseline/packages/ai/src/protocols/utils/fal-queue.ts": "9a889df3f0233b23735051e18b9b7c534178ee101585164e15923782a707cb4d",
+    "rust/target/v2-baseline/packages/ai/src/protocols/assemblyai-transcription.ts": "0f453c8519489e0db0ebe7f8a5897703fc4c64440727c3c7ad49d302406523d0",
+    "rust/target/v2-baseline/packages/ai/src/protocols/bfl-images.ts": "d388f5ea26c978ee93914b6f0c6c6fea2fcfabf761f24389074570841339c79b",
+    "rust/target/v2-baseline/packages/ai/src/protocols/fal-images.ts": "d52caa5f2364d39bc5585d61321cca76c1585cb1c39cc1b22f40f9c0279dd3c2",
+    "rust/target/v2-baseline/packages/ai/src/protocols/fal-video.ts": "9767cd813f162fae25fe11e603d20bec5bd30f9a31ba0d213b7bfe15a3afc252",
+    "rust/target/v2-baseline/packages/ai/src/protocols/google-video.ts": "eb55722acf1ba08a0966c96b4a407abc03a6f4733638751718d56cb72f47467e",
+    "rust/target/v2-baseline/packages/ai/src/protocols/replicate-images.ts": "b3b00e1a3dc7919b0fd818241c4c9c4d4c03cf76cc4fde048cbe7d434e8b637b",
+    "rust/target/v2-baseline/packages/ai/src/protocols/runway-video.ts": "92e51b06db75afd75b16248bd8bddd2d46f44f77094a67357a84afedbbd0b2ed",
+    "rust/target/v2-baseline/packages/ai/src/protocols/stability-images.ts": "11c11f4ff2899cd109b87ea116f6f27028998b0e7c3524c74486bb462a842036",
+    "rust/target/v2-baseline/packages/ai/src/protocols/xai-video.ts": "33c3a343ca93e4a0c1a6a6d32d54bdc45eb668fb06a75fde01ab0b2071fc6bd7"
+  },
+  "reviewNotes": [
+    "For the BFL synthetic bytes [1,2], Media.materialize does not propagate the download Content-Type. It uses the asset source declaration and then byte sniffing, so the projection is application/octet-stream."
+  ]
+}

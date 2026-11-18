@@ -1,0 +1,1404 @@
+{
+  "task": "M0.34.r04",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "kind": "K",
+  "prerequisite": {
+    "task": "M0.34.r01",
+    "acceptedAttempt": 2
+  },
+  "projection": "Selected normalized snapshots, assets and errors omit undefined fields, HTTP envelope and provider metadata. Expiry rules are documented without assigning a runtime time. All synthetic bodies and effects described from source.",
+  "cards": [
+    {
+      "id": "MQ01",
+      "identity": "media:assemblyai-transcription",
+      "kind": "queued",
+      "model": "universal-2",
+      "submit": {
+        "request": {
+          "method": "POST",
+          "url": "https://api.assemblyai.com/v2/transcript",
+          "bodyKind": "json",
+          "body": {
+            "audio_url": "https://fixtures.test/audio.wav",
+            "speech_models": [
+              "universal-2"
+            ],
+            "language_code": "en"
+          }
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "status": "queued"
+          }
+        },
+        "token": {
+          "transcriptID": "j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "queued"
+        }
+      },
+      "poll": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.assemblyai.com/v2/transcript/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "status": "processing"
+          }
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        }
+      },
+      "resume": {
+        "decodeToken": {
+          "transcriptID": "j1"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.assemblyai.com/v2/transcript/j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        },
+        "withoutSecondSubmit": true,
+        "invalidToken": {
+          "input": {},
+          "reason": {
+            "tag": "InvalidRequest",
+            "message": "assemblyai-transcription cannot resume a generation from this token"
+          },
+          "requestCount": 0
+        }
+      },
+      "result": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.assemblyai.com/v2/transcript/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "status": "completed",
+            "text": "Hi"
+          }
+        },
+        "projection": {
+          "text": "Hi"
+        },
+        "statusSnapshot": {
+          "id": "j1",
+          "status": "completed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "status": "completed",
+            "text": "Hi"
+          }
+        }
+      },
+      "terminalError": {
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "status": "error",
+            "error": "boom"
+          }
+        },
+        "reason": {
+          "tag": "ProviderInternal",
+          "message": "AssemblyAI transcription failed: boom",
+          "body": "{\"id\":\"j1\",\"status\":\"error\",\"error\":\"boom\"}"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "failed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "status": "error",
+            "error": "boom"
+          }
+        }
+      },
+      "cancel": {
+        "result": "success",
+        "request": null,
+        "mechanism": "successful-no-op"
+      },
+      "literalRuntimeCase": null,
+      "scopeAndBranches": [
+        "Selected URL audio bypasses upload. Audio bytes and inline base64 use /v2/upload."
+      ],
+      "provider": "assemblyai",
+      "modality": "transcription"
+    },
+    {
+      "id": "MQ02",
+      "identity": "media:bfl-images",
+      "kind": "queued",
+      "model": "flux-pro-1.1",
+      "submit": {
+        "request": {
+          "method": "POST",
+          "url": "https://api.bfl.ai/v1/flux-pro-1.1",
+          "bodyKind": "json",
+          "body": {
+            "prompt": "Hi"
+          }
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "polling_url": "https://fixtures.test/status/j1"
+          }
+        },
+        "token": {
+          "id": "j1",
+          "pollingURL": "https://fixtures.test/status/j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "queued"
+        }
+      },
+      "poll": {
+        "request": {
+          "method": "GET",
+          "url": "https://fixtures.test/status/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "status": "Pending"
+          }
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        }
+      },
+      "resume": {
+        "decodeToken": {
+          "id": "j1",
+          "pollingURL": "https://fixtures.test/status/j1"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://fixtures.test/status/j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        },
+        "withoutSecondSubmit": true,
+        "invalidToken": {
+          "input": {},
+          "reason": {
+            "tag": "InvalidRequest",
+            "message": "bfl-images cannot resume a generation from this token"
+          },
+          "requestCount": 0
+        }
+      },
+      "result": {
+        "request": {
+          "method": "GET",
+          "url": "https://fixtures.test/status/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "status": "Ready",
+            "result": {
+              "sample": "https://fixtures.test/output"
+            }
+          }
+        },
+        "projection": {
+          "images": [
+            {
+              "mediaType": "application/octet-stream",
+              "source": {
+                "type": "bytes",
+                "bytes": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        "additionalAssetFixture": {
+          "request": {
+            "method": "GET",
+            "url": "https://fixtures.test/output"
+          },
+          "response": {
+            "httpStatus": 200,
+            "mediaType": "image/png",
+            "bytes": [
+              1,
+              2
+            ]
+          }
+        },
+        "statusSnapshot": {
+          "id": "j1",
+          "status": "completed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "status": "Ready",
+            "result": {
+              "sample": "https://fixtures.test/output"
+            }
+          }
+        }
+      },
+      "terminalError": {
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "status": "Error"
+          }
+        },
+        "reason": {
+          "tag": "ProviderInternal",
+          "message": "Black Forest Labs generation j1 ended with Error",
+          "body": "{\"id\":\"j1\",\"status\":\"Error\"}"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "failed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "status": "Error"
+          }
+        }
+      },
+      "cancel": {
+        "result": "success",
+        "request": null,
+        "mechanism": "successful-no-op"
+      },
+      "literalRuntimeCase": null,
+      "scopeAndBranches": [
+        "The result eagerly materializes the signed URL. The asset fixture below is a source-derived mapping.",
+        "Materialization preserves the source-declared MIME, then the resulting asset sniffs bytes. The submitted URL has no declared MIME, the synthetic bytes have no recognized signature, and the download Content-Type does not propagate."
+      ],
+      "provider": "black-forest-labs",
+      "modality": "image"
+    },
+    {
+      "id": "MQ03",
+      "identity": "media:fal-images",
+      "kind": "queued",
+      "model": "fal-ai/flux/schnell",
+      "submit": {
+        "request": {
+          "method": "POST",
+          "url": "https://queue.fal.run/fal-ai/flux/schnell",
+          "bodyKind": "json",
+          "body": {
+            "prompt": "Hi"
+          }
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "request_id": "j1",
+            "status_url": "https://fixtures.test/status/j1",
+            "response_url": "https://fixtures.test/result/j1",
+            "cancel_url": "https://fixtures.test/cancel/j1",
+            "queue_position": 1
+          }
+        },
+        "token": {
+          "requestID": "j1",
+          "statusURL": "https://fixtures.test/status/j1",
+          "responseURL": "https://fixtures.test/result/j1",
+          "cancelURL": "https://fixtures.test/cancel/j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "queued",
+          "position": 1
+        }
+      },
+      "poll": {
+        "request": {
+          "method": "GET",
+          "url": "https://fixtures.test/status/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "status": "IN_PROGRESS"
+          }
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        }
+      },
+      "resume": {
+        "decodeToken": {
+          "requestID": "j1",
+          "statusURL": "https://fixtures.test/status/j1",
+          "responseURL": "https://fixtures.test/result/j1",
+          "cancelURL": "https://fixtures.test/cancel/j1"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://fixtures.test/status/j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        },
+        "withoutSecondSubmit": true,
+        "invalidToken": {
+          "input": {},
+          "reason": {
+            "tag": "InvalidRequest",
+            "message": "fal-images cannot resume a generation from this token"
+          },
+          "requestCount": 0
+        }
+      },
+      "result": {
+        "request": {
+          "method": "GET",
+          "url": "https://fixtures.test/result/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "images": [
+              {
+                "url": "https://fixtures.test/output",
+                "content_type": "image/png"
+              }
+            ]
+          }
+        },
+        "projection": {
+          "images": [
+            {
+              "mediaType": "image/png",
+              "source": {
+                "type": "url",
+                "url": "https://fixtures.test/output"
+              }
+            }
+          ]
+        },
+        "statusSnapshot": {
+          "id": "j1",
+          "status": "completed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "status": "COMPLETED"
+          }
+        }
+      },
+      "terminalError": {
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "images": []
+          }
+        },
+        "reason": {
+          "tag": "InvalidProviderOutput",
+          "message": "fal Images returned no images",
+          "body": "{\"images\":[]}",
+          "route": "fal-images"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "failed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "status": "COMPLETED",
+            "error": "boom"
+          }
+        }
+      },
+      "cancel": {
+        "result": "success",
+        "request": {
+          "method": "PUT",
+          "url": "https://fixtures.test/cancel/j1"
+        },
+        "mechanism": "http-dispatch"
+      },
+      "literalRuntimeCase": "MQ-FAL-RESUME-1",
+      "scopeAndBranches": [
+        "The COMPLETED status with error maps to failed. The result decoder determines the selected error."
+      ],
+      "provider": "fal",
+      "modality": "image"
+    },
+    {
+      "id": "MQ04",
+      "identity": "media:fal-video",
+      "kind": "queued",
+      "model": "fal-ai/veo3",
+      "submit": {
+        "request": {
+          "method": "POST",
+          "url": "https://queue.fal.run/fal-ai/veo3",
+          "bodyKind": "json",
+          "body": {
+            "prompt": "Hi"
+          }
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "request_id": "j1",
+            "status_url": "https://fixtures.test/status/j1",
+            "response_url": "https://fixtures.test/result/j1",
+            "cancel_url": "https://fixtures.test/cancel/j1",
+            "queue_position": 1
+          }
+        },
+        "token": {
+          "requestID": "j1",
+          "statusURL": "https://fixtures.test/status/j1",
+          "responseURL": "https://fixtures.test/result/j1",
+          "cancelURL": "https://fixtures.test/cancel/j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "queued",
+          "position": 1
+        }
+      },
+      "poll": {
+        "request": {
+          "method": "GET",
+          "url": "https://fixtures.test/status/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "status": "IN_PROGRESS"
+          }
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        }
+      },
+      "resume": {
+        "decodeToken": {
+          "requestID": "j1",
+          "statusURL": "https://fixtures.test/status/j1",
+          "responseURL": "https://fixtures.test/result/j1",
+          "cancelURL": "https://fixtures.test/cancel/j1"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://fixtures.test/status/j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        },
+        "withoutSecondSubmit": true,
+        "invalidToken": {
+          "input": {},
+          "reason": {
+            "tag": "InvalidRequest",
+            "message": "fal-video cannot resume a generation from this token"
+          },
+          "requestCount": 0
+        }
+      },
+      "result": {
+        "request": {
+          "method": "GET",
+          "url": "https://fixtures.test/result/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "video": {
+              "url": "https://fixtures.test/output",
+              "content_type": "video/mp4"
+            }
+          }
+        },
+        "projection": {
+          "videos": [
+            {
+              "mediaType": "video/mp4",
+              "source": {
+                "type": "url",
+                "url": "https://fixtures.test/output"
+              }
+            }
+          ]
+        },
+        "statusSnapshot": {
+          "id": "j1",
+          "status": "completed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "status": "COMPLETED"
+          }
+        }
+      },
+      "terminalError": {
+        "response": {
+          "httpStatus": 200,
+          "body": {}
+        },
+        "reason": {
+          "tag": "InvalidProviderOutput",
+          "message": "fal Video returned an invalid response",
+          "body": "{}",
+          "route": "fal-video"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "failed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "status": "COMPLETED",
+            "error": "boom"
+          }
+        }
+      },
+      "cancel": {
+        "result": "success",
+        "request": {
+          "method": "PUT",
+          "url": "https://fixtures.test/cancel/j1"
+        },
+        "mechanism": "http-dispatch"
+      },
+      "literalRuntimeCase": null,
+      "scopeAndBranches": [
+        "The COMPLETED status with error maps to failed. The result decoder determines the selected error."
+      ],
+      "provider": "fal",
+      "modality": "video"
+    },
+    {
+      "id": "MQ05",
+      "identity": "media:google-video",
+      "kind": "queued",
+      "model": "veo-3.1-generate-preview",
+      "submit": {
+        "request": {
+          "method": "POST",
+          "url": "https://generativelanguage.googleapis.com/v1beta/models/veo-3.1-generate-preview:predictLongRunning",
+          "bodyKind": "json",
+          "body": {
+            "instances": [
+              {
+                "prompt": "Hi"
+              }
+            ],
+            "parameters": {
+              "seed": 1
+            }
+          }
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "name": "models/veo-3.1-generate-preview/operations/j1"
+          }
+        },
+        "token": {
+          "operation": "models/veo-3.1-generate-preview/operations/j1"
+        },
+        "snapshot": {
+          "id": "models/veo-3.1-generate-preview/operations/j1",
+          "status": "running"
+        }
+      },
+      "poll": {
+        "request": {
+          "method": "GET",
+          "url": "https://generativelanguage.googleapis.com/v1beta/models/veo-3.1-generate-preview/operations/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {}
+        },
+        "snapshot": {
+          "id": "models/veo-3.1-generate-preview/operations/j1",
+          "status": "running"
+        }
+      },
+      "resume": {
+        "decodeToken": {
+          "operation": "models/veo-3.1-generate-preview/operations/j1"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://generativelanguage.googleapis.com/v1beta/models/veo-3.1-generate-preview/operations/j1"
+        },
+        "snapshot": {
+          "id": "models/veo-3.1-generate-preview/operations/j1",
+          "status": "running"
+        },
+        "withoutSecondSubmit": true,
+        "invalidToken": {
+          "input": {},
+          "reason": {
+            "tag": "InvalidRequest",
+            "message": "google-video cannot resume a generation from this token"
+          },
+          "requestCount": 0
+        }
+      },
+      "result": {
+        "request": {
+          "method": "GET",
+          "url": "https://generativelanguage.googleapis.com/v1beta/models/veo-3.1-generate-preview/operations/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "done": true,
+            "response": {
+              "generateVideoResponse": {
+                "generatedSamples": [
+                  {
+                    "video": {
+                      "uri": "https://fixtures.test/output",
+                      "mimeType": "video/mp4"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "projection": {
+          "videos": [
+            {
+              "mediaType": "video/mp4",
+              "source": {
+                "type": "url",
+                "url": "https://fixtures.test/output"
+              }
+            }
+          ]
+        },
+        "statusSnapshot": {
+          "id": "models/veo-3.1-generate-preview/operations/j1",
+          "status": "completed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "done": true,
+            "response": {
+              "generateVideoResponse": {
+                "generatedSamples": [
+                  {
+                    "video": {
+                      "uri": "https://fixtures.test/output",
+                      "mimeType": "video/mp4"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "terminalError": {
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "done": true,
+            "error": {
+              "message": "boom"
+            }
+          }
+        },
+        "reason": {
+          "tag": "ProviderInternal",
+          "message": "Google Veo operation failed: boom",
+          "body": "{\"done\":true,\"error\":{\"message\":\"boom\"}}"
+        },
+        "snapshot": {
+          "id": "models/veo-3.1-generate-preview/operations/j1",
+          "status": "failed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "done": true,
+            "error": {
+              "message": "boom"
+            }
+          }
+        }
+      },
+      "cancel": {
+        "result": "success",
+        "request": null,
+        "mechanism": "successful-no-op"
+      },
+      "literalRuntimeCase": null,
+      "scopeAndBranches": [
+        "Expiry uses decode time plus 2 days and transient poll authentication accompanies the URL asset."
+      ],
+      "provider": "google",
+      "modality": "video"
+    },
+    {
+      "id": "MQ06",
+      "identity": "media:replicate-images",
+      "kind": "queued",
+      "model": "black-forest-labs/flux-schnell",
+      "submit": {
+        "request": {
+          "method": "POST",
+          "url": "https://api.replicate.com/v1/models/black-forest-labs/flux-schnell/predictions",
+          "bodyKind": "json",
+          "body": {
+            "input": {
+              "prompt": "Hi"
+            }
+          }
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "urls": {
+              "get": "https://fixtures.test/status/j1",
+              "cancel": "https://fixtures.test/cancel/j1"
+            },
+            "status": "starting"
+          }
+        },
+        "token": {
+          "id": "j1",
+          "getURL": "https://fixtures.test/status/j1",
+          "cancelURL": "https://fixtures.test/cancel/j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "queued"
+        }
+      },
+      "poll": {
+        "request": {
+          "method": "GET",
+          "url": "https://fixtures.test/status/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "urls": {
+              "get": "https://fixtures.test/status/j1",
+              "cancel": "https://fixtures.test/cancel/j1"
+            },
+            "status": "processing"
+          }
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        }
+      },
+      "resume": {
+        "decodeToken": {
+          "id": "j1",
+          "getURL": "https://fixtures.test/status/j1",
+          "cancelURL": "https://fixtures.test/cancel/j1"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://fixtures.test/status/j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        },
+        "withoutSecondSubmit": true,
+        "invalidToken": {
+          "input": {},
+          "reason": {
+            "tag": "InvalidRequest",
+            "message": "replicate-images cannot resume a generation from this token"
+          },
+          "requestCount": 0
+        }
+      },
+      "result": {
+        "request": {
+          "method": "GET",
+          "url": "https://fixtures.test/status/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "urls": {
+              "get": "https://fixtures.test/status/j1",
+              "cancel": "https://fixtures.test/cancel/j1"
+            },
+            "status": "succeeded",
+            "output": "https://fixtures.test/output"
+          }
+        },
+        "projection": {
+          "images": [
+            {
+              "mediaType": "application/octet-stream",
+              "source": {
+                "type": "url",
+                "url": "https://fixtures.test/output"
+              }
+            }
+          ]
+        },
+        "statusSnapshot": {
+          "id": "j1",
+          "status": "completed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "urls": {
+              "get": "https://fixtures.test/status/j1",
+              "cancel": "https://fixtures.test/cancel/j1"
+            },
+            "status": "succeeded",
+            "output": "https://fixtures.test/output"
+          }
+        }
+      },
+      "terminalError": {
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "urls": {
+              "get": "https://fixtures.test/status/j1",
+              "cancel": "https://fixtures.test/cancel/j1"
+            },
+            "status": "failed",
+            "error": "boom"
+          }
+        },
+        "reason": {
+          "tag": "ProviderInternal",
+          "message": "Replicate prediction j1 failed: boom",
+          "body": "{\"id\":\"j1\",\"urls\":{\"get\":\"https://fixtures.test/status/j1\",\"cancel\":\"https://fixtures.test/cancel/j1\"},\"status\":\"failed\",\"error\":\"boom\"}"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "failed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1",
+            "urls": {
+              "get": "https://fixtures.test/status/j1",
+              "cancel": "https://fixtures.test/cancel/j1"
+            },
+            "status": "failed",
+            "error": "boom"
+          }
+        }
+      },
+      "cancel": {
+        "result": "success",
+        "request": {
+          "method": "POST",
+          "url": "https://fixtures.test/cancel/j1"
+        },
+        "mechanism": "http-dispatch"
+      },
+      "literalRuntimeCase": null,
+      "scopeAndBranches": [
+        "Result expiry is absent in the selected fixture. A supplied completed_at sets expiry to its parsed timestamp plus 1 hour."
+      ],
+      "provider": "replicate",
+      "modality": "image"
+    },
+    {
+      "id": "MQ07",
+      "identity": "media:runway-video",
+      "kind": "queued",
+      "model": "gen4.5",
+      "submit": {
+        "request": {
+          "method": "POST",
+          "url": "https://api.dev.runwayml.com/v1/text_to_video",
+          "bodyKind": "json",
+          "body": {
+            "model": "gen4.5",
+            "promptText": "Hi"
+          },
+          "headers": {
+            "X-Runway-Version": "2024-11-06"
+          }
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1"
+          }
+        },
+        "token": {
+          "taskID": "j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "queued"
+        }
+      },
+      "poll": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.dev.runwayml.com/v1/tasks/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "status": "RUNNING"
+          }
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        }
+      },
+      "resume": {
+        "decodeToken": {
+          "taskID": "j1"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.dev.runwayml.com/v1/tasks/j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        },
+        "withoutSecondSubmit": true,
+        "invalidToken": {
+          "input": {},
+          "reason": {
+            "tag": "InvalidRequest",
+            "message": "runway-video cannot resume a generation from this token"
+          },
+          "requestCount": 0
+        }
+      },
+      "result": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.dev.runwayml.com/v1/tasks/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "status": "SUCCEEDED",
+            "output": [
+              "https://fixtures.test/output"
+            ]
+          }
+        },
+        "projection": {
+          "videos": [
+            {
+              "mediaType": "video/mp4",
+              "source": {
+                "type": "url",
+                "url": "https://fixtures.test/output"
+              }
+            }
+          ]
+        },
+        "statusSnapshot": {
+          "id": "j1",
+          "status": "completed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "status": "SUCCEEDED",
+            "output": [
+              "https://fixtures.test/output"
+            ]
+          }
+        }
+      },
+      "terminalError": {
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "status": "FAILED",
+            "failure": "boom"
+          }
+        },
+        "reason": {
+          "tag": "ProviderInternal",
+          "message": "Runway task failed: boom",
+          "body": "{\"status\":\"FAILED\",\"failure\":\"boom\"}"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "failed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "status": "FAILED",
+            "failure": "boom"
+          }
+        }
+      },
+      "cancel": {
+        "result": "success",
+        "request": {
+          "method": "DELETE",
+          "url": "https://api.dev.runwayml.com/v1/tasks/j1"
+        },
+        "mechanism": "http-dispatch"
+      },
+      "literalRuntimeCase": null,
+      "scopeAndBranches": [
+        "URL expiry uses decode time plus 24 hours."
+      ],
+      "provider": "runway",
+      "modality": "video"
+    },
+    {
+      "id": "MQ08",
+      "identity": "media:stability-upscale",
+      "kind": "queued",
+      "model": "creative",
+      "submit": {
+        "request": {
+          "method": "POST",
+          "url": "https://api.stability.ai/v2beta/stable-image/upscale/creative",
+          "bodyKind": "multipart-field-projection",
+          "body": {
+            "prompt": "Hi",
+            "image": {
+              "filename": "image",
+              "mediaType": "image/png",
+              "bytes": [
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "id": "j1"
+          }
+        },
+        "token": {
+          "id": "j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "queued"
+        }
+      },
+      "poll": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.stability.ai/v2beta/results/j1"
+        },
+        "response": {
+          "httpStatus": 202,
+          "body": {}
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        }
+      },
+      "resume": {
+        "decodeToken": {
+          "id": "j1"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.stability.ai/v2beta/results/j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        },
+        "withoutSecondSubmit": true,
+        "invalidToken": {
+          "input": {},
+          "reason": {
+            "tag": "InvalidRequest",
+            "message": "stability-upscale cannot resume a generation from this token"
+          },
+          "requestCount": 0
+        }
+      },
+      "result": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.stability.ai/v2beta/results/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "result": "AQI="
+          }
+        },
+        "projection": {
+          "images": [
+            {
+              "mediaType": "application/octet-stream",
+              "source": {
+                "type": "bytes",
+                "bytes": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ]
+        },
+        "statusSnapshot": {
+          "id": "j1",
+          "status": "completed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {}
+        }
+      },
+      "terminalError": {
+        "response": {
+          "httpStatus": 200,
+          "body": {}
+        },
+        "reason": {
+          "tag": "InvalidProviderOutput",
+          "message": "Stability AI returned no image",
+          "body": "{}",
+          "route": "stability-upscale"
+        }
+      },
+      "cancel": {
+        "result": "success",
+        "request": null,
+        "mechanism": "successful-no-op"
+      },
+      "literalRuntimeCase": null,
+      "scopeAndBranches": [
+        "HTTP202 maps to running, HTTP200 maps to completed. The selected status decoder has no failed snapshot branch. The result decoder rejects the empty document."
+      ],
+      "provider": "stability",
+      "modality": "image"
+    },
+    {
+      "id": "MQ09",
+      "identity": "media:xai-video",
+      "kind": "queued",
+      "model": "grok-imagine-video",
+      "submit": {
+        "request": {
+          "method": "POST",
+          "url": "https://api.x.ai/v1/videos/generations",
+          "bodyKind": "json",
+          "body": {
+            "model": "grok-imagine-video",
+            "prompt": "Hi"
+          }
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "request_id": "j1"
+          }
+        },
+        "token": {
+          "requestID": "j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running"
+        }
+      },
+      "poll": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.x.ai/v1/videos/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "status": "pending",
+            "progress": 10
+          }
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running",
+          "progress": 0.1
+        }
+      },
+      "resume": {
+        "decodeToken": {
+          "requestID": "j1"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://api.x.ai/v1/videos/j1"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "running",
+          "progress": 0.1
+        },
+        "withoutSecondSubmit": true,
+        "invalidToken": {
+          "input": {},
+          "reason": {
+            "tag": "InvalidRequest",
+            "message": "xai-video cannot resume a generation from this token"
+          },
+          "requestCount": 0
+        }
+      },
+      "result": {
+        "request": {
+          "method": "GET",
+          "url": "https://api.x.ai/v1/videos/j1"
+        },
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "status": "done",
+            "video": {
+              "url": "https://fixtures.test/output"
+            }
+          }
+        },
+        "projection": {
+          "videos": [
+            {
+              "mediaType": "video/mp4",
+              "source": {
+                "type": "url",
+                "url": "https://fixtures.test/output"
+              }
+            }
+          ]
+        },
+        "statusSnapshot": {
+          "id": "j1",
+          "status": "completed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "status": "done",
+            "video": {
+              "url": "https://fixtures.test/output"
+            }
+          }
+        }
+      },
+      "terminalError": {
+        "response": {
+          "httpStatus": 200,
+          "body": {
+            "status": "failed",
+            "error": {
+              "code": "E",
+              "message": "boom"
+            }
+          }
+        },
+        "reason": {
+          "tag": "ProviderInternal",
+          "message": "xAI Video generation failed (E): boom",
+          "body": "{\"status\":\"failed\",\"error\":{\"code\":\"E\",\"message\":\"boom\"}}"
+        },
+        "snapshot": {
+          "id": "j1",
+          "status": "failed"
+        },
+        "statusResponse": {
+          "httpStatus": 200,
+          "body": {
+            "status": "failed",
+            "error": {
+              "code": "E",
+              "message": "boom"
+            }
+          }
+        }
+      },
+      "cancel": {
+        "result": "success",
+        "request": null,
+        "mechanism": "successful-no-op"
+      },
+      "literalRuntimeCase": null,
+      "provider": "xai",
+      "modality": "video"
+    }
+  ],
+  "shared": {
+    "resume": "Decode serialized token, then GET current status before returning a handle.",
+    "refresh": "GET current status and return a new snapshot.",
+    "result": "GET result without automatic polling.",
+    "cancel": "Get a successful void result from the configured cancel dispatch, or a successful no-op without a configured dispatch."
+  }
+}
