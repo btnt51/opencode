@@ -1,0 +1,1771 @@
+{
+  "evidence_kind": "K",
+  "bindings": [
+    {
+      "id": "promise-context-rpc",
+      "surface": "promise",
+      "owner_paths": [
+        [
+          "Plugin",
+          "Context",
+          "rpc"
+        ],
+        [
+          "Context",
+          "rpc"
+        ],
+        [
+          "RpcDomain"
+        ]
+      ],
+      "call_signature": "<D extends Rpc.PortableDefinition>(definition: D): RpcClient<D, Pick<RpcCallOptions, \"signal\"> & { readonly location?: never; readonly headers?: never }>",
+      "returned_mapped_family": "{\n  readonly [Name in keyof D[\"methods\"]]: (\n    ...args: RpcArguments<Rpc.Input<D[\"methods\"][Name][\"input\"]>, Options>\n  ) => Promise<Rpc.Output<D[\"methods\"][Name][\"output\"]>>\n} & {\n  readonly events: {\n    readonly subscribe: <Name extends keyof D[\"events\"] & string>(\n      name: Name,\n      options?: Pick<RequestOptions, \"signal\">,\n    ) => AsyncIterable<RpcEventPayload<D, Name>>\n    readonly on: <Name extends keyof D[\"events\"] & string>(\n      name: Name,\n      handler: (event: RpcEventPayload<D, Name>) => Promise<void> | void,\n      options?: Pick<RequestOptions, \"signal\">,\n    ) => () => void\n  }\n}",
+      "bindings": {
+        "D": "caller portable definition",
+        "Options": "Pick<RpcCallOptions, \"signal\"> & { readonly location?: never; readonly headers?: never }"
+      },
+      "argument_optionality": "unknown extends Input\n  ? [input: Input, options?: Options]\n  : undefined extends Input\n    ? [input?: Input, options?: Options]\n    : [input: Input, options?: Options]",
+      "event_payload": "{ [K in Name]: RpcEventPayloadFor<D, K> }[Name]",
+      "expansion_policy": "finite mapped template; names instantiated only from caller D.methods/D.events; no invented method names",
+      "evidence_refs": [
+        "K-2480a836becfcafb068a",
+        "K-1d056a161aeab00437f5",
+        "K-4956e2462e41f6e90390"
+      ]
+    },
+    {
+      "id": "effect-context-rpc",
+      "surface": "effect",
+      "owner_paths": [
+        [
+          "Plugin",
+          "Context",
+          "rpc"
+        ],
+        [
+          "Context",
+          "rpc"
+        ],
+        [
+          "RpcDomain"
+        ]
+      ],
+      "call_signature": "<D extends Rpc.Definition>(definition: D): RpcClient<D, Rpc.SystemError, never, unknown>",
+      "returned_mapped_family": "{\n  readonly [Name in keyof D[\"methods\"]]: (\n    ...args: RpcArguments<Rpc.Input<D[\"methods\"][Name][\"input\"]>, Options>\n  ) => Effect.Effect<\n    Rpc.Output<D[\"methods\"][Name][\"output\"]>,\n    Rpc.MethodError<D[\"methods\"][Name]> | DecodeError<D[\"methods\"][Name][\"output\"]> | E\n  >\n} & {\n  readonly events: {\n    readonly subscribe: <Name extends keyof D[\"events\"] & string>(\n      name: Name,\n    ) => Stream.Stream<Rpc.EventPayload<D, Name>, DecodeError<D[\"events\"][Name][\"schema\"]> | EventError>\n  }\n}",
+      "bindings": {
+        "D": "caller Effect definition",
+        "E": "Rpc.SystemError",
+        "Options": "never",
+        "EventError": "unknown"
+      },
+      "argument_optionality": "unknown extends Input\n  ? [input: Input, options?: Options]\n  : undefined extends Input\n    ? [input?: Input, options?: Options]\n    : [input: Input, options?: Options]",
+      "expansion_policy": "finite mapped methods and events.subscribe template; no Promise events.on invented for Effect",
+      "evidence_refs": [
+        "K-c996b35c0f0b1c9feb5a",
+        "K-c891d4fb35c91e5d50cb"
+      ]
+    },
+    {
+      "id": "tui-client-rpc",
+      "surface": "tui",
+      "owner_paths": [
+        [
+          "Plugin",
+          "Context",
+          "client",
+          "rpc"
+        ],
+        [
+          "Context",
+          "client",
+          "rpc"
+        ]
+      ],
+      "call_signature": "<D extends Rpc.PortableDefinition>(definition: D): RpcClient<D, RpcCallOptions>",
+      "returned_mapped_family": "{\n  readonly [Name in keyof D[\"methods\"]]: (\n    ...args: RpcArguments<Rpc.Input<D[\"methods\"][Name][\"input\"]>, Options>\n  ) => Promise<Rpc.Output<D[\"methods\"][Name][\"output\"]>>\n} & {\n  readonly events: {\n    readonly subscribe: <Name extends keyof D[\"events\"] & string>(\n      name: Name,\n      options?: Pick<RequestOptions, \"signal\">,\n    ) => AsyncIterable<RpcEventPayload<D, Name>>\n    readonly on: <Name extends keyof D[\"events\"] & string>(\n      name: Name,\n      handler: (event: RpcEventPayload<D, Name>) => Promise<void> | void,\n      options?: Pick<RequestOptions, \"signal\">,\n    ) => () => void\n  }\n}",
+      "bindings": {
+        "D": "caller portable definition",
+        "Options": "RpcCallOptions (full client options; no server-plugin narrowing)"
+      },
+      "call_options": {
+        "own_fields": "\n  readonly location?: LocationGetInput[\"location\"]\n",
+        "extends": "RequestOptions",
+        "request_options": "\n  readonly signal?: AbortSignal\n  readonly headers?: RequestInit[\"headers\"]\n  /** Reports every chunk a streaming response receives, including keepalive comments that yield no event. */\n  readonly onActivity?: () => void\n"
+      },
+      "argument_optionality": "unknown extends Input\n  ? [input: Input, options?: Options]\n  : undefined extends Input\n    ? [input?: Input, options?: Options]\n    : [input: Input, options?: Options]",
+      "event_payload": "{ [K in Name]: RpcEventPayloadFor<D, K> }[Name]",
+      "assigned_raw_members": [
+        {
+          "signature": "(input: RpcCallInput, requestOptions?: RequestOptions) => Promise<RpcCallOutput>",
+          "return_inference": "same-member root request/SSE generic argument",
+          "declared_return_annotation": null,
+          "member_span": [
+            57422,
+            57909
+          ],
+          "parameter_span": [
+            57428,
+            57482
+          ],
+          "return_annotation_span": null,
+          "owning_arrow_offset": 57483,
+          "body_span": [
+            57494,
+            57909
+          ],
+          "name": "call",
+          "optional": false,
+          "readonly": false,
+          "method": true,
+          "source_path": "packages/client/src/promise/generated/client.ts",
+          "evidence_refs": [
+            "K-873646fb48c4a15dc0a6"
+          ],
+          "path": [
+            "rpc",
+            "call"
+          ]
+        }
+      ],
+      "inferred_factory_shape": "Object.assign(makeRpc(raw, events), raw.rpc): original callable factory plus assigned raw RPC API properties; mapped methods/events belong to the factory return RpcClient, not to the factory object itself.",
+      "expansion_policy": "finite caller-keyed mapped family and full client options; do not substitute Promise server RpcDomain signal-only options or Effect server never options",
+      "evidence_refs": [
+        "K-3ea7601cd880de1b71d1",
+        "K-fba2e700b32fc4e986a8",
+        "K-3c9767a9fd7892e090c0",
+        "K-e3e845a52ae53ac4e5d0",
+        "K-c8639ee2b73f4c70858b"
+      ]
+    },
+    {
+      "id": "promise-hooks-transform",
+      "surface": "promise",
+      "templates": {
+        "Hooks": {
+          "parameters": "<Spec>",
+          "signature": "<Name extends keyof Spec>(\n  name: Name,\n  callback: (input: Spec[Name]) => Promise<void> | void,\n) => Promise<Registration>"
+        },
+        "ModelHooks": {
+          "parameters": "<Spec>",
+          "signature": "<Name extends keyof Spec>(\n  name: Name,\n  callback: (input: Spec[Name]) => Promise<void> | void,\n  options?: Spec[Name] extends { readonly model: unknown } ? ModelHookOptions : never,\n) => Promise<Registration>"
+        },
+        "Transform": {
+          "parameters": "<Input>",
+          "signature": "(callback: (input: Input) => void) => Promise<Registration>"
+        }
+      },
+      "registration": "\n  readonly dispose: () => Promise<void>\n",
+      "expansion_policy": "each hook-name entity binds Spec[Name]; model options only for input structurally containing readonly model; transforms receive editor synchronously",
+      "evidence_refs": [
+        "K-a5c9e2535458be8bb002",
+        "K-b52f0f1d0d7ff364e67b",
+        "K-ca6053025f90ec08da8e",
+        "K-dbd50d7670a0bd5592ae"
+      ]
+    },
+    {
+      "id": "effect-hooks-transform",
+      "surface": "effect",
+      "templates": {
+        "Hooks": {
+          "parameters": "<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>>",
+          "signature": "<\n  Name extends keyof Spec,\n>(\n  name: Name,\n  callback: (input: Spec[Name]) => Effect.Effect<void, Failures[Name]>,\n) => Effect.Effect<Registration, never, Scope.Scope>"
+        },
+        "ModelHooks": {
+          "parameters": "<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>>",
+          "signature": "<\n  Name extends keyof Spec,\n>(\n  name: Name,\n  callback: (input: Spec[Name]) => Effect.Effect<void, Failures[Name]>,\n  options?: Spec[Name] extends { readonly model: unknown } ? ModelHookOptions : never,\n) => Effect.Effect<Registration, never, Scope.Scope>"
+        },
+        "Transform": {
+          "parameters": "<Input>",
+          "signature": "(callback: (input: Input) => void) => Effect.Effect<Registration, never, Scope.Scope>"
+        }
+      },
+      "registration": "\n  readonly dispose: Effect.Effect<void>\n",
+      "default_failure_binding": "Failures = Record<keyof Spec, never>; each explicit ToolFailures key overrides its callback failure",
+      "scope_binding": "registration effect requires Scope.Scope; Registration.dispose is an Effect value, not a zero-argument callable",
+      "evidence_refs": [
+        "K-c2294c95838b1581e61f",
+        "K-6ef429a6c4739d3d1d41",
+        "K-1ab369774f3150b0acb1",
+        "K-4df0025f59714af9a5f3"
+      ]
+    },
+    {
+      "id": "tool-context-promise-override",
+      "surface": "promise",
+      "contract": "ToolContext = Omit<Tool.Context, \"progress\"> & { readonly signal: AbortSignal; readonly progress: (update: Tool.Metadata) => Promise<void> }; Info<Input,Output> omits Effect execute and replaces it with Promise<Result<Output>> using the original first execute parameter type",
+      "inherited_context": "\n  readonly sessionID: Session.ID\n  readonly agent: Agent.ID\n  readonly messageID: SessionMessage.ID\n  readonly id: CallID\n  readonly progress: (update: Metadata) => Effect.Effect<void>\n",
+      "tool_info_generic_parameters": "<\n  Input extends ValueSchema<any> = ValueSchema<any>,\n  Output extends ValueSchema<any> | undefined = ValueSchema<any> | undefined,\n>",
+      "source_tool_info": "{\n  readonly name: string\n  readonly input: Input\n  readonly description: string\n  readonly execute: (input: InputValue<Input>, context: Context) => Effect.Effect<Result<Output>, Error>\n  readonly output?: Output\n  readonly options?: Options\n}",
+      "promise_info": "Omit<Tool.Info<Input, Output>, \"execute\"> & {\n  readonly execute: (\n    input: Parameters<Tool.Info<Input, Output>[\"execute\"]>[0],\n    context: ToolContext,\n  ) => Promise<Tool.Result<Output>>\n}",
+      "evidence_refs": [
+        "K-6278937d06e2da2633f1",
+        "K-6254e7bc96ad4d977ed6",
+        "K-fa2b9accc13e23a55ecd",
+        "K-2dffbb964281d1b36fac"
+      ]
+    },
+    {
+      "id": "tui-location-collection",
+      "surface": "tui",
+      "contract": "LocationCollection<Value>: list(location?: LocationRef): Value[] | undefined; sync(location?: LocationRef): Promise<void>; invalidate(location?: LocationRef): void",
+      "instantiations": {
+        "agent": "AgentInfo",
+        "command": "CommandInfo",
+        "integration": "IntegrationInfo",
+        "mcp.server": "McpServer",
+        "mcp.resource": "McpResource",
+        "model": "ModelInfo",
+        "provider": "ProviderInfo",
+        "reference": "ReferenceInfo",
+        "skill": "SkillInfo"
+      },
+      "evidence_refs": [
+        "K-2db7170d610ff4e5ef29",
+        "K-07b1a552abd04d4f4fdf"
+      ]
+    },
+    {
+      "id": "terminal-pick",
+      "surface": "promise/effect",
+      "promise": "Pick<OpenCodeClient[\"experimental\"][\"persistentPty\"], \"read\">: (input: ExperimentalPersistentPtyReadInput, requestOptions?: RequestOptions) => Promise<ExperimentalPersistentPtyReadOutput>",
+      "effect": "Pick<ExperimentalApi<unknown>[\"persistentPty\"], \"read\">: (input: ExperimentalPersistentPtyReadInput) => Effect.Effect<ExperimentalPersistentPtyReadOutput, unknown>",
+      "excluded_members": "No list/create/shutdown/handoff/get/update/snapshot/remove/connectToken from the parent persistentPty API is admitted through this Pick.",
+      "evidence_refs": [
+        "K-29c6c65338a682b1e497",
+        "K-677505267845d2ae0570",
+        "K-4b140aa7fe5d5e93f059"
+      ]
+    }
+  ],
+  "conditional_type_templates": [
+    {
+      "id": "template-fecbe1655a3a212b9f89",
+      "source_symbol": "IntegrationMethod",
+      "generic_parameters": "",
+      "signature": "| IntegrationOAuthMethod\n  | IntegrationCommandMethod\n  | IntegrationKeyMethod\n  | IntegrationEnvMethod",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-cf7ac5cc6381d4fc649b"
+      ]
+    },
+    {
+      "id": "template-832fc13d65afed75d333",
+      "source_symbol": "IntegrationOAuthAuthorization",
+      "generic_parameters": "",
+      "signature": "{\n  readonly url: string\n  readonly instructions: string\n  readonly expiresAt?: number\n} & (\n  | {\n      readonly mode: \"auto\"\n      readonly callback: Effect.Effect<Credential.OAuth, unknown>\n    }\n  | {\n      readonly mode: \"code\"\n      readonly callback: (code: string) => Effect.Effect<Credential.OAuth, unknown>\n    }\n)",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-22e9ad8c63723c48ecf3"
+      ]
+    },
+    {
+      "id": "template-50472c5f5873d18f8763",
+      "source_symbol": "IntegrationOAuthMethodRegistration",
+      "generic_parameters": "",
+      "signature": "{\n  readonly integrationID: string\n  readonly method: IntegrationOAuthMethod\n  readonly authorize: (answer: Form.Answer) => Effect.Effect<IntegrationOAuthAuthorization, unknown, Scope.Scope>\n  readonly refresh?: (credential: Credential.OAuth) => Effect.Effect<Credential.OAuth, unknown>\n  readonly label?: (credential: Credential.OAuth) => string | undefined\n}",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-5ad34aa98adaac48da97"
+      ]
+    },
+    {
+      "id": "template-4ba637861fa8e5bd3e06",
+      "source_symbol": "IntegrationMethodRegistration",
+      "generic_parameters": "",
+      "signature": "| IntegrationOAuthMethodRegistration\n  | {\n      readonly integrationID: string\n      readonly method: IntegrationCommandMethod\n    }\n  | {\n      readonly integrationID: string\n      readonly method: IntegrationKeyMethod\n    }\n  | {\n      readonly integrationID: string\n      readonly method: IntegrationEnvMethod\n    }",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-68074deffd5191425d8f"
+      ]
+    },
+    {
+      "id": "template-722320509d6862b81fbf",
+      "source_symbol": "PermissionDomain",
+      "generic_parameters": "",
+      "signature": "Pick<PermissionApi<unknown>, \"list\" | \"get\" | \"reply\"> & {\n  readonly hook: Hooks<PermissionHooks>\n}",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-ba97f49d8d5fb7cebeb5"
+      ]
+    },
+    {
+      "id": "template-21141fc3eee31e0e8923",
+      "source_symbol": "Hooks",
+      "generic_parameters": "<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>>",
+      "signature": "<\n  Name extends keyof Spec,\n>(\n  name: Name,\n  callback: (input: Spec[Name]) => Effect.Effect<void, Failures[Name]>,\n) => Effect.Effect<Registration, never, Scope.Scope>",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-5865b016c23309dcf1e9"
+      ]
+    },
+    {
+      "id": "template-d07078c765037486837a",
+      "source_symbol": "ModelHooks",
+      "generic_parameters": "<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>>",
+      "signature": "<\n  Name extends keyof Spec,\n>(\n  name: Name,\n  callback: (input: Spec[Name]) => Effect.Effect<void, Failures[Name]>,\n  options?: Spec[Name] extends { readonly model: unknown } ? ModelHookOptions : never,\n) => Effect.Effect<Registration, never, Scope.Scope>",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-c63ad13351019aef96a3"
+      ]
+    },
+    {
+      "id": "template-66ce92c87f92c1676d26",
+      "source_symbol": "SessionRequestKind",
+      "generic_parameters": "",
+      "signature": "\"primary\" | \"compaction\" | \"title\" | \"generate\"",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-84f89894bff05ec9f4a1"
+      ]
+    },
+    {
+      "id": "template-68cfd3ab2a388c0b29a6",
+      "source_symbol": "SessionRetryDecision",
+      "generic_parameters": "",
+      "signature": "{ retry: false } | { retry: true; delay: number }",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-cd18c5cd1bd5fe0a341a"
+      ]
+    },
+    {
+      "id": "template-664904ab934550622178",
+      "source_symbol": "SessionDomain",
+      "generic_parameters": "",
+      "signature": "Pick<\n  SessionApi<unknown>,\n  | \"create\"\n  | \"get\"\n  | \"switchAgent\"\n  | \"switchModel\"\n  | \"prompt\"\n  | \"generate\"\n  | \"command\"\n  | \"synthetic\"\n  | \"interrupt\"\n  | \"update\"\n  | \"move\"\n  | \"wait\"\n  | \"context\"\n> & {\n  readonly hook: ModelHooks<SessionHooks>\n}",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-e30a3ced2b5608ef5ae1"
+      ]
+    },
+    {
+      "id": "template-7f56660bdd3060bd9092",
+      "source_symbol": "IntegrationMethod",
+      "generic_parameters": "",
+      "signature": "| IntegrationOAuthMethod\n  | IntegrationCommandMethod\n  | IntegrationKeyMethod\n  | IntegrationEnvMethod",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-c56197e61b11e1374f85"
+      ]
+    },
+    {
+      "id": "template-b7b956ebbdff9bc8a2b2",
+      "source_symbol": "IntegrationOAuthAuthorization",
+      "generic_parameters": "",
+      "signature": "{\n  readonly url: string\n  readonly instructions: string\n  readonly expiresAt?: number\n} & (\n  | {\n      readonly mode: \"auto\"\n      readonly callback: Promise<Credential.OAuth>\n    }\n  | {\n      readonly mode: \"code\"\n      readonly callback: (code: string) => Promise<Credential.OAuth>\n    }\n)",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-02da5b150d03c9865231"
+      ]
+    },
+    {
+      "id": "template-1f43b470f5b84279e619",
+      "source_symbol": "IntegrationOAuthMethodRegistration",
+      "generic_parameters": "",
+      "signature": "{\n  readonly integrationID: string\n  readonly method: IntegrationOAuthMethod\n  readonly authorize: (answer: Form.Answer) => Promise<IntegrationOAuthAuthorization>\n  readonly refresh?: (credential: Credential.OAuth) => Promise<Credential.OAuth>\n  readonly label?: (credential: Credential.OAuth) => string | undefined\n}",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-3e3952e7617185add2de"
+      ]
+    },
+    {
+      "id": "template-2571b20c801f44c5e1b5",
+      "source_symbol": "IntegrationMethodRegistration",
+      "generic_parameters": "",
+      "signature": "| IntegrationOAuthMethodRegistration\n  | { readonly integrationID: string; readonly method: IntegrationCommandMethod }\n  | {\n      readonly integrationID: string\n      readonly method: IntegrationKeyMethod\n    }\n  | { readonly integrationID: string; readonly method: IntegrationEnvMethod }",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-f5ac05fa65df0184b01a"
+      ]
+    },
+    {
+      "id": "template-fbdae5a9f09acad3763f",
+      "source_symbol": "PermissionDomain",
+      "generic_parameters": "",
+      "signature": "Pick<PermissionApi, \"list\" | \"get\" | \"reply\"> & {\n  readonly hook: Hooks<PermissionHooks>\n}",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-3bf7cd27e740aa563bc0"
+      ]
+    },
+    {
+      "id": "template-1f621942295ce424d58f",
+      "source_symbol": "Cleanup",
+      "generic_parameters": "",
+      "signature": "() => Promise<void> | void",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-9cd89086d6ed95d6549b"
+      ]
+    },
+    {
+      "id": "template-bb1edeef76dd50291afe",
+      "source_symbol": "Hooks",
+      "generic_parameters": "<Spec>",
+      "signature": "<Name extends keyof Spec>(\n  name: Name,\n  callback: (input: Spec[Name]) => Promise<void> | void,\n) => Promise<Registration>",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-77ce950e116d2fe68169"
+      ]
+    },
+    {
+      "id": "template-093afd13792053297f82",
+      "source_symbol": "ModelHooks",
+      "generic_parameters": "<Spec>",
+      "signature": "<Name extends keyof Spec>(\n  name: Name,\n  callback: (input: Spec[Name]) => Promise<void> | void,\n  options?: Spec[Name] extends { readonly model: unknown } ? ModelHookOptions : never,\n) => Promise<Registration>",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-e9fbc35fcdff2518d40b"
+      ]
+    },
+    {
+      "id": "template-20f958604e548644667e",
+      "source_symbol": "RpcHandlers",
+      "generic_parameters": "<D extends Rpc.PortableDefinition>",
+      "signature": "{\n  readonly [Name in keyof D[\"methods\"]]: (\n    input: Rpc.Output<D[\"methods\"][Name][\"input\"]>,\n    context: RpcCallContext<D[\"methods\"][Name]>,\n  ) => Promise<Rpc.HandlerOutput<D[\"methods\"][Name][\"output\"]> | Rpc.HandlerError<D[\"methods\"][Name]>>\n}",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-bc60a7598fdef9dddcaa"
+      ]
+    },
+    {
+      "id": "template-da7554808776be55d4c3",
+      "source_symbol": "SessionRequestKind",
+      "generic_parameters": "",
+      "signature": "\"primary\" | \"compaction\" | \"title\" | \"generate\"",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-2efed27aabd02a31c68e"
+      ]
+    },
+    {
+      "id": "template-387ed471ec5a88e2054f",
+      "source_symbol": "SessionRetryDecision",
+      "generic_parameters": "",
+      "signature": "{ retry: false } | { retry: true; delay: number }",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-4bff2436fea834d140b1"
+      ]
+    },
+    {
+      "id": "template-abc9e6cc7f045dccddd4",
+      "source_symbol": "SessionDomain",
+      "generic_parameters": "",
+      "signature": "Pick<\n  SessionApi,\n  | \"create\"\n  | \"get\"\n  | \"switchAgent\"\n  | \"switchModel\"\n  | \"prompt\"\n  | \"generate\"\n  | \"command\"\n  | \"synthetic\"\n  | \"interrupt\"\n  | \"update\"\n  | \"move\"\n  | \"wait\"\n  | \"context\"\n> & {\n  readonly hook: ModelHooks<SessionHooks>\n}",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-b84c267fd2a50e452fba"
+      ]
+    },
+    {
+      "id": "template-b05173b1ae990119e4da",
+      "source_symbol": "DeepMutable",
+      "generic_parameters": "<A>",
+      "signature": "A extends (...args: never[]) => unknown\n  ? A\n  : A extends ReadonlyMap<infer K, infer V>\n    ? Map<DeepMutable<K>, DeepMutable<V>>\n    : A extends ReadonlyArray<infer I>\n      ? DeepMutable<I>[]\n      : A extends object\n        ? { -readonly [K in keyof A]: DeepMutable<A[K]> }\n        : A",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-76897baa67395c03e8ad"
+      ]
+    },
+    {
+      "id": "template-2bf4d15aa470514e2de8",
+      "source_symbol": "Route",
+      "generic_parameters": "",
+      "signature": "| { readonly type: \"home\" }\n  | { readonly type: \"session\"; readonly sessionID: string }\n  | {\n      readonly type: \"plugin\"\n      readonly id: string\n      readonly name: string\n      readonly data?: Record<string, any>\n    }",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-dd96d5610eb98a171d6b"
+      ]
+    },
+    {
+      "id": "template-aee002e390252a9f6c1c",
+      "source_symbol": "Destination",
+      "generic_parameters": "",
+      "signature": "Route | Omit<Extract<Route, { readonly type: \"plugin\" }>, \"id\">",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-d2199568d04d99159891"
+      ]
+    },
+    {
+      "id": "template-494117b88614f46f3536",
+      "source_symbol": "PanelPresentation",
+      "generic_parameters": "",
+      "signature": "\"panel\" | \"fullscreen\"\n\n/** Client-local state of the selected session panel. The host owns its layout and input scope. */",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-b63a9a7164035eb12cf8"
+      ]
+    },
+    {
+      "id": "template-725e9cbb0f1cdec58e3d",
+      "source_symbol": "SlotClaim",
+      "generic_parameters": "<Path extends SlotPath = SlotPath>",
+      "signature": "Path extends SlotPath\n  ? { readonly render: (input: SlotMap[Path]) => JSX.Element } & (\n      | {\n          readonly prepend: Path\n          readonly append?: never\n          readonly before?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly append: Path\n          readonly prepend?: never\n          readonly before?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly before: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly after: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly before?: never\n          readonly replace?: never\n        }\n      | {\n          readonly replace: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly before?: never\n          readonly after?: never\n        }\n    )\n  : never",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-c0f63d75413b3b31af82"
+      ]
+    },
+    {
+      "id": "template-95f05a80624e5ceb89d7",
+      "source_symbol": "ToastVariant",
+      "generic_parameters": "",
+      "signature": "\"info\" | \"success\" | \"warning\" | \"error\"",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-5ed9b953bceb85c01cf3"
+      ]
+    },
+    {
+      "id": "template-0081a1b908fde1f10746",
+      "source_symbol": "AttentionWhen",
+      "generic_parameters": "",
+      "signature": "\"always\" | \"focused\" | \"blurred\"",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-035679eab5498d88ea62"
+      ]
+    },
+    {
+      "id": "template-46760c4ed2976562e885",
+      "source_symbol": "AttentionSoundName",
+      "generic_parameters": "",
+      "signature": "\"default\" | \"question\" | \"permission\" | \"error\" | \"done\" | \"subagent_done\"",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-7e543029736ad7fad742"
+      ]
+    },
+    {
+      "id": "template-a064fe3b036890dff9c2",
+      "source_symbol": "AttentionNotification",
+      "generic_parameters": "",
+      "signature": "| boolean\n  | {\n      readonly when?: AttentionWhen\n    }",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-df9afb24b29fccad8e6d"
+      ]
+    },
+    {
+      "id": "template-79e8830ecf5d929b9d9b",
+      "source_symbol": "AttentionSound",
+      "generic_parameters": "",
+      "signature": "| boolean\n  | {\n      readonly name?: AttentionSoundName\n      readonly volume?: number\n      readonly when?: AttentionWhen\n    }",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-d0b124d416b2b282a885"
+      ]
+    },
+    {
+      "id": "template-e24ea6d2bede086547fa",
+      "source_symbol": "AttentionNotifySkipReason",
+      "generic_parameters": "",
+      "signature": "| \"attention_disabled\"\n  | \"empty_message\"\n  | \"blurred\"\n  | \"focused\"\n  | \"focus_unknown\"\n  | \"renderer_destroyed\"",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-e07b876469bf4f06b881"
+      ]
+    },
+    {
+      "id": "template-0dbfc01679a123fd36b1",
+      "source_symbol": "DialogSize",
+      "generic_parameters": "",
+      "signature": "\"medium\" | \"large\" | \"xlarge\"",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-6114812bfab4389a9352"
+      ]
+    },
+    {
+      "id": "template-feb222c7eea23312f564",
+      "source_symbol": "Cleanup",
+      "generic_parameters": "",
+      "signature": "() => Promise<void> | void",
+      "policy": "retain complete conditional/union/intersection template and discriminator branches; never merge mutually exclusive fields into universal required fields",
+      "evidence_refs": [
+        "K-49afd4e37c432442945c"
+      ]
+    }
+  ],
+  "generic_declaration_templates": [
+    {
+      "id": "generic-template-2c9c5e5c1a16370c338a",
+      "source_symbol": "RpcClient",
+      "declaration_kind": "type",
+      "generic_parameters": "<\n  D extends Rpc.Definition,\n  E = never,\n  Options = RpcCallOptions,\n  EventError = E,\n>",
+      "generic_parameter_declarations": [
+        {
+          "name": "D",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Rpc.Definition",
+          "default": null,
+          "declaration": "D extends Rpc.Definition"
+        },
+        {
+          "name": "E",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": "never",
+          "declaration": "E = never"
+        },
+        {
+          "name": "Options",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": "RpcCallOptions",
+          "declaration": "Options = RpcCallOptions"
+        },
+        {
+          "name": "EventError",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": "E",
+          "declaration": "EventError = E"
+        }
+      ],
+      "declaration_header": "<\n  D extends Rpc.Definition,\n  E = never,\n  Options = RpcCallOptions,\n  EventError = E,\n>",
+      "signature": "{\n  readonly [Name in keyof D[\"methods\"]]: (\n    ...args: RpcArguments<Rpc.Input<D[\"methods\"][Name][\"input\"]>, Options>\n  ) => Effect.Effect<\n    Rpc.Output<D[\"methods\"][Name][\"output\"]>,\n    Rpc.MethodError<D[\"methods\"][Name]> | DecodeError<D[\"methods\"][Name][\"output\"]> | E\n  >\n} & {\n  readonly events: {\n    readonly subscribe: <Name extends keyof D[\"events\"] & string>(\n      name: Name,\n    ) => Stream.Stream<Rpc.EventPayload<D, Name>, DecodeError<D[\"events\"][Name][\"schema\"]> | EventError>\n  }\n}",
+      "complete_declaration_signature": "type RpcClient<\n  D extends Rpc.Definition,\n  E = never,\n  Options = RpcCallOptions,\n  EventError = E,\n> = {\n  readonly [Name in keyof D[\"methods\"]]: (\n    ...args: RpcArguments<Rpc.Input<D[\"methods\"][Name][\"input\"]>, Options>\n  ) => Effect.Effect<\n    Rpc.Output<D[\"methods\"][Name][\"output\"]>,\n    Rpc.MethodError<D[\"methods\"][Name]> | DecodeError<D[\"methods\"][Name][\"output\"]> | E\n  >\n} & {\n  readonly events: {\n    readonly subscribe: <Name extends keyof D[\"events\"] & string>(\n      name: Name,\n    ) => Stream.Stream<Rpc.EventPayload<D, Name>, DecodeError<D[\"events\"][Name][\"schema\"]> | EventError>\n  }\n}",
+      "facade_entities": [
+        "v2.plugin/effect/type-reexport/%40opencode%2Fplugin%2Feffect%2Frpc/RpcClient"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect/rpc"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-af7b2b87d6c4876f099c"
+      ]
+    },
+    {
+      "id": "generic-template-c3327c8fdef17a1bad0a",
+      "source_symbol": "RpcEventPayload",
+      "declaration_kind": "type",
+      "generic_parameters": "<\n  D extends Rpc.PortableDefinition,\n  Name extends keyof D[\"events\"] & string = keyof D[\"events\"] & string,\n>",
+      "generic_parameter_declarations": [
+        {
+          "name": "D",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Rpc.PortableDefinition",
+          "default": null,
+          "declaration": "D extends Rpc.PortableDefinition"
+        },
+        {
+          "name": "Name",
+          "const": false,
+          "modifiers": [],
+          "constraint": "keyof D[\"events\"] & string",
+          "default": "keyof D[\"events\"] & string",
+          "declaration": "Name extends keyof D[\"events\"] & string = keyof D[\"events\"] & string"
+        }
+      ],
+      "declaration_header": "<\n  D extends Rpc.PortableDefinition,\n  Name extends keyof D[\"events\"] & string = keyof D[\"events\"] & string,\n>",
+      "signature": "{ [K in Name]: RpcEventPayloadFor<D, K> }[Name]",
+      "complete_declaration_signature": "type RpcEventPayload<\n  D extends Rpc.PortableDefinition,\n  Name extends keyof D[\"events\"] & string = keyof D[\"events\"] & string,\n> = { [K in Name]: RpcEventPayloadFor<D, K> }[Name]",
+      "facade_entities": [
+        "v2.plugin/promise/type-reexport/%40opencode%2Fplugin%2Fpromise%2Frpc/RpcEventPayload"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/rpc"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-db4a8e341e9e5e4e4a01"
+      ]
+    },
+    {
+      "id": "generic-template-d1545a1c389ebd584b14",
+      "source_symbol": "Plugin",
+      "declaration_kind": "interface",
+      "generic_parameters": "<R = Scope.Scope>",
+      "generic_parameter_declarations": [
+        {
+          "name": "R",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": "Scope.Scope",
+          "declaration": "R = Scope.Scope"
+        }
+      ],
+      "declaration_header": "<R = Scope.Scope>",
+      "signature": "\n  readonly id: string\n  readonly effect: (context: Context) => Effect.Effect<void, never, R>\n",
+      "complete_declaration_signature": null,
+      "facade_entities": [
+        "v2.plugin/effect/type/%40opencode%2Fplugin%2Feffect/Plugin/Plugin",
+        "v2.plugin/effect/type/%40opencode%2Fplugin%2Feffect%2Findex/Plugin/Plugin",
+        "v2.plugin/effect/type/%40opencode%2Fplugin%2Feffect%2Fplugin/Plugin"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect",
+        "@opencode/plugin/effect/index",
+        "@opencode/plugin/effect/plugin"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-56967273c66701a2e5f6"
+      ]
+    },
+    {
+      "id": "generic-template-0784d9285b0b25a0c970",
+      "source_symbol": "define",
+      "declaration_kind": "function",
+      "generic_parameters": "<R = Scope.Scope>",
+      "generic_parameter_declarations": [
+        {
+          "name": "R",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": "Scope.Scope",
+          "declaration": "R = Scope.Scope"
+        }
+      ],
+      "declaration_header": "<R = Scope.Scope>(plugin: Plugin<R>)",
+      "signature": "<R = Scope.Scope>(plugin: Plugin<R>)",
+      "complete_declaration_signature": null,
+      "facade_entities": [
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/define",
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Findex/Plugin/define",
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/define"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect",
+        "@opencode/plugin/effect/index",
+        "@opencode/plugin/effect/plugin"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-807570c6e51fd6dfee96"
+      ]
+    },
+    {
+      "id": "generic-template-21141fc3eee31e0e8923",
+      "source_symbol": "Hooks",
+      "declaration_kind": "type",
+      "generic_parameters": "<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Spec",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Spec"
+        },
+        {
+          "name": "Failures",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Record<keyof Spec, unknown>",
+          "default": "Record<keyof Spec, never>",
+          "declaration": "Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>"
+        }
+      ],
+      "declaration_header": "<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>>",
+      "signature": "<\n  Name extends keyof Spec,\n>(\n  name: Name,\n  callback: (input: Spec[Name]) => Effect.Effect<void, Failures[Name]>,\n) => Effect.Effect<Registration, never, Scope.Scope>",
+      "complete_declaration_signature": "type Hooks<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>> = <\n  Name extends keyof Spec,\n>(\n  name: Name,\n  callback: (input: Spec[Name]) => Effect.Effect<void, Failures[Name]>,\n) => Effect.Effect<Registration, never, Scope.Scope>",
+      "facade_entities": [
+        "v2.plugin/effect/type/%40opencode%2Fplugin%2Feffect%2Fregistration/Hooks"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect/registration"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-ebcaff65eb8a77f64566"
+      ]
+    },
+    {
+      "id": "generic-template-d07078c765037486837a",
+      "source_symbol": "ModelHooks",
+      "declaration_kind": "type",
+      "generic_parameters": "<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Spec",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Spec"
+        },
+        {
+          "name": "Failures",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Record<keyof Spec, unknown>",
+          "default": "Record<keyof Spec, never>",
+          "declaration": "Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>"
+        }
+      ],
+      "declaration_header": "<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>>",
+      "signature": "<\n  Name extends keyof Spec,\n>(\n  name: Name,\n  callback: (input: Spec[Name]) => Effect.Effect<void, Failures[Name]>,\n  options?: Spec[Name] extends { readonly model: unknown } ? ModelHookOptions : never,\n) => Effect.Effect<Registration, never, Scope.Scope>",
+      "complete_declaration_signature": "type ModelHooks<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>> = <\n  Name extends keyof Spec,\n>(\n  name: Name,\n  callback: (input: Spec[Name]) => Effect.Effect<void, Failures[Name]>,\n  options?: Spec[Name] extends { readonly model: unknown } ? ModelHookOptions : never,\n) => Effect.Effect<Registration, never, Scope.Scope>",
+      "facade_entities": [
+        "v2.plugin/effect/type/%40opencode%2Fplugin%2Feffect%2Fregistration/ModelHooks"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect/registration"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-e5d78cdc74ae40d15655"
+      ]
+    },
+    {
+      "id": "generic-template-44b959a5214764b271a5",
+      "source_symbol": "Transform",
+      "declaration_kind": "type",
+      "generic_parameters": "<Input>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Input",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Input"
+        }
+      ],
+      "declaration_header": "<Input>",
+      "signature": "(callback: (input: Input) => void) => Effect.Effect<Registration, never, Scope.Scope>",
+      "complete_declaration_signature": "type Transform<Input> = (callback: (input: Input) => void) => Effect.Effect<Registration, never, Scope.Scope>",
+      "facade_entities": [
+        "v2.plugin/effect/type/%40opencode%2Fplugin%2Feffect%2Fregistration/Transform"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect/registration"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-01b0aef46e2af8095a8b"
+      ]
+    },
+    {
+      "id": "generic-template-7a82d73d965da038fdd7",
+      "source_symbol": "RpcCallContext",
+      "declaration_kind": "interface",
+      "generic_parameters": "<M extends Rpc.Method>",
+      "generic_parameter_declarations": [
+        {
+          "name": "M",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Rpc.Method",
+          "default": null,
+          "declaration": "M extends Rpc.Method"
+        }
+      ],
+      "declaration_header": "<M extends Rpc.Method>",
+      "signature": "\n  readonly error: Rpc.ErrorFactory<M>\n",
+      "complete_declaration_signature": null,
+      "facade_entities": [
+        "v2.plugin/effect/type/%40opencode%2Fplugin%2Feffect%2Frpc/RpcCallContext"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect/rpc"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-68a89a2e444c32ae6e67"
+      ]
+    },
+    {
+      "id": "generic-template-f677ff618ccb34b14802",
+      "source_symbol": "RpcHandlers",
+      "declaration_kind": "type",
+      "generic_parameters": "<D extends Rpc.Definition>",
+      "generic_parameter_declarations": [
+        {
+          "name": "D",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Rpc.Definition",
+          "default": null,
+          "declaration": "D extends Rpc.Definition"
+        }
+      ],
+      "declaration_header": "<D extends Rpc.Definition>",
+      "signature": "{\n  readonly [Name in keyof D[\"methods\"]]: (\n    input: Rpc.Output<D[\"methods\"][Name][\"input\"]>,\n    context: RpcCallContext<D[\"methods\"][Name]>,\n  ) => Effect.Effect<Rpc.HandlerOutput<D[\"methods\"][Name][\"output\"]>, Rpc.HandlerError<D[\"methods\"][Name]>>\n}",
+      "complete_declaration_signature": "type RpcHandlers<D extends Rpc.Definition> = {\n  readonly [Name in keyof D[\"methods\"]]: (\n    input: Rpc.Output<D[\"methods\"][Name][\"input\"]>,\n    context: RpcCallContext<D[\"methods\"][Name]>,\n  ) => Effect.Effect<Rpc.HandlerOutput<D[\"methods\"][Name][\"output\"]>, Rpc.HandlerError<D[\"methods\"][Name]>>\n}",
+      "facade_entities": [
+        "v2.plugin/effect/type/%40opencode%2Fplugin%2Feffect%2Frpc/RpcHandlers"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect/rpc"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-9c640a8e46160767bb00"
+      ]
+    },
+    {
+      "id": "generic-template-d0f2a861f44e3c2e9eb6",
+      "source_symbol": "RpcRegistration",
+      "declaration_kind": "interface",
+      "generic_parameters": "<D extends Rpc.Definition>",
+      "generic_parameter_declarations": [
+        {
+          "name": "D",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Rpc.Definition",
+          "default": null,
+          "declaration": "D extends Rpc.Definition"
+        }
+      ],
+      "declaration_header": "<D extends Rpc.Definition> extends Registration",
+      "signature": "\n  readonly events: {\n    readonly emit: (...args: Rpc.EventInput<D>) => Effect.Effect<void, unknown>\n  }\n",
+      "complete_declaration_signature": null,
+      "facade_entities": [
+        "v2.plugin/effect/type/%40opencode%2Fplugin%2Feffect%2Frpc/RpcRegistration"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect/rpc"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-77c2ecfed92ef440f3d8"
+      ]
+    },
+    {
+      "id": "generic-template-bb1edeef76dd50291afe",
+      "source_symbol": "Hooks",
+      "declaration_kind": "type",
+      "generic_parameters": "<Spec>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Spec",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Spec"
+        }
+      ],
+      "declaration_header": "<Spec>",
+      "signature": "<Name extends keyof Spec>(\n  name: Name,\n  callback: (input: Spec[Name]) => Promise<void> | void,\n) => Promise<Registration>",
+      "complete_declaration_signature": "type Hooks<Spec> = <Name extends keyof Spec>(\n  name: Name,\n  callback: (input: Spec[Name]) => Promise<void> | void,\n) => Promise<Registration>",
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Fregistration/Hooks"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/registration"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-f0193cce29be20ff5a8b"
+      ]
+    },
+    {
+      "id": "generic-template-093afd13792053297f82",
+      "source_symbol": "ModelHooks",
+      "declaration_kind": "type",
+      "generic_parameters": "<Spec>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Spec",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Spec"
+        }
+      ],
+      "declaration_header": "<Spec>",
+      "signature": "<Name extends keyof Spec>(\n  name: Name,\n  callback: (input: Spec[Name]) => Promise<void> | void,\n  options?: Spec[Name] extends { readonly model: unknown } ? ModelHookOptions : never,\n) => Promise<Registration>",
+      "complete_declaration_signature": "type ModelHooks<Spec> = <Name extends keyof Spec>(\n  name: Name,\n  callback: (input: Spec[Name]) => Promise<void> | void,\n  options?: Spec[Name] extends { readonly model: unknown } ? ModelHookOptions : never,\n) => Promise<Registration>",
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Fregistration/ModelHooks"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/registration"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-83c368c73bbf2f2fb76e"
+      ]
+    },
+    {
+      "id": "generic-template-4b77ed51250c151d1cfb",
+      "source_symbol": "Transform",
+      "declaration_kind": "type",
+      "generic_parameters": "<Input>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Input",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Input"
+        }
+      ],
+      "declaration_header": "<Input>",
+      "signature": "(callback: (input: Input) => void) => Promise<Registration>",
+      "complete_declaration_signature": "type Transform<Input> = (callback: (input: Input) => void) => Promise<Registration>",
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Fregistration/Transform"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/registration"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-80e866d1e471d23239e1"
+      ]
+    },
+    {
+      "id": "generic-template-b7b23bc59526895a46f1",
+      "source_symbol": "RpcCallContext",
+      "declaration_kind": "interface",
+      "generic_parameters": "<M extends Rpc.Method>",
+      "generic_parameter_declarations": [
+        {
+          "name": "M",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Rpc.Method",
+          "default": null,
+          "declaration": "M extends Rpc.Method"
+        }
+      ],
+      "declaration_header": "<M extends Rpc.Method>",
+      "signature": "\n  readonly signal: AbortSignal\n  readonly error: Rpc.ErrorFactory<M>\n",
+      "complete_declaration_signature": null,
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Frpc/RpcCallContext"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/rpc"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-7736eb0ef1665e6241ff"
+      ]
+    },
+    {
+      "id": "generic-template-20f958604e548644667e",
+      "source_symbol": "RpcHandlers",
+      "declaration_kind": "type",
+      "generic_parameters": "<D extends Rpc.PortableDefinition>",
+      "generic_parameter_declarations": [
+        {
+          "name": "D",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Rpc.PortableDefinition",
+          "default": null,
+          "declaration": "D extends Rpc.PortableDefinition"
+        }
+      ],
+      "declaration_header": "<D extends Rpc.PortableDefinition>",
+      "signature": "{\n  readonly [Name in keyof D[\"methods\"]]: (\n    input: Rpc.Output<D[\"methods\"][Name][\"input\"]>,\n    context: RpcCallContext<D[\"methods\"][Name]>,\n  ) => Promise<Rpc.HandlerOutput<D[\"methods\"][Name][\"output\"]> | Rpc.HandlerError<D[\"methods\"][Name]>>\n}",
+      "complete_declaration_signature": "type RpcHandlers<D extends Rpc.PortableDefinition> = {\n  readonly [Name in keyof D[\"methods\"]]: (\n    input: Rpc.Output<D[\"methods\"][Name][\"input\"]>,\n    context: RpcCallContext<D[\"methods\"][Name]>,\n  ) => Promise<Rpc.HandlerOutput<D[\"methods\"][Name][\"output\"]> | Rpc.HandlerError<D[\"methods\"][Name]>>\n}",
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Frpc/RpcHandlers"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/rpc"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-5174b4d9a8f15117487e"
+      ]
+    },
+    {
+      "id": "generic-template-75c892e078c442866495",
+      "source_symbol": "RpcRegistration",
+      "declaration_kind": "interface",
+      "generic_parameters": "<D extends Rpc.PortableDefinition>",
+      "generic_parameter_declarations": [
+        {
+          "name": "D",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Rpc.PortableDefinition",
+          "default": null,
+          "declaration": "D extends Rpc.PortableDefinition"
+        }
+      ],
+      "declaration_header": "<D extends Rpc.PortableDefinition> extends Registration",
+      "signature": "\n  readonly events: {\n    readonly emit: (...args: Rpc.EventInput<D>) => Promise<void>\n  }\n",
+      "complete_declaration_signature": null,
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Frpc/RpcRegistration"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/rpc"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-e60f848005dd4dcceb73"
+      ]
+    },
+    {
+      "id": "generic-template-d8768a44dd577c858789",
+      "source_symbol": "Info",
+      "declaration_kind": "type",
+      "generic_parameters": "<\n  Input extends Tool.ValueSchema<any> = Tool.ValueSchema<any>,\n  Output extends Tool.ValueSchema<any> | undefined = Tool.ValueSchema<any> | undefined,\n>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Input",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Tool.ValueSchema<any>",
+          "default": "Tool.ValueSchema<any>",
+          "declaration": "Input extends Tool.ValueSchema<any> = Tool.ValueSchema<any>"
+        },
+        {
+          "name": "Output",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Tool.ValueSchema<any> | undefined",
+          "default": "Tool.ValueSchema<any> | undefined",
+          "declaration": "Output extends Tool.ValueSchema<any> | undefined = Tool.ValueSchema<any> | undefined"
+        }
+      ],
+      "declaration_header": "<\n  Input extends Tool.ValueSchema<any> = Tool.ValueSchema<any>,\n  Output extends Tool.ValueSchema<any> | undefined = Tool.ValueSchema<any> | undefined,\n>",
+      "signature": "Omit<Tool.Info<Input, Output>, \"execute\"> & {\n  readonly execute: (\n    input: Parameters<Tool.Info<Input, Output>[\"execute\"]>[0],\n    context: ToolContext,\n  ) => Promise<Tool.Result<Output>>\n}",
+      "complete_declaration_signature": "type Info<\n  Input extends Tool.ValueSchema<any> = Tool.ValueSchema<any>,\n  Output extends Tool.ValueSchema<any> | undefined = Tool.ValueSchema<any> | undefined,\n> = Omit<Tool.Info<Input, Output>, \"execute\"> & {\n  readonly execute: (\n    input: Parameters<Tool.Info<Input, Output>[\"execute\"]>[0],\n    context: ToolContext,\n  ) => Promise<Tool.Result<Output>>\n}",
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Ftool/Info"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/tool"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-eee7985cc2e56010f8da"
+      ]
+    },
+    {
+      "id": "generic-template-b05173b1ae990119e4da",
+      "source_symbol": "DeepMutable",
+      "declaration_kind": "type",
+      "generic_parameters": "<A>",
+      "generic_parameter_declarations": [
+        {
+          "name": "A",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "A"
+        }
+      ],
+      "declaration_header": "<A>",
+      "signature": "A extends (...args: never[]) => unknown\n  ? A\n  : A extends ReadonlyMap<infer K, infer V>\n    ? Map<DeepMutable<K>, DeepMutable<V>>\n    : A extends ReadonlyArray<infer I>\n      ? DeepMutable<I>[]\n      : A extends object\n        ? { -readonly [K in keyof A]: DeepMutable<A[K]> }\n        : A",
+      "complete_declaration_signature": "type DeepMutable<A> = A extends (...args: never[]) => unknown\n  ? A\n  : A extends ReadonlyMap<infer K, infer V>\n    ? Map<DeepMutable<K>, DeepMutable<V>>\n    : A extends ReadonlyArray<infer I>\n      ? DeepMutable<I>[]\n      : A extends object\n        ? { -readonly [K in keyof A]: DeepMutable<A[K]> }\n        : A",
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Ftypes/DeepMutable"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/types"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-ad5bd64a02be1574b5c0"
+      ]
+    },
+    {
+      "id": "generic-template-725e9cbb0f1cdec58e3d",
+      "source_symbol": "SlotClaim",
+      "declaration_kind": "type",
+      "generic_parameters": "<Path extends SlotPath = SlotPath>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Path",
+          "const": false,
+          "modifiers": [],
+          "constraint": "SlotPath",
+          "default": "SlotPath",
+          "declaration": "Path extends SlotPath = SlotPath"
+        }
+      ],
+      "declaration_header": "<Path extends SlotPath = SlotPath>",
+      "signature": "Path extends SlotPath\n  ? { readonly render: (input: SlotMap[Path]) => JSX.Element } & (\n      | {\n          readonly prepend: Path\n          readonly append?: never\n          readonly before?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly append: Path\n          readonly prepend?: never\n          readonly before?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly before: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly after: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly before?: never\n          readonly replace?: never\n        }\n      | {\n          readonly replace: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly before?: never\n          readonly after?: never\n        }\n    )\n  : never",
+      "complete_declaration_signature": "type SlotClaim<Path extends SlotPath = SlotPath> = Path extends SlotPath\n  ? { readonly render: (input: SlotMap[Path]) => JSX.Element } & (\n      | {\n          readonly prepend: Path\n          readonly append?: never\n          readonly before?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly append: Path\n          readonly prepend?: never\n          readonly before?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly before: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly after: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly before?: never\n          readonly replace?: never\n        }\n      | {\n          readonly replace: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly before?: never\n          readonly after?: never\n        }\n    )\n  : never",
+      "facade_entities": [
+        "v2.plugin/tui/type/%40opencode%2Fplugin%2Ftui%2Fcontext/SlotClaim"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/tui/context"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-016160e3ba1211d76557"
+      ]
+    },
+    {
+      "id": "generic-template-b8ec043a7b622e0482ac",
+      "source_symbol": "DialogSelectOption",
+      "declaration_kind": "interface",
+      "generic_parameters": "<Value>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Value",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Value"
+        }
+      ],
+      "declaration_header": "<Value>",
+      "signature": "\n  readonly title: string\n  readonly value: Value\n  readonly description?: string\n  readonly footer?: string\n  readonly category?: string\n  readonly disabled?: boolean\n",
+      "complete_declaration_signature": null,
+      "facade_entities": [
+        "v2.plugin/tui/type/%40opencode%2Fplugin%2Ftui%2Fcontext/DialogSelectOption"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/tui/context"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-8e368d3468060d2d2e58"
+      ]
+    },
+    {
+      "id": "generic-template-50ed3f19a852e357fefa",
+      "source_symbol": "DialogSelectOptions",
+      "declaration_kind": "interface",
+      "generic_parameters": "<Value>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Value",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Value"
+        }
+      ],
+      "declaration_header": "<Value>",
+      "signature": "\n  readonly title: string\n  readonly placeholder?: string\n  readonly options: readonly DialogSelectOption<Value>[]\n  readonly current?: Value\n",
+      "complete_declaration_signature": null,
+      "facade_entities": [
+        "v2.plugin/tui/type/%40opencode%2Fplugin%2Ftui%2Fcontext/DialogSelectOptions"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/tui/context"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-7e17729f1b0b31f0a942"
+      ]
+    },
+    {
+      "id": "generic-template-1ec27f36242651cba44a",
+      "source_symbol": "Result",
+      "declaration_kind": "interface",
+      "generic_parameters": "<Output extends ValueSchema<any> | undefined = ValueSchema<any> | undefined>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Output",
+          "const": false,
+          "modifiers": [],
+          "constraint": "ValueSchema<any> | undefined",
+          "default": "ValueSchema<any> | undefined",
+          "declaration": "Output extends ValueSchema<any> | undefined = ValueSchema<any> | undefined"
+        }
+      ],
+      "declaration_header": "<Output extends ValueSchema<any> | undefined = ValueSchema<any> | undefined>",
+      "signature": "\n  readonly output?: OutputValue<Output>\n  readonly content?: string | ReadonlyArray<Content>\n  readonly metadata?: Metadata\n",
+      "complete_declaration_signature": null,
+      "facade_entities": [
+        "v2.plugin/promise/schema-reexport/%40opencode%2Fplugin%2Fpromise%2Ftool/Result"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/tool"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-de7700a510eb3ae47820"
+      ]
+    }
+  ],
+  "generic_alias_templates": [
+    {
+      "id": "generic-template-2c9c5e5c1a16370c338a",
+      "source_symbol": "RpcClient",
+      "declaration_kind": "type",
+      "generic_parameters": "<\n  D extends Rpc.Definition,\n  E = never,\n  Options = RpcCallOptions,\n  EventError = E,\n>",
+      "generic_parameter_declarations": [
+        {
+          "name": "D",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Rpc.Definition",
+          "default": null,
+          "declaration": "D extends Rpc.Definition"
+        },
+        {
+          "name": "E",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": "never",
+          "declaration": "E = never"
+        },
+        {
+          "name": "Options",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": "RpcCallOptions",
+          "declaration": "Options = RpcCallOptions"
+        },
+        {
+          "name": "EventError",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": "E",
+          "declaration": "EventError = E"
+        }
+      ],
+      "declaration_header": "<\n  D extends Rpc.Definition,\n  E = never,\n  Options = RpcCallOptions,\n  EventError = E,\n>",
+      "signature": "{\n  readonly [Name in keyof D[\"methods\"]]: (\n    ...args: RpcArguments<Rpc.Input<D[\"methods\"][Name][\"input\"]>, Options>\n  ) => Effect.Effect<\n    Rpc.Output<D[\"methods\"][Name][\"output\"]>,\n    Rpc.MethodError<D[\"methods\"][Name]> | DecodeError<D[\"methods\"][Name][\"output\"]> | E\n  >\n} & {\n  readonly events: {\n    readonly subscribe: <Name extends keyof D[\"events\"] & string>(\n      name: Name,\n    ) => Stream.Stream<Rpc.EventPayload<D, Name>, DecodeError<D[\"events\"][Name][\"schema\"]> | EventError>\n  }\n}",
+      "complete_declaration_signature": "type RpcClient<\n  D extends Rpc.Definition,\n  E = never,\n  Options = RpcCallOptions,\n  EventError = E,\n> = {\n  readonly [Name in keyof D[\"methods\"]]: (\n    ...args: RpcArguments<Rpc.Input<D[\"methods\"][Name][\"input\"]>, Options>\n  ) => Effect.Effect<\n    Rpc.Output<D[\"methods\"][Name][\"output\"]>,\n    Rpc.MethodError<D[\"methods\"][Name]> | DecodeError<D[\"methods\"][Name][\"output\"]> | E\n  >\n} & {\n  readonly events: {\n    readonly subscribe: <Name extends keyof D[\"events\"] & string>(\n      name: Name,\n    ) => Stream.Stream<Rpc.EventPayload<D, Name>, DecodeError<D[\"events\"][Name][\"schema\"]> | EventError>\n  }\n}",
+      "facade_entities": [
+        "v2.plugin/effect/type-reexport/%40opencode%2Fplugin%2Feffect%2Frpc/RpcClient"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect/rpc"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-af7b2b87d6c4876f099c"
+      ]
+    },
+    {
+      "id": "generic-template-c3327c8fdef17a1bad0a",
+      "source_symbol": "RpcEventPayload",
+      "declaration_kind": "type",
+      "generic_parameters": "<\n  D extends Rpc.PortableDefinition,\n  Name extends keyof D[\"events\"] & string = keyof D[\"events\"] & string,\n>",
+      "generic_parameter_declarations": [
+        {
+          "name": "D",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Rpc.PortableDefinition",
+          "default": null,
+          "declaration": "D extends Rpc.PortableDefinition"
+        },
+        {
+          "name": "Name",
+          "const": false,
+          "modifiers": [],
+          "constraint": "keyof D[\"events\"] & string",
+          "default": "keyof D[\"events\"] & string",
+          "declaration": "Name extends keyof D[\"events\"] & string = keyof D[\"events\"] & string"
+        }
+      ],
+      "declaration_header": "<\n  D extends Rpc.PortableDefinition,\n  Name extends keyof D[\"events\"] & string = keyof D[\"events\"] & string,\n>",
+      "signature": "{ [K in Name]: RpcEventPayloadFor<D, K> }[Name]",
+      "complete_declaration_signature": "type RpcEventPayload<\n  D extends Rpc.PortableDefinition,\n  Name extends keyof D[\"events\"] & string = keyof D[\"events\"] & string,\n> = { [K in Name]: RpcEventPayloadFor<D, K> }[Name]",
+      "facade_entities": [
+        "v2.plugin/promise/type-reexport/%40opencode%2Fplugin%2Fpromise%2Frpc/RpcEventPayload"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/rpc"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-db4a8e341e9e5e4e4a01"
+      ]
+    },
+    {
+      "id": "generic-template-21141fc3eee31e0e8923",
+      "source_symbol": "Hooks",
+      "declaration_kind": "type",
+      "generic_parameters": "<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Spec",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Spec"
+        },
+        {
+          "name": "Failures",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Record<keyof Spec, unknown>",
+          "default": "Record<keyof Spec, never>",
+          "declaration": "Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>"
+        }
+      ],
+      "declaration_header": "<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>>",
+      "signature": "<\n  Name extends keyof Spec,\n>(\n  name: Name,\n  callback: (input: Spec[Name]) => Effect.Effect<void, Failures[Name]>,\n) => Effect.Effect<Registration, never, Scope.Scope>",
+      "complete_declaration_signature": "type Hooks<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>> = <\n  Name extends keyof Spec,\n>(\n  name: Name,\n  callback: (input: Spec[Name]) => Effect.Effect<void, Failures[Name]>,\n) => Effect.Effect<Registration, never, Scope.Scope>",
+      "facade_entities": [
+        "v2.plugin/effect/type/%40opencode%2Fplugin%2Feffect%2Fregistration/Hooks"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect/registration"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-ebcaff65eb8a77f64566"
+      ]
+    },
+    {
+      "id": "generic-template-d07078c765037486837a",
+      "source_symbol": "ModelHooks",
+      "declaration_kind": "type",
+      "generic_parameters": "<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Spec",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Spec"
+        },
+        {
+          "name": "Failures",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Record<keyof Spec, unknown>",
+          "default": "Record<keyof Spec, never>",
+          "declaration": "Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>"
+        }
+      ],
+      "declaration_header": "<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>>",
+      "signature": "<\n  Name extends keyof Spec,\n>(\n  name: Name,\n  callback: (input: Spec[Name]) => Effect.Effect<void, Failures[Name]>,\n  options?: Spec[Name] extends { readonly model: unknown } ? ModelHookOptions : never,\n) => Effect.Effect<Registration, never, Scope.Scope>",
+      "complete_declaration_signature": "type ModelHooks<Spec, Failures extends Record<keyof Spec, unknown> = Record<keyof Spec, never>> = <\n  Name extends keyof Spec,\n>(\n  name: Name,\n  callback: (input: Spec[Name]) => Effect.Effect<void, Failures[Name]>,\n  options?: Spec[Name] extends { readonly model: unknown } ? ModelHookOptions : never,\n) => Effect.Effect<Registration, never, Scope.Scope>",
+      "facade_entities": [
+        "v2.plugin/effect/type/%40opencode%2Fplugin%2Feffect%2Fregistration/ModelHooks"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect/registration"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-e5d78cdc74ae40d15655"
+      ]
+    },
+    {
+      "id": "generic-template-44b959a5214764b271a5",
+      "source_symbol": "Transform",
+      "declaration_kind": "type",
+      "generic_parameters": "<Input>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Input",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Input"
+        }
+      ],
+      "declaration_header": "<Input>",
+      "signature": "(callback: (input: Input) => void) => Effect.Effect<Registration, never, Scope.Scope>",
+      "complete_declaration_signature": "type Transform<Input> = (callback: (input: Input) => void) => Effect.Effect<Registration, never, Scope.Scope>",
+      "facade_entities": [
+        "v2.plugin/effect/type/%40opencode%2Fplugin%2Feffect%2Fregistration/Transform"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect/registration"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-01b0aef46e2af8095a8b"
+      ]
+    },
+    {
+      "id": "generic-template-f677ff618ccb34b14802",
+      "source_symbol": "RpcHandlers",
+      "declaration_kind": "type",
+      "generic_parameters": "<D extends Rpc.Definition>",
+      "generic_parameter_declarations": [
+        {
+          "name": "D",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Rpc.Definition",
+          "default": null,
+          "declaration": "D extends Rpc.Definition"
+        }
+      ],
+      "declaration_header": "<D extends Rpc.Definition>",
+      "signature": "{\n  readonly [Name in keyof D[\"methods\"]]: (\n    input: Rpc.Output<D[\"methods\"][Name][\"input\"]>,\n    context: RpcCallContext<D[\"methods\"][Name]>,\n  ) => Effect.Effect<Rpc.HandlerOutput<D[\"methods\"][Name][\"output\"]>, Rpc.HandlerError<D[\"methods\"][Name]>>\n}",
+      "complete_declaration_signature": "type RpcHandlers<D extends Rpc.Definition> = {\n  readonly [Name in keyof D[\"methods\"]]: (\n    input: Rpc.Output<D[\"methods\"][Name][\"input\"]>,\n    context: RpcCallContext<D[\"methods\"][Name]>,\n  ) => Effect.Effect<Rpc.HandlerOutput<D[\"methods\"][Name][\"output\"]>, Rpc.HandlerError<D[\"methods\"][Name]>>\n}",
+      "facade_entities": [
+        "v2.plugin/effect/type/%40opencode%2Fplugin%2Feffect%2Frpc/RpcHandlers"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/effect/rpc"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-9c640a8e46160767bb00"
+      ]
+    },
+    {
+      "id": "generic-template-bb1edeef76dd50291afe",
+      "source_symbol": "Hooks",
+      "declaration_kind": "type",
+      "generic_parameters": "<Spec>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Spec",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Spec"
+        }
+      ],
+      "declaration_header": "<Spec>",
+      "signature": "<Name extends keyof Spec>(\n  name: Name,\n  callback: (input: Spec[Name]) => Promise<void> | void,\n) => Promise<Registration>",
+      "complete_declaration_signature": "type Hooks<Spec> = <Name extends keyof Spec>(\n  name: Name,\n  callback: (input: Spec[Name]) => Promise<void> | void,\n) => Promise<Registration>",
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Fregistration/Hooks"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/registration"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-f0193cce29be20ff5a8b"
+      ]
+    },
+    {
+      "id": "generic-template-093afd13792053297f82",
+      "source_symbol": "ModelHooks",
+      "declaration_kind": "type",
+      "generic_parameters": "<Spec>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Spec",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Spec"
+        }
+      ],
+      "declaration_header": "<Spec>",
+      "signature": "<Name extends keyof Spec>(\n  name: Name,\n  callback: (input: Spec[Name]) => Promise<void> | void,\n  options?: Spec[Name] extends { readonly model: unknown } ? ModelHookOptions : never,\n) => Promise<Registration>",
+      "complete_declaration_signature": "type ModelHooks<Spec> = <Name extends keyof Spec>(\n  name: Name,\n  callback: (input: Spec[Name]) => Promise<void> | void,\n  options?: Spec[Name] extends { readonly model: unknown } ? ModelHookOptions : never,\n) => Promise<Registration>",
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Fregistration/ModelHooks"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/registration"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-83c368c73bbf2f2fb76e"
+      ]
+    },
+    {
+      "id": "generic-template-4b77ed51250c151d1cfb",
+      "source_symbol": "Transform",
+      "declaration_kind": "type",
+      "generic_parameters": "<Input>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Input",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "Input"
+        }
+      ],
+      "declaration_header": "<Input>",
+      "signature": "(callback: (input: Input) => void) => Promise<Registration>",
+      "complete_declaration_signature": "type Transform<Input> = (callback: (input: Input) => void) => Promise<Registration>",
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Fregistration/Transform"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/registration"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-80e866d1e471d23239e1"
+      ]
+    },
+    {
+      "id": "generic-template-20f958604e548644667e",
+      "source_symbol": "RpcHandlers",
+      "declaration_kind": "type",
+      "generic_parameters": "<D extends Rpc.PortableDefinition>",
+      "generic_parameter_declarations": [
+        {
+          "name": "D",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Rpc.PortableDefinition",
+          "default": null,
+          "declaration": "D extends Rpc.PortableDefinition"
+        }
+      ],
+      "declaration_header": "<D extends Rpc.PortableDefinition>",
+      "signature": "{\n  readonly [Name in keyof D[\"methods\"]]: (\n    input: Rpc.Output<D[\"methods\"][Name][\"input\"]>,\n    context: RpcCallContext<D[\"methods\"][Name]>,\n  ) => Promise<Rpc.HandlerOutput<D[\"methods\"][Name][\"output\"]> | Rpc.HandlerError<D[\"methods\"][Name]>>\n}",
+      "complete_declaration_signature": "type RpcHandlers<D extends Rpc.PortableDefinition> = {\n  readonly [Name in keyof D[\"methods\"]]: (\n    input: Rpc.Output<D[\"methods\"][Name][\"input\"]>,\n    context: RpcCallContext<D[\"methods\"][Name]>,\n  ) => Promise<Rpc.HandlerOutput<D[\"methods\"][Name][\"output\"]> | Rpc.HandlerError<D[\"methods\"][Name]>>\n}",
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Frpc/RpcHandlers"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/rpc"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-5174b4d9a8f15117487e"
+      ]
+    },
+    {
+      "id": "generic-template-d8768a44dd577c858789",
+      "source_symbol": "Info",
+      "declaration_kind": "type",
+      "generic_parameters": "<\n  Input extends Tool.ValueSchema<any> = Tool.ValueSchema<any>,\n  Output extends Tool.ValueSchema<any> | undefined = Tool.ValueSchema<any> | undefined,\n>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Input",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Tool.ValueSchema<any>",
+          "default": "Tool.ValueSchema<any>",
+          "declaration": "Input extends Tool.ValueSchema<any> = Tool.ValueSchema<any>"
+        },
+        {
+          "name": "Output",
+          "const": false,
+          "modifiers": [],
+          "constraint": "Tool.ValueSchema<any> | undefined",
+          "default": "Tool.ValueSchema<any> | undefined",
+          "declaration": "Output extends Tool.ValueSchema<any> | undefined = Tool.ValueSchema<any> | undefined"
+        }
+      ],
+      "declaration_header": "<\n  Input extends Tool.ValueSchema<any> = Tool.ValueSchema<any>,\n  Output extends Tool.ValueSchema<any> | undefined = Tool.ValueSchema<any> | undefined,\n>",
+      "signature": "Omit<Tool.Info<Input, Output>, \"execute\"> & {\n  readonly execute: (\n    input: Parameters<Tool.Info<Input, Output>[\"execute\"]>[0],\n    context: ToolContext,\n  ) => Promise<Tool.Result<Output>>\n}",
+      "complete_declaration_signature": "type Info<\n  Input extends Tool.ValueSchema<any> = Tool.ValueSchema<any>,\n  Output extends Tool.ValueSchema<any> | undefined = Tool.ValueSchema<any> | undefined,\n> = Omit<Tool.Info<Input, Output>, \"execute\"> & {\n  readonly execute: (\n    input: Parameters<Tool.Info<Input, Output>[\"execute\"]>[0],\n    context: ToolContext,\n  ) => Promise<Tool.Result<Output>>\n}",
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Ftool/Info"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/tool"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-eee7985cc2e56010f8da"
+      ]
+    },
+    {
+      "id": "generic-template-b05173b1ae990119e4da",
+      "source_symbol": "DeepMutable",
+      "declaration_kind": "type",
+      "generic_parameters": "<A>",
+      "generic_parameter_declarations": [
+        {
+          "name": "A",
+          "const": false,
+          "modifiers": [],
+          "constraint": null,
+          "default": null,
+          "declaration": "A"
+        }
+      ],
+      "declaration_header": "<A>",
+      "signature": "A extends (...args: never[]) => unknown\n  ? A\n  : A extends ReadonlyMap<infer K, infer V>\n    ? Map<DeepMutable<K>, DeepMutable<V>>\n    : A extends ReadonlyArray<infer I>\n      ? DeepMutable<I>[]\n      : A extends object\n        ? { -readonly [K in keyof A]: DeepMutable<A[K]> }\n        : A",
+      "complete_declaration_signature": "type DeepMutable<A> = A extends (...args: never[]) => unknown\n  ? A\n  : A extends ReadonlyMap<infer K, infer V>\n    ? Map<DeepMutable<K>, DeepMutable<V>>\n    : A extends ReadonlyArray<infer I>\n      ? DeepMutable<I>[]\n      : A extends object\n        ? { -readonly [K in keyof A]: DeepMutable<A[K]> }\n        : A",
+      "facade_entities": [
+        "v2.plugin/promise/type/%40opencode%2Fplugin%2Fpromise%2Ftypes/DeepMutable"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/promise/types"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-ad5bd64a02be1574b5c0"
+      ]
+    },
+    {
+      "id": "generic-template-725e9cbb0f1cdec58e3d",
+      "source_symbol": "SlotClaim",
+      "declaration_kind": "type",
+      "generic_parameters": "<Path extends SlotPath = SlotPath>",
+      "generic_parameter_declarations": [
+        {
+          "name": "Path",
+          "const": false,
+          "modifiers": [],
+          "constraint": "SlotPath",
+          "default": "SlotPath",
+          "declaration": "Path extends SlotPath = SlotPath"
+        }
+      ],
+      "declaration_header": "<Path extends SlotPath = SlotPath>",
+      "signature": "Path extends SlotPath\n  ? { readonly render: (input: SlotMap[Path]) => JSX.Element } & (\n      | {\n          readonly prepend: Path\n          readonly append?: never\n          readonly before?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly append: Path\n          readonly prepend?: never\n          readonly before?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly before: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly after: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly before?: never\n          readonly replace?: never\n        }\n      | {\n          readonly replace: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly before?: never\n          readonly after?: never\n        }\n    )\n  : never",
+      "complete_declaration_signature": "type SlotClaim<Path extends SlotPath = SlotPath> = Path extends SlotPath\n  ? { readonly render: (input: SlotMap[Path]) => JSX.Element } & (\n      | {\n          readonly prepend: Path\n          readonly append?: never\n          readonly before?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly append: Path\n          readonly prepend?: never\n          readonly before?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly before: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly after?: never\n          readonly replace?: never\n        }\n      | {\n          readonly after: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly before?: never\n          readonly replace?: never\n        }\n      | {\n          readonly replace: Path\n          readonly prepend?: never\n          readonly append?: never\n          readonly before?: never\n          readonly after?: never\n        }\n    )\n  : never",
+      "facade_entities": [
+        "v2.plugin/tui/type/%40opencode%2Fplugin%2Ftui%2Fcontext/SlotClaim"
+      ],
+      "export_occurrences": [
+        "@opencode/plugin/tui/context"
+      ],
+      "policy": "All declaration-level parameters, constraints and defaults bind the RHS. Coverage does not depend on union/conditional/mapped-type heuristics.",
+      "evidence_refs": [
+        "K-016160e3ba1211d76557"
+      ]
+    }
+  ],
+  "factory_return_members": [
+    {
+      "owner_export": "createPluginSources",
+      "surface": "auxiliary",
+      "members": {
+        "read": "(entrypoint: string) => Promise<{ version: string; module: unknown }>",
+        "dispose": "() => void"
+      },
+      "evidence_refs": [
+        "K-e1e279bfc41bf969fb6e"
+      ]
+    },
+    {
+      "owner_export": "prepareSource",
+      "surface": "auxiliary",
+      "facades": [
+        "source.bun",
+        "source.node"
+      ],
+      "members": {
+        "version": "string",
+        "load": "() => Promise<unknown>",
+        "dispose": "() => void (node facade only; absent on bun facade)"
+      },
+      "evidence_refs": [
+        "K-6e5234a046d5906f9357",
+        "K-bd5463ecf99adfa0037c"
+      ]
+    },
+    {
+      "owner_export": "fromPromise",
+      "surface": "promise",
+      "input_identity": "@opencode/plugin/promise/plugin#Plugin",
+      "return_identity": "@opencode/plugin/effect/plugin#Plugin<Scope.Scope>",
+      "evidence_refs": [
+        "K-183f66e508425bf7c1e3"
+      ]
+    }
+  ]
+}
