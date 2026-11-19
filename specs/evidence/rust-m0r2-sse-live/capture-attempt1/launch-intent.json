@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/usr/bin/unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--kill-child=SIGTERM",
+    "--net",
+    "--mount-proc",
+    "/bin/sh",
+    "-c",
+    "ip link set lo up && exec \"$@\"",
+    "sse-follow-namespace",
+    "/usr/bin/python3",
+    "-B",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-sse-live/run-isolated.py",
+    "isolated",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-sse-live/capture-attempt1",
+    "/tmp/opencode-sse-follow-5q0lal5_"
+  ],
+  "namespaceBindings": {
+    "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "DR_HOST_NS_USER": "user:[4026531837]",
+    "DR_HOST_NS_MNT": "mnt:[4026531832]",
+    "DR_HOST_NS_PID": "pid:[4026531836]",
+    "DR_HOST_NS_NET": "net:[4026531833]"
+  },
+  "capSeconds": 65
+}
