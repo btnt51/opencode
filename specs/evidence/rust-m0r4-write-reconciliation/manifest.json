@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.52.r04",
+  "story": "1-116",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "outcome": "reconciled-with-representational-gaps",
+  "refs": [
+    {
+      "path": "specs/rust-m0r2-confirmed-writes-qualification.json",
+      "sha256": "550b0723103339b836873e874008696368e6d9144b83f6e42edb824a498169c9",
+      "bytes": 1716
+    },
+    {
+      "path": "specs/rust-m0r3-ts-roundtrip-qualification.json",
+      "sha256": "817c4195a88da203d5425a470cec515741f3793db2cc450a533898b7d362f232",
+      "bytes": 2437
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-confirmed-writes/manifest.json",
+      "sha256": "f20318479b09134e5df7b46a2a0ae54b8f4b3619ccfecdcd59dafeadcdfeb8f9",
+      "bytes": 5794
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt2/result.json",
+      "sha256": "0809b455e661d5d9e607934e3f9281af6fddc8c4e6a337b9c04ecd2a6ac9e262",
+      "bytes": 18612
+    }
+  ],
+  "sessionID": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+  "writes": [
+    {
+      "id": "TS-CREATE",
+      "restoredEffectiveState": {
+        "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+        "created": 1795093584710
+      },
+      "sourceOnlyHistoricalRepresentation": {
+        "initialTitle": "WB initial",
+        "event": {
+          "id": "evt_1f3ea5b46001bfBCVSqugOeKn4",
+          "type": "session.created.1",
+          "seq": 0
+        }
+      }
+    },
+    {
+      "id": "TS-RENAME",
+      "restoredEffectiveState": {
+        "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+        "title": "WB committed"
+      },
+      "sourceOnlyHistoricalRepresentation": {
+        "titleTrajectory": [
+          "WB initial",
+          "WB committed"
+        ],
+        "event": {
+          "id": "evt_1f3ea5caf001IeNlDhSPmtJbHi",
+          "type": "session.renamed.1",
+          "seq": 1
+        }
+      }
+    }
+  ],
+  "eventEvidence": {
+    "source": {
+      "events": [
+        [
+          "evt_1f3ea5b46001bfBCVSqugOeKn4",
+          "session.created.1",
+          0
+        ],
+        [
+          "evt_1f3ea5caf001IeNlDhSPmtJbHi",
+          "session.renamed.1",
+          1
+        ]
+      ],
+      "watermark": 1
+    },
+    "destination": {
+      "events": [
+        [
+          "evt_1f440d8b0001xBBAuv1zPZYY64",
+          "session.created.1",
+          0
+        ]
+      ],
+      "watermark": 0
+    },
+    "interpretation": "The destination has its own session.created.1 at sequence zero. The source event IDs and create/rename event lineage remain in the source."
+  },
+  "fields": {
+    "preserved": {
+      "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+      "title": "WB committed",
+      "created": 1795093584710,
+      "cost": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      },
+      "messages": []
+    },
+    "rebased": {
+      "projectID": {
+        "source": "bf213a9696b8b7d25d247eb0ce9336c209cd3c8d",
+        "destination": "49c9fef5e57a3f77a0156e3af4b105a721f9bee0"
+      },
+      "location": {
+        "source": "/tmp/opencode-loopback-case-7m01nlgj/workspace",
+        "destination": "/tmp/opencode-loopback-case-x5pquao7/destination/workspace"
+      },
+      "time.updated": {
+        "source": 1795093585071,
+        "destination": 1795099252910
+      }
+    },
+    "absentBoth": [
+      "parentID",
+      "agent",
+      "model",
+      "metadata",
+      "permissions",
+      "time.idle",
+      "time.viewed",
+      "time.archived"
+    ]
+  },
+  "transfer": {
+    "sourceDataSha256": "ebde52f510144a25c95e6e653bd02382f45dd0b04d3718efa89ef5da387f525e",
+    "postedDataSha256": "ebde52f510144a25c95e6e653bd02382f45dd0b04d3718efa89ef5da387f525e",
+    "initialDestinationSessions": 0,
+    "finalDestinationSessions": 1,
+    "finalDestinationMessages": 0,
+    "finalDestinationInboxItems": 0,
+    "sourceSelectedSessionCount": 1,
+    "sourceTotalSessions": 3,
+    "integrityBoth": "ok",
+    "ownedScopesNaturallyExited": 2
+  },
+  "handoff": {
+    "owner": "M7",
+    "target": "Actual TypeScript readback of subsequent Rust-written data, with explicitly reconciled event history and identity requirements. No coverage of Rust reverse export is established by this projected TypeScript transcript."
+  },
+  "newOriginalExecutions": 0,
+  "rustReverseExportAccepted": false,
+  "parentAccepted": false,
+  "epicComplete": false
+}
