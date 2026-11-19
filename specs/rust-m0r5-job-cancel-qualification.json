@@ -1,0 +1,73 @@
+{
+  "task": "M0.48.r05",
+  "story": "1-147",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.48.r04"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r5-job-cancel/candidate-attempt1.json",
+      "sha256": "ae91e3ec4b45a3822631dc3924342edc4ebb79caa2cf9ff7702bbad7d9ca4baa",
+      "bytes": 3168
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-job-cancel/runtime-attempt1/result.json",
+      "sha256": "d8c3719b3e24c11659318f9709a420861aabd11cb269f2130ab992032ed39bc0",
+      "bytes": 6567
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-job-cancel/runtime-attempt1/launch-exit.json",
+      "sha256": "7930ff3e3d1220bb012b842971fe5079530e2da2285caf43e8dc9a2583a8ba0a",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-job-cancel/canonical-check-attempt1.json",
+      "sha256": "5f44c2c64bd0b3a9c55403393f0dc2b82550ca03b421dd489e06c094dd406efd",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "JC-WAITER",
+        "name": "ignores an obsolete callback after a cancellation waiter starts a same-ID replacement",
+        "status": "pass"
+      },
+      {
+        "id": "JC-MARKER",
+        "name": "persists backgroundAll ownership before releasing a blocked subagent",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "providerMode": "no-model-execution"
+  },
+  "selectedAssertionOutcomes": {
+    "waiter": "cancelled",
+    "backgroundMarker": "cancelled",
+    "sameNotificationID": true,
+    "replacementSurvivesObsoleteCallback": true,
+    "replacementOutput": "replacement output"
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "JC01",
+      "JC02",
+      "JC03",
+      "JC04",
+      "JC05",
+      "JC06"
+    ],
+    "verifiedBindings": 33
+  },
+  "scope": "Two passing unchanged Original Job/KV tests demonstrate observed cancelled waiter/background marker and isolated same-ID replacement. Direct cancel return schema is source-derived, actual external subagent/restart remains separate.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
