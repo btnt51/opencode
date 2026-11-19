@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "applicationVersion": "2.0.16",
+  "binary": {
+    "path": "/home/btnt51/.bun/bin/bun",
+    "sha256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1",
+    "bytes": 79420872
+  },
+  "budgets": {
+    "M0.50.r03": 1
+  },
+  "operationCapSeconds": 25,
+  "readyCapSeconds": 30,
+  "disposalCapSeconds": 10,
+  "outerCapSeconds": 135,
+  "runtimeProfile": "server-process-bun-persist",
+  "bunVersion": "1.4.2",
+  "entrypoint": {
+    "path": "specs/evidence/rust-m0r2-unknown-schema/start-bound-schema-server.ts",
+    "sha256": "628486ab716dd50c99bde435496d7577015e68c844ad4313bebefd142424a980",
+    "bytes": 1695
+  },
+  "options": {
+    "hostname": "127.0.0.1",
+    "port": 31641,
+    "app": {
+      "version": "2.0.16"
+    },
+    "database": {
+      "path": "<owned-root>/data/opencode.db"
+    },
+    "events": {
+      "persist": true
+    },
+    "config": {
+      "directory": "<owned-root>/config",
+      "project": false,
+      "content": "{}"
+    },
+    "models": {
+      "fetch": false
+    },
+    "fs": {
+      "filewatcher": false,
+      "fff": false
+    }
+  },
+  "modules": {
+    "@opencode/server": {
+      "directory": "rust/target/v2-baseline/packages/server",
+      "manifest": {
+        "path": "rust/target/v2-baseline/packages/server/package.json",
+        "sha256": "80da34fbe0a4c4c3ad3b6dabd5634a8e078bed784a72165a2aaeb554d76d1f4b",
+        "bytes": 1177
+      },
+      "version": "2.0.16"
+    },
+    "effect": {
+      "directory": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect",
+      "manifest": {
+        "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/package.json",
+        "sha256": "0ad20c73dfbe482996f046a0c1170b1a08d6fea7effeb6767fd247cdad53a56d",
+        "bytes": 2878
+      },
+      "version": "4.0.0-rc.112"
+    }
+  },
+  "pinnedSources": [
+    {
+      "path": "rust/target/v2-baseline/bun.lock",
+      "sha256": "98b48aeabc1d4f01a4d4b3852a5f5640c78f94cd9d8be40187f0aa2b84c959ce",
+      "bytes": 1103141
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/options.ts",
+      "sha256": "25126f84613f324b990ba446474d805f1c3986354f3850af1a90a31bc1794e63",
+      "bytes": 1564
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/process.ts",
+      "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+      "bytes": 9483
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/routes.ts",
+      "sha256": "9d874bdcf7d3a234740eab520ac306fc364e30dc90ffd234b60c4e81bf5f0108",
+      "bytes": 7691
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/bus.ts",
+      "sha256": "1bf5e97b3c3618a79487d75adcfddc602d2068c7759d2018eb9ad7d08f4b57f9",
+      "bytes": 40144
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/database/migration.ts",
+      "sha256": "4e19a855aa3bab07d3a770ef3c8c3a29e8f86478ff95b2be3815e2d8b2d3a82d",
+      "bytes": 6070
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/test/database-migration.test.ts",
+      "sha256": "09f2061cb72f8216b9b3ac093df511e686dcf208279ede9f602f05f2f0b4e7b8",
+      "bytes": 25964
+    }
+  ],
+  "task": "M0.50.r03",
+  "publicTestHelper": {
+    "path": "rust/e2e/tests/sse-live/run_scenario.py",
+    "sha256": "3e13b4fc85449412bea95270cb6393e0a55d8951fa853f02bd4af1fb76cb8187",
+    "bytes": 26380
+  },
+  "master": {
+    "path": "rust/e2e/tests/source-schema-fixtures/masters/current_20260923013825_project_time_active.db",
+    "bytes": 315392,
+    "sha256": "ffaf61692c4c1ba23b785f467d911c56700374aecb31e8192137705e82f7f36d"
+  },
+  "seededSession": {
+    "id": "ses_sf_v2",
+    "title": "Synthetic session's title"
+  },
+  "port": 31641,
+  "negativeCapSeconds": 30,
+  "negativeCases": [
+    {
+      "id": "corrupt-header",
+      "gzip": {
+        "path": "specs/evidence/rust-m0r3-corrupt-schema/corrupt-header.db.gz",
+        "sha256": "47a4e7ad05b5287a3b4aa26c764f20c8467b0400ca1c2897ea60c08e107cf724",
+        "bytes": 7304
+      },
+      "rawBytes": 315392,
+      "rawSHA256": "e838d82566c0946e479c23a70e7b1b617c24af22925bf9308dd05e59f92c85e1",
+      "diagnostic": "file is not a database",
+      "exitCode": 1
+    },
+    {
+      "id": "truncated-100",
+      "gzip": {
+        "path": "specs/evidence/rust-m0r3-corrupt-schema/truncated-100.db.gz",
+        "sha256": "5b63dffffe0e75cdaad97554eb32ab1952ade26316250d9ebf97dda2ea1a7277",
+        "bytes": 67
+      },
+      "rawBytes": 100,
+      "rawSHA256": "b36dc1be002c24f8e11210572817283e999b26a651292d36576a8af0836d7c40",
+      "diagnostic": "database disk image is malformed",
+      "exitCode": 1
+    }
+  ],
+  "control": {
+    "path": "specs/rust-m0r2-unknown-schema-qualification.json",
+    "sha256": "8253b2da8ded07fee0ae20ff595dbbeee541ada04c7d3b0b8bce2282a9eaf93f",
+    "bytes": 1681
+  },
+  "qualifiedJSON": {
+    "path": "specs/rust-m0r1-session-import-qualification.json",
+    "sha256": "c38046a14c11794adde2ccf70a66d64930c7d0dba1e494fb27c9bc98f5e7e63e",
+    "bytes": 4646
+  },
+  "formatReference": {
+    "path": "specs/rust-m0r1-source-transfer-qualification.json",
+    "sha256": "39d9ad57fba93754940ae41e10c8d16f0eb48f1ad1850fab586762dfea716aff",
+    "bytes": 1539
+  }
+}

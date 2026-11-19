@@ -1,0 +1,5 @@
+# M0.50.r03 corrupt and truncated input refusal v1.0
+
+CX01–06, story 1-075. Bind M0.50.r01 formats and historical accepted Local JSON import syntax/schema refusals, unchanged destination inventory/export. Reuse the actual native host and fixed loopback settings from M0.50.r02. The positive control repeats within current collector to bind the current disposal receipt, using the identical accepted immutable master. No additional Original JSON run.
+
+Provide two exact byte derivatives of the master and portable gzip bindings. Replace bytes0..15 with sixteen ASCII X while retaining remaining bytes for one. Second is exact first100 source bytes. Run each in a separate synthetic owned root after the positive control, leaves no healthy session API. Require natural exit1, no application-ready, exact observed SQLite fragment and actual matched stream, then reaped/refusal. Different diagnostic fails the case. Preserve stream sizes/hash and timings without public raw logs. Hash all input files before and after. Coordinator owns fixture generation/evidence; tester owns probe. No product edits.
