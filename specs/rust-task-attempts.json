@@ -8821,10 +8821,10 @@
     "M0.41.r02": {
       "budget_id": "M0.41.r02",
       "limit": 14,
-      "attempts_used": 3,
-      "active_attempt": 3,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No normalized or all-ref authored result. M0.41.r01 accepted, exact requester result and state transitions not yet observed.",
       "attempts": [
         {
@@ -8847,19 +8847,32 @@
         },
         {
           "number": 3,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-19T12:31:10.279489+00:00",
-          "scope": "Operate public v1.2 in both native lanes. Exact documented CLI stdio and auth, typed state/event parsing, exact consumer error and interruption APIs; bounded failure evidence."
+          "scope": "Operate public v1.2 in both native lanes. Exact documented CLI stdio and auth, typed state/event parsing, exact consumer error and interruption APIs; bounded failure evidence.",
+          "completed_at": "2026-11-19T12:36:13.089768+00:00",
+          "evidence": "specs/evidence/rust-m0r2-form-answer/http-attempt3/result.json",
+          "failure": "Reviewer requires full joined answered object, including status, rather than an answer-only check."
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-11-19T12:36:13.089768+00:00",
+          "scope": "Public v1.3 targeted proof refinement, unchanged form answers and actual selected cases. Preserve earlier native succeeded outcomes.",
+          "completed_at": "2026-11-19T12:42:57.212347+00:00",
+          "evidence": "specs/rust-m0r2-form-answer-qualification.json"
         }
-      ]
+      ],
+      "accepted_attempt": 4,
+      "qualification": "specs/rust-m0r2-form-answer-qualification.json"
     },
     "M0.41.r03": {
       "budget_id": "M0.41.r03",
       "limit": 14,
-      "attempts_used": 3,
-      "active_attempt": 3,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No normalized or all-ref authored result. M0.41.r01 accepted, exact requester result and state transitions not yet observed.",
       "attempts": [
         {
@@ -8882,19 +8895,41 @@
         },
         {
           "number": 3,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-19T12:31:10.279489+00:00",
-          "scope": "Operate public v1.2 in both native lanes. Exact documented CLI stdio and auth, typed state/event parsing, exact consumer error and interruption APIs; bounded failure evidence."
+          "scope": "Operate public v1.2 in both native lanes. Exact documented CLI stdio and auth, typed state/event parsing, exact consumer error and interruption APIs; bounded failure evidence.",
+          "completed_at": "2026-11-19T12:36:13.089768+00:00",
+          "evidence": "specs/evidence/rust-m0r2-form-answer/http-attempt3/result.json",
+          "failure": "Reviewer requires a causal event prefix check around the sentinel and the complete joined answered requester result."
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T12:36:13.089768+00:00",
+          "scope": "Public v1.3 targeted proof refinement, unchanged form answers and actual selected cases. Preserve earlier native succeeded outcomes.",
+          "completed_at": "2026-11-19T12:40:38.721215+00:00",
+          "evidence": "specs/evidence/rust-m0r2-form-answer/http-attempt4/result.json",
+          "failure": "All eight invalid responses passed and distinct control form.created arrived. Harness looked for data.id rather than the public nested data.form.id and timed out before the sentinel."
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "started_at": "2026-11-19T12:40:38.721215+00:00",
+          "scope": "Correct barrier selection to exact form.created data.form.id. Re-run bounded HTTP evidence and reuse matching complete native requester result from attempt4.",
+          "completed_at": "2026-11-19T12:42:57.212347+00:00",
+          "evidence": "specs/rust-m0r3-form-rejected-qualification.json"
         }
-      ]
+      ],
+      "accepted_attempt": 5,
+      "qualification": "specs/rust-m0r3-form-rejected-qualification.json"
     },
     "M0.41.r04": {
       "budget_id": "M0.41.r04",
       "limit": 14,
       "attempts_used": 3,
-      "active_attempt": 3,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No normalized or all-ref authored result. M0.41.r01 accepted, exact requester result and state transitions not yet observed.",
       "attempts": [
         {
@@ -8917,12 +8952,33 @@
         },
         {
           "number": 3,
-          "status": "in_progress",
+          "status": "accepted",
           "started_at": "2026-11-19T12:31:10.279489+00:00",
-          "scope": "Operate public v1.2 in both native lanes. Exact documented CLI stdio and auth, typed state/event parsing, exact consumer error and interruption APIs; bounded failure evidence."
+          "scope": "Operate public v1.2 in both native lanes. Exact documented CLI stdio and auth, typed state/event parsing, exact consumer error and interruption APIs; bounded failure evidence.",
+          "completed_at": "2026-11-19T12:42:57.212347+00:00",
+          "evidence": "specs/rust-m0r4-form-cancel-qualification.json"
+        }
+      ],
+      "accepted_attempt": 3,
+      "qualification": "specs/rust-m0r4-form-cancel-qualification.json"
+    },
+    "M0.40.r03": {
+      "budget_id": "M0.40.r03",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No normalized or all-ref evidence for RPC errors. Accepted M0.40.r02 observes success only. A preparatory synthetic fixture draft is included in attempt1; no earlier native invocation.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "in_progress",
+          "started_at": "2026-11-19T12:38:55.021443+00:00",
+          "scope": "RE01–06 exact public HTTP errors and healthy sentinel with unchanged compatibility and distinctly synthetic failure plugins."
         }
       ]
     }
   },
-  "updated_at": "2026-11-19T12:31:10.279489+00:00"
+  "updated_at": "2026-11-19T12:42:57.212347+00:00"
 }
