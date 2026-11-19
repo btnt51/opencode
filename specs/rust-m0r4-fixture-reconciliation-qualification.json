@@ -1,0 +1,98 @@
+{
+  "task": "M0.49.r04",
+  "story": "1-045",
+  "status": "accepted",
+  "accepted_attempt": 4,
+  "accepted_at": "2026-11-19T11:40:03.742640+00:00",
+  "dependencies": {
+    "M0.49.r01": 27,
+    "M0.49.r02": 3,
+    "M0.49.r03": 3
+  },
+  "manifest": {
+    "path": "specs/evidence/rust-m0r4-fixture-reconciliation/manifest.json",
+    "sha256": "03205b73d78c6137ca9c1d3695d338a189b68cfa135c53e5d2ada378253dad8f"
+  },
+  "candidate": {
+    "path": "rust/target/qualification/m0r4-fixture-reconciliation/candidate.json",
+    "sha256": "3adcaafb453574dbd66b01f7b7f522d054e7070aea655d7916e4466af9ca5145",
+    "pointer": ""
+  },
+  "oracle": {
+    "path": "rust/target/qualification/m0r4-fixture-reconciliation/oracle.json",
+    "sha256": "acc784ecc50bad0eb62c61a6cc053a4e7a0db2bebe5c368ad13e06b01f8e8342",
+    "pointer": ""
+  },
+  "candidate_generator": {
+    "path": "specs/evidence/rust-m0r4-fixture-reconciliation/build-reconciliation.py",
+    "sha256": "2451683618bdfc62674f2772a423c4f390a7103e9d63c8eae9ede51017b7691f"
+  },
+  "oracle_generator": {
+    "path": "specs/evidence/rust-m0r4-fixture-reconciliation/freeze-oracle.py",
+    "sha256": "e0606a2212c3ad22ced2b5ae32f09fb5f09346f29f6f597cf1ddebbb853d4d53"
+  },
+  "verification": {
+    "path": "specs/evidence/rust-m0r4-fixture-reconciliation/test-attempt4.json",
+    "sha256": "847d7a7231483e69fd58a7948d387016b3c120aa70c5aff9a10e39c44145bdc6"
+  },
+  "canonical": {
+    "path": "specs/evidence/rust-m0r4-fixture-reconciliation/canonical-check4.json",
+    "sha256": "d7f297c91e7a2cf7b9104603303386da824372deb255c447bb23f34b352cb759"
+  },
+  "test_source": {
+    "path": "rust/e2e/tests/fixture-reconciliation/test_reconciliation.py",
+    "sha256": "9ff5527a16e1cb6ebb50ed580d21763fd9fb3979b8cd859fbaa097854b9c5ad9"
+  },
+  "counts": {
+    "current": 48,
+    "historical": 57,
+    "bridge": 10,
+    "next": 2,
+    "positive_readback": 101,
+    "expected_rejection": 16,
+    "events": {
+      "populated": 97,
+      "absent": 20
+    },
+    "instructions": {
+      "populated": 55,
+      "absent": 62
+    },
+    "plugin": {
+      "writer-compatible": 20,
+      "writer-absent": 5,
+      "storage-absent": 92
+    },
+    "job": {
+      "writer-compatible": 20,
+      "writer-absent": 5,
+      "storage-absent": 92
+    },
+    "claim": {
+      "modern-claim": 20,
+      "historical-suspension": 8,
+      "next-import": 1,
+      "absent": 88
+    },
+    "resume_attempts": 14,
+    "sqliteSequence": {
+      "present": 4,
+      "absent": 113
+    },
+    "mastersReadOnlyVerified": 117,
+    "mastersRehashed": 117,
+    "privacyFindings": 0,
+    "hashBindings": 252,
+    "provenanceExactValues": 41298,
+    "provenanceEmptySets": 1262
+  },
+  "verification_environment": {
+    "sqlite_version": "3.46.1"
+  },
+  "scope": "All admitted masters and separate r02/r03 derivative recipes reconciled against frozen synthetic expectations. Previous positive/rejection and native runtime scopes preserved. No application or Original run was needed for this reconciliation.",
+  "new_original_runs": 0,
+  "new_native_application_runs": 0,
+  "review": "CLEAR",
+  "parent_accepted": false,
+  "epic_complete": false
+}
