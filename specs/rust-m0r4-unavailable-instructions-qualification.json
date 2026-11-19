@@ -1,0 +1,44 @@
+{
+  "task": "M0.46.r04",
+  "story": "1-152",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.46.r02"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r4-unavailable-instructions/projection.json",
+      "sha256": "7e6be3c95b3566ec507cb70df33eb4012490040ebcd81827b7ab57850ed82b12",
+      "bytes": 9168
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-unavailable-instructions/canonical-check-attempt1.json",
+      "sha256": "dda70cf5560eeaf254cccc418329b36ee50e924224bd7338a37d08c9bd3f8090",
+      "bytes": 222
+    }
+  ],
+  "observed": [
+    "typed initial unavailable",
+    "established hash preserved in library",
+    "actual Linux EACCES",
+    "pending input recovered once with restored instructions after reopen"
+  ],
+  "newOriginalExecutions": 0,
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "UA01",
+      "UA02",
+      "UA03",
+      "UA04",
+      "UA05",
+      "UA06"
+    ],
+    "verifiedBindings": 20
+  },
+  "scope": "Established-value retention at public library boundary and first-initialization recovery on the owned Linux permission fixture.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

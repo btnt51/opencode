@@ -1,0 +1,8 @@
+# Public acceptance brief v1.0 — 1-152 / M0.46.r04
+
+- **UA01**. Verify the accepted archived report from the pinned Original, all archived positive checks and successful exit.
+- **UA02**. On first unavailable source observe typed Instructions.InitializationBlocked naming corpus/first. After establishment, observe no delta and no blob writes, with the previous hash preserved. Removal is a distinct result that clears the value.
+- **UA03**. Verify the owned Linux access-denial observation records mode 000 and EACCES. Restoring mode 0644 reproduces the same fixture bytes. App scopes reopen over the same state.
+- **UA04**. An unavailable first project instruction leaves the original prompt pending, zero visible User messages, no instruction baseline or delivery event and zero model-bound effects. A terminal execution failure reports “Instruction initialization blocked by unavailable sources: core/instructions”.
+- **UA05**. After restoring access and reopening, repeat the same input ID. The pending inbox empties, exactly one matching User message appears, the initial instruction event contains the restored hash and no chronological update, delivery names the original ID, and execution succeeds. Verify the restored marker in context and the primary request, with one separate title request.
+- **UA06**. Check the public operation mapping and hashes in the saved projection, accepted archive cleanup, canonical check and independent review. The application observation covers the controlled Linux permission case. The established-value retention observation comes from the public library API.
