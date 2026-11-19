@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.47.r01",
+  "caseID": "NS-LATER-WINS",
+  "status": "passed",
+  "runtime": {
+    "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+    "bun": "1.4.2"
+  },
+  "modelRoute": {
+    "provider": "openai",
+    "model": "gpt-5.4-mini",
+    "route": "openai-responses"
+  },
+  "registrations": [
+    {
+      "id": "A",
+      "ordinal": 1,
+      "registrationCount": 1
+    },
+    {
+      "id": "B",
+      "ordinal": 2,
+      "registrationCount": 2
+    }
+  ],
+  "phases": [
+    {
+      "id": "A-only",
+      "status": "completed",
+      "checkpointMessageID": "msg_1f4b92485001VTmCiN4Kwbo0OF",
+      "replacement": "NATIVE_A_WINDOW",
+      "effectExecutions": {
+        "A": 1,
+        "B": 0
+      },
+      "checkpointHash": "ed1d8774cb8a573f1decb39ccafe95a27066a278a908a1dc72b340c9aed1259c"
+    },
+    {
+      "id": "A-then-B",
+      "status": "completed",
+      "replacement": "NATIVE_B_WINDOW",
+      "effectExecutions": {
+        "A": 1,
+        "B": 1
+      },
+      "checkpointHash": "ee1852e0c1be9472508c18b58bc01cd504c5cad7fc69f8f410805d4914f4a759"
+    }
+  ],
+  "firstCheckpointAfterSecond": {
+    "unchanged": true,
+    "messageID": "msg_1f4b92485001VTmCiN4Kwbo0OF",
+    "reloadedFromPersistedRow": true,
+    "sha256": "ed1d8774cb8a573f1decb39ccafe95a27066a278a908a1dc72b340c9aed1259c"
+  },
+  "providerRequestCount": 0,
+  "providerEndpoint": "http://127.0.0.1:41733",
+  "process": {
+    "pid": 9,
+    "exitCode": 0,
+    "reaped": true,
+    "elapsedSeconds": 5.568730109996977,
+    "stdoutSHA256": "6043908c8d26d62698476b88f737f39d5d3e91008d4155a81730902f5a37479c",
+    "stderrSHA256": "e21a2f8c9ac5aa9f7140a141ecb42344e3f5fbdd15ad5df71f5a666b5d36b26c"
+  },
+  "childDiagnostic": {
+    "testSummary": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "testInvocation": {
+    "cwd": "<owned-root>",
+    "entrypoint": "native-strategy-order.test.ts",
+    "ownedAbsoluteTarget": true,
+    "pinnedPreload": "rust/target/v2-baseline/packages/core/test/preload.ts",
+    "preloadSHA256": "05074cda00a45351bd0e2d41dfacbff52f1d868fe663ffe25ee031295d687790",
+    "pinnedCoreTestRootPolicy": "pinned root is bypassed by executing only this owned absolute test target",
+    "bunfigInputs": {
+      "core": {
+        "bytes": 39,
+        "sha256": "e8acd4c297ca1faf0d865fbe79b18484c509930947cef119496c65e21a281491"
+      },
+      "workspace": {
+        "bytes": 1337,
+        "sha256": "2bfe639d1a473ed4f7dde27283dac4cbbafd640857591dbb114d0e986b32e2ae"
+      }
+    }
+  },
+  "providerListenerRefused": true,
+  "cleanup": {
+    "scopeDisposed": true,
+    "providerListenerRefused": true,
+    "ownedDatabase": "data/native-strategy.sqlite",
+    "ownedRoot": true
+  },
+  "inputIdentities": {
+    "rust/target/v2-baseline/bun.lock": {
+      "bytes": 1103141,
+      "sha256": "98b48aeabc1d4f01a4d4b3852a5f5640c78f94cd9d8be40187f0aa2b84c959ce"
+    },
+    "rust/target/v2-baseline/packages/core/package.json": {
+      "bytes": 5019,
+      "sha256": "531c7c304902c8f1ec427b9c12d3d6fd552d75f6324f6c9c4f583286285515a8"
+    },
+    "rust/target/v2-baseline/packages/core/test/session-native-compaction.test.ts": {
+      "bytes": 20845,
+      "sha256": "06964e251cb9234d1d34c9f8f91657920b0568ae2b36b920e93e6f0c63edb82f"
+    },
+    "rust/target/v2-baseline/packages/core/test/lib/effect.ts": {
+      "bytes": 3744,
+      "sha256": "ae0cac44cf800db58dbe5399945abd7acf356faf24095fe98d8526690f904229"
+    },
+    "rust/target/v2-baseline/packages/core/test/plugin/host.ts": {
+      "bytes": 19465,
+      "sha256": "c1397811b6acf1fefa37fd56ef8d4c5d946872cfa00cfbcc0ba696af570ed516"
+    },
+    "rust/target/v2-baseline/packages/core/src/session/compaction.ts": {
+      "bytes": 34103,
+      "sha256": "56fc5c94116eea8c3b24bd0b15e2d7282490a81feaac72d4a30d898b336cbd83"
+    },
+    "rust/target/v2-baseline/packages/core/src/database/database.ts": {
+      "bytes": 4013,
+      "sha256": "e6497d316724d466e9450c7fc1ced25dd1270ebe24d0745ee72206c04894aeb3"
+    },
+    "rust/target/v2-baseline/packages/core/src/session/provider-context.ts": {
+      "bytes": 2606,
+      "sha256": "b92dc5c1a37a1f2adc4e1ed1e1f17f3aaf0559a8aa339bbb8442a5aeaeddb4b5"
+    },
+    "rust/target/v2-baseline/packages/ai/package.json": {
+      "bytes": 1155,
+      "sha256": "633910d1b27c05b7ce9b36e4a705b63e90d5e5d3611f9b28c09458ca8fc8ddf3"
+    },
+    "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/package.json": {
+      "bytes": 2878,
+      "sha256": "0ad20c73dfbe482996f046a0c1170b1a08d6fea7effeb6767fd247cdad53a56d"
+    },
+    "specs/evidence/rust-m0r1-native-strategy-order/native-strategy.ts": {
+      "bytes": 6822,
+      "sha256": "f7720f5d71cb498b7e2d70cbb170154c3925bad49a02da436808cf68406241ab"
+    },
+    "specs/evidence/rust-m0r1-native-strategy-order/run-native-strategy.py": {
+      "bytes": 14438,
+      "sha256": "0905e8621e2b9a60f979e38652ac9a757715f25efc495e9af2c3a4718a2d5e66"
+    },
+    "specs/evidence/loopback-scenario/run-isolated.py": {
+      "bytes": 8743,
+      "sha256": "cbf1d2bb40941d36d142c00cbd7f177cfa049cc48392baf68f926f55e403d041"
+    },
+    "specs/rust-m0r1-native-strategy-order-implementation-brief-v1.0.md": {
+      "bytes": 1644,
+      "sha256": "14a52cb6d4e64279d508bd199c713ea2517271393711806cb41cd3fdb462f25d"
+    },
+    "specs/rust-m0r1-native-strategy-order-tester-brief-v1.0.md": {
+      "bytes": 1091,
+      "sha256": "80d91dcea0ef62452a00aff3d0862af486f21b442df34baaea3a8185228f43cb"
+    },
+    "rust/target/v2-baseline/bunfig.toml": {
+      "bytes": 1337,
+      "sha256": "2bfe639d1a473ed4f7dde27283dac4cbbafd640857591dbb114d0e986b32e2ae"
+    },
+    "rust/target/v2-baseline/packages/core/bunfig.toml": {
+      "bytes": 39,
+      "sha256": "e8acd4c297ca1faf0d865fbe79b18484c509930947cef119496c65e21a281491"
+    },
+    "rust/target/v2-baseline/packages/core/test/preload.ts": {
+      "bytes": 76,
+      "sha256": "05074cda00a45351bd0e2d41dfacbff52f1d868fe663ffe25ee031295d687790"
+    },
+    "rust/target/v2-baseline/packages/core/src/session/sql.ts": {
+      "bytes": 7181,
+      "sha256": "6818fb5cbb24ecb619989744bd2eb4a5a28064ce17ad69d8b1df7b3631a32997"
+    },
+    "rust/target/v2-baseline/packages/core/src/session/history.ts": {
+      "bytes": 6737,
+      "sha256": "a3d21e77aff871d924b1fb9119e88cb1cfb3159088db6cd561944bba15b7f89d"
+    },
+    "rust/target/v2-baseline/packages/core/src/session/message.ts": {
+      "bytes": 116,
+      "sha256": "67cffbc5963ea2fc7c8f77b64cea661597a4258ecdf6a6185ef4910cb888e8b9"
+    },
+    "rust/target/v2-baseline/packages/core/node_modules/drizzle-orm/package.json": {
+      "bytes": 8173,
+      "sha256": "35d0aca375d874f95657bc9d034aafe0819fe58babbe511bbba592ce244f59d5"
+    }
+  }
+}

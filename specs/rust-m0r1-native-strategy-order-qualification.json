@@ -1,0 +1,119 @@
+{
+  "task": "M0.47.r01",
+  "story": "1-159",
+  "status": "accepted",
+  "attempt": 5,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.46.r01",
+    "M0.46.r02",
+    "M0.46.r03",
+    "M0.46.r04",
+    "M0.46.r05",
+    "M0.46.r06",
+    "M0.46.r07",
+    "M0.46.r08"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r1-native-strategy-order/candidate-attempt5.json",
+      "sha256": "0791dfe94dba68dbad3915555852e632778a96fd51e9265ab6899235f26de5df",
+      "bytes": 3237
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-native-strategy-order/runtime-binding-attempt5.json",
+      "bytes": 5086,
+      "sha256": "9238ab58da4e101a39dd20a866c18771ef15043d06482bb8f9f291bada3de523"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-native-strategy-order/runtime-attempt5/result.json",
+      "bytes": 6685,
+      "sha256": "0e027d0297e04dbd4b60914dc2a9807cd759c81767d29cb979e7e696e304a2f7"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-native-strategy-order/runtime-attempt5/launch-exit.json",
+      "bytes": 324,
+      "sha256": "083a557f7e57cd63734b7891a05fb0f19362a468e7a059342c5208ca6321ed17"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-native-strategy-order/runtime-attempt5/dispatch.json",
+      "bytes": 789,
+      "sha256": "84c981909718fda4e608f0ab9d2d2f3c957a636868f6578a60d2fc46139e5e66"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-native-strategy-order/runtime-attempt5/namespace.json",
+      "bytes": 2854,
+      "sha256": "fd20afec85fd0ee2376542dff12a49cfce98cd8df21f24daefc962be38f29aed"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-native-strategy-order/canonical-check-attempt5.json",
+      "bytes": 222,
+      "sha256": "448e66871177c3b0229cf6096d0374deb0a7b683a35afba1190346c197f1f40f"
+    }
+  ],
+  "observed": {
+    "caseID": "NS-LATER-WINS",
+    "modelRoute": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini",
+      "route": "openai-responses"
+    },
+    "registrations": [
+      {
+        "id": "A",
+        "ordinal": 1,
+        "registrationCount": 1
+      },
+      {
+        "id": "B",
+        "ordinal": 2,
+        "registrationCount": 2
+      }
+    ],
+    "phases": [
+      {
+        "id": "A-only",
+        "status": "completed",
+        "checkpointMessageID": "msg_1f4b92485001VTmCiN4Kwbo0OF",
+        "replacement": "NATIVE_A_WINDOW",
+        "effectExecutions": {
+          "A": 1,
+          "B": 0
+        },
+        "checkpointHash": "ed1d8774cb8a573f1decb39ccafe95a27066a278a908a1dc72b340c9aed1259c"
+      },
+      {
+        "id": "A-then-B",
+        "status": "completed",
+        "replacement": "NATIVE_B_WINDOW",
+        "effectExecutions": {
+          "A": 1,
+          "B": 1
+        },
+        "checkpointHash": "ee1852e0c1be9472508c18b58bc01cd504c5cad7fc69f8f410805d4914f4a759"
+      }
+    ],
+    "firstCheckpointAfterSecond": {
+      "unchanged": true,
+      "messageID": "msg_1f4b92485001VTmCiN4Kwbo0OF",
+      "reloadedFromPersistedRow": true,
+      "sha256": "ed1d8774cb8a573f1decb39ccafe95a27066a278a908a1dc72b340c9aed1259c"
+    },
+    "providerRequestCount": 0
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "NS01",
+      "NS02",
+      "NS03",
+      "NS04",
+      "NS05",
+      "NS06"
+    ],
+    "verifiedBindings": 31
+  },
+  "scope": "Two applicable native strategy registrations in one Original Core scope with persistent checkpoint selection. The later strategy wins; the earlier persisted row survives unchanged.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
