@@ -1,0 +1,146 @@
+{
+  "task": "M0.52.r01",
+  "story": "1-055",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "refs": [
+    {
+      "path": "specs/rust-m0r1-wal-backup-qualification.json",
+      "sha256": "d294a73f1f37a1a72e1b700328f6a6ea338e58dc1c555dcbdff5ab318f3b4f03",
+      "bytes": 1739
+    },
+    {
+      "path": "specs/rust-m0r2-wal-integrity-qualification.json",
+      "sha256": "876576dc39c16ed7743500866c1a845d8cd970751226fe3459352415e1a510f3",
+      "bytes": 1402
+    },
+    {
+      "path": "specs/rust-m0r3-wal-reconcile-qualification.json",
+      "sha256": "1344c8119ebc9584993b09d3ad143542d74dd1998c837d5324fab2476d42e897",
+      "bytes": 2510
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-wal-backup/runtime-attempt2/result.json",
+      "sha256": "d36670e627d0ccf625d819202e208822ee526f591dc3caf76b97f052b3e94c5e",
+      "bytes": 5189
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-wal-integrity/result-attempt1.json",
+      "sha256": "90540a7bcff0b2bffd24cd24ef7750264cb0ab4da0471148317d868016bd98e6",
+      "bytes": 1558
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-wal-reconcile/result-attempt2.json",
+      "sha256": "04b530b1dcb1e99a9fd2a18c877f02a3ac41f83601dc5861eb294faf9e2b3635",
+      "bytes": 1654
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-wal-backup/runtime-attempt2/launch-exit.json",
+      "sha256": "a9357b7fd2ab3a72299ffb071fb1cfdce2da30e5a8884c41bd062f903ff5c610",
+      "bytes": 323
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-wal-backup/runtime-attempt2/scope-verified.json",
+      "sha256": "ff84aa2a460c47abb2983a467c8e6979849d115673f97633626e92cd90f9336d",
+      "bytes": 65
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-wal-backup/runtime-binding-attempt2.json",
+      "sha256": "8b016919972283a394bcdbcc6b2269d117de5857b06eb7c6a14ebd03473c6fa5",
+      "bytes": 4215
+    }
+  ],
+  "master": {
+    "path": "rust/e2e/tests/source-schema-fixtures/masters/current_20260923013825_project_time_active.db",
+    "sha256": "ffaf61692c4c1ba23b785f467d911c56700374aecb31e8192137705e82f7f36d",
+    "bytes": 315392
+  },
+  "afterWriteBackup": {
+    "gzip": {
+      "path": "specs/evidence/rust-m0r1-wal-backup/source-backup.db.gz",
+      "sha256": "c19957aa95a36792769e87874cd241adec5943988edde44c591efa9bdb4094fb",
+      "bytes": 8366
+    },
+    "rawBytes": 315392,
+    "rawSHA256": "92227a2b3487ec9898cac745d775435d600e805ee02488ca76af8382810822e7"
+  },
+  "sessionID": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+  "operations": [
+    {
+      "id": "TS-CREATE",
+      "method": "POST",
+      "path": "/api/session",
+      "title": "WB initial",
+      "writeReceipt": {
+        "name": "create",
+        "status": 200,
+        "responseBytes": 339,
+        "responseSha256": "09aabc6b1d6200d49130e541f0ec8564a744a9b8760008f985de3ba01e38c667",
+        "submittedAt": 1795093584.6049972,
+        "completedAt": 1795093584.7544358
+      },
+      "readback": {
+        "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+        "title": "WB initial"
+      },
+      "readbackReceipt": {
+        "name": "initial-get",
+        "status": 200,
+        "responseBytes": 339,
+        "responseSha256": "09aabc6b1d6200d49130e541f0ec8564a744a9b8760008f985de3ba01e38c667",
+        "submittedAt": 1795093584.754526,
+        "completedAt": 1795093584.7645366
+      },
+      "event": {
+        "id": "evt_1f3ea5b46001bfBCVSqugOeKn4",
+        "type": "session.created.1",
+        "seq": 0
+      }
+    },
+    {
+      "id": "TS-RENAME",
+      "method": "PATCH",
+      "path": "/api/session/ses_e0c15a512ffeoipQ6O5FSmo2bj",
+      "title": "WB committed",
+      "writeReceipt": {
+        "name": "patch",
+        "status": 204,
+        "responseBytes": 0,
+        "responseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "submittedAt": 1795093584.7690601,
+        "completedAt": 1795093585.0878632
+      },
+      "readback": {
+        "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+        "title": "WB committed"
+      },
+      "readbackReceipt": {
+        "name": "final-get",
+        "status": 200,
+        "responseBytes": 341,
+        "responseSha256": "540ca6a6a041e19b0f495c381e54a3fe89d5e5cd2baf27dae77a72a37a3683b8",
+        "submittedAt": 1795093585.0878758,
+        "completedAt": 1795093585.1117365
+      },
+      "event": {
+        "id": "evt_1f3ea5caf001IeNlDhSPmtJbHi",
+        "type": "session.renamed.1",
+        "seq": 1
+      }
+    }
+  ],
+  "observed": {
+    "originalRowsPreserved": 56,
+    "originalTablesPreserved": 25,
+    "oldMainOnlyTitle": "WB initial",
+    "walBackupTitle": "WB committed",
+    "writerScopeReleased": true,
+    "reaped": true,
+    "listenerRefused": true,
+    "ownedRootAbsent": true,
+    "physicalIntegrity": "ok"
+  },
+  "scope": "Two confirmed user-requested writes on one admitted qualified TypeScript source fixture derivative. Automatic V1 migration and project-placement additions remain distinct; the later confirmed-set and round-trip outcomes use their own qualifications.",
+  "newOriginalInvocations": 0
+}
