@@ -1,0 +1,208 @@
+{
+  "task": "M0.48.r06",
+  "schemaVersion": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "lane": "archived-session-process",
+  "clauses": [
+    {
+      "id": "G03.kill",
+      "status": "pass"
+    },
+    {
+      "id": "G03.recovery",
+      "status": "pass"
+    },
+    {
+      "id": "G03.identity",
+      "status": "pass"
+    },
+    {
+      "id": "G03.terminal",
+      "status": "pass"
+    }
+  ],
+  "operations": [
+    {
+      "operationID": "G03.op0",
+      "observed": {
+        "pid": 389748
+      }
+    },
+    {
+      "operationID": "G03.op2",
+      "observed": {
+        "inputID": "msg_m0gd0a6fdede215450b8915e1dbb60fe1b7"
+      }
+    },
+    {
+      "operationID": "G03.op10",
+      "observed": {
+        "providerRequestBeforeResponse": true
+      }
+    },
+    {
+      "operationID": "G03.op11",
+      "observed": {
+        "exit_code": 137,
+        "signal_code": "SIGKILL"
+      }
+    },
+    {
+      "operationID": "G03.op12",
+      "observed": {
+        "headers_sent": false,
+        "body_sent": false
+      }
+    },
+    {
+      "operationID": "G03.op13",
+      "observed": {
+        "pid": 389862,
+        "sameDatabase": true
+      }
+    },
+    {
+      "operationID": "G03.op17",
+      "observed": {
+        "recoveredPrimaryReceived": true
+      }
+    },
+    {
+      "operationID": "G03.op18",
+      "observed": {
+        "status": 200
+      }
+    },
+    {
+      "operationID": "G03.op22",
+      "observed": {
+        "inboxID": "msg_m0gd0a6fdede215450b8915e1dbb60fe1b7"
+      }
+    },
+    {
+      "operationID": "G03.op25",
+      "observed": {
+        "inboxID": "msg_m0gd0a6fdede215450b8915e1dbb60fe1b7"
+      }
+    },
+    {
+      "operationID": "G03.op28",
+      "observed": {
+        "notices": 1,
+        "metadata": {
+          "notice": "restart"
+        }
+      }
+    },
+    {
+      "operationID": "G03.op35",
+      "observed": {
+        "type": "session.execution.succeeded"
+      }
+    },
+    {
+      "operationID": "G03.op37",
+      "observed": {
+        "sameContextAfterTerminalReopen": true,
+        "userID": "msg_m0gd0a6fdede215450b8915e1dbb60fe1b7",
+        "userCount": 1
+      }
+    },
+    {
+      "operationID": "G03.op38",
+      "observed": {
+        "inboxSize": 0
+      }
+    },
+    {
+      "operationID": "G03.op40",
+      "observed": {
+        "exit_code": 0,
+        "signal_code": null
+      }
+    },
+    {
+      "operationID": "G03.op41",
+      "observed": {
+        "pid": 390015,
+        "sameDatabase": true
+      }
+    },
+    {
+      "operationID": "G03.op60",
+      "observed": {
+        "newProviderOperations": [],
+        "unchangedHistory": true
+      }
+    },
+    {
+      "operationID": "G03.op61",
+      "observed": {
+        "inboxSize": 0
+      }
+    },
+    {
+      "operationID": "G03.op63",
+      "observed": {
+        "exit_code": 0,
+        "signal_code": null
+      }
+    },
+    {
+      "operationID": "G03.op64",
+      "observed": {
+        "exit_code": 137,
+        "signal_code": "SIGKILL",
+        "graceful": false
+      }
+    },
+    {
+      "operationID": "G03.op65",
+      "observed": {
+        "exit_code": 0,
+        "signal_code": null,
+        "graceful": true
+      }
+    },
+    {
+      "operationID": "G03.op66",
+      "observed": {
+        "exit_code": 0,
+        "signal_code": null,
+        "graceful": true
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "path": "rust/target/qualification/m0g-final-corpus-r4/report.json",
+      "bytes": 1093649,
+      "sha256": "ad7128f05a32186cca1ae11b0f94c04663fee6fea9452246d511724450797302"
+    },
+    {
+      "path": "rust/target/qualification/m0g-final-corpus-r4.exit.json",
+      "bytes": 2227,
+      "sha256": "7ec733cb7638c7fc9febc4951d1ae59e7502e1dbb6a7a5e821c14884c32e2dd7"
+    },
+    {
+      "path": "rust/target/qualification/m0g-qualification-final-r4.json",
+      "bytes": 1754,
+      "sha256": "4159c0d6c55d74f59e16dc509d8ddae453153403479e2192422408877fee4a6e"
+    },
+    {
+      "path": "rust/target/qualification/m0g-final-r4-cleanup-proof.json",
+      "bytes": 2543,
+      "sha256": "c7c4094b4146144ff2f947bd28d3fb45854929404c7e1b2438ae8f0b5c423eb2"
+    },
+    {
+      "path": "specs/rust-m0g-closure.md",
+      "bytes": 2451,
+      "sha256": "0e7d6c28bf13ed5d62377ab47d52faf9af98cee44e8e889d7b1d371d0a045ebf"
+    }
+  ],
+  "cleanup": {
+    "allIdentitiesAbsent": true,
+    "reportCleanup": true
+  },
+  "scope": "Actual Session-owner process loss and same-state automatic recovery. Job recovery evidence belongs to separate selected app-service cases."
+}

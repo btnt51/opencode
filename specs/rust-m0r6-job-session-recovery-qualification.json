@@ -1,0 +1,96 @@
+{
+  "task": "M0.48.r06",
+  "story": "1-154",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.48.r04",
+    "M0.48.r05"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/candidate-attempt1.json",
+      "sha256": "b90c85dcea05a1ddf09cab9876165e25ebae187c7aa636206a549037e0435565",
+      "bytes": 4210
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/runtime-attempt1/result.json",
+      "sha256": "36960061291c26c1cd6ccad1450c5858f1ce9373cf0b5c15c83d52d404cd747b",
+      "bytes": 7459
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/runtime-attempt1/launch-exit.json",
+      "sha256": "92eecb8d6365c4a8734268189909c777667b9fd82066ec8bec7273b7ac3fcdd0",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/canonical-check-attempt1.json",
+      "sha256": "a38b0a5903873179ec7f474973177c723452a72eef45eb221772e2f0010cd211",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "JR-MARKER",
+        "name": "recovers a background marker after its process-local registry closes",
+        "status": "pass"
+      },
+      {
+        "id": "JR-SHELL",
+        "name": "keeps shell owners idle until a user prompt delivers recovered notices exactly once",
+        "status": "pass"
+      },
+      {
+        "id": "JR-NOTICE-ADMITTED",
+        "name": "does not duplicate a shell notification already admitted",
+        "status": "pass"
+      },
+      {
+        "id": "JR-NOTICE-DELIVERED",
+        "name": "does not duplicate a shell notification already delivered",
+        "status": "pass"
+      },
+      {
+        "id": "JR-SUBAGENT",
+        "name": "resumes a background subagent and notifies its parent exactly once",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 5,
+      "failed": 0
+    },
+    "providerMode": "Controlled Original in-process Job and Session recovery cases. Accepted M0G process restart recorded as distinct archive lane."
+  },
+  "selectedAssertionOutcomes": {
+    "archiveFirstExit": 137,
+    "archiveAutomaticRecovery": true,
+    "archiveOriginalInputDeliveries": 1,
+    "archiveRestartNotices": 1,
+    "archiveTerminalReopenNewProviderRequests": 0,
+    "focusedObservedCases": [
+      "persisted marker reconstructed",
+      "idle shell and repeat sweep",
+      "already admitted",
+      "already delivered",
+      "subagent resume and one parent completion"
+    ]
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "JR01",
+      "JR02",
+      "JR03",
+      "JR04",
+      "JR05",
+      "JR06"
+    ],
+    "verifiedBindings": 41
+  },
+  "scope": "Actual archived Original Session-owner process loss and restart. The five focused Original cases observe Job marker and owner notification recovery at app-service boundaries.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

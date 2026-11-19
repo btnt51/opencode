@@ -1,0 +1,117 @@
+{
+  "task": "M0.48.r06",
+  "story": "1-154",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.48.r04",
+    "M0.48.r05"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/runtime-binding-attempt1.json",
+      "sha256": "cbba7e3db6d45559585e6e1cc2810867d184f9931db439c2c74479e3c075a52c",
+      "bytes": 5919
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/runtime-attempt1/dispatch.json",
+      "sha256": "3229d44070771a4f18dd53265aa56351b5b790c4e7ca23077e26ba598427072a",
+      "bytes": 770
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/runtime-attempt1/launch-exit.json",
+      "sha256": "92eecb8d6365c4a8734268189909c777667b9fd82066ec8bec7273b7ac3fcdd0",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/runtime-attempt1/launch-intent.json",
+      "sha256": "ba0b08f29ef673ebe17176d6f845760e02ec29569e1c714f4505417b0b04d9bd",
+      "bytes": 1056
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "5621a51d4e0d8649e8ae43ad3c978fd73c63eac18114aa2e03d4fb85d5b80406",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/runtime-attempt1/namespace.json",
+      "sha256": "b96340a4e340d7ca15f32308c8e09b828d56dc7493c0dd4964436eaad7293da0",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/runtime-attempt1/result.json",
+      "sha256": "36960061291c26c1cd6ccad1450c5858f1ce9373cf0b5c15c83d52d404cd747b",
+      "bytes": 7459
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/canonical-check-attempt1.json",
+      "sha256": "a38b0a5903873179ec7f474973177c723452a72eef45eb221772e2f0010cd211",
+      "bytes": 222
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/archive-projection.json",
+      "sha256": "7fd08cfdfb43720988dfd0e61e10d651f25c74254f4923e5dff1b8841a958b05",
+      "bytes": 4503
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "JR-MARKER",
+        "name": "recovers a background marker after its process-local registry closes",
+        "status": "pass"
+      },
+      {
+        "id": "JR-SHELL",
+        "name": "keeps shell owners idle until a user prompt delivers recovered notices exactly once",
+        "status": "pass"
+      },
+      {
+        "id": "JR-NOTICE-ADMITTED",
+        "name": "does not duplicate a shell notification already admitted",
+        "status": "pass"
+      },
+      {
+        "id": "JR-NOTICE-DELIVERED",
+        "name": "does not duplicate a shell notification already delivered",
+        "status": "pass"
+      },
+      {
+        "id": "JR-SUBAGENT",
+        "name": "resumes a background subagent and notifies its parent exactly once",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 5,
+      "failed": 0
+    },
+    "providerMode": "Controlled Original in-process Job and Session recovery cases. Accepted M0G process restart recorded as distinct archive lane."
+  },
+  "scope": "Actual archived Original Session-owner process loss and restart. The five focused Original cases observe Job marker and owner notification recovery at app-service boundaries.",
+  "expectedAssertions": {
+    "archiveFirstExit": 137,
+    "archiveAutomaticRecovery": true,
+    "archiveOriginalInputDeliveries": 1,
+    "archiveRestartNotices": 1,
+    "archiveTerminalReopenNewProviderRequests": 0,
+    "focusedObservedCases": [
+      "persisted marker reconstructed",
+      "idle shell and repeat sweep",
+      "already admitted",
+      "already delivered",
+      "subagent resume and one parent completion"
+    ]
+  }
+}
