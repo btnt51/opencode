@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "profile": "server-process-bun-persist",
+  "activation": {
+    "status": 200,
+    "pluginID": "fixture.m1c.legacy",
+    "state": "active"
+  },
+  "calls": [
+    {
+      "name": "echo",
+      "status": 200,
+      "submittedAt": 1795091245.3158467,
+      "completedAt": 1795091245.3388243,
+      "input": {
+        "case": "echo",
+        "text": "Привет 漢字 😀",
+        "nested": {
+          "items": [
+            1,
+            true,
+            null
+          ]
+        }
+      },
+      "output": {
+        "output": {
+          "case": "echo",
+          "text": "Привет 漢字 😀",
+          "nested": {
+            "items": [
+              1,
+              true,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "fast",
+      "status": 200,
+      "submittedAt": 1795091245.3602698,
+      "completedAt": 1795091245.367349,
+      "input": {
+        "case": "fast",
+        "value": 23
+      },
+      "output": {
+        "output": {
+          "case": "fast",
+          "value": 23
+        }
+      }
+    },
+    {
+      "name": "slow",
+      "status": 200,
+      "submittedAt": 1795091245.3393424,
+      "completedAt": 1795091247.3772457,
+      "input": {
+        "case": "slow",
+        "value": 17
+      },
+      "output": {
+        "output": {
+          "case": "slow",
+          "value": 17
+        }
+      }
+    }
+  ],
+  "fixtureDigests": {
+    "sourceBefore": {
+      "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7",
+      "bytes": 801
+    },
+    "installedBefore": {
+      "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7",
+      "bytes": 801
+    },
+    "sourceAfter": {
+      "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7",
+      "bytes": 801
+    },
+    "installedAfter": {
+      "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7",
+      "bytes": 801
+    }
+  },
+  "cleanup": {
+    "pid": 10,
+    "exitCode": 0,
+    "reaped": true,
+    "listenerRefused": true,
+    "marker": "done"
+  },
+  "overlap": {
+    "slowSubmittedAt": 1795091245.3393424,
+    "fastSubmittedAt": 1795091245.3602698,
+    "fastCompletedAt": 1795091245.367349,
+    "slowCompletedAt": 1795091247.3772457,
+    "observed": true
+  },
+  "durationSeconds": 10.535361
+}
