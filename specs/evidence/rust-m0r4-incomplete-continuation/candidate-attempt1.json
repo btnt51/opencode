@@ -1,0 +1,96 @@
+{
+  "task": "M0.45.r04",
+  "story": "1-148",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.45.r03"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r4-incomplete-continuation/runtime-binding-attempt1.json",
+      "sha256": "871fcfb3b20d91f07e7f6d42449aa6c50f93704fd63484efb3816a487a97ad6b",
+      "bytes": 5087
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-incomplete-continuation/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-incomplete-continuation/runtime-attempt1/dispatch.json",
+      "sha256": "d361f6e86055fe8c7a08c5d2daabd20a3563a8009dc118fea25c3d244ae41586",
+      "bytes": 773
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-incomplete-continuation/runtime-attempt1/launch-exit.json",
+      "sha256": "d2ee780085337b295bd5b0349737b3a082756f9413a9c290fd4356637b4051e1",
+      "bytes": 323
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-incomplete-continuation/runtime-attempt1/launch-intent.json",
+      "sha256": "f450276c72b74a23837b175e3892334ce794fa21bcb182731c626cc0a2f49b34",
+      "bytes": 1062
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-incomplete-continuation/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "d37ffe59c9692ea56dc7b908958db08014e346907a56b599db54fa76c105bda6",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-incomplete-continuation/runtime-attempt1/namespace.json",
+      "sha256": "0d04dae40707fea4442b27d2c1b8932fdba2178d75a47bed2a0377a6b910b546",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-incomplete-continuation/runtime-attempt1/result.json",
+      "sha256": "c6cbd7deb86dbf84e54938916beea6db4744be28a052eb2e1a7e0ecbc01479d1",
+      "bytes": 6424
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-incomplete-continuation/canonical-check-attempt1.json",
+      "sha256": "ed0c6523112291d12abdba029eeef4fe98f591cbd991dcc9a2b2cf3c6186be94",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "IS-PARTIAL",
+        "name": "continues an incomplete stream after observable text",
+        "status": "pass"
+      },
+      {
+        "id": "IS-ACCOUNTING",
+        "name": "shares retry accounting and assistant identity across transparent retries and partial continuations",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "providerMode": "scripted-in-process"
+  },
+  "scope": "Two passing unchanged Original Core assertions for post-output continuation, observable partial history, and physical/retry/projected identity counts. Controlled in-process provider; no nonzero partial usage receipt or external timing claim.",
+  "expectedAssertions": {
+    "partial": {
+      "physicalRequests": 2,
+      "distinctAssistantIDs": true,
+      "replayStable": true
+    },
+    "accounting": {
+      "physicalRequests": 11,
+      "retryScheduled": 10,
+      "failedAssistantRecords": 6,
+      "syntheticContinuations": 5
+    },
+    "usage": "not supplied by the selected inputs"
+  }
+}

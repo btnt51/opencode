@@ -1,0 +1,80 @@
+{
+  "task": "M0.45.r04",
+  "story": "1-148",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.45.r03"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r4-incomplete-continuation/candidate-attempt1.json",
+      "sha256": "077b54249a1a29a9ddbe4fd1c2cc7f40afe82e631edf62e70b855292834b2b7b",
+      "bytes": 3429
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-incomplete-continuation/runtime-attempt1/result.json",
+      "sha256": "c6cbd7deb86dbf84e54938916beea6db4744be28a052eb2e1a7e0ecbc01479d1",
+      "bytes": 6424
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-incomplete-continuation/runtime-attempt1/launch-exit.json",
+      "sha256": "d2ee780085337b295bd5b0349737b3a082756f9413a9c290fd4356637b4051e1",
+      "bytes": 323
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-incomplete-continuation/canonical-check-attempt1.json",
+      "sha256": "ed0c6523112291d12abdba029eeef4fe98f591cbd991dcc9a2b2cf3c6186be94",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "IS-PARTIAL",
+        "name": "continues an incomplete stream after observable text",
+        "status": "pass"
+      },
+      {
+        "id": "IS-ACCOUNTING",
+        "name": "shares retry accounting and assistant identity across transparent retries and partial continuations",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "providerMode": "scripted-in-process"
+  },
+  "selectedAssertionOutcomes": {
+    "partial": {
+      "physicalRequests": 2,
+      "distinctAssistantIDs": true,
+      "replayStable": true
+    },
+    "accounting": {
+      "physicalRequests": 11,
+      "retryScheduled": 10,
+      "failedAssistantRecords": 6,
+      "syntheticContinuations": 5
+    },
+    "usage": "not supplied by the selected inputs"
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "IS01",
+      "IS02",
+      "IS03",
+      "IS04",
+      "IS05",
+      "IS06"
+    ],
+    "verifiedBindings": 32
+  },
+  "scope": "Two passing unchanged Original Core assertions for post-output continuation, observable partial history, and physical/retry/projected identity counts. Controlled in-process provider; no nonzero partial usage receipt or external timing claim.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
