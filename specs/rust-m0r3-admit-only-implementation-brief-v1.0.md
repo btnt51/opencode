@@ -1,0 +1,3 @@
+# M0.44.r03 explicit admit-only proof v1.0
+
+NA01–06, 1-132. Accepted M0.44.r01 same-baseline native receipt supplies directly matching real HTTP resume:false and passive scheduler observer cases. Verify exact item and HTTP200, committed independent SQLite row+event, exact pending inbox, visible export empty. Bind real native app lifecycle. Reconcile third Core prompt resume:false with unchanged wake count2 after two prior observed callbacks and resumeCalls0, exact independent committed state. Context is pending pre-delivery and scoped observer. No new Original invocation if receipts match. Coordinator documents evidence, canonical and final independent review. Actual Runner/model delivery behavior belongs to later tasks.

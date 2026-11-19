@@ -1,0 +1,3 @@
+# Public explicit admit-only evidence v1.0
+
+NA01–06. Verify two exact same-baseline accepted observations without app rerun. HTTP fixed-ID msg_da_http resume:false returns exact user/steer item, one matching committed row and enqueue event, exact inbox list, empty visible messages export and actual cleaned host. Core observer ordered IDs msg_da_default, msg_da_true, msg_da_false with counts1/2/2 and exact two wake IDs, no scheduler resume method invocations. Third row and enqueue event present with correct payload and identities. Bind both scopes/disposal, test/binding/run hashes and source contract. Scope is explicit false and admission, not additional execution behavior.
