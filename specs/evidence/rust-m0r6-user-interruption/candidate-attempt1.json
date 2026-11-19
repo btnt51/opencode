@@ -1,0 +1,102 @@
+{
+  "task": "M0.45.r06",
+  "story": "1-144",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.45.r01"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r6-user-interruption/runtime-binding-attempt1.json",
+      "sha256": "bf46b9eee9868515c611897248cfc530f50537950f3637144c3e3672dadbddf7",
+      "bytes": 5241
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-user-interruption/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-user-interruption/runtime-attempt1/dispatch.json",
+      "sha256": "0900df07f315b0168eaa045616c30beeedd2554e7901228fddb025f41192fc55",
+      "bytes": 767
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-user-interruption/runtime-attempt1/launch-exit.json",
+      "sha256": "03e919f1fed78b0c9db2030f9fe17480ed56deebbd31860258789676bb55aa58",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-user-interruption/runtime-attempt1/launch-intent.json",
+      "sha256": "46d188c1cf1f96aa0de8be4ede5b61270a58784f33699927da5fa389c37c7b8e",
+      "bytes": 1050
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-user-interruption/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "627195e6bac6baa072fda00606d198ef1fe69d528b10378ec6e374605a04197f",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-user-interruption/runtime-attempt1/namespace.json",
+      "sha256": "a5b4060dde72001b78ce5952afb31fdc4a69ae6364211227a3458ce703219b67",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-user-interruption/runtime-attempt1/result.json",
+      "sha256": "535c5562ae30ffdec65de96b84fd87c1ff73f85e76accd6bcd8ac0a746a8835f",
+      "bytes": 6622
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-user-interruption/canonical-check-attempt1.json",
+      "sha256": "1ba17a8dc620b5f1aa4cb440e1d9556384fb49ec811cc29cc7c760550065a888",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "UI-IDLE",
+        "name": "does nothing when interrupted while idle",
+        "status": "pass"
+      },
+      {
+        "id": "UI-OWNER",
+        "name": "interrupts active execution and clears its pending wake",
+        "status": "pass"
+      },
+      {
+        "id": "UI-TERMINAL",
+        "name": "interrupts a blocked step without local tool execution",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 3,
+      "failed": 0
+    },
+    "providerMode": "controlled in-process Original model and isolated Original coordinator"
+  },
+  "scope": "Separate unchanged Original Core runner and coordinator cases, with active user interruption, projected/durable terminal state, and idle/active ownership settlement. HTTP and claim release are separate.",
+  "expectedAssertions": {
+    "activeProviderRequests": 1,
+    "activeRun": "interruption-only",
+    "assistantError": {
+      "type": "aborted",
+      "message": "Step interrupted"
+    },
+    "terminalDurableEvent": "session.step.failed.1",
+    "idleInterrupt": false,
+    "activeInterrupt": true,
+    "joinedCallersInterrupted": 2,
+    "drains": 1,
+    "activeOwnersAfterSettlement": 0,
+    "settlementReason": "user"
+  }
+}

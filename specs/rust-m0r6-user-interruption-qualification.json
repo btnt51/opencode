@@ -1,0 +1,86 @@
+{
+  "task": "M0.45.r06",
+  "story": "1-144",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.45.r01"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r6-user-interruption/candidate-attempt1.json",
+      "sha256": "136896a9df21b2f880f46824b27e932210dd3f3041f142ec3fec86e96a08e397",
+      "bytes": 3541
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-user-interruption/runtime-attempt1/result.json",
+      "sha256": "535c5562ae30ffdec65de96b84fd87c1ff73f85e76accd6bcd8ac0a746a8835f",
+      "bytes": 6622
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-user-interruption/runtime-attempt1/launch-exit.json",
+      "sha256": "03e919f1fed78b0c9db2030f9fe17480ed56deebbd31860258789676bb55aa58",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-user-interruption/canonical-check-attempt1.json",
+      "sha256": "1ba17a8dc620b5f1aa4cb440e1d9556384fb49ec811cc29cc7c760550065a888",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "UI-IDLE",
+        "name": "does nothing when interrupted while idle",
+        "status": "pass"
+      },
+      {
+        "id": "UI-OWNER",
+        "name": "interrupts active execution and clears its pending wake",
+        "status": "pass"
+      },
+      {
+        "id": "UI-TERMINAL",
+        "name": "interrupts a blocked step without local tool execution",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 3,
+      "failed": 0
+    },
+    "providerMode": "controlled in-process Original model and isolated Original coordinator"
+  },
+  "selectedAssertionOutcomes": {
+    "activeProviderRequests": 1,
+    "activeRun": "interruption-only",
+    "assistantError": {
+      "type": "aborted",
+      "message": "Step interrupted"
+    },
+    "terminalDurableEvent": "session.step.failed.1",
+    "idleInterrupt": false,
+    "activeInterrupt": true,
+    "joinedCallersInterrupted": 2,
+    "drains": 1,
+    "activeOwnersAfterSettlement": 0,
+    "settlementReason": "user"
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "UI01",
+      "UI02",
+      "UI03",
+      "UI04",
+      "UI05",
+      "UI06"
+    ],
+    "verifiedBindings": 34
+  },
+  "scope": "Separate unchanged Original Core runner and coordinator cases, with active user interruption, projected/durable terminal state, and idle/active ownership settlement. HTTP and claim release are separate.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
