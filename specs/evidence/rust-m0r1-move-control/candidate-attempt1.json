@@ -1,0 +1,131 @@
+{
+  "task": "M0.48.r01",
+  "story": "1-140",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.44.r01",
+    "M0.44.r02",
+    "M0.44.r03",
+    "M0.44.r04",
+    "M0.44.r05",
+    "M0.44.r06",
+    "M0.44.r07",
+    "M0.44.r08"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/runtime-binding-attempt1.json",
+      "sha256": "07d49e3de1f5dc8db7509b7c77f3d1b4a72213e95968eb9b39ab404695252bff",
+      "bytes": 4268
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/archive-projection.json",
+      "sha256": "acfee0206d951ce9a649f26e4b1786c2b6adcb6f379908c8b3bc14d0b1056dd3",
+      "bytes": 3275
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/runtime-attempt1/dispatch.json",
+      "sha256": "da000d5aab2591a501bca09ec9a783194d6f44291f479923902f5ecbedc1a9e9",
+      "bytes": 762
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/runtime-attempt1/launch-exit.json",
+      "sha256": "f2f760665eeae968b1c04c263cc20a17f0d4e741117f6a598bb33ba4c44390c3",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/runtime-attempt1/launch-intent.json",
+      "sha256": "a833a5e93714ef5017a027685f16c277675b3eae9536b4e9fc026fa32918b879",
+      "bytes": 1040
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "082f24ab4fbffa916f0e1fa37686b8e4c9eef9bde27040ff07fc15bd898de6d6",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/runtime-attempt1/namespace.json",
+      "sha256": "92217d7b828cbbe08fa92bb05d6a2e72fc27dc76e8600069924802bd753e7d20",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/runtime-attempt1/result.json",
+      "sha256": "8ee69bda0de3b235f7b41d4e926e572c16d6ccb7987748e20ae23a1b60e6be2d",
+      "bytes": 5948
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/canonical-check-attempt1.json",
+      "sha256": "27fb4bbfba492eb1132475b6280ae7c95ad45e927e45bacbe83291df63e1ade3",
+      "bytes": 222
+    }
+  ],
+  "coverage": [
+    {
+      "requirements": [
+        "MC01"
+      ],
+      "kind": "K",
+      "authority": "Original pinned Core public operation, protocol and error mapping"
+    },
+    {
+      "requirements": [
+        "MC02"
+      ],
+      "kind": "N",
+      "authority": "Accepted exact M0F06 terminal move native report"
+    },
+    {
+      "requirements": [
+        "MC03",
+        "MC04",
+        "MC05"
+      ],
+      "kind": "N",
+      "authority": "Two isolated unchanged Original Core tests"
+    },
+    {
+      "requirements": [
+        "MC06"
+      ],
+      "kind": "N",
+      "authority": "Native process/cleanup and canonical receipts"
+    }
+  ],
+  "observed": {
+    "archiveCase": "M0F06",
+    "archiveEventSeq": [
+      13,
+      15,
+      16
+    ],
+    "focusedTests": [
+      {
+        "id": "MC-REJECT",
+        "name": "rejects an unavailable destination before admitting the move",
+        "status": "pass"
+      },
+      {
+        "id": "MC-PENDING",
+        "name": "applies a move immediately when the source directory no longer exists",
+        "status": "pass"
+      }
+    ],
+    "focusedCounts": {
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "scope": "Selected actual pending/repeated Move, typed destination unavailable rejection and archive terminal Move, paired with source API contract."
+}

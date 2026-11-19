@@ -1,0 +1,83 @@
+{
+  "task": "M0.48.r01",
+  "story": "1-140",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.44.r01",
+    "M0.44.r02",
+    "M0.44.r03",
+    "M0.44.r04",
+    "M0.44.r05",
+    "M0.44.r06",
+    "M0.44.r07",
+    "M0.44.r08"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/candidate-attempt1.json",
+      "sha256": "3fd72d9317fdf3066baa941723d3613d480b935153ad125270056e6c6834e81f",
+      "bytes": 3884
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/archive-projection.json",
+      "sha256": "acfee0206d951ce9a649f26e4b1786c2b6adcb6f379908c8b3bc14d0b1056dd3",
+      "bytes": 3275
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/runtime-attempt1/result.json",
+      "sha256": "8ee69bda0de3b235f7b41d4e926e572c16d6ccb7987748e20ae23a1b60e6be2d",
+      "bytes": 5948
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/runtime-attempt1/launch-exit.json",
+      "sha256": "f2f760665eeae968b1c04c263cc20a17f0d4e741117f6a598bb33ba4c44390c3",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-move-control/canonical-check-attempt1.json",
+      "sha256": "27fb4bbfba492eb1132475b6280ae7c95ad45e927e45bacbe83291df63e1ade3",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "archiveCase": "M0F06",
+    "archiveEventSeq": [
+      13,
+      15,
+      16
+    ],
+    "focusedTests": [
+      {
+        "id": "MC-REJECT",
+        "name": "rejects an unavailable destination before admitting the move",
+        "status": "pass"
+      },
+      {
+        "id": "MC-PENDING",
+        "name": "applies a move immediately when the source directory no longer exists",
+        "status": "pass"
+      }
+    ],
+    "focusedCounts": {
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "MC01",
+      "MC02",
+      "MC03",
+      "MC04",
+      "MC05",
+      "MC06"
+    ],
+    "verifiedBindings": 32
+  },
+  "scope": "Selected actual pending/repeated Move, typed destination unavailable rejection and archive terminal Move, paired with source API contract.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
