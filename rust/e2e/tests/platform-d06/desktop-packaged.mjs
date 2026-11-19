@@ -1,0 +1,255 @@
+#!/usr/bin/env node
+
+import { execFileSync } from "node:child_process"
+import { statSync } from "node:fs"
+import { pathToFileURL } from "node:url"
+
+const TOTAL_TIMEOUT_MS = 180_000
+const LAUNCH_TIMEOUT_MS = 65_000
+const HELPER_TIMEOUT_MS = 55_000
+const QUIT_TIMEOUT_MS = 25_000
+
+const deadline = Date.now() + TOTAL_TIMEOUT_MS
+const launchDeadline = Date.now() + LAUNCH_TIMEOUT_MS
+let args
+let electronApp
+let child
+let processStatus = { exitCode: null, signal: null, reaped: false }
+let exited
+let closed
+let stage = "setup"
+const overallTimer = setTimeout(() => {
+  writeJSON({ status: "failed", tupleId: "D06", stage, category: "overall-timeout", process: processStatus })
+  process.exit(1)
+}, TOTAL_TIMEOUT_MS)
+overallTimer.unref()
+
+try {
+  args = parseArgs(process.argv.slice(2))
+  requireFile(args.electron, "packaged-executable-missing")
+  requireFile(args.playwright, "playwright-helper-missing")
+  requireFile(args.serviceHelper, "service-helper-missing")
+  requireDirectory(args.workspace, "workspace-missing")
+  requireDirectory(args.ownedRoot, "owned-root-missing")
+
+  stage = "playwright-load"
+  const playwright = await import(pathToFileURL(args.playwright).href)
+  if (typeof playwright._electron?.launch !== "function") fail("playwright-electron-unavailable")
+
+  stage = "electron-launch"
+  electronApp = await bounded(
+    playwright._electron.launch({
+      executablePath: args.electron,
+      args: ["--no-sandbox", "--disable-dev-shm-usage"],
+      cwd: args.workspace,
+      env: process.env,
+      timeout: remainingUntil(launchDeadline),
+      dumpio: false,
+    }),
+    LAUNCH_TIMEOUT_MS,
+    "electron-launch-timeout",
+  )
+  child = electronApp.process()
+  exited = observeProcess(child)
+  closed = waitForClose(child)
+
+  stage = "first-window"
+  const window = await bounded(electronApp.firstWindow(), remainingUntil(launchDeadline), "first-window-timeout")
+  if (!window) fail("window-not-observed")
+  const desktop = await bounded(
+    electronApp.evaluate(({ app }) => ({
+      packaged: app.isPackaged,
+      version: app.getVersion(),
+      electronVersion: process.versions.electron,
+    })),
+    remaining(LAUNCH_TIMEOUT_MS),
+    "desktop-evaluation-timeout",
+  )
+  if (desktop.packaged !== true) fail("app-not-packaged")
+  if (desktop.version !== "2.0.16") fail("app-version-mismatch")
+  if (desktop.electronVersion !== "44.4.3") fail("electron-version-mismatch")
+
+  stage = "backend-info"
+  const backend = readBackendInfo(args.serviceHelper, args.ownedRoot)
+  if (backend.status !== 200) fail("backend-status-mismatch")
+  if (backend.version !== "2.0.16") fail("backend-version-mismatch")
+  if (!Number.isSafeInteger(backend.pid) || backend.pid <= 0) fail("backend-pid-invalid")
+  if (backend.bundledCLIMatches !== true) fail("bundled-cli-mismatch")
+
+  stage = "natural-quit"
+  try {
+    await bounded(electronApp.evaluate(({ app }) => app.quit()), remaining(QUIT_TIMEOUT_MS), "app-quit-timeout")
+  } catch (error) {
+    if (error instanceof StageFailure && error.category === "app-quit-timeout") throw error
+  }
+  await bounded(exited, remaining(QUIT_TIMEOUT_MS), "natural-exit-timeout")
+  const status = await bounded(closed, remaining(QUIT_TIMEOUT_MS), "process-reap-timeout")
+  processStatus = status
+  if (status.exitCode !== 0 || status.signal !== null || status.reaped !== true) fail("natural-exit-not-clean")
+
+  writeJSON({
+    status: "passed",
+    tupleId: "D06",
+    desktop: {
+      packaged: desktop.packaged,
+      version: desktop.version,
+      electronVersion: desktop.electronVersion,
+      windowObserved: true,
+      pid: child.pid,
+      exitCode: status.exitCode,
+      signal: status.signal,
+      reaped: status.reaped,
+      naturalExit: status.exitCode === 0 && status.signal === null,
+    },
+    backend,
+  })
+} catch (error) {
+  const category = error instanceof StageFailure ? error.category : "operation-failed"
+  if (child) {
+    if (electronApp && child.exitCode === null && child.signalCode === null) {
+      try {
+        await bounded(electronApp.evaluate(({ app }) => app.quit()), 5_000, "cleanup-quit-timeout")
+      } catch {}
+      try {
+        processStatus = await bounded(closed, 10_000, "cleanup-reap-timeout")
+      } catch {
+        child.kill()
+        try {
+          processStatus = await bounded(closed, 5_000, "cleanup-reap-timeout")
+        } catch {}
+      }
+    }
+    processStatus = {
+      exitCode: processStatus.reaped ? processStatus.exitCode : child.exitCode,
+      signal: processStatus.reaped ? processStatus.signal : child.signalCode,
+      reaped: processStatus.reaped || child.exitCode !== null || child.signalCode !== null,
+    }
+  }
+  writeJSON({ status: "failed", tupleId: "D06", stage, category, process: processStatus })
+  process.exitCode = 1
+} finally {
+  clearTimeout(overallTimer)
+}
+
+function parseArgs(argv) {
+  const result = {}
+  for (let index = 0; index < argv.length; index += 2) {
+    const key = argv[index]
+    const value = argv[index + 1]
+    if (!key?.startsWith("--") || !value || value.startsWith("--")) fail("invalid-arguments")
+    const name = {
+      "--electron": "electron",
+      "--playwright": "playwright",
+      "--service-helper": "serviceHelper",
+      "--workspace": "workspace",
+      "--owned-root": "ownedRoot",
+    }[key]
+    if (!name || result[name]) fail("invalid-arguments")
+    result[name] = value
+  }
+  if (Object.keys(result).length !== 5) fail("required-argument-missing")
+  return result
+}
+
+function requireFile(file, category) {
+  try {
+    if (!file || !statSync(file).isFile() || statSync(file).size === 0) fail(category)
+  } catch {
+    fail(category)
+  }
+}
+
+function requireDirectory(directory, category) {
+  try {
+    if (!directory || !statSync(directory).isDirectory()) fail(category)
+  } catch {
+    fail(category)
+  }
+}
+
+function readBackendInfo(helper, ownedRoot) {
+  let output
+  try {
+    output = execFileSync(helper, ["info", ownedRoot], {
+      encoding: "utf8",
+      timeout: remaining(HELPER_TIMEOUT_MS),
+      env: process.env,
+      stdio: ["ignore", "pipe", "ignore"],
+      maxBuffer: 16 * 1024,
+    })
+  } catch {
+    fail("backend-info-failed")
+  }
+  let value
+  try {
+    value = JSON.parse(output)
+  } catch {
+    fail("backend-info-invalid-json")
+  }
+  if (
+    !value ||
+    typeof value !== "object" ||
+    Object.keys(value).sort().join(",") !== "bundledCLIMatches,pid,status,version"
+  ) {
+    fail("backend-info-invalid-shape")
+  }
+  return {
+    status: value.status,
+    version: value.version,
+    pid: value.pid,
+    bundledCLIMatches: value.bundledCLIMatches,
+  }
+}
+
+function observeProcess(process) {
+  return new Promise((resolve) => {
+    process.once("exit", (code, signal) => resolve({ code, signal }))
+  })
+}
+
+function waitForClose(process) {
+  return new Promise((resolve) => {
+    process.once("close", (code, signal) =>
+      resolve({ exitCode: code, signal, reaped: true }),
+    )
+  })
+}
+
+function bounded(promise, timeout, category) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new StageFailure(category)), timeout)
+    Promise.resolve(promise).then(
+      (value) => {
+        clearTimeout(timer)
+        resolve(value)
+      },
+      (error) => {
+        clearTimeout(timer)
+        reject(error)
+      },
+    )
+  })
+}
+
+function remaining(limit) {
+  return Math.max(1, Math.min(limit, deadline - Date.now()))
+}
+
+function remainingUntil(limit) {
+  return Math.max(1, Math.min(deadline, limit) - Date.now())
+}
+
+function fail(category) {
+  throw new StageFailure(category)
+}
+
+function writeJSON(value) {
+  process.stdout.write(`${JSON.stringify(value)}\n`)
+}
+
+class StageFailure extends Error {
+  constructor(category) {
+    super(category)
+    this.category = category
+  }
+}

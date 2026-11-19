@@ -8275,7 +8275,7 @@
     "M0.36.r02": {
       "budget_id": "M0.36.r02",
       "limit": 14,
-      "attempts_used": 8,
+      "attempts_used": 13,
       "active_attempt": null,
       "state": "in_progress",
       "accepted": false,
@@ -8359,15 +8359,63 @@
           "completed_at": "2026-11-19T11:25:29.275655+00:00",
           "evidence": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
           "outcome": "B04 stock build and Linux ARM64 Alpine native lifecycle passed on attempt6; signed package correction verified on attempt7 and exact stderr packaging on attempt8. 3/24 declared tuples observed, 21 pending."
+        },
+        {
+          "number": 9,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T18:18:29.841910+00:00",
+          "scope": "Native D06 production-channel Linux ARM64 AppImage stock build, launch, product2.0.16 and exit using exact Electron44.4.3 and packaged B01 CLI. Stage isolated only; preserve matrix status.",
+          "finished_at": "2026-11-19T18:25:24.857252+00:00",
+          "outcome": "Stock prepare passed with exact B01 resource. Prod Electron Vite build failed because exact Original root install script was omitted from the owned projection. Retained raw archive. No package/runtime.",
+          "evidence": "specs/evidence/rust-m0r2-platform-d06/failure9.json"
+        },
+        {
+          "number": 10,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T18:25:24.857252+00:00",
+          "scope": "Project exact pinned root install script into a fresh owned source layout and repeat native D06 AppImage build/extract/lifecycle, preserving Original read-only.",
+          "finished_at": "2026-11-19T18:38:39.381379+00:00",
+          "outcome": "Stock production AppImage build and extraction succeeded; bundled CLI hash matched. Runtime Node adapter exited1 with empty JSON stdout. Source preflight found failure-class temporal dead zone and parent missed early stderr. Xvfb cleaned; runtime startup/exit not accepted.",
+          "evidence": "specs/evidence/rust-m0r2-platform-d06/runtime-attempt10/result.json"
+        },
+        {
+          "number": 11,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T18:38:39.381379+00:00",
+          "scope": "Reuse exact AppImage from failed runtime attempt, repair adapter failure class initialization and retain bounded actual startup diagnostics before JSON parse, then retry exact packaged native lifecycle only.",
+          "finished_at": "2026-11-19T18:45:10.455876+00:00",
+          "outcome": "Packaged adapter remained alive until the parent 178s timeout. Parent reaped it after forcing termination and stopped private display. No D06 runtime PASS; timeout stream retention was incomplete.",
+          "evidence": "specs/evidence/rust-m0r2-platform-d06/runtime-attempt11/result.json"
+        },
+        {
+          "number": 12,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T18:45:10.455876+00:00",
+          "scope": "Use accepted prior desktop observer pattern: explicitly exit Node adapter after flushing validated real Electron exit or bounded error cleanup, independently preserve partial stdout/stderr and owned desktop diagnostics if parent timeout. Reuse exact AppImage.",
+          "finished_at": "2026-11-19T18:52:43.789259+00:00",
+          "outcome": "Packaged true/version/Electron/window stage advanced and actual owned backend was authenticated with exact bundled executable. Adapter timed out waiting for Node stream close after natural app quit; report child already exited0 null signal, and remaining cleanup completed. Runtime not accepted.",
+          "evidence": "specs/evidence/rust-m0r2-platform-d06/runtime-attempt12/result.json"
+        },
+        {
+          "number": 13,
+          "status": "completed_stage",
+          "started_at": "2026-11-19T18:52:43.789259+00:00",
+          "scope": "Reuse exact AppImage. Remove diagnosed extra Node stdio closure gate after real child exit0; independently verify actual PID absence. Parent separately stops exact owned backend before inspecting all cleanup. No changes to product/artifact.",
+          "ended_at": "2026-11-19T19:03:01.845196+00:00",
+          "evidence": [
+            "specs/evidence/rust-m0r2-platform-d06/local-execution-checkpoint.json"
+          ],
+          "outcome": "D06 native packaged build/start/version/exit verified independently; 4 of 24 declared tuples have passing execution evidence."
         }
       ],
-      "local_checkpoint": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+      "local_checkpoint": "specs/evidence/rust-m0r2-platform-d06/local-execution-checkpoint.json",
       "platform_tuples_observed": [
         "B01",
         "B04",
-        "N01"
+        "N01",
+        "D06"
       ],
-      "remaining_platform_tuples": 21
+      "remaining_platform_tuples": 20
     },
     "M0.38.r03": {
       "budget_id": "M0.38.r03",
@@ -10883,5 +10931,5 @@
       ]
     }
   },
-  "updated_at": "2026-11-19T18:55:43.167075+00:00"
+  "updated_at": "2026-11-19T19:03:01.845196+00:00"
 }
