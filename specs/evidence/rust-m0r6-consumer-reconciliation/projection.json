@@ -1,0 +1,322 @@
+{
+  "task": "M0.43.r06",
+  "schemaVersion": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "lanes": [
+    {
+      "kind": "web",
+      "task": "M0.43.r01",
+      "story": "1-124",
+      "planningSource": {
+        "path": "specs/rust-atomic-plan-m0-m4.md",
+        "line": 320
+      },
+      "qualification": {
+        "path": "specs/rust-m0r1-web-consumer-qualification.json",
+        "bytes": 3426,
+        "sha256": "4f98b2385d1bf3abf428e4698af90b7d3421b666c23a031aa7e229078efe7be6"
+      },
+      "scope": "Unchanged Original browser consumer reads one real authenticated Session and renders its title. Separate setup API call and observed browser GET. Read/render and app/server cleanup are in scope.",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/session/ses_web_consumer",
+          "status": 200,
+          "authorizationPresent": true,
+          "id": "ses_web_consumer",
+          "title": "WEB_CONSUMER_SEEDED"
+        }
+      ],
+      "setup": {
+        "method": "POST",
+        "path": "/api/session",
+        "status": 200,
+        "id": "ses_web_consumer",
+        "title": "WEB_CONSUMER_SEEDED"
+      },
+      "render": {
+        "titleVisible": true,
+        "screenshotSHA256": "44577f6dc1e4c531e5ba14aea2c9af5d345e1c90794b857179aa52a5ca4b50a2"
+      },
+      "runtime": {
+        "application": "2.0.16",
+        "node": "v22.23.5",
+        "vite": "8.2.2",
+        "playwright": "1.59.1",
+        "chromium": "154.0.8037.92"
+      },
+      "gaps": [
+        "Chat submission and streaming display",
+        "PWA and broader browser workflows"
+      ]
+    },
+    {
+      "kind": "tui",
+      "task": "M0.43.r02",
+      "story": "1-125",
+      "planningSource": {
+        "path": "specs/rust-atomic-plan-m0-m4.md",
+        "line": 321
+      },
+      "qualification": {
+        "path": "specs/rust-m0r2-tui-consumer-qualification.json",
+        "bytes": 2055,
+        "sha256": "1b99108ff6b3f2167af98b764d997bd4ef75bbe5755474c9ac51ace541932f97"
+      },
+      "scope": "Production TUI selected one existing session, submitted a prompt, painted the streamed partial and final answer and shut down cleanly. Pinned Original source run; no full TUI, platform, compiled distribution, or Rust parity claim.",
+      "operations": [
+        {
+          "sessionID": "ses_e37278f30fferVWpYLMDD0bRp5",
+          "title": "ROOTH_PROMPT",
+          "action": "prompt",
+          "input": "ROOTH_SESSION_INPUT",
+          "providerPath": "/v1/chat/completions",
+          "providerHTTPStatus": 200
+        }
+      ],
+      "render": [
+        "partial response",
+        "final answer"
+      ],
+      "lifecycle": {
+        "clientExitCode": 0,
+        "serverExitCode": 0
+      },
+      "gaps": [
+        "Other terminal actions",
+        "Compiled distribution and other platforms"
+      ]
+    },
+    {
+      "kind": "desktop",
+      "task": "M0.43.r03",
+      "story": "1-126",
+      "planningSource": {
+        "path": "specs/rust-atomic-plan-m0-m4.md",
+        "line": 322
+      },
+      "qualification": {
+        "path": "specs/rust-m0r3-desktop-consumer-qualification.json",
+        "bytes": 4538,
+        "sha256": "5e2cba7c7f8187aae3b137615150860cfd8eb3a282bf091637b24cefebd5c737"
+      },
+      "scope": "Actual pinned stock Linux ARM64 development Desktop build, Electron consumer reads one authentic Session and renders the title, then native Electron, owned managed backend and Xvfb close.",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "authorizationPresent": true,
+          "id": "ses_desktop_consumer",
+          "title": "DESKTOP_CONSUMER_SEEDED"
+        }
+      ],
+      "setup": {
+        "status": 200,
+        "id": "ses_desktop_consumer",
+        "title": "DESKTOP_CONSUMER_SEEDED"
+      },
+      "render": {
+        "titleVisible": true,
+        "screenshotSHA256": "cbeb96df2a65fd9538a7a81cf5b7cd408a5f28afc15bd3233ccbebeccb461c0d"
+      },
+      "runtime": {
+        "profile": "desktop-original-electron",
+        "appVersion": "2.0.16",
+        "electronVersion": "44.4.3",
+        "nodeVersion": "v22.23.5",
+        "playwrightVersion": "1.59.1",
+        "electronViteVersion": "6.0.0-beta.1",
+        "buildFilesCopied": 1618
+      },
+      "lifecycle": {
+        "nativeElectron": {
+          "version": "2.0.16",
+          "pid": 26,
+          "exitCode": 0,
+          "reaped": true
+        },
+        "backend": {
+          "serverPid": 147,
+          "publicStop": {
+            "stopped": true,
+            "baseUrl": "http://127.0.0.1:33255",
+            "serverPid": 147,
+            "registrationRemoved": true
+          },
+          "registrationRemoved": true,
+          "processAbsent": true,
+          "processReaped": true,
+          "listenerRefused": true
+        },
+        "xvfb": {
+          "xvfb": {
+            "pid": 10,
+            "exitCode": 0,
+            "reaped": true
+          },
+          "isolated": true,
+          "socketClosed": true
+        }
+      },
+      "gaps": [
+        "Packaged Desktop",
+        "Updater and platform integrations",
+        "Session chat"
+      ]
+    },
+    {
+      "kind": "sdk",
+      "task": "M0.43.r04",
+      "story": "1-127",
+      "planningSource": {
+        "path": "specs/rust-atomic-plan-m0-m4.md",
+        "line": 323
+      },
+      "qualification": {
+        "path": "specs/rust-m0r4-sdk-flows-qualification.json",
+        "bytes": 2155,
+        "sha256": "6d35009eb0e1074e99623b5c0251912c5cefa5a194f89bd1512a919a725fc978"
+      },
+      "scope": "Two actual public SDK client flows against one pinned authenticated HTTP server. Actual local HTTP counts, normalized SDK return values and cleanup. No stream/provider/embedded server coverage.",
+      "modes": [
+        {
+          "mode": "promise",
+          "package": "@opencode/client/promise",
+          "version": "2.0.16",
+          "sessionID": "ses_sdk_promise",
+          "operations": [
+            {
+              "method": "POST",
+              "path": "/api/session",
+              "status": 200,
+              "authorizationPresent": true
+            },
+            {
+              "method": "GET",
+              "path": "/api/session/ses_sdk_promise",
+              "status": 200,
+              "authorizationPresent": true
+            }
+          ]
+        },
+        {
+          "mode": "effect",
+          "package": "@opencode/client/effect",
+          "version": "2.0.16",
+          "sessionID": "ses_sdk_effect",
+          "operations": [
+            {
+              "method": "POST",
+              "path": "/api/session",
+              "status": 200,
+              "authorizationPresent": true
+            },
+            {
+              "method": "GET",
+              "path": "/api/session/ses_sdk_effect",
+              "status": 200,
+              "authorizationPresent": true
+            }
+          ]
+        }
+      ],
+      "runtimeReceipt": {
+        "path": "specs/evidence/rust-m0r4-sdk-flows/runtime-attempt1/result.json",
+        "bytes": 12277,
+        "sha256": "8cb6ecc1f35f882bf1b624afddef7bc4836f5b217de942d1eaf17ca0a5d0bad2"
+      },
+      "gaps": [
+        "Streaming SDK calls",
+        "Embedded runtime and provider work"
+      ]
+    },
+    {
+      "kind": "acp",
+      "task": "M0.43.r05",
+      "story": "1-052",
+      "planningSource": {
+        "path": "specs/rust-atomic-plan-m0-m4.md",
+        "line": 324
+      },
+      "qualification": {
+        "path": "specs/rust-m0r5-acp-consumer-qualification.json",
+        "bytes": 1097,
+        "sha256": "561ace75119d0072e327960d59b82b025973d2380f74cb32f15dfc4aeb0318a5"
+      },
+      "scope": "Pinned Original source CLI reference using one declared synthetic ACP consumer version1 and JSON-RPC 2.0 ACP1 stdio.",
+      "consumer": {
+        "name": "owned-acp-client",
+        "version": "1",
+        "transport": "JSON-RPC 2.0 JSONL stdio",
+        "protocolVersion": 1
+      },
+      "runtimeReceipt": {
+        "path": "specs/evidence/rust-m0r5-acp-consumer/candidate.json",
+        "bytes": 9347,
+        "sha256": "31b66868ef561f5f43b8462c7ada360958e1679b9012a461ae72080b4a2ea3bf"
+      },
+      "operations": [
+        {
+          "lifecycle": "A",
+          "requests": [
+            "initialize",
+            "session/new",
+            "session/prompt",
+            "session/prompt",
+            "session/cancel",
+            "session/prompt",
+            "session/list",
+            "session/load",
+            "session/close"
+          ],
+          "nativeExit": 0,
+          "reaped": true
+        },
+        {
+          "lifecycle": "B",
+          "requests": [
+            "initialize",
+            "session/new",
+            "session/prompt"
+          ],
+          "nativeExit": 0,
+          "reaped": true
+        }
+      ],
+      "gaps": [
+        "Other ACP clients",
+        "Other protocol versions and transports"
+      ]
+    }
+  ],
+  "counts": {
+    "atomicConsumerQualifications": 5,
+    "sdkClients": 2,
+    "acpLifecycles": 2,
+    "newOriginalExecutions": 0
+  },
+  "bindings": [
+    {
+      "path": "specs/rust-atomic-plan-m0-m4.md",
+      "bytes": 423173,
+      "sha256": "40ef42818f1a60a51207072171c066b63d489744c18c48f29df5c1cae14a2b07"
+    },
+    {
+      "path": "specs/rust-m0h-status.md",
+      "bytes": 2126,
+      "sha256": "f5a19ba74ee9e74dba88b7aeea6e6303e0d6219036d76de852bb6ca9e93745ee"
+    },
+    {
+      "path": "specs/rust-m0r3-protocol-inventory-qualification.json",
+      "bytes": 4670,
+      "sha256": "b0fdec8b40b6e4fb553fb65b10f533910f6ace96b8835d7aa3c00b4f2be541c0"
+    },
+    {
+      "path": "specs/rust-m0r4-http-reconciliation-qualification.json",
+      "bytes": 1463,
+      "sha256": "b782ee96353c4ed69026b4e13cc5cea0a4179a820f9fb31e75b19c644675942c"
+    }
+  ],
+  "scope": "Listed accepted Original consumer operations and lifecycle witnesses. Declaration context stays separate. Uncovered operations and target Rust parity remain separate."
+}
