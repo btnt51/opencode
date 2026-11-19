@@ -616,8 +616,10 @@
       "id": "1-049",
       "legacy_task_id": "M0.40.r01",
       "title": "WebSocket/RPC handshake/auth.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r1-ws-handshake-qualification.json",
+      "accepted_attempt": 1,
+      "commit": "231d5780d754f34f1be135e88b2354071c6500b0"
     },
     {
       "id": "1-050",
@@ -744,15 +746,19 @@
       "id": "1-067",
       "legacy_task_id": "M0.39.r02",
       "title": "Replay then live event boundary.",
-      "status": "in_progress",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r2-sse-live-qualification.json",
+      "accepted_attempt": 3,
+      "commit": "6651366e088846d04a481c3e2faa50d42226ae1a"
     },
     {
       "id": "1-068",
       "legacy_task_id": "M0.39.r03",
       "title": "Unicode/framing.",
-      "status": "in_progress",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r3-sse-framing-qualification.json",
+      "accepted_attempt": 3,
+      "commit": "6651366e088846d04a481c3e2faa50d42226ae1a"
     },
     {
       "id": "1-069",
@@ -1497,19 +1503,19 @@
       "qualification": null
     }
   ],
-  "completed": 40,
+  "completed": 43,
   "total": 174,
-  "current_story": "1-067",
+  "current_story": null,
   "constraints": "14attempts per inherited logical task; one atomic outcome at a time; dependencies not bypassed; unavailable mandatory proof is not acceptance.",
-  "updated_at": "2026-11-19T11:41:31.653284+00:00",
+  "updated_at": "2026-11-19T12:06:56.195389+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
-  "next_atomic": "M0.39.r02",
-  "next_atomic_reason": "Accepted M0.39.r01 enables bounded shared native replay-follow and Unicode/framing with distinct story receipts.",
-  "current_atomic": "M0.39.r02",
+  "next_atomic": "M0.41.r01",
+  "next_atomic_reason": "Form create/recipient remains independently eligible. Accepted SSE follow unlocks bounded disconnect/reconnect.",
+  "current_atomic": null,
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
@@ -1527,8 +1533,8 @@
       "M0.38.r03"
     ]
   },
-  "current_phase": "isolated-native-sse-follow-framing",
-  "current_attempt": 1,
+  "current_phase": "select-native-form-and-reconnect",
+  "current_attempt": null,
   "blockers": [
     {
       "story": "1-018",

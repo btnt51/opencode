@@ -8623,10 +8623,10 @@
     "M0.39.r02": {
       "budget_id": "M0.39.r02",
       "limit": 14,
-      "attempts_used": 1,
+      "attempts_used": 3,
       "active_attempt": null,
-      "state": "in_progress",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No normalized or all-ref authored result. M0.39.r01 accepted; retained snapshot lacks replay/live and raw-frame proof.",
       "attempts": [
         {
@@ -8637,16 +8637,35 @@
           "completed_at": "2026-11-19T11:50:09.518300+00:00",
           "evidence": "specs/evidence/rust-m0r2-sse-live/capture-attempt1/result.json",
           "failure": "Stock CLI accepted create and rename but default persistence left no replay rows. Captured log.synced seq1 only; expected replay sequence0 did not arrive. Owned CLI reaped after force cleanup and root removed."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T11:52:26.850597+00:00",
+          "scope": "LV01–06 explicit public server-process persistent event profile using pinned Bun. Same authenticated native HTTP sequence, stock CLI attempt1 preserved.",
+          "completed_at": "2026-11-19T11:56:47.969509+00:00",
+          "evidence": "specs/evidence/rust-m0r2-sse-live/capture-attempt2/result.json",
+          "failure": "Bun server subprocess started under the explicit persistence profile. The one-line readiness parser rejected initial stdout before any HTTP. Actual initial raw line was not retained; child was killed and reaped, owned root removed."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-11-19T11:58:09.712719+00:00",
+          "scope": "Operation v1.2: separately reserved shared persistent-profile observation. Parse bounded multi-line readiness diagnostics and require matching exact JSON, while keeping unchanged HTTP and Unicode criteria.",
+          "completed_at": "2026-11-19T12:05:40.951108+00:00",
+          "evidence": "specs/rust-m0r2-sse-live-qualification.json"
         }
-      ]
+      ],
+      "accepted_attempt": 3,
+      "qualification": "specs/rust-m0r2-sse-live-qualification.json"
     },
     "M0.39.r03": {
       "budget_id": "M0.39.r03",
       "limit": 14,
-      "attempts_used": 1,
+      "attempts_used": 3,
       "active_attempt": null,
-      "state": "in_progress",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No normalized or all-ref authored result. M0.39.r01 accepted; retained snapshot lacks replay/live and raw-frame proof.",
       "attempts": [
         {
@@ -8657,9 +8676,49 @@
           "completed_at": "2026-11-19T11:50:09.518300+00:00",
           "evidence": "specs/evidence/rust-m0r2-sse-live/capture-attempt1/result.json",
           "failure": "Shared stock CLI run stopped before selected Unicode mutation. Retained only default sync-marker and volatile connected framing; no selected text claim."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T11:52:26.850597+00:00",
+          "scope": "UF01–06 exact raw Unicode framing on both distinct surfaces using the separately reserved native persistent-profile run. Preserve original attempt1 limits.",
+          "completed_at": "2026-11-19T11:56:47.969509+00:00",
+          "evidence": "specs/evidence/rust-m0r2-sse-live/capture-attempt2/result.json",
+          "failure": "Bun server subprocess started under the explicit persistence profile. The one-line readiness parser rejected initial stdout before any HTTP. Actual initial raw line was not retained; child was killed and reaped, owned root removed."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-11-19T11:58:09.712719+00:00",
+          "scope": "Operation v1.2: separately reserved shared persistent-profile observation. Parse bounded multi-line readiness diagnostics and require matching exact JSON, while keeping unchanged HTTP and Unicode criteria.",
+          "completed_at": "2026-11-19T12:05:40.951108+00:00",
+          "evidence": "specs/rust-m0r3-sse-framing-qualification.json"
         }
-      ]
+      ],
+      "accepted_attempt": 3,
+      "qualification": "specs/rust-m0r3-sse-framing-qualification.json"
+    },
+    "M0.40.r01": {
+      "budget_id": "M0.40.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "No normalized or all-ref result. Exact accepted HTTP source inventory reused. Prior embedded SDK echo does not establish socket authentication.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-11-19T11:55:37.709532+00:00",
+          "scope": "WH01–06 pinned legitimate authenticated local WebSocket handshakes for ordinary and persistent PTY plus declared HTTP RPC distinction.",
+          "completed_at": "2026-11-19T12:06:22.571473+00:00",
+          "evidence": "specs/rust-m0r1-ws-handshake-qualification.json"
+        }
+      ],
+      "accepted_attempt": 1,
+      "qualification": "specs/rust-m0r1-ws-handshake-qualification.json"
     }
   },
-  "updated_at": "2026-11-19T11:50:09.518300+00:00"
+  "updated_at": "2026-11-19T12:06:22.571473+00:00"
 }
