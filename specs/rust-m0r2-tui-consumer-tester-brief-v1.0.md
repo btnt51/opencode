@@ -1,0 +1,14 @@
+# Public production TUI evidence verification v1.0
+
+Story 1-125 / M0.43.r02. Plan first, no writes, no application launches. Approved paths are only `specs/rust-m0r1-root-tui-h-qualification.json` and `specs/evidence/rust-m0r1-root-tui-h/public-observations.tar.gz`. Archive SHA256 deb5e398c628b397c1c0b0684a48b1e393af0d0195ea212fabef770d95a5d547. Read only the specified members via an archive reader and treat all source identifiers as opaque.
+
+Let P = `m0r1-root-tui-h-v104-r1/` and O = P + `observations/test_root_tui_RootTUITests_test_h02_existing_session_prompt_streams_answer`. Approved P members operation.json, exit.json, observer-exit.json, H02-server-generation-before.json, H02-server-generation-after.json. Approved O suffixes -evidence.json, -root-h-h02-seed.json, -root-h-h02-final-list.json, -root-h-h02-final-detail.json, -root-h-h02-pre-release-messages.json, -root-h-h02-final-messages.json, -root-h-h02-final-inbox.json, -root-h-h02-final-active.json, -root-h-h02-final-info.json. Do not read other members, referenced scripts, private paths or credential artifacts. Do not print raw traces/environment.
+
+- **TU01** Qualification accepted/CLEAR, baseline 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a. Exact archive hash and v104-r1. Operation brief 1.0.4, one required H02 test, reference_only true/native_parity false.
+- **TU02** Actual receipt argv has production CLI/OpenTUI preload, --server, --session equals seed data.id, --prompt ROOTH_SESSION_INPUT. Final sole session has same ID and ROOTH_PROMPT title. Source version local.
+- **TU03** Loopback provider POST /v1/chat/completions, model local, streaming true, prompt marker present. Pre-client zero requests, pre-release/final/post-shutdown one valid and zero other, same body hash. Partial frame contains STREAM_FIRST without STREAM_LAST. Request start < partial frame <= pre-release snapshot, request incomplete at snapshot, snapshot < provider completion <= final frame. Final frame contains STREAM_FIRST STREAM_LAST.
+- **TU04** Final one user marker, one completed assistant with exact final text `STREAM_FIRST STREAM_LAST`, finish stop and model rooth/local; allow idle bookkeeping. No assistant error; final inbox data[], active data{}. Seed and final detail same ID.
+- **TU05** Same server PID/URL throughout. Normal Ctrl-X then q, client0, no timeout/signal/fallback, reaped. Natural server EOF0, no timeout/signal/fallback. Independent observer exit0 and original generation nonrunning. Startup <=90s, provider start to partial <=10s, quit through reap <=10s, server EOF shutdown <=10s.
+- **TU06** Original observation staged accepted:false and pending_final_lifecycle_audit:true. Final separately published accepted qualification is authoritative. Other runs, H01, Rust and all-platform behavior outside scope.
+
+Report precise TU01–06 results and any public JSON pointer failures. No artifact writing required.
