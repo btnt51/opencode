@@ -9348,7 +9348,36 @@
           "evidence": "specs/rust-m0r1-rollback-seed-qualification.json"
         }
       ]
+    },
+    "M0.44.r02": {
+      "budget_id": "M0.44.r02",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Accepted r01 establishes commit before wake. Pinned projector/existing tests prove structure and generic transaction rollback; exact delivery rollback/success pair unobserved.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T14:01:17.396905+00:00",
+          "scope": "DD01–06 real Core native transaction with owned SQLite targeted insertion abort for each user and synthetic item, unchanged rollback snapshot then committed delivery.",
+          "completed_at": "2026-11-19T14:08:44.121964+00:00",
+          "evidence": "specs/evidence/rust-m0r2-durable-delivery/runtime-attempt1/result.json",
+          "failure": "Both real Original fault/retry cases returned; rollback snapshots equal, both promoted once. Checker compared event/public created to wrong SQLite message column created instead of documented time_created. Exit0, two actual scope markers and root absence retained; full independent assertion result unsuccessful."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-19T14:08:44.121964+00:00",
+          "scope": "DD01–06 correct SQLite message timestamp column in public checker and repeat exact two-case native scenario.",
+          "finished_at": "2026-11-19T14:14:18.443384+00:00",
+          "outcome": "Native user and synthetic insertion failure preserved complete committed state; each clean retry advanced exactly one visible message and event. Canonical 35/35 and review CLEAR with recorded provenance notes.",
+          "evidence": "specs/rust-m0r2-durable-delivery-qualification.json"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-19T14:11:27.098491+00:00"
+  "updated_at": "2026-11-19T14:14:18.443384+00:00"
 }

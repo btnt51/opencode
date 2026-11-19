@@ -1,0 +1,60 @@
+{
+  "task": "M0.44.r02",
+  "story": "1-131",
+  "status": "accepted",
+  "attempt": 2,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.44.r01"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r2-durable-delivery/candidate-attempt2.json",
+      "sha256": "2da9b89ab48ad03885306f1da06f0bf7b3c5072bc707d6ea9d2ed54e5825290d",
+      "bytes": 3317
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-durable-delivery/runtime-attempt2/result.json",
+      "sha256": "beae8a759ced47a9cfa22f0147fb1c0f52348478e279d79f7fad744828be9ae5",
+      "bytes": 21384
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-durable-delivery/runtime-attempt2/launch-exit.json",
+      "sha256": "b738a459078f4de03b232ae6ba024bd4577b6211543ad9696ba0534097b4c68f",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-durable-delivery/runtime-attempt2/scope-verified.json",
+      "sha256": "2fc85579b320237746f997eee6f67c5e94febda0458d8bf3f0ba32127a298b37",
+      "bytes": 66
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-durable-delivery/canonical-check-attempt2.json",
+      "sha256": "7976baf63a32a56b138adfc8b529aa83f3786acc1a1a913cff75936a30a3ccdc",
+      "bytes": 222
+    }
+  ],
+  "cases": [
+    "user",
+    "synthetic"
+  ],
+  "result": "Each insert fault leaves the full committed inbox/message/event/watermark snapshot identical. Each subsequent successful promotion consumes one row and produces one visible message and one next durable event atomically.",
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "DD01",
+      "DD02",
+      "DD03",
+      "DD04",
+      "DD05",
+      "DD06"
+    ],
+    "candidateBindings": 14,
+    "provenanceNotes": [
+      "The runner launched from the owned root instead of the workspace stated in the tester brief. Both Session Location values used the owned workspace. The explicit database and configuration paths remained inside the owned root.",
+      "The executed binding carries an unused publicTestHelper field for the SSE helper. The verifier ran standalone and imported neither that helper nor the durable-admission reference approved by the tester brief. The receipt and binding are retained unmodified."
+    ]
+  },
+  "parent_accepted": false,
+  "epic_complete": false
+}
