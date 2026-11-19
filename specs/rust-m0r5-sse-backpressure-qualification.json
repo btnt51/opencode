@@ -1,0 +1,41 @@
+{
+  "task": "M0.39.r05",
+  "story": "1-113",
+  "status": "accepted",
+  "accepted_attempt": 1,
+  "accepted_at": "2026-11-19T13:25:24.522898+00:00",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependencies": [
+    "M0.39.r04"
+  ],
+  "candidate": {
+    "path": "specs/evidence/rust-m0r5-sse-backpressure/candidate.json",
+    "sha256": "bf9be5a376b14910c04a9812f3911b870f75af7355f6cb7e37842349a848579a",
+    "bytes": 4206
+  },
+  "verification": {
+    "path": "specs/evidence/rust-m0r5-sse-backpressure/runtime-attempt1/result.json",
+    "sha256": "43ab0c90ab1ba60039373ee7a7c0d172f94aeb9bfec4d20713441ae0e0a31a47",
+    "bytes": 250417
+  },
+  "canonical": {
+    "path": "specs/evidence/rust-m0r5-sse-backpressure/canonical-check-attempt1.json",
+    "sha256": "e260242d26d7bfc54a7d6aa131bb9277fcd8783b9079d2dbaa411df78d1201e6",
+    "bytes": 222
+  },
+  "observations": {
+    "fastCount": 6144,
+    "slowMatchingPrefix": 4480,
+    "slowTerminal": "eof",
+    "slowDrainBytes": 74036480,
+    "thirdSocketClosed": true,
+    "freshMatchesFastHealthy": true,
+    "selectedWireFrames": 7,
+    "batchBarrierAssertions": 48,
+    "liveStreamHash": "93ff9f4821efd5a9dcdd8338c695cbac6b3cd30dab9ea0dcba194e615e5265f0"
+  },
+  "review": "CLEAR BP01–BP06; independently verified 32 bindings including runtime dependencies.",
+  "scope": "Configured native public volatile SSE, one bounded staged receiver-pressure run with explicit client cancellation and healthy fresh attachment. Durable reconnect linked to M0.39.r04; no durable pressure or wire error type claim.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
