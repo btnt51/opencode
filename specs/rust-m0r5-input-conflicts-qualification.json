@@ -1,0 +1,71 @@
+{
+  "task": "M0.44.r05",
+  "story": "1-136",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.44.r04"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r5-input-conflicts/candidate-attempt1.json",
+      "sha256": "12fd03c8537e22b0ef3a6c9b19fc2cf6aaabca3848304c41b5673b94be4b3cbe",
+      "bytes": 3187
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-input-conflicts/runtime-attempt1/result.json",
+      "sha256": "9732403ea46cccb098e7644437a6dc504bc697305e3290f89a860b1da9c07686",
+      "bytes": 6382
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-input-conflicts/runtime-attempt1/launch-exit.json",
+      "sha256": "7cb3b725366146ddee04118435e8e4b19d75873935772e514b3daff991912aa7",
+      "bytes": 323
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-input-conflicts/canonical-check-attempt1.json",
+      "sha256": "201f840e41d04e643ae5e8010412b4da6c3f303d8adf38c289ad6da9a64d9f2a",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "IC-CROSS-SESSION",
+        "name": "rejects reuse of one globally unique message ID across sessions",
+        "status": "pass"
+      },
+      {
+        "id": "IC-VISIBLE-TYPE",
+        "name": "rejects a prompt ID already used by visible Session history",
+        "status": "pass"
+      },
+      {
+        "id": "IC-OWNED",
+        "name": "keeps the first admission across handles, including delivered retries and identity conflicts",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 3,
+      "failed": 0
+    },
+    "providerMode": "no-model-execution"
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "IC01",
+      "IC02",
+      "IC03",
+      "IC04",
+      "IC05",
+      "IC06"
+    ],
+    "verifiedBindings": 31
+  },
+  "scope": "Source-derived full Session/type rule plus three unchanged selected test executions with observed pending and delivered conflict branches and stable public Core tags. Unobserved Cartesian combinations, event-count immutability and restart are outside this evidence.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

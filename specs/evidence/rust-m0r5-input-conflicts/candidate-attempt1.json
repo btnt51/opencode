@@ -1,0 +1,87 @@
+{
+  "task": "M0.44.r05",
+  "story": "1-136",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.44.r04"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r5-input-conflicts/runtime-binding-attempt1.json",
+      "sha256": "c96e8a4e6639e08b54bd2b5b5aa947b3de09a97ee48b0d172aff037c0cbb28b6",
+      "bytes": 5120
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-input-conflicts/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-input-conflicts/runtime-attempt1/dispatch.json",
+      "sha256": "aa9c422b12679e8ef8788e3d242ee20bdbdcb49162076bffe4d249301d312475",
+      "bytes": 765
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-input-conflicts/runtime-attempt1/launch-exit.json",
+      "sha256": "7cb3b725366146ddee04118435e8e4b19d75873935772e514b3daff991912aa7",
+      "bytes": 323
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-input-conflicts/runtime-attempt1/launch-intent.json",
+      "sha256": "7b87de46c0f6d3ff1b406c336e9aa5abafe94e52f9cfa7a52db91c6e5261f9b7",
+      "bytes": 1046
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-input-conflicts/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "243d66e5f080540a53869076faaf291ae36765e3ff9c36e0dacbe90aed9af1d0",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-input-conflicts/runtime-attempt1/namespace.json",
+      "sha256": "2f242f6a9b7b751a8461ec3419487be7a65b8125f09c11e1804098e1b7d6fa54",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-input-conflicts/runtime-attempt1/result.json",
+      "sha256": "9732403ea46cccb098e7644437a6dc504bc697305e3290f89a860b1da9c07686",
+      "bytes": 6382
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-input-conflicts/canonical-check-attempt1.json",
+      "sha256": "201f840e41d04e643ae5e8010412b4da6c3f303d8adf38c289ad6da9a64d9f2a",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "IC-CROSS-SESSION",
+        "name": "rejects reuse of one globally unique message ID across sessions",
+        "status": "pass"
+      },
+      {
+        "id": "IC-VISIBLE-TYPE",
+        "name": "rejects a prompt ID already used by visible Session history",
+        "status": "pass"
+      },
+      {
+        "id": "IC-OWNED",
+        "name": "keeps the first admission across handles, including delivered retries and identity conflicts",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 3,
+      "failed": 0
+    },
+    "providerMode": "no-model-execution"
+  },
+  "scope": "Source-derived full Session/type rule plus three unchanged selected test executions with observed pending and delivered conflict branches and stable public Core tags. Unobserved Cartesian combinations, event-count immutability and restart are outside this evidence."
+}
