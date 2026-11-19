@@ -1,0 +1,147 @@
+{
+  "task": "M0.43.r03",
+  "story": "1-126",
+  "status": "accepted",
+  "attempt": 5,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.38.r01",
+    "M0.38.r02",
+    "M0.38.r03",
+    "M0.38.r04",
+    "M0.39.r01",
+    "M0.39.r02",
+    "M0.39.r03",
+    "M0.39.r04",
+    "M0.39.r05",
+    "M0.39.r06",
+    "M0.40.r01",
+    "M0.40.r02",
+    "M0.40.r03",
+    "M0.40.r04",
+    "M0.40.r05"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r3-desktop-consumer/candidate-attempt5.json",
+      "sha256": "670dc730faabc54ac560f463695d2f37b0302d1fcb7c7acabcf97cf1ef4730ff",
+      "bytes": 3797
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-desktop-consumer/build-receipt-attempt1.json",
+      "bytes": 282819,
+      "sha256": "09e76e0dd8f8d4bfc3e13642fd17b5f2f4850fbd7aeebc3e0c71c77bab66c3b2"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-desktop-consumer/runtime-binding-attempt5.json",
+      "bytes": 484025,
+      "sha256": "7ce7fd2022a58f1854cd3251e3d4341cafaa7da06c4b04ded97869f546a123c4"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-desktop-consumer/runtime-attempt5/result.json",
+      "bytes": 116570,
+      "sha256": "05000deb124d9422e76ef3b8fcc4554b39fe53b0405fc74d4ef27f91a97456a3"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-desktop-consumer/runtime-attempt5/launch-exit.json",
+      "bytes": 324,
+      "sha256": "f7a0e3d4786322002033742e97cce09be860271970f58251014c25a35c4d9a9f"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-desktop-consumer/runtime-attempt5/dispatch.json",
+      "bytes": 792,
+      "sha256": "38c43dd2b81a62fd67a3c280399bea4792237fd11af836d57e243add4633e069"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-desktop-consumer/runtime-attempt5/namespace.json",
+      "bytes": 2854,
+      "sha256": "1b5c2d5d0d86423c27c5322b0a0fbb1fd13b098e81922c77fbacaab61226508c"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-desktop-consumer/canonical-check-attempt5.json",
+      "bytes": 222,
+      "sha256": "529c5c479122181ef7630256c9c2dcdd03c5edffa3b6bf1dd41707926e9c80d7"
+    }
+  ],
+  "observed": {
+    "runtime": {
+      "profile": "desktop-original-electron",
+      "appVersion": "2.0.16",
+      "electronVersion": "44.4.3",
+      "nodeVersion": "v22.23.5",
+      "playwrightVersion": "1.59.1",
+      "electronViteVersion": "6.0.0-beta.1",
+      "buildFilesCopied": 1618
+    },
+    "desktop": {
+      "version": "2.0.16",
+      "pid": 26,
+      "exitCode": 0,
+      "reaped": true
+    },
+    "seed": {
+      "status": 200,
+      "id": "ses_desktop_consumer",
+      "title": "DESKTOP_CONSUMER_SEEDED"
+    },
+    "consumer": {
+      "request": {
+        "method": "GET",
+        "path": "/api/session",
+        "status": 200,
+        "authorizationPresent": true,
+        "id": "ses_desktop_consumer",
+        "title": "DESKTOP_CONSUMER_SEEDED"
+      },
+      "titleVisible": true
+    },
+    "screenshotSHA256": "cbeb96df2a65fd9538a7a81cf5b7cd408a5f28afc15bd3233ccbebeccb461c0d",
+    "backend": {
+      "serverPid": 147,
+      "publicStop": {
+        "stopped": true,
+        "baseUrl": "http://127.0.0.1:33255",
+        "serverPid": 147,
+        "registrationRemoved": true
+      },
+      "registrationRemoved": true,
+      "processAbsent": true,
+      "processReaped": true,
+      "listenerRefused": true
+    },
+    "display": {
+      "xvfb": {
+        "pid": 10,
+        "exitCode": 0,
+        "reaped": true
+      },
+      "isolated": true,
+      "socketClosed": true
+    },
+    "nodeAdapter": {
+      "pid": 11,
+      "exitCode": 0,
+      "reaped": true,
+      "elapsedSeconds": 21.134344758000225,
+      "timedOut": false,
+      "stdoutSHA256": "f88e7213236ce116f4bb4514b3e663c4345208c3b7f88175215d5a6c395920b0",
+      "stderrSHA256": "e3d46b8369df033f18d18b9faa9f2427f44fc5adb2bd9c0124f23386b3202e89"
+    },
+    "lifecycleNote": "Actual Electron process exited naturally with code 0. The Node observation adapter flushes the final receipt and exits explicitly only after verifying this. The report failedStage key on the passing run contains the final progress marker closed."
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "DL01",
+      "DL02",
+      "DL03",
+      "DL04",
+      "DL05",
+      "DL06"
+    ],
+    "verifiedBindings": 1658
+  },
+  "scope": "Actual pinned stock Linux ARM64 development Desktop build, Electron consumer reads one authentic Session and renders the title, then native Electron, owned managed backend and Xvfb close.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

@@ -10314,7 +10314,107 @@
           "evidence": "specs/evidence/rust-m0r2-legacy-plugin-behavior/partial-checkpoint-attempt2.json"
         }
       ]
+    },
+    "M0.43.r03": {
+      "budget_id": "M0.43.r03",
+      "limit": 14,
+      "attempts_used": 5,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Reconciled historical M0H source and accepted live SDK and TUI observations. No matching accepted Desktop Electron runtime or recorded attempt for this exact consumer outcome.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T16:06:29.753048+00:00",
+          "scope": "DL01–DL06 isolated pinned desktop development build, its managed backend and real renderer Session read, visible title and separately observed lifecycle shutdown.",
+          "reason": "setup_failed",
+          "check_result": "FAIL",
+          "finished_at": "2026-11-19T16:24:26.579274+00:00",
+          "outcome": "Stock pinned Desktop build passed. Scenario stopped at isolated Xauthority/display setup before any Electron launch; owned root cleaned. Runner stdin used a record without the xauth add command.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r3-desktop-consumer/runtime-attempt1/result.json",
+              "sha256": "0fb49cda7e84af9084bd6d183e415b9be7610bfacd69aa042a5d2d2ab3b8c3dc"
+            },
+            {
+              "path": "specs/evidence/rust-m0r3-desktop-consumer/runtime-attempt1/launch-exit.json",
+              "sha256": "93b5ced795d6aae2d151fb0d3974dcf2a481b5a370f6a92740c9da683e840fe2"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T16:24:26.579274+00:00",
+          "scope": "Correct Xauthority command before real launch. Reuse exact previously built output with bound complete tree and preserved toolchain.",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "finished_at": "2026-11-19T16:34:45.561552+00:00",
+          "outcome": "Xvfb and the Desktop-owned Original backend started. Public stop removed registration, child reaped, display cleaned. Adapter exceeded owned runtime bound and did not retain public request/render outcome.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r3-desktop-consumer/runtime-attempt2/result.json",
+              "sha256": "8c37d6e9c9383a39b197968642fd0bdaf4d4af679b3c2397f45d989554c31680"
+            },
+            {
+              "path": "specs/evidence/rust-m0r3-desktop-consumer/runtime-attempt2/launch-exit.json",
+              "sha256": "b32bb2e7e5f9099761afdef61104533a86c5a53f0910180c3ac6b4c460064198"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T16:36:32.268607+00:00",
+          "scope": "Analyst confirmed Playwright ElectronApplication.evaluate receives Electron module; call electron.app APIs, preserve sanitized progress and deadline cleanup, keep actual run/required managed API and rendering.",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "finished_at": "2026-11-19T16:48:05.472482+00:00",
+          "outcome": "Adapter reached public closed stage after actual Electron exit, but its own Node process remained pending until bounded kill and full result validation did not complete. Both owned backend and Xvfb reaped. Preserve observation without acceptance.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r3-desktop-consumer/runtime-attempt3/result.json",
+              "sha256": "fc25407e4e92e8d78d1cdf80cf6b4acaa028243dfa1947c2e19665a1a5a0058a"
+            },
+            {
+              "path": "specs/evidence/rust-m0r3-desktop-consumer/runtime-attempt3/launch-exit.json",
+              "sha256": "49e0ff0c390990ea8dfce861aa9490d335d8145dbf3ee076ad77fba7556b5ce4"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T16:48:05.472482+00:00",
+          "scope": "Use Playwright documented app.close on successful flow to close its own debug connection, then require actual Electron child exit0 and verify complete sanctioned result/cleanup.",
+          "reason": "checks_failed",
+          "check_result": "FAIL",
+          "finished_at": "2026-11-19T16:54:21.932948+00:00",
+          "outcome": "Playwright close adapter hung at graceful-quit. Actual managed backend and Xvfb were reaped and owned root removed. Analyst rechecked keeping natural app quit and a separately explicit adapter completion.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r3-desktop-consumer/runtime-attempt4/result.json",
+              "sha256": "eac59bb3ec2094aa9d0c2b9cbb7d2b3559ce54da580d4df3f51f535733eaf512"
+            },
+            {
+              "path": "specs/evidence/rust-m0r3-desktop-consumer/runtime-attempt4/launch-exit.json",
+              "sha256": "b71cad687ddf6c8e47828469f8bafeaeb5101758ed5b187499da2e38b9f249f7"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "status": "accepted",
+          "started_at": "2026-11-19T16:54:21.932948+00:00",
+          "scope": "Restore proven direct public app.quit; observe actual Electron child exit0 then flush result and exit the evidence-only Node adapter explicitly. Independently verify native/dependent reaps.",
+          "finished_at": "2026-11-19T17:02:00.818250+00:00",
+          "outcome": "Real stock Electron development consumer read and rendered the exact Session from its own native backend. Electron natural exit0, Node adapter completed separately, public stop and listener/process/display/root cleanup. Independent CLEAR; 1618 bound stock build outputs and canonical35/35.",
+          "evidence": "specs/rust-m0r3-desktop-consumer-qualification.json"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-19T16:58:03.013672+00:00"
+  "updated_at": "2026-11-19T17:02:00.818250+00:00"
 }
