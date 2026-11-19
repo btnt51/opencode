@@ -1,0 +1,42 @@
+{
+  "task": "M0.51.r01",
+  "story": "1-054",
+  "status": "accepted",
+  "accepted_attempt": 2,
+  "accepted_at": "2026-11-19T13:09:10.387758+00:00",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependencies": [
+    "M0.49.r01",
+    "M0.49.r02",
+    "M0.49.r03",
+    "M0.49.r04"
+  ],
+  "candidate": {
+    "path": "specs/evidence/rust-m0r1-wal-backup/candidate.json",
+    "sha256": "69bd84528f56f8986a7ba22562692c984ad15201a098671d9259cda2915074bc",
+    "bytes": 6409
+  },
+  "verification": {
+    "path": "specs/evidence/rust-m0r1-wal-backup/runtime-attempt2/result.json",
+    "sha256": "d36670e627d0ccf625d819202e208822ee526f591dc3caf76b97f052b3e94c5e",
+    "bytes": 5189
+  },
+  "canonical": {
+    "path": "specs/evidence/rust-m0r1-wal-backup/canonical-check-attempt2.json",
+    "sha256": "90e79d11cfc0949fe4509cff4a59267acdcfbe9d39dad6900a6bae3c4827f91b",
+    "bytes": 222
+  },
+  "backup": {
+    "gzip": {
+      "path": "specs/evidence/rust-m0r1-wal-backup/source-backup.db.gz",
+      "sha256": "c19957aa95a36792769e87874cd241adec5943988edde44c591efa9bdb4094fb",
+      "bytes": 8366
+    },
+    "rawBytes": 315392,
+    "rawSHA256": "92227a2b3487ec9898cac745d775435d600e805ee02488ca76af8382810822e7"
+  },
+  "review": "CLEAR WB01–WB06; all 28 linked files and runtime checks independently verified.",
+  "scope": "One source master derivative on the pinned native host. Genuine new Session API write in WAL after synchronizing its initial state. Source scope closed and writer reaped before Online Backup. Exact negative-control title earlier, backed-up title later, original seeded row retained. No general corpus migration equivalence or full integrity qualification.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

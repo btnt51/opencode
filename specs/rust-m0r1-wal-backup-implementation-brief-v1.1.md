@@ -1,0 +1,7 @@
+# M0.51.r01 WAL-consistent source backup v1.1
+
+WB01–06 retain selected immutable master, owned native host, exact source/destination boundaries, no application code changes, and restore artifact. Reuse M0.49.r04. Attempt1 reached authenticated GET of ses_sf_v2 but PATCH returned HTTP500. The cause remains unproved. The revised sentinel enters the normal application admission path. The original seeded session row is a separate preservation sentinel.
+
+After readiness POST an owned session with bound initial title, retain the new ID, then GET. Run a TRUNCATE checkpoint and close the short admin connection without manually changing either title. Open a real normal read-only transaction. PATCH the created session to the bound final title and GET, while the read transaction sees initial. Verify positive WAL around shutdown and backup, actual EOF/process scope/reaping/refusal before invoking SQLite backup, continued older read, final title in backup, and initial title in immutable main-only copy. Validate original seed row unchanged in owned source and backup. Leave full integrity and dataset checks to r02/r03. Keep current safe failure and lifecycle behavior. For unexpected HTTP responses retain status/length/hash and sanitized category only, plus completed positive observations.
+
+Public specifics are frozen in the v1.1 tester contract and runtime-binding-attempt2. SQLite documents WAL/read snapshots at https://www.sqlite.org/wal.html and Python documents online backup at https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup.

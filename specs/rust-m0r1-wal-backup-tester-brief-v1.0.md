@@ -1,0 +1,11 @@
+# Public WAL-consistent source backup check v1.0
+
+WB01–06. Return the plan first. Own only rust/e2e/tests/wal-backup/. The coordinator launches the bound persistent 2.0.16 host in a closed loopback namespace. The public test helper paths in the dispatch are allowed. No application source inspection. Bind the supplied master digest/length, make a separate owned copy at data/opencode.db, and verify the source master remains unchanged.
+
+WB02. After readiness use a short SQLite admin connection on the copy. Prepare `session_v2.title` for `id = ses_sf_v2` to the bound initial title, commit, run `PRAGMA wal_checkpoint(TRUNCATE)` successfully and close the connection. Hold a `mode=ro` read transaction with a real SELECT of that row. Require GET /api/session/ses_sf_v2 200 with data.id and data.title matching the initial value.
+
+WB03. Authenticated PATCH /api/session/ses_sf_v2 with {"title":<bound final title>} yields 204. GET 200 has data.id and data.title with the final value. The older read transaction still yields the initial value. Observe actual main/WAL length and SHA-256, with WAL present and nonempty.
+
+WB04. Close writer stdin for EOF, verify exit 0, wait/reap, ECONNREFUSED and the bound host scope pair. Record time before backup starts. Keep the older read transaction open through backup. From a new mode=ro connection on the source copy (normal WAL-aware read, no immutable flag), use sqlite3.Connection.backup into a new distinct owned database. Reopen destination and require quick_check = ok and its exact final row. Use an isolated byte copy of main only as the negative control and read it immutable, expecting the initial row. Source main/WAL digests remain stable from post-stop to backup complete.
+
+WB05–06. Close connections. Retain only the successfully verified standalone backup file at the explicitly bound writable ignored absolute destination. Require destination did not already exist; report its hash, length, versions, sidecar absence, source and destination identity, and exact observation timestamps. Coordinator checks root disposal and artifact digest. Write sanitized result.json at the owned root and return nonzero on failure. Never modify the source master or execute anything outside the approved runner scope.

@@ -9045,7 +9045,35 @@
           "evidence": "specs/rust-m0r5-form-durability-qualification.json"
         }
       ]
+    },
+    "M0.51.r01": {
+      "budget_id": "M0.51.r01",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "M0.49.r04 qualified 117 immutable source masters. No prior normalized WAL-consistent backup of the selected master.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T12:51:36.768358+00:00",
+          "scope": "WB01–06 exact modern source on same native pinned host, qualifying real WAL-only title, actual writer shutdown, SQLite Online Backup and main-only negative control.",
+          "completed_at": "2026-11-19T13:01:37.129375+00:00",
+          "evidence": "specs/evidence/rust-m0r1-wal-backup/runtime-attempt1/result.json",
+          "failure": "Pinned host started with owned source copy and initial public title read passed. PATCH to the seed-only ses_sf_v2 returned HTTP500 before WAL backup. Forced reap and owned root removed. No successful writer scope or backup in this attempt."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-19T13:03:08.386259+00:00",
+          "scope": "WB01–06 v1.1: create a real session sentinel in selected owned source copy, checkpoint then hold read-only snapshot, actual app mutation/stop and WAL-aware backup while verifying original seeded row.",
+          "completed_at": "2026-11-19T13:09:10.387758+00:00",
+          "evidence": "specs/rust-m0r1-wal-backup-qualification.json"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-19T13:03:45.798044+00:00"
+  "updated_at": "2026-11-19T13:09:10.387758+00:00"
 }

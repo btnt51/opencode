@@ -1,0 +1,9 @@
+# M0.51.r01 WAL-consistent source backup v1.0
+
+WB01. Reuse source qualification M0.49.r04. Bind the immutable master current:20260923013825_project_time_active and unchanged master digest. The question unresolved by source is whether an actual shutdown of the pinned native writer followed by a backup retains a committed update present only in WAL. Scope is one modern fixture on the bound native Bun host. No application edits.
+
+WB02–03. Use an owned physical copy and bound persistent server. Establish the initial title on that copy using a short SQLite admin connection, TRUNCATE-checkpoint successfully and close the admin connection. Start an older read-only snapshot on the same database. Require public HTTP PATCH 204 and GET 200 with exact final title; the older snapshot still reads the initial title. Obtain main/WAL identities and prove a positive retained WAL.
+
+WB04–05. Close writer stdin and confirm both scope markers, normal exit, reaping and listener refusal before copying. Keep the older reader open. Use a separate normal read-only connection and Python SQLite Online Backup into a fresh separate owned destination. Verify the backup with quick_check and a fresh read of the exact final title. The main-file-only diagnostic kept separately reads the initial title. Observe main/WAL hashes around the backup and close all connections. Preserve the validated synthetic artifact in the bound ignored directory for downstream integrity and comparison checks.
+
+WB06. Record timestamps, hashes, the exact title observations, root disposal and the retained artifact. Verify all references before acceptance. Initial administrative writes are to the owned derivative only. SQLite documents retained WAL and read snapshots at https://www.sqlite.org/wal.html. Python documents the backup interface at https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup.

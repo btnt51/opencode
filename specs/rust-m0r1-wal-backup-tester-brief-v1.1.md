@@ -1,0 +1,9 @@
+# Public WAL-consistent source backup check v1.1
+
+WB01–06 retain v1.0 owned copy, opaque master hashing, SQLite and native host setup, scope markers and shutdown, backup/negative control, bounds and retained artifact. Own only rust/e2e/tests/wal-backup/. Use runtime-binding-attempt2.json.
+
+After readiness POST /api/session with {"location":{"directory":<owned workspace>},"title":"WB initial"}. Require 200, nonempty data.id, exact data.title. Capture returned ID and use it for every title sentinel operation. GET /api/session/<created-id> 200, same ID/title. The SQLite admin connection runs PRAGMA wal_checkpoint(TRUNCATE), require (0,0,0), and closes. Do not perform SQL UPDATE. Then start normal mode=ro transaction and SELECT id,title FROM session_v2 WHERE id = ? for the created ID. Require initial row and unchanged binding.seededSession row for ses_sf_v2. Its expected bound title is "Synthetic session's title".
+
+PATCH /api/session/<created-id> {"title":"WB committed"} 204 with empty body; GET200 returns matching created ID/new title while older SQLite snapshot still reads initial title. Verify original seeded row unchanged in source and reopened backup. Main/WAL hash and size, actual EOF and both ordered host markers, exit/reap/refusal and backup timestamp ordering remain required. The main-only immutable copy returns the created row initial title. Normal read-only SQLite backup returns exact final title and quick_check ok, then retain the standalone approved artifact, no sidecars, stable master digest.
+
+Record each actual public operation and observed rows. On unexpected response record status, byte length/hash and safe field/category only. Preserve partial completed observations through failure. No raw diagnostic or credentials in public result. Coordinator runs the native test and independently verifies digest/cleanup.
