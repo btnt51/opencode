@@ -1,0 +1,196 @@
+{
+  "task": "M0.39.r06",
+  "story": "1-120",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "qualifications": [
+    {
+      "path": "specs/rust-m0r1-sse-cursor-qualification.json",
+      "sha256": "e06c76b090ab703cf1c178d63bafa3be4d550235cea79cdb9a63c0117fe55874",
+      "bytes": 2129
+    },
+    {
+      "path": "specs/rust-m0r2-sse-live-qualification.json",
+      "sha256": "916780d7424d09080c77fe28b420865094b2ee1a926656256efb3caffd5219ef",
+      "bytes": 2557
+    },
+    {
+      "path": "specs/rust-m0r3-sse-framing-qualification.json",
+      "sha256": "edadcd504c1c07e18ca0a5c064de22c7e834a8a2ed7a3cca502769db4fe9cf6a",
+      "bytes": 2711
+    },
+    {
+      "path": "specs/rust-m0r4-sse-reconnect-qualification.json",
+      "sha256": "be4cf83bf79372cad5fb47a500c4351e9964d49d508753a96c77aa644603927a",
+      "bytes": 1555
+    },
+    {
+      "path": "specs/rust-m0r5-sse-backpressure-qualification.json",
+      "sha256": "8b775b39e164eb3f4fefcb29ce362133c69670a1ad36727d94c2a7d15557aced",
+      "bytes": 1619
+    }
+  ],
+  "wireArchives": [
+    {
+      "path": "specs/evidence/rust-m0r2-sse-live/capture-attempt3/frame-bytes.json",
+      "sha256": "6eec50180ae683a3083c32c602616d0aa189b92000dc0f426e6bf5211840acc6"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-sse-reconnect/runtime-attempt1/frame-bytes.json",
+      "sha256": "b21ca873731399335f3b7a29215e76ae6a2699331e06113772a25461a6ea3938"
+    }
+  ],
+  "sourceAnchors": [
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/handlers/event.ts",
+      "sha256": "539b073446be0c6bda3b6f4311cc65e54a1e30ac733cb5428c341adaff3b92f5",
+      "bytes": 1381
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/event-feed.ts",
+      "sha256": "8867fb8ca3b1d7d667038ac1210a69a33b2cc264be0782d3e735e9bbf6eba568",
+      "bytes": 3184
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/handlers/session.ts",
+      "sha256": "68d8bea3ad62a25c5bfe322dac925fa9963261f84a201433bb77a91620b0faff",
+      "bytes": 26994
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/client/src/promise/generated/client.ts",
+      "sha256": "728ce2636cf0a64f2dd24167dc94a934c43266f4181b832a63f811e7da156987",
+      "bytes": 78233
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/client/src/shared-events.ts",
+      "sha256": "f7b3172c3430fd8b04b4dea9daf49c66ad1b03b9f911dabae1745619198428ad",
+      "bytes": 5175
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/client/src/solid/connection.ts",
+      "sha256": "3b93c8ba83bd7b77bfb6901fa27d062f90e65007a8db0694731c0eab21c19d32",
+      "bytes": 10299
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/process.ts",
+      "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+      "bytes": 9483
+    }
+  ],
+  "scope": [
+    "Durable aggregate sequence and watermark on session log",
+    "Volatile application delivery and explicit client replacement at captured boundary",
+    "No hidden subscription retry within the exact hash-bound exercised direct HTTP scenarios; per-case call-site proof is distinct from any server-side accept counter"
+  ],
+  "observed": {
+    "cursorReplay": [
+      3,
+      4,
+      "synced4"
+    ],
+    "exclusiveAfter3": [
+      4,
+      "synced4"
+    ],
+    "live": [
+      0,
+      1,
+      "synced1",
+      2,
+      3
+    ],
+    "liveSharedApplicationID": "evt_1f3af38e0001WQ25sNwzPU9oX9",
+    "reconnectInitial": [
+      1,
+      "synced1"
+    ],
+    "reconnectReplacement": [
+      2,
+      "synced2",
+      3
+    ],
+    "reconnectSharedApplicationID": "evt_1f3badebb001zr5Zmp1UgJJZIH",
+    "replacementVolatileConnectedID": "evt_1f3badeab001M5FwSb6sh57ynF",
+    "replacementVolatileExcludedDisconnectedSeq2": true,
+    "pressureFast": 6144,
+    "pressureSlowPrefix": 4480,
+    "pressureSlowTermination": "eof",
+    "pressureFreshHealthyMatchesFast": true,
+    "pressureThirdClosed": true
+  },
+  "controlFlow": [
+    {
+      "scenario": "live",
+      "classification": "K executed control-flow tied to N receipts",
+      "count": 2,
+      "siteLines": [
+        366,
+        375
+      ],
+      "runner": {
+        "path": "rust/e2e/tests/sse-live/run_scenario.py",
+        "sha256": "3e13b4fc85449412bea95270cb6393e0a55d8951fa853f02bd4af1fb76cb8187",
+        "bytes": 26380
+      },
+      "dispatch": {
+        "path": "specs/evidence/rust-m0r2-sse-live/capture-attempt3/dispatch.json",
+        "sha256": "c192ffc7209952e89ebc542ec9608e6bd3704642dc2eda3e99fff9a3b0f14f6e",
+        "bytes": 1048
+      }
+    },
+    {
+      "scenario": "reconnect",
+      "classification": "K executed control-flow tied to N receipts",
+      "count": 4,
+      "siteLines": [
+        134,
+        136,
+        181,
+        183
+      ],
+      "runner": {
+        "path": "rust/e2e/tests/sse-reconnect/run_scenario.py",
+        "sha256": "b3ae840831bc6122c2a75dab7ffec4e0d066081476095ae73f5765efdd79fbc6",
+        "bytes": 18880
+      },
+      "dispatch": {
+        "path": "specs/evidence/rust-m0r4-sse-reconnect/runtime-attempt1/dispatch.json",
+        "sha256": "72ec3d0ba6590bf2ec3ede8bc3d6c5c1bb899f1317e69b7a9bd13b9c310900ee",
+        "bytes": 1058
+      }
+    },
+    {
+      "scenario": "backpressure",
+      "classification": "K executed control-flow tied to N receipts",
+      "count": 4,
+      "siteLines": [
+        280,
+        282,
+        284,
+        453
+      ],
+      "runner": {
+        "path": "rust/e2e/tests/sse-backpressure/run_scenario.py",
+        "sha256": "0d02ca7f41923a6f066b07faaf3d01a80e8928a1746a1c008a9088edd120f190",
+        "bytes": 26761
+      },
+      "dispatch": {
+        "path": "specs/evidence/rust-m0r5-sse-backpressure/runtime-attempt1/dispatch.json",
+        "sha256": "05b7a4d44c472f5639f658d61b80190ee597d8db050d234a1772e3cdc044dd05",
+        "bytes": 1064
+      }
+    }
+  ],
+  "sourceContract": {
+    "generatedPromiseIterator": "One execute(fetch) before body reader loop; EOF or transport error terminates iteration",
+    "sharedEvents": "Consumes one current connection; completion aborts/stops and finishes subscriber receipts",
+    "solid": "Explicit application-level reconnect loop and state/attempt tracking, separate from wire profile"
+  },
+  "newOriginalRuns": 0,
+  "limits": {
+    "serverAcceptCounter": "uncollected",
+    "SDKRuntime": "not asserted",
+    "pressureTypedWireError": "not asserted"
+  }
+}

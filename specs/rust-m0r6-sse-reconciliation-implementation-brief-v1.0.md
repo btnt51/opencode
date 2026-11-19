@@ -1,0 +1,7 @@
+# M0.39.r06 SSE identities and retry provenance v1.0
+
+SR01–06, 1-120. All prior r01–r05 evidence accepted at the same pinned baseline. Reconcile the two public routes using K source contracts and exact N raw/restored runtime receipts. Compare application id inside SSE data JSON, durable aggregateID/seq, and log.synced watermark; selected wire id/event absent. Bind exact cursor exclusivity, live replay/watermark and cross-route ID, replacement durable/volatile ID/absence and pressure prefix/third closure/fresh healthy relationship.
+
+Audit the actual executed runners against dispatch hashes and named subscription calls with one explicit HTTP request per helper invocation; read loops operate on retained response. Record 2 live, 4 reconnect, 4 pressure subscriptions in their separate finite scenarios, user-level replacement explicit. Readiness poll loops classified separately. Pressure host executes exactly each of 48 staged commands and their acknowledgments from passing fixture assertions. These are call counts reconciled to hash-bound executed code and observed receipts rather than server access-log counter.
+
+Bind generated Promise iterator one fetch with no resubscription, SharedEvents teardown, Solid explicit reconnect state and delay as distinct K client findings. Runtime scope is direct HTTP; additional SDK consumer executions belong to consumer stories. No new Original needed for matching evidence. Independent verification, canonical check and final review.

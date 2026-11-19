@@ -1,0 +1,70 @@
+{
+  "task": "M0.39.r06",
+  "story": "1-120",
+  "status": "accepted",
+  "accepted_attempt": 1,
+  "accepted_at": "2026-11-19T13:34:10.687405+00:00",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependencies": [
+    "M0.39.r01",
+    "M0.39.r02",
+    "M0.39.r03",
+    "M0.39.r04",
+    "M0.39.r05"
+  ],
+  "candidate": {
+    "path": "specs/evidence/rust-m0r6-sse-reconciliation/candidate.json",
+    "sha256": "412b146318293a2f096c3c05b5a60b5f1556c6d515371e94547092f45056e3d9",
+    "bytes": 6441
+  },
+  "canonical": {
+    "path": "specs/evidence/rust-m0r6-sse-reconciliation/canonical-check-attempt1.json",
+    "sha256": "fdaac6d95adc609bb73c6dc4895159f478f3a6595c7aac71e2f0f146b97a3d73",
+    "bytes": 222
+  },
+  "observations": {
+    "cursorReplay": [
+      3,
+      4,
+      "synced4"
+    ],
+    "exclusiveAfter3": [
+      4,
+      "synced4"
+    ],
+    "live": [
+      0,
+      1,
+      "synced1",
+      2,
+      3
+    ],
+    "liveSharedApplicationID": "evt_1f3af38e0001WQ25sNwzPU9oX9",
+    "reconnectInitial": [
+      1,
+      "synced1"
+    ],
+    "reconnectReplacement": [
+      2,
+      "synced2",
+      3
+    ],
+    "reconnectSharedApplicationID": "evt_1f3badebb001zr5Zmp1UgJJZIH",
+    "replacementVolatileConnectedID": "evt_1f3badeab001M5FwSb6sh57ynF",
+    "replacementVolatileExcludedDisconnectedSeq2": true,
+    "pressureFast": 6144,
+    "pressureSlowPrefix": 4480,
+    "pressureSlowTermination": "eof",
+    "pressureFreshHealthyMatchesFast": true,
+    "pressureThirdClosed": true
+  },
+  "review": "CLEAR SR01–SR06; independently checked 48 file bindings, six lossless prefixes and seven pinned source anchors.",
+  "scope": [
+    "Durable aggregate sequence and watermark on session log",
+    "Volatile application delivery and explicit client replacement at captured boundary",
+    "No hidden subscription retry within the exact hash-bound exercised direct HTTP scenarios; per-case call-site proof is distinct from any server-side accept counter"
+  ],
+  "new_original_runs": 0,
+  "parent_accepted": false,
+  "epic_complete": false
+}
