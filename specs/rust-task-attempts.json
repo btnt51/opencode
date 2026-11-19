@@ -8718,7 +8718,93 @@
       ],
       "accepted_attempt": 1,
       "qualification": "specs/rust-m0r1-ws-handshake-qualification.json"
+    },
+    "M0.41.r01": {
+      "budget_id": "M0.41.r01",
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "No normalized or all-ref authored Form recipient qualification. Four M0.38 story prerequisites accepted. No applicable native witness found.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T12:07:45.396742+00:00",
+          "scope": "FRM01–06 exact native fixed/generated creation and session/location recipient state on three owned sessions, actual creation feed and bounded cleanup.",
+          "completed_at": "2026-11-19T12:11:50.498353+00:00",
+          "evidence": "specs/evidence/rust-m0r1-form-recipient/runtime-attempt1/result.json",
+          "failure": "Harness used unregistered location-only GET /api/form/<formID> for owner detail. Two exact public create responses passed. App exited0/reaped/refused and root removed; owner detail contract remained untested."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T12:11:50.498353+00:00",
+          "scope": "Correct owner-detail request to documented /api/session/<sessionID>/form/<formID> and verify unchanged FRM01–06 on a fresh root.",
+          "completed_at": "2026-11-19T12:16:36.061036+00:00",
+          "evidence": "specs/evidence/rust-m0r1-form-recipient/verification-attempt2.json",
+          "failure": "Final review found a generic OSError counted as listener refusal. All previous public Form operation observations passed."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-11-19T12:16:36.061036+00:00",
+          "scope": "FRM05 v1.1 exact ECONNREFUSED and unchanged native Form recipient scope.",
+          "completed_at": "2026-11-19T12:19:59.990501+00:00",
+          "evidence": "specs/rust-m0r1-form-recipient-qualification.json"
+        }
+      ],
+      "accepted_attempt": 3,
+      "qualification": "specs/rust-m0r1-form-recipient-qualification.json"
+    },
+    "M0.39.r04": {
+      "budget_id": "M0.39.r04",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "No normalized or all-ref reconnect result. M0.39.r02 accepted for one continuous persistent-profile subscription.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T12:10:11.498012+00:00",
+          "scope": "RC01–06 two actual durable subscriptions, disconnected mutation and exclusive replay upon reconnection, volatile prefix and continued live, separate lifecycle.",
+          "completed_at": "2026-11-19T12:16:36.061036+00:00",
+          "evidence": "specs/evidence/rust-m0r4-sse-reconnect/runtime-attempt1/result.json",
+          "failure": "Native run passed. Coordinator receipt assembly incorrectly looked for marker key instead of discriminator in the already valid public observation. No archive had been moved yet."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-19T12:16:36.061036+00:00",
+          "scope": "Package and independently bind already successful exact native reconnect evidence; compare public discriminators and timestamps. No duplicate Original invocation.",
+          "completed_at": "2026-11-19T12:19:59.990501+00:00",
+          "evidence": "specs/rust-m0r4-sse-reconnect-qualification.json"
+        }
+      ],
+      "accepted_attempt": 2,
+      "qualification": "specs/rust-m0r4-sse-reconnect-qualification.json"
+    },
+    "M0.40.r02": {
+      "budget_id": "M0.40.r02",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No normalized or all-ref HTTP RPC correlation result. M0.40.r01 accepted. Prior SDK echo stays scoped to embedded transport.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "in_progress",
+          "started_at": "2026-11-19T12:18:40.246916+00:00",
+          "scope": "RP01–06 active unchanged configured Promise plugin, native HTTP nested Unicode echo and concurrent hold/echo association; actual cleanup and immutable source."
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-19T12:06:22.571473+00:00"
+  "updated_at": "2026-11-19T12:19:59.990501+00:00"
 }
