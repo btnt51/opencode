@@ -1,0 +1,83 @@
+{
+  "task": "M0.45.r05",
+  "story": "1-149",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.45.r03"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r5-context-recovery/candidate-attempt1.json",
+      "sha256": "98cef927b0992749f722a6eb84e980bd1b8702718d0ebf02e96dde044e40bcc5",
+      "bytes": 3361
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-context-recovery/runtime-attempt1/result.json",
+      "sha256": "50eb06ce896cc13a8edd85bcd70d6652ebcd5cbf3c009a252a964b4c278521ca",
+      "bytes": 6872
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-context-recovery/runtime-attempt1/launch-exit.json",
+      "sha256": "3a6fb9b4ca0f8ce0f1d302d1de1f7c3af8f29b9f0f6649b25319a2bedebe5f61",
+      "bytes": 323
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-context-recovery/canonical-check-attempt1.json",
+      "sha256": "6242b496fa8d7e5ab99c93063887124be59593e8fa59a07681ba3761239dd930",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "CR-RECOVER",
+        "name": "immediately rebuilds once after explicit continuation rejection",
+        "status": "pass"
+      },
+      {
+        "id": "CR-CAP",
+        "name": "bounds repeated continuation rejection to one immediate recovery",
+        "status": "pass"
+      },
+      {
+        "id": "CR-CHECKPOINT",
+        "name": "clears a rejected checkpoint before the runner retries full",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 3,
+      "failed": 0
+    },
+    "providerMode": "scripted-in-process"
+  },
+  "selectedAssertionOutcomes": {
+    "recoveredRequests": 2,
+    "repeatedRejectionRequests": 2,
+    "genericRetryEvents": 0,
+    "transportCheckpointSequence": [
+      "absent",
+      "candidate",
+      "absent"
+    ],
+    "connections": 2,
+    "firstConnectionClosed": 1
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "CR01",
+      "CR02",
+      "CR03",
+      "CR04",
+      "CR05",
+      "CR06"
+    ],
+    "verifiedBindings": 35
+  },
+  "scope": "Three unchanged Original Core runner and controlled transport tests verify one immediate full-context fallback and rejected transport checkpoint clearing. Transport state is scoped to the fixture.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

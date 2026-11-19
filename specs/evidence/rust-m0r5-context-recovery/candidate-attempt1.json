@@ -1,0 +1,99 @@
+{
+  "task": "M0.45.r05",
+  "story": "1-149",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.45.r03"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r5-context-recovery/runtime-binding-attempt1.json",
+      "sha256": "058c1101457fabd1a6dbead87541a82b408bb51c1790ffdc6306eaa3d4c41b56",
+      "bytes": 5468
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-context-recovery/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-context-recovery/runtime-attempt1/dispatch.json",
+      "sha256": "9ca65ebf52cbf0f82df4c070cea0b75c49896ab262a025b02702db30073d3554",
+      "bytes": 766
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-context-recovery/runtime-attempt1/launch-exit.json",
+      "sha256": "3a6fb9b4ca0f8ce0f1d302d1de1f7c3af8f29b9f0f6649b25319a2bedebe5f61",
+      "bytes": 323
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-context-recovery/runtime-attempt1/launch-intent.json",
+      "sha256": "a0f6aff611a9e4caca53d850d528cd2c5f24e0743312e9d46bbd3ee824dcbfb7",
+      "bytes": 1048
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-context-recovery/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "2c9a26d963a2798f5df171e7507671748923b142e64d529c56b94a287064d32d",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-context-recovery/runtime-attempt1/namespace.json",
+      "sha256": "dc5d42d55a51e80bf0d7b44b07dd77b0a2010e5c4afc1e6376b7699489b40049",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-context-recovery/runtime-attempt1/result.json",
+      "sha256": "50eb06ce896cc13a8edd85bcd70d6652ebcd5cbf3c009a252a964b4c278521ca",
+      "bytes": 6872
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-context-recovery/canonical-check-attempt1.json",
+      "sha256": "6242b496fa8d7e5ab99c93063887124be59593e8fa59a07681ba3761239dd930",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "CR-RECOVER",
+        "name": "immediately rebuilds once after explicit continuation rejection",
+        "status": "pass"
+      },
+      {
+        "id": "CR-CAP",
+        "name": "bounds repeated continuation rejection to one immediate recovery",
+        "status": "pass"
+      },
+      {
+        "id": "CR-CHECKPOINT",
+        "name": "clears a rejected checkpoint before the runner retries full",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 3,
+      "failed": 0
+    },
+    "providerMode": "scripted-in-process"
+  },
+  "scope": "Three unchanged Original Core runner and controlled transport tests verify one immediate full-context fallback and rejected transport checkpoint clearing. Transport state is scoped to the fixture.",
+  "expectedAssertions": {
+    "recoveredRequests": 2,
+    "repeatedRejectionRequests": 2,
+    "genericRetryEvents": 0,
+    "transportCheckpointSequence": [
+      "absent",
+      "candidate",
+      "absent"
+    ],
+    "connections": 2,
+    "firstConnectionClosed": 1
+  }
+}
