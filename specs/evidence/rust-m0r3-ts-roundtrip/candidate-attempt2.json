@@ -1,0 +1,92 @@
+{
+  "task": "M0.52.r03",
+  "story": "1-105",
+  "attempt": 2,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisite": "M0.52.r02",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-binding-attempt2.json",
+      "sha256": "aed8fb5627787e2c79f9d58ad2f335a07930e3d148ea941c98feac378b4319d4",
+      "bytes": 6098
+    },
+    {
+      "path": "rust/e2e/tests/ts-roundtrip/run_scenario.py",
+      "sha256": "72909f1905f912b5079681edf5fef3d037f000e71c53476fec606e2d39348874",
+      "bytes": 28186
+    },
+    {
+      "path": "specs/rust-m0r2-confirmed-writes-qualification.json",
+      "sha256": "550b0723103339b836873e874008696368e6d9144b83f6e42edb824a498169c9",
+      "bytes": 1716
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-confirmed-writes/manifest.json",
+      "sha256": "f20318479b09134e5df7b46a2a0ae54b8f4b3619ccfecdcd59dafeadcdfeb8f9",
+      "bytes": 5794
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt2/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt2/dispatch.json",
+      "sha256": "b8260053f9dbb9025e3b65b7a2a14067ab3e47a1057a630d426152f9602168ab",
+      "bytes": 1065
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt2/host-scope.jsonl",
+      "sha256": "553fcd52d88e12a0b5b396ce9987b290cb97aa877b8215cc0c5227fbb24c4fc9",
+      "bytes": 145
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt2/launch-exit.json",
+      "sha256": "8fa8cf8a0a30087c9045509120b568cf634b79d1c66b1d87e7b41058e1782ba8",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt2/launch-intent.json",
+      "sha256": "a42748d9b59c9df66df96fc893864bf0d40d849a42fec67c380433668d056be2",
+      "bytes": 1022
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt2/namespace-route-raw.json",
+      "sha256": "21e9a9bdd706d22aaee657119b04a71e5be32ded24d6eea2340d9790186c1fac",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt2/namespace.json",
+      "sha256": "f58432749a712193d29b56dee76383948c6218b307d6ab0133139ea5c8f2c29f",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt2/result.json",
+      "sha256": "0809b455e661d5d9e607934e3f9281af6fddc8c4e6a337b9c04ecd2a6ac9e262",
+      "bytes": 18612
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt2/scope-verified.json",
+      "sha256": "ed73c11c80c71d2e3d627d4753ba71eff449705a5bcf456ed48dc281c575cb01",
+      "bytes": 66
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/canonical-check-attempt2.json",
+      "sha256": "2bd65c871d3dd3cf5eaa851db2268e72116221dcaa339cf598017473192f00a6",
+      "bytes": 222
+    }
+  ],
+  "reasonForNewOriginal": "Exact previously confirmed writes had not been exported and imported by the pinned native public API. The broad source format run did not establish that transfer.",
+  "scope": "One seeded session with zero messages on an immutable backed-up input copied into an owned source scope, then a fresh separate destination scope. Final renamed title, session ID, creation time and zero usage retained. Destination placement and updated time are reassigned. Destination has only its new Created event; historical rename event stays in the source.",
+  "observed": {
+    "sourceAndPostedPayloadSha256": "ebde52f510144a25c95e6e653bd02382f45dd0b04d3718efa89ef5da387f525e",
+    "sourceEventCount": 2,
+    "destinationEventCount": 1,
+    "sourceHTTP": 3,
+    "destinationHTTP": 6,
+    "immutableInputFiles": 3,
+    "originalScopes": 2
+  },
+  "affectedReviewCorrection": "RT04 checks destination nested time idle, viewed and archived are absent as required. Same source input and checked operations."
+}

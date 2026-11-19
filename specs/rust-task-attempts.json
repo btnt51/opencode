@@ -9446,7 +9446,36 @@
           "evidence": "specs/rust-m0r2-tui-consumer-qualification.json"
         }
       ]
+    },
+    "M0.52.r03": {
+      "budget_id": "M0.52.r03",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Previously pending after accepted r02 confirms source writes. Broad source format observations do not execute the exact transcript copy round-trip.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "failed",
+          "started_at": "2026-11-19T14:30:52.716486+00:00",
+          "scope": "RT01–06 actual two sequential pinned TS processes using exact confirmed-write backup on source-only disposable copy, plus clean destination import and readback.",
+          "finished_at": "2026-11-19T14:40:03.692602+00:00",
+          "outcome": "Exact actual transfer passed; independent review requested explicit destination optional nesting assertion in RT04.",
+          "evidence": "specs/evidence/rust-m0r3-ts-roundtrip/review-attempt1.json"
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-19T14:40:03.692602+00:00",
+          "scope": "Correct RT04 destination nested optional time coverage and verify same bound transfer.",
+          "finished_at": "2026-11-19T14:43:34.725222+00:00",
+          "outcome": "Isolated two-application export/import/readback passes with unchanged frozen input and precise source/destination event evidence. Canonical 35/35 and independent corrected RT04 CLEAR.",
+          "evidence": "specs/rust-m0r3-ts-roundtrip-qualification.json"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-19T14:33:00.456366+00:00"
+  "updated_at": "2026-11-19T14:43:34.725222+00:00"
 }

@@ -1,0 +1,650 @@
+{
+  "task": "M0.52.r03",
+  "status": "passed",
+  "inputsBefore": {
+    "rust/e2e/tests/source-schema-fixtures/masters/current_20260923013825_project_time_active.db": {
+      "bytes": 315392,
+      "sha256": "ffaf61692c4c1ba23b785f467d911c56700374aecb31e8192137705e82f7f36d"
+    },
+    "specs/evidence/rust-m0r1-wal-backup/source-backup.db.gz": {
+      "bytes": 8366,
+      "sha256": "c19957aa95a36792769e87874cd241adec5943988edde44c591efa9bdb4094fb"
+    },
+    "specs/evidence/rust-m0r2-confirmed-writes/manifest.json": {
+      "bytes": 5794,
+      "sha256": "f20318479b09134e5df7b46a2a0ae54b8f4b3619ccfecdcd59dafeadcdfeb8f9"
+    }
+  },
+  "inputsAfter": {
+    "rust/e2e/tests/source-schema-fixtures/masters/current_20260923013825_project_time_active.db": {
+      "bytes": 315392,
+      "sha256": "ffaf61692c4c1ba23b785f467d911c56700374aecb31e8192137705e82f7f36d"
+    },
+    "specs/evidence/rust-m0r1-wal-backup/source-backup.db.gz": {
+      "bytes": 8366,
+      "sha256": "c19957aa95a36792769e87874cd241adec5943988edde44c591efa9bdb4094fb"
+    },
+    "specs/evidence/rust-m0r2-confirmed-writes/manifest.json": {
+      "bytes": 5794,
+      "sha256": "f20318479b09134e5df7b46a2a0ae54b8f4b3619ccfecdcd59dafeadcdfeb8f9"
+    }
+  },
+  "source": {
+    "input": {
+      "bytes": 315392,
+      "sha256": "92227a2b3487ec9898cac745d775435d600e805ee02488ca76af8382810822e7"
+    },
+    "requests": [
+      {
+        "name": "info",
+        "method": "GET",
+        "path": "/api/info",
+        "status": 200,
+        "submittedAt": 1795099246.9318283,
+        "completedAt": 1795099246.9797702,
+        "responseBytes": 137,
+        "responseSha256": "cda8fb8867ba7a830d1c0697a373a7483840b7867bbc517c854b89c8d394b8ad"
+      },
+      {
+        "name": "selection",
+        "method": "GET",
+        "path": "/api/session/ses_e0c15a512ffeoipQ6O5FSmo2bj",
+        "status": 200,
+        "submittedAt": 1795099246.9798756,
+        "completedAt": 1795099247.00775,
+        "responseBytes": 341,
+        "responseSha256": "540ca6a6a041e19b0f495c381e54a3fe89d5e5cd2baf27dae77a72a37a3683b8"
+      },
+      {
+        "name": "export",
+        "method": "GET",
+        "path": "/api/experimental/session/ses_e0c15a512ffeoipQ6O5FSmo2bj/export?sanitize=false",
+        "status": 200,
+        "submittedAt": 1795099247.007845,
+        "completedAt": 1795099247.036631,
+        "responseBytes": 364,
+        "responseSha256": "349a79aaac00c5fe16bd21ef428c9c21209d52506e5be419039b684ebc3eff93"
+      }
+    ],
+    "http": [
+      {
+        "name": "info",
+        "method": "GET",
+        "path": "/api/info",
+        "status": 200,
+        "submittedAt": 1795099246.9318283,
+        "completedAt": 1795099246.9797702,
+        "responseBytes": 137,
+        "responseSha256": "cda8fb8867ba7a830d1c0697a373a7483840b7867bbc517c854b89c8d394b8ad"
+      },
+      {
+        "name": "selection",
+        "method": "GET",
+        "path": "/api/session/ses_e0c15a512ffeoipQ6O5FSmo2bj",
+        "status": 200,
+        "submittedAt": 1795099246.9798756,
+        "completedAt": 1795099247.00775,
+        "responseBytes": 341,
+        "responseSha256": "540ca6a6a041e19b0f495c381e54a3fe89d5e5cd2baf27dae77a72a37a3683b8"
+      },
+      {
+        "name": "export",
+        "method": "GET",
+        "path": "/api/experimental/session/ses_e0c15a512ffeoipQ6O5FSmo2bj/export?sanitize=false",
+        "status": 200,
+        "submittedAt": 1795099247.007845,
+        "completedAt": 1795099247.036631,
+        "responseBytes": 364,
+        "responseSha256": "349a79aaac00c5fe16bd21ef428c9c21209d52506e5be419039b684ebc3eff93"
+      }
+    ],
+    "readiness": {
+      "name": "info",
+      "method": "GET",
+      "path": "/api/info",
+      "status": 200,
+      "submittedAt": 1795099246.9318283,
+      "completedAt": 1795099246.9797702,
+      "responseBytes": 137,
+      "responseSha256": "cda8fb8867ba7a830d1c0697a373a7483840b7867bbc517c854b89c8d394b8ad"
+    },
+    "pid": 9,
+    "selection": {
+      "data": {
+        "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+        "projectID": "bf213a9696b8b7d25d247eb0ce9336c209cd3c8d",
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "time": {
+          "created": 1795093584710,
+          "updated": 1795093585071
+        },
+        "title": "WB committed",
+        "location": {
+          "directory": "/tmp/opencode-loopback-case-7m01nlgj/workspace"
+        }
+      }
+    },
+    "export": {
+      "data": {
+        "info": {
+          "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+          "projectID": "bf213a9696b8b7d25d247eb0ce9336c209cd3c8d",
+          "cost": 0,
+          "tokens": {
+            "input": 0,
+            "output": 0,
+            "reasoning": 0,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          },
+          "time": {
+            "created": 1795093584710,
+            "updated": 1795093585071
+          },
+          "title": "WB committed",
+          "location": {
+            "directory": "/tmp/opencode-loopback-case-7m01nlgj/workspace"
+          }
+        },
+        "messages": []
+      }
+    },
+    "cleanup": {
+      "pid": 9,
+      "exitCode": 0,
+      "reaped": true,
+      "listenerRefused": true,
+      "beforeEOFAt": 1795099247.0370548,
+      "afterReapAt": 1795099247.1514974,
+      "scopeMarkers": [
+        {
+          "event": "before-app-disposal",
+          "pid": 9,
+          "at": "2026-11-19T14:40:47.042Z"
+        },
+        {
+          "event": "after-app-disposal",
+          "pid": 9,
+          "at": "2026-11-19T14:40:47.088Z"
+        }
+      ]
+    },
+    "scopeMarkers": [
+      {
+        "event": "before-app-disposal",
+        "pid": 9,
+        "at": "2026-11-19T14:40:47.042Z"
+      },
+      {
+        "event": "after-app-disposal",
+        "pid": 9,
+        "at": "2026-11-19T14:40:47.088Z"
+      }
+    ],
+    "readOnlyRows": {
+      "integrity": "ok",
+      "sessions": [
+        [
+          "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+          "WB committed"
+        ]
+      ],
+      "sessionCount": 3,
+      "messages": 0,
+      "inbox": 0,
+      "allMessages": 3,
+      "allInbox": 0,
+      "events": [
+        [
+          "evt_1f3ea5b46001bfBCVSqugOeKn4",
+          "session.created.1",
+          0
+        ],
+        [
+          "evt_1f3ea5caf001IeNlDhSPmtJbHi",
+          "session.renamed.1",
+          1
+        ]
+      ],
+      "eventSequences": [
+        [
+          1
+        ]
+      ]
+    }
+  },
+  "destination": {
+    "requests": [
+      {
+        "name": "info",
+        "method": "GET",
+        "path": "/api/info",
+        "status": 200,
+        "submittedAt": 1795099252.7403796,
+        "completedAt": 1795099252.7790666,
+        "responseBytes": 143,
+        "responseSha256": "658d0692329ec66fd20ec1f5ce05119d97d49db5f98ea5366e821de1df236b4e"
+      },
+      {
+        "name": "initial-list",
+        "method": "GET",
+        "path": "/api/session",
+        "status": 200,
+        "submittedAt": 1795099252.7791595,
+        "completedAt": 1795099252.7985942,
+        "responseBytes": 50,
+        "responseSha256": "aaeef26a2303e416441cfb66fe83fd09d61ca08216260b7fdadc9c249741b91f"
+      },
+      {
+        "name": "import",
+        "method": "POST",
+        "path": "/api/experimental/session/import",
+        "status": 200,
+        "submittedAt": 1795099252.7990396,
+        "completedAt": 1795099252.9678068,
+        "responseBytes": 353,
+        "responseSha256": "51aa93abddeb757b20f4ebf49347fb6314aa762ff16d87a7fb6877fcb95c668d"
+      },
+      {
+        "name": "detail",
+        "method": "GET",
+        "path": "/api/session/ses_e0c15a512ffeoipQ6O5FSmo2bj",
+        "status": 200,
+        "submittedAt": 1795099252.9678733,
+        "completedAt": 1795099252.9763892,
+        "responseBytes": 353,
+        "responseSha256": "51aa93abddeb757b20f4ebf49347fb6314aa762ff16d87a7fb6877fcb95c668d"
+      },
+      {
+        "name": "export",
+        "method": "GET",
+        "path": "/api/experimental/session/ses_e0c15a512ffeoipQ6O5FSmo2bj/export?sanitize=false",
+        "status": 200,
+        "submittedAt": 1795099252.976457,
+        "completedAt": 1795099252.9931476,
+        "responseBytes": 376,
+        "responseSha256": "b0f9e316d517c2fbdb4d7581dae27d1ed6f34a9ffd03be7bc776f759551fbdb3"
+      },
+      {
+        "name": "final-list",
+        "method": "GET",
+        "path": "/api/session",
+        "status": 200,
+        "submittedAt": 1795099252.9932241,
+        "completedAt": 1795099253.006992,
+        "responseBytes": 636,
+        "responseSha256": "f00a9325e84b266718a83827813aa11f65e6106d45cf8766f75c1afc89681b39"
+      }
+    ],
+    "pid": 24,
+    "http": [
+      {
+        "name": "info",
+        "method": "GET",
+        "path": "/api/info",
+        "status": 200,
+        "submittedAt": 1795099252.7403796,
+        "completedAt": 1795099252.7790666,
+        "responseBytes": 143,
+        "responseSha256": "658d0692329ec66fd20ec1f5ce05119d97d49db5f98ea5366e821de1df236b4e"
+      },
+      {
+        "name": "initial-list",
+        "method": "GET",
+        "path": "/api/session",
+        "status": 200,
+        "submittedAt": 1795099252.7791595,
+        "completedAt": 1795099252.7985942,
+        "responseBytes": 50,
+        "responseSha256": "aaeef26a2303e416441cfb66fe83fd09d61ca08216260b7fdadc9c249741b91f"
+      },
+      {
+        "name": "import",
+        "method": "POST",
+        "path": "/api/experimental/session/import",
+        "status": 200,
+        "submittedAt": 1795099252.7990396,
+        "completedAt": 1795099252.9678068,
+        "responseBytes": 353,
+        "responseSha256": "51aa93abddeb757b20f4ebf49347fb6314aa762ff16d87a7fb6877fcb95c668d"
+      },
+      {
+        "name": "detail",
+        "method": "GET",
+        "path": "/api/session/ses_e0c15a512ffeoipQ6O5FSmo2bj",
+        "status": 200,
+        "submittedAt": 1795099252.9678733,
+        "completedAt": 1795099252.9763892,
+        "responseBytes": 353,
+        "responseSha256": "51aa93abddeb757b20f4ebf49347fb6314aa762ff16d87a7fb6877fcb95c668d"
+      },
+      {
+        "name": "export",
+        "method": "GET",
+        "path": "/api/experimental/session/ses_e0c15a512ffeoipQ6O5FSmo2bj/export?sanitize=false",
+        "status": 200,
+        "submittedAt": 1795099252.976457,
+        "completedAt": 1795099252.9931476,
+        "responseBytes": 376,
+        "responseSha256": "b0f9e316d517c2fbdb4d7581dae27d1ed6f34a9ffd03be7bc776f759551fbdb3"
+      },
+      {
+        "name": "final-list",
+        "method": "GET",
+        "path": "/api/session",
+        "status": 200,
+        "submittedAt": 1795099252.9932241,
+        "completedAt": 1795099253.006992,
+        "responseBytes": 636,
+        "responseSha256": "f00a9325e84b266718a83827813aa11f65e6106d45cf8766f75c1afc89681b39"
+      }
+    ],
+    "readiness": {
+      "name": "info",
+      "method": "GET",
+      "path": "/api/info",
+      "status": 200,
+      "submittedAt": 1795099252.7403796,
+      "completedAt": 1795099252.7790666,
+      "responseBytes": 143,
+      "responseSha256": "658d0692329ec66fd20ec1f5ce05119d97d49db5f98ea5366e821de1df236b4e"
+    },
+    "initialList": {
+      "data": [],
+      "cursor": {
+        "previous": null,
+        "next": null
+      }
+    },
+    "detail": {
+      "data": {
+        "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+        "projectID": "49c9fef5e57a3f77a0156e3af4b105a721f9bee0",
+        "cost": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache": {
+            "read": 0,
+            "write": 0
+          }
+        },
+        "time": {
+          "created": 1795093584710,
+          "updated": 1795099252910
+        },
+        "title": "WB committed",
+        "location": {
+          "directory": "/tmp/opencode-loopback-case-x5pquao7/destination/workspace"
+        }
+      }
+    },
+    "export": {
+      "data": {
+        "info": {
+          "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+          "projectID": "49c9fef5e57a3f77a0156e3af4b105a721f9bee0",
+          "cost": 0,
+          "tokens": {
+            "input": 0,
+            "output": 0,
+            "reasoning": 0,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          },
+          "time": {
+            "created": 1795093584710,
+            "updated": 1795099252910
+          },
+          "title": "WB committed",
+          "location": {
+            "directory": "/tmp/opencode-loopback-case-x5pquao7/destination/workspace"
+          }
+        },
+        "messages": []
+      }
+    },
+    "finalList": {
+      "data": [
+        {
+          "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+          "projectID": "49c9fef5e57a3f77a0156e3af4b105a721f9bee0",
+          "cost": 0,
+          "tokens": {
+            "input": 0,
+            "output": 0,
+            "reasoning": 0,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          },
+          "time": {
+            "created": 1795093584710,
+            "updated": 1795099252910
+          },
+          "title": "WB committed",
+          "location": {
+            "directory": "/tmp/opencode-loopback-case-x5pquao7/destination/workspace"
+          }
+        }
+      ],
+      "cursor": {
+        "previous": "eyJhbmNob3IiOnsiaWQiOiJzZXNfZTBjMTVhNTEyZmZlb2lwUTZPNUZTbW8yYmoiLCJ0aW1lIjoxNzk1MDk5MjUyOTEwLCJkaXJlY3Rpb24iOiJwcmV2aW91cyJ9fQ",
+        "next": "eyJhbmNob3IiOnsiaWQiOiJzZXNfZTBjMTVhNTEyZmZlb2lwUTZPNUZTbW8yYmoiLCJ0aW1lIjoxNzk1MDk5MjUyOTEwLCJkaXJlY3Rpb24iOiJuZXh0In19"
+      }
+    },
+    "cleanup": {
+      "pid": 24,
+      "exitCode": 0,
+      "reaped": true,
+      "listenerRefused": true,
+      "beforeEOFAt": 1795099253.0072348,
+      "afterReapAt": 1795099253.122404,
+      "scopeMarkers": [
+        {
+          "event": "before-app-disposal",
+          "pid": 24,
+          "at": "2026-11-19T14:40:53.010Z"
+        },
+        {
+          "event": "after-app-disposal",
+          "pid": 24,
+          "at": "2026-11-19T14:40:53.057Z"
+        }
+      ]
+    },
+    "scopeMarkers": [
+      {
+        "event": "before-app-disposal",
+        "pid": 24,
+        "at": "2026-11-19T14:40:53.010Z"
+      },
+      {
+        "event": "after-app-disposal",
+        "pid": 24,
+        "at": "2026-11-19T14:40:53.057Z"
+      }
+    ],
+    "readOnlyRows": {
+      "integrity": "ok",
+      "sessions": [
+        [
+          "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+          "WB committed"
+        ]
+      ],
+      "sessionCount": 1,
+      "messages": 0,
+      "inbox": 0,
+      "allMessages": 0,
+      "allInbox": 0,
+      "events": [
+        [
+          "evt_1f440d8b0001xBBAuv1zPZYY64",
+          "session.created.1",
+          0
+        ]
+      ],
+      "eventSequences": [
+        [
+          0
+        ]
+      ]
+    }
+  },
+  "transfer": {
+    "sourceExport": {
+      "sha256": "349a79aaac00c5fe16bd21ef428c9c21209d52506e5be419039b684ebc3eff93",
+      "bytes": 364,
+      "body": {
+        "data": {
+          "info": {
+            "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+            "projectID": "bf213a9696b8b7d25d247eb0ce9336c209cd3c8d",
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1795093584710,
+              "updated": 1795093585071
+            },
+            "title": "WB committed",
+            "location": {
+              "directory": "/tmp/opencode-loopback-case-7m01nlgj/workspace"
+            }
+          },
+          "messages": []
+        }
+      }
+    },
+    "sourceDataSha256": "ebde52f510144a25c95e6e653bd02382f45dd0b04d3718efa89ef5da387f525e",
+    "postedDataSha256": "ebde52f510144a25c95e6e653bd02382f45dd0b04d3718efa89ef5da387f525e",
+    "importResponse": {
+      "sha256": "51aa93abddeb757b20f4ebf49347fb6314aa762ff16d87a7fb6877fcb95c668d",
+      "bytes": 353,
+      "body": {
+        "data": {
+          "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+          "projectID": "49c9fef5e57a3f77a0156e3af4b105a721f9bee0",
+          "cost": 0,
+          "tokens": {
+            "input": 0,
+            "output": 0,
+            "reasoning": 0,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          },
+          "time": {
+            "created": 1795093584710,
+            "updated": 1795099252910
+          },
+          "title": "WB committed",
+          "location": {
+            "directory": "/tmp/opencode-loopback-case-x5pquao7/destination/workspace"
+          }
+        }
+      }
+    },
+    "destinationExport": {
+      "sha256": "b0f9e316d517c2fbdb4d7581dae27d1ed6f34a9ffd03be7bc776f759551fbdb3",
+      "bytes": 376,
+      "body": {
+        "data": {
+          "info": {
+            "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+            "projectID": "49c9fef5e57a3f77a0156e3af4b105a721f9bee0",
+            "cost": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "reasoning": 0,
+              "cache": {
+                "read": 0,
+                "write": 0
+              }
+            },
+            "time": {
+              "created": 1795093584710,
+              "updated": 1795099252910
+            },
+            "title": "WB committed",
+            "location": {
+              "directory": "/tmp/opencode-loopback-case-x5pquao7/destination/workspace"
+            }
+          },
+          "messages": []
+        }
+      }
+    }
+  },
+  "limits": {
+    "readyCapSeconds": 30,
+    "operationCapSeconds": 40,
+    "disposalCapSeconds": 10,
+    "outerCapSeconds": 140
+  },
+  "cleanup": {
+    "pid": 24,
+    "exitCode": 0,
+    "reaped": true,
+    "listenerRefused": true,
+    "source": {
+      "pid": 9,
+      "exitCode": 0,
+      "reaped": true,
+      "listenerRefused": true,
+      "beforeEOFAt": 1795099247.0370548,
+      "afterReapAt": 1795099247.1514974,
+      "scopeMarkers": [
+        {
+          "event": "before-app-disposal",
+          "pid": 9,
+          "at": "2026-11-19T14:40:47.042Z"
+        },
+        {
+          "event": "after-app-disposal",
+          "pid": 9,
+          "at": "2026-11-19T14:40:47.088Z"
+        }
+      ]
+    },
+    "beforeEOFAt": 1795099253.0072348,
+    "afterReapAt": 1795099253.122404,
+    "scopeMarkers": [
+      {
+        "event": "before-app-disposal",
+        "pid": 24,
+        "at": "2026-11-19T14:40:53.010Z"
+      },
+      {
+        "event": "after-app-disposal",
+        "pid": 24,
+        "at": "2026-11-19T14:40:53.057Z"
+      }
+    ]
+  }
+}

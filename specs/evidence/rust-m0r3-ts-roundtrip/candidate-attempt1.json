@@ -1,0 +1,91 @@
+{
+  "task": "M0.52.r03",
+  "story": "1-105",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisite": "M0.52.r02",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-binding-attempt1.json",
+      "sha256": "9a29f902e63d70a5cb2328b5fa4f0c28912124952aa459693d05c61161e7903a",
+      "bytes": 6098
+    },
+    {
+      "path": "rust/e2e/tests/ts-roundtrip/run_scenario.py",
+      "sha256": "66cd671166e661683f76f2d1eb2d5f522a438ca741c5913ec06a0095d895a503",
+      "bytes": 28103
+    },
+    {
+      "path": "specs/rust-m0r2-confirmed-writes-qualification.json",
+      "sha256": "550b0723103339b836873e874008696368e6d9144b83f6e42edb824a498169c9",
+      "bytes": 1716
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-confirmed-writes/manifest.json",
+      "sha256": "f20318479b09134e5df7b46a2a0ae54b8f4b3619ccfecdcd59dafeadcdfeb8f9",
+      "bytes": 5794
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt1/dispatch.json",
+      "sha256": "f7e4a7b3d22d912daab41ae31be2e83c96e2199461753081419d6455605ef70c",
+      "bytes": 1065
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt1/host-scope.jsonl",
+      "sha256": "0cdbc096a5ed7ecab9b2c395c3d77cb63b5fbf0675b9505e2652ee77080fad39",
+      "bytes": 145
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt1/launch-exit.json",
+      "sha256": "409dfb4d93ce3072ec053310d32ead4cf8a12a7cf95fcb2118acfb5401553afc",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt1/launch-intent.json",
+      "sha256": "185e5f3af80a898ea3a087c2086aca4099c3a2efc5a2b0b107393b01cd2a6ae2",
+      "bytes": 1022
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "7849db1fd711d186a2017270c3dbe92b1efbb4e817dcd133e614196926e24c33",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt1/namespace.json",
+      "sha256": "d66e0c7f52d0ddeed18809519b0f80c38e34264812f6d0b1f353674bd54fdab2",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt1/result.json",
+      "sha256": "996d5aeaf463d6487b318f6169a7f5603d9ac99ce70f48ad0eae2a3e329aef97",
+      "bytes": 18618
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/runtime-attempt1/scope-verified.json",
+      "sha256": "79f0369b23a5e5c405a86a5abf4d1e0a5efab813358d35ad28fa1795f3725286",
+      "bytes": 66
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-ts-roundtrip/canonical-check-attempt1.json",
+      "sha256": "0a8930a25c6422479c6a057525baef5d7dfa5637887ffae07a23bde8518069a5",
+      "bytes": 221
+    }
+  ],
+  "reasonForNewOriginal": "Exact previously confirmed writes had not been exported and imported by the pinned native public API. The broad source format run did not establish that transfer.",
+  "scope": "One seeded session with zero messages on an immutable backed-up input copied into an owned source scope, then a fresh separate destination scope. Final renamed title, session ID, creation time and zero usage retained. Destination placement and updated time are reassigned. Destination has only its new Created event; historical rename event stays in the source.",
+  "observed": {
+    "sourceAndPostedPayloadSha256": "ebde52f510144a25c95e6e653bd02382f45dd0b04d3718efa89ef5da387f525e",
+    "sourceEventCount": 2,
+    "destinationEventCount": 1,
+    "sourceHTTP": 3,
+    "destinationHTTP": 6,
+    "immutableInputFiles": 3,
+    "originalScopes": 2
+  }
+}
