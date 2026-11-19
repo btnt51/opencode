@@ -1,0 +1,87 @@
+{
+  "task": "M0.44.r04",
+  "story": "1-133",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisite": "M0.44.r01",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/run-probe.ts",
+      "sha256": "49c58015b2019580afc6d6f790ebf88e0d3ae0623488b0194610590b49fd49a6",
+      "bytes": 9109
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/cases.json",
+      "sha256": "446e3fe72db78940019daeeac3163c074d2054a824b822f911761b51e211094c",
+      "bytes": 1484
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/runtime-binding-attempt1.json",
+      "sha256": "b584e7932ceb646d811490b36530ed01740a019a2353ed511ffeec98b48bb2d9",
+      "bytes": 9882
+    },
+    {
+      "path": "rust/e2e/tests/first-admission/run_scenario.py",
+      "sha256": "ddb3aa03441dedb5baa63bb68d5e91a71e05ec1c9791a5c5bff7ba341a2376c3",
+      "bytes": 14450
+    },
+    {
+      "path": "specs/rust-m0r1-durable-admission-qualification.json",
+      "sha256": "7c917bed329f831ae2cd2ee2bb9988d59163b89907b4f14c0208f065db27f13b",
+      "bytes": 1753
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/runtime-attempt1/child.json",
+      "sha256": "3e41a8f464788a0cf7fbf6e68b2b87f08835211b5b326e0f9906c8759c8b8a69",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/runtime-attempt1/dispatch.json",
+      "sha256": "e60e73070994d51cfe5ac1864d3609765873b7fe52d3a4b70ed203579936f26c",
+      "bytes": 1247
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/runtime-attempt1/host-scope.jsonl",
+      "sha256": "8f4e6b20191ac3f285d23724e7a8e05a0122725b736aeb6990789781416df402",
+      "bytes": 145
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/runtime-attempt1/launch-exit.json",
+      "sha256": "edab5286da298536eaf91b1be703968588bfe4d50e7ab78876e8d605d2a2caf3",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/runtime-attempt1/launch-intent.json",
+      "sha256": "5954b7a9eac55a3e3b9e0cd05bd217b7f0148993bd2052e9b53c6595d5586a90",
+      "bytes": 1030
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "9d5112b47dc8e162e1d0bc2e2ca0b20e685eb3cd5be546c7d73f5154b2dd9060",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/runtime-attempt1/namespace.json",
+      "sha256": "bc568ed6e2053da442ac9fb32f863667c28afa67d192cb7ba111e738de60b309",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/runtime-attempt1/result.json",
+      "sha256": "3f9cb3b4a416dbe0620d7605981964c589f3f4bf2688dd152ffcba14820ccaa5",
+      "bytes": 33177
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/runtime-attempt1/scope-verified.json",
+      "sha256": "d89e614e9a9e57e7ca2eedbb83d8766889003d416a3eedc0f11561cfb0a8f4bb",
+      "bytes": 66
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/canonical-check-attempt1.json",
+      "sha256": "adcc508413f1bba94f0b1477aabff448640eb9aab88f6d238616407434087467",
+      "bytes": 222
+    }
+  ],
+  "reasonForNewOriginal": "Exact native duplicate responses and persistent boundaries before/after retries were not present in accepted new-admission observations. The existing focused test grounds public expectations. The new model-free scenario records all four cases and controlled history removal.",
+  "scope": "User and synthetic duplicate admissions with identical identity in one owned session each. Controlled enqueue event removal isolates message-based delivered reconciliation. Advisory scheduling is passive and model-free."
+}

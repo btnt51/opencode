@@ -1,0 +1,69 @@
+[
+  {
+    "case": "user",
+    "sessionID": "ses_fi_user",
+    "id": "msg_fi_user",
+    "caseIDs": {
+      "pending": "FI-U-PENDING",
+      "delivered": "FI-U-DELIVERED"
+    },
+    "firstInput": {
+      "text": "Keep this",
+      "metadata": {
+        "source": "first"
+      },
+      "delivery": "steer",
+      "resume": false
+    },
+    "pendingInput": {
+      "text": "Ignore pending",
+      "metadata": {
+        "source": "pending-retry"
+      },
+      "delivery": "queue",
+      "resume": true
+    },
+    "deliveredInput": {
+      "text": "Ignore delivered",
+      "metadata": {
+        "source": "delivered-retry"
+      },
+      "delivery": "queue"
+    }
+  },
+  {
+    "case": "synthetic",
+    "sessionID": "ses_fi_synthetic",
+    "id": "msg_fi_synthetic",
+    "caseIDs": {
+      "pending": "FI-S-PENDING",
+      "delivered": "FI-S-DELIVERED"
+    },
+    "firstInput": {
+      "text": "Original completion",
+      "metadata": {
+        "source": "first"
+      },
+      "delivery": "queue",
+      "resume": false,
+      "description": "Job"
+    },
+    "pendingInput": {
+      "text": "Ignore pending completion",
+      "metadata": {
+        "source": "pending-retry"
+      },
+      "delivery": "steer",
+      "resume": true,
+      "description": "Pending retry"
+    },
+    "deliveredInput": {
+      "text": "Ignore delivered completion",
+      "metadata": {
+        "source": "delivered-retry"
+      },
+      "delivery": "steer",
+      "description": "Delivered retry"
+    }
+  }
+]

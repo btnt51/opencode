@@ -1,0 +1,67 @@
+{
+  "task": "M0.44.r04",
+  "story": "1-133",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.44.r01"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/candidate-attempt1.json",
+      "sha256": "3e3abcc18b181a0daf4e172e31df4c3e169c48bd19b10cd385c6f94a6a08f8d8",
+      "bytes": 3765
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/runtime-attempt1/result.json",
+      "sha256": "3f9cb3b4a416dbe0620d7605981964c589f3f4bf2688dd152ffcba14820ccaa5",
+      "bytes": 33177
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/runtime-attempt1/launch-exit.json",
+      "sha256": "edab5286da298536eaf91b1be703968588bfe4d50e7ab78876e8d605d2a2caf3",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/runtime-attempt1/scope-verified.json",
+      "sha256": "d89e614e9a9e57e7ca2eedbb83d8766889003d416a3eedc0f11561cfb0a8f4bb",
+      "bytes": 66
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-first-admission/canonical-check-attempt1.json",
+      "sha256": "adcc508413f1bba94f0b1477aabff448640eb9aab88f6d238616407434087467",
+      "bytes": 222
+    }
+  ],
+  "caseIDs": [
+    "FI-U-PENDING",
+    "FI-U-DELIVERED",
+    "FI-S-PENDING",
+    "FI-S-DELIVERED"
+  ],
+  "observed": {
+    "nativeAppScopes": 1,
+    "promotedItems": 2,
+    "existingEnqueueEventsRemovedForDeliveredProbe": 2,
+    "advisoryWakes": 4,
+    "executionResumes": 0,
+    "persistentRetryMutations": 0,
+    "canonicalChecks": "35/35"
+  },
+  "scope": "For matching session, ID and type, pending return retains the full first item and delivery mode. Delivered retry uses the projected message identity, content and time, and reports the retry mode without persistent mutation. No conflict, restart, concurrency, or full-parent claim.",
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "FI01",
+      "FI02",
+      "FI03",
+      "FI04",
+      "FI05",
+      "FI06"
+    ],
+    "verifiedBindings": 50
+  },
+  "parent_accepted": false,
+  "epic_complete": false
+}
