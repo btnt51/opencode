@@ -1,0 +1,201 @@
+{
+  "task": "M0.47.r07",
+  "story": "1-165",
+  "schemaVersion": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "newOriginalExecutions": 0,
+  "rows": [
+    {
+      "task": "M0.47.r01",
+      "story": "1-159",
+      "cases": [
+        "NS-LATER-WINS"
+      ],
+      "observation": "Last registered native strategy runs; the first Session checkpoint remains identical.",
+      "scopeBoundary": "Multiple custom registration sequences or provider variants were not exercised.",
+      "qualification": {
+        "path": "specs/rust-m0r1-native-strategy-order-qualification.json",
+        "bytes": 3537,
+        "sha256": "2e1da486301ddd0cbfb6c0abefeeb66706ec5a2fed3ebd877c57ae8d8b8d0351",
+        "pointer": "/observed"
+      },
+      "sources": [
+        {
+          "path": "rust/target/v2-baseline/packages/core/src/session/compaction.ts",
+          "bytes": 34103,
+          "sha256": "56fc5c94116eea8c3b24bd0b15e2d7282490a81feaac72d4a30d898b336cbd83"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/core/test/session-native-compaction.test.ts",
+          "bytes": 20845,
+          "sha256": "06964e251cb9234d1d34c9f8f91657920b0568ae2b36b920e93e6f0c63edb82f"
+        }
+      ]
+    },
+    {
+      "task": "M0.47.r02",
+      "story": "1-160",
+      "cases": [
+        "PR-PREPARED"
+      ],
+      "observation": "Actual strategy observes route/model, request hook changes and prepared executor. Retention reflects actual durable vs synthetic inputs.",
+      "scopeBoundary": "Other prepared route configurations remain profile-specific.",
+      "qualification": {
+        "path": "specs/rust-m0r2-prepared-compaction-request-qualification.json",
+        "bytes": 4435,
+        "sha256": "33e3d59bb4963809768bf93ecb7ea925543f82635d49cd342aa66547022370a9",
+        "pointer": "/observed"
+      },
+      "sources": [
+        {
+          "path": "rust/target/v2-baseline/packages/core/src/session/compaction.ts",
+          "bytes": 34103,
+          "sha256": "56fc5c94116eea8c3b24bd0b15e2d7282490a81feaac72d4a30d898b336cbd83"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/core/src/session/model-request.ts",
+          "bytes": 17281,
+          "sha256": "62a070776098590c2ec74fb35be19925afbe35b76724c1f6c40d6a74d26b45a2"
+        }
+      ]
+    },
+    {
+      "task": "M0.47.r03",
+      "story": "1-161",
+      "cases": [
+        "RW-ENDPOINT",
+        "RW-PLUGIN"
+      ],
+      "observation": "Endpoint and registered plugin windows persist and reload exactly; custom case keeps model provenance.",
+      "scopeBoundary": "Cross-process restart is tracked by the persistence/recovery family.",
+      "qualification": {
+        "path": "specs/rust-m0r3-replacement-window-qualification.json",
+        "bytes": 2303,
+        "sha256": "8ecb7ba323f41fdb62a4614ffd077f427772e91c94df051a7d25df45ed3cc0d2",
+        "pointer": "/selectedAssertionOutcomes"
+      },
+      "sources": [
+        {
+          "path": "rust/target/v2-baseline/packages/core/src/session/provider-context.ts",
+          "bytes": 2606,
+          "sha256": "b92dc5c1a37a1f2adc4e1ed1e1f17f3aaf0559a8aa339bbb8442a5aeaeddb4b5"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/core/test/session-native-compaction.test.ts",
+          "bytes": 20845,
+          "sha256": "06964e251cb9234d1d34c9f8f91657920b0568ae2b36b920e93e6f0c63edb82f"
+        }
+      ]
+    },
+    {
+      "task": "M0.47.r04",
+      "story": "1-163",
+      "cases": [
+        "UC-REGISTERED",
+        "UC-REPEATED",
+        "UC-RUNNER"
+      ],
+      "observation": "Registered and repeated usage totals, latest checkpoint and next real provider continuation are archived.",
+      "scopeBoundary": "No extrapolation to other provider-specific usage profiles.",
+      "qualification": {
+        "path": "specs/rust-m0r4-compaction-usage-qualification.json",
+        "bytes": 1213,
+        "sha256": "9ba53a40365a145f507fab6ad273ab231002f7f1896bf2ec64a1e2d6c378ec1b",
+        "pointer": "/observed"
+      },
+      "sources": [
+        {
+          "path": "rust/target/v2-baseline/packages/core/src/session/compaction.ts",
+          "bytes": 34103,
+          "sha256": "56fc5c94116eea8c3b24bd0b15e2d7282490a81feaac72d4a30d898b336cbd83"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/core/test/session-native-compaction.test.ts",
+          "bytes": 20845,
+          "sha256": "06964e251cb9234d1d34c9f8f91657920b0568ae2b36b920e93e6f0c63edb82f"
+        }
+      ]
+    },
+    {
+      "task": "M0.47.r05",
+      "story": "1-162",
+      "cases": [
+        "NF-TRIGGER",
+        "NF-AUTO"
+      ],
+      "observation": "Strategy rejection and interruption preserve prior checkpoint; automatic interruption has a typed error.",
+      "scopeBoundary": "Pending control admission and cancel ordering remain M0.48.r02–r03.",
+      "qualification": {
+        "path": "specs/rust-m0r5-native-strategy-failure-qualification.json",
+        "bytes": 2375,
+        "sha256": "c045a1dc2ccce9b457ac991663226aa70610dae25abde7ca8617c31f1ddb2610",
+        "pointer": "/selectedAssertionOutcomes"
+      },
+      "sources": [
+        {
+          "path": "rust/target/v2-baseline/packages/core/src/session/compaction.ts",
+          "bytes": 34103,
+          "sha256": "56fc5c94116eea8c3b24bd0b15e2d7282490a81feaac72d4a30d898b336cbd83"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/core/test/session-native-compaction.test.ts",
+          "bytes": 20845,
+          "sha256": "06964e251cb9234d1d34c9f8f91657920b0568ae2b36b920e93e6f0c63edb82f"
+        }
+      ]
+    },
+    {
+      "task": "M0.47.r06",
+      "story": "1-164",
+      "cases": [
+        "NF-AUTO"
+      ],
+      "observation": "Known automatic native overflow uses durable history; local failure retains prior checkpoint; completion records recovery.",
+      "scopeBoundary": "Other recovery budgets belong to runner policy and provider families.",
+      "qualification": {
+        "path": "specs/rust-m0r6-native-overflow-recovery-qualification.json",
+        "bytes": 1178,
+        "sha256": "0fa310a82136618ffd015f4d5e057e5f75191e6281b099bd1745e79df28ddf35",
+        "pointer": "/observed"
+      },
+      "sources": [
+        {
+          "path": "rust/target/v2-baseline/packages/core/src/session/compaction.ts",
+          "bytes": 34103,
+          "sha256": "56fc5c94116eea8c3b24bd0b15e2d7282490a81feaac72d4a30d898b336cbd83"
+        },
+        {
+          "path": "rust/target/v2-baseline/packages/core/test/session-native-compaction.test.ts",
+          "bytes": 20845,
+          "sha256": "06964e251cb9234d1d34c9f8f91657920b0568ae2b36b920e93e6f0c63edb82f"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "atomic": 6,
+    "accepted": 6
+  },
+  "bindings": [
+    {
+      "path": "specs/rust-atomic-plan-m0-m4.md",
+      "bytes": 423173,
+      "sha256": "40ef42818f1a60a51207072171c066b63d489744c18c48f29df5c1cae14a2b07"
+    },
+    {
+      "path": "specs/rust-original-evidence-policy.md",
+      "bytes": 28367,
+      "sha256": "b2b55695a13ea6820d5b6248798e40583153446f0196ba2a38147cb0babe634a"
+    },
+    {
+      "path": "specs/rust-m0r7-native-compaction-reconciliation-implementation-brief-v1.0.md",
+      "bytes": 726,
+      "sha256": "60e40042c9879db23b00b918982b469ad464cd911cf9f94ddebb54d12b2f51ba"
+    },
+    {
+      "path": "specs/rust-m0r7-native-compaction-reconciliation-tester-brief-v1.0.md",
+      "bytes": 649,
+      "sha256": "098f920d46da136f53ea615d34ca42b02113ea188423eef2d9f46108b052007f"
+    }
+  ]
+}
