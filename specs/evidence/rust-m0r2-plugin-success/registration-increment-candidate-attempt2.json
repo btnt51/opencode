@@ -1,0 +1,121 @@
+{
+  "task": "M0.53.r02",
+  "story": "1-037",
+  "attempt": 2,
+  "status": "partial",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "newOriginalExecutions": 0,
+  "prior": {
+    "path": "specs/evidence/rust-m0r2-plugin-success/sdk-echo-checkpoint.json",
+    "bytes": 4220,
+    "sha256": "d503a2d85a95d5c3e1623ffb0bcb71cf08d6e714ad2d8ab6f849ef9db3844583"
+  },
+  "newMappings": [
+    {
+      "entityId": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/Context/rpc/register",
+      "inventoryRef": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/1728"
+      },
+      "successFacet": "Registration installed the actual invoked RPC method after public registration",
+      "caseRefs": [
+        {
+          "path": "specs/evidence/rust-m0r3-plugin-rejections/candidate-attempt1.json",
+          "bytes": 5656,
+          "sha256": "7f4e037d4ae1cb8643141231cbcba3ac335c62db9500eb9816e326ecba82c058",
+          "pointer": "/cases/0"
+        },
+        {
+          "path": "specs/evidence/rust-m0r3-plugin-rejections/candidate-attempt1.json",
+          "bytes": 5656,
+          "sha256": "7f4e037d4ae1cb8643141231cbcba3ac335c62db9500eb9816e326ecba82c058",
+          "pointer": "/cases/1"
+        }
+      ],
+      "priorAcceptanceRef": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/partial-checkpoint-attempt1.json",
+        "bytes": 773,
+        "sha256": "0def23b22b43a40d3277843544e595e4da75c6f61f0611af2272646166a643ac"
+      },
+      "limits": "Observed only as a registration step leading to exact 500 RpcInternalError invocation. Successful RPC response and registration return/state were not sampled."
+    },
+    {
+      "entityId": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/define",
+      "inventoryRef": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/1913"
+      },
+      "successFacet": "Definition used in actual scoped registration",
+      "caseRefs": [
+        {
+          "path": "specs/evidence/rust-m0r3-plugin-rejections/candidate-attempt1.json",
+          "bytes": 5656,
+          "sha256": "7f4e037d4ae1cb8643141231cbcba3ac335c62db9500eb9816e326ecba82c058",
+          "pointer": "/cases/0"
+        },
+        {
+          "path": "specs/evidence/rust-m0r3-plugin-rejections/candidate-attempt1.json",
+          "bytes": 5656,
+          "sha256": "7f4e037d4ae1cb8643141231cbcba3ac335c62db9500eb9816e326ecba82c058",
+          "pointer": "/cases/1"
+        }
+      ],
+      "priorAcceptanceRef": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/partial-checkpoint-attempt1.json",
+        "bytes": 773,
+        "sha256": "0def23b22b43a40d3277843544e595e4da75c6f61f0611af2272646166a643ac"
+      },
+      "limits": "Observed only as a registration step leading to exact 500 RpcInternalError invocation. Successful RPC response and registration return/state were not sampled."
+    }
+  ],
+  "observedSuccessIds": [
+    "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/rpc/register",
+    "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/define",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/rpc/register",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/define",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/Context/rpc/register",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/define"
+  ],
+  "counts": {
+    "publicInventoryEntities": 5151,
+    "callableFacades": 2069,
+    "observedScopedFacadeSuccess": 6,
+    "pendingCallableFacades": 2063
+  },
+  "refs": [
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-attempt1/result.json",
+      "bytes": 7211,
+      "sha256": "fc210dbff673f05bf9ea64c0711ade858bc008cabfc9799b6483c7804fd5b159"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-attempt1/launch-exit.json",
+      "bytes": 325,
+      "sha256": "f83731e3620ee5d9836315efae050fb07123631e343effcc07aa60962e3fbc82"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-binding-attempt1.json",
+      "bytes": 6032,
+      "sha256": "eb34c735f6802f3f8ea4eedda2546f97f8bb3efd5a9bb7e05e7fa5bb4f6dc1f2"
+    },
+    {
+      "path": "specs/rust-m0r2-plugin-success-implementation-supplement-v1.2.md",
+      "bytes": 1127,
+      "sha256": "b0712fb1f53d2b369591cd3a35d5d77d621e4396b079eabed35a749f973e71b1"
+    },
+    {
+      "path": "specs/rust-m0r2-plugin-success-tester-supplement-v1.2.md",
+      "bytes": 959,
+      "sha256": "56af63409a8841f6b942ade8743e8da694fdf145c368d0e8e5f4c0ec82d485d8"
+    }
+  ],
+  "remaining": [
+    "Unchanged user plugin fixture corpus, other methods, other success inputs and additional behavior remain unqualified."
+  ],
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}
