@@ -1,0 +1,39 @@
+{
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "source": {
+    "bun.lock": "98b48aeabc1d4f01a4d4b3852a5f5640c78f94cd9d8be40187f0aa2b84c959ce",
+    "packages/sdk/package.json": "73f536281d4ba2c535a5885099c0a8a13106ee3a8e516f673fbd1bb1ff29c89e",
+    "packages/sdk/src/index.ts": "a9dcef0f1345be044d888a1a30a598d90810b6cd2ce4a3e584483b7d1d4045f4",
+    "packages/sdk/src/promise.ts": "941577819b286c521d3ba6fd8b8c12a3934c79027189d35a76a4a5284d106024",
+    "packages/sdk/src/effect/opencode.ts": "134f3efd84e675f74df6b46fd39e8b7da7afd04a0e0f0691786f999430732fbe",
+    "packages/plugin/package.json": "f260281d5aca6a967208419d2ebff47bc6479e891cdd6c34ea53df17b5c9bbc1",
+    "packages/client/package.json": "f860218f53055756f58e2e56fb813f3ad594fe864eca7c0eb799d7ef2366f118"
+  },
+  "runnerSHA256": "cd65f59743b4b310ebab1b664cbe90ce243d5ea1fc07b6ab7a3cbd19719bc37b",
+  "bunVersion": "1.4.2",
+  "bunSHA256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1",
+  "cases": [
+    {
+      "id": "echo-promise",
+      "exactFacadeIDs": [
+        "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/rpc/register",
+        "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/define"
+      ],
+      "fixture": {
+        "path": "rust/e2e/fixtures/m1c/legacy-promise.ts",
+        "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7"
+      }
+    },
+    {
+      "id": "echo-effect",
+      "exactFacadeIDs": [
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/rpc/register",
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/define"
+      ],
+      "fixture": {
+        "path": "rust/e2e/fixtures/m1c/legacy-effect.ts",
+        "sha256": "f6a155259c2cfe9707b49dfa89266531b48ebfce9bf61261330acc9f75e7f115"
+      }
+    }
+  ]
+}

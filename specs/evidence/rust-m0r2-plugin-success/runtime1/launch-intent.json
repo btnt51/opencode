@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/usr/bin/unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--kill-child=SIGTERM",
+    "--net",
+    "--mount-proc",
+    "/bin/sh",
+    "-c",
+    "ip link set lo up && exec \"$@\"",
+    "plugin-echo-namespace",
+    "/usr/bin/python3",
+    "-B",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-plugin-success/run-echo-pair.py",
+    "isolated",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-plugin-success/runtime1"
+  ],
+  "timeoutSeconds": 85,
+  "namespaces": {
+    "PATH": "/home/btnt51/.bun/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "DR_HOST_NS_USER": "user:[4026531837]",
+    "DR_HOST_NS_MNT": "mnt:[4026531832]",
+    "DR_HOST_NS_PID": "pid:[4026531836]",
+    "DR_HOST_NS_NET": "net:[4026531833]"
+  }
+}
