@@ -1,0 +1,333 @@
+{
+  "status": "passed",
+  "http": {
+    "status": "passed",
+    "requests": [
+      {
+        "name": "create",
+        "status": 200,
+        "submittedAt": 1795096337.3216906,
+        "completedAt": 1795096337.4847403
+      },
+      {
+        "name": "prompt",
+        "status": 200,
+        "submittedAt": 1795096337.4847574,
+        "completedAt": 1795096340.0850015
+      }
+    ],
+    "cleanup": {
+      "pid": 9,
+      "exitCode": 0,
+      "reaped": true,
+      "listenerRefused": true
+    },
+    "failure": null,
+    "info": {
+      "status": 200,
+      "pid": 9,
+      "version": "2.0.16"
+    },
+    "sessionID": "ses_e0beba445ffeHZ09dBO609G2Ih",
+    "item": {
+      "id": "msg_da_http",
+      "sessionID": "ses_e0beba445ffeHZ09dBO609G2Ih",
+      "time": {
+        "created": 1795096340053
+      },
+      "type": "user",
+      "payload": {
+        "text": "Admission only",
+        "metadata": {
+          "case": "DA"
+        }
+      },
+      "delivery": "steer"
+    },
+    "snapshot": {
+      "inbox": [
+        {
+          "id": "msg_da_http",
+          "session_id": "ses_e0beba445ffeHZ09dBO609G2Ih",
+          "type": "user",
+          "delivery": "steer",
+          "payload": "{\"text\":\"Admission only\",\"metadata\":{\"case\":\"DA\"}}",
+          "enqueued_seq": 1,
+          "time_created": 1795096340053
+        }
+      ],
+      "events": [
+        {
+          "id": "evt_1f4146655001Q7Ei0GBbSpxKAp",
+          "aggregate_id": "ses_e0beba445ffeHZ09dBO609G2Ih",
+          "seq": 1,
+          "type": "session.inbox.enqueued.1",
+          "data": "{\"sessionID\":\"ses_e0beba445ffeHZ09dBO609G2Ih\",\"inboxID\":\"msg_da_http\",\"item\":{\"type\":\"user\",\"payload\":{\"text\":\"Admission only\",\"metadata\":{\"case\":\"DA\"}},\"delivery\":\"steer\"}}",
+          "created": 1795096340053
+        }
+      ]
+    },
+    "inbox": {
+      "status": 200,
+      "data": [
+        {
+          "id": "msg_da_http",
+          "sessionID": "ses_e0beba445ffeHZ09dBO609G2Ih",
+          "time": {
+            "created": 1795096340053
+          },
+          "type": "user",
+          "payload": {
+            "text": "Admission only",
+            "metadata": {
+              "case": "DA"
+            }
+          },
+          "delivery": "steer"
+        }
+      ]
+    },
+    "export": {
+      "status": 200,
+      "data": {
+        "info": {
+          "id": "ses_e0beba445ffeHZ09dBO609G2Ih",
+          "projectID": "395ccf827552f272b28f2546da8bcb800e304180",
+          "cost": 0,
+          "tokens": {
+            "input": 0,
+            "output": 0,
+            "reasoning": 0,
+            "cache": {
+              "read": 0,
+              "write": 0
+            }
+          },
+          "time": {
+            "created": 1795096337437,
+            "updated": 1795096340053
+          },
+          "title": "Durable admission HTTP",
+          "location": {
+            "directory": "/tmp/opencode-loopback-case-1ae6x63i/workspace"
+          }
+        },
+        "messages": []
+      }
+    },
+    "readiness": {
+      "bytes": 98,
+      "sha256": "4bff4ed53fcfb5a86ec9184c1fd740587e5209e0e2684f931efed5f0413f4d6f"
+    },
+    "scope": [
+      {
+        "event": "before-app-disposal",
+        "pid": 9,
+        "at": "2026-11-19T13:52:20.178Z"
+      },
+      {
+        "event": "after-app-disposal",
+        "pid": 9,
+        "at": "2026-11-19T13:52:20.439Z"
+      }
+    ],
+    "diagnostics": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "observer": {
+    "status": "passed",
+    "cleanup": {
+      "pid": 27,
+      "exitCode": 0,
+      "reaped": true
+    },
+    "failure": null,
+    "observer": {
+      "probe": "wake-observer",
+      "pid": 27,
+      "sessionID": "ses_da_core",
+      "admissions": [
+        {
+          "id": "msg_da_default",
+          "sessionID": "ses_da_core",
+          "type": "user",
+          "delivery": "steer",
+          "submittedAt": 1795096345381,
+          "returnedAt": 1795096347490,
+          "wakeCount": 1,
+          "committed": {
+            "inbox": [
+              {
+                "id": "msg_da_default",
+                "session_id": "ses_da_core",
+                "type": "user",
+                "delivery": "steer",
+                "payload": "{\"text\":\"Default wake\"}",
+                "enqueued_seq": 1,
+                "time_created": 1795096347471
+              }
+            ],
+            "events": [
+              {
+                "id": "evt_1f414834f0019ZtVf34Yt8F34d",
+                "aggregate_id": "ses_da_core",
+                "seq": 1,
+                "type": "session.inbox.enqueued.1",
+                "data": "{\"sessionID\":\"ses_da_core\",\"inboxID\":\"msg_da_default\",\"item\":{\"type\":\"user\",\"payload\":{\"text\":\"Default wake\"},\"delivery\":\"steer\"}}",
+                "created": 1795096347471
+              }
+            ]
+          }
+        },
+        {
+          "id": "msg_da_true",
+          "sessionID": "ses_da_core",
+          "type": "user",
+          "delivery": "steer",
+          "submittedAt": 1795096347491,
+          "returnedAt": 1795096347513,
+          "wakeCount": 2,
+          "committed": {
+            "inbox": [
+              {
+                "id": "msg_da_true",
+                "session_id": "ses_da_core",
+                "type": "user",
+                "delivery": "steer",
+                "payload": "{\"text\":\"Explicit wake\"}",
+                "enqueued_seq": 2,
+                "time_created": 1795096347501
+              }
+            ],
+            "events": [
+              {
+                "id": "evt_1f414836d001m1a5Mlmhbz68d6",
+                "aggregate_id": "ses_da_core",
+                "seq": 2,
+                "type": "session.inbox.enqueued.1",
+                "data": "{\"sessionID\":\"ses_da_core\",\"inboxID\":\"msg_da_true\",\"item\":{\"type\":\"user\",\"payload\":{\"text\":\"Explicit wake\"},\"delivery\":\"steer\"}}",
+                "created": 1795096347501
+              }
+            ]
+          }
+        },
+        {
+          "id": "msg_da_false",
+          "sessionID": "ses_da_core",
+          "type": "user",
+          "delivery": "steer",
+          "submittedAt": 1795096347514,
+          "returnedAt": 1795096347536,
+          "wakeCount": 2,
+          "committed": {
+            "inbox": [
+              {
+                "id": "msg_da_false",
+                "session_id": "ses_da_core",
+                "type": "user",
+                "delivery": "steer",
+                "payload": "{\"text\":\"No wake\"}",
+                "enqueued_seq": 3,
+                "time_created": 1795096347523
+              }
+            ],
+            "events": [
+              {
+                "id": "evt_1f41483830017gFFFFTG818k5t",
+                "aggregate_id": "ses_da_core",
+                "seq": 3,
+                "type": "session.inbox.enqueued.1",
+                "data": "{\"sessionID\":\"ses_da_core\",\"inboxID\":\"msg_da_false\",\"item\":{\"type\":\"user\",\"payload\":{\"text\":\"No wake\"},\"delivery\":\"steer\"}}",
+                "created": 1795096347523
+              }
+            ]
+          }
+        }
+      ],
+      "wakes": [
+        {
+          "id": "msg_da_default",
+          "sessionID": "ses_da_core",
+          "at": 1795096347487,
+          "committed": {
+            "inbox": [
+              {
+                "id": "msg_da_default",
+                "session_id": "ses_da_core",
+                "type": "user",
+                "delivery": "steer",
+                "payload": "{\"text\":\"Default wake\"}",
+                "enqueued_seq": 1,
+                "time_created": 1795096347471
+              }
+            ],
+            "events": [
+              {
+                "id": "evt_1f414834f0019ZtVf34Yt8F34d",
+                "aggregate_id": "ses_da_core",
+                "seq": 1,
+                "type": "session.inbox.enqueued.1",
+                "data": "{\"sessionID\":\"ses_da_core\",\"inboxID\":\"msg_da_default\",\"item\":{\"type\":\"user\",\"payload\":{\"text\":\"Default wake\"},\"delivery\":\"steer\"}}",
+                "created": 1795096347471
+              }
+            ]
+          }
+        },
+        {
+          "id": "msg_da_true",
+          "sessionID": "ses_da_core",
+          "at": 1795096347511,
+          "committed": {
+            "inbox": [
+              {
+                "id": "msg_da_true",
+                "session_id": "ses_da_core",
+                "type": "user",
+                "delivery": "steer",
+                "payload": "{\"text\":\"Explicit wake\"}",
+                "enqueued_seq": 2,
+                "time_created": 1795096347501
+              }
+            ],
+            "events": [
+              {
+                "id": "evt_1f414836d001m1a5Mlmhbz68d6",
+                "aggregate_id": "ses_da_core",
+                "seq": 2,
+                "type": "session.inbox.enqueued.1",
+                "data": "{\"sessionID\":\"ses_da_core\",\"inboxID\":\"msg_da_true\",\"item\":{\"type\":\"user\",\"payload\":{\"text\":\"Explicit wake\"},\"delivery\":\"steer\"}}",
+                "created": 1795096347501
+              }
+            ]
+          }
+        }
+      ],
+      "resumeCalls": 0
+    },
+    "scope": [
+      {
+        "event": "before-app-disposal",
+        "pid": 27,
+        "at": "2026-11-19T13:52:27.538Z"
+      },
+      {
+        "event": "after-app-disposal",
+        "pid": 27,
+        "at": "2026-11-19T13:52:27.831Z"
+      }
+    ],
+    "diagnostics": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "cleanup": {
+    "pid": 9
+  }
+}

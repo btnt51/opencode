@@ -1,0 +1,110 @@
+{
+  "task": "M0.44.r01",
+  "story": "1-128",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "bindingCount": 17,
+  "refs": [
+    {
+      "path": "specs/evidence/rust-m0r1-durable-admission/canonical-check-attempt1.json",
+      "sha256": "b11453d9c2e91fc93e36de38cfa7965fb24a693d6d87d8e9c4d76c5dc26b9ae2",
+      "bytes": 222
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-durable-admission/runtime-attempt1/child.json",
+      "sha256": "632e1bc9967273c61548c338c82595949716e5b34196828d9e790592df6787ec",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-durable-admission/runtime-attempt1/dispatch.json",
+      "sha256": "439191860538dbfddccb55d7575910d4776b39533b39c94adedc77f1203ca299",
+      "bytes": 1154
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-durable-admission/runtime-attempt1/host-scope.jsonl",
+      "sha256": "28eacc2d0a14041f4b4fab249050f707d64829401ad637433734c038c1cc7a38",
+      "bytes": 143
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-durable-admission/runtime-attempt1/launch-exit.json",
+      "sha256": "6bb7e3d5cb422d8f5cc0abb318b1ee94d08414ebee8e16a2979f6fdf11146ddf",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-durable-admission/runtime-attempt1/launch-intent.json",
+      "sha256": "9ac740e7b83c93c2b6397924e847d4e474e11118b7be6c006d0eabfdb6c46f5b",
+      "bytes": 1028
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-durable-admission/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "bee839894ac3e25da91c19f261096f89963fb703b85cfe395454cb00672f2c2c",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-durable-admission/runtime-attempt1/namespace.json",
+      "sha256": "a04fca7d45544bd3df4633a43d29dfd54140bcc76eebe6847cda8a270c5efda7",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-durable-admission/runtime-attempt1/result.json",
+      "sha256": "4122a7e2b931a99aa1f2ce1c639af81f3b1356863ee27dbf8f001a6e2bf1d057",
+      "bytes": 9671
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-durable-admission/runtime-attempt1/scope-verified.json",
+      "sha256": "3c6308b3d85f7ca0f55c936ee73d933dc9dbeed8d696d614cf92b49bfe5be9dd",
+      "bytes": 65
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-durable-admission/runtime-binding.json",
+      "sha256": "8d2b3385c74edb3d7c0297e211ebbc46f7a1179bf88e3c21c68d958328d395e8",
+      "bytes": 5798
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-durable-admission/start-admission-probe.ts",
+      "sha256": "350908b317d40b923ab44c0fcbe3bc1586fdf9555210638db292471e183e1209",
+      "bytes": 5858
+    },
+    {
+      "path": "specs/rust-m0r1-durable-admission-implementation-brief-v1.0.md",
+      "sha256": "12244a3c34c52a544e71ce3b0a9899da90a67bdb8af86347a8c6631d931799c9",
+      "bytes": 1373
+    },
+    {
+      "path": "specs/rust-m0r1-durable-admission-tester-brief-v1.0.md",
+      "sha256": "2cfa1504c717ee2841b5cb780a510dc8c385a1ec696e4507f9720b4c122c240d",
+      "bytes": 2536
+    },
+    {
+      "path": "rust/e2e/tests/durable-admission/run_scenario.py",
+      "sha256": "eb40f47bfeeca0fde4a77e4176501af2e8cfab5317fc47fd47cd241b9c21781e",
+      "bytes": 26281
+    },
+    {
+      "path": "specs/evidence/loopback-scenario/run-isolated.py",
+      "sha256": "cbf1d2bb40941d36d142c00cbd7f177cfa049cc48392baf68f926f55e403d041",
+      "bytes": 8743
+    },
+    {
+      "path": "specs/rust-m0r6-sse-reconciliation-qualification.json",
+      "sha256": "a9fe611f9bbf24e13e252836c8ef24ea2286d8aea65a2c4b84835bd79523933c",
+      "bytes": 2054
+    }
+  ],
+  "observations": {
+    "httpAdmitOnly": 1,
+    "visibleMessagesBeforeDelivery": 0,
+    "coreAdmissions": 3,
+    "committedAtWake": 2,
+    "wakeCounts": [
+      1,
+      2,
+      2
+    ],
+    "schedulerResumeCalls": 0,
+    "nativeProcesses": 2,
+    "ownedRootsRemoved": true
+  },
+  "scope": "Real HTTP admit-only path and native Core admission with an explicitly passive provided scheduler observer. Fresh observer SQLite connections verify committed rows/events before wake callback returns. Scope limited to admission/order, with delivery, restart and concurrency in dedicated cases."
+}

@@ -1,0 +1,53 @@
+{
+  "task": "M0.44.r01",
+  "story": "1-128",
+  "status": "accepted",
+  "accepted_attempt": 1,
+  "accepted_at": "2026-11-19T13:56:15.300688+00:00",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependencies": [
+    "M0.38.r01",
+    "M0.38.r02",
+    "M0.38.r03",
+    "M0.38.r04",
+    "M0.39.r01",
+    "M0.39.r02",
+    "M0.39.r03",
+    "M0.39.r04",
+    "M0.39.r05",
+    "M0.39.r06"
+  ],
+  "candidate": {
+    "path": "specs/evidence/rust-m0r1-durable-admission/candidate.json",
+    "sha256": "14dcc7c1117bc8c543fc9723831bd732328005b207fdda95d67036999a79720f",
+    "bytes": 4214
+  },
+  "verification": {
+    "path": "specs/evidence/rust-m0r1-durable-admission/runtime-attempt1/result.json",
+    "sha256": "4122a7e2b931a99aa1f2ce1c639af81f3b1356863ee27dbf8f001a6e2bf1d057",
+    "bytes": 9671
+  },
+  "canonical": {
+    "path": "specs/evidence/rust-m0r1-durable-admission/canonical-check-attempt1.json",
+    "sha256": "b11453d9c2e91fc93e36de38cfa7965fb24a693d6d87d8e9c4d76c5dc26b9ae2",
+    "bytes": 222
+  },
+  "observations": {
+    "httpAdmitOnly": 1,
+    "visibleMessagesBeforeDelivery": 0,
+    "coreAdmissions": 3,
+    "committedAtWake": 2,
+    "wakeCounts": [
+      1,
+      2,
+      2
+    ],
+    "schedulerResumeCalls": 0,
+    "nativeProcesses": 2,
+    "ownedRootsRemoved": true
+  },
+  "review": "CLEAR DA01–DA06; 17 candidate and 18 runtime bindings independently verified.",
+  "scope": "Real HTTP admit-only path and native Core admission with an explicitly passive provided scheduler observer. Fresh observer SQLite connections verify committed rows/events before wake callback returns. Scope limited to admission/order, with delivery, restart and concurrency in dedicated cases.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
