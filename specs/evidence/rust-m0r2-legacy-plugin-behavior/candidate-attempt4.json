@@ -1,0 +1,212 @@
+{
+  "task": "M0.54.r02",
+  "story": "1-078",
+  "attempt": 4,
+  "baseline": "e51fc3232e41bfaa73e7d324f0d40112337b04a0",
+  "profile": "legacy-lock-authoritative-undici726",
+  "status": "partial",
+  "cases": [
+    {
+      "caseId": "LC-CONTEXT",
+      "observe": {
+        "directory": "/tmp/opencode-loopback-case-9c8kuy2j/tmp/opencode-test-1uq1wher82i",
+        "worktree": "/tmp/opencode-loopback-case-9c8kuy2j/tmp/opencode-test-1uq1wher82i",
+        "contexts": [
+          {
+            "phase": "allow",
+            "sessionID": "ses_lc_tool_context",
+            "messageID": "msg_lc_allow",
+            "agent": "build",
+            "directory": "/tmp/opencode-loopback-case-9c8kuy2j/tmp/opencode-test-1uq1wher82i",
+            "worktree": "/tmp/opencode-loopback-case-9c8kuy2j/tmp/opencode-test-1uq1wher82i",
+            "aborted": false,
+            "ask": "fulfilled"
+          },
+          {
+            "phase": "deny",
+            "sessionID": "ses_lc_tool_context",
+            "messageID": "msg_lc_deny",
+            "agent": "build",
+            "directory": "/tmp/opencode-loopback-case-9c8kuy2j/tmp/opencode-test-1uq1wher82i",
+            "worktree": "/tmp/opencode-loopback-case-9c8kuy2j/tmp/opencode-test-1uq1wher82i",
+            "aborted": false,
+            "ask": "LC_DENIED:deny"
+          },
+          {
+            "phase": "allow-again",
+            "sessionID": "ses_lc_tool_context",
+            "messageID": "msg_lc_allow-again",
+            "agent": "build",
+            "directory": "/tmp/opencode-loopback-case-9c8kuy2j/tmp/opencode-test-1uq1wher82i",
+            "worktree": "/tmp/opencode-loopback-case-9c8kuy2j/tmp/opencode-test-1uq1wher82i",
+            "aborted": false,
+            "ask": "fulfilled"
+          }
+        ],
+        "metadataCalls": [
+          {
+            "title": "LC:allow",
+            "metadata": {
+              "phase": "allow"
+            }
+          },
+          {
+            "title": "LC:deny",
+            "metadata": {
+              "phase": "deny"
+            }
+          },
+          {
+            "title": "LC:allow-again",
+            "metadata": {
+              "phase": "allow-again"
+            }
+          }
+        ],
+        "metadataEffects": [],
+        "asks": [
+          {
+            "permission": "lc.probe",
+            "patterns": [
+              "owned/*"
+            ],
+            "always": [
+              "owned/*"
+            ],
+            "metadata": {
+              "phase": "allow"
+            }
+          },
+          {
+            "permission": "lc.probe",
+            "patterns": [
+              "owned/*"
+            ],
+            "always": [
+              "owned/*"
+            ],
+            "metadata": {
+              "phase": "deny"
+            }
+          },
+          {
+            "permission": "lc.probe",
+            "patterns": [
+              "owned/*"
+            ],
+            "always": [
+              "owned/*"
+            ],
+            "metadata": {
+              "phase": "allow-again"
+            }
+          }
+        ],
+        "outputs": [
+          "LC_OK:allow",
+          "LC_DENIED:deny",
+          "LC_OK:allow-again"
+        ]
+      },
+      "metadataCallbackInvocations": 3,
+      "metadataEffectExecutions": 0,
+      "askCallbacks": 3,
+      "status": "passed"
+    }
+  ],
+  "leaves": [
+    {
+      "id": "legacy-plugin:tool:ToolContext.metadata",
+      "path": "specs/evidence/rust-m0r1-legacy-plugin-pin/catalog.json",
+      "bytes": 26860,
+      "sha256": "97352ada89864f3b794b90e15ac516179e0255f44caac64d35a7c0ab0756b075",
+      "pointer": "/pluginLeaves/33"
+    },
+    {
+      "id": "legacy-plugin:tool:ToolContext.ask",
+      "path": "specs/evidence/rust-m0r1-legacy-plugin-pin/catalog.json",
+      "bytes": 26860,
+      "sha256": "97352ada89864f3b794b90e15ac516179e0255f44caac64d35a7c0ab0756b075",
+      "pointer": "/pluginLeaves/34"
+    }
+  ],
+  "refs": [
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt4/child.json",
+      "bytes": 237,
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt4/dispatch.json",
+      "bytes": 814,
+      "sha256": "3968c312e7e79a10ea8b4bff3df8353ba6f29951e398a53c05a87ae8c028f8e1"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt4/launch-exit.json",
+      "bytes": 325,
+      "sha256": "ece578dc84fae3ab0a604380c799d3d2ed38f7089370449e6ec37c353b70d366"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt4/launch-intent.json",
+      "bytes": 1066,
+      "sha256": "a09f6cb3cf1179a080135406b1aa042c646646bc9e78425bf5d3cf5e6f36f735"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt4/namespace-route-raw.json",
+      "bytes": 2791,
+      "sha256": "69ed47580896f6c81de728d9602316d1cd3385ddff5c165c6ee88838e5dc1343"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt4/namespace.json",
+      "bytes": 2854,
+      "sha256": "7410e2bbfc3c1d6f4a6b54d3cf146280943b28eb444cdd4f88cf32c120d18b8d"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt4/result.json",
+      "bytes": 17190,
+      "sha256": "64d7c69e8c54bb6470059d0b2ddc12820a601168c216970a404d5aa4bbe08c92"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-binding-attempt4.json",
+      "bytes": 13657,
+      "sha256": "59a0f01944cc8fff12d849f12d8f57dd7da971b9e18fcb82f46ceacd37701898"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/canonical-check-attempt4.json",
+      "bytes": 222,
+      "sha256": "e07360dfe1237723e00592913323ce54d65760f0e6fa927fb670ab3b369b5883"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/partial-checkpoint-attempt3.json",
+      "bytes": 849,
+      "sha256": "f4ac0020090bcada945fe36cdb45c6400b0c0be9e17b7a469f40399516a6f5b5"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/tool-context.fragment.ts",
+      "bytes": 5453,
+      "sha256": "5c6a1519fc622e80fd85bd0457affe9a222a32f8d515b91e2fe6d71919e57680"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/run-tool-context.py",
+      "bytes": 9766,
+      "sha256": "178a71dd24e201c828e3f546c024cf8a7b3f14be2b4582f17d0c461049b0eddd"
+    },
+    {
+      "path": "specs/rust-m0r2-legacy-plugin-behavior-implementation-supplement-v1.3.md",
+      "bytes": 1511,
+      "sha256": "340c4736af8a2953abe425fcf6b7712d8385f44d879336f0baf222de23aaca79"
+    },
+    {
+      "path": "specs/rust-m0r2-legacy-plugin-behavior-tester-supplement-v1.3.md",
+      "bytes": 1110,
+      "sha256": "73f4b9ea5599eb101b81d6756425d5f343239676428bded659fc195ca925a349"
+    }
+  ],
+  "remaining": [
+    "Metadata effect was not executed in this Original bridge case. Other metadata variants remain unobserved.",
+    "Remaining callable hooks, workspace remove/target and other legacy facets require matching evidence."
+  ],
+  "scope": "Actual loaded custom tool; separate metadata callback and effect counters, controlled ask lifecycle; transport/product permission engine excluded.",
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}
