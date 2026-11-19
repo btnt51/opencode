@@ -10735,7 +10735,36 @@
           "evidence": "specs/evidence/rust-m0r3-plugin-rejections/partial-checkpoint-attempt1.json"
         }
       ]
+    },
+    "M0.48.r03": {
+      "budget_id": "M0.48.r03",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "No prior exact atomic cycle. Archived accepted boundary-order cases settle ordering. Actual pending Move and pending Compaction user cancellation remains a focused runtime gap.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T18:05:48.009222+00:00",
+          "scope": "Two exact pending Compaction cancellation observations and one independent actual pending Move cancellation; reuse applicable ordering.",
+          "finished_at": "2026-11-19T18:12:42.961923+00:00",
+          "outcome": "Both unchanged pending compaction cases passed. Actual queued Move cancel implementation readback reached the repeat typed conflict. The derived fixture added a retained cancellation-event count not required by the approved scope; it expected 1 but actual retained count was 0. No full move-cancel case accepted.",
+          "evidence": "specs/evidence/rust-m0r3-control-order-cancel/move-cancel/runtime-attempt1/result.json"
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-19T18:12:42.961923+00:00",
+          "scope": "Replace invented durable cancellation-retention requirement with exact public cancellation/readback and absence of a terminal move. Keep prior observed retained count separately scoped; run only derived Move cancel case.",
+          "finished_at": "2026-11-19T18:23:06.535260+00:00",
+          "outcome": "Exact two unchanged pending compaction cancellations and one real queued Move user cancellation passed; distinct accepted control ordering cases reused. Canonical and independent review passed.",
+          "evidence": "specs/rust-m0r3-control-order-cancel-qualification.json"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-19T18:10:38.529676+00:00"
+  "updated_at": "2026-11-19T18:23:06.682408+00:00"
 }
