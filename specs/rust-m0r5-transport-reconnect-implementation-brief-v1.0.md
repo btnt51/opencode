@@ -1,0 +1,5 @@
+# M0.40.r05 close and reconnect evidence v1.0
+
+RC01–06, story 1-114. M0.40.r04 and applicable r01 accepted. Bind original baseline and exact runtime/test/source/cleanup identities. Reconcile six valid M0.40.r01 native WebSocket attachments, one ordinary PTY and one persistent PTY, Basic/query/fresh ticket serially on each. The actual runner reused the resource ID and path for its three attachments, sent a masked close frame code1000 and closed the socket before each next acceptance. Require HTTP101, accept and expected received attachment metadata. Four replacements, two per resource. Observations cover client close frame send/socket close and replacement, without peer acknowledgment capture. Broader PTY lifecycle belongs to M0.42.
+
+M0.40.r04 separately observes real HTTP RPC pending close at zero response bytes, handler cancellation receipt, new socket healthy echo200, same terminal receipt across new connection and EOF. Verify actual process/resource/root cleanup for both qualified cases. Scope excludes unobserved wire methods and earlier cases. No new Original if exact reuse holds. Independent verification, canonical and diff checks, final review.

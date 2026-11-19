@@ -1,0 +1,180 @@
+{
+  "task": "M0.40.r05",
+  "story": "1-114",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "refs": [
+    {
+      "path": "specs/rust-m0r1-ws-handshake-qualification.json",
+      "sha256": "bbef25293db2db18bf00c4de8ba66f3f7046b28178e6af73f94a73c41509ea0b",
+      "bytes": 1693
+    },
+    {
+      "path": "specs/rust-m0r4-rpc-disconnect-qualification.json",
+      "sha256": "a62e27ff7ce831472e6852d26bdd57d949150df6cd6ecdb65e063fc7cee1ff06",
+      "bytes": 1407
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-ws-handshake/verification-attempt1.json",
+      "sha256": "5bc5e474a9ef65dc5604145faca50faba4c076d9d5514a47ac1518c21293a32a",
+      "bytes": 1742
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-ws-handshake/transport-contract.json",
+      "sha256": "a5d7f97d26187d009bd4866f6c170162b4b756190ca792493ce09ce0a947ef98",
+      "bytes": 3584
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-ws-handshake/runtime-attempt1/result.json",
+      "sha256": "74693ba4853b5400a8fb569d81764b80b90d286ed3e172417505d5b8835e7bd1",
+      "bytes": 2414
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-ws-handshake/runtime-attempt1/launch-exit.json",
+      "sha256": "662d094d3747751a84db48e99fb059f5e5a85bcfce5b59a908ddd02a1b277b8f",
+      "bytes": 320
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-ws-handshake/runtime-attempt1/child.json",
+      "sha256": "1decaf72ef06769063323a270a5f64bf214689909373c397b4a9c93790b56600",
+      "bytes": 292
+    },
+    {
+      "path": "rust/e2e/tests/ws-handshake/run_scenario.py",
+      "sha256": "fc606b1b088ec04fc5b91bfa1b839c9c9a6d200160d74091e29e70d1b324d59a",
+      "bytes": 19771
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-ws-handshake/runtime-attempt1/dispatch.json",
+      "sha256": "bee598b78db886d17e765ce262329ef894cd1f0b29d2ecfae5deb2f0d42041a8",
+      "bytes": 726
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-rpc-disconnect/runtime-attempt2/result.json",
+      "sha256": "c41d4908214d1ce789ea450f862afd657e7a1e599adc7b0ac9b67ac98146f44e",
+      "bytes": 3090
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-rpc-disconnect/runtime-attempt2/launch-exit.json",
+      "sha256": "93eeb5ad9030ec6de1188ad2c1d333c726147c51424c59c6b328f00b736f877e",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-rpc-disconnect/runtime-attempt2/dispatch.json",
+      "sha256": "0883f598a93ab313ee9d50df101cdc3d200f1bf60c957d87a49fc7c168580685",
+      "bytes": 1161
+    },
+    {
+      "path": "rust/e2e/tests/rpc-disconnect/run_scenario.py",
+      "sha256": "5bc2d15be780e6e2165ac9f8792357f74fc05b30b3725178afb8519b18172201",
+      "bytes": 18110
+    }
+  ],
+  "websocket": {
+    "orderedRuntimeCases": [
+      "ordinary-basic",
+      "ordinary-query",
+      "ordinary-ticket",
+      "persistent-basic",
+      "persistent-query",
+      "persistent-ticket"
+    ],
+    "replacements": [
+      "ordinary-query",
+      "ordinary-ticket",
+      "persistent-query",
+      "persistent-ticket"
+    ],
+    "resources": [
+      {
+        "surface": "ordinary",
+        "created": true
+      },
+      {
+        "surface": "persistent",
+        "created": true
+      }
+    ],
+    "caseProof": "one identifier/path selected outside each inner auth loop; close sent with code1000 and actual socket closed before next loop iteration",
+    "sourceLines": {
+      "ws_upgrade": [
+        344
+      ],
+      "wait_attachment": [
+        353
+      ],
+      "sendall": [
+        356
+      ],
+      "close": [
+        358
+      ]
+    },
+    "cleanup": {
+      "exitCode": 0,
+      "reaped": true,
+      "listenerRefused": true,
+      "pid": 9
+    },
+    "deletions": [
+      {
+        "surface": "ordinary",
+        "httpStatus": 204
+      },
+      {
+        "surface": "persistent",
+        "httpStatus": 204
+      }
+    ],
+    "companionShutdown": 204
+  },
+  "httpRPC": {
+    "responseBytesBeforeClose": 0,
+    "terminal": {
+      "outcome": "aborted",
+      "signalAborted": true,
+      "input": {
+        "case": "disconnect",
+        "value": 17
+      }
+    },
+    "independentEcho": {
+      "status": 200,
+      "response": {
+        "output": {
+          "case": "after-disconnect",
+          "value": 23
+        }
+      },
+      "responseBytes": 49,
+      "startedAt": 1795093901.0752366,
+      "completedAt": 1795093901.0856104
+    },
+    "receiptUnchanged": true,
+    "cleanup": {
+      "pid": 9,
+      "exitCode": 0,
+      "reaped": true,
+      "listenerRefused": true,
+      "markers": {
+        "cleanup-marker": "done",
+        "disconnect-cleanup-marker": "done"
+      },
+      "scope": [
+        {
+          "event": "before-app-disposal",
+          "pid": 9,
+          "at": "2026-11-19T13:11:41.088Z"
+        },
+        {
+          "event": "after-app-disposal",
+          "pid": 9,
+          "at": "2026-11-19T13:11:41.387Z"
+        }
+      ]
+    }
+  },
+  "scope": "Exact selected client-close and same-resource reattachment on both WS PTY surfaces and new healthy HTTP RPC connection after pending abort. Peer close-frame acknowledgment and broader PTY lifecycle remain outside scope.",
+  "newOriginalInvocations": 0
+}
