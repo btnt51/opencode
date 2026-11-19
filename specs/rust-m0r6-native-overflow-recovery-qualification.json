@@ -1,0 +1,44 @@
+{
+  "task": "M0.47.r06",
+  "story": "1-164",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.47.r04"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r6-native-overflow-recovery/projection.json",
+      "sha256": "03e4d4e12dc151daf72aa39c450c84bb65d8c9b202da7dc49f1fa3d526c43bf5",
+      "bytes": 2708
+    },
+    {
+      "path": "specs/evidence/rust-m0r6-native-overflow-recovery/canonical-check-attempt1.json",
+      "sha256": "c0ad77787cd3dfd184cfbcef972ea143be04e10124f9bb22c95fe6e2b7d23621",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "automaticKnownOverflowLocalFallback": true,
+    "failedLocalPreservedCheckpoint": true,
+    "recoveredOverflow": true,
+    "callsAtFailure": 5,
+    "callsAfterSuccess": 7
+  },
+  "newOriginalExecutions": 0,
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "OR01",
+      "OR02",
+      "OR03",
+      "OR04",
+      "OR05"
+    ],
+    "verifiedBindings": 38
+  },
+  "scope": "Automatic native compaction known-overflow recovery in the accepted exact Original NF-AUTO case.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

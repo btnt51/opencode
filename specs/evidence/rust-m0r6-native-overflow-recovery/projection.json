@@ -1,0 +1,83 @@
+{
+  "task": "M0.47.r06",
+  "story": "1-164",
+  "schemaVersion": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "bindings": [
+    {
+      "path": "specs/rust-m0r4-compaction-usage-qualification.json",
+      "bytes": 1213,
+      "sha256": "9ba53a40365a145f507fab6ad273ab231002f7f1896bf2ec64a1e2d6c378ec1b"
+    },
+    {
+      "path": "specs/rust-m0r5-native-strategy-failure-qualification.json",
+      "bytes": 2375,
+      "sha256": "c045a1dc2ccce9b457ac991663226aa70610dae25abde7ca8617c31f1ddb2610"
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/candidate-attempt1.json",
+      "bytes": 3849,
+      "sha256": "295b90caec68eba0c7044e28aa68d5f773d91bc71eef9bb5393a32d2bf4664a0"
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/runtime-attempt1/result.json",
+      "bytes": 7559,
+      "sha256": "c22734b71303260bce231651be98887463c326f56cd33b3d01a306e5a733b8cd"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/test/session-native-compaction.test.ts",
+      "bytes": 20845,
+      "sha256": "06964e251cb9234d1d34c9f8f91657920b0568ae2b36b920e93e6f0c63edb82f"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/session/compaction.ts",
+      "bytes": 34103,
+      "sha256": "56fc5c94116eea8c3b24bd0b15e2d7282490a81feaac72d4a30d898b336cbd83"
+    },
+    {
+      "path": "specs/rust-m0r6-native-overflow-recovery-implementation-brief-v1.0.md",
+      "bytes": 1047,
+      "sha256": "0a7a3fdda0e1d4cbec4ec2c192b11a87d869dae9349bb15f5c1dea167c4ecbb8"
+    },
+    {
+      "path": "specs/rust-m0r6-native-overflow-recovery-tester-brief-v1.0.md",
+      "bytes": 788,
+      "sha256": "3f180d10a22966a4c47c67204a0d06785a55b45c36735bfcc97c73fd20b5e077"
+    },
+    {
+      "path": "specs/rust-atomic-plan-m0-m4.md",
+      "bytes": 423173,
+      "sha256": "40ef42818f1a60a51207072171c066b63d489744c18c48f29df5c1cae14a2b07"
+    }
+  ],
+  "newOriginalExecutions": 0,
+  "sourceAssertionLines": [
+    369,
+    405
+  ],
+  "observation": {
+    "focusedCase": "NF-AUTO",
+    "installedBeforeAutomaticAttempts": true,
+    "rateLimit": {
+      "error": "provider.rate-limit",
+      "providerCalls": 2,
+      "checkpointUnchanged": true
+    },
+    "interruption": {
+      "error": "compaction.interrupted",
+      "checkpointUnchanged": true
+    },
+    "failedRecovery": {
+      "providerCalls": 5,
+      "checkpointUnchanged": true,
+      "localRequestContains": "Original durable request",
+      "localRequestExcludes": "encrypted_1"
+    },
+    "successfulRecovery": {
+      "status": "completed",
+      "recoveredOverflow": true,
+      "providerCalls": 7,
+      "persistedSummary": "## Objective\n- Recovered locally"
+    }
+  }
+}
