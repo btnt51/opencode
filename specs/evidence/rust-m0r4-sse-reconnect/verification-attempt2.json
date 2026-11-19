@@ -1,0 +1,63 @@
+{
+  "task": "M0.39.r04",
+  "story": "1-098",
+  "attempt": 2,
+  "observationAttempt": 1,
+  "status": "passed",
+  "binding": {
+    "path": "specs/evidence/rust-m0r4-sse-reconnect/runtime-binding.json",
+    "sha256": "812a2bc4387b17bde4ad1030a7318e3f2245d19c9fc0823e6800eeffa0311c9a"
+  },
+  "observed": {
+    "path": "specs/evidence/rust-m0r4-sse-reconnect/runtime-attempt1/result.json",
+    "sha256": "d1ec390458db95f5d63050280335c0c86c747cdfa39977c1372c993700a9aa2d"
+  },
+  "namespace": {
+    "path": "specs/evidence/rust-m0r4-sse-reconnect/runtime-attempt1/namespace.json",
+    "sha256": "be6677af8deef8d6a2b9cbdf86bf6545011b033bc797fdb9aeea3f25cb082590"
+  },
+  "scope": {
+    "path": "specs/evidence/rust-m0r4-sse-reconnect/runtime-attempt1/scope-verified.json",
+    "sha256": "193a628db57775bc6de0658794b769e80a809950376e07636115890878f854e8"
+  },
+  "exit": {
+    "path": "specs/evidence/rust-m0r4-sse-reconnect/runtime-attempt1/launch-exit.json",
+    "sha256": "8732d1c415eebb0042454aac2edb9514c5adbef80d3e5757bc225d8a40586599"
+  },
+  "source": {
+    "path": "specs/evidence/rust-m0r4-sse-reconnect/source-contract.json",
+    "sha256": "3a9ccd8c036799534329608095697653215f3debd04230b0e938e6cff7f3ef29"
+  },
+  "raw": {
+    "path": "specs/evidence/rust-m0r4-sse-reconnect/runtime-attempt1/frame-bytes.json",
+    "sha256": "b21ca873731399335f3b7a29215e76ae6a2699331e06113772a25461a6ea3938"
+  },
+  "launcher": {
+    "path": "specs/evidence/loopback-scenario/run-isolated.py",
+    "sha256": "cbf1d2bb40941d36d142c00cbd7f177cfa049cc48392baf68f926f55e403d041"
+  },
+  "test": {
+    "path": "rust/e2e/tests/sse-reconnect/run_scenario.py",
+    "sha256": "b3ae840831bc6122c2a75dab7ffec4e0d066081476095ae73f5765efdd79fbc6"
+  },
+  "counts": {
+    "durableSubscriptions": 2,
+    "volatileSubscriptions": 2,
+    "boundedBodyPrefixes": 4,
+    "disconnectedMutations": 1
+  },
+  "facts": {
+    "firstDurable": [
+      1,
+      "synced1"
+    ],
+    "replacementDurable": [
+      2,
+      "synced2",
+      3
+    ],
+    "matchingLiveSequence": 3,
+    "replacementVolatilePrefixNoDisconnectedSeq2": true
+  },
+  "scopeLimit": "Client response and connection closure, re-subscription and continued live delivery through observed sequence3."
+}

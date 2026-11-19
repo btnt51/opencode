@@ -1,0 +1,71 @@
+{
+  "task": "M0.41.r01",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "sources": [
+    {
+      "path": "rust/target/v2-baseline/packages/protocol/src/groups/session.ts",
+      "sha256": "a6e4e55eaa7583948ac699dce5044c167ab827bfeaa72bcac7eeeef2fbce142b",
+      "line": 147
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/protocol/src/groups/session.ts",
+      "sha256": "a6e4e55eaa7583948ac699dce5044c167ab827bfeaa72bcac7eeeef2fbce142b",
+      "line": 794
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/protocol/src/groups/form.ts",
+      "sha256": "73443cddad55080457443fdd5b3362994d54ee8133b9f846be395cd996d89194",
+      "line": 7
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/schema/src/form.ts",
+      "sha256": "3347c91181d7dda5bce58db9278d1565b11136acde0046b86333feb5d3b70ea9",
+      "line": 130
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/handlers/session.ts",
+      "sha256": "68d8bea3ad62a25c5bfe322dac925fa9963261f84a201433bb77a91620b0faff",
+      "line": 637
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/handlers/form.ts",
+      "sha256": "a9aa5aac43a904aa94cbcfa62fca3a562d9df7725e89243defa67e97ac588d74",
+      "line": 1
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/middleware/form-location.ts",
+      "sha256": "c3328ac0159881adf03ff033c3da76048d9136a03a22bc36571125bd88809766",
+      "line": 1
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/form.ts",
+      "sha256": "bd6d07ac234213050f58e79fc073db1df67bccf4523a3a2a3c32921c091fb03a",
+      "line": 120
+    }
+  ],
+  "sourceContract": {
+    "fields": [
+      "string",
+      "number",
+      "integer",
+      "boolean",
+      "multiselect",
+      "external"
+    ],
+    "creationInput": [
+      "id?",
+      "title",
+      "metadata?",
+      "fields(nonempty)"
+    ],
+    "recipient": "owning session and its form location",
+    "creationEvent": "form.created data.form",
+    "creationDelivery": "volatile ephemerally published Info",
+    "stateAtCreation": "pending",
+    "creationValidation": [
+      "nonempty fields",
+      "unique keys",
+      "condition target must be an earlier input field; declared type/options constrain the target value"
+    ]
+  }
+}

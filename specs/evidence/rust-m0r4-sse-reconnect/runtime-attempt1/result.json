@@ -1,0 +1,206 @@
+{
+  "status": "passed",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "profile": "server-process-bun-persist",
+  "sessionID": "ses_e0c4528feffepMwzMgWx1jNRCe",
+  "operations": [
+    {
+      "name": "readiness-info",
+      "status": 200,
+      "completedAt": 1795090470.6406972
+    },
+    {
+      "name": "create",
+      "status": 200,
+      "submittedAt": 1795090470.6407015,
+      "completedAt": 1795090470.8134556
+    },
+    {
+      "name": "before",
+      "status": 204,
+      "submittedAt": 1795090470.813492,
+      "completedAt": 1795090471.1200936
+    },
+    {
+      "name": "disconnected",
+      "status": 204,
+      "submittedAt": 1795090472.4813597,
+      "completedAt": 1795090472.520104
+    },
+    {
+      "name": "after",
+      "status": 204,
+      "submittedAt": 1795090472.6237202,
+      "completedAt": 1795090472.6503646
+    }
+  ],
+  "selected": {
+    "initial": [
+      {
+        "discriminator": "rename1",
+        "seq": 1,
+        "id": "evt_1f3bad8c3001vJ8Mi9ziR4UO94",
+        "receivedAt": 1795090472.4800735,
+        "payload": {
+          "id": "evt_1f3bad8c3001vJ8Mi9ziR4UO94",
+          "created": 1795090471107,
+          "type": "session.renamed",
+          "durable": {
+            "aggregateID": "ses_e0c4528feffepMwzMgWx1jNRCe",
+            "seq": 1,
+            "version": 1
+          },
+          "data": {
+            "sessionID": "ses_e0c4528feffepMwzMgWx1jNRCe",
+            "title": "RC before disconnect"
+          }
+        }
+      },
+      {
+        "discriminator": "synced1",
+        "seq": 1,
+        "receivedAt": 1795090472.4803004,
+        "payload": {
+          "type": "log.synced",
+          "aggregateID": "ses_e0c4528feffepMwzMgWx1jNRCe",
+          "seq": 1
+        }
+      }
+    ],
+    "replacement": [
+      {
+        "discriminator": "rename2",
+        "seq": 2,
+        "id": "evt_1f3bade36001ckYdAsPSW23qSF",
+        "receivedAt": 1795090472.6234574,
+        "payload": {
+          "id": "evt_1f3bade36001ckYdAsPSW23qSF",
+          "created": 1795090472502,
+          "type": "session.renamed",
+          "durable": {
+            "aggregateID": "ses_e0c4528feffepMwzMgWx1jNRCe",
+            "seq": 2,
+            "version": 1
+          },
+          "data": {
+            "sessionID": "ses_e0c4528feffepMwzMgWx1jNRCe",
+            "title": "RC while disconnected"
+          }
+        }
+      },
+      {
+        "discriminator": "synced2",
+        "seq": 2,
+        "receivedAt": 1795090472.6236725,
+        "payload": {
+          "type": "log.synced",
+          "aggregateID": "ses_e0c4528feffepMwzMgWx1jNRCe",
+          "seq": 2
+        }
+      }
+    ],
+    "seq3": {
+      "durable": {
+        "seq": 3,
+        "id": "evt_1f3badebb001zr5Zmp1UgJJZIH",
+        "receivedAt": 1795090472.6519046,
+        "event": null,
+        "payload": {
+          "id": "evt_1f3badebb001zr5Zmp1UgJJZIH",
+          "created": 1795090472635,
+          "type": "session.renamed",
+          "durable": {
+            "aggregateID": "ses_e0c4528feffepMwzMgWx1jNRCe",
+            "seq": 3,
+            "version": 1
+          },
+          "data": {
+            "sessionID": "ses_e0c4528feffepMwzMgWx1jNRCe",
+            "title": "RC after reconnect"
+          }
+        }
+      },
+      "volatile": {
+        "seq": 3,
+        "id": "evt_1f3badebb001zr5Zmp1UgJJZIH",
+        "receivedAt": 1795090472.6521645,
+        "event": null,
+        "payload": {
+          "id": "evt_1f3badebb001zr5Zmp1UgJJZIH",
+          "created": 1795090472635,
+          "type": "session.renamed",
+          "location": {
+            "directory": "/tmp/opencode-loopback-case-03qk3hyd/workspace"
+          },
+          "data": {
+            "sessionID": "ses_e0c4528feffepMwzMgWx1jNRCe",
+            "title": "RC after reconnect"
+          },
+          "durable": {
+            "aggregateID": "ses_e0c4528feffepMwzMgWx1jNRCe",
+            "seq": 3,
+            "version": 1
+          }
+        }
+      },
+      "sharedID": "evt_1f3badebb001zr5Zmp1UgJJZIH"
+    }
+  },
+  "prefixes": {
+    "durable-initial.sse": {
+      "openedAt": 1795090472.4799225,
+      "mediaType": "text/event-stream",
+      "bytes": 344
+    },
+    "volatile-initial.sse": {
+      "openedAt": 1795090472.4799302,
+      "mediaType": "text/event-stream",
+      "connected": {
+        "event": null,
+        "id": null,
+        "applicationID": "evt_1f3badcec00129wPsQoLVaTIlZ",
+        "payload": {
+          "id": "evt_1f3badcec00129wPsQoLVaTIlZ",
+          "type": "server.connected",
+          "data": {}
+        },
+        "receivedAt": 1795090472.4802186
+      },
+      "bytes": 83
+    },
+    "durable-reconnect.sse": {
+      "openedAt": 1795090472.623329,
+      "mediaType": "text/event-stream",
+      "bytes": 603,
+      "lastFrameAt": 1795090472.6519046
+    },
+    "volatile-reconnect.sse": {
+      "openedAt": 1795090472.623337,
+      "mediaType": "text/event-stream",
+      "connected": {
+        "event": null,
+        "id": null,
+        "applicationID": "evt_1f3badeab001M5FwSb6sh57ynF",
+        "payload": {
+          "id": "evt_1f3badeab001M5FwSb6sh57ynF",
+          "type": "server.connected",
+          "data": {}
+        },
+        "receivedAt": 1795090472.6235914
+      },
+      "bytes": 428,
+      "lastFrameAt": 1795090472.6521645
+    }
+  },
+  "scope": {
+    "match": "durable.aggregateID equals created sessionID",
+    "volatile": "exclude session seq 2 from replacement connection prefix"
+  },
+  "closeCompletedAt": 1795090472.4813547,
+  "cleanup": {
+    "pid": 10,
+    "exitCode": 0,
+    "reaped": true,
+    "listenerRefused": true
+  }
+}
