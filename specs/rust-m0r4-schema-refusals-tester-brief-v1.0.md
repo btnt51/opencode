@@ -1,0 +1,5 @@
+# Public source preservation and refusal checks v1.0
+
+SCX01–06. Verify approved accepted artifacts only. One exact source master and three prepared immutable inputs were hash checked before and after original failures. Each executable got a separate owned workcopy which was removed after the process. Record exact source identities and limits, not post-run byte identity of disposed scratch.
+
+Three actual native negatives exit1 with no ready, reaped, listener ECONNREFUSED and root disposal. Match each exact stderr fragment, stream bytes/hash to accepted tuple: legacy unknown timestamp 1234567890000, corrupt header, truncated100. Positive control scope remains bound. Two approved CLI negative inputs syntax/schema both exit1, empty stdout, exact logical stderr SchemaError: Expected a valid JSON string and SchemaError: Missing key followed by at ["info"]. Their exact accepted inventory/export oracle shows invalid inputs had no effect on existing destination sessions. Verify referenced prior baseline, archive bytes and exact acceptance count, no fresh app launch.

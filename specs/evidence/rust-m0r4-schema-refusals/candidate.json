@@ -1,0 +1,244 @@
+{
+  "task": "M0.50.r04",
+  "story": "1-103",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "qualifications": [
+    {
+      "path": "specs/rust-m0r1-source-transfer-qualification.json",
+      "sha256": "39d9ad57fba93754940ae41e10c8d16f0eb48f1ad1850fab586762dfea716aff",
+      "bytes": 1539
+    },
+    {
+      "path": "specs/rust-m0r2-unknown-schema-qualification.json",
+      "sha256": "8253b2da8ded07fee0ae20ff595dbbeee541ada04c7d3b0b8bce2282a9eaf93f",
+      "bytes": 1681
+    },
+    {
+      "path": "specs/rust-m0r3-corrupt-schema-qualification.json",
+      "sha256": "4adcaf0e7e1d09cc76755ce59f417a419eb7ae3f04eaf79db634cabec806c46b",
+      "bytes": 1361
+    }
+  ],
+  "immutableMaster": {
+    "path": "rust/e2e/tests/source-schema-fixtures/masters/current_20260923013825_project_time_active.db",
+    "bytes": 315392,
+    "sha256": "ffaf61692c4c1ba23b785f467d911c56700374aecb31e8192137705e82f7f36d"
+  },
+  "databaseCases": [
+    {
+      "case": "legacy-timestamp",
+      "prepared": {
+        "gzip": {
+          "path": "specs/evidence/rust-m0r2-unknown-schema/unknown-legacy-timestamp.db.gz",
+          "bytes": 5646,
+          "sha256": "b464ff30f458c5820e48bccde8177b8317abe459d3c513a302d8aa5539036620"
+        },
+        "rawBytes": 319488,
+        "rawSHA256": "19ba18b3cf2f55104a95020d9fcdcb9ac592ae3add2880387f587cc26a34154a"
+      },
+      "exit": 1,
+      "ready": false,
+      "reaped": true,
+      "listenerRefused": true,
+      "diagnostic": {
+        "stream": "stderr",
+        "text": "Legacy migration timestamp 1234567890000 does not match any known migration"
+      },
+      "outputs": [
+        {
+          "stream": "stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stream": "stderr",
+          "bytes": 775,
+          "sha256": "aea1377779cefd125d56b6aaa3fbf93ab3ea7440c0998539a929f3afe400f92d"
+        }
+      ],
+      "observation": {
+        "path": "specs/evidence/rust-m0r2-unknown-schema/runtime-attempt1/result.json",
+        "sha256": "e79a892a5f7760913092012ca11f8f3629eede36f6e6e6aeb93032f92f8af524",
+        "bytes": 704
+      },
+      "exitAndRoot": {
+        "path": "specs/evidence/rust-m0r2-unknown-schema/runtime-attempt1/launch-exit.json",
+        "sha256": "76c1c818c6414eb26caf7470e795c764100c040d9b05cf46b5e3dccdc27e30da",
+        "bytes": 325
+      }
+    },
+    {
+      "case": "corrupt-header",
+      "prepared": {
+        "gzip": {
+          "path": "specs/evidence/rust-m0r3-corrupt-schema/corrupt-header.db.gz",
+          "sha256": "47a4e7ad05b5287a3b4aa26c764f20c8467b0400ca1c2897ea60c08e107cf724",
+          "bytes": 7304
+        },
+        "rawBytes": 315392,
+        "rawSHA256": "e838d82566c0946e479c23a70e7b1b617c24af22925bf9308dd05e59f92c85e1"
+      },
+      "exit": 1,
+      "ready": false,
+      "reaped": true,
+      "listenerRefused": true,
+      "diagnostic": {
+        "stream": "stderr",
+        "text": "file is not a database"
+      },
+      "outputs": [
+        {
+          "stream": "stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stream": "stderr",
+          "bytes": 471,
+          "sha256": "40365a5b403e17329c4b5e927504b9db5eaf4763e82ee8b9eca4fdebb8b78260"
+        }
+      ],
+      "observation": {
+        "path": "specs/evidence/rust-m0r3-corrupt-schema/runtime-attempt2/result.json",
+        "sha256": "495582df908972ee816c53c4931df148b7ea41848a0cf8620b5b46a3b68509a9",
+        "bytes": 1680
+      },
+      "exitAndRoot": {
+        "path": "specs/evidence/rust-m0r3-corrupt-schema/runtime-attempt2/launch-exit.json",
+        "sha256": "a5af5a3632370a2f767e6421baa55551d54d37c3af78c329927fe9da7d46f52e",
+        "bytes": 324
+      }
+    },
+    {
+      "case": "truncated-100",
+      "prepared": {
+        "gzip": {
+          "path": "specs/evidence/rust-m0r3-corrupt-schema/truncated-100.db.gz",
+          "sha256": "5b63dffffe0e75cdaad97554eb32ab1952ade26316250d9ebf97dda2ea1a7277",
+          "bytes": 67
+        },
+        "rawBytes": 100,
+        "rawSHA256": "b36dc1be002c24f8e11210572817283e999b26a651292d36576a8af0836d7c40"
+      },
+      "exit": 1,
+      "ready": false,
+      "reaped": true,
+      "listenerRefused": true,
+      "diagnostic": {
+        "stream": "stderr",
+        "text": "database disk image is malformed"
+      },
+      "outputs": [
+        {
+          "stream": "stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "stream": "stderr",
+          "bytes": 1792,
+          "sha256": "29d76b81256048a4ab563e01c326fba3c1fe8730851b61fd42bffde45b48c343"
+        }
+      ],
+      "observation": {
+        "path": "specs/evidence/rust-m0r3-corrupt-schema/runtime-attempt2/result.json",
+        "sha256": "495582df908972ee816c53c4931df148b7ea41848a0cf8620b5b46a3b68509a9",
+        "bytes": 1680
+      },
+      "exitAndRoot": {
+        "path": "specs/evidence/rust-m0r3-corrupt-schema/runtime-attempt2/launch-exit.json",
+        "sha256": "a5af5a3632370a2f767e6421baa55551d54d37c3af78c329927fe9da7d46f52e",
+        "bytes": 324
+      }
+    }
+  ],
+  "jsonCases": [
+    {
+      "case": "syntax",
+      "logicalStderr": [
+        "SchemaError: Expected a valid JSON string"
+      ],
+      "stderrBytes": 1631,
+      "stderrSHA256": "e3fa785ed2b9b1830d8aa8dea489ed7f62501a033e99780aee956b89905b9ca8",
+      "stdoutBytes": 0,
+      "exit": 1
+    },
+    {
+      "case": "schema",
+      "logicalStderr": [
+        "SchemaError: Missing key",
+        "  at [\"info\"]"
+      ],
+      "stderrBytes": 1642,
+      "stderrSHA256": "fe4f5bc48fd3f5c40687df591cbcf49ac30d694cd1086f166ad9c7d4ae20f681",
+      "stdoutBytes": 0,
+      "exit": 1
+    }
+  ],
+  "jsonSource": {
+    "qualification": {
+      "path": "specs/rust-m0r1-session-import-qualification.json",
+      "sha256": "c38046a14c11794adde2ccf70a66d64930c7d0dba1e494fb27c9bc98f5e7e63e",
+      "bytes": 4646
+    },
+    "archive": {
+      "path": "specs/evidence/rust-m0r1-session-import/public-observations.tar.gz",
+      "sha256": "0eaee928a0b8956c7baf5aec32eb0d6eb49ec09ea1962d2254298735551d6777",
+      "bytes": 82621
+    },
+    "manifest": {
+      "path": "specs/evidence/rust-m0r1-session-import/manifest.json",
+      "sha256": "0c9eec2fe4115fc6b17181d1a7a5e525d634b1a5cdf9c36985ce791e63a3e7f5",
+      "bytes": 30115
+    },
+    "verifiedMembers": [
+      {
+        "path": "m0r1-session-import-v103-r2/public-projections/observations/session-import-public-evidence.json",
+        "sha256": "44c0cc7c2a9dabafdb0f2e9d4879b8c9fd610ffa92f32c83c5739814bddea423",
+        "bytes": 45241
+      },
+      {
+        "path": "m0r1-session-import-v103-r2/public-projections/runtime-public-readbacks.json",
+        "sha256": "d6c2bdc4e342fd5503746f33e34979f941e83af03593e34cad91303f33eca765",
+        "bytes": 43851
+      }
+    ],
+    "unchangedSessionIDs": [
+      "ses_e35ee064affeF9SKmmjphUaRL0",
+      "ses_sessimport_local",
+      "ses_sessimport_url"
+    ],
+    "exactContentHashGroups": [
+      [
+        "6f76e7c26f0def10c3a0fc70008707e8e48e53995fb63764a15a507f2758ead4",
+        "6f76e7c26f0def10c3a0fc70008707e8e48e53995fb63764a15a507f2758ead4",
+        "6f76e7c26f0def10c3a0fc70008707e8e48e53995fb63764a15a507f2758ead4",
+        "6f76e7c26f0def10c3a0fc70008707e8e48e53995fb63764a15a507f2758ead4"
+      ],
+      [
+        "873a438816a7f8dfd72f5fe6772e8794fd70547c27afb6ad89fad0cb167c2aa5",
+        "873a438816a7f8dfd72f5fe6772e8794fd70547c27afb6ad89fad0cb167c2aa5",
+        "873a438816a7f8dfd72f5fe6772e8794fd70547c27afb6ad89fad0cb167c2aa5"
+      ],
+      [
+        "962600b42d6812216880170d3d3cd39b83fcbc79c0364d27fbf7a0f989a951ed",
+        "962600b42d6812216880170d3d3cd39b83fcbc79c0364d27fbf7a0f989a951ed",
+        "962600b42d6812216880170d3d3cd39b83fcbc79c0364d27fbf7a0f989a951ed",
+        "962600b42d6812216880170d3d3cd39b83fcbc79c0364d27fbf7a0f989a951ed"
+      ],
+      [
+        "b9988210630b9158e2328945a971e334af0a9bee1b9b380757b6a4748831c38a",
+        "b9988210630b9158e2328945a971e334af0a9bee1b9b380757b6a4748831c38a"
+      ]
+    ]
+  },
+  "bounds": [
+    "Master and prepared source inputs unchanged as checked via exact executed run control flow with current hash verification",
+    "Each temporary writable application workcopy disposed; post-run byte equality not recorded",
+    "Two JSON negatives preserve target public inventory and full archived exports",
+    "No application reruns here; transfer JSON has no version discriminator and database refusals are exact selected cases"
+  ],
+  "newOriginalInvocations": 0
+}

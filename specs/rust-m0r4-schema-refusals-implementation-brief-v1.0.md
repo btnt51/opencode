@@ -1,0 +1,5 @@
+# M0.50.r04 source preservation and refusal reconciliation v1.0
+
+SCX01–06, story 1-103. Bind accepted import/export formats and exact observed r02/r03 native failures and M0.10 Local JSON refusals. Distinguish immutable selected master, persistent prepared synthetic derivative and temporary application startup workcopy. Accepted runtime checks prove immutable master and prepared input hashes unchanged, actual process exit1/no ready/reaping/refusal/root absent, plus exact archived diagnostic fragment, stream and hash. No app workcopy byte-for-byte preservation claim. JSON refusal observations prove target public inventory and already imported full exports unchanged and no stdout. Bind exact logical stderr bytes or sanitized observed lines where published.
+
+No additional run if accepted exact matches hold. Validate all existing refs and archive member identities, canonical check and independent final review. Public JSON schema has no version discriminator. Unknown named modern migration IDs and arbitrary corruptions are outside this selected matrix.
