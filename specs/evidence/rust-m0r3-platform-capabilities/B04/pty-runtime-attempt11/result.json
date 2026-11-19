@@ -1,0 +1,109 @@
+{
+  "binary": {
+    "bytes": 524,
+    "path": "/tmp/opencode-loopback-case-ajfosz26/run-musl-release",
+    "sha256": "ba85798a0fd298d4817be8b1ddfd15c093d741bf2069405adf07fca553ba3629"
+  },
+  "bunVersion": "1.4.2",
+  "capabilities": {
+    "pty": {
+      "evidenceKind": "runtime",
+      "observations": [],
+      "result": "unresolved",
+      "scope": "owned workspace",
+      "unresolved": "observation not completed"
+    }
+  },
+  "cleanup": {
+    "fallback": null,
+    "listener": "connection_refused",
+    "naturalExit": true,
+    "reaped": true,
+    "serverExit": 0,
+    "serverPid": 20,
+    "status": "passed"
+  },
+  "evidenceRefs": [
+    {
+      "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+      "pointer": "/rows/3",
+      "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-platform-b04/runtime6/platform-b04.evidence/result.json",
+      "pointer": "/observation",
+      "sha256": "93b11512089976de90a470ad8fc3efca4de58a6645479afccb35f35cf3e4f9dc"
+    }
+  ],
+  "failure": {
+    "error": "POST /api/pty returned HTTP 500, expected 200",
+    "stage": "runtime",
+    "status": "failed"
+  },
+  "observations": [
+    {
+      "id": "PC02.readiness",
+      "status": "passed",
+      "url": "http://127.0.0.1:35651"
+    },
+    {
+      "id": "PC02.info",
+      "status": "passed",
+      "version": "2.0.16"
+    }
+  ],
+  "runtimes": {
+    "alpine": "3.23.8",
+    "appVersion": "2.0.16",
+    "musl": "1.2.5-r24",
+    "scope": "native Linux ARM64 musl in chroot"
+  },
+  "setup": {
+    "status": "passed",
+    "workspace": "/tmp/opencode-loopback-case-ajfosz26/workspace"
+  },
+  "task": "M0.36.r03",
+  "tupleId": "B04",
+  "nativeAlpineAdapter": {
+    "qualifiedArtifact": {
+      "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r2-platform-B04-attempt6/out/cli-linux-arm64-musl/bin/opencode",
+      "bytes": 197594320,
+      "sha256": "b76ac42b56ba93dc2d46cb5bba2bd9912b29abfcf40c8cebf82377f21cce4046"
+    },
+    "namespace": "outer isolated launcher",
+    "mountsRemoved": true,
+    "artifactUnchanged": true,
+    "ownedAlpine": "/tmp/opencode-loopback-case-ajfosz26/alpine",
+    "ownedDevpts": {
+      "path": "/tmp/opencode-loopback-case-ajfosz26/alpine/dev/pts",
+      "newInstance": true,
+      "ptmx": "pts/ptmx"
+    },
+    "nativeABI": [
+      "aarch64",
+      "3.23.8",
+      "musl libc (aarch64)",
+      "Version 1.2.5"
+    ],
+    "samePathWorkspace": "/tmp/opencode-loopback-case-ajfosz26/workspace",
+    "guestCLI": "/usr/local/bin/opencode",
+    "wrapper": {
+      "path": "/tmp/opencode-loopback-case-ajfosz26/run-musl-release",
+      "bytes": 524,
+      "sha256": "ba85798a0fd298d4817be8b1ddfd15c093d741bf2069405adf07fca553ba3629"
+    },
+    "checkerBinding": {
+      "path": "/tmp/opencode-loopback-case-ajfosz26/public-checker-binding.json",
+      "bytes": 6090,
+      "sha256": "60fcab5a175b3ded51735503fc4d8c898fd038115a1bbb2c54a4f94a8ef45441"
+    },
+    "mountCount": 5,
+    "adapterFailures": [],
+    "serverStderr": {
+      "path": "/tmp/opencode-loopback-case-ajfosz26/workspace/.b04-owned-server.stderr",
+      "bytes": 577,
+      "sha256": "d714d99d62749618c6429a18cdb1bd36d6895c8ea7a7788d25433e47bac48762",
+      "base64": "RmFpbGVkIHRvIGxvYWQgbGliIDE1MiB8ICAgICAgIHBhdGggPSBwYXRoLm5hbWU7CjE1MyB8ICAgfQoxNTQgfCAgIHJldHVybiBwYXRoOwoxNTUgfCB9CjE1NiB8IGZ1bmN0aW9uIGRsb3BlbihwYXRoLCBvcHRpb25zKSB7CjE1NyB8ICAgbGV0IHJlc3VsdCA9IG5hdGl2ZURMT3BlbihwYXRoLCBvcHRpb25zKTsKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF4KZXJyb3I6IEZhaWxlZCB0byBvcGVuIGxpYnJhcnkgIi93b3JrL3RtcC8uYnVuLTAtOTY3MzZlODZiYmNlYjM3MC5zbyI6IEVycm9yIHJlbG9jYXRpbmcgL3dvcmsvdG1wLy5idW4tMC05NjczNmU4NmJiY2ViMzcwLnNvOiBnbnVfZ2V0X2xpYmNfdmVyc2lvbjogc3ltYm9sIG5vdCBmb3VuZAogc3lzY2FsbDogImRsb3BlbiIsCiAgIGVycm5vOiAwLAogICAgY29kZTogIkVSUl9ETE9QRU5fRkFJTEVEIgoKICAgICAgYXQgZGxvcGVuIChidW46ZmZpOjE1NzoyOCkKICAgICAgYXQgLyRidW5mcy9yb290L2NodW5rLWNkMWJoeGh3LmpzOjg6ODYKCg=="
+    }
+  }
+}

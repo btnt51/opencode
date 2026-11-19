@@ -1,0 +1,103 @@
+{
+  "binary": {
+    "bytes": 450,
+    "path": "/tmp/opencode-loopback-case-y3tp3f4t/run-musl-release",
+    "sha256": "13cdfda0973db23e7fc523cdbc8038aebd94a6aec3de2a0e94a7df4418152d27"
+  },
+  "bunVersion": "1.4.2",
+  "capabilities": {
+    "pty": {
+      "evidenceKind": "runtime",
+      "observations": [],
+      "result": "unresolved",
+      "scope": "owned workspace",
+      "unresolved": "observation not completed"
+    }
+  },
+  "cleanup": {
+    "fallback": null,
+    "listener": "connection_refused",
+    "naturalExit": true,
+    "reaped": true,
+    "serverExit": 0,
+    "serverPid": 20,
+    "status": "passed"
+  },
+  "evidenceRefs": [
+    {
+      "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+      "pointer": "/rows/3",
+      "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-platform-b04/runtime6/platform-b04.evidence/result.json",
+      "pointer": "/observation",
+      "sha256": "93b11512089976de90a470ad8fc3efca4de58a6645479afccb35f35cf3e4f9dc"
+    }
+  ],
+  "failure": {
+    "error": "POST /api/pty returned HTTP 500, expected 200",
+    "stage": "runtime",
+    "status": "failed"
+  },
+  "observations": [
+    {
+      "id": "PC02.readiness",
+      "status": "passed",
+      "url": "http://127.0.0.1:37999"
+    },
+    {
+      "id": "PC02.info",
+      "status": "passed",
+      "version": "2.0.16"
+    }
+  ],
+  "runtimes": {
+    "alpine": "3.23.8",
+    "appVersion": "2.0.16",
+    "musl": "1.2.5-r24",
+    "scope": "native Linux ARM64 musl in chroot"
+  },
+  "setup": {
+    "status": "passed",
+    "workspace": "/tmp/opencode-loopback-case-y3tp3f4t/workspace"
+  },
+  "task": "M0.36.r03",
+  "tupleId": "B04",
+  "nativeAlpineAdapter": {
+    "qualifiedArtifact": {
+      "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r2-platform-B04-attempt6/out/cli-linux-arm64-musl/bin/opencode",
+      "bytes": 197594320,
+      "sha256": "b76ac42b56ba93dc2d46cb5bba2bd9912b29abfcf40c8cebf82377f21cce4046"
+    },
+    "namespace": "outer isolated launcher",
+    "mountsRemoved": true,
+    "artifactUnchanged": true,
+    "ownedAlpine": "/tmp/opencode-loopback-case-y3tp3f4t/alpine",
+    "ownedDevpts": {
+      "path": "/tmp/opencode-loopback-case-y3tp3f4t/alpine/dev/pts",
+      "newInstance": true,
+      "ptmx": "pts/ptmx"
+    },
+    "nativeABI": [
+      "aarch64",
+      "3.23.8",
+      "musl libc (aarch64)",
+      "Version 1.2.5"
+    ],
+    "samePathWorkspace": "/tmp/opencode-loopback-case-y3tp3f4t/workspace",
+    "guestCLI": "/usr/local/bin/opencode",
+    "wrapper": {
+      "path": "/tmp/opencode-loopback-case-y3tp3f4t/run-musl-release",
+      "bytes": 450,
+      "sha256": "13cdfda0973db23e7fc523cdbc8038aebd94a6aec3de2a0e94a7df4418152d27"
+    },
+    "checkerBinding": {
+      "path": "/tmp/opencode-loopback-case-y3tp3f4t/public-checker-binding.json",
+      "bytes": 5428,
+      "sha256": "67e785f17e1d777fa84ae1d579224cfed75c362acb0f3be670e4a6bdc30ee164"
+    },
+    "mountCount": 5,
+    "adapterFailures": []
+  }
+}

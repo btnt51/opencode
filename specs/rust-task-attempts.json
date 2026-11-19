@@ -10641,7 +10641,7 @@
     "M0.36.r03": {
       "budget_id": "M0.36.r03",
       "limit": 14,
-      "attempts_used": 9,
+      "attempts_used": 11,
       "active_attempt": null,
       "state": "in_progress",
       "accepted": false,
@@ -10727,6 +10727,24 @@
           "finished_at": "2026-11-19T18:23:06.682408+00:00",
           "outcome": "Exact N01 Node SEA release allocated real PTY, completed command, wrote exact marker and removed child. Isolated natural cleanup, partial CLEAR72 and canonical35; interactive I/O and other tuples remain pending.",
           "evidence": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-N01-pty-attempt9.json"
+        },
+        {
+          "number": 10,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T18:27:59.430536+00:00",
+          "scope": "Run exact B04 Alpine musl PTY PC04 with a fresh private devpts mount and alias inside owned chroot. Verify artifact/ABI, child process cleanup and all mounts removed.",
+          "finished_at": "2026-11-19T18:37:05.753832+00:00",
+          "outcome": "Exact B04 Alpine release and owned devpts reached /api/info 200, but real public PTY creation returned HTTP500. No PTY process or marker passed. Logs were discarded; exact cause unobserved and required root recheck.",
+          "evidence": "specs/evidence/rust-m0r3-platform-capabilities/B04/pty-runtime-attempt10/result.json"
+        },
+        {
+          "number": 11,
+          "status": "completed_stage",
+          "started_at": "2026-11-19T18:37:05.753832+00:00",
+          "scope": "Diagnose the exact same B04 stock musl PTY public attempt with owned server stderr retention. No ABI shim or swap to production binary. Analyst rechecked likely glibc dependency.",
+          "finished_at": "2026-11-19T18:42:02.888040+00:00",
+          "outcome": "Verified exact B04 negative PTY dynamic loader error (gnu_get_libc_version not found) and clean owned native Alpine devpts process cleanup. Partial diagnostic CLEAR88/canonical35; exact row remains observed-fail and broader matrix open.",
+          "evidence": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-B04-pty-attempt11.json"
         }
       ]
     },
@@ -10838,5 +10856,5 @@
       ]
     }
   },
-  "updated_at": "2026-11-19T18:24:25.403007+00:00"
+  "updated_at": "2026-11-19T18:42:02.888040+00:00"
 }
