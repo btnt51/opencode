@@ -1,0 +1,73 @@
+{
+  "at": "2026-11-19T17:16:08.088Z",
+  "pid": 1,
+  "pid1": "pid:[4026532986]",
+  "ns_user": "user:[4026532984]",
+  "ns_mnt": "mnt:[4026532985]",
+  "ns_pid": "pid:[4026532986]",
+  "ns_net": "net:[4026532987]",
+  "raw": {
+    "links": {
+      "argv": [
+        "ip",
+        "-j",
+        "link"
+      ],
+      "returncode": 0,
+      "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"loopback\",\"address\":\"00:00:00:00:00:00\",\"broadcast\":\"00:00:00:00:00:00\"}]\n",
+      "stderr": ""
+    },
+    "addresses4": {
+      "argv": [
+        "ip",
+        "-4",
+        "-j",
+        "address"
+      ],
+      "returncode": 0,
+      "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qdisc\":\"noqueue\",\"operstate\":\"UNKNOWN\",\"group\":\"default\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet\",\"local\":\"127.0.0.1\",\"prefixlen\":8,\"scope\":\"host\",\"label\":\"lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+      "stderr": ""
+    },
+    "addresses6": {
+      "argv": [
+        "ip",
+        "-6",
+        "-j",
+        "address"
+      ],
+      "returncode": 0,
+      "stdout": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"operstate\":\"UNKNOWN\",\"txqlen\":1000,\"addr_info\":[{\"family\":\"inet6\",\"local\":\"::1\",\"prefixlen\":128,\"scope\":\"host\",\"protocol\":\"kernel_lo\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+      "stderr": ""
+    },
+    "routes4": {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "show",
+        "table",
+        "all"
+      ],
+      "returncode": 0,
+      "stdout": "[{\"type\":\"local\",\"dst\":\"127.0.0.0/8\",\"dev\":\"lo\",\"table\":\"local\",\"protocol\":\"kernel\",\"scope\":\"host\",\"prefsrc\":\"127.0.0.1\",\"flags\":[]},{\"type\":\"local\",\"dst\":\"127.0.0.1\",\"dev\":\"lo\",\"table\":\"local\",\"protocol\":\"kernel\",\"scope\":\"host\",\"prefsrc\":\"127.0.0.1\",\"flags\":[]},{\"type\":\"broadcast\",\"dst\":\"127.255.255.255\",\"dev\":\"lo\",\"table\":\"local\",\"protocol\":\"kernel\",\"scope\":\"link\",\"prefsrc\":\"127.0.0.1\",\"flags\":[]}]\n",
+      "stderr": ""
+    },
+    "routes6": {
+      "argv": [
+        "ip",
+        "-j",
+        "-6",
+        "route",
+        "show",
+        "table",
+        "all"
+      ],
+      "returncode": 0,
+      "stdout": "[{\"type\":\"local\",\"dst\":\"::1\",\"dev\":\"lo\",\"table\":\"local\",\"protocol\":\"kernel\",\"metric\":0,\"flags\":[],\"pref\":\"medium\"}]\n",
+      "stderr": ""
+    }
+  },
+  "link_address_acceptance": true,
+  "route_acceptance": true
+}

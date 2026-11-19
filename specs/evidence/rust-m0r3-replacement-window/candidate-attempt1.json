@@ -1,0 +1,96 @@
+{
+  "task": "M0.47.r03",
+  "story": "1-161",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.47.r02"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r3-replacement-window/runtime-binding-attempt1.json",
+      "sha256": "0f0a636e1fb8a48677a9772dd1a0b048d602fd1d2a47af185d36e3a14393facd",
+      "bytes": 6164
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-replacement-window/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-replacement-window/runtime-attempt1/dispatch.json",
+      "sha256": "e3680c487214da62d689f45171f67f24eb28441351677acc34d7baaeac8fbf8a",
+      "bytes": 768
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-replacement-window/runtime-attempt1/launch-exit.json",
+      "sha256": "6dba9523d139c9a0ac654209043f26f96004fcba667efecef09544447346f461",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-replacement-window/runtime-attempt1/launch-intent.json",
+      "sha256": "0c64284c6c6bbcdaa33c37a93c1d34b7340cc5a8cedfae44b07a854b100b34be",
+      "bytes": 1052
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-replacement-window/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "8f516c56282c7b174d4bfd5a6e0e2003c79f16d3518e4759d305968c9746e7cb",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-replacement-window/runtime-attempt1/namespace.json",
+      "sha256": "a512a9c93bca616844763e355ca627fcd88256edf4fe52fe25f61dce1664bfae",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-replacement-window/runtime-attempt1/result.json",
+      "sha256": "4f161d94bff0bd9323b14acc1964bfbdc08c56d4c7cd42c402ed3a1c7ef08aa3",
+      "bytes": 7422
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-replacement-window/canonical-check-attempt1.json",
+      "sha256": "7ad4123078accb64abf0ec2ce23ba1a1729ca2a65a3a98b2deaf034eae4c8c65",
+      "bytes": 222
+    },
+    {
+      "path": "specs/rust-m0r3-replacement-window-implementation-brief-v1.0.md",
+      "sha256": "0bcf24e62d04dc8ca7b57960fae5c8cae0e40447535aad8a69d67939e952c523",
+      "bytes": 1061
+    },
+    {
+      "path": "specs/rust-m0r3-replacement-window-tester-brief-v1.0.md",
+      "sha256": "ecf05910c6e7c104cfdd8c620500c489da9bf949789a60f7024366bdd349a330",
+      "bytes": 965
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "RW-ENDPOINT",
+        "name": "manual and automatic endpoint compaction keep the provider replacement unchanged",
+        "status": "pass"
+      },
+      {
+        "id": "RW-PLUGIN",
+        "name": "provider compaction fails without a native strategy and persists a registered strategy's window",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "providerMode": "Pinned Original native-compaction focused test via controlled actual provider loopback"
+  },
+  "scope": "Selected Original replacement persisted and reloaded. The receipt covers both built-in endpoint continuation and registered plugin strategy model provenance.",
+  "expectedAssertions": {
+    "RW-ENDPOINT": "Manual and automatic run twice through the exact endpoint. Reloaded replacement contains endpoint retained, excludes Original user.",
+    "RW-PLUGIN": "Exact plugin window decoded from the installed checkpoint with original model provenance, zero provider requests."
+  }
+}

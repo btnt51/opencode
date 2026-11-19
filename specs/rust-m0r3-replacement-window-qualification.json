@@ -1,0 +1,68 @@
+{
+  "task": "M0.47.r03",
+  "story": "1-161",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.47.r02"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r3-replacement-window/candidate-attempt1.json",
+      "sha256": "1c5bd6974d28bdb6e014607393ea4d084d6988dbb178492320f4b85fd3b39e01",
+      "bytes": 3741
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-replacement-window/runtime-attempt1/result.json",
+      "sha256": "4f161d94bff0bd9323b14acc1964bfbdc08c56d4c7cd42c402ed3a1c7ef08aa3",
+      "bytes": 7422
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-replacement-window/runtime-attempt1/launch-exit.json",
+      "sha256": "6dba9523d139c9a0ac654209043f26f96004fcba667efecef09544447346f461",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-replacement-window/canonical-check-attempt1.json",
+      "sha256": "7ad4123078accb64abf0ec2ce23ba1a1729ca2a65a3a98b2deaf034eae4c8c65",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "RW-ENDPOINT",
+        "name": "manual and automatic endpoint compaction keep the provider replacement unchanged",
+        "status": "pass"
+      },
+      {
+        "id": "RW-PLUGIN",
+        "name": "provider compaction fails without a native strategy and persists a registered strategy's window",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "providerMode": "Pinned Original native-compaction focused test via controlled actual provider loopback"
+  },
+  "selectedAssertionOutcomes": {
+    "RW-ENDPOINT": "Manual and automatic run twice through the exact endpoint. Reloaded replacement contains endpoint retained, excludes Original user.",
+    "RW-PLUGIN": "Exact plugin window decoded from the installed checkpoint with original model provenance, zero provider requests."
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "RW01",
+      "RW02",
+      "RW03",
+      "RW04"
+    ],
+    "verifiedBindings": 37
+  },
+  "scope": "Selected Original replacement persisted and reloaded. The receipt covers both built-in endpoint continuation and registered plugin strategy model provenance.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
