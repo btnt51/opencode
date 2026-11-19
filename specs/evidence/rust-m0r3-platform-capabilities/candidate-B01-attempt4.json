@@ -1,0 +1,2218 @@
+{
+  "task": "M0.36.r03",
+  "story": "1-032",
+  "attempt": 4,
+  "status": "partial",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "rows": [
+    {
+      "tupleId": "B01",
+      "capability": "filesystem",
+      "scope": "Product FS write/read in owned workspace",
+      "status": "observed-pass",
+      "evidenceKind": "N",
+      "observations": [
+        {
+          "id": "PC03.filesystem",
+          "path": "/tmp/opencode-loopback-case-jjq6crbv/workspace/pc/data.txt",
+          "readBytesHex": "50435f46530a",
+          "readBytesUtf8": "PC_FS\n",
+          "readContentType": "text/plain",
+          "readStatus": 200,
+          "status": "passed",
+          "writeContentType": "application/json",
+          "writeResponse": {
+            "data": {
+              "path": "/tmp/opencode-loopback-case-jjq6crbv/workspace/pc/data.txt"
+            },
+            "location": {
+              "directory": "/tmp/opencode-loopback-case-jjq6crbv/workspace"
+            }
+          },
+          "writeStatus": 200
+        }
+      ],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/0"
+        },
+        {
+          "path": "specs/evidence/rust-m0r3-platform-capabilities/B01/runtime-attempt4/result.json",
+          "bytes": 3607,
+          "sha256": "b4b45bcc1e1663c4b30b56d27aefbb667c629e266977bef1c864d6665ee6cc76",
+          "pointer": "/observations/2"
+        }
+      ],
+      "remaining": "Other operations in this dimension are outside this focused observation."
+    },
+    {
+      "tupleId": "B01",
+      "capability": "process",
+      "scope": "Noninteractive shell create/read/output/remove in owned workspace",
+      "status": "observed-pass",
+      "evidenceKind": "N",
+      "observations": [
+        {
+          "cursor": 8,
+          "deleteStatus": 204,
+          "deleted": true,
+          "exit": 7,
+          "id": "PC03.process",
+          "missingContentType": "application/json",
+          "missingResponse": {
+            "_tag": "ShellNotFoundError",
+            "id": "sh_1f4e07655001VYraOKuhZ7qi4R",
+            "message": "Shell command not found: sh_1f4e07655001VYraOKuhZ7qi4R"
+          },
+          "missingStatus": 404,
+          "output": "PC_SHELL",
+          "shellId": "sh_1f4e07655001VYraOKuhZ7qi4R",
+          "shellStatus": "exited",
+          "size": 8,
+          "status": "passed",
+          "truncated": false
+        }
+      ],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/0"
+        },
+        {
+          "path": "specs/evidence/rust-m0r3-platform-capabilities/B01/runtime-attempt4/result.json",
+          "bytes": 3607,
+          "sha256": "b4b45bcc1e1663c4b30b56d27aefbb667c629e266977bef1c864d6665ee6cc76",
+          "pointer": "/observations/3"
+        }
+      ],
+      "remaining": "Other operations in this dimension are outside this focused observation."
+    },
+    {
+      "tupleId": "B01",
+      "capability": "network",
+      "scope": "Authenticated private loopback HTTP only",
+      "status": "observed-pass",
+      "evidenceKind": "N",
+      "observations": [
+        "Exact app version over authenticated /api/info; EOF exit and listener refusal"
+      ],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/0"
+        },
+        {
+          "path": "specs/evidence/rust-m0r2-platform-tuples/runtime-B01-attempt1/platform-b01.evidence/result.json",
+          "bytes": 1161,
+          "sha256": "c01fec6b803e385b14846076c70d8bfa6bee03a0a84ea85d274d0cba0fac314c",
+          "pointer": "/observation"
+        }
+      ],
+      "remaining": "Other network capabilities and platform-specific limits remain unobserved."
+    },
+    {
+      "tupleId": "B01",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/0"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B01",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/0"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B02",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/1"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B02",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/1"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B02",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/1"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B02",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/1"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B02",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/1"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B03",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/2"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B03",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/2"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B03",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/2"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B03",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/2"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B03",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/2"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B04",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/3"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B04",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/3"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B04",
+      "capability": "network",
+      "scope": "Authenticated private loopback HTTP only",
+      "status": "observed-pass",
+      "evidenceKind": "N",
+      "observations": [
+        "Exact app version over authenticated /api/info; EOF exit and listener refusal"
+      ],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/3"
+        },
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/runtime6/platform-b04.evidence/result.json",
+          "bytes": 1058,
+          "sha256": "93b11512089976de90a470ad8fc3efca4de58a6645479afccb35f35cf3e4f9dc",
+          "pointer": "/observation"
+        }
+      ],
+      "remaining": "Other network capabilities and platform-specific limits remain unobserved."
+    },
+    {
+      "tupleId": "B04",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/3"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B04",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/3"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B05",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/4"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B05",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/4"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B05",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/4"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B05",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/4"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B05",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/4"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B06",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/5"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B06",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/5"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B06",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/5"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B06",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/5"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B06",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/5"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B07",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/6"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B07",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/6"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B07",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/6"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B07",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/6"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B07",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/6"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B08",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/7"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B08",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/7"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B08",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/7"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B08",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/7"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B08",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/7"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B09",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/8"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B09",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/8"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B09",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/8"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B09",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/8"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B09",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/8"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B10",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/9"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B10",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/9"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B10",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/9"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B10",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/9"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B10",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/9"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B11",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/10"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B11",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/10"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B11",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/10"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B11",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/10"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B11",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/10"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B12",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/11"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B12",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/11"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B12",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/11"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B12",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/11"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "B12",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/11"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N01",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/12"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N01",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/12"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N01",
+      "capability": "network",
+      "scope": "Authenticated private loopback HTTP only",
+      "status": "observed-pass",
+      "evidenceKind": "N",
+      "observations": [
+        "Exact app version over authenticated /api/info; EOF exit and listener refusal"
+      ],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/12"
+        },
+        {
+          "path": "specs/evidence/rust-m0r2-platform-tuples/runtime-N01-attempt5/platform-n01.evidence/result.json",
+          "bytes": 1204,
+          "sha256": "53bf40591afbf6a3104c2366c19fbb8b72438384fc71d10f5e8efe46436c4462",
+          "pointer": "/observation"
+        }
+      ],
+      "remaining": "Other network capabilities and platform-specific limits remain unobserved."
+    },
+    {
+      "tupleId": "N01",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/12"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N01",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/12"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N02",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/13"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N02",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/13"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N02",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/13"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N02",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/13"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N02",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/13"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N03",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/14"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N03",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/14"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N03",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/14"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N03",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/14"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N03",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/14"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N04",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/15"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N04",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/15"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N04",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/15"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N04",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/15"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N04",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/15"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N05",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/16"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N05",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/16"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N05",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/16"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N05",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/16"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "N05",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/16"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D01",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/17"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D01",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/17"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D01",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/17"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D01",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/17"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D01",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/17"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D02",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/18"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D02",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/18"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D02",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/18"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D02",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/18"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D02",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/18"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D03",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/19"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D03",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/19"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D03",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/19"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D03",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/19"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D03",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/19"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D04",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/20"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D04",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/20"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D04",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/20"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D04",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/20"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D04",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/20"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D05",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/21"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D05",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/21"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D05",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/21"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D05",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/21"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D05",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/21"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D06",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/22"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D06",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/22"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D06",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/22"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D06",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/22"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "D06",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/22"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "W01",
+      "capability": "filesystem",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/23"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "W01",
+      "capability": "process",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/23"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "W01",
+      "capability": "network",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/23"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "W01",
+      "capability": "pty",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/23"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    },
+    {
+      "tupleId": "W01",
+      "capability": "ui",
+      "scope": "Tuple-specific native observation",
+      "status": "pending",
+      "evidenceKind": null,
+      "observations": [],
+      "refs": [
+        {
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "bytes": 20527,
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf",
+          "pointer": "/rows/23"
+        }
+      ],
+      "remaining": "Matching release profile capability runtime has not been established."
+    }
+  ],
+  "counts": {
+    "tuples": 24,
+    "capabilityRows": 120,
+    "observedPass": 5,
+    "pending": 115
+  },
+  "sameProfileScope": "B01 FS, noninteractive shell, and loopback; N01 and B04 archive loopback only",
+  "sourceRuntimeDifference": "Published FS-read OpenAPI generic binary; actual data.txt returned text/plain with exact bytes.",
+  "auxiliaryUI": [
+    {
+      "path": "specs/rust-m0r1-web-consumer-qualification.json",
+      "bytes": 3426,
+      "sha256": "4f98b2385d1bf3abf428e4698af90b7d3421b666c23a031aa7e229078efe7be6",
+      "scope": "Source backend and real web browser UI"
+    },
+    {
+      "path": "specs/rust-m0r2-tui-consumer-qualification.json",
+      "bytes": 2055,
+      "sha256": "1b99108ff6b3f2167af98b764d997bd4ef75bbe5755474c9ac51ace541932f97",
+      "scope": "Original source TUI interactive UI"
+    },
+    {
+      "path": "specs/rust-m0r3-desktop-consumer-qualification.json",
+      "bytes": 4538,
+      "sha256": "5e2cba7c7f8187aae3b137615150860cfd8eb3a282bf091637b24cefebd5c737",
+      "scope": "Original Linux ARM64 Electron development build and source backend"
+    }
+  ],
+  "runRefs": [
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/B01/runtime-attempt4/child.json",
+      "bytes": 237,
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/B01/runtime-attempt4/dispatch.json",
+      "bytes": 877,
+      "sha256": "fb14a98a3066f90e0705fefb54503755e12631d551d183c960e89d3e22eb9174"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/B01/runtime-attempt4/launch-exit.json",
+      "bytes": 324,
+      "sha256": "13fc85769db542d4527c90c614c721aa33d830a25c007738f0c41aaa80b434d3"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/B01/runtime-attempt4/launch-intent.json",
+      "bytes": 1069,
+      "sha256": "ff10ef5c2dbe01a09225ddca8b67883897e0e7c9e12d3e4844a11efee6ae3899"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/B01/runtime-attempt4/namespace-route-raw.json",
+      "bytes": 2791,
+      "sha256": "6661395e968641cba13e69e2e40828d24aa91a0ea7ed4d5b5cd66e621a7ebc6f"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/B01/runtime-attempt4/namespace.json",
+      "bytes": 2854,
+      "sha256": "4e7ff0a179e2f20fa72dcbd1d749919e3036e0b805e181c9dd321b041a7ed0ae"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/B01/runtime-attempt4/result.json",
+      "bytes": 3607,
+      "sha256": "b4b45bcc1e1663c4b30b56d27aefbb667c629e266977bef1c864d6665ee6cc76"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/runtime-binding-B01-attempt4.json",
+      "bytes": 4179,
+      "sha256": "fea64269a3901bb1ab03b6298c26cb91a3d14d611840d3355c49286ea7309e0c"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/canonical-check-attempt4.json",
+      "bytes": 222,
+      "sha256": "9d4c666490b8dce205ba6f18ded294fa4a93d5d221d75156636d7aea8ce7fa60"
+    },
+    {
+      "path": "rust/e2e/tests/platform-capabilities/run-platform-capabilities.py",
+      "bytes": 15042,
+      "sha256": "893935cb4229441bb540e99ca420426baaea0f000d6b32832013556be300b9ea"
+    },
+    {
+      "path": "specs/rust-m0r3-platform-capabilities-implementation-brief-v1.2.md",
+      "bytes": 2938,
+      "sha256": "57496570231dfa8179bbc4bdc91b9980f238ba917b617f58e920030752f6fb3a"
+    },
+    {
+      "path": "specs/rust-m0r3-platform-capabilities-tester-brief-v1.2.md",
+      "bytes": 2623,
+      "sha256": "67f4fcd3e572c539fb6f85ec7dac5488839323ad84a77cd8d304373cb3ee38a4"
+    }
+  ],
+  "wholeStoryAccepted": false,
+  "wholeEpicAccepted": false
+}

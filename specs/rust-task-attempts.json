@@ -10574,7 +10574,54 @@
           "evidence": "specs/rust-m0r7-native-compaction-reconciliation-qualification.json"
         }
       ]
+    },
+    "M0.36.r03": {
+      "budget_id": "M0.36.r03",
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Exact task has no recorded prior cycles. Existing accepted local lifecycle archive owned by M0.36.r02 and UI consumer profiles were screened for applicable capability proof.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T17:18:40.924692+00:00",
+          "scope": "Local B01 release binary capability checkpoint, using exact accepted loopback lifecycle evidence and targeted public FS read/write and noninteractive shell process observations only.",
+          "finished_at": "2026-11-19T17:24:55.442365+00:00",
+          "outcome": "B01 release server did start and exited naturally after EOF. Platform checker could not parse the observed documented JSON readiness URL, performed no product capability requests, and removed the owned root.",
+          "evidence": "specs/evidence/rust-m0r3-platform-capabilities/B01/runtime-attempt1/result.json"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T17:24:55.442365+00:00",
+          "scope": "Correct public readiness JSON parsing and re-run exact B01 FS and noninteractive shell capability checks.",
+          "finished_at": "2026-11-19T17:28:30.556908+00:00",
+          "outcome": "The exact B01 release server returned /api/info 200/version and natural EOF exit0 with listener refusal. FS POST media type text/plain is unsupported (HTTP415); no product filesystem or shell capability asserted. Analyst reconciled published OpenAPI PC03 in v1.1.",
+          "evidence": "specs/evidence/rust-m0r3-platform-capabilities/B01/runtime-attempt2/result.json"
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T17:28:30.556908+00:00",
+          "scope": "Correct to approved PC03 v1.1 media type and verify real scoped shell deletion by GET 404. Same exact B01 artifact and private launcher.",
+          "finished_at": "2026-11-19T17:33:42.001990+00:00",
+          "outcome": "PC02 passed and POST acceptance/path allowed the checker to reach read GET200. Read MIME assertion against generic emitted OpenAPI failed. Actual MIME/body were not captured as passing. Analyst root recheck confirmed runtime filename MIME scope for v1.2.",
+          "evidence": "specs/evidence/rust-m0r3-platform-capabilities/B01/runtime-attempt3/result.json"
+        },
+        {
+          "number": 4,
+          "status": "completed_stage",
+          "started_at": "2026-11-19T17:33:42.001990+00:00",
+          "scope": "Use pinned filename-specific runtime MIME contract for data.txt and capture exact response Content-Type plus bytes. Observe shell and natural lifecycle for B01.",
+          "finished_at": "2026-11-19T17:39:28.031533+00:00",
+          "outcome": "Accepted exact B01 owned FS write/read and shell creation, file read MIME, output, exit and typed post-delete missing result; natural cleanup and independent partial CLEAR31/canonical35. Other tuple/PTY/UI capabilities remain pending.",
+          "evidence": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-B01-attempt4.json"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-19T17:33:19.637351+00:00"
+  "updated_at": "2026-11-19T17:39:28.031533+00:00"
 }
