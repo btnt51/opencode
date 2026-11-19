@@ -1,0 +1,240 @@
+{
+  "task": "M0.49.r02",
+  "attempt": 3,
+  "caseID": "current:20260923013825_project_time_active",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "binary": {
+    "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r2-platform-tuples-B01-a1/bun/cli-linux-arm64/bin/opencode",
+    "sha256": "c85148c7e5f6990b2d0382c13937d84c50d2492fc62af0e311148ad95cf2629d",
+    "bytes": 198625576
+  },
+  "master": {
+    "path": "rust/e2e/tests/source-schema-fixtures/masters/current_20260923013825_project_time_active.db",
+    "sha256": "ffaf61692c4c1ba23b785f467d911c56700374aecb31e8192137705e82f7f36d",
+    "pointer": ""
+  },
+  "beforeFirstBootInserts": [
+    {
+      "table": "session",
+      "record": {
+        "id": "ses_sf_v1_order_child",
+        "project_id": "sf-project",
+        "parent_id": "ses_sf_v1",
+        "slug": "source-schema-order-child",
+        "directory": "/synthetic/source-schema",
+        "title": "Synthetic session's title",
+        "version": "1",
+        "share_url": null,
+        "summary_additions": null,
+        "summary_deletions": null,
+        "summary_files": null,
+        "summary_diffs": null,
+        "revert": null,
+        "permission": null,
+        "time_created": 112,
+        "time_updated": 113,
+        "time_compacting": null,
+        "time_archived": null,
+        "workspace_id": null,
+        "path": null,
+        "agent": null,
+        "model": null,
+        "cost": 0,
+        "tokens_input": 0,
+        "tokens_output": 0,
+        "tokens_reasoning": 0,
+        "tokens_cache_read": 0,
+        "tokens_cache_write": 0,
+        "metadata": null
+      }
+    },
+    {
+      "table": "session_v2",
+      "record": {
+        "id": "ses_sf_v2_order_child",
+        "project_id": "sf-project",
+        "workspace_id": null,
+        "parent_id": "ses_sf_v2",
+        "fork_session_id": null,
+        "fork_boundary": null,
+        "slug": "source-schema-order-child",
+        "directory": "/synthetic/source-schema",
+        "path": null,
+        "title": "Synthetic session's title",
+        "version": "2",
+        "share_url": null,
+        "summary_additions": null,
+        "summary_deletions": null,
+        "summary_files": null,
+        "summary_diffs": null,
+        "metadata": null,
+        "cost": 0,
+        "tokens_input": 0,
+        "tokens_output": 0,
+        "tokens_reasoning": 0,
+        "tokens_cache_read": 0,
+        "tokens_cache_write": 0,
+        "revert": null,
+        "permission": null,
+        "agent": null,
+        "model": null,
+        "time_created": 112,
+        "time_updated": 113,
+        "time_compacting": null,
+        "time_archived": null,
+        "time_suspended": null,
+        "resume_attempts": 0,
+        "time_idle": null,
+        "time_viewed": null,
+        "idle_outcome": null
+      }
+    },
+    {
+      "table": "message",
+      "record": {
+        "id": "msg_sf_v1_order_first",
+        "session_id": "ses_sf_v1",
+        "time_created": 114,
+        "time_updated": 115,
+        "data": "{\"role\":\"user\",\"time\":{\"created\":114},\"agent\":\"build\",\"model\":{\"providerID\":\"synthetic-provider\",\"modelID\":\"synthetic-model\"}}"
+      }
+    },
+    {
+      "table": "part",
+      "record": {
+        "id": "prt_sf_text_order_first",
+        "message_id": "msg_sf_v1_order_first",
+        "session_id": "ses_sf_v1",
+        "time_created": 114,
+        "time_updated": 115,
+        "data": "{\"type\":\"text\",\"text\":\"Synthetic user's message\"}"
+      }
+    },
+    {
+      "table": "event",
+      "record": {
+        "id": "evt_fixture_order_4",
+        "aggregate_id": "ses_sf_v2",
+        "seq": 4,
+        "type": "session.renamed.1",
+        "data": "{\"sessionID\":\"ses_sf_v2\",\"title\":\"Synthetic ordered title 4\"}",
+        "created": 120
+      }
+    },
+    {
+      "table": "event",
+      "record": {
+        "id": "evt_fixture_order_3",
+        "aggregate_id": "ses_sf_v2",
+        "seq": 3,
+        "type": "session.renamed.1",
+        "data": "{\"sessionID\":\"ses_sf_v2\",\"title\":\"Synthetic ordered title 3\"}",
+        "created": 130
+      }
+    }
+  ],
+  "afterMigrationEventInserts": [
+    {
+      "id": "evt_fixture_order_4",
+      "aggregate_id": "ses_sf_v2",
+      "seq": 4,
+      "type": "session.renamed.1",
+      "data": "{\"sessionID\":\"ses_sf_v2\",\"title\":\"Synthetic ordered title 4\"}",
+      "created": 120
+    },
+    {
+      "id": "evt_fixture_order_3",
+      "aggregate_id": "ses_sf_v2",
+      "seq": 3,
+      "type": "session.renamed.1",
+      "data": "{\"sessionID\":\"ses_sf_v2\",\"title\":\"Synthetic ordered title 3\"}",
+      "created": 130
+    }
+  ],
+  "scope": "one modern derived database; initial migration clears events, restart reads approved replacement rows",
+  "applicationVersion": "2.0.16",
+  "sessionID": "ses_sf_v2",
+  "watermark": 4,
+  "paths": {
+    "migration": "/api/experimental/migration/v1",
+    "session": "/api/session/ses_sf_v2",
+    "first": "/api/experimental/session/ses_sf_v2/log?follow=false",
+    "second": "/api/experimental/session/ses_sf_v2/log?after=3&follow=false"
+  },
+  "expected": {
+    "cleared": [
+      {
+        "type": "log.synced",
+        "aggregateID": "ses_sf_v2",
+        "seq": 4
+      }
+    ],
+    "ordered": [
+      {
+        "id": "evt_fixture_order_3",
+        "type": "session.renamed",
+        "created": 130,
+        "data": {
+          "sessionID": "ses_sf_v2",
+          "title": "Synthetic ordered title 3"
+        },
+        "durable": {
+          "aggregateID": "ses_sf_v2",
+          "seq": 3,
+          "version": 1
+        }
+      },
+      {
+        "id": "evt_fixture_order_4",
+        "type": "session.renamed",
+        "created": 120,
+        "data": {
+          "sessionID": "ses_sf_v2",
+          "title": "Synthetic ordered title 4"
+        },
+        "durable": {
+          "aggregateID": "ses_sf_v2",
+          "seq": 4,
+          "version": 1
+        }
+      },
+      {
+        "type": "log.synced",
+        "aggregateID": "ses_sf_v2",
+        "seq": 4
+      }
+    ],
+    "after": [
+      {
+        "id": "evt_fixture_order_4",
+        "type": "session.renamed",
+        "created": 120,
+        "data": {
+          "sessionID": "ses_sf_v2",
+          "title": "Synthetic ordered title 4"
+        },
+        "durable": {
+          "aggregateID": "ses_sf_v2",
+          "seq": 4,
+          "version": 1
+        }
+      },
+      {
+        "type": "log.synced",
+        "aggregateID": "ses_sf_v2",
+        "seq": 4
+      }
+    ]
+  },
+  "auth": {
+    "username": "opencode",
+    "password": "opencode-fixture-order-owned-only"
+  },
+  "bounds": {
+    "startupSeconds": 30,
+    "httpSeconds": 5,
+    "shutdownSeconds": 10,
+    "closedPortSeconds": 3,
+    "caseSeconds": 120
+  }
+}
