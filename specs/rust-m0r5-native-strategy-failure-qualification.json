@@ -1,0 +1,68 @@
+{
+  "task": "M0.47.r05",
+  "story": "1-162",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.47.r02"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/candidate-attempt1.json",
+      "sha256": "295b90caec68eba0c7044e28aa68d5f773d91bc71eef9bb5393a32d2bf4664a0",
+      "bytes": 3849
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/runtime-attempt1/result.json",
+      "sha256": "c22734b71303260bce231651be98887463c326f56cd33b3d01a306e5a733b8cd",
+      "bytes": 7559
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/runtime-attempt1/launch-exit.json",
+      "sha256": "baf730a1cc4684e8c47bf410871b7cdda68f9c76fe4762a5509ec419078fda30",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/canonical-check-attempt1.json",
+      "sha256": "7ad4123078accb64abf0ec2ce23ba1a1729ca2a65a3a98b2deaf034eae4c8c65",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "NF-TRIGGER",
+        "name": "manual trigger persists and continues, retains earlier users repeatedly, and preserves context on failure/cancellation",
+        "status": "pass"
+      },
+      {
+        "id": "NF-AUTO",
+        "name": "only known automatic native overflow falls back locally and failed recovery retains the checkpoint",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "providerMode": "Pinned Original native-compaction focused test via controlled actual provider loopback"
+  },
+  "selectedAssertionOutcomes": {
+    "NF-TRIGGER": "Provider rate-limit and deliberate interruption preserve exactly the second installed checkpoint. Transient provider rejection recovers through the retry hook.",
+    "NF-AUTO": "Rate-limit and blocked strategy interruption leave installed checkpoint unchanged. Interrupted automatic message exposes compaction.interrupted."
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "NF01",
+      "NF02",
+      "NF03",
+      "NF04"
+    ],
+    "verifiedBindings": 37
+  },
+  "scope": "Selected Original strategy outcomes cover manual and automatic error or interruption after an installed checkpoint.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

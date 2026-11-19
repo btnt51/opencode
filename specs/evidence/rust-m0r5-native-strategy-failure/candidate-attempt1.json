@@ -1,0 +1,96 @@
+{
+  "task": "M0.47.r05",
+  "story": "1-162",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.47.r02"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/runtime-binding-attempt1.json",
+      "sha256": "d36f02a9d7bec7aef42b84db15d56b6976bebdb2d85118287c70fe0e1f3f493d",
+      "bytes": 6256
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/runtime-attempt1/dispatch.json",
+      "sha256": "6f33debb4e9dc367c7074955b3b202dfe6d3780cf575e4bcc66c04c7759ea053",
+      "bytes": 773
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/runtime-attempt1/launch-exit.json",
+      "sha256": "baf730a1cc4684e8c47bf410871b7cdda68f9c76fe4762a5509ec419078fda30",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/runtime-attempt1/launch-intent.json",
+      "sha256": "5e280fa251dbc5deed663b78ae65a4e1fb03d8521cb222faf55513deb1512b31",
+      "bytes": 1062
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "38772c890bf7432149777f812d01511b487c66a189d6d915cfc24ce1ea96138e",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/runtime-attempt1/namespace.json",
+      "sha256": "53e25fd1972139f45daedfbb5ece58185d789c9941431a4a3ae6f79fbd09f389",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/runtime-attempt1/result.json",
+      "sha256": "c22734b71303260bce231651be98887463c326f56cd33b3d01a306e5a733b8cd",
+      "bytes": 7559
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-native-strategy-failure/canonical-check-attempt1.json",
+      "sha256": "7ad4123078accb64abf0ec2ce23ba1a1729ca2a65a3a98b2deaf034eae4c8c65",
+      "bytes": 222
+    },
+    {
+      "path": "specs/rust-m0r5-native-strategy-failure-implementation-brief-v1.0.md",
+      "sha256": "5bff0255dfd59c49530b294081880fb86f55416aad689057c925b128001371a0",
+      "bytes": 1102
+    },
+    {
+      "path": "specs/rust-m0r5-native-strategy-failure-tester-brief-v1.0.md",
+      "sha256": "2f67f41a2ad858162d725532784b2e30bcd9b110dcaacf4d5b81b5c14aea52af",
+      "bytes": 1062
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "NF-TRIGGER",
+        "name": "manual trigger persists and continues, retains earlier users repeatedly, and preserves context on failure/cancellation",
+        "status": "pass"
+      },
+      {
+        "id": "NF-AUTO",
+        "name": "only known automatic native overflow falls back locally and failed recovery retains the checkpoint",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "providerMode": "Pinned Original native-compaction focused test via controlled actual provider loopback"
+  },
+  "scope": "Selected Original strategy outcomes cover manual and automatic error or interruption after an installed checkpoint.",
+  "expectedAssertions": {
+    "NF-TRIGGER": "Provider rate-limit and deliberate interruption preserve exactly the second installed checkpoint. Transient provider rejection recovers through the retry hook.",
+    "NF-AUTO": "Rate-limit and blocked strategy interruption leave installed checkpoint unchanged. Interrupted automatic message exposes compaction.interrupted."
+  }
+}
