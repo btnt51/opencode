@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/usr/bin/unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--kill-child=SIGTERM",
+    "--net",
+    "--mount-proc",
+    "/bin/sh",
+    "-c",
+    "ip link set lo up && exec \"$@\"",
+    "platform-b04-alpine",
+    "/usr/bin/python3",
+    "-B",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-platform-b04/run-lifecycle.py",
+    "isolated",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-platform-b04/runtime6",
+    "74334.797400768",
+    "/tmp/opencode-b04-alpine-_io4mlrv",
+    "/home/btnt51/ai/opencode/rust/target/qualification/m0r2-platform-B04-attempt6/alpine",
+    "/home/btnt51/ai/opencode/rust/target/qualification/m0r2-platform-B04-attempt6/out/cli-linux-arm64-musl/bin/opencode",
+    "b76ac42b56ba93dc2d46cb5bba2bd9912b29abfcf40c8cebf82377f21cce4046"
+  ],
+  "start": "2026-11-19T11:16:36.955059+00:00",
+  "monotonicStart": 74252.797400768,
+  "deadlineSeconds": 85,
+  "source": {
+    "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "DR_HOST_NS_USER": "user:[4026531837]",
+    "DR_HOST_NS_MNT": "mnt:[4026531832]",
+    "DR_HOST_NS_PID": "pid:[4026531836]",
+    "DR_HOST_NS_NET": "net:[4026531833]"
+  }
+}

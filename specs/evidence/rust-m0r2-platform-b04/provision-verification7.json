@@ -1,0 +1,102 @@
+{
+  "task": "M0.36.r02",
+  "tupleID": "B04",
+  "provisionAttempt": 6,
+  "verificationAttempt": 7,
+  "attempt6DownloadSnapshot": {
+    "path": "specs/evidence/rust-m0r2-platform-b04/downloads6.json",
+    "sha256": "a5450f2cf10aff0fa66b31ab522d526b9acf8a54a80176b14ef463a33617289a"
+  },
+  "origins": {
+    "alpine-minirootfs-3.23.8-aarch64.tar.gz": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/aarch64/alpine-minirootfs-3.23.8-aarch64.tar.gz",
+    "alpine-minirootfs-3.23.8-aarch64.tar.gz.sha256": "https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/aarch64/alpine-minirootfs-3.23.8-aarch64.tar.gz.sha256",
+    "libgcc-15.2.0-r2.apk": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/aarch64/libgcc-15.2.0-r2.apk",
+    "libstdc++-15.2.0-r2.apk": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/aarch64/libstdc++-15.2.0-r2.apk",
+    "bun-linux-aarch64-musl.zip": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-linux-aarch64-musl.zip"
+  },
+  "officialRootfsChecksum": {
+    "literalLine": "3f1bd6811370264cc363bb991ff15ac67621b239ea6e25ff2eb22af3d0641473  alpine-minirootfs-3.23.8-aarch64.tar.gz",
+    "sha256": "9ac2387f52c9e9f5c814d1a8ee53b4b35060efa32cdecdaf9e779d7416f6c617"
+  },
+  "trustedRootfsKeySHA256": {
+    "alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub": "73867d92083f2f8ab899a26ccda7ef63dfaa0032a938620eda605558958a8041",
+    "alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d"
+  },
+  "offlineInstall": {
+    "argv": [
+      "/usr/bin/unshare",
+      "--user",
+      "--map-root-user",
+      "--mount",
+      "--pid",
+      "--fork",
+      "--kill-child=SIGTERM",
+      "--net",
+      "--mount-proc",
+      "/usr/bin/timeout",
+      "55s",
+      "/usr/sbin/chroot",
+      "/home/btnt51/ai/opencode/rust/target/qualification/m0r2-platform-B04-attempt6/alpine",
+      "/sbin/apk",
+      "add",
+      "--no-network",
+      "--no-progress",
+      "/packages/libgcc-15.2.0-r2.apk",
+      "/packages/libstdc++-15.2.0-r2.apk"
+    ],
+    "exitCode": 0,
+    "stdout": {
+      "path": "specs/evidence/rust-m0r2-platform-b04/alpine-apk6.stdout",
+      "sha256": "316fa925c7211e51899100d0a91fccfb7be4fb090c390a4487c4f2f046f493db"
+    },
+    "stderr": {
+      "path": "specs/evidence/rust-m0r2-platform-b04/alpine-apk6.stderr",
+      "sha256": "2d6d9c9e6400fad65b029e57396715833a2f2e6bd5ca82c564015de8040d0378"
+    }
+  },
+  "offlineVerification": {
+    "argv": [
+      "/usr/bin/unshare",
+      "--user",
+      "--map-root-user",
+      "--mount",
+      "--pid",
+      "--fork",
+      "--kill-child=SIGTERM",
+      "--net",
+      "--mount-proc",
+      "/usr/bin/timeout",
+      "25s",
+      "/usr/sbin/chroot",
+      "/home/btnt51/ai/opencode/rust/target/qualification/m0r2-platform-B04-attempt6/alpine",
+      "/sbin/apk",
+      "verify",
+      "--no-network",
+      "/packages/libgcc-15.2.0-r2.apk",
+      "/packages/libstdc++-15.2.0-r2.apk"
+    ],
+    "exitCode": 0,
+    "stdout": {
+      "path": "specs/evidence/rust-m0r2-platform-b04/apk-verify7.stdout",
+      "sha256": "25c920d2ab22b831cba8b3a2605e059286728ff82b566f0f6bffcac7e07baa6b"
+    },
+    "stderr": {
+      "path": "specs/evidence/rust-m0r2-platform-b04/apk-verify7.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "exitReceipt": {
+      "path": "specs/evidence/rust-m0r2-platform-b04/apk-verify7.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "installedVersions": {
+    "musl": "1.2.5-r24",
+    "libgcc": "15.2.0-r2",
+    "libstdc++": "15.2.0-r2"
+  },
+  "libraryReadback": {
+    "path": "specs/evidence/rust-m0r2-platform-b04/alpine-libs6.txt",
+    "sha256": "159996fcc2c86a92ff6cdbd6858ebbbc3c7ab91f2dfcdbf391aa936610bfba67"
+  },
+  "scope": "Both APK signatures verified offline with the stock rootfs trusted keys. The previous download snapshot records the state before this verification."
+}
