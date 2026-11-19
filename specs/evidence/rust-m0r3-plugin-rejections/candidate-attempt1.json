@@ -1,0 +1,156 @@
+{
+  "task": "M0.53.r03",
+  "story": "1-038",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "status": "partial",
+  "entities": [
+    {
+      "entityId": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/Context/rpc/register",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/1728"
+      }
+    },
+    {
+      "entityId": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/define",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/1913"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "RE-HANDLER",
+      "name": "returns HTTP 500 without exposing the handler defect",
+      "entityIds": [
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/Context/rpc/register",
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/define"
+      ],
+      "status": "passed",
+      "request": {
+        "method": "POST",
+        "path": "/api/rpc/broken/handler",
+        "input": "hello",
+        "ownedLocation": true
+      },
+      "response": {
+        "status": 500,
+        "body": {
+          "_tag": "RpcInternalError",
+          "type": "rpc.internal",
+          "message": "RPC call failed"
+        }
+      },
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-attempt1/result.json",
+        "bytes": 7211,
+        "sha256": "fc210dbff673f05bf9ea64c0711ade858bc008cabfc9799b6483c7804fd5b159",
+        "pointer": "/cases/0"
+      }
+    },
+    {
+      "caseId": "RE-SCHEMA",
+      "name": "returns HTTP 500 without exposing the schema defect",
+      "entityIds": [
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/Context/rpc/register",
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/define"
+      ],
+      "status": "passed",
+      "request": {
+        "method": "POST",
+        "path": "/api/rpc/broken/schema",
+        "input": "hello",
+        "ownedLocation": true
+      },
+      "response": {
+        "status": 500,
+        "body": {
+          "_tag": "RpcInternalError",
+          "type": "rpc.internal",
+          "message": "RPC call failed"
+        }
+      },
+      "ref": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-attempt1/result.json",
+        "bytes": 7211,
+        "sha256": "fc210dbff673f05bf9ea64c0711ade858bc008cabfc9799b6483c7804fd5b159",
+        "pointer": "/cases/1"
+      }
+    }
+  ],
+  "refs": [
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-attempt1/child.json",
+      "bytes": 237,
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-attempt1/dispatch.json",
+      "bytes": 767,
+      "sha256": "364fe29ea79fd7c0d5d1533ebb7e64bec49a5ad9a0d4ab2b1a77a322f88695b0"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-attempt1/launch-exit.json",
+      "bytes": 325,
+      "sha256": "f83731e3620ee5d9836315efae050fb07123631e343effcc07aa60962e3fbc82"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-attempt1/launch-intent.json",
+      "bytes": 1050,
+      "sha256": "5e41623d3a9a9ee1a180e913b01e39dd1526b193c5bbcfb6df81670d0e8a5f43"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-attempt1/namespace-route-raw.json",
+      "bytes": 2791,
+      "sha256": "35e68d64c43e05d182372f03c10520ed779a911740cd899a802ccbfadd523a34"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-attempt1/namespace.json",
+      "bytes": 2854,
+      "sha256": "97ae8a3d42070a8e021bd326ae6729d8c0ddaf534a50e5822b5100a0e0ab140c"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-attempt1/result.json",
+      "bytes": 7211,
+      "sha256": "fc210dbff673f05bf9ea64c0711ade858bc008cabfc9799b6483c7804fd5b159"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-binding-attempt1.json",
+      "bytes": 6032,
+      "sha256": "eb34c735f6802f3f8ea4eedda2546f97f8bb3efd5a9bb7e05e7fa5bb4f6dc1f2"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/canonical-check-attempt1.json",
+      "bytes": 222,
+      "sha256": "306dddcae326e0f14bfd02de8b765cbfa906b89e8e62f732748c53b5a068f774"
+    },
+    {
+      "path": "specs/rust-m0r3-plugin-rejections-implementation-brief-v1.0.md",
+      "bytes": 1151,
+      "sha256": "3eced53d5fc847fa3d182d3b64847e1f493fa7b4d04203125350712af8ff9e0b"
+    },
+    {
+      "path": "specs/rust-m0r3-plugin-rejections-tester-brief-v1.0.md",
+      "bytes": 1037,
+      "sha256": "b4c211b1dbd2c44dec6b0b858892b8c4d18610730337bb31f953666d1b14397c"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/test/rpc-handler-errors.test.ts",
+      "bytes": 2566,
+      "sha256": "e2d4bdd3730525cf5f6f4f2110d11ec885afe92f137e24f741e383aea4c7d61a"
+    }
+  ],
+  "remaining": [
+    "Registration rejection and ordering still pending.",
+    "Distinct plugin methods and the mandatory unchanged user corpus need matching evidence."
+  ],
+  "scope": "Effect plugin subpath invocation errors over real embedded in-process HTTP after successful registration.",
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}
