@@ -1,0 +1,482 @@
+{
+  "task": "M0.50.r01",
+  "story": "1-053",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "inventory": [
+    {
+      "id": "json-transfer",
+      "shape": "{info,messages}",
+      "directions": [
+        "import",
+        "export"
+      ],
+      "transports": [
+        "CLI local file",
+        "CLI HTTP(S) URL",
+        "authenticated HTTP API"
+      ],
+      "versions": "No top-level discriminator or public Session.Info version field"
+    },
+    {
+      "id": "cli-raw",
+      "shape": "{info,messages}",
+      "direction": "export",
+      "observation": "accepted M0.09 raw_empty and raw_seed plus 111 selected case exports; pretty2 LF in accepted ARM64 source profile"
+    },
+    {
+      "id": "cli-sanitized",
+      "shape": "{info,messages}",
+      "direction": "export",
+      "observation": "accepted M0.09 sanitized_seed; sanitize passed to HTTP API, stored transfer unchanged"
+    },
+    {
+      "id": "http-transfer",
+      "shape": "POST {info,messages,location?}; GET {data:{info,messages}}",
+      "direction": "both",
+      "observation": "accepted source session-import uses public API, CLI export and corpus directly bind GET wrapper and ownership"
+    },
+    {
+      "id": "sqlite-admission",
+      "lineages": [
+        "current",
+        "historical",
+        "bridge",
+        "next"
+      ],
+      "observation": "117 accepted copy admissions; two opencode-next.db legacy admissions; distinct from JSON format"
+    }
+  ],
+  "privateSourceAnchors": [
+    {
+      "path": "rust/target/v2-baseline/packages/schema/src/session-transfer.ts",
+      "sha256": "b7de525457c97b02afbd03604a1fcd82adb65c75ccfa39686c8746a005638f5a",
+      "bytes": 406
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/schema/src/session.ts",
+      "sha256": "5d44b69285d63d86be834bd7fb5db67eec80308215216a2791a30f9515eb58f5",
+      "bytes": 2387
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/protocol/src/groups/session.ts",
+      "sha256": "a6e4e55eaa7583948ac699dce5044c167ab827bfeaa72bcac7eeeef2fbce142b",
+      "bytes": 36167
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/session/import.ts",
+      "sha256": "85efea7895832852186ef9fce6476580e9898eeb3de4da9666e7868b4b0b9450",
+      "bytes": 2647
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/cli/src/commands/handlers/session/export.ts",
+      "sha256": "d26111f138c87a1b42c29166e26374e7d5fdc8d486d40ebfca453008b43eed83",
+      "bytes": 3381
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/handlers/session.ts",
+      "sha256": "68d8bea3ad62a25c5bfe322dac925fa9963261f84a201433bb77a91620b0faff",
+      "bytes": 26994
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/session/transfer.ts",
+      "sha256": "6d67dd0bd0aa4be6826c20bfee8fa6a6f71b83b373c61046793e2e0f7d8233c9",
+      "bytes": 13471
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/database/migration.ts",
+      "sha256": "4e19a855aa3bab07d3a770ef3c8c3a29e8f86478ff95b2be3815e2d8b2d3a82d",
+      "bytes": 6070
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/database/v1-migration.ts",
+      "sha256": "c8ea65ad081c120052116602fbc65bfd12ae057e1bf395527370109beff0d1cf",
+      "bytes": 75
+    }
+  ],
+  "archiveBindings": {
+    "session-import": {
+      "qualification": {
+        "path": "specs/rust-m0r1-session-import-qualification.json",
+        "sha256": "c38046a14c11794adde2ccf70a66d64930c7d0dba1e494fb27c9bc98f5e7e63e",
+        "bytes": 4646
+      },
+      "manifest": {
+        "path": "specs/evidence/rust-m0r1-session-import/manifest.json",
+        "sha256": "0c9eec2fe4115fc6b17181d1a7a5e525d634b1a5cdf9c36985ce791e63a3e7f5",
+        "bytes": 30115
+      },
+      "archive": {
+        "path": "specs/evidence/rust-m0r1-session-import/public-observations.tar.gz",
+        "sha256": "0eaee928a0b8956c7baf5aec32eb0d6eb49ec09ea1962d2254298735551d6777",
+        "bytes": 82621
+      },
+      "suite": {
+        "passed": 1,
+        "total": 1,
+        "CLI_invocations": 5,
+        "seconds": 74.544,
+        "exit_code": 0
+      },
+      "members": [
+        {
+          "path": "m0r1-session-import-v103-r2/coordinator-observer.py",
+          "sha256": "a68d1ca9a7323b1bdd73c35aefec3b1b6a0845457ebf7ff57199b2c529af2590",
+          "bytes": 2979
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/coordinator-publication.py",
+          "sha256": "3b7b074ab74c13ae35ec717d655b1c953afb7fb05d447bed9e79d60725b0b823",
+          "bytes": 9979
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/coordinator-runner.py",
+          "sha256": "83eb19e23296b7eb0644538f3b575589c51b12d451c772b0435b93cd0abd9e44",
+          "bytes": 3181
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/executed-harness-source.py",
+          "sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+          "bytes": 26040
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/executed-implementation-brief.md",
+          "sha256": "1b1709d7f1f5ae249e72f61d1567ffca32ffeec8d5859c2571971b35de560f41",
+          "bytes": 5204
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/executed-public-helper-operation.md",
+          "sha256": "6f3f10286b41cfc9e701ba84536308acd75aec7170b6b36e837cb364c5a9e044",
+          "bytes": 8084
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/executed-source-runtime.md",
+          "sha256": "ba5acad527c4e84ac88d0ca8261bdc42099980a774f2daf2a9b97fe25d1a5788",
+          "bytes": 2403
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/executed-test-source.py",
+          "sha256": "59d97be02895881ed6e5f8fbf4a8dba9daddf41cab28b26b9bccb74cea7a56b6",
+          "bytes": 22033
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/executed-tester-brief.md",
+          "sha256": "09a1c0b306f50d637147f724940137ff144c2eee8d43d93508791a7939289466",
+          "bytes": 6486
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/public-projections/exit.json",
+          "sha256": "b20de8c9fc64d2fc4d045b1c3d197af4c577203b77887f1ca89bcab72b2608a8",
+          "bytes": 63
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/public-projections/observations/mcp-list-public-evidence.json",
+          "sha256": "1341a0861ef37843a71caf4bf9154f7c078f52931f7a2cd4cad2ce2604fcd06a",
+          "bytes": 1825
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/public-projections/observations/session-import-public-evidence.json",
+          "sha256": "44c0cc7c2a9dabafdb0f2e9d4879b8c9fd610ffa92f32c83c5739814bddea423",
+          "bytes": 45241
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/public-projections/observer-exit.json",
+          "sha256": "96e8d85439b55b808cc1fb36b2e4578efd1955ef6df6d2125973850087df2d0e",
+          "bytes": 152
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/public-projections/operation.json",
+          "sha256": "0f72bf11a81f3bbf29355b4c10d75543c0710640203c2ebc87b0440e6e0ec96a",
+          "bytes": 1894
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/public-projections/runner.json",
+          "sha256": "06f384c9c6e760da788b791cc6f3ea7b2d4c9373508aef6af790a2de300346ea",
+          "bytes": 61
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/public-projections/runtime-public-readbacks.json",
+          "sha256": "d6c2bdc4e342fd5503746f33e34979f941e83af03593e34cad91303f33eca765",
+          "bytes": 43851
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/public-projections/service-generations.json",
+          "sha256": "7fb4d1a7325390367df3a6ab8291b0803bd4fa150afd8d7c80403d5e6b4b1764",
+          "bytes": 904
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/public-projections/service-live-snapshot-849658.json",
+          "sha256": "32b8259d3399eb716f0ec91adc53340dd9e6eb07cec727701cfb4c7b4d3a1fa9",
+          "bytes": 17460
+        },
+        {
+          "path": "m0r1-session-import-v103-r2/unittest.log",
+          "sha256": "15fa24f87767a07493f58d1c3a4f44e7972ab5c6b47fe7f8cc02d269943bce01",
+          "bytes": 185
+        }
+      ],
+      "cases": [
+        {
+          "label": "local",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "exit": 0,
+          "stdout_sha256": "06423afb879b93b8d90ea5b99399bb7b8d8ddf84bca08dfcb980e28cb435a612",
+          "elapsed_seconds": 6.095
+        },
+        {
+          "label": "repeat",
+          "stderr_sha256": "006f6c2d1ce6786190ab9f6cca994183d5358eee10d1a50581f8cda0baf2032d",
+          "stderr_bytes": 23,
+          "exit": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 4.29
+        },
+        {
+          "label": "url",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "exit": 0,
+          "stdout_sha256": "4395ceecfdefb99052a01dd622ad2d590362ac4977450b596e6f75ff6f28502d",
+          "elapsed_seconds": 4.784
+        },
+        {
+          "label": "syntax",
+          "stderr_sha256": "e3fa785ed2b9b1830d8aa8dea489ed7f62501a033e99780aee956b89905b9ca8",
+          "stderr_bytes": 1631,
+          "exit": 1,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 4.022
+        },
+        {
+          "label": "schema",
+          "stderr_sha256": "fe4f5bc48fd3f5c40687df591cbcf49ac30d694cd1086f166ad9c7d4ae20f681",
+          "stderr_bytes": 1642,
+          "exit": 1,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 4.086
+        }
+      ],
+      "fixture": {
+        "sessions": 3,
+        "imported_sessions": 2,
+        "user_messages_per_import": 2,
+        "files_per_import": 1,
+        "typed_history_exact": true,
+        "source_info_preserved_except_destination_and_updated": true,
+        "repeat_complete_export_unchanged": true,
+        "invalid_inputs_no_creation_or_change": true,
+        "URL_requests": [
+          {
+            "method": "GET",
+            "path": "/transfer.json"
+          }
+        ]
+      },
+      "processObserver": {
+        "exit_code": 0,
+        "live_generations": 1,
+        "original_generations_nonrunning": 1,
+        "owned_root_absent": true,
+        "no_daemon_exit_code_claim": true
+      }
+    },
+    "session-export": {
+      "qualification": {
+        "path": "specs/rust-m0r1-session-export-qualification.json",
+        "sha256": "746cd437f5ea68df4d3e54164807bc23880059ef952cac2e9253c154151a5743",
+        "bytes": 4192
+      },
+      "manifest": {
+        "path": "specs/evidence/rust-m0r1-session-export/manifest.json",
+        "sha256": "794d55e77d3a58c6c722c216938bfcde1b1285ae83592c8d72e5d3b9d75c3c5c",
+        "bytes": 13286
+      },
+      "archive": {
+        "path": "specs/evidence/rust-m0r1-session-export/public-observations.tar.gz",
+        "sha256": "18124205aaf91336db4c5e36adc7643e97d67d4c1172118a2349f14b2180dd15",
+        "bytes": 42988
+      },
+      "suite": {
+        "passed": 1,
+        "total": 1,
+        "CLI_invocations": 4,
+        "seconds": 62.06,
+        "exit_code": 0
+      },
+      "members": [
+        {
+          "path": "m0r1-session-export-v102-r1/coordinator-observer.py",
+          "sha256": "57235b61aed1f09411f6f588fafb7b9bedbaaf1d3ad50375a4f8b601362cebae",
+          "bytes": 2979
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/coordinator-runner.py",
+          "sha256": "1e80b6f1d703e692106cffc880c6dbe7f50349851bce79735067460fc3975680",
+          "bytes": 3181
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/executed-harness-source.py",
+          "sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+          "bytes": 26040
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/executed-implementation-brief.md",
+          "sha256": "a0726bf5ceb8c3fdbbccae736e7e1a394db9632fc2cacc3f2d4721de96ef843b",
+          "bytes": 3632
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/executed-public-helper-operation.md",
+          "sha256": "6f3f10286b41cfc9e701ba84536308acd75aec7170b6b36e837cb364c5a9e044",
+          "bytes": 8084
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/executed-source-runtime.md",
+          "sha256": "ba5acad527c4e84ac88d0ca8261bdc42099980a774f2daf2a9b97fe25d1a5788",
+          "bytes": 2403
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/executed-test-source.py",
+          "sha256": "7394f2f9d2fc40ad4e41314d14018e81b68760ac400309aaa72bec27a1d1b454",
+          "bytes": 15166
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/executed-tester-brief.md",
+          "sha256": "65642e42fa47d0e9c2857c8add3a1387c38484d660fb9c5ce773b5145789b0c1",
+          "bytes": 4994
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/exit.json",
+          "sha256": "2840a5d61472b223415a3d26aec6d05f889e8fffefb6936ab436757afa0c8852",
+          "bytes": 58
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/external-terminal-audit.json",
+          "sha256": "ed02fb74c1c014e8aa8fa4970e757c29ad708f00c849eac2c2af3c220c69cdc3",
+          "bytes": 335
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/observations/mcp-list-public-evidence.json",
+          "sha256": "0619096e1d9f7f98fd4298305a3b79bf215d235bfbe9f925fd5a97912b187346",
+          "bytes": 1825
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/observations/session-export-public-evidence.json",
+          "sha256": "1d3d785d0f4584bef7dbfe85c439628cd3783cfa285845d71cafa20c4c7c6a3d",
+          "bytes": 47507
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/observer-exit.json",
+          "sha256": "96e8d85439b55b808cc1fb36b2e4578efd1955ef6df6d2125973850087df2d0e",
+          "bytes": 152
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/operation.json",
+          "sha256": "eb7a8ae7e2e2b60e09673257398ee355126c6420498b5caaa5d75872f84da177",
+          "bytes": 1894
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/runner.json",
+          "sha256": "27ae568f1ca298b5bb995e90d58b9172b751bfe924ae396426dfc0639663ea66",
+          "bytes": 55
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/service-generations.json",
+          "sha256": "cc5b1e400b8257ead463534a094f6a9ff4f9b9b948acfccad569c6ed51d2ec3e",
+          "bytes": 903
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/service-live-snapshot-844884.json",
+          "sha256": "98f833a2f0eb3e752c0ee9f214f632f0ba93fa57f2238b6d43bc5bbed4ac3d26",
+          "bytes": 13239
+        },
+        {
+          "path": "m0r1-session-export-v102-r1/unittest.log",
+          "sha256": "efe26389c047ebcae91b0d62167c120158b7200c7f05b1d62c8992f1cc1ec4a0",
+          "bytes": 185
+        }
+      ],
+      "cases": [
+        {
+          "label": "raw_empty",
+          "exit": 0,
+          "stdout_bytes": 492,
+          "stdout_sha256": "907e5d4446add29ad4bf6e605b2c68895febb2365c30a0d8208c4b89fc8d3b30",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 4.033
+        },
+        {
+          "label": "raw_seed",
+          "exit": 0,
+          "stdout_bytes": 1328,
+          "stdout_sha256": "c861c71d90b664710646c64f6fc2f652644bb2987f056afc5acf78cd60479f32",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 4.044
+        },
+        {
+          "label": "sanitized_seed",
+          "exit": 0,
+          "stdout_bytes": 1451,
+          "stdout_sha256": "5f8b53e020b29979c6c75b2b1d3b5ad478342011c01a9d4353b979307d696669",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 3.931
+        },
+        {
+          "label": "missing",
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 42,
+          "stderr_sha256": "d4456d5e35f710dc9a1ab46b29d08374b74e995fad75b5cf396ec4be40ce8fae",
+          "elapsed_seconds": 3.948
+        }
+      ],
+      "fixture": {
+        "sessions": 2,
+        "user_messages": 2,
+        "files": 1,
+        "typed_seed_matches_canonical": true,
+        "sanitization_exact_replacements_and_unrelated_fields_preserved": true,
+        "stored_exports_and_details_unchanged": true,
+        "no_creation_twoIDs_before_after": true
+      },
+      "processObserver": {
+        "exit_code": 0,
+        "live_generations": 1,
+        "original_generations_nonrunning": 1,
+        "owned_root_absent": true,
+        "no_daemon_exit_code_claim": true
+      }
+    }
+  },
+  "sourceCopyBindings": {
+    "path": "specs/evidence/rust-m0r1-source-transfer/copy-case-verification.json",
+    "sha256": "4de3636aad3eac121b2704990f5f3c0bf6bb70f91a827a012d01c25a02ce48b1",
+    "bytes": 68564
+  },
+  "sourceCopyQualification": {
+    "path": "specs/rust-m0r1-source-schema-fixtures-qualification.json",
+    "sha256": "f5de54d1b2debdf93c76ea1523e652466850045bf3b8dce50603c7695a359e94",
+    "bytes": 3859
+  },
+  "sourceCopyCaseCount": 117,
+  "sourceCopyExportPairs": 111,
+  "briefs": [
+    {
+      "path": "specs/rust-m0r1-source-transfer-implementation-brief-v1.0.md",
+      "sha256": "bff7eda5d1d1af196604bc2e7cb131f6d8420f6799ced07c2c215970490cab92",
+      "bytes": 1349
+    },
+    {
+      "path": "specs/rust-m0r1-source-transfer-tester-brief-v1.0.md",
+      "sha256": "f72b35016e8f38032a5f9519154e191cf074adcac3633f7d3ae4a98bbe59b386",
+      "bytes": 1496
+    }
+  ],
+  "newOriginalRuns": 0,
+  "limits": "Observed local file and loopback HTTP URL with one declared transfer schema. HTTPS support is source-derived only. Reuses accepted successful copy and expected historical rejection scopes. Unknown-version/corruption are not qualified here."
+}
