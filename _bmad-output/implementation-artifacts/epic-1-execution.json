@@ -1557,14 +1557,14 @@
   "total": 174,
   "current_story": null,
   "constraints": "14attempts per inherited logical task; one atomic outcome at a time; dependencies not bypassed; unavailable mandatory proof is not acceptance.",
-  "updated_at": "2026-11-19T19:51:13.277755+00:00",
+  "updated_at": "2026-11-19T21:17:23.521877+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
   "next_atomic": "M0.36.r02",
-  "next_atomic_reason": "The remaining declared native and managed profiles need matching execution environments. The other independent qualification roots and checkpoint references are listed in blockers.",
+  "next_atomic_reason": "Continue Linux-only platform qualification when a native Linux x64 runner is available. The other independent roots and exact checkpoint references are listed in blockers.",
   "current_atomic": null,
   "r02_closeout": {
     "status": "accepted",
@@ -1590,7 +1590,7 @@
       "story": "1-031",
       "task": "M0.36.r02",
       "reason": "required_platform_execution",
-      "detail": "Twenty declared profiles remain unobserved. Nineteen require matching native macOS, Windows, or Linux x64 execution. W01 requires managed Durable Objects execution and the production Workerd runtime version.",
+      "detail": "Linux-only: 4 of 10 profiles passed. B02, B03, B05, B06, N02 and D05 need a native Linux x64 runner.",
       "evidence": "specs/evidence/rust-m0r2-platform-d06/local-execution-checkpoint.json",
       "additionalDependentStories": 42
     },
@@ -1598,7 +1598,7 @@
       "story": "1-032",
       "task": "M0.36.r03",
       "reason": "required_platform_capabilities",
-      "detail": "The task is exhausted at 14/14. D06 FS-write failed without a response status and D06 PTY was not reached. The exact B04 Linux ARM64 musl PTY previously failed because gnu_get_libc_version was unavailable. Matching release observations are needed for the remaining rows.",
+      "detail": "Linux-only: 14 scoped passes, 1 observed failure and 35 pending capability rows. The task is exhausted at 14/14. D06 FS-write failed without a response status and D06 PTY was not reached. On B04 Linux ARM64 musl, PTY creation failed because gnu_get_libc_version was unavailable.",
       "evidence": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt12.json",
       "additionalDependentStories": 42,
       "lastFailure": "specs/evidence/rust-m0r3-platform-capabilities/D06/failure-attempt14.json",
@@ -1638,5 +1638,74 @@
       "additionalDependentStories": 8,
       "lastFailure": "specs/evidence/rust-m0r2-legacy-plugin-behavior/shell-env-marker-failure-attempt10.json"
     }
-  ]
+  ],
+  "platform_rollout": {
+    "decision_date": "2026-11-20",
+    "decision": "User directed Linux-only work now and deferred macOS and Windows.",
+    "scope_source": "specs/rust-atomic-plan.md#текущий-платформенный-этап-linux",
+    "os": "linux",
+    "applies_to": [
+      "M0.36.r02",
+      "M0.36.r03",
+      "M0.36.r04"
+    ],
+    "linux_tuples": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "N01",
+      "N02",
+      "D05",
+      "D06"
+    ],
+    "deferred_os_tuples": {
+      "darwin": [
+        "B07",
+        "B08",
+        "B09",
+        "N03",
+        "D01",
+        "D02"
+      ],
+      "windows": [
+        "B10",
+        "B11",
+        "B12",
+        "N04",
+        "N05",
+        "D03",
+        "D04"
+      ]
+    },
+    "separate_managed_runtime_tuples": [
+      "W01"
+    ],
+    "inventory_and_execution_evidence": "specs/evidence/rust-m0r2-platform-d06/local-execution-checkpoint.json",
+    "linux_execution": {
+      "observed_pass": [
+        "B01",
+        "B04",
+        "N01",
+        "D06"
+      ],
+      "pending": [
+        "B02",
+        "B03",
+        "B05",
+        "B06",
+        "N02",
+        "D05"
+      ]
+    },
+    "linux_capability_matrix": {
+      "evidence": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt12.json",
+      "rows": 50,
+      "observed_pass": 14,
+      "observed_fail": 1,
+      "pending": 35
+    }
+  }
 }
