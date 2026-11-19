@@ -8791,20 +8791,138 @@
     "M0.40.r02": {
       "budget_id": "M0.40.r02",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No normalized or all-ref HTTP RPC correlation result. M0.40.r01 accepted. Prior SDK echo stays scoped to embedded transport.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-19T12:18:40.246916+00:00",
-          "scope": "RP01–06 active unchanged configured Promise plugin, native HTTP nested Unicode echo and concurrent hold/echo association; actual cleanup and immutable source."
+          "scope": "RP01–06 active unchanged configured Promise plugin, native HTTP nested Unicode echo and concurrent hold/echo association; actual cleanup and immutable source.",
+          "completed_at": "2026-11-19T12:25:20.555829+00:00",
+          "evidence": "specs/evidence/rust-m0r2-rpc-success/runtime-attempt1/result.json",
+          "failure": "Pinned configured plugin activated and exact native HTTP echo passed. The second call erroneously reused the echo route instead of /hold, so no started marker or overlapping-call observation was obtained."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-19T12:25:20.555829+00:00",
+          "scope": "Use the exact documented /hold route for the slow request, observe owned marker and independent concurrent HTTP exchanges. No fixture or expected result changes.",
+          "completed_at": "2026-11-19T12:30:35.470990+00:00",
+          "evidence": "specs/rust-m0r2-rpc-success-qualification.json"
+        }
+      ],
+      "accepted_attempt": 2,
+      "qualification": "specs/rust-m0r2-rpc-success-qualification.json"
+    },
+    "M0.41.r02": {
+      "budget_id": "M0.41.r02",
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": 3,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No normalized or all-ref authored result. M0.41.r01 accepted, exact requester result and state transitions not yet observed.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T12:21:53.824707+00:00",
+          "scope": "FA01–06 valid HTTP answer/result, owner state/list/event and native exported waiting ask resolution.",
+          "completed_at": "2026-11-19T12:28:10.336468+00:00",
+          "evidence": "specs/evidence/rust-m0r4-form-cancel/consumer-attempt1/result.json",
+          "failure": "Native exported consumer subprocess exited 1 after boot/dispatch and produced no case JSON. Outer root was cleaned. No HTTP lane was launched in this attempt."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T12:28:10.336468+00:00",
+          "scope": "Run independently authored HTTP lane; diagnose actual exported-consumer failure using bounded diagnostics and preserve positive lane evidence.",
+          "completed_at": "2026-11-19T12:30:01.107785+00:00",
+          "evidence": "specs/evidence/rust-m0r2-form-answer/http-attempt2/result.json",
+          "failure": "HTTP harness omitted exact --stdio, used wrong Basic username, and mis-specified info object. It failed before any HTTP operation. The owned process was cleaned and no native business outcomes were claimed."
+        },
+        {
+          "number": 3,
+          "status": "in_progress",
+          "started_at": "2026-11-19T12:31:10.279489+00:00",
+          "scope": "Operate public v1.2 in both native lanes. Exact documented CLI stdio and auth, typed state/event parsing, exact consumer error and interruption APIs; bounded failure evidence."
+        }
+      ]
+    },
+    "M0.41.r03": {
+      "budget_id": "M0.41.r03",
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": 3,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No normalized or all-ref authored result. M0.41.r01 accepted, exact requester result and state transitions not yet observed.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T12:21:53.824707+00:00",
+          "scope": "FJ01–06 eight invalid HTTP cases with exact pending invariance and sentinel; native typed rejection while caller pending.",
+          "completed_at": "2026-11-19T12:28:10.336468+00:00",
+          "evidence": "specs/evidence/rust-m0r4-form-cancel/consumer-attempt1/result.json",
+          "failure": "Native exported consumer subprocess exited 1 after boot/dispatch and produced no case JSON. Outer root was cleaned. No HTTP lane was launched in this attempt."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T12:28:10.336468+00:00",
+          "scope": "Run independently authored HTTP lane; diagnose actual exported-consumer failure using bounded diagnostics and preserve positive lane evidence.",
+          "completed_at": "2026-11-19T12:30:01.107785+00:00",
+          "evidence": "specs/evidence/rust-m0r2-form-answer/http-attempt2/result.json",
+          "failure": "HTTP harness omitted exact --stdio, used wrong Basic username, and mis-specified info object. It failed before any HTTP operation. The owned process was cleaned and no native business outcomes were claimed."
+        },
+        {
+          "number": 3,
+          "status": "in_progress",
+          "started_at": "2026-11-19T12:31:10.279489+00:00",
+          "scope": "Operate public v1.2 in both native lanes. Exact documented CLI stdio and auth, typed state/event parsing, exact consumer error and interruption APIs; bounded failure evidence."
+        }
+      ]
+    },
+    "M0.41.r04": {
+      "budget_id": "M0.41.r04",
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": 3,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No normalized or all-ref authored result. M0.41.r01 accepted, exact requester result and state transitions not yet observed.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T12:21:53.824707+00:00",
+          "scope": "FC01–06 explicit HTTP cancellation plus waiting ask cancellation and real requesting fiber interruption in native exported API.",
+          "completed_at": "2026-11-19T12:28:10.336468+00:00",
+          "evidence": "specs/evidence/rust-m0r4-form-cancel/consumer-attempt1/result.json",
+          "failure": "Native exported consumer subprocess exited 1 after boot/dispatch and produced no case JSON. Outer root was cleaned. No HTTP lane was launched in this attempt."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T12:28:10.336468+00:00",
+          "scope": "Run independently authored HTTP lane; diagnose actual exported-consumer failure using bounded diagnostics and preserve positive lane evidence.",
+          "completed_at": "2026-11-19T12:30:01.107785+00:00",
+          "evidence": "specs/evidence/rust-m0r2-form-answer/http-attempt2/result.json",
+          "failure": "HTTP harness omitted exact --stdio, used wrong Basic username, and mis-specified info object. It failed before any HTTP operation. The owned process was cleaned and no native business outcomes were claimed."
+        },
+        {
+          "number": 3,
+          "status": "in_progress",
+          "started_at": "2026-11-19T12:31:10.279489+00:00",
+          "scope": "Operate public v1.2 in both native lanes. Exact documented CLI stdio and auth, typed state/event parsing, exact consumer error and interruption APIs; bounded failure evidence."
         }
       ]
     }
   },
-  "updated_at": "2026-11-19T12:19:59.990501+00:00"
+  "updated_at": "2026-11-19T12:31:10.279489+00:00"
 }
