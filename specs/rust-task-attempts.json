@@ -9017,7 +9017,35 @@
           "evidence": "specs/rust-m0r5-acp-consumer-qualification.json"
         }
       ]
+    },
+    "M0.41.r05": {
+      "budget_id": "M0.41.r05",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "No normalized/all-ref Form durability result. M0.41.r02–r04 accepted for non-restart state and consumers.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T12:47:03.285202+00:00",
+          "scope": "FD01–06 persistent two-process Form state/history boundary, exact same owned SQLite, public export/log equality, old forms absent after reboot.",
+          "completed_at": "2026-11-19T12:57:19.910551+00:00",
+          "evidence": "specs/evidence/rust-m0r5-form-durability/runtime-attempt1/result.json",
+          "failure": "Public session/export/log and four creates passed. The test applied A/C terminal expectations before calling the terminal operations; stopped in pre-operation details, before restart. Temporary root removed. No graceful disposal claim for this attempt."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-19T12:57:19.910551+00:00",
+          "scope": "FD01–06 correct HTTP test pre-operation pending assertion and receipt; rerun complete two-process native durability check.",
+          "completed_at": "2026-11-19T13:03:45.798044+00:00",
+          "evidence": "specs/rust-m0r5-form-durability-qualification.json"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-19T13:02:27.523401+00:00"
+  "updated_at": "2026-11-19T13:03:45.798044+00:00"
 }
