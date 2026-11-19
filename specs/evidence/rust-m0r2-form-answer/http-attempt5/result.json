@@ -1,0 +1,431 @@
+{
+  "cleanup": {
+    "connection_refused": true,
+    "pass": true,
+    "reaped": true,
+    "returncode": 0,
+    "stderr_eof": true,
+    "stdout_eof": true
+  },
+  "events": [
+    {
+      "type": "server.connected"
+    },
+    {
+      "data": {
+        "answer": {
+          "count": 2,
+          "name": "Ava",
+          "ok": true,
+          "rating": 0.5,
+          "setup": true,
+          "tags": [
+            "a"
+          ]
+        },
+        "id": "frm_terminal_answer",
+        "sessionID": "ses_e0c2c8c9fffeLHMKK5mzN7SXNp"
+      },
+      "type": "form.replied"
+    },
+    {
+      "data": {
+        "form": {
+          "fields": [
+            {
+              "key": "name",
+              "minLength": 2,
+              "required": true,
+              "type": "string"
+            },
+            {
+              "key": "count",
+              "maximum": 3,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "key": "rating",
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "key": "ok",
+              "required": true,
+              "type": "boolean"
+            },
+            {
+              "key": "tags",
+              "minItems": 1,
+              "options": [
+                {
+                  "label": "A",
+                  "value": "a"
+                },
+                {
+                  "label": "B",
+                  "value": "b"
+                }
+              ],
+              "type": "multiselect"
+            },
+            {
+              "key": "setup",
+              "type": "external",
+              "url": "https://example.invalid/setup"
+            },
+            {
+              "key": "reason",
+              "required": true,
+              "type": "string",
+              "when": [
+                {
+                  "key": "ok",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          ],
+          "id": "frm_terminal_reject_barrier",
+          "sessionID": "ses_e0c2c8c9fffeLHMKK5mzN7SXNp",
+          "title": "Terminal form barrier"
+        }
+      },
+      "type": "form.created"
+    },
+    {
+      "data": {
+        "id": "frm_terminal_cancel",
+        "sessionID": "ses_e0c2c8c9fffeLHMKK5mzN7SXNp"
+      },
+      "type": "form.cancelled"
+    },
+    {
+      "data": {
+        "answer": {
+          "count": 2,
+          "name": "Ava",
+          "ok": true,
+          "rating": 0.5,
+          "setup": true,
+          "tags": [
+            "a"
+          ]
+        },
+        "id": "frm_terminal_reject",
+        "sessionID": "ses_e0c2c8c9fffeLHMKK5mzN7SXNp"
+      },
+      "type": "form.replied"
+    }
+  ],
+  "ok": true,
+  "selected_prefixes": {
+    "FJ_after_sentinel": [
+      {
+        "data": {
+          "answer": {
+            "count": 2,
+            "name": "Ava",
+            "ok": true,
+            "rating": 0.5,
+            "setup": true,
+            "tags": [
+              "a"
+            ]
+          },
+          "id": "frm_terminal_reject",
+          "sessionID": "ses_e0c2c8c9fffeLHMKK5mzN7SXNp"
+        },
+        "type": "form.replied"
+      },
+      {
+        "data": {
+          "id": "frm_terminal_cancel",
+          "sessionID": "ses_e0c2c8c9fffeLHMKK5mzN7SXNp"
+        },
+        "type": "form.cancelled"
+      }
+    ],
+    "FJ_before_sentinel": [
+      {
+        "data": {
+          "form": {
+            "fields": [
+              {
+                "key": "name",
+                "minLength": 2,
+                "required": true,
+                "type": "string"
+              },
+              {
+                "key": "count",
+                "maximum": 3,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "key": "rating",
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "key": "ok",
+                "required": true,
+                "type": "boolean"
+              },
+              {
+                "key": "tags",
+                "minItems": 1,
+                "options": [
+                  {
+                    "label": "A",
+                    "value": "a"
+                  },
+                  {
+                    "label": "B",
+                    "value": "b"
+                  }
+                ],
+                "type": "multiselect"
+              },
+              {
+                "key": "setup",
+                "type": "external",
+                "url": "https://example.invalid/setup"
+              },
+              {
+                "key": "reason",
+                "required": true,
+                "type": "string",
+                "when": [
+                  {
+                    "key": "ok",
+                    "op": "eq",
+                    "value": false
+                  }
+                ]
+              }
+            ],
+            "id": "frm_terminal_reject_barrier",
+            "sessionID": "ses_e0c2c8c9fffeLHMKK5mzN7SXNp",
+            "title": "Terminal form barrier"
+          }
+        },
+        "type": "form.created"
+      }
+    ]
+  },
+  "statuses": [
+    {
+      "operation": "info",
+      "status": 200
+    },
+    {
+      "operation": "session.create",
+      "status": 200
+    },
+    {
+      "operation": "form.create.answer",
+      "status": 200
+    },
+    {
+      "operation": "form.create.reject",
+      "status": 200
+    },
+    {
+      "operation": "form.create.cancel",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/form?location%5Bdirectory%5D=%2Ftmp%2Fopencode-loopback-case-9oqxkp7l%2Fworkspace",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_answer",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_reject",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_cancel",
+      "status": 200
+    },
+    {
+      "operation": "form.reply.valid",
+      "status": 204
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_answer",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/form?location%5Bdirectory%5D=%2Ftmp%2Fopencode-loopback-case-9oqxkp7l%2Fworkspace",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_reject",
+      "status": 200
+    },
+    {
+      "operation": "form.reject.unknown",
+      "status": 400
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_reject",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form",
+      "status": 200
+    },
+    {
+      "operation": "form.reject.required",
+      "status": 400
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_reject",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form",
+      "status": 200
+    },
+    {
+      "operation": "form.reject.minlength",
+      "status": 400
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_reject",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form",
+      "status": 200
+    },
+    {
+      "operation": "form.reject.integer",
+      "status": 400
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_reject",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form",
+      "status": 200
+    },
+    {
+      "operation": "form.reject.number-range",
+      "status": 400
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_reject",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form",
+      "status": 200
+    },
+    {
+      "operation": "form.reject.closed-option",
+      "status": 400
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_reject",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form",
+      "status": 200
+    },
+    {
+      "operation": "form.reject.external",
+      "status": 400
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_reject",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form",
+      "status": 200
+    },
+    {
+      "operation": "form.reject.inactive",
+      "status": 400
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_reject",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form",
+      "status": 200
+    },
+    {
+      "operation": "form.create.barrier",
+      "status": 200
+    },
+    {
+      "operation": "form.reject.sentinel",
+      "status": 204
+    },
+    {
+      "operation": "form.cancel",
+      "status": 204
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form/frm_terminal_cancel",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/session/ses_e0c2c8c9fffeLHMKK5mzN7SXNp/form",
+      "status": 200
+    },
+    {
+      "operation": "GET /api/form?location%5Bdirectory%5D=%2Ftmp%2Fopencode-loopback-case-9oqxkp7l%2Fworkspace",
+      "status": 200
+    },
+    {
+      "operation": "form.cancel.repeat",
+      "status": 409
+    }
+  ],
+  "stories": {
+    "FA": {
+      "create.answer": "pass",
+      "create.cancel": "pass",
+      "create.reject": "pass",
+      "valid_reply": "pass"
+    },
+    "FC": {
+      "cancel": "pass",
+      "repeat": "pass"
+    },
+    "FJ": {
+      "closed-option": "pass",
+      "external": "pass",
+      "inactive": "pass",
+      "integer": "pass",
+      "minlength": "pass",
+      "number-range": "pass",
+      "pre_sentinel_barrier": "pass",
+      "required": "pass",
+      "sentinel": "pass",
+      "unknown": "pass"
+    }
+  }
+}

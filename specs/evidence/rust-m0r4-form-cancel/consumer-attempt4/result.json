@@ -1,0 +1,125 @@
+{
+  "profile": "native-core-form-consumer",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "runnerSHA256": "fc8f927e4078b2f70bd2cea39fd0eb48f0fba69006ec8fa18ac097b341bc0d1e",
+  "bindingSHA256": "915f488f754acb1b11830ef6a4ea905fcddc0a733aa761aa9d98e4dd84a1155a",
+  "argv": [
+    "/home/btnt51/.bun/bin/bun",
+    "--no-env-file",
+    "run",
+    "/tmp/opencode-loopback-case-pbv02xg4/run_consumer.ts",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r4-form-cancel/consumer-runtime-binding-attempt4.json",
+    "/tmp/opencode-loopback-case-pbv02xg4/consumer-result.json"
+  ],
+  "timedOut": false,
+  "exitCode": 0,
+  "reaped": true,
+  "stdoutSHA256": "350867372e2da9f3ddbd3a1e799bd35c501f9dba20752b412e3227b045385720",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "consumer": {
+    "version": 1,
+    "outcomes": {
+      "answer": {
+        "state": "answered",
+        "pending": false,
+        "event": {
+          "type": "form.replied",
+          "data": {
+            "id": "frm_consumer_answer",
+            "sessionID": "ses_consumer_fixture",
+            "answer": {
+              "name": "Ava",
+              "count": 2,
+              "rating": 0.5,
+              "ok": true,
+              "tags": [
+                "a"
+              ],
+              "setup": true
+            }
+          }
+        },
+        "requester": {
+          "status": "answered",
+          "answer": {
+            "name": "Ava",
+            "count": 2,
+            "rating": 0.5,
+            "ok": true,
+            "tags": [
+              "a"
+            ],
+            "setup": true
+          }
+        }
+      },
+      "reject": {
+        "rejection": {
+          "tag": "Form.InvalidAnswerError",
+          "id": "frm_consumer_reject",
+          "message": "Unknown form field: extra",
+          "caseLabel": "unknown"
+        },
+        "remainsPending": true,
+        "sentinel": "answered",
+        "joined": {
+          "status": "answered",
+          "answer": {
+            "name": "Ava",
+            "count": 2,
+            "rating": 0.5,
+            "ok": true,
+            "tags": [
+              "a"
+            ],
+            "setup": true
+          }
+        },
+        "event": {
+          "type": "form.replied",
+          "data": {
+            "id": "frm_consumer_reject",
+            "sessionID": "ses_consumer_fixture",
+            "answer": {
+              "name": "Ava",
+              "count": 2,
+              "rating": 0.5,
+              "ok": true,
+              "tags": [
+                "a"
+              ],
+              "setup": true
+            }
+          }
+        }
+      },
+      "cancel": {
+        "state": "cancelled",
+        "pending": false,
+        "event": {
+          "type": "form.cancelled",
+          "data": {
+            "id": "frm_consumer_cancel",
+            "sessionID": "ses_consumer_fixture"
+          }
+        },
+        "requester": "joined-cancelled"
+      },
+      "interrupt": {
+        "state": "cancelled",
+        "pending": false,
+        "event": {
+          "type": "form.cancelled",
+          "data": {
+            "id": "frm_consumer_interrupt",
+            "sessionID": "ses_consumer_fixture"
+          }
+        },
+        "requester": "interrupt-only-failure"
+      }
+    }
+  },
+  "elapsedSeconds": 4.734787143999711,
+  "runnerUnchanged": true,
+  "status": "passed"
+}

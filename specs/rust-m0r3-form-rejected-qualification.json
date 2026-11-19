@@ -1,0 +1,46 @@
+{
+  "task": "M0.41.r03",
+  "story": "1-071",
+  "status": "accepted",
+  "accepted_attempt": 5,
+  "accepted_at": "2026-11-19T12:42:57.212347+00:00",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependency": "M0.41.r01",
+  "verification": {
+    "path": "specs/evidence/rust-m0r3-form-rejected/verification-attempt5.json",
+    "sha256": "019c38ab6f4a634cebf2cbf05ae0737852c4adf098176ba7c61ab618607102ce"
+  },
+  "canonical": {
+    "path": "specs/evidence/rust-m0r3-form-rejected/canonical-check5.json",
+    "sha256": "cec75865659b94013b2492669e6e8ad30e27ae7f89ea32ff150a0205bc7c1bf4"
+  },
+  "observed": {
+    "httpInvalidCases": 8,
+    "allStayedPending": true,
+    "replyCountBeforeControlBarrier": 0,
+    "replyCountThroughCancellationBarrier": 1,
+    "consumerRejection": {
+      "tag": "Form.InvalidAnswerError",
+      "id": "frm_consumer_reject",
+      "message": "Unknown form field: extra",
+      "caseLabel": "unknown"
+    },
+    "sentinelRequester": {
+      "status": "answered",
+      "answer": {
+        "name": "Ava",
+        "count": 2,
+        "rating": 0.5,
+        "ok": true,
+        "tags": [
+          "a"
+        ],
+        "setup": true
+      }
+    }
+  },
+  "scope": "Eight exact invalid HTTP answer cases and one direct exported requester rejection/recovery. Counts are bounded by observed public barriers.",
+  "review": "CLEAR",
+  "parent_accepted": false,
+  "epic_complete": false
+}

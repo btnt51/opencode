@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "source": {
+    "path": "specs/evidence/rust-m0r2-form-answer/source-contract.json",
+    "sha256": "157bcf0f31b3f381405bce00148faa161551de96d88e947829189aebfe238a62"
+  },
+  "http_binding": {
+    "path": "specs/evidence/rust-m0r2-form-answer/http-runtime-binding-attempt5.json",
+    "sha256": "ac13660b55cc5a5faeb07a45eddf626d146427211f66081f3265c48e96fe3475"
+  },
+  "http_observation": {
+    "path": "specs/evidence/rust-m0r2-form-answer/http-attempt5/result.json",
+    "sha256": "e91ac606c49693d262abc9b62d54e83c3927e1a566d39886719dfc0840bb9047"
+  },
+  "http_exit": {
+    "path": "specs/evidence/rust-m0r2-form-answer/http-attempt5/launch-exit.json",
+    "sha256": "28112b855039f1b3d38805bf1c6dd5b1355729704b5c024ffb40e1d1ffc05901"
+  },
+  "http_namespace": {
+    "path": "specs/evidence/rust-m0r2-form-answer/http-attempt5/namespace.json",
+    "sha256": "614fb37c83aa6724c4c97de474214c965d120df8de2b009a3946b898b788cfb9"
+  },
+  "consumer_binding": {
+    "path": "specs/evidence/rust-m0r4-form-cancel/consumer-runtime-binding-attempt4.json",
+    "sha256": "915f488f754acb1b11830ef6a4ea905fcddc0a733aa761aa9d98e4dd84a1155a"
+  },
+  "consumer_observation": {
+    "path": "specs/evidence/rust-m0r4-form-cancel/consumer-attempt4/result.json",
+    "sha256": "886e1753683ee9ac3f0d47c7047917dd1f4e39244d0189c366b2ea756c59b016"
+  },
+  "consumer_exit": {
+    "path": "specs/evidence/rust-m0r4-form-cancel/consumer-attempt4/launch-exit.json",
+    "sha256": "175c3529de1a13909540db55073e21b55a96bb6c95b1ee041fb0cdfb40a4d1f9"
+  },
+  "consumer_namespace": {
+    "path": "specs/evidence/rust-m0r4-form-cancel/consumer-attempt4/namespace.json",
+    "sha256": "e11c76795a32cf125fea4d26e9310a28ee1db22232af684bfe900e7ba764a5c5"
+  },
+  "testSources": [
+    {
+      "path": "rust/e2e/tests/form-terminal/run_http.py",
+      "sha256": "30edd3be7bf7d0d80fddafc5f9e844784dd497cf8c3411ab2dd4ac9ac0efbbb6"
+    },
+    {
+      "path": "rust/e2e/tests/form-terminal/run_consumer.ts",
+      "sha256": "fc8f927e4078b2f70bd2cea39fd0eb48f0fba69006ec8fa18ac097b341bc0d1e"
+    }
+  ],
+  "task": "M0.41.r03",
+  "story": "1-071",
+  "attempt": 5,
+  "consumerSharedRun": 4,
+  "observed": {
+    "httpInvalidCases": 8,
+    "allStayedPending": true,
+    "replyCountBeforeControlBarrier": 0,
+    "replyCountThroughCancellationBarrier": 1,
+    "consumerRejection": {
+      "tag": "Form.InvalidAnswerError",
+      "id": "frm_consumer_reject",
+      "message": "Unknown form field: extra",
+      "caseLabel": "unknown"
+    },
+    "sentinelRequester": {
+      "status": "answered",
+      "answer": {
+        "name": "Ava",
+        "count": 2,
+        "rating": 0.5,
+        "ok": true,
+        "tags": [
+          "a"
+        ],
+        "setup": true
+      }
+    }
+  },
+  "scope": "Eight exact invalid HTTP answer cases and one direct exported requester rejection/recovery. Counts are bounded by observed public barriers."
+}

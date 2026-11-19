@@ -1,0 +1,49 @@
+{
+  "task": "M0.41.r04",
+  "story": "1-072",
+  "status": "accepted",
+  "accepted_attempt": 3,
+  "accepted_at": "2026-11-19T12:42:57.212347+00:00",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependency": "M0.41.r01",
+  "verification": {
+    "path": "specs/evidence/rust-m0r4-form-cancel/verification-attempt3.json",
+    "sha256": "43fd59dd65c7420639d2d0ce45d8fe9880138a9487a6ff711ef820b0902854fd"
+  },
+  "canonical": {
+    "path": "specs/evidence/rust-m0r4-form-cancel/canonical-check3.json",
+    "sha256": "cec75865659b94013b2492669e6e8ad30e27ae7f89ea32ff150a0205bc7c1bf4"
+  },
+  "observed": {
+    "httpCancellationStatus": 204,
+    "httpRepeatStatus": 409,
+    "explicitPendingRequester": {
+      "state": "cancelled",
+      "pending": false,
+      "event": {
+        "type": "form.cancelled",
+        "data": {
+          "id": "frm_consumer_cancel",
+          "sessionID": "ses_consumer_fixture"
+        }
+      },
+      "requester": "joined-cancelled"
+    },
+    "interruptedPendingRequester": {
+      "state": "cancelled",
+      "pending": false,
+      "event": {
+        "type": "form.cancelled",
+        "data": {
+          "id": "frm_consumer_interrupt",
+          "sessionID": "ses_consumer_fixture"
+        }
+      },
+      "requester": "interrupt-only-failure"
+    }
+  },
+  "scope": "Explicit HTTP and direct exported service cancellation, plus interruption of a genuine waiting local Form.ask requester. No remote consumer transport exercise.",
+  "review": "CLEAR",
+  "parent_accepted": false,
+  "epic_complete": false
+}

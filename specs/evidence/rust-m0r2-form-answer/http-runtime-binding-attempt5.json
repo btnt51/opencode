@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "budgets": {
+    "M0.41.r02": 4,
+    "M0.41.r03": 5,
+    "M0.41.r04": 3
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "string",
+      "required": true,
+      "minLength": 2
+    },
+    {
+      "key": "count",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    {
+      "key": "rating",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    {
+      "key": "ok",
+      "type": "boolean",
+      "required": true
+    },
+    {
+      "key": "tags",
+      "type": "multiselect",
+      "options": [
+        {
+          "value": "a",
+          "label": "A"
+        },
+        {
+          "value": "b",
+          "label": "B"
+        }
+      ],
+      "minItems": 1
+    },
+    {
+      "key": "setup",
+      "type": "external",
+      "url": "https://example.invalid/setup"
+    },
+    {
+      "key": "reason",
+      "type": "string",
+      "required": true,
+      "when": [
+        {
+          "key": "ok",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "answer": {
+    "name": "Ava",
+    "count": 2,
+    "rating": 0.5,
+    "ok": true,
+    "tags": [
+      "a"
+    ],
+    "setup": true
+  },
+  "invalid": [
+    {
+      "id": "unknown",
+      "answer": {
+        "name": "Ava",
+        "count": 2,
+        "rating": 0.5,
+        "ok": true,
+        "tags": [
+          "a"
+        ],
+        "setup": true,
+        "extra": true
+      },
+      "message": "Unknown form field: extra"
+    },
+    {
+      "id": "required",
+      "answer": {
+        "count": 2,
+        "rating": 0.5,
+        "ok": true,
+        "tags": [
+          "a"
+        ],
+        "setup": true
+      },
+      "message": "Missing required form field: name"
+    },
+    {
+      "id": "minlength",
+      "answer": {
+        "name": "A",
+        "count": 2,
+        "rating": 0.5,
+        "ok": true,
+        "tags": [
+          "a"
+        ],
+        "setup": true
+      },
+      "message": "Form field is too short: name"
+    },
+    {
+      "id": "integer",
+      "answer": {
+        "name": "Ava",
+        "count": 2.5,
+        "rating": 0.5,
+        "ok": true,
+        "tags": [
+          "a"
+        ],
+        "setup": true
+      },
+      "message": "Expected integer for form field: count"
+    },
+    {
+      "id": "number-range",
+      "answer": {
+        "name": "Ava",
+        "count": 2,
+        "rating": 2,
+        "ok": true,
+        "tags": [
+          "a"
+        ],
+        "setup": true
+      },
+      "message": "Form field is too large: rating"
+    },
+    {
+      "id": "closed-option",
+      "answer": {
+        "name": "Ava",
+        "count": 2,
+        "rating": 0.5,
+        "ok": true,
+        "tags": [
+          "z"
+        ],
+        "setup": true
+      },
+      "message": "Invalid option for form field: tags"
+    },
+    {
+      "id": "external",
+      "answer": {
+        "name": "Ava",
+        "count": 2,
+        "rating": 0.5,
+        "ok": true,
+        "tags": [
+          "a"
+        ],
+        "setup": false
+      },
+      "message": "External form field must be acknowledged: setup"
+    },
+    {
+      "id": "inactive",
+      "answer": {
+        "name": "Ava",
+        "count": 2,
+        "rating": 0.5,
+        "ok": true,
+        "tags": [
+          "a"
+        ],
+        "setup": true,
+        "reason": "x"
+      },
+      "message": "Form field is not active: reason"
+    }
+  ],
+  "readyCapSeconds": 30,
+  "operationCapSeconds": 25,
+  "disposalCapSeconds": 10,
+  "outerCapSeconds": 70,
+  "profile": "native-b01-form-terminal",
+  "binary": {
+    "path": "rust/target/qualification/m0r2-platform-tuples-B01-a1/bun/cli-linux-arm64/bin/opencode",
+    "sha256": "c85148c7e5f6990b2d0382c13937d84c50d2492fc62af0e311148ad95cf2629d",
+    "bytes": 198625576
+  },
+  "applicationVersion": "2.0.16",
+  "formIDs": {
+    "answer": "frm_terminal_answer",
+    "reject": "frm_terminal_reject",
+    "cancel": "frm_terminal_cancel",
+    "barrier": "frm_terminal_reject_barrier"
+  },
+  "publicTestHelper": {
+    "path": "rust/e2e/tests/sse-live/run_scenario.py",
+    "sha256": "3e13b4fc85449412bea95270cb6393e0a55d8951fa853f02bd4af1fb76cb8187",
+    "bytes": 26380
+  }
+}
