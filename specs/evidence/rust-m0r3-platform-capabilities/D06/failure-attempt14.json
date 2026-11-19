@@ -1,0 +1,125 @@
+{
+  "task": "M0.36.r03",
+  "story": "1-032",
+  "attempt": 14,
+  "status": "unsuccessful",
+  "tupleId": "D06",
+  "outcome": "Qualified D06 package and exact bundled backend started. Private devpts/ptmx worked and prior authenticated backend info returned HTTP 200. FS write-stage checker failed without a response status; PTY assertions were not reached.",
+  "observedCapabilityFailure": {
+    "status": "failed",
+    "stage": "fs-write",
+    "category": "operation-failed",
+    "statusCodes": {
+      "infoBefore": 200
+    },
+    "ptyMarkers": [],
+    "evidenceLimits": [
+      "packaged desktop lifecycle is checked by the separate desktop adapter"
+    ],
+    "backendPID": 123,
+    "cleanup": {
+      "deleteAttempted": false,
+      "childPIDAbsent": null
+    }
+  },
+  "cleanup": {
+    "publicStop": {
+      "stopped": true,
+      "registrationRemoved": true
+    },
+    "backendReaped": true,
+    "backendPidAbsent": true,
+    "listenerRefused": true,
+    "display": {
+      "pid": 12,
+      "exitCode": 0,
+      "reaped": true
+    },
+    "displaySocketClosed": true,
+    "privatePtmx": {
+      "unmountExitCode": 0,
+      "restoredMountId": null,
+      "removed": true
+    },
+    "privateDevpts": {
+      "unmountExitCode": 0,
+      "restoredMountId": "329",
+      "removed": true
+    }
+  },
+  "cleanupAdapterProcess": {
+    "exitCode": 0,
+    "signal": null,
+    "reaped": true
+  },
+  "ownedRootAbsent": true,
+  "previousCheckpoint": {
+    "path": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt12.json",
+    "bytes": 1001,
+    "sha256": "cf5a25f9880f52a34d0859e1f5d5de0a6ac8704e4215affe0256cead27fdea82"
+  },
+  "setupFailureAttempt13": {
+    "path": "specs/evidence/rust-m0r3-platform-capabilities/D06/failure-attempt13.json",
+    "bytes": 2295,
+    "sha256": "f72df42ad9122259489d21e78bf958769f2b66491e0cae0df4619ba020263390"
+  },
+  "refs": [
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/D06/runtime-attempt14/child.json",
+      "bytes": 237,
+      "sha256": "7252ed134e0f1b50abc8d93e79bd710f1d35460de7f469f0eadf6c7d549afd89"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/D06/runtime-attempt14/dispatch.json",
+      "bytes": 931,
+      "sha256": "d22fba2bc204ac07c493fafc85bd5bedcc037c71a09d700aa1994471eda8dc3f"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/D06/runtime-attempt14/launch-exit.json",
+      "bytes": 325,
+      "sha256": "46282326ca73f737b2553161ba69b9457ebbe5dc62299d3bc6de245c2c3ae5a5"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/D06/runtime-attempt14/launch-intent.json",
+      "bytes": 1091,
+      "sha256": "25a53080b06eae7ddadceb3c90a83ccc57d7c0743af06537845a4e24555877da"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/D06/runtime-attempt14/namespace-route-raw.json",
+      "bytes": 2791,
+      "sha256": "55f43f85fc4aaa2f991196c24a70dad5c0149be56631031d0f03cb57b272c48d"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/D06/runtime-attempt14/namespace.json",
+      "bytes": 2854,
+      "sha256": "1005587672c60628280c30243d5d2f08ec6749862f8b67e24ac3b274c4c35536"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/D06/runtime-attempt14/result.json",
+      "bytes": 16502,
+      "sha256": "3e6072a4aa42a839c15062d22111b203446ec385cd81b256eac7d6ea86db5e8e"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/runtime-binding-D06-attempt14.json",
+      "bytes": 12260,
+      "sha256": "f4e6f1781e616b9ea8714a71bde0b1259ea3635371d8eccb4018d6f7fa62da53"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-platform-capabilities/D06/canonical-check-attempt14.json",
+      "bytes": 222,
+      "sha256": "8bcffee54389695310d91a7664a8eced3ebd00271fccf731f084a188b45d1dde"
+    }
+  ],
+  "counts": {
+    "observedPass": 14,
+    "observedFail": 1,
+    "pending": 105
+  },
+  "wholeStoryAccepted": false,
+  "epicComplete": false,
+  "review": {
+    "status": "clear-for-unsuccessful-archive",
+    "verifiedBindings": 59,
+    "cause": "Unknown. Backend location initialization took 1963 ms, near the 2000 ms per-request cap, but no archived exception identifies a timeout."
+  }
+}

@@ -10737,9 +10737,9 @@
     "M0.36.r03": {
       "budget_id": "M0.36.r03",
       "limit": 14,
-      "attempts_used": 12,
+      "attempts_used": 14,
       "active_attempt": null,
-      "state": "in_progress",
+      "state": "exhausted",
       "accepted": false,
       "history_basis": "Exact task has no recorded prior cycles. Existing accepted local lifecycle archive owned by M0.36.r02 and UI consumer profiles were screened for applicable capability proof.",
       "attempts": [
@@ -10852,9 +10852,32 @@
             "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt12.json"
           ],
           "outcome": "Scoped D06 archive verified: 14 observed passes, one preserved B04 observed failure, 105 pending rows."
+        },
+        {
+          "number": 13,
+          "status": "setup_failed",
+          "started_at": "2026-11-19T19:07:21.680219+00:00",
+          "scope": "Observe exact D06 packaged backend scoped file write/read and real duplex PTY with private devpts before natural Desktop quit.",
+          "ended_at": "2026-11-19T19:17:43.739489+00:00",
+          "evidence": [
+            "specs/evidence/rust-m0r3-platform-capabilities/D06/failure-attempt13.json"
+          ],
+          "outcome": "Pre-run private devpts guard observed /dev/ptmx did not resolve to /dev/pts/ptmx in the execution namespace. Original never started."
+        },
+        {
+          "number": 14,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T19:17:43.739489+00:00",
+          "scope": "Correct private devpts setup for standard character-device ptmx by bind-mounting private ptmx within the isolated mount namespace. Retry exact unchanged packaged backend FS/PTY checker.",
+          "ended_at": "2026-11-19T19:21:15.362089+00:00",
+          "evidence": [
+            "specs/evidence/rust-m0r3-platform-capabilities/D06/failure-attempt14.json"
+          ],
+          "outcome": "Exact D06 packaged backend responded HTTP200. Checker failed at fs-write without captured response status, so PTY assertions were not reached. Cleanup passed and independently reviewed."
         }
       ],
-      "partial_checkpoint": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt12.json"
+      "partial_checkpoint": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt12.json",
+      "last_failure": "specs/evidence/rust-m0r3-platform-capabilities/D06/failure-attempt14.json"
     },
     "M0.53.r04": {
       "budget_id": "M0.53.r04",
@@ -10964,5 +10987,5 @@
       ]
     }
   },
-  "updated_at": "2026-11-19T19:13:09.994199+00:00"
+  "updated_at": "2026-11-19T19:21:15.362089+00:00"
 }
