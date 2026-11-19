@@ -1,0 +1,113 @@
+{
+  "status": "passed",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "profile": "native-b01-with-lock-pinned-companion",
+  "cases": [
+    {
+      "id": "ordinary-basic",
+      "surface": "ordinary",
+      "authMode": "basic",
+      "httpStatus": 101,
+      "acceptMatched": true,
+      "attachmentMatched": true,
+      "closeSent": true
+    },
+    {
+      "id": "ordinary-query",
+      "surface": "ordinary",
+      "authMode": "query",
+      "httpStatus": 101,
+      "acceptMatched": true,
+      "attachmentMatched": true,
+      "closeSent": true
+    },
+    {
+      "id": "ordinary-ticket",
+      "surface": "ordinary",
+      "authMode": "ticket",
+      "httpStatus": 101,
+      "acceptMatched": true,
+      "attachmentMatched": true,
+      "closeSent": true
+    },
+    {
+      "id": "persistent-basic",
+      "surface": "persistent",
+      "authMode": "basic",
+      "httpStatus": 101,
+      "acceptMatched": true,
+      "attachmentMatched": true,
+      "closeSent": true
+    },
+    {
+      "id": "persistent-query",
+      "surface": "persistent",
+      "authMode": "query",
+      "httpStatus": 101,
+      "acceptMatched": true,
+      "attachmentMatched": true,
+      "closeSent": true
+    },
+    {
+      "id": "persistent-ticket",
+      "surface": "persistent",
+      "authMode": "ticket",
+      "httpStatus": 101,
+      "acceptMatched": true,
+      "attachmentMatched": true,
+      "closeSent": true
+    }
+  ],
+  "resources": [
+    {
+      "surface": "ordinary",
+      "created": true
+    },
+    {
+      "surface": "persistent",
+      "created": true
+    }
+  ],
+  "cleanup": {
+    "exitCode": 0,
+    "reaped": true,
+    "listenerRefused": true,
+    "pid": 9
+  },
+  "operations": {
+    "create": [
+      {
+        "surface": "ordinary",
+        "httpStatus": 200
+      },
+      {
+        "surface": "session",
+        "httpStatus": 200
+      },
+      {
+        "surface": "persistent",
+        "httpStatus": 200
+      }
+    ],
+    "delete": [
+      {
+        "surface": "ordinary",
+        "httpStatus": 204
+      },
+      {
+        "surface": "persistent",
+        "httpStatus": 204
+      }
+    ],
+    "persistentShutdown": 204,
+    "modeSeconds": {
+      "ordinary-basic": 0.0127,
+      "ordinary-query": 0.0149,
+      "ordinary-ticket": 0.0214,
+      "persistent-basic": 0.0281,
+      "persistent-query": 0.0305,
+      "persistent-ticket": 0.0515
+    },
+    "positiveCaseSeconds": 2.6606
+  }
+}

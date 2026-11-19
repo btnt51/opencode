@@ -1,0 +1,5 @@
+# WebSocket and plugin RPC authentication implementation brief v1.0
+
+WH01–06, M0.40.r01, 1-049. M0.38.r01–r04 accepted. Source inventory has ordinary PTY and experimental persistent PTY WebSocket upgrades. POST /api/rpc/:rpcID/:method is HTTP with optional JSON input/output and the shared auth middleware. Record its transport/auth scope separately from the PTY runtime.
+
+Use a pinned native B01, genuine lock-bound opencode-pty 0.1.13 ARM64 companion and owned loopback roots. Ground Basic header, auth_token credentials query and authenticated one-use browser ticket contracts in the pinned routes. Exercise each legitimate mode for each distinct PTY route. Confirm status 101, standard handshake response and successful public attachment. Test only owned terminals executing a bounded read of controlled input. Preserve hashes and scrub credential values. Clean clients, PTYs, persistent daemon, server via EOF and root. Verify and qualify independently. Correlation/error, reconnect and pending lifecycle are separate story scopes.
