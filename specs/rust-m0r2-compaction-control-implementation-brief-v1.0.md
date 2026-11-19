@@ -1,0 +1,8 @@
+# Implementation brief v1.0 — 1-166 / M0.48.r02
+
+- **CC01**. Native compaction M0.47 accepted; pinned Original 3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a and Bun1.4.2. Reuse accepted SO-COMP boundary and SO-QUEUED-COMPACT for terminal success, and M0.47 recorded native failure.
+- **CC02**. Select two exact unchanged session-compact.test.ts cases: durably coalesces manual compaction and coalesces concurrent manual compaction. Delivered user ID gives CompactionConflictError with input ID. Two same-Session requests return one pending steer with no projected message and zero model requests. Separate queue admission preserves delivery; distinct concurrent fresh keys coalesce.
+- **CC03**. Add one owned direct-Core admission case based on that exact fixture, with passive execution and no remote model. Create ses_cc_pending, compact msg_cc_pending queue, repeat that key with steer, submit fresh msg_cc_other with steer. Assert three returns preserve first ID, delivery queue and created time, one pending, zero projected and no model requests. Observe actual state.
+- **CC04**. Delivered compaction ID reuse source contract is conflict and remains K unless independently exercised.
+- **CC05**. Archived before/between/after pending cases and queued completion show one terminal same ID, clearing pending, summary and bounded calls. Native failure receipts separately scoped; ordering and cancel handled by M0.48.r03.
+- **CC06**. Bind exact inputs, first-run conditions, case receipts, original and owned cleanup, 180s outer, tester and independent review. Production paths none. Evidence files under specs/evidence/rust-m0r2-compaction-control and public tester paths rust/e2e/tests/compaction-control.

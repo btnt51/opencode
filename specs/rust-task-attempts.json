@@ -10668,7 +10668,45 @@
           "evidence": "specs/evidence/rust-m0r4-plugin-effects/partial-checkpoint-attempt1.json"
         }
       ]
+    },
+    "M0.48.r02": {
+      "budget_id": "M0.48.r02",
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Exact task history absent. Accepted boundary and native compaction outcomes were audited before selecting unmatched pending/key conflict runtime cases.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T17:41:58.066738+00:00",
+          "scope": "Run original coalescing and conflict cases and one isolated fresh same-ID admission case; reuse exact terminal results.",
+          "finished_at": "2026-11-19T17:49:43.868529+00:00",
+          "outcome": "The unchanged selected batch passed two exact tests. First custom same-key harness got exit0 with zero tests and zero streams from a mispositioned Bun global config argument. No same-key observation. Owned root was removed.",
+          "evidence": "specs/evidence/rust-m0r2-compaction-control/same-key/runtime-attempt1/result.json"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T17:49:43.868529+00:00",
+          "scope": "Reuse exact passed unchanged source case pair; correct owned test dispatch using package cwd/preload pattern and repeat only the same-key fixture.",
+          "finished_at": "2026-11-19T17:53:56.983972+00:00",
+          "outcome": "Bun dispatched the generated owned case but module loader could not find package self-export @opencode/core/config from the owned package. Zero selected cases passed. Analyst confirmed exact manifest and source projections fix this resolution boundary.",
+          "evidence": "specs/evidence/rust-m0r2-compaction-control/same-key/runtime-attempt2/result.json"
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-11-19T17:53:56.983972+00:00",
+          "scope": "Repeat exact same-key case with immutable package self-reference: copy pinned Core manifest and symlink owned source namespace to exact original checkout.",
+          "finished_at": "2026-11-19T18:02:01.712417+00:00",
+          "outcome": "Exact unchanged admission conflict/coalescing plus actual same pending key/delivery/created time and distinct pending ID case passed. Three matching completed archive cases and queued result retained; independent review and canonical passed.",
+          "evidence": "specs/rust-m0r2-compaction-control-qualification.json"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-19T17:56:51.797325+00:00"
+  "updated_at": "2026-11-19T18:02:01.867935+00:00"
 }
