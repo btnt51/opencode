@@ -9177,7 +9177,35 @@
           "evidence": "specs/rust-m0r6-sse-reconciliation-qualification.json"
         }
       ]
+    },
+    "M0.51.r03": {
+      "budget_id": "M0.51.r03",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "M0.51.r01 exact native backup and M0.51.r02 full integrity accepted; no original-rows/additions/event chronology certificate.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T13:27:42.158816+00:00",
+          "scope": "WR01–06 exact master schema and rows against gzip-derived backup, verify separately bound expected startup migration and correlated two application events.",
+          "completed_at": "2026-11-19T13:30:56.888441+00:00",
+          "evidence": "specs/evidence/rust-m0r3-wal-reconcile/result-attempt1.json",
+          "failure": "Artifact identities and decoded bytes passed. Independent SQLite query confirmed 25 unchanged definitions and 56 master rows; test sorted messages lexically by ID before comparing required sequence order, and returned ValueError. Additional column-mapping mismatches identified before rerun. Temp root removed."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-19T13:30:56.888441+00:00",
+          "scope": "WR01–06 correct public data-column mappings and explicit SQL sequence order, preserve sanitized stage-specific receipt and run entire check.",
+          "completed_at": "2026-11-19T13:35:15.594261+00:00",
+          "evidence": "specs/rust-m0r3-wal-reconcile-qualification.json"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-19T13:34:10.687405+00:00"
+  "updated_at": "2026-11-19T13:35:15.594261+00:00"
 }

@@ -1,0 +1,87 @@
+{
+  "task": "M0.51.r03",
+  "story": "1-104",
+  "status": "accepted",
+  "accepted_attempt": 2,
+  "accepted_at": "2026-11-19T13:35:15.594261+00:00",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependencies": [
+    "M0.51.r02"
+  ],
+  "candidate": {
+    "path": "specs/evidence/rust-m0r3-wal-reconcile/candidate.json",
+    "sha256": "157c68b45f9b48e0a2e264bbb733024c2c8a370df14902f40f2e97ac31792183",
+    "bytes": 4444
+  },
+  "verification": {
+    "path": "specs/evidence/rust-m0r3-wal-reconcile/result-attempt2.json",
+    "sha256": "04b530b1dcb1e99a9fd2a18c877f02a3ac41f83601dc5861eb294faf9e2b3635",
+    "bytes": 1654
+  },
+  "canonical": {
+    "path": "specs/evidence/rust-m0r3-wal-reconcile/canonical-check-attempt2.json",
+    "sha256": "e1be8e5f2db7bda9121cf4ba86f7fac810989e27ed9a4affc9bd625fcbc2ff81",
+    "bytes": 222
+  },
+  "observations": {
+    "addedRows": {
+      "account": 0,
+      "account_state": 0,
+      "control_account": 0,
+      "credential": 0,
+      "event": 2,
+      "event_sequence": 2,
+      "instruction_blob": 0,
+      "instruction_entry": 0,
+      "instruction_state": 0,
+      "kv": 1,
+      "message": 0,
+      "migration": 0,
+      "part": 0,
+      "permission": 0,
+      "project": 2,
+      "project_directory": 0,
+      "session": 0,
+      "session_inbox": 0,
+      "session_message": 1,
+      "session_pending": 0,
+      "session_share": 0,
+      "session_v2": 2,
+      "todo": 0,
+      "workspace": 0,
+      "worktree": 0
+    },
+    "captureSessionID": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+    "eventIDs": [
+      "evt_1f3ea5b46001bfBCVSqugOeKn4",
+      "evt_1f3ea5caf001IeNlDhSPmtJbHi"
+    ],
+    "eventOrder": [
+      "session.created.1",
+      "session.renamed.1"
+    ],
+    "foreignKeyViolations": 0,
+    "masterRows": 56,
+    "masterTables": 25,
+    "originalProjectedOrder": [
+      [
+        "msg_sf_projected",
+        "ses_sf_v2",
+        1
+      ],
+      [
+        "msg_sf_later",
+        "ses_sf_v2",
+        4
+      ]
+    ],
+    "projectIDs": [
+      "bf213a9696b8b7d25d247eb0ce9336c209cd3c8d",
+      "global"
+    ]
+  },
+  "review": "CLEAR WR01–WR06; 12 file bindings independently checked.",
+  "scope": "Exact admitted source master and its accepted native WAL backup, immutable SQLite verification. Captured session ID relates two observed generated events; dynamically generated event PKs were first retained in backup, so source vs backup equality for those new IDs is outside the evidence.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

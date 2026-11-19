@@ -1,0 +1,144 @@
+{
+  "task": "M0.51.r03",
+  "story": "1-104",
+  "attempt": 2,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "refs": [
+    {
+      "path": "specs/evidence/rust-m0r3-wal-reconcile/canonical-check-attempt2.json",
+      "sha256": "e1be8e5f2db7bda9121cf4ba86f7fac810989e27ed9a4affc9bd625fcbc2ff81",
+      "bytes": 222
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-wal-reconcile/check-binding.json",
+      "sha256": "96e749d22c23f202588c1f2338d7e986272b7ab0b5931cf3ef42258a3bf41e27",
+      "bytes": 2560
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-wal-reconcile/result-attempt1.json",
+      "sha256": "15f8b282d6745183a3f455cc14a60b3b17875a85e6332eadac03d444620839c8",
+      "bytes": 327
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-wal-reconcile/result-attempt2.json",
+      "sha256": "04b530b1dcb1e99a9fd2a18c877f02a3ac41f83601dc5861eb294faf9e2b3635",
+      "bytes": 1654
+    },
+    {
+      "path": "specs/rust-m0r3-wal-reconcile-implementation-brief-v1.0.md",
+      "sha256": "f661ed601cb39dcb6803aa06af180254f7d7afe8a6363a2f6f171ca618c32a9e",
+      "bytes": 1078
+    },
+    {
+      "path": "specs/rust-m0r3-wal-reconcile-tester-brief-v1.0.md",
+      "sha256": "1d20136f1c6e863d7cbb578a400ad4e69041e5fe3b72fc6475abb4337fcd6483",
+      "bytes": 2590
+    },
+    {
+      "path": "rust/e2e/tests/wal-reconciliation/check_backup.py",
+      "sha256": "ab928b3bd7cbe99aca5bf137a3024b9c98ae49e1a51a9f528f98a46244dc279a",
+      "bytes": 15339
+    },
+    {
+      "path": "rust/e2e/tests/source-schema-fixtures/masters/current_20260923013825_project_time_active.db",
+      "sha256": "ffaf61692c4c1ba23b785f467d911c56700374aecb31e8192137705e82f7f36d",
+      "bytes": 315392
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-wal-backup/runtime-attempt2/result.json",
+      "sha256": "d36670e627d0ccf625d819202e208822ee526f591dc3caf76b97f052b3e94c5e",
+      "bytes": 5189
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-wal-backup/source-backup.db.gz",
+      "sha256": "c19957aa95a36792769e87874cd241adec5943988edde44c591efa9bdb4094fb",
+      "bytes": 8366
+    },
+    {
+      "path": "specs/rust-m0r1-wal-backup-qualification.json",
+      "sha256": "d294a73f1f37a1a72e1b700328f6a6ea338e58dc1c555dcbdff5ab318f3b4f03",
+      "bytes": 1739
+    },
+    {
+      "path": "specs/rust-m0r2-wal-integrity-qualification.json",
+      "sha256": "876576dc39c16ed7743500866c1a845d8cd970751226fe3459352415e1a510f3",
+      "bytes": 1402
+    }
+  ],
+  "bindingCount": 12,
+  "observations": {
+    "addedRows": {
+      "account": 0,
+      "account_state": 0,
+      "control_account": 0,
+      "credential": 0,
+      "event": 2,
+      "event_sequence": 2,
+      "instruction_blob": 0,
+      "instruction_entry": 0,
+      "instruction_state": 0,
+      "kv": 1,
+      "message": 0,
+      "migration": 0,
+      "part": 0,
+      "permission": 0,
+      "project": 2,
+      "project_directory": 0,
+      "session": 0,
+      "session_inbox": 0,
+      "session_message": 1,
+      "session_pending": 0,
+      "session_share": 0,
+      "session_v2": 2,
+      "todo": 0,
+      "workspace": 0,
+      "worktree": 0
+    },
+    "captureSessionID": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+    "eventIDs": [
+      "evt_1f3ea5b46001bfBCVSqugOeKn4",
+      "evt_1f3ea5caf001IeNlDhSPmtJbHi"
+    ],
+    "eventOrder": [
+      "session.created.1",
+      "session.renamed.1"
+    ],
+    "foreignKeyViolations": 0,
+    "masterRows": 56,
+    "masterTables": 25,
+    "originalProjectedOrder": [
+      [
+        "msg_sf_projected",
+        "ses_sf_v2",
+        1
+      ],
+      [
+        "msg_sf_later",
+        "ses_sf_v2",
+        4
+      ]
+    ],
+    "projectIDs": [
+      "bf213a9696b8b7d25d247eb0ce9336c209cd3c8d",
+      "global"
+    ]
+  },
+  "execution": {
+    "command": [
+      "timeout",
+      "30s",
+      "python3",
+      "-B",
+      "tests/wal-reconciliation/check_backup.py",
+      "--binding",
+      "/home/btnt51/ai/opencode/specs/evidence/rust-m0r3-wal-reconcile/check-binding.json",
+      "--output",
+      "/tmp/m0r3-wal-reconcile-attempt2.json"
+    ],
+    "cwd": "rust/e2e",
+    "exitCode": 0,
+    "seconds": 0.204
+  },
+  "scope": "Exact admitted source master and its accepted native WAL backup, immutable SQLite verification. Captured session ID relates two observed generated events; dynamically generated event PKs were first retained in backup, so source vs backup equality for those new IDs is outside the evidence."
+}

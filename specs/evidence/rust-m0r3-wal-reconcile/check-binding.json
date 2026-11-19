@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "task": "M0.51.r03",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "master": {
+    "path": "rust/e2e/tests/source-schema-fixtures/masters/current_20260923013825_project_time_active.db",
+    "sha256": "ffaf61692c4c1ba23b785f467d911c56700374aecb31e8192137705e82f7f36d",
+    "bytes": 315392
+  },
+  "artifact": {
+    "gzip": {
+      "path": "specs/evidence/rust-m0r1-wal-backup/source-backup.db.gz",
+      "sha256": "c19957aa95a36792769e87874cd241adec5943988edde44c591efa9bdb4094fb",
+      "bytes": 8366
+    },
+    "rawBytes": 315392,
+    "rawSHA256": "92227a2b3487ec9898cac745d775435d600e805ee02488ca76af8382810822e7"
+  },
+  "predecessors": [
+    {
+      "path": "specs/rust-m0r1-wal-backup-qualification.json",
+      "sha256": "d294a73f1f37a1a72e1b700328f6a6ea338e58dc1c555dcbdff5ab318f3b4f03",
+      "bytes": 1739
+    },
+    {
+      "path": "specs/rust-m0r2-wal-integrity-qualification.json",
+      "sha256": "876576dc39c16ed7743500866c1a845d8cd970751226fe3459352415e1a510f3",
+      "bytes": 1402
+    }
+  ],
+  "runtimeResult": {
+    "path": "specs/evidence/rust-m0r1-wal-backup/runtime-attempt2/result.json",
+    "sha256": "d36670e627d0ccf625d819202e208822ee526f591dc3caf76b97f052b3e94c5e",
+    "bytes": 5189
+  },
+  "capSeconds": 30,
+  "original": {
+    "tables": 25,
+    "rows": 56,
+    "projectedOrder": [
+      [
+        "msg_sf_projected",
+        "ses_sf_v2",
+        1
+      ],
+      [
+        "msg_sf_later",
+        "ses_sf_v2",
+        4
+      ]
+    ]
+  },
+  "addCounts": {
+    "event": 2,
+    "event_sequence": 2,
+    "kv": 1,
+    "project": 2,
+    "session_message": 1,
+    "session_v2": 2
+  },
+  "created": {
+    "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+    "workspace": "/tmp/opencode-loopback-case-7m01nlgj/workspace",
+    "initial": "WB initial",
+    "final": "WB committed",
+    "operationIntervals": {
+      "create": {
+        "submittedAt": 1795093584.6049972,
+        "completedAt": 1795093584.7544358
+      },
+      "patch": {
+        "submittedAt": 1795093584.7690601,
+        "completedAt": 1795093585.0878632
+      }
+    },
+    "eventKinds": [
+      "session.created.1",
+      "session.renamed.1"
+    ]
+  },
+  "migration": {
+    "sessionID": "ses_sf_v1",
+    "messageID": "msg_sf_v1",
+    "projectID": "sf-project",
+    "markerKey": "migration.v1-v2",
+    "markerValue": {
+      "phase": "completed"
+    },
+    "legacySequence": 0,
+    "messageText": "Synthetic user's message",
+    "messageCreated": 120,
+    "messageUpdated": 121
+  },
+  "globalProject": {
+    "id": "global",
+    "worktree": "/"
+  }
+}
