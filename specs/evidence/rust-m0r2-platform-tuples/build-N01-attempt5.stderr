@@ -1,0 +1,55 @@
+$ vite build
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vite.icons" without a file extension (vite.config.ts:5:23). Add the file extension
+  - import "./vite.pwa" without a file extension (vite.config.ts:6:31). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+Found 2 warnings while optimizing generated CSS:
+
+Issue #1:
+[2m│     }[22m
+[2m│   }[22m
+[2m│[22m   ::highlight(timeline-search-hit) {
+[2m┆[22m               [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│     background-color: var(--v2-icon-icon-accent);[22m
+[2m│     @supports (color: color-mix(in lab, red, red)) {[22m
+
+Issue #2:
+[2m│     }[22m
+[2m│   }[22m
+[2m│[22m   ::highlight(timeline-search-hit-active) {
+[2m┆[22m               [33m[2m^--[22m 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?[39m
+[2m┆[22m
+[2m│     background-color: var(--v2-icon-icon-accent);[22m
+[2m│     color: var(--v2-background-bg-deep);[22m
+
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0m../../../../../v2-baseline/node_modules/.bun/@sentry+solid@10.71.0+1b925581e2785e69/node_modules/@sentry/solid/build/esm/index.js is dynamically imported by src/app.tsx, src/shell/errors/error.tsx but also statically imported by src/entry.tsx, dynamic import will not move module into another chunk.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/providers/models/select-dialog.tsx is dynamically imported by src/composer/commands.tsx but also statically imported by src/composer/composer.tsx, dynamic import will not move module into another chunk.
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent 100% of 44.1s inside plugin hooks (47.5s).
+Measured inside the callback, so queue time is excluded and time the callback itself awaited is not:
+  - solid transform (47%, 20.8s, 4899 calls)
+  - vite:worker load (29%, 12.7s, 1 call)
+  - vite-plugin-pwa:build closeBundle (20%, 8.9s, 1 call)
+  - vite:worker-import-meta-url transform (14%, 6.0s, 1 call)
+  - vite:asset-import-meta-url transform (11%, 4.9s, 1 call)
+  - vite:build-import-analysis generateBundle (9%, 3.9s, 1 call)
+  - vite:worker renderChunk (3%, 1.2s, 681 calls)
+  - solid resolveId (2%, 1.1s, 16516 calls)
+Those rows are 100% of the build; the rest of the 100% is below.
+Not measurable — 3 hooks whose calls overlap, so elapsed time covers work other calls were doing. Profile with `node --cpu-prof`:
+  - vite:asset load (68 calls)
+  - vite:css transform (56 calls)
+  - @tailwindcss/vite:generate:build transform (56 calls)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+"Agent" and "getGlobalDispatcher" are imported from external module "undici" but never used in "../../../../../v2-baseline/node_modules/.bun/@effect+platform-node@4.0.0-rc.112+675766e6832c1e59/node_modules/@effect/platform-node/dist/Undici.js".
+../../../../../v2-baseline/node_modules/.bun/gray-matter@4.0.3/node_modules/gray-matter/lib/engines.js (43:13): Use of eval in "../../../../../v2-baseline/node_modules/.bun/gray-matter@4.0.3/node_modules/gray-matter/lib/engines.js" is strongly discouraged as it poses security risks and may cause issues with minification.
+../../../../../v2-baseline/node_modules/.bun/web-tree-sitter@0.25.10/node_modules/web-tree-sitter/tree-sitter.js (2978:32): Use of eval in "../../../../../v2-baseline/node_modules/.bun/web-tree-sitter@0.25.10/node_modules/web-tree-sitter/tree-sitter.js" is strongly discouraged as it poses security risks and may cause issues with minification.
+../../../../../v2-baseline/node_modules/.bun/web-tree-sitter@0.25.10/node_modules/web-tree-sitter/tree-sitter.js (3001:34): Use of eval in "../../../../../v2-baseline/node_modules/.bun/web-tree-sitter@0.25.10/node_modules/web-tree-sitter/tree-sitter.js" is strongly discouraged as it poses security risks and may cause issues with minification.

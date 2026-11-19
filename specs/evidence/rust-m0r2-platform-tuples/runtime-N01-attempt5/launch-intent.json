@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/usr/bin/unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--kill-child=SIGTERM",
+    "--net",
+    "--mount-proc",
+    "/bin/sh",
+    "-c",
+    "ip link set lo up && exec \"$@\"",
+    "platform-lifecycle",
+    "/usr/bin/python3",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-platform-tuples/run-platform-lifecycle.py",
+    "isolated",
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-platform-tuples/runtime-N01-attempt5",
+    "70211.820633861",
+    "N01",
+    "/home/btnt51/ai/opencode/rust/target/qualification/m0r2-platform-tuples-B01-a1/node-attempt5/cli-node-linux-arm64/bin/opencode2-node"
+  ],
+  "start_monotonic": 70126.820633861,
+  "deadline_monotonic": 70211.820633861,
+  "namespace_bindings": {
+    "PATH": "/home/btnt51/.bun/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "DR_HOST_NS_USER": "user:[4026531837]",
+    "DR_HOST_NS_MNT": "mnt:[4026531832]",
+    "DR_HOST_NS_PID": "pid:[4026531836]",
+    "DR_HOST_NS_NET": "net:[4026531833]"
+  }
+}

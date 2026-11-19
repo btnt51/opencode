@@ -1,0 +1,41 @@
+{
+  "task": "M0.36.r02",
+  "baselineCommit": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "versionContract": {
+    "B01": "opencode v2.0.16\n",
+    "N01": "opencode2-node v2.0.16\n"
+  },
+  "classification": "K",
+  "anchors": [
+    {
+      "path": "packages/cli/script/build.ts",
+      "line": 153,
+      "sha256": "4c7afead911191d066780b6c33a8a4bfc2b626fda7b73ff98fd1ee4194936c38",
+      "declaration": "OPENCODE_CLI_NAME: \"'opencode'\","
+    },
+    {
+      "path": "packages/cli/script/build-node.ts",
+      "line": 114,
+      "sha256": "9a3dbc4c13651e948cb8cad5fcc2f5b66bfef3fbc2dfd82fb084f4572e2557f7",
+      "declaration": "const binary = target.platform === \"win32\" ? \"opencode2-node.exe\" : \"opencode2-node\""
+    },
+    {
+      "path": "packages/cli/src/commands/commands.ts",
+      "line": 38,
+      "sha256": "0d577008008848d428e48d9167586887e36c5a01f88afc9a2b4b6d98f9be5bb5",
+      "declaration": "const Root = Spec.make(typeof OPENCODE_CLI_NAME === \"string\" ? OPENCODE_CLI_NAME : \"opencode\", {"
+    },
+    {
+      "path": "packages/cli/src/node/target.ts",
+      "line": 39,
+      "sha256": "592815ecfd29128fca033894bfcf8faec2eedb6baeecc8f62ed041c033d26db8",
+      "declaration": "export const nodeExecArgv = [\"--experimental-ffi\", \"--use-system-ca\", \"--disable-warning=ExperimentalWarning\"] as const"
+    },
+    {
+      "path": "packages/cli/vite.node.config.ts",
+      "line": 269,
+      "sha256": "b4690bb5a70d101d007caf62ca5f86d50ee6830ebe33ea04845b28c2705d46b4",
+      "declaration": "OPENCODE_CLI_NAME: JSON.stringify(\"opencode2-node\"),"
+    }
+  ]
+}
