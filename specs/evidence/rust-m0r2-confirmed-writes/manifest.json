@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.52.r02",
+  "story": "1-077",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "refs": [
+    {
+      "path": "specs/rust-m0r1-rollback-seed-qualification.json",
+      "sha256": "5a505b9b6aa837cbbfe54d46d2ee21b46992d61806f22efa0c6a16de5c43ef8f",
+      "bytes": 1219
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-rollback-seed/candidate.json",
+      "sha256": "b5e7df6ace04942ed260948276621ab1ad078373dba297ea4b05819ccb8ec5a3",
+      "bytes": 5062
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-wal-backup/runtime-attempt2/result.json",
+      "sha256": "d36670e627d0ccf625d819202e208822ee526f591dc3caf76b97f052b3e94c5e",
+      "bytes": 5189
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-wal-reconcile/result-attempt2.json",
+      "sha256": "04b530b1dcb1e99a9fd2a18c877f02a3ac41f83601dc5861eb294faf9e2b3635",
+      "bytes": 1654
+    }
+  ],
+  "sessionID": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+  "confirmedWrites": [
+    {
+      "id": "TS-CREATE",
+      "method": "POST",
+      "path": "/api/session",
+      "title": "WB initial",
+      "writeReceipt": {
+        "name": "create",
+        "status": 200,
+        "responseBytes": 339,
+        "responseSha256": "09aabc6b1d6200d49130e541f0ec8564a744a9b8760008f985de3ba01e38c667",
+        "submittedAt": 1795093584.6049972,
+        "completedAt": 1795093584.7544358
+      },
+      "readback": {
+        "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+        "title": "WB initial"
+      },
+      "readbackReceipt": {
+        "name": "initial-get",
+        "status": 200,
+        "responseBytes": 339,
+        "responseSha256": "09aabc6b1d6200d49130e541f0ec8564a744a9b8760008f985de3ba01e38c667",
+        "submittedAt": 1795093584.754526,
+        "completedAt": 1795093584.7645366
+      },
+      "event": {
+        "id": "evt_1f3ea5b46001bfBCVSqugOeKn4",
+        "type": "session.created.1",
+        "seq": 0
+      }
+    },
+    {
+      "id": "TS-RENAME",
+      "method": "PATCH",
+      "path": "/api/session/ses_e0c15a512ffeoipQ6O5FSmo2bj",
+      "title": "WB committed",
+      "writeReceipt": {
+        "name": "patch",
+        "status": 204,
+        "responseBytes": 0,
+        "responseSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "submittedAt": 1795093584.7690601,
+        "completedAt": 1795093585.0878632
+      },
+      "readback": {
+        "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+        "title": "WB committed"
+      },
+      "readbackReceipt": {
+        "name": "final-get",
+        "status": 200,
+        "responseBytes": 341,
+        "responseSha256": "540ca6a6a041e19b0f495c381e54a3fe89d5e5cd2baf27dae77a72a37a3683b8",
+        "submittedAt": 1795093585.0878758,
+        "completedAt": 1795093585.1117365
+      },
+      "event": {
+        "id": "evt_1f3ea5caf001IeNlDhSPmtJbHi",
+        "type": "session.renamed.1",
+        "seq": 1
+      }
+    }
+  ],
+  "master": {
+    "path": "rust/e2e/tests/source-schema-fixtures/masters/current_20260923013825_project_time_active.db",
+    "sha256": "ffaf61692c4c1ba23b785f467d911c56700374aecb31e8192137705e82f7f36d",
+    "bytes": 315392
+  },
+  "afterWriteBackup": {
+    "gzip": {
+      "path": "specs/evidence/rust-m0r1-wal-backup/source-backup.db.gz",
+      "sha256": "c19957aa95a36792769e87874cd241adec5943988edde44c591efa9bdb4094fb",
+      "bytes": 8366
+    },
+    "rawBytes": 315392,
+    "rawSHA256": "92227a2b3487ec9898cac745d775435d600e805ee02488ca76af8382810822e7"
+  },
+  "expectedFinalReadback": {
+    "id": "ses_e0c15a512ffeoipQ6O5FSmo2bj",
+    "title": "WB committed"
+  },
+  "scope": {
+    "included": "The complete selected TypeScript seed on the previously qualified fixture derivative. Two confirmed user-requested operations on one session.",
+    "separateEffects": "Automatic source migration and project-placement additions are reconciled separately from these two writes.",
+    "uncaptured": "Newly generated event identities were verified in the after-write backup. Equality with pre-backup event identities was not captured.",
+    "preservedMasterRows": 56,
+    "preservedMasterTables": 25
+  },
+  "provenance": {
+    "confirmedWrites": {
+      "classification": "observed",
+      "refs": [
+        "specs/rust-m0r1-rollback-seed-qualification.json",
+        "specs/evidence/rust-m0r1-rollback-seed/candidate.json",
+        "specs/evidence/rust-m0r1-wal-backup/runtime-attempt2/result.json"
+      ]
+    },
+    "afterWriteBackup": {
+      "classification": "observed",
+      "refs": [
+        "specs/rust-m0r1-rollback-seed-qualification.json",
+        "specs/evidence/rust-m0r1-rollback-seed/candidate.json",
+        "specs/evidence/rust-m0r1-wal-backup/runtime-attempt2/result.json",
+        "specs/evidence/rust-m0r3-wal-reconcile/result-attempt2.json"
+      ]
+    },
+    "expectedFinalReadback": {
+      "classification": "frozen expectation derived from observed source readback",
+      "refs": [
+        "specs/evidence/rust-m0r1-rollback-seed/candidate.json",
+        "specs/evidence/rust-m0r1-wal-backup/runtime-attempt2/result.json"
+      ]
+    },
+    "trajectoryAndSourceInvariants": {
+      "classification": "observed",
+      "refs": [
+        "specs/evidence/rust-m0r1-rollback-seed/candidate.json",
+        "specs/evidence/rust-m0r3-wal-reconcile/result-attempt2.json"
+      ]
+    }
+  },
+  "downstream": {
+    "M0.52.r03": "Execute the applicable TypeScript export/import and readback on owned copies. Verify actual transfer outcome and report any format-dependent loss against this set.",
+    "M0.52.r04": "Reconcile missing writes or representations using the frozen source set and the observed round-trip result.",
+    "M7": "Rust reverse export remains a separate acceptance target."
+  },
+  "newOriginalExecutions": 0,
+  "parentAccepted": false,
+  "epicComplete": false
+}

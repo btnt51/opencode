@@ -9377,7 +9377,36 @@
           "evidence": "specs/rust-m0r2-durable-delivery-qualification.json"
         }
       ]
+    },
+    "M0.52.r02": {
+      "budget_id": "M0.52.r02",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Previously pending documentary freeze, exact seed approved in M0.52.r01. No confirmed-write qualification.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "failed",
+          "started_at": "2026-11-19T14:13:44.467807+00:00",
+          "scope": "CW01–06 bind all two accepted TypeScript writes and artifacts as downstream round-trip expectations, no Original execution.",
+          "finished_at": "2026-11-19T14:21:28.060280+00:00",
+          "outcome": "Positive CW01–06 and seven negative checks passed; independent review requested correction for two malformed JSON shapes that bypass sanitized output.",
+          "evidence": "specs/evidence/rust-m0r2-confirmed-writes/review-attempt1.json"
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-19T14:21:28.060280+00:00",
+          "scope": "Validate malformed JSON object boundaries, preserve same exact freeze and positive/negative acceptance.",
+          "finished_at": "2026-11-19T14:23:15.748661+00:00",
+          "outcome": "Exact two-write frozen baseline passed CW01–CW06 with nine negative controls, verified immutable inputs and canonical 35/35. Independent reviewer cleared corrected CW06.",
+          "evidence": "specs/rust-m0r2-confirmed-writes-qualification.json"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-19T14:14:18.443384+00:00"
+  "updated_at": "2026-11-19T14:23:15.748661+00:00"
 }
