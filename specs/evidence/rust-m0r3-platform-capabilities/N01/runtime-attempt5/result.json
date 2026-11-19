@@ -1,0 +1,134 @@
+{
+  "binary": {
+    "bytes": 204540976,
+    "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r2-platform-tuples-B01-a1/node-attempt5/cli-node-linux-arm64/bin/opencode2-node",
+    "sha256": "ebd334d14e526ee5551d9d0ab84b4d07c324cff6c66ed9233c773177c0bbd55f"
+  },
+  "bunVersion": null,
+  "capabilities": {
+    "filesystem": {
+      "evidenceKind": "runtime",
+      "observations": [
+        "PC03.filesystem"
+      ],
+      "result": "passed",
+      "scope": "owned workspace"
+    },
+    "network": {
+      "evidenceKind": "runtime",
+      "observations": [
+        "PC02.readiness",
+        "PC02.info"
+      ],
+      "result": "passed",
+      "scope": "owned loopback HTTP"
+    },
+    "process": {
+      "evidenceKind": "runtime",
+      "observations": [
+        "PC03.process"
+      ],
+      "result": "passed",
+      "scope": "owned workspace shell"
+    },
+    "pty": {
+      "evidenceKind": "runtime",
+      "observations": [],
+      "result": "not_run",
+      "scope": "owned workspace",
+      "unresolved": "includePty is false for initial B01 run"
+    },
+    "ui": {
+      "evidenceKind": "receipt",
+      "observations": [],
+      "result": "unresolved",
+      "scope": "packaged profile",
+      "unresolved": "No matching consumer UI receipt was supplied to this checker"
+    }
+  },
+  "cleanup": {
+    "childPid": 9,
+    "fallback": null,
+    "listener": "connection_refused",
+    "naturalExit": true,
+    "reaped": true,
+    "serverExit": 0,
+    "status": "passed"
+  },
+  "evidenceRefs": [
+    {
+      "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+      "pointer": "/rows/12",
+      "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-platform-tuples/runtime-N01-attempt5/platform-n01.evidence/result.json",
+      "pointer": "/observation",
+      "sha256": "53bf40591afbf6a3104c2366c19fbb8b72438384fc71d10f5e8efe46436c4462"
+    }
+  ],
+  "failure": null,
+  "observations": [
+    {
+      "id": "PC02.readiness",
+      "status": "passed",
+      "url": "http://127.0.0.1:41979"
+    },
+    {
+      "id": "PC02.info",
+      "status": "passed",
+      "version": "2.0.16"
+    },
+    {
+      "id": "PC03.filesystem",
+      "path": "/tmp/opencode-loopback-case-snn_3op0/workspace/pc/data.txt",
+      "readBytesHex": "50435f46530a",
+      "readBytesUtf8": "PC_FS\n",
+      "readContentType": "text/plain",
+      "readStatus": 200,
+      "status": "passed",
+      "writeContentType": "application/json",
+      "writeResponse": {
+        "data": {
+          "path": "/tmp/opencode-loopback-case-snn_3op0/workspace/pc/data.txt"
+        },
+        "location": {
+          "directory": "/tmp/opencode-loopback-case-snn_3op0/workspace"
+        }
+      },
+      "writeStatus": 200
+    },
+    {
+      "cursor": 8,
+      "deleteStatus": 204,
+      "deleted": true,
+      "exit": 7,
+      "id": "PC03.process",
+      "missingContentType": "application/json",
+      "missingResponse": {
+        "_tag": "ShellNotFoundError",
+        "id": "sh_1f4e56c67001ceF2xRJ30fZRE2",
+        "message": "Shell command not found: sh_1f4e56c67001ceF2xRJ30fZRE2"
+      },
+      "missingStatus": 404,
+      "output": "PC_SHELL",
+      "shellId": "sh_1f4e56c67001ceF2xRJ30fZRE2",
+      "shellStatus": "exited",
+      "size": 8,
+      "status": "passed",
+      "truncated": false
+    }
+  ],
+  "runtimes": {
+    "appVersion": "2.0.16",
+    "mode": "SEA",
+    "node": "26.4.0",
+    "scope": "native Linux ARM64 glibc"
+  },
+  "setup": {
+    "status": "passed",
+    "workspace": "/tmp/opencode-loopback-case-snn_3op0/workspace"
+  },
+  "task": "M0.36.r03",
+  "tupleId": "N01"
+}
