@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "task": "M0.45.r08",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "binary": {
+    "path": "/home/btnt51/.bun/bin/bun",
+    "bytes": 79420872,
+    "sha256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1"
+  },
+  "bunVersion": "1.4.2",
+  "budgets": {
+    "M0.45.r08": 1
+  },
+  "runtimeProfile": "core-focused-bun-test",
+  "outerCapSeconds": 180,
+  "testTimeoutMilliseconds": 30000,
+  "cwd": "rust/target/v2-baseline/packages/core",
+  "filter": "counts every resume durably and never consumes the claim it recovers|terminalizes a turn that exhausts its resume budget instead of crash-looping|resumes each claimed Session at most once|the sweep leaves Sessions already draining in this process untouched",
+  "testFiles": [
+    "test/session-execution.test.ts"
+  ],
+  "cases": [
+    {
+      "id": "RP-COUNT",
+      "name": "counts every resume durably and never consumes the claim it recovers"
+    },
+    {
+      "id": "RP-LIMIT",
+      "name": "terminalizes a turn that exhausts its resume budget instead of crash-looping"
+    },
+    {
+      "id": "RP-ONCE",
+      "name": "resumes each claimed Session at most once"
+    },
+    {
+      "id": "RP-ACTIVE",
+      "name": "the sweep leaves Sessions already draining in this process untouched"
+    }
+  ],
+  "providerMode": "controlled Original SessionExecution recovery; actual process loss reused from qualified G03",
+  "pinnedSources": [
+    {
+      "path": "rust/target/v2-baseline/bun.lock",
+      "bytes": 1103141,
+      "sha256": "98b48aeabc1d4f01a4d4b3852a5f5640c78f94cd9d8be40187f0aa2b84c959ce"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/package.json",
+      "bytes": 1155,
+      "sha256": "633910d1b27c05b7ce9b36e4a705b63e90d5e5d3611f9b28c09458ca8fc8ddf3"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/ai/src/testing.ts",
+      "bytes": 9911,
+      "sha256": "9f87d731b90f7c1f2c741c8f6ab9d611868446a9a152cd65c3e0039cb506cb2f"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/package.json",
+      "bytes": 5019,
+      "sha256": "531c7c304902c8f1ec427b9c12d3d6fd552d75f6324f6c9c4f583286285515a8"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/bunfig.toml",
+      "bytes": 39,
+      "sha256": "e8acd4c297ca1faf0d865fbe79b18484c509930947cef119496c65e21a281491"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/test/preload.ts",
+      "bytes": 76,
+      "sha256": "05074cda00a45351bd0e2d41dfacbff52f1d868fe663ffe25ee031295d687790"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/test/lib/effect.ts",
+      "bytes": 3744,
+      "sha256": "ae0cac44cf800db58dbe5399945abd7acf356faf24095fe98d8526690f904229"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/test/fixture/tmpdir.ts",
+      "bytes": 1422,
+      "sha256": "65e1a14158b631827cdb7aff39b1d95a6a6bd04399d2e5dae5e476be297c845c"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/test/session-runner.test.ts",
+      "bytes": 245463,
+      "sha256": "139711b828fe1fec08d14cf3dafc267fd2da764d6a69210d10ea0cde322a8c14"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/test/session-prompt.test.ts",
+      "bytes": 41401,
+      "sha256": "d348856906936c1083f15cb7ecd4c79ba3b9fd04176d7c98880fbb5781570e59"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/session/inbox.ts",
+      "bytes": 18736,
+      "sha256": "e849cf92dd802282cba7739f50c7702d4c4e9c31b8299ee9c10353d05d81024a"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/session/projector.ts",
+      "bytes": 29617,
+      "sha256": "da7e3153ed8f1963ae070071aa302be27ebc367c7cb5da07aed1ae445c685f8d"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/session/runner/index.ts",
+      "bytes": 1573,
+      "sha256": "ec3ce17438557e221a7da6bfbd56509c76a502d2bab8b67b20c889f9602490d5"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/session/runner/step.ts",
+      "bytes": 13281,
+      "sha256": "06532fdd972e0418b3b72d302d60c62b4b1a00f39a38bc43f7cb6cb8ee450a1d"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/session/compaction.ts",
+      "bytes": 34103,
+      "sha256": "56fc5c94116eea8c3b24bd0b15e2d7282490a81feaac72d4a30d898b336cbd83"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/session/move.ts",
+      "bytes": 7005,
+      "sha256": "f358d390696e762812906bb0c7e5ab93f3e69f9956b53b7d019fc41c56cb53e2"
+    },
+    {
+      "path": "specs/rust-m0r1-durable-admission-qualification.json",
+      "bytes": 1753,
+      "sha256": "7c917bed329f831ae2cd2ee2bb9988d59163b89907b4f14c0208f065db27f13b"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/test/session-execution.test.ts",
+      "sha256": "899c428385d294e618e31b61237c1ac3105275f1bb14d8a706f51fe3eee5b9f9",
+      "bytes": 60703
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/rust-m0r8-retained-claim-recovery-implementation-brief-v1.0.md",
+      "sha256": "a3986e3fab226b79f479487619a804a5ce98d71a372f98a5bfd43e7d662dee28",
+      "bytes": 1728
+    },
+    {
+      "path": "specs/rust-m0r8-retained-claim-recovery-tester-brief-v1.0.md",
+      "sha256": "87a6d1b5d0d972ebfeff7c794a4a767bdaedab3e737407b9737b686813637206",
+      "bytes": 1289
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/session/execution/restart.ts",
+      "sha256": "4757779a499e5674de735956a5b68e26c01e747fa6b6f3d362320472efb378f5",
+      "bytes": 10014
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "task": "M0.45.r08",
+  "schemaVersion": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "archivedProcessDeath": {
+    "originalEvidence": {
+      "path": "specs/evidence/rust-m0r6-job-session-recovery/archive-projection.json",
+      "bytes": 4503,
+      "sha256": "7fd08cfdfb43720988dfd0e61e10d651f25c74254f4923e5dff1b8841a958b05"
+    },
+    "exitCode": 137,
+    "signal": "SIGKILL",
+    "sameDatabase": true,
+    "automaticRecovery": true,
+    "terminalReopenNewProviderRequests": 0
+  },
+  "acceptedGracefulShutdown": {
+    "selectedCase": "CL-COMPLETE",
+    "qualification": {
+      "path": "specs/rust-m0r7-claim-release-qualification.json",
+      "bytes": 6089,
+      "sha256": "3879803a316d9971dc31faeb495f9f55f4669d8847f494ad143f18d9f86cc52b"
+    },
+    "result": {
+      "path": "specs/evidence/rust-m0r7-claim-release/selected/runtime-attempt2/result.json",
+      "bytes": 6434,
+      "sha256": "014cb6375dee8c31d83acc719900689d9af72b3561ea74a4f726af39d5bd19f5"
+    },
+    "lifecycle": {
+      "path": "specs/evidence/rust-m0r7-claim-release/selected/runtime-attempt2/launch-exit.json",
+      "bytes": 324,
+      "sha256": "4f07f3c5e3910aa156bf9983d971b489b45e37d797c3da591539c72068552b90"
+    },
+    "claimRetained": true,
+    "localOwnerActiveAfter": false,
+    "completionClaimCleared": true
+  },
+  "sourceContractOnly": {
+    "defaultMaxAttempts": 10,
+    "source": {
+      "path": "rust/target/v2-baseline/packages/core/src/session/execution/restart.ts",
+      "bytes": 10014,
+      "sha256": "4757779a499e5674de735956a5b68e26c01e747fa6b6f3d362320472efb378f5"
+    },
+    "boundaryObservedInSelectedCase": 2
+  },
+  "scope": "Process death and graceful scope shutdown are accepted separate lanes. The focused controlled recovery batch covers counting and an explicit limit of two."
+}

@@ -1,0 +1,113 @@
+{
+  "task": "M0.45.r08",
+  "story": "1-150",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.45.r07"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/runtime-binding-attempt1.json",
+      "sha256": "f5595a127b571c3718cdda817ba9d39d2804403cac59af5590247583c8df0262",
+      "bytes": 5695
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/runtime-attempt1/dispatch.json",
+      "sha256": "13db2880c87636aecbeb96c096680bd86a9c304c714b124515d139db85a78988",
+      "bytes": 773
+    },
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/runtime-attempt1/launch-exit.json",
+      "sha256": "97c64850847bdb23b154b0409670804a10625032e64f4ddaf9c5d8f1f9964c8b",
+      "bytes": 323
+    },
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/runtime-attempt1/launch-intent.json",
+      "sha256": "7b32221a88499efefc4cd7fb622345e8959f180c3753cf3eb16687abc84a2e70",
+      "bytes": 1062
+    },
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "96e99edec56360931278c79ab5d1658e8f59cfba350f1e32661692b9074a8b1b",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/runtime-attempt1/namespace.json",
+      "sha256": "0631d577b4204513d8f11b9effeb920c1b614c53e99af75fab052d0c2a18ded4",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/runtime-attempt1/result.json",
+      "sha256": "c12304032360b01a3295940368ee25076a75e8d2a66e6617e86487bd4fcf0b55",
+      "bytes": 7170
+    },
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/canonical-check-attempt1.json",
+      "sha256": "a38b0a5903873179ec7f474973177c723452a72eef45eb221772e2f0010cd211",
+      "bytes": 222
+    },
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/archive-projection.json",
+      "sha256": "856eb15192d38fee8bcfa9bb34b7881817e41a12dcc6b635ade6cac1414506ec",
+      "bytes": 1814
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "RP-ONCE",
+        "name": "resumes each claimed Session at most once",
+        "status": "pass"
+      },
+      {
+        "id": "RP-LIMIT",
+        "name": "terminalizes a turn that exhausts its resume budget instead of crash-looping",
+        "status": "pass"
+      },
+      {
+        "id": "RP-COUNT",
+        "name": "counts every resume durably and never consumes the claim it recovers",
+        "status": "pass"
+      },
+      {
+        "id": "RP-ACTIVE",
+        "name": "the sweep leaves Sessions already draining in this process untouched",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 4,
+      "failed": 0
+    },
+    "providerMode": "controlled Original SessionExecution recovery; actual process loss reused from qualified G03"
+  },
+  "scope": "Separate accepted actual process death and graceful shutdown observations and four unchanged focused Original recovery cases. Default of ten is source-derived; an explicit limit of two was observed.",
+  "expectedAssertions": {
+    "archiveProcessExit": 137,
+    "archiveAutoResume": true,
+    "gracefulShutdownRetainsClaim": true,
+    "recoveredClaimAfterScopeClose": true,
+    "durableCounterDuringAndAfterShutdown": 1,
+    "configuredObservedMaxAttempts": 2,
+    "sourceDefaultMaxAttempts": 10,
+    "exhaustedDrainCalls": 0,
+    "exhaustedCounterAfter": 0,
+    "twoEligibleSessionsRunCounts": [
+      1,
+      1
+    ],
+    "activeOwnerNewNotices": 0
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "task": "M0.45.r08",
+  "story": "1-150",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.45.r07"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/candidate-attempt1.json",
+      "sha256": "b39fb6ecef61f1e11d1e2545d0f8ea8d40ee1b5bd37195e324d4fdaac25c39ec",
+      "bytes": 4041
+    },
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/runtime-attempt1/result.json",
+      "sha256": "c12304032360b01a3295940368ee25076a75e8d2a66e6617e86487bd4fcf0b55",
+      "bytes": 7170
+    },
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/runtime-attempt1/launch-exit.json",
+      "sha256": "97c64850847bdb23b154b0409670804a10625032e64f4ddaf9c5d8f1f9964c8b",
+      "bytes": 323
+    },
+    {
+      "path": "specs/evidence/rust-m0r8-retained-claim-recovery/canonical-check-attempt1.json",
+      "sha256": "a38b0a5903873179ec7f474973177c723452a72eef45eb221772e2f0010cd211",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "RP-ONCE",
+        "name": "resumes each claimed Session at most once",
+        "status": "pass"
+      },
+      {
+        "id": "RP-LIMIT",
+        "name": "terminalizes a turn that exhausts its resume budget instead of crash-looping",
+        "status": "pass"
+      },
+      {
+        "id": "RP-COUNT",
+        "name": "counts every resume durably and never consumes the claim it recovers",
+        "status": "pass"
+      },
+      {
+        "id": "RP-ACTIVE",
+        "name": "the sweep leaves Sessions already draining in this process untouched",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 4,
+      "failed": 0
+    },
+    "providerMode": "controlled Original SessionExecution recovery; actual process loss reused from qualified G03"
+  },
+  "selectedAssertionOutcomes": {
+    "archiveProcessExit": 137,
+    "archiveAutoResume": true,
+    "gracefulShutdownRetainsClaim": true,
+    "recoveredClaimAfterScopeClose": true,
+    "durableCounterDuringAndAfterShutdown": 1,
+    "configuredObservedMaxAttempts": 2,
+    "sourceDefaultMaxAttempts": 10,
+    "exhaustedDrainCalls": 0,
+    "exhaustedCounterAfter": 0,
+    "twoEligibleSessionsRunCounts": [
+      1,
+      1
+    ],
+    "activeOwnerNewNotices": 0
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "RP01",
+      "RP02",
+      "RP03",
+      "RP04",
+      "RP05",
+      "RP06"
+    ],
+    "verifiedBindings": 45
+  },
+  "scope": "Separate accepted actual process death and graceful shutdown observations and four unchanged focused Original recovery cases. Default of ten is source-derived; an explicit limit of two was observed.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
