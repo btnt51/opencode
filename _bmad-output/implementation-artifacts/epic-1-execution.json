@@ -509,7 +509,19 @@
       "legacy_task_id": "M0.53.r02",
       "title": "Per method: unchanged fixture success.",
       "status": "in_progress",
-      "qualification": null
+      "qualification": null,
+      "plugin_success_status": {
+        "checkpoint": {
+          "path": "specs/evidence/rust-m0r2-plugin-success/sdk-echo-checkpoint.json",
+          "sha256": "d503a2d85a95d5c3e1623ffb0bcb71cf08d6e714ad2d8ab6f849ef9db3844583"
+        },
+        "observedFixtureCases": 2,
+        "observedFacadeSuccesses": 4,
+        "callableFacades": 2069,
+        "remainingCallableFacades": 2065,
+        "evidenceCommit": "fa89fa07e20afc7f257985000b885ef2630af5f5",
+        "review": "CLEAR"
+      }
     },
     {
       "id": "1-038",
@@ -572,8 +584,10 @@
       "id": "1-045",
       "legacy_task_id": "M0.49.r04",
       "title": "Privacy and dataset completeness reconciliation.",
-      "status": "in_progress",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r4-fixture-reconciliation-qualification.json",
+      "accepted_attempt": 4,
+      "commit": "636d11cf6ec18bfaba8ae00baaecd629d7ce12a9"
     },
     {
       "id": "1-046",
@@ -593,8 +607,10 @@
       "id": "1-048",
       "legacy_task_id": "M0.39.r01",
       "title": "SSE cursor/order.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r1-sse-cursor-qualification.json",
+      "accepted_attempt": 1,
+      "commit": "3c38cb8e2013bcb3efa5b3f1e383591cd6aa5c34"
     },
     {
       "id": "1-049",
@@ -1481,19 +1497,19 @@
       "qualification": null
     }
   ],
-  "completed": 38,
+  "completed": 40,
   "total": 174,
-  "current_story": "1-045",
+  "current_story": null,
   "constraints": "14attempts per inherited logical task; one atomic outcome at a time; dependencies not bypassed; unavailable mandatory proof is not acceptance.",
-  "updated_at": "2026-11-19T11:29:42.300300+00:00",
+  "updated_at": "2026-11-19T11:40:42.187912+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
-  "next_atomic": "M0.49.r04",
-  "next_atomic_reason": "Reconcile immutable fixture seeds, all accepted readback outcomes, and separately scoped derived datasets.",
-  "current_atomic": "M0.49.r04",
+  "next_atomic": "M0.39.r02",
+  "next_atomic_reason": "Accepted M0.39.r01 enables bounded shared native replay-follow and Unicode/framing with distinct story receipts.",
+  "current_atomic": null,
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
@@ -1511,8 +1527,8 @@
       "M0.38.r03"
     ]
   },
-  "current_phase": "fixture-privacy-and-completeness",
-  "current_attempt": 3,
+  "current_phase": "select-native-sse-follow-and-framing",
+  "current_attempt": null,
   "blockers": [
     {
       "story": "1-018",

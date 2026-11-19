@@ -8532,26 +8532,32 @@
       "budget_id": "M0.53.r02",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
+      "active_attempt": null,
       "state": "in_progress",
       "accepted": false,
       "history_basis": "No exact authored or normalized M0.53.r02. M0.53.r01 accepted14. Runtime CLI plugin-management applies only at its previously accepted scope.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "completed_stage",
           "started_at": "2026-11-19T11:07:27.843320+00:00",
-          "scope": "US01–06 map full public inventory, freeze first unchanged M1C Promise/Effect echo fixture subset, run pinned Original SDK only if public runner binding is complete."
+          "scope": "US01–06 map full public inventory, freeze first unchanged M1C Promise/Effect echo fixture subset, run pinned Original SDK only if public runner binding is complete.",
+          "completed_at": "2026-11-19T11:34:08.215605+00:00",
+          "evidence": "specs/evidence/rust-m0r2-plugin-success/sdk-echo-checkpoint.json",
+          "outcome": "Native unchanged Promise and Effect fixtures activated, echoed exact payload, then cleanup awaited. Four exact selected facade IDs observed. Remaining 2065 callable facades and separate callable-object rows remain open."
         }
-      ]
+      ],
+      "local_checkpoint": "specs/evidence/rust-m0r2-plugin-success/sdk-echo-checkpoint.json",
+      "observed_success_facades": 4,
+      "remaining_callable_facades": 2065
     },
     "M0.49.r04": {
       "budget_id": "M0.49.r04",
       "limit": 14,
-      "attempts_used": 3,
-      "active_attempt": 3,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No normalized M0.49.r04 or all-ref authored qualification. Accepted r01 attempt27 and r02/r03 attempt3 are the immutable inputs.",
       "attempts": [
         {
@@ -8574,12 +8580,46 @@
         },
         {
           "number": 3,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-19T11:27:33.661253+00:00",
-          "scope": "PR01–06 public operation v1.1. Fresh tester context author and run verification of identical immutable manifest, no broader runtime scope; gate reports each exact schema ID and aggregate coverage."
+          "scope": "PR01–06 public operation v1.1. Fresh tester context author and run verification of identical immutable manifest, no broader runtime scope; gate reports each exact schema ID and aggregate coverage.",
+          "completed_at": "2026-11-19T11:36:00.678676+00:00",
+          "evidence": "specs/evidence/rust-m0r4-fixture-reconciliation/test-attempt3.json",
+          "failure": "Independent test treated five mandatory accepted bindings as the entire set. All 117 candidate rows additionally bind seed, journal and endpoint provenance. Hash verification reached the first case; no verdict or readback reached."
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-11-19T11:37:12.223366+00:00",
+          "scope": "Apply public v1.2 binding-namespace clarification. Recheck all 117 cases with independent read-only SQLite and unchanged frozen oracle.",
+          "completed_at": "2026-11-19T11:40:03.742640+00:00",
+          "evidence": "specs/rust-m0r4-fixture-reconciliation-qualification.json"
         }
-      ]
+      ],
+      "accepted_attempt": 4,
+      "qualification": "specs/rust-m0r4-fixture-reconciliation-qualification.json"
+    },
+    "M0.39.r01": {
+      "budget_id": "M0.39.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "No normalized or all-ref M0.39.r01 authored qualification. Four M0.38 prerequisites accepted. Prior M0.49.r02 witness selected for exact same aggregate/cursor/route and runtime.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-11-19T11:33:08.563225+00:00",
+          "scope": "SC01–06 SSE finite route and cursor/sequence contracts plus accepted native exact-scope runtime reuse. No new Original launch.",
+          "completed_at": "2026-11-19T11:38:24.209674+00:00",
+          "evidence": "specs/rust-m0r1-sse-cursor-qualification.json"
+        }
+      ],
+      "accepted_attempt": 1,
+      "qualification": "specs/rust-m0r1-sse-cursor-qualification.json"
     }
   },
-  "updated_at": "2026-11-19T11:27:33.661253+00:00"
+  "updated_at": "2026-11-19T11:40:03.742640+00:00"
 }
