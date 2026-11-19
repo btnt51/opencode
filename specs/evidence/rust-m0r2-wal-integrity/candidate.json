@@ -1,0 +1,85 @@
+{
+  "task": "M0.51.r02",
+  "story": "1-076",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "refs": [
+    {
+      "path": "specs/evidence/rust-m0r2-wal-integrity/canonical-check-attempt1.json",
+      "sha256": "ab48c8a9180fb62986a0457689efb7bf5cc881c9885fbd85a2a38cd442605fe1",
+      "bytes": 221
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-wal-integrity/check-binding.json",
+      "sha256": "babe690c0801e28fca5deca96a8da306358e02e5d296c29f57c5885a29b50b5e",
+      "bytes": 1112
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-wal-integrity/result-attempt1.json",
+      "sha256": "90540a7bcff0b2bffd24cd24ef7750264cb0ab4da0471148317d868016bd98e6",
+      "bytes": 1558
+    },
+    {
+      "path": "specs/rust-m0r2-wal-integrity-implementation-brief-v1.0.md",
+      "sha256": "5864c601f684c22855b4d09309ec4e03a2fce82180ffbb507aa0f9d7f96468c8",
+      "bytes": 828
+    },
+    {
+      "path": "specs/rust-m0r2-wal-integrity-tester-brief-v1.0.md",
+      "sha256": "c84523c00a326d0a7c4cedac8f8c15b5e76c0f3c0c46f2639b46691ab6a3a25e",
+      "bytes": 1595
+    },
+    {
+      "path": "rust/e2e/tests/wal-integrity/check_backup.py",
+      "sha256": "c7837ad7300c36535a91f1bdfa4fe47efbed4ea893a9875d03f8669e07dcf80f",
+      "bytes": 8181
+    },
+    {
+      "path": "specs/rust-m0r1-wal-backup-qualification.json",
+      "sha256": "d294a73f1f37a1a72e1b700328f6a6ea338e58dc1c555dcbdff5ab318f3b4f03",
+      "bytes": 1739
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-wal-backup/runtime-attempt2/result.json",
+      "sha256": "d36670e627d0ccf625d819202e208822ee526f591dc3caf76b97f052b3e94c5e",
+      "bytes": 5189
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-wal-backup/source-backup.db.gz",
+      "sha256": "c19957aa95a36792769e87874cd241adec5943988edde44c591efa9bdb4094fb",
+      "bytes": 8366
+    }
+  ],
+  "bindingCount": 9,
+  "observation": {
+    "sqliteVersion": "3.46.1",
+    "pageCount": 77,
+    "pageSize": 4096,
+    "integrityCheck": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeyViolationCount": 0,
+    "sentinelRows": 2,
+    "tempRootRemoved": true
+  },
+  "execution": {
+    "command": [
+      "timeout",
+      "30s",
+      "python3",
+      "-B",
+      "tests/wal-integrity/check_backup.py",
+      "--binding",
+      "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-wal-integrity/check-binding.json",
+      "--output",
+      "/tmp/m0r2-wal-integrity-receipt.json"
+    ],
+    "cwd": "rust/e2e",
+    "exitCode": 0,
+    "seconds": 0.276
+  },
+  "scope": "Full read-only SQLite integrity and declared FK checks over the exact persisted synthetic backup. Dataset record and event-order comparison remains a separate story."
+}

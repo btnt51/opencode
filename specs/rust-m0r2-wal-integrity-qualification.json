@@ -1,0 +1,43 @@
+{
+  "task": "M0.51.r02",
+  "story": "1-076",
+  "status": "accepted",
+  "accepted_attempt": 1,
+  "accepted_at": "2026-11-19T13:22:35.322349+00:00",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "dependencies": [
+    "M0.51.r01"
+  ],
+  "candidate": {
+    "path": "specs/evidence/rust-m0r2-wal-integrity/candidate.json",
+    "sha256": "7f1988605f29743f593dece97bee94e99109f8fe9bb3959eddb4ba28ed229364",
+    "bytes": 2711
+  },
+  "verification": {
+    "path": "specs/evidence/rust-m0r2-wal-integrity/result-attempt1.json",
+    "sha256": "90540a7bcff0b2bffd24cd24ef7750264cb0ab4da0471148317d868016bd98e6",
+    "bytes": 1558
+  },
+  "canonical": {
+    "path": "specs/evidence/rust-m0r2-wal-integrity/canonical-check-attempt1.json",
+    "sha256": "ab48c8a9180fb62986a0457689efb7bf5cc881c9885fbd85a2a38cd442605fe1",
+    "bytes": 221
+  },
+  "observations": {
+    "sqliteVersion": "3.46.1",
+    "pageCount": 77,
+    "pageSize": 4096,
+    "integrityCheck": [
+      [
+        "ok"
+      ]
+    ],
+    "foreignKeyViolationCount": 0,
+    "sentinelRows": 2,
+    "tempRootRemoved": true
+  },
+  "review": "CLEAR WI01–WI06; nine evidence bindings independently checked.",
+  "scope": "Full read-only SQLite integrity and declared FK checks over the exact persisted synthetic backup. Dataset record and event-order comparison remains a separate story.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
