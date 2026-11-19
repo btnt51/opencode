@@ -9073,7 +9073,35 @@
           "evidence": "specs/rust-m0r1-wal-backup-qualification.json"
         }
       ]
+    },
+    "M0.40.r04": {
+      "budget_id": "M0.40.r04",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "M0.40.r02 successful overlapping calls, M0.40.r03 configured errors. No native pending handler/socket disconnect observation.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T13:04:43.323876+00:00",
+          "scope": "RD01–06 synthetic abort-aware Promise handler, actual closed client socket before response, terminal signal receipt and healthy echo; exact native lifecycle.",
+          "completed_at": "2026-11-19T13:09:10.387758+00:00",
+          "evidence": "specs/evidence/rust-m0r4-rpc-disconnect/runtime-attempt1/result.json",
+          "failure": "Both plugins active and actual pending-socket abort observed in 0.021s; exact independent echo passed. Exit0/reap/refusal and markers done captured. Test expected the separate host-scope JSONL in stdout and stopped before full terminal/digest lifecycle; actual ordered marker file exists. Temporary root removed."
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-19T13:09:10.387758+00:00",
+          "scope": "RD01–06 correct actual separate host-scope receipt reading, capture observed terminal body, full second native scenario.",
+          "completed_at": "2026-11-19T13:14:39.241358+00:00",
+          "evidence": "specs/rust-m0r4-rpc-disconnect-qualification.json"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-19T13:09:10.387758+00:00"
+  "updated_at": "2026-11-19T13:14:39.241358+00:00"
 }

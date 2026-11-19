@@ -1,0 +1,7 @@
+# Native pending RPC disconnect implementation v1.0
+
+RD01–06, 1-100 / M0.40.r04. Reuse accepted M0.40.r02 native HTTP profile and unchanged compatibility fixture. No prior observation identifies how a pending configured RPC reacts to its socket disconnect. Source-derived expectation from Protocol HTTP groups, default interruptible Server handler, pinned NodeHttpServer and Promise Plugin adapter is abort propagation through public RpcCallContext.signal. Observe the exact configured case.
+
+Coordinator owns an independent synthetic Promise plugin fixture.rpc.disconnect with hold, input/output unconstrained and no events. It installs signal and 20-second deadline before publishing the exact admission receipt. It clears competing timeout/listener when settling once, writes exactly one terminal receipt, and supplies its own cleanup marker. Keep the unchanged fixture for post-disconnect echo. Reuse the exact configured host from M0.40.r03, including source-to-owned copy and isolated transport.
+
+Tester owns only rust/e2e/tests/rpc-disconnect/. Test actual pending request and zero response bytes at admission, then shutdown and close the actual socket, exact aborted terminal within five seconds, healthy exact echo on separate connection and unchanged receipt. Verify fixture identities before and after, both cleanup markers, scope/exit0/reap/refusal, root removal. Retain partial evidence before no further calls on failure. No production edits and no WS transport claim.
