@@ -1,0 +1,59 @@
+{
+  "task": "M0.45.r02",
+  "story": "1-142",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.45.r01"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r2-retry-allowance/candidate-attempt1.json",
+      "sha256": "a7c85eb4c71f334530abaef05bb2580a14bb67b3096d40724af9383c57610e93",
+      "bytes": 2765
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-retry-allowance/runtime-attempt1/result.json",
+      "sha256": "8c685bde41bd86399af7bca8c8e6da930f75f2164518bfab45dc10372a1e23ce",
+      "bytes": 5523
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-retry-allowance/runtime-attempt1/launch-exit.json",
+      "sha256": "eea192668bed421060266af20323daae469fc67bdaf0e9db5e3e971c6ec37453",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-retry-allowance/canonical-check-attempt1.json",
+      "sha256": "5dec57af3f005520296dc374e5e7e92791cfdae8b0a54ffef3b576221a841f32",
+      "bytes": 222
+    }
+  ],
+  "selectedAssertionOutcome": {
+    "configuredLogicalSteps": 2,
+    "physicalRequests": 3,
+    "stepStartedEvents": 3,
+    "retryScheduledEvents": 1,
+    "projectedAssistantRecords": 2,
+    "executions": [
+      "recovered"
+    ],
+    "retryToolCapable": true,
+    "finalWarnedToolChoice": "none"
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "RA01",
+      "RA02",
+      "RA03",
+      "RA04",
+      "RA05",
+      "RA06"
+    ],
+    "verifiedBindings": 29
+  },
+  "scope": "One actual unchanged Original Core scripted in-process fail-before-output and recovery test validates the recorded allowance assertions. No external HTTP or wall-clock backoff claim.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
