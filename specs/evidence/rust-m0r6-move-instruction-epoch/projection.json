@@ -1,0 +1,262 @@
+{
+  "task": "M0.46.r06",
+  "schemaVersion": 1,
+  "authority": "accepted Original M0F runner v1.3, M0F06",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "sessionID": "ses_m0f2b1ded5170a84692b00855440576a545",
+  "origin": "/tmp/instructions-corpus-P0H5VU/M0F06/project",
+  "destination": "/tmp/instructions-corpus-P0H5VU/M0F06/destination",
+  "move": {
+    "operationIDs": [
+      "M0F06.op20",
+      "M0F06.op21",
+      "M0F06.op25"
+    ],
+    "events": [
+      {
+        "operationID": "M0F06.op47",
+        "observed": {
+          "id": "evt_1c010ad92001E1CGzObayRjgIP",
+          "created": 1794223680914,
+          "type": "session.inbox.delivered",
+          "durable": {
+            "aggregateID": "ses_m0f2b1ded5170a84692b00855440576a545",
+            "seq": 15,
+            "version": 1
+          },
+          "data": {
+            "sessionID": "ses_m0f2b1ded5170a84692b00855440576a545",
+            "inboxID": "msg_1c010acfb001ROgZDGHZKJXuFA"
+          }
+        }
+      },
+      {
+        "operationID": "M0F06.op48",
+        "observed": {
+          "id": "evt_1c010ad92002qDc4jx6Jz7oxGI",
+          "created": 1794223680915,
+          "type": "session.moved",
+          "durable": {
+            "aggregateID": "ses_m0f2b1ded5170a84692b00855440576a545",
+            "seq": 16,
+            "version": 1
+          },
+          "data": {
+            "sessionID": "ses_m0f2b1ded5170a84692b00855440576a545",
+            "location": {
+              "directory": "/tmp/instructions-corpus-P0H5VU/M0F06/destination"
+            },
+            "projectID": "global",
+            "subpath": "destination"
+          }
+        }
+      }
+    ]
+  },
+  "instructions": {
+    "initialEvent": {
+      "operationID": "M0F06.op35",
+      "observed": {
+        "id": "evt_1c010a88f0012RuUvVP1MWM49R",
+        "sequence": 3,
+        "coreInstructionsHash": "fafc1c49adf67aa96192a27a72944735e82f3e1e79e74796f3691675644c4ba3",
+        "frozenText": false
+      }
+    },
+    "changedEvent": {
+      "operationID": "M0F06.op52",
+      "observed": {
+        "id": "evt_1c010b15c001kskRvqzCawxyhN",
+        "sequence": 20,
+        "delta": {
+          "core/environment": "d11db6a074d33e6ef10c93ad710164ecbc7f9d278132d524ceea9aeafc8013e7",
+          "core/instructions": "35d47dd028adb55ae254839e7dc4692ce17c4bd8bf129a070ae9442981f100b3"
+        },
+        "frozenText": "The environment you are running in is now:\n<env>\n  Current conversation session ID: ses_m0f2b1ded5170a84692b00855440576a545\n  Working directory: /tmp/instructions-corpus-P0H5VU/M0F06/destination\n  Workspace root folder: /tmp/instructions-corpus-P0H5VU/M0F06\n  Is directory a git repo: yes\n  Platform: linux\n  Prefer /tmp/instructions-corpus-P0H5VU/M0F06/opencode over generic system temporary directories such as /tmp; it is pre-created and approved for external access.\n</env>\n\nThe instructions from /tmp/instructions-corpus-P0H5VU/M0F06/project/AGENTS.md no longer apply.\n\nNew instructions apply from:\nInstructions from: /tmp/instructions-corpus-P0H5VU/M0F06/destination/AGENTS.md\nM0F destination discovered instruction",
+        "sha256": "217ace6006e6cc309efdc3b320fbd696ea9537e3d5d044bd2b23a654726dc453"
+      }
+    },
+    "repeatObservations": [
+      {
+        "operationID": "M0F06.op83",
+        "observed": {
+          "id": "evt_1c010b15c001kskRvqzCawxyhN",
+          "sha256": "217ace6006e6cc309efdc3b320fbd696ea9537e3d5d044bd2b23a654726dc453"
+        }
+      },
+      {
+        "operationID": "M0F06.op128",
+        "observed": {
+          "id": "evt_1c010b15c001kskRvqzCawxyhN",
+          "sha256": "217ace6006e6cc309efdc3b320fbd696ea9537e3d5d044bd2b23a654726dc453"
+        }
+      }
+    ]
+  },
+  "requests": [
+    {
+      "operationID": "M0F06.op14",
+      "observed": {
+        "route": "http://127.0.0.1:46681/v1/responses",
+        "status": 200,
+        "baselineMarker": "M0F origin discovered instruction",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              "origin boundary"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "operationID": "M0F06.op26",
+      "observed": {
+        "route": "http://127.0.0.1:46681/v1/responses",
+        "status": 200,
+        "baselineMarker": "M0F origin discovered instruction",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              "origin boundary"
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              "fixture answer"
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              "The working directory has been changed to /tmp/instructions-corpus-P0H5VU/M0F06/destination."
+            ]
+          },
+          {
+            "role": "developer",
+            "content": {
+              "sha256": "217ace6006e6cc309efdc3b320fbd696ea9537e3d5d044bd2b23a654726dc453",
+              "destinationMarker": "M0F destination discovered instruction",
+              "removedOrigin": "The instructions from /tmp/instructions-corpus-P0H5VU/M0F06/project/AGENTS.md no longer apply."
+            }
+          },
+          {
+            "role": "user",
+            "content": [
+              "destination boundary"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "operationID": "M0F06.op97",
+      "observed": {
+        "route": "http://127.0.0.1:46681/v1/responses",
+        "status": 200,
+        "baselineMarker": "M0F origin discovered instruction",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              "origin boundary"
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              "fixture answer"
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              "The working directory has been changed to /tmp/instructions-corpus-P0H5VU/M0F06/destination."
+            ]
+          },
+          {
+            "role": "developer",
+            "content": {
+              "sha256": "217ace6006e6cc309efdc3b320fbd696ea9537e3d5d044bd2b23a654726dc453",
+              "destinationMarker": "M0F destination discovered instruction",
+              "removedOrigin": "The instructions from /tmp/instructions-corpus-P0H5VU/M0F06/project/AGENTS.md no longer apply."
+            }
+          },
+          {
+            "role": "user",
+            "content": [
+              "destination boundary"
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              "fixture answer"
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              "reopen destination boundary"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reopen": {
+    "operationIDs": [
+      "M0F06.op61",
+      "M0F06.op62",
+      "M0F06.op92",
+      "M0F06.op96",
+      "M0F06.op97"
+    ],
+    "sameDatabase": true,
+    "location": {
+      "directory": "/tmp/instructions-corpus-P0H5VU/M0F06/destination"
+    }
+  },
+  "lifecycle": {
+    "reportStatus": "pass",
+    "exitCode": 0,
+    "childExitCode": 0,
+    "cleanup": {
+      "scopes_closed": true,
+      "processes_stopped": true,
+      "resources_closed": true,
+      "state_removed": true
+    }
+  },
+  "bindings": [
+    {
+      "path": "rust/target/qualification/m0f-runner-full-r1/report.json",
+      "sha256": "df7b43ca7586d668fe7fc5f142e8c541cd60758870b5ea8fdaff4fb9ffc8938a",
+      "bytes": 5503260
+    },
+    {
+      "path": "rust/target/qualification/m0f-runner-full-r1.exit.json",
+      "sha256": "a377a63064b718c3b4c6c948778dfbdddd19e893bc515fa0a43ae780da061d42",
+      "bytes": 2772
+    },
+    {
+      "path": "rust/target/qualification/m0f-runner-qualification-final-r1.json",
+      "sha256": "0a7fa1fd65b9e10a552efab8a21475fd66cda8ec4c05cf6823b35161e7f63aa9",
+      "bytes": 4335
+    },
+    {
+      "path": "specs/rust-m0f-runner-closure.md",
+      "sha256": "4158cdc7d20a367cddf12de14c2785d769a53a12007c00db3dcc8e007d65955f",
+      "bytes": 2501
+    },
+    {
+      "path": "specs/rust-m0r3-frozen-instruction-updates-qualification.json",
+      "sha256": "65a76b0c3587b194941037f9ebd64a47cf1a38d7a83e4ec26a2e641743351c74",
+      "bytes": 1269
+    }
+  ],
+  "scope": "Retained Instruction baseline and unchanged chronological destination update through one observed Move and owned-state reopen."
+}
