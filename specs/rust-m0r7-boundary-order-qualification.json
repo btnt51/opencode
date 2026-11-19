@@ -1,0 +1,66 @@
+{
+  "task": "M0.44.r07",
+  "story": "1-135",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.44.r01"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/candidate-attempt1.json",
+      "sha256": "58a339e02706192e485cf869b140ec0264da48146d3e75dacd0df290b7bd2add",
+      "bytes": 4313
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/runtime-attempt1/result.json",
+      "sha256": "7c2bb518ca59db5d5b0dc90428d856d2ce15c56d83c069358c3add0a0fe69af8",
+      "bytes": 7765
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/runtime-attempt1/launch-exit.json",
+      "sha256": "f7705d1145e16e9ab45130519a17070d69b909bd5a101b0d743bf25d28b0e728",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/canonical-check-attempt1.json",
+      "sha256": "1778fd9afa9bcdea684439f9a19433ac74baf5741a936ab48d6c456c5f25aa86",
+      "bytes": 221
+    }
+  ],
+  "cases": [
+    "SO-QUEUE-PARK",
+    "SO-STEER-ORDER",
+    "SO-IDLE",
+    "SO-CONTROLS",
+    "SO-COMP-before",
+    "SO-COMP-between",
+    "SO-COMP-after",
+    "SO-TOOLS",
+    "SO-MOVE-BARRIER",
+    "SO-QUEUED-COMPACT",
+    "SO-NEXT-QUEUE"
+  ],
+  "observed": {
+    "originalTestProcessCount": 1,
+    "selectedTestsPassed": 11,
+    "failed": 0,
+    "providerMode": "scripted-in-process"
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "SO01",
+      "SO02",
+      "SO03",
+      "SO04",
+      "SO05",
+      "SO06"
+    ],
+    "verifiedBindings": 28
+  },
+  "scope": "Unchanged Original pinned tests validate safe/idle selection and control boundaries using a controlled in-process model service. The queued-before-move control case observes expected compaction-unavailable on empty history, not successful compaction.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

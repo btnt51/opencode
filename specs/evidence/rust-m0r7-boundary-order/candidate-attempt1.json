@@ -1,0 +1,128 @@
+{
+  "task": "M0.44.r07",
+  "story": "1-135",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.44.r01"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/runtime-binding-attempt1.json",
+      "sha256": "5a62489db4010a53b93b5832609137aa1a7cdd1ec82cf1aef7034c8dd0650dd3",
+      "bytes": 5809
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/runtime-attempt1/dispatch.json",
+      "sha256": "90c29ea95745d04e6c1c7e95e4f0669df5a8ad4bbca3726641f1a1f29ebf32c5",
+      "bytes": 764
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/runtime-attempt1/launch-exit.json",
+      "sha256": "f7705d1145e16e9ab45130519a17070d69b909bd5a101b0d743bf25d28b0e728",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/runtime-attempt1/launch-intent.json",
+      "sha256": "6f1ae9dccb46dbe48610ace123a8e48cc90eefa0b6151bde104af62158f7b1da",
+      "bytes": 1044
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "f4a814799a86f2611af61dd86ac13d10f5e92ad50ce7e04a670931a49a348422",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/runtime-attempt1/namespace.json",
+      "sha256": "3fad7186bb77583f2c2719a8a61d287ada63ee41c31ca5a4ce5e6f0fdea4c21b",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/runtime-attempt1/result.json",
+      "sha256": "7c2bb518ca59db5d5b0dc90428d856d2ce15c56d83c069358c3add0a0fe69af8",
+      "bytes": 7765
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/canonical-check-attempt1.json",
+      "sha256": "1778fd9afa9bcdea684439f9a19433ac74baf5741a936ab48d6c456c5f25aa86",
+      "bytes": 221
+    }
+  ],
+  "providerMode": "scripted-in-process",
+  "selection": [
+    {
+      "id": "SO-QUEUE-PARK",
+      "name": "keeps queued input pending until the idle boundary",
+      "status": "pass"
+    },
+    {
+      "id": "SO-STEER-ORDER",
+      "name": "promotes prompt and synthetic steers in admission order",
+      "status": "pass"
+    },
+    {
+      "id": "SO-IDLE",
+      "name": "lists admitted work in admission order until promotion",
+      "status": "pass"
+    },
+    {
+      "id": "SO-CONTROLS",
+      "name": "delivers controls without preflighting unavailable initial instructions",
+      "status": "pass"
+    },
+    {
+      "id": "SO-COMP-before",
+      "name": "prioritizes manual compaction admitted before two steers at the safe boundary",
+      "status": "pass"
+    },
+    {
+      "id": "SO-COMP-between",
+      "name": "prioritizes manual compaction admitted between two steers at the safe boundary",
+      "status": "pass"
+    },
+    {
+      "id": "SO-COMP-after",
+      "name": "prioritizes manual compaction admitted after two steers at the safe boundary",
+      "status": "pass"
+    },
+    {
+      "id": "SO-TOOLS",
+      "name": "waits for active tools before prioritizing compaction over pending steers",
+      "status": "pass"
+    },
+    {
+      "id": "SO-MOVE-BARRIER",
+      "name": "does not pull compaction across an earlier move",
+      "status": "pass"
+    },
+    {
+      "id": "SO-QUEUED-COMPACT",
+      "name": "runs steers before queued compaction and later queued input",
+      "status": "pass"
+    },
+    {
+      "id": "SO-NEXT-QUEUE",
+      "name": "promotes steers before the next queued input",
+      "status": "pass"
+    }
+  ],
+  "checks": {
+    "passed": 11,
+    "failed": 0,
+    "loopbackOnly": true,
+    "rootRemoved": true,
+    "canonical": "35/35"
+  },
+  "scope": "Unchanged Original pinned tests validate safe/idle selection and control boundaries using a controlled in-process model service. The queued-before-move control case observes expected compaction-unavailable on empty history, not successful compaction."
+}
