@@ -1,0 +1,286 @@
+{
+  "task": "M0.43.r05",
+  "story": "1-052",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "accepted_reference_commit": "a1ffe4e67e1ac6214e5bd956ecf806b6fa1046e9",
+  "reference_task": "M0.16",
+  "suite": {
+    "passed": 1,
+    "total": 1,
+    "CLI_invocations": 2,
+    "provider_requests": 4,
+    "seconds": 37.0,
+    "exit_code": 0
+  },
+  "consumer": {
+    "name": "owned-acp-client",
+    "version": "1",
+    "transport": "JSON-RPC 2.0 JSONL stdio",
+    "protocolVersion": 1
+  },
+  "wire_projection": {
+    "frames": 24,
+    "responseIDs": {
+      "A": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "B": [
+        1,
+        2
+      ]
+    }
+  },
+  "cases": [
+    {
+      "lifecycle": "A",
+      "pid": 907656,
+      "sessionID": "ses_e349906ceffePE9spbo0btGlV4",
+      "exit": 0,
+      "stderr_bytes": 0,
+      "reaped": true,
+      "fallback": false,
+      "close_seconds": 0.04356809498858638,
+      "client_stdout_closed": false,
+      "requests": [
+        "initialize",
+        "session/new",
+        "session/prompt",
+        "session/prompt",
+        "session/cancel",
+        "session/prompt",
+        "session/list",
+        "session/load",
+        "session/close"
+      ],
+      "response_IDs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "original_transcript_sha256": "3a72a4c461e46cf1007e707f2f894b9be2c972ef12bf7ccb3bd8a355db67507f",
+      "ordered_replay_pairs": 3,
+      "assistant_IDs_preserved": true,
+      "prompt_outcomes": [
+        "end_turn",
+        "cancelled",
+        "end_turn"
+      ]
+    },
+    {
+      "lifecycle": "B",
+      "pid": 907702,
+      "sessionID": "ses_e3498cfdbffeM3ei2Vn99rjWqf",
+      "exit": 0,
+      "stderr_bytes": 0,
+      "reaped": true,
+      "fallback": false,
+      "close_seconds": 0.0775565030053258,
+      "client_stdout_closed": true,
+      "requests": [
+        "initialize",
+        "session/new",
+        "session/prompt"
+      ],
+      "response_IDs": [
+        1,
+        2
+      ],
+      "original_transcript_sha256": "fe08069eb560c0b1b729652eef07dd0851091f17d84685509e55c9e3d9835002"
+    }
+  ],
+  "fixture": {
+    "local_provider_requests": 4,
+    "two_positive_local_model_gates": true,
+    "current_user_inputs_verified": true,
+    "cancelled_and_reused_same_session": true,
+    "three_ordered_replayed_pairs_preserve_assistant_IDs": true,
+    "separate_first_last_success_SSE": true,
+    "held_streams_released_after_cancel_or_disconnect_without_completion": true,
+    "global_models_and_bootstrap_config_preserved": true,
+    "ordinary_exit0_without_fallback_both_cases": true,
+    "all_readers_handlers_listener_stopped": true,
+    "harness_warnings": []
+  },
+  "process_observer": {
+    "exit_code": 0,
+    "live_ACP_generations": 2,
+    "live_private_server_generations": 2,
+    "original_ACP_generations_nonrunning": 2,
+    "original_private_server_generations_nonrunning": 2,
+    "owned_root_absent": true,
+    "no_private_daemon_exitcode_claim": true
+  },
+  "mapping": {
+    "CA01": "initialize protocol1/capabilities and session/new selects rooth/local before prompts",
+    "CA02": "session/prompt renders ACP_SUCCESS_FIRST ACP_SUCCESS_LAST and returns end_turn with usage10/4/14",
+    "CA03": "session/cancel while distinct prompt held, cancelled result and exact partial text including trailing space, then successful same-session prompt",
+    "CA04": "session/list, load replays three ordered pairs with same assistant IDs, close and stdin EOF",
+    "CA05": "second held prompt ends on client pipe closure with exit0, no fallback",
+    "CA06": "four localhost provider requests, both client exits0/reaped and process generations nonrunning; owned root absent"
+  },
+  "newOriginalInvocations": 0,
+  "scope": "The accepted pinned source CLI ACP reference with a synthetic public consumer. The full platform/client/native parity matrix remains open.",
+  "archiveMembers": [
+    {
+      "path": "m0r1-acp-v105-r3/public-projections/canonical-bun.json",
+      "sha256": "9d0cc278afa42d308b8c584df3ceb6ee05ab51256dc2e0d9ce0db33e42decbf0",
+      "bytes": 392
+    },
+    {
+      "path": "m0r1-acp-v105-r3/canonical-bun.log",
+      "sha256": "4aace8cba9fe4c8967d27a4bd29ff6476d2301389819e8ba3ec86fdd5aa93cbe",
+      "bytes": 7030
+    },
+    {
+      "path": "m0r1-acp-v105-r3/coordinator-audit.py",
+      "sha256": "8c802a79c5e363bcbe684e1144488cb067a2798d5ede65bd8c3ffc9889772180",
+      "bytes": 9150
+    },
+    {
+      "path": "m0r1-acp-v105-r3/coordinator-observer.py",
+      "sha256": "9447dfaafe4c6423e6dbc522157707a62c32855db2cde329005ef8ddb2e5b3f5",
+      "bytes": 3568
+    },
+    {
+      "path": "m0r1-acp-v105-r3/coordinator-projection.py",
+      "sha256": "45036843a0c240fdc487c8cec27ca0b5f3e821cb493153566c6d9e935e1b915a",
+      "bytes": 1368
+    },
+    {
+      "path": "m0r1-acp-v105-r3/coordinator-publication.py",
+      "sha256": "50f531061a1bdc46a915cccd7d875316fbaba4ac0c3d0c5bec876d1404897af9",
+      "bytes": 5133
+    },
+    {
+      "path": "m0r1-acp-v105-r3/coordinator-runner.py",
+      "sha256": "33f49d932f78178193d1261eb27a0b736420a292e36310720d74d7f24dae2b2a",
+      "bytes": 3074
+    },
+    {
+      "path": "m0r1-acp-v105-r3/public-projections/coordinator-runtime-audit.json",
+      "sha256": "fd43543dda093af185b8e697245744dc98f0ae4f583b065329ada6478b84b6c6",
+      "bytes": 2682
+    },
+    {
+      "path": "m0r1-acp-v105-r3/executed-harness-source.py",
+      "sha256": "465ea68507c1874475f42a491872ed95a2600f5c1da4735fe30708a8c71d3325",
+      "bytes": 26040
+    },
+    {
+      "path": "m0r1-acp-v105-r3/executed-implementation-brief.md",
+      "sha256": "96ca4571dcbe16ecc0fe8e24961380d8f0308756dafcf386015e35cd41ec72cb",
+      "bytes": 11073
+    },
+    {
+      "path": "m0r1-acp-v105-r3/executed-public-helper-operation.md",
+      "sha256": "3e263a85b67ff537ca0d19ba8bcc4459c39fce187e5ae6f58752f6976c0a2ac2",
+      "bytes": 5523
+    },
+    {
+      "path": "m0r1-acp-v105-r3/executed-source-runtime.md",
+      "sha256": "ba5acad527c4e84ac88d0ca8261bdc42099980a774f2daf2a9b97fe25d1a5788",
+      "bytes": 2403
+    },
+    {
+      "path": "m0r1-acp-v105-r3/executed-test-source.py",
+      "sha256": "8baa249b40d9fd59abfaa979de7ea978b8db1276b2fb00e5c096342b3ce18929",
+      "bytes": 52904
+    },
+    {
+      "path": "m0r1-acp-v105-r3/executed-tester-brief.md",
+      "sha256": "547dc7cd93cc487f698bd162d0a09dadfd5a096fa05445032b804df6aa0843c3",
+      "bytes": 11997
+    },
+    {
+      "path": "m0r1-acp-v105-r3/public-projections/exit.json",
+      "sha256": "bed6d0110fe9606d85c5cbfc2b9e833930722ef249a1dd77ec686a84bc72d538",
+      "bytes": 64
+    },
+    {
+      "path": "m0r1-acp-v105-r3/public-projections/observations/acp-public-evidence.json",
+      "sha256": "a9de2c29539ed9509d330a2eef3629bb16808db7e166e24a960b162d02b7c2e8",
+      "bytes": 27903
+    },
+    {
+      "path": "m0r1-acp-v105-r3/public-projections/observations/mcp-list-public-evidence.json",
+      "sha256": "30ba1e917485bc66c560f49833409878585567da443afd8772b5f56be2a651e3",
+      "bytes": 28219
+    },
+    {
+      "path": "m0r1-acp-v105-r3/public-projections/observer-exit.json",
+      "sha256": "a7cd7729495be4bf2fc3019842afe390b3b55cb515afb01d4d185fd321510203",
+      "bytes": 262
+    },
+    {
+      "path": "m0r1-acp-v105-r3/public-projections/operation.json",
+      "sha256": "4b10804177049d3e9f6ecc3264c11dfaf6542a5a7a54e35f0b544edb1a4af496",
+      "bytes": 1846
+    },
+    {
+      "path": "m0r1-acp-v105-r3/public-projections/process-generations.json",
+      "sha256": "b334cf433adb16776525c785f2b4126fb6b28f6503a375cc64160946f04990e0",
+      "bytes": 3079
+    },
+    {
+      "path": "m0r1-acp-v105-r3/public-projections/runner.json",
+      "sha256": "1b4fd98aa71772df6898206f507c71d5c15601e2cf986bf0ba3f08a693368295",
+      "bytes": 60
+    }
+  ],
+  "refs": [
+    {
+      "path": "specs/rust-m0r1-acp-qualification.json",
+      "sha256": "1c36dc943b2bfe18fcf44aa440874b3da0208bbb204a56d78157bb2b7da19e4a",
+      "bytes": 4767
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-acp/manifest.json",
+      "sha256": "8bb36f549bbf1e10052a2e1d6a2e324ccd1c359928e9329e9cc51b5485b0700f",
+      "bytes": 42271
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-acp/public-observations.tar.gz",
+      "sha256": "67db852e75121cf4228f7dc7bd9b49c12e1fba58da90788b7144aa0b86261322",
+      "bytes": 153402
+    },
+    {
+      "path": "specs/rust-m0r1-acp-status.md",
+      "sha256": "b40b285674ac705ab2374b3e75e482d98f70b99a32f1c9a53a188076286c5f9f",
+      "bytes": 5807
+    },
+    {
+      "path": "specs/rust-m0r1-acp-implementation-brief.md",
+      "sha256": "96ca4571dcbe16ecc0fe8e24961380d8f0308756dafcf386015e35cd41ec72cb",
+      "bytes": 11073
+    },
+    {
+      "path": "specs/rust-m0r1-acp-tester-brief.md",
+      "sha256": "547dc7cd93cc487f698bd162d0a09dadfd5a096fa05445032b804df6aa0843c3",
+      "bytes": 11997
+    },
+    {
+      "path": "specs/rust-m0r5-acp-consumer-implementation-brief-v1.0.md",
+      "sha256": "9f98c94838219cbe35c81575f64cdf622d2b8183373774b917821c8722dbd8de",
+      "bytes": 1177
+    },
+    {
+      "path": "specs/rust-m0r5-acp-consumer-tester-brief-v1.0.md",
+      "sha256": "7f440cd3e83b889e830e480be1c737abce5ddf6a5f897013f8ac51adb77d054e",
+      "bytes": 1015
+    }
+  ]
+}

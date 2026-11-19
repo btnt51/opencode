@@ -1,0 +1,5 @@
+# ACP consumer evidence crosswalk v1.0
+
+CA01–06, M0.43.r05, story 1-052. Check the four accepted M0.38 dependencies. Apply the pinned evidence policy. Accepted M0.16 qualifies two finite same-baseline Original lifecycles using the independent Python stdlib JSON-RPC client owned-acp-client version1 with ACP1. This is a matching observed reference. Bind the original accept commit, qualification, status, briefs, manifest and archive. Keep actual recorded versions and source runtime distinct from installed/release/native parity.
+
+Crosswalk initialize to protocol/capabilities and session/new to chosen localhost model, then session/prompt to successful output and end_turn. Correlate a distinct pending prompt with session/cancel, the cancelled result and partial output, then successful reuse. Bind the separately observed abrupt client-pipe case and both cleanup receipts. Keep request order, responses, synthetic text and run details to their accepted scope through links and recorded hashes. Bind the exact archive operation, test, audit, observation/cleanup and exit members. No additional Original run or test source required for exact accepted equivalent execution.
