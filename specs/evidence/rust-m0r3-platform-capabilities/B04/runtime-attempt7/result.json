@@ -1,0 +1,165 @@
+{
+  "binary": {
+    "bytes": 450,
+    "path": "/tmp/opencode-loopback-case-_8wzyb03/run-musl-release",
+    "sha256": "0fdc30f39664cf1e2eb3350bc2baf4b1372d7380d04086cd4e5a050327ec2910"
+  },
+  "bunVersion": "1.4.2",
+  "capabilities": {
+    "filesystem": {
+      "evidenceKind": "runtime",
+      "observations": [
+        "PC03.filesystem"
+      ],
+      "result": "passed",
+      "scope": "owned workspace"
+    },
+    "network": {
+      "evidenceKind": "runtime",
+      "observations": [
+        "PC02.readiness",
+        "PC02.info"
+      ],
+      "result": "passed",
+      "scope": "owned loopback HTTP"
+    },
+    "process": {
+      "evidenceKind": "runtime",
+      "observations": [
+        "PC03.process"
+      ],
+      "result": "passed",
+      "scope": "owned workspace shell"
+    },
+    "pty": {
+      "evidenceKind": "runtime",
+      "observations": [],
+      "result": "not_run",
+      "scope": "owned workspace",
+      "unresolved": "includePty is false for initial B01 run"
+    },
+    "ui": {
+      "evidenceKind": "receipt",
+      "observations": [],
+      "result": "unresolved",
+      "scope": "packaged profile",
+      "unresolved": "No matching consumer UI receipt was supplied to this checker"
+    }
+  },
+  "cleanup": {
+    "childPid": 19,
+    "fallback": null,
+    "listener": "connection_refused",
+    "naturalExit": true,
+    "reaped": true,
+    "serverExit": 0,
+    "status": "passed"
+  },
+  "evidenceRefs": [
+    {
+      "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+      "pointer": "/rows/3",
+      "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-platform-b04/runtime6/platform-b04.evidence/result.json",
+      "pointer": "/observation",
+      "sha256": "93b11512089976de90a470ad8fc3efca4de58a6645479afccb35f35cf3e4f9dc"
+    }
+  ],
+  "failure": null,
+  "observations": [
+    {
+      "id": "PC02.readiness",
+      "status": "passed",
+      "url": "http://127.0.0.1:44513"
+    },
+    {
+      "id": "PC02.info",
+      "status": "passed",
+      "version": "2.0.16"
+    },
+    {
+      "id": "PC03.filesystem",
+      "path": "/tmp/opencode-loopback-case-_8wzyb03/workspace/pc/data.txt",
+      "readBytesHex": "50435f46530a",
+      "readBytesUtf8": "PC_FS\n",
+      "readContentType": "text/plain",
+      "readStatus": 200,
+      "status": "passed",
+      "writeContentType": "application/json",
+      "writeResponse": {
+        "data": {
+          "path": "/tmp/opencode-loopback-case-_8wzyb03/workspace/pc/data.txt"
+        },
+        "location": {
+          "directory": "/tmp/opencode-loopback-case-_8wzyb03/workspace"
+        }
+      },
+      "writeStatus": 200
+    },
+    {
+      "cursor": 8,
+      "deleteStatus": 204,
+      "deleted": true,
+      "exit": 7,
+      "id": "PC03.process",
+      "missingContentType": "application/json",
+      "missingResponse": {
+        "_tag": "ShellNotFoundError",
+        "id": "sh_1f4ee7c66001lIy0Nij0o1bQk8",
+        "message": "Shell command not found: sh_1f4ee7c66001lIy0Nij0o1bQk8"
+      },
+      "missingStatus": 404,
+      "output": "PC_SHELL",
+      "shellId": "sh_1f4ee7c66001lIy0Nij0o1bQk8",
+      "shellStatus": "exited",
+      "size": 8,
+      "status": "passed",
+      "truncated": false
+    }
+  ],
+  "runtimes": {
+    "alpine": "3.23.8",
+    "appVersion": "2.0.16",
+    "musl": "1.2.5-r24",
+    "scope": "native Linux ARM64 musl in chroot"
+  },
+  "setup": {
+    "status": "passed",
+    "workspace": "/tmp/opencode-loopback-case-_8wzyb03/workspace"
+  },
+  "task": "M0.36.r03",
+  "tupleId": "B04",
+  "nativeAlpineAdapter": {
+    "qualifiedArtifact": {
+      "path": "/home/btnt51/ai/opencode/rust/target/qualification/m0r2-platform-B04-attempt6/out/cli-linux-arm64-musl/bin/opencode",
+      "bytes": 197594320,
+      "sha256": "b76ac42b56ba93dc2d46cb5bba2bd9912b29abfcf40c8cebf82377f21cce4046"
+    },
+    "namespace": "outer isolated launcher",
+    "mountsRemoved": true,
+    "artifactUnchanged": true,
+    "ownedAlpine": "/tmp/opencode-loopback-case-_8wzyb03/alpine",
+    "nativeABI": [
+      "aarch64",
+      "3.23.8",
+      "musl libc (aarch64)",
+      "Version 1.2.5"
+    ],
+    "samePathWorkspace": "/tmp/opencode-loopback-case-_8wzyb03/workspace",
+    "guestCLI": "/usr/local/bin/opencode",
+    "wrapper": {
+      "path": "/tmp/opencode-loopback-case-_8wzyb03/run-musl-release",
+      "bytes": 450,
+      "sha256": "0fdc30f39664cf1e2eb3350bc2baf4b1372d7380d04086cd4e5a050327ec2910"
+    },
+    "checkerBinding": {
+      "path": "/tmp/opencode-loopback-case-_8wzyb03/public-checker-binding.json",
+      "bytes": 5031,
+      "sha256": "1120ded8b56141783f61117249281e98fdaf73e1d7f57e275ee88613cb0738aa"
+    },
+    "mountCount": 4,
+    "adapterFailures": []
+  }
+}
