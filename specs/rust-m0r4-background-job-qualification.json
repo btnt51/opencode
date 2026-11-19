@@ -1,0 +1,87 @@
+{
+  "task": "M0.48.r04",
+  "story": "1-141",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.44.r01",
+    "M0.44.r02",
+    "M0.44.r03",
+    "M0.44.r04",
+    "M0.44.r05",
+    "M0.44.r06",
+    "M0.44.r07",
+    "M0.44.r08"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r4-background-job/candidate-attempt1.json",
+      "sha256": "711c1a3d62c443efdda191483a27e617cc8c2873db7c3e87cd31415020fb4637",
+      "bytes": 3347
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-background-job/runtime-attempt1/result.json",
+      "sha256": "6b8020f5d2e23e23e74e41ec250beef4e367858296fb1ce58e9feb2ae0cd04cf",
+      "bytes": 6531
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-background-job/runtime-attempt1/launch-exit.json",
+      "sha256": "fc435b222f31a5e4c46afc1b6eb7f5f127018b115a402fdf7e1df672f2fc24d9",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-background-job/canonical-check-attempt1.json",
+      "sha256": "2c1038c5b4607c08ad1b9e36b397c83d7e0bbfc5441f2e0f7c8a5c7b8603607e",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "JB-LIFECYCLE",
+        "name": "tracks process-local work through explicit observation",
+        "status": "pass"
+      },
+      {
+        "id": "JB-BACKGROUND",
+        "name": "retains background ownership and terminal output until notification acknowledgment",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "providerMode": "no-model-execution"
+  },
+  "selectedAssertionOutcomes": {
+    "lifecycle": [
+      "running",
+      "timed-out observation",
+      "completed"
+    ],
+    "background": [
+      "absent",
+      "running",
+      "completed",
+      "acknowledged"
+    ],
+    "output": "done"
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "JB01",
+      "JB02",
+      "JB03",
+      "JB04",
+      "JB05",
+      "JB06"
+    ],
+    "verifiedBindings": 33
+  },
+  "scope": "Two actual unchanged Original Core controlled in-process Job start/wait/completion and background marker cases. Running is observable progress. Separate shell, model, emitted notification, cancel and restart remain outside this observed scope.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

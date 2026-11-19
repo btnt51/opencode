@@ -1,0 +1,103 @@
+{
+  "task": "M0.48.r04",
+  "story": "1-141",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.44.r01",
+    "M0.44.r02",
+    "M0.44.r03",
+    "M0.44.r04",
+    "M0.44.r05",
+    "M0.44.r06",
+    "M0.44.r07",
+    "M0.44.r08"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r4-background-job/runtime-binding-attempt1.json",
+      "sha256": "71cb0b2c213b1041702389e259f4f3a4b6b59d9ebd51bba051232ce92384f3c0",
+      "bytes": 5235
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-background-job/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-background-job/runtime-attempt1/dispatch.json",
+      "sha256": "070819b9c94430853dc1ed5adfcb3251e44002fd054873fbab2159d47487dbc7",
+      "bytes": 764
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-background-job/runtime-attempt1/launch-exit.json",
+      "sha256": "fc435b222f31a5e4c46afc1b6eb7f5f127018b115a402fdf7e1df672f2fc24d9",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-background-job/runtime-attempt1/launch-intent.json",
+      "sha256": "b48a2b9bad318eeae0d60769bf549507c71e8727d630afe97e7f97c7f4a08a53",
+      "bytes": 1044
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-background-job/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "e7d7123d2758d27d06c2ccbaa55fb10bdc1b115e24ba058c011c2035212a1a78",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-background-job/runtime-attempt1/namespace.json",
+      "sha256": "efdbb965a5828a0dde4dce0de040923b6662fe77305eed0101b7fdc81092a6d2",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-background-job/runtime-attempt1/result.json",
+      "sha256": "6b8020f5d2e23e23e74e41ec250beef4e367858296fb1ce58e9feb2ae0cd04cf",
+      "bytes": 6531
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-background-job/canonical-check-attempt1.json",
+      "sha256": "2c1038c5b4607c08ad1b9e36b397c83d7e0bbfc5441f2e0f7c8a5c7b8603607e",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "JB-LIFECYCLE",
+        "name": "tracks process-local work through explicit observation",
+        "status": "pass"
+      },
+      {
+        "id": "JB-BACKGROUND",
+        "name": "retains background ownership and terminal output until notification acknowledgment",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "providerMode": "no-model-execution"
+  },
+  "scope": "Two actual unchanged Original Core controlled in-process Job start/wait/completion and background marker cases. Running is observable progress. Separate shell, model, emitted notification, cancel and restart remain outside this observed scope.",
+  "expectedAssertions": {
+    "lifecycle": [
+      "running",
+      "timed-out observation",
+      "completed"
+    ],
+    "background": [
+      "absent",
+      "running",
+      "completed",
+      "acknowledged"
+    ],
+    "output": "done"
+  }
+}
