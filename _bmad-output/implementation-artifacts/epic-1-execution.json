@@ -1555,17 +1555,17 @@
   ],
   "completed": 112,
   "total": 174,
-  "current_story": "1-018",
+  "current_story": null,
   "constraints": "14attempts per inherited logical task; one atomic outcome at a time; dependencies not bypassed; unavailable mandatory proof is not acceptance.",
-  "updated_at": "2026-11-19T19:50:26.148992+00:00",
+  "updated_at": "2026-11-19T19:51:13.277755+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
   "next_atomic": "M0.36.r02",
-  "next_atomic_reason": "Continue native packaged D06 and scoped platform/legacy evidence. Managed Workerd W01 remains separate from accepted guest invocation.",
-  "current_atomic": "M0.56.r03",
+  "next_atomic_reason": "The remaining declared native and managed profiles need matching execution environments. The other independent qualification roots and checkpoint references are listed in blockers.",
+  "current_atomic": null,
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
@@ -1583,14 +1583,60 @@
       "M0.38.r03"
     ]
   },
-  "current_phase": "accepted",
-  "current_attempt": 8,
+  "current_phase": "blocked_on_remaining_qualification",
+  "current_attempt": null,
   "blockers": [
     {
-      "story": "1-018",
-      "task": "M0.56.r03",
-      "reason": "local_workerd_startup_failure",
-      "evidence": "specs/evidence/rust-m0r1-workerd-runtime/failure1.json"
+      "story": "1-031",
+      "task": "M0.36.r02",
+      "reason": "required_platform_execution",
+      "detail": "Twenty declared profiles remain unobserved. Nineteen require matching native macOS, Windows, or Linux x64 execution. W01 requires managed Durable Objects execution and the production Workerd runtime version.",
+      "evidence": "specs/evidence/rust-m0r2-platform-d06/local-execution-checkpoint.json",
+      "additionalDependentStories": 42
+    },
+    {
+      "story": "1-032",
+      "task": "M0.36.r03",
+      "reason": "required_platform_capabilities",
+      "detail": "The task is exhausted at 14/14. D06 FS-write failed without a response status and D06 PTY was not reached. The exact B04 Linux ARM64 musl PTY previously failed because gnu_get_libc_version was unavailable. Matching release observations are needed for the remaining rows.",
+      "evidence": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt12.json",
+      "additionalDependentStories": 42,
+      "lastFailure": "specs/evidence/rust-m0r3-platform-capabilities/D06/failure-attempt14.json",
+      "attemptsUsed": 14,
+      "attemptLimit": 14
+    },
+    {
+      "story": "1-037",
+      "task": "M0.53.r02",
+      "reason": "unchanged_plugin_success_coverage",
+      "detail": "Six scoped successes of 2069 callable facades. Remaining per-method fixtures and the mandatory unchanged user plugin inventory, identities and fixtures are unestablished.",
+      "evidence": "specs/evidence/rust-m0r2-plugin-success/registration-partial-checkpoint-attempt2.json",
+      "additionalDependentStories": 20
+    },
+    {
+      "story": "1-038",
+      "task": "M0.53.r03",
+      "reason": "unchanged_plugin_error_and_ordering_coverage",
+      "detail": "Two exact invocation errors reviewed. Remaining rejection, registration error and ordering fixtures are required, including applicable unchanged user plugins.",
+      "evidence": "specs/evidence/rust-m0r3-plugin-rejections/partial-checkpoint-attempt1.json",
+      "additionalDependentStories": 20
+    },
+    {
+      "story": "1-039",
+      "task": "M0.53.r04",
+      "reason": "unchanged_plugin_side_effect_coverage",
+      "detail": "Two exact cleanup effects reviewed. Remaining per-method effects and the required unchanged user plugin fixtures are unestablished.",
+      "evidence": "specs/evidence/rust-m0r4-plugin-effects/partial-checkpoint-attempt1.json",
+      "additionalDependentStories": 20
+    },
+    {
+      "story": "1-078",
+      "task": "M0.54.r02",
+      "reason": "legacy_runtime_fixture_coverage",
+      "detail": "Reviewed evidence is scoped to selected hook, option and tool fixtures. Remaining natural executions, hook/option/tool variants and mandatory user fixtures are open. Selected shell.env runs timed out without public runtime evidence. Historical lock execution and the manifest-aligned undici 8.3.0 startup failure remain distinct.",
+      "evidence": "specs/evidence/rust-m0r2-legacy-plugin-behavior/partial-checkpoint-attempt8.json",
+      "additionalDependentStories": 8,
+      "lastFailure": "specs/evidence/rust-m0r2-legacy-plugin-behavior/shell-env-marker-failure-attempt10.json"
     }
   ]
 }
