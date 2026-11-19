@@ -1,0 +1,60 @@
+{
+  "primary": "ses_cu_primary",
+  "other": "ses_cu_other",
+  "user": {
+    "sessionID": "ses_cu_primary",
+    "id": "msg_cu_user",
+    "type": "user",
+    "text": "Cancel me",
+    "metadata": {
+      "case": "user"
+    },
+    "delivery": "steer",
+    "resume": false
+  },
+  "synthetic": {
+    "sessionID": "ses_cu_primary",
+    "id": "msg_cu_synthetic",
+    "type": "synthetic",
+    "text": "Steer this",
+    "description": "Job",
+    "metadata": {
+      "case": "synthetic"
+    },
+    "delivery": "queue",
+    "resume": false
+  },
+  "sentinel": {
+    "sessionID": "ses_cu_other",
+    "id": "msg_cu_other",
+    "type": "user",
+    "text": "Untouched",
+    "metadata": {
+      "case": "sentinel"
+    },
+    "delivery": "queue",
+    "resume": false
+  },
+  "readmit": {
+    "sessionID": "ses_cu_primary",
+    "id": "msg_cu_user",
+    "type": "user",
+    "text": "After cancel",
+    "metadata": {
+      "case": "readmit"
+    },
+    "delivery": "queue",
+    "resume": false
+  },
+  "phases": [
+    "CU-STEER",
+    "CU-QUEUE",
+    "CU-SAME",
+    "CU-FOREIGN",
+    "CU-CANCEL",
+    "CU-REPEAT",
+    "CU-READMIT",
+    "CU-DELIVER",
+    "CU-DELIVERED"
+  ]
+}
