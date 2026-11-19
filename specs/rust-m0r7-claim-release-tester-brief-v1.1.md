@@ -1,0 +1,10 @@
+# Public acceptance brief v1.1 — 1-145 / M0.45.r07
+
+- **CL01 — CL-COMPLETE**. The selected unchanged completion/shutdown case observes claims on active work, successful completion clearing the claim and shutdown preserving the other claim for recovery.
+- **CL02 — CL-USER**. The selected unchanged explicit user interrupt case observes an active claim, interrupted true, completed wait and claim cleared.
+- **CL03**. Real authenticated loopback Original HTTP server and controlled local model. Stage CL_FAILURE and CL_USER as distinct synthetic inputs in sessions ses_cl_failure and ses_cl_user with explicit titles. Each provider receives one controlled primary request and waits.
+- **CL04**. Approved persisted-state projection shows active claim present. Model failure returns controlled HTTP400 with “CL controlled invalid request” and records execution.failed/provider.invalid-request. User requests public interruption during the held provider call, gets interrupted true and records execution.interrupted/reason user. Both terminal snapshots clear the claim and set the counter to zero.
+- **CL05**. First server exits naturally. Reopen same owned DB and config with a second process, without prompts/resume requests. After readiness and wait operations, a five-second observation records zero additional provider requests and durable starts/terminals. Active list excludes both Sessions and projected claims and counters stay cleared. This is a bounded observation.
+- **CL06**. Verify exact selected names in the two passing unchanged cases, both native cases, actual HTTP results, observations, identities, input hashes, isolation, exit/reap and owned cleanup plus canonical and independent review. Native time limits are 30s readiness, 20s per case, 10s disposal per server and 150s outer. Audit approved public receipts only.
+
+Public HTTP operations include create, prompt, wait, interrupt and active status. Provider failure is an ordinary active failure. Shutdown preserves its marker in the separate selected control case.

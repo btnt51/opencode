@@ -1,0 +1,190 @@
+{
+  "task": "M0.45.r07",
+  "story": "1-145",
+  "attempt": 4,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "observed": {
+    "selected": {
+      "passed": 2,
+      "failed": 0
+    },
+    "nativeCases": [
+      {
+        "case": "provider-failure",
+        "sessionID": "ses_cl_failure",
+        "during": {
+          "claimPresent": true,
+          "resumeAttempts": 0
+        },
+        "after": {
+          "claimPresent": false,
+          "resumeAttempts": 0
+        },
+        "terminalEvents": [
+          {
+            "seq": 7,
+            "type": "session.execution.failed.1",
+            "data": {
+              "sessionID": "ses_cl_failure",
+              "error": {
+                "type": "provider.invalid-request",
+                "message": "CL controlled invalid request",
+                "status": 400
+              }
+            }
+          }
+        ],
+        "publicInterruptAccepted": null,
+        "publicWaitStatus": 204
+      },
+      {
+        "case": "user-interruption",
+        "sessionID": "ses_cl_user",
+        "during": {
+          "claimPresent": true,
+          "resumeAttempts": 0
+        },
+        "after": {
+          "claimPresent": false,
+          "resumeAttempts": 0
+        },
+        "terminalEvents": [
+          {
+            "seq": 7,
+            "type": "session.execution.interrupted.1",
+            "data": {
+              "sessionID": "ses_cl_user",
+              "reason": "user"
+            }
+          }
+        ],
+        "publicInterruptAccepted": true,
+        "publicWaitStatus": 204
+      }
+    ],
+    "reopen": {
+      "secondPID": 28,
+      "sameDatabase": true,
+      "sameConfig": true,
+      "ready": true,
+      "activeStatus": 200,
+      "activeAfterObservation": {},
+      "observationSeconds": 5,
+      "providerCountBeforeFirstExit": 2,
+      "providerCountAfterReopenReady": 2,
+      "providerCountAfterObservation": 2,
+      "executionLifecycleBefore": {
+        "ses_cl_failure": [
+          [
+            2,
+            "session.execution.started.1"
+          ],
+          [
+            7,
+            "session.execution.failed.1"
+          ]
+        ],
+        "ses_cl_user": [
+          [
+            2,
+            "session.execution.started.1"
+          ],
+          [
+            7,
+            "session.execution.interrupted.1"
+          ]
+        ]
+      },
+      "executionLifecycleAfter": {
+        "ses_cl_failure": [
+          [
+            2,
+            "session.execution.started.1"
+          ],
+          [
+            7,
+            "session.execution.failed.1"
+          ]
+        ],
+        "ses_cl_user": [
+          [
+            2,
+            "session.execution.started.1"
+          ],
+          [
+            7,
+            "session.execution.interrupted.1"
+          ]
+        ]
+      },
+      "claimsAfter": {
+        "ses_cl_failure": {
+          "claimPresent": false,
+          "resumeAttempts": 0
+        },
+        "ses_cl_user": {
+          "claimPresent": false,
+          "resumeAttempts": 0
+        }
+      }
+    }
+  },
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r7-claim-release/selected-runtime-binding-attempt2.json",
+      "sha256": "82c6ee249d9e409e4df123a0fc4458335070b9ae16036a8720e65d0744e66bf4",
+      "bytes": 5097
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-claim-release/selected/runtime-attempt2/result.json",
+      "sha256": "014cb6375dee8c31d83acc719900689d9af72b3561ea74a4f726af39d5bd19f5",
+      "bytes": 6434
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-claim-release/selected/runtime-attempt2/launch-exit.json",
+      "sha256": "4f07f3c5e3910aa156bf9983d971b489b45e37d797c3da591539c72068552b90",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-claim-release/native-runtime-binding-attempt4.json",
+      "sha256": "34498cb5e53eb59a03760bd1e037b0812ff4aac6eb84968e93d4bd7f4d6b0a3e",
+      "bytes": 7110
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-claim-release/native/runtime-attempt4/result.json",
+      "sha256": "40e5fe97f7dade6ad951dc54ba3b5940be3149f1413f77885ad35df8ac67b71f",
+      "bytes": 6508
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-claim-release/native/runtime-attempt4/launch-exit.json",
+      "sha256": "49f22894d71c172a4bff21665026e79d2209a0f5986f88dc69b1379bf6b6343f",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-claim-release/native/runtime-attempt4/scope-verified.json",
+      "sha256": "3bcffa5c9c5814900547c997ea56985433a9506d9c67754f8a20931216ec5427",
+      "bytes": 66
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-claim-release/native/runtime-attempt4/host-scope.jsonl",
+      "sha256": "e1ea14621c2d8349a0aa48ed6c6036ee53a40786e047f0d7f6863352c7f856b1",
+      "bytes": 145
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-claim-release/native/runtime-attempt4/dispatch.json",
+      "sha256": "262f7008eefb81f243f0e6613c215e78c4bf699415b885ea009fd423046bd019",
+      "bytes": 1089
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-claim-release/native/runtime-attempt4/namespace.json",
+      "sha256": "094767b98ef431544af07c5daa6f6f338945f9166c965c7ae0f8b01cb75e96fc",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-claim-release/canonical-check-attempt4.json",
+      "sha256": "a38b0a5903873179ec7f474973177c723452a72eef45eb221772e2f0010cd211",
+      "bytes": 222
+    }
+  ],
+  "scope": "Exact selected completion/shutdown/user cases plus native ordinary provider failure and user interrupt. Five-second same-state reopen with no observed pickup for these two terminal Sessions."
+}

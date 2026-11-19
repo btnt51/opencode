@@ -9982,7 +9982,95 @@
           "evidence": "specs/rust-m0r1-web-consumer-qualification.json"
         }
       ]
+    },
+    "M0.45.r07": {
+      "budget_id": "M0.45.r07",
+      "limit": 14,
+      "attempts_used": 4,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Reconciled distinct atomic split. M0G process-loss and the previously accepted user interruption scope are separate. No prior attempt covers this exact claim-release result.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T15:44:16.029461+00:00",
+          "scope": "CL01–CL06 ordinary claim release and shutdown preservation. Selected completion/user cases and two actual reopen profiles after active terminals.",
+          "reason": "setup_failed",
+          "check_result": "FAIL",
+          "finished_at": "2026-11-19T15:45:15.987169+00:00",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r7-claim-release/selected/runtime-attempt1/result.json",
+              "sha256": "3d149ed0e36f4f1940f1b37f76d671091c1bea3b4dc2f40c3c84436a138a200b"
+            }
+          ],
+          "outcome": "Shared runner requires binding exactly one evidence directory below specs/evidence; nested selected binding resolved repository root one directory too deep. No selected case executed, launcher reaped and removed its root."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T15:45:15.987169+00:00",
+          "scope": "Correct binding depth. Run exact completion/user cases and unchanged planned ordinary terminal/reopen same DB fixture.",
+          "reason": "setup_failed",
+          "check_result": "FAIL",
+          "finished_at": "2026-11-19T15:52:02.233034+00:00",
+          "outcome": "Both selected unchanged tests passed. Native run exited during startup readiness handling with TypeError before recording ready PID or provider calls. Scope markers and root cleanup were retained.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r7-claim-release/selected/runtime-attempt2/result.json",
+              "sha256": "014cb6375dee8c31d83acc719900689d9af72b3561ea74a4f726af39d5bd19f5"
+            },
+            {
+              "path": "specs/evidence/rust-m0r7-claim-release/native/runtime-attempt2/result.json",
+              "sha256": "a51b0da0fa3c6f9234933c175f19e7c568c9ee58bac6c751a1139a6a1db74ea3"
+            },
+            {
+              "path": "specs/evidence/rust-m0r7-claim-release/native/runtime-attempt2/host-scope.jsonl",
+              "sha256": "71349d413b7a703df2693a0de0a9aba2828b08726cae0ca7e505888c80fe80eb"
+            },
+            {
+              "path": "specs/evidence/rust-m0r7-claim-release/native/runtime-attempt2/launch-exit.json",
+              "sha256": "11acd661e8ad0a241e2a3a2aefdcedd9e11313415420d17efc7f81b148e73fc2"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T15:53:17.386048+00:00",
+          "scope": "Analyst reviewed native setup root cause after two failed attempts. Repair bounded readiness scan/diagnostics, versioned lifecycle events, socket and counters. Reuse exact passing selected expected mode unchanged.",
+          "reason": "setup_failed",
+          "check_result": "FAIL",
+          "finished_at": "2026-11-19T15:58:40.386546+00:00",
+          "outcome": "Readiness timed out before provider activity. Static diagnosis shows runner HTTP authentication used a different synthetic password than the native server launcher. EOF and namespace root cleanup recorded.",
+          "evidence": [
+            {
+              "path": "specs/evidence/rust-m0r7-claim-release/native/runtime-attempt3/result.json",
+              "sha256": "b736f9920dcd14a71417ff070d61127e853287db530b50d3e7431a65230dc70d"
+            },
+            {
+              "path": "specs/evidence/rust-m0r7-claim-release/native/runtime-attempt3/launch-exit.json",
+              "sha256": "9460a8c4dbf7ce5ddba99d4cfd7aead815fd4783ce0357e1896c80433cc6a3e5"
+            },
+            {
+              "path": "specs/evidence/rust-m0r7-claim-release/native/runtime-attempt3/host-scope.jsonl",
+              "sha256": "84092535981345e8ac4099d2d79122009e58163a74b95fe79674dd137d679338"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-11-19T15:58:40.386546+00:00",
+          "scope": "Use the same launcher-provided synthetic credential for native host and public client, preserve exact fixture and required verification.",
+          "finished_at": "2026-11-19T16:07:46.038272+00:00",
+          "outcome": "Selected unchanged completion/shutdown and user interruption tests passed2/2. Ordinary provider400 and explicit user interrupt cleared real durable claims. Genuine same DB reopen observed no further work for5s. Independent CLEAR and canonical35/35.",
+          "evidence": "specs/rust-m0r7-claim-release-qualification.json"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-19T16:07:03.816547+00:00"
+  "updated_at": "2026-11-19T16:07:46.038272+00:00"
 }

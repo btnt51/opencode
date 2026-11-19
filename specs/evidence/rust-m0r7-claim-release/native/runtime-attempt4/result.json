@@ -1,0 +1,258 @@
+{
+  "status": "passed",
+  "runtime": {
+    "applicationVersion": "2.0.16",
+    "bunVersion": "1.4.2"
+  },
+  "bindingSHA256": "34498cb5e53eb59a03760bd1e037b0812ff4aac6eb84968e93d4bd7f4d6b0a3e",
+  "binarySHA256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1",
+  "entrypointSHA256": "2c26b4cca7b98148fb77eb09be272bd846024fd4066f146efb65716622fd9bfa",
+  "configSHA256": "614d191cabbac3afee5e4c2210c999d13aa39db51512d90bb2adeb2c0e6c8ff4",
+  "database": {
+    "owned": true,
+    "path": "<owned-root>/data/opencode.db"
+  },
+  "provider": {
+    "ownedLoopback": true,
+    "requestCount": 2,
+    "requests": [
+      {
+        "case": "provider-failure",
+        "method": "POST",
+        "path": "/v1/responses",
+        "loopbackClient": true,
+        "authorizationPresent": true,
+        "bodySHA256": "054576ef6382c9f993ab29c7c8767ee2a48076fa9569ea706add9fd19f8d6f71",
+        "status": 400
+      },
+      {
+        "case": "user-interruption",
+        "method": "POST",
+        "path": "/v1/responses",
+        "loopbackClient": true,
+        "authorizationPresent": true,
+        "bodySHA256": "6e74d05bd4996331d851daeb091f84d3aae815497b6716cac901a6ad6b79179d",
+        "status": null
+      }
+    ]
+  },
+  "cases": [
+    {
+      "sessionID": "ses_cl_failure",
+      "messageID": "msg_cl_failure",
+      "case": "provider-failure",
+      "providerRequest": {
+        "case": "provider-failure",
+        "method": "POST",
+        "path": "/v1/responses",
+        "loopbackClient": true,
+        "authorizationPresent": true,
+        "bodySHA256": "054576ef6382c9f993ab29c7c8767ee2a48076fa9569ea706add9fd19f8d6f71",
+        "status": 400
+      },
+      "during": {
+        "claimPresent": true,
+        "resumeAttempts": 0
+      },
+      "startEvent": {
+        "seq": 2,
+        "type": "session.execution.started.1",
+        "data": {
+          "sessionID": "ses_cl_failure"
+        }
+      },
+      "terminalEvents": [
+        {
+          "seq": 7,
+          "type": "session.execution.failed.1",
+          "data": {
+            "sessionID": "ses_cl_failure",
+            "error": {
+              "type": "provider.invalid-request",
+              "message": "CL controlled invalid request",
+              "status": 400
+            }
+          }
+        }
+      ],
+      "after": {
+        "claimPresent": false,
+        "resumeAttempts": 0
+      },
+      "publicInterruptAccepted": null,
+      "publicWaitStatus": 204,
+      "publicActiveStatus": 200,
+      "publicMessageCount": 3,
+      "providerCallsAfterTerminal": 1
+    },
+    {
+      "sessionID": "ses_cl_user",
+      "messageID": "msg_cl_user",
+      "case": "user-interruption",
+      "providerRequest": {
+        "case": "user-interruption",
+        "method": "POST",
+        "path": "/v1/responses",
+        "loopbackClient": true,
+        "authorizationPresent": true,
+        "bodySHA256": "6e74d05bd4996331d851daeb091f84d3aae815497b6716cac901a6ad6b79179d",
+        "status": null
+      },
+      "during": {
+        "claimPresent": true,
+        "resumeAttempts": 0
+      },
+      "startEvent": {
+        "seq": 2,
+        "type": "session.execution.started.1",
+        "data": {
+          "sessionID": "ses_cl_user"
+        }
+      },
+      "terminalEvents": [
+        {
+          "seq": 7,
+          "type": "session.execution.interrupted.1",
+          "data": {
+            "sessionID": "ses_cl_user",
+            "reason": "user"
+          }
+        }
+      ],
+      "after": {
+        "claimPresent": false,
+        "resumeAttempts": 0
+      },
+      "publicInterruptAccepted": true,
+      "publicWaitStatus": 204,
+      "publicActiveStatus": 200,
+      "publicMessageCount": 3,
+      "providerCallsAfterTerminal": 2
+    }
+  ],
+  "firstExit": {
+    "label": "server-1",
+    "pid": 10,
+    "exitCode": 0,
+    "reaped": true,
+    "markers": [
+      {
+        "event": "before-app-disposal",
+        "pid": 10,
+        "at": "2026-11-19T16:00:09.323Z"
+      },
+      {
+        "event": "after-app-disposal",
+        "pid": 10,
+        "at": "2026-11-19T16:00:09.734Z"
+      }
+    ],
+    "disposalSeconds": 0.411,
+    "stdoutSHA256": "121fdf55c4f106e323b895f4a61564f0a34c19c7135c6569eb68c62d88abc24c",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "firstScopeMarkers": [
+    {
+      "event": "before-app-disposal",
+      "pid": 10,
+      "at": "2026-11-19T16:00:09.323Z"
+    },
+    {
+      "event": "after-app-disposal",
+      "pid": 10,
+      "at": "2026-11-19T16:00:09.734Z"
+    }
+  ],
+  "reopen": {
+    "secondPID": 28,
+    "sameDatabase": true,
+    "sameConfig": true,
+    "ready": true,
+    "activeStatus": 200,
+    "activeAfterObservation": {},
+    "observationSeconds": 5,
+    "providerCountBeforeFirstExit": 2,
+    "providerCountAfterReopenReady": 2,
+    "providerCountAfterObservation": 2,
+    "executionLifecycleBefore": {
+      "ses_cl_failure": [
+        [
+          2,
+          "session.execution.started.1"
+        ],
+        [
+          7,
+          "session.execution.failed.1"
+        ]
+      ],
+      "ses_cl_user": [
+        [
+          2,
+          "session.execution.started.1"
+        ],
+        [
+          7,
+          "session.execution.interrupted.1"
+        ]
+      ]
+    },
+    "executionLifecycleAfter": {
+      "ses_cl_failure": [
+        [
+          2,
+          "session.execution.started.1"
+        ],
+        [
+          7,
+          "session.execution.failed.1"
+        ]
+      ],
+      "ses_cl_user": [
+        [
+          2,
+          "session.execution.started.1"
+        ],
+        [
+          7,
+          "session.execution.interrupted.1"
+        ]
+      ]
+    },
+    "claimsAfter": {
+      "ses_cl_failure": {
+        "claimPresent": false,
+        "resumeAttempts": 0
+      },
+      "ses_cl_user": {
+        "claimPresent": false,
+        "resumeAttempts": 0
+      }
+    }
+  },
+  "secondExit": {
+    "label": "server-2",
+    "pid": 28,
+    "exitCode": 0,
+    "reaped": true,
+    "markers": [
+      {
+        "event": "before-app-disposal",
+        "pid": 28,
+        "at": "2026-11-19T16:00:26.241Z"
+      },
+      {
+        "event": "after-app-disposal",
+        "pid": 28,
+        "at": "2026-11-19T16:00:26.886Z"
+      }
+    ],
+    "disposalSeconds": 0.645,
+    "stdoutSHA256": "15f88034e8bd299392295fb2a8e8192eb59a64bd53a24581d4086bc9c49d596f",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "cleanup": {
+    "pid": 28,
+    "disposalCapSeconds": 10,
+    "providerClosed": true
+  }
+}
