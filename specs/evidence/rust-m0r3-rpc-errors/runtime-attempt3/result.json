@@ -1,0 +1,173 @@
+{
+  "status": "passed",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "profile": "server-process-bun-persist",
+  "activation": {
+    "status": 200,
+    "plugins": [
+      "fixture.m1c.legacy",
+      "fixture.rpc.errors"
+    ]
+  },
+  "calls": [
+    {
+      "id": "unavailable",
+      "status": 400,
+      "submittedAt": 1795092867.7178936,
+      "completedAt": 1795092867.733969,
+      "responseBytes": 92,
+      "responseSha256": "542493795c9774f71ecab40cdbbc0ab24e1ed7555ba4c6acb377499735defbba",
+      "response": {
+        "_tag": "RpcError",
+        "type": "rpc.unavailable",
+        "message": "RPC is unavailable: fixture.missing"
+      }
+    },
+    {
+      "id": "missing-method",
+      "status": 400,
+      "submittedAt": 1795092867.7340634,
+      "completedAt": 1795092867.7426813,
+      "responseBytes": 108,
+      "responseSha256": "c3eefef9ca260a3ede65bc07cbef69890df5d6e14ee26abc107d2ddeed50d360",
+      "response": {
+        "_tag": "RpcError",
+        "type": "rpc.method_not_found",
+        "message": "Unknown RPC method: fixture.m1c.legacy.missing"
+      }
+    },
+    {
+      "id": "invalid-input",
+      "status": 400,
+      "submittedAt": 1795092867.7427733,
+      "completedAt": 1795092867.7515328,
+      "responseBytes": 84,
+      "responseSha256": "3f8dd004e295db1b197c5e6834e7ba8c8ac583221ca04cfe47de6283cceb11ff",
+      "response": {
+        "_tag": "RpcError",
+        "type": "rpc.invalid_input",
+        "message": "Expected synthetic string"
+      }
+    },
+    {
+      "id": "invalid-output",
+      "status": 500,
+      "submittedAt": 1795092867.7516112,
+      "completedAt": 1795092867.7676592,
+      "responseBytes": 100,
+      "responseSha256": "8fd80887ac9dcdd1939d8358196ad5686705c96a3b3be16a09bf80e1e60a0cfb",
+      "response": {
+        "_tag": "RpcInternalError",
+        "type": "rpc.invalid_output",
+        "message": "Expected synthetic output string"
+      }
+    },
+    {
+      "id": "declared",
+      "status": 400,
+      "submittedAt": 1795092867.7677457,
+      "completedAt": 1795092867.781363,
+      "responseBytes": 99,
+      "responseSha256": "0a0b7c5a7b908e696b3961b5ceca67a15a7d70bd2dd7eb6a7de88441fe48d049",
+      "response": {
+        "_tag": "RpcError",
+        "type": "sample.denied",
+        "message": "Synthetic denied",
+        "data": {
+          "reason": "fixture"
+        }
+      }
+    },
+    {
+      "id": "normalized",
+      "status": 500,
+      "submittedAt": 1795092867.7814605,
+      "completedAt": 1795092867.7912579,
+      "responseBytes": 77,
+      "responseSha256": "56acf30bf289e0255c98225bdae616ed6c461eb14d67d67518824b44707256e2",
+      "response": {
+        "_tag": "RpcInternalError",
+        "type": "rpc.internal",
+        "message": "RPC call failed"
+      }
+    },
+    {
+      "id": "bad-envelope",
+      "status": 400,
+      "submittedAt": 1795092867.7913454,
+      "completedAt": 1795092867.800854,
+      "responseBytes": 78,
+      "responseSha256": "f0cb850011417355e9c43767e78176dee8bbc1641e89016268267b99ca3ef4ed",
+      "responseBody": "{\"_tag\":\"InvalidRequestError\",\"message\":\"Expected Rpc.Input\",\"kind\":\"Payload\"}",
+      "actualDiagnostic": {
+        "_tag": "InvalidRequestError",
+        "message": "Expected Rpc.Input",
+        "kind": "Payload"
+      }
+    },
+    {
+      "id": "healthy",
+      "status": 200,
+      "submittedAt": 1795092867.8009794,
+      "completedAt": 1795092867.8091977,
+      "responseBytes": 45,
+      "responseSha256": "6c1e900c254022b791263023a67449154d88739b7417fdfe40d8e30043ba92bb",
+      "response": {
+        "output": {
+          "case": "after-errors",
+          "value": 23
+        }
+      }
+    }
+  ],
+  "fixtureDigests": {
+    "sourceBefore": [
+      {
+        "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7",
+        "bytes": 801
+      },
+      {
+        "sha256": "dc5f0f1dac3b04abbec967f98518136fd8061d7ce12d067aae4b4641ceb439f0",
+        "bytes": 1227
+      }
+    ],
+    "installedBefore": [
+      {
+        "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7",
+        "bytes": 801
+      },
+      {
+        "sha256": "dc5f0f1dac3b04abbec967f98518136fd8061d7ce12d067aae4b4641ceb439f0",
+        "bytes": 1227
+      }
+    ],
+    "sourceAfter": [
+      {
+        "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7",
+        "bytes": 801
+      },
+      {
+        "sha256": "dc5f0f1dac3b04abbec967f98518136fd8061d7ce12d067aae4b4641ceb439f0",
+        "bytes": 1227
+      }
+    ],
+    "installedAfter": [
+      {
+        "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7",
+        "bytes": 801
+      },
+      {
+        "sha256": "dc5f0f1dac3b04abbec967f98518136fd8061d7ce12d067aae4b4641ceb439f0",
+        "bytes": 1227
+      }
+    ]
+  },
+  "cleanup": {
+    "pid": 10,
+    "exitCode": 0,
+    "reaped": true,
+    "listenerRefused": true,
+    "marker": "done"
+  },
+  "durationSeconds": 8.306842
+}

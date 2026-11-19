@@ -1,0 +1,125 @@
+{
+  "status": "failed",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "profile": "server-process-bun-persist",
+  "activation": {
+    "status": 200,
+    "plugins": [
+      "fixture.m1c.legacy",
+      "fixture.rpc.errors"
+    ]
+  },
+  "calls": [
+    {
+      "id": "unavailable",
+      "status": 400,
+      "submittedAt": 1795092461.9690824,
+      "completedAt": 1795092461.9844432,
+      "responseBytes": 92,
+      "response": {
+        "_tag": "RpcError",
+        "type": "rpc.unavailable",
+        "message": "RPC is unavailable: fixture.missing"
+      }
+    },
+    {
+      "id": "missing-method",
+      "status": 400,
+      "submittedAt": 1795092461.98449,
+      "completedAt": 1795092461.9923208,
+      "responseBytes": 108,
+      "response": {
+        "_tag": "RpcError",
+        "type": "rpc.method_not_found",
+        "message": "Unknown RPC method: fixture.m1c.legacy.missing"
+      }
+    },
+    {
+      "id": "invalid-input",
+      "status": 400,
+      "submittedAt": 1795092461.9923694,
+      "completedAt": 1795092462.0022287,
+      "responseBytes": 84,
+      "response": {
+        "_tag": "RpcError",
+        "type": "rpc.invalid_input",
+        "message": "Expected synthetic string"
+      }
+    },
+    {
+      "id": "invalid-output",
+      "status": 500,
+      "submittedAt": 1795092462.0022657,
+      "completedAt": 1795092462.019207,
+      "responseBytes": 100,
+      "response": {
+        "_tag": "RpcInternalError",
+        "type": "rpc.invalid_output",
+        "message": "Expected synthetic output string"
+      }
+    },
+    {
+      "id": "declared",
+      "status": 400,
+      "submittedAt": 1795092462.0192451,
+      "completedAt": 1795092462.0333123,
+      "responseBytes": 99,
+      "response": {
+        "_tag": "RpcError",
+        "type": "sample.denied",
+        "message": "Synthetic denied",
+        "data": {
+          "reason": "fixture"
+        }
+      }
+    },
+    {
+      "id": "normalized",
+      "status": 500,
+      "submittedAt": 1795092462.0333607,
+      "completedAt": 1795092462.0431635,
+      "responseBytes": 77,
+      "response": {
+        "_tag": "RpcInternalError",
+        "type": "rpc.internal",
+        "message": "RPC call failed"
+      }
+    }
+  ],
+  "fixtureDigests": {
+    "sourceBefore": [
+      {
+        "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7",
+        "bytes": 801
+      },
+      {
+        "sha256": "dc5f0f1dac3b04abbec967f98518136fd8061d7ce12d067aae4b4641ceb439f0",
+        "bytes": 1227
+      }
+    ],
+    "installedBefore": [
+      {
+        "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7",
+        "bytes": 801
+      },
+      {
+        "sha256": "dc5f0f1dac3b04abbec967f98518136fd8061d7ce12d067aae4b4641ceb439f0",
+        "bytes": 1227
+      }
+    ],
+    "sourceAfter": null,
+    "installedAfter": null
+  },
+  "cleanup": {
+    "pid": 10,
+    "exitCode": -9,
+    "reaped": true,
+    "listenerRefused": false,
+    "marker": null
+  },
+  "failure": {
+    "phase": "rpc-bad-envelope",
+    "message": "RPC entity size did not match public contract"
+  },
+  "durationSeconds": 7.998892
+}

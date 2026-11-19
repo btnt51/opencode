@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "applicationVersion": "2.0.16",
+  "binary": {
+    "path": "/home/btnt51/.bun/bin/bun",
+    "sha256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1",
+    "bytes": 79420872
+  },
+  "budgets": {
+    "M0.40.r03": 1
+  },
+  "operationCapSeconds": 20,
+  "readyCapSeconds": 30,
+  "disposalCapSeconds": 10,
+  "outerCapSeconds": 65,
+  "runtimeProfile": "server-process-bun-persist",
+  "bunVersion": "1.4.2",
+  "entrypoint": {
+    "path": "specs/evidence/rust-m0r3-rpc-errors/start-error-server.ts",
+    "sha256": "a38b82449018f5b0548c50fd65026acee3d1e5d69fe38d3ede111cc3212fee49",
+    "bytes": 2489
+  },
+  "options": {
+    "hostname": "127.0.0.1",
+    "port": 0,
+    "app": {
+      "version": "2.0.16"
+    },
+    "database": {
+      "path": "<owned-root>/data/opencode.db"
+    },
+    "events": {
+      "persist": true
+    },
+    "config": {
+      "directory": "<owned-root>/config",
+      "project": false,
+      "content": {
+        "plugins": [
+          "<owned-root>/plugin",
+          "<owned-root>/plugin-errors"
+        ]
+      }
+    },
+    "models": {
+      "fetch": false
+    },
+    "fs": {
+      "filewatcher": false,
+      "fff": false
+    }
+  },
+  "modules": {
+    "@opencode/server": {
+      "directory": "rust/target/v2-baseline/packages/server",
+      "manifest": {
+        "path": "rust/target/v2-baseline/packages/server/package.json",
+        "sha256": "80da34fbe0a4c4c3ad3b6dabd5634a8e078bed784a72165a2aaeb554d76d1f4b",
+        "bytes": 1177
+      },
+      "version": "2.0.16"
+    },
+    "effect": {
+      "directory": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect",
+      "manifest": {
+        "path": "rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/package.json",
+        "sha256": "0ad20c73dfbe482996f046a0c1170b1a08d6fea7effeb6767fd247cdad53a56d",
+        "bytes": 2878
+      },
+      "version": "4.0.0-rc.112"
+    },
+    "@opencode/plugin": {
+      "directory": "rust/target/v2-baseline/packages/plugin",
+      "manifest": {
+        "path": "rust/target/v2-baseline/packages/plugin/package.json",
+        "sha256": "f260281d5aca6a967208419d2ebff47bc6479e891cdd6c34ea53df17b5c9bbc1",
+        "bytes": 1775
+      },
+      "version": "2.0.16"
+    }
+  },
+  "pinnedSources": [
+    {
+      "path": "rust/target/v2-baseline/bun.lock",
+      "sha256": "98b48aeabc1d4f01a4d4b3852a5f5640c78f94cd9d8be40187f0aa2b84c959ce",
+      "bytes": 1103141
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/options.ts",
+      "sha256": "25126f84613f324b990ba446474d805f1c3986354f3850af1a90a31bc1794e63",
+      "bytes": 1564
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/process.ts",
+      "sha256": "4cbd0a730e0c46bc1ebddb5a16c68ea605ce417be231047c2e6005079a6c54ec",
+      "bytes": 9483
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/routes.ts",
+      "sha256": "9d874bdcf7d3a234740eab520ac306fc364e30dc90ffd234b60c4e81bf5f0108",
+      "bytes": 7691
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/core/src/bus.ts",
+      "sha256": "1bf5e97b3c3618a79487d75adcfddc602d2068c7759d2018eb9ad7d08f4b57f9",
+      "bytes": 40144
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/protocol/src/groups/rpc.ts",
+      "sha256": "0ca7887c7c60c1e004e4ec65215c504478d91d7372c88f7ad5d04f5b2848eed0",
+      "bytes": 1244
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/handlers/rpc.ts",
+      "sha256": "410e6782a1305090239517afe18c09d45b378140f275a494891bd7678f56c057",
+      "bytes": 1424
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/server/src/location.ts",
+      "sha256": "62ed8b3920a3e00106a74168c86a010c8a7d4a6f3b8d292e4336620b0821404b",
+      "bytes": 2445
+    }
+  ],
+  "task": "M0.40.r03",
+  "publicTestHelper": {
+    "path": "rust/e2e/tests/sse-live/run_scenario.py",
+    "sha256": "3e13b4fc85449412bea95270cb6393e0a55d8951fa853f02bd4af1fb76cb8187",
+    "bytes": 26380
+  },
+  "plugins": [
+    "fixture.m1c.legacy",
+    "fixture.rpc.errors"
+  ],
+  "privateSentinel": "synthetic private handler detail",
+  "fixtures": [
+    {
+      "path": "rust/e2e/fixtures/m1c/legacy-promise.ts",
+      "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7",
+      "bytes": 801,
+      "classification": "unchanged",
+      "installed": "plugin/index.ts"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-rpc-errors/synthetic-errors.ts",
+      "sha256": "dc5f0f1dac3b04abbec967f98518136fd8061d7ce12d067aae4b4641ceb439f0",
+      "bytes": 1227,
+      "classification": "synthetic",
+      "installed": "plugin-errors/index.ts"
+    }
+  ],
+  "cases": [
+    {
+      "id": "unavailable",
+      "rpcID": "fixture.missing",
+      "method": "echo",
+      "body": {
+        "input": "hello"
+      },
+      "status": 400,
+      "expected": {
+        "json": {
+          "_tag": "RpcError",
+          "type": "rpc.unavailable",
+          "message": "RPC is unavailable: fixture.missing"
+        }
+      }
+    },
+    {
+      "id": "missing-method",
+      "rpcID": "fixture.m1c.legacy",
+      "method": "missing",
+      "body": {
+        "input": "hello"
+      },
+      "status": 400,
+      "expected": {
+        "json": {
+          "_tag": "RpcError",
+          "type": "rpc.method_not_found",
+          "message": "Unknown RPC method: fixture.m1c.legacy.missing"
+        }
+      }
+    },
+    {
+      "id": "invalid-input",
+      "rpcID": "fixture.rpc.errors",
+      "method": "checked",
+      "body": {
+        "input": 17
+      },
+      "status": 400,
+      "expected": {
+        "json": {
+          "_tag": "RpcError",
+          "type": "rpc.invalid_input",
+          "message": "Expected synthetic string"
+        }
+      }
+    },
+    {
+      "id": "invalid-output",
+      "rpcID": "fixture.rpc.errors",
+      "method": "badOutput",
+      "body": {
+        "input": "hello"
+      },
+      "status": 500,
+      "expected": {
+        "json": {
+          "_tag": "RpcInternalError",
+          "type": "rpc.invalid_output",
+          "message": "Expected synthetic output string"
+        }
+      }
+    },
+    {
+      "id": "declared",
+      "rpcID": "fixture.rpc.errors",
+      "method": "declared",
+      "body": {
+        "input": "hello"
+      },
+      "status": 400,
+      "expected": {
+        "json": {
+          "_tag": "RpcError",
+          "type": "sample.denied",
+          "message": "Synthetic denied",
+          "data": {
+            "reason": "fixture"
+          }
+        }
+      }
+    },
+    {
+      "id": "normalized",
+      "rpcID": "fixture.rpc.errors",
+      "method": "throws",
+      "body": {
+        "input": "hello"
+      },
+      "status": 500,
+      "expected": {
+        "json": {
+          "_tag": "RpcInternalError",
+          "type": "rpc.internal",
+          "message": "RPC call failed"
+        }
+      }
+    },
+    {
+      "id": "bad-envelope",
+      "rpcID": "fixture.m1c.legacy",
+      "method": "echo",
+      "body": [],
+      "status": 400,
+      "expected": {
+        "bodyBytes": 0
+      }
+    },
+    {
+      "id": "healthy",
+      "rpcID": "fixture.m1c.legacy",
+      "method": "echo",
+      "body": {
+        "input": {
+          "case": "after-errors",
+          "value": 23
+        }
+      },
+      "status": 200,
+      "expected": {
+        "json": {
+          "output": {
+            "case": "after-errors",
+            "value": 23
+          }
+        }
+      }
+    }
+  ]
+}

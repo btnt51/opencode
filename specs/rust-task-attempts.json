@@ -8965,20 +8965,40 @@
     "M0.40.r03": {
       "budget_id": "M0.40.r03",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No normalized or all-ref evidence for RPC errors. Accepted M0.40.r02 observes success only. A preparatory synthetic fixture draft is included in attempt1; no earlier native invocation.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-19T12:38:55.021443+00:00",
-          "scope": "RE01–06 exact public HTTP errors and healthy sentinel with unchanged compatibility and distinctly synthetic failure plugins."
+          "scope": "RE01–06 exact public HTTP errors and healthy sentinel with unchanged compatibility and distinctly synthetic failure plugins.",
+          "completed_at": "2026-11-19T12:45:22.252587+00:00",
+          "evidence": "specs/evidence/rust-m0r3-rpc-errors/runtime-attempt1/result.json",
+          "failure": "Pinned Bun host exited1 before readiness; exact stderr was not retained by HTTP runner. No RPC case executed. Owned root removed."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T12:45:22.252587+00:00",
+          "scope": "Boot exact same synthetic two-plugin host from its pinned public entrypoint with bounded isolated diagnostics, then HTTP cases only if startup gate passes.",
+          "completed_at": "2026-11-19T12:51:36.768358+00:00",
+          "evidence": "specs/evidence/rust-m0r3-rpc-errors/runtime-attempt2/result.json",
+          "failure": "Both fixtures activated, first six exact HTTP responses passed. Invalid envelope [] returned HTTP 400 with a nonempty entity; empty-entity expectation failed before healthy sentinel. Forced reaping and root removal recorded, no graceful scope claim."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-11-19T12:52:42.671127+00:00",
+          "scope": "RE01–06 recheck both fixtures, six exact HTTP errors, corrected public bad-envelope schema response, healthy sentinel and graceful EOF scope.",
+          "completed_at": "2026-11-19T12:58:10.240455+00:00",
+          "evidence": "specs/rust-m0r3-rpc-errors-qualification.json"
         }
       ]
     }
   },
-  "updated_at": "2026-11-19T12:42:57.212347+00:00"
+  "updated_at": "2026-11-19T12:58:10.240455+00:00"
 }
