@@ -1,0 +1,76 @@
+{
+  "task": "M0.46.r02",
+  "story": "1-146",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.46.r01"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/candidate-attempt1.json",
+      "sha256": "7ab6755c4ff0ac728aa94662fcb3ae512bc82385d3ee7b867735753b955ba2e7",
+      "bytes": 3422
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/runtime-attempt1/result.json",
+      "sha256": "4c9c8af29d61568c7769e659aa05969fc2e07de001381bf87b3646ddbfbf0dd2",
+      "bytes": 6564
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/runtime-attempt1/launch-exit.json",
+      "sha256": "34035a854e9da660006efa56ab9ec7645da2152f9ca22279e52e1c10c6db5508",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/canonical-check-attempt1.json",
+      "sha256": "4aa2d5d7859c4bbe3a7a894d89302a3fa8c48c5f3bffbfb8fa196ac7f7cc909b",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "BH-STORAGE",
+        "name": "commits initial metadata and changed and removed deltas without rereading sources",
+        "status": "pass"
+      },
+      {
+        "id": "BH-REUSE",
+        "name": "keeps no-op observations free of events and blobs",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "providerMode": "no-model-execution"
+  },
+  "selectedAssertionOutcomes": {
+    "blobValues": [
+      "initial",
+      "retired",
+      "changed"
+    ],
+    "initialValuesRetained": true,
+    "removedCurrentKey": true,
+    "repeatNoOp": true
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "BH01",
+      "BH02",
+      "BH03",
+      "BH04",
+      "BH05",
+      "BH06"
+    ],
+    "verifiedBindings": 38
+  },
+  "scope": "Accepted exact canonical hash observation plus two unchanged Original Core tests of durable blob hash/value and initial/current state, read-free commit and same-value no-op deduplication. Cross-source global behavior is source-derived, no new epoch or restart evidence.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

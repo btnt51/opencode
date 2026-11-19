@@ -1,0 +1,97 @@
+{
+  "task": "M0.46.r02",
+  "story": "1-146",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.46.r01"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/runtime-binding-attempt1.json",
+      "sha256": "8380abae14916a87ca1af6032d1148dd1cf766754d6129e583c389e4f6b020d5",
+      "bytes": 5256
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/runtime-attempt1/dispatch.json",
+      "sha256": "b2c8a1e8407c25e79b1b644e6bd20062a7eca09e1e2efb31d5a3276f0348ad0d",
+      "bytes": 767
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/runtime-attempt1/launch-exit.json",
+      "sha256": "34035a854e9da660006efa56ab9ec7645da2152f9ca22279e52e1c10c6db5508",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/runtime-attempt1/launch-intent.json",
+      "sha256": "5ed3fa7f7e22d716f0b45b4516a271a9df4ba7dddce75f8562a99a26529106ef",
+      "bytes": 1050
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "49e3480fcb618f5fa13832e787b50309781552ae1903d8a39773ce2b3fac54dd",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/runtime-attempt1/namespace.json",
+      "sha256": "2b5eb8180b67fd5ad6e9d96fd6f8d5e9757725cd7c26362a018d6c2c939a661b",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/runtime-attempt1/result.json",
+      "sha256": "4c9c8af29d61568c7769e659aa05969fc2e07de001381bf87b3646ddbfbf0dd2",
+      "bytes": 6564
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/canonical-check-attempt1.json",
+      "sha256": "4aa2d5d7859c4bbe3a7a894d89302a3fa8c48c5f3bffbfb8fa196ac7f7cc909b",
+      "bytes": 222
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-instruction-blobs/archive-projection.json",
+      "sha256": "9333101455f1b8275cd91f16730d8bebc7066fbc00fc1d1e0cd9ab7f3fa543a6",
+      "bytes": 1539
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "BH-STORAGE",
+        "name": "commits initial metadata and changed and removed deltas without rereading sources",
+        "status": "pass"
+      },
+      {
+        "id": "BH-REUSE",
+        "name": "keeps no-op observations free of events and blobs",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "providerMode": "no-model-execution"
+  },
+  "scope": "Accepted exact canonical hash observation plus two unchanged Original Core tests of durable blob hash/value and initial/current state, read-free commit and same-value no-op deduplication. Cross-source global behavior is source-derived, no new epoch or restart evidence.",
+  "expectedAssertions": {
+    "blobValues": [
+      "initial",
+      "retired",
+      "changed"
+    ],
+    "initialValuesRetained": true,
+    "removedCurrentKey": true,
+    "repeatNoOp": true
+  }
+}
