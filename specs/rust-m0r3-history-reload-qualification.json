@@ -1,0 +1,95 @@
+{
+  "task": "M0.45.r03",
+  "story": "1-143",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.45.r01"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r3-history-reload/candidate-attempt1.json",
+      "sha256": "d15be1b5c56bf3324a898526c2d32f683a9cb6d923a89e7665ace880de1c3656",
+      "bytes": 3467
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-history-reload/runtime-attempt1/result.json",
+      "sha256": "8ea14e79349e94ddefe3f690ae85f996f1fab017b93f88b6df2e12c310b43d5a",
+      "bytes": 6347
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-history-reload/runtime-attempt1/launch-exit.json",
+      "sha256": "764e223e43c3d4a1338b0e9f9bab96716441dd5076552726d880e285e70b01b8",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-history-reload/canonical-check-attempt1.json",
+      "sha256": "5f44c2c64bd0b3a9c55403393f0dc2b82550ca03b421dd489e06c094dd406efd",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "HR-TOOL",
+        "name": "continues with reloaded history after durably settling one local tool call",
+        "status": "pass"
+      },
+      {
+        "id": "HR-STEER",
+        "name": "steers an active step with newly recorded prompts",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "providerMode": "scripted-in-process"
+  },
+  "selectedAssertionOutcomes": {
+    "tool": {
+      "requests": 2,
+      "continuationRoles": [
+        "user",
+        "assistant",
+        "tool"
+      ],
+      "toolExecutions": [
+        "hello"
+      ],
+      "final": "Done"
+    },
+    "steer": {
+      "firstUsers": [
+        "Start working"
+      ],
+      "secondUsers": [
+        "Start working",
+        "Change direction"
+      ],
+      "finalTypes": [
+        "user",
+        "assistant",
+        "user",
+        "assistant"
+      ]
+    }
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "HR01",
+      "HR02",
+      "HR03",
+      "HR04",
+      "HR05",
+      "HR06"
+    ],
+    "verifiedBindings": 32
+  },
+  "scope": "Two passing unchanged Original Core selected assertions demonstrate refreshed durable tool-result and active-steer history on next request to controlled in-process model. No incomplete-stream/rejection/full-context/restart or external request trace.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
