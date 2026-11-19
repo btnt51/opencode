@@ -1,5 +1,6 @@
 """Run the public replay/framing scenario in a private loopback namespace."""
 
+from datetime import datetime
 import hashlib
 import importlib.util
 import json
@@ -31,7 +32,7 @@ def write(path, value):
         out.write("\n")
 
 
-def isolate(evidence, root):
+def isolate(evidence, root, binding_path):
     if digest(PROOF) != PROOF_SHA256:
         raise RuntimeError("Qualified namespace proof helper changed")
     module = importlib.util.spec_from_file_location("sse_namespace_proof", PROOF)
@@ -39,7 +40,7 @@ def isolate(evidence, root):
     module.loader.exec_module(proof)
     write(evidence / "namespace.json", proof.proof(evidence))
 
-    binding = json.loads(BINDING.read_text())
+    binding = json.loads(binding_path.read_text())
     binary = REPO / binding["binary"]["path"]
     expected = binding["binary"]["sha256"]
     if digest(binary) != expected:
@@ -55,18 +56,38 @@ def isolate(evidence, root):
         "OPENCODE_CONFIG_CONTENT": "{}", "OPENCODE_DISABLE_AUTOUPDATE": "1",
         "OPENCODE_DISABLE_MODELS_FETCH": "1", "GIT_CONFIG_NOSYSTEM": "1",
         "GIT_CONFIG_GLOBAL": "/dev/null", "OPENCODE_PASSWORD": "owned-native-sse-2026",
-        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1", "OPENCODE_TEST_ROOT": str(root),
     }
     argv = [
-        sys.executable, "-B", str(RUNNER), "--binding", str(BINDING),
+        sys.executable, "-B", str(RUNNER), "--binding", str(binding_path),
         "--binary", str(binary), "--owned-root", str(root),
     ]
+    projected = {}
+    if binding.get("runtimeProfile") == "server-process-bun-persist":
+        module_root = root / "node_modules"
+        (module_root / "@opencode").mkdir(parents=True)
+        for name, item in binding["modules"].items():
+            destination = REPO / item["directory"]
+            if digest(REPO / item["manifest"]["path"]) != item["manifest"]["sha256"]:
+                raise RuntimeError("Pinned runtime module metadata changed")
+            (module_root / name).symlink_to(destination, target_is_directory=True)
+            projected[name] = str(destination)
+        copied = root / "start-persistent-server.ts"
+        shutil.copyfile(REPO / binding["entrypoint"]["path"], copied)
+        if digest(copied) != binding["entrypoint"]["sha256"]:
+            raise RuntimeError("Owned host entrypoint identity changed")
+        for ref in binding["pinnedSources"]:
+            if digest(REPO / ref["path"]) != ref["sha256"]:
+                raise RuntimeError("Pinned server source changed")
+        argv.extend(["--server-entrypoint", str(copied)])
     write(evidence / "dispatch.json", {
-        "argv": argv, "bindingSHA256": digest(BINDING), "runnerSHA256": digest(RUNNER),
-        "binarySHA256": expected, "ownedRoot": str(root),
+        "argv": argv, "bindingSHA256": digest(binding_path), "runnerSHA256": digest(RUNNER),
+        "binarySHA256": expected, "ownedRoot": str(root), "projectedModules": projected,
+        "runtimeProfile": binding.get("runtimeProfile", "compiled-cli-default"),
     })
     completed = subprocess.run(argv, cwd=REPO / "rust/e2e", env=env, capture_output=True)
-    for name, cap in (("result.json", 500_000), ("durable.sse", 2_000_000), ("volatile.sse", 2_000_000)):
+    for name, cap in (("result.json", 500_000), ("durable.sse", 2_000_000),
+                      ("volatile.sse", 2_000_000), ("host-scope.jsonl", 4096)):
         artifact = root / name
         if artifact.is_file():
             if artifact.stat().st_size > cap:
@@ -78,12 +99,25 @@ def isolate(evidence, root):
         "stdoutSHA256": hashlib.sha256(completed.stdout).hexdigest(),
         "stderrSHA256": hashlib.sha256(completed.stderr).hexdigest(),
     })
-    if after != expected:
-        raise RuntimeError("Pinned baseline binary changed during native observation")
+    if after != expected or any(digest(REPO / ref["path"]) != ref["sha256"]
+                                for ref in binding.get("pinnedSources", [])):
+        raise RuntimeError("Pinned runtime identity changed during native observation")
+    if completed.returncode == 0 and projected:
+        observation = json.loads((evidence / "result.json").read_text())
+        markers = [json.loads(line) for line in (evidence / "host-scope.jsonl").read_text().splitlines()]
+        if [item["event"] for item in markers] != ["before-app-disposal", "after-app-disposal"] or any(
+            item["pid"] != observation["cleanup"]["pid"] for item in markers
+        ):
+            raise RuntimeError("Persistent host disposal markers did not match the server PID")
+        stamps = [datetime.fromisoformat(item["at"].replace("Z", "+00:00")) for item in markers]
+        seconds = (stamps[1] - stamps[0]).total_seconds()
+        if not 0 <= seconds <= binding["disposalCapSeconds"]:
+            raise RuntimeError("Persistent host scope disposal exceeded declared bound")
+        write(evidence / "scope-verified.json", {"status": "passed", "pid": markers[0]["pid"], "disposalSeconds": seconds})
     return completed.returncode
 
 
-def launch(evidence):
+def launch(evidence, binding_path):
     evidence.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
     env = {
@@ -93,7 +127,7 @@ def launch(evidence):
     }
     outcome = {"exitCode": None, "timedOut": False}
     root = None
-    outer_cap = json.loads(BINDING.read_text())["outerCapSeconds"]
+    outer_cap = json.loads(binding_path.read_text())["outerCapSeconds"]
     try:
         with tempfile.TemporaryDirectory(prefix="opencode-sse-follow-", dir="/tmp") as directory:
             root = Path(directory)
@@ -102,7 +136,7 @@ def launch(evidence):
                 "--kill-child=SIGTERM", "--net", "--mount-proc", "/bin/sh", "-c",
                 'ip link set lo up && exec "$@"', "sse-follow-namespace",
                 sys.executable, "-B", str(Path(__file__).resolve()), "isolated",
-                str(evidence), str(root),
+                str(evidence), str(root), str(binding_path),
             ]
             write(evidence / "launch-intent.json", {
                 "argv": argv, "namespaceBindings": env, "capSeconds": outer_cap,
@@ -124,8 +158,9 @@ def launch(evidence):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 4 and sys.argv[1] == "isolated":
-        raise SystemExit(isolate(Path(sys.argv[2]), Path(sys.argv[3])))
-    if len(sys.argv) == 2:
-        raise SystemExit(launch(Path(sys.argv[1]).resolve()))
+    if len(sys.argv) == 5 and sys.argv[1] == "isolated":
+        raise SystemExit(isolate(Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4])))
+    if len(sys.argv) in (2, 3):
+        binding_path = Path(sys.argv[2]).resolve(strict=True) if len(sys.argv) == 3 else BINDING
+        raise SystemExit(launch(Path(sys.argv[1]).resolve(), binding_path))
     raise SystemExit("Supply a fresh directory for shared SSE evidence")

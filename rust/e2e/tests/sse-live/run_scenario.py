@@ -23,6 +23,8 @@ READY_CAP = 30
 READ_CAP = 10
 DISPOSAL_CAP = 10
 VERSION = "opencode v2.0.16"
+BUN_VERSION = "1.4.2"
+PERSISTENT_PROFILE = "server-process-bun-persist"
 
 
 class ScenarioError(Exception):
@@ -129,6 +131,107 @@ def open_sse(base, auth, path, outer_deadline):
     return stream
 
 
+def pipe_stats():
+    return {"lines": 0, "bytes": 0, "digest": hashlib.sha256(), "categories": {}}
+
+
+def add_pipe_category(stats, lock, category):
+    with lock:
+        stats["categories"][category] = stats["categories"].get(category, 0) + 1
+
+
+def read_pipe_line(pipe, stats, lock):
+    part = pipe.readline(8193)
+    if not part:
+        return None
+    line = bytearray()
+    byte_count = 0
+    complete = False
+    while part:
+        with lock:
+            stats["bytes"] += len(part)
+            stats["digest"].update(part)
+        byte_count += len(part)
+        if len(line) < 8193:
+            line.extend(part[:8193 - len(line)])
+        if part.endswith(b"\n"):
+            complete = True
+            break
+        part = pipe.readline(8193)
+    with lock:
+        stats["lines"] += 1
+    return bytes(line), byte_count > 8192, complete
+
+
+def readiness_record(record, profile, child_pid):
+    if not isinstance(record, dict):
+        return None
+    if profile == PERSISTENT_PROFILE:
+        if record.get("profile") != PERSISTENT_PROFILE:
+            return None
+        if set(record) != {"url", "profile", "pid", "version"}:
+            return "invalid"
+        if record.get("pid") != child_pid or isinstance(record.get("pid"), bool) or record.get("version") != "2.0.16":
+            return "invalid"
+    else:
+        if set(record) != {"url"}:
+            return None
+    from urllib.parse import urlsplit
+    base = urlsplit(record.get("url", ""))
+    if base.scheme != "http" or base.hostname != "127.0.0.1" or not base.port or base.username or base.password or base.path not in ("", "/") or base.query or base.fragment:
+        return "invalid"
+    return record
+
+
+def drain_pipe(pipe, stats, lock, readiness_queue, profile, child_pid):
+    while True:
+        item = read_pipe_line(pipe, stats, lock)
+        if item is None:
+            add_pipe_category(stats, lock, "eof")
+            if readiness_queue is not None:
+                try:
+                    readiness_queue.put_nowait(("eof", None))
+                except queue.Full:
+                    pass
+            return
+        line, oversized, complete = item
+        if oversized:
+            add_pipe_category(stats, lock, "oversized")
+            continue
+        if not complete:
+            add_pipe_category(stats, lock, "incomplete")
+            continue
+        try:
+            record = json.loads(line.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            add_pipe_category(stats, lock, "non_json")
+            continue
+        if readiness_queue is None:
+            add_pipe_category(stats, lock, "json")
+            continue
+        candidate = readiness_record(record, profile, child_pid)
+        if candidate == "invalid":
+            add_pipe_category(stats, lock, "invalid_readiness")
+            try:
+                readiness_queue.put_nowait(("invalid", None))
+            except queue.Full:
+                pass
+            continue
+        if candidate is None:
+            add_pipe_category(stats, lock, "unrelated_json")
+            continue
+        add_pipe_category(stats, lock, "readiness")
+        try:
+            readiness_queue.put_nowait(("ready", candidate))
+        except queue.Full:
+            pass
+
+
+def pipe_summary(stats, lock):
+    with lock:
+        return {"lines": stats["lines"], "bytes": stats["bytes"], "sha256": stats["digest"].hexdigest(), "categories": dict(stats["categories"])}
+
+
 def title_body(title):
     return {"title": title}
 
@@ -152,6 +255,23 @@ def run(args):
             digest.update(chunk)
     if digest.hexdigest() != binding["binary"]["sha256"] or binary.stat().st_size != binding["binary"]["bytes"]:
         raise ScenarioError("binding", "binary digest or size does not match approved binding")
+    profile = binding.get("runtimeProfile")
+    server_entrypoint = None
+    if profile == PERSISTENT_PROFILE:
+        if not args.server_entrypoint:
+            raise ScenarioError("binding", "persistent profile requires an authorized copied server entrypoint")
+        entrypoint_ref = binding.get("entrypoint")
+        server_entrypoint = Path(args.server_entrypoint).resolve()
+        if not isinstance(entrypoint_ref, dict) or not server_entrypoint.is_file():
+            raise ScenarioError("binding", "persistent profile entrypoint is unavailable")
+        entrypoint_digest = hashlib.sha256()
+        with server_entrypoint.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                entrypoint_digest.update(chunk)
+        if entrypoint_digest.hexdigest() != entrypoint_ref["sha256"] or server_entrypoint.stat().st_size != entrypoint_ref["bytes"]:
+            raise ScenarioError("binding", "copied entrypoint digest or size does not match approved binding")
+    elif args.server_entrypoint:
+        raise ScenarioError("binding", "server entrypoint is only valid for the persistent profile")
 
     titles = binding["titles"]
     requests = []
@@ -160,7 +280,9 @@ def run(args):
         "durable": {"mediaType": None, "frames": []},
         "volatile": {"mediaType": None, "frames": []},
         "cleanup": {"exitCode": None, "reaped": False, "listenerRefused": False, "pid": None},
+        "info": None,
         "baseline": binding["baseline"], "titles": titles,
+        "diagnostics": {"stdout": None, "stderr": None},
     }
     child = None
     streams = []
@@ -168,7 +290,8 @@ def run(args):
     process_stdin = None
     try:
         version = subprocess.run([str(binary), "--version"], capture_output=True, text=True, timeout=READ_CAP, check=False)
-        if version.returncode != 0 or version.stdout != VERSION + "\n" or version.stderr:
+        expected_version = BUN_VERSION if profile == PERSISTENT_PROFILE else VERSION
+        if version.returncode != 0 or version.stdout != expected_version + "\n" or version.stderr:
             raise ScenarioError("version", "approved executable version check failed")
 
         phase = "launch"
@@ -176,35 +299,32 @@ def run(args):
         password = env.get("OPENCODE_PASSWORD")
         if not password:
             raise ScenarioError("launch", "synthetic OPENCODE_PASSWORD was not supplied")
+        command = [str(binary), "--no-env-file", "run", str(server_entrypoint)] if profile == PERSISTENT_PROFILE else [str(binary), "serve", "--stdio", "--hostname", "127.0.0.1", "--port", "0"]
         child = subprocess.Popen(
-            [str(binary), "serve", "--stdio", "--hostname", "127.0.0.1", "--port", "0"],
+            command,
             cwd=root / "workspace", env=env, stdin=subprocess.PIPE,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0,
         )
         result["cleanup"]["pid"] = child.pid
         process_stdin = child.stdin
-        stdout_queue = queue.Queue()
-
-        def read_ready():
-            line = child.stdout.readline(8193)
-            stdout_queue.put(line if len(line) <= 8192 else b"")
-
-        threading.Thread(target=read_ready, daemon=True).start()
-        def drain_stderr():
-            while child.stderr.readline(8193):
-                pass
-
-        threading.Thread(target=drain_stderr, daemon=True).start()
+        stdout_queue = queue.Queue(maxsize=1)
+        stdout_stats = pipe_stats()
+        stderr_stats = pipe_stats()
+        pipe_lock = threading.Lock()
+        stdout_thread = threading.Thread(target=drain_pipe, args=(child.stdout, stdout_stats, pipe_lock, stdout_queue, profile, child.pid), daemon=True)
+        stderr_thread = threading.Thread(target=drain_pipe, args=(child.stderr, stderr_stats, pipe_lock, None, profile, child.pid), daemon=True)
+        stdout_thread.start()
+        stderr_thread.start()
         try:
-            ready_line = stdout_queue.get(timeout=min(READY_CAP, max(0.1, OUTER_CAP - (time.monotonic() - started))))
-            ready = json.loads(ready_line.decode("utf-8"))
-        except (queue.Empty, UnicodeDecodeError, json.JSONDecodeError):
+            ready_state, ready = stdout_queue.get(timeout=min(READY_CAP, max(0.1, outer_deadline - time.monotonic())))
+        except queue.Empty:
             raise ScenarioError("ready", "server did not provide a valid readiness record")
-        url = ready.get("url") if isinstance(ready, dict) else None
+        if ready_state != "ready":
+            raise ScenarioError("ready", "server reached EOF or emitted an invalid matching readiness record")
         from urllib.parse import urlsplit
-        base = urlsplit(url or "")
-        if base.scheme != "http" or base.hostname != "127.0.0.1" or not base.port:
-            raise ScenarioError("ready", "server readiness URL was not loopback HTTP")
+        base = urlsplit(ready["url"])
+        if profile == PERSISTENT_PROFILE and (ready.get("profile") != PERSISTENT_PROFILE or ready.get("pid") != child.pid or ready.get("version") != "2.0.16"):
+            raise ScenarioError("ready", "persistent readiness profile, version, or PID did not match")
         auth = base64.b64encode(("opencode:" + password).encode("utf-8")).decode("ascii")
         phase = "readiness"
         readiness_deadline = time.monotonic() + READY_CAP
@@ -214,6 +334,9 @@ def run(args):
             try:
                 status, info = request(base, auth, "GET", "/api/info", timeout=2, outer_deadline=outer_deadline)
                 if status == 200 and isinstance(info, dict) and info.get("version") == "2.0.16":
+                    if profile == PERSISTENT_PROFILE and info.get("pid") != child.pid:
+                        raise ScenarioError("readiness", "HTTP info PID did not match server PID")
+                    result["info"] = {"status": status, "version": info.get("version"), "pid": info.get("pid")}
                     break
             except (OSError, http.client.HTTPException):
                 time.sleep(0.1)
@@ -391,6 +514,11 @@ def run(args):
         if child is not None and child.poll() is not None:
             result["cleanup"]["exitCode"] = child.returncode
             result["cleanup"]["reaped"] = True
+        if "stdout_stats" in locals():
+            stdout_thread.join(timeout=1)
+            stderr_thread.join(timeout=1)
+            result["diagnostics"]["stdout"] = pipe_summary(stdout_stats, pipe_lock)
+            result["diagnostics"]["stderr"] = pipe_summary(stderr_stats, pipe_lock)
     (root / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0 if result["status"] == "passed" else 1
 
@@ -406,6 +534,7 @@ def main():
     parser.add_argument("--binding", required=True)
     parser.add_argument("--binary", required=True)
     parser.add_argument("--owned-root", required=True)
+    parser.add_argument("--server-entrypoint")
     args = parser.parse_args()
     return run(args)
 
