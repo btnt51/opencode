@@ -1,0 +1,76 @@
+{
+  "task": "M0.43.r01",
+  "story": "1-124",
+  "attempt": 2,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "observed": {
+    "versions": {
+      "application": "2.0.16",
+      "node": "v22.23.5",
+      "vite": "8.2.2",
+      "playwright": "1.59.1",
+      "chromium": "154.0.8037.92"
+    },
+    "setup": {
+      "method": "POST",
+      "path": "/api/session",
+      "status": 200,
+      "id": "ses_web_consumer",
+      "title": "WEB_CONSUMER_SEEDED"
+    },
+    "apiRead": {
+      "method": "GET",
+      "path": "/api/session/ses_web_consumer",
+      "status": 200,
+      "authorizationPresent": true,
+      "id": "ses_web_consumer",
+      "title": "WEB_CONSUMER_SEEDED"
+    },
+    "titleVisible": true,
+    "finalUrl": "http://127.0.0.1:3000/server/aHR0cDovLzEyNy4wLjAuMTo0NTE0MQ/session/ses_web_consumer",
+    "screenshotSha256": "44577f6dc1e4c531e5ba14aea2c9af5d345e1c90794b857179aa52a5ca4b50a2"
+  },
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r1-web-consumer/runtime-binding-attempt2.json",
+      "sha256": "628298a8e25c9165002e70afc5237091b30b2b201560aac7c5471535fd4dad39",
+      "bytes": 10684
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-web-consumer/runtime-attempt2/result.json",
+      "sha256": "c14e177ad7c865c7b34dfc8a6e2140c171d78ec139bc5fbc2afc48847d653871",
+      "bytes": 23680
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-web-consumer/runtime-attempt2/launch-exit.json",
+      "sha256": "c5f679a8f7a788b24f36b3e7f29bf9d6220e6b23ccf87e5a3eff0af5f0da83a0",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-web-consumer/runtime-attempt2/scope-verified.json",
+      "sha256": "07ccba95c07f47c003a12b1e477301dd10e3e28c5ad067cd11abaca71e10f9cd",
+      "bytes": 66
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-web-consumer/runtime-attempt2/host-scope.jsonl",
+      "sha256": "2c630bd2749395ad974e653f7665f45bb6f7605ec85ce318093d956ed39c4c3e",
+      "bytes": 145
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-web-consumer/runtime-attempt2/dispatch.json",
+      "sha256": "e84c8f88621479b7b22c0ff98f23b7585c40aae5898772a12cc9a7ca390cdb15",
+      "bytes": 1070
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-web-consumer/runtime-attempt2/namespace.json",
+      "sha256": "12f0b52a2d389371eb76e53e885b4b7dfeab54738415d7abafe7283fcb9c749a",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-web-consumer/canonical-check-attempt2.json",
+      "sha256": "a38b0a5903873179ec7f474973177c723452a72eef45eb221772e2f0010cd211",
+      "bytes": 222
+    }
+  ],
+  "scope": "Unchanged Original browser consumer reads one real authenticated Session and renders its title. Separate setup API call and observed browser GET. Read/render and app/server cleanup are in scope."
+}
