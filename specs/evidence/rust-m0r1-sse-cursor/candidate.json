@@ -1,0 +1,98 @@
+{
+  "task": "M0.39.r01",
+  "story": "1-048",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "routes": [
+    {
+      "id": "session.log",
+      "method": "GET",
+      "path": "/api/experimental/session/:sessionID/log",
+      "delivery": "durable",
+      "query": {
+        "after": {
+          "optional": true,
+          "type": "nonnegative-integer"
+        },
+        "follow": {
+          "optional": true,
+          "type": "boolean"
+        }
+      }
+    },
+    {
+      "id": "event.subscribe",
+      "method": "GET",
+      "path": "/api/event",
+      "delivery": "volatile",
+      "query": {}
+    }
+  ],
+  "contracts": [
+    {
+      "id": "SC01.SURFACES",
+      "classification": "K",
+      "rule": "Two pinned public SSE endpoints; only session.log declares replay query."
+    },
+    {
+      "id": "SC02.OMITTED",
+      "classification": "K",
+      "rule": "Omitted after starts before sequence zero. Omitted follow selects snapshot replay."
+    },
+    {
+      "id": "SC02.EXCLUSIVE",
+      "classification": "K",
+      "rule": "Records have sequence strictly greater than the cursor."
+    },
+    {
+      "id": "SC02.ASCENDING",
+      "classification": "K",
+      "rule": "Rows use ascending aggregate sequence independent of timestamps."
+    },
+    {
+      "id": "SC03.WATERMARK",
+      "classification": "K",
+      "rule": "One log.synced marker records the captured aggregate sequence watermark."
+    },
+    {
+      "id": "SC03.AT_OR_BEYOND",
+      "classification": "K",
+      "rule": "No replay rows at or beyond the watermark; the captured watermark is still emitted."
+    },
+    {
+      "id": "SC03.EMPTY",
+      "classification": "K",
+      "rule": "An empty aggregate log emits log.synced without seq."
+    },
+    {
+      "id": "SC03.GAPS",
+      "classification": "K",
+      "rule": "Unrecognized durable payload types may leave visible sequence gaps."
+    },
+    {
+      "id": "SC04.WIRE_IDENTITY",
+      "classification": "K",
+      "rule": "Data-coded SSE uses event message without an SSE id. Application JSON id and durable.seq remain separate."
+    }
+  ],
+  "observations": [
+    {
+      "id": "SC05.REPLAY",
+      "classification": "N",
+      "selector": "/phases/restart/ordered",
+      "query": "?follow=false"
+    },
+    {
+      "id": "SC05.EXCLUSIVE",
+      "classification": "N",
+      "selector": "/phases/restart/after",
+      "query": "?after=3&follow=false"
+    }
+  ],
+  "newOriginalRuns": 0,
+  "excludedRuntimeClaims": [
+    "replay-to-live",
+    "unicode/framing-bytes",
+    "reconnect/cancellation/backpressure",
+    "retry reconciliation"
+  ]
+}
