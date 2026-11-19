@@ -405,12 +405,12 @@
       "qualification": null,
       "platform_status": {
         "matrix": {
-          "path": "specs/evidence/rust-m0r2-platform-tuples/local-execution-checkpoint.json",
-          "sha256": "ef1102185d7e313c6d71e9e1815949982c718f818c4cfa49b9bc207a1ab441fa"
+          "path": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "sha256": "21e44a22dc74d39a0337496269b6fc1fd78782431801024564178db6ecff96bf"
         },
         "declaredTuples": 24,
-        "observedPasses": 2,
-        "remainingDeclaredTuples": 22,
+        "observedPasses": 3,
+        "remainingDeclaredTuples": 21,
         "B01": {
           "status": "observed-pass",
           "attempt": 1,
@@ -444,7 +444,21 @@
         "excludedOutsideDeclaredMatrix": [
           "X01"
         ],
-        "checkpointCommit": "d2d3f1887c9f63688dec81d44c01354c5607a223"
+        "checkpointCommit": "0141d8dff07edef9f100c47f338f5c6652730c2a",
+        "B04": {
+          "status": "observed-pass",
+          "attempt": 8,
+          "observationAttempt": 6,
+          "appVersion": "2.0.16",
+          "evidence": {
+            "path": "specs/evidence/rust-m0r2-platform-b04/build6.json",
+            "sha256": "c70e28cf827dc6b4f2fb660f4958c9d5c2b996fa16db2eab5c5d62a9fac5e36f"
+          },
+          "runtime": {
+            "path": "specs/evidence/rust-m0r2-platform-b04/runtime6/platform-b04.evidence/result.json",
+            "sha256": "93b11512089976de90a470ad8fc3efca4de58a6645479afccb35f35cf3e4f9dc"
+          }
+        }
       }
     },
     {
@@ -485,14 +499,16 @@
       "id": "1-036",
       "legacy_task_id": "M0.49.r03",
       "title": "Include instructions/plugin/claims/jobs where present.",
-      "status": "in_progress",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r3-fixture-state-qualification.json",
+      "accepted_attempt": 3,
+      "commit": "5bf98809aeeadd3a29c5dd82778138e85e815b1b"
     },
     {
       "id": "1-037",
       "legacy_task_id": "M0.53.r02",
       "title": "Per method: unchanged fixture success.",
-      "status": "pending",
+      "status": "in_progress",
       "qualification": null
     },
     {
@@ -556,7 +572,7 @@
       "id": "1-045",
       "legacy_task_id": "M0.49.r04",
       "title": "Privacy and dataset completeness reconciliation.",
-      "status": "pending",
+      "status": "in_progress",
       "qualification": null
     },
     {
@@ -1465,19 +1481,19 @@
       "qualification": null
     }
   ],
-  "completed": 37,
+  "completed": 38,
   "total": 174,
-  "current_story": "1-036",
+  "current_story": "1-045",
   "constraints": "14attempts per inherited logical task; one atomic outcome at a time; dependencies not bypassed; unavailable mandatory proof is not acceptance.",
-  "updated_at": "2026-11-19T11:00:02.793055+00:00",
+  "updated_at": "2026-11-19T11:29:42.300300+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
-  "next_atomic": "M0.49.r03",
-  "next_atomic_reason": "Populate applicable stored instructions, plugin state, execution claims and background marker fixtures without booting synthetic active claim databases.",
-  "current_atomic": "M0.49.r03",
+  "next_atomic": "M0.49.r04",
+  "next_atomic_reason": "Reconcile immutable fixture seeds, all accepted readback outcomes, and separately scoped derived datasets.",
+  "current_atomic": "M0.49.r04",
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
@@ -1495,8 +1511,8 @@
       "M0.38.r03"
     ]
   },
-  "current_phase": "fixture-state-source-contract",
-  "current_attempt": 1,
+  "current_phase": "fixture-privacy-and-completeness",
+  "current_attempt": 3,
   "blockers": [
     {
       "story": "1-018",

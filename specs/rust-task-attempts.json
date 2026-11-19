@@ -8212,7 +8212,7 @@
     "M0.36.r02": {
       "budget_id": "M0.36.r02",
       "limit": 14,
-      "attempts_used": 5,
+      "attempts_used": 8,
       "active_attempt": null,
       "state": "in_progress",
       "accepted": false,
@@ -8269,14 +8269,42 @@
           "completed_at": "2026-11-19T10:16:42.079673+00:00",
           "evidence": "specs/evidence/rust-m0r2-platform-tuples/local-execution-checkpoint.json",
           "outcome": "B01 attempt1 evidence retained; N01 build/version/start/EOF/ECONNREFUSED/reap/root cleanup passed on attempt5. The remaining 22 declared tuples are pending."
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T11:09:26.420188+00:00",
+          "scope": "BM01–06 B04 native Linux ARM64 musl: provision official checked Alpine and Bun sources, stock release-target build and isolated Alpine chroot lifecycle. Preserve B01/N01.",
+          "completed_at": "2026-11-19T11:18:31.072348+00:00",
+          "evidence": "specs/evidence/rust-m0r2-platform-b04/runtime6/launch-exit.json",
+          "failure": "Independent review requested a receipt binding Alpine download origins, trusted key hashes, command and APK outcome. Actual stock build and B04 isolated lifecycle passed and are retained unchanged."
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T11:18:31.072348+00:00",
+          "scope": "Correct only BM02 Alpine supply-chain provenance; bind actual attempt6 download/install logs and independently verify both APK signatures offline against the verified rootfs keys. Keep attempt6 lifecycle without rerun.",
+          "completed_at": "2026-11-19T11:22:00.153011+00:00",
+          "evidence": "specs/evidence/rust-m0r2-platform-b04/provision-verification7.json",
+          "failure": "Offline signature verification and targeted review passed. The staged diff rejected two whitespace-only lines in raw Vite stderr; preserve the exact stderr bytes in a clean encoded receipt."
+        },
+        {
+          "number": 8,
+          "status": "completed_stage",
+          "started_at": "2026-11-19T11:22:00.153011+00:00",
+          "scope": "Losslessly package raw build stderr without repo diff whitespace violations, rebind manifest, run staged check and narrowly verify receipt. No Original rerun.",
+          "completed_at": "2026-11-19T11:25:29.275655+00:00",
+          "evidence": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
+          "outcome": "B04 stock build and Linux ARM64 Alpine native lifecycle passed on attempt6; signed package correction verified on attempt7 and exact stderr packaging on attempt8. 3/24 declared tuples observed, 21 pending."
         }
       ],
-      "local_checkpoint": "specs/evidence/rust-m0r2-platform-tuples/local-execution-checkpoint.json",
+      "local_checkpoint": "specs/evidence/rust-m0r2-platform-b04/local-execution-checkpoint.json",
       "platform_tuples_observed": [
         "B01",
+        "B04",
         "N01"
       ],
-      "remaining_platform_tuples": 22
+      "remaining_platform_tuples": 21
     },
     "M0.38.r03": {
       "budget_id": "M0.38.r03",
@@ -8464,20 +8492,94 @@
     "M0.49.r03": {
       "budget_id": "M0.49.r03",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No normalized or all-ref M0.49.r03 authored result. M0.49.r01 accepted27; master inputs immutable.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-19T11:00:02.793055+00:00",
-          "scope": "IS01–06 derive applicable instruction/claim/plugin/job records on 117 safe copies, source-bound storage validation. No application boot of seeded active claims."
+          "scope": "IS01–06 derive applicable instruction/claim/plugin/job records on 117 safe copies, source-bound storage validation. No application boot of seeded active claims.",
+          "completed_at": "2026-11-19T11:05:34.542794+00:00",
+          "evidence": "specs/evidence/rust-m0r3-fixture-state/failure1.json",
+          "failure": "Public structural test KeyError on invented plugin namespace field."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T11:05:34.542794+00:00",
+          "scope": "Correct exact plugin public field and UTF-16 folding, verify hashes/cleanup and safe per-case receipts. Recipes unchanged.",
+          "completed_at": "2026-11-19T11:08:18.786575+00:00",
+          "evidence": "specs/evidence/rust-m0r3-fixture-state/structural-attempt2.json",
+          "failure": "All 117 per-case checks returned, but global aggregation compared receipt dictionaries to a string. Cleanup and final master sweep were not reached."
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-11-19T11:08:18.786575+00:00",
+          "scope": "Analyst recheck: test final per-case status values and bind actual pre-insert copy digest separately from after; keep public recipes and scope unchanged.",
+          "completed_at": "2026-11-19T11:14:16.912826+00:00",
+          "evidence": "specs/rust-m0r3-fixture-state-qualification.json"
+        }
+      ],
+      "accepted_attempt": 3,
+      "qualification": "specs/rust-m0r3-fixture-state-qualification.json"
+    },
+    "M0.53.r02": {
+      "budget_id": "M0.53.r02",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No exact authored or normalized M0.53.r02. M0.53.r01 accepted14. Runtime CLI plugin-management applies only at its previously accepted scope.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "in_progress",
+          "started_at": "2026-11-19T11:07:27.843320+00:00",
+          "scope": "US01–06 map full public inventory, freeze first unchanged M1C Promise/Effect echo fixture subset, run pinned Original SDK only if public runner binding is complete."
+        }
+      ]
+    },
+    "M0.49.r04": {
+      "budget_id": "M0.49.r04",
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": 3,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No normalized M0.49.r04 or all-ref authored qualification. Accepted r01 attempt27 and r02/r03 attempt3 are the immutable inputs.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T11:16:49.434237+00:00",
+          "scope": "PR01–06. Exact 117-case completeness and privacy reconciliation with independent frozen seed oracle, read-only SQLite comparison, full parent scope preservation, and independent review.",
+          "completed_at": "2026-11-19T11:22:11.239279+00:00",
+          "evidence": "specs/evidence/rust-m0r4-fixture-reconciliation/generator-preflight1.json",
+          "failure": "Candidate preflight found legitimate null journal and four SQLite-generated sqlite_sequence tables missing frozen derivation classification. Original masters unchanged."
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-19T11:22:11.239279+00:00",
+          "scope": "PR01–06: bind implicit SQLite metadata using frozen DDL, independently reconcile all synthetic records, derivatives, scopes and actual hashes.",
+          "completed_at": "2026-11-19T11:27:33.661253+00:00",
+          "evidence": "specs/evidence/rust-m0r4-fixture-reconciliation/test-failure-attempt2.json",
+          "failure": "Independent runner terminated before a verdict during dependency authorization. Analyst verified corpus contract and clarified opaque inputs, claims and report fields."
+        },
+        {
+          "number": 3,
+          "status": "in_progress",
+          "started_at": "2026-11-19T11:27:33.661253+00:00",
+          "scope": "PR01–06 public operation v1.1. Fresh tester context author and run verification of identical immutable manifest, no broader runtime scope; gate reports each exact schema ID and aggregate coverage."
         }
       ]
     }
   },
-  "updated_at": "2026-11-19T09:59:55.244915+00:00"
+  "updated_at": "2026-11-19T11:27:33.661253+00:00"
 }
