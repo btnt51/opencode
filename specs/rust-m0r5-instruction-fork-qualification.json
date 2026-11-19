@@ -1,0 +1,74 @@
+{
+  "task": "M0.46.r05",
+  "story": "1-153",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.46.r02"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/candidate-attempt1.json",
+      "sha256": "ede2108cb5370638bec2207962647f6a724705627678c0325c6bf47b54adf2e0",
+      "bytes": 3421
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/runtime-attempt1/result.json",
+      "sha256": "70390ae2723944f51b01e8ee1728a84ccbf55026f57c97821013d681a1d84ccc",
+      "bytes": 5935
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/runtime-attempt1/launch-exit.json",
+      "sha256": "c2a5b76f52c6b449e707eda285dde7cdef4b1b0c77d329c25610cbad46824194",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/canonical-check-attempt1.json",
+      "sha256": "9c93d25ca148c1d4f9c77fea1b39ec92daea14a37945369738925e70345f491b",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "FK-COPIED-HISTORY",
+        "name": "seeds a fork with the parent's newest instruction values",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 1,
+      "failed": 0
+    },
+    "providerMode": "controlled Original model in the unchanged pinned Core runner test"
+  },
+  "selectedAssertionOutcomes": {
+    "archiveEarlyCutoff": true,
+    "archiveChildBaseline": "B",
+    "archiveIndependentEdits": [
+      "child only",
+      "parent only"
+    ],
+    "focusedCutoff": "before Second",
+    "focusedBaseline": "Latest context",
+    "focusedCopiedChronology": "Changed context",
+    "focusedNewLatestChronology": false,
+    "focusedReplayCurrent": "Latest context"
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "FK01",
+      "FK02",
+      "FK03",
+      "FK04",
+      "FK05",
+      "FK06"
+    ],
+    "verifiedBindings": 39
+  },
+  "scope": "Early cutoff and independent entry changes come from the accepted M0F05 archive. Copied frozen text and retained newest value after event replay come from the selected unchanged focused case.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

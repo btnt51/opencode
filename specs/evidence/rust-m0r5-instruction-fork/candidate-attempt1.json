@@ -1,0 +1,95 @@
+{
+  "task": "M0.46.r05",
+  "story": "1-153",
+  "attempt": 1,
+  "status": "review_pending",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.46.r02"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/runtime-binding-attempt1.json",
+      "sha256": "8579179842767cb7655aa1e7afa981d24943de0fcc1e1b0024f91271af701ca1",
+      "bytes": 4692
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/runtime-attempt1/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/runtime-attempt1/dispatch.json",
+      "sha256": "26591195df954877b0093a51e037f05b5efb9ae803745ea6e7deea974c1daa9e",
+      "bytes": 766
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/runtime-attempt1/launch-exit.json",
+      "sha256": "c2a5b76f52c6b449e707eda285dde7cdef4b1b0c77d329c25610cbad46824194",
+      "bytes": 324
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/runtime-attempt1/launch-intent.json",
+      "sha256": "eba228be1aa5f0be6120a20beced654a5825eff2c06b3bbf8b2e683bb6f8e4a4",
+      "bytes": 1048
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/runtime-attempt1/namespace-route-raw.json",
+      "sha256": "63a5ecdf291f293dc835a9dfa799810e8c44280507aedb8c39840e7e467466ae",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/runtime-attempt1/namespace.json",
+      "sha256": "9f468b82b8d5cbd77aa0660d5116e6994c528cbac2ec919f6af70ebab888b7fa",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/runtime-attempt1/result.json",
+      "sha256": "70390ae2723944f51b01e8ee1728a84ccbf55026f57c97821013d681a1d84ccc",
+      "bytes": 5935
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/canonical-check-attempt1.json",
+      "sha256": "9c93d25ca148c1d4f9c77fea1b39ec92daea14a37945369738925e70345f491b",
+      "bytes": 222
+    },
+    {
+      "path": "specs/evidence/rust-m0r5-instruction-fork/archive-projection.json",
+      "sha256": "d4012130d3d1f27f4ba36ba6150bf83d55d1f9d26203d67ead537188ae780bc4",
+      "bytes": 4726
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "FK-COPIED-HISTORY",
+        "name": "seeds a fork with the parent's newest instruction values",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 1,
+      "failed": 0
+    },
+    "providerMode": "controlled Original model in the unchanged pinned Core runner test"
+  },
+  "scope": "Early cutoff and independent entry changes come from the accepted M0F05 archive. Copied frozen text and retained newest value after event replay come from the selected unchanged focused case.",
+  "expectedAssertions": {
+    "archiveEarlyCutoff": true,
+    "archiveChildBaseline": "B",
+    "archiveIndependentEdits": [
+      "child only",
+      "parent only"
+    ],
+    "focusedCutoff": "before Second",
+    "focusedBaseline": "Latest context",
+    "focusedCopiedChronology": "Changed context",
+    "focusedNewLatestChronology": false,
+    "focusedReplayCurrent": "Latest context"
+  }
+}

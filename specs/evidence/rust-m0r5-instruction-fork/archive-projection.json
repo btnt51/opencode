@@ -1,0 +1,175 @@
+{
+  "task": "M0.46.r05",
+  "schemaVersion": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "archive": {
+    "authority": "accepted Original M0F runner v1.3",
+    "identity": {
+      "case": "M0F05",
+      "parentSessionID": "ses_m0f28eebfb4198446a8895247f26df34751",
+      "childSessionID": "ses_e3fef9d74ffeH52t9URXTMyE13",
+      "firstMessageID": "msg_m0f8893ad61ac064317a10bf7a31ad20cff"
+    },
+    "selectedOperations": [
+      {
+        "operationID": "M0F05.op2",
+        "observed": {
+          "sessionID": "ses_m0f28eebfb4198446a8895247f26df34751",
+          "key": "test",
+          "value": "A"
+        }
+      },
+      {
+        "operationID": "M0F05.op7",
+        "observed": {
+          "id": "msg_m0f8893ad61ac064317a10bf7a31ad20cff",
+          "sessionID": "ses_m0f28eebfb4198446a8895247f26df34751",
+          "time": {
+            "created": 1794223659987
+          },
+          "type": "user",
+          "payload": {
+            "text": "older fork cutoff"
+          },
+          "delivery": "steer"
+        }
+      },
+      {
+        "operationID": "M0F05.op20",
+        "observed": {
+          "sessionID": "ses_m0f28eebfb4198446a8895247f26df34751",
+          "key": "test",
+          "value": "B"
+        }
+      },
+      {
+        "operationID": "M0F05.op24",
+        "observed": {
+          "id": "msg_m0f0fd76b6bf431415ebf591b0f7dd7e771",
+          "sessionID": "ses_m0f28eebfb4198446a8895247f26df34751",
+          "time": {
+            "created": 1794223661173
+          },
+          "type": "user",
+          "payload": {
+            "text": "project newest B before fork"
+          },
+          "delivery": "steer"
+        }
+      },
+      {
+        "operationID": "M0F05.op30",
+        "observed": {
+          "settledWait": true
+        }
+      },
+      {
+        "operationID": "M0F05.op31",
+        "observed": {
+          "sessionID": "ses_m0f28eebfb4198446a8895247f26df34751",
+          "boundary": {
+            "type": "before",
+            "messageID": "msg_m0f8893ad61ac064317a10bf7a31ad20cff"
+          }
+        }
+      },
+      {
+        "operationID": "M0F05.op32",
+        "observed": [
+          {
+            "key": "test",
+            "value": "B"
+          }
+        ]
+      },
+      {
+        "operationID": "M0F05.op33",
+        "observed": [
+          {
+            "key": "test",
+            "value": "B"
+          }
+        ]
+      },
+      {
+        "operationID": "M0F05.op38",
+        "observed": {
+          "baselineMarker": "<context key=\"test\">\nB\n</context>",
+          "status": 200
+        }
+      },
+      {
+        "operationID": "M0F05.op44",
+        "observed": {
+          "systemDescriptions": [
+            "Instructions updated: core/environment"
+          ],
+          "copiedCutoffUser": false
+        }
+      },
+      {
+        "operationID": "M0F05.op45",
+        "observed": {
+          "sessionID": "ses_e3fef9d74ffeH52t9URXTMyE13",
+          "key": "test",
+          "value": "child only"
+        }
+      },
+      {
+        "operationID": "M0F05.op46",
+        "observed": {
+          "sessionID": "ses_m0f28eebfb4198446a8895247f26df34751",
+          "key": "test",
+          "value": "parent only"
+        }
+      },
+      {
+        "operationID": "M0F05.op47",
+        "observed": [
+          {
+            "key": "test",
+            "value": "child only"
+          }
+        ]
+      },
+      {
+        "operationID": "M0F05.op48",
+        "observed": [
+          {
+            "key": "test",
+            "value": "parent only"
+          }
+        ]
+      }
+    ],
+    "cleanup": true
+  },
+  "bindings": [
+    {
+      "path": "rust/target/qualification/m0f-runner-full-r1/report.json",
+      "sha256": "df7b43ca7586d668fe7fc5f142e8c541cd60758870b5ea8fdaff4fb9ffc8938a",
+      "bytes": 5503260
+    },
+    {
+      "path": "rust/target/qualification/m0f-runner-full-r1.exit.json",
+      "sha256": "a377a63064b718c3b4c6c948778dfbdddd19e893bc515fa0a43ae780da061d42",
+      "bytes": 2772
+    },
+    {
+      "path": "rust/target/qualification/m0f-runner-qualification-final-r1.json",
+      "sha256": "0a7fa1fd65b9e10a552efab8a21475fd66cda8ec4c05cf6823b35161e7f63aa9",
+      "bytes": 4335
+    },
+    {
+      "path": "specs/rust-m0f-runner-closure.md",
+      "sha256": "4158cdc7d20a367cddf12de14c2785d769a53a12007c00db3dcc8e007d65955f",
+      "bytes": 2501
+    },
+    {
+      "path": "specs/rust-m0r2-instruction-blobs-qualification.json",
+      "sha256": "fdcbfc8324a1cf5589cd1c494b2b3e620ff52ae88bcf41b7e8d636dc37a6b875",
+      "bytes": 2203
+    }
+  ],
+  "scope": "Original archive shows newest baseline at the earliest cutoff and independent entry edits. The separately selected test supplies copied chronology and replay evidence."
+}
