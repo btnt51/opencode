@@ -1,0 +1,17 @@
+{
+  "name": "opencode-original-workerd-evidence",
+  "main": "guest-worker.ts",
+  "compatibility_date": "2026-07-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [
+      {"name": "PROMISE", "class_name": "PromiseCase"},
+      {"name": "EFFECT", "class_name": "EffectCase"},
+      {"name": "LAYER", "class_name": "LayerCase"},
+      {"name": "SERVER", "class_name": "ServerCase"}
+    ]
+  },
+  "migrations": [
+    {"tag": "v1", "new_sqlite_classes": ["PromiseCase", "EffectCase", "LayerCase", "ServerCase"]}
+  ]
+}

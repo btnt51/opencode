@@ -1,0 +1,196 @@
+{
+  "task": "M0.56.r03",
+  "story": "1-018",
+  "status": "accepted",
+  "attempt": 8,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.31.r06"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r1-workerd-runtime/candidate-attempt8.json",
+      "sha256": "f01dc1509af4c6ffcc2f1919bba6b5dfe3c0d049137b2c3dff3590d8a0baed53",
+      "bytes": 5011
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-workerd-runtime/runtime-binding-attempt8.json",
+      "bytes": 7401,
+      "sha256": "ea19d0e97b92e2625419483d4fbb58718d960489f12ca43446337460d868c33b"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-workerd-runtime/wrangler-output-attempt8.json",
+      "bytes": 4075,
+      "sha256": "0d73554f736511a4b6b0a725cfcfbd09e9edd968305759000db1a6aba32962fd"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-workerd-runtime/guest-scenario-attempt8.log.gz",
+      "bytes": 844,
+      "sha256": "927e5c7eb279100ae2cf688c66ff4ecfa08f1746af833f99629940a745037a8a"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-workerd-runtime/wrangler-dry-run-attempt8.log.gz",
+      "bytes": 270,
+      "sha256": "aea2a55b20dd9ee07033ed3f1d30b7e67f0beebbdd4fbc5392c87f0100e163af"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-workerd-runtime/failure1.json",
+      "bytes": 747,
+      "sha256": "d64830d2271eb7d18577598e203547cbd2119f524b0eb122e839de3cd0f320b2"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-workerd-runtime/failure2.json",
+      "bytes": 1461,
+      "sha256": "1a8686e8a69b19211e32ae3460183ebe7e60e18e589694e34bf680707a37f488"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-workerd-runtime/failure3.json",
+      "bytes": 918,
+      "sha256": "e4599e0ce4adf7fc96ddfd754edf6e9302409d33fc1ff1e959d380bfe3ba2b32"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-workerd-runtime/failure4.json",
+      "bytes": 813,
+      "sha256": "a19309c1cc8629f2e4571797cedc1ade699a59fdf75c0b7a2a6be44fc9a749c2"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-workerd-runtime/failure5.json",
+      "bytes": 2068,
+      "sha256": "11870df76bd0ce85aecd1842ac2e5a9082df9b5ea907a96712d8ee3a488e7818"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-workerd-runtime/diagnostic6.json",
+      "bytes": 5500,
+      "sha256": "282a19257b60d27b16f231cfb6a75d041ff527a04fed0284d5165226b6e671c7"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-workerd-runtime/partial-attempt7.json",
+      "bytes": 1535,
+      "sha256": "a31a9775b0e606428fe433de13679d24090bc4558ffeeb6eaf8786864f705e76"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-workerd-runtime/canonical-check-attempt8.json",
+      "bytes": 222,
+      "sha256": "4894f626382a4815b038e7b3e2ff65386a006c532626e7d89c6c369af59cf83c"
+    },
+    {
+      "path": "specs/rust-m0r1-workerd-runtime-implementation-brief-v1.1.md",
+      "bytes": 1289,
+      "sha256": "82dfc5273cd3abbdd0c02f2bca5edee9b1f79d0ee7d66551dff228249e05daf0"
+    },
+    {
+      "path": "specs/rust-m0r1-workerd-runtime-tester-brief-v1.1.md",
+      "bytes": 894,
+      "sha256": "40887ebe4073a8701138e61aa3c2b665a42030f99811592c12c373276414e6bc"
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "case": "promise-create",
+        "calls": 2,
+        "versions": [
+          "workerd-promise",
+          "workerd-promise"
+        ],
+        "sqlite": {
+          "rows": [
+            {
+              "entry": "runtime",
+              "value": "sqlite-backed"
+            }
+          ],
+          "ok": true
+        },
+        "cleanup": {
+          "hostReleased": true
+        }
+      },
+      {
+        "case": "effect-create",
+        "calls": 2,
+        "versions": [
+          "workerd-effect-create",
+          "workerd-effect-create"
+        ],
+        "sqlite": {
+          "rows": [
+            {
+              "entry": "runtime",
+              "value": "sqlite-backed"
+            }
+          ],
+          "ok": true
+        },
+        "cleanup": {
+          "scopeClosed": true
+        }
+      },
+      {
+        "case": "effect-layer",
+        "calls": 2,
+        "versions": [
+          "workerd-effect-layer",
+          "workerd-effect-layer"
+        ],
+        "sqlite": {
+          "rows": [
+            {
+              "entry": "runtime",
+              "value": "sqlite-backed"
+            }
+          ],
+          "ok": true
+        },
+        "cleanup": {
+          "scopeClosed": true
+        }
+      },
+      {
+        "case": "server-create",
+        "calls": 2,
+        "versions": [
+          "workerd-server",
+          "workerd-server"
+        ],
+        "sqlite": {
+          "rows": [
+            {
+              "entry": "runtime",
+              "value": "sqlite-backed"
+            }
+          ],
+          "ok": true
+        },
+        "statuses": [
+          401,
+          200,
+          200
+        ],
+        "cleanup": {
+          "handlerScopeClosed": true
+        }
+      }
+    ],
+    "applicationReads": 8,
+    "realSqliteFiles": 8,
+    "workerdExit": 0,
+    "listenerRefused": true,
+    "vmExit": 0
+  },
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "W56-01",
+      "W56-02",
+      "W56-03",
+      "W56-04",
+      "W56-05",
+      "W56-06"
+    ],
+    "verifiedBindings": 55
+  },
+  "scope": "The four actual pinned Original Workerd public entrypoint calls with real SQLite Durable Objects and cleanup in an isolated QEMU ARM64 guest. Managed Workerd W01, production platform, cancellation and eviction are separate.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

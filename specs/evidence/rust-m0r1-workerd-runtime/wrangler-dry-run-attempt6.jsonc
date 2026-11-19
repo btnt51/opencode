@@ -1,0 +1,15 @@
+{
+  "name": "opencode-original-workerd-sql-diagnostics",
+  "main": "guest-sql-diagnostics.ts",
+  "compatibility_date": "2026-07-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [
+      {"name": "SQLITE", "class_name": "SqliteDiagnostics"},
+      {"name": "PROMISE", "class_name": "PromiseDiagnostics"}
+    ]
+  },
+  "migrations": [
+    {"tag": "v1", "new_sqlite_classes": ["SqliteDiagnostics", "PromiseDiagnostics"]}
+  ]
+}

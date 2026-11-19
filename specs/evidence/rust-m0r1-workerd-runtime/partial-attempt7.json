@@ -1,0 +1,61 @@
+{
+  "task": "M0.56.r03",
+  "attempt": 7,
+  "status": "unsuccessful",
+  "firstFailure": "The generated Layer evidence fixture applied .pipe to a generator function before calling Effect.gen. The Layer route failed before the original Layer form executed; the Server case did not run.",
+  "acceptedScope": false,
+  "observedPassedCases": [
+    {
+      "case": "promise-create",
+      "calls": 2,
+      "versions": [
+        "workerd-promise",
+        "workerd-promise"
+      ],
+      "sqlite": {
+        "rows": [
+          {
+            "entry": "runtime",
+            "value": "sqlite-backed"
+          }
+        ],
+        "ok": true
+      },
+      "cleanup": {
+        "hostReleased": true
+      }
+    },
+    {
+      "case": "effect-create",
+      "calls": 2,
+      "versions": [
+        "workerd-effect-create",
+        "workerd-effect-create"
+      ],
+      "sqlite": {
+        "rows": [
+          {
+            "entry": "runtime",
+            "value": "sqlite-backed"
+          }
+        ],
+        "ok": true
+      },
+      "cleanup": {
+        "scopeClosed": true
+      }
+    }
+  ],
+  "storedSQLiteFiles": 7,
+  "workerExited": 0,
+  "listenerRefused": true,
+  "guestPoweredDown": true,
+  "trace": {
+    "path": "specs/evidence/rust-m0r1-workerd-runtime/guest-scenario-attempt7.log.gz",
+    "bytes": 885,
+    "sha256": "c979ebbc8392c765a0f9b3acae9a4df30b42fd175b1f4a3e662d297548686704",
+    "rawSHA256": "303c735b95c8c163c39a1b7bcc1339be312704b06ce77771b406ec28cc22436d",
+    "rawBytes": 9158,
+    "contentEncoding": "gzip"
+  }
+}
