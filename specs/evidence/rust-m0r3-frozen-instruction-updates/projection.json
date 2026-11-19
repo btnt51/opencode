@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "task": "M0.46.r03",
+  "story": "1-151",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "authority": {
+    "profile": "M0F v1.3 runner permission integration",
+    "accepted": true,
+    "review": "CLEAR /root/m0f_final_review; paired v1.3 briefs; no confirmed defects",
+    "newOriginalExecutions": 0
+  },
+  "phases": [
+    {
+      "id": "initial",
+      "entryAction": {
+        "operationID": "M0F02.op2",
+        "method": "session.instructions.entry.put",
+        "input": {
+          "sessionID": "ses_m0f770a2d3a7f3f4811b91d2352d0dc8956",
+          "key": "test",
+          "value": "A"
+        }
+      },
+      "events": [
+        {
+          "operationID": "M0F02.op23",
+          "id": "evt_1c00f6867001ub0x27R7dgiohj",
+          "type": "session.instructions.updated",
+          "created": 1794223597671,
+          "durable": {
+            "aggregateID": "ses_m0f770a2d3a7f3f4811b91d2352d0dc8956",
+            "seq": 3,
+            "version": 2
+          },
+          "data": {
+            "sessionID": "ses_m0f770a2d3a7f3f4811b91d2352d0dc8956",
+            "delta": {
+              "api/test": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804"
+            }
+          }
+        }
+      ],
+      "request": {
+        "operationID": "M0F02.op14",
+        "status": 200,
+        "baselineExcerpt": "<context key=\"test\">\nA\n</context>",
+        "instructionsSHA256": "34cb56b6c4183c3cef3f4b298a70b1b0c4072a99c137ecc80c1011d058e7d6b7",
+        "roles": [
+          "user"
+        ],
+        "developer": []
+      }
+    },
+    {
+      "id": "changed",
+      "entryAction": {
+        "operationID": "M0F02.op34",
+        "method": "session.instructions.entry.put",
+        "input": {
+          "sessionID": "ses_m0f770a2d3a7f3f4811b91d2352d0dc8956",
+          "key": "test",
+          "value": "B"
+        }
+      },
+      "events": [
+        {
+          "operationID": "M0F02.op60",
+          "id": "evt_1c00f6c35001Mgb9qo3CLSnBVF",
+          "type": "session.instructions.updated",
+          "created": 1794223598646,
+          "durable": {
+            "aggregateID": "ses_m0f770a2d3a7f3f4811b91d2352d0dc8956",
+            "seq": 15,
+            "version": 2
+          },
+          "data": {
+            "sessionID": "ses_m0f770a2d3a7f3f4811b91d2352d0dc8956",
+            "delta": {
+              "api/test": "955cca1ceba45052d85984d3a2565f4ce25b7488602c60a165598bf80b26e472"
+            },
+            "text": "The context under \"test\" changed and supersedes the previous value:\n<context key=\"test\">\nB\n</context>"
+          }
+        }
+      ],
+      "request": {
+        "operationID": "M0F02.op39",
+        "status": 200,
+        "baselineExcerpt": "<context key=\"test\">\nA\n</context>",
+        "instructionsSHA256": "34cb56b6c4183c3cef3f4b298a70b1b0c4072a99c137ecc80c1011d058e7d6b7",
+        "roles": [
+          "user",
+          "assistant",
+          "developer",
+          "user"
+        ],
+        "developer": [
+          {
+            "index": 2,
+            "text": "The context under \"test\" changed and supersedes the previous value:\n<context key=\"test\">\nB\n</context>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unchanged",
+      "entryAction": {
+        "operationID": "M0F02.op69",
+        "method": "session.instructions.entry.put",
+        "input": {
+          "sessionID": "ses_m0f770a2d3a7f3f4811b91d2352d0dc8956",
+          "key": "test",
+          "value": "B"
+        }
+      },
+      "events": [],
+      "request": {
+        "operationID": "M0F02.op74",
+        "status": 200,
+        "baselineExcerpt": "<context key=\"test\">\nA\n</context>",
+        "instructionsSHA256": "34cb56b6c4183c3cef3f4b298a70b1b0c4072a99c137ecc80c1011d058e7d6b7",
+        "roles": [
+          "user",
+          "assistant",
+          "developer",
+          "user",
+          "assistant",
+          "user"
+        ],
+        "developer": [
+          {
+            "index": 2,
+            "text": "The context under \"test\" changed and supersedes the previous value:\n<context key=\"test\">\nB\n</context>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "removed",
+      "entryAction": {
+        "operationID": "M0F02.op113",
+        "method": "session.instructions.entry.remove",
+        "input": {
+          "sessionID": "ses_m0f770a2d3a7f3f4811b91d2352d0dc8956",
+          "key": "test"
+        }
+      },
+      "events": [
+        {
+          "operationID": "M0F02.op158",
+          "id": "evt_1c00f6ffd001IznkRX4cwRY4f5",
+          "type": "session.instructions.updated",
+          "created": 1794223599613,
+          "durable": {
+            "aggregateID": "ses_m0f770a2d3a7f3f4811b91d2352d0dc8956",
+            "seq": 34,
+            "version": 2
+          },
+          "data": {
+            "sessionID": "ses_m0f770a2d3a7f3f4811b91d2352d0dc8956",
+            "delta": {
+              "api/test": "removed"
+            },
+            "text": "The context under \"test\" no longer applies. Disregard it."
+          }
+        }
+      ],
+      "request": {
+        "operationID": "M0F02.op118",
+        "status": 200,
+        "baselineExcerpt": "<context key=\"test\">\nA\n</context>",
+        "instructionsSHA256": "34cb56b6c4183c3cef3f4b298a70b1b0c4072a99c137ecc80c1011d058e7d6b7",
+        "roles": [
+          "user",
+          "assistant",
+          "developer",
+          "user",
+          "assistant",
+          "user",
+          "assistant",
+          "developer",
+          "user"
+        ],
+        "developer": [
+          {
+            "index": 2,
+            "text": "The context under \"test\" changed and supersedes the previous value:\n<context key=\"test\">\nB\n</context>"
+          },
+          {
+            "index": 7,
+            "text": "The context under \"test\" no longer applies. Disregard it."
+          }
+        ]
+      }
+    }
+  ],
+  "frozenMessages": [
+    {
+      "id": "msg_1c00f6c35001Mgb9qo3CLSnBVF",
+      "time": {
+        "created": 1794223598646
+      },
+      "text": "The context under \"test\" changed and supersedes the previous value:\n<context key=\"test\">\nB\n</context>",
+      "bytes": 101,
+      "sha256": "269bf280a50b38e8ac877cf368d53471f29462f056f6fc02c3a166245185bc13"
+    },
+    {
+      "id": "msg_1c00f6ffd001IznkRX4cwRY4f5",
+      "time": {
+        "created": 1794223599613
+      },
+      "text": "The context under \"test\" no longer applies. Disregard it.",
+      "bytes": 57,
+      "sha256": "94b70545633a02264683d024413d21ad6324e61c17ae0f615e218ff6b9fae4fd"
+    }
+  ],
+  "reopened": {
+    "priorCloseOperationID": "M0F02.op167",
+    "openOperationID": "M0F02.op168",
+    "sameDatabase": true,
+    "provider": {
+      "operationID": "M0F02.op216",
+      "status": 200,
+      "baselineExcerpt": "<context key=\"test\">\nA\n</context>",
+      "instructionsSHA256": "34cb56b6c4183c3cef3f4b298a70b1b0c4072a99c137ecc80c1011d058e7d6b7",
+      "roles": [
+        "user",
+        "assistant",
+        "developer",
+        "user",
+        "assistant",
+        "user",
+        "assistant",
+        "developer",
+        "user",
+        "assistant",
+        "user"
+      ],
+      "developer": [
+        {
+          "index": 2,
+          "text": "The context under \"test\" changed and supersedes the previous value:\n<context key=\"test\">\nB\n</context>"
+        },
+        {
+          "index": 7,
+          "text": "The context under \"test\" no longer applies. Disregard it."
+        }
+      ]
+    },
+    "sdkContextOperationID": "M0F02.op222",
+    "httpContextOperationID": "M0F02.op227",
+    "matchingFrozenMessages": true
+  },
+  "lifecycle": {
+    "reportStatus": "pass",
+    "errors": [],
+    "exitCode": 0,
+    "archivedCleanup": true
+  },
+  "bindings": [
+    {
+      "path": "rust/target/qualification/m0f-runner-full-r1/report.json",
+      "sha256": "df7b43ca7586d668fe7fc5f142e8c541cd60758870b5ea8fdaff4fb9ffc8938a",
+      "bytes": 5503260
+    },
+    {
+      "path": "rust/target/qualification/m0f-runner-qualification-final-r1.json",
+      "sha256": "0a7fa1fd65b9e10a552efab8a21475fd66cda8ec4c05cf6823b35161e7f63aa9",
+      "bytes": 4335
+    },
+    {
+      "path": "rust/target/qualification/m0f-runner-full-r1.exit.json",
+      "sha256": "a377a63064b718c3b4c6c948778dfbdddd19e893bc515fa0a43ae780da061d42",
+      "bytes": 2772
+    },
+    {
+      "path": "specs/rust-m0f-runner-closure.md",
+      "sha256": "4158cdc7d20a367cddf12de14c2785d769a53a12007c00db3dcc8e007d65955f",
+      "bytes": 2501
+    },
+    {
+      "path": "specs/rust-m0r2-instruction-blobs-qualification.json",
+      "sha256": "fdcbfc8324a1cf5589cd1c494b2b3e620ff52ae88bcf41b7e8d636dc37a6b875",
+      "bytes": 2203
+    }
+  ],
+  "scope": "Selected observed same-epoch initial/change/repeat/remove and preserved frozen exact text through one accepted reopen. Other source transitions and target parity are separate."
+}
