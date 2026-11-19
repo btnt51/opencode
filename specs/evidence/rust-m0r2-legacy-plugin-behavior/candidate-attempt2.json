@@ -1,0 +1,135 @@
+{
+  "task": "M0.54.r02",
+  "story": "1-078",
+  "attempt": 2,
+  "status": "review_pending",
+  "baseline": "e51fc3232e41bfaa73e7d324f0d40112337b04a0",
+  "prerequisites": [
+    "M0.54.r01"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-binding-attempt2.json",
+      "sha256": "a3d1b0dc33cc4df1312494c10e83517efcdaf45a12333a651860f21acfea2dbe",
+      "bytes": 7033
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77",
+      "bytes": 5550
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt2/child.json",
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt2/dispatch.json",
+      "sha256": "88e87e2842edee33903d4435aa74faf0249eb64472b5b0a89bc77710bbf91c52",
+      "bytes": 808
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt2/launch-exit.json",
+      "sha256": "0448de26014ea9b515ef121a4ead43dc131fda4622c37815e905cfc6e808d771",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt2/launch-intent.json",
+      "sha256": "6e8fab3bb542d84c11c01194fe743ebca13487501d000175ecde19ab08ce7dbd",
+      "bytes": 1060
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt2/namespace-route-raw.json",
+      "sha256": "d091efadb74830a52108f4a6250434fce821fd7e9938766b4f6ce9e3f5de3f1c",
+      "bytes": 2791
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt2/namespace.json",
+      "sha256": "55c51c17034d13a3f4e042e452060a17a8454ef29561c14486f7d0832fa8e43d",
+      "bytes": 2854
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt2/result.json",
+      "sha256": "92f6df8e5d14d7b3bf5360ec523cf8d6081a5b7e6b33c8b0effa4ffa30a05e14",
+      "bytes": 8522
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/canonical-check-attempt2.json",
+      "sha256": "448e66871177c3b0229cf6096d0374deb0a7b683a35afba1190346c197f1f40f",
+      "bytes": 222
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/historical-lock-authoritative-profile.json",
+      "sha256": "2ae2fe9d4994e028939231ca7f55161606026ffdea24d4963d234fe4bac80dc9",
+      "bytes": 1854
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/profile-failure-attempt1.json",
+      "sha256": "37a6178537f7beece4db5a2ef7489a7e7d88dc3be9c93399318e1a631f3c782f",
+      "bytes": 593
+    },
+    {
+      "path": "specs/rust-m0r2-legacy-plugin-behavior-implementation-supplement-v1.1.md",
+      "sha256": "73aebef062e6ca76a83b5b31ed9ae05d2e0c0faa83b85af0847f1c3c45d0a3cf",
+      "bytes": 699
+    },
+    {
+      "path": "specs/rust-m0r2-legacy-plugin-behavior-tester-supplement-v1.1.md",
+      "sha256": "76c9e96cd39d135c46af66416f494f7159aa1c0a8f7e85365bada6c8ceb9d362",
+      "bytes": 618
+    }
+  ],
+  "observed": {
+    "cases": [
+      {
+        "id": "LH-SCHEMA",
+        "name": "loads Zod-schema custom tools with JSON Schema and validation",
+        "status": "pass"
+      },
+      {
+        "id": "LH-RESULT",
+        "name": "preserves attachments from structured custom tool results",
+        "status": "pass"
+      },
+      {
+        "id": "LH-SYNC",
+        "name": "runs synchronous hooks without crashing",
+        "status": "pass"
+      },
+      {
+        "id": "LH-ASYNC",
+        "name": "awaits asynchronous hooks",
+        "status": "pass"
+      },
+      {
+        "id": "LH-OPTIONS",
+        "name": "passes tuple plugin options into server plugin",
+        "status": "pass"
+      }
+    ],
+    "counts": {
+      "passed": 5,
+      "failed": 0
+    },
+    "providerMode": "lock-authoritative historical alias profile, exact Bun1.3.14, controlled legacy file plugins and tools"
+  },
+  "scope": "Partial runtime evidence only. Exact pinned prior dev fixtures and Bun1.3.14 with the original-lock undici7.26.0 installed alias in separate copy. Manifest-aligned runtime failed. Uncovered callable hooks/context/workspace remain open.",
+  "expectedAssertions": {
+    "profile": "legacy-lock-authoritative-undici726",
+    "selectedTests": 5,
+    "syncSystem": [
+      "sync"
+    ],
+    "asyncSystem": [
+      "async"
+    ],
+    "tupleOptions": {
+      "source": "tuple",
+      "enabled": true
+    },
+    "validatedStringQuery": true,
+    "structuredToolOutput": "here is an image",
+    "attachmentMime": "image/png",
+    "wholeStoryAccepted": false
+  }
+}
