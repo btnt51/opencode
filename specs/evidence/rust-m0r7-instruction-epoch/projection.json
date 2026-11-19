@@ -1,0 +1,284 @@
+{
+  "task": "M0.46.r07",
+  "schemaVersion": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "authority": {
+    "profile": "Original M0F runner v1.3",
+    "checks": 19,
+    "newOriginalExecutions": 0
+  },
+  "compaction": {
+    "successful": {
+      "admissionOperationID": "M0F04.op34",
+      "inputID": "msg_1c0100d92001iE1vfD804jIRnv",
+      "preparedRequest": {
+        "operationID": "M0F04.op35",
+        "status": 200,
+        "baseline": "A",
+        "chronologicalUpdates": [
+          "The context under \"test\" changed and supersedes the previous value:\n<context key=\"test\">\nB\n</context>"
+        ],
+        "userMessages": [
+          "before compaction A",
+          "before compaction B"
+        ],
+        "replacementSHA256": [],
+        "triggerCount": 1
+      },
+      "events": [
+        {
+          "operationID": "M0F04.op64",
+          "id": "evt_1c0100dc4002C4RXtNWqrAG0bE",
+          "sequence": 26,
+          "type": "session.compaction.started",
+          "reason": "manual",
+          "inputID": "msg_1c0100d92001iE1vfD804jIRnv"
+        },
+        {
+          "operationID": "M0F04.op66",
+          "id": "evt_1c0100ece001MOVQLrH1xbQcgB",
+          "sequence": 28,
+          "type": "session.compaction.ended",
+          "reason": "manual"
+        }
+      ],
+      "nextRequest": {
+        "operationID": "M0F04.op73",
+        "status": 200,
+        "baseline": "B",
+        "chronologicalUpdates": [],
+        "userMessages": [
+          "before compaction A",
+          "before compaction B",
+          "after successful checkpoint"
+        ],
+        "replacementSHA256": [
+          "eb7a6eb532db3e4300a6e2053532de08b2f39daf7a6c6ca97d5fd285c064de9d"
+        ],
+        "triggerCount": 0
+      }
+    },
+    "failed": {
+      "admissionOperationID": "M0F04.op100",
+      "inputID": "msg_1c01014ea001gQjR6rLcxgdcNM",
+      "previousRequest": {
+        "operationID": "M0F04.op91",
+        "status": 200,
+        "baseline": "B",
+        "chronologicalUpdates": [
+          "The context under \"test\" changed and supersedes the previous value:\n<context key=\"test\">\nC\n</context>"
+        ],
+        "userMessages": [
+          "before compaction A",
+          "before compaction B",
+          "after successful checkpoint",
+          "before failed checkpoint C"
+        ],
+        "replacementSHA256": [
+          "eb7a6eb532db3e4300a6e2053532de08b2f39daf7a6c6ca97d5fd285c064de9d"
+        ],
+        "triggerCount": 0
+      },
+      "rejectedRequest": {
+        "operationID": "M0F04.op101",
+        "status": 400,
+        "baseline": "B",
+        "chronologicalUpdates": [
+          "The context under \"test\" changed and supersedes the previous value:\n<context key=\"test\">\nC\n</context>"
+        ],
+        "userMessages": [
+          "before compaction A",
+          "before compaction B",
+          "after successful checkpoint",
+          "before failed checkpoint C"
+        ],
+        "replacementSHA256": [
+          "eb7a6eb532db3e4300a6e2053532de08b2f39daf7a6c6ca97d5fd285c064de9d"
+        ],
+        "triggerCount": 1
+      },
+      "events": [
+        {
+          "operationID": "M0F04.op155",
+          "id": "evt_1c0101505002BpJPYNEsQcEH86",
+          "sequence": 52,
+          "type": "session.compaction.started",
+          "reason": "manual",
+          "inputID": "msg_1c01014ea001gQjR6rLcxgdcNM"
+        },
+        {
+          "operationID": "M0F04.op156",
+          "id": "evt_1c010158f001RfIzg4fKKhKoIA",
+          "sequence": 53,
+          "type": "session.compaction.failed",
+          "reason": "manual",
+          "inputID": "msg_1c01014ea001gQjR6rLcxgdcNM",
+          "error": {
+            "type": "provider.invalid-request",
+            "message": "fixture invalid request",
+            "status": 400
+          }
+        }
+      ],
+      "nextRequest": {
+        "operationID": "M0F04.op163",
+        "status": 200,
+        "baseline": "B",
+        "chronologicalUpdates": [
+          "The context under \"test\" changed and supersedes the previous value:\n<context key=\"test\">\nC\n</context>"
+        ],
+        "userMessages": [
+          "before compaction A",
+          "before compaction B",
+          "after successful checkpoint",
+          "before failed checkpoint C",
+          "after failed checkpoint"
+        ],
+        "replacementSHA256": [
+          "eb7a6eb532db3e4300a6e2053532de08b2f39daf7a6c6ca97d5fd285c064de9d"
+        ],
+        "triggerCount": 0
+      },
+      "sameReplacementAsSuccessful": true
+    }
+  },
+  "revert": {
+    "targetMessageID": "msg_m0fef2e567b79ee4df18cce83ba322ef8b6",
+    "stageClear": {
+      "operations": [
+        "M0F07.op31",
+        "M0F07.op32"
+      ],
+      "events": [
+        {
+          "operationID": "M0F07.op80",
+          "id": "evt_1c0110366001dY0QxVdbRXmwGz",
+          "sequence": 23,
+          "type": "session.revert.staged",
+          "revert": {
+            "messageID": "msg_m0fef2e567b79ee4df18cce83ba322ef8b6",
+            "snapshot": "0fa853633965364b0ce569980299d7d60b121cdd",
+            "files": []
+          }
+        },
+        {
+          "operationID": "M0F07.op81",
+          "id": "evt_1c011037c001FXCAuUf0JJnktT",
+          "sequence": 24,
+          "type": "session.revert.cleared"
+        }
+      ],
+      "nextRequest": {
+        "operationID": "M0F07.op37",
+        "status": 200,
+        "baseline": "A",
+        "chronologicalUpdates": [
+          "The context under \"test\" changed and supersedes the previous value:\n<context key=\"test\">\nB\n</context>"
+        ],
+        "userMessages": [
+          "before revert baseline",
+          "revert target boundary",
+          "after staged revert clear"
+        ],
+        "replacementSHA256": [],
+        "triggerCount": 0
+      }
+    },
+    "stageCommit": {
+      "operations": [
+        "M0F07.op45",
+        "M0F07.op46"
+      ],
+      "events": [
+        {
+          "operationID": "M0F07.op91",
+          "id": "evt_1c0110530001hGcR0IUOAh0qE9",
+          "sequence": 34,
+          "type": "session.revert.staged",
+          "revert": {
+            "messageID": "msg_m0fef2e567b79ee4df18cce83ba322ef8b6",
+            "snapshot": "0fa853633965364b0ce569980299d7d60b121cdd",
+            "files": []
+          }
+        },
+        {
+          "operationID": "M0F07.op92",
+          "id": "evt_1c01105410010s5o7USrOwmY2k",
+          "sequence": 35,
+          "type": "session.revert.committed",
+          "to": "msg_m0fef2e567b79ee4df18cce83ba322ef8b6"
+        }
+      ],
+      "nextRequest": {
+        "operationID": "M0F07.op51",
+        "status": 200,
+        "baseline": "B",
+        "chronologicalUpdates": [
+          "The context under \"test\" changed and supersedes the previous value:\n<context key=\"test\">\nB\n</context>"
+        ],
+        "userMessages": [
+          "before revert baseline",
+          "after committed revert"
+        ],
+        "replacementSHA256": [],
+        "triggerCount": 0
+      },
+      "initialUpdate": {
+        "operationID": "M0F07.op95",
+        "id": "evt_1c0110583001Kfk5MHwRGgxyWw",
+        "sequence": 38,
+        "type": "session.instructions.updated",
+        "hash": "955cca1ceba45052d85984d3a2565f4ce25b7488602c60a165598bf80b26e472",
+        "newChronologicalText": false
+      }
+    },
+    "reopen": {
+      "operations": [
+        "M0F07.op106",
+        "M0F07.op107",
+        "M0F07.op146",
+        "M0F07.op149"
+      ],
+      "sameDatabase": true,
+      "sameCommitAndInitialEvents": true
+    }
+  },
+  "lifecycle": {
+    "status": "pass",
+    "exitCode": 0,
+    "cleanup": {
+      "scopes_closed": true,
+      "processes_stopped": true,
+      "resources_closed": true,
+      "state_removed": true
+    }
+  },
+  "bindings": [
+    {
+      "path": "rust/target/qualification/m0f-runner-full-r1/report.json",
+      "sha256": "df7b43ca7586d668fe7fc5f142e8c541cd60758870b5ea8fdaff4fb9ffc8938a",
+      "bytes": 5503260
+    },
+    {
+      "path": "rust/target/qualification/m0f-runner-full-r1.exit.json",
+      "sha256": "a377a63064b718c3b4c6c948778dfbdddd19e893bc515fa0a43ae780da061d42",
+      "bytes": 2772
+    },
+    {
+      "path": "rust/target/qualification/m0f-runner-qualification-final-r1.json",
+      "sha256": "0a7fa1fd65b9e10a552efab8a21475fd66cda8ec4c05cf6823b35161e7f63aa9",
+      "bytes": 4335
+    },
+    {
+      "path": "specs/rust-m0f-runner-closure.md",
+      "sha256": "4158cdc7d20a367cddf12de14c2785d769a53a12007c00db3dcc8e007d65955f",
+      "bytes": 2501
+    },
+    {
+      "path": "specs/rust-m0r3-frozen-instruction-updates-qualification.json",
+      "sha256": "65a76b0c3587b194941037f9ebd64a47cf1a38d7a83e4ec26a2e641743351c74",
+      "bytes": 1269
+    }
+  ],
+  "scope": "One observed successful and one failed compaction, and one observed staged/cleared and committed revert. Epoch transitions are evidenced through public request baselines and retained chronological updates."
+}

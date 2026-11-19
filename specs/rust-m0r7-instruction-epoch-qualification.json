@@ -1,0 +1,44 @@
+{
+  "task": "M0.46.r07",
+  "story": "1-157",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.46.r03"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r7-instruction-epoch/projection.json",
+      "sha256": "156a285778c52afda6c8e44f1d05060ff096a5b5a7b9da892750341e640a3cbe",
+      "bytes": 8880
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-instruction-epoch/canonical-check-attempt1.json",
+      "sha256": "f8f6be5fc8de27fce2fade79a9c55afd5265005b0a754f1c975fc1254cfe08ca",
+      "bytes": 222
+    }
+  ],
+  "observed": [
+    "Successful compaction advances baseline A to B",
+    "Rejected compaction retains baseline B, previous replacement and chronological C",
+    "Revert stage/clear preserves baseline A",
+    "Revert commit establishes baseline B with retained historical chronology"
+  ],
+  "newOriginalExecutions": 0,
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "IE01",
+      "IE02",
+      "IE03",
+      "IE04",
+      "IE05",
+      "IE06"
+    ],
+    "verifiedBindings": 23
+  },
+  "scope": "Archived Original M0F04 and M0F07. Epoch behavior derived from public provider requests and durable events for the selected transitions.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
