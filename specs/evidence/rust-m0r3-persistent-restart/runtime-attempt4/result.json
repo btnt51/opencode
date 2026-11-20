@@ -1,0 +1,87 @@
+{
+  "attempt": 4,
+  "checks": {
+    "PR01_binding": "pass",
+    "PR02_persistent_handoff": "pass",
+    "PR03_replay_and_live_input": "pass",
+    "PR04_attached_exit": "pass",
+    "PR04_unattended_exit": "pass",
+    "PR05_cleanup": "pass"
+  },
+  "observations": {
+    "attachedExit": {
+      "exitCode": 7,
+      "getStatus": 404,
+      "listStatus": 200,
+      "processGone": {
+        "killProcessLookupError": true,
+        "pid": 26,
+        "procAbsent": true
+      }
+    },
+    "binary": {
+      "bytes": 198625576,
+      "sha256": "c85148c7e5f6990b2d0382c13937d84c50d2492fc62af0e311148ad95cf2629d"
+    },
+    "cleanup": {
+      "connectionRefused": true,
+      "daemonPIDsRemaining": 0,
+      "daemonSocketsRemaining": 0,
+      "replacementExit": 0
+    },
+    "create": {
+      "ptyID": "pty_persistent_3256121145783419",
+      "ptyPID": 26,
+      "status": 200
+    },
+    "daemon": {
+      "bytes": 2776136,
+      "sha256": "25e9273e84016d34812a06e37974d6ca8b6cd9359c4e8dd647e5dc5b412b599a"
+    },
+    "fullReplay": {
+      "bytes": 65553,
+      "endOffset": 65553,
+      "requestedOffset": 0,
+      "sha256": "366c2337e6a711c4cb215faa123641a71f2c2382fc8aefedb862e2323d53a605"
+    },
+    "handoff": {
+      "received": true,
+      "status": 200
+    },
+    "info": {
+      "status": 200,
+      "version": "2.0.16"
+    },
+    "preRestart": {
+      "bytes": 65553,
+      "endOffset": 65553,
+      "sha256": "366c2337e6a711c4cb215faa123641a71f2c2382fc8aefedb862e2323d53a605"
+    },
+    "restart": {
+      "sameDaemonIdentity": true,
+      "samePtyID": true,
+      "samePtyPID": true,
+      "status": 200
+    },
+    "splitReplay": {
+      "availableOffset": 32777,
+      "bytes": 32776,
+      "endOffset": 65553,
+      "requestedOffset": 32777,
+      "sha256": "b5d3bdc13870587da1773cf8e3ca489584bc37ea6e17ee0e5af5bf7eccb9cf35",
+      "truncated": false
+    },
+    "unattendedExit": {
+      "deleteStatus": 204,
+      "exitCode": 9,
+      "getAfterDelete": 404,
+      "processGone": {
+        "killProcessLookupError": true,
+        "pid": 72,
+        "procAbsent": true
+      }
+    }
+  },
+  "story": "1-102",
+  "task": "M0.42.r03"
+}

@@ -1,0 +1,217 @@
+{
+  "task": "M0.42.r04",
+  "story": "1-115",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "sources": {
+    "M0.42.r01": {
+      "qualification": {
+        "path": "specs/rust-m0r1-ordinary-pty-qualification.json",
+        "bytes": 1507,
+        "sha256": "30edbd899beb81650348035611eb124ca32bc455b89662ce5bf30edcdfa8ac4f"
+      },
+      "projection": {
+        "path": "specs/evidence/rust-m0r1-ordinary-pty/projection.json",
+        "sha256": "a64aad04e3bd24e40d79a6390721c126110fc01e2665b46d8fc9890fe6c2a7d0",
+        "bytes": 4326
+      }
+    },
+    "M0.42.r02": {
+      "qualification": {
+        "path": "specs/rust-m0r2-persistent-pty-qualification.json",
+        "bytes": 1357,
+        "sha256": "906ff4272fb52e66ae7a471d414a03fe511d8d6c28df0dea9ded0dbb5505de73"
+      },
+      "projection": {
+        "path": "specs/evidence/rust-m0r2-persistent-pty/projection.json",
+        "sha256": "ad2e0e0b738856e443ebeeef28e08e882461310d949c93fb187467e4cab0d2a0",
+        "bytes": 4645
+      }
+    },
+    "M0.42.r03": {
+      "qualification": {
+        "path": "specs/rust-m0r3-persistent-restart-qualification.json",
+        "bytes": 1369,
+        "sha256": "0599f7f9ef99287bfff1e84f7f7d2ea65623d496df1e6feddb76c0310163f73a"
+      },
+      "projection": {
+        "path": "specs/evidence/rust-m0r3-persistent-restart/projection.json",
+        "sha256": "ac5df452c222aae07cd7a988563b9c9cb67c22ec14058b09b89d709661153d24",
+        "bytes": 4566
+      }
+    }
+  },
+  "rows": [
+    {
+      "scenario": "ordinary-natural-exit",
+      "observedContract": "Exit23 remained accessible until DELETE204; GET404 and child PID absent after deletion.",
+      "evidence": [
+        {
+          "path": "specs/evidence/rust-m0r1-ordinary-pty/projection.json",
+          "bytes": 4326,
+          "sha256": "a64aad04e3bd24e40d79a6390721c126110fc01e2665b46d8fc9890fe6c2a7d0",
+          "pointer": "/observations/pty_exit_code"
+        },
+        {
+          "path": "specs/evidence/rust-m0r1-ordinary-pty/projection.json",
+          "bytes": 4326,
+          "sha256": "a64aad04e3bd24e40d79a6390721c126110fc01e2665b46d8fc9890fe6c2a7d0",
+          "pointer": "/observations/retained_get_status"
+        },
+        {
+          "path": "specs/evidence/rust-m0r1-ordinary-pty/projection.json",
+          "bytes": 4326,
+          "sha256": "a64aad04e3bd24e40d79a6390721c126110fc01e2665b46d8fc9890fe6c2a7d0",
+          "pointer": "/observations/delete_status"
+        },
+        {
+          "path": "specs/evidence/rust-m0r1-ordinary-pty/projection.json",
+          "bytes": 4326,
+          "sha256": "a64aad04e3bd24e40d79a6390721c126110fc01e2665b46d8fc9890fe6c2a7d0",
+          "pointer": "/observations/deleted_get_status"
+        },
+        {
+          "path": "specs/evidence/rust-m0r1-ordinary-pty/projection.json",
+          "bytes": 4326,
+          "sha256": "a64aad04e3bd24e40d79a6390721c126110fc01e2665b46d8fc9890fe6c2a7d0",
+          "pointer": "/observations/child_pid_absent"
+        }
+      ]
+    },
+    {
+      "scenario": "persistent-detach",
+      "observedContract": "Same running daemon-owned terminal ID and PID stayed present after client close and replayed detached child output.",
+      "evidence": [
+        {
+          "path": "specs/evidence/rust-m0r2-persistent-pty/projection.json",
+          "bytes": 4645,
+          "sha256": "ad2e0e0b738856e443ebeeef28e08e882461310d949c93fb187467e4cab0d2a0",
+          "pointer": "/observations/disconnected_pty_id"
+        },
+        {
+          "path": "specs/evidence/rust-m0r2-persistent-pty/projection.json",
+          "bytes": 4645,
+          "sha256": "ad2e0e0b738856e443ebeeef28e08e882461310d949c93fb187467e4cab0d2a0",
+          "pointer": "/observations/disconnected_pty_pid"
+        },
+        {
+          "path": "specs/evidence/rust-m0r2-persistent-pty/projection.json",
+          "bytes": 4645,
+          "sha256": "ad2e0e0b738856e443ebeeef28e08e882461310d949c93fb187467e4cab0d2a0",
+          "pointer": "/observations/replay_lines"
+        }
+      ]
+    },
+    {
+      "scenario": "persistent-explicit-handoff",
+      "observedContract": "Same native daemon and terminal PID survived ordered old/new HTTP backends with an authorized handoff.",
+      "evidence": [
+        {
+          "path": "specs/evidence/rust-m0r3-persistent-restart/projection.json",
+          "bytes": 4566,
+          "sha256": "ac5df452c222aae07cd7a988563b9c9cb67c22ec14058b09b89d709661153d24",
+          "pointer": "/observations/handoff"
+        },
+        {
+          "path": "specs/evidence/rust-m0r3-persistent-restart/projection.json",
+          "bytes": 4566,
+          "sha256": "ac5df452c222aae07cd7a988563b9c9cb67c22ec14058b09b89d709661153d24",
+          "pointer": "/observations/restart"
+        },
+        {
+          "path": "specs/evidence/rust-m0r3-persistent-restart/projection.json",
+          "bytes": 4566,
+          "sha256": "ac5df452c222aae07cd7a988563b9c9cb67c22ec14058b09b89d709661153d24",
+          "pointer": "/observations/fullReplay"
+        },
+        {
+          "path": "specs/evidence/rust-m0r3-persistent-restart/projection.json",
+          "bytes": 4566,
+          "sha256": "ac5df452c222aae07cd7a988563b9c9cb67c22ec14058b09b89d709661153d24",
+          "pointer": "/observations/splitReplay"
+        }
+      ]
+    },
+    {
+      "scenario": "persistent-attached-exit",
+      "observedContract": "Attached child exit7 removed the public record automatically; independent PID absence before server stop.",
+      "evidence": [
+        {
+          "path": "specs/evidence/rust-m0r3-persistent-restart/projection.json",
+          "bytes": 4566,
+          "sha256": "ac5df452c222aae07cd7a988563b9c9cb67c22ec14058b09b89d709661153d24",
+          "pointer": "/observations/attachedExit"
+        }
+      ]
+    },
+    {
+      "scenario": "persistent-unattended-exit",
+      "observedContract": "Unattended child exit9 left a retained record until DELETE204; the child was already absent.",
+      "evidence": [
+        {
+          "path": "specs/evidence/rust-m0r3-persistent-restart/projection.json",
+          "bytes": 4566,
+          "sha256": "ac5df452c222aae07cd7a988563b9c9cb67c22ec14058b09b89d709661153d24",
+          "pointer": "/observations/unattendedExit"
+        }
+      ]
+    },
+    {
+      "scenario": "ordinary-owned-cleanup",
+      "observedContract": "Server naturally stopped and reaped after stdin EOF, then its previous port refused connections.",
+      "evidence": [
+        {
+          "path": "specs/evidence/rust-m0r1-ordinary-pty/projection.json",
+          "bytes": 4326,
+          "sha256": "a64aad04e3bd24e40d79a6390721c126110fc01e2665b46d8fc9890fe6c2a7d0",
+          "pointer": "/observations/server_natural_exit"
+        },
+        {
+          "path": "specs/evidence/rust-m0r1-ordinary-pty/projection.json",
+          "bytes": 4326,
+          "sha256": "a64aad04e3bd24e40d79a6390721c126110fc01e2665b46d8fc9890fe6c2a7d0",
+          "pointer": "/observations/server_exit_code"
+        },
+        {
+          "path": "specs/evidence/rust-m0r1-ordinary-pty/projection.json",
+          "bytes": 4326,
+          "sha256": "a64aad04e3bd24e40d79a6390721c126110fc01e2665b46d8fc9890fe6c2a7d0",
+          "pointer": "/observations/server_reaped"
+        },
+        {
+          "path": "specs/evidence/rust-m0r1-ordinary-pty/projection.json",
+          "bytes": 4326,
+          "sha256": "a64aad04e3bd24e40d79a6390721c126110fc01e2665b46d8fc9890fe6c2a7d0",
+          "pointer": "/observations/loopback_refusal_errno"
+        }
+      ]
+    },
+    {
+      "scenario": "persistent-owned-cleanup",
+      "observedContract": "Explicit daemon shutdown released owned PIDs/sockets; replacement server naturally exited and former port refused connections.",
+      "evidence": [
+        {
+          "path": "specs/evidence/rust-m0r3-persistent-restart/projection.json",
+          "bytes": 4566,
+          "sha256": "ac5df452c222aae07cd7a988563b9c9cb67c22ec14058b09b89d709661153d24",
+          "pointer": "/observations/cleanup"
+        },
+        {
+          "path": "specs/evidence/rust-m0r3-persistent-restart/projection.json",
+          "bytes": 4566,
+          "sha256": "ac5df452c222aae07cd7a988563b9c9cb67c22ec14058b09b89d709661153d24",
+          "pointer": "/cleanup/ownedRootAbsent"
+        }
+      ]
+    }
+  ],
+  "newOriginalExecutions": 0,
+  "scope": {
+    "os": "linux",
+    "arch": "arm64",
+    "tuple": "B01",
+    "wholePlatformParity": false,
+    "globalRetentionBoundQualified": false,
+    "unplannedBackendDeathRecoveryQualified": false
+  }
+}

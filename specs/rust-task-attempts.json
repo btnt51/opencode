@@ -11633,10 +11633,10 @@
     "M0.42.r03": {
       "budget_id": "M0.42.r03",
       "limit": 14,
-      "attempts_used": 3,
+      "attempts_used": 4,
       "active_attempt": null,
-      "state": "in_progress",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Previously pending and no matching M0.42.r03 cycle found. Scope requires actual server replacement handoff, retained replay interval and natural exit states beyond accepted detach-only runner.",
       "attempts": [
         {
@@ -11665,6 +11665,15 @@
           "finished_at": "2026-11-20T14:10:10.396107+00:00",
           "outcome": "PR05 OS checks for both terminal PIDs missing; public restart/replay/exit assertions passed.",
           "evidence": "specs/evidence/rust-m0r3-persistent-restart/review-failure-attempt3.json"
+        },
+        {
+          "number": 4,
+          "status": "accepted",
+          "started_at": "2026-11-20T14:11:22.032304+00:00",
+          "scope": "After analyst rechecked unchanged PR05 contract, add independent bounded OS absence checks for both terminal PIDs while replacement backend is still running.",
+          "finished_at": "2026-11-20T14:15:47.389053+00:00",
+          "outcome": "Both terminal PIDs were gone independently before the replacement server stopped. Exact handoff, replay and exit behavior retained, independent review clear and canonical 35/35.",
+          "evidence": "specs/rust-m0r3-persistent-restart-qualification.json"
         }
       ]
     },
@@ -11700,20 +11709,84 @@
     "M0.63.r01": {
       "budget_id": "M0.63.r01",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
+      "attempts_used": 3,
+      "active_attempt": 3,
       "state": "in_progress",
       "accepted": false,
       "history_basis": "Previously pending; no M0.63.r01 attempt or complete four-tuple clean-install receipt found. Existing qualification launches preexisting build/extraction trees.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-20T14:09:06.886506+00:00",
-          "scope": "Fresh offline local-binary installation and native startup for B01/B04/N01 plus fresh portable AppImage installation/extraction and window/backend startup for D06, Linux ARM64 only."
+          "scope": "Fresh offline local-binary installation and native startup for B01/B04/N01 plus fresh portable AppImage installation/extraction and window/backend startup for D06, Linux ARM64 only.",
+          "finished_at": "2026-11-20T14:12:39.620654+00:00",
+          "outcome": "Dry integration found binding and sequencing errors before any Original execution.",
+          "evidence": "specs/evidence/rust-m0r1-clean-install/integration-failure-attempt1.json"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T14:12:39.620654+00:00",
+          "scope": "Restore exact shim/install/start order, native Alpine entrypoint and bound D06 observer contract, then execute all four tuples.",
+          "finished_at": "2026-11-20T14:19:13.423674+00:00",
+          "outcome": "B01 exact install and independent shim/hash gates passed. Runner expected version number alone; accepted release public --version uses opencode v2.0.16 banner. Remaining tuple gates were not started.",
+          "evidence": "specs/evidence/rust-m0r1-clean-install/runtime-B01-attempt2/result.json"
+        },
+        {
+          "number": 3,
+          "status": "in_progress",
+          "started_at": "2026-11-20T14:19:13.423674+00:00",
+          "scope": "Match actual public version banner with exact valid CLI name and v2.0.16, preserve exact statuses for each native tuple."
+        }
+      ]
+    },
+    "M0.61.r03": {
+      "budget_id": "M0.61.r03",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": 2,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Previously pending; no matching M0.61.r03 cycle found. Accepted workload reports exact latency/throughput only and no application-tree resource counters.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T14:15:01.958163+00:00",
+          "scope": "Measure sampled aggregate RSS and own CPU ticks across observed exact B01 process tree during immutable 36-Session ROOTH workload, with 20ms requested cadence, true gaps, and per-window bracketing.",
+          "finished_at": "2026-11-20T14:20:51.819114+00:00",
+          "outcome": "Fixture metadata preflight failed before starting Original.",
+          "evidence": "specs/evidence/rust-m0r3-session-resources/setup-failure-attempt1.json"
+        },
+        {
+          "number": 2,
+          "status": "in_progress",
+          "started_at": "2026-11-20T14:20:51.819114+00:00",
+          "scope": "Complete fixture byte-count binding and ensure samples carry time origin, exact brackets and process provenance."
+        }
+      ]
+    },
+    "M0.42.r04": {
+      "budget_id": "M0.42.r04",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Previously pending; no prior M0.42.r04 cycle found. Accepted Linux ARM64 runtime receipts now identify separate lifetimes and actual owned cleanup.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-11-20T14:16:34.603333+00:00",
+          "scope": "Reconcile ordinary versus native persistent terminal lifecycle and owned teardown from accepted exact B01 observations, no new Original run.",
+          "finished_at": "2026-11-20T14:19:13.249769+00:00",
+          "outcome": "Reconciled seven exact distinct lifecycle/cleanup outcomes through the three accepted B01 references. Independent review clear, canonical 35/35.",
+          "evidence": "specs/rust-m0r4-pty-lifecycle-qualification.json"
         }
       ]
     }
   },
-  "updated_at": "2026-11-20T14:10:10.396107+00:00"
+  "updated_at": "2026-11-20T14:20:51.819114+00:00"
 }
