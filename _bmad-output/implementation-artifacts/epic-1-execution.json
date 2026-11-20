@@ -496,9 +496,9 @@
       "title": "Per tuple: filesystem/process/network/PTY/UI capabilities as applicable.",
       "status": "in_progress",
       "qualification": null,
-      "partial_checkpoint": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt12.json",
+      "partial_checkpoint": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt15.json",
       "last_failure": "specs/evidence/rust-m0r3-platform-capabilities/D06/failure-attempt14.json",
-      "attempts_used": 14,
+      "attempts_used": 15,
       "attempt_limit": 28
     },
     {
@@ -1566,17 +1566,17 @@
   ],
   "completed": 113,
   "total": 174,
-  "current_story": null,
+  "current_story": "1-032",
   "constraints": "14attempts per inherited logical task; one atomic outcome at a time; dependencies not bypassed; unavailable mandatory proof is not acceptance.",
-  "updated_at": "2026-11-20T12:19:01.717172+00:00",
+  "updated_at": "2026-11-20T12:25:55.927526+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
   "next_atomic": "M0.36.r03",
-  "next_atomic_reason": "User approved up to 28 attempts for M0.36.r03, preserving the 14 previously used. Continue exact D06 packaged capabilities.",
-  "current_atomic": null,
+  "next_atomic_reason": "D06 capabilities verified. Next verify exact released CLI TUI on B01, then N01 and B04.",
+  "current_atomic": "M0.36.r03",
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
@@ -1594,18 +1594,18 @@
       "M0.38.r03"
     ]
   },
-  "current_phase": "blocked_on_remaining_arm64_qualification",
-  "current_attempt": null,
+  "current_phase": "arm64-d06-verified",
+  "current_attempt": 15,
   "blockers": [
     {
       "story": "1-032",
       "task": "M0.36.r03",
       "reason": "required_platform_capabilities",
-      "detail": "Linux ARM64 capability validation resumed after user-approved extension. D06 filesystem and PTY need bounded direct evidence; B04 musl PTY loader failure remains recorded.",
-      "evidence": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt12.json",
+      "detail": "Linux ARM64 has 16 scoped passes. D06 filesystem and PTY passed. B04 musl PTY has one observed native-loader failure. Exact release CLI UI is pending on B01, B04 and N01.",
+      "evidence": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt15.json",
       "additionalDependentStories": 42,
       "lastFailure": "specs/evidence/rust-m0r3-platform-capabilities/D06/failure-attempt14.json",
-      "attemptsUsed": 14,
+      "attemptsUsed": 15,
       "attemptLimit": 28
     },
     {
@@ -1691,11 +1691,11 @@
       "pending": []
     },
     "linux_capability_matrix": {
-      "evidence": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt12.json",
+      "evidence": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt15.json",
       "rows": 20,
-      "observed_pass": 14,
+      "observed_pass": 16,
       "observed_fail": 1,
-      "pending": 5
+      "pending": 3
     },
     "architecture": "arm64",
     "deferred_linux_x64_tuples": [

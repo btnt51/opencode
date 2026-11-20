@@ -10836,7 +10836,7 @@
     "M0.36.r03": {
       "budget_id": "M0.36.r03",
       "limit": 28,
-      "attempts_used": 14,
+      "attempts_used": 15,
       "active_attempt": null,
       "state": "in_progress",
       "accepted": false,
@@ -10973,9 +10973,20 @@
             "specs/evidence/rust-m0r3-platform-capabilities/D06/failure-attempt14.json"
           ],
           "outcome": "Exact D06 packaged backend responded HTTP200. Checker failed at fs-write without captured response status, so PTY assertions were not reached. Cleanup passed and independently reviewed."
+        },
+        {
+          "number": 15,
+          "status": "completed_stage",
+          "started_at": "2026-11-20T12:19:47.720721+00:00",
+          "scope": "Exact D06 packaged backend, private devpts, filesystem write/read and duplex PTY. Bound cold scoped requests more generously and capture safe phase diagnostics; reuse identical released artifacts and isolation.",
+          "ended_at": "2026-11-20T12:25:55.927526+00:00",
+          "evidence": [
+            "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt15.json"
+          ],
+          "outcome": "Same D06 packaged backend FS and duplex PTY pass with exact raw bytes, terminal markers and cleanup. All five D06 dimensions now have scoped observations; three release CLI UI rows remain."
         }
       ],
-      "partial_checkpoint": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt12.json",
+      "partial_checkpoint": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt15.json",
       "last_failure": "specs/evidence/rust-m0r3-platform-capabilities/D06/failure-attempt14.json",
       "budget_changes": [
         {
@@ -11142,5 +11153,5 @@
       ]
     }
   },
-  "updated_at": "2026-11-20T12:19:01.717172+00:00"
+  "updated_at": "2026-11-20T12:25:55.927526+00:00"
 }
