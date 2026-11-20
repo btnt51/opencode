@@ -1602,14 +1602,14 @@
   "total": 174,
   "current_story": null,
   "constraints": "14 attempts per inherited logical task by default; explicit user-approved task overrides preserve history; dependencies and required evidence remain binding.",
-  "updated_at": "2026-11-20T22:13:45.782008+00:00",
+  "updated_at": "2026-11-20T22:32:31.374951+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
   "next_atomic": null,
-  "next_atomic_reason": "All independently closable Linux ARM64 stories are accepted. Open V2 and legacy plugin roots still require exact per-method behavior and an identified unchanged user-plugin corpus before dependent stories can be accepted.",
+  "next_atomic_reason": "The required Linux ARM64 plugin releases are pinned. The four plugin roots still require pinned-host execution and exact per-method evidence before dependent stories can be accepted. M0.54.r02 remains exhausted at 14/14 in specs/rust-task-attempts.json.",
   "current_atomic": null,
   "r02_closeout": {
     "status": "accepted",
@@ -1635,34 +1635,38 @@
       "story": "1-037",
       "task": "M0.53.r02",
       "reason": "unchanged_plugin_success_coverage",
-      "detail": "Twenty-one exact scoped successes of 2069 callable facades, including Promise session creation and synthetic Effect credential refresh. Remaining per-method fixtures and the mandatory unchanged user plugin corpus are required.",
+      "detail": "Twenty-one exact scoped successes of 2069 callable facades, including Promise session creation and synthetic Effect credential refresh. Remaining per-method fixtures and runtime qualification of the selected unchanged plugins are required.",
       "evidence": "specs/evidence/rust-m0r2-plugin-success/session-credential/partial-checkpoint-attempt6.json",
-      "additionalDependentStories": 20
+      "additionalDependentStories": 20,
+      "corpusSelection": "specs/rust-epic1-unchanged-plugin-corpus.json"
     },
     {
       "story": "1-038",
       "task": "M0.53.r03",
       "reason": "unchanged_plugin_error_and_ordering_coverage",
-      "detail": "Reviewed two RPC invocation errors, Promise command failure/rollback, controlled tool interruption and exact Host.resolve precedence. Remaining rejection/ordering cases and unchanged user plugin fixtures are required. Four exact invocation errors on the root Promise RPC facades added. Adjacent route errors, registration rejection and alias coverage remain distinct. Four exact pinned V2 Effect tests passed. Observed cross-registry rollback, failure attribution, runtime reload redaction and failed generation retry/order.",
+      "detail": "Reviewed two RPC invocation errors, Promise command failure/rollback, controlled tool interruption and exact Host.resolve precedence. Remaining rejection/ordering cases and runtime qualification of the selected unchanged plugins are required. Four exact invocation errors on the root Promise RPC facades added. Adjacent route errors, registration rejection and alias coverage remain distinct. Four exact pinned V2 Effect tests passed. Observed cross-registry rollback, failure attribution, runtime reload redaction and failed generation retry/order.",
       "evidence": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/partial-checkpoint-attempt5.json",
-      "additionalDependentStories": 20
+      "additionalDependentStories": 20,
+      "corpusSelection": "specs/rust-epic1-unchanged-plugin-corpus.json"
     },
     {
       "story": "1-039",
       "task": "M0.53.r04",
       "reason": "unchanged_plugin_side_effect_coverage",
-      "detail": "Reviewed scoped cleanup markers, command lifecycle, Promise tool cancellation and built-in Effect input repair. Completion requires per-method effects and the matching unchanged user plugin corpus. Six exact pinned V2 tests passed. Observed hook/RPC removal while healthy plugin survives, queued cleanup, observer failure, shutdown readiness and Promise worktree AbortSignal.",
+      "detail": "Reviewed scoped cleanup markers, command lifecycle, Promise tool cancellation and built-in Effect input repair. Completion requires per-method effects and runtime qualification of the selected unchanged plugins. Six exact pinned V2 tests passed. Observed hook/RPC removal while healthy plugin survives, queued cleanup, observer failure, shutdown readiness and Promise worktree AbortSignal.",
       "evidence": "specs/evidence/rust-m0r4-plugin-effects/failure-cleanup/partial-checkpoint-attempt4.json",
-      "additionalDependentStories": 20
+      "additionalDependentStories": 20,
+      "corpusSelection": "specs/rust-epic1-unchanged-plugin-corpus.json"
     },
     {
       "story": "1-078",
       "task": "M0.54.r02",
       "reason": "legacy_runtime_fixture_coverage",
-      "detail": "Reviewed partial lifecycle, direct hooks, local loader order and LF-AUTH registration override. Attempt 14 reached the real historical Linux ARM64 CLI listener, then timed out on the first PTY create request before a response. No natural shell.env observation. Budget exhausted at 14/14; unchanged user fixtures and remaining behavior coverage are open.",
+      "detail": "Reviewed partial lifecycle, direct hooks, local loader order and LF-AUTH registration override. Attempt 14 reached the real historical Linux ARM64 CLI listener, then timed out on the first PTY create request before a response. No natural shell.env observation. Budget exhausted at 14/14; runtime qualification of the selected unchanged plugins and remaining behavior coverage are open.",
       "evidence": "specs/evidence/rust-m0r2-legacy-plugin-behavior/auth-registration-partial-checkpoint-attempt12.json",
       "additionalDependentStories": 8,
-      "lastFailure": "specs/evidence/rust-m0r2-legacy-plugin-behavior/shell-env-cli-failure-attempt14.json"
+      "lastFailure": "specs/evidence/rust-m0r2-legacy-plugin-behavior/shell-env-cli-failure-attempt14.json",
+      "corpusSelection": "specs/rust-epic1-unchanged-plugin-corpus.json"
     }
   ],
   "platform_rollout": {
@@ -1937,12 +1941,7 @@
         ]
       }
     ],
-    "catalogueQuestion": "_bmad-output/specs/spec-rust-migration/SPEC.md#open-questions",
-    "requiredUnchangedPluginInputs": [
-      "package or plugin name",
-      "exact version or revision",
-      "available unchanged fixture"
-    ],
-    "epicAccepted": false
+    "epicAccepted": false,
+    "unchangedPluginCorpus": "specs/rust-epic1-unchanged-plugin-corpus.json"
   }
 }

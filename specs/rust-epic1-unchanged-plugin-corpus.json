@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "scope": "Epic 1 / M0.53 and M0.54",
+  "platform": "linux-arm64",
+  "selectionStatus": "versioned",
+  "taskIds": [
+    "M0.53.r02",
+    "M0.53.r03",
+    "M0.53.r04",
+    "M0.54.r02"
+  ],
+  "baselines": {
+    "v2": {
+      "revision": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+      "version": "2.0.16"
+    },
+    "legacy": {
+      "revision": "e51fc3232e41bfaa73e7d324f0d40112337b04a0",
+      "version": "1.18.31"
+    }
+  },
+  "recordedAt": "2026-11-20T22:29:30.360328+00:00",
+  "plugins": [
+    {
+      "name": "@cortexkit/aft-opencode",
+      "version": "0.66.0",
+      "resolvedFrom": "https://registry.npmjs.org/@cortexkit%2faft-opencode/latest",
+      "gitHead": "3684e1afeeeb46201d0c01ed137ae5b89d901246",
+      "source": "https://github.com/cortexkit/aft",
+      "sourceDirectory": null,
+      "tarball": "https://registry.npmjs.org/@cortexkit/aft-opencode/-/aft-opencode-0.66.0.tgz",
+      "integrity": "sha512-FcruojhScy5wsEeEZAC2BhCTOsDIpGP2LiiWg2K6xY4hj6VO7qxWVz2MyJQ983c3wyeqGQyBWNRN6t6HzN1GFA==",
+      "bytes": 1027420,
+      "sha256": "639f2e187fe8abd7ddd1d8209b421cacd16638699c226dd0f5994f507b421b50",
+      "declaredPeers": {
+        "@opencode-ai/plugin": ">=0.0.0-beta-0",
+        "@opencode/plugin": "^2.0.29"
+      },
+      "moduleDependencies": {},
+      "entrypoints": {
+        ".": {
+          "path": "package/dist/index.js",
+          "sha256": "c353efae394d1877ba53d24777cfdef6c457b00aa94570e5b4a9dc48e5d45d73"
+        },
+        "./server": {
+          "path": "package/dist/entry/server.js",
+          "sha256": "55802b42a3d55b7497d964ede626142764f33460f71fef8d2df51e9ad96ccf75"
+        },
+        "./tui": {
+          "path": "package/src/entry/tui.mjs",
+          "sha256": "905a9badc700332c6890b9bb89e3a4f10bde8d3bb917b3cfab7251483f8f6386"
+        }
+      },
+      "requestName": "aft",
+      "selection": "user",
+      "lanes": [
+        "v2",
+        "legacy"
+      ],
+      "testFiles": [
+        "https://github.com/cortexkit/aft/blob/3684e1afeeeb46201d0c01ed137ae5b89d901246/packages/opencode-plugin/src/__tests__/directory-entrypoints.test.ts",
+        "https://github.com/cortexkit/aft/blob/3684e1afeeeb46201d0c01ed137ae5b89d901246/packages/opencode-plugin/src/__tests__/e2e/v2-codemode-read.test.ts"
+      ],
+      "runtimeNotes": "V2 peer ^2.0.29 выше версии закреплённого хоста 2.0.16. Для реального запуска также нужны снимок зависимостей и Linux ARM64 binary той же версии. Наличие legacy entrypoint не подтверждает активацию.",
+      "sourceTree": "https://api.github.com/repos/cortexkit/aft/git/trees/3684e1afeeeb46201d0c01ed137ae5b89d901246?recursive=1",
+      "runtimeStatus": {
+        "v2": "blocked-declared-peer-mismatch",
+        "legacy": "pending"
+      },
+      "sha1": "bf1cdcd6abba8aaa8230ca25ec659c2bdc40c7ca",
+      "pendingInputs": {
+        "nativeArtifact": {
+          "package": "@cortexkit/aft-linux-arm64",
+          "version": "0.66.0",
+          "tarball": "https://registry.npmjs.org/@cortexkit/aft-linux-arm64/-/aft-linux-arm64-0.66.0.tgz",
+          "registryIntegrity": "sha512-At/IrgcbuwkCWO3HGimGfeDFvgutVvNmRCg9l3ifxHox2B+/wen/ZeWBleheM56pVkgnqmj0bCWu/SizvUYKwA==",
+          "status": "metadata-only"
+        },
+        "dependencySnapshot": "pending"
+      }
+    },
+    {
+      "name": "@cortexkit/opencode-magic-context",
+      "version": "0.49.68",
+      "resolvedFrom": "https://registry.npmjs.org/@cortexkit%2fopencode-magic-context/latest",
+      "gitHead": "642d52816fbdae37ba5359b4e3166fb1a4afe279",
+      "source": "https://github.com/cortexkit/magic-context",
+      "sourceDirectory": "packages/plugin",
+      "tarball": "https://registry.npmjs.org/@cortexkit/opencode-magic-context/-/opencode-magic-context-0.49.68.tgz",
+      "integrity": "sha512-ebhvEW6puCv+DioibhFM73EMBl8TZiJfbXtvWIV2euWkYS9b2cxF1aI/82nDZ9SrYyw1dkdkl8w+BAiC4wuijw==",
+      "bytes": 6390633,
+      "sha256": "7a0f7e1b35972afd93902f013d74a804b3a96b502801f0ec81ba105870384248",
+      "declaredPeers": {
+        "@opencode-ai/plugin": ">=1.15.0",
+        "@opentui/core": ">=0.4.2",
+        "@opentui/solid": ">=0.4.2",
+        "solid-js": "^1.9.12"
+      },
+      "moduleDependencies": {
+        "@opencode-ai/plugin": "^1.17.11",
+        "@opencode-ai/sdk": "^1.17.11"
+      },
+      "entrypoints": {
+        ".": {
+          "path": "package/dist/index.js",
+          "sha256": "fa0cd347a27ef32ad68a00b18b84138632d8614f571c604b6c01c9e72b1fd195"
+        },
+        "./tui": {
+          "path": "package/src/tui/entry.mjs",
+          "sha256": "8339724122ef376480125e3c3dc7d31d6c07abb16d416b142cef8bbf1c8a4543"
+        }
+      },
+      "requestName": "metacontext",
+      "selection": "agent-interpretation-of-user-name",
+      "lanes": [
+        "v2",
+        "legacy"
+      ],
+      "testFiles": [
+        "https://github.com/cortexkit/magic-context/blob/642d52816fbdae37ba5359b4e3166fb1a4afe279/packages/plugin/src/v2/server.test.ts",
+        "https://github.com/cortexkit/magic-context/blob/642d52816fbdae37ba5359b4e3166fb1a4afe279/packages/plugin/src/v2/server-imports.test.ts",
+        "https://github.com/cortexkit/magic-context/blob/642d52816fbdae37ba5359b4e3166fb1a4afe279/packages/plugin/src/hooks/magic-context/opencode1-conversion-fidelity.test.ts"
+      ],
+      "runtimeNotes": "Имя интерпретировано как Magic Context от CortexKit. Корневой экспорт содержит legacy server и V2 setup. ./server отсутствует в exports, корневой fallback V2 требует соответствующий session.hook. Для проверки хоста требуется отдельно подтвердить регистрацию, отключить обновления и использовать собственное тестовое хранилище.",
+      "sourceTree": "https://api.github.com/repos/cortexkit/magic-context/git/trees/642d52816fbdae37ba5359b4e3166fb1a4afe279?recursive=1",
+      "runtimeStatus": {
+        "v2": "pending",
+        "legacy": "pending"
+      },
+      "sha1": "16562daf619536be659ffcfd3979242377ed8ffd",
+      "identityBasis": "В публичном npm нет пакетов metacontext и opencode-metacontext. Выбран OpenCode-плагин Magic Context от CortexKit, того же издателя, что и AFT."
+    },
+    {
+      "name": "@madsoftwaredev/opencode-direnv",
+      "version": "0.1.2",
+      "resolvedFrom": "https://registry.npmjs.org/@madsoftwaredev%2fopencode-direnv/latest",
+      "gitHead": "b77b397d5df1328509229ec319861f2d0b96d7e9",
+      "source": "https://github.com/madsoftwaredev/opencode-plugins",
+      "sourceDirectory": "packages/direnv",
+      "tarball": "https://registry.npmjs.org/@madsoftwaredev/opencode-direnv/-/opencode-direnv-0.1.2.tgz",
+      "integrity": "sha512-SuY4k7EElISTGsE5qCKrfPqV0j/ULqDI7K4RCFtQVNH6d/J4Z+eI04v6EOlFRmzMab/UOVhIkId6YTRTlyYYFg==",
+      "bytes": 2713,
+      "sha256": "3aa751f75e67aba56f64c745122d3256c5b5d731084279023d1cbaa4dd42e040",
+      "declaredPeers": {},
+      "moduleDependencies": {
+        "@opencode/plugin": "^2.0.12"
+      },
+      "entrypoints": {
+        ".": {
+          "path": "package/index.ts",
+          "sha256": "615368846d880b4a90ae82c9c32ca8966389cb3ddce0d24bc2924aceec610075"
+        }
+      },
+      "requestName": "direnv",
+      "selection": "agent-choice-authorized-by-user",
+      "lanes": [
+        "v2"
+      ],
+      "testFiles": [
+        "https://github.com/madsoftwaredev/opencode-plugins/blob/b77b397d5df1328509229ec319861f2d0b96d7e9/packages/direnv/index.test.js"
+      ],
+      "runtimeNotes": "Изолированный проект с одобренным тестовым .envrc и реальным direnv из локального окружения. Проверить shell.create.before по наблюдаемой переменной в дочернем процессе. Комплект относится к V2.",
+      "sourceTree": "https://api.github.com/repos/madsoftwaredev/opencode-plugins/git/trees/b77b397d5df1328509229ec319861f2d0b96d7e9?recursive=1",
+      "runtimeStatus": {
+        "v2": "pending"
+      },
+      "sha1": "4f145e0412ee886840c03667facbf9bdc8a2dfe9"
+    }
+  ],
+  "wholeStoryAccepted": false,
+  "runtimeEvidenceRequired": "Для каждого реально проверенного хоста нужен отдельный отчёт с точной ревизией хоста, доказательством загрузки опубликованного пакета, наблюдаемым результатом и очисткой тестового профиля."
+}

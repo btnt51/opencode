@@ -94,4 +94,4 @@ M0–M8, включая отдельную завершающую M8.13, зак�
 
 - **Q1:** Для закреплённой нагрузки Linux ARM64 B01 приняты 23 численных порога и проверено их соответствие повторным замерам Original. Замеры Rust-кандидата остаются отдельным этапом. [Пороги](../../../specs/rust-m0r1-performance-gates-qualification.json), [сверка](../../../specs/rust-m0r2-performance-gate-reconciliation-qualification.json).
 - **Q2:** Текущий этап охватывает Linux ARM64 B01, B04, N01 и D06. Linux x86/x64, macOS и Windows отложены по решению пользователя. Вопрос о полной матрице остаётся открытым. [Матрица Linux ARM64](../../../specs/rust-m0r3-platform-arm64-capabilities-qualification.json).
-- **Q3:** Какие реальные доступные версии пользовательских и legacy-плагинов входят в обязательный unchanged corpus M0.53/.54? Отсутствующие fixtures остаются блокером соответствующего покрытия.
+- **Q3:** Для Linux ARM64 закреплены AFT, Magic Context (названный пользователем `metacontext`) и Direnv. Квалификация неизменённых пакетов на закреплённых хостах и покрытие оставшихся методов открыты. [Манифест корпуса](../../../specs/rust-epic1-unchanged-plugin-corpus.json).

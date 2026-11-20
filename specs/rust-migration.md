@@ -672,7 +672,7 @@ Rollout: отдельные тестовые данные → developer opt-in �
 | Решение | Срок |
 | --- | --- |
 | Полный API/CLI/plugin/platform inventory и согласование 136 operations с audit | M0 |
-| Какие реальные старые плагины добавить к обязательным public fixtures | M0; новые экземпляры расширяют corpus без снятия обещания совместимости |
+| Обязательный корпус плагинов для Linux ARM64 | M0. Закреплены AFT, Magic Context и Direnv. Квалификация хостов открыта. [Версии и исходные тесты](rust-epic1-unchanged-plugin-corpus.json) |
 | Транспорт Rust/Bun, snapshots/editors/handles, reentry и lifecycle | M1 proof принят; расширенные runtime-контракты M3/M5/M6 |
 | Native embedded bridge и поддерживаемая Workerd архитектура | M1 ADR выбран; квалификация прототипов до M6, TS hosts сохраняются |
 | MSRV, версии dependencies, runtime distribution и binary naming | M1 prototype pins/naming приняты; installable distribution и платформы M8 |
