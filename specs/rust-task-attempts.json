@@ -11429,9 +11429,9 @@
       "budget_id": "M0.42.r02",
       "limit": 14,
       "attempts_used": 2,
-      "active_attempt": 2,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Previously pending; no matching M0.42.r02 history and no accepted native persistent create/attach/detach trace found. Ordinary PTY has a distinct contract.",
       "attempts": [
         {
@@ -11445,19 +11445,22 @@
         },
         {
           "number": 2,
-          "status": "in_progress",
+          "status": "accepted",
           "started_at": "2026-11-20T13:38:42.497167+00:00",
-          "scope": "Retain first replay, normalize terminal lines, record sanitized wire stages and verify distinct daemon resource cleanup."
+          "scope": "Retain first replay, normalize terminal lines, record sanitized wire stages and verify distinct daemon resource cleanup.",
+          "finished_at": "2026-11-20T13:47:52.281595+00:00",
+          "outcome": "Bound native daemon and exact B01 created, detached and reattached same terminal, replayed detached output, acknowledged live input, then cleaned all owned state. Review clear, canonical check 35/35.",
+          "evidence": "specs/rust-m0r2-persistent-pty-qualification.json"
         }
       ]
     },
     "M0.37.r03": {
       "budget_id": "M0.37.r03",
       "limit": 14,
-      "attempts_used": 2,
-      "active_attempt": 2,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Previously pending; no matching M0.37.r03 cycle or budget found. Exact accepted ownership and evidence projections available.",
       "attempts": [
         {
@@ -11471,9 +11474,21 @@
         },
         {
           "number": 2,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-20T13:44:09.980354+00:00",
-          "scope": "Retain exact per-ID contents with neutral platform facet blocker and correct observed/deferred release target disposition."
+          "scope": "Retain exact per-ID contents with neutral platform facet blocker and correct observed/deferred release target disposition.",
+          "finished_at": "2026-11-20T13:47:52.496024+00:00",
+          "outcome": "Review found the added platform-applicability qualification needs immutable checksum and accepted status validation.",
+          "evidence": "specs/evidence/rust-m0r3-capability-scenarios/review-failure-attempt2.json"
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-11-20T13:47:52.496024+00:00",
+          "scope": "Pin/check the retained platform qualification and reference it in sources without revising the settled public mapping.",
+          "finished_at": "2026-11-20T13:50:25.950104+00:00",
+          "outcome": "Exact per-ID disposition accepted with corrected platform source status and immutable digest; independent review clear and checks passed, canonical 35/35.",
+          "evidence": "specs/rust-m0r3-capability-scenarios-qualification.json"
         }
       ]
     },
@@ -11541,19 +11556,39 @@
       "budget_id": "M0.57.r02",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Previously pending; no M0.57.r02 task history found. Existing accepted immutable authorization observations cover symlink/outside denial but do not retain independent no-effect before/after bytes for both traversal and symlink paths.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "accepted",
           "started_at": "2026-11-20T13:44:26.343255+00:00",
-          "scope": "Defense test of enabled local Linux ARM64 public filesystem sandbox policy: prevent read/write through owned traversal and symlink aliases, with exact control and unchanged sentinel bytes."
+          "scope": "Defense test of enabled local Linux ARM64 public filesystem sandbox policy: prevent read/write through owned traversal and symlink aliases, with exact control and unchanged sentinel bytes.",
+          "finished_at": "2026-11-20T13:50:26.705391+00:00",
+          "outcome": "Confirmed enabled sandbox rejects owned traversal/symlink read and write before effects, observed exact unchanged bytes, and completely removed both owned directories. Independent review clear and canonical 35/35.",
+          "evidence": "specs/rust-m0r2-sandbox-path-denial-qualification.json"
+        }
+      ]
+    },
+    "M0.61.r01": {
+      "budget_id": "M0.61.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Previously pending. Existing accepted four startup/list lanes and mixed ROOTH CLI workflow timings do not establish comparable fixed-input Sessions. No M0.61.r01 historical cycle found.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "in_progress",
+          "started_at": "2026-11-20T13:48:38.496633+00:00",
+          "scope": "Fixed synthetic single-step original Session workload on exact B01 Linux ARM64; two excluded serial warmups and ten measured, one excluded parallel batch and five measured batches of four. Capture latency distributions and throughput, no performance gate or speedup claim."
         }
       ]
     }
   },
-  "updated_at": "2026-11-20T13:44:26.343255+00:00"
+  "updated_at": "2026-11-20T13:50:26.705391+00:00"
 }

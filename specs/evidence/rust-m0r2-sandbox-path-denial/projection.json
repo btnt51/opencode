@@ -1,0 +1,56 @@
+{
+  "task": "M0.57.r02",
+  "story": "1-085",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "runner": {
+    "path": "rust/e2e/tests/sandbox-filesystem/fs02-path-denial.ts",
+    "sha256": "b4ed5208b9e335f0829e348b557bbf9ac6d58556aa1b4b650a99516608e70c0f",
+    "bunSHA256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1"
+  },
+  "execution": {
+    "argv": [
+      "/usr/bin/unshare",
+      "--user",
+      "--map-root-user",
+      "--mount",
+      "--pid",
+      "--fork",
+      "--kill-child=SIGTERM",
+      "--net",
+      "--mount-proc",
+      "/bin/sh",
+      "-c",
+      "ip link set lo up && ip -j link && exec \"$@\"",
+      "owned-denial-check",
+      "/home/btnt51/.bun/bin/bun",
+      "--no-env-file",
+      "/home/btnt51/ai/opencode/rust/e2e/tests/sandbox-filesystem/fs02-path-denial.ts"
+    ],
+    "cwd": "rust/target/v2-baseline/packages/core",
+    "exitCode": 0,
+    "ownedRootAbsent": true,
+    "loopbackOnly": true,
+    "elapsedSeconds": 4.781,
+    "logSHA256": "cf01597cd3436c63d57aab9885f1a1c4bd5cf56e86fd587b14059feff629321e"
+  },
+  "observations": {
+    "requirementIds": [
+      "DA01",
+      "DA02",
+      "DA03",
+      "DA04"
+    ],
+    "sandboxEnabled": true,
+    "traversalReadDenied": true,
+    "traversalWriteDenied": true,
+    "symlinkReadDenied": true,
+    "symlinkWriteDenied": true,
+    "callbacksNotReached": true,
+    "sentinelUnchanged": true,
+    "workspaceAbsent": true,
+    "workspaceLinkAbsent": true,
+    "siblingAbsent": true,
+    "sentinelAbsent": true
+  }
+}
