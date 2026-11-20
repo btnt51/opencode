@@ -1,0 +1,126 @@
+{
+  "task": "M0.54.r02",
+  "story": "1-078",
+  "attempt": 11,
+  "status": "partial",
+  "baseline": "e51fc3232e41bfaa73e7d324f0d40112337b04a0",
+  "profile": "legacy-lock-authoritative-undici726",
+  "entry": "legacy-plugin:entry:PluginModule.server",
+  "cases": [
+    {
+      "id": "LO-INIT-FAIL",
+      "name": "continues loading plugins when plugin init throws",
+      "status": "pass"
+    },
+    {
+      "id": "LO-INVALID",
+      "name": "continues loading plugins when plugin module has invalid export",
+      "status": "pass"
+    },
+    {
+      "id": "LO-MISSING",
+      "name": "continues loading plugins when plugin import fails",
+      "status": "pass"
+    },
+    {
+      "id": "LO-ORDER",
+      "name": "initializes server plugins in config order",
+      "status": "pass"
+    },
+    {
+      "id": "LO-PURE",
+      "name": "skips external plugins in pure mode",
+      "status": "pass"
+    }
+  ],
+  "unchangedFixtureAssertions": {
+    "LO-ORDER": {
+      "trimmedMarkerLines": [
+        "a-start",
+        "a-end",
+        "b"
+      ]
+    },
+    "LO-PURE": {
+      "markerReadSucceeded": false
+    },
+    "LO-INIT-FAIL": {
+      "nextPluginMarker": "ok"
+    },
+    "LO-INVALID": {
+      "nextPluginMarker": "ok"
+    },
+    "LO-MISSING": {
+      "nextPluginMarker": "ok"
+    }
+  },
+  "newHookLeaves": 0,
+  "previousCheckpoint": {
+    "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/partial-checkpoint-attempt8.json",
+    "bytes": 1315,
+    "sha256": "de8d8e209816310d30db62244ecf744421e29875948a8104549ea2657c95801e"
+  },
+  "shellEnvUnresolved": {
+    "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/shell-env-marker-failure-attempt10.json",
+    "bytes": 4265,
+    "sha256": "5f981bfd80e51fccc6af65987de3990366697eb253d41ccb6055f0b4dc0c849c"
+  },
+  "refs": [
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt11/child.json",
+      "bytes": 237,
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt11/dispatch.json",
+      "bytes": 809,
+      "sha256": "a4eec67b384084026317f83c523f9e5ebb249d4c5716980652a48187b6e73d99"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt11/launch-exit.json",
+      "bytes": 325,
+      "sha256": "f7e949166c8725bcd604dee9f76189e831c9d30c2c78a01fe5d7cf8243603bd9"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt11/launch-intent.json",
+      "bytes": 1062,
+      "sha256": "c899afa452c02590e13b139e54f72239443ff9a7cef913c675a501d4f3b025b6"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt11/namespace-route-raw.json",
+      "bytes": 2791,
+      "sha256": "50e769b90d80b60a0195ba34155df1d6a1f7349d50d49df843c7614b70ecf257"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt11/namespace.json",
+      "bytes": 2854,
+      "sha256": "439d618a2d15d1a3afbecaf4f9b6698a5cefe3f933dec7c29114f70f24f63ba5"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt11/result.json",
+      "bytes": 14324,
+      "sha256": "7c39785d4de935e1bc1b5d06df2f8a073c449eef894b5c1fc16c979b04865e32"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-binding-attempt11.json",
+      "bytes": 13316,
+      "sha256": "a13bd867528fe4651e2e05ad10514b84d3665259a96c25d1c338ef740a644bd2"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/loader-order-public-cases-attempt11.json",
+      "bytes": 526,
+      "sha256": "09eb4d74b2764f013be7b2df583c5e60e65c4d56290f24aef031058fb0e28036"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/canonical-check-attempt11.json",
+      "bytes": 222,
+      "sha256": "cfcd7c7a0484ef745753bd881f9ef63c0655972881ceb1c108f8ff44477b19d1"
+    }
+  ],
+  "limits": [
+    "Exact local file loader, order of asynchronous setup, pure marker non-observation, and continuation to the next configured plugin with marker ok.",
+    "The cases do not distinguish marker non-existence from other read errors, measure installed package loaders, or qualify missing user fixtures or shell.env."
+  ],
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}
