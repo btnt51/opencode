@@ -1,0 +1,133 @@
+{
+  "task": "M0.53.r04",
+  "story": "1-039",
+  "attempt": 4,
+  "status": "partial-candidate",
+  "prior": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/partial-checkpoint-attempt3.json",
+    "bytes": 661,
+    "sha256": "5100245715ee3dead75d105e7e499fe7ef1a3bf5ab4e454ffed70c7c48dadcf4"
+  },
+  "projection": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/failure-cleanup/projection.json",
+    "bytes": 7393,
+    "sha256": "e76d530d7c1b0d9274c77037c58788a98bbdd161173c726042f80295523aad03"
+  },
+  "binding": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/failure-cleanup/binding-attempt4.json",
+    "bytes": 4095,
+    "sha256": "1ed96bceb3baf09dc263de06ae5ab248229cfdd5c916c0ae57879551e4474712"
+  },
+  "launcher": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/launcher.py.gz",
+    "bytes": 1577,
+    "sha256": "80a0bd244ce52bd5c13b45db2e0c459f2e2814c2b32c3f508fa4558559d921d9",
+    "uncompressedBytes": 3034,
+    "uncompressedSha256": "025c7556a72fb7c27e2f9b84528185db334a34a04e9d968c10a1f8ca7ffd9f23"
+  },
+  "canonical": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/canonical-check.json",
+    "bytes": 479,
+    "sha256": "f1032d4b94dd2205cbbfa0608f488d19d7d039d627a16fd9ab33be867d376524"
+  },
+  "runtimeToolSession": 38829,
+  "runtimeExitCode": 0,
+  "inventory": {
+    "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+    "bytes": 13204183,
+    "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8"
+  },
+  "observations": [
+    {
+      "requirements": [
+        "PF01"
+      ],
+      "passedTestCases": 1,
+      "projectionPointer": "/boundObservations/0",
+      "asserted": [
+        "Before failure, hooks run broken then healthy and both RPC handlers and commands work. Afterwards healthy effects remain, broken RPC is unavailable and plugin states are failed/active."
+      ],
+      "inventory": [
+        {
+          "pointer": "/entities/379",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform"
+        },
+        {
+          "pointer": "/entities/480",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/rpc/register"
+        },
+        {
+          "pointer": "/entities/586",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/shell/hook"
+        },
+        {
+          "pointer": "/entities/587",
+          "id": "v2.plugin/effect/hook/%40opencode%2Fplugin%2Feffect/Plugin/Context/shell/hook/create.before"
+        }
+      ]
+    },
+    {
+      "requirements": [
+        "PF02",
+        "PF03"
+      ],
+      "passedTestCases": 2,
+      "projectionPointer": "/boundObservations/1",
+      "asserted": [
+        "Activation completes before release of the fixture escape gate, for reload and teardown. Replacement command and completed finalizer are subsequently asserted."
+      ],
+      "inventory": []
+    },
+    {
+      "requirements": [
+        "PF04"
+      ],
+      "passedTestCases": 1,
+      "projectionPointer": "/boundObservations/2",
+      "asserted": [
+        "Observer failure leaves both plugins failed and both finalizers completed; commands are absent."
+      ],
+      "inventory": []
+    },
+    {
+      "requirements": [
+        "PF05"
+      ],
+      "passedTestCases": 1,
+      "projectionPointer": "/boundObservations/3",
+      "asserted": [
+        "Readiness settles within the fixture deadline during shutdown; activation after shutdown does not run."
+      ],
+      "inventory": []
+    },
+    {
+      "requirements": [
+        "PF06"
+      ],
+      "passedTestCases": 1,
+      "projectionPointer": "/boundObservations/4",
+      "asserted": [
+        "Worktree callback sees signal false before interruption and true afterwards; Effect exit is interruption-only."
+      ],
+      "inventory": [
+        {
+          "pointer": "/entities/312",
+          "id": "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/worktree/transform"
+        },
+        {
+          "pointer": "/entities/3835",
+          "id": "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Fworktree/WorktreeEditor/add"
+        },
+        {
+          "pointer": "/entities/3831",
+          "id": "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Fworktree/WorktreeDefinition/create"
+        }
+      ]
+    }
+  ],
+  "selectedTestsPassed": 6,
+  "selectedTestsFailed": 0,
+  "scope": "Selected repository fixtures under the pinned Linux ARM64 Original runtime. Remaining exact method coverage and mandatory unchanged user-plugin corpus remain open.",
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}

@@ -1,0 +1,188 @@
+{
+  "task": "M0.53.r03",
+  "story": "1-038",
+  "attempt": 5,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "host": "Linux ARM64",
+  "binding": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/binding-attempt5.json",
+    "bytes": 4132,
+    "sha256": "b7bbed0c21b85ef908eb93f85d6ca1952c1cb51f956d5ce42566b13af5568af6"
+  },
+  "bun": {
+    "path": "/home/btnt51/.bun/bin/bun",
+    "bytes": 79420872,
+    "sha256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1"
+  },
+  "boundObservations": [
+    {
+      "test": {
+        "path": "packages/core/test/plugin.test.ts",
+        "bytes": 20689,
+        "sha256": "87c154d3d77174facba4c9479a90193d8a33463659c3653a784c9995974dfbd5"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/.bun/bin/bun",
+        "run",
+        "test",
+        "./test/plugin.test.ts",
+        "--test-name-pattern",
+        "^disables a plugin whose transform fails after setup without publishing its partial edits$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-9idw53xp",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.424,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/runtime-attempt5-gate1.log",
+        "bytes": 532,
+        "sha256": "869aaafadb3dfe2a18937900fc074b27014c19ab751ca408729d1a2c3b4aeaa5"
+      },
+      "asserted": [
+        "Failed status with error reference; shared command stays original; healthy command stays available; partial integration is absent; finalizer completed."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin.test.ts",
+        "bytes": 20689,
+        "sha256": "87c154d3d77174facba4c9479a90193d8a33463659c3653a784c9995974dfbd5"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/.bun/bin/bun",
+        "run",
+        "test",
+        "./test/plugin.test.ts",
+        "--test-name-pattern",
+        "^attributes replay failure to the broken plugin rather than a later plugin reading the registry$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-_t82ha0x",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.485,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/runtime-attempt5-gate2.log",
+        "bytes": 538,
+        "sha256": "5531c6ee5b41d58c24acb1952127a2e41a567fdfb776b0287f01e22685db8933"
+      },
+      "asserted": [
+        "Broken plugin failed; registry reader active with published command."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin.test.ts",
+        "bytes": 20689,
+        "sha256": "87c154d3d77174facba4c9479a90193d8a33463659c3653a784c9995974dfbd5"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/.bun/bin/bun",
+        "run",
+        "test",
+        "./test/plugin.test.ts",
+        "--test-name-pattern",
+        "^disables plugins after runtime reload failures without retrying an unchanged generation$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-m8kqa640",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.719,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/runtime-attempt5-gate3.log",
+        "bytes": 532,
+        "sha256": "164cb223bb9db55432be8be3b385644bfd6426ffa2690000d777e0aad5ffe248"
+      },
+      "asserted": [
+        "Failed reload removes command, reports failed state with error reference and redacts private detail; unrelated failed discovery row persists. Same revision does not restart; changed revision restores command."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin.test.ts",
+        "bytes": 20689,
+        "sha256": "87c154d3d77174facba4c9479a90193d8a33463659c3653a784c9995974dfbd5"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/.bun/bin/bun",
+        "run",
+        "test",
+        "./test/plugin.test.ts",
+        "--test-name-pattern",
+        "^keeps the suffix after a failed plugin alive across identical activations$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-pldoie_8",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.812,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/runtime-attempt5-gate4.log",
+        "bytes": 517,
+        "sha256": "8a8f0151964d20899535a54ea78e8aa532845182763bd0bedd5f87e5c5025fed"
+      },
+      "asserted": [
+        "Setup counts remain 1/1/1 after identical activation. Changed broken revision yields counts 1/2/2; both siblings were active after repeated identical activation."
+      ]
+    }
+  ],
+  "result": "passed"
+}

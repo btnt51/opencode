@@ -1,0 +1,106 @@
+{
+  "task": "M0.53.r02",
+  "story": "1-037",
+  "attempt": 6,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "host": "Linux ARM64",
+  "binding": {
+    "path": "specs/evidence/rust-m0r2-plugin-success/session-credential/binding-attempt6.json",
+    "bytes": 1553,
+    "sha256": "266031e32ed0e11036ee4289c7e40776e8310652acfd48f57410f2fbdb68a6a0"
+  },
+  "bun": {
+    "path": "/home/btnt51/.bun/bin/bun",
+    "bytes": 79420872,
+    "sha256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1"
+  },
+  "boundObservations": [
+    {
+      "test": {
+        "path": "packages/core/test/plugin.test.ts",
+        "bytes": 20689,
+        "sha256": "87c154d3d77174facba4c9479a90193d8a33463659c3653a784c9995974dfbd5"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/.bun/bin/bun",
+        "run",
+        "test",
+        "./test/plugin.test.ts",
+        "--test-name-pattern",
+        "^normalizes Promise plugin API inputs through JSON$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.919,
+      "log": {
+        "path": "specs/evidence/rust-m0r2-plugin-success/session-credential/runtime-attempt6-gate1.log",
+        "bytes": 674,
+        "sha256": "aff8ec4cfd3c668aefe1a89abda81323a5bdae19aad544f077b85c7329783f45"
+      },
+      "asserted": [
+        "Promise setup accepts a title and undefined optional agent through Context.session.create.",
+        "Exactly one successful creation is observed."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin.test.ts",
+        "bytes": 20689,
+        "sha256": "87c154d3d77174facba4c9479a90193d8a33463659c3653a784c9995974dfbd5"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/.bun/bin/bun",
+        "run",
+        "test",
+        "./test/plugin.test.ts",
+        "--test-name-pattern",
+        "^refreshes expired OAuth credentials through the context during activation$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.719,
+      "log": {
+        "path": "specs/evidence/rust-m0r2-plugin-success/session-credential/runtime-attempt6-gate2.log",
+        "bytes": 720,
+        "sha256": "121d79bf355ddc78f36518f463990f6dc3bade49225a8e82222e0890c9171f76"
+      },
+      "asserted": [
+        "Synthetic credential expires after the test clock advances.",
+        "Plugin registers refresh, finds an active connection and resolves it.",
+        "Refreshed credential is returned and persisted; later resolve reuses it.",
+        "Exactly one refresh receives the expired credential."
+      ]
+    }
+  ],
+  "result": "passed"
+}

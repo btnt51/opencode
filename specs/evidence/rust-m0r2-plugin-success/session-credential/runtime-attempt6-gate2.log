@@ -1,0 +1,17 @@
+[{"ifindex":1,"ifname":"lo","flags":["LOOPBACK","UP","LOWER_UP"],"mtu":65536,"qdisc":"noqueue","operstate":"UNKNOWN","linkmode":"DEFAULT","group":"default","txqlen":1000,"link_type":"loopback","address":"00:00:00:00:00:00","broadcast":"00:00:00:00:00:00"}]
+bun test v1.4.2 (744846f84)
+[00:02:00.000] INFO (#3): credential updated {
+  credentialID: "cred_1fafd5af1001bdk8EjulfjRVD9",
+  integrationID: "refresh-fixture",
+  valueChanged: true,
+  labelChanged: false,
+}
+$ bun run script/test.ts ./test/plugin.test.ts --test-name-pattern "^refreshes expired OAuth credentials through the context during activation\$"
+
+test/plugin.test.ts:
+
+ 1 pass
+ 17 filtered out
+ 0 fail
+ 5 expect() calls
+Ran 1 test across 1 file. [5.22s]

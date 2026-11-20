@@ -1,0 +1,57 @@
+{
+  "task": "M0.54.r02",
+  "story": "1-078",
+  "attempt": 13,
+  "status": "unsuccessful",
+  "runner": {
+    "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt13/runner.py.gz",
+    "bytes": 4544,
+    "sha256": "d2f7c0b8ce9675dded3d445e4dd82aa0f013e9acdfa3c05d14171afea04e9be7"
+  },
+  "runnerUncompressedSHA256": "6738a012a2453ce8d8371e62bf433b6e5aa3a0afafc116119924576a59b531fe",
+  "binding": {
+    "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-binding-attempt13.json",
+    "bytes": 2895,
+    "sha256": "7fa18f7c3cf011f626582c39020538ebb54e9b29aefae82bb0ad5c3b08be7f6c"
+  },
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt13/child.json",
+      "bytes": 237,
+      "sha256": "7252ed134e0f1b50abc8d93e79bd710f1d35460de7f469f0eadf6c7d549afd89"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt13/dispatch.json",
+      "bytes": 809,
+      "sha256": "6c9b5d3648bd73b0705548f1d01b130c8013a41bdeab67e6972da3b5ec729702"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt13/launch-exit.json",
+      "bytes": 324,
+      "sha256": "96101232fe104b1d697af8cdec3cb55f7f3b3608fe5be4cab21ce5914ac5403b"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt13/launch-intent.json",
+      "bytes": 1039,
+      "sha256": "83f8ffce1086c70c8467da5e331c96529fa9609c7d120cd17cfaab39f85a6f1c"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt13/namespace-route-raw.json",
+      "bytes": 2791,
+      "sha256": "bb9af3868e4975793ca229b7bc5e222311d1f7273ac10e5767c41900c47da852"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt13/namespace.json",
+      "bytes": 2854,
+      "sha256": "d4505889a43cb7be1043371aa753109e56804a9af07d283852235b4708f36ac7"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt13/result.json",
+      "bytes": 2590,
+      "sha256": "8a62208c9b16c73bde8be7220d3ba306858c954ec4a57103d6b3d8ab0d108742"
+    }
+  ],
+  "observed": "CLI process still alive at 30-second readiness deadline, no parsed listener or HTTP observation. Process reaped after SIGTERM. Owned root removed by launcher.",
+  "diagnosis": "The tester wrapper selected on an OS pipe and then read a single byte through a buffered reader. This can strand a complete line in the Python buffer while select waits on an empty OS pipe. System path replacement in mount setup is also unnecessary and will be removed.",
+  "wholeStoryAccepted": false
+}

@@ -1,0 +1,134 @@
+{
+  "task": "M0.53.r03",
+  "story": "1-038",
+  "attempt": 5,
+  "status": "partial-candidate",
+  "prior": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/rpc-errors-partial-checkpoint-attempt4.json",
+    "bytes": 1054,
+    "sha256": "998905cf20053107600bb1e1153de19a61c01fc3c803689fa87617fd6c0ee268"
+  },
+  "projection": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/projection.json",
+    "bytes": 6119,
+    "sha256": "f2d522bb0d1b39659a87e28f14d13f45719d50f24894a9eaf24f1afedd8ac0bc"
+  },
+  "binding": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/binding-attempt5.json",
+    "bytes": 4132,
+    "sha256": "b7bbed0c21b85ef908eb93f85d6ca1952c1cb51f956d5ce42566b13af5568af6"
+  },
+  "launcher": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/launcher.py.gz",
+    "bytes": 1577,
+    "sha256": "80a0bd244ce52bd5c13b45db2e0c459f2e2814c2b32c3f508fa4558559d921d9",
+    "uncompressedBytes": 3034,
+    "uncompressedSha256": "025c7556a72fb7c27e2f9b84528185db334a34a04e9d968c10a1f8ca7ffd9f23"
+  },
+  "canonical": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/canonical-check.json",
+    "bytes": 479,
+    "sha256": "f1032d4b94dd2205cbbfa0608f488d19d7d039d627a16fd9ab33be867d376524"
+  },
+  "runtimeToolSession": 38829,
+  "runtimeExitCode": 0,
+  "inventory": {
+    "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+    "bytes": 13204183,
+    "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8"
+  },
+  "observations": [
+    {
+      "requirements": [
+        "PR01"
+      ],
+      "passedTestCases": 1,
+      "projectionPointer": "/boundObservations/0",
+      "asserted": [
+        "Failed status with error reference; shared command stays original; healthy command stays available; partial integration is absent; finalizer completed."
+      ],
+      "inventory": [
+        {
+          "pointer": "/entities/379",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform"
+        },
+        {
+          "pointer": "/entities/401",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/integration/transform"
+        },
+        {
+          "pointer": "/entities/1100",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandEditor/add"
+        },
+        {
+          "pointer": "/entities/1489",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fintegration/IntegrationEditor/update"
+        }
+      ]
+    },
+    {
+      "requirements": [
+        "PR02"
+      ],
+      "passedTestCases": 1,
+      "projectionPointer": "/boundObservations/1",
+      "asserted": [
+        "Broken plugin failed; registry reader active with published command."
+      ],
+      "inventory": [
+        {
+          "pointer": "/entities/378",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/list"
+        },
+        {
+          "pointer": "/entities/379",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform"
+        },
+        {
+          "pointer": "/entities/1100",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandEditor/add"
+        }
+      ]
+    },
+    {
+      "requirements": [
+        "PR03"
+      ],
+      "passedTestCases": 1,
+      "projectionPointer": "/boundObservations/2",
+      "asserted": [
+        "Failed reload removes command, reports failed state with error reference and redacts private detail; unrelated failed discovery row persists. Same revision does not restart; changed revision restores command."
+      ],
+      "inventory": [
+        {
+          "pointer": "/entities/379",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform"
+        },
+        {
+          "pointer": "/entities/381",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/reload"
+        },
+        {
+          "pointer": "/entities/1100",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandEditor/add"
+        }
+      ]
+    },
+    {
+      "requirements": [
+        "PR04"
+      ],
+      "passedTestCases": 1,
+      "projectionPointer": "/boundObservations/3",
+      "asserted": [
+        "Setup counts remain 1/1/1 after identical activation. Changed broken revision yields counts 1/2/2; both siblings were active after repeated identical activation."
+      ],
+      "inventory": []
+    }
+  ],
+  "selectedTestsPassed": 4,
+  "selectedTestsFailed": 0,
+  "scope": "Selected repository fixtures under the pinned Linux ARM64 Original runtime. Remaining exact method coverage and mandatory unchanged user-plugin corpus remain open.",
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}

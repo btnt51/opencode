@@ -1,0 +1,114 @@
+{
+  "task": "M0.53.r04",
+  "story": "1-039",
+  "attempt": 4,
+  "gates": [
+    {
+      "requirement": "PF01",
+      "file": "plugin-failure.test.ts",
+      "selector": "^removes a failed plugin's hooks and RPC handlers without affecting healthy plugins$",
+      "passed": 1,
+      "asserted": [
+        "Before failure, hooks run broken then healthy and both RPC handlers and commands work. Afterwards healthy effects remain, broken RPC is unavailable and plugin states are failed/active."
+      ],
+      "inventory": [
+        {
+          "pointer": "/entities/379",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform"
+        },
+        {
+          "pointer": "/entities/480",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/rpc/register"
+        },
+        {
+          "pointer": "/entities/586",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/shell/hook"
+        },
+        {
+          "pointer": "/entities/587",
+          "id": "v2.plugin/effect/hook/%40opencode%2Fplugin%2Feffect/Plugin/Context/shell/hook/create.before"
+        }
+      ]
+    },
+    {
+      "requirement": "PF02/PF03",
+      "file": "plugin-failure.test.ts",
+      "selector": "^does not join queued failed-plugin cleanup during (reload|teardown)$",
+      "passed": 2,
+      "asserted": [
+        "Replacement is published without joining gated cleanup during reload or teardown. Finalizer completes after fixture releases it."
+      ],
+      "inventory": []
+    },
+    {
+      "requirement": "PF04",
+      "file": "plugin-failure.test.ts",
+      "selector": "^continues failure reporting and cleanup after a plugin update observer fails$",
+      "passed": 1,
+      "asserted": [
+        "Observer failure leaves both plugins failed and both finalizers completed; commands are absent."
+      ],
+      "inventory": []
+    },
+    {
+      "requirement": "PF05",
+      "file": "plugin-failure.test.ts",
+      "selector": "^settles readiness before shutdown joins a disabled plugin's finalizers$",
+      "passed": 1,
+      "asserted": [
+        "Readiness settles within the fixture deadline during shutdown; activation after shutdown does not run."
+      ],
+      "inventory": []
+    },
+    {
+      "requirement": "PF06",
+      "file": "plugin/worktree.test.ts",
+      "selector": "^Promise worktree callbacks receive interruption through their AbortSignal$",
+      "passed": 1,
+      "asserted": [
+        "Worktree callback sees signal false before interruption and true afterwards; Effect exit is interruption-only."
+      ],
+      "inventory": [
+        {
+          "pointer": "/entities/312",
+          "id": "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/worktree/transform"
+        },
+        {
+          "pointer": "/entities/3835",
+          "id": "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Fworktree/WorktreeEditor/add"
+        },
+        {
+          "pointer": "/entities/3831",
+          "id": "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Fworktree/WorktreeDefinition/create"
+        }
+      ]
+    }
+  ],
+  "inventory": {
+    "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+    "bytes": 13204183,
+    "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8"
+  },
+  "sources": [
+    {
+      "path": "packages/core/test/lib/effect.ts",
+      "bytes": 3744,
+      "sha256": "ae0cac44cf800db58dbe5399945abd7acf356faf24095fe98d8526690f904229"
+    },
+    {
+      "path": "packages/core/test/plugin-failure.test.ts",
+      "bytes": 12414,
+      "sha256": "f7c1dd4b6d4722f3bc97d7b663fbbd9de7992ed464573b43cd8e8430ebd642e6"
+    },
+    {
+      "path": "packages/core/test/plugin/fixture.ts",
+      "bytes": 4000,
+      "sha256": "3117764390614fa1fffe5ea4a53163dabaf2815b6b1dff7dbe167bb37d6cb0b9"
+    },
+    {
+      "path": "packages/core/test/plugin/worktree.test.ts",
+      "bytes": 2148,
+      "sha256": "8762d7a23f2a14407ce188b5b3c20e3e97b88d24acd22584401fca4bf766da08"
+    }
+  ]
+}

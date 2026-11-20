@@ -1,0 +1,61 @@
+{
+  "task": "M0.54.r02",
+  "story": "1-078",
+  "attempt": 14,
+  "status": "unsuccessful",
+  "runner": {
+    "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt14/runner.py.gz",
+    "bytes": 4755,
+    "sha256": "0d15614ca528110c7e4306e07a8a9d43ce0cda71b1cf1b1ca1ff3f46e82e5ed4"
+  },
+  "runnerUncompressedSHA256": "92ea8ed8c6ea7ef9aa6363f74148de995481deecf1987bcdba3ce257ee23ed8c",
+  "binding": {
+    "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-binding-attempt14.json",
+    "bytes": 2895,
+    "sha256": "78514f17eb99362ac040535a1184b1c4d7d0215e421c4f89444af1b785a0f6ff"
+  },
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt14/child.json",
+      "bytes": 237,
+      "sha256": "7252ed134e0f1b50abc8d93e79bd710f1d35460de7f469f0eadf6c7d549afd89"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt14/dispatch.json",
+      "bytes": 809,
+      "sha256": "af26638c45e6b2353359afd05f9d3dc5ab938e65117c873268da43816073dfba"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt14/launch-exit.json",
+      "bytes": 325,
+      "sha256": "1cc8aeaac648c731f3d544b6e77bdc822d20769c43d7f4e9939271240d77d96f"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt14/launch-intent.json",
+      "bytes": 1039,
+      "sha256": "3a76e8242de1d3d104ce22c2ae613edd26819ad889eba3717a1db99a47055ceb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt14/namespace-route-raw.json",
+      "bytes": 2791,
+      "sha256": "e0154092706384edd74411e9b4942c6fdde6805ee1f60f4ad47bb68e1b0d9a02"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt14/namespace.json",
+      "bytes": 2854,
+      "sha256": "c2cd39a0b5ca5d67e55093447a6c54ce137c0fb149b5fba6d350c558e0212d16"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt14/result.json",
+      "bytes": 2594,
+      "sha256": "3f2709f15758b8004632c5b3a365d733887c763d0f9924c59b18555faa243de8"
+    }
+  ],
+  "observed": "The corrected wrapper parsed the private loopback listener address. The first PTY create request timed out before response headers. No PTY ID, marker, hook behavior or application-level disposal was observed. The server was reaped, accepted no further TCP connection and private mounts and owned root were removed.",
+  "wholeStoryAccepted": false,
+  "review": {
+    "status": "clear-for-failure-evidence-only",
+    "finding": "The archived readiness reader can discard a trailing line when multiple lines arrive in one chunk. A14 parsed readiness and reached the HTTP request, so this defect did not cause the recorded timeout.",
+    "unresolved": "The cause of the PTY create timeout remains unknown."
+  }
+}

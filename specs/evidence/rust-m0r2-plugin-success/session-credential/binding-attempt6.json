@@ -1,0 +1,53 @@
+{
+  "task": "M0.53.r02",
+  "story": "1-037",
+  "attempt": 6,
+  "gates": [
+    {
+      "file": "plugin.test.ts",
+      "selector": "^normalizes Promise plugin API inputs through JSON$",
+      "passed": 1,
+      "asserted": [
+        "Promise setup accepts a title and undefined optional agent through Context.session.create.",
+        "Exactly one successful creation is observed."
+      ],
+      "inventoryIndices": [
+        135
+      ]
+    },
+    {
+      "file": "plugin.test.ts",
+      "selector": "^refreshes expired OAuth credentials through the context during activation$",
+      "passed": 1,
+      "asserted": [
+        "Synthetic credential expires after the test clock advances.",
+        "Plugin registers refresh, finds an active connection and resolves it.",
+        "Refreshed credential is returned and persisted; later resolve reuses it.",
+        "Exactly one refresh receives the expired credential."
+      ],
+      "inventoryIndices": [
+        401,
+        412,
+        413,
+        1493
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "packages/core/test/plugin.test.ts",
+      "bytes": 20689,
+      "sha256": "87c154d3d77174facba4c9479a90193d8a33463659c3653a784c9995974dfbd5"
+    },
+    {
+      "path": "packages/core/test/plugin/fixture.ts",
+      "bytes": 4000,
+      "sha256": "3117764390614fa1fffe5ea4a53163dabaf2815b6b1dff7dbe167bb37d6cb0b9"
+    },
+    {
+      "path": "packages/core/test/lib/effect.ts",
+      "bytes": 3744,
+      "sha256": "ae0cac44cf800db58dbe5399945abd7acf356faf24095fe98d8526690f904229"
+    }
+  ]
+}

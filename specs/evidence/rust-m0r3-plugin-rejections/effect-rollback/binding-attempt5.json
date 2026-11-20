@@ -1,0 +1,112 @@
+{
+  "task": "M0.53.r03",
+  "story": "1-038",
+  "attempt": 5,
+  "gates": [
+    {
+      "requirement": "PR01",
+      "file": "plugin.test.ts",
+      "selector": "^disables a plugin whose transform fails after setup without publishing its partial edits$",
+      "passed": 1,
+      "asserted": [
+        "Failed status with error reference; shared command stays original; healthy command stays available; partial integration is absent; finalizer completed."
+      ],
+      "inventory": [
+        {
+          "pointer": "/entities/379",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform"
+        },
+        {
+          "pointer": "/entities/401",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/integration/transform"
+        },
+        {
+          "pointer": "/entities/1100",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandEditor/add"
+        },
+        {
+          "pointer": "/entities/1489",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fintegration/IntegrationEditor/update"
+        }
+      ]
+    },
+    {
+      "requirement": "PR02",
+      "file": "plugin.test.ts",
+      "selector": "^attributes replay failure to the broken plugin rather than a later plugin reading the registry$",
+      "passed": 1,
+      "asserted": [
+        "Broken plugin failed; registry reader active with published command."
+      ],
+      "inventory": [
+        {
+          "pointer": "/entities/378",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/list"
+        },
+        {
+          "pointer": "/entities/379",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform"
+        },
+        {
+          "pointer": "/entities/1100",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandEditor/add"
+        }
+      ]
+    },
+    {
+      "requirement": "PR03",
+      "file": "plugin.test.ts",
+      "selector": "^disables plugins after runtime reload failures without retrying an unchanged generation$",
+      "passed": 1,
+      "asserted": [
+        "Failed reload removes command, reports failed state with error reference and redacts private detail; unrelated failed discovery row persists. Same revision does not restart; changed revision restores command."
+      ],
+      "inventory": [
+        {
+          "pointer": "/entities/379",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform"
+        },
+        {
+          "pointer": "/entities/381",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/reload"
+        },
+        {
+          "pointer": "/entities/1100",
+          "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandEditor/add"
+        }
+      ]
+    },
+    {
+      "requirement": "PR04",
+      "file": "plugin.test.ts",
+      "selector": "^keeps the suffix after a failed plugin alive across identical activations$",
+      "passed": 1,
+      "asserted": [
+        "Setup counts remain 1/1/1 after identical activation. Changed broken revision yields counts 1/2/2; both siblings were active after repeated identical activation."
+      ],
+      "inventory": []
+    }
+  ],
+  "inventory": {
+    "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+    "bytes": 13204183,
+    "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8"
+  },
+  "sources": [
+    {
+      "path": "packages/core/test/lib/effect.ts",
+      "bytes": 3744,
+      "sha256": "ae0cac44cf800db58dbe5399945abd7acf356faf24095fe98d8526690f904229"
+    },
+    {
+      "path": "packages/core/test/plugin.test.ts",
+      "bytes": 20689,
+      "sha256": "87c154d3d77174facba4c9479a90193d8a33463659c3653a784c9995974dfbd5"
+    },
+    {
+      "path": "packages/core/test/plugin/fixture.ts",
+      "bytes": 4000,
+      "sha256": "3117764390614fa1fffe5ea4a53163dabaf2815b6b1dff7dbe167bb37d6cb0b9"
+    }
+  ]
+}

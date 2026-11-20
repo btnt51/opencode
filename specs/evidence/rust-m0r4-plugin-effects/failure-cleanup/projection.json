@@ -1,0 +1,230 @@
+{
+  "task": "M0.53.r04",
+  "story": "1-039",
+  "attempt": 4,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "host": "Linux ARM64",
+  "binding": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/failure-cleanup/binding-attempt4.json",
+    "bytes": 4095,
+    "sha256": "1ed96bceb3baf09dc263de06ae5ab248229cfdd5c916c0ae57879551e4474712"
+  },
+  "bun": {
+    "path": "/home/btnt51/.bun/bin/bun",
+    "bytes": 79420872,
+    "sha256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1"
+  },
+  "boundObservations": [
+    {
+      "test": {
+        "path": "packages/core/test/plugin-failure.test.ts",
+        "bytes": 12414,
+        "sha256": "f7c1dd4b6d4722f3bc97d7b663fbbd9de7992ed464573b43cd8e8430ebd642e6"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/.bun/bin/bun",
+        "run",
+        "test",
+        "./test/plugin-failure.test.ts",
+        "--test-name-pattern",
+        "^removes a failed plugin's hooks and RPC handlers without affecting healthy plugins$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-1qq74w1h",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.339,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/failure-cleanup/runtime-attempt4-gate1.log",
+        "bytes": 533,
+        "sha256": "5cc9d95a9f1c4798410d73d9c175f5e9ad52860456205b2413c633b854b78e2e"
+      },
+      "asserted": [
+        "Before failure, hooks run broken then healthy and both RPC handlers and commands work. Afterwards healthy effects remain, broken RPC is unavailable and plugin states are failed/active."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin-failure.test.ts",
+        "bytes": 12414,
+        "sha256": "f7c1dd4b6d4722f3bc97d7b663fbbd9de7992ed464573b43cd8e8430ebd642e6"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/.bun/bin/bun",
+        "run",
+        "test",
+        "./test/plugin-failure.test.ts",
+        "--test-name-pattern",
+        "^does not join queued failed-plugin cleanup during (reload|teardown)$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-rq58h8i0",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.839,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/failure-cleanup/runtime-attempt4-gate2.log",
+        "bytes": 519,
+        "sha256": "2f33201b8dd3d5a3096810a7c8e7e91dbc8d7a7c8411b2f1e357698727d3d3e6"
+      },
+      "asserted": [
+        "Replacement is published without joining gated cleanup during reload or teardown. Finalizer completes after fixture releases it."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin-failure.test.ts",
+        "bytes": 12414,
+        "sha256": "f7c1dd4b6d4722f3bc97d7b663fbbd9de7992ed464573b43cd8e8430ebd642e6"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/.bun/bin/bun",
+        "run",
+        "test",
+        "./test/plugin-failure.test.ts",
+        "--test-name-pattern",
+        "^continues failure reporting and cleanup after a plugin update observer fails$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-7wjz20_1",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.399,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/failure-cleanup/runtime-attempt4-gate3.log",
+        "bytes": 527,
+        "sha256": "e3ef063a6f8562ba06211260dbafc418ec2665a7cf33cb83db1e163ebcd9de66"
+      },
+      "asserted": [
+        "Observer failure leaves both plugins failed and both finalizers completed; commands are absent."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin-failure.test.ts",
+        "bytes": 12414,
+        "sha256": "f7c1dd4b6d4722f3bc97d7b663fbbd9de7992ed464573b43cd8e8430ebd642e6"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/.bun/bin/bun",
+        "run",
+        "test",
+        "./test/plugin-failure.test.ts",
+        "--test-name-pattern",
+        "^settles readiness before shutdown joins a disabled plugin's finalizers$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-93ca3ngs",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.754,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/failure-cleanup/runtime-attempt4-gate4.log",
+        "bytes": 521,
+        "sha256": "1d63a363296e7fa4814125319871235170f743f492f4e32c9407ae8492e51972"
+      },
+      "asserted": [
+        "Readiness settles within the fixture deadline during shutdown; activation after shutdown does not run."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin/worktree.test.ts",
+        "bytes": 2148,
+        "sha256": "8762d7a23f2a14407ce188b5b3c20e3e97b88d24acd22584401fca4bf766da08"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/.bun/bin/bun",
+        "run",
+        "test",
+        "./test/plugin/worktree.test.ts",
+        "--test-name-pattern",
+        "^Promise worktree callbacks receive interruption through their AbortSignal$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-1yqk20gv",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 2.633,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/failure-cleanup/runtime-attempt4-gate5.log",
+        "bytes": 509,
+        "sha256": "efa3f80d216fd822ef9d99fc8ce580c1d48444589c1af94b05840a86e1a7bbc6"
+      },
+      "asserted": [
+        "Worktree callback sees signal false before interruption and true afterwards; Effect exit is interruption-only."
+      ]
+    }
+  ],
+  "result": "passed"
+}
