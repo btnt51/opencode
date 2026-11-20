@@ -618,8 +618,20 @@
       "id": "1-043",
       "legacy_task_id": "M0.36.r04",
       "title": "Mark unavailable tuples and evidence-backed blockers; no silent omission.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r4-platform-availability-qualification.json",
+      "acceptance_scope": {
+        "architecture": "arm64",
+        "os": "linux",
+        "native_tuples": [
+          "B01",
+          "B04",
+          "N01",
+          "D06"
+        ],
+        "deferred_native_profiles": 19,
+        "separate_managed_profiles": 1
+      }
     },
     {
       "id": "1-044",
@@ -1578,19 +1590,19 @@
       "qualification": null
     }
   ],
-  "completed": 114,
+  "completed": 115,
   "total": 174,
-  "current_story": "1-032",
+  "current_story": "1-043",
   "constraints": "14attempts per inherited logical task; one atomic outcome at a time; dependencies not bypassed; unavailable mandatory proof is not acceptance.",
-  "updated_at": "2026-11-20T12:46:02.342642+00:00",
+  "updated_at": "2026-11-20T12:48:04.534835+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
-  "next_atomic": "M0.36.r04",
-  "next_atomic_reason": "ARM64 capability characterization is accepted. Preserve the named B04 limitation and deferred/managed availability dispositions.",
-  "current_atomic": "M0.36.r03",
+  "next_atomic": "M0.30.r04",
+  "next_atomic_reason": "Current ARM64 platform availability is accepted. Reconcile CLI platform and runtime applicability from the frozen inventory and accepted observations.",
+  "current_atomic": "M0.36.r04",
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
@@ -1609,7 +1621,7 @@
     ]
   },
   "current_phase": "accepted",
-  "current_attempt": 20,
+  "current_attempt": 1,
   "blockers": [
     {
       "story": "1-037",
@@ -1708,6 +1720,7 @@
       "B06",
       "N02",
       "D05"
-    ]
+    ],
+    "availability_qualification": "specs/rust-m0r4-platform-availability-qualification.json"
   }
 }
