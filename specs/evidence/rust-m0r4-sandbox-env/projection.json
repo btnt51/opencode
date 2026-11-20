@@ -1,0 +1,75 @@
+{
+  "task": "M0.57.r04",
+  "story": "1-087",
+  "attempt": 2,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "runner": {
+    "path": "rust/e2e/tests/sandbox-filesystem/fs04-child-environment.ts",
+    "bytes": 5104,
+    "sha256": "820e9e442f36724e4f66707a79caffcb16fa95eb4f93ecf7dfaf339cf1fc1dca"
+  },
+  "execution": {
+    "argv": [
+      "/usr/bin/unshare",
+      "--user",
+      "--map-root-user",
+      "--mount",
+      "--pid",
+      "--fork",
+      "--kill-child=SIGTERM",
+      "--net",
+      "--mount-proc",
+      "/bin/sh",
+      "-c",
+      "ip link set lo up && ip -j link && exec \"$@\"",
+      "owned-sandbox-env",
+      "/home/btnt51/.bun/bin/bun",
+      "--no-env-file",
+      "/home/btnt51/ai/opencode/rust/e2e/tests/sandbox-filesystem/fs04-child-environment.ts"
+    ],
+    "cwd": "rust/target/v2-baseline/packages/core",
+    "exitCode": 0,
+    "ownedRootAbsent": true,
+    "loopbackOnly": true,
+    "elapsedSeconds": 4.553,
+    "log": {
+      "path": "specs/evidence/rust-m0r4-sandbox-env/runtime-attempt2-child.log",
+      "bytes": 502,
+      "sha256": "1e10f463457dde876bb628278b0dc3acdfb04097284c3514a4ec4f68b5d4d8a1"
+    }
+  },
+  "observations": {
+    "requirementIds": [
+      "EN01",
+      "EN02",
+      "EN03",
+      "EN04"
+    ],
+    "canonicalShellUsed": true,
+    "commandIsBwrap": true,
+    "pathAllowed": true,
+    "langAllowed": true,
+    "secretOmitted": true,
+    "extendEnvDisabled": true,
+    "childExitCode": 0,
+    "safeProbePassed": true,
+    "workspaceAbsent": true
+  },
+  "references": [
+    {
+      "path": "specs/evidence/rust-m0r4-sandbox-env/policy-attempt1.json",
+      "bytes": 1946,
+      "sha256": "068368a15885d19d094cbf1d41312ba99d50fe3e4ab9a82741e1ab5d73f5764b"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-sandbox-env/runtime-attempt1-child.json",
+      "bytes": 1046,
+      "sha256": "3d408aadd497a03da929c8519abb52bb9955dd2ec80fa1f30d466d59aa4793ff"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-sandbox-env/bwrap-executable-diagnostic.json",
+      "bytes": 343,
+      "sha256": "d17ece873b8132c60f636bcf63adbf6e42c150145bed3090f984033cd998de88"
+    }
+  ]
+}

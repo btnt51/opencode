@@ -11575,10 +11575,10 @@
     "M0.61.r01": {
       "budget_id": "M0.61.r01",
       "limit": 14,
-      "attempts_used": 2,
-      "active_attempt": 2,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Previously pending. Existing accepted four startup/list lanes and mixed ROOTH CLI workflow timings do not establish comparable fixed-input Sessions. No M0.61.r01 historical cycle found.",
       "attempts": [
         {
@@ -11592,9 +11592,21 @@
         },
         {
           "number": 2,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-20T13:54:36.450945+00:00",
-          "scope": "Correct provider fixture setup and ensure all per-session timing/cleanup clauses are verified; retain the same frozen workload and B01."
+          "scope": "Correct provider fixture setup and ensure all per-session timing/cleanup clauses are verified; retain the same frozen workload and B01.",
+          "finished_at": "2026-11-20T14:01:11.367746+00:00",
+          "outcome": "Startup/catalog/setup succeeded; first request reached local provider. No matching public text delta was available at the instant of the post-wait read. Benchmark did not complete; server exited cleanly.",
+          "evidence": "specs/evidence/rust-m0r1-session-performance/runtime-attempt2/result.json"
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-11-20T14:01:11.367746+00:00",
+          "scope": "Wait boundedly for each exact live delta after recording completion timestamp, retain sanitized event stage evidence and use actual last-idle throughput end.",
+          "finished_at": "2026-11-20T14:07:09.415527+00:00",
+          "outcome": "36 correct real Sessions measured on pinned local workload, 144 independent timing quantities verified. Review clear and canonical check passed 35/35.",
+          "evidence": "specs/rust-m0r1-session-performance-qualification.json"
         }
       ]
     },
@@ -11621,20 +11633,87 @@
     "M0.42.r03": {
       "budget_id": "M0.42.r03",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
+      "attempts_used": 3,
+      "active_attempt": null,
       "state": "in_progress",
       "accepted": false,
       "history_basis": "Previously pending and no matching M0.42.r03 cycle found. Scope requires actual server replacement handoff, retained replay interval and natural exit states beyond accepted detach-only runner.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-20T13:53:09.088362+00:00",
-          "scope": "Exact B01 real persistent PTY daemon across a server handoff, two replay offsets and attached versus unattended natural exit, with owned cleanup."
+          "scope": "Exact B01 real persistent PTY daemon across a server handoff, two replay offsets and attached versus unattended natural exit, with owned cleanup.",
+          "finished_at": "2026-11-20T13:58:39.018824+00:00",
+          "outcome": "Created live terminal and recorded 65553 retained bytes. Harness called a nonexistent per-PTY handoff route instead of the global persistent-pty handoff endpoint; no restart result.",
+          "evidence": "specs/evidence/rust-m0r3-persistent-restart/runtime-attempt1/result.json"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T13:58:39.018824+00:00",
+          "scope": "Call exact global handoff route and verify stable daemon listener identity rather than unrelated connection FDs.",
+          "finished_at": "2026-11-20T14:03:48.132298+00:00",
+          "outcome": "Global handoff and same daemon/PTY after replacement succeeded; full 65553-byte replay matched exact digest. A split-cursor phase assertion failed without sufficient safe diagnostics, leaving exit dispositions unobserved.",
+          "evidence": "specs/evidence/rust-m0r3-persistent-restart/runtime-attempt2/result.json"
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T14:03:48.132298+00:00",
+          "scope": "Verify exact split suffix independent of origin/cursor projection semantics, capture sanitized per-phase evidence, and complete real exit scenarios.",
+          "finished_at": "2026-11-20T14:10:10.396107+00:00",
+          "outcome": "PR05 OS checks for both terminal PIDs missing; public restart/replay/exit assertions passed.",
+          "evidence": "specs/evidence/rust-m0r3-persistent-restart/review-failure-attempt3.json"
+        }
+      ]
+    },
+    "M0.57.r04": {
+      "budget_id": "M0.57.r04",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Previously pending; no historical M0.57.r04 cycle found. Existing enabled policy source/tests establish command transformations, without matching retained execution of child environment on this tuple.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T13:56:07.372472+00:00",
+          "scope": "Pinned Linux ARM64 environment filtering and credential redaction with exact immutable policy assertions and an owned synthetic child environment check.",
+          "finished_at": "2026-11-20T14:06:14.995947+00:00",
+          "outcome": "Two named policy assertions passed. Owned real child exited1; standalone diagnostic isolated the bwrap symlink executable mount failure.",
+          "evidence": "specs/evidence/rust-m0r4-sandbox-env/runtime-attempt1-child.json"
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-20T14:06:14.995947+00:00",
+          "scope": "Use canonical resolved POSIX shell executable for the same safe/omitted environment probe; retain alias limitation and named results.",
+          "finished_at": "2026-11-20T14:10:10.238212+00:00",
+          "outcome": "Pinned policy gates and real bwrap child received only allowed locale/path context, no synthetic secret. Canonical shell and alias restriction recorded. Independent review clear and canonical check 35/35.",
+          "evidence": "specs/rust-m0r4-sandbox-env-qualification.json"
+        }
+      ]
+    },
+    "M0.63.r01": {
+      "budget_id": "M0.63.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Previously pending; no M0.63.r01 attempt or complete four-tuple clean-install receipt found. Existing qualification launches preexisting build/extraction trees.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "in_progress",
+          "started_at": "2026-11-20T14:09:06.886506+00:00",
+          "scope": "Fresh offline local-binary installation and native startup for B01/B04/N01 plus fresh portable AppImage installation/extraction and window/backend startup for D06, Linux ARM64 only."
         }
       ]
     }
   },
-  "updated_at": "2026-11-20T13:54:36.450945+00:00"
+  "updated_at": "2026-11-20T14:10:10.396107+00:00"
 }

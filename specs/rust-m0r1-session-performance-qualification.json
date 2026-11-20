@@ -1,0 +1,56 @@
+{
+  "task": "M0.61.r01",
+  "story": "1-063",
+  "status": "accepted",
+  "attempt": 3,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.36.r01",
+    "M0.36.r02",
+    "M0.36.r03",
+    "M0.36.r04"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r1-session-performance/projection.json",
+      "sha256": "6450dea11750fd71d27e0ded36d465b960f72ab43b310d9e303254e0ac0be9f4",
+      "bytes": 5610
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-session-performance/canonical-check-attempt3.json",
+      "sha256": "82852c0cb9e845d795564fa1dd4a3ad72b3858d3c55ab1973daa4a58fcf45d9e",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "measuredSessions": 30,
+    "warmupSessions": 6,
+    "providerRequests": 36,
+    "medianSerialFirstDeltaMs": 233.09,
+    "p95SerialFirstDeltaMs": 336.85,
+    "medianBatchThroughputSessionsPerSecond": 5.114
+  },
+  "newOriginalExecutions": 2,
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "PF01",
+      "PF02",
+      "PF03",
+      "PF04",
+      "PF05"
+    ],
+    "verifiedBindings": 11
+  },
+  "scope": {
+    "os": "linux",
+    "arch": "arm64",
+    "tuple": "B01",
+    "fixedSyntheticProvider": true,
+    "regressionGateDeclared": false,
+    "measurementClaims": "Fixed one-step serial and four-way Session workload on this host."
+  },
+  "parent_accepted": false,
+  "epic_complete": false,
+  "fixtureSetupFailuresBeforeOriginal": 1
+}

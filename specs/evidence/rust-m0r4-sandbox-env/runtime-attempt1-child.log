@@ -1,0 +1,26 @@
+[{"ifindex":1,"ifname":"lo","flags":["LOOPBACK","UP","LOWER_UP"],"mtu":65536,"qdisc":"noqueue","operstate":"UNKNOWN","linkmode":"DEFAULT","group":"default","txqlen":1000,"link_type":"loopback","address":"00:00:00:00:00:00","broadcast":"00:00:00:00:00:00"}]
+76 |           timeout: 15_000,
+77 |         })
+78 |         const output = childResult.stdout.toString()
+79 |         const childExitCode = childResult.exitCode
+80 |         const safeProbePassed = output === "safe-lang=yes\nsecret-absent=yes\n"
+81 |         assert.equal(childExitCode, 0, "wrapped child process must exit successfully")
+                    ^
+AssertionError: wrapped child process must exit successfully
+
+1 !== 0
+
+ generatedMessage: false,
+     actual: 1,
+   expected: 0,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at /home/btnt51/ai/opencode/rust/e2e/tests/sandbox-filesystem/fs04-child-environment.ts:81:16
+      at ~effect/Effect/successCont (/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/internal/effect.js:928:26)
+      at runLoop (/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/internal/effect.js:462:98)
+      at evaluate (/home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/internal/effect.js:422:23)
+      at /home/btnt51/ai/opencode/rust/target/v2-baseline/node_modules/.bun/effect@4.0.0-rc.112/node_modules/effect/dist/internal/effect.js:781:15
+
+Bun v1.4.2 (Linux arm64)

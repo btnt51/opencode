@@ -784,16 +784,16 @@
       "id": "1-063",
       "legacy_task_id": "M0.61.r01",
       "title": "Fixed-input latency/throughput baseline.",
-      "status": "in_progress",
-      "qualification": null,
-      "attempts_used": 2,
-      "last_failure": "specs/evidence/rust-m0r1-session-performance/runtime-attempt1/result.json"
+      "status": "accepted",
+      "qualification": "specs/rust-m0r1-session-performance-qualification.json",
+      "attempts_used": 3,
+      "last_failure": "specs/evidence/rust-m0r1-session-performance/runtime-attempt2/result.json"
     },
     {
       "id": "1-064",
       "legacy_task_id": "M0.63.r01",
       "title": "Clean install/start on each supported tuple.",
-      "status": "pending",
+      "status": "in_progress",
       "qualification": null
     },
     {
@@ -981,8 +981,8 @@
       "id": "1-087",
       "legacy_task_id": "M0.57.r04",
       "title": "Env and credential exposure.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r4-sandbox-env-qualification.json"
     },
     {
       "id": "1-088",
@@ -1089,7 +1089,9 @@
       "legacy_task_id": "M0.42.r03",
       "title": "Reconnect/restart/retention/exit.",
       "status": "in_progress",
-      "qualification": null
+      "qualification": null,
+      "attempts_used": 3,
+      "last_failure": "specs/evidence/rust-m0r3-persistent-restart/runtime-attempt2/result.json"
     },
     {
       "id": "1-103",
@@ -1596,18 +1598,18 @@
       "qualification": null
     }
   ],
-  "completed": 130,
+  "completed": 132,
   "total": 174,
   "current_story": "1-063",
   "constraints": "14 attempts per inherited logical task by default; explicit user-approved task overrides preserve history; dependencies and required evidence remain binding.",
-  "updated_at": "2026-11-20T13:54:36.450945+00:00",
+  "updated_at": "2026-11-20T14:10:10.238212+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
-  "next_atomic": "M0.61.r01",
-  "next_atomic_reason": "Fixed-input Session measurement active; persistent PTY handoff under separate active reservation.",
+  "next_atomic": "M0.42.r03",
+  "next_atomic_reason": "Exact restart and replay passed; audit needs direct OS checks of the two exited terminal PIDs.",
   "current_atomic": "M0.61.r01",
   "r02_closeout": {
     "status": "accepted",
@@ -1627,7 +1629,7 @@
     ]
   },
   "current_phase": "in_progress",
-  "current_attempt": 2,
+  "current_attempt": 3,
   "blockers": [
     {
       "story": "1-037",

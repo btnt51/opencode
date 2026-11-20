@@ -1,0 +1,163 @@
+{
+  "task": "M0.61.r01",
+  "story": "1-063",
+  "attempt": 3,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "environment": {
+    "kernel": "6.18.50+rpt-rpi-v8",
+    "system": "Linux-6.18.50+rpt-rpi-v8-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "logical_cpus": 4,
+    "cpu_model": {
+      "cpu0_midr_el1": "0x00000000410fd083"
+    },
+    "device_tree_model": "Raspberry Pi 4 Model B Rev 1.5",
+    "memory_total": "8007396 kB",
+    "conditions": "single-run local qualification; no external provider"
+  },
+  "fixture": {
+    "path": "specs/fixtures/rust-m0r1-root-tui-h/provider-contract.md",
+    "sha256": "fb9e85b72b3320694198bda684382dd95232219d150eaf0b45baf8bdebc91898"
+  },
+  "counts": {
+    "measuredSessions": 30,
+    "warmupSessions": 6,
+    "providerRequests": 36,
+    "pairedMetricsPerSession": 4
+  },
+  "metrics": {
+    "serial": {
+      "prompt_admission_latency_seconds": {
+        "count": 10,
+        "min": 0.019196013978216797,
+        "median": 0.025333519995911047,
+        "p95_nearest_rank": 0.05344359198352322,
+        "max": 0.05344359198352322
+      },
+      "admission_to_first_delta_seconds": {
+        "count": 10,
+        "min": 0.18979109797510318,
+        "median": 0.2330903169931844,
+        "p95_nearest_rank": 0.33684849899145775,
+        "max": 0.33684849899145775
+      },
+      "admission_to_idle_seconds": {
+        "count": 10,
+        "min": 0.18834040500223637,
+        "median": 0.2306534749950515,
+        "p95_nearest_rank": 0.33315682399552315,
+        "max": 0.33315682399552315
+      },
+      "provider_first_write_to_first_delta_seconds": {
+        "count": 10,
+        "min": 0.05530878098215908,
+        "median": 0.07522684450668748,
+        "p95_nearest_rank": 0.12352653298876248,
+        "max": 0.12352653298876248
+      }
+    },
+    "parallel": {
+      "elapsed_seconds": {
+        "count": 5,
+        "min": 0.7206277899967972,
+        "median": 0.7821751139999833,
+        "p95_nearest_rank": 0.9019179180031642,
+        "max": 0.9019179180031642
+      },
+      "throughput_sessions_per_second": {
+        "count": 5,
+        "min": 4.43499338482592,
+        "median": 5.113944343670445,
+        "p95_nearest_rank": 5.550715716941443,
+        "max": 5.550715716941443
+      },
+      "per_session_prompt_admission_latency_seconds": {
+        "count": 20,
+        "min": 0.01628525898559019,
+        "median": 0.045167806500103325,
+        "p95_nearest_rank": 0.43817185700754635,
+        "max": 0.4702413240156602
+      },
+      "per_session_admission_to_first_delta_seconds": {
+        "count": 20,
+        "min": 0.6663076489930972,
+        "median": 0.7854910870082676,
+        "p95_nearest_rank": 0.8934417639975436,
+        "max": 0.8935488559945952
+      },
+      "per_session_admission_to_idle_seconds": {
+        "count": 20,
+        "min": 0.480274206987815,
+        "median": 0.68894401450234,
+        "p95_nearest_rank": 0.83934334301739,
+        "max": 0.9005123550014105
+      },
+      "per_session_provider_first_write_to_first_delta_seconds": {
+        "count": 20,
+        "min": 0.0467293499968946,
+        "median": 0.38297862200124655,
+        "p95_nearest_rank": 0.6011916869902052,
+        "max": 0.6211690090131015
+      }
+    }
+  },
+  "method": {
+    "clock": "one monotonic clock",
+    "throughput": "4 / (last idle response minus synchronized batch release)",
+    "precision": "actual observable event receipt and HTTP response boundaries",
+    "providerDelay": "controlled chunks emitted without intentional wait"
+  },
+  "scope": {
+    "platform": "B01 Linux ARM64 glibc",
+    "workload": "fixed one-step single and four parallel local sessions",
+    "speedupClaim": false,
+    "regressionThresholdsDeclared": false
+  },
+  "references": [
+    {
+      "path": "specs/evidence/rust-m0r1-session-performance/binding-attempt3.json",
+      "bytes": 983,
+      "sha256": "1dc097610a63da2ace8620da6e2a4dd78e7aaa839f007f28ce58bc49b108dfca"
+    },
+    {
+      "path": "rust/e2e/tests/session-performance/run.py",
+      "bytes": 27653,
+      "sha256": "05bc21934121cc7af599375c4a4aaec24ea43be2b3b2ce04897bb4030a7ce6a4"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-session-performance/runtime-attempt3/child.json",
+      "bytes": 237,
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-session-performance/runtime-attempt3/dispatch.json",
+      "bytes": 841,
+      "sha256": "7d9fac9d8d3a3db22219f2bc3b59a017ccde67842b4430b6d32514469e0e6f34"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-session-performance/runtime-attempt3/launch-exit.json",
+      "bytes": 325,
+      "sha256": "debc4776a44d01d75d5871588cc21b0b314077bd74e7a320bacb38c194f082f9"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-session-performance/runtime-attempt3/launch-intent.json",
+      "bytes": 1026,
+      "sha256": "cc0cb70bf59110d66559392cc33a7c175a92268d097be2c2a6c05e0d06eadfe5"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-session-performance/runtime-attempt3/namespace-route-raw.json",
+      "bytes": 2791,
+      "sha256": "7da7ec6c4eefd4e3218a9f33f2ce58143b63314c53f86cbc637fd1a4ce71aac2"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-session-performance/runtime-attempt3/namespace.json",
+      "bytes": 2854,
+      "sha256": "152990d66b0633bc8da0f4ed26f2fa56ecc26be3011dfc12d0584784678ed8ed"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-session-performance/runtime-attempt3/result.json",
+      "bytes": 30733,
+      "sha256": "fc96e2fa74af29e170b5b78b77452686bca52a6dd644ed58407d8e4f7d1499bd"
+    }
+  ]
+}

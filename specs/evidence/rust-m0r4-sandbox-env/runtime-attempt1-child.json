@@ -1,0 +1,37 @@
+{
+  "task": "M0.57.r04",
+  "story": "1-087",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "runner": {
+    "path": "rust/e2e/tests/sandbox-filesystem/fs04-child-environment.ts",
+    "sha256": "43194d83becc8658e78a91441440d244a7b8e758d937c7a3b5b2c1abca2845aa"
+  },
+  "execution": {
+    "argv": [
+      "/usr/bin/unshare",
+      "--user",
+      "--map-root-user",
+      "--mount",
+      "--pid",
+      "--fork",
+      "--kill-child=SIGTERM",
+      "--net",
+      "--mount-proc",
+      "/bin/sh",
+      "-c",
+      "ip link set lo up && ip -j link && exec \"$@\"",
+      "owned-sandbox-env",
+      "/home/btnt51/.bun/bin/bun",
+      "--no-env-file",
+      "/home/btnt51/ai/opencode/rust/e2e/tests/sandbox-filesystem/fs04-child-environment.ts"
+    ],
+    "cwd": "rust/target/v2-baseline/packages/core",
+    "exitCode": 1,
+    "ownedRootAbsent": true,
+    "loopbackOnly": true,
+    "elapsedSeconds": 4.528,
+    "logSHA256": "4db72a7deee368fa21fe6b19cf76ee686b22a99e7b543f36c62d1ffe21afa900"
+  },
+  "observations": null
+}

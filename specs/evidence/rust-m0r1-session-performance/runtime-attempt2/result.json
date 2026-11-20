@@ -1,0 +1,44 @@
+{
+  "result": "failed",
+  "requirements": {
+    "PF01": "passed",
+    "PF02": "passed",
+    "PF03": "pending",
+    "PF04": "pending",
+    "PF05": "syntax-only"
+  },
+  "host": {
+    "kernel": "6.18.50+rpt-rpi-v8",
+    "system": "Linux-6.18.50+rpt-rpi-v8-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "logical_cpus": 4,
+    "cpu_model": {
+      "cpu0_midr_el1": "0x00000000410fd083"
+    },
+    "device_tree_model": "Raspberry Pi 4 Model B Rev 1.5",
+    "memory_total": "8007396 kB",
+    "conditions": "single-run local qualification; no external provider"
+  },
+  "server": {
+    "url": "http://127.0.0.1:37407",
+    "version": "2.0.16",
+    "pid": 11
+  },
+  "activation_attempts": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "code": null,
+      "valid_location_envelope": true
+    }
+  ],
+  "failure": {
+    "step": "PF03-events",
+    "detail": "no public session.text.delta with nonempty delta for session"
+  },
+  "cleanup": {
+    "exit_code": 0,
+    "method": "stdin EOF",
+    "reaped": true
+  }
+}
