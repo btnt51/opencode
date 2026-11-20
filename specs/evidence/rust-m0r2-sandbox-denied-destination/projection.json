@@ -1,0 +1,56 @@
+{
+  "task": "M0.58.r02",
+  "story": "1-090",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "observed": {
+    "method": "CONNECT",
+    "destination": "denied.example:443",
+    "controlledResponseBytes": 0,
+    "dnsLookupsAtDenial": 0,
+    "phase": "before allowed request",
+    "fixturePassed": true
+  },
+  "sourceTest": {
+    "path": "packages/core/test/sandbox-network.test.ts",
+    "name": "authorizes before DNS and pins the selected address",
+    "bytes": 4466,
+    "sha256": "c981590a7ef46fa670985848aaf660d7f14f4eddb69046415e5726ce559dcf3f",
+    "denialLines": [
+      87,
+      90
+    ]
+  },
+  "references": [
+    {
+      "path": "specs/rust-m0r1-sandbox-allowed-endpoint-qualification.json",
+      "sha256": "da9e5c9f428a2a74fc289c3e904ccf32f89e93be372b047c2ffc793985295abf",
+      "bytes": 1394
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-sandbox-allowed-endpoint/projection.json",
+      "sha256": "7c414af12c3f0e8584f5eec26ea1810358f8bba624a98b42450169187788b765",
+      "bytes": 1653,
+      "pointer": "/execution"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-sandbox-allowed-endpoint/projection.json",
+      "sha256": "7c414af12c3f0e8584f5eec26ea1810358f8bba624a98b42450169187788b765",
+      "bytes": 1653,
+      "pointer": "/observedFixtureAssertions"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-sandbox-allowed-endpoint/baseline-test.log",
+      "sha256": "3bec154db26986082f49deb23b3d15983a05d7d7ac6dac47ac74f40b083664a4",
+      "bytes": 503
+    }
+  ],
+  "scope": {
+    "host": "Linux ARM64",
+    "network": "isolated loopback",
+    "externalDestinationDialed": false,
+    "injectedLookupAndDial": true,
+    "proxyBypassQualified": false,
+    "newOriginalExecutions": 0
+  }
+}

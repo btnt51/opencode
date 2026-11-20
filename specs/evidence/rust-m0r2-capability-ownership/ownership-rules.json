@@ -1,0 +1,838 @@
+{
+  "authority": {
+    "path": "specs/rust-migration.md",
+    "sha256": "d7c15b6b75a557f24fd78b1590b58d9ae81345a1fa31b9d22da058fb2f47b54d"
+  },
+  "scope": "Facade architecture assignment. Package subroles and integration phases without a dedicated architecture row are recorded as planning decisions; archived source metadata is preserved independently.",
+  "families": {
+    "promise": {
+      "currentOwner": "Plugin/Core",
+      "targetOwner": "Bun host + bridge",
+      "phases": [
+        "M1",
+        "M5"
+      ],
+      "role": "compatibility-adapter",
+      "architectureLines": [
+        432,
+        432
+      ],
+      "provenance": "architecture"
+    },
+    "effect": {
+      "currentOwner": "Plugin/Core",
+      "targetOwner": "Bun host + bridge",
+      "phases": [
+        "M1",
+        "M5"
+      ],
+      "role": "compatibility-adapter",
+      "architectureLines": [
+        432,
+        432
+      ],
+      "provenance": "architecture"
+    },
+    "tui": {
+      "currentOwner": "Plugin/TUI",
+      "targetOwner": "retained TUI",
+      "phases": [
+        "M1",
+        "M6"
+      ],
+      "role": "retained-frontend",
+      "architectureLines": [
+        434,
+        434
+      ],
+      "provenance": "architecture"
+    },
+    "http": {
+      "currentOwner": "Protocol/Server",
+      "targetOwner": "Rust Server",
+      "phases": [
+        "M6"
+      ],
+      "role": "rust-replacement",
+      "architectureLines": [
+        427,
+        427
+      ],
+      "provenance": "architecture"
+    },
+    "cli": {
+      "currentOwner": "CLI",
+      "targetOwner": "Rust CLI",
+      "phases": [
+        "M6"
+      ],
+      "role": "rust-replacement",
+      "architectureLines": [
+        440,
+        440
+      ],
+      "provenance": "architecture"
+    },
+    "platform": {
+      "currentOwner": "CLI/Script/Desktop",
+      "targetOwner": "Rust build + JS/Electron assets",
+      "phases": [
+        "M8"
+      ],
+      "role": "release-integration",
+      "architectureLines": [
+        443,
+        443
+      ],
+      "provenance": "architecture"
+    }
+  },
+  "packages": {
+    "package:@opencode/ai": {
+      "currentOwner": "AI",
+      "targetOwner": "Rust AI + Bun SDK adapter",
+      "phases": [
+        "M5"
+      ],
+      "role": "compatibility-adapter",
+      "architectureLines": [
+        435,
+        435
+      ],
+      "provenance": "architecture",
+      "packageDeclaration": {
+        "path": "packages/ai/package.json",
+        "line": 1,
+        "blob": "5982f30d6e5856c4dc519b5aec8fe9424a120e97"
+      }
+    },
+    "package:@opencode/app": {
+      "currentOwner": "App/Desktop/TUI",
+      "targetOwner": "retained UI + compatible runtime adapters",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-frontend",
+      "architectureLines": [
+        302,
+        441
+      ],
+      "provenance": "architecture",
+      "packageDeclaration": {
+        "path": "packages/app/package.json",
+        "line": 1,
+        "blob": "ac669e4816de84f9bde2024ed168aa62b5dba233"
+      }
+    },
+    "package:@opencode/cli": {
+      "currentOwner": "CLI",
+      "targetOwner": "Rust CLI",
+      "phases": [
+        "M6"
+      ],
+      "role": "rust-replacement",
+      "architectureLines": [
+        440,
+        440
+      ],
+      "provenance": "architecture",
+      "packageDeclaration": {
+        "path": "packages/cli/package.json",
+        "line": 1,
+        "blob": "573a701139b68937e72b29fbc354452c94456a15"
+      }
+    },
+    "package:@opencode/client": {
+      "currentOwner": "Client/SDK",
+      "targetOwner": "compatible runtime adapters",
+      "phases": [
+        "M6"
+      ],
+      "role": "compatibility-adapter",
+      "architectureLines": [
+        301,
+        441
+      ],
+      "provenance": "architecture",
+      "packageDeclaration": {
+        "path": "packages/client/package.json",
+        "line": 1,
+        "blob": "bcbf9a73af8c28b94d0d2e09cc642f34cba2c66e"
+      }
+    },
+    "package:@opencode/codemode": {
+      "currentOwner": "Codemode",
+      "targetOwner": "Rust adapters + host",
+      "phases": [
+        "M5",
+        "M6"
+      ],
+      "role": "compatibility-adapter",
+      "architectureLines": [
+        437,
+        437
+      ],
+      "provenance": "architecture",
+      "packageDeclaration": {
+        "path": "packages/codemode/package.json",
+        "line": 1,
+        "blob": "24ab61b17033e61119e44a927155c00ecc17bc3d"
+      }
+    },
+    "package:@opencode/console-app": {
+      "currentOwner": "Console",
+      "targetOwner": "retained Console integration",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/console/app/package.json",
+        "line": 1,
+        "blob": "09edc0633f668e0d5277576083e360d7fb34b7b0"
+      }
+    },
+    "package:@opencode/console-core": {
+      "currentOwner": "Console",
+      "targetOwner": "retained Console integration",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/console/core/package.json",
+        "line": 1,
+        "blob": "08a82e6e94b671aa08e0e51e01ec7a30f320651a"
+      }
+    },
+    "package:@opencode/console-function": {
+      "currentOwner": "Console",
+      "targetOwner": "retained Console integration",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/console/function/package.json",
+        "line": 1,
+        "blob": "9393b49c0788fe073534321a61aafe1c000afc1e"
+      }
+    },
+    "package:@opencode/console-mail": {
+      "currentOwner": "Console",
+      "targetOwner": "retained Console integration",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/console/mail/package.json",
+        "line": 1,
+        "blob": "78d2edc9daf96841acb752904796702dd142e875"
+      }
+    },
+    "package:@opencode/console-resource": {
+      "currentOwner": "Console",
+      "targetOwner": "retained Console integration",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/console/resource/package.json",
+        "line": 1,
+        "blob": "ba42c124ed21e48e533812f14334e34d9a295b0d"
+      }
+    },
+    "package:@opencode/console-support": {
+      "currentOwner": "Console",
+      "targetOwner": "retained Console integration",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/console/support/package.json",
+        "line": 1,
+        "blob": "38a51550dbe51f9d9e767fc7ac129a0ce495ac74"
+      }
+    },
+    "package:@opencode/core": {
+      "currentOwner": "Core",
+      "targetOwner": "Rust Core + Rust Storage",
+      "phases": [
+        "M3",
+        "M4",
+        "M5",
+        "M7"
+      ],
+      "role": "rust-replacement",
+      "architectureLines": [
+        429,
+        439
+      ],
+      "provenance": "architecture",
+      "packageDeclaration": {
+        "path": "packages/core/package.json",
+        "line": 1,
+        "blob": "9fa1b90642cf10850b00887b2bc7fd3d56128270"
+      }
+    },
+    "package:@opencode/desktop": {
+      "currentOwner": "App/Desktop/TUI",
+      "targetOwner": "retained UI + compatible runtime adapters",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-frontend",
+      "architectureLines": [
+        302,
+        441
+      ],
+      "provenance": "architecture",
+      "packageDeclaration": {
+        "path": "packages/desktop/package.json",
+        "line": 1,
+        "blob": "0402c4e0bc8b4127d09b72c6e2d2880526b7fcd3"
+      }
+    },
+    "package:@opencode/enterprise": {
+      "currentOwner": "Enterprise",
+      "targetOwner": "retained Enterprise frontend + compatible runtime adapters",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        441,
+        441
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/enterprise/package.json",
+        "line": 1,
+        "blob": "c287e97645721669cc7fbc1b2d7a756545659f00"
+      }
+    },
+    "package:@opencode/files": {
+      "currentOwner": "Infrastructure services",
+      "targetOwner": "retained service integration",
+      "phases": [
+        "M8"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "services/files/package.json",
+        "line": 1,
+        "blob": "28554dc31f60226a26f6fefcaa5322344b834d1c"
+      }
+    },
+    "package:@opencode/function": {
+      "currentOwner": "Infrastructure services",
+      "targetOwner": "retained service integration",
+      "phases": [
+        "M8"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/function/package.json",
+        "line": 1,
+        "blob": "43205ce5e40910b539aaed049ccfc26a96aa4e7c"
+      }
+    },
+    "package:@opencode/http-recorder": {
+      "currentOwner": "HTTP Recorder",
+      "targetOwner": "retained reference testing utilities",
+      "phases": [
+        "M5",
+        "M6"
+      ],
+      "role": "retained-test-support",
+      "architectureLines": [
+        449,
+        449
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/http-recorder/package.json",
+        "line": 1,
+        "blob": "8f46899954f66f364410d1627e747829540ee508"
+      }
+    },
+    "package:@opencode/httpapi-codegen": {
+      "currentOwner": "HTTP API Codegen",
+      "targetOwner": "retained wire contract generation tooling",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-contract",
+      "architectureLines": [
+        427,
+        427
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/httpapi-codegen/package.json",
+        "line": 1,
+        "blob": "b516df6fefda1dc19d7f865c78f29fafc5efd2fc"
+      }
+    },
+    "package:@opencode/latex": {
+      "currentOwner": "UI support",
+      "targetOwner": "retained frontend support packages",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-frontend",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/latex/package.json",
+        "line": 1,
+        "blob": "00ef841a402da238fa02fdecf061c83e9637d67c"
+      }
+    },
+    "package:@opencode/merman": {
+      "currentOwner": "UI support",
+      "targetOwner": "retained frontend support packages",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-frontend",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/merman/package.json",
+        "line": 1,
+        "blob": "78d8f582c01ace8de0e3ed0f34be50d91530cef1"
+      }
+    },
+    "package:@opencode/plugin": {
+      "currentOwner": "Plugin",
+      "targetOwner": "Bun host + bridge",
+      "phases": [
+        "M1",
+        "M5"
+      ],
+      "role": "compatibility-adapter",
+      "architectureLines": [
+        432,
+        432
+      ],
+      "provenance": "architecture",
+      "packageDeclaration": {
+        "path": "packages/plugin/package.json",
+        "line": 1,
+        "blob": "bbaf94d0b97121fa55600935bbb6e76dbd3137bd"
+      }
+    },
+    "package:@opencode/plugin-browser": {
+      "currentOwner": "App/Desktop/TUI",
+      "targetOwner": "retained UI + compatible runtime adapters",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-frontend",
+      "architectureLines": [
+        302,
+        302
+      ],
+      "provenance": "architecture",
+      "packageDeclaration": {
+        "path": "packages/plugin-browser/package.json",
+        "line": 1,
+        "blob": "36d4c5235f658b8561f4f2601aba59b612a458a8"
+      }
+    },
+    "package:@opencode/posts": {
+      "currentOwner": "Sites",
+      "targetOwner": "retained site integration",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/posts/package.json",
+        "line": 1,
+        "blob": "bdb245501bc36419dd8fe10c545041b6abefc7c8"
+      }
+    },
+    "package:@opencode/protocol": {
+      "currentOwner": "Protocol/Schema",
+      "targetOwner": "retained wire and schema authority",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-contract",
+      "architectureLines": [
+        298,
+        298
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/protocol/package.json",
+        "line": 1,
+        "blob": "0e4d604fb1b1d954149b7aed59f1c8f057feb103"
+      }
+    },
+    "package:@opencode/schema": {
+      "currentOwner": "Protocol/Schema",
+      "targetOwner": "retained wire and schema authority",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-contract",
+      "architectureLines": [
+        298,
+        298
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/schema/package.json",
+        "line": 1,
+        "blob": "fd8129012d1499599f8c3dbe0b656a2880c3eed0"
+      }
+    },
+    "package:@opencode/script": {
+      "currentOwner": "Release infrastructure",
+      "targetOwner": "Rust release tooling + retained delivery integrations",
+      "phases": [
+        "M8"
+      ],
+      "role": "release-integration",
+      "architectureLines": [
+        443,
+        443
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/script/package.json",
+        "line": 1,
+        "blob": "12abf3847acf1a31a23e28635ad0beeaa97949ec"
+      }
+    },
+    "package:@opencode/sdk": {
+      "currentOwner": "Client/SDK",
+      "targetOwner": "compatible runtime adapters",
+      "phases": [
+        "M6"
+      ],
+      "role": "compatibility-adapter",
+      "architectureLines": [
+        301,
+        441
+      ],
+      "provenance": "architecture",
+      "packageDeclaration": {
+        "path": "packages/sdk/package.json",
+        "line": 1,
+        "blob": "4a3b7b6de23f72e7bf630d3479002825522d3a00"
+      }
+    },
+    "package:@opencode/server": {
+      "currentOwner": "Server",
+      "targetOwner": "Rust Server",
+      "phases": [
+        "M6"
+      ],
+      "role": "rust-replacement",
+      "architectureLines": [
+        427,
+        427
+      ],
+      "provenance": "architecture",
+      "packageDeclaration": {
+        "path": "packages/server/package.json",
+        "line": 1,
+        "blob": "b1c30bdae5d94a4850ac45ae455284ff2f86d07f"
+      }
+    },
+    "package:@opencode/session-ui": {
+      "currentOwner": "UI support",
+      "targetOwner": "retained frontend support packages",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-frontend",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/session-ui/package.json",
+        "line": 1,
+        "blob": "a12ba77bb95e0701a9b776fcc3d5c38749e9bae8"
+      }
+    },
+    "package:@opencode/simulation": {
+      "currentOwner": "App/Desktop/TUI",
+      "targetOwner": "retained UI + compatible runtime adapters",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-frontend",
+      "architectureLines": [
+        302,
+        302
+      ],
+      "provenance": "architecture",
+      "packageDeclaration": {
+        "path": "packages/simulation/package.json",
+        "line": 1,
+        "blob": "dbfb6dae804ea0efafb1724f0738624424bf6f26"
+      }
+    },
+    "package:@opencode/stats-app": {
+      "currentOwner": "Stats",
+      "targetOwner": "retained Stats integration",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/stats/app/package.json",
+        "line": 1,
+        "blob": "c43b15e4725ba7c875956d92e9323e14d47fd9ef"
+      }
+    },
+    "package:@opencode/stats-core": {
+      "currentOwner": "Stats",
+      "targetOwner": "retained Stats integration",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/stats/core/package.json",
+        "line": 1,
+        "blob": "6ee795109cff9ce2910ecc0d5454da1af6cccc25"
+      }
+    },
+    "package:@opencode/stats-server": {
+      "currentOwner": "Stats",
+      "targetOwner": "retained Stats integration",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/stats/server/package.json",
+        "line": 1,
+        "blob": "cac5bedb899a293d921d023c38ea7fcb0669d494"
+      }
+    },
+    "package:@opencode/storybook": {
+      "currentOwner": "UI support",
+      "targetOwner": "retained frontend support packages",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-frontend",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/storybook/package.json",
+        "line": 1,
+        "blob": "99cd0988d208cde3ce02c31368a7e578fb7ebcb8"
+      }
+    },
+    "package:@opencode/theme": {
+      "currentOwner": "UI support",
+      "targetOwner": "retained frontend support packages",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-frontend",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/theme/package.json",
+        "line": 1,
+        "blob": "1599923832ad44634d528c0334f37d130abc7185"
+      }
+    },
+    "package:@opencode/tui": {
+      "currentOwner": "App/Desktop/TUI",
+      "targetOwner": "retained UI + compatible runtime adapters",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-frontend",
+      "architectureLines": [
+        302,
+        441
+      ],
+      "provenance": "architecture",
+      "packageDeclaration": {
+        "path": "packages/tui/package.json",
+        "line": 1,
+        "blob": "376ca9bf6581edb101a9d17b94ce35dda915090b"
+      }
+    },
+    "package:@opencode/ui": {
+      "currentOwner": "UI support",
+      "targetOwner": "retained frontend support packages",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-frontend",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/ui/package.json",
+        "line": 1,
+        "blob": "376080f152ce3962e2ea855188c373a39219519e"
+      }
+    },
+    "package:@opencode/update": {
+      "currentOwner": "Release infrastructure",
+      "targetOwner": "Rust release tooling + retained delivery integrations",
+      "phases": [
+        "M8"
+      ],
+      "role": "release-integration",
+      "architectureLines": [
+        443,
+        443
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "services/update/package.json",
+        "line": 1,
+        "blob": "fd619032a09dd18b91bb2ea041daba6c168de4f7"
+      }
+    },
+    "package:@opencode/util": {
+      "currentOwner": "Shared Utilities",
+      "targetOwner": "retained JS/TS adapters and equivalent Rust utilities",
+      "phases": [
+        "M1",
+        "M3",
+        "M6"
+      ],
+      "role": "shared-support",
+      "architectureLines": [
+        303,
+        303
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/util/package.json",
+        "line": 1,
+        "blob": "21a29d1c6e765e0d0b83204af25e52fd8b96448a"
+      }
+    },
+    "package:@opencode/web": {
+      "currentOwner": "Sites",
+      "targetOwner": "retained site integration",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "packages/web/package.json",
+        "line": 1,
+        "blob": "05166fadfd9ee03866a22eb40ff798fe8398a25a"
+      }
+    },
+    "package:@opencode/www": {
+      "currentOwner": "Sites",
+      "targetOwner": "retained site integration",
+      "phases": [
+        "M6"
+      ],
+      "role": "retained-integration",
+      "architectureLines": [
+        274,
+        278
+      ],
+      "provenance": "planning-decision",
+      "packageDeclaration": {
+        "path": "services/www/package.json",
+        "line": 1,
+        "blob": "5b6f857a39486c76c8c69ef0dad73acc33590d9d"
+      }
+    }
+  }
+}
