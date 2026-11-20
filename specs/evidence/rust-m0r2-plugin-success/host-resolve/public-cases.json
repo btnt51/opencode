@@ -1,0 +1,54 @@
+{
+  "requirements": [
+    "HR01",
+    "HR02",
+    "HR03",
+    "HR04",
+    "HR05",
+    "HR06"
+  ],
+  "entity": "v2.plugin/host/callable/%40opencode%2Fplugin%2Fhost/Host/resolve",
+  "cases": [
+    {
+      "id": "HR-CONVENTIONAL",
+      "name": "resolves conventional entrypoints without package.json"
+    },
+    {
+      "id": "HR-TUI",
+      "name": "resolves a TUI-only directory without an index or package.json"
+    },
+    {
+      "id": "HR-DEFAULT",
+      "name": "resolves packages without exports using the default index"
+    },
+    {
+      "id": "HR-MAIN",
+      "name": "resolves packages without exports using lib/backend.js"
+    },
+    {
+      "id": "HR-LOCAL",
+      "name": "resolves local conventional entrypoints with package.json but no exports"
+    },
+    {
+      "id": "HR-SERVER",
+      "name": "honors exports and prefers the explicit server entrypoint over the root"
+    },
+    {
+      "id": "HR-IMPORT",
+      "name": "falls back to the root export and uses import rather than require conditions"
+    },
+    {
+      "id": "HR-TUI-EXPORT",
+      "name": "supports TUI-only exports without falling back to unexported files"
+    },
+    {
+      "id": "HR-MISSING",
+      "name": "does not return an exported entrypoint whose file is missing"
+    }
+  ],
+  "scope": [
+    "file URL resolution",
+    "exact exports precedence and absent files",
+    "no entrypoint evaluation in these cases"
+  ]
+}

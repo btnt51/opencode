@@ -1,0 +1,174 @@
+{
+  "task": "M0.53.r02",
+  "story": "1-037",
+  "attempt": 3,
+  "status": "partial",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "entity": "v2.plugin/host/callable/%40opencode%2Fplugin%2Fhost/Host/resolve",
+  "inventoryRef": {
+    "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+    "bytes": 13204183,
+    "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+    "pointer": "/entities/709"
+  },
+  "observedSuccessIds": [
+    "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/rpc/register",
+    "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/define",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/rpc/register",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/define",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/Context/rpc/register",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/define",
+    "v2.plugin/host/callable/%40opencode%2Fplugin%2Fhost/Host/resolve"
+  ],
+  "counts": {
+    "publicInventoryEntities": 5151,
+    "callableFacades": 2069,
+    "observedScopedFacadeSuccess": 7,
+    "pendingCallableFacades": 2062
+  },
+  "cases": [
+    {
+      "id": "HR-CONVENTIONAL",
+      "name": "resolves conventional entrypoints without package.json",
+      "status": "pass"
+    },
+    {
+      "id": "HR-TUI",
+      "name": "resolves a TUI-only directory without an index or package.json",
+      "status": "pass"
+    },
+    {
+      "id": "HR-DEFAULT",
+      "name": "resolves packages without exports using the default index",
+      "status": "pass"
+    },
+    {
+      "id": "HR-MAIN",
+      "name": "resolves packages without exports using lib/backend.js",
+      "status": "pass"
+    },
+    {
+      "id": "HR-LOCAL",
+      "name": "resolves local conventional entrypoints with package.json but no exports",
+      "status": "pass"
+    },
+    {
+      "id": "HR-SERVER",
+      "name": "honors exports and prefers the explicit server entrypoint over the root",
+      "status": "pass"
+    },
+    {
+      "id": "HR-IMPORT",
+      "name": "falls back to the root export and uses import rather than require conditions",
+      "status": "pass"
+    },
+    {
+      "id": "HR-TUI-EXPORT",
+      "name": "supports TUI-only exports without falling back to unexported files",
+      "status": "pass"
+    },
+    {
+      "id": "HR-MISSING",
+      "name": "does not return an exported entrypoint whose file is missing",
+      "status": "pass"
+    }
+  ],
+  "facets": {
+    "success": {
+      "caseIds": [
+        "HR-CONVENTIONAL",
+        "HR-TUI",
+        "HR-DEFAULT",
+        "HR-MAIN",
+        "HR-LOCAL",
+        "HR-SERVER",
+        "HR-IMPORT",
+        "HR-TUI-EXPORT",
+        "HR-MISSING"
+      ],
+      "scope": "Exact test layout URL selections and absent entries."
+    },
+    "precedence": {
+      "caseIds": [
+        "HR-SERVER",
+        "HR-IMPORT",
+        "HR-TUI-EXPORT",
+        "HR-MISSING"
+      ],
+      "scope": "Explicit server vs root, import vs require, unexported and missing entrypoints. No callback scheduling or invocation exception claim."
+    },
+    "sideEffect": {
+      "caseIds": [
+        "HR-CONVENTIONAL",
+        "HR-TUI",
+        "HR-DEFAULT",
+        "HR-MAIN",
+        "HR-LOCAL",
+        "HR-SERVER",
+        "HR-IMPORT",
+        "HR-TUI-EXPORT",
+        "HR-MISSING"
+      ],
+      "scope": "Selected fixture entrypoints throw if evaluated, and resolution completes. No general side-effect isolation, module startup, or cleanup hook claim."
+    }
+  },
+  "previousCheckpoint": {
+    "path": "specs/evidence/rust-m0r2-plugin-success/registration-partial-checkpoint-attempt2.json",
+    "bytes": 916,
+    "sha256": "6c9180cbb4aa38e420786a9e3965d607d9a4cd77343e6cd402fa9380519f7ad9"
+  },
+  "refs": [
+    {
+      "path": "specs/evidence/rust-m0r2-plugin-success/host-resolve/runtime-attempt3/child.json",
+      "bytes": 237,
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-plugin-success/host-resolve/runtime-attempt3/dispatch.json",
+      "bytes": 779,
+      "sha256": "a18f8fe0c3d016807b73bfb38dd4aaf431c7b1dcfbadf6ba71a66817530e0fb8"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-plugin-success/host-resolve/runtime-attempt3/launch-exit.json",
+      "bytes": 324,
+      "sha256": "f1fbc5def27faf141be3a78b781df90301d6b541d5a9b1a2e7ab2b57b6617062"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-plugin-success/host-resolve/runtime-attempt3/launch-intent.json",
+      "bytes": 1069,
+      "sha256": "b454208437ccfab9cbdc0155d1ab63c8e7eb625f17f7bccc7f633d592d1862dc"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-plugin-success/host-resolve/runtime-attempt3/namespace-route-raw.json",
+      "bytes": 2791,
+      "sha256": "6cd937e8379a7be8f085c03427c549fcd724969d26c7f281d6bad1030cab7ebb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-plugin-success/host-resolve/runtime-attempt3/namespace.json",
+      "bytes": 2854,
+      "sha256": "d2a798527cb5355b710f4a36673c5a2e508b655cd24929fb5ce29304950a84b1"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-plugin-success/host-resolve/runtime-attempt3/result.json",
+      "bytes": 6782,
+      "sha256": "ebc0172e2b3b858aad7e05acbe2409859c441ce6e5625a34df5fb733dcaa49d4"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-plugin-success/runtime-binding-host-resolve-attempt3.json",
+      "bytes": 4949,
+      "sha256": "b105f6e53fefeae180ab5d1a303de7f6040fed3dbf42815d86f935ca9e6f7fe3"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-plugin-success/host-resolve/public-cases.json",
+      "bytes": 1409,
+      "sha256": "8b77a82a8546f0a3693dcc05dd054702de110a75b625a2eaf34e0b657ffdbb0a"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-plugin-success/host-resolve/canonical-check-attempt3.json",
+      "bytes": 222,
+      "sha256": "8d1e9d90334fab694c9a0e3529b54a7d8277a776cdaaba6118f320868067370b"
+    }
+  ],
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}

@@ -1,0 +1,127 @@
+{
+  "task": "M0.53.r02",
+  "budgets": {
+    "M0.53.r02": 3
+  },
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "binary": {
+    "path": "/home/btnt51/.bun/bin/bun",
+    "bytes": 79420872,
+    "sha256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1"
+  },
+  "runtimeProfile": "plugin-focused-bun-test",
+  "bunVersion": "1.4.2",
+  "cwd": "rust/target/v2-baseline/packages/plugin",
+  "filter": "resolves\\ conventional\\ entrypoints\\ without\\ package\\.json|resolves\\ a\\ TUI\\-only\\ directory\\ without\\ an\\ index\\ or\\ package\\.json|resolves\\ packages\\ without\\ exports\\ using\\ the\\ default\\ index|resolves\\ packages\\ without\\ exports\\ using\\ lib/backend\\.js|resolves\\ local\\ conventional\\ entrypoints\\ with\\ package\\.json\\ but\\ no\\ exports|honors\\ exports\\ and\\ prefers\\ the\\ explicit\\ server\\ entrypoint\\ over\\ the\\ root|falls\\ back\\ to\\ the\\ root\\ export\\ and\\ uses\\ import\\ rather\\ than\\ require\\ conditions|supports\\ TUI\\-only\\ exports\\ without\\ falling\\ back\\ to\\ unexported\\ files|does\\ not\\ return\\ an\\ exported\\ entrypoint\\ whose\\ file\\ is\\ missing",
+  "cases": [
+    {
+      "id": "HR-CONVENTIONAL",
+      "name": "resolves conventional entrypoints without package.json"
+    },
+    {
+      "id": "HR-TUI",
+      "name": "resolves a TUI-only directory without an index or package.json"
+    },
+    {
+      "id": "HR-DEFAULT",
+      "name": "resolves packages without exports using the default index"
+    },
+    {
+      "id": "HR-MAIN",
+      "name": "resolves packages without exports using lib/backend.js"
+    },
+    {
+      "id": "HR-LOCAL",
+      "name": "resolves local conventional entrypoints with package.json but no exports"
+    },
+    {
+      "id": "HR-SERVER",
+      "name": "honors exports and prefers the explicit server entrypoint over the root"
+    },
+    {
+      "id": "HR-IMPORT",
+      "name": "falls back to the root export and uses import rather than require conditions"
+    },
+    {
+      "id": "HR-TUI-EXPORT",
+      "name": "supports TUI-only exports without falling back to unexported files"
+    },
+    {
+      "id": "HR-MISSING",
+      "name": "does not return an exported entrypoint whose file is missing"
+    }
+  ],
+  "testFiles": [
+    "test/host.test.ts"
+  ],
+  "testTimeoutMilliseconds": 30000,
+  "providerMode": "Unchanged Host.resolve package fixtures on native Linux ARM64",
+  "outerCapSeconds": 90,
+  "pinnedSources": [
+    {
+      "path": "rust/target/v2-baseline/packages/plugin/package.json",
+      "bytes": 1775,
+      "sha256": "f260281d5aca6a967208419d2ebff47bc6479e891cdd6c34ea53df17b5c9bbc1"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/plugin/test/host.test.ts",
+      "bytes": 5253,
+      "sha256": "73235c61c882cef4ff7c0640ad715bba1fb703c9f691e41328d9d78012a5b8ea"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/plugin/src/host.ts",
+      "bytes": 1321,
+      "sha256": "caa1060da29c2e5a68f16e7c4d16d8302279fb62b616d0dd44f3f0f2e6f8d137"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/util/package.json",
+      "bytes": 2176,
+      "sha256": "c7ccf579ac7ce8e6c048b646680d14dfc2c2d73d7f0a9621c5adb1e492ac5040"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/util/src/runtime-import.ts",
+      "bytes": 62,
+      "sha256": "29d056a3de766cae1c3c0a7a103187acd467fbd9be2af232112315b6f70c779a"
+    },
+    {
+      "path": "rust/target/v2-baseline/bun.lock",
+      "bytes": 1103141,
+      "sha256": "98b48aeabc1d4f01a4d4b3852a5f5640c78f94cd9d8be40187f0aa2b84c959ce"
+    },
+    {
+      "path": "rust/target/v2-baseline/bunfig.toml",
+      "bytes": 1337,
+      "sha256": "2bfe639d1a473ed4f7dde27283dac4cbbafd640857591dbb114d0e986b32e2ae"
+    },
+    {
+      "path": "specs/evidence/rust-m0r7-boundary-order/run-selected-tests.py",
+      "bytes": 5550,
+      "sha256": "443555ce4cd398893f6bfedb7295bfc6a8a049281a137a4625844b88d024da77"
+    },
+    {
+      "path": "specs/evidence/loopback-scenario/run-isolated.py",
+      "bytes": 8743,
+      "sha256": "cbf1d2bb40941d36d142c00cbd7f177cfa049cc48392baf68f926f55e403d041"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-plugin-success/registration-increment-candidate-attempt2.json",
+      "bytes": 5157,
+      "sha256": "743f7ce53633e4e962d650d638ddb0e4f277119aeb84f5798f289e5744e69603"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-plugin-success/host-resolve/public-cases.json",
+      "bytes": 1409,
+      "sha256": "8b77a82a8546f0a3693dcc05dd054702de110a75b625a2eaf34e0b657ffdbb0a"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/util/src/runtime/import.bun.ts",
+      "bytes": 351,
+      "sha256": "648784e8e1f49865e4442f8d2a2b8c3dec0a12dc2f9ffb3cd7b394487f2aa417"
+    },
+    {
+      "path": "rust/target/v2-baseline/packages/util/src/runtime/import.node.ts",
+      "bytes": 2318,
+      "sha256": "4c9cf0565ad50fafc0467b375be66420e5301fc027fe61c14f01b00631c078e6"
+    }
+  ]
+}
