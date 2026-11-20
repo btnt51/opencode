@@ -1,0 +1,74 @@
+{
+  "task": "M0.58.r03",
+  "story": "1-108",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "attempt": 3,
+  "runtimeAttempt": 2,
+  "evidence": [
+    {
+      "path": "rust/e2e/tests/sandbox-network/proxy-boundary.ts",
+      "bytes": 9547,
+      "sha256": "60fb8ba03f9fd7ef94e4b00e1110927de9cfe693bbc578ef99e461bcc9f8a583"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-proxy-boundary/runtime-attempt2/child.json",
+      "bytes": 857,
+      "sha256": "914c3ca540cd2af6beb1c933bc40a20819274eb2c80a400df14a9f3c571a6c86"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-proxy-boundary/runtime-attempt2/namespace.json",
+      "bytes": 2754,
+      "sha256": "8a16d29c6171f8f9bbf28ed8c268717ecbd21a72df9b41a924385ff4bf8e38f4"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-proxy-boundary/runtime-attempt2/launch-exit.json",
+      "bytes": 69,
+      "sha256": "578b669113a8323ff2f2316f24d803fa8a171bf3f2ea8a8f93ab700564844d02"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-proxy-boundary/runtime-attempt2/launcher.py.gz",
+      "bytes": 1596,
+      "sha256": "e32695dae0bcf6432c92f225496959ae592a4784f1f630b2153a00bc904741a8"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-proxy-boundary/setup-attempt1/setup-diagnosis.json",
+      "bytes": 284,
+      "sha256": "6cda095ceb16968117d14e7e08f196455a82f772d6717db2ceb4e68793021b28"
+    }
+  ],
+  "observation": {
+    "requirementIds": [
+      "PB01",
+      "PB02",
+      "PB03",
+      "PB04"
+    ],
+    "commandIsBwrap": true,
+    "relayUsed": true,
+    "hostNetworkNotShared": true,
+    "proxyEnvironmentClean": true,
+    "childCompleted": true,
+    "allowed": true,
+    "blocked": true,
+    "directDenied": true,
+    "counts": {
+      "allowed": 1,
+      "blocked": 0,
+      "fakeProxy": 0
+    },
+    "workspaceAbsent": true
+  },
+  "privateIsolation": {
+    "interfaces": [
+      "lo"
+    ],
+    "fixtureAddress": "10.77.0.1/32",
+    "defaultRoutes": 0,
+    "rootAbsent": true,
+    "namespaceReaped": true
+  },
+  "runtimeTestExit": 0,
+  "launcherExit": 1,
+  "launcherExitExplanation": "The coordinator wrapper required a top-level ok field absent from the successful child result. All requirements are evaluated directly from the exact child observation, namespace receipt and cleanup.",
+  "newOriginalExecutionsThisAttempt": 0
+}

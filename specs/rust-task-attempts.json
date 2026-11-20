@@ -11709,8 +11709,8 @@
     "M0.63.r01": {
       "budget_id": "M0.63.r01",
       "limit": 14,
-      "attempts_used": 3,
-      "active_attempt": 3,
+      "attempts_used": 6,
+      "active_attempt": 6,
       "state": "in_progress",
       "accepted": false,
       "history_basis": "Previously pending; no M0.63.r01 attempt or complete four-tuple clean-install receipt found. Existing qualification launches preexisting build/extraction trees.",
@@ -11735,17 +11735,44 @@
         },
         {
           "number": 3,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-20T14:19:13.423674+00:00",
-          "scope": "Match actual public version banner with exact valid CLI name and v2.0.16, preserve exact statuses for each native tuple."
+          "scope": "Match actual public version banner with exact valid CLI name and v2.0.16, preserve exact statuses for each native tuple.",
+          "finished_at": "2026-11-20T14:22:53.996804+00:00",
+          "outcome": "B01 exact install and shim identity passed. Test runner passed duplicate Python text keyword while invoking version, producing TypeError before application startup. Remaining tuple gates were not started.",
+          "evidence": "specs/evidence/rust-m0r1-clean-install/runtime-B01-attempt3/result.json"
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T14:27:03.541559+00:00",
+          "scope": "After analyst root recheck, validate runner fixture interfaces and execute exact B01/B04/N01/D06 clean offline deployment.",
+          "finished_at": "2026-11-20T14:32:25.942919+00:00",
+          "outcome": "B01 passed all clean install, version, API startup, natural EOF, PID and listener gates. B04 failed the setup ABI command: host work path was created but its matching path in guest chroot was absent. No B04 executable started. N01 and D06 were not reached.",
+          "evidence": "specs/evidence/rust-m0r1-clean-install/runtime-B04-attempt4/result.json"
+        },
+        {
+          "number": 5,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T14:32:37.161462+00:00",
+          "scope": "Retain immutable A4 B01 passing scope; verify real Alpine guest directory preparation before B04 native probe, then run B04/N01/D06.",
+          "finished_at": "2026-11-20T14:35:12.934265+00:00",
+          "outcome": "B04 native Alpine/musl identity, installer and both installed banners passed. Stdio launcher used a different unprojected working directory than the validated guest version path and did not emit readiness. Owned namespace, mounts and root cleaned.",
+          "evidence": "specs/evidence/rust-m0r1-clean-install/runtime-B04-attempt5/result.json"
+        },
+        {
+          "number": 6,
+          "status": "in_progress",
+          "started_at": "2026-11-20T14:37:43.079147+00:00",
+          "scope": "After second analyst root check, reuse B01 A4, validate a single explicit workdir through B04 launch, and complete B04/N01/D06 startup and cleanup."
         }
       ]
     },
     "M0.61.r03": {
       "budget_id": "M0.61.r03",
       "limit": 14,
-      "attempts_used": 2,
-      "active_attempt": 2,
+      "attempts_used": 4,
+      "active_attempt": 4,
       "state": "in_progress",
       "accepted": false,
       "history_basis": "Previously pending; no matching M0.61.r03 cycle found. Accepted workload reports exact latency/throughput only and no application-tree resource counters.",
@@ -11761,9 +11788,27 @@
         },
         {
           "number": 2,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-20T14:20:51.819114+00:00",
-          "scope": "Complete fixture byte-count binding and ensure samples carry time origin, exact brackets and process provenance."
+          "scope": "Complete fixture byte-count binding and ensure samples carry time origin, exact brackets and process provenance.",
+          "finished_at": "2026-11-20T14:26:35.493031+00:00",
+          "outcome": "Isolated runner exit 2 during binding resolution before Original workload.",
+          "evidence": "specs/evidence/rust-m0r3-session-resources/runtime-attempt2/setup-diagnosis.json"
+        },
+        {
+          "number": 3,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T14:28:06.833638+00:00",
+          "scope": "After analyst root recheck validate exact fixture paths and accepted result shape before isolated 36-Session CPU/RSS observation.",
+          "finished_at": "2026-11-20T14:32:08.081921+00:00",
+          "outcome": "Successful 36-Session workload, exact backend and raw process samples. Two serial windows have unequal sampled descendant sets and no aggregate CPU total; wrapper reports 13/15 complete.",
+          "evidence": "specs/evidence/rust-m0r3-session-resources/runtime-attempt3/result.json"
+        },
+        {
+          "number": 4,
+          "status": "in_progress",
+          "started_at": "2026-11-20T14:37:30.104891+00:00",
+          "scope": "Independently project exact backend CPU and sampled RSS from the immutable A3 original workload, with 13/15 process-tree bracket cohorts and limitations retained."
         }
       ]
     },
@@ -11786,7 +11831,79 @@
           "evidence": "specs/rust-m0r4-pty-lifecycle-qualification.json"
         }
       ]
+    },
+    "M0.58.r03": {
+      "budget_id": "M0.58.r03",
+      "limit": 14,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Previously pending and no M0.58.r03 task history found. Existing retained immutable test validates proxy environment transformation and controlled broker denial, without the full real child relay path.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T14:22:02.442896+00:00",
+          "scope": "Observe actual restricted bwrap child relay, exact allowed private fixture response, blocked-port denial and zero blocked/fake proxy side effects, with owned cleanup.",
+          "finished_at": "2026-11-20T14:26:35.493031+00:00",
+          "outcome": "API preflight failed before any runtime observation.",
+          "evidence": "specs/evidence/rust-m0r3-proxy-boundary/setup-attempt1/setup-diagnosis.json"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T14:30:14.025178+00:00",
+          "scope": "Correct public Effect/Sandbox wiring using accepted fixture interfaces; verify allowed and denied controlled traffic with actual relay and private namespace.",
+          "finished_at": "2026-11-20T14:33:28.027532+00:00",
+          "outcome": "Pinned fixture child exit 0 with PB01–PB04 outcomes. The coordinator launcher selected exit 1 because it checked a nonexistent top-level ok field. The owned root was absent and namespace reaped.",
+          "evidence": "specs/evidence/rust-m0r3-proxy-boundary/runtime-attempt2/launch-exit.json"
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-11-20T14:33:28.027532+00:00",
+          "scope": "Reconcile exact retained successful child result, private namespace and cleanup with the launcher envelope mismatch. Preserve A2 output and use independent review.",
+          "finished_at": "2026-11-20T14:35:42.006810+00:00",
+          "outcome": "Independently reconciled successful wrapped probe, denied owned requests, sanitized env and cleanup with the original wrapper exit 1 caused by absent ok field. No repeat execution.",
+          "evidence": "specs/rust-m0r3-proxy-boundary-qualification.json"
+        }
+      ]
+    },
+    "M0.61.r02": {
+      "budget_id": "M0.61.r02",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No earlier attempt for this stable ID. Accepted claim-release and retained-claim-recovery prove correctness only; their receipts do not record repeated monotonic operation endpoints.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "in_progress",
+          "started_at": "2026-11-20T14:29:31.131634+00:00",
+          "scope": "Measure fixed local provider cancellation and managed service recovery on B01 ARM64 with fresh owned sessions, bounded repetition and offline setup checks."
+        }
+      ]
+    },
+    "M0.58.r04": {
+      "budget_id": "M0.58.r04",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No prior attempts for this stable ID. Allowed-host broker evidence does not exercise a real wrapped relay with an active upstream connection during cancellation.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "in_progress",
+          "started_at": "2026-11-20T14:34:01.972048+00:00",
+          "scope": "Exercise owned CONNECT allow/deny, exchange tunnel fixtures, cancel actual wrapped process, verify upstream EOF and all owned process/socket/listener cleanup."
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-20T14:20:51.819114+00:00"
+  "updated_at": "2026-11-20T14:37:43.079147+00:00"
 }
