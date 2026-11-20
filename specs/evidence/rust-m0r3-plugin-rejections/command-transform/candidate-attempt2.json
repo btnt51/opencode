@@ -1,0 +1,127 @@
+{
+  "task": "M0.53.r03",
+  "story": "1-038",
+  "attempt": 2,
+  "status": "partial",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "entityBindings": [
+    {
+      "id": "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/command/transform",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/32"
+      }
+    },
+    {
+      "id": "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Fcommand/CommandEditor/add",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/2493"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "CT-CONFIGURED",
+      "name": "loads a local plugin with its configured options",
+      "status": "pass"
+    },
+    {
+      "id": "CT-LATE-FAILURE",
+      "name": "retains Promise plugin groups for later registrations and ignores a disabled group's attempts",
+      "status": "pass"
+    }
+  ],
+  "confirmedAssertions": {
+    "CT-CONFIGURED": {
+      "options": {
+        "description": "Configured greeting"
+      },
+      "registeredCommand": "greet",
+      "description": "Configured greeting"
+    },
+    "CT-LATE-FAILURE": {
+      "errorContains": "command.transform",
+      "state": "failed",
+      "command": "late",
+      "commandAbsentAfterFailure": true,
+      "commandAbsentAfterRepeat": true
+    }
+  },
+  "facets": {
+    "success": "Configured real plugin registered greet with the configured description through the Promise context/editor.",
+    "rejection": "Late callback transform failure marks its plugin failed. The partial late command is absent, and a retained callback repeat cannot publish it.",
+    "effects": "Observed the configured registry addition and absence of partial addition after failed and repeated disabled-group registration."
+  },
+  "archivedResolutionPrecedence": {
+    "path": "specs/evidence/rust-m0r2-plugin-success/host-resolve/partial-checkpoint-attempt3.json",
+    "bytes": 676,
+    "sha256": "69107c7e85307b2a96faad4991fee94ff5c7e2eadb6e906e9938062241df09fb"
+  },
+  "previousCheckpoint": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/partial-checkpoint-attempt1.json",
+    "bytes": 773,
+    "sha256": "0def23b22b43a40d3277843544e595e4da75c6f61f0611af2272646166a643ac"
+  },
+  "refs": [
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/command-transform/runtime-attempt2/child.json",
+      "bytes": 237,
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/command-transform/runtime-attempt2/dispatch.json",
+      "bytes": 785,
+      "sha256": "0dfaf80eabad9e84534347bd8778bc1cc7ab5abd887499df8d8d071decd88176"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/command-transform/runtime-attempt2/launch-exit.json",
+      "bytes": 324,
+      "sha256": "35990daa128894fb5b8ca42143864f36e140c96b0c32a35112998f48fd5ec2eb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/command-transform/runtime-attempt2/launch-intent.json",
+      "bytes": 1086,
+      "sha256": "c10a4a971af87b8151089df0093db42c3aef2ac3d60bb7447e44b2aa0781da10"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/command-transform/runtime-attempt2/namespace-route-raw.json",
+      "bytes": 2791,
+      "sha256": "91bef9bd29d83a741cff4a668d54e1ab7e7ade1c662a4a86e6d501a14e836997"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/command-transform/runtime-attempt2/namespace.json",
+      "bytes": 2854,
+      "sha256": "a7010a3e067892abb46e683678ef18392504948b233f7549c31379561902a1cd"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/command-transform/runtime-attempt2/result.json",
+      "bytes": 5722,
+      "sha256": "20ce3fcd6e3994bc9749c4e87cfd3af7e09dd28af1049a6dbf641c93ea86afa0"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/runtime-binding-command-transform-attempt2.json",
+      "bytes": 4349,
+      "sha256": "756c846ace10c0ba97d9bf661776ddef40fc1bca7ef3ca41efeecc3eb82f8a8e"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/command-transform/public-cases.json",
+      "bytes": 996,
+      "sha256": "55a0f324db8f8df351d648736a3a50076e48cb82dc29ddb194bdfb568a7bac6b"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/command-transform/canonical-check-attempt2.json",
+      "bytes": 221,
+      "sha256": "3619af4eefbd8fb66c471b024577648478f509f74b7fd9b39f752257bee7d6f6"
+    }
+  ],
+  "limits": [
+    "Scope is these exact registry assertions, not command execution, registration order across plugins, generic cleanup, or user plugin corpus."
+  ],
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}

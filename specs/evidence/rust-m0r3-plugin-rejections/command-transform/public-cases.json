@@ -1,0 +1,40 @@
+{
+  "requirements": [
+    "CT01",
+    "CT02",
+    "CT03",
+    "CT04",
+    "CT05",
+    "CT06"
+  ],
+  "entities": [
+    "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/command/transform",
+    "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Fcommand/CommandEditor/add"
+  ],
+  "cases": [
+    {
+      "id": "CT-CONFIGURED",
+      "name": "loads a local plugin with its configured options"
+    },
+    {
+      "id": "CT-LATE-FAILURE",
+      "name": "retains Promise plugin groups for later registrations and ignores a disabled group's attempts"
+    }
+  ],
+  "publicObservations": {
+    "CT-CONFIGURED": {
+      "options": {
+        "description": "Configured greeting"
+      },
+      "registeredCommand": "greet",
+      "description": "Configured greeting"
+    },
+    "CT-LATE-FAILURE": {
+      "errorContains": "command.transform",
+      "state": "failed",
+      "command": "late",
+      "commandAbsentAfterFailure": true,
+      "commandAbsentAfterRepeat": true
+    }
+  }
+}
