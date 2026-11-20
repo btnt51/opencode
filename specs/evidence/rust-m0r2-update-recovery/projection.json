@@ -1,0 +1,122 @@
+{
+  "task": "M0.63.r02",
+  "story": "1-095",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "sourceTask": "M0.21",
+  "scope": "Original Linux ARM64 glibc dev curl profile; actual fixed A9.8.7/B9.8.8 local HTTPS fixture. Failure cases preserved A before replacement.",
+  "requirements": [
+    "UPGRADE01",
+    "UPGRADE02",
+    "UPGRADE03",
+    "UPGRADE04",
+    "UPGRADE05",
+    "UPGRADE06"
+  ],
+  "evidence": [
+    {
+      "path": "specs/rust-m0r1-upgrade-qualification.json",
+      "bytes": 8472,
+      "sha256": "a39bd3c2d96a6298745f8b17a34c7c04e260bdabdab2b8884197b40a4ce682aa"
+    },
+    {
+      "path": "specs/rust-m0r1-upgrade-public-oracles.json",
+      "bytes": 8454,
+      "sha256": "deddd5d2b1abab3965f4e6df47eb1c5167989d23f79184f955aae344e16747d2"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-upgrade/manifest.json",
+      "bytes": 30875,
+      "sha256": "eea0e67ee24e0ffb1cfa94e13b84c762ecdc44ecc462492bee2f2f8d5067e96a"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-upgrade/public-observations.tar.gz",
+      "bytes": 83663,
+      "sha256": "04c8a719e4703ad3711ccf1aded17314d1f2eacd1515ded4e9ce19697b4cde48"
+    }
+  ],
+  "archiveMember": {
+    "path": "m0r1-upgrade-v103-r2/public-projections/coordinator-runtime-audit.json",
+    "sha256": "9c288a0fcdf49e099e913f76dcae094bbd8e6991a936750e939de70e4d350779",
+    "bytes": 5715
+  },
+  "observed": {
+    "cases": [
+      {
+        "id": "UPGRADE-CASE1",
+        "case": "SAME",
+        "exit": 0,
+        "reaped": true,
+        "before_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+        "after_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+        "version_stdout": "opencode v9.8.7\n",
+        "HTTP_requests": 0,
+        "sentinels_unchanged": true
+      },
+      {
+        "id": "UPGRADE-CASE2",
+        "case": "LATEST",
+        "exit": 0,
+        "reaped": true,
+        "before_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+        "after_sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+        "version_stdout": "opencode v9.8.8\n",
+        "HTTP_requests": 5,
+        "sentinels_unchanged": true
+      },
+      {
+        "id": "UPGRADE-CASE3",
+        "case": "EXPLICIT",
+        "exit": 0,
+        "reaped": true,
+        "before_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+        "after_sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+        "version_stdout": "opencode v9.8.8\n",
+        "HTTP_requests": 4,
+        "sentinels_unchanged": true
+      },
+      {
+        "id": "UPGRADE-CASE4",
+        "case": "ALIAS",
+        "exit": 0,
+        "reaped": true,
+        "before_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+        "after_sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+        "version_stdout": "opencode v9.8.8\n",
+        "HTTP_requests": 4,
+        "sentinels_unchanged": true
+      },
+      {
+        "id": "UPGRADE-CASE5",
+        "case": "DOWNLOAD_FAILURE",
+        "exit": 1,
+        "reaped": true,
+        "before_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+        "after_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+        "version_stdout": "opencode v9.8.7\n",
+        "HTTP_requests": 2,
+        "sentinels_unchanged": true
+      },
+      {
+        "id": "UPGRADE-CASE6",
+        "case": "INSTALL_FAILURE",
+        "exit": 1,
+        "reaped": true,
+        "before_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+        "after_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+        "version_stdout": "opencode v9.8.7\n",
+        "HTTP_requests": 4,
+        "sentinels_unchanged": true
+      }
+    ],
+    "successesReplacingAWithB": 3,
+    "failuresPreservingA": 2,
+    "sameVersionSkip": 1,
+    "sourceAccepted": true,
+    "versions": [
+      "9.8.7",
+      "9.8.8"
+    ]
+  },
+  "newOriginalExecutions": 0
+}

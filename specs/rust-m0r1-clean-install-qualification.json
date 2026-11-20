@@ -1,0 +1,75 @@
+{
+  "task": "M0.63.r01",
+  "story": "1-064",
+  "status": "accepted",
+  "attempt": 6,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.36.r02",
+    "M0.36.r03",
+    "M0.36.r04"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r1-clean-install/projection.json",
+      "sha256": "ed26230b2ed3b80ff2cc699c37d58475d0d48125c830b739f5b78f678b2a6ca1",
+      "bytes": 11433
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-clean-install/canonical-check-attempt6.json",
+      "sha256": "f881786826c84f8169d649adbf0a6fff6589ca42cced1943b1a780f1ab536849",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "B01": {
+      "runtimeAttempt": 4,
+      "binaryAndShim": true,
+      "authenticatedInfo200": true,
+      "naturalEOFExit": true,
+      "listenerRefused": true
+    },
+    "B04": {
+      "runtimeAttempt": 6,
+      "alpine": "3.23.8",
+      "musl": "1.2.5",
+      "binaryAndShim": true,
+      "authenticatedInfo200": true,
+      "naturalEOFExit": true,
+      "listenerRefused": true,
+      "mountsReleased": true
+    },
+    "N01": {
+      "runtimeAttempt": 6,
+      "binaryAndShim": true,
+      "authenticatedInfo200": true,
+      "naturalEOFExit": true,
+      "listenerRefused": true
+    },
+    "D06": {
+      "runtimeAttempt": 6,
+      "freshOwnedAppImageExtraction": true,
+      "packagedWindowObserved": true,
+      "authenticatedBackend200": true,
+      "bundledCLIMatches": true,
+      "naturalDesktopExit": true,
+      "backendAndDisplayCleanup": true
+    },
+    "allFourOwnedRootsAbsent": true
+  },
+  "newOriginalExecutions": 3,
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "IN01",
+      "IN02",
+      "IN03",
+      "IN04",
+      "IN05"
+    ],
+    "verifiedBindings": 29
+  },
+  "scope": "OpenCode 2.0.16 four exact Linux ARM64 release tuples. CLI binaries installed offline via pinned script; Desktop AppImage freshly extracted under private display. No installed user state touched.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

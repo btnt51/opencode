@@ -1,0 +1,91 @@
+{
+  "task": "M0.63.r03",
+  "story": "1-096",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "sourceTask": "M0.22",
+  "scope": "Original Linux ARM64 glibc dev A9.8.7 curl profile; actual owned service stop, keep-data and keep-config, public Session export exact after restart.",
+  "requirements": [
+    "UNINSTALL01",
+    "UNINSTALL02",
+    "UNINSTALL03",
+    "UNINSTALL04",
+    "UNINSTALL05",
+    "UNINSTALL06"
+  ],
+  "evidence": [
+    {
+      "path": "specs/rust-m0r1-uninstall-qualification.json",
+      "bytes": 14001,
+      "sha256": "742a46f3bd9c4f8ce10114980df41bf0f5ae60a2da125872f3e51112dfe6085a"
+    },
+    {
+      "path": "specs/rust-m0r1-uninstall-public-oracles.json",
+      "bytes": 8944,
+      "sha256": "71402b3e9b6250d81702ac01bce16ecc467e3762c1ae421ad6ba544bee2f1d3a"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-uninstall/manifest.json",
+      "bytes": 27759,
+      "sha256": "3702db90df036445cb22a819f512b71edfe23326bfaf65816186352daccd8edc"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-uninstall/public-observations.tar.gz",
+      "bytes": 221819,
+      "sha256": "59e0748ba732a25d60c1d910162c6d8637a17e08cbbe9cc28491b400078b2923"
+    }
+  ],
+  "archiveMember": {
+    "path": "m0r1-uninstall-v103-r2/public-projections/coordinator-capture-audit.json",
+    "sha256": "1fd68f57324970c1fa22e7180db4391665a75e3258da13652a3bda0c83d5f887",
+    "bytes": 2654
+  },
+  "observed": {
+    "calls": 8,
+    "caseExits": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "keepCase": {
+      "id": "UNINSTALL-C04",
+      "argv_tail": [
+        "uninstall",
+        "--force",
+        "--keep-data",
+        "--keep-config"
+      ],
+      "profile": "main",
+      "exit": 0,
+      "seconds": 0.602,
+      "public_oracle": "specs/rust-m0r1-uninstall-public-oracles.json#/cases/3"
+    },
+    "keepConfigAndData": true,
+    "retainedSessionExportExact": true,
+    "curlBinaryRetained": true,
+    "servicePidAndListener": [
+      {
+        "case": 4,
+        "pid": 1140658,
+        "listenerClosedAfterSeconds": 1.4077020129770972,
+        "firstNonrunningSecondsFromExit": -0.059458055009599775
+      },
+      {
+        "case": 5,
+        "pid": 1140810,
+        "listenerClosedAfterSeconds": 1.4069503900245763,
+        "firstNonrunningSecondsFromExit": 0.001988282019738108
+      }
+    ],
+    "ownedRootAbsent": true,
+    "helperCleanup": true,
+    "sourceAccepted": true,
+    "version": "9.8.7"
+  },
+  "newOriginalExecutions": 0
+}

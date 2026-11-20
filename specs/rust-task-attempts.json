@@ -11710,9 +11710,9 @@
       "budget_id": "M0.63.r01",
       "limit": 14,
       "attempts_used": 6,
-      "active_attempt": 6,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Previously pending; no M0.63.r01 attempt or complete four-tuple clean-install receipt found. Existing qualification launches preexisting build/extraction trees.",
       "attempts": [
         {
@@ -11762,9 +11762,12 @@
         },
         {
           "number": 6,
-          "status": "in_progress",
+          "status": "accepted",
           "started_at": "2026-11-20T14:37:43.079147+00:00",
-          "scope": "After second analyst root check, reuse B01 A4, validate a single explicit workdir through B04 launch, and complete B04/N01/D06 startup and cleanup."
+          "scope": "After second analyst root check, reuse B01 A4, validate a single explicit workdir through B04 launch, and complete B04/N01/D06 startup and cleanup.",
+          "finished_at": "2026-11-20T14:47:50.017485+00:00",
+          "outcome": "Independent review rechecked 29 evidence bindings, all four exact installed identities, startup, version and cleanup; canonical 35/35. Four scopes retained, three new Original executions in attempt 6.",
+          "evidence": "specs/rust-m0r1-clean-install-qualification.json"
         }
       ]
     },
@@ -11772,9 +11775,9 @@
       "budget_id": "M0.61.r03",
       "limit": 14,
       "attempts_used": 4,
-      "active_attempt": 4,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Previously pending; no matching M0.61.r03 cycle found. Accepted workload reports exact latency/throughput only and no application-tree resource counters.",
       "attempts": [
         {
@@ -11806,9 +11809,12 @@
         },
         {
           "number": 4,
-          "status": "in_progress",
+          "status": "accepted",
           "started_at": "2026-11-20T14:37:30.104891+00:00",
-          "scope": "Independently project exact backend CPU and sampled RSS from the immutable A3 original workload, with 13/15 process-tree bracket cohorts and limitations retained."
+          "scope": "Independently project exact backend CPU and sampled RSS from the immutable A3 original workload, with 13/15 process-tree bracket cohorts and limitations retained.",
+          "finished_at": "2026-11-20T14:44:02.406373+00:00",
+          "outcome": "Independent review recalculated all 15 backend CPU windows, RSS, statistics and two incomplete process-tree cohorts from 767 raw samples; nested workload successful and cleanup exact. Retained earlier original execution only.",
+          "evidence": "specs/rust-m0r3-session-resources-qualification.json"
         }
       ]
     },
@@ -11873,37 +11879,121 @@
     "M0.61.r02": {
       "budget_id": "M0.61.r02",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
+      "attempts_used": 3,
+      "active_attempt": 3,
       "state": "in_progress",
       "accepted": false,
       "history_basis": "No earlier attempt for this stable ID. Accepted claim-release and retained-claim-recovery prove correctness only; their receipts do not record repeated monotonic operation endpoints.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-20T14:29:31.131634+00:00",
-          "scope": "Measure fixed local provider cancellation and managed service recovery on B01 ARM64 with fresh owned sessions, bounded repetition and offline setup checks."
+          "scope": "Measure fixed local provider cancellation and managed service recovery on B01 ARM64 with fresh owned sessions, bounded repetition and offline setup checks.",
+          "finished_at": "2026-11-20T14:41:17.510827+00:00",
+          "outcome": "The isolated launcher precreates standard owned directories. Runner rejects nonempty root before executing any application; raw child recorded the fixed acceptance failure and no result payload. Root and process cleaned.",
+          "evidence": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt1/child.json"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T14:41:17.510827+00:00",
+          "scope": "Accept public launcher owned directory skeleton, create a separate fresh child profile area and run exact B01 cancellation/recovery measurement.",
+          "finished_at": "2026-11-20T14:45:58.763275+00:00",
+          "outcome": "Owned managed service reached authenticated readiness. The first cancellation warmup failed before provider activity; issued Session creation/prompt payload did not match the public input contract. Cleanup completed.",
+          "evidence": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt2/result.json"
+        },
+        {
+          "number": 3,
+          "status": "in_progress",
+          "started_at": "2026-11-20T14:48:43.886963+00:00",
+          "scope": "After analyst recheck use pinned public Location activation and exact create/prompt bodies, authenticate, preserve fixed provider timing and recovery checks."
         }
       ]
     },
     "M0.58.r04": {
       "budget_id": "M0.58.r04",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
+      "attempts_used": 2,
+      "active_attempt": 2,
       "state": "in_progress",
       "accepted": false,
       "history_basis": "No prior attempts for this stable ID. Allowed-host broker evidence does not exercise a real wrapped relay with an active upstream connection during cancellation.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-20T14:34:01.972048+00:00",
-          "scope": "Exercise owned CONNECT allow/deny, exchange tunnel fixtures, cancel actual wrapped process, verify upstream EOF and all owned process/socket/listener cleanup."
+          "scope": "Exercise owned CONNECT allow/deny, exchange tunnel fixtures, cancel actual wrapped process, verify upstream EOF and all owned process/socket/listener cleanup.",
+          "finished_at": "2026-11-20T14:52:01.206313+00:00",
+          "outcome": "Actual tunnel completed all runner gates. Independent CA03 review found process absence only checked descendant enumeration; a reparented owned child would evade the observation. No surviving process was observed.",
+          "evidence": "specs/evidence/rust-m0r4-relay-cancel/projection-attempt1.json"
+        },
+        {
+          "number": 2,
+          "status": "in_progress",
+          "started_at": "2026-11-20T14:52:01.206313+00:00",
+          "scope": "Verify every captured probe PID/starttime directly via owned procfs identity after cancellation, independent of current ancestry; repeat bounded private observation."
+        }
+      ]
+    },
+    "M0.63.r02": {
+      "budget_id": "M0.63.r02",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "No earlier attempt for this stable ID. Original M0.21 accepted six exact controlled Linux ARM64 lifecycle cases.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-11-20T14:48:00.135565+00:00",
+          "scope": "Reconcile fixed original update success and failure recovery cases with immutable published qualification, manifest and archive, without new Original execution.",
+          "finished_at": "2026-11-20T14:50:51.096037+00:00",
+          "outcome": "Independent review verified pinned previously accepted original runtime evidence for six distinct update cases and exact binary/banner/preservation records.",
+          "evidence": "specs/rust-m0r2-update-recovery-qualification.json"
+        }
+      ]
+    },
+    "M0.63.r03": {
+      "budget_id": "M0.63.r03",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "No earlier attempt for this stable ID. Original M0.22 accepted eight exact Linux ARM64 uninstall cases including actual service stop and retained Session export.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-11-20T14:48:00.291601+00:00",
+          "scope": "Reconcile original stop/uninstall/config and Session-data retention in the curl installation profile using immutable evidence.",
+          "finished_at": "2026-11-20T14:50:51.258286+00:00",
+          "outcome": "Independent review verified the pinned previous eight runtime outcomes, owned process/listener teardown and exact retained Session export, including curl binary retention.",
+          "evidence": "specs/rust-m0r3-uninstall-preservation-qualification.json"
+        }
+      ]
+    },
+    "M0.63.r04": {
+      "budget_id": "M0.63.r04",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No earlier reserved attempt for this stable ID. Subtasks establish exact A/B install/update and failure preservation; no retained successful B-to-A rollback with durable state.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "in_progress",
+          "started_at": "2026-11-20T14:51:10.841503+00:00",
+          "scope": "Owned Linux ARM64 glibc dev profile only. Install newer B, create durable Session, stop it, apply pinned local installer with older A as explicit rollback, restart, compare exact body and binary identity, teardown."
         }
       ]
     }
   },
-  "updated_at": "2026-11-20T14:37:43.079147+00:00"
+  "updated_at": "2026-11-20T14:52:01.206313+00:00"
 }
