@@ -1,0 +1,149 @@
+{
+  "task": "M0.60.r02",
+  "story": "1-121",
+  "attempt": 3,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence": [
+    {
+      "path": "rust/e2e/tests/notification/failure.ts",
+      "bytes": 7782,
+      "sha256": "feb9f837091f7bf1813894ba901ce84c19b973ed888f411f118c38a050098abb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-notification-failure/runtime-attempt3/launcher.py.gz",
+      "bytes": 1618,
+      "sha256": "01afb9b23780833bf003da55ba2258f6ea1bffdf52e90fe0929046693d77b1c4"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-notification-failure/runtime-attempt3/child.json",
+      "bytes": 2880,
+      "sha256": "40c0f0a8fd0fc536501429fb53e4eda113e277889f36688e826c6fbbc314db2b"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-notification-failure/runtime-attempt3/launch-exit.json",
+      "bytes": 69,
+      "sha256": "d1c27a3ae830d08100e8d401a3559a2f3361d4c93e92aa592144ea4e82b0ec02"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-notification-failure/runtime-attempt3/namespace.json",
+      "bytes": 2754,
+      "sha256": "da402d7a50e1c558d91c747faf13e24aaae7c5000bf1604734e1d49b0cabc35b"
+    }
+  ],
+  "observed": {
+    "requirementIds": [
+      "NF01",
+      "NF02",
+      "NF03",
+      "NF04"
+    ],
+    "status": "passed",
+    "stages": [
+      {
+        "caseId": "NF01.http_401",
+        "status": "expected_failure",
+        "reason": "HTTP 401",
+        "receiverCount": 1,
+        "statuses": [
+          401
+        ],
+        "elapsedMs": 63,
+        "redaction": {
+          "token": true,
+          "chatId": true,
+          "description": true
+        },
+        "listenerRefused": true
+      },
+      {
+        "caseId": "NF01.telegram_rejected",
+        "status": "expected_failure",
+        "reason": "Telegram rejected request",
+        "receiverCount": 1,
+        "statuses": [
+          200
+        ],
+        "elapsedMs": 9,
+        "redaction": {
+          "token": true,
+          "chatId": true,
+          "description": true
+        },
+        "listenerRefused": true
+      },
+      {
+        "caseId": "NF02.malformed_body",
+        "status": "expected_failure",
+        "reason": "transport failure",
+        "receiverCount": 1,
+        "statuses": [
+          200
+        ],
+        "elapsedMs": 9,
+        "redaction": {
+          "token": true,
+          "chatId": true,
+          "description": true
+        },
+        "listenerRefused": true
+      },
+      {
+        "caseId": "NF04.retry_then_success",
+        "status": "success",
+        "receiverCount": 2,
+        "statuses": [
+          429,
+          200
+        ],
+        "elapsedMs": 1018,
+        "listenerRefused": true
+      },
+      {
+        "caseId": "NF03.repeated_429",
+        "status": "expected_failure",
+        "reason": "HTTP 429",
+        "receiverCount": 2,
+        "statuses": [
+          429,
+          429
+        ],
+        "elapsedMs": 1020,
+        "redaction": {
+          "token": true,
+          "chatId": true,
+          "description": true
+        },
+        "listenerRefused": true
+      },
+      {
+        "caseId": "NF04.timeout",
+        "status": "expected_failure",
+        "reason": "timeout",
+        "receiverCount": 1,
+        "statuses": [
+          200
+        ],
+        "elapsedMs": 10009,
+        "redaction": {
+          "token": true,
+          "chatId": true,
+          "description": true
+        },
+        "cancelObserved": false,
+        "listenerRefused": true
+      }
+    ],
+    "gates": {
+      "localReceiverOnly": true,
+      "serializedFailureRedaction": true,
+      "ownedHangFixtureFinalized": true
+    }
+  },
+  "scope": "Pinned Telegram destination provider via public supplied HTTP client and real owned local HTTP receivers. No external credentials or service.",
+  "rootAbsent": true,
+  "namespaceReaped": true,
+  "newOriginalExecutions": 1,
+  "limits": [
+    "The pre-shutdown receiver stream cancellation hook is recorded as observed. The timeout and literal listener refusal do not establish transport-level stream cancellation."
+  ]
+}

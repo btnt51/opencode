@@ -12062,34 +12062,64 @@
     "M0.60.r02": {
       "budget_id": "M0.60.r02",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No prior attempt for this stable ID. Pinned tests prove HTTP and API errors only. Controlled real local responses are required for retry and timeout.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-20T15:12:42.162803+00:00",
-          "scope": "Exact HTTP401/JSON-rejection/malformed/429 retries/timeout with a real local receiver via the public supplied HttpClient seam."
+          "scope": "Exact HTTP401/JSON-rejection/malformed/429 retries/timeout with a real local receiver via the public supplied HttpClient seam.",
+          "finished_at": "2026-11-20T15:15:37.221437+00:00",
+          "outcome": "Five controlled failure/retry cases passed. The hanging response case did not satisfy its fixture assertion and did not retain detailed stage evidence. Outer namespace/root cleanup passed.",
+          "evidence": "specs/evidence/rust-m0r2-notification-failure/runtime-attempt1/child.json"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T15:15:37.221437+00:00",
+          "scope": "Record exact r02 timeout value/reason/count, separate application timeout from receiver hook and verify actual owned listener stop/refusal.",
+          "finished_at": "2026-11-20T15:18:40.336671+00:00",
+          "outcome": "Six primary public cases captured including timeout in 10011ms with one receiver request, redacted error and literal listener refusal. A fixture ReadableStream.cancel callback was not observed before shutdown, and the runner incorrectly required that callback in this scope.",
+          "evidence": "specs/evidence/rust-m0r2-notification-failure/runtime-attempt2/child.json"
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-11-20T15:18:40.336671+00:00",
+          "scope": "Analyst rechecked exact r02 contract; preserve actual pre-stop hook observation as separate limitation and repeat all six cases after correcting the timeout gate.",
+          "finished_at": "2026-11-20T15:21:21.454055+00:00",
+          "outcome": "Independent review verified exact public failures, one retry, terminal second429, 10-second bounded timeout, redaction and six real listener refusals. Stream cancel hook remained unobserved.",
+          "evidence": "specs/rust-m0r2-notification-failure-qualification.json"
         }
       ]
     },
     "M0.60.r03": {
       "budget_id": "M0.60.r03",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
+      "attempts_used": 2,
+      "active_attempt": 2,
       "state": "in_progress",
       "accepted": false,
       "history_basis": "No prior attempt for this stable ID. Pinned selector tests cover precedence and bypass. Real local proxy routing/failure-no-fallback remains unobserved.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-20T15:12:42.311365+00:00",
-          "scope": "Measure exact direct/explicit/environment/bypass destination routing using real local controlled proxies with no forwarding."
+          "scope": "Measure exact direct/explicit/environment/bypass destination routing using real local controlled proxies with no forwarding.",
+          "finished_at": "2026-11-20T15:21:21.734898+00:00",
+          "outcome": "Standalone Bun process exited before first sanitized case. Script used unresolved static dependency imports from outside pinned package root. Namespace and owned root cleaned.",
+          "evidence": "specs/evidence/rust-m0r3-notification-proxy/runtime-attempt1/child.json"
+        },
+        {
+          "number": 2,
+          "status": "in_progress",
+          "started_at": "2026-11-20T15:21:21.734898+00:00",
+          "scope": "Resolve public module namespaces relative to pinned package CWD, then rerun exact direct and owned non-forwarding proxy selection."
         }
       ]
     },
@@ -12097,19 +12127,62 @@
       "budget_id": "M0.61.r04",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No prior attempt for this stable ID. All three measure tasks now accepted with exact raw sampled observations and scope receipts.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "accepted",
           "started_at": "2026-11-20T15:12:42.459212+00:00",
-          "scope": "Freeze reproducible exact method/host/inputs/repeats/warmup and variance per performance metric, preserving measurement limitations. No new Original execution."
+          "scope": "Freeze reproducible exact method/host/inputs/repeats/warmup and variance per performance metric, preserving measurement limitations. No new Original execution.",
+          "finished_at": "2026-11-20T15:16:13.509231+00:00",
+          "outcome": "Independent review verified six immutable bindings, every metric's exact source fields and 23 statistical summaries. Required canonical check passed 35/35.",
+          "evidence": "specs/rust-m0r4-performance-method-qualification.json"
+        }
+      ]
+    },
+    "M0.62.r01": {
+      "budget_id": "M0.62.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "No earlier attempt for this stable ID. M0.61 exact observations and methodology now independently accepted. User delegated routine qualification decisions.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-11-20T15:16:13.658167+00:00",
+          "scope": "Predeclare reproducible per-metric numeric same-host gates from observed Original statistic limits, rounded out only to recorded measurement resolution. No runtime, future Rust comparison remains independent.",
+          "finished_at": "2026-11-20T15:18:24.271920+00:00",
+          "outcome": "Independent review recomputed all 23 threshold statistics, sample counts, units, comparisons and outward roundings. Canonical 35/35.",
+          "evidence": "specs/rust-m0r1-performance-gates-qualification.json"
+        }
+      ]
+    },
+    "M0.62.r02": {
+      "budget_id": "M0.62.r02",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "No prior attempt for this stable ID. Accepted exact Original measured series match the predeclared environment and repeat counts.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-11-20T15:18:24.422314+00:00",
+          "scope": "Compare all 23 frozen gates against reproducible accepted Original values, validate rejected invalid sample shapes and no false Rust parity.",
+          "finished_at": "2026-11-20T15:20:14.234357+00:00",
+          "outcome": "Independent review recomputed all 23 Original metric comparisons and five negative controls, with canonical 35/35.",
+          "evidence": "specs/rust-m0r2-performance-gate-reconciliation-qualification.json"
         }
       ]
     }
   },
-  "updated_at": "2026-11-20T15:12:42.459212+00:00"
+  "updated_at": "2026-11-20T15:21:21.734898+00:00"
 }

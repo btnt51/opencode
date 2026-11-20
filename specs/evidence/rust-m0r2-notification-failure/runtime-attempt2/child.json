@@ -1,0 +1,115 @@
+{
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "bunSHA256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1",
+  "runnerSHA256": "2e74e9fa740115ad9b2ce74f7a2616fdfd72dca7255cede53b50abd8f46d05f2",
+  "exitCode": 1,
+  "stdoutSHA256": "b6f6aabf3b8fdb5f126949ae7f19d70be330455fae71c096f9223282be4ea7f8",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observation": {
+    "requirementIds": [
+      "NF01",
+      "NF02",
+      "NF03",
+      "NF04"
+    ],
+    "status": "failed",
+    "stages": [
+      {
+        "caseId": "NF01.http_401",
+        "status": "expected_failure",
+        "reason": "HTTP 401",
+        "receiverCount": 1,
+        "statuses": [
+          401
+        ],
+        "elapsedMs": 55,
+        "redaction": {
+          "token": true,
+          "chatId": true,
+          "description": true
+        },
+        "listenerRefused": true
+      },
+      {
+        "caseId": "NF01.telegram_rejected",
+        "status": "expected_failure",
+        "reason": "Telegram rejected request",
+        "receiverCount": 1,
+        "statuses": [
+          200
+        ],
+        "elapsedMs": 14,
+        "redaction": {
+          "token": true,
+          "chatId": true,
+          "description": true
+        },
+        "listenerRefused": true
+      },
+      {
+        "caseId": "NF02.malformed_body",
+        "status": "expected_failure",
+        "reason": "transport failure",
+        "receiverCount": 1,
+        "statuses": [
+          200
+        ],
+        "elapsedMs": 9,
+        "redaction": {
+          "token": true,
+          "chatId": true,
+          "description": true
+        },
+        "listenerRefused": true
+      },
+      {
+        "caseId": "NF04.retry_then_success",
+        "status": "success",
+        "receiverCount": 2,
+        "statuses": [
+          429,
+          200
+        ],
+        "elapsedMs": 1013,
+        "listenerRefused": true
+      },
+      {
+        "caseId": "NF03.repeated_429",
+        "status": "expected_failure",
+        "reason": "HTTP 429",
+        "receiverCount": 2,
+        "statuses": [
+          429,
+          429
+        ],
+        "elapsedMs": 1014,
+        "redaction": {
+          "token": true,
+          "chatId": true,
+          "description": true
+        },
+        "listenerRefused": true
+      },
+      {
+        "caseId": "NF04.timeout",
+        "status": "expected_failure",
+        "reason": "timeout",
+        "receiverCount": 1,
+        "statuses": [
+          200
+        ],
+        "elapsedMs": 10011,
+        "redaction": {
+          "token": true,
+          "chatId": true,
+          "description": true
+        },
+        "cancelObserved": false,
+        "listenerRefused": true
+      }
+    ],
+    "gates": {
+      "localReceiverOnly": true
+    }
+  }
+}

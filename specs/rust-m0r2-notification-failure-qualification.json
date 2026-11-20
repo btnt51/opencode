@@ -1,0 +1,49 @@
+{
+  "task": "M0.60.r02",
+  "story": "1-121",
+  "status": "accepted",
+  "attempt": 3,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.60.r01"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r2-notification-failure/projection.json",
+      "sha256": "cda7bbe7adabb98c296b6238e1ed4516b3ff7b5e5f78288aea6ed3038663e1f2",
+      "bytes": 4046
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-notification-failure/canonical-check-attempt3.json",
+      "sha256": "8922dbb335048270bd86aec9b42f70414e0f58cb773db15f23c95797cdedea87",
+      "bytes": 221
+    }
+  ],
+  "observed": {
+    "cases": 6,
+    "http401Reason": "HTTP 401",
+    "botApiRejectReason": "Telegram rejected request",
+    "malformedBodyReason": "transport failure",
+    "retryThenSuccess": 2,
+    "repeated429Requests": 2,
+    "timeoutMilliseconds": 10009,
+    "timeoutRequests": 1,
+    "listenerRefusals": 6,
+    "preStopCancelHookObserved": false,
+    "sensitiveMarkersAbsent": true
+  },
+  "newOriginalExecutions": 1,
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "NF01",
+      "NF02",
+      "NF03",
+      "NF04"
+    ],
+    "verifiedBindings": 5
+  },
+  "scope": "Pinned Original delivery provider through actual private HTTP, finite controlled retry/failure/timeout cases.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

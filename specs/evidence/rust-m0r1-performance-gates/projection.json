@@ -1,0 +1,350 @@
+{
+  "task": "M0.62.r01",
+  "story": "1-118",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r4-performance-method/projection.json",
+      "bytes": 21993,
+      "sha256": "2418572626fafb9b5e35e6e29e1f50fda29b02eec30448d99dcac9f854d5e649"
+    },
+    {
+      "path": "specs/rust-m0r4-performance-method-qualification.json",
+      "bytes": 1348,
+      "sha256": "07ecd8cd963075b95326712f3f86323793542b44ebf6f36e6b4d90819c564160"
+    }
+  ],
+  "profile": {
+    "tuple": "B01",
+    "version": "2.0.16",
+    "host": {
+      "kernel": "6.18.50+rpt-rpi-v8",
+      "system": "Linux-6.18.50+rpt-rpi-v8-aarch64-with-glibc2.41",
+      "machine": "aarch64",
+      "logical_cpus": 4,
+      "cpu_model": {
+        "cpu0_midr_el1": "0x00000000410fd083"
+      },
+      "device_tree_model": "Raspberry Pi 4 Model B Rev 1.5",
+      "memory_total": "8007396 kB",
+      "conditions": "single-run local qualification; no external provider"
+    },
+    "method": {
+      "fixed": {
+        "workload": "M061_FIXED_INPUT",
+        "expectedText": "STREAM_FIRST STREAM_LAST",
+        "serial": {
+          "warmups": 2,
+          "samples": 10
+        },
+        "fourSession": {
+          "warmups": 1,
+          "samples": 5,
+          "sessionsPerBatch": 4
+        },
+        "providerRequests": 36
+      },
+      "recovery": {
+        "workload": "M061_CANCEL_RECOVERY",
+        "expectedText": "STREAM_FIRST STREAM_LAST",
+        "cancellation": {
+          "warmups": 2,
+          "samples": 10
+        },
+        "recovery": {
+          "warmups": 1,
+          "samples": 5
+        },
+        "providerRequests": 24,
+        "mode": "owned managed service, fixed pre-header fixture hold, SIGKILL/reap and same profile restart for recovery"
+      },
+      "resources": {
+        "serialWindows": 10,
+        "fourSessionWindows": 5,
+        "rawSamples": 767,
+        "nominalIntervalSeconds": 0.02,
+        "observedGapMilliseconds": {
+          "min": 21,
+          "max": 53
+        },
+        "units": {
+          "page_size_bytes": 4096,
+          "clock_ticks_per_second": 100
+        },
+        "scope": "exact backend bracket CPU and sampled backend/tree RSS",
+        "treeCpuWindows": {
+          "matchingCohorts": 13,
+          "incomplete": 2
+        }
+      }
+    }
+  },
+  "decisionBasis": "Documented routine decision under user delegation; exact measured Original statistical limits with outward rounding only. No separate target regression allowance was specified.",
+  "comparisonRule": "Run the identical controlled workload for each cohort and require all named measured sample counts. Exclude the frozen warmups. Sort finite nonnegative eligible samples and use rank ceil(q*n) with 1-based indexing. Smaller-is-better gates enforce measured p95 <= rounded Original p95. Throughput enforces measured p05 >= rounded Original p05. A timing or scope mismatch is ineligible for this comparison.",
+  "gates": [
+    {
+      "metric": "serial.prompt_admission_latency_seconds",
+      "unit": "seconds",
+      "sampleCount": 10,
+      "statistic": "p95-nearest-rank",
+      "rank": 10,
+      "comparison": "<=",
+      "baselineStatistic": 0.05344359198352322,
+      "threshold": 0.054,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "four_session.per_session_prompt_admission_latency_seconds",
+      "unit": "seconds",
+      "sampleCount": 20,
+      "statistic": "p95-nearest-rank",
+      "rank": 19,
+      "comparison": "<=",
+      "baselineStatistic": 0.43817185700754635,
+      "threshold": 0.439,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "serial.admission_to_first_delta_seconds",
+      "unit": "seconds",
+      "sampleCount": 10,
+      "statistic": "p95-nearest-rank",
+      "rank": 10,
+      "comparison": "<=",
+      "baselineStatistic": 0.33684849899145775,
+      "threshold": 0.337,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "four_session.per_session_admission_to_first_delta_seconds",
+      "unit": "seconds",
+      "sampleCount": 20,
+      "statistic": "p95-nearest-rank",
+      "rank": 19,
+      "comparison": "<=",
+      "baselineStatistic": 0.8934417639975436,
+      "threshold": 0.894,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "serial.admission_to_idle_seconds",
+      "unit": "seconds",
+      "sampleCount": 10,
+      "statistic": "p95-nearest-rank",
+      "rank": 10,
+      "comparison": "<=",
+      "baselineStatistic": 0.33315682399552315,
+      "threshold": 0.334,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "four_session.per_session_admission_to_idle_seconds",
+      "unit": "seconds",
+      "sampleCount": 20,
+      "statistic": "p95-nearest-rank",
+      "rank": 19,
+      "comparison": "<=",
+      "baselineStatistic": 0.83934334301739,
+      "threshold": 0.84,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "serial.provider_first_write_to_first_delta_seconds",
+      "unit": "seconds",
+      "sampleCount": 10,
+      "statistic": "p95-nearest-rank",
+      "rank": 10,
+      "comparison": "<=",
+      "baselineStatistic": 0.12352653298876248,
+      "threshold": 0.124,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "four_session.per_session_provider_first_write_to_first_delta_seconds",
+      "unit": "seconds",
+      "sampleCount": 20,
+      "statistic": "p95-nearest-rank",
+      "rank": 19,
+      "comparison": "<=",
+      "baselineStatistic": 0.6011916869902052,
+      "threshold": 0.602,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "four_session.elapsed_seconds",
+      "unit": "seconds",
+      "sampleCount": 5,
+      "statistic": "p95-nearest-rank",
+      "rank": 5,
+      "comparison": "<=",
+      "baselineStatistic": 0.9019179180031642,
+      "threshold": 0.902,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "four_session.throughput_sessions_per_second",
+      "unit": "sessions/second",
+      "sampleCount": 5,
+      "statistic": "p05-nearest-rank",
+      "rank": 1,
+      "comparison": ">=",
+      "baselineStatistic": 4.43499338482592,
+      "threshold": 4.43,
+      "roundingResolution": 0.01
+    },
+    {
+      "metric": "cancel_interrupt_seconds",
+      "unit": "seconds",
+      "sampleCount": 10,
+      "statistic": "p95-nearest-rank",
+      "rank": 10,
+      "comparison": "<=",
+      "baselineStatistic": 0.05682803099625744,
+      "threshold": 0.057,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "cancel_idle_seconds",
+      "unit": "seconds",
+      "sampleCount": 10,
+      "statistic": "p95-nearest-rank",
+      "rank": 10,
+      "comparison": "<=",
+      "baselineStatistic": 0.06772585600265302,
+      "threshold": 0.068,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "recovery_restart_seconds",
+      "unit": "seconds",
+      "sampleCount": 5,
+      "statistic": "p95-nearest-rank",
+      "rank": 5,
+      "comparison": "<=",
+      "baselineStatistic": 2.944102417997783,
+      "threshold": 2.945,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "recovery_request_seconds",
+      "unit": "seconds",
+      "sampleCount": 5,
+      "statistic": "p95-nearest-rank",
+      "rank": 5,
+      "comparison": "<=",
+      "baselineStatistic": 4.085585849999916,
+      "threshold": 4.086,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "recovery_idle_seconds",
+      "unit": "seconds",
+      "sampleCount": 5,
+      "statistic": "p95-nearest-rank",
+      "rank": 5,
+      "comparison": "<=",
+      "baselineStatistic": 4.334641145018395,
+      "threshold": 4.335,
+      "roundingResolution": 0.001
+    },
+    {
+      "metric": "serial.backendCpuSeconds",
+      "unit": "seconds",
+      "sampleCount": 10,
+      "statistic": "p95-nearest-rank",
+      "rank": 10,
+      "comparison": "<=",
+      "baselineStatistic": 1.0,
+      "threshold": 1.0,
+      "roundingResolution": 0.01
+    },
+    {
+      "metric": "serial.backendSampledPeakRssBytes",
+      "unit": "bytes",
+      "sampleCount": 10,
+      "statistic": "p95-nearest-rank",
+      "rank": 10,
+      "comparison": "<=",
+      "baselineStatistic": 323756032,
+      "threshold": 323756032,
+      "roundingResolution": 4096.0
+    },
+    {
+      "metric": "serial.processTreeSampledPeakRssBytes",
+      "unit": "bytes",
+      "sampleCount": 10,
+      "statistic": "p95-nearest-rank",
+      "rank": 10,
+      "comparison": "<=",
+      "baselineStatistic": 323756032,
+      "threshold": 323756032,
+      "roundingResolution": 4096.0
+    },
+    {
+      "metric": "batch.backendCpuSeconds",
+      "unit": "seconds",
+      "sampleCount": 5,
+      "statistic": "p95-nearest-rank",
+      "rank": 5,
+      "comparison": "<=",
+      "baselineStatistic": 1.87,
+      "threshold": 1.87,
+      "roundingResolution": 0.01
+    },
+    {
+      "metric": "batch.backendSampledPeakRssBytes",
+      "unit": "bytes",
+      "sampleCount": 5,
+      "statistic": "p95-nearest-rank",
+      "rank": 5,
+      "comparison": "<=",
+      "baselineStatistic": 366272512,
+      "threshold": 366272512,
+      "roundingResolution": 4096.0
+    },
+    {
+      "metric": "batch.processTreeSampledPeakRssBytes",
+      "unit": "bytes",
+      "sampleCount": 5,
+      "statistic": "p95-nearest-rank",
+      "rank": 5,
+      "comparison": "<=",
+      "baselineStatistic": 366272512,
+      "threshold": 366272512,
+      "roundingResolution": 4096.0
+    },
+    {
+      "metric": "fullRun.backendSampledPeakRssBytes",
+      "unit": "bytes",
+      "sampleCount": 1,
+      "statistic": "p95-nearest-rank",
+      "rank": 1,
+      "comparison": "<=",
+      "baselineStatistic": 366907392,
+      "threshold": 366907392,
+      "roundingResolution": 4096.0
+    },
+    {
+      "metric": "fullRun.processTreeSampledPeakRssBytes",
+      "unit": "bytes",
+      "sampleCount": 1,
+      "statistic": "p95-nearest-rank",
+      "rank": 1,
+      "comparison": "<=",
+      "baselineStatistic": 366907392,
+      "threshold": 366907392,
+      "roundingResolution": 4096.0
+    }
+  ],
+  "limitations": [
+    "Single Linux ARM64 Raspberry Pi 4 host and owned loopback fixture; no external provider.",
+    "Four-session per-session rows share five batch runs and are not independent across a batch.",
+    "Full-run RSS peaks are one observation each; zero sample SD does not imply zero variance.",
+    "Procfs RSS is sampled; shared pages can be counted multiple times in process-tree totals. Backend CPU includes sampled window brackets.",
+    "Complete process-tree CPU is unavailable when bracket cohorts differ; no gate for unobserved aggregate CPU.",
+    "CPU clock frequency, background load and cross-host variance were not measured; future comparisons must match the controlled workload and host class."
+  ],
+  "newOriginalExecutions": 0,
+  "rustCandidateMeasured": false
+}

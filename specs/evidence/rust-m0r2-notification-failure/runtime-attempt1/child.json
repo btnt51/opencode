@@ -1,0 +1,64 @@
+{
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "bunSHA256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1",
+  "runnerSHA256": "3eab2210e05ff867fb21ae81fd8ff9c054355845a1279cbb75dae1f3e0de5d0e",
+  "exitCode": 1,
+  "stdoutSHA256": "f06311a9190ad66c6bcb96647482a8672df6d413cfa95a841d235b0e88580c13",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observation": {
+    "requirementIds": [
+      "NF01",
+      "NF02",
+      "NF03",
+      "NF04"
+    ],
+    "status": "failed",
+    "stages": [
+      {
+        "caseId": "NF01.http_401",
+        "receiverCount": 1,
+        "statuses": [
+          401
+        ],
+        "elapsedMs": 87
+      },
+      {
+        "caseId": "NF01.telegram_rejected",
+        "receiverCount": 1,
+        "statuses": [
+          200
+        ],
+        "elapsedMs": 8
+      },
+      {
+        "caseId": "NF02.malformed_body",
+        "receiverCount": 1,
+        "statuses": [
+          200
+        ],
+        "elapsedMs": 8
+      },
+      {
+        "caseId": "NF04.retry_then_success",
+        "receiverCount": 2,
+        "statuses": [
+          429,
+          200
+        ],
+        "elapsedMs": 1019
+      },
+      {
+        "caseId": "NF03.repeated_429",
+        "receiverCount": 2,
+        "statuses": [
+          429,
+          429
+        ],
+        "elapsedMs": 1020
+      }
+    ],
+    "gates": {
+      "localReceiverOnly": true
+    }
+  }
+}

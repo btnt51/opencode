@@ -1,0 +1,48 @@
+{
+  "task": "M0.62.r01",
+  "story": "1-118",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.61.r01",
+    "M0.61.r02",
+    "M0.61.r03",
+    "M0.61.r04"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r1-performance-gates/projection.json",
+      "sha256": "d64999990565949206159bf1522b80745e026e591f417e18d10f6d58f08ab915",
+      "bytes": 10814
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-performance-gates/canonical-check-attempt1.json",
+      "sha256": "0403d5b0b049b5d338e1411788de840439f00939450a8c7cdb471ff8a7ee719a",
+      "bytes": 221
+    }
+  ],
+  "observed": {
+    "namedMetricGates": 23,
+    "latencyCpuAndRssUpperPercentile": "p95-nearest-rank",
+    "throughputLowerPercentile": "p05-nearest-rank",
+    "fixedFourSessionThroughputFloor": 4.43,
+    "cancellationToIdleCeilingSeconds": 0.068,
+    "recoveryToIdleCeilingSeconds": 4.335,
+    "backendSampledPeakRssCeilingBytes": 366907392,
+    "rustMeasured": false
+  },
+  "newOriginalExecutions": 0,
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "GT01",
+      "GT02",
+      "GT03"
+    ],
+    "verifiedBindings": 2
+  },
+  "scope": "Routine user-delegated B01 controlled-workload thresholds from the exact measured Original statistic, outward comparison rounding only. Future Rust candidate remains unmeasured.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
