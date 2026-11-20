@@ -494,12 +494,12 @@
       "id": "1-032",
       "legacy_task_id": "M0.36.r03",
       "title": "Per tuple: filesystem/process/network/PTY/UI capabilities as applicable.",
-      "status": "exhausted",
+      "status": "in_progress",
       "qualification": null,
       "partial_checkpoint": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt12.json",
       "last_failure": "specs/evidence/rust-m0r3-platform-capabilities/D06/failure-attempt14.json",
       "attempts_used": 14,
-      "attempt_limit": 14
+      "attempt_limit": 28
     },
     {
       "id": "1-033",
@@ -1568,14 +1568,14 @@
   "total": 174,
   "current_story": null,
   "constraints": "14attempts per inherited logical task; one atomic outcome at a time; dependencies not bypassed; unavailable mandatory proof is not acceptance.",
-  "updated_at": "2026-11-20T12:14:21.149272+00:00",
+  "updated_at": "2026-11-20T12:19:01.717172+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
   "next_atomic": "M0.36.r03",
-  "next_atomic_reason": "ARM64 platform launch is accepted. Capabilities 1-032 exhausted the existing budget and need explicit authorization to retry. Remaining plugin qualification requires matching fixtures, including unchanged user plugins.",
+  "next_atomic_reason": "User approved up to 28 attempts for M0.36.r03, preserving the 14 previously used. Continue exact D06 packaged capabilities.",
   "current_atomic": null,
   "r02_closeout": {
     "status": "accepted",
@@ -1601,12 +1601,12 @@
       "story": "1-032",
       "task": "M0.36.r03",
       "reason": "required_platform_capabilities",
-      "detail": "Linux ARM64: 14 scoped passes, 1 observed failure and 5 pending capability rows. The task is exhausted at 14/14. D06 FS-write failed without a response status and D06 PTY was not reached. On B04 Linux ARM64 musl, PTY creation failed because gnu_get_libc_version was unavailable.",
+      "detail": "Linux ARM64 capability validation resumed after user-approved extension. D06 filesystem and PTY need bounded direct evidence; B04 musl PTY loader failure remains recorded.",
       "evidence": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-D06-attempt12.json",
       "additionalDependentStories": 42,
       "lastFailure": "specs/evidence/rust-m0r3-platform-capabilities/D06/failure-attempt14.json",
       "attemptsUsed": 14,
-      "attemptLimit": 14
+      "attemptLimit": 28
     },
     {
       "story": "1-037",
