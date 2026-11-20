@@ -696,8 +696,10 @@
       "id": "1-051",
       "legacy_task_id": "M0.42.r01",
       "title": "Ordinary PTY create/read/write/resize/exit.",
-      "status": "pending",
-      "qualification": null
+      "status": "in_progress",
+      "qualification": null,
+      "last_failure": "specs/evidence/rust-m0r1-ordinary-pty/runtime-attempt1/result.json",
+      "attempts_used": 1
     },
     {
       "id": "1-052",
@@ -803,8 +805,8 @@
       "id": "1-066",
       "legacy_task_id": "M0.37.r01",
       "title": "Resolve each of 4,773 unresolved capability records into stable IDs.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r1-capability-identities-qualification.json"
     },
     {
       "id": "1-067",
@@ -1590,19 +1592,19 @@
       "qualification": null
     }
   ],
-  "completed": 117,
+  "completed": 118,
   "total": 174,
-  "current_story": "1-065",
+  "current_story": "1-051",
   "constraints": "14 attempts per inherited logical task by default; explicit user-approved task overrides preserve history; dependencies and required evidence remain binding.",
-  "updated_at": "2026-11-20T12:57:47.122110+00:00",
+  "updated_at": "2026-11-20T13:21:10.315361+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
   "next_atomic": "M0.42.r01",
-  "next_atomic_reason": "Ordinary PTY lifecycle is eligible under the current platform scope. Existing accepted capability observations do not establish live resize.",
-  "current_atomic": "M0.30.r05",
+  "next_atomic_reason": "Ordinary PTY runtime qualification is active; inventory operation and ownership are eligible as a separate result.",
+  "current_atomic": "M0.42.r01",
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
@@ -1620,7 +1622,7 @@
       "M0.38.r03"
     ]
   },
-  "current_phase": "accepted",
+  "current_phase": "correction_pending",
   "current_attempt": 1,
   "blockers": [
     {
