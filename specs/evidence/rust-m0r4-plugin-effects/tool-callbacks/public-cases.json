@@ -1,0 +1,59 @@
+{
+  "requirements": [
+    "TP01",
+    "TP02",
+    "TP03",
+    "TP04",
+    "TP05",
+    "TP06"
+  ],
+  "cases": [
+    {
+      "id": "TP-ABORT",
+      "name": "Promise tool executors receive interruption through their AbortSignal"
+    },
+    {
+      "id": "TP-REPAIR",
+      "name": "repairs tool input before validating its original schema"
+    },
+    {
+      "id": "TP-CODEMODE",
+      "name": "repairs namespaced inner tool input called from Code Mode"
+    }
+  ],
+  "promiseEntityIds": [
+    "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/tool/transform",
+    "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Ftool/ToolEditor/add",
+    "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Ftool/Info/execute"
+  ],
+  "effectEntityIds": [
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/Context/tool/hook",
+    "v2.plugin/effect/hook/%40opencode%2Fplugin%2Feffect%2Ftool/ToolDomain/hook/execute.before"
+  ],
+  "assertions": {
+    "TP-ABORT": {
+      "signalAbortedBefore": false,
+      "signalAbortedAfter": true,
+      "interruptOnlyFailure": true
+    },
+    "TP-REPAIR": {
+      "executorInputs": [
+        {
+          "count": 2,
+          "enabled": true
+        },
+        {
+          "count": false,
+          "enabled": true
+        }
+      ],
+      "removalMessage": "No tool named \"repairable\" is currently available. Please use a tool from the available tool list."
+    },
+    "TP-CODEMODE": {
+      "tool": "example.count",
+      "executorInput": {
+        "count": 3
+      }
+    }
+  }
+}

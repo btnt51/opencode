@@ -1,0 +1,171 @@
+{
+  "task": "M0.53.r04",
+  "story": "1-039",
+  "attempt": 3,
+  "status": "partial",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "entityBindings": [
+    {
+      "id": "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/tool/transform",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/261"
+      }
+    },
+    {
+      "id": "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Ftool/ToolEditor/add",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/3730"
+      }
+    },
+    {
+      "id": "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Ftool/Info/execute",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/3725"
+      }
+    },
+    {
+      "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/Context/tool/hook",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/1865"
+      }
+    },
+    {
+      "id": "v2.plugin/effect/hook/%40opencode%2Fplugin%2Feffect%2Ftool/ToolDomain/hook/execute.before",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/2349"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "TP-ABORT",
+      "name": "Promise tool executors receive interruption through their AbortSignal",
+      "status": "pass",
+      "entityIds": [
+        "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/tool/transform",
+        "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Ftool/ToolEditor/add",
+        "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Ftool/Info/execute"
+      ],
+      "assertions": {
+        "signalAbortedBefore": false,
+        "signalAbortedAfter": true,
+        "interruptOnlyFailure": true
+      }
+    },
+    {
+      "id": "TP-REPAIR",
+      "name": "repairs tool input before validating its original schema",
+      "status": "pass",
+      "entityIds": [
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/Context/tool/hook",
+        "v2.plugin/effect/hook/%40opencode%2Fplugin%2Feffect%2Ftool/ToolDomain/hook/execute.before"
+      ],
+      "assertions": {
+        "executorInputs": [
+          {
+            "count": 2,
+            "enabled": true
+          },
+          {
+            "count": false,
+            "enabled": true
+          }
+        ],
+        "removalMessage": "No tool named \"repairable\" is currently available. Please use a tool from the available tool list."
+      }
+    },
+    {
+      "id": "TP-CODEMODE",
+      "name": "repairs namespaced inner tool input called from Code Mode",
+      "status": "pass",
+      "entityIds": [
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/Context/tool/hook",
+        "v2.plugin/effect/hook/%40opencode%2Fplugin%2Feffect%2Ftool/ToolDomain/hook/execute.before"
+      ],
+      "assertions": {
+        "tool": "example.count",
+        "executorInput": {
+          "count": 3
+        }
+      }
+    }
+  ],
+  "prior": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/command-lifecycle/partial-checkpoint-attempt2.json",
+    "bytes": 657,
+    "sha256": "8803b0d098b2d7608b9f8b1c0b7fe8fafeaa6e955a175460f42a27e75f1d784c"
+  },
+  "refs": [
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/runtime-attempt3/child.json",
+      "bytes": 237,
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/runtime-attempt3/dispatch.json",
+      "bytes": 779,
+      "sha256": "aa301c3607419f03ffb26fd03b2bc1e156eaba6cffb9808539c321767456cd16"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/runtime-attempt3/launch-exit.json",
+      "bytes": 324,
+      "sha256": "b21712135aa518b140f9ea5faaf3898e685c749b32011c5cd2b42eb8680ec708"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/runtime-attempt3/launch-intent.json",
+      "bytes": 1074,
+      "sha256": "eb67a38967048f21a40c86e5e3aa0bdb49e115a95f3e166eaefaa6e8bd186c23"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/runtime-attempt3/namespace-route-raw.json",
+      "bytes": 2791,
+      "sha256": "cea7bbdb65397016bd3ea67f66ff47906d8aafe960ab890b1130400150d479b8"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/runtime-attempt3/namespace.json",
+      "bytes": 2854,
+      "sha256": "569b5f0b0f96c8c6ebd6800e2db42120fb0fc3dfff5235b8b5b6400ad133b118"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/runtime-attempt3/result.json",
+      "bytes": 9272,
+      "sha256": "93c65d407b9245e508e8f43dba42c884dd8ed6c6a3bb9473c11e1eba948da764"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/runtime-binding-tool-callbacks-attempt3.json",
+      "bytes": 8046,
+      "sha256": "6659b8ea4b4dec062f27f349fce32383ee323ceaed0fc0de05c174832c3af46a"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/public-cases.json",
+      "bytes": 1555,
+      "sha256": "6c2358659026fc90c35961aa827e5754fbf161be278c6c9a7a8ff62554e071af"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/canonical-check-attempt3.json",
+      "bytes": 222,
+      "sha256": "3d9c70eaecfa2737a0823fc8de1fe801b54994163dcbd640ed68e6ef2f986054"
+    }
+  ],
+  "limits": [
+    "Cancellation is an interrupt-only failure after the Promise executor starts.",
+    "Input repair is a separate built-in Effect hook. Core registry updates and removal are observations, not plugin editor method coverage. No user corpus or real model calls."
+  ],
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}

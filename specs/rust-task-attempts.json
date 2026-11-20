@@ -10970,7 +10970,7 @@
     "M0.53.r04": {
       "budget_id": "M0.53.r04",
       "limit": 14,
-      "attempts_used": 2,
+      "attempts_used": 3,
       "active_attempt": null,
       "state": "in_progress",
       "accepted": false,
@@ -10995,9 +10995,20 @@
             "specs/evidence/rust-m0r4-plugin-effects/command-lifecycle/partial-checkpoint-attempt2.json"
           ],
           "outcome": "Actual scoped command unload/removal, async finalizer/readiness, and replacement callback effects verified. Prior bounded Host.resolve and Promise registration effects retained separately."
+        },
+        {
+          "number": 3,
+          "status": "completed_stage",
+          "started_at": "2026-11-20T12:11:05.921122+00:00",
+          "scope": "Three unchanged offline tool callbacks on native ARM64: Promise AbortSignal interruption and two actual built-in Effect input-repair cases.",
+          "ended_at": "2026-11-20T12:12:48.037831+00:00",
+          "evidence": [
+            "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/partial-checkpoint-attempt3.json"
+          ],
+          "outcome": "Three unchanged tool callback cases observed genuine abort signal propagation and isolated built-in Effect repair outcomes. No arbitrary user method or cleanup claim."
         }
       ],
-      "partial_checkpoint": "specs/evidence/rust-m0r4-plugin-effects/command-lifecycle/partial-checkpoint-attempt2.json"
+      "partial_checkpoint": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/partial-checkpoint-attempt3.json"
     },
     "M0.48.r02": {
       "budget_id": "M0.48.r02",
@@ -11099,5 +11110,5 @@
       ]
     }
   },
-  "updated_at": "2026-11-20T12:09:38.011740+00:00"
+  "updated_at": "2026-11-20T12:12:48.037831+00:00"
 }
