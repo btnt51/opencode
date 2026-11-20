@@ -494,12 +494,26 @@
       "id": "1-032",
       "legacy_task_id": "M0.36.r03",
       "title": "Per tuple: filesystem/process/network/PTY/UI capabilities as applicable.",
-      "status": "in_progress",
-      "qualification": null,
+      "status": "accepted",
+      "qualification": "specs/rust-m0r3-platform-arm64-capabilities-qualification.json",
       "partial_checkpoint": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-N01-tui-attempt19.json",
       "last_failure": "specs/evidence/rust-m0r3-platform-capabilities/B01/tui-failure-attempt17.json",
-      "attempts_used": 19,
-      "attempt_limit": 28
+      "attempts_used": 20,
+      "attempt_limit": 28,
+      "acceptance_scope": {
+        "os": "linux",
+        "architecture": "arm64",
+        "native_tuples": [
+          "B01",
+          "B04",
+          "N01",
+          "D06"
+        ],
+        "applies_to": "Capability characterization",
+        "knownLimitations": [
+          "B04 product-created PTY native loader fails on missing gnu_get_libc_version"
+        ]
+      }
     },
     {
       "id": "1-033",
@@ -1564,18 +1578,18 @@
       "qualification": null
     }
   ],
-  "completed": 113,
+  "completed": 114,
   "total": 174,
   "current_story": "1-032",
   "constraints": "14attempts per inherited logical task; one atomic outcome at a time; dependencies not bypassed; unavailable mandatory proof is not acceptance.",
-  "updated_at": "2026-11-20T12:42:35.041131+00:00",
+  "updated_at": "2026-11-20T12:46:02.342642+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
-  "next_atomic": "M0.36.r03",
-  "next_atomic_reason": "N01 Node SEA and B01 Bun released TUI verified. Last active pending row is B04 musl Bun TUI under the exact approved Alpine profile.",
+  "next_atomic": "M0.36.r04",
+  "next_atomic_reason": "ARM64 capability characterization is accepted. Preserve the named B04 limitation and deferred/managed availability dispositions.",
   "current_atomic": "M0.36.r03",
   "r02_closeout": {
     "status": "accepted",
@@ -1594,20 +1608,9 @@
       "M0.38.r03"
     ]
   },
-  "current_phase": "arm64-release-tui-verified",
-  "current_attempt": 19,
+  "current_phase": "accepted",
+  "current_attempt": 20,
   "blockers": [
-    {
-      "story": "1-032",
-      "task": "M0.36.r03",
-      "reason": "required_platform_capabilities",
-      "detail": "Linux ARM64 has 18 observed passing dimensions and one recorded B04 native musl PTY limitation. 1 active capability rows remain pending.",
-      "evidence": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-N01-tui-attempt19.json",
-      "additionalDependentStories": 42,
-      "lastFailure": "specs/evidence/rust-m0r3-platform-capabilities/B01/tui-failure-attempt17.json",
-      "attemptsUsed": 19,
-      "attemptLimit": 28
-    },
     {
       "story": "1-037",
       "task": "M0.53.r02",
@@ -1691,11 +1694,11 @@
       "pending": []
     },
     "linux_capability_matrix": {
-      "evidence": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-N01-tui-attempt19.json",
+      "evidence": "specs/rust-m0r3-platform-arm64-capabilities-qualification.json",
       "rows": 20,
-      "observed_pass": 18,
+      "observed_pass": 19,
       "observed_fail": 1,
-      "pending": 1
+      "pending": 0
     },
     "architecture": "arm64",
     "deferred_linux_x64_tuples": [

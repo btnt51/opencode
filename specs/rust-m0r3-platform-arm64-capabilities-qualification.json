@@ -1,0 +1,65 @@
+{
+  "task": "M0.36.r03",
+  "story_id": "1-032",
+  "status": "accepted",
+  "accepted": true,
+  "attempt": 20,
+  "attemptLimit": 28,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.36.r01"
+  ],
+  "candidate": {
+    "path": "specs/evidence/rust-m0r3-platform-capabilities/candidate-B04-tui-attempt20.json",
+    "bytes": 117275,
+    "sha256": "c8b087f4e06f6079d49705e9971c4eea0e3f36bb110e31192e714a7a00e288af"
+  },
+  "scope": {
+    "os": "linux",
+    "architecture": "arm64",
+    "nativeTuples": [
+      "B01",
+      "B04",
+      "N01",
+      "D06"
+    ],
+    "criterion": "Observed release capability characterization, including known limitations"
+  },
+  "counts": {
+    "capabilityRows": 20,
+    "observedPass": 19,
+    "observedFail": 1,
+    "pending": 0
+  },
+  "limitations": [
+    {
+      "tupleId": "B04",
+      "capability": "pty",
+      "status": "observed-fail",
+      "reason": "The stock musl native module cannot resolve gnu_get_libc_version.",
+      "evidence": {
+        "path": "specs/evidence/rust-m0r3-platform-capabilities/partial-checkpoint-B04-pty-attempt11.json",
+        "bytes": 992,
+        "sha256": "654b587e0b2ea628190fc3928749436efb16f72a03107e823ed2904987c0311e"
+      }
+    }
+  ],
+  "capabilityParity": false,
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "PC01–PC06",
+      "DC01–DC06",
+      "TU01–TU06"
+    ],
+    "verifiedBindings": 163
+  },
+  "deferredAndManagedRowsOutsideScope": 100,
+  "canonical": {
+    "path": "specs/evidence/rust-m0r3-platform-capabilities/B04/canonical-check-tui-attempt20.json",
+    "bytes": 222,
+    "sha256": "fdb4b966f38b5890c202fcf2630b715f90c844676bb53754d85fdfb21646afee"
+  },
+  "parent_accepted": false,
+  "epic_complete": false
+}
