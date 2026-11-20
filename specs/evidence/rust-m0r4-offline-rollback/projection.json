@@ -1,0 +1,83 @@
+{
+  "task": "M0.63.r04",
+  "story": "1-111",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "attempt": 2,
+  "evidence": [
+    {
+      "path": "rust/e2e/tests/offline-rollback/run.py",
+      "sha256": "dcede3b1dfbebbd11572e457368e7ab28b55e916009dfe50f52d9b18c7a9a556",
+      "bytes": 23802
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-offline-rollback/binding-attempt2.json",
+      "sha256": "0091435437b04e820d30298773948d95438bf483f403010491e6c10cdf88816d",
+      "bytes": 939
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-offline-rollback/runtime-attempt2/dispatch.json",
+      "sha256": "0ae91edf7d03913547eaf0512d17b2f81d7ec1ccbe06ad67b1167ff651605be1",
+      "bytes": 811
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-offline-rollback/runtime-attempt2/result.json",
+      "sha256": "dcd33cacd5c7bcc8a108957ce95cde99ec9e8774714c701cc13479ae105165fe",
+      "bytes": 1531
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-offline-rollback/runtime-attempt2/child.json",
+      "sha256": "3d396433faec25cdf761bae8d82b48442b8b0195a51b0eb452d192f589abe559",
+      "bytes": 237
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-offline-rollback/runtime-attempt2/launch-exit.json",
+      "sha256": "1c286494fce10b100dbf588bb44a7b23a0200dd57dc9be59b08b827cd07991a1",
+      "bytes": 325
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-offline-rollback/runtime-attempt2/namespace.json",
+      "sha256": "77738902d2ccab231ffee8e35958d052b099df45596cd16152e6424e2f2c4514",
+      "bytes": 2854
+    }
+  ],
+  "scope": "Explicit operator rollback through the exact pinned local installer in a fresh ARM64 glibc dev profile. Both executables use the same baseline revision.",
+  "observed": {
+    "identity": {
+      "a_executable_sha256": "5dc29e83332664528ee89345df9ec3d5e26566e5209d574db2fdda522a44d41b",
+      "a_shim_sha256": "cd03022601e4848a957999a2a7b1c1ccf18b94f9a084a44719f62abaacebe83c",
+      "a_version": "9.8.7",
+      "b_executable_sha256": "74aab983c1fbfac0529704cf605a32f0e84f4de2cdaf1f2f62c8d81432a2fe26",
+      "b_pid": 36,
+      "b_shim_sha256": "cd03022601e4848a957999a2a7b1c1ccf18b94f9a084a44719f62abaacebe83c",
+      "b_url_host": "127.0.0.1",
+      "b_url_port": 37981,
+      "b_version": "9.8.8",
+      "export_sha256_after": "7ba4316e5961991f4c7ccd5186e4dc7b9084609caf6f0459575a96e4dba9eeb2",
+      "export_sha256_before": "7ba4316e5961991f4c7ccd5186e4dc7b9084609caf6f0459575a96e4dba9eeb2",
+      "inbox_sha256_after": "1980c0e681cca89cac5ea4750875dbe52e87dc3585dac25fc6c7a958dd6c066f",
+      "inbox_sha256_before": "1980c0e681cca89cac5ea4750875dbe52e87dc3585dac25fc6c7a958dd6c066f",
+      "item_id": "msg_1f97cf4ad001Go2kK4KF0JU3ee",
+      "session_id": "ses_e06830ba1ffe0rTsS9LOBHQ0vO"
+    },
+    "checks": {
+      "A_cleanup": true,
+      "B_pending_state": true,
+      "B_stopped": true,
+      "a_banners_verified": true,
+      "b_banners_verified": true,
+      "canonical_json_digests_match": true,
+      "install_A": true,
+      "install_B": true,
+      "rollback_exact_match": true,
+      "sentinels_preserved": true,
+      "sources_preserved": true
+    },
+    "bothNaturalStops": true,
+    "ownedRootAbsent": true
+  },
+  "limits": [
+    "No implicit or transactional rollback claimed.",
+    "Exact preservation applies to the seeded Session and pending input across these two same-baseline binaries."
+  ],
+  "newOriginalExecutions": 2
+}

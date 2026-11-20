@@ -1,0 +1,130 @@
+{
+  "task": "M0.61.r02",
+  "story": "1-093",
+  "attempt": 4,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence": [
+    {
+      "path": "rust/e2e/tests/session-cancel-recovery/run.py",
+      "bytes": 41844,
+      "sha256": "3c17e1b3562d3dbfed81e0b215779dd27e25308c65a35ea020115d1c54b390aa"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/binding-attempt4.json",
+      "bytes": 1004,
+      "sha256": "221a2d43f55a14d8a81cb956dae18ded601e275cff35973c622c98154568bbe9"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt4/result.json",
+      "bytes": 51914,
+      "sha256": "a9b6e9823efb4c6c50d42b911cd20b1b4a369296a64799a5c9cbf9226633df99"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt4/child.json",
+      "bytes": 237,
+      "sha256": "8181caaabc70f679ee8593616f84c538c4656c8da582e48541f145ff8a305043"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt4/dispatch.json",
+      "bytes": 845,
+      "sha256": "683f0a4f2cfc986cee601d99b1857601345bf50ff34542c0a66b8b5d44f1592d"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt4/launch-exit.json",
+      "bytes": 324,
+      "sha256": "93de9f6182d4837beed0e02a1dc916b69c764647d600f89e43444a34bf1e31c7"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt4/namespace.json",
+      "bytes": 2854,
+      "sha256": "1fbcc1ddfceeab8591abe12ac320a10199349b3d710a9dab0f424ed8362f0a4b"
+    }
+  ],
+  "host": {
+    "system": "Linux",
+    "release": "6.18.50+rpt-rpi-v8",
+    "machine": "aarch64",
+    "python": "3.13.5"
+  },
+  "input": {
+    "prompt": "M061_CANCEL_RECOVERY",
+    "expected_text": "STREAM_FIRST STREAM_LAST"
+  },
+  "timingUnit": "seconds",
+  "measuredSamples": {
+    "cancel": 10,
+    "recovery": 5
+  },
+  "excludedWarmups": {
+    "cancel": 2,
+    "recovery": 1
+  },
+  "statistics": {
+    "cancel_interrupt_seconds": {
+      "count": 10,
+      "min": 0.029748968983767554,
+      "max": 0.04819158301688731,
+      "mean": 0.036659627404878846,
+      "median": 0.0357566900056554,
+      "population_sd": 0.006110274916333514,
+      "p95_nearest_rank": 0.04819158301688731
+    },
+    "cancel_idle_seconds": {
+      "count": 10,
+      "min": 0.03734326100675389,
+      "max": 0.06558805599343032,
+      "mean": 0.04924252410128247,
+      "median": 0.04707288801728282,
+      "population_sd": 0.009971428664036807,
+      "p95_nearest_rank": 0.06558805599343032
+    },
+    "recovery_restart_seconds": {
+      "count": 5,
+      "min": 2.0424144430144224,
+      "max": 3.014841627998976,
+      "mean": 2.6890452342049684,
+      "median": 2.757429093006067,
+      "population_sd": 0.33871035176495584,
+      "p95_nearest_rank": 3.014841627998976
+    },
+    "recovery_request_seconds": {
+      "count": 5,
+      "min": 3.6702721640176605,
+      "max": 4.045017666008789,
+      "mean": 3.870123062998755,
+      "median": 3.8879279909888282,
+      "population_sd": 0.12879335407934325,
+      "p95_nearest_rank": 4.045017666008789
+    },
+    "recovery_idle_seconds": {
+      "count": 5,
+      "min": 3.816700290015433,
+      "max": 4.236627081991173,
+      "mean": 4.056794974795776,
+      "median": 4.097292733000359,
+      "population_sd": 0.14383429549608392,
+      "p95_nearest_rank": 4.236627081991173
+    }
+  },
+  "providerRequests": 24,
+  "distinctSessions": 18,
+  "gates": {
+    "cancel_service_reaped": true,
+    "cancel_listener_closed": true,
+    "recovery_completion": true,
+    "recovery_previous_processes_reaped": true,
+    "recovery_previous_listeners_closed": true,
+    "recovery_final_service_reaped": true,
+    "recovery_final_listener_closed": true,
+    "fixture_listener_closed": true
+  },
+  "errorPathGates": "not exercised in passing run",
+  "ownedRootAbsent": true,
+  "newOriginalExecutions": 1,
+  "limits": [
+    "Local single host and controlled streaming provider.",
+    "One first pre-header provider wait per cancellation, two per recovery.",
+    "Restart timing begins before process spawn; idle includes the controlled readiness and fixture interaction.",
+    "Small-sample nearest-rank p95 equals observed maximum."
+  ]
+}

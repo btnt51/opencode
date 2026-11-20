@@ -11879,8 +11879,8 @@
     "M0.61.r02": {
       "budget_id": "M0.61.r02",
       "limit": 14,
-      "attempts_used": 3,
-      "active_attempt": 3,
+      "attempts_used": 5,
+      "active_attempt": 5,
       "state": "in_progress",
       "accepted": false,
       "history_basis": "No earlier attempt for this stable ID. Accepted claim-release and retained-claim-recovery prove correctness only; their receipts do not record repeated monotonic operation endpoints.",
@@ -11905,19 +11905,37 @@
         },
         {
           "number": 3,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-20T14:48:43.886963+00:00",
-          "scope": "After analyst recheck use pinned public Location activation and exact create/prompt bodies, authenticate, preserve fixed provider timing and recovery checks."
+          "scope": "After analyst recheck use pinned public Location activation and exact create/prompt bodies, authenticate, preserve fixed provider timing and recovery checks.",
+          "finished_at": "2026-11-20T14:57:27.879199+00:00",
+          "outcome": "All 12 cancellations preceding recovery completed. First recovery reached exact second matching provider request without reprompt. Runner recovery used the wait helper without its required diagnostic arguments and stopped before wait/history gates. Private cleanup completed.",
+          "evidence": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt3/result.json"
+        },
+        {
+          "number": 4,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T14:57:27.879199+00:00",
+          "scope": "Validate public recovery wait call and subsequent state parity gates in mocked recovery branch; run same exact controlled managed benchmark.",
+          "finished_at": "2026-11-20T15:04:56.694519+00:00",
+          "outcome": "All 18 functional Sessions and 24 provider calls passed, with independently verified five timing statistics. Reviewer found unauthorized HTTP401 would be classified as listener closed by the cleanup matcher; no surviving listener observed.",
+          "evidence": "specs/evidence/rust-m0r2-cancel-recovery/projection-attempt4.json"
+        },
+        {
+          "number": 5,
+          "status": "in_progress",
+          "started_at": "2026-11-20T15:04:56.694519+00:00",
+          "scope": "Rerun same benchmark using literal owned TCP connection-refusal checks after each stop. Preserve attempt4 results as superseded qualification evidence."
         }
       ]
     },
     "M0.58.r04": {
       "budget_id": "M0.58.r04",
       "limit": 14,
-      "attempts_used": 2,
-      "active_attempt": 2,
-      "state": "in_progress",
-      "accepted": false,
+      "attempts_used": 3,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No prior attempts for this stable ID. Allowed-host broker evidence does not exercise a real wrapped relay with an active upstream connection during cancellation.",
       "attempts": [
         {
@@ -11931,9 +11949,21 @@
         },
         {
           "number": 2,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-20T14:52:01.206313+00:00",
-          "scope": "Verify every captured probe PID/starttime directly via owned procfs identity after cancellation, independent of current ancestry; repeat bounded private observation."
+          "scope": "Verify every captured probe PID/starttime directly via owned procfs identity after cancellation, independent of current ancestry; repeat bounded private observation.",
+          "finished_at": "2026-11-20T14:53:33.634928+00:00",
+          "outcome": "Direct PID/starttime observation failed the bounded relay fixture. Fixed result did not identify the assertion. Namespace reaped and owned root removed; process exit versus unreaped orphan remains unresolved.",
+          "evidence": "specs/evidence/rust-m0r4-relay-cancel/runtime-attempt2/child.json"
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-11-20T14:59:05.348163+00:00",
+          "scope": "After analyst recheck, capture sanitized owned process states and distinguish AppProcess cancellation from namespace init collection of already-exited orphan processes.",
+          "finished_at": "2026-11-20T15:05:41.591262+00:00",
+          "outcome": "Independent recheck verified actual all-four PID/starttime absence, upstream closure and exact already-exited orphan collection without signals. CA01–04 and canonical 35/35.",
+          "evidence": "specs/rust-m0r4-relay-cancel-qualification.json"
         }
       ]
     },
@@ -11980,20 +12010,46 @@
     "M0.63.r04": {
       "budget_id": "M0.63.r04",
       "limit": 14,
-      "attempts_used": 1,
-      "active_attempt": 1,
+      "attempts_used": 2,
+      "active_attempt": 2,
       "state": "in_progress",
       "accepted": false,
       "history_basis": "No earlier reserved attempt for this stable ID. Subtasks establish exact A/B install/update and failure preservation; no retained successful B-to-A rollback with durable state.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "unsuccessful",
           "started_at": "2026-11-20T14:51:10.841503+00:00",
-          "scope": "Owned Linux ARM64 glibc dev profile only. Install newer B, create durable Session, stop it, apply pinned local installer with older A as explicit rollback, restart, compare exact body and binary identity, teardown."
+          "scope": "Owned Linux ARM64 glibc dev profile only. Install newer B, create durable Session, stop it, apply pinned local installer with older A as explicit rollback, restart, compare exact body and binary identity, teardown.",
+          "finished_at": "2026-11-20T15:00:29.547567+00:00",
+          "outcome": "Pinned B installation and binary identity passed. The test incorrectly expected shim opencode2 to hold the A binary instead of forwarding to installed B. No service started. Source and sentinel bytes retained.",
+          "evidence": "specs/evidence/rust-m0r4-offline-rollback/runtime-attempt1/result.json"
+        },
+        {
+          "number": 2,
+          "status": "in_progress",
+          "started_at": "2026-11-20T15:00:29.547567+00:00",
+          "scope": "Validate same-banner installed POSIX shim and explicit consistent owned authentication in both B and restored A; execute fixed rollback scenario."
+        }
+      ]
+    },
+    "M0.60.r01": {
+      "budget_id": "M0.60.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No prior attempts for this stable ID. Pinned notification tests verify effect-level synthetic responses; no retained real local HTTP receiver for the exact destination contract.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "in_progress",
+          "started_at": "2026-11-20T15:06:29.824062+00:00",
+          "scope": "Verify pinned notification provider fixed minimal Telegram payload and Bot API success with real HTTP in a private loopback namespace through the public supplied HTTP client seam."
         }
       ]
     }
   },
-  "updated_at": "2026-11-20T14:52:01.206313+00:00"
+  "updated_at": "2026-11-20T15:06:29.824062+00:00"
 }

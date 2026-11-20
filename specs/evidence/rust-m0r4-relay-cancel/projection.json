@@ -1,0 +1,106 @@
+{
+  "task": "M0.58.r04",
+  "story": "1-091",
+  "attempt": 3,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence": [
+    {
+      "path": "rust/e2e/tests/sandbox-network/relay-cancel.ts",
+      "bytes": 17981,
+      "sha256": "4bc9c134636fde497d5d72c2966db88a1356e02309946ff53bc94e816699eee8"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-relay-cancel/runtime-attempt3/launcher.py.gz",
+      "bytes": 2330,
+      "sha256": "8b01b57c365e4d0569179efefc931453c4d0c7a39c0c6d3d81597a94d74c68d2"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-relay-cancel/runtime-attempt3/child.json",
+      "bytes": 1476,
+      "sha256": "225c825fad8e33c3bd34de9631386e495117b3e0cf5b3c76109574742d214199"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-relay-cancel/runtime-attempt3/launch-exit.json",
+      "bytes": 69,
+      "sha256": "d1c27a3ae830d08100e8d401a3559a2f3361d4c93e92aa592144ea4e82b0ec02"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-relay-cancel/runtime-attempt3/namespace.json",
+      "bytes": 2754,
+      "sha256": "8a16d29c6171f8f9bbf28ed8c268717ecbd21a72df9b41a924385ff4bf8e38f4"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-relay-cancel/runtime-attempt3/reaper.json",
+      "bytes": 184,
+      "sha256": "662e83e8f031cbb5e40c902135b6be8fc83b7225ec163994333c9aaeaacc54e9"
+    }
+  ],
+  "observed": {
+    "requirementIds": [
+      "CA01",
+      "CA02",
+      "CA03",
+      "CA04"
+    ],
+    "deniedConnectRefused": true,
+    "allowedConnectEstablished": true,
+    "tunnelMarkersExchanged": true,
+    "cancellationObserved": true,
+    "upstreamClosed": true,
+    "processIdentitiesAbsent": true,
+    "capturedIdentities": [
+      {
+        "pid": 22,
+        "starttime": "17427445",
+        "ppid": 8,
+        "state": "S"
+      },
+      {
+        "pid": 23,
+        "starttime": "17427446",
+        "ppid": 22,
+        "state": "S"
+      },
+      {
+        "pid": 24,
+        "starttime": "17427447",
+        "ppid": 23,
+        "state": "S"
+      },
+      {
+        "pid": 25,
+        "starttime": "17427468",
+        "ppid": 24,
+        "state": "S"
+      }
+    ],
+    "capturedProcessCount": 4,
+    "absentIdentityCount": 4,
+    "counts": {
+      "allowed": 1,
+      "denied": 0
+    },
+    "brokerSocketAbsent": true,
+    "brokerRootAbsent": true,
+    "workspaceAbsent": true,
+    "listenersClosed": true,
+    "relayClosed": true
+  },
+  "processCollection": {
+    "namespaceInitObservedAlreadyExitedAdoptee": [
+      {
+        "pid": 23,
+        "starttime": "17427446",
+        "state": "Z",
+        "parentPid": 1,
+        "waitStatus": 9
+      }
+    ],
+    "namespaceInitSentNoSignals": true,
+    "fixtureChildWaitIndependent": true
+  },
+  "newOriginalExecutions": 1,
+  "rootAbsent": true,
+  "namespaceReaped": true,
+  "scope": "Private pinned Linux ARM64 fixture, one allowed live CONNECT tunnel and one denied destination. Public cancellation closed upstream and all exact captured identities disappeared; private PID1 collected one already-exited orphan."
+}
