@@ -1,0 +1,99 @@
+{
+  "task": "M0.53.r02",
+  "story": "1-037",
+  "attempt": 5,
+  "status": "partial",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "sourceReview": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/partial-checkpoint-attempt3.json",
+    "bytes": 661,
+    "sha256": "5100245715ee3dead75d105e7e499fe7ef1a3bf5ab4e454ffed70c7c48dadcf4"
+  },
+  "canonical": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/canonical-check-attempt3.json",
+    "bytes": 222,
+    "sha256": "3d9c70eaecfa2737a0823fc8de1fe801b54994163dcbd640ed68e6ef2f986054"
+  },
+  "newOriginalExecutions": 0,
+  "wholeStoryAccepted": false,
+  "epicComplete": false,
+  "prior": {
+    "path": "specs/evidence/rust-m0r2-plugin-success/command-success-partial-checkpoint-attempt4.json",
+    "bytes": 728,
+    "sha256": "d294196cb8ea39495cf1d93063bee14debf29bce5adf668170f8009b07c1baad"
+  },
+  "newMappings": [
+    {
+      "id": "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/tool/transform",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/261"
+      },
+      "positiveFacet": "Promise tool transform registers wait.",
+      "caseRef": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/candidate-attempt3.json",
+        "bytes": 6602,
+        "sha256": "0fdfc613c27ea8b8cccd46edd9b1d451d0edcb6f2eb3b00d1635cdca80dec9fc",
+        "pointer": "/cases/0"
+      }
+    },
+    {
+      "id": "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Ftool/ToolEditor/add",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/3730"
+      },
+      "positiveFacet": "Promise tool editor adds wait; actual callback starts.",
+      "caseRef": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/candidate-attempt3.json",
+        "bytes": 6602,
+        "sha256": "0fdfc613c27ea8b8cccd46edd9b1d451d0edcb6f2eb3b00d1635cdca80dec9fc",
+        "pointer": "/cases/0"
+      }
+    },
+    {
+      "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/Context/tool/hook",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/1865"
+      },
+      "positiveFacet": "Effect Context.tool.hook registration supplies the behavior observed before ordinary tool execution.",
+      "caseRef": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/candidate-attempt3.json",
+        "bytes": 6602,
+        "sha256": "0fdfc613c27ea8b8cccd46edd9b1d451d0edcb6f2eb3b00d1635cdca80dec9fc",
+        "pointer": "/cases/1"
+      }
+    }
+  ],
+  "observedSuccessIds": [
+    "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/rpc/register",
+    "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/define",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/rpc/register",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/define",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/Context/rpc/register",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/define",
+    "v2.plugin/host/callable/%40opencode%2Fplugin%2Fhost/Host/resolve",
+    "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/command/transform",
+    "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Fcommand/CommandEditor/add",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Plugin/effect",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandEditor/add",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandDefinition/execute",
+    "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/tool/transform",
+    "v2.plugin/promise/callable/%40opencode%2Fplugin%2Fpromise%2Ftool/ToolEditor/add",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fplugin/Context/tool/hook"
+  ],
+  "counts": {
+    "callableFacades": 2069,
+    "observedScopedFacadeSuccess": 16,
+    "pendingCallableFacades": 2053
+  },
+  "limit": "Interrupted Info.execute and noncallable hook entity are excluded. Remaining methods and unchanged user plugins are open."
+}
