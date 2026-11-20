@@ -1,0 +1,96 @@
+{
+  "task": "M0.60.r03",
+  "story": "1-122",
+  "attempt": 2,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence": [
+    {
+      "path": "rust/e2e/tests/notification/proxy.ts",
+      "bytes": 12593,
+      "sha256": "7f0886f6c66db96e5d3cb5d4a528901a2a6bb35d06b9e6f50b7fd791451b30ef"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-notification-proxy/runtime-attempt2/launcher.py.gz",
+      "bytes": 1618,
+      "sha256": "01afb9b23780833bf003da55ba2258f6ea1bffdf52e90fe0929046693d77b1c4"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-notification-proxy/runtime-attempt2/child.json",
+      "bytes": 1735,
+      "sha256": "cf5a6513efb0e531c7c6c0bb036f5dac6d4aad66876d8525e17a45766b5fa3b9"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-notification-proxy/runtime-attempt2/launch-exit.json",
+      "bytes": 69,
+      "sha256": "d1c27a3ae830d08100e8d401a3559a2f3361d4c93e92aa592144ea4e82b0ec02"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-notification-proxy/runtime-attempt2/namespace.json",
+      "bytes": 2754,
+      "sha256": "da402d7a50e1c558d91c747faf13e24aaae7c5000bf1604734e1d49b0cabc35b"
+    }
+  ],
+  "observed": {
+    "requirementIds": [
+      "NP01",
+      "NP02",
+      "NP03",
+      "NP04"
+    ],
+    "gates": {
+      "NP01": true,
+      "NP02": true,
+      "NP03": true,
+      "NP04": true
+    },
+    "caseCounts": {
+      "direct": 2,
+      "connect": 2,
+      "noProxy": 1,
+      "matching": 7
+    },
+    "proxyObservations": [
+      {
+        "caseLabel": "explicit-url-A",
+        "authorities": [
+          "api.telegram.org:443"
+        ],
+        "directRequests": 0,
+        "closedBeforeShutdown": true,
+        "refusalAfterStop": {
+          "selected": "ECONNREFUSED",
+          "alternate": "ECONNREFUSED"
+        },
+        "redaction": true
+      },
+      {
+        "caseLabel": "environment-B",
+        "authorities": [
+          "api.telegram.org:443"
+        ],
+        "directRequests": 0,
+        "closedBeforeShutdown": true,
+        "refusalAfterStop": {
+          "selected": "ECONNREFUSED",
+          "alternate": "ECONNREFUSED"
+        },
+        "redaction": true
+      },
+      {
+        "caseLabel": "environment-excluded",
+        "authorities": [],
+        "directRequests": 1,
+        "closedBeforeShutdown": null,
+        "refusalAfterStop": {
+          "selected": "ECONNREFUSED",
+          "alternate": "not-created"
+        },
+        "redaction": true
+      }
+    ]
+  },
+  "scope": "Pinned Original Telegram destination provider. Actual explicit and environment proxy selection against separate owned fixed503 CONNECT fixtures with no external forwarding. Supplied public HTTP client for direct/bypass routes. Synthetic credentials only.",
+  "rootAbsent": true,
+  "namespaceReaped": true,
+  "newOriginalExecutions": 1
+}

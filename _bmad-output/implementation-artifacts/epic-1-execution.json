@@ -1230,8 +1230,8 @@
       "id": "1-122",
       "legacy_task_id": "M0.60.r03",
       "title": "Per-destination proxy selection.",
-      "status": "in_progress",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r3-notification-proxy-qualification.json"
     },
     {
       "id": "1-123",
@@ -1279,8 +1279,8 @@
       "id": "1-129",
       "legacy_task_id": "M0.60.r04",
       "title": "Redaction and cleanup.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r4-notification-cleanup-qualification.json"
     },
     {
       "id": "1-130",
@@ -1598,19 +1598,19 @@
       "qualification": null
     }
   ],
-  "completed": 147,
+  "completed": 149,
   "total": 174,
-  "current_story": "1-063",
+  "current_story": null,
   "constraints": "14 attempts per inherited logical task by default; explicit user-approved task overrides preserve history; dependencies and required evidence remain binding.",
-  "updated_at": "2026-11-20T15:21:21.454055+00:00",
+  "updated_at": "2026-11-20T15:29:05.809477+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
-  "next_atomic": "M0.60.r03",
-  "next_atomic_reason": "Finish local proxy route verification and retained redaction/cleanup reconciliation.",
-  "current_atomic": "M0.61.r01",
+  "next_atomic": null,
+  "next_atomic_reason": "All independently closable Linux ARM64 stories are accepted. Open V2 and legacy plugin roots still require exact per-method behavior and an identified unchanged user-plugin corpus before dependent stories can be accepted.",
+  "current_atomic": null,
   "r02_closeout": {
     "status": "accepted",
     "qualification": "specs/rust-m0r2-initial-closeout-qualification.json",
@@ -1628,8 +1628,8 @@
       "M0.38.r03"
     ]
   },
-  "current_phase": "in_progress",
-  "current_attempt": 3,
+  "current_phase": "blocked",
+  "current_attempt": null,
   "blockers": [
     {
       "story": "1-037",
@@ -1643,8 +1643,8 @@
       "story": "1-038",
       "task": "M0.53.r03",
       "reason": "unchanged_plugin_error_and_ordering_coverage",
-      "detail": "Reviewed two RPC invocation errors, Promise command failure/rollback, controlled tool interruption and exact Host.resolve precedence. Remaining rejection/ordering cases and unchanged user plugin fixtures are required.",
-      "evidence": "specs/evidence/rust-m0r3-plugin-rejections/tool-interruption-partial-checkpoint-attempt3.json",
+      "detail": "Reviewed two RPC invocation errors, Promise command failure/rollback, controlled tool interruption and exact Host.resolve precedence. Remaining rejection/ordering cases and unchanged user plugin fixtures are required. Four exact invocation errors on the root Promise RPC facades added. Adjacent route errors, registration rejection and alias coverage remain distinct.",
+      "evidence": "specs/evidence/rust-m0r3-plugin-rejections/rpc-errors-partial-checkpoint-attempt4.json",
       "additionalDependentStories": 20
     },
     {
@@ -1659,8 +1659,8 @@
       "story": "1-078",
       "task": "M0.54.r02",
       "reason": "legacy_runtime_fixture_coverage",
-      "detail": "Reviewed real legacy plugin lifecycle, selected direct hooks and five local loader cases with exact order, pure-mode and failure continuation. Remaining natural execution and user fixtures are open. Selected shell.env runs timed out without public runtime evidence. Historical lock execution remains distinct from the manifest-aligned setup failure.",
-      "evidence": "specs/evidence/rust-m0r2-legacy-plugin-behavior/loader-order-partial-checkpoint-attempt11.json",
+      "detail": "Reviewed real legacy plugin lifecycle, selected direct hooks and five local loader cases with exact order, pure-mode and failure continuation. Remaining natural execution and user fixtures are open. Selected shell.env runs timed out without public runtime evidence. Historical lock execution remains distinct from the manifest-aligned setup failure. Exact historic lock LF-AUTH registration override bound. OAuth, shell.env, further legacy behavior and mandatory unchanged user fixture coverage remain open.",
+      "evidence": "specs/evidence/rust-m0r2-legacy-plugin-behavior/auth-registration-partial-checkpoint-attempt12.json",
       "additionalDependentStories": 8,
       "lastFailure": "specs/evidence/rust-m0r2-legacy-plugin-behavior/shell-env-marker-failure-attempt10.json"
     }
@@ -1730,5 +1730,219 @@
       "D05"
     ],
     "availability_qualification": "specs/rust-m0r4-platform-availability-qualification.json"
+  },
+  "linux_arm64_checkpoint": {
+    "accepted": 149,
+    "total": 174,
+    "open": 25,
+    "rootStories": [
+      "1-037",
+      "1-038",
+      "1-039",
+      "1-078"
+    ],
+    "dependentStories": [
+      {
+        "story": "1-046",
+        "task": "M0.53.r05",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039"
+        ]
+      },
+      {
+        "story": "1-057",
+        "task": "M0.55.r01",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039"
+        ]
+      },
+      {
+        "story": "1-058",
+        "task": "M0.55.r04",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039"
+        ]
+      },
+      {
+        "story": "1-059",
+        "task": "M0.56.r01",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039"
+        ]
+      },
+      {
+        "story": "1-062",
+        "task": "M0.59.r01",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039"
+        ]
+      },
+      {
+        "story": "1-080",
+        "task": "M0.55.r02",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039"
+        ]
+      },
+      {
+        "story": "1-081",
+        "task": "M0.55.r03",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039"
+        ]
+      },
+      {
+        "story": "1-082",
+        "task": "M0.55.r05",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039"
+        ]
+      },
+      {
+        "story": "1-083",
+        "task": "M0.55.r06",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039"
+        ]
+      },
+      {
+        "story": "1-084",
+        "task": "M0.56.r02",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039"
+        ]
+      },
+      {
+        "story": "1-092",
+        "task": "M0.59.r02",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039"
+        ]
+      },
+      {
+        "story": "1-106",
+        "task": "M0.54.r04",
+        "rootStories": [
+          "1-078"
+        ]
+      },
+      {
+        "story": "1-107",
+        "task": "M0.56.r04",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039"
+        ]
+      },
+      {
+        "story": "1-109",
+        "task": "M0.59.r03",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039"
+        ]
+      },
+      {
+        "story": "1-168",
+        "task": "M0.64.r01",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039",
+          "1-078"
+        ]
+      },
+      {
+        "story": "1-169",
+        "task": "M0.64.r02",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039",
+          "1-078"
+        ]
+      },
+      {
+        "story": "1-170",
+        "task": "M0.64.r03",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039",
+          "1-078"
+        ]
+      },
+      {
+        "story": "1-171",
+        "task": "M0.65.r01",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039",
+          "1-078"
+        ]
+      },
+      {
+        "story": "1-172",
+        "task": "M0.65.r02",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039",
+          "1-078"
+        ]
+      },
+      {
+        "story": "1-173",
+        "task": "M0.65.r03",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039",
+          "1-078"
+        ]
+      },
+      {
+        "story": "1-174",
+        "task": "M0.65.r04",
+        "rootStories": [
+          "1-037",
+          "1-038",
+          "1-039",
+          "1-078"
+        ]
+      }
+    ],
+    "catalogueQuestion": "_bmad-output/specs/spec-rust-migration/SPEC.md#open-questions",
+    "requiredUnchangedPluginInputs": [
+      "package or plugin name",
+      "exact version or revision",
+      "available unchanged fixture"
+    ],
+    "epicAccepted": false
   }
 }

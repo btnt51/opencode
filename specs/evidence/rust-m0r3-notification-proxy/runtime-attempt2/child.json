@@ -1,0 +1,67 @@
+{
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "bunSHA256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1",
+  "runnerSHA256": "7f0886f6c66db96e5d3cb5d4a528901a2a6bb35d06b9e6f50b7fd791451b30ef",
+  "exitCode": 0,
+  "stdoutSHA256": "219ebe3a6af4a6c143e09a547cf4614ccd55b8e6bb93a9a8ad0fd9984bf6640c",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observation": {
+    "requirementIds": [
+      "NP01",
+      "NP02",
+      "NP03",
+      "NP04"
+    ],
+    "gates": {
+      "NP01": true,
+      "NP02": true,
+      "NP03": true,
+      "NP04": true
+    },
+    "caseCounts": {
+      "direct": 2,
+      "connect": 2,
+      "noProxy": 1,
+      "matching": 7
+    },
+    "proxyObservations": [
+      {
+        "caseLabel": "explicit-url-A",
+        "authorities": [
+          "api.telegram.org:443"
+        ],
+        "directRequests": 0,
+        "closedBeforeShutdown": true,
+        "refusalAfterStop": {
+          "selected": "ECONNREFUSED",
+          "alternate": "ECONNREFUSED"
+        },
+        "redaction": true
+      },
+      {
+        "caseLabel": "environment-B",
+        "authorities": [
+          "api.telegram.org:443"
+        ],
+        "directRequests": 0,
+        "closedBeforeShutdown": true,
+        "refusalAfterStop": {
+          "selected": "ECONNREFUSED",
+          "alternate": "ECONNREFUSED"
+        },
+        "redaction": true
+      },
+      {
+        "caseLabel": "environment-excluded",
+        "authorities": [],
+        "directRequests": 1,
+        "closedBeforeShutdown": null,
+        "refusalAfterStop": {
+          "selected": "ECONNREFUSED",
+          "alternate": "not-created"
+        },
+        "redaction": true
+      }
+    ]
+  }
+}

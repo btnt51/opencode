@@ -1,0 +1,77 @@
+{
+  "task": "M0.54.r02",
+  "story": "1-078",
+  "attempt": 12,
+  "status": "partial",
+  "baseline": "e51fc3232e41bfaa73e7d324f0d40112337b04a0",
+  "evidence": [
+    {
+      "path": "specs/rust-m0r3-legacy-flows-qualification.json",
+      "bytes": 7264,
+      "sha256": "0093fe762d9a2d18bad0bf47dac56b5c58e06e992cc5c372688d9516d2ddafb2"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-legacy-flows/candidate-attempt1.json",
+      "bytes": 6838,
+      "sha256": "b5c27891e660a995a07abf7971874426a91773d56580a7d0cbd9c1677e9ebc82"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-legacy-flows/selected-runtime-binding-attempt1.json",
+      "bytes": 8584,
+      "sha256": "b7abe5add95b06085ae96e755d5b25add96d43bed802bcba447406fd2ceddd47"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-legacy-flows/selected/runtime-attempt1/result.json",
+      "bytes": 10058,
+      "sha256": "5b1f8300246446078ba7ac6c0e5640bf2fb3efa7563c7417c2042838dedb59a8"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-legacy-flows/selected/runtime-attempt1/launch-exit.json",
+      "bytes": 325,
+      "sha256": "9e0cce361930774b8e9a04e29be4853e7ff8bf618d9614e3fee73b039548c8a7"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-legacy-plugin/catalog.json",
+      "bytes": 52398,
+      "sha256": "fba5d8751e76fc70fd8dfa140ffc1020579a8e54f86036327233668751f53a5e"
+    }
+  ],
+  "observed": {
+    "case": {
+      "id": "LF-AUTH",
+      "name": "user plugin overrides built-in github-copilot auth",
+      "status": "pass"
+    },
+    "caseRef": {
+      "path": "specs/evidence/rust-m0r3-legacy-flows/selected/runtime-attempt1/result.json",
+      "bytes": 10058,
+      "sha256": "5b1f8300246446078ba7ac6c0e5640bf2fb3efa7563c7417c2042838dedb59a8",
+      "pointer": "/cases/4"
+    },
+    "publicLeaf": {
+      "id": "legacy-plugin:hook:auth",
+      "publicPath": "Hooks.auth",
+      "evidence": {
+        "path": "specs/evidence/rust-m0r3-legacy-plugin/catalog.json",
+        "bytes": 52398,
+        "sha256": "fba5d8751e76fc70fd8dfa140ffc1020579a8e54f86036327233668751f53a5e",
+        "pointer": "/leaves/4"
+      }
+    },
+    "testPath": "test/plugin/auth-override.test.ts",
+    "selector": {
+      "id": "LF-AUTH",
+      "name": "user plugin overrides built-in github-copilot auth"
+    },
+    "inputIdentitiesUnchanged": true,
+    "childNaturalExit": true,
+    "ownedRootAbsent": true,
+    "scope": "Historical lock-authoritative legacy hooks registration override for LF-AUTH only."
+  },
+  "wholeStoryAccepted": false,
+  "newOriginalExecutions": 0,
+  "limits": [
+    "No use of a real GitHub credential or OAuth exchange.",
+    "No manifest-aligned runtime or shell.env proof. Other hook behavior and mandatory unchanged legacy user fixtures remain open."
+  ]
+}

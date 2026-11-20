@@ -1,0 +1,311 @@
+{
+  "task": "M0.53.r03",
+  "story": "1-038",
+  "attempt": 4,
+  "status": "partial",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence": [
+    {
+      "path": "specs/rust-m0r3-rpc-errors-qualification.json",
+      "bytes": 1155,
+      "sha256": "93ebfdf05bb644f71721cff4483bbf55276419a7b7ddda04f7c33130c96148a4"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-rpc-errors/candidate.json",
+      "bytes": 10186,
+      "sha256": "732046aba509f68fef1c34312b51bb866df42ffb1fe308bc1e3a9a78a20c017d"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-rpc-errors/runtime-attempt3/result.json",
+      "bytes": 4951,
+      "sha256": "d05dc3fe8fbfafb26b662cd5a72fd9f77438549648106aa3cdd7db4202c718c0"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-rpc-errors/canonical-check-attempt3.json",
+      "bytes": 222,
+      "sha256": "442ef6834eacb18dcff79159e18a1cf5859f6fc936f5a8ee43e30b1f7562030a"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-rpc-errors/runtime-binding-attempt3.json",
+      "bytes": 8335,
+      "sha256": "e6cfd77291b829eeed1afa7775e7abe68b82f4083ce1d0e7463d7487c0a4ac6d"
+    },
+    {
+      "path": "rust/e2e/fixtures/m1c/legacy-promise.ts",
+      "bytes": 801,
+      "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-rpc-errors/synthetic-errors.ts",
+      "bytes": 1227,
+      "sha256": "dc5f0f1dac3b04abbec967f98518136fd8061d7ce12d067aae4b4641ceb439f0"
+    }
+  ],
+  "entityBindings": [
+    {
+      "id": "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/rpc/register",
+      "evidence": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/133"
+      }
+    },
+    {
+      "id": "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/define",
+      "evidence": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/319"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "unavailable",
+      "request": {
+        "rpcID": "fixture.missing",
+        "method": "echo",
+        "body": {
+          "input": "hello"
+        }
+      },
+      "status": 400,
+      "response": {
+        "_tag": "RpcError",
+        "type": "rpc.unavailable",
+        "message": "RPC is unavailable: fixture.missing"
+      },
+      "source": {
+        "path": "specs/evidence/rust-m0r3-rpc-errors/runtime-attempt3/result.json",
+        "bytes": 4951,
+        "sha256": "d05dc3fe8fbfafb26b662cd5a72fd9f77438549648106aa3cdd7db4202c718c0",
+        "pointer": "/calls/0"
+      },
+      "entityIds": [],
+      "facet": "adjacent RPC route or envelope boundary"
+    },
+    {
+      "id": "missing-method",
+      "request": {
+        "rpcID": "fixture.m1c.legacy",
+        "method": "missing",
+        "body": {
+          "input": "hello"
+        }
+      },
+      "status": 400,
+      "response": {
+        "_tag": "RpcError",
+        "type": "rpc.method_not_found",
+        "message": "Unknown RPC method: fixture.m1c.legacy.missing"
+      },
+      "source": {
+        "path": "specs/evidence/rust-m0r3-rpc-errors/runtime-attempt3/result.json",
+        "bytes": 4951,
+        "sha256": "d05dc3fe8fbfafb26b662cd5a72fd9f77438549648106aa3cdd7db4202c718c0",
+        "pointer": "/calls/1"
+      },
+      "entityIds": [],
+      "facet": "adjacent RPC route or envelope boundary"
+    },
+    {
+      "id": "invalid-input",
+      "request": {
+        "rpcID": "fixture.rpc.errors",
+        "method": "checked",
+        "body": {
+          "input": 17
+        }
+      },
+      "status": 400,
+      "response": {
+        "_tag": "RpcError",
+        "type": "rpc.invalid_input",
+        "message": "Expected synthetic string"
+      },
+      "source": {
+        "path": "specs/evidence/rust-m0r3-rpc-errors/runtime-attempt3/result.json",
+        "bytes": 4951,
+        "sha256": "d05dc3fe8fbfafb26b662cd5a72fd9f77438549648106aa3cdd7db4202c718c0",
+        "pointer": "/calls/2"
+      },
+      "entityIds": [
+        "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/rpc/register",
+        "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/define"
+      ],
+      "facet": "registered Promise RPC invocation"
+    },
+    {
+      "id": "invalid-output",
+      "request": {
+        "rpcID": "fixture.rpc.errors",
+        "method": "badOutput",
+        "body": {
+          "input": "hello"
+        }
+      },
+      "status": 500,
+      "response": {
+        "_tag": "RpcInternalError",
+        "type": "rpc.invalid_output",
+        "message": "Expected synthetic output string"
+      },
+      "source": {
+        "path": "specs/evidence/rust-m0r3-rpc-errors/runtime-attempt3/result.json",
+        "bytes": 4951,
+        "sha256": "d05dc3fe8fbfafb26b662cd5a72fd9f77438549648106aa3cdd7db4202c718c0",
+        "pointer": "/calls/3"
+      },
+      "entityIds": [
+        "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/rpc/register",
+        "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/define"
+      ],
+      "facet": "registered Promise RPC invocation"
+    },
+    {
+      "id": "declared",
+      "request": {
+        "rpcID": "fixture.rpc.errors",
+        "method": "declared",
+        "body": {
+          "input": "hello"
+        }
+      },
+      "status": 400,
+      "response": {
+        "_tag": "RpcError",
+        "type": "sample.denied",
+        "message": "Synthetic denied",
+        "data": {
+          "reason": "fixture"
+        }
+      },
+      "source": {
+        "path": "specs/evidence/rust-m0r3-rpc-errors/runtime-attempt3/result.json",
+        "bytes": 4951,
+        "sha256": "d05dc3fe8fbfafb26b662cd5a72fd9f77438549648106aa3cdd7db4202c718c0",
+        "pointer": "/calls/4"
+      },
+      "entityIds": [
+        "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/rpc/register",
+        "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/define"
+      ],
+      "facet": "registered Promise RPC invocation"
+    },
+    {
+      "id": "normalized",
+      "request": {
+        "rpcID": "fixture.rpc.errors",
+        "method": "throws",
+        "body": {
+          "input": "hello"
+        }
+      },
+      "status": 500,
+      "response": {
+        "_tag": "RpcInternalError",
+        "type": "rpc.internal",
+        "message": "RPC call failed"
+      },
+      "source": {
+        "path": "specs/evidence/rust-m0r3-rpc-errors/runtime-attempt3/result.json",
+        "bytes": 4951,
+        "sha256": "d05dc3fe8fbfafb26b662cd5a72fd9f77438549648106aa3cdd7db4202c718c0",
+        "pointer": "/calls/5"
+      },
+      "entityIds": [
+        "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/Context/rpc/register",
+        "v2.plugin/promise/callable/%40opencode%2Fplugin/Plugin/define"
+      ],
+      "facet": "registered Promise RPC invocation"
+    },
+    {
+      "id": "bad-envelope",
+      "request": {
+        "rpcID": "fixture.m1c.legacy",
+        "method": "echo",
+        "body": []
+      },
+      "status": 400,
+      "response": {
+        "_tag": "InvalidRequestError",
+        "message": "Expected Rpc.Input",
+        "kind": "Payload"
+      },
+      "source": {
+        "path": "specs/evidence/rust-m0r3-rpc-errors/runtime-attempt3/result.json",
+        "bytes": 4951,
+        "sha256": "d05dc3fe8fbfafb26b662cd5a72fd9f77438549648106aa3cdd7db4202c718c0",
+        "pointer": "/calls/6"
+      },
+      "entityIds": [],
+      "facet": "adjacent RPC route or envelope boundary"
+    },
+    {
+      "id": "healthy",
+      "request": {
+        "rpcID": "fixture.m1c.legacy",
+        "method": "echo",
+        "body": {
+          "input": {
+            "case": "after-errors",
+            "value": 23
+          }
+        }
+      },
+      "status": 200,
+      "response": {
+        "output": {
+          "case": "after-errors",
+          "value": 23
+        }
+      },
+      "source": {
+        "path": "specs/evidence/rust-m0r3-rpc-errors/runtime-attempt3/result.json",
+        "bytes": 4951,
+        "sha256": "d05dc3fe8fbfafb26b662cd5a72fd9f77438549648106aa3cdd7db4202c718c0",
+        "pointer": "/calls/7"
+      },
+      "entityIds": [],
+      "facet": "post-error health"
+    }
+  ],
+  "fixtureClassification": [
+    {
+      "id": "fixture.m1c.legacy",
+      "classification": "unchanged",
+      "source": {
+        "path": "rust/e2e/fixtures/m1c/legacy-promise.ts",
+        "bytes": 801,
+        "sha256": "63ea8fff287df21a4ec870f8d99bd2a885b9dac7905c69b70886f8ece7f69ac7"
+      }
+    },
+    {
+      "id": "fixture.rpc.errors",
+      "classification": "synthetic fixture from accepted run",
+      "source": {
+        "path": "specs/evidence/rust-m0r3-rpc-errors/synthetic-errors.ts",
+        "bytes": 1227,
+        "sha256": "dc5f0f1dac3b04abbec967f98518136fd8061d7ce12d067aae4b4641ceb439f0"
+      }
+    }
+  ],
+  "actualCleanup": {
+    "pid": 10,
+    "exitCode": 0,
+    "reaped": true,
+    "listenerRefused": true,
+    "marker": "done"
+  },
+  "newRegisteredInvocationFacets": 4,
+  "adjacentBoundaries": 3,
+  "postErrorHealthCases": 1,
+  "wholeStoryAccepted": false,
+  "newOriginalExecutions": 0,
+  "limits": [
+    "Existing fixture registrations succeeded before invocation. Invocation errors do not demonstrate registration rejection.",
+    "No facade alias or general plugin ordering claim. Mandatory unchanged user corpus and outstanding per-method cases remain open."
+  ]
+}
