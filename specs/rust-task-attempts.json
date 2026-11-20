@@ -11272,10 +11272,10 @@
     "M0.42.r01": {
       "budget_id": "M0.42.r01",
       "limit": 14,
-      "attempts_used": 1,
+      "attempts_used": 3,
       "active_attempt": null,
-      "state": "in_progress",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Previously pending. No M0.42.r01 task history or earlier ordinary PTY lifecycle including live resize found. Earlier exact tuple tests belong to M0.36.r03 and did not observe live resize.",
       "attempts": [
         {
@@ -11286,6 +11286,24 @@
           "finished_at": "2026-11-20T13:21:10.315361+00:00",
           "outcome": "The client treated a public binary cursor metadata frame as terminal text. Server startup, authenticated creation, and WebSocket HTTP101 succeeded; resize was not reached. Owned server reaped and root removed.",
           "evidence": "specs/evidence/rust-m0r1-ordinary-pty/runtime-attempt1/result.json"
+        },
+        {
+          "number": 2,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T13:21:39.051965+00:00",
+          "scope": "Decode public binary cursor metadata separately from terminal output, then rerun the same B01 live ordinary PTY scenario.",
+          "finished_at": "2026-11-20T13:23:53.325536+00:00",
+          "outcome": "Stage reached actual child output 24 80 after HTTP200. The matcher counted the newline immediately after its BEGIN delimiter as a blank content line, so this run did not reach the second resize or normal PTY exit.",
+          "evidence": "specs/evidence/rust-m0r1-ordinary-pty/runtime-attempt2/result.json"
+        },
+        {
+          "number": 3,
+          "status": "accepted",
+          "started_at": "2026-11-20T13:23:53.325536+00:00",
+          "scope": "Parse delimiter lines as line boundaries, preserve exact dimensions and all other clauses. Rerun unchanged B01 independently.",
+          "finished_at": "2026-11-20T13:27:31.373125+00:00",
+          "outcome": "Exact B01 release ordinary PTY created, attached, accepted input, printed two exact post-update terminal dimensions, exited naturally and cleaned up. Independent review clear and canonical check 35/35.",
+          "evidence": "specs/rust-m0r1-ordinary-pty-qualification.json"
         }
       ]
     },
@@ -11317,7 +11335,73 @@
           "evidence": "specs/rust-m0r1-capability-identities-qualification.json"
         }
       ]
+    },
+    "M0.58.r01": {
+      "budget_id": "M0.58.r01",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Previously pending; no historical M0.58.r01 cycle found. Accepted ordinary loopback reachability does not exercise the configured sandbox broker.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-11-20T13:22:59.480403+00:00",
+          "scope": "Run exactly one immutable controlled allowed-endpoint test on Linux ARM64 in private loopback, with injected DNS/dial and actual Unix/TCP transport; no production networking or external endpoints.",
+          "finished_at": "2026-11-20T13:24:50.483918+00:00",
+          "outcome": "Immutable supported gate exercised actual Unix and local TCP transport via a controlled fixture; one test and five assertions passed, independent review clear, canonical check passed 35/35.",
+          "evidence": "specs/rust-m0r1-sandbox-allowed-endpoint-qualification.json"
+        }
+      ]
+    },
+    "M0.57.r01": {
+      "budget_id": "M0.57.r01",
+      "limit": 14,
+      "attempts_used": 2,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "Previously pending; no earlier M0.57.r01 budget history found. B01 ordinary HTTP filesystem read/write is accepted but does not establish enabled workspace-root sandbox policy.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "unsuccessful",
+          "started_at": "2026-11-20T13:25:09.250615+00:00",
+          "scope": "Linux ARM64 pinned Sandbox.Service under sandbox:true. Authorize write/read of exact owned file bytes and verify actual permitted effect and cleanup.",
+          "finished_at": "2026-11-20T13:26:58.562685+00:00",
+          "outcome": "Bound Bun syntax check found direct await inside Effect.gen; no Original execution was started.",
+          "evidence": "specs/evidence/rust-m0r1-sandbox-allowed-filesystem/syntax-attempt1.log"
+        },
+        {
+          "number": 2,
+          "status": "accepted",
+          "started_at": "2026-11-20T13:26:58.562685+00:00",
+          "scope": "Use Effect promise execution for actual independent file operations, then run syntax and focused live checks.",
+          "finished_at": "2026-11-20T13:30:15.641394+00:00",
+          "outcome": "Pinned sandbox policy named gate and real approved file effect passed, exact bytes independently read, owned resources removed, independent review clear and canonical check 35/35.",
+          "evidence": "specs/rust-m0r1-sandbox-allowed-filesystem-qualification.json"
+        }
+      ]
+    },
+    "M0.37.r02": {
+      "budget_id": "M0.37.r02",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "Previously pending; no M0.37.r02 ledger history found. Source registry's M0B values are source-profile labels, not per-facade migration ownership.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "in_progress",
+          "started_at": "2026-11-20T13:28:43.318866+00:00",
+          "scope": "Assign exact declared operations and architecture current/target owner/phase for all 4,773 accepted stable IDs, with explicit planning decisions for auxiliary packages and preserved source metadata."
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-20T13:21:10.315361+00:00"
+  "updated_at": "2026-11-20T13:30:15.641394+00:00"
 }

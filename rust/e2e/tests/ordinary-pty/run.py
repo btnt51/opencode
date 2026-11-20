@@ -45,6 +45,7 @@ class WebSocket:
             self.sock.close()
             raise ScenarioFailure("websocket upgrade rejected")
         self.status = 101
+        self.cursor_numbers = []
         self.buffer = bytearray(response.split(b"\r\n\r\n", 1)[1])
 
     def _read_until(self, marker: bytes) -> bytes:
@@ -105,10 +106,24 @@ class WebSocket:
         self.buffer = self.buffer[length:]
         if mask:
             data = bytes(byte ^ mask[index % 4] for index, byte in enumerate(data))
-        if first & 0x0F == 8:
+        opcode = first & 0x0F
+        if opcode == 8:
             raise ScenarioFailure("websocket closed")
-        if first & 0x0F not in (1, 2):
+        if opcode not in (1, 2):
             return self.read_text()
+        if opcode == 2 and data.startswith(b"\x00"):
+            try:
+                metadata = json.loads(data[1:])
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                metadata = None
+            if (
+                isinstance(metadata, dict)
+                and set(metadata) == {"cursor"}
+                and type(metadata["cursor"]) is int
+                and metadata["cursor"] >= 0
+            ):
+                self.cursor_numbers.append(metadata["cursor"])
+                return ""
         return data.decode("utf-8", errors="replace")
 
     def wait_for(self, token: str) -> str:
@@ -184,6 +199,7 @@ def main() -> int:
         root_url, process = start_server(Path(args.binary), workspace, credential, result["evidence"])
         info_status, info = request(root_url + "/api/info", credential)
         result["evidence"]["api_info_status"] = info_status
+        result["evidence"]["product_version"] = info.get("version") if isinstance(info, dict) else None
         if info_status != 200 or not isinstance(info, dict) or info.get("version") != "2.0.16":
             raise ScenarioFailure("server version check failed")
 
@@ -205,12 +221,14 @@ def main() -> int:
         first = ws.wait_for("OPTY_READY")
         ready_lines = normalized_lines(first)
         result["evidence"]["ready_output_lines"] = ready_lines
+        result["evidence"]["websocket_cursor_numbers"] = list(ws.cursor_numbers)
         if ready_lines != ["OPTY_READY"]:
             raise ScenarioFailure("PTY child readiness output missing")
         ws.send_text("INPUT_MARKER\n")
         input_output = ws.wait_for("CHILD_INPUT_END")
         input_lines = normalized_lines(input_output)
         result["evidence"]["input_output_lines"] = input_lines
+        result["evidence"]["websocket_cursor_numbers"] = list(ws.cursor_numbers)
         if input_lines.count("CHILD:INPUT_MARKER") != 1:
             raise ScenarioFailure("PTY child output did not contain submitted input")
         result["requirements"]["OP02"] = "passed"
@@ -223,9 +241,13 @@ def main() -> int:
             ws.send_text(marker + "\n")
             output = ws.wait_for(f"CHILD_SIZE_{number}_END")
             expected = f"{rows} {cols}"
-            segment = output.split(f"CHILD_SIZE_{number}_BEGIN", 1)[-1].split(f"CHILD_SIZE_{number}_END", 1)[0]
-            size_lines = normalized_lines(segment)
+            size_lines = exact_lines_between(
+                output,
+                f"CHILD_SIZE_{number}_BEGIN",
+                f"CHILD_SIZE_{number}_END",
+            )
             result["evidence"][f"resize_{number}_child_lines"] = size_lines
+            result["evidence"]["websocket_cursor_numbers"] = list(ws.cursor_numbers)
             if size_lines != [expected]:
                 raise ScenarioFailure(f"PTY child size {number} mismatch")
         result["requirements"]["OP03"] = "passed"
@@ -296,6 +318,7 @@ def main() -> int:
         result["reason"] = str(exc) if isinstance(exc, ScenarioFailure) else type(exc).__name__
     finally:
         if ws:
+            result["evidence"]["websocket_cursor_numbers"] = list(ws.cursor_numbers)
             ws.close()
         if process and process.poll() is None:
             try:
@@ -381,6 +404,17 @@ def normalized_lines(value: str) -> list[str]:
 
     value = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", value)
     return value.replace("\r\n", "\n").replace("\r", "\n").splitlines()
+
+
+def exact_lines_between(value: str, begin: str, end: str) -> list[str]:
+    lines = normalized_lines(value)
+    if lines.count(begin) != 1 or lines.count(end) != 1:
+        raise ScenarioFailure("terminal output markers are not complete unique lines")
+    start = lines.index(begin)
+    finish = lines.index(end)
+    if finish <= start:
+        raise ScenarioFailure("terminal output markers are out of order")
+    return lines[start + 1 : finish]
 
 
 if __name__ == "__main__":

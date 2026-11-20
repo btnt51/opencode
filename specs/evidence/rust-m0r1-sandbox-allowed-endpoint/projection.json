@@ -1,0 +1,55 @@
+{
+  "task": "M0.58.r01",
+  "story": "1-061",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "attempt": 1,
+  "test": {
+    "path": "packages/core/test/sandbox-network.test.ts",
+    "name": "authorizes before DNS and pins the selected address",
+    "bytes": 4466,
+    "sha256": "c981590a7ef46fa670985848aaf660d7f14f4eddb69046415e5726ce559dcf3f"
+  },
+  "runner": {
+    "path": "/home/btnt51/.bun/bin/bun",
+    "sha256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1",
+    "version": "1.4.2"
+  },
+  "execution": {
+    "argv": [
+      "/usr/bin/unshare",
+      "--user",
+      "--map-root-user",
+      "--mount",
+      "--pid",
+      "--fork",
+      "--kill-child=SIGTERM",
+      "--net",
+      "--mount-proc",
+      "/bin/sh",
+      "-c",
+      "ip link set lo up && ip -j link && exec \"$@\"",
+      "sandbox-broker-gate",
+      "/home/btnt51/.bun/bin/bun",
+      "run",
+      "test",
+      "./test/sandbox-network.test.ts",
+      "--test-name-pattern",
+      "authorizes before DNS and pins the selected address"
+    ],
+    "cwd": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core",
+    "exitCode": 0,
+    "host": "Linux aarch64",
+    "loopbackOnly": true,
+    "privateRootAbsent": true,
+    "elapsedSeconds": 1.562,
+    "logSHA256": "3bec154db26986082f49deb23b3d15983a05d7d7ac6dac47ac74f40b083664a4"
+  },
+  "observedFixtureAssertions": {
+    "passed": true,
+    "endpoint": "http://allowed.example:80/",
+    "selectedControlledIPv4": "93.184.216.34",
+    "lookups": 1,
+    "expectedUpstreamBody": "ok",
+    "transport": "real Unix broker socket and owned loopback TCP upstream; DNS and dial injected"
+  }
+}

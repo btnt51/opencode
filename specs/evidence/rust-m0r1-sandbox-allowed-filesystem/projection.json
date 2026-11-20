@@ -1,0 +1,58 @@
+{
+  "task": "M0.57.r01",
+  "story": "1-060",
+  "attempt": 2,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "originalTest": {
+    "path": "packages/core/test/sandbox.test.ts",
+    "name": "enforces workspace, external roots, denies, and symlink canonical paths",
+    "bytes": 7297,
+    "sha256": "2c3ae661faa4ed78ecd3731912e4520c7e7a52f3e73901f8435c61a1cdd8dd44"
+  },
+  "runner": {
+    "path": "rust/e2e/tests/sandbox-filesystem/fs01-sandbox-filesystem.ts",
+    "sha256": "d89c133c86848534b79f43f9c59b60a90b3c6b8e026bde8b2f66d584b49f65b5",
+    "bunSHA256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1"
+  },
+  "execution": {
+    "argv": [
+      "/usr/bin/unshare",
+      "--user",
+      "--map-root-user",
+      "--mount",
+      "--pid",
+      "--fork",
+      "--kill-child=SIGTERM",
+      "--net",
+      "--mount-proc",
+      "/bin/sh",
+      "-c",
+      "ip link set lo up && ip -j link && \"$1\" run test ./test/sandbox.test.ts --test-name-pattern \"$2\" && exec \"$1\" --no-env-file \"$3\"",
+      "sandbox-filesystem-gate",
+      "/home/btnt51/.bun/bin/bun",
+      "enforces workspace, external roots, denies, and symlink canonical paths",
+      "/home/btnt51/ai/opencode/rust/e2e/tests/sandbox-filesystem/fs01-sandbox-filesystem.ts"
+    ],
+    "cwd": "/home/btnt51/ai/opencode/rust/target/v2-baseline/packages/core",
+    "exitCode": 0,
+    "loopbackOnly": true,
+    "ownedRootAbsent": true,
+    "elapsedSeconds": 10.02,
+    "logSHA256": "1c59629afacde0e74ac23ef40ae52fb88052f6c4c95426be80124e6a58376953"
+  },
+  "passed": true,
+  "observations": {
+    "requirementIds": [
+      "FS01",
+      "FS02",
+      "FS03",
+      "FS04"
+    ],
+    "sandboxEnabled": true,
+    "writeAuthorized": true,
+    "readAuthorized": true,
+    "observedContent": "M057_ALLOWED\n",
+    "workspaceAbsent": true,
+    "fileAbsent": true
+  }
+}
