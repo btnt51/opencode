@@ -1,0 +1,756 @@
+{
+  "task": "M0.61.r04",
+  "story": "1-110",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "attempt": 1,
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r1-session-performance/runtime-attempt3/result.json",
+      "bytes": 30733,
+      "sha256": "fc96e2fa74af29e170b5b78b77452686bca52a6dd644ed58407d8e4f7d1499bd"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt5/result.json",
+      "bytes": 52995,
+      "sha256": "5da42e21a7581aa604eab9b11e59439307d0d9ea27e9eac0445e2a228aa9e9f6"
+    },
+    {
+      "path": "specs/evidence/rust-m0r3-session-resources/projection.json",
+      "bytes": 13472,
+      "sha256": "d83e25b2a57c3ee93e46acb447b92397cbf5bbd53d4a03f88dac8df95e1c3652"
+    },
+    {
+      "path": "specs/rust-m0r1-session-performance-qualification.json",
+      "bytes": 1429,
+      "sha256": "863cda77547663c92f3f30a32cc52f5776a4dfb602b992eed043d6748efe2e4e"
+    },
+    {
+      "path": "specs/rust-m0r2-cancel-recovery-qualification.json",
+      "bytes": 1377,
+      "sha256": "6a58b427298cbb8862283a8ac46afc94d7b9c9319222bdd24b668d8ee919cbf5"
+    },
+    {
+      "path": "specs/rust-m0r3-session-resources-qualification.json",
+      "bytes": 1537,
+      "sha256": "960cc9eaf49d6be116583770abbe217a803c33a35c0dd7498bcde64bd8d0f5a6"
+    }
+  ],
+  "inputReceipts": {
+    "fixed": {
+      "path": "specs/evidence/rust-m0r1-session-performance/runtime-attempt3/result.json",
+      "bytes": 30733,
+      "sha256": "fc96e2fa74af29e170b5b78b77452686bca52a6dd644ed58407d8e4f7d1499bd"
+    },
+    "recovery": {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt5/result.json",
+      "bytes": 52995,
+      "sha256": "5da42e21a7581aa604eab9b11e59439307d0d9ea27e9eac0445e2a228aa9e9f6"
+    },
+    "resources": {
+      "path": "specs/evidence/rust-m0r3-session-resources/projection.json",
+      "bytes": 13472,
+      "sha256": "d83e25b2a57c3ee93e46acb447b92397cbf5bbd53d4a03f88dac8df95e1c3652"
+    }
+  },
+  "host": {
+    "kernel": "6.18.50+rpt-rpi-v8",
+    "system": "Linux-6.18.50+rpt-rpi-v8-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "logical_cpus": 4,
+    "cpu_model": {
+      "cpu0_midr_el1": "0x00000000410fd083"
+    },
+    "device_tree_model": "Raspberry Pi 4 Model B Rev 1.5",
+    "memory_total": "8007396 kB",
+    "conditions": "single-run local qualification; no external provider"
+  },
+  "tuple": "B01",
+  "OriginalVersion": "2.0.16",
+  "method": {
+    "fixed": {
+      "workload": "M061_FIXED_INPUT",
+      "expectedText": "STREAM_FIRST STREAM_LAST",
+      "serial": {
+        "warmups": 2,
+        "samples": 10
+      },
+      "fourSession": {
+        "warmups": 1,
+        "samples": 5,
+        "sessionsPerBatch": 4
+      },
+      "providerRequests": 36
+    },
+    "recovery": {
+      "workload": "M061_CANCEL_RECOVERY",
+      "expectedText": "STREAM_FIRST STREAM_LAST",
+      "cancellation": {
+        "warmups": 2,
+        "samples": 10
+      },
+      "recovery": {
+        "warmups": 1,
+        "samples": 5
+      },
+      "providerRequests": 24,
+      "mode": "owned managed service, fixed pre-header fixture hold, SIGKILL/reap and same profile restart for recovery"
+    },
+    "resources": {
+      "serialWindows": 10,
+      "fourSessionWindows": 5,
+      "rawSamples": 767,
+      "nominalIntervalSeconds": 0.02,
+      "observedGapMilliseconds": {
+        "min": 21,
+        "max": 53
+      },
+      "units": {
+        "page_size_bytes": 4096,
+        "clock_ticks_per_second": 100
+      },
+      "scope": "exact backend bracket CPU and sampled backend/tree RSS",
+      "treeCpuWindows": {
+        "matchingCohorts": 13,
+        "incomplete": 2
+      }
+    }
+  },
+  "metrics": [
+    {
+      "id": "serial.prompt_admission_latency_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "fixed",
+      "publicField": "serial.samples[].prompt_admission_latency_seconds",
+      "samples": [
+        0.02811205299803987,
+        0.02687239702208899,
+        0.021043499000370502,
+        0.024699320987565443,
+        0.05344359198352322,
+        0.019196013978216797,
+        0.026710212987381965,
+        0.02596771900425665,
+        0.021883584995521232,
+        0.020497891993727535
+      ],
+      "statistics": {
+        "count": 10,
+        "min": 0.019196013978216797,
+        "max": 0.05344359198352322,
+        "mean": 0.026842628495069222,
+        "median": 0.025333519995911047,
+        "populationSD": 0.009335677591749875,
+        "p95NearestRank": 0.05344359198352322
+      }
+    },
+    {
+      "id": "four_session.per_session_prompt_admission_latency_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "fixed",
+      "publicField": "batches.samples[].sessions[].prompt_admission_latency_seconds",
+      "samples": [
+        0.01628525898559019,
+        0.057406580017413944,
+        0.029325451992917806,
+        0.045007325999904424,
+        0.06439959799172357,
+        0.08222245599608868,
+        0.02316348100430332,
+        0.047235308011295274,
+        0.045328287000302225,
+        0.05743818997871131,
+        0.03057733000605367,
+        0.018278298986842856,
+        0.03293977401335724,
+        0.019340326980454847,
+        0.43817185700754635,
+        0.047304327017627656,
+        0.056241865997435525,
+        0.043602115008980036,
+        0.4702413240156602,
+        0.029863225005101413
+      ],
+      "statistics": {
+        "count": 20,
+        "min": 0.01628525898559019,
+        "max": 0.4702413240156602,
+        "mean": 0.08271861905086553,
+        "median": 0.045167806500103325,
+        "populationSD": 0.1250343468125873,
+        "p95NearestRank": 0.43817185700754635
+      }
+    },
+    {
+      "id": "serial.admission_to_first_delta_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "fixed",
+      "publicField": "serial.samples[].admission_to_first_delta_seconds",
+      "samples": [
+        0.24488258399651386,
+        0.2922718170157168,
+        0.2802183020103257,
+        0.1904453139868565,
+        0.33684849899145775,
+        0.18979109797510318,
+        0.1923197629803326,
+        0.29602400900330395,
+        0.22129804998985492,
+        0.2067684989888221
+      ],
+      "statistics": {
+        "count": 10,
+        "min": 0.18979109797510318,
+        "max": 0.33684849899145775,
+        "mean": 0.24508679349382873,
+        "median": 0.2330903169931844,
+        "populationSD": 0.050336231784580306,
+        "p95NearestRank": 0.33684849899145775
+      }
+    },
+    {
+      "id": "four_session.per_session_admission_to_first_delta_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "fixed",
+      "publicField": "batches.samples[].sessions[].admission_to_first_delta_seconds",
+      "samples": [
+        0.7880514370044693,
+        0.7901733840117231,
+        0.7893674270017073,
+        0.7906787859974429,
+        0.8935488559945952,
+        0.8934417639975436,
+        0.8874916990171187,
+        0.8929805630177725,
+        0.7860689910012297,
+        0.7859276579983998,
+        0.7850545160181355,
+        0.7835576589859556,
+        0.6684097250108607,
+        0.6663076489930972,
+        0.7207755300041754,
+        0.6703526909986977,
+        0.7098081540025305,
+        0.7099551900173537,
+        0.7715784769970924,
+        0.7081101490184665
+      ],
+      "statistics": {
+        "count": 20,
+        "min": 0.6663076489930972,
+        "max": 0.8935488559945952,
+        "mean": 0.7745820152544184,
+        "median": 0.7854910870082676,
+        "populationSD": 0.07278574566862617,
+        "p95NearestRank": 0.8934417639975436
+      }
+    },
+    {
+      "id": "serial.admission_to_idle_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "fixed",
+      "publicField": "serial.samples[].admission_to_idle_seconds",
+      "samples": [
+        0.24273619300220162,
+        0.2868784900056198,
+        0.2783273730019573,
+        0.18844475600053556,
+        0.33315682399552315,
+        0.18834040500223637,
+        0.1907086829887703,
+        0.29183689499041066,
+        0.2185707569879014,
+        0.20528299297438934
+      ],
+      "statistics": {
+        "count": 10,
+        "min": 0.18834040500223637,
+        "max": 0.33315682399552315,
+        "mean": 0.24242833689495455,
+        "median": 0.2306534749950515,
+        "populationSD": 0.04939750028268224,
+        "p95NearestRank": 0.33315682399552315
+      }
+    },
+    {
+      "id": "four_session.per_session_admission_to_idle_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "fixed",
+      "publicField": "batches.samples[].sessions[].admission_to_idle_seconds",
+      "samples": [
+        0.587577665981371,
+        0.7856692900240887,
+        0.6481713859830052,
+        0.7345958449877799,
+        0.83934334301739,
+        0.9005123550014105,
+        0.7557590650103521,
+        0.7985353530093562,
+        0.7283196180069353,
+        0.7808564949955326,
+        0.6580375290068332,
+        0.5961195609997958,
+        0.5234251219953876,
+        0.480274206987815,
+        0.7198504999978468,
+        0.5705258950183634,
+        0.6143522490165196,
+        0.5731890769966412,
+        0.7706653909990564,
+        0.5245780200057197
+      ],
+      "statistics": {
+        "count": 20,
+        "min": 0.480274206987815,
+        "max": 0.9005123550014105,
+        "mean": 0.67951789835206,
+        "median": 0.68894401450234,
+        "populationSD": 0.11480446403841628,
+        "p95NearestRank": 0.83934334301739
+      }
+    },
+    {
+      "id": "serial.provider_first_write_to_first_delta_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "fixed",
+      "publicField": "serial.samples[].provider_first_write_to_first_delta_seconds",
+      "samples": [
+        0.07667905499693006,
+        0.1222669139970094,
+        0.0737746340164449,
+        0.062482854002155364,
+        0.11083806099486537,
+        0.06268740797531791,
+        0.05530878098215908,
+        0.12352653298876248,
+        0.06992710899794474,
+        0.08134772098856047
+      ],
+      "statistics": {
+        "count": 10,
+        "min": 0.05530878098215908,
+        "max": 0.12352653298876248,
+        "mean": 0.08388390699401498,
+        "median": 0.07522684450668748,
+        "populationSD": 0.02418777717949432,
+        "p95NearestRank": 0.12352653298876248
+      }
+    },
+    {
+      "id": "four_session.per_session_provider_first_write_to_first_delta_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "fixed",
+      "publicField": "batches.samples[].sessions[].provider_first_write_to_first_delta_seconds",
+      "samples": [
+        0.5838097700034268,
+        0.3045085899939295,
+        0.4964754110260401,
+        0.3986291170003824,
+        0.31789820597623475,
+        0.21356409299187362,
+        0.6211690090131015,
+        0.45107005099998787,
+        0.39440194799681194,
+        0.2846626560203731,
+        0.48235185601515695,
+        0.6011916869902052,
+        0.37155529600568116,
+        0.4989847800170537,
+        0.0467293499968946,
+        0.24446953198639676,
+        0.251023663993692,
+        0.3657434350170661,
+        0.060677756991935894,
+        0.5220818370289635
+      ],
+      "statistics": {
+        "count": 20,
+        "min": 0.0467293499968946,
+        "max": 0.6211690090131015,
+        "mean": 0.37554990225326035,
+        "median": 0.38297862200124655,
+        "populationSD": 0.159198423895721,
+        "p95NearestRank": 0.6011916869902052
+      }
+    },
+    {
+      "id": "four_session.elapsed_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "fixed",
+      "publicField": "batches.samples[].elapsed_seconds",
+      "samples": [
+        0.786752003012225,
+        0.9019179180031642,
+        0.7821751139999833,
+        0.7206277899967972,
+        0.7727532999997493
+      ],
+      "statistics": {
+        "count": 5,
+        "min": 0.7206277899967972,
+        "max": 0.9019179180031642,
+        "mean": 0.7928452250023839,
+        "median": 0.7821751139999833,
+        "populationSD": 0.059442197722771005,
+        "p95NearestRank": 0.9019179180031642
+      }
+    },
+    {
+      "id": "four_session.throughput_sessions_per_second",
+      "unit": "sessions/second",
+      "preferredDirection": "higher",
+      "source": "fixed",
+      "publicField": "batches.samples[].throughput_sessions_per_second",
+      "samples": [
+        5.084194237428393,
+        4.43499338482592,
+        5.113944343670445,
+        5.550715716941443,
+        5.176296238400144
+      ],
+      "statistics": {
+        "count": 5,
+        "min": 4.43499338482592,
+        "max": 5.550715716941443,
+        "mean": 5.072028784253269,
+        "median": 5.113944343670445,
+        "populationSD": 0.35992551841081133,
+        "p95NearestRank": 5.550715716941443
+      }
+    },
+    {
+      "id": "cancel_interrupt_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "recovery",
+      "publicField": "samples.cancel[].response.seconds",
+      "samples": [
+        0.03879618700011633,
+        0.04679012598353438,
+        0.03278317698277533,
+        0.028050879016518593,
+        0.02751738397637382,
+        0.030561730993213132,
+        0.05682803099625744,
+        0.029971530981129035,
+        0.03956669999752194,
+        0.023695541982306167
+      ],
+      "statistics": {
+        "count": 10,
+        "min": 0.023695541982306167,
+        "max": 0.05682803099625744,
+        "mean": 0.035456128790974616,
+        "median": 0.03167245398799423,
+        "populationSD": 0.009646884940553536,
+        "p95NearestRank": 0.05682803099625744
+      }
+    },
+    {
+      "id": "cancel_idle_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "recovery",
+      "publicField": "samples.cancel[].interrupt_to_idle.seconds",
+      "samples": [
+        0.046523943019565195,
+        0.062105805991450325,
+        0.04202638499555178,
+        0.03489116101991385,
+        0.03396426097606309,
+        0.06772585600265302,
+        0.06537883699638769,
+        0.036010782001540065,
+        0.04883349998272024,
+        0.029720440972596407
+      ],
+      "statistics": {
+        "count": 10,
+        "min": 0.029720440972596407,
+        "max": 0.06772585600265302,
+        "mean": 0.04671809719584417,
+        "median": 0.04427516400755849,
+        "populationSD": 0.013262575856584944,
+        "p95NearestRank": 0.06772585600265302
+      }
+    },
+    {
+      "id": "recovery_restart_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "recovery",
+      "publicField": "samples.recovery[].restart.seconds",
+      "samples": [
+        2.944102417997783,
+        2.9350360840035137,
+        1.7357723409950268,
+        2.7547643319994677,
+        2.057305536000058
+      ],
+      "statistics": {
+        "count": 5,
+        "min": 1.7357723409950268,
+        "max": 2.944102417997783,
+        "mean": 2.48539614219917,
+        "median": 2.7547643319994677,
+        "populationSD": 0.49605325456987137,
+        "p95NearestRank": 2.944102417997783
+      }
+    },
+    {
+      "id": "recovery_request_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "recovery",
+      "publicField": "samples.recovery[].recovered_request_from_spawn.seconds",
+      "samples": [
+        3.8947203650022857,
+        3.943230039993068,
+        3.6669833849882707,
+        3.773452046007151,
+        4.085585849999916
+      ],
+      "statistics": {
+        "count": 5,
+        "min": 3.6669833849882707,
+        "max": 4.085585849999916,
+        "mean": 3.872794337198138,
+        "median": 3.8947203650022857,
+        "populationSD": 0.14349160652286275,
+        "p95NearestRank": 4.085585849999916
+      }
+    },
+    {
+      "id": "recovery_idle_seconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "recovery",
+      "publicField": "samples.recovery[].idle_from_spawn.seconds",
+      "samples": [
+        4.089818199019646,
+        4.13462258700747,
+        3.81470863398863,
+        3.967253000999335,
+        4.334641145018395
+      ],
+      "statistics": {
+        "count": 5,
+        "min": 3.81470863398863,
+        "max": 4.334641145018395,
+        "mean": 4.068208713206696,
+        "median": 4.089818199019646,
+        "populationSD": 0.17338878811634975,
+        "p95NearestRank": 4.334641145018395
+      }
+    },
+    {
+      "id": "serial.backendCpuSeconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "resources",
+      "publicField": "serial[].backendCpuSeconds",
+      "samples": [
+        0.53,
+        0.5,
+        1.0,
+        0.44,
+        0.81,
+        0.33,
+        0.52,
+        0.44,
+        0.76,
+        0.44
+      ],
+      "statistics": {
+        "count": 10,
+        "min": 0.33,
+        "max": 1.0,
+        "mean": 0.577,
+        "median": 0.51,
+        "populationSD": 0.19884918908559823,
+        "p95NearestRank": 1.0
+      }
+    },
+    {
+      "id": "serial.backendSampledPeakRssBytes",
+      "unit": "bytes",
+      "preferredDirection": "lower",
+      "source": "resources",
+      "publicField": "serial[].backendSampledPeakRssBytes",
+      "samples": [
+        307953664,
+        311320576,
+        314458112,
+        315179008,
+        318337024,
+        316833792,
+        320319488,
+        319741952,
+        323268608,
+        323756032
+      ],
+      "statistics": {
+        "count": 10,
+        "min": 307953664,
+        "max": 323756032,
+        "mean": 317116825.6,
+        "median": 317585408.0,
+        "populationSD": 4785653.043505164,
+        "p95NearestRank": 323756032
+      }
+    },
+    {
+      "id": "serial.processTreeSampledPeakRssBytes",
+      "unit": "bytes",
+      "preferredDirection": "lower",
+      "source": "resources",
+      "publicField": "serial[].processTreeSampledPeakRssBytes",
+      "samples": [
+        307953664,
+        311320576,
+        314458112,
+        315179008,
+        318337024,
+        316833792,
+        320319488,
+        319741952,
+        323268608,
+        323756032
+      ],
+      "statistics": {
+        "count": 10,
+        "min": 307953664,
+        "max": 323756032,
+        "mean": 317116825.6,
+        "median": 317585408.0,
+        "populationSD": 4785653.043505164,
+        "p95NearestRank": 323756032
+      }
+    },
+    {
+      "id": "batch.backendCpuSeconds",
+      "unit": "seconds",
+      "preferredDirection": "lower",
+      "source": "resources",
+      "publicField": "batch[].backendCpuSeconds",
+      "samples": [
+        1.23,
+        1.87,
+        1.06,
+        1.2,
+        1.03
+      ],
+      "statistics": {
+        "count": 5,
+        "min": 1.03,
+        "max": 1.87,
+        "mean": 1.278,
+        "median": 1.2,
+        "populationSD": 0.30590194507390767,
+        "p95NearestRank": 1.87
+      }
+    },
+    {
+      "id": "batch.backendSampledPeakRssBytes",
+      "unit": "bytes",
+      "preferredDirection": "lower",
+      "source": "resources",
+      "publicField": "batch[].backendSampledPeakRssBytes",
+      "samples": [
+        353157120,
+        358903808,
+        358100992,
+        363147264,
+        366272512
+      ],
+      "statistics": {
+        "count": 5,
+        "min": 353157120,
+        "max": 366272512,
+        "mean": 359916339.2,
+        "median": 358903808,
+        "populationSD": 4491047.913524967,
+        "p95NearestRank": 366272512
+      }
+    },
+    {
+      "id": "batch.processTreeSampledPeakRssBytes",
+      "unit": "bytes",
+      "preferredDirection": "lower",
+      "source": "resources",
+      "publicField": "batch[].processTreeSampledPeakRssBytes",
+      "samples": [
+        353157120,
+        358903808,
+        358100992,
+        363147264,
+        366272512
+      ],
+      "statistics": {
+        "count": 5,
+        "min": 353157120,
+        "max": 366272512,
+        "mean": 359916339.2,
+        "median": 358903808,
+        "populationSD": 4491047.913524967,
+        "p95NearestRank": 366272512
+      }
+    },
+    {
+      "id": "fullRun.backendSampledPeakRssBytes",
+      "unit": "bytes",
+      "preferredDirection": "lower",
+      "source": "resources",
+      "publicField": "sampling.backendSampledPeakRssBytes",
+      "samples": [
+        366907392
+      ],
+      "statistics": {
+        "count": 1,
+        "min": 366907392,
+        "max": 366907392,
+        "mean": 366907392,
+        "median": 366907392,
+        "populationSD": 0.0,
+        "p95NearestRank": 366907392
+      }
+    },
+    {
+      "id": "fullRun.processTreeSampledPeakRssBytes",
+      "unit": "bytes",
+      "preferredDirection": "lower",
+      "source": "resources",
+      "publicField": "sampling.processTreeSampledPeakRssBytes",
+      "samples": [
+        366907392
+      ],
+      "statistics": {
+        "count": 1,
+        "min": 366907392,
+        "max": 366907392,
+        "mean": 366907392,
+        "median": 366907392,
+        "populationSD": 0.0,
+        "p95NearestRank": 366907392
+      }
+    }
+  ],
+  "variancePolicy": "Population SD, empirical min/max and nearest-rank p95 over measured values; report warmups separately and exclude them. Preserve input order.",
+  "limitations": [
+    "Single Linux ARM64 Raspberry Pi 4 host and owned loopback fixture; no external provider.",
+    "Four-session per-session rows share five batch runs and are not independent across a batch.",
+    "Full-run RSS peaks are one observation each; zero sample SD does not imply zero variance.",
+    "Procfs RSS is sampled; shared pages can be counted multiple times in process-tree totals. Backend CPU includes sampled window brackets.",
+    "Complete process-tree CPU is unavailable when bracket cohorts differ; no gate for unobserved aggregate CPU.",
+    "CPU clock frequency, background load and cross-host variance were not measured; future comparisons must match the controlled workload and host class."
+  ],
+  "newOriginalExecutions": 0
+}

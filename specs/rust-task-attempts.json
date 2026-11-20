@@ -11880,9 +11880,9 @@
       "budget_id": "M0.61.r02",
       "limit": 14,
       "attempts_used": 5,
-      "active_attempt": 5,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No earlier attempt for this stable ID. Accepted claim-release and retained-claim-recovery prove correctness only; their receipts do not record repeated monotonic operation endpoints.",
       "attempts": [
         {
@@ -11923,9 +11923,12 @@
         },
         {
           "number": 5,
-          "status": "in_progress",
+          "status": "accepted",
           "started_at": "2026-11-20T15:04:56.694519+00:00",
-          "scope": "Rerun same benchmark using literal owned TCP connection-refusal checks after each stop. Preserve attempt4 results as superseded qualification evidence."
+          "scope": "Rerun same benchmark using literal owned TCP connection-refusal checks after each stop. Preserve attempt4 results as superseded qualification evidence.",
+          "finished_at": "2026-11-20T15:12:41.757276+00:00",
+          "outcome": "Independently verified final timings, 18 public cases, 24 requests and exact process/listener cleanup against literal TCP refusals and live negative control.",
+          "evidence": "specs/rust-m0r2-cancel-recovery-qualification.json"
         }
       ]
     },
@@ -12011,9 +12014,9 @@
       "budget_id": "M0.63.r04",
       "limit": 14,
       "attempts_used": 2,
-      "active_attempt": 2,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No earlier reserved attempt for this stable ID. Subtasks establish exact A/B install/update and failure preservation; no retained successful B-to-A rollback with durable state.",
       "attempts": [
         {
@@ -12027,9 +12030,12 @@
         },
         {
           "number": 2,
-          "status": "in_progress",
+          "status": "accepted",
           "started_at": "2026-11-20T15:00:29.547567+00:00",
-          "scope": "Validate same-banner installed POSIX shim and explicit consistent owned authentication in both B and restored A; execute fixed rollback scenario."
+          "scope": "Validate same-banner installed POSIX shim and explicit consistent owned authentication in both B and restored A; execute fixed rollback scenario.",
+          "finished_at": "2026-11-20T15:10:53.944359+00:00",
+          "outcome": "Independent review verified installer, exact executable/shim and banners, real B/A service responses, digest-bound full export and inbox equality, and private cleanup.",
+          "evidence": "specs/rust-m0r4-offline-rollback-qualification.json"
         }
       ]
     },
@@ -12037,19 +12043,73 @@
       "budget_id": "M0.60.r01",
       "limit": 14,
       "attempts_used": 1,
-      "active_attempt": 1,
-      "state": "in_progress",
-      "accepted": false,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "No prior attempts for this stable ID. Pinned notification tests verify effect-level synthetic responses; no retained real local HTTP receiver for the exact destination contract.",
       "attempts": [
         {
           "number": 1,
-          "status": "in_progress",
+          "status": "accepted",
           "started_at": "2026-11-20T15:06:29.824062+00:00",
-          "scope": "Verify pinned notification provider fixed minimal Telegram payload and Bot API success with real HTTP in a private loopback namespace through the public supplied HTTP client seam."
+          "scope": "Verify pinned notification provider fixed minimal Telegram payload and Bot API success with real HTTP in a private loopback namespace through the public supplied HTTP client seam.",
+          "finished_at": "2026-11-20T15:12:41.920437+00:00",
+          "outcome": "Independent review verified exact four POST payloads on a real local receiver, successful Bot API response, disabled exclusion/defaults and isolated cleanup.",
+          "evidence": "specs/rust-m0r1-notification-delivery-qualification.json"
+        }
+      ]
+    },
+    "M0.60.r02": {
+      "budget_id": "M0.60.r02",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No prior attempt for this stable ID. Pinned tests prove HTTP and API errors only. Controlled real local responses are required for retry and timeout.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "in_progress",
+          "started_at": "2026-11-20T15:12:42.162803+00:00",
+          "scope": "Exact HTTP401/JSON-rejection/malformed/429 retries/timeout with a real local receiver via the public supplied HttpClient seam."
+        }
+      ]
+    },
+    "M0.60.r03": {
+      "budget_id": "M0.60.r03",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No prior attempt for this stable ID. Pinned selector tests cover precedence and bypass. Real local proxy routing/failure-no-fallback remains unobserved.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "in_progress",
+          "started_at": "2026-11-20T15:12:42.311365+00:00",
+          "scope": "Measure exact direct/explicit/environment/bypass destination routing using real local controlled proxies with no forwarding."
+        }
+      ]
+    },
+    "M0.61.r04": {
+      "budget_id": "M0.61.r04",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": 1,
+      "state": "in_progress",
+      "accepted": false,
+      "history_basis": "No prior attempt for this stable ID. All three measure tasks now accepted with exact raw sampled observations and scope receipts.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "in_progress",
+          "started_at": "2026-11-20T15:12:42.459212+00:00",
+          "scope": "Freeze reproducible exact method/host/inputs/repeats/warmup and variance per performance metric, preserving measurement limitations. No new Original execution."
         }
       ]
     }
   },
-  "updated_at": "2026-11-20T15:06:29.824062+00:00"
+  "updated_at": "2026-11-20T15:12:42.459212+00:00"
 }

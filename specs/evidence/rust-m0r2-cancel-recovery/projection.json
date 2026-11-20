@@ -1,0 +1,185 @@
+{
+  "task": "M0.61.r02",
+  "story": "1-093",
+  "attempt": 5,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence": [
+    {
+      "path": "rust/e2e/tests/session-cancel-recovery/run.py",
+      "bytes": 44774,
+      "sha256": "13262af37167a9102fb85540d96719a529830a7b6be0bd5df720b04cef4e86b0"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/binding-attempt5.json",
+      "bytes": 1004,
+      "sha256": "1fb50839d46fbeeb491cf07f04d1656d852a77fcd13f9817debcef3303e25f4f"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt5/result.json",
+      "bytes": 52995,
+      "sha256": "5da42e21a7581aa604eab9b11e59439307d0d9ea27e9eac0445e2a228aa9e9f6"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt5/child.json",
+      "bytes": 237,
+      "sha256": "1c84f0a086cf106b46cb760651d90e5dc12d847ee109b46b881636d744732f69"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt5/dispatch.json",
+      "bytes": 845,
+      "sha256": "3c914add34daaeac80b6b8c715db138adbe11718c15f67161b3ab157a6f55b4d"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt5/launch-exit.json",
+      "bytes": 324,
+      "sha256": "ce7cec6ca2b7b4e0a0f037d3160f280c920a278d33fa637bbc3be32c74ae2b0f"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/runtime-attempt5/namespace.json",
+      "bytes": 2854,
+      "sha256": "f0150c1757341f3087125189b0a96bef0f6a531af2c92595a1243b71a53cfefa"
+    }
+  ],
+  "host": {
+    "system": "Linux",
+    "release": "6.18.50+rpt-rpi-v8",
+    "machine": "aarch64",
+    "python": "3.13.5"
+  },
+  "input": {
+    "prompt": "M061_CANCEL_RECOVERY",
+    "expected_text": "STREAM_FIRST STREAM_LAST"
+  },
+  "timingUnit": "seconds",
+  "measuredSamples": {
+    "cancel": 10,
+    "recovery": 5
+  },
+  "excludedWarmups": {
+    "cancel": 2,
+    "recovery": 1
+  },
+  "statistics": {
+    "cancel_interrupt_seconds": {
+      "count": 10,
+      "min": 0.023695541982306167,
+      "max": 0.05682803099625744,
+      "mean": 0.035456128790974616,
+      "median": 0.03167245398799423,
+      "population_sd": 0.009646884940553536,
+      "p95_nearest_rank": 0.05682803099625744
+    },
+    "cancel_idle_seconds": {
+      "count": 10,
+      "min": 0.029720440972596407,
+      "max": 0.06772585600265302,
+      "mean": 0.04671809719584417,
+      "median": 0.04427516400755849,
+      "population_sd": 0.013262575856584944,
+      "p95_nearest_rank": 0.06772585600265302
+    },
+    "recovery_restart_seconds": {
+      "count": 5,
+      "min": 1.7357723409950268,
+      "max": 2.944102417997783,
+      "mean": 2.48539614219917,
+      "median": 2.7547643319994677,
+      "population_sd": 0.49605325456987137,
+      "p95_nearest_rank": 2.944102417997783
+    },
+    "recovery_request_seconds": {
+      "count": 5,
+      "min": 3.6669833849882707,
+      "max": 4.085585849999916,
+      "mean": 3.872794337198138,
+      "median": 3.8947203650022857,
+      "population_sd": 0.14349160652286275,
+      "p95_nearest_rank": 4.085585849999916
+    },
+    "recovery_idle_seconds": {
+      "count": 5,
+      "min": 3.81470863398863,
+      "max": 4.334641145018395,
+      "mean": 4.068208713206696,
+      "median": 4.089818199019646,
+      "population_sd": 0.17338878811634975,
+      "p95_nearest_rank": 4.334641145018395
+    }
+  },
+  "providerRequests": 24,
+  "distinctSessions": 18,
+  "gates": {
+    "cancel_service_reaped": true,
+    "cancel_listener_closed": true,
+    "recovery_completion": true,
+    "recovery_previous_processes_reaped": true,
+    "recovery_previous_listeners_closed": true,
+    "recovery_final_service_reaped": true,
+    "recovery_final_listener_closed": true,
+    "error_path_cleanup": "not_exercised",
+    "fixture_listener_closed": true,
+    "refusal_receipts_exactly_nine": true
+  },
+  "errorPathGates": "not exercised in passing run",
+  "ownedRootAbsent": true,
+  "newOriginalExecutions": 1,
+  "limits": [
+    "Local single host and controlled streaming provider.",
+    "One first pre-header provider wait per cancellation, two per recovery.",
+    "Restart timing begins before process spawn; idle includes the controlled readiness and fixture interaction.",
+    "Small-sample nearest-rank p95 equals observed maximum."
+  ],
+  "tcpRefusalReceipts": [
+    {
+      "address": "127.0.0.1",
+      "port": 43629,
+      "status": "connection_refused"
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 44117,
+      "status": "connection_refused"
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 41947,
+      "status": "connection_refused"
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 45099,
+      "status": "connection_refused"
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 41037,
+      "status": "connection_refused"
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 38903,
+      "status": "connection_refused"
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 33253,
+      "status": "connection_refused"
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 46037,
+      "status": "connection_refused"
+    },
+    {
+      "address": "127.0.0.1",
+      "port": 43039,
+      "status": "connection_refused"
+    }
+  ],
+  "tcpNegativeControl": {
+    "address": "127.0.0.1",
+    "port": 43039,
+    "status": "connected",
+    "passed": true
+  }
+}

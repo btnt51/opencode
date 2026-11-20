@@ -1,0 +1,58 @@
+{
+  "task": "M0.60.r01",
+  "story": "1-117",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "evidence": [
+    {
+      "path": "rust/e2e/tests/notification/delivery.ts",
+      "bytes": 5034,
+      "sha256": "9d8fe51f96da4c0da77370909f2c704265268c1dffd74fe41391d79add73094c"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-notification-delivery/runtime-attempt1/launcher.py.gz",
+      "bytes": 1618,
+      "sha256": "01afb9b23780833bf003da55ba2258f6ea1bffdf52e90fe0929046693d77b1c4"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-notification-delivery/runtime-attempt1/child.json",
+      "bytes": 772,
+      "sha256": "6c6f5b3bbb5e0dbbda8c824d5e67dc6de00f0e750d7d4854e183d72550c1e44a"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-notification-delivery/runtime-attempt1/launch-exit.json",
+      "bytes": 69,
+      "sha256": "d1c27a3ae830d08100e8d401a3559a2f3361d4c93e92aa592144ea4e82b0ec02"
+    },
+    {
+      "path": "specs/evidence/rust-m0r1-notification-delivery/runtime-attempt1/namespace.json",
+      "bytes": 2754,
+      "sha256": "8a16d29c6171f8f9bbf28ed8c268717ecbd21a72df9b41a924385ff4bf8e38f4"
+    }
+  ],
+  "observed": {
+    "requirementIds": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04"
+    ],
+    "counts": [
+      {
+        "enabledDeliveries": 4
+      },
+      {
+        "disabledDestinations": 0,
+        "disabledDeliveries": 0
+      }
+    ],
+    "gates": {
+      "privateReceiverOnly": true,
+      "disabledNoDelivery": true
+    }
+  },
+  "scope": "Pinned Original destination provider. Validates a single allowed original Telegram URL and real owned HTTP receiver via public HttpClient mapping. No external Telegram or live credentials.",
+  "rootAbsent": true,
+  "namespaceReaped": true,
+  "newOriginalExecutions": 1
+}

@@ -1,0 +1,47 @@
+{
+  "task": "M0.63.r04",
+  "story": "1-111",
+  "status": "accepted",
+  "attempt": 2,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.63.r02",
+    "M0.63.r03"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r4-offline-rollback/projection.json",
+      "sha256": "aaa9abf4b5da3a0b0542b857c6dfa7ff656aed7c3519092a0c5a3bb2cb0f8b88",
+      "bytes": 3402
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-offline-rollback/canonical-check-attempt2.json",
+      "sha256": "92286e4baeb41f03d8bda65a9617b54dbe02c83f361cb6a66eb61a1d690a754e",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "initialVersion": "9.8.8",
+    "restoredVersion": "9.8.7",
+    "exactBinaryRestore": true,
+    "matchingShimBanners": true,
+    "retainedExactExportAndPendingInbox": true,
+    "preservedSourceAndSentinelBytes": true,
+    "bothNaturalStops": true,
+    "ownedRootAbsent": true
+  },
+  "newOriginalExecutions": 2,
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "RB01",
+      "RB02",
+      "RB03",
+      "RB04"
+    ],
+    "verifiedBindings": 7
+  },
+  "scope": "Explicit offline rollback for glibc ARM64 same-baseline development binaries, with exact seeded Session and pending input retained.",
+  "parent_accepted": false,
+  "epic_complete": false
+}

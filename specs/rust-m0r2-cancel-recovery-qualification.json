@@ -1,0 +1,49 @@
+{
+  "task": "M0.61.r02",
+  "story": "1-093",
+  "status": "accepted",
+  "attempt": 5,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.61.r01"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/projection.json",
+      "sha256": "0f2b1f93acfc4856209c916c208f68694e1b9a8cba90cf0404fba882c6034337",
+      "bytes": 5351
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-cancel-recovery/canonical-check-attempt5.json",
+      "sha256": "0a123cb8f84c84c2d10944161f64ebbc6261bbe322478f4d0ec1b2ecf7f2e8c5",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "cancellationMeasured": 10,
+    "recoveryMeasured": 5,
+    "excludedWarmups": 3,
+    "distinctSessions": 18,
+    "providerRequests": 24,
+    "cancellationToIdleMedianSeconds": 0.04427516400755849,
+    "recoveryToIdleMedianSeconds": 4.089818199019646,
+    "tcpRefusals": 9,
+    "liveTcpNegativeControl": true,
+    "ownedRootAbsent": true
+  },
+  "newOriginalExecutions": 1,
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "CR01",
+      "CR02",
+      "CR03",
+      "CR04",
+      "CR05"
+    ],
+    "verifiedBindings": 7
+  },
+  "scope": "Pinned Linux ARM64 B01 Original with real owned managed service, abrupt recovery and fixed local controlled provider. Timing is single observed host.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
