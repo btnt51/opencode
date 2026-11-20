@@ -1,0 +1,49 @@
+{
+  "task": "M0.30.r04",
+  "story": "1-047",
+  "status": "accepted",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "prerequisites": [
+    "M0.30.r01",
+    "M0.30.r02",
+    "M0.30.r03",
+    "M0.36.r01",
+    "M0.36.r02",
+    "M0.36.r03",
+    "M0.36.r04"
+  ],
+  "evidence": [
+    {
+      "path": "specs/evidence/rust-m0r4-cli-platform-applicability/projection.json",
+      "sha256": "bf1029ba1e1da625d033eb80a4cf849095a4555e4472e211aac86df44c76308c",
+      "bytes": 23879
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-cli-platform-applicability/canonical-check-attempt1.json",
+      "sha256": "0b6c20b993670290c842c9b35ebb96d2c850e2c1be047ffa0bf610d8101790ae",
+      "bytes": 222
+    }
+  ],
+  "observed": {
+    "bunTargets": 12,
+    "activeArm64BunTargets": 2,
+    "deferredBunTargets": 10,
+    "otherPlatformIdentities": 12,
+    "runtimeInputs": 4,
+    "buildChannels": 8
+  },
+  "newOriginalExecutions": 0,
+  "review": {
+    "status": "clear",
+    "requirements": [
+      "Exact OS, runtime, architecture and variant joins",
+      "Preserve capability restriction and current deferrals",
+      "Frozen 969 matrix remains unchanged"
+    ],
+    "verifiedBindings": 10
+  },
+  "scope": "CLI platform/runtime applicability only, current Linux ARM64 gate. Whole CLI completeness and exact clean install remain separate.",
+  "parent_accepted": false,
+  "epic_complete": false
+}
