@@ -1,0 +1,58 @@
+{
+  "requirements": [
+    "CE01",
+    "CE02",
+    "CE03",
+    "CE04",
+    "CE05",
+    "CE06"
+  ],
+  "cases": [
+    {
+      "id": "CE-UNLOAD",
+      "name": "unloading a plugin removes its commands and runs cleanup"
+    },
+    {
+      "id": "CE-RECOVERED-READY",
+      "name": "does not let asynchronous plugin cleanup block recovered registry readiness"
+    },
+    {
+      "id": "CE-REPLACE-EXECUTE",
+      "name": "reloading a plugin replaces its command implementation"
+    }
+  ],
+  "entityIds": [
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Plugin/effect",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandEditor/add",
+    "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandDefinition/execute"
+  ],
+  "assertions": {
+    "CE-UNLOAD": {
+      "command": "greet",
+      "existsBefore": true,
+      "existsAfter": false,
+      "cleanedBefore": false,
+      "cleanedAfter": true
+    },
+    "CE-RECOVERED-READY": {
+      "failedPluginState": "failed",
+      "unrelatedHealthyCommandExists": true,
+      "asyncFinalizerCompletedAfterReadiness": true
+    },
+    "CE-REPLACE-EXECUTE": {
+      "command": "greet",
+      "revisions": [
+        "1",
+        "2"
+      ],
+      "firstOutput": [
+        "before"
+      ],
+      "secondOutput": [
+        "before",
+        "after"
+      ]
+    }
+  }
+}

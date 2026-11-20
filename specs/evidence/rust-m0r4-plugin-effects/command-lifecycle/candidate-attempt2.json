@@ -1,0 +1,178 @@
+{
+  "task": "M0.53.r04",
+  "story": "1-039",
+  "attempt": 2,
+  "status": "partial",
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "entityBindings": [
+    {
+      "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Plugin/effect",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/664"
+      }
+    },
+    {
+      "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/379"
+      }
+    },
+    {
+      "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandEditor/add",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/1100"
+      }
+    },
+    {
+      "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandDefinition/execute",
+      "ref": {
+        "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+        "bytes": 13204183,
+        "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8",
+        "pointer": "/entities/1098"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "CE-UNLOAD",
+      "name": "unloading a plugin removes its commands and runs cleanup",
+      "status": "pass",
+      "entityIds": [
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Plugin/effect",
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform",
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandEditor/add"
+      ],
+      "assertions": {
+        "command": "greet",
+        "existsBefore": true,
+        "existsAfter": false,
+        "cleanedBefore": false,
+        "cleanedAfter": true
+      }
+    },
+    {
+      "id": "CE-RECOVERED-READY",
+      "name": "does not let asynchronous plugin cleanup block recovered registry readiness",
+      "status": "pass",
+      "entityIds": [
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Plugin/effect",
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform",
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandEditor/add"
+      ],
+      "assertions": {
+        "failedPluginState": "failed",
+        "unrelatedHealthyCommandExists": true,
+        "asyncFinalizerCompletedAfterReadiness": true
+      }
+    },
+    {
+      "id": "CE-REPLACE-EXECUTE",
+      "name": "reloading a plugin replaces its command implementation",
+      "status": "pass",
+      "entityIds": [
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Plugin/effect",
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/command/transform",
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandEditor/add",
+        "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fcommand/CommandDefinition/execute"
+      ],
+      "assertions": {
+        "command": "greet",
+        "revisions": [
+          "1",
+          "2"
+        ],
+        "firstOutput": [
+          "before"
+        ],
+        "secondOutput": [
+          "before",
+          "after"
+        ]
+      }
+    }
+  ],
+  "facets": {
+    "existingCleanup": {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/partial-checkpoint-attempt1.json",
+      "bytes": 771,
+      "sha256": "3161fd2c3aa751b88eefa53196104a6fa3baab91288bbdd914f4424e0347c2c6"
+    },
+    "hostResolveNoEntryEvaluation": {
+      "path": "specs/evidence/rust-m0r2-plugin-success/host-resolve/partial-checkpoint-attempt3.json",
+      "bytes": 676,
+      "sha256": "69107c7e85307b2a96faad4991fee94ff5c7e2eadb6e906e9938062241df09fb"
+    },
+    "promiseTransformRegistryAdditionAndRollback": {
+      "path": "specs/evidence/rust-m0r3-plugin-rejections/command-transform/partial-checkpoint-attempt2.json",
+      "bytes": 686,
+      "sha256": "e206a090d71034ec82f90ecabf32a444e9bf00224fd0218a35ba9be3fcec9d7d"
+    }
+  },
+  "refs": [
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/command-lifecycle/runtime-attempt2/child.json",
+      "bytes": 237,
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/command-lifecycle/runtime-attempt2/dispatch.json",
+      "bytes": 782,
+      "sha256": "9b23993bb01b598a1cb38a240ee7250af7742bdd73e64f6dbdd94c6f076cde75"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/command-lifecycle/runtime-attempt2/launch-exit.json",
+      "bytes": 324,
+      "sha256": "79da25d47b50b616cb7e8fc3de2e2605ce8a7507d7501dcbc65152b1be17d66c"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/command-lifecycle/runtime-attempt2/launch-intent.json",
+      "bytes": 1080,
+      "sha256": "3af4017922876824c93cf8e1b88b4e776c11337a6addf816d83b9f8c79d82133"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/command-lifecycle/runtime-attempt2/namespace-route-raw.json",
+      "bytes": 2791,
+      "sha256": "8d29842ba5734432bbacf6a7d3ae2561932bd1ef78180f667c879907b37c9247"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/command-lifecycle/runtime-attempt2/namespace.json",
+      "bytes": 2854,
+      "sha256": "f01d1b655acb3f477f9f07d1dd9ea2d413153bc248e50fc16f7383c9cbcab28e"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/command-lifecycle/runtime-attempt2/result.json",
+      "bytes": 7098,
+      "sha256": "d231cd72073dde4288b6fa6ff46c9d156bd62d25749ac266ebb876e4a73e619c"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/runtime-binding-command-lifecycle-attempt2.json",
+      "bytes": 5757,
+      "sha256": "29dbd7270a253d86095632945a9e12004bd2069c670df2c4354cf4e445cd05c8"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/command-lifecycle/public-cases.json",
+      "bytes": 1462,
+      "sha256": "7b00a10ac8332b7f3808d489bd914b2d31b790edec9e5a5c2af3632449071e4c"
+    },
+    {
+      "path": "specs/evidence/rust-m0r4-plugin-effects/command-lifecycle/canonical-check-attempt2.json",
+      "bytes": 222,
+      "sha256": "e66f4e11a138dc28cbae4e2d3f42128203ef6b134c284a1a8936de45ee31faad"
+    }
+  ],
+  "limits": [
+    "Only the selected command registry and actual scoped finalizer effects, including actual replacement callback outputs. No cleanup timing threshold, public close/dispose method, arbitrary user plugin or full method coverage."
+  ],
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}
