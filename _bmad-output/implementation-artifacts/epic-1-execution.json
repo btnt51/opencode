@@ -867,7 +867,9 @@
       "legacy_task_id": "M0.42.r02",
       "title": "Persistent PTY create/attach/detach.",
       "status": "in_progress",
-      "qualification": null
+      "qualification": null,
+      "attempts_used": 2,
+      "last_failure": "specs/evidence/rust-m0r2-persistent-pty/runtime-attempt1/result.json"
     },
     {
       "id": "1-074",
@@ -963,15 +965,15 @@
       "id": "1-085",
       "legacy_task_id": "M0.57.r02",
       "title": "Traversal/symlink escape denied without effect.",
-      "status": "pending",
+      "status": "in_progress",
       "qualification": null
     },
     {
       "id": "1-086",
       "legacy_task_id": "M0.57.r03",
       "title": "cwd and external path boundary.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r3-sandbox-cwd-boundary-qualification.json"
     },
     {
       "id": "1-087",
@@ -984,15 +986,15 @@
       "id": "1-088",
       "legacy_task_id": "M0.57.r05",
       "title": "Output bounds.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r5-sandbox-output-bounds-qualification.json"
     },
     {
       "id": "1-089",
       "legacy_task_id": "M0.57.r06",
       "title": "Owned process cleanup.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r6-sandbox-owned-process-qualification.json"
     },
     {
       "id": "1-090",
@@ -1154,7 +1156,7 @@
       "id": "1-112",
       "legacy_task_id": "M0.37.r03",
       "title": "Attach public scenario or explicit blocker to each ID.",
-      "status": "pending",
+      "status": "in_progress",
       "qualification": null
     },
     {
@@ -1592,18 +1594,18 @@
       "qualification": null
     }
   ],
-  "completed": 123,
+  "completed": 126,
   "total": 174,
   "current_story": "1-073",
   "constraints": "14 attempts per inherited logical task by default; explicit user-approved task overrides preserve history; dependencies and required evidence remain binding.",
-  "updated_at": "2026-11-20T13:35:00.747935+00:00",
+  "updated_at": "2026-11-20T13:44:26.343255+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
   "next_atomic": "M0.42.r02",
-  "next_atomic_reason": "Persistent PTY live create/attach/detach attempt active. Per-ID scenario/blocker assignment and controlled proxy follow-ups are independently eligible.",
+  "next_atomic_reason": "Persistent PTY runtime and scenario catalog correction are active. Remaining unblocked Linux tasks keep their own evidence gates.",
   "current_atomic": "M0.42.r02",
   "r02_closeout": {
     "status": "accepted",
@@ -1623,7 +1625,7 @@
     ]
   },
   "current_phase": "in_progress",
-  "current_attempt": 1,
+  "current_attempt": 2,
   "blockers": [
     {
       "story": "1-037",

@@ -1,0 +1,64 @@
+{
+  "task": "M0.57.r03",
+  "story": "1-086",
+  "attempt": 1,
+  "baseline": "3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a",
+  "host": "Linux ARM64",
+  "binding": {
+    "path": "specs/evidence/rust-m0r3-sandbox-cwd-boundary/binding.json",
+    "bytes": 699,
+    "sha256": "a43c213c1bb8e78d084d86e1c0bfd1a212187a46b8002aefc66e83369a09e017"
+  },
+  "bun": {
+    "path": "/home/btnt51/.bun/bin/bun",
+    "bytes": 79420872,
+    "sha256": "616f267a34278ff5ac282df37ffdfba1d7141f4f6926bca99af2cd6ef3ad32b1"
+  },
+  "boundObservations": [
+    {
+      "test": {
+        "path": "packages/core/test/tool-shell.test.ts",
+        "bytes": 74131,
+        "sha256": "e911057f09b3061df34edc015a80034d9409951ab99030732af23b9dbefccc43"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/.bun/bin/bun",
+        "run",
+        "test",
+        "./test/tool-shell.test.ts",
+        "--test-name-pattern",
+        "resolves a relative workdir from the active Location|approves an explicit external workdir before shell execution|native: external-directory rejection stops execution before a workspace marker is written"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 8.712,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-sandbox-cwd-boundary/runtime-attempt1-gate1.log",
+        "bytes": 651,
+        "sha256": "857bb03b0f7dd456a23e6d340149cf7a0859e6814add3379949692579e84a1fe"
+      },
+      "asserted": [
+        "actual relative cwd resolves inside owned active Location",
+        "explicit external workdir requests external_directory before shell and uses exact path wildcard",
+        "denied external directory has no workspace file effect",
+        "allowed owned external directory control returns exact cwd and creates expected marker"
+      ]
+    }
+  ],
+  "result": "passed"
+}

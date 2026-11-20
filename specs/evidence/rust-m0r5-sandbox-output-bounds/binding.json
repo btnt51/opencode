@@ -1,0 +1,19 @@
+{
+  "task": "M0.57.r05",
+  "story": "1-088",
+  "attempt": 1,
+  "gates": [
+    {
+      "file": "tool-output.test.ts",
+      "selector": "writes oversized text and returns a bounded preview|reports bytes omitted by the byte limit|marks results that fit without changing their content",
+      "passed": 3,
+      "asserted": ["two-line preview one\ntwo and one omitted line", "exact saved one\ntwo\nthree", "five-byte limit preview one and four omitted bytes", "unchanged fitting result"]
+    },
+    {
+      "file": "tool-shell.test.ts",
+      "selector": "truncates the model view and points at the saved output file when output overflows|uses configured line limits",
+      "passed": 2,
+      "asserted": ["real shell exit 0 with 50 KiB-plus overflow and saved-output location", "tail contains output-end and omits output-start", "configured two-line view retains two\nthree"]
+    }
+  ]
+}
