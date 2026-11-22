@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/usr/bin/unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--kill-child=SIGTERM",
+    "--net",
+    "--mount-proc",
+    "/bin/sh",
+    "-c",
+    "ip link set lo up && exec \"$@\"",
+    "opencode-scenario-namespace",
+    "/usr/bin/python3",
+    "-B",
+    "/home/btnt51/ai/opencode/rust/target/rust-v231-stage/specs/evidence/loopback-scenario/run-isolated.py",
+    "isolated",
+    "/home/btnt51/ai/opencode/rust/target/rust-v231-stage/specs/evidence/rust-epic1-v231-reference/direnv-runtime-attempt9",
+    "/tmp/opencode-loopback-case-cxjj8yf4",
+    "/home/btnt51/ai/opencode/rust/target/rust-v231-stage/specs/evidence/rust-epic1-v231-reference/direnv-binding-attempt9.json",
+    "/home/btnt51/ai/opencode/rust/target/rust-v231-stage/rust/e2e/tests/plugin-corpus-v231/direnv.py"
+  ],
+  "namespaceBindings": {
+    "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "DR_HOST_NS_USER": "user:[4026531837]",
+    "DR_HOST_NS_MNT": "mnt:[4026531832]",
+    "DR_HOST_NS_PID": "pid:[4026531836]",
+    "DR_HOST_NS_NET": "net:[4026531833]"
+  },
+  "capSeconds": 175
+}

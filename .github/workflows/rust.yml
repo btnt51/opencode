@@ -27,8 +27,6 @@ jobs:
           fetch-depth: 0
       - name: Setup Bun
         uses: ./.github/actions/setup-bun
-        with:
-          bun-version: "1.4.2"
       - name: Resolve Bun executable
         run: echo "OPENCODE_BUN=$(realpath "$(command -v bun)")" >> "$GITHUB_ENV"
       - name: Bootstrap fixture dependencies

@@ -64,7 +64,7 @@ TUI, остальные интерфейсы, данные и существую
 
 ## Constraints
 
-- Эталон: `v2-port-base` commit `3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a`, OpenCode 2.0.16/Bun 1.4.2; legacy-контракты фиксируются отдельно.
+- Для новых V2-проверок на Linux ARM64 выбрана база форка `1b0595e64213f3412ab537805952322dbceaf564` на основе OpenCode 2.3.1 и Bun 1.4.4. Старые акты относятся к `3c50f3a2c00e0daab0043d3ce309c6fe1ec6ff6a`, OpenCode 2.0.16 и Bun 1.4.2. Legacy-контракты учитываются отдельно.
 - Действующий порядок: полностью M0 → M2 → M3 → M4, затем M5–M8 по зависимостям. Принятые M1/MVP/дочерние результаты сохраняются.
 - Rust владеет Session execution и product state; один data profile имеет одного writer/recovery owner. Bun остаётся совместимым JS runtime.
 - Session, bridge, SDK, security и data-инварианты обязательны в полном объёме adopted companions; выбранная библиотека не доказывает их выполнение.
