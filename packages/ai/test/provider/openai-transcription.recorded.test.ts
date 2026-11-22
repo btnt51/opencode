@@ -1,6 +1,6 @@
 import { describe, expect } from "bun:test"
 import { Effect, Stream } from "effect"
-import { Transcription, TranscriptionEvent } from "../../src/index.js"
+import { Transcription, TranscriptionEvent } from "../../src/experimental.js"
 import { OpenAI } from "../../src/providers.js"
 import { recordedTests } from "../recorded-test.js"
 import { TRANSCRIPT, audio, audioRecording } from "./transcription-recording.js"
@@ -44,7 +44,12 @@ describe("OpenAI Transcription recorded", () => {
       expect(deltas.length).toBeGreaterThan(1)
       expect(deltas.join("")).toBe(finish.text)
       expect(finish.text).toMatch(TRANSCRIPT)
-      expect(finish.usage).toMatchObject({ type: "tokens", input: expect.any(Number), output: expect.any(Number) })
+      expect(finish.usage).toMatchObject({
+        type: "tokens",
+        input: expect.any(Number),
+        output: expect.any(Number),
+        details: { openai: { input_token_details: { audio_tokens: expect.any(Number) } } },
+      })
     }),
   )
 

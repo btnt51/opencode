@@ -8,7 +8,7 @@ import { Session } from "@opencode/schema/session"
 import { AbsolutePath } from "@opencode/core/schema"
 import { Schema } from "effect"
 import { Effect, Ref } from "effect"
-import { HttpClient, HttpClientResponse } from "effect/unstable/http"
+import { HttpClient, HttpClientResponse } from "effect/http"
 import { it } from "./lib/effect"
 
 describe("Notification", () => {

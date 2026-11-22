@@ -3,7 +3,7 @@ import { Schema, SchemaGetter } from "effect"
 import { createComputed, createRoot } from "solid-js"
 import type { Platform } from "@/runtime/platform/platform"
 import { flushPersisted } from "@/runtime/persistence/persist"
-import { Persist, persisted } from "@/runtime/persistence/storage"
+import { localStorageNoticePending, Persist, persisted } from "@/runtime/persistence/storage"
 import { Persistence } from "@/runtime/persistence/schema"
 import { TabStorage } from "@/shell/tabs/schema"
 
@@ -11,10 +11,12 @@ const Current = Schema.Struct({
   enabled: Schema.Boolean,
   label: Schema.String,
 })
+
 const initial = { enabled: true, label: "default" }
+
 const Stored = Persistence.migrate(
   Current,
-  Schema.Struct({ oldLabel: Schema.optional(Schema.String), label: Schema.optional(Schema.String) }).pipe(
+  Persistence.legacy({ oldLabel: Schema.optional(Schema.String), label: Schema.optional(Schema.String) }).pipe(
     Schema.decode({
       decode: SchemaGetter.transform((value) =>
         value.oldLabel === undefined ? value : { ...value, label: value.oldLabel },
@@ -33,6 +35,7 @@ const web: Platform = {
 
 function desktop() {
   const values = new Map<string, string>()
+
   const platform: Platform = {
     ...web,
     platform: "desktop",
@@ -44,6 +47,7 @@ function desktop() {
       removeItem: async (key) => void values.delete(`${name}:${key}`),
     }),
   }
+
   return { values, platform }
 }
 
@@ -54,6 +58,7 @@ describe("schema-backed persistence", () => {
     localStorage.setItem(key, JSON.stringify({ key: "session-tab" }))
     createRoot((dispose) => {
       const [state, setState] = persisted(target, TabStorage.Recent, { key: undefined }, web)
+
       try {
         expect(state.key).toBe("session-tab")
         setState("key", undefined)
@@ -78,6 +83,18 @@ describe("schema-backed persistence", () => {
       setState("enabled", false)
       flushPersisted()
       expect(JSON.parse(localStorage.getItem(key)!)).toEqual({ enabled: false, label: "saved" })
+      dispose()
+    })
+  })
+
+  test("keeps valid current fields that the migration reader does not name", () => {
+    const target = Persist.global("schema-unnamed-field")
+    const key = `${target.storage}:${target.key}`
+    localStorage.setItem(key, JSON.stringify({ enabled: false, label: "kept" }))
+    createRoot((dispose) => {
+      const [state] = persisted(target, Stored, initial, web)
+      expect(state).toEqual({ enabled: false, label: "kept" })
+      expect(JSON.parse(localStorage.getItem(key)!)).toEqual({ enabled: false, label: "kept" })
       dispose()
     })
   })
@@ -109,6 +126,7 @@ describe("schema-backed persistence", () => {
   test("relocates and canonicalizes desktop state before becoming ready", async () => {
     const storage = desktop()
     storage.values.set("undefined:old-schema", JSON.stringify({ oldLabel: "desktop" }))
+
     const root = createRoot((dispose) => ({
       dispose,
       state: persisted(
@@ -118,6 +136,7 @@ describe("schema-backed persistence", () => {
         storage.platform,
       ),
     }))
+
     try {
       expect(root.state[3]()).toBe(false)
       await root.state[3].promise
@@ -146,10 +165,12 @@ describe("schema-backed persistence", () => {
       setItem: async () => undefined,
       removeItem: async () => undefined,
     })
+
     const root = createRoot((dispose) => ({
       dispose,
       state: persisted(Persist.global("schema-late"), Stored, initial, storage.platform),
     }))
+
     try {
       root.state[1]("label", "new edit")
       pending.resolve(JSON.stringify({ oldLabel: "old state" }))
@@ -160,19 +181,104 @@ describe("schema-backed persistence", () => {
     }
   })
 
+  test("a late desktop read does not write its migrated value over an edit saved while loading", async () => {
+    const pending = Promise.withResolvers<string | null>()
+    const storage = desktop()
+    const key = "opencode.global.dat:schema-late-migrate"
+    const writes: string[] = []
+    storage.platform.storage = (name) => ({
+      getItem: () => pending.promise,
+      setItem: async (item, value) => {
+        writes.push(value)
+        storage.values.set(`${name}:${item}`, value)
+      },
+      removeItem: async () => undefined,
+    })
+
+    const root = createRoot((dispose) => ({
+      dispose,
+      state: persisted(Persist.global("schema-late-migrate"), Stored, initial, storage.platform),
+    }))
+
+    try {
+      root.state[1]("label", "new edit")
+      flushPersisted()
+      pending.resolve(JSON.stringify({ oldLabel: "old state" }))
+      await root.state[3].promise
+      await Promise.resolve()
+      expect(root.state[0].label).toBe("new edit")
+      expect(JSON.parse(storage.values.get(key)!)).toEqual({ enabled: true, label: "new edit" })
+      expect(writes).toHaveLength(1)
+    } finally {
+      root.dispose()
+    }
+  })
+
+  test("a write that eviction cannot fit loses no saved value and does not stop later reads or writes", () => {
+    const full = Persist.global("schema-storage-full")
+    const saved = Persist.global("schema-storage-saved")
+    const fullKey = `${full.storage}:${full.key}`
+    const savedKey = `${saved.storage}:${saved.key}`
+    const values = new Map([[savedKey, JSON.stringify({ enabled: false, label: "saved" })]])
+    const quota = { full: true }
+
+    const storage: Storage = {
+      get length() {
+        return values.size
+      },
+      key: (index) => [...values.keys()][index] ?? null,
+      clear: () => values.clear(),
+      getItem: (key) => values.get(key) ?? null,
+      setItem: (key, value) => {
+        if (quota.full && key === fullKey) throw new DOMException("quota", "QuotaExceededError")
+        values.set(key, value)
+      },
+      removeItem: (key) => void values.delete(key),
+    }
+
+    const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage")!
+    Object.defineProperty(globalThis, "localStorage", { value: storage, configurable: true })
+
+    try {
+      createRoot((dispose) => {
+        const [, setFull] = persisted(full, Current, initial, web)
+        setFull("label", "too big")
+        flushPersisted()
+        expect(values.has(fullKey)).toBe(false)
+        expect(values.has(savedKey)).toBe(true)
+        expect(localStorageNoticePending()).toBe(true)
+
+        const [state] = persisted(saved, Current, initial, web)
+        expect(state).toEqual({ enabled: false, label: "saved" })
+
+        quota.full = false
+        setFull("label", "fits")
+        flushPersisted()
+        expect(values.get(fullKey)).toBe(JSON.stringify({ enabled: true, label: "fits" }))
+        dispose()
+      })
+    } finally {
+      Object.defineProperty(globalThis, "localStorage", original)
+    }
+  })
+
   test("cross-window updates use the same migration and validation boundary", async () => {
     const target = { ...Persist.global("schema-sync-channel"), sync: true }
     const channel = new BroadcastChannel(`opencode.persist:${target.storage}:${target.key}`)
     const received = Promise.withResolvers<void>()
     const values: unknown[] = []
+
     const root = createRoot((dispose) => {
       const [state] = persisted(target, Stored, initial, web)
       createComputed(() => {
         values.push({ enabled: state.enabled, label: state.label })
+
         if (state.label === "from another window") received.resolve()
       })
+
       return { dispose, state }
     })
+
     try {
       channel.postMessage({ key: target.key, newValue: JSON.stringify({ enabled: "false", label: "recovered" }) })
       channel.postMessage({ key: target.key, newValue: JSON.stringify({ oldLabel: "from another window" }) })

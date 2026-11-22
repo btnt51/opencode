@@ -1,90 +1,100 @@
 import { createMemo } from "solid-js"
-import { ServerConnection, serverName, useServers } from "@/runtime/server/registry"
-import { useWslServers } from "@/servers/wsl/context"
-import type { WslServerItem } from "@/servers/wsl/types"
-import { useSsh } from "@/servers/ssh/context"
-import { sshName, type SshItem } from "@/servers/ssh/types"
-import type { ServerCtx } from "@/runtime/server/runtime"
-import { pathKey } from "@/workspaces/path-key"
-
-export function settingsProjects(context: {
-  projects: Pick<ServerCtx["projects"], "list" | "closed">
-  sync: { data: Pick<ServerCtx["sync"]["data"], "project"> }
-}) {
-  const tracked = context.projects.list()
-  const paths = new Set(tracked.map((project) => pathKey(project.worktree)))
-  const closed = new Set(context.projects.closed().map(pathKey))
-  return [
-    ...tracked,
-    // Inventory reads must not allocate directory stores: async cache hydration can trigger an eviction/reload loop.
-    ...context.sync.data.project
-      .filter((project) => !paths.has(pathKey(project.worktree)) && !closed.has(pathKey(project.worktree)))
-      .map((project) => ({ ...project, expanded: false })),
-  ]
-}
+import { ServerConnection, useServers } from "@/runtime/server/registry"
+import { usePluginServers, type PluginServer } from "@/runtime/plugin/servers"
+import { useGlobal } from "@/runtime/server/runtime"
+import { selectServerIndicator, type ServerHealth } from "@/runtime/server/health-machine"
+import {
+  resolveServerAvailability,
+  selectSettingsServerHealth,
+  serverPagesConnection,
+  type SettingsServerAvailability,
+} from "./machine"
 
 export type SettingsServer = {
   key: ServerConnection.Key
   name: string
+  /** The listed connection; a contributed server has it only while its plugin reports it ready. */
   connection?: ServerConnection.Any
-  wsl?: WslServerItem
-  ssh?: SshItem
+  /** The plugin entry of a contributed server, e.g. SSH or WSL. */
+  source?: PluginServer
+  availability: SettingsServerAvailability
 }
 
 export function settingsServers(
   connections: readonly ServerConnection.Any[],
-  wsl: readonly WslServerItem[],
-  ssh: readonly SshItem[],
+  sources: readonly PluginServer[],
+  label: (connection: ServerConnection.Any) => string,
+  status: (key: ServerConnection.Key) => { health?: ServerHealth; signedOut?: boolean },
 ) {
-  const configured = new Map(wsl.map((item) => [item.config.id, item]))
-  const saved = new Map(ssh.filter((item) => item.saved).map((item) => [`ssh:${item.config.id}`, item]))
-  const connected = new Set(connections.map(ServerConnection.key))
+  const byKey = new Map(sources.map((item) => [item.key, item]))
+  const connected = new Set<string>(connections.map(ServerConnection.key))
+
   return [
     ...connections.map((connection): SettingsServer => {
       const key = ServerConnection.key(connection)
-      const item = configured.get(key)
-      const remote = saved.get(key)
+      const source = byKey.get(key)
+
       return {
         key,
-        name: item?.config.distro ?? (remote ? sshName(remote.config) : serverName(connection) || key),
-        connection:
-          (item && item.runtime.kind !== "ready") || (remote && remote.stage !== "ready") ? undefined : connection,
-        wsl: item,
-        ssh: remote,
+        name: source?.entry.name ?? (label(connection) || key),
+        connection: source && source.entry.state !== "ready" ? undefined : connection,
+        source,
+        availability: resolveServerAvailability({ connection, source, ...status(key) }),
       }
     }),
-    ...wsl
-      .filter((item) => !connected.has(ServerConnection.Key.make(item.config.id)))
-      .map(
-        (item): SettingsServer => ({
-          key: ServerConnection.Key.make(item.config.id),
-          name: item.config.distro,
-          wsl: item,
-        }),
-      ),
-    ...ssh
-      .filter((item) => item.saved && !connected.has(ServerConnection.Key.make(`ssh:${item.config.id}`)))
-      .map(
-        (item): SettingsServer => ({
-          key: ServerConnection.Key.make(`ssh:${item.config.id}`),
-          name: sshName(item.config),
-          ssh: item,
-        }),
-      ),
+    ...sources.flatMap((item): SettingsServer[] => {
+      if (connected.has(item.key)) return []
+      const key = ServerConnection.Key.make(item.key)
+
+      return [
+        {
+          key,
+          name: item.entry.name,
+          source: item,
+          availability: resolveServerAvailability({ source: item, ...status(key) }),
+        },
+      ]
+    }),
   ]
 }
 
-// A restored settings route must not be redirected against a partial list: WSL and SSH servers load asynchronously.
+// A restored settings route must not be redirected against a partial list: contributed servers load asynchronously.
 export function useSettingsServersLoaded() {
   const servers = useServers()
-  const wsl = useWslServers()
-  const ssh = useSsh()
-  return () => servers.hydrated() && !wsl.isLoading && !ssh.loading
+  const plugins = usePluginServers()
+
+  return () => servers.hydrated() && plugins.ready()
 }
 
 export function useSettingsServers() {
   const servers = useServers()
-  const wsl = useWslServers()
-  const ssh = useSsh()
-  return createMemo(() => settingsServers(servers.list, wsl.data?.servers ?? [], ssh.servers))
+  const plugins = usePluginServers()
+  const global = useGlobal()
+
+  // Health polls rebuild the list; unchanged servers keep their object so lists keyed by it do not remount rows.
+  return createMemo<SettingsServer[]>((previous) =>
+    settingsServers(servers.list, plugins.entries(), servers.label, (key) => ({
+      health: global.servers.health[key],
+      signedOut: global.serverSignedOut(key),
+    })).map((server) => {
+      const kept = previous?.find((item) => item.key === server.key)
+
+      return kept && sameServer(kept, server) ? kept : server
+    }),
+  )
+}
+
+function sameServer(a: SettingsServer, b: SettingsServer) {
+  return (
+    a.name === b.name &&
+    a.connection === b.connection &&
+    a.source === b.source &&
+    a.availability.status === b.availability.status &&
+    serverPagesConnection(a.availability) === serverPagesConnection(b.availability) &&
+    indicator(a.availability) === indicator(b.availability)
+  )
+}
+
+function indicator(availability: SettingsServerAvailability) {
+  return selectServerIndicator(selectSettingsServerHealth(availability))
 }

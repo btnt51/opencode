@@ -2,7 +2,7 @@ import { expect } from "bun:test"
 import fs from "node:fs/promises"
 import path from "node:path"
 import { Effect } from "effect"
-import { ChildProcess } from "effect/unstable/process"
+import { ChildProcess } from "effect/process"
 import { Config } from "@opencode/core/config"
 import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
 import { Location } from "@opencode/core/location"
@@ -144,7 +144,7 @@ it.live("injects only the namespace relay proxy and redacts host proxy credentia
     Effect.provide(
       layer({
         environment: "all",
-        network: { tools: { mode: "restricted", allow: [{ host: "github.com", ports: [443] }] } },
+        network: { tools: { mode: "restricted", allow: [{ host: "github.com", ports: [443] as const }] } },
       }),
     ),
   ),

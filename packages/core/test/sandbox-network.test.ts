@@ -5,14 +5,14 @@ import { Effect } from "effect"
 import { SandboxNetwork } from "@opencode/core/sandbox/network"
 
 describe("restricted network endpoint policy", () => {
-  const policy: SandboxNetwork.Policy = {
+  const policy = {
     allow: [
       { host: "github.com.", ports: [443] },
       { host: "bücher.example", ports: [443], includeSubdomains: true },
       { host: "git.corp.example", ports: [443], private: true },
       { host: "192.168.20.2", ports: [8443], private: true },
     ],
-  }
+  } as const satisfies SandboxNetwork.Policy
 
   test("normalizes IDN and trailing dots and uses DNS label boundaries", () => {
     expect(SandboxNetwork.ruleFor(policy, "GITHUB.COM", 443)).toBeDefined()
@@ -38,7 +38,7 @@ describe("restricted network endpoint policy", () => {
   test("requires private opt-in for direct private IP rules", () => {
     const direct = SandboxNetwork.ruleFor(policy, "192.168.20.2", 8443)!
     expect(SandboxNetwork.authorizeAddress(direct, "192.168.20.2")).toBe(true)
-    expect(SandboxNetwork.authorizeAddress({ host: "192.168.20.2", ports: [8443] }, "192.168.20.2")).toBe(false)
+    expect(SandboxNetwork.authorizeAddress({ host: "192.168.20.2", ports: [8443] as const }, "192.168.20.2")).toBe(false)
   })
 })
 
@@ -52,7 +52,7 @@ describe("restricted network broker", () => {
     const run = Effect.scoped(
       Effect.gen(function* () {
         const broker = yield* SandboxNetwork.makeBroker(
-          { allow: [{ host: "allowed.example", ports: [80] }] },
+          { allow: [{ host: "allowed.example", ports: [80] as const }] },
           {
             lookup: ((_host: string, _options: unknown) => {
               lookups++

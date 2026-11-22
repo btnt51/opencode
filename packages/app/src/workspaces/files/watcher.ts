@@ -15,8 +15,10 @@ type WatcherOps = {
 
 export function invalidateFromWatcher(event: WatcherEvent, ops: WatcherOps) {
   const path = ops.normalize(event.data.file)
+
   if (!path) return
-  if (path.startsWith(".git/")) return
+
+  if (path.startsWith(".git/") || path.startsWith(".git\\")) return
 
   if (ops.hasFile(path) || ops.isOpen?.(path)) {
     ops.loadFile(path)
@@ -24,11 +26,16 @@ export function invalidateFromWatcher(event: WatcherEvent, ops: WatcherOps) {
 
   if (event.data.event === "change") {
     if (ops.node(path)?.type !== "directory") return
+
     if (!ops.isDirLoaded(path)) return
     ops.refreshDir(path)
+
     return
   }
-  const parent = path.split("/").slice(0, -1).join("/")
+
+  // Paths keep the native separator, so a Windows event names `src\sub\a.ts`.
+  const parent = path.split(/[/\\]/).slice(0, -1).join("/")
+
   if (!ops.isDirLoaded(parent)) return
 
   ops.refreshDir(parent)

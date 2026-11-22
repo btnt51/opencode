@@ -31,6 +31,7 @@ export {
   standaloneShellRunningDocument,
   streamingDocument,
   subagentDocument,
+  subagentReport,
   terminalFailedDocument,
   terminalPassedDocument,
   terminalRunningDocument,
@@ -38,4 +39,5 @@ export {
   webResearchDocument,
   writeFileDocument,
 } from "./current-session-fixtures"
+
 export { CurrentSessionProviders, CurrentSessionTimelineStory } from "./current-session-story"

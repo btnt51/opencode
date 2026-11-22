@@ -1,11 +1,11 @@
+import { Show, type JSX, type ParentProps } from "solid-js"
 import { createSimpleContext } from "@opencode/ui/context"
 import { ServerConnection } from "./registry"
-import { useGlobal } from "./runtime"
+import { useGlobal, type ServerCtx } from "./runtime"
 
-// Must be keyed for now
-export const { use: useServer, provider: ServerProvider } = createSimpleContext({
+const context = createSimpleContext({
   name: "Server",
-  init: (props: { conn: ServerConnection.Any }) => {
+  init: (props: { conn: ServerConnection.Any; ctx: ServerCtx }) => {
     const conn = props.conn
     const key = ServerConnection.key(conn)
 
@@ -14,8 +14,10 @@ export const { use: useServer, provider: ServerProvider } = createSimpleContext(
     return {
       conn,
       key,
-      isLocal: ServerConnection.local(props.conn),
-      ctx: global.ensureServerCtx(conn),
+      get isLocal() {
+        return props.ctx.isLocal
+      },
+      ctx: props.ctx,
       get health() {
         return global.servers.health[key]
       },
@@ -23,7 +25,31 @@ export const { use: useServer, provider: ServerProvider } = createSimpleContext(
   },
 })
 
+export const useServer = context.use
+
+// Keyed by controller: while the server rejects our credentials the children unmount and `signedOut` shows instead,
+// and they mount again with the controller its new credentials start.
+export function ServerProvider(props: ParentProps<{ conn: ServerConnection.Any; signedOut?: JSX.Element }>) {
+  const global = useGlobal()
+  const key = ServerConnection.key(props.conn)
+
+  return (
+    <Show
+      when={global.serverCtx(key)}
+      keyed
+      fallback={<Show when={global.serverSignedOut(key)}>{props.signedOut}</Show>}
+    >
+      {(ctx) => (
+        <context.provider conn={props.conn} ctx={ctx}>
+          {props.children}
+        </context.provider>
+      )}
+    </Show>
+  )
+}
+
 export const useData = () => {
   const server = useServer()
+
   return server.ctx.data
 }

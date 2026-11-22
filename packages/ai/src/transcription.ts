@@ -1,98 +1,62 @@
 import { Effect, Schema, Stream } from "effect"
-import { Generation, ProgressEvent, QueuedEvent, type AwaitOptions } from "./generation.js"
+import { Generation, ProgressEvent, type AwaitOptions } from "./generation.js"
 import { Media } from "./media.js"
-import { MediaModel, composeAnyRoute, tryRequest } from "./media-model.js"
+import { MediaModel, composeRoute, tryRequest } from "./media-model.js"
 import { MediaRoute } from "./route/media.js"
-import type { MediaProtocol } from "./route/media-protocol.js"
-import { AIError, HttpOptions, MediaUsage, ProviderMetadata } from "./schema/index.js"
+import { AIError, MediaUsage, ProviderMetadata, ProviderOptions, type BaseRequest } from "./schema/index.js"
 import { TranscriptionClient, Service } from "./transcription-client.js"
 
 // ---------------------------------------------------------------------------
 // Model
 // ---------------------------------------------------------------------------
 
-export type TranscriptionOptions = Record<string, unknown>
+export type TranscriptionOptions = MediaModel.Options
 
-export type TranscriptionRoute<Options extends TranscriptionOptions = TranscriptionOptions> = MediaRoute.AnyRoute<
-  TranscriptionRequestFor<Options>,
-  TranscriptionEvent,
-  TranscriptionResponse
->
+export type TranscriptionRoute = MediaRoute.AnyRoute<TranscriptionRequest, TranscriptionEvent, TranscriptionResponse>
 
 export class TranscriptionModel<Options extends TranscriptionOptions = TranscriptionOptions> extends MediaModel<
-  TranscriptionRoute<Options>,
+  TranscriptionRoute,
   Options
 > {
   declare protected readonly _TranscriptionModel: void
 
-  static make<Options extends TranscriptionOptions = TranscriptionOptions>(
-    input: MediaModel.Input<TranscriptionRoute<Options>>,
-  ) {
-    return new TranscriptionModel<Options>(input)
-  }
-
   /** The number of type arguments selects the kind: `<Options>`, `<Options, Frame, State>`, or `<Options, Token>`. */
   static fromRoute<Options extends TranscriptionOptions>(
-    route: TranscriptionModel.InlineRouteInput<Options>,
+    route: MediaModel.InlineRouteInput<TranscriptionRequest<TranscriptionModel<Options>>, TranscriptionResponse>,
     input: MediaRoute.ModelInput,
   ): TranscriptionModel<Options>
   static fromRoute<Options extends TranscriptionOptions, Frame, State>(
-    route: TranscriptionModel.StreamRouteInput<Options, Frame, State>,
+    route: MediaModel.StreamRouteInput<
+      TranscriptionRequest<TranscriptionModel<Options>>,
+      TranscriptionEvent,
+      Frame,
+      State
+    >,
     input: MediaRoute.ModelInput,
   ): TranscriptionModel<Options>
   static fromRoute<Options extends TranscriptionOptions, Token>(
-    route: TranscriptionModel.QueuedRouteInput<Options, Token>,
+    route: MediaModel.QueuedRouteInput<TranscriptionRequest<TranscriptionModel<Options>>, TranscriptionResponse, Token>,
     input: MediaRoute.ModelInput,
   ): TranscriptionModel<Options>
   static fromRoute<Options extends TranscriptionOptions, Frame, State, Token>(
-    route: TranscriptionModel.RouteInput<Options, Frame, State, Token>,
+    route: MediaModel.AnyRouteInput<
+      TranscriptionRequest<TranscriptionModel<Options>>,
+      TranscriptionEvent,
+      TranscriptionResponse,
+      Frame,
+      State,
+      Token
+    >,
     input: MediaRoute.ModelInput,
   ) {
     return new TranscriptionModel<Options>({
       id: input.id,
-      provider: route.provider,
+      provider: route.protocol.provider,
       http: input.http,
-      route: composeAnyRoute(route, input, collectResponse),
+      providerOptions: input.providerOptions,
+      route: composeRoute(route, input, collectResponse) as TranscriptionRoute,
     })
   }
-}
-
-export namespace TranscriptionModel {
-  export type InlineRouteInput<Options extends TranscriptionOptions = TranscriptionOptions> = MediaModel.RouteInput<
-    TranscriptionRequestFor<Options>,
-    MediaProtocol.Inline<TranscriptionRequestFor<Options>, TranscriptionResponse>
-  >
-
-  export type StreamRouteInput<
-    Options extends TranscriptionOptions = TranscriptionOptions,
-    Frame = unknown,
-    State = unknown,
-  > = MediaModel.RouteInput<
-    MediaProtocol.Addressed<TranscriptionRequestFor<Options>>,
-    MediaProtocol.Streamed<TranscriptionRequestFor<Options>, TranscriptionEvent, Frame, State>
-  >
-
-  export type QueuedRouteInput<
-    Options extends TranscriptionOptions = TranscriptionOptions,
-    Token = unknown,
-  > = MediaModel.RouteInput<
-    TranscriptionRequestFor<Options>,
-    MediaProtocol.Queued<TranscriptionRequestFor<Options>, TranscriptionResponse, Token>
-  >
-
-  export type RouteInput<
-    Options extends TranscriptionOptions = TranscriptionOptions,
-    Frame = unknown,
-    State = unknown,
-    Token = unknown,
-  > = MediaModel.AnyRouteInput<
-    TranscriptionRequestFor<Options>,
-    TranscriptionEvent,
-    TranscriptionResponse,
-    Frame,
-    State,
-    Token
-  >
 }
 
 export const TranscriptionModelSchema = Schema.declare(
@@ -107,7 +71,7 @@ export const TranscriptionModelSchema = Schema.declare(
 export const TranscriptionTimestamps = Schema.Literals(["none", "segment", "word"])
 export type TranscriptionTimestamps = Schema.Schema.Type<typeof TranscriptionTimestamps>
 
-export class TranscriptionRequest extends Schema.Class<TranscriptionRequest>("Transcription.Request")({
+const TranscriptionRequestSchema = Schema.Struct({
   model: TranscriptionModelSchema,
   audio: Media.AssetSchema,
   language: Schema.optional(Schema.String),
@@ -116,36 +80,31 @@ export class TranscriptionRequest extends Schema.Class<TranscriptionRequest>("Tr
   timestamps: Schema.optional(TranscriptionTimestamps),
   diarize: Schema.optional(Schema.Boolean),
   speakers: Schema.optional(Schema.Int),
-  providerOptions: Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
-  http: Schema.optional(HttpOptions),
-}) {
-  declare protected readonly _TranscriptionRequest: void
-}
+  providerOptions: Schema.optional(ProviderOptions),
+})
 
-export type TranscriptionRequestFor<Options extends TranscriptionOptions = TranscriptionOptions> = Omit<
-  TranscriptionRequest,
+/** A normalized transcription request, the plain object `Transcription.request(...)` returns. */
+export type TranscriptionRequest<Model extends TranscriptionModel = TranscriptionModel> = Omit<
+  typeof TranscriptionRequestSchema.Type,
   "model" | "providerOptions"
-> & {
-  readonly model: TranscriptionModel<Options>
-  readonly providerOptions?: Options
-}
+> &
+  BaseRequest<Model, TranscriptionModelOptions<Model>>
 
 export type TranscriptionModelOptions<Model> = Model extends TranscriptionModel<infer Options> ? Options : never
 
+/** Input accepted by `Transcription.request` and the calls; a `TranscriptionRequest` is also a valid input. */
 export type TranscriptionRequestInput<Model extends TranscriptionModel = TranscriptionModel> = Omit<
-  ConstructorParameters<typeof TranscriptionRequest>[0],
-  "model" | "providerOptions" | "http"
+  TranscriptionRequest<Model>,
+  "providerOptions"
 > & {
-  readonly model: Model
   readonly providerOptions?: NoInfer<TranscriptionModelOptions<Model>>
-  readonly http?: HttpOptions.Input
 }
 
 // ---------------------------------------------------------------------------
 // Response and events
 // ---------------------------------------------------------------------------
 
-/** Speaker labels are provider-native (`A`, `0`, `spk:0`, or a known speaker name). */
+/** Speaker labels are provider-native (`A`, `0`, `spk:0`, `speaker_0`, or a known speaker name). */
 export const TranscriptionSegment = Schema.Struct({
   text: Schema.String,
   startSeconds: Schema.Number,
@@ -171,7 +130,6 @@ const transcriptFields = {
   language: Schema.optional(Schema.String),
   durationSeconds: Schema.optional(Schema.Number),
   usage: Schema.optional(MediaUsage),
-  notices: Schema.optional(Schema.Array(Media.Notice)),
   providerMetadata: Schema.optional(ProviderMetadata),
 }
 
@@ -195,7 +153,6 @@ export const TranscriptionFinishEvent = Schema.Struct({
 }).annotate({ identifier: "Transcription.Event.Finish" })
 
 const transcriptionEventTagged = Schema.Union([
-  QueuedEvent,
   ProgressEvent,
   TranscriptionTextDeltaEvent,
   TranscriptionSegmentEvent,
@@ -203,7 +160,6 @@ const transcriptionEventTagged = Schema.Union([
 ]).pipe(Schema.toTaggedUnion("type"))
 export const TranscriptionEvent = Object.assign(transcriptionEventTagged, {
   is: {
-    generationQueued: transcriptionEventTagged.guards["generation-queued"],
     generationProgress: transcriptionEventTagged.guards["generation-progress"],
     textDelta: transcriptionEventTagged.guards["text-delta"],
     segment: transcriptionEventTagged.guards.segment,
@@ -211,10 +167,6 @@ export const TranscriptionEvent = Object.assign(transcriptionEventTagged, {
   },
 })
 export type TranscriptionEvent = Schema.Schema.Type<typeof transcriptionEventTagged>
-
-export const responseEvents = (response: TranscriptionResponse): ReadonlyArray<TranscriptionEvent> => [
-  TranscriptionFinishEvent.make({ ...response }),
-]
 
 const collectResponse = (events: ReadonlyArray<TranscriptionEvent>): Effect.Effect<TranscriptionResponse> => {
   const finish = events.find(TranscriptionEvent.is.finish)
@@ -228,29 +180,27 @@ const collectResponse = (events: ReadonlyArray<TranscriptionEvent>): Effect.Effe
 // Request-shaped call API
 // ---------------------------------------------------------------------------
 
-export function request<const Model extends TranscriptionModel>(
+/** Normalize transcription request input into a plain `TranscriptionRequest`. */
+export const request = <const Model extends TranscriptionModel>(
   input: TranscriptionRequestInput<Model>,
-): TranscriptionRequestFor<TranscriptionModelOptions<Model>>
-export function request(input: TranscriptionRequest): TranscriptionRequest
-export function request(input: TranscriptionRequest | TranscriptionRequestInput) {
-  if (input instanceof TranscriptionRequest) return input
-  return new TranscriptionRequest({
-    ...input,
-    http: input.http === undefined ? undefined : HttpOptions.make(input.http),
-  })
-}
+): TranscriptionRequest<Model> => ({
+  ...input,
+})
 
-const requestEffect = (input: TranscriptionRequest | TranscriptionRequestInput) => tryRequest(() => request(input))
+const validate = Schema.decodeUnknownSync(TranscriptionRequestSchema)
+
+const requestEffect = (input: TranscriptionRequestInput) =>
+  tryRequest(() => {
+    const normalized = request(input)
+    validate(normalized)
+    return normalized
+  })
 
 export function generate<const Model extends TranscriptionModel>(
   input: TranscriptionRequestInput<Model>,
   options?: AwaitOptions,
 ): Effect.Effect<TranscriptionResponse, AIError, Service>
-export function generate(
-  input: TranscriptionRequest,
-  options?: AwaitOptions,
-): Effect.Effect<TranscriptionResponse, AIError, Service>
-export function generate(input: TranscriptionRequest | TranscriptionRequestInput, options?: AwaitOptions) {
+export function generate(input: TranscriptionRequestInput, options?: AwaitOptions) {
   return requestEffect(input).pipe(Effect.flatMap((request) => TranscriptionClient.generate(request, options)))
 }
 
@@ -258,11 +208,7 @@ export function stream<const Model extends TranscriptionModel>(
   input: TranscriptionRequestInput<Model>,
   options?: AwaitOptions,
 ): Stream.Stream<TranscriptionEvent, AIError, Service>
-export function stream(
-  input: TranscriptionRequest,
-  options?: AwaitOptions,
-): Stream.Stream<TranscriptionEvent, AIError, Service>
-export function stream(input: TranscriptionRequest | TranscriptionRequestInput, options?: AwaitOptions) {
+export function stream(input: TranscriptionRequestInput, options?: AwaitOptions) {
   return Stream.unwrap(requestEffect(input).pipe(Effect.map((request) => TranscriptionClient.stream(request, options))))
 }
 
@@ -270,13 +216,12 @@ export function stream(input: TranscriptionRequest | TranscriptionRequestInput, 
 export function start<const Model extends TranscriptionModel>(
   input: TranscriptionRequestInput<Model>,
 ): Effect.Effect<Generation<TranscriptionResponse>, AIError, Service>
-export function start(input: TranscriptionRequest): Effect.Effect<Generation<TranscriptionResponse>, AIError, Service>
-export function start(input: TranscriptionRequest | TranscriptionRequestInput) {
+export function start(input: TranscriptionRequestInput) {
   return requestEffect(input).pipe(Effect.flatMap((request) => TranscriptionClient.start(request)))
 }
 
-export const resume = <Options extends TranscriptionOptions>(
-  model: TranscriptionModel<Options>,
+export const resume = (
+  model: TranscriptionModel,
   token: unknown,
 ): Effect.Effect<Generation<TranscriptionResponse>, AIError, Service> => TranscriptionClient.resume(model, token)
 

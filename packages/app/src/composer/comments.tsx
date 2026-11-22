@@ -1,4 +1,4 @@
-import { batch, createMemo, createRoot, onCleanup } from "solid-js"
+import { batch, createMemo, createRoot, createSignal, onCleanup, untrack } from "solid-js"
 import { createStore, reconcile, type SetStoreFunction, type Store } from "solid-js/store"
 import { createSimpleContext } from "@opencode/ui/context"
 import { useParams } from "@solidjs/router"
@@ -7,16 +7,24 @@ import { Persist, persisted } from "@/runtime/persistence/storage"
 import { useServerSDK } from "@/runtime/server/client"
 import type { ServerScope } from "@/runtime/server/scope"
 import { createScopedCache } from "@/runtime/server/scoped-cache"
-import { uuid } from "@/runtime/persistence/uuid"
+import { uuid } from "@opencode/util/uuid"
 import type { SelectedLineRange } from "@/workspaces/files/model"
 import { useWorkspaceLocation } from "@/workspaces/location"
+import {
+  COMMENT_FOCUS_TIMEOUT_MS,
+  commentActiveTarget,
+  commentFocusTarget,
+  INITIAL_COMMENT_FOCUS_STATE,
+  transitionCommentFocus,
+  type CommentFocusEvent,
+  type CommentTarget,
+} from "./comment-focus-machine"
 import { CommentStore, type LineComment } from "./schema"
 
 export type { LineComment } from "./schema"
 
-type CommentFocus = { file: string; id: string }
-
 const WORKSPACE_KEY = "__workspace__"
+
 const MAX_COMMENT_SESSIONS = 20
 
 function sessionKey(dir: string, id: string | undefined) {
@@ -25,7 +33,9 @@ function sessionKey(dir: string, id: string | undefined) {
 
 function decodeSessionKey(key: string) {
   const split = key.lastIndexOf("\n")
+
   if (split < 0) return { dir: key, id: WORKSPACE_KEY }
+
   return {
     dir: key.slice(0, split),
     id: key.slice(split + 1),
@@ -46,7 +56,9 @@ function cloneSelection(selection: SelectedLineRange): SelectedLineRange {
   }
 
   if (selection.side) next.side = selection.side
+
   if (selection.endSide) next.endSide = selection.endSide
+
   return next
 }
 
@@ -61,41 +73,52 @@ function group(comments: LineComment[]) {
   return comments.reduce<Record<string, LineComment[]>>((acc, comment) => {
     const list = acc[comment.file]
     const next = cloneComment(comment)
+
     if (list) {
       list.push(next)
+
       return acc
     }
+
     acc[comment.file] = [next]
+
     return acc
   }, {})
 }
 
 function createCommentSessionState(store: Store<CommentStore>, setStore: SetStoreFunction<CommentStore>) {
-  const [state, setState] = createStore({
-    focus: null as CommentFocus | null,
-    active: null as CommentFocus | null,
-  })
+  const [focusState, setFocusState] = createSignal(INITIAL_COMMENT_FOCUS_STATE)
+  let focusTimer: ReturnType<typeof setTimeout> | undefined
+
+  const dispatchFocus = (event: CommentFocusEvent) => {
+    const step = transitionCommentFocus(untrack(focusState), event)
+    setFocusState(step.state)
+    step.effects.forEach((effect) => {
+      clearTimeout(focusTimer)
+      focusTimer = undefined
+
+      if (effect.type !== "timer.start") return
+      focusTimer = setTimeout(
+        () => dispatchFocus({ type: "focus.timed-out", attempt: effect.attempt }),
+        COMMENT_FOCUS_TIMEOUT_MS,
+      )
+    })
+  }
+
+  onCleanup(() => dispatchFocus({ type: "disposed" }))
 
   // Reuse the previous array when contents are unchanged so consumers keep a stable
   // identity; a fresh array per call cascaded into diff annotation re-renders.
   let lastAll: LineComment[] = []
+
   const all = () => {
     const next = aggregate(store.comments)
+
     if (next.length === lastAll.length && next.every((item, index) => item === lastAll[index])) return lastAll
     lastAll = next
+
     return next
   }
-
-  const setRef = (
-    key: "focus" | "active",
-    value: CommentFocus | null | ((value: CommentFocus | null) => CommentFocus | null),
-  ) => setState(key, value)
-
-  const setFocus = (value: CommentFocus | null | ((value: CommentFocus | null) => CommentFocus | null)) =>
-    setRef("focus", value)
-
-  const setActive = (value: CommentFocus | null | ((value: CommentFocus | null) => CommentFocus | null)) =>
-    setRef("active", value)
 
   const list = (file: string) => store.comments[file] ?? []
 
@@ -109,7 +132,7 @@ function createCommentSessionState(store: Store<CommentStore>, setStore: SetStor
 
     batch(() => {
       setStore("comments", input.file, (items) => [...(items ?? []), next])
-      setFocus({ file: input.file, id: next.id })
+      dispatchFocus({ type: "focus.set", target: { file: input.file, id: next.id } })
     })
 
     return next
@@ -118,7 +141,7 @@ function createCommentSessionState(store: Store<CommentStore>, setStore: SetStor
   const remove = (file: string, id: string) => {
     batch(() => {
       setStore("comments", file, (items) => (items ?? []).filter((item) => item.id !== id))
-      setFocus((current) => (current?.file === file && current.id === id ? null : current))
+      dispatchFocus({ type: "comment.removed", target: { file, id } })
     })
   }
 
@@ -126,6 +149,7 @@ function createCommentSessionState(store: Store<CommentStore>, setStore: SetStor
     setStore("comments", file, (items) =>
       (items ?? []).map((item) => {
         if (item.id !== id) return item
+
         return { ...item, comment }
       }),
     )
@@ -134,16 +158,14 @@ function createCommentSessionState(store: Store<CommentStore>, setStore: SetStor
   const replace = (comments: LineComment[]) => {
     batch(() => {
       setStore("comments", reconcile(group(comments)))
-      setFocus(null)
-      setActive(null)
+      dispatchFocus({ type: "comments.reset" })
     })
   }
 
   const clear = () => {
     batch(() => {
       setStore("comments", reconcile({}))
-      setFocus(null)
-      setActive(null)
+      dispatchFocus({ type: "comments.reset" })
     })
   }
 
@@ -155,17 +177,20 @@ function createCommentSessionState(store: Store<CommentStore>, setStore: SetStor
     update,
     replace,
     clear,
-    focus: () => state.focus,
-    setFocus,
-    clearFocus: () => setRef("focus", null),
-    active: () => state.active,
-    setActive,
-    clearActive: () => setRef("active", null),
+    /** Marks `target` active and asks the view that shows it to reveal it. */
+    open: (target: CommentTarget) => dispatchFocus({ type: "comment.opened", target }),
+    focus: () => commentFocusTarget(focusState()),
+    setFocus: (target: CommentTarget | null) => dispatchFocus({ type: "focus.set", target }),
+    clearFocus: () => dispatchFocus({ type: "focus.set", target: null }),
+    active: () => commentActiveTarget(focusState()),
+    setActive: (target: CommentTarget | null) => dispatchFocus({ type: "active.set", target }),
+    clearActive: () => dispatchFocus({ type: "active.set", target: null }),
   }
 }
 
 export function createCommentSessionForTest(comments: Record<string, LineComment[]> = {}) {
   const [store, setStore] = createStore<CommentStore>({ comments })
+
   return createCommentSessionState(store, setStore)
 }
 
@@ -173,6 +198,7 @@ function createCommentSession(scope: ServerScope, dir: string, id: string | unde
   const [store, setStore, _, ready] = persisted(Persist.serverScoped(scope, dir, id, "comments"), CommentStore, {
     comments: {},
   })
+
   const session = createCommentSessionState(store, setStore)
 
   return {
@@ -184,6 +210,7 @@ function createCommentSession(scope: ServerScope, dir: string, id: string | unde
     update: session.update,
     replace: session.replace,
     clear: session.clear,
+    open: session.open,
     focus: session.focus,
     setFocus: session.setFocus,
     clearFocus: session.clearFocus,
@@ -200,9 +227,11 @@ export const { use: useComments, provider: CommentsProvider } = createSimpleCont
     const params = useParams()
     const sdk = useWorkspaceLocation()
     const serverSDK = useServerSDK()
+
     const cache = createScopedCache(
       (key) => {
         const decoded = decodeSessionKey(key)
+
         return createRoot((dispose) => ({
           value: createCommentSession(
             serverSDK.scope,
@@ -222,6 +251,7 @@ export const { use: useComments, provider: CommentsProvider } = createSimpleCont
 
     const load = (dir: string, id: string | undefined) => {
       const key = sessionKey(dir, id)
+
       return cache.get(key).value
     }
 
@@ -236,11 +266,13 @@ export const { use: useComments, provider: CommentsProvider } = createSimpleCont
       update: (file: string, id: string, comment: string) => session().update(file, id, comment),
       replace: (comments: LineComment[]) => session().replace(comments),
       clear: () => session().clear(),
+      // Resolved at the call, so a request always lands on the session the user opened it in.
+      open: (target: CommentTarget) => session().open(target),
       focus: () => session().focus(),
-      setFocus: (focus: CommentFocus | null) => session().setFocus(focus),
+      setFocus: (focus: CommentTarget | null) => session().setFocus(focus),
       clearFocus: () => session().clearFocus(),
       active: () => session().active(),
-      setActive: (active: CommentFocus | null) => session().setActive(active),
+      setActive: (active: CommentTarget | null) => session().setActive(active),
       clearActive: () => session().clearActive(),
     }
   },

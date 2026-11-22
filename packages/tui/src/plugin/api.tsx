@@ -1,6 +1,28 @@
 import { PluginContextProvider } from "@opencode/plugin/tui"
-import type { JSX } from "solid-js"
-import type { Context, Dialog, Page, SlotClaim, SlotMap, SlotPath, Toast } from "@opencode/plugin/tui/context"
+import {
+  children,
+  createMemo,
+  createRoot,
+  createUniqueId,
+  ErrorBoundary,
+  getOwner,
+  onCleanup,
+  onMount,
+  runWithOwner,
+  untrack,
+  type JSX,
+  type ParentProps,
+} from "solid-js"
+import type {
+  Context,
+  Dialog,
+  DialogSelectOptions,
+  Page,
+  SlotClaim,
+  SlotMap,
+  SlotPath,
+  Toast,
+} from "@opencode/plugin/tui/context"
 import type { Placement, PlacementKind } from "./structure"
 import { infoStringToFiletype, type MarkdownCodeBlockRenderer } from "@opentui/core"
 import { useRenderer } from "@opentui/solid"
@@ -21,6 +43,8 @@ import { useAttention } from "../context/attention"
 import { useStorage } from "../context/storage"
 import { useSessionTabs } from "../context/session-tabs"
 import { useOptionalPanel } from "../context/panel"
+import { useLocal } from "../context/local"
+import { errorMessage } from "../util/error"
 import { abbreviateHome } from "../util/path-format"
 
 export type Dispose = () => Promise<void>
@@ -53,6 +77,7 @@ export type Registry = {
 // (hooks must run during component setup) and shared by every activation.
 export function usePluginHost() {
   return {
+    owner: getOwner(),
     renderer: useRenderer(),
     client: useClient(),
     data: useData(),
@@ -70,6 +95,7 @@ export function usePluginHost() {
     storage: useStorage(),
     sessionTabs: useSessionTabs(),
     panel: useOptionalPanel(),
+    local: useLocal(),
   }
 }
 
@@ -92,7 +118,11 @@ export function createPluginContext(input: {
   const provide = (render: () => JSX.Element) => (
     <PluginContextProvider value={context}>{render()}</PluginContextProvider>
   )
-  const dialogApi = createDialogApi(host.dialog, provide)
+  const dialogApi = createDialogApi(host.dialog, (render) => (
+    <PluginBoundary id={input.id} where="dialog" onCrash={() => host.dialog.clear()}>
+      {provide(render)}
+    </PluginBoundary>
+  ))
   const toastApi: Toast = {
     show(options) {
       const toast = {
@@ -131,6 +161,12 @@ export function createPluginContext(input: {
     input.owned.push(async () => unregister())
     return unregister
   }
+  let cleanups: Set<() => void> | undefined = new Set()
+  input.owned.push(async () => {
+    const active = cleanups
+    cleanups = undefined
+    active?.forEach((dispose) => dispose())
+  })
   context = {
     options: input.options ?? {},
     get location() {
@@ -142,7 +178,7 @@ export function createPluginContext(input: {
     data: host.data,
     attention: host.attention,
     get theme() {
-      return host.themes.currentTokens()
+      return host.themes.current
     },
     get themeMode() {
       return host.themes.mode()
@@ -159,7 +195,19 @@ export function createPluginContext(input: {
       },
     },
     keymap: {
-      layer: Keymap.createLayer,
+      layer(factory) {
+        const active = cleanups
+        if (!active) return
+        // Validate outside Solid, whose error routing would bypass the caller.
+        Keymap.validateCommands(untrack(factory).commands)
+        const caller = getOwner()
+        createRoot((dispose) => {
+          active.add(dispose)
+          onCleanup(() => active.delete(dispose))
+          if (caller) runWithOwner(caller, () => onCleanup(dispose))
+          Keymap.createLayer(factory)
+        }, caller ?? host.owner)
+      },
       dispatch: host.keymap.dispatch,
       shortcuts: host.shortcuts.list,
       commands: host.keymapState.commands,
@@ -247,6 +295,22 @@ export function createPluginContext(input: {
           if (!target || !host.sessionTabs.tabs().some((tab) => tab.sessionID === target)) return false
           host.sessionTabs.close(target)
           return true
+        },
+      },
+      model: {
+        current() {
+          const selection = host.local.model.selection()
+          if (!selection) return
+          return { providerID: selection.providerID, modelID: selection.modelID, variant: selection.variant }
+        },
+        variant: {
+          list: () => host.local.model.variant.list(),
+          set(variant) {
+            if (!host.local.model.selection()) return false
+            if (variant !== undefined && !host.local.model.variant.list().includes(variant)) return false
+            host.local.model.variant.set(variant)
+            return true
+          },
         },
       },
       slot(value: SlotClaim) {
@@ -338,16 +402,37 @@ export function createDialogApi(
         )
       })
     },
-    select(options) {
-      return new Promise((resolve) => {
-        const done = settle<(typeof options.options)[number]["value"] | undefined>(resolve)
+    select<Value>(options: DialogSelectOptions<Value>) {
+      return new Promise<Value | undefined>((resolve) => {
+        const done = settle<Value | undefined>(resolve)
+        const search = options.search
+        const id = createUniqueId()
         api.show(
           () => (
-            <DialogSelect
+            <DialogSelect<Value>
               title={options.title}
               placeholder={options.placeholder}
               options={options.options.map((option) => ({ ...option }))}
               current={options.current}
+              search={
+                search &&
+                ((query) =>
+                  search(
+                    query,
+                    options.options.filter((option) => !option.disabled),
+                  ))
+              }
+              actions={options.actions?.map((action, index) => {
+                const base = {
+                  command: `plugin.dialog.select.${id}.${index}`,
+                  title: action.title,
+                  side: action.side,
+                  bind: action.bind,
+                }
+                if (action.selection === "none")
+                  return { ...base, selection: action.selection, onTrigger: action.onTrigger }
+                return { ...base, onTrigger: (option) => action.onTrigger(option.value) }
+              })}
               onSelect={(option) => {
                 done(option.value)
                 api.clear()
@@ -360,4 +445,42 @@ export function createDialogApi(
     },
   }
   return api
+}
+
+// Contain render-time plugin crashes: a throwing slot, route or dialog must not
+// take down the app or the other plugins. The crash surfaces as one error toast.
+export function PluginBoundary(props: ParentProps<{ id: string; where: string; onCrash?: () => void }>) {
+  const toast = useToast()
+  return (
+    <ErrorBoundary
+      fallback={(error) => {
+        // One toast per crash: onMount is untracked, so prop updates while
+        // the boundary is latched cannot re-toast.
+        onMount(() => {
+          toast.show({
+            variant: "error",
+            title: "Plugin",
+            message: `${props.id} crashed in ${props.where}: ${errorMessage(error)}`,
+          })
+          props.onCrash?.()
+        })
+        return null
+      }}
+    >
+      <PluginOutput>{props.children}</PluginOutput>
+    </ErrorBoundary>
+  )
+}
+
+// Bare text is only valid under <text>. Left to the host's insert, it would
+// throw outside the boundary and crash the app, so reject it here instead.
+function PluginOutput(props: ParentProps) {
+  const output = children(() => props.children)
+  const nodes = createMemo(() => {
+    const resolved = output.toArray()
+    if (resolved.some((node) => typeof node === "string" || typeof node === "number"))
+      throw new Error("rendered bare text; wrap it in <text>")
+    return resolved
+  })
+  return <>{nodes()}</>
 }

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import { createRequestQueue, isSetupRequest, isSlowRequest } from "./request-queue"
+import { createRequestQueue } from "./request-queue"
+import type { RequestStallSnapshot } from "./request-queue-machine"
 
 function setup(input?: {
   limit?: number
@@ -9,8 +10,9 @@ function setup(input?: {
   setupHeadersTimeoutMs?: number
 }) {
   const pending: Array<{ url: string; signal: AbortSignal; resolve: () => void }> = []
-  const logs: Array<{ message: string; data: Record<string, unknown> }> = []
+  const logs: Array<{ message: string; data: RequestStallSnapshot }> = []
   let clock = 0
+
   const queue = createRequestQueue({
     limit: input?.limit ?? 2,
     slowLimit: input?.slowLimit,
@@ -29,7 +31,9 @@ function setup(input?: {
       { preconnect() {} },
     ),
   })
+
   const settle = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
+
   return { queue, pending, logs, settle, tick: (ms: number) => (clock += ms) }
 }
 
@@ -71,37 +75,79 @@ describe("createRequestQueue", () => {
 
   test("slow endpoints hold at most their share of slots so small reads go first", async () => {
     const input = setup({ limit: 4, slowLimit: 2 })
+
     const paths = [
       "/api/vcs?location[directory]=%2Fa",
       "/api/vcs/diff?location[directory]=%2Fa",
       "/api/worktree",
       "/api/session/ses_1",
+      "/api/vcsx",
     ]
+
     const responses = paths.map((path) => input.queue.fetch(`http://server${path}`))
     await input.settle()
     const started = () => input.pending.map((item) => new URL(item.url).pathname)
-    // Two slow requests fill the slow share; the worktree read waits while the session read jumps ahead.
-    expect(started()).toEqual(["/api/vcs", "/api/vcs/diff", "/api/session/ses_1"])
-    expect(input.queue.inflight()).toBe(3)
+    // Two slow requests fill the slow share; the worktree read waits while the fast reads jump ahead.
+    expect(started()).toEqual(["/api/vcs", "/api/vcs/diff", "/api/session/ses_1", "/api/vcsx"])
+    expect(input.queue.inflight()).toBe(4)
     expect(input.queue.queued()).toBe(1)
     // A fast request finishing does not free a slow slot.
     input.pending[2]!.resolve()
     await input.settle()
-    expect(started()).toEqual(["/api/vcs", "/api/vcs/diff", "/api/session/ses_1"])
+    expect(started()).toEqual(["/api/vcs", "/api/vcs/diff", "/api/session/ses_1", "/api/vcsx"])
     input.pending[0]!.resolve()
     await input.settle()
-    expect(started()).toEqual(["/api/vcs", "/api/vcs/diff", "/api/session/ses_1", "/api/worktree"])
+    expect(started()).toEqual(["/api/vcs", "/api/vcs/diff", "/api/session/ses_1", "/api/vcsx", "/api/worktree"])
     input.pending.forEach((item) => item.resolve())
     await Promise.all(responses)
     expect(input.queue.inflight()).toBe(0)
   })
 
-  test("classifies git and worktree endpoints as slow", () => {
-    expect(isSlowRequest("/api/vcs")).toBe(true)
-    expect(isSlowRequest("/api/vcs/branch")).toBe(true)
-    expect(isSlowRequest("/api/worktree")).toBe(true)
-    expect(isSlowRequest("/api/vcsx")).toBe(false)
-    expect(isSlowRequest("/api/session")).toBe(false)
+  test("writes, then navigation reads, take the next free slot in order without promoting history or indexes", async () => {
+    const input = setup({ limit: 1 })
+
+    const requests: [string, string][] = [
+      ["GET", "/api/a"],
+      ["GET", "/api/b"],
+      ["GET", "/api/session/ses_1/message?cursor=older&order=desc"],
+      ["GET", "/api/session/ses_1/message?limit=25&before=msg_1"],
+      ["GET", "/api/session/ses_1/message?type=user&order=desc"],
+      ["GET", "/api/session/ses_1/message?order=asc"],
+      ["GET", "/api/session/ses_1/message/msg_1"],
+      ["GET", "/api/session?limit=1"],
+      ["GET", "/api/session/ses_1/message?limit=40&order=desc"],
+      ["POST", "/api/session/ses_1/message"],
+      ["GET", "/api/session?limit=2"],
+      ["GET", "/api/session/ses_2/message"],
+      ["DELETE", "/api/session/ses_2"],
+      ["GET", "/api/session/ses_1"],
+    ]
+
+    const responses = requests.map(([method, path]) => input.queue.fetch(`http://server${path}`, { method }))
+    await input.settle()
+
+    for (const _ of requests) {
+      input.pending.at(-1)?.resolve()
+      await input.settle()
+    }
+
+    expect(input.pending.map((item) => new URL(item.url).pathname + new URL(item.url).search)).toEqual([
+      "/api/a",
+      "/api/session/ses_1/message",
+      "/api/session/ses_2",
+      "/api/session?limit=1",
+      "/api/session/ses_1/message?limit=40&order=desc",
+      "/api/session?limit=2",
+      "/api/session/ses_2/message",
+      "/api/b",
+      "/api/session/ses_1/message?cursor=older&order=desc",
+      "/api/session/ses_1/message?limit=25&before=msg_1",
+      "/api/session/ses_1/message?type=user&order=desc",
+      "/api/session/ses_1/message?order=asc",
+      "/api/session/ses_1/message/msg_1",
+      "/api/session/ses_1",
+    ])
+    await Promise.all(responses)
   })
 
   test("never counts the event stream against the budget", async () => {
@@ -113,17 +159,41 @@ describe("createRequestQueue", () => {
     expect(input.queue.inflight()).toBe(1)
   })
 
-  test("aborted requests leave the queue without being sent", async () => {
-    const input = setup({ limit: 1 })
+  test("a queued request leaves without being sent as soon as its caller aborts, while every slot stays stuck", async () => {
+    const input = setup({ limit: 1, stallMs: 5 })
     const controller = new AbortController()
-    void input.queue.fetch("http://server/api/first")
+    void input.queue.fetch("http://server/api/stuck").catch(() => undefined)
     const aborted = input.queue.fetch("http://server/api/second", { signal: controller.signal })
+    expect(input.queue.queued()).toBe(1)
     controller.abort()
-    await input.settle()
-    input.pending[0]!.resolve()
     await expect(aborted).rejects.toBeInstanceOf(DOMException)
-    expect(input.pending.map((item) => new URL(item.url).pathname)).toEqual(["/api/first"])
+    expect(input.queue.queued()).toBe(0)
+    input.tick(1_000)
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    expect(input.logs).toEqual([])
+    expect(input.pending.map((item) => new URL(item.url).pathname)).toEqual(["/api/stuck"])
+  })
+
+  test("an already-aborted request never joins a full queue", async () => {
+    const input = setup({ limit: 1 })
+    void input.queue.fetch("http://server/api/stuck").catch(() => undefined)
+    await expect(input.queue.fetch("http://server/api/next", { signal: AbortSignal.abort() })).rejects.toBeInstanceOf(
+      DOMException,
+    )
+    expect(input.queue.queued()).toBe(0)
+  })
+
+  test("disposing cancels queued and in-flight requests and rejects later ones", async () => {
+    const input = setup({ limit: 1 })
+    const inflight = input.queue.fetch("http://server/api/a")
+    const queued = input.queue.fetch("http://server/api/b")
+    input.queue.dispose()
+    const errors = await Promise.all([inflight, queued].map((request) => request.catch((cause: unknown) => cause)))
+    expect(errors.map((error) => error instanceof DOMException && error.name)).toEqual(["AbortError", "AbortError"])
+    expect(input.pending.map((item) => new URL(item.url).pathname)).toEqual(["/api/a"])
     expect(input.queue.inflight()).toBe(0)
+    await expect(input.queue.fetch("http://server/api/c")).rejects.toBeInstanceOf(DOMException)
+    expect(input.pending).toHaveLength(1)
   })
 
   test("a request the server never answers times out and frees its slot", async () => {
@@ -133,31 +203,34 @@ describe("createRequestQueue", () => {
     expect(input.queue.queued()).toBe(1)
     const error = await dead.catch((cause: unknown) => cause)
     expect(error).toBeInstanceOf(DOMException)
-    expect((error as DOMException).name).toBe("TimeoutError")
+    expect(error instanceof DOMException && error.name).toBe("TimeoutError")
     expect(input.pending.map((item) => new URL(item.url).pathname)).toEqual(["/api/dead", "/api/next"])
     input.pending[1]!.resolve()
     await expect(next).resolves.toBeInstanceOf(Response)
     expect(input.queue.inflight()).toBe(0)
   })
 
-  test("worktree creation gets the setup deadline while worktree reads keep the normal one", async () => {
-    const input = setup({ limit: 4, headersTimeoutMs: 10, setupHeadersTimeoutMs: 200 })
+  test("worktree creation gets the setup deadline while other worktree requests keep the normal one", async () => {
+    const input = setup({ limit: 4, slowLimit: 4, headersTimeoutMs: 10, setupHeadersTimeoutMs: 200 })
     const create = input.queue.fetch("http://server/api/worktree?location[directory]=%2Fa", { method: "POST" })
-    const list = input.queue.fetch("http://server/api/worktree?location[directory]=%2Fa")
-    const listError = await list.catch((cause: unknown) => cause)
-    expect((listError as DOMException).name).toBe("TimeoutError")
+
+    const others = [
+      input.queue.fetch("http://server/api/worktree?location[directory]=%2Fa"),
+      input.queue.fetch("http://server/api/worktree/refresh?location[directory]=%2Fa", { method: "POST" }),
+      input.queue.fetch("http://server/api/worktree?location[directory]=%2Fa", { method: "DELETE" }),
+    ]
+
+    const errors = await Promise.all(others.map((request) => request.catch((cause: unknown) => cause)))
+    expect(errors.map((error) => error instanceof DOMException && error.name)).toEqual([
+      "TimeoutError",
+      "TimeoutError",
+      "TimeoutError",
+    ])
     // Past the normal deadline, the create is still on the wire.
     expect(input.pending[0]!.signal.aborted).toBe(false)
     input.pending[0]!.resolve()
     await expect(create).resolves.toBeInstanceOf(Response)
     expect(input.queue.inflight()).toBe(0)
-  })
-
-  test("only worktree creation counts as a setup request", () => {
-    expect(isSetupRequest("POST", "/api/worktree")).toBe(true)
-    expect(isSetupRequest("GET", "/api/worktree")).toBe(false)
-    expect(isSetupRequest("POST", "/api/worktree/refresh")).toBe(false)
-    expect(isSetupRequest("DELETE", "/api/worktree")).toBe(false)
   })
 
   test("caller aborts still reach the underlying request", async () => {
@@ -177,11 +250,13 @@ describe("createRequestQueue", () => {
     const responses = Array.from({ length: 12 }, (_, index) => input.queue.fetch(`http://server/api/${index}`))
     await input.settle()
     expect(input.queue.queued()).toBe(10)
+
     // Drain two at a time before the stall threshold elapses.
     for (let round = 0; round < 6; round++) {
       input.pending.splice(0).forEach((item) => item.resolve())
       await input.settle()
     }
+
     await Promise.all(responses)
     await new Promise((resolve) => setTimeout(resolve, 20))
     expect(input.logs).toEqual([])
