@@ -9,15 +9,22 @@ import { Location } from "@opencode/core/location"
 import { Sandbox } from "@opencode/core/sandbox"
 import { Document, Info } from "@opencode/schema/config"
 import { LayerNode } from "@opencode/util/effect/layer-node"
+import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { tempLocationLayer } from "./fixture/location"
 import { tmpdirScoped } from "./fixture/tmpdir"
 import { it } from "./lib/effect"
 
-const layer = (sandbox: Info["sandbox"]) =>
-  AppNodeBuilder.build(LayerNode.group([Sandbox.node, Location.node]), [
+const layer = (sandbox: Info["sandbox"]) => {
+  const config = makeLocationNode({
+    service: Config.Test,
+    layer: Config.testLayer([new Document({ type: "document", info: new Info({ sandbox }) })]),
+    deps: [],
+  })
+  return AppNodeBuilder.build(LayerNode.group([Sandbox.node, Location.node, config]), [
     Location.node.replace(tempLocationLayer),
-    Config.node.replace(Config.testLayer([new Document({ type: "document", info: new Info({ sandbox }) })])),
+    Config.node.replace(config),
   ])
+}
 
 it.live("enforces workspace, external roots, denies, and symlink canonical paths", () =>
   Effect.gen(function* () {
@@ -137,7 +144,7 @@ it.live("injects only the namespace relay proxy and redacts host proxy credentia
     Effect.provide(
       layer({
         environment: "all",
-        network: { tools: { mode: "restricted", allow: [{ host: "github.com", ports: [443] }] } },
+        network: { tools: { mode: "restricted", allow: [{ host: "github.com", ports: [443] as const }] } },
       }),
     ),
   ),

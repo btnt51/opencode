@@ -14,6 +14,7 @@ import { Database } from "@opencode/core/database/database"
 import { Bus } from "@opencode/core/bus"
 import { CodeModeCatalog } from "@opencode/core/codemode/catalog"
 import { Config } from "@opencode/core/config"
+import { Sandbox } from "@opencode/core/sandbox"
 import { Environment } from "@opencode/core/environment/index"
 import { FSUtil } from "@opencode/util/fs-util"
 import { Global } from "@opencode/util/global"
@@ -149,6 +150,7 @@ const shellPluginSupervisor = makeLocationNode({
     Shell.node,
     Shell.daemonNode,
     ShellSelect.node,
+    Sandbox.node,
     Tool.node,
   ],
 })
@@ -1310,6 +1312,7 @@ describe("ShellTool", () => {
             Shell.node,
             Shell.daemonNode,
             ShellSelect.node,
+            Sandbox.node,
             Tool.node,
           ],
         })

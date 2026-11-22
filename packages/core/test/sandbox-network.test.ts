@@ -12,7 +12,7 @@ describe("restricted network endpoint policy", () => {
       { host: "git.corp.example", ports: [443], private: true },
       { host: "192.168.20.2", ports: [8443], private: true },
     ],
-  }
+  } as const satisfies SandboxNetwork.Policy
 
   test("normalizes IDN and trailing dots and uses DNS label boundaries", () => {
     expect(SandboxNetwork.ruleFor(policy, "GITHUB.COM", 443)).toBeDefined()
@@ -38,7 +38,7 @@ describe("restricted network endpoint policy", () => {
   test("requires private opt-in for direct private IP rules", () => {
     const direct = SandboxNetwork.ruleFor(policy, "192.168.20.2", 8443)!
     expect(SandboxNetwork.authorizeAddress(direct, "192.168.20.2")).toBe(true)
-    expect(SandboxNetwork.authorizeAddress({ host: "192.168.20.2", ports: [8443] }, "192.168.20.2")).toBe(false)
+    expect(SandboxNetwork.authorizeAddress({ host: "192.168.20.2", ports: [8443] as const }, "192.168.20.2")).toBe(false)
   })
 })
 
@@ -52,7 +52,7 @@ describe("restricted network broker", () => {
     const run = Effect.scoped(
       Effect.gen(function* () {
         const broker = yield* SandboxNetwork.makeBroker(
-          { allow: [{ host: "allowed.example", ports: [80] }] },
+          { allow: [{ host: "allowed.example", ports: [80] as const }] },
           {
             lookup: ((_host: string, _options: unknown) => {
               lookups++
@@ -63,7 +63,7 @@ describe("restricted network broker", () => {
               return new Promise((resolve, reject) =>
                 net
                   .connect(port, "127.0.0.1")
-                  .once("connect", function () {
+                  .once("connect", function (this: net.Socket) {
                     resolve(this)
                   })
                   .once("error", reject),
@@ -76,7 +76,7 @@ describe("restricted network broker", () => {
             const chunks: Buffer[] = []
             net
               .connect(broker.socket)
-              .once("connect", function () {
+              .once("connect", function (this: net.Socket) {
                 this.write(value)
               })
               .on("data", (chunk) => chunks.push(chunk))

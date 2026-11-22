@@ -38,6 +38,7 @@ import { FileAccess } from "@opencode/core/file-access"
 import { Flag } from "@opencode/core/flag"
 import { Model } from "@opencode/core/model"
 import { Permission } from "@opencode/core/permission"
+import { Sandbox } from "@opencode/core/sandbox"
 import { PluginHooks } from "@opencode/core/plugin/hooks"
 import { ShellSelect } from "@opencode/core/shell/select"
 import { makeGlobalNode, makeLocationNode } from "@opencode/util/effect/app-node"
@@ -71,6 +72,7 @@ const pluginSupervisor = makeLocationNode({
     Job.node,
     Model.node,
     Permission.node,
+    Sandbox.node,
     PluginHooks.node,
     Session.node,
     Shell.node,

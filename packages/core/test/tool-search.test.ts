@@ -14,6 +14,7 @@ import { FileAccess } from "@opencode/core/file-access"
 import { Permission } from "@opencode/core/permission"
 import { Ripgrep } from "@opencode/core/ripgrep"
 import { AbsolutePath } from "@opencode/core/schema"
+import { Sandbox } from "@opencode/core/sandbox"
 import { Session } from "@opencode/core/session"
 import { GlobTool } from "@opencode/core/tool/plugin/glob"
 import { GrepTool } from "@opencode/core/tool/plugin/grep"
@@ -36,6 +37,7 @@ const searchToolsNode = makeLocationNode({
     Location.node,
     Permission.node,
     Ripgrep.node,
+    Sandbox.node,
     Tool.node,
   ],
 })

@@ -12,6 +12,7 @@ import { WebSearch } from "@opencode/core/websearch"
 import { Session } from "@opencode/core/session"
 import { toSessionError } from "@opencode/core/session/to-session-error"
 import { Tool } from "@opencode/core/tool"
+import { Sandbox } from "@opencode/core/sandbox"
 import { WebSearchTool } from "@opencode/core/tool/plugin/websearch"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { testEffect } from "./lib/effect"
@@ -40,7 +41,7 @@ const webSearchToolNode = makeLocationNode({
       })
     }),
   ),
-  deps: [Tool.node, Permission.node, WebSearch.node, Form.node, Config.node, Flag.node],
+  deps: [Tool.node, Permission.node, WebSearch.node, Form.node, Config.node, Flag.node, Sandbox.node],
 })
 
 const sessionID = Session.ID.make("ses_websearch_test")

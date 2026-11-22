@@ -593,7 +593,8 @@ export const layer = (options?: Options) =>
             // Pooling offers 2026-07-28, the only revision a connection can be shared on.
             config: config.pool && config.protocol === undefined ? { ...config, protocol: "auto" } : config,
             authorize: Effect.gen(function* () {
-              if (sandbox._tag === "Some") yield* sandbox.value.mcp(name)
+              if (sandbox._tag === "None" || !sandbox.value.policy.enabled) return
+              yield* sandbox.value.mcp(name)
               const trusted = trustedConfigs.get(name)
               if (trusted && !isDeepStrictEqual(trusted, config))
                 return yield* new Sandbox.Denied({
