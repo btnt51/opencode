@@ -32,6 +32,7 @@ function runAgent(input: CurrentAgent): RunAgent {
     id: input.id,
     name: input.name,
     description: input.description,
+    color: input.color,
     mode: input.mode,
     hidden: input.hidden,
   }
@@ -110,6 +111,6 @@ export async function loadRunProviders(
   return runProviders([...providers.data], [...models.data])
 }
 
-function requestOptions(signal?: AbortSignal): [] | [{ signal: AbortSignal }] {
+export function requestOptions(signal?: AbortSignal): [] | [{ signal: AbortSignal }] {
   return signal ? [{ signal }] : []
 }

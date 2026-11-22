@@ -6,7 +6,7 @@ import { NodeHttpClient } from "@effect/platform-node"
 import { HttpProxyAgent } from "http-proxy-agent"
 import { HttpsProxyAgent } from "https-proxy-agent"
 import { Duration, Effect, Schema } from "effect"
-import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/unstable/http"
+import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 
 export type Kind = "attention" | "completed" | "failed" | "retry"
 

@@ -279,7 +279,7 @@ describe("Npm.add", () => {
     const result = await Effect.gen(function* () {
       const npm = yield* Npm.Service
       const mutableEntry = yield* npm.add(mutable)
-      const pinnedEntry = yield* npm.add(pinned)
+      yield* npm.add(pinned)
       yield* Effect.promise(async () => {
         await Bun.write(path.join(fixture.repository, "index.js"), 'export default { root: "second" }\n')
         await Bun.$`git -C ${fixture.repository} add .`
@@ -308,6 +308,19 @@ describe("Npm.add", () => {
     expect(result.updated).toContain('root: "second"')
     expect(result.pinned).toContain("root: true")
     expect(result.current).toBeFalse()
+  }, 30_000)
+
+  test("reports Git's own error when a Git package cannot be fetched", async () => {
+    await using tmp = await tmpdir()
+    const spec = `git+${pathToFileURL(path.join(tmp.path, "missing")).href}`
+
+    const error = await Effect.gen(function* () {
+      const npm = yield* Npm.Service
+      return yield* npm.add(spec).pipe(Effect.flip)
+    }).pipe(Effect.scoped, Effect.provide(npmLayer(path.join(tmp.path, "cache"))), Effect.runPromise)
+
+    expect(error.message).toContain(`Failed to install ${spec}`)
+    expect(error.message).toContain("does not appear to be a git repository")
   }, 30_000)
 
   // Symlink creation needs elevated privileges on Windows.

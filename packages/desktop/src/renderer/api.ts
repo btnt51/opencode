@@ -1,6 +1,5 @@
 import type { ElectronAPI } from "./api-types"
-import type { UpdaterState } from "@opencode/app/updater"
-import { invoke, listen, send } from "./ipc-client"
+import { cancellable, invoke, listen, send } from "./ipc-client"
 
 type Mutable<Value> =
   Value extends ReadonlyArray<unknown>
@@ -9,108 +8,28 @@ type Mutable<Value> =
       ? { -readonly [Key in keyof Value]: Mutable<Value[Key]> }
       : Value
 
+// SAFETY: IPC replies are fresh structured clones owned by the caller, so dropping the schema's readonly markers
+// cannot alias shared state.
 const mutable = <Value>(value: Value) => value as Mutable<Value>
+
+// SAFETY: IPC bytes arrive in a structured-cloned Uint8Array over an ordinary ArrayBuffer, never a
+// SharedArrayBuffer, so slicing its buffer yields an ArrayBuffer.
 const toArrayBuffer = (value: Uint8Array) =>
   value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength) as ArrayBuffer
 
-const updaterCallbacks = new Set<(state: UpdaterState) => void>()
-let updaterState: UpdaterState | undefined
-let updaterSubscription: Promise<void> | undefined
-let updaterListener: (() => void) | undefined
-const updaterHandler = (state: UpdaterState) => {
-  updaterState = state
-  updaterCallbacks.forEach((callback) => callback(state))
-}
-
-// One renderer-side copy: the bridge clones on every crossing, so consumption is tracked here.
-const seeded = window.electron.storageSnapshot.then((snapshot) => new Map(Object.entries(snapshot)))
-
 export const api: ElectronAPI = {
   awaitInitialization: () => invoke("AppAwaitInitialization"),
-  reconnectService: () => invoke("AppReconnectService"),
-  sshServers: {
-    getState: () => invoke("SshGetState"),
-    subscribe: (callback) => {
-      const off = listen("SshChanged", (event) => callback(event.state))
-      void invoke("SshSubscribe")
-      return () => {
-        off()
-        void invoke("SshUnsubscribe")
-      }
-    },
-    hosts: () => invoke("SshHosts"),
-    start: (input) => invoke("SshStart", input),
-    resolve: (id) => invoke("SshResolve", { id }),
-    respond: (id, prompt, value) => invoke("SshRespond", { id, prompt, value }),
-    disconnect: (id) => invoke("SshDisconnect", { id }),
-    cancel: (id) => invoke("SshCancel", { id }),
-    forget: (id) => invoke("SshForget", { id }),
-    openConfig: () => invoke("SshOpenConfig"),
-  },
-  browserPane: {
-    request: (request) => invoke("BrowserPane", { request }),
-    send: (request) => send("BrowserPane", { request }),
-    onEvent: (callback) => listen("BrowserPaneEvent", (value) => callback(value)),
-  },
-  wslServers: {
-    getState: () => invoke("WslGetState").then(mutable),
-    subscribe: (cb) => {
-      const dispose = listen("WslServersChanged", (event) => cb(mutable(event.event)))
-      void invoke("WslSubscribe")
-      return () => {
-        dispose()
-        void invoke("WslUnsubscribe")
-      }
-    },
-    probeRuntime: () => invoke("WslProbeRuntime"),
-    refreshDistros: () => invoke("WslRefreshDistros"),
-    installWsl: () => invoke("WslInstallWsl"),
-    installDistro: (name) => invoke("WslInstallDistro", { name }),
-    probeAddable: (distros) => invoke("WslProbeAddable", { distros }),
-    installOpencode: (name) => invoke("WslInstallOpencode", { name }),
-    openTerminal: (name) => invoke("WslOpenTerminal", { name }),
-    addServer: (distro) => invoke("WslAddServer", { distro }),
-    removeServer: (id) => invoke("WslRemoveServer", { id }),
-    startServer: (id) => invoke("WslStartServer", { id }),
-  },
-  updater: {
-    subscribe: async (cb) => {
-      updaterCallbacks.add(cb)
-      if (updaterState) cb(updaterState)
-      if (!updaterSubscription) {
-        updaterListener = listen("UpdaterStateChanged", (event) => updaterHandler(mutable(event.state)))
-        updaterSubscription = invoke("UpdaterSubscribe")
-      }
-      await updaterSubscription
-      return () => {
-        updaterCallbacks.delete(cb)
-        if (updaterCallbacks.size > 0) return
-        updaterListener?.()
-        updaterListener = undefined
-        updaterSubscription = undefined
-        void invoke("UpdaterUnsubscribe")
-      }
-    },
-    check: () => invoke("UpdaterCheck"),
-    install: () => invoke("UpdaterInstall"),
-  },
-  consumeInitialDeepLinks: () => invoke("AppConsumeInitialDeepLinks").then(mutable),
-  getDefaultServerUrl: () => invoke("AppGetDefaultServerUrl"),
-  setDefaultServerUrl: (url) => invoke("AppSetDefaultServerUrl", { url }),
+  reconnectService: (signal) => cancellable("AppReconnectService", undefined, signal),
+  onSidecarChanged: (cb) => listen("SidecarChanged", (event) => cb({ url: event.url })),
+  readyDeepLinks: () => send("AppReadyDeepLinks"),
+  acknowledgeDeepLinks: (attempt) => send("AppAcknowledgeDeepLinks", { attempt }),
   isFirstLaunchOnboardingPending: () => invoke("AppIsFirstLaunchOnboardingPending"),
   finishFirstLaunchOnboarding: (createDefaultProject) =>
     invoke("AppFinishFirstLaunchOnboarding", { createDefaultProject }),
   checkAppExists: (appName) => invoke("AppCheckAppExists", { appName }),
   resolveAppPath: (appName) => invoke("AppResolveAppPath", { appName }),
-  // The first read of a namespace the preload already fetched is served from that snapshot; later
-  // reads (a window re-opening a namespace) go to the main process as usual.
-  storeItems: (name) =>
-    seeded.then((snapshot) => {
-      const item = snapshot.get(name)
-      if (!item) return invoke("StorageItems", { name }).then(mutable)
-      snapshot.delete(name)
-      return item
-    }),
+  getStorageSnapshot: () => window.electron.storageSnapshot,
+  storeItems: (name) => invoke("StorageItems", { name }).then(mutable),
   storeUpdate: (name, insert, remove) => invoke("StorageUpdate", { name, insert, remove }),
   storeClear: (name) => invoke("StorageClear", { name }),
   onStoreChanged: (cb) =>
@@ -125,7 +44,7 @@ export const api: ElectronAPI = {
   getWindowBootstrap: () => window.electron.bootstrap,
   themeReady: () => invoke("WindowThemeReady"),
   onMenuCommand: (cb) => listen("MenuCommandTriggered", (event) => cb(event.id)),
-  onDeepLink: (cb) => listen("DeepLinksOpened", (event) => cb(mutable(event.urls))),
+  onDeepLink: (cb) => listen("DeepLinksOpened", (event) => cb({ attempt: event.attempt, urls: mutable(event.urls) })),
 
   openDirectoryPicker: (opts) => invoke("FilesOpenDirectoryPicker", { options: opts }).then(mutable),
   openFilePicker: (opts) => invoke("FilesOpenFilePicker", { options: opts }).then(mutable),
@@ -144,6 +63,8 @@ export const api: ElectronAPI = {
     ),
   writeClipboardText: (text) => invoke("FilesWriteClipboardText", { text }),
   getWindowFocused: () => invoke("WindowGetFocused"),
+  requestMicrophone: () => invoke("WindowRequestMicrophone"),
+  setVoiceCallActive: (active) => invoke("WindowSetVoiceCallActive", { active }),
   getWindowFullscreen: () => invoke("WindowGetFullscreen"),
   onWindowFullscreenChanged: (cb) => listen("WindowFullscreenChanged", (event) => cb(event.fullscreen)),
   setWindowFocus: () => invoke("WindowSetFocus"),
@@ -154,15 +75,17 @@ export const api: ElectronAPI = {
   getPinchZoomEnabled: () => invoke("WindowGetPinchZoomEnabled"),
   setPinchZoomEnabled: (enabled) => invoke("WindowSetPinchZoomEnabled", { enabled }),
   onPinchZoomEnabledChanged: (cb) => listen("WindowPinchZoomChanged", (event) => cb(event.enabled)),
-  onZoomFactorChanged: (cb) => listen("WindowZoomChanged", (event) => cb(event.factor)),
+  getZoomLevel: () => invoke("WindowGetZoomLevel"),
+  setZoomLevel: (level) => invoke("WindowSetZoomLevel", { level }),
+  onZoomChanged: (cb) => listen("WindowZoomChanged", (event) => cb({ factor: event.factor, level: event.level })),
   setTitlebar: (theme) => invoke("WindowSetTitlebar", { theme }),
+  setTrafficLightsPosition: (position) => invoke("WindowSetTrafficLightsPosition", position),
   runDesktopMenuAction: (action) => invoke("MenuRunAction", { action }),
   setBackgroundColor: (color) => invoke("AppSetBackgroundColor", { color }),
   exportDebugLogs: () => invoke("AppExportDebugLogs"),
   setForceFocus: (enabled) => invoke("AppSetForceFocus", { enabled }),
+  getSpellcheckEnabled: () => invoke("AppGetSpellcheckEnabled"),
+  setSpellcheckEnabled: (enabled) => invoke("AppSetSpellcheckEnabled", { enabled }),
   recordFatalRendererError: (error) => invoke("AppRecordFatalRendererError", { error }),
   setNativeTranslations: (bundle) => invoke("AppSetNativeTranslations", { value: bundle }),
-  pairInfo: () => invoke("AppPairInfo").then(mutable),
-  getKeepScreenActive: () => invoke("AppGetKeepScreenActive"),
-  setKeepScreenActive: (enabled) => invoke("AppSetKeepScreenActive", { enabled }),
 }

@@ -7,7 +7,7 @@ import { Project } from "@opencode/schema/project"
 import { Session } from "@opencode/schema/session"
 import { Schema } from "effect"
 import { Effect, Ref } from "effect"
-import { HttpClient, HttpClientResponse } from "effect/unstable/http"
+import { HttpClient, HttpClientResponse } from "effect/http"
 import { it } from "./lib/effect"
 
 describe("Notification", () => {

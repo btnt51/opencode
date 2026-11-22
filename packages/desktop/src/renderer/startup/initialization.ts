@@ -2,9 +2,12 @@ import type { ElectronAPI } from "../api-types"
 
 type SidecarData = Awaited<ReturnType<ElectronAPI["awaitInitialization"]>>
 
-export function initializationData<A>(state: (() => A | undefined) & { error: unknown }) {
-  if (state.error !== undefined) throw markLocalServerStartup(state.error)
-  return state()
+/** Marks a startup failure so the error page describes it as the local server failing to start. */
+export function localServerStartupError(cause: unknown) {
+  const failure = cause instanceof Error ? cause : new Error(String(cause))
+  Object.defineProperty(failure, "localServerStartup", { value: true })
+
+  return failure
 }
 
 // The main process adds Authorization to sidecar requests (`wireRendererHeaders`); the renderer never
@@ -20,19 +23,17 @@ export function createSidecarResolver(input: {
 }) {
   return async (signal: AbortSignal) => {
     if (signal.aborted) throw signal.reason
-    const next = await input.api.reconnectService()
+    // Aborting interrupts this window's wait in main; the reconnect keeps running for other windows.
+    const next = await input.api.reconnectService(signal)
+
     if (signal.aborted) throw signal.reason
+
     if (!sameSidecar(input.current(), next)) input.update(next)
+
     return sidecarHttp(next)
   }
 }
 
 function sameSidecar(current: SidecarData | undefined, next: SidecarData) {
   return current?.url === next.url
-}
-
-function markLocalServerStartup(error: unknown) {
-  const failure = error instanceof Error ? error : new Error(String(error))
-  Object.defineProperty(failure, "localServerStartup", { value: true })
-  return failure
 }

@@ -7,14 +7,18 @@ import type { ModelKey } from "@/providers/models/selection"
 import { ServerScope } from "@/runtime/server/scope"
 
 // Bun does not compile Solid JSX. Compile the real context provider with the
-// same presets as Vite instead of replacing LocalProvider's implementation.
+// same presets as Vite, along with every TSX module it loads, instead of
+// replacing LocalProvider's implementation.
 const require = createRequire(import.meta.url)
+
 const solid = createRequire(require.resolve("vite-plugin-solid"))
+
 const { transformSync } = solid("@babel/core")
+
 Bun.plugin({
   name: "selection-solid-context",
   setup(build) {
-    build.onLoad({ filter: /[\\/]ui[\\/]src[\\/]context[\\/]helper\.tsx$/ }, async (args) => ({
+    build.onLoad({ filter: /\.tsx$/ }, async (args) => ({
       contents: transformSync(await Bun.file(args.path).text(), {
         filename: args.path,
         presets: [solid.resolve("babel-preset-solid"), solid.resolve("@babel/preset-typescript")],
@@ -25,13 +29,18 @@ Bun.plugin({
 })
 
 type Commit = { agent?: string; model?: { providerID: string; id: string; variant?: string } }
+
 type Event = { data: { sessionID: string } }
+
 type ConfigModel = string | { providerID: string; model: string; variant?: string }
+
 const key = (modelID: string): ModelKey => ({ providerID: "provider", modelID })
+
 const durable = (modelID: string, variant?: string, agent = "build"): Commit => ({
   agent,
   model: { providerID: "provider", id: modelID, variant },
 })
+
 const agent = (name: string, model?: ModelKey, variant?: string): Agent => ({
   name,
   mode: "primary",
@@ -42,16 +51,32 @@ const agent = (name: string, model?: ModelKey, variant?: string): Agent => ({
 })
 
 let active: ReturnType<typeof fixture>
+
 mock.module("@solidjs/router", () => ({ useParams: () => active.state.route }))
+
 mock.module("@/runtime/server/current", () => ({ useData: () => active.data }))
+
 mock.module("@/runtime/server/client", () => ({ useServerSDK: () => active.sdk }))
+
 mock.module("@/runtime/server/runtime", () => ({ useGlobal: () => ({ models: active.preferences }) }))
-mock.module("@/workspaces/location", () => ({ useWorkspaceLocation: () => () => ({ directory: active.directory }) }))
+
+// Like the real provider, every read builds a new location object, and loading its info builds another.
+mock.module("@/workspaces/location", () => ({
+  useWorkspaceLocation: () => {
+    const owner = active
+
+    return () => ({ directory: owner.directory, loaded: owner.state.locationLoads })
+  },
+}))
+
 mock.module("@/settings/model", () => ({
   useSettings: () => ({ visibility: { customAgents: () => active.state.visible } }),
 }))
+
 mock.module("@/composer/persistence", () => ({ useComposerState: () => active.prompt }))
+
 mock.module("@/shell/state/layout", () => ({ useLayout: () => undefined }))
+
 mock.module("@/runtime/platform/platform", () => ({
   usePlatform: () => ({
     platform: "web",
@@ -62,12 +87,17 @@ mock.module("@/runtime/platform/platform", () => ({
 }))
 
 const { LocalProvider, useLocal } = await import("@/providers/models/selection")
+
 const { ModelsProvider } = await import("@/providers/models/models")
+
 const { Persist } = await import("@/runtime/persistence/storage")
+
 const { createMemoryComposerState } = await import("@/composer/state")
+
 const { createComposerModelSelection } = await import("@/composer/selection")
 
 const cleanups: Array<() => void> = []
+
 afterEach(() =>
   cleanups
     .splice(0)
@@ -77,14 +107,17 @@ afterEach(() =>
 
 function fixture(input: { session?: Commit; agents?: Agent[]; config?: ConfigModel; preferred?: string } = {}) {
   const directory = `/selection-test/${crypto.randomUUID()}`
+
+  // SAFETY: fixture transitions clear the route as well as selecting session IDs.
   const [state, set] = createStore({
     visible: true,
     configLoaded: true,
     connection: "connected",
+    locationLoads: 0,
     route: { id: "ses_a" as string | undefined },
     agents: input.agents ?? [agent("build"), agent("plan")],
-    config: input.config as ConfigModel | undefined,
-    sessions: { ses_a: input.session } as Record<string, Commit | undefined>,
+    config: input.config,
+    sessions: Object.fromEntries([["ses_a", input.session]]),
     providers: [{ id: "provider", name: "Provider", package: "@ai-sdk/test", activation: "enabled" }],
     models: ["a", "b", "c"].map((id) => ({
       id,
@@ -102,24 +135,35 @@ function fixture(input: { session?: Commit; agents?: Agent[]; config?: ConfigMod
       limit: { context: 128_000, output: 8192 },
     })),
   })
+
+  // SAFETY: empty collections are valid preferences; tests later populate them with the declared model keys and variants.
   const [preferences, setPreferences] = createStore({
     user: [] as Array<ModelKey & { visibility: "show" | "hide" }>,
     recent: [] as ModelKey[],
+    favorite: [] as ModelKey[],
     variant: (input.preferred ? { "provider/a": input.preferred } : {}) as Record<string, string>,
   })
+
   const events = new Map<string, Set<(event: Event) => void>>()
   const configLoads: string[] = []
+
   const result = {
     prompt: createMemoryComposerState(),
     directory,
     state,
     set,
     setPreferences,
-    preferences: { store: preferences, set: setPreferences, ready: () => true, recent: () => preferences.recent },
+    preferences: {
+      store: preferences,
+      set: setPreferences,
+      ready: () => true,
+      recent: () => preferences.recent,
+      favorite: () => preferences.favorite,
+    },
     data: {
       session: { get: (id: string) => state.sessions[id] },
       location: {
-        agent: { list: () => state.agents },
+        agent: { list: () => state.agents, sync: async () => undefined },
         config: {
           list: () => (state.configLoaded ? [{ type: "document", info: { model: state.config } }] : undefined),
           sync: async () => {
@@ -139,6 +183,7 @@ function fixture(input: { session?: Commit; agents?: Agent[]; config?: ConfigMod
           const handlers = events.get(type) ?? new Set()
           events.set(type, handlers)
           handlers.add(handler)
+
           return () => handlers.delete(handler)
         },
       },
@@ -151,6 +196,7 @@ function fixture(input: { session?: Commit; agents?: Agent[]; config?: ConfigMod
       active = result
       let local!: ReturnType<typeof useLocal>
       let composer: ReturnType<typeof createComposerModelSelection> | undefined
+
       const dispose = createRoot((dispose) => {
         createComponent(ModelsProvider, {
           directory,
@@ -158,21 +204,35 @@ function fixture(input: { session?: Commit; agents?: Agent[]; config?: ConfigMod
             return createComponent(LocalProvider, {
               get children() {
                 local = useLocal()
+
                 if (draft) composer = createComposerModelSelection({ agent: local.agent.current })
+
                 return null
               },
             })
           },
         })
+
         return dispose
       })
+
       cleanups.push(dispose)
+
       return { local, composer, dispose }
     },
   }
+
   const target = Persist.serverWorkspace(ServerScope.local, directory, "model-selection")
   cleanups.push(() => localStorage.removeItem(`${target.storage}:${target.key}`))
+
   return result
+}
+
+function stored(directory: string) {
+  const target = Persist.serverWorkspace(ServerScope.local, directory, "model-selection")
+  const raw = localStorage.getItem(`${target.storage}:${target.key}`)
+
+  return raw === null ? undefined : JSON.parse(raw)
 }
 
 function selection(local: ReturnType<typeof useLocal>) {
@@ -208,7 +268,7 @@ test("waits for initial configuration and reloads it after reconnecting", () => 
 test("new-session promotion does not mask a command's durable overrides", () => {
   const f = fixture({ session: durable("a", "low") })
   const { local } = f.mount()
-  local.session.promote(f.directory, "ses_a", { agent: "build", model: key("a"), variant: "low" })
+  local.session.promote(f.directory, "ses_a", { agent: "build", model: key("a"), variant: "low", choices: {} })
   f.set("sessions", "ses_a", durable("b", "high", "plan"))
   expect(selection(local)).toEqual({ agent: "plan", model: "b", variant: "high" })
 })
@@ -217,6 +277,7 @@ test("new-session drafts remember each agent's model and hand off inactive choic
   const f = fixture({ agents: [agent("build", key("a")), agent("plan", key("b"))] })
   f.set("route", "id", undefined)
   const { local, composer } = f.mount(true)
+
   if (!composer) throw new Error("missing draft composer")
   composer.set(key("c"))
   composer.variant.set("high")
@@ -229,10 +290,61 @@ test("new-session drafts remember each agent's model and hand off inactive choic
   local.agent.set("plan")
   const choices = composer.remembered()
   f.set("sessions", "ses_a", durable("b", undefined, "plan"))
-  local.session.promote(f.directory, "ses_a", { agent: "plan", model: key("b"), choices })
+  local.session.promote(f.directory, "ses_a", { agent: "plan", model: key("b"), variant: undefined, choices })
   f.set("route", "id", "ses_a")
   local.agent.set("build")
   expect(local.model.current()?.id).toBe("c")
+})
+
+test("a promoted draft leaves the next draft empty even when its Session is never opened", () => {
+  const f = fixture()
+  f.set("route", "id", undefined)
+  const { local } = f.mount()
+  local.agent.set("plan")
+  local.model.set(key("b"))
+  local.model.variant.set("high")
+  local.session.promote(f.directory, "ses_a", { agent: "plan", model: key("b"), variant: "high", choices: {} })
+  expect(selection(local)).toEqual({ agent: "build", model: "a", variant: undefined })
+  f.set("route", "id", "ses_a")
+  expect(selection(local)).toEqual({ agent: "plan", model: "b", variant: "high" })
+})
+
+test("promoting into a workspace no provider shows writes it there and only there", () => {
+  const draft = fixture()
+  const worktree = fixture()
+  draft.set("route", "id", undefined)
+  const { local } = draft.mount()
+  const choices = { plan: { providerID: "provider", modelID: "c", variant: { type: "named", value: "low" } } } as const
+  local.session.promote(worktree.directory, "ses_wt", { agent: "build", model: key("b"), variant: "high", choices })
+  local.session.promote(worktree.directory, "ses_other", {
+    agent: "build",
+    model: key("a"),
+    variant: undefined,
+    choices,
+  })
+  expect(stored(worktree.directory).session).toEqual({
+    ses_wt: {
+      agent: "build",
+      choice: { providerID: "provider", modelID: "b", variant: { type: "named", value: "high" } },
+      choices,
+    },
+    ses_other: {
+      agent: "build",
+      choice: { providerID: "provider", modelID: "a", variant: { type: "default" } },
+      choices,
+    },
+  })
+  expect(stored(draft.directory)).toBeUndefined()
+
+  worktree.set("route", "id", "ses_wt")
+  const opened = worktree.mount().local
+  expect(selection(opened)).toEqual({ agent: "build", model: "b", variant: "high" })
+  opened.agent.set("plan")
+  expect(selection(opened)).toEqual({ agent: "plan", model: "c", variant: "low" })
+  worktree.set("route", "id", "ses_other")
+  expect(selection(opened)).toEqual({ agent: "build", model: "a", variant: undefined })
+  opened.agent.set("plan")
+  expect(selection(opened)).toEqual({ agent: "plan", model: "c", variant: "low" })
 })
 
 test("session model picks snapshot the variant rather than following another session's preferences", () => {
@@ -295,6 +407,7 @@ test("restores durable selection ahead of agent, global, and saved variant defau
     config: { providerID: "provider", model: "c", variant: "high" },
     preferred: "high",
   })
+
   const { local } = f.mount()
   expect(selection(local)).toEqual({ agent: "plan", model: "a", variant: "low" })
   local.session.restore({ sessionID: "ses_a", agent: "build", model: key("c") })
@@ -313,12 +426,12 @@ test("uses historical message selection only when durable and local selection ar
   expect(selection(local)).toEqual({ agent: "plan", model: "b", variant: "high" })
 })
 
-test("invalid durable models fall through agent, global, recent, and connected defaults", () => {
+test("sessions without a selection fall through agent, global, recent, and connected defaults", () => {
   const f = fixture({
-    session: durable("removed", "high"),
     agents: [agent("build", key("b"), "low")],
     config: "provider/c",
   })
+
   const { local } = f.mount()
   expect(selection(local)).toEqual({ agent: "build", model: "b", variant: "low" })
   f.set("agents", [agent("build", key("removed"))])
@@ -353,6 +466,7 @@ test("durable and explicitly selected Default override a saved variant preferenc
     preferred: "high",
     config: { providerID: "provider", model: "a", variant: "low" },
   })
+
   const { local } = f.mount()
   expect(local.model.variant.current()).toBeUndefined()
   local.model.variant.set(undefined)
@@ -422,6 +536,19 @@ test("a commit received while its session is inactive does not discard its local
   f.set("sessions", "ses_a", durable("c", "low"))
   f.set("route", "id", "ses_a")
   expect(selection(local)).toEqual({ agent: "build", model: "a", variant: "high" })
+})
+
+test("a commit keeps waiting for its echo when the same folder's location reloads", () => {
+  const f = fixture()
+  const { local } = f.mount()
+  local.model.set(key("a"))
+  local.model.variant.set("high")
+  local.model.trackSessionCommit("ses_a", { agent: "build", model: key("a"), variant: "high" })
+  f.set("locationLoads", 1)
+  f.set("sessions", "ses_a", durable("a", "high"))
+  f.emit("session.model.selected")
+  f.set("sessions", "ses_a", durable("c", "low"))
+  expect(selection(local)).toEqual({ agent: "build", model: "c", variant: "low" })
 })
 
 test("cancelling a failed commit retains the draft and does not cancel a newer commit", () => {

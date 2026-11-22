@@ -2,33 +2,58 @@ import { spawn } from "node:child_process"
 import { readFile } from "node:fs/promises"
 import net from "node:net"
 import path from "node:path"
-import { Data, Duration, Effect, Schema, Semaphore } from "effect"
+import { Cause, Data, Duration, Effect, Schema, Semaphore } from "effect"
 import type { Handoff } from "@opencode/schema/persistent-pty"
 
-const ProtocolVersion = 7
+const ProtocolVersion = 9
 const MaxFrameBytes = 8 * 1024 * 1024
 
 const Lifecycle = Schema.Union([
   Schema.Struct({ status: Schema.Literal("running") }),
-  Schema.Struct({ status: Schema.Literal("exited"), exit_code: Schema.NullOr(Schema.Number) }),
+  Schema.Struct({
+    status: Schema.Literal("exited"),
+    exit_code: Schema.NullOr(Schema.Number),
+    signal: Schema.optional(Schema.NullOr(Schema.String)),
+  }),
   Schema.Struct({ status: Schema.Literal("failed"), message: Schema.String }),
 ])
 
-export const WireTerminal = Schema.Struct({
-  id: Schema.Number,
-  pid: Schema.NullOr(Schema.Number),
+const PtyInfo = Schema.Struct({
   title: Schema.String,
+  user_title: Schema.NullOr(Schema.String),
   foreground_process: Schema.NullOr(Schema.String),
-  group_id: Schema.String,
-  command: Schema.Array(Schema.String),
-  cwd: Schema.String,
   cols: Schema.Number,
   rows: Schema.Number,
+})
+
+export const Metadata = Schema.Record(Schema.String, Schema.Unknown)
+export type Metadata = typeof Metadata.Type
+
+const PipeInfo = Schema.Struct({
+  output_path: Schema.String,
+  output_lines: Schema.Number,
+  output_error: Schema.optional(Schema.NullOr(Schema.String)),
+  metadata: Metadata,
+})
+
+export const ProcessInfo = Schema.Struct({
+  id: Schema.Number,
+  mode: Schema.Literals(["pty", "pipe"]),
+  pid: Schema.NullOr(Schema.Number),
+  command: Schema.Array(Schema.String),
+  cwd: Schema.String,
+  group_id: Schema.String,
   lifecycle: Lifecycle,
   output_head: Schema.Number,
   output_tail: Schema.Number,
+  started_at: Schema.Number,
+  exited_at: Schema.optional(Schema.NullOr(Schema.Number)),
+  pty: Schema.optional(Schema.NullOr(PtyInfo)),
+  pipe: Schema.optional(Schema.NullOr(PipeInfo)),
 })
-export type WireTerminal = typeof WireTerminal.Type
+export type ProcessInfo = typeof ProcessInfo.Type
+
+export type Signal = "SIGTERM" | "SIGINT" | "SIGKILL"
 
 const Registration = Schema.Struct({
   instance_id: Schema.String,
@@ -36,6 +61,7 @@ const Registration = Schema.Struct({
   protocol: Schema.Number,
   socket: Schema.String,
   token: Schema.String,
+  features: Schema.Array(Schema.String),
 })
 type Registration = typeof Registration.Type
 
@@ -45,15 +71,17 @@ export const WireResponse = Schema.Union([
     instance_id: Schema.String,
     pid: Schema.Number,
     protocol: Schema.Number,
+    features: Schema.Array(Schema.String),
   }),
-  Schema.Struct({ type: Schema.Literal("created"), terminal: WireTerminal }),
-  Schema.Struct({ type: Schema.Literal("terminals"), terminals: Schema.Array(WireTerminal) }),
+  Schema.Struct({ type: Schema.Literal("created"), process: ProcessInfo }),
+  Schema.Struct({ type: Schema.Literal("processes"), processes: Schema.Array(ProcessInfo) }),
+  Schema.Struct({ type: Schema.Literal("process"), process: ProcessInfo }),
   Schema.Struct({ type: Schema.Literal("ok") }),
   Schema.Struct({ type: Schema.Literal("owned") }),
   Schema.Struct({ type: Schema.Literal("handoff"), ticket: Schema.String, expires_at: Schema.Number }),
   Schema.Struct({
     type: Schema.Literal("snapshot"),
-    terminal: WireTerminal,
+    process: ProcessInfo,
     text: Schema.String,
     checkpoint_base64: Schema.String,
     cursor_x: Schema.Number,
@@ -61,14 +89,14 @@ export const WireResponse = Schema.Union([
   }),
   Schema.Struct({
     type: Schema.Literal("rows"),
-    terminal: WireTerminal,
+    process: ProcessInfo,
     lines: Schema.Array(Schema.String),
     cursor_x: Schema.Number,
     cursor_y: Schema.Number,
   }),
   Schema.Struct({
     type: Schema.Literal("attached"),
-    terminal: WireTerminal,
+    process: ProcessInfo,
     role: Schema.Literals(["controller", "observer"]),
     generation: Schema.Number,
     requested_offset: Schema.Number,
@@ -87,7 +115,12 @@ export const WireResponse = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("exited"),
     exit_code: Schema.NullOr(Schema.Number),
+    signal: Schema.optional(Schema.NullOr(Schema.String)),
     final_offset: Schema.Number,
+    // Pipe processes only.
+    output_lines: Schema.optional(Schema.Number),
+    output_error: Schema.optional(Schema.NullOr(Schema.String)),
+    exited_at: Schema.Number,
   }),
   Schema.Struct({
     type: Schema.Literal("controller_changed"),
@@ -99,6 +132,7 @@ export const WireResponse = Schema.Union([
   Schema.Struct({ type: Schema.Literal("error"), message: Schema.String }),
 ])
 export type WireResponse = typeof WireResponse.Type
+export type Exited = Extract<WireResponse, { type: "exited" }>
 
 export type Role = "controller" | "observer"
 
@@ -116,8 +150,17 @@ export type StreamEvent =
   | { readonly type: "title_changed"; readonly title: string }
   | { readonly type: "foreground_process_changed"; readonly process: string | null }
 
+export type SubscribeInput = {
+  readonly cursor: number
+  readonly attachmentID: string
+  readonly role: Role
+  readonly takeover?: boolean
+  readonly onEvent: (event: StreamEvent) => void
+  readonly onEnd: () => void
+}
+
 export type DaemonAttachment = {
-  readonly terminal: WireTerminal
+  readonly terminal: ProcessInfo
   readonly role: Role
   readonly generation: number
   readonly replay: {
@@ -131,8 +174,13 @@ export type DaemonAttachment = {
   readonly detach: () => void
 }
 
+/**
+ * `connect`, `spawn`, `registration` and `protocol` mean the daemon could not be reached or started and the
+ * request never ran. `response` means the request was sent but its reply was lost. `request` is the daemon's
+ * own `error` reply.
+ */
 export class DaemonError extends Data.TaggedError("PersistentPty.DaemonError")<{
-  readonly kind: "connect" | "response" | "registration" | "protocol" | "spawn"
+  readonly kind: "connect" | "response" | "registration" | "protocol" | "spawn" | "request"
   readonly message: string
   readonly pid?: number
 }> {}
@@ -140,30 +188,27 @@ export class DaemonError extends Data.TaggedError("PersistentPty.DaemonError")<{
 export interface DaemonTransport {
   readonly request: (value: object, start?: boolean) => Effect.Effect<WireResponse, DaemonError>
   readonly requestIfRunning: (value: object) => Effect.Effect<WireResponse | undefined, DaemonError>
+  /** Waits on its own connection, with no timeout, until the pipe process exits. Never starts the daemon. */
+  readonly wait: (id: number) => Effect.Effect<Exited, DaemonError>
   readonly shutdown: Effect.Effect<WireResponse | undefined, DaemonError>
   readonly handoff: Effect.Effect<Handoff | null, DaemonError>
-  readonly subscribe: (
-    id: number,
-    input: {
-      readonly cursor: number
-      readonly attachmentID: string
-      readonly role: Role
-      readonly takeover?: boolean
-      readonly onEvent: (event: StreamEvent) => void
-      readonly onEnd: () => void
-    },
-  ) => Effect.Effect<DaemonAttachment, DaemonError>
+  readonly subscribe: (id: number, input: SubscribeInput) => Effect.Effect<DaemonAttachment, DaemonError>
 }
 
 export const makeDaemonTransport = Effect.fn("PersistentPty.makeDaemonTransport")(function* (
-  directory: string,
+  root: string,
+  initialID: string,
   binary: () => Promise<string> = () => Promise.resolve(process.env.OPENCODE_PTY_BIN || "opencode-pty"),
   inherited?: Handoff,
 ) {
   const startup = Semaphore.makeUnsafe(1)
+  // Each daemon owns the runtime directory `<root>/<id>`.
+  let id = initialID
   let registration: Registration | undefined
   let owner: Awaited<ReturnType<typeof openOwner>> | undefined
   let closed = false
+  // Set once a daemon we spawned turned out to speak another protocol.
+  let incompatible: DaemonError | undefined
   yield* Effect.addFinalizer(() =>
     Effect.sync(() => {
       closed = true
@@ -195,7 +240,7 @@ export const makeDaemonTransport = Effect.fn("PersistentPty.makeDaemonTransport"
       }),
     )
 
-  const discover = Effect.fn("PersistentPty.daemon.discover")(function* () {
+  const discover = Effect.fn("PersistentPty.daemon.discover")(function* (directory = path.join(root, id)) {
     const value = yield* Effect.tryPromise({
       try: () => readFile(path.join(directory, "service.json"), "utf8"),
       catch: (cause) => failure("connect", cause),
@@ -222,15 +267,15 @@ export const makeDaemonTransport = Effect.fn("PersistentPty.makeDaemonTransport"
     return decoded
   })
 
-  const start = Effect.fn("PersistentPty.daemon.start")(function* () {
+  const spawnDaemon = Effect.fn("PersistentPty.daemon.spawn")(function* () {
     const executable = yield* Effect.tryPromise({ try: binary, catch: (cause) => failure("spawn", cause) })
     const child = yield* Effect.tryPromise({
       try: () =>
         new Promise<ReturnType<typeof spawn>>((resolve, reject) => {
-          const child = spawn(executable, ["daemon"], {
+          const child = spawn(executable, ["daemon", "--runtime-dir", root, "--name", id], {
             detached: true,
+            windowsHide: true,
             stdio: "ignore",
-            env: { ...process.env, OPENCODE_PTY_RUNTIME_DIR: directory },
           })
           child.once("spawn", () => {
             child.unref()
@@ -243,10 +288,15 @@ export const makeDaemonTransport = Effect.fn("PersistentPty.makeDaemonTransport"
     return yield* Effect.gen(function* () {
       const deadline = Date.now() + 5_000
       let last: DaemonError | undefined
-      while (Date.now() < deadline) {
+      while (Date.now() < deadline && child.exitCode === null && child.signalCode === null) {
         const found = yield* discover().pipe(
           Effect.map((value) => ({ value })),
           Effect.catch((error) => {
+            // The binary we just started speaks another protocol: waiting longer cannot help.
+            if (error.kind === "protocol" && error.pid !== undefined && error.pid === child.pid) {
+              incompatible = error
+              return Effect.fail(error)
+            }
             last = error
             return Effect.succeed(undefined)
           }),
@@ -269,6 +319,27 @@ export const makeDaemonTransport = Effect.fn("PersistentPty.makeDaemonTransport"
     )
   })
 
+  // An unreachable daemon, or one left by another release, can still hold this directory's lock, so retry once in a
+  // fresh directory. A binary that cannot be spawned, or that speaks another protocol, fails the same way again.
+  const start = () =>
+    spawnDaemon().pipe(
+      Effect.catch((error) =>
+        Effect.gen(function* () {
+          if (error.kind === "spawn" || error === incompatible) return yield* Effect.fail(error)
+          yield* Effect.logWarning("Starting opencode-pty in a fresh runtime directory", { cause: error.message })
+          abandon()
+          return yield* spawnDaemon()
+        }),
+      ),
+    )
+
+  const abandon = () => {
+    owner?.socket.destroy()
+    owner = undefined
+    registration = undefined
+    id = crypto.randomUUID()
+  }
+
   const connect = Effect.fn("PersistentPty.daemon.connect")(function* (shouldStart: boolean) {
     if (closed) return yield* Effect.fail(new DaemonError({ kind: "connect", message: "PTY owner scope is closed" }))
     if (registration) return registration
@@ -277,7 +348,8 @@ export const makeDaemonTransport = Effect.fn("PersistentPty.makeDaemonTransport"
         if (registration) return registration
         const found = yield* discover().pipe(
           Effect.catch((error) => {
-            if (shouldStart && error.kind === "connect") return start()
+            // Starting the same incompatible binary again would only fail again.
+            if (shouldStart && error.kind === "connect") return incompatible ? Effect.fail(incompatible) : start()
             return Effect.fail(error)
           }),
         )
@@ -288,15 +360,21 @@ export const makeDaemonTransport = Effect.fn("PersistentPty.makeDaemonTransport"
     )
   })
 
-  const attempt = Effect.fn("PersistentPty.daemon.request-attempt")(function* (value: object, shouldStart: boolean) {
-    const current = yield* connect(shouldStart)
-    return yield* oneShot(current, value).pipe(
-      Effect.catch((error) => {
-        if (error.kind === "registration" && registration === current) registration = undefined
-        return Effect.fail(error)
-      }),
-    )
-  })
+  // Runs against the live registration and forgets it when the daemon rejects it as stale.
+  const withRegistration = <A>(shouldStart: boolean, run: (current: Registration) => Effect.Effect<A, DaemonError>) =>
+    Effect.gen(function* () {
+      const current = yield* connect(shouldStart)
+      return yield* run(current).pipe(
+        Effect.catch((error) => {
+          if (error.kind === "registration" && registration === current) registration = undefined
+          return Effect.fail(error)
+        }),
+      )
+    })
+
+  const attempt = Effect.fn("PersistentPty.daemon.request-attempt")((value: object, shouldStart: boolean) =>
+    withRegistration(shouldStart, (current) => oneShot(current, value)),
+  )
 
   const request = Effect.fn("PersistentPty.daemon.request")(function* (value: object, shouldStart = false) {
     return yield* attempt(value, shouldStart).pipe(
@@ -314,6 +392,16 @@ export const makeDaemonTransport = Effect.fn("PersistentPty.makeDaemonTransport"
     request(value).pipe(
       Effect.catch((error) => (error.kind === "connect" ? Effect.succeed(undefined) : Effect.fail(error))),
     )
+
+  const wait = Effect.fn("PersistentPty.daemon.wait")(function* (processID: number) {
+    const attempt = withRegistration(false, (current) =>
+      Effect.tryPromise({
+        try: (signal) => waitPromise(current, processID, signal),
+        catch: (cause) => (cause instanceof DaemonError ? cause : failure("connect", cause)),
+      }),
+    )
+    return yield* attempt.pipe(Effect.catch((error) => (error.kind === "registration" ? attempt : Effect.fail(error))))
+  })
 
   const shutdown = Effect.gen(function* () {
     const response = yield* requestIfRunning({ op: "shutdown" })
@@ -348,40 +436,52 @@ export const makeDaemonTransport = Effect.fn("PersistentPty.makeDaemonTransport"
       )
       if (response.type !== "handoff")
         return yield* Effect.fail(new DaemonError({ kind: "protocol", message: "Expected PTY handoff ticket" }))
-      return { directory, instanceID: registered.instance_id, ticket: response.ticket, expiresAt: response.expires_at }
+      return {
+        directory: path.join(root, id),
+        instanceID: registered.instance_id,
+        ticket: response.ticket,
+        expiresAt: response.expires_at,
+      }
     }),
   )
 
-  const subscribe = Effect.fn("PersistentPty.daemon.subscribe")(function* (
-    id: number,
-    input: Parameters<DaemonTransport["subscribe"]>[1],
-  ) {
-    const attempt = Effect.gen(function* () {
-      const current = yield* connect(false)
-      return yield* Effect.tryPromise({
-        try: () => subscribePromise(current, id, input),
+  const subscribe = Effect.fn("PersistentPty.daemon.subscribe")(function* (terminalID: number, input: SubscribeInput) {
+    const attempt = withRegistration(false, (current) =>
+      Effect.tryPromise({
+        try: () => subscribePromise(current, terminalID, input),
         catch: (cause) => (cause instanceof DaemonError ? cause : failure("connect", cause)),
-      }).pipe(
-        Effect.catch((error) => {
-          if (error.kind === "registration" && registration === current) registration = undefined
-          return Effect.fail(error)
-        }),
-      )
-    })
+      }),
+    )
     return yield* attempt.pipe(Effect.catch((error) => (error.kind === "registration" ? attempt : Effect.fail(error))))
   })
 
-  // A replacement must own its inherited daemon before the server becomes ready.
+  // A replacement must own its inherited daemon before the server becomes ready. Terminals are
+  // best-effort: any failure abandons the old daemon so the restart itself always succeeds.
   if (inherited) {
-    if (inherited.expiresAt <= Date.now())
-      return yield* Effect.fail(new DaemonError({ kind: "registration", message: "PTY restart handoff expired" }))
-    const current = yield* discover()
-    if (current.instance_id !== inherited.instanceID)
-      return yield* Effect.fail(new DaemonError({ kind: "registration", message: "PTY restart daemon changed" }))
-    yield* claim(current, inherited.ticket)
+    let found: Registration | undefined
+    yield* Effect.gen(function* () {
+      if (inherited.expiresAt <= Date.now())
+        return yield* Effect.fail(new DaemonError({ kind: "registration", message: "PTY restart handoff expired" }))
+      id = path.basename(inherited.directory)
+      found = yield* discover(inherited.directory)
+      if (found.instance_id !== inherited.instanceID)
+        return yield* Effect.fail(new DaemonError({ kind: "registration", message: "PTY restart daemon changed" }))
+      yield* claim(found, inherited.ticket)
+    }).pipe(
+      Effect.catchCause((cause) =>
+        Effect.gen(function* () {
+          if (Cause.hasInterruptsOnly(cause)) return yield* Effect.failCause(cause)
+          yield* Effect.logWarning("Discarding PTY restart handoff; persistent terminals will start fresh", {
+            cause: Cause.pretty(cause),
+          })
+          if (found) yield* oneShot(found, { op: "shutdown" }).pipe(Effect.ignore)
+          abandon()
+        }),
+      ),
+    )
   }
 
-  return { request, requestIfRunning, shutdown, handoff, subscribe } satisfies DaemonTransport
+  return { request, requestIfRunning, wait, shutdown, handoff, subscribe } satisfies DaemonTransport
 })
 
 async function openOwner(registration: Registration, ticket: string | undefined, signal: AbortSignal) {
@@ -463,15 +563,9 @@ const oneShot = Effect.fn("PersistentPty.daemon.oneShot")(function* (registratio
         })
         const response = yield* Effect.try({
           try: () => decode(first),
-          catch: (cause) => failure("protocol", cause),
+          catch: (cause) => failure("response", cause),
         })
-        if (response.type === "error")
-          return yield* Effect.fail(
-            new DaemonError({
-              kind: response.message === "authentication failed" ? "registration" : "protocol",
-              message: response.message,
-            }),
-          )
+        if (response.type === "error") return yield* Effect.fail(responseError(response.message))
         return response
       }),
     (socket) => Effect.sync(() => socket.destroy()),
@@ -492,7 +586,7 @@ const oneShot = Effect.fn("PersistentPty.daemon.oneShot")(function* (registratio
 async function subscribePromise(
   registration: Registration,
   id: number,
-  input: Parameters<DaemonTransport["subscribe"]>[1],
+  input: SubscribeInput,
 ): Promise<DaemonAttachment> {
   const socket = net.createConnection(registration.socket)
   const frames = decoder(socket)
@@ -517,11 +611,7 @@ async function subscribePromise(
     const initial = await frames.next()
     if (initial.done) throw new Error("opencode-pty closed before attachment")
     const response = decode(initial.value)
-    if (response.type === "error")
-      throw new DaemonError({
-        kind: response.message === "authentication failed" ? "registration" : "protocol",
-        message: response.message,
-      })
+    if (response.type === "error") throw responseError(response.message)
     if (response.type !== "attached") throw new Error(`unexpected opencode-pty response: ${response.type}`)
     let detached = false
     const pump = async () => {
@@ -570,7 +660,7 @@ async function subscribePromise(
     }
     let activated = false
     return {
-      terminal: response.terminal,
+      terminal: response.process,
       role: response.role,
       generation: response.generation,
       replay: {
@@ -594,6 +684,29 @@ async function subscribePromise(
   } catch (error) {
     socket.destroy()
     throw error
+  }
+}
+
+async function waitPromise(registration: Registration, id: number, signal: AbortSignal): Promise<Exited> {
+  const socket = net.createConnection({ path: registration.socket })
+  const abort = () => socket.destroy()
+  signal.addEventListener("abort", abort, { once: true })
+  try {
+    await new Promise<void>((resolve, reject) => {
+      socket.once("connect", resolve)
+      socket.once("error", reject)
+    })
+    socket.write(encode({ token: registration.token, request: { op: "wait", id } }))
+    const frame = await decoder(socket).next()
+    // The connection was open, so a missing reply means the daemon went away while the process ran.
+    if (frame.done) throw failure("connect", "opencode-pty closed before the process exited")
+    const response = decode(frame.value)
+    if (response.type === "error") throw responseError(response.message)
+    if (response.type !== "exited") throw failure("response", `unexpected opencode-pty response: ${response.type}`)
+    return response
+  } finally {
+    signal.removeEventListener("abort", abort)
+    socket.destroy()
   }
 }
 
@@ -622,8 +735,14 @@ async function* decoder(socket: net.Socket) {
   if (pending.length !== 0) throw new Error("opencode-pty truncated frame")
 }
 
+const decodeWireResponse = Schema.decodeUnknownSync(Schema.fromJsonString(WireResponse))
+
 function decode(payload: Uint8Array) {
-  return Schema.decodeUnknownSync(WireResponse)(JSON.parse(Buffer.from(payload).toString("utf8")))
+  return decodeWireResponse(Buffer.from(payload).toString("utf8"))
+}
+
+function responseError(message: string) {
+  return new DaemonError({ kind: message === "authentication failed" ? "registration" : "request", message })
 }
 
 function failure(kind: DaemonError["kind"], cause: unknown) {

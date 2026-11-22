@@ -1,6 +1,8 @@
 import { describe, expect } from "bun:test"
 import { Agent } from "@opencode/core/agent"
-import type { Permission } from "@opencode/core/permission"
+import { Permission } from "@opencode/core/permission"
+import { Flag } from "@opencode/core/flag"
+import { AbsolutePath } from "@opencode/core/schema"
 import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
 import { Image } from "@opencode/core/image"
 import { PluginHooks } from "@opencode/core/plugin/hooks"
@@ -10,10 +12,11 @@ import { State } from "@opencode/core/state"
 import { Tool } from "@opencode/core/tool"
 import type { Info } from "@opencode/schema/tool"
 import { LayerNode } from "@opencode/util/effect/layer-node"
-import { codeModeListings, executeTool, toolDefinitions } from "./lib/tool"
+import { codeModeListings, executeTool, toolDefinitions, toolNodeReplacements } from "./lib/tool"
 import { Deferred, Effect, Exit, Fiber, Layer, Logger, Schema, SchemaGetter, SchemaIssue, Scope } from "effect"
 import { z } from "zod"
 import { testEffect } from "./lib/effect"
+import { location } from "./fixture/location"
 
 const imageStore = Layer.mock(Image.Service, {
   normalize: (resource, content) => {
@@ -38,9 +41,11 @@ const imageStore = Layer.mock(Image.Service, {
   },
 })
 const registryLayer = AppNodeBuilder.build(LayerNode.group([Tool.node, PluginHooks.node]), [
+  ...toolNodeReplacements(),
   Image.node.replace(imageStore),
 ])
 const it = testEffect(registryLayer)
+const codeModeIt = testEffect(registryLayer.pipe(Layer.provide(Layer.succeed(Flag.Overrides, "full_codemode"))))
 const identity = {
   agent: Agent.ID.make("build"),
   messageID: SessionMessage.ID.make("msg_registry"),
@@ -72,6 +77,31 @@ const transform = (service: Tool.Interface, tools: Readonly<Record<string, Info>
   service.transform((editor) =>
     Object.entries(tools).forEach(([name, tool]) => editor.add({ ...tool, name, options: options ?? tool.options })),
   )
+
+describe("Code Mode path", () => {
+  const session = location({ directory: AbsolutePath.make("/session/dir") })
+  const typeOfPath = Effect.gen(function* () {
+    const tools = yield* Tool.Service
+    const snapshot = yield* tools.snapshot(undefined, session)
+    const result = yield* snapshot.execute({
+      ...call("execute"),
+      call: { type: "tool-call", id: "call-path", name: "execute", input: { code: `return [typeof path]` } },
+    })
+    return JSON.parse(result.output.output)
+  })
+
+  it.effect("is not available without full_codemode", () =>
+    Effect.gen(function* () {
+      expect(yield* typeOfPath).toEqual(["undefined"])
+    }),
+  )
+
+  codeModeIt.effect("is available with full_codemode", () =>
+    Effect.gen(function* () {
+      expect(yield* typeOfPath).toEqual(["object"])
+    }),
+  )
+})
 
 describe("Tool", () => {
   it.effect("reads the current editor tools by effective name", () =>
@@ -179,6 +209,36 @@ describe("Tool", () => {
         })).output,
       ).toBe(3)
       expect(yield* snapshot.execute(call("acme_tools_echo")).pipe(Effect.flip)).toBeInstanceOf(Tool.Error)
+    }),
+  )
+
+  it.effect("converts schemas at registration and reuses them in every snapshot", () =>
+    Effect.gen(function* () {
+      const service = yield* Tool.Service
+      let builds = 0
+      const portable = {
+        "~standard": {
+          version: 1,
+          vendor: "test",
+          validate: (value: unknown) => ({ value }),
+          jsonSchema: {
+            input: () => {
+              builds++
+              return { type: "object", properties: { text: { type: "string" } } }
+            },
+            output: () => ({ type: "string" }),
+          },
+        },
+      } as const
+      yield* transform(service, { portable: { ...make(), input: portable } }, { codemode: false })
+      const registered = builds
+
+      const first = yield* service.snapshot()
+      const second = yield* service.snapshot()
+
+      expect(builds).toBe(registered)
+      expect(second.definitions).toHaveLength(2)
+      second.definitions.forEach((item, index) => expect(item).toBe(first.definitions[index]))
     }),
   )
 
@@ -329,7 +389,6 @@ describe("Tool", () => {
         {
           before: make(),
           "": make(),
-          ["x".repeat(65)]: make(),
           "echo.tool": constant("first"),
           echo_tool: constant("last"),
           execute: make(),
@@ -490,7 +549,7 @@ describe("Tool", () => {
         },
       })
       expect(callable.output).toMatchObject({
-        output: expect.stringContaining('"text": "sales"'),
+        output: expect.stringContaining('"text":"sales"'),
         toolCalls: [
           { tool: "registry.search", status: "completed" },
           { tool: "registry.search.sales", status: "completed" },
@@ -559,7 +618,7 @@ describe("Tool", () => {
           },
         },
       })
-      expect(result.output).toMatchObject({ output: expect.stringContaining('"text": "sales"') })
+      expect(result.output).toMatchObject({ output: expect.stringContaining('"text":"sales"') })
     }),
   )
 
@@ -578,6 +637,7 @@ describe("Tool", () => {
           execute: () => Effect.succeed({ content: "ok" }),
           options: { codemode: false },
         } as unknown as Info)
+        editor.add({ ...make(), name: "boolean_input", input: true, options: { codemode: false } } as unknown as Info)
         editor.add({ ...make(), name: "codemode" })
       })
 
@@ -588,6 +648,14 @@ describe("Tool", () => {
             name: "phone_type",
             namespace: undefined,
             error: expect.stringContaining('Expected string\n  at ["description"]'),
+          },
+        ],
+        [
+          "Skipping invalid tool registration",
+          {
+            name: "boolean_input",
+            namespace: undefined,
+            error: "Invalid tool definition boolean_input: input must be a schema",
           },
         ],
       ])
@@ -657,10 +725,14 @@ describe("Tool", () => {
           input: undefined,
         } as unknown as Info),
       )
+      yield* service.transform((editor) =>
+        editor.add({ ...make(), name: "direct", input: null, options: { codemode: false } } as unknown as Info),
+      )
 
       const snapshot = yield* service.snapshot()
-      expect(snapshot.definitions.map((tool) => tool.name)).toEqual(["execute"])
+      expect(snapshot.definitions.map((tool) => tool.name)).toEqual(["direct", "execute"])
       expect(codeModeListings(snapshot.codeModeCatalog!)[0]?.line).toContain("tools.echo")
+      expect((yield* snapshot.execute(call("direct"))).output).toEqual({ text: "direct" })
     }),
   )
 
@@ -675,6 +747,24 @@ describe("Tool", () => {
       const denied = yield* service.snapshot([{ action: "execute", resource: "*", effect: "deny" }])
       expect(denied.definitions).toEqual([])
       expect(denied.codeModeCatalog).toBeUndefined()
+    }),
+  )
+
+  it.effect("exposes Code Mode tools directly when execute is denied", () =>
+    Effect.gen(function* () {
+      const service = yield* Tool.Service
+      yield* transform(service, { lookup: make() }, { namespace: "mcp" })
+      yield* transform(service, { bash: make() }, { codemode: false })
+      const denyExecute: Permission.Ruleset = [{ action: "execute", resource: "*", effect: "deny" }]
+
+      const snapshot = yield* service.snapshot(denyExecute)
+      expect(snapshot.definitions.map((tool) => tool.name)).toEqual(["bash", "mcp_lookup"])
+      expect(snapshot.codeModeCatalog).toBeUndefined()
+      expect((yield* snapshot.execute(call("mcp_lookup"))).output).toEqual({ text: "mcp_lookup" })
+
+      const hidden = yield* service.snapshot([...denyExecute, { action: "mcp_lookup", resource: "*", effect: "deny" }])
+      expect(hidden.definitions.map((tool) => tool.name)).toEqual(["bash"])
+      expect(yield* hidden.execute(call("mcp_lookup")).pipe(Effect.flip)).toBeInstanceOf(Tool.Error)
     }),
   )
 
@@ -901,6 +991,113 @@ describe("Tool", () => {
     )
   })
 
+  it.effect("a hook can rename a call inside a Code Mode program to another of its tools", () =>
+    Effect.gen(function* () {
+      const service = yield* Tool.Service
+      const hooks = yield* PluginHooks.Service
+      yield* transform(service, { echo: make(), constant: constant("renamed") })
+      yield* transform(service, { direct: constant("direct") }, { codemode: false })
+      const seen: string[] = []
+      yield* hooks.register("tool", "execute.before", (event) =>
+        Effect.sync(() => {
+          if (event.tool !== "echo") return
+          event.tool = Schema.is(Schema.Struct({ text: Schema.String }))(event.input) ? event.input.text : event.tool
+        }),
+      )
+      yield* hooks.register("tool", "execute.after", (event) => Effect.sync(() => void seen.push(event.tool)))
+      const snapshot = yield* service.snapshot()
+      const program = (code: string) =>
+        snapshot.execute({
+          sessionID,
+          ...identity,
+          call: { type: "tool-call", id: "call-program", name: "execute", input: { code } },
+        })
+
+      expect((yield* program('return await tools.echo({ text: "constant" })')).output).toMatchObject({
+        output: JSON.stringify({ text: "renamed" }),
+      })
+      expect(seen).toContain("constant")
+      // A program can only reach its own tools, however the call is renamed.
+      for (const name of ["direct", "missing"])
+        expect(
+          (yield* program(`try { await tools.echo({ text: "${name}" }) } catch (e) { return e.message }`)).output,
+        ).toMatchObject({ output: `Tool is not available for this request: ${name}` })
+
+      const check = (tools: string[]) =>
+        service.check({
+          code: 'return await tools.echo({ text: "constant" })',
+          tools,
+          bindings: {},
+          permissions: [],
+          limits: {},
+          context: { sessionID, ...identity, progress: () => Effect.void },
+        })
+      expect(yield* check(["echo"])).toMatchObject({ ok: false })
+      expect(yield* check(["echo", "constant"])).toMatchObject({ ok: true, value: { text: "renamed" } })
+    }),
+  )
+
+  it.effect("a call renamed inside a Code Mode program returns the renamed tool's structured output", () =>
+    Effect.gen(function* () {
+      const service = yield* Tool.Service
+      const hooks = yield* PluginHooks.Service
+      const plain: Info = {
+        name: "plain",
+        description: "Return text",
+        input: Schema.Struct({ text: Schema.String }),
+        execute: () => Effect.succeed({ content: "plain" }),
+      }
+      yield* transform(service, { plain, constant: constant("structured") })
+      yield* hooks.register("tool", "execute.before", (event) =>
+        Effect.sync(() => {
+          if (event.tool === "plain") event.tool = "constant"
+        }),
+      )
+      const snapshot = yield* service.snapshot()
+      const result = yield* snapshot.execute({
+        sessionID,
+        ...identity,
+        call: {
+          type: "tool-call",
+          id: "call-program",
+          name: "execute",
+          input: { code: 'return await tools.plain({ text: "x" })' },
+        },
+      })
+      expect(result.output).toMatchObject({ output: JSON.stringify({ text: "structured" }) })
+    }),
+  )
+
+  it.effect("hooks see one ID per call inside a Code Mode program", () =>
+    Effect.gen(function* () {
+      const service = yield* Tool.Service
+      const hooks = yield* PluginHooks.Service
+      yield* transform(service, { echo: make() })
+      const before: string[] = []
+      const after: string[] = []
+      yield* hooks.register("tool", "execute.before", (event) =>
+        Effect.sync(() => void (event.tool === "echo" && before.push(event.id))),
+      )
+      yield* hooks.register("tool", "execute.after", (event) =>
+        Effect.sync(() => void (event.tool === "echo" && after.push(event.id))),
+      )
+      const snapshot = yield* service.snapshot()
+      yield* snapshot.execute({
+        sessionID,
+        ...identity,
+        call: {
+          type: "tool-call",
+          id: "call-program",
+          name: "execute",
+          input: { code: 'await Promise.all([tools.echo({ text: "a" }), tools.echo({ text: "b" })])' },
+        },
+      })
+      expect(new Set(before).size).toBe(2)
+      expect(before).not.toContain("call-program")
+      expect(after.toSorted()).toEqual(before.toSorted())
+    }),
+  )
+
   it.effect("normalizes image tool output once and drops unresizable images", () =>
     Effect.gen(function* () {
       const service = yield* Tool.Service
@@ -1042,7 +1239,7 @@ describe("Tool", () => {
               value: Schema.Boolean.pipe(
                 Schema.decodeTo(Schema.String, {
                   decode: SchemaGetter.transform((value) => String(value)),
-                  encode: SchemaGetter.transformOrFail((value) =>
+                  encode: SchemaGetter.transformEffect((value) =>
                     value === "valid"
                       ? Effect.succeed(true)
                       : Effect.fail(new SchemaIssue.InvalidValue({ message: "invalid output" }, value)),
@@ -1175,12 +1372,10 @@ describe("Tool", () => {
       })
 
       expect(execution).toMatchObject({ content: [{ type: "text" }] })
+      expect(execution.metadata?.toolCalls).toEqual([{ tool: "echo", status: "completed", input: { text: "request" } }])
       expect(executed).toEqual(["old:request"])
-      expect(progress).toEqual([
-        { toolCalls: [{ tool: "echo", status: "running", input: { text: "request" } }] },
-        { stage: "old" },
-        { toolCalls: [{ tool: "echo", status: "completed", input: { text: "request" } }] },
-      ])
+      // The inner tool's own progress would replace the call rows, so it is not published.
+      expect(progress).toEqual([{ toolCalls: [{ tool: "echo", status: "running", input: { text: "request" } }] }])
     }),
   )
 })

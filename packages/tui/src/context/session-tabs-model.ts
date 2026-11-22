@@ -43,11 +43,13 @@ export function openSessionTab(tabs: SessionTab[], tab: SessionTab): SessionTab[
   return tabs.map((item, position) => (position === index ? { ...item, title: tab.title } : item))
 }
 
-export function closeSessionTab(tabs: SessionTab[], sessionID: string) {
+export function closeSessionTab(tabs: SessionTab[], sessionID: string, lastIndex?: number) {
   const index = tabs.findIndex((tab) => tab.sessionID === sessionID)
   // Like openSessionTab and moveSessionTab, a no-op returns the same reference so callers can
-  // detect it by identity.
-  if (index === -1) return { tabs, next: undefined }
+  // detect it by identity. Another TUI sharing the tab list may already have closed the tab, so
+  // its last known index still picks the neighbour that took its place.
+  if (index === -1)
+    return { tabs, next: lastIndex === undefined ? undefined : tabs[Math.min(lastIndex, tabs.length - 1)]?.sessionID }
   return {
     tabs: tabs.filter((tab) => tab.sessionID !== sessionID),
     next: tabs[index + 1]?.sessionID ?? tabs[index - 1]?.sessionID,
@@ -59,7 +61,7 @@ export type ClosedSessionTab = {
   index: number
 }
 
-const CLOSED_SESSION_TAB_LIMIT = 10
+const CLOSED_SESSION_TAB_LIMIT = 25
 
 export function recordClosedSessionTab(
   stack: readonly ClosedSessionTab[],
@@ -74,11 +76,14 @@ export function recordClosedSessionTab(
 /**
  * Pop the most recently closed tab that is not already open and restore it at its original
  * position. Entries for already-open sessions are consumed so repeated reopens walk the stack.
+ * Selecting a session removes only its entry, preserving the rest of the closed history.
  */
-export function reopenSessionTab(stack: readonly ClosedSessionTab[], tabs: readonly SessionTab[]) {
+export function reopenSessionTab(stack: readonly ClosedSessionTab[], tabs: readonly SessionTab[], sessionID?: string) {
   const remaining = [...stack]
   while (remaining.length > 0) {
-    const entry = remaining.pop()!
+    const index = sessionID ? remaining.findIndex((entry) => entry.tab.sessionID === sessionID) : remaining.length - 1
+    if (index === -1) break
+    const [entry] = remaining.splice(index, 1)
     if (tabs.some((tab) => tab.sessionID === entry.tab.sessionID)) continue
     const next = [...tabs]
     next.splice(Math.min(entry.index, tabs.length), 0, entry.tab)
