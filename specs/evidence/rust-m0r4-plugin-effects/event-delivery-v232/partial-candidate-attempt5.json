@@ -1,0 +1,67 @@
+{
+  "task": "M0.53.r04",
+  "story": "1-039",
+  "attempt": 5,
+  "status": "partial-candidate",
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "platform": "linux-arm64",
+  "requirements": [
+    "ED01",
+    "ED02",
+    "ED03"
+  ],
+  "projection": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/event-delivery-v232/projection.json",
+    "bytes": 2065,
+    "sha256": "bc04070c18e34ad5059b5351be644ab180cb1c060d4972039298882553ef50cb"
+  },
+  "binding": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/event-delivery-v232/binding-attempt5.json",
+    "bytes": 1210,
+    "sha256": "846fc138a3159c0b720fb2f5b08b92156d2bba6156122f395a41395b6cb75fe0"
+  },
+  "launcher": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/launcher.py",
+    "bytes": 3072,
+    "sha256": "d69e8f57fc8b3e8717a43b7e58caee3fa5887895ec4d21d1b541df0587224463"
+  },
+  "testLog": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/event-delivery-v232/runtime-attempt5-gate1.log",
+    "bytes": 521,
+    "sha256": "999eaea2cc67004ad4efb8cf34f738f6a6fcb18822fee6f42b7a16ae845d9b1b"
+  },
+  "inventory": {
+    "path": "specs/evidence/rust-m0r1-plugin-surface/public/expected-inventory.json",
+    "bytes": 13204183,
+    "sha256": "0c3787ddb2f87616f2ec4e8a03096a2d87c1863f13987731602415eb4a7158b8"
+  },
+  "inventoryAliases": [
+    {
+      "pointer": "/entities/383",
+      "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect/Plugin/Context/event/subscribe"
+    },
+    {
+      "pointer": "/entities/1107",
+      "id": "v2.plugin/effect/callable/%40opencode%2Fplugin%2Feffect%2Fevent/EventDomain/subscribe"
+    }
+  ],
+  "selectedTestsPassed": 1,
+  "selectedTestsFailed": 0,
+  "observed": {
+    "requested": [
+      "rpc.test.ping",
+      "test.unknown"
+    ],
+    "firstCollected": [
+      [
+        "rpc.test.ping",
+        {
+          "value": 1
+        }
+      ]
+    ]
+  },
+  "scopeNote": "The exact case observes one Effect host subscription with an unrelated event published before the ping. No claim on later deliveries or independent execution of an alias. No inventory count change.",
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}

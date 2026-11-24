@@ -8651,9 +8651,9 @@
     "M0.53.r02": {
       "budget_id": "M0.53.r02",
       "limit": 14,
-      "attempts_used": 9,
+      "attempts_used": 14,
       "active_attempt": null,
-      "state": "in_progress",
+      "state": "exhausted",
       "accepted": false,
       "history_basis": "No exact authored or normalized M0.53.r02. M0.53.r01 accepted14. Runtime CLI plugin-management applies only at its previously accepted scope.",
       "attempts": [
@@ -8751,12 +8751,69 @@
             "specs/evidence/rust-epic1-v231-reference/direnv-partial-checkpoint-attempt9.json"
           ],
           "outcome": "Unchanged published Direnv 0.1.2 activated from the exact local package directory on published v2.3.1 ARM64. Observed shell marker, exit 0, delete/404, server and owned profile cleanup. Independent review clear for the scoped facet. Whole story remains open."
+        },
+        {
+          "number": 10,
+          "status": "unsuccessful",
+          "started_at": "2026-11-24T06:53:45.332492+00:00",
+          "scope": "Run existing unchanged Direnv 0.1.2 public HTTP/shell scenario against exact committed fork source ec718a9f9e via pinned Bun 1.4.4 on Linux ARM64. Separate from 2.3.1 published binary qualification.",
+          "ended_at": "2026-11-24T06:55:14.081838+00:00",
+          "evidence": [
+            "specs/evidence/rust-epic1-v232-reference/direnv-fork-failure-attempt10.json"
+          ],
+          "outcome": "Fork source CLI exited before readiness; no public HTTP or hook result. Reaped child and root removal recorded."
+        },
+        {
+          "number": 11,
+          "status": "unsuccessful",
+          "started_at": "2026-11-24T06:55:14.434433+00:00",
+          "scope": "Capture source CLI startup failure diagnostics within the same bound owned Direnv scenario. Same checkout and runtime; allow only exact Bun and existing Node helper paths. No live user config or outbound networking.",
+          "ended_at": "2026-11-24T06:56:11.345333+00:00",
+          "evidence": [
+            "specs/evidence/rust-epic1-v232-reference/direnv-fork-failure-attempt11.json"
+          ],
+          "outcome": "Source CLI startup exited missing react/jsx-dev-runtime before bind and before plugin load. Reaped child and removed owned root."
+        },
+        {
+          "number": 12,
+          "status": "unsuccessful",
+          "started_at": "2026-11-24T06:57:17.662422+00:00",
+          "scope": "Correct proven cold startup blocker using exact installed OpenTUI Solid preload as declared by the pinned CLI Bun config, while preserving owned cwd and unchanged Direnv fixture.",
+          "ended_at": "2026-11-24T06:58:38.395117+00:00",
+          "evidence": [
+            "specs/evidence/rust-epic1-v232-reference/direnv-fork-failure-attempt12.json"
+          ],
+          "outcome": "CLI survived early loading with Solid preload but exceeded readiness cap. Child reaped and root removed; no HTTP or shell observation."
+        },
+        {
+          "number": 13,
+          "status": "completed_stage",
+          "started_at": "2026-11-24T07:00:35.794021+00:00",
+          "scope": "Run the unchanged Direnv HTTP and shell scenario with the bound Solid-preloaded 2.3.2 fork CLI alone. Allow 100 seconds for readiness within 250 seconds total, record bounded sanitized startup output and verify owned cleanup.",
+          "ended_at": "2026-11-24T07:04:53.865301+00:00",
+          "evidence": [
+            "specs/evidence/rust-epic1-v232-reference/direnv-fork-partial-checkpoint-attempt13.json"
+          ],
+          "outcome": "Scope reviewed: unchanged Direnv 0.1.2 active from local package directory against exact 2.3.2 fork source CLI on ARM64. Exact shell marker and exit 0, DELETE 204 and subsequent GET 404; child reaped, ECONNREFUSED and owned root absent. Full story remains open."
+        },
+        {
+          "number": 14,
+          "status": "unsuccessful",
+          "started_at": "2026-11-24T07:05:47.271124+00:00",
+          "scope": "Verify exact published Magic Context 0.49.68 Linux ARM64 on the qualified 2.3.2 fork source CLI. Resolve dependencies in an isolated disposable install with lifecycle scripts disabled. Check owned config, activation and ctx-status registration offline with embeddings, reranking, compaction and updates disabled.",
+          "ended_at": "2026-11-24T07:06:16.792076+00:00",
+          "evidence": [
+            "specs/evidence/rust-epic1-v232-reference/magic-context-setup-failure-attempt14.json"
+          ],
+          "outcome": "Owned npm setup refused identical /dev/null paths for global and user configuration. Dependency resolution, plugin load and runtime were not reached. First setup failure closes attempt 14."
         }
       ],
       "local_checkpoint": "specs/evidence/rust-m0r2-plugin-success/sdk-echo-checkpoint.json",
       "observed_success_facades": 4,
       "remaining_callable_facades": 2065,
-      "partial_checkpoint": "specs/evidence/rust-m0r2-plugin-success/tool-registration-partial-checkpoint-attempt5.json"
+      "partial_checkpoint": "specs/evidence/rust-m0r2-plugin-success/tool-registration-partial-checkpoint-attempt5.json",
+      "v232_direnv_partial_checkpoint": "specs/evidence/rust-epic1-v232-reference/direnv-fork-partial-checkpoint-attempt13.json",
+      "exhaustion_cause": "Attempt 14 stopped at npm configuration before Magic Context installation. Direnv fork source shell remains reviewed partial evidence."
     },
     "M0.49.r04": {
       "budget_id": "M0.49.r04",
@@ -11136,7 +11193,7 @@
     "M0.53.r04": {
       "budget_id": "M0.53.r04",
       "limit": 14,
-      "attempts_used": 4,
+      "attempts_used": 5,
       "active_attempt": null,
       "state": "in_progress",
       "accepted": false,
@@ -11183,9 +11240,21 @@
             "specs/evidence/rust-m0r4-plugin-effects/failure-cleanup/partial-checkpoint-attempt4.json"
           ],
           "outcome": "Six exact pinned V2 tests passed. Observed hook/RPC removal while healthy plugin survives, queued cleanup, observer failure, shutdown readiness and Promise worktree AbortSignal. Isolated Linux ARM64, independently reviewed, canonical 35/35. Whole story open."
+        },
+        {
+          "number": 5,
+          "status": "completed_stage",
+          "started_at": "2026-11-24T07:07:40.681352+00:00",
+          "scope": "Run one unchanged 2.3.2 Effect plugin event subscription case to observe requested RPC event delivery and filtering in the exact fixture. Record Linux ARM64 runtime and cleanup.",
+          "ended_at": "2026-11-24T07:09:10.303601+00:00",
+          "evidence": [
+            "specs/evidence/rust-m0r4-plugin-effects/event-delivery-v232/partial-checkpoint-attempt5.json"
+          ],
+          "outcome": "Reviewed one unchanged 2.3.2 Effect subscription case. Requested RPC ping is the first collected event and keeps its exact payload. Package runner returned zero and removed owned root. Whole story open."
         }
       ],
-      "partial_checkpoint": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/partial-checkpoint-attempt3.json"
+      "partial_checkpoint": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/partial-checkpoint-attempt3.json",
+      "v232_event_delivery_checkpoint": "specs/evidence/rust-m0r4-plugin-effects/event-delivery-v232/partial-checkpoint-attempt5.json"
     },
     "M0.48.r02": {
       "budget_id": "M0.48.r02",
@@ -11228,7 +11297,7 @@
     "M0.53.r03": {
       "budget_id": "M0.53.r03",
       "limit": 14,
-      "attempts_used": 5,
+      "attempts_used": 7,
       "active_attempt": null,
       "state": "in_progress",
       "accepted": false,
@@ -11286,9 +11355,32 @@
             "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/partial-checkpoint-attempt5.json"
           ],
           "outcome": "Four exact pinned V2 Effect tests passed. Observed cross-registry rollback, failure attribution, runtime reload redaction and failed generation retry/order. Isolated Linux ARM64, independently reviewed, canonical 35/35. Whole story open."
+        },
+        {
+          "number": 6,
+          "status": "unsuccessful",
+          "started_at": "2026-11-24T07:05:12.973644+00:00",
+          "scope": "Exact OpenCode 2.3.2 fork on Linux ARM64: unresolved runtime behavior for pending and reported plugin failures across unrelated revisions, reordering and removal; isolate two existing tests and record cleanup.",
+          "ended_at": "2026-11-24T07:06:56.524090+00:00",
+          "evidence": [
+            "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/projection.json"
+          ],
+          "outcome": "Both unchanged tests passed. Review required narrowing the authored summary: the error ref is captured after the earlier revision change and compared across reorder/removal, and command list assertions apply after the earlier change and reorder."
+        },
+        {
+          "number": 7,
+          "status": "completed_stage",
+          "started_at": "2026-11-24T07:06:56.524090+00:00",
+          "scope": "Correct the scope of the exact attempt-6 measurements after review. Preserve raw binding/dispatch hashes, compare with pinned test assertions and qualify only what the two passed cases measured. No rerun needed.",
+          "ended_at": "2026-11-24T07:07:26.341063+00:00",
+          "evidence": [
+            "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/partial-checkpoint-attempt7.json"
+          ],
+          "outcome": "Reviewed narrowed summary of two unchanged 2.3.2 cases. Failure state and reference survive reorder and removal, with command assertions limited to the preceding change and reorder. Changed failed revision recovers. Whole story open."
         }
       ],
-      "partial_checkpoint": "specs/evidence/rust-m0r3-plugin-rejections/tool-interruption-partial-checkpoint-attempt3.json"
+      "partial_checkpoint": "specs/evidence/rust-m0r3-plugin-rejections/tool-interruption-partial-checkpoint-attempt3.json",
+      "v232_failure_persistence_checkpoint": "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/partial-checkpoint-attempt7.json"
     },
     "M0.48.r03": {
       "budget_id": "M0.48.r03",
@@ -12317,5 +12409,5 @@
       ]
     }
   },
-  "updated_at": "2026-11-22T21:24:53.075473+00:00"
+  "updated_at": "2026-11-24T07:09:10.303601+00:00"
 }

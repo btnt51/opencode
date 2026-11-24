@@ -1,0 +1,42 @@
+{
+  "task": "M0.53.r03",
+  "story": "1-038",
+  "attempt": 6,
+  "gates": [
+    {
+      "requirements": [
+        "FP01",
+        "FP02",
+        "FP03"
+      ],
+      "file": "plugin-failure.test.ts",
+      "selector": "^preserves (pending|reported) failures when an earlier plugin changes$",
+      "passed": 2,
+      "asserted": [
+        "Pending and reported failures retain the error reference and absent command after unrelated earlier changes, reorder and sibling removal. Healthy commands remain available. The failed revision stays inactive until its own revision changes and restores its command."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "bun.lock",
+      "bytes": 596680,
+      "sha256": "e27743c54a4a773cecf0fe3bc9ffc6c1d043c08208cecc082d602aff73770edf"
+    },
+    {
+      "path": "packages/core/package.json",
+      "bytes": 5001,
+      "sha256": "9396979687163957e58c80e37f21f0e500ae3723dc4ad615a07e353478489ee5"
+    },
+    {
+      "path": "packages/core/script/test.ts",
+      "bytes": 1862,
+      "sha256": "86a40f66ab64232d0ea5784125ea5d44bb0776f601bd68cb066f0978c717661c"
+    },
+    {
+      "path": "packages/core/test/plugin-failure.test.ts",
+      "bytes": 12414,
+      "sha256": "f7c1dd4b6d4722f3bc97d7b663fbbd9de7992ed464573b43cd8e8430ebd642e6"
+    }
+  ]
+}

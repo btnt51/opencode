@@ -1,0 +1,51 @@
+{
+  "task": "M0.53.r03",
+  "story": "1-038",
+  "attempt": 7,
+  "executionAttempt": 6,
+  "status": "partial-candidate",
+  "runtime": "OpenCode 2.3.2 fork source",
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "platform": "linux-arm64",
+  "requirements": [
+    "FP01",
+    "FP02",
+    "FP03"
+  ],
+  "projection": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/projection.json",
+    "bytes": 2162,
+    "sha256": "7f1e22d6a7082e4c9540410dcd990d1cbc85a906610999c6e05ab957d36908c5"
+  },
+  "binding": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/binding-attempt6.json",
+    "bytes": 1291,
+    "sha256": "e2de0e46641020934fa765666e27f7b750a489ac2159d2e59bdc69393ed6df1d"
+  },
+  "launcher": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/launcher.py",
+    "bytes": 3072,
+    "sha256": "d69e8f57fc8b3e8717a43b7e58caee3fa5887895ec4d21d1b541df0587224463"
+  },
+  "testLog": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/runtime-attempt6-gate1.log",
+    "bytes": 521,
+    "sha256": "256830329edb6c8c0e26251138b10064e35a9d97868837528f459a7911fc94da"
+  },
+  "selectedTestsPassed": 2,
+  "selectedTestsFailed": 0,
+  "observed": [
+    "For both pending and already reported failure, changing an earlier plugin revision leaves the failed plugin at failed status with an error reference. The failed revision did not reload. Only healthy earlier and later commands were listed.",
+    "Reordering preserves that recorded failure state and reference. The command list follows the new order and contains only healthy commands.",
+    "Removing the earlier sibling preserves the recorded failure state and reference, and the failed revision has still loaded only once.",
+    "Changing the failed plugin revision activates it, restores its command and loads the new revision once."
+  ],
+  "scopeNote": "The execution binding and projection preserve the original planned summary and are immutable. The observations here supersede their broader asserted wording. The tests did not compare an error reference from before the earlier revision change, or read the command list after sibling removal.",
+  "isolation": {
+    "loopbackOnly": true,
+    "ownedRootAbsent": true,
+    "outerCapSeconds": 90
+  },
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}

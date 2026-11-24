@@ -1,0 +1,62 @@
+{
+  "task": "M0.53.r04",
+  "story": "1-039",
+  "attempt": 5,
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "host": "Linux ARM64",
+  "binding": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/event-delivery-v232/binding-attempt5.json",
+    "bytes": 1210,
+    "sha256": "846fc138a3159c0b720fb2f5b08b92156d2bba6156122f395a41395b6cb75fe0"
+  },
+  "bun": {
+    "path": "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+    "bytes": 107339768,
+    "sha256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6"
+  },
+  "boundObservations": [
+    {
+      "test": {
+        "path": "packages/core/test/plugin.test.ts",
+        "bytes": 28089,
+        "sha256": "2379b3e68557ec1e45372d9aa24e8a208f2d74f0e21cca81dcf463cef2b211d7"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin.test.ts",
+        "--test-name-pattern",
+        "^host event subscriptions deliver requested rpc types and ignore unknown types$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-zoipsu00",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.356,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/event-delivery-v232/runtime-attempt5-gate1.log",
+        "bytes": 521,
+        "sha256": "999eaea2cc67004ad4efb8cf34f738f6a6fcb18822fee6f42b7a16ae845d9b1b"
+      },
+      "asserted": [
+        "With rpc.test.ping and test.unknown requested, publishing an unrelated event then ping {value:1} produces exactly the first collected subscription result [[\"rpc.test.ping\",{\"value\":1}]]."
+      ]
+    }
+  ],
+  "result": "passed"
+}
