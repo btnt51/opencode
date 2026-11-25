@@ -1,0 +1,80 @@
+{
+  "task": "M0.53.r03",
+  "story": "1-038",
+  "attempt": 8,
+  "gates": [
+    {
+      "requirements": [
+        "RI01",
+        "RI02",
+        "RI06"
+      ],
+      "file": "plugin.test.ts",
+      "selector": "^disables plugins after replay failures discovered during setup without restoring the old generation$",
+      "passed": 1,
+      "asserted": [
+        "Load history is revision 1 then revision 2. Failed state retains command.transform attribution after the later setup failure. The replacement command is absent and the test awaits the revision-2 cleanup marker."
+      ]
+    },
+    {
+      "requirements": [
+        "RI01",
+        "RI03",
+        "RI06"
+      ],
+      "file": "plugin-failure.test.ts",
+      "selector": "^does not restore a disabled generation with a pending failure when its replacement fails setup$",
+      "passed": 1,
+      "asserted": [
+        "Load history is revision 1 then revision 2. Replacement setup failure leaves failed state and no replacement command."
+      ]
+    },
+    {
+      "requirements": [
+        "RI01",
+        "RI04",
+        "RI05",
+        "RI06"
+      ],
+      "file": "plugin/session-instructions.test.ts",
+      "selector": "^(Effect|Promise) plugins can put, list, and remove session instruction entries seen by the next model request$",
+      "passed": 2,
+      "asserted": [
+        "Effect instruction put, update, remove and recovery are reflected in the prepared instructions and history. Promise put/remove return undefined, list shows the inserted value then an empty list, and preparation reflects initial context and removal. Both tests observe an empty inbox at asserted checkpoints.",
+        "Both APIs reject unknown sessions for list, put and remove with matching Session.NotFoundError IDs, invalid keys as SchemaError, and fixture-sized oversized puts as ValueTooLargeError."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "bun.lock",
+      "bytes": 596680,
+      "sha256": "e27743c54a4a773cecf0fe3bc9ffc6c1d043c08208cecc082d602aff73770edf"
+    },
+    {
+      "path": "packages/core/package.json",
+      "bytes": 5001,
+      "sha256": "9396979687163957e58c80e37f21f0e500ae3723dc4ad615a07e353478489ee5"
+    },
+    {
+      "path": "packages/core/script/test.ts",
+      "bytes": 1862,
+      "sha256": "86a40f66ab64232d0ea5784125ea5d44bb0776f601bd68cb066f0978c717661c"
+    },
+    {
+      "path": "packages/core/test/plugin.test.ts",
+      "bytes": 28089,
+      "sha256": "2379b3e68557ec1e45372d9aa24e8a208f2d74f0e21cca81dcf463cef2b211d7"
+    },
+    {
+      "path": "packages/core/test/plugin-failure.test.ts",
+      "bytes": 12414,
+      "sha256": "f7c1dd4b6d4722f3bc97d7b663fbbd9de7992ed464573b43cd8e8430ebd642e6"
+    },
+    {
+      "path": "packages/core/test/plugin/session-instructions.test.ts",
+      "bytes": 8076,
+      "sha256": "5e18cc9b7feff57e6e4a5e1161e8654c126053bcf885e8553a1b311efc8d1bee"
+    }
+  ]
+}

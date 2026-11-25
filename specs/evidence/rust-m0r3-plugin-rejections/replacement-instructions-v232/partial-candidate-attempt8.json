@@ -1,0 +1,101 @@
+{
+  "task": "M0.53.r03",
+  "story": "1-038",
+  "attempt": 8,
+  "status": "partial-candidate",
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "version": "2.3.2",
+  "platform": "linux-arm64",
+  "bunVersion": "1.4.4",
+  "requirements": [
+    "RI01",
+    "RI02",
+    "RI03",
+    "RI04",
+    "RI05",
+    "RI06"
+  ],
+  "binding": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/binding-attempt8.json",
+    "bytes": 2900,
+    "sha256": "8b563fa61a06d3fbd33c410c8dbf180256cdf5d0bc14722c967bbeed66517214"
+  },
+  "projection": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/projection.json",
+    "bytes": 5416,
+    "sha256": "8d545be8bf4be65805cb593ea296310fcfc979c90afb5ce76fd2331992b3cdbf"
+  },
+  "launcher": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/launcher.py",
+    "bytes": 3072,
+    "sha256": "d69e8f57fc8b3e8717a43b7e58caee3fa5887895ec4d21d1b541df0587224463"
+  },
+  "prior": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/partial-checkpoint-attempt7.json",
+    "bytes": 695,
+    "sha256": "1fe19299b44d8d14f9ec105fea1b70122b2779fff238538b8c2f9933449c633d"
+  },
+  "reasonToRun": "No matching observed results for these replacement and plugin instruction scenarios on the pinned 2.3.2 fork.",
+  "observations": [
+    {
+      "requirements": [
+        "RI02"
+      ],
+      "file": "plugin.test.ts",
+      "selector": "^disables plugins after replay failures discovered during setup without restoring the old generation$",
+      "selectedTestsPassed": 1,
+      "observed": [
+        "Load history is revision 1 then revision 2. Failed state retains command.transform attribution after the later setup failure. The replacement command is absent and the test awaits the revision-2 cleanup marker."
+      ],
+      "runPointer": "/boundObservations/0",
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/runtime-attempt8-gate1.log",
+        "bytes": 543,
+        "sha256": "9444a352be7c352305a981a124fd8de6fdf8e96a550130a98b899c2eaa002db3"
+      }
+    },
+    {
+      "requirements": [
+        "RI03"
+      ],
+      "file": "plugin-failure.test.ts",
+      "selector": "^does not restore a disabled generation with a pending failure when its replacement fails setup$",
+      "selectedTestsPassed": 1,
+      "observed": [
+        "Load history is revision 1 then revision 2. Replacement setup failure leaves failed state and no replacement command."
+      ],
+      "runPointer": "/boundObservations/1",
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/runtime-attempt8-gate2.log",
+        "bytes": 545,
+        "sha256": "b4da7ea232ee30aa71710ff8bb5075bd911a9c9c0d6b84f9cd929728f76ac33d"
+      }
+    },
+    {
+      "requirements": [
+        "RI04",
+        "RI05"
+      ],
+      "file": "plugin/session-instructions.test.ts",
+      "selector": "^(Effect|Promise) plugins can put, list, and remove session instruction entries seen by the next model request$",
+      "selectedTestsPassed": 2,
+      "observed": [
+        "Effect instruction put, update, remove and recovery are reflected in the prepared instructions and history. Promise put/remove return undefined, list shows the inserted value then an empty list, and preparation reflects initial context and removal. Both tests observe an empty inbox at asserted checkpoints.",
+        "Both APIs reject unknown sessions for list, put and remove with matching Session.NotFoundError IDs, invalid keys as SchemaError, and fixture-sized oversized puts as ValueTooLargeError."
+      ],
+      "runPointer": "/boundObservations/2",
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/runtime-attempt8-gate3.log",
+        "bytes": 559,
+        "sha256": "94051b0f2bbb3fea869c0ac8d1328c1bd18a33ddcacc49710c0d07fbf75897d5"
+      }
+    }
+  ],
+  "selectedTestsPassed": 4,
+  "selectedTestsFailed": 0,
+  "oldInventoryCoverageCredit": 0,
+  "inventoryNote": "The command.transform replay result is a new fixture observation, with no additional old alias credit. Root Effect and Promise session.instructions.entry operations are current-fork facets with no matching legacy inventory ID. TUI client operations are distinct.",
+  "scopeNote": "Instruction preparation and errors were observed. No model execution, full ordering and rejection matrix, Rust parity or unchanged user package qualification is established here.",
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}

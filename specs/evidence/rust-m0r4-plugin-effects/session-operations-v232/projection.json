@@ -1,0 +1,188 @@
+{
+  "task": "M0.53.r04",
+  "story": "1-039",
+  "attempt": 6,
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "host": "Linux ARM64",
+  "binding": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/binding-attempt6.json",
+    "bytes": 3363,
+    "sha256": "e884903889fc6c30e4180e9679f59fa0df6fc63efc598b8ce9577add37eccb3d"
+  },
+  "bun": {
+    "path": "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+    "bytes": 107339768,
+    "sha256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6"
+  },
+  "boundObservations": [
+    {
+      "test": {
+        "path": "packages/core/test/plugin/session-remove.test.ts",
+        "bytes": 2679,
+        "sha256": "6ecc8ca0ac8d217e2826dd03a492246edaec1767ce3f7989d13b3d467c1bf74d"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/session-remove.test.ts",
+        "--test-name-pattern",
+        "^(Effect|Promise) plugins can remove sessions and their children$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-p1u8paqh",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 6.673,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/runtime-attempt6-gate1.log",
+        "bytes": 507,
+        "sha256": "22989099325ab173faa3978e838ad5372c1d6ea0805b731b77f30816480c5c81"
+      },
+      "asserted": [
+        "Effect and Promise remove return undefined. Parent and child are no longer readable and repeated removal fails. Unrelated session remains. Effect failures include the expected session ID and Session.NotFoundError. Promise fixture asserts rejection and the final Core list contains only the unrelated session."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin/session-compact.test.ts",
+        "bytes": 2220,
+        "sha256": "2da49ef05e7aad19776b6b5e3eb5dc36009803acba947486e67e8f6b6837df97"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/session-compact.test.ts",
+        "--test-name-pattern",
+        "^(Effect|Promise) plugins can admit session compaction$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-s3gxdgnh",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 6.073,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/runtime-attempt6-gate2.log",
+        "bytes": 497,
+        "sha256": "216025e95b0747173b70339c1a6628182d61bf9a4c8354affe1c93e54c61eaf9"
+      },
+      "asserted": [
+        "Explicit Effect queue and default Promise steer return compaction admission with the supplied ID and target session. Inbox confirms corresponding items. Unknown session fails."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin/session-list.test.ts",
+        "bytes": 2401,
+        "sha256": "3469d558c54528e2311304fa08ec22453b188c5c2e54152b5b98e42d5b5f1b62"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/session-list.test.ts",
+        "--test-name-pattern",
+        "^(Effect plugins list sessions with the same pages as Core|Promise plugins list sessions and follow cursors)$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-stsdrduf",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 6.443,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/runtime-attempt6-gate3.log",
+        "bytes": 548,
+        "sha256": "cac059c5a457245b084159610452ee4ec0405054615e70c4e62b656ed07899f9"
+      },
+      "asserted": [
+        "Effect filtered first and cursor pages equal Core pages. Promise two pages yield the same ordered IDs as the Core root search and an invalid cursor rejects."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin.test.ts",
+        "bytes": 28089,
+        "sha256": "2379b3e68557ec1e45372d9aa24e8a208f2d74f0e21cca81dcf463cef2b211d7"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin.test.ts",
+        "--test-name-pattern",
+        "^(normalizes Promise plugin API inputs through JSON|creates child sessions from a plugin at the parent's location)$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-2qkh5x9_",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.943,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/runtime-attempt6-gate4.log",
+        "bytes": 558,
+        "sha256": "fc6bd610e122ea22fce5a65fc9a8513efa85fbc2af3467f883a3f67b80e995db"
+      },
+      "asserted": [
+        "Promise create accepts the fixture with agent undefined and the completion marker is recorded once. Effect child has the parent ID, location and metadata of its parent."
+      ]
+    }
+  ],
+  "result": "passed"
+}

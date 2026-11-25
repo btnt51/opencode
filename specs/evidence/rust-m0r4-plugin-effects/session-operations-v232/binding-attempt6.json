@@ -1,0 +1,100 @@
+{
+  "task": "M0.53.r04",
+  "story": "1-039",
+  "attempt": 6,
+  "gates": [
+    {
+      "requirements": [
+        "SE01",
+        "SE02",
+        "SE05",
+        "SE06"
+      ],
+      "file": "plugin/session-remove.test.ts",
+      "selector": "^(Effect|Promise) plugins can remove sessions and their children$",
+      "passed": 2,
+      "asserted": [
+        "Effect and Promise remove return undefined. Parent and child are no longer readable and repeated removal fails. Unrelated session remains. Effect failures include the expected session ID and Session.NotFoundError. Promise fixture asserts rejection and the final Core list contains only the unrelated session."
+      ]
+    },
+    {
+      "requirements": [
+        "SE01",
+        "SE03",
+        "SE05",
+        "SE06"
+      ],
+      "file": "plugin/session-compact.test.ts",
+      "selector": "^(Effect|Promise) plugins can admit session compaction$",
+      "passed": 2,
+      "asserted": [
+        "Explicit Effect queue and default Promise steer return compaction admission with the supplied ID and target session. Inbox confirms corresponding items. Unknown session fails."
+      ]
+    },
+    {
+      "requirements": [
+        "SE01",
+        "SE04",
+        "SE05",
+        "SE06"
+      ],
+      "file": "plugin/session-list.test.ts",
+      "selector": "^(Effect plugins list sessions with the same pages as Core|Promise plugins list sessions and follow cursors)$",
+      "passed": 2,
+      "asserted": [
+        "Effect filtered first and cursor pages equal Core pages. Promise two pages yield the same ordered IDs as the Core root search and an invalid cursor rejects."
+      ]
+    },
+    {
+      "requirements": [
+        "SE01",
+        "SE04",
+        "SE05",
+        "SE06"
+      ],
+      "file": "plugin.test.ts",
+      "selector": "^(normalizes Promise plugin API inputs through JSON|creates child sessions from a plugin at the parent's location)$",
+      "passed": 2,
+      "asserted": [
+        "Promise create accepts the fixture with agent undefined and the completion marker is recorded once. Effect child has the parent ID, location and metadata of its parent."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "bun.lock",
+      "bytes": 596680,
+      "sha256": "e27743c54a4a773cecf0fe3bc9ffc6c1d043c08208cecc082d602aff73770edf"
+    },
+    {
+      "path": "packages/core/package.json",
+      "bytes": 5001,
+      "sha256": "9396979687163957e58c80e37f21f0e500ae3723dc4ad615a07e353478489ee5"
+    },
+    {
+      "path": "packages/core/script/test.ts",
+      "bytes": 1862,
+      "sha256": "86a40f66ab64232d0ea5784125ea5d44bb0776f601bd68cb066f0978c717661c"
+    },
+    {
+      "path": "packages/core/test/plugin/session-remove.test.ts",
+      "bytes": 2679,
+      "sha256": "6ecc8ca0ac8d217e2826dd03a492246edaec1767ce3f7989d13b3d467c1bf74d"
+    },
+    {
+      "path": "packages/core/test/plugin/session-compact.test.ts",
+      "bytes": 2220,
+      "sha256": "2da49ef05e7aad19776b6b5e3eb5dc36009803acba947486e67e8f6b6837df97"
+    },
+    {
+      "path": "packages/core/test/plugin/session-list.test.ts",
+      "bytes": 2401,
+      "sha256": "3469d558c54528e2311304fa08ec22453b188c5c2e54152b5b98e42d5b5f1b62"
+    },
+    {
+      "path": "packages/core/test/plugin.test.ts",
+      "bytes": 28089,
+      "sha256": "2379b3e68557ec1e45372d9aa24e8a208f2d74f0e21cca81dcf463cef2b211d7"
+    }
+  ]
+}

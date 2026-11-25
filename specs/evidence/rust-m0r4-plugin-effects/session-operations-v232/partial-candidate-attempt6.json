@@ -1,0 +1,108 @@
+{
+  "task": "M0.53.r04",
+  "story": "1-039",
+  "attempt": 6,
+  "status": "partial-candidate",
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "version": "2.3.2",
+  "platform": "linux-arm64",
+  "bunVersion": "1.4.4",
+  "requirements": [
+    "SE01",
+    "SE02",
+    "SE03",
+    "SE04",
+    "SE05",
+    "SE06"
+  ],
+  "binding": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/binding-attempt6.json",
+    "bytes": 3363,
+    "sha256": "e884903889fc6c30e4180e9679f59fa0df6fc63efc598b8ce9577add37eccb3d"
+  },
+  "projection": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/projection.json",
+    "bytes": 6613,
+    "sha256": "b5c061486dfe5ecd6267eba38f4eaefe9e864a2889b6c93557da09cf29efd1f9"
+  },
+  "launcher": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/failure-persistence-v232/launcher.py",
+    "bytes": 3072,
+    "sha256": "d69e8f57fc8b3e8717a43b7e58caee3fa5887895ec4d21d1b541df0587224463"
+  },
+  "prior": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/event-delivery-v232/partial-checkpoint-attempt5.json",
+    "bytes": 556,
+    "sha256": "6d205c1a28062354b0600d17056debea97732101e53481e25016e7c72e1e2526"
+  },
+  "reasonToRun": "No matching observed results for these plugin session effects on the pinned 2.3.2 fork. The test assertions establish the expected outcomes; this bounded run adds observed effects.",
+  "observations": [
+    {
+      "requirement": "SE02",
+      "file": "plugin/session-remove.test.ts",
+      "selector": "^(Effect|Promise) plugins can remove sessions and their children$",
+      "selectedTestsPassed": 2,
+      "observed": [
+        "Effect and Promise remove return undefined. Parent and child are no longer readable and repeated removal fails. Unrelated session remains. Effect failures include the expected session ID and Session.NotFoundError. Promise fixture asserts rejection and the final Core list contains only the unrelated session."
+      ],
+      "runPointer": "/boundObservations/0",
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/runtime-attempt6-gate1.log",
+        "bytes": 507,
+        "sha256": "22989099325ab173faa3978e838ad5372c1d6ea0805b731b77f30816480c5c81"
+      }
+    },
+    {
+      "requirement": "SE03",
+      "file": "plugin/session-compact.test.ts",
+      "selector": "^(Effect|Promise) plugins can admit session compaction$",
+      "selectedTestsPassed": 2,
+      "observed": [
+        "Explicit Effect queue and default Promise steer return compaction admission with the supplied ID and target session. Inbox confirms corresponding items. Unknown session fails."
+      ],
+      "runPointer": "/boundObservations/1",
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/runtime-attempt6-gate2.log",
+        "bytes": 497,
+        "sha256": "216025e95b0747173b70339c1a6628182d61bf9a4c8354affe1c93e54c61eaf9"
+      }
+    },
+    {
+      "requirement": "SE04",
+      "file": "plugin/session-list.test.ts",
+      "selector": "^(Effect plugins list sessions with the same pages as Core|Promise plugins list sessions and follow cursors)$",
+      "selectedTestsPassed": 2,
+      "observed": [
+        "Effect filtered first and cursor pages equal Core pages. Promise two pages yield the same ordered IDs as the Core root search and an invalid cursor rejects."
+      ],
+      "runPointer": "/boundObservations/2",
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/runtime-attempt6-gate3.log",
+        "bytes": 548,
+        "sha256": "cac059c5a457245b084159610452ee4ec0405054615e70c4e62b656ed07899f9"
+      }
+    },
+    {
+      "requirement": "SE04",
+      "file": "plugin.test.ts",
+      "selector": "^(normalizes Promise plugin API inputs through JSON|creates child sessions from a plugin at the parent's location)$",
+      "selectedTestsPassed": 2,
+      "observed": [
+        "Promise create accepts the fixture with agent undefined and the completion marker is recorded once. Effect child has the parent ID, location and metadata of its parent."
+      ],
+      "runPointer": "/boundObservations/3",
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/runtime-attempt6-gate4.log",
+        "bytes": 558,
+        "sha256": "fc6bd610e122ea22fce5a65fc9a8513efa85fbc2af3467f883a3f67b80e995db"
+      }
+    }
+  ],
+  "selectedTestsPassed": 8,
+  "selectedTestsFailed": 0,
+  "oldInventoryCoverageCredit": 0,
+  "inventoryNote": "Root plugin session.remove, session.compact and session.list are current-fork facets with no corresponding server-context ID in the frozen 2.0.16 inventory. TUI client methods do not establish coverage for this host test. Creation observations apply only to this fork.",
+  "scopeNote": "Compaction admission is observed via the inbox. Compaction execution, platform parity, Rust runtime, and selected unchanged user packages are outside this checkpoint.",
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}

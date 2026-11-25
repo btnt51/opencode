@@ -1,0 +1,147 @@
+{
+  "task": "M0.53.r03",
+  "story": "1-038",
+  "attempt": 8,
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "host": "Linux ARM64",
+  "binding": {
+    "path": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/binding-attempt8.json",
+    "bytes": 2900,
+    "sha256": "8b563fa61a06d3fbd33c410c8dbf180256cdf5d0bc14722c967bbeed66517214"
+  },
+  "bun": {
+    "path": "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+    "bytes": 107339768,
+    "sha256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6"
+  },
+  "boundObservations": [
+    {
+      "test": {
+        "path": "packages/core/test/plugin.test.ts",
+        "bytes": 28089,
+        "sha256": "2379b3e68557ec1e45372d9aa24e8a208f2d74f0e21cca81dcf463cef2b211d7"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin.test.ts",
+        "--test-name-pattern",
+        "^disables plugins after replay failures discovered during setup without restoring the old generation$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-1dp7pyii",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.638,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/runtime-attempt8-gate1.log",
+        "bytes": 543,
+        "sha256": "9444a352be7c352305a981a124fd8de6fdf8e96a550130a98b899c2eaa002db3"
+      },
+      "asserted": [
+        "Load history is revision 1 then revision 2. Failed state retains command.transform attribution after the later setup failure. The replacement command is absent and the test awaits the revision-2 cleanup marker."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin-failure.test.ts",
+        "bytes": 12414,
+        "sha256": "f7c1dd4b6d4722f3bc97d7b663fbbd9de7992ed464573b43cd8e8430ebd642e6"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin-failure.test.ts",
+        "--test-name-pattern",
+        "^does not restore a disabled generation with a pending failure when its replacement fails setup$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-9q2h1ln6",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.204,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/runtime-attempt8-gate2.log",
+        "bytes": 545,
+        "sha256": "b4da7ea232ee30aa71710ff8bb5075bd911a9c9c0d6b84f9cd929728f76ac33d"
+      },
+      "asserted": [
+        "Load history is revision 1 then revision 2. Replacement setup failure leaves failed state and no replacement command."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin/session-instructions.test.ts",
+        "bytes": 8076,
+        "sha256": "5e18cc9b7feff57e6e4a5e1161e8654c126053bcf885e8553a1b311efc8d1bee"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/session-instructions.test.ts",
+        "--test-name-pattern",
+        "^(Effect|Promise) plugins can put, list, and remove session instruction entries seen by the next model request$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-45bf9yyb",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 6.32,
+      "log": {
+        "path": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/runtime-attempt8-gate3.log",
+        "bytes": 559,
+        "sha256": "94051b0f2bbb3fea869c0ac8d1328c1bd18a33ddcacc49710c0d07fbf75897d5"
+      },
+      "asserted": [
+        "Effect instruction put, update, remove and recovery are reflected in the prepared instructions and history. Promise put/remove return undefined, list shows the inserted value then an empty list, and preparation reflects initial context and removal. Both tests observe an empty inbox at asserted checkpoints.",
+        "Both APIs reject unknown sessions for list, put and remove with matching Session.NotFoundError IDs, invalid keys as SchemaError, and fixture-sized oversized puts as ValueTooLargeError."
+      ]
+    }
+  ],
+  "result": "passed"
+}
