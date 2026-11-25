@@ -1,0 +1,64 @@
+{
+  "task": "M0.53.r04",
+  "story": "1-039",
+  "attempt": 12,
+  "sharedBudgets": {
+    "M0.53.r02": 21,
+    "M0.53.r04": 12
+  },
+  "gates": [
+    {
+      "file": "plugin/skill.test.ts",
+      "selector": "(registers built-in skills|reports canonical configured plugin sources with existing labels and ordering)$",
+      "passed": 2,
+      "asserted": [
+        "Skill registration and report contents include fixture version/build channel and the expected configured source order."
+      ]
+    },
+    {
+      "file": "plugin/command.test.ts",
+      "selector": "(registers built-in init and review commands)$",
+      "passed": 1,
+      "asserted": [
+        "Built-in init and review command registrations dispatch their fixture prompts with the asserted input transformations."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "packages/core/package.json",
+      "bytes": 5001,
+      "sha256": "9396979687163957e58c80e37f21f0e500ae3723dc4ad615a07e353478489ee5"
+    },
+    {
+      "path": "bun.lock",
+      "bytes": 596680,
+      "sha256": "e27743c54a4a773cecf0fe3bc9ffc6c1d043c08208cecc082d602aff73770edf"
+    },
+    {
+      "path": "packages/core/script/test.ts",
+      "bytes": 1862,
+      "sha256": "86a40f66ab64232d0ea5784125ea5d44bb0776f601bd68cb066f0978c717661c"
+    },
+    {
+      "path": "packages/core/test/plugin.test.ts",
+      "bytes": 28089,
+      "sha256": "2379b3e68557ec1e45372d9aa24e8a208f2d74f0e21cca81dcf463cef2b211d7"
+    },
+    {
+      "path": "packages/core/test/plugin/vcs-init.test.ts",
+      "bytes": 1838,
+      "sha256": "14e7b92025dec5ba733114a59b1abdfb25d2b7f741b0a0567b27344e83bc2860"
+    },
+    {
+      "path": "packages/core/test/plugin/skill.test.ts",
+      "bytes": 2869,
+      "sha256": "f2bac30f25206caf373fdca37f5ed2af2fc45cf5ab9357bf332bce17cff28049"
+    },
+    {
+      "path": "packages/core/test/plugin/command.test.ts",
+      "bytes": 5572,
+      "sha256": "859b9702a69d6fdd247d34e4d96c8a1781f6ac56c64d10a8bad97d985a735480"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "task": "M0.53.r04",
+  "story": "1-039",
+  "attempt": 12,
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "host": "Linux ARM64",
+  "binding": {
+    "path": "specs/evidence/rust-m0r4-plugin-effects/activation-registries-v232/binding-attempt12.json",
+    "bytes": 1983,
+    "sha256": "5624bd3482f313edc3e9aa4afc827fbbdda0e46108bca574ae4b16e2920f2855"
+  },
+  "bun": {
+    "path": "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+    "bytes": 107339768,
+    "sha256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6"
+  },
+  "boundObservations": [
+    {
+      "test": {
+        "path": "packages/core/test/plugin/skill.test.ts",
+        "bytes": 2869,
+        "sha256": "f2bac30f25206caf373fdca37f5ed2af2fc45cf5ab9357bf332bce17cff28049"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/skill.test.ts",
+        "--test-name-pattern",
+        "(registers built-in skills|reports canonical configured plugin sources with existing labels and ordering)$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-rrmxwp7o",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.225,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/activation-registries-v232/runtime-attempt12-gate1.log",
+        "bytes": 538,
+        "sha256": "dcf7fbf3100e27a3665f5239bd1197ddaac52d77ddc1045002be8a0437d9f7c2"
+      },
+      "asserted": [
+        "Skill registration and report contents include fixture version/build channel and the expected configured source order."
+      ]
+    },
+    {
+      "test": {
+        "path": "packages/core/test/plugin/command.test.ts",
+        "bytes": 5572,
+        "sha256": "859b9702a69d6fdd247d34e4d96c8a1781f6ac56c64d10a8bad97d985a735480"
+      },
+      "argv": [
+        "/usr/bin/unshare",
+        "--user",
+        "--map-root-user",
+        "--mount",
+        "--pid",
+        "--fork",
+        "--kill-child=SIGTERM",
+        "--net",
+        "--mount-proc",
+        "/bin/sh",
+        "-c",
+        "ip link set lo up && ip -j link && exec \"$@\"",
+        "pinned-core-gate",
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "run",
+        "test",
+        "./test/plugin/command.test.ts",
+        "--test-name-pattern",
+        "(registers built-in init and review commands)$"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "ownedRoot": "/tmp/opencode-pinned-gate-8r0a6dth",
+      "loopbackOnly": true,
+      "ownedRootAbsent": true,
+      "elapsedSeconds": 5.007,
+      "log": {
+        "path": "specs/evidence/rust-m0r4-plugin-effects/activation-registries-v232/runtime-attempt12-gate2.log",
+        "bytes": 479,
+        "sha256": "e2fa0003145b21c4383247cd1e6831f1111ef5b47ba1a50df71d1f97b798a8a4"
+      },
+      "asserted": [
+        "Built-in init and review command registrations dispatch their fixture prompts with the asserted input transformations."
+      ]
+    }
+  ],
+  "result": "passed"
+}
