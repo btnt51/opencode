@@ -65,7 +65,7 @@
       "sourceTree": "https://api.github.com/repos/cortexkit/aft/git/trees/3684e1afeeeb46201d0c01ed137ae5b89d901246?recursive=1",
       "runtimeStatus": {
         "v2": "blocked-declared-peer-mismatch",
-        "legacy": "pending"
+        "legacy": "verified-historical-local-command-registration"
       },
       "sha1": "bf1cdcd6abba8aaa8230ca25ec659c2bdc40c7ca",
       "pendingInputs": {
@@ -77,7 +77,8 @@
           "status": "metadata-only"
         },
         "dependencySnapshot": "pending"
-      }
+      },
+      "legacyCommandEvidence": "specs/evidence/rust-m0r2-legacy-plugin-behavior/unchanged-corpus-checkpoint-attempt17.json"
     },
     {
       "name": "@cortexkit/opencode-magic-context",
@@ -125,10 +126,11 @@
       "sourceTree": "https://api.github.com/repos/cortexkit/magic-context/git/trees/642d52816fbdae37ba5359b4e3166fb1a4afe279?recursive=1",
       "runtimeStatus": {
         "v2": "pending",
-        "legacy": "pending"
+        "legacy": "verified-historical-local-command-registration"
       },
       "sha1": "16562daf619536be659ffcfd3979242377ed8ffd",
-      "identityBasis": "В публичном npm нет пакетов metacontext и opencode-metacontext. Выбран OpenCode-плагин Magic Context от CortexKit, того же издателя, что и AFT."
+      "identityBasis": "В публичном npm нет пакетов metacontext и opencode-metacontext. Выбран OpenCode-плагин Magic Context от CortexKit, того же издателя, что и AFT.",
+      "legacyCommandEvidence": "specs/evidence/rust-m0r2-legacy-plugin-behavior/unchanged-corpus-checkpoint-attempt17.json"
     },
     {
       "name": "@madsoftwaredev/opencode-direnv",
@@ -175,13 +177,20 @@
     "forkRevision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
     "verification": "specs/evidence/rust-epic1-v232-reference/base-verification.json",
     "runtimeStatus": {
-      "@cortexkit/aft-opencode": "pending",
-      "@cortexkit/opencode-magic-context": "pending",
+      "@cortexkit/aft-opencode": "verified-fork-source-local-status-rpc",
+      "@cortexkit/opencode-magic-context": "verified-fork-source-local-command-registration",
       "@madsoftwaredev/opencode-direnv": "verified-fork-source-local-shell"
     },
-    "notes": "Direnv 0.1.2 проверен на исходном CLI форка 2.3.2 с локальным каталогом пакета. Проверка опубликованного CLI относится к предыдущему эталону 2.3.1.",
+    "notes": "На Linux ARM64 все три локальных пакета загружены на исходном CLI форка 2.3.2. Для AFT проверен RPC статуса, для Magic Context регистрация команды, для Direnv эффект shell. Опубликованный CLI 2.3.1 имеет отдельный результат.",
     "direnvLatestAttempt": "specs/evidence/rust-epic1-v232-reference/direnv-fork-partial-checkpoint-attempt13.json",
-    "magicContextLatestAttempt": "specs/evidence/rust-epic1-v232-reference/magic-context-setup-failure-attempt14.json"
+    "magicContextLatestAttempt": "specs/evidence/rust-epic1-v232-reference/magic-context-checkpoint-attempt15.json",
+    "aftLatestAttempt": "specs/evidence/rust-epic1-v232-reference/aft-checkpoint-attempt16.json",
+    "publishedRuntimeEvidence": "specs/evidence/rust-epic1-v232-reference/published-corpus-attempt17.json",
+    "publishedRuntimeStatus": {
+      "@cortexkit/aft-opencode": "verified-upstream-local-status-rpc",
+      "@cortexkit/opencode-magic-context": "verified-upstream-local-command-registration",
+      "@madsoftwaredev/opencode-direnv": "verified-upstream-local-shell"
+    }
   },
   "previousV2References": [
     {

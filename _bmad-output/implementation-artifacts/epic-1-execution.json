@@ -905,8 +905,8 @@
       "id": "1-078",
       "legacy_task_id": "M0.54.r02",
       "title": "Per legacy hook/option/tool fixture behavior.",
-      "status": "in_progress",
-      "qualification": null,
+      "status": "accepted",
+      "qualification": "specs/rust-m0r2-legacy-plugin-behavior-qualification.json",
       "legacy_runtime_status": {
         "checkpoint": {
           "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/partial-checkpoint-attempt2.json",
@@ -1118,8 +1118,8 @@
       "id": "1-106",
       "legacy_task_id": "M0.54.r04",
       "title": "Errors, order, dispose and corpus reconciliation.",
-      "status": "pending",
-      "qualification": null
+      "status": "accepted",
+      "qualification": "specs/rust-m0r4-legacy-reconciliation-qualification.json"
     },
     {
       "id": "1-107",
@@ -1598,18 +1598,18 @@
       "qualification": null
     }
   ],
-  "completed": 149,
+  "completed": 151,
   "total": 174,
   "current_story": null,
   "constraints": "14 attempts per inherited logical task by default; explicit user-approved task overrides preserve history; dependencies and required evidence remain binding.",
-  "updated_at": "2026-11-23T09:12:54.319464+00:00",
+  "updated_at": "2026-11-25T15:08:42.643114+00:00",
   "decision_authority": {
     "date": "2026-11-17",
     "user_instruction": "Что нужно то и делай",
     "application": "Choose and document necessary routine implementation/qualification decisions autonomously; derive supported scopes and reproducible gates from authoritative evidence; report genuinely unavailable proof without inventing observation."
   },
   "next_atomic": null,
-  "next_atomic_reason": "Exact OpenCode 2.3.2 Linux ARM64 fork now has reviewed observations for plugin session operations, failed replacement and instruction errors. M0.53.r02 and legacy M0.54.r02 are exhausted at 14/14. Per-method coverage and unchanged AFT/Magic Context runtime remain open.",
+  "next_atomic_reason": "Legacy fixture behavior and reconciliation are accepted. Remaining roots are the three V2 per-method rows. Both the published and fork 2.3.2 hosts passed the three scoped user-plugin examples; additional per-method contracts, observations or justified applicability dispositions remain.",
   "current_atomic": null,
   "r02_closeout": {
     "status": "accepted",
@@ -1628,21 +1628,23 @@
       "M0.38.r03"
     ]
   },
-  "current_phase": "blocked",
+  "current_phase": "in_progress",
   "current_attempt": null,
   "blockers": [
     {
       "story": "1-037",
       "task": "M0.53.r02",
       "reason": "unchanged_plugin_success_coverage",
-      "detail": "Twenty-one exact scoped successes of 2069 callable facades were observed on 2.0.16. Unchanged Direnv 0.1.2 local package-directory shell effect was reproduced on the published 2.3.1 ARM64 binary and independently on the exact 2.3.2 fork source CLI. Published 2.3.2, npm resolution, AFT, Magic Context, and remaining per-method runtime coverage are open. Budget exhausted at 14/14 after the Magic Context dependency setup failed before plugin start.",
+      "detail": "The frozen inventory retains 21 scoped successes of 2069 callable facades. All three selected unchanged packages now have individual 2.3.2 fork observations: Direnv shell effect, Magic Context command registration and AFT status RPC. Full method/fixture coverage remains open.",
       "evidence": "specs/evidence/rust-m0r2-plugin-success/session-credential/partial-checkpoint-attempt6.json",
       "additionalDependentStories": 20,
       "corpusSelection": "specs/rust-epic1-unchanged-plugin-corpus.json",
       "lastFailure": "specs/evidence/rust-epic1-v231-reference/direnv-failure-attempt8.json",
       "v231PartialEvidence": "specs/evidence/rust-epic1-v231-reference/direnv-partial-checkpoint-attempt9.json",
       "v232PartialEvidence": "specs/evidence/rust-epic1-v232-reference/direnv-fork-partial-checkpoint-attempt13.json",
-      "v232MagicContextSetupFailure": "specs/evidence/rust-epic1-v232-reference/magic-context-setup-failure-attempt14.json"
+      "v232MagicContextSetupFailure": "specs/evidence/rust-epic1-v232-reference/magic-context-setup-failure-attempt14.json",
+      "v232MagicContextEvidence": "specs/evidence/rust-epic1-v232-reference/magic-context-checkpoint-attempt15.json",
+      "v232AftEvidence": "specs/evidence/rust-epic1-v232-reference/aft-checkpoint-attempt16.json"
     },
     {
       "story": "1-038",
@@ -1652,7 +1654,8 @@
       "evidence": "specs/evidence/rust-m0r3-plugin-rejections/effect-rollback/partial-checkpoint-attempt5.json",
       "additionalDependentStories": 20,
       "corpusSelection": "specs/rust-epic1-unchanged-plugin-corpus.json",
-      "v232PartialEvidence": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/partial-checkpoint-attempt8.json"
+      "v232PartialEvidence": "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/partial-checkpoint-attempt8.json",
+      "coverageReconciliation": "specs/evidence/rust-m0r3-plugin-rejections/coverage-reconciliation/overview.json"
     },
     {
       "story": "1-039",
@@ -1662,17 +1665,8 @@
       "evidence": "specs/evidence/rust-m0r4-plugin-effects/failure-cleanup/partial-checkpoint-attempt4.json",
       "additionalDependentStories": 20,
       "corpusSelection": "specs/rust-epic1-unchanged-plugin-corpus.json",
-      "v232PartialEvidence": "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/partial-checkpoint-attempt6.json"
-    },
-    {
-      "story": "1-078",
-      "task": "M0.54.r02",
-      "reason": "legacy_runtime_fixture_coverage",
-      "detail": "Reviewed partial lifecycle, direct hooks, local loader order and LF-AUTH registration override. Attempt 14 reached the real historical Linux ARM64 CLI listener, then timed out on the first PTY create request before a response. No natural shell.env observation. Budget exhausted at 14/14; runtime qualification of the selected unchanged plugins and remaining behavior coverage are open.",
-      "evidence": "specs/evidence/rust-m0r2-legacy-plugin-behavior/auth-registration-partial-checkpoint-attempt12.json",
-      "additionalDependentStories": 8,
-      "lastFailure": "specs/evidence/rust-m0r2-legacy-plugin-behavior/shell-env-cli-failure-attempt14.json",
-      "corpusSelection": "specs/rust-epic1-unchanged-plugin-corpus.json"
+      "v232PartialEvidence": "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/partial-checkpoint-attempt6.json",
+      "coverageReconciliation": "specs/evidence/rust-m0r3-plugin-rejections/coverage-reconciliation/overview.json"
     }
   ],
   "platform_rollout": {
@@ -1742,14 +1736,13 @@
     "availability_qualification": "specs/rust-m0r4-platform-availability-qualification.json"
   },
   "linux_arm64_checkpoint": {
-    "accepted": 149,
+    "accepted": 151,
     "total": 174,
-    "open": 25,
+    "open": 23,
     "rootStories": [
       "1-037",
       "1-038",
-      "1-039",
-      "1-078"
+      "1-039"
     ],
     "dependentStories": [
       {
@@ -1852,13 +1845,6 @@
         ]
       },
       {
-        "story": "1-106",
-        "task": "M0.54.r04",
-        "rootStories": [
-          "1-078"
-        ]
-      },
-      {
         "story": "1-107",
         "task": "M0.56.r04",
         "rootStories": [
@@ -1882,8 +1868,7 @@
         "rootStories": [
           "1-037",
           "1-038",
-          "1-039",
-          "1-078"
+          "1-039"
         ]
       },
       {
@@ -1892,8 +1877,7 @@
         "rootStories": [
           "1-037",
           "1-038",
-          "1-039",
-          "1-078"
+          "1-039"
         ]
       },
       {
@@ -1902,8 +1886,7 @@
         "rootStories": [
           "1-037",
           "1-038",
-          "1-039",
-          "1-078"
+          "1-039"
         ]
       },
       {
@@ -1912,8 +1895,7 @@
         "rootStories": [
           "1-037",
           "1-038",
-          "1-039",
-          "1-078"
+          "1-039"
         ]
       },
       {
@@ -1922,8 +1904,7 @@
         "rootStories": [
           "1-037",
           "1-038",
-          "1-039",
-          "1-078"
+          "1-039"
         ]
       },
       {
@@ -1932,8 +1913,7 @@
         "rootStories": [
           "1-037",
           "1-038",
-          "1-039",
-          "1-078"
+          "1-039"
         ]
       },
       {
@@ -1942,8 +1922,7 @@
         "rootStories": [
           "1-037",
           "1-038",
-          "1-039",
-          "1-078"
+          "1-039"
         ]
       }
     ],

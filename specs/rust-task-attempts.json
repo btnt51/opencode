@@ -8650,10 +8650,10 @@
     },
     "M0.53.r02": {
       "budget_id": "M0.53.r02",
-      "limit": 14,
-      "attempts_used": 14,
+      "limit": 28,
+      "attempts_used": 17,
       "active_attempt": null,
-      "state": "exhausted",
+      "state": "in_progress",
       "accepted": false,
       "history_basis": "No exact authored or normalized M0.53.r02. M0.53.r01 accepted14. Runtime CLI plugin-management applies only at its previously accepted scope.",
       "attempts": [
@@ -8806,6 +8806,39 @@
             "specs/evidence/rust-epic1-v232-reference/magic-context-setup-failure-attempt14.json"
           ],
           "outcome": "Owned npm setup refused identical /dev/null paths for global and user configuration. Dependency resolution, plugin load and runtime were not reached. First setup failure closes attempt 14."
+        },
+        {
+          "number": 15,
+          "status": "completed_stage",
+          "started_at": "2026-11-25T14:29:26.622088+00:00",
+          "scope": "Correct npm config paths and verify unchanged Magic Context activation and command registration on exact 2.3.2 fork on Linux ARM64.",
+          "ended_at": "2026-11-25T14:35:46.469154+00:00",
+          "evidence": [
+            "specs/evidence/rust-epic1-v232-reference/magic-context-checkpoint-attempt15.json"
+          ],
+          "outcome": "Magic Context 0.49.68 active on the exact 2.3.2 fork. Public command inventory contains ctx-status. Owned server and profile cleaned up."
+        },
+        {
+          "number": 16,
+          "status": "completed_stage",
+          "started_at": "2026-11-25T14:35:46.469154+00:00",
+          "scope": "Load exact unchanged AFT 0.66.0 and matching native ARM64 package in the pinned fork, verify activation and public aft.getStatus RPC on owned project.",
+          "ended_at": "2026-11-25T14:42:09.542638+00:00",
+          "outcome": "Published AFT 0.66.0 active on the 2.3.2 fork; aft.getStatus returned success and not_initialized. Indexing was not exercised.",
+          "evidence": [
+            "specs/evidence/rust-epic1-v232-reference/aft-checkpoint-attempt16.json"
+          ]
+        },
+        {
+          "number": 17,
+          "status": "completed_stage",
+          "started_at": "2026-11-25T14:42:36.949282+00:00",
+          "scope": "Compare all three previously qualified local-package scenarios on published upstream OpenCode 2.3.2 Linux ARM64. Verify the official release asset digest, use the same unchanged tests and record per-host results separately.",
+          "ended_at": "2026-11-25T14:53:03.667051+00:00",
+          "outcome": "All three exact packages verified on the released Linux ARM64 binary v2.3.2, scoped to shell effect, command registration and status RPC.",
+          "evidence": [
+            "specs/evidence/rust-epic1-v232-reference/published-corpus-attempt17.json"
+          ]
         }
       ],
       "local_checkpoint": "specs/evidence/rust-m0r2-plugin-success/sdk-echo-checkpoint.json",
@@ -8813,7 +8846,17 @@
       "remaining_callable_facades": 2065,
       "partial_checkpoint": "specs/evidence/rust-m0r2-plugin-success/tool-registration-partial-checkpoint-attempt5.json",
       "v232_direnv_partial_checkpoint": "specs/evidence/rust-epic1-v232-reference/direnv-fork-partial-checkpoint-attempt13.json",
-      "exhaustion_cause": "Attempt 14 stopped at npm configuration before Magic Context installation. Direnv fork source shell remains reviewed partial evidence."
+      "exhaustion_cause": "Attempt 14 stopped at npm configuration before Magic Context installation. Direnv fork source shell remains reviewed partial evidence.",
+      "budget_changes": [
+        {
+          "at": "2026-11-25T14:29:26.622088+00:00",
+          "old_limit": 14,
+          "new_limit": 28,
+          "attempts_used_unchanged": 14,
+          "authority": "Explicit user reply: Поднять до 28 для обеих (1-037 and 1-078)",
+          "budget_id_unchanged": "M0.53.r02"
+        }
+      ]
     },
     "M0.49.r04": {
       "budget_id": "M0.49.r04",
@@ -10545,11 +10588,11 @@
     },
     "M0.54.r02": {
       "budget_id": "M0.54.r02",
-      "limit": 14,
-      "attempts_used": 14,
+      "limit": 28,
+      "attempts_used": 21,
       "active_attempt": null,
-      "state": "exhausted",
-      "accepted": false,
+      "state": "accepted",
+      "accepted": true,
       "history_basis": "Reconciled accepted declaration-only prior dev e51fc3232... and no previous exact hook/option/tool observation. Stock frozen setup rejected stale undici-real lock; separate diagnostic copy restores the pinned manifest resolution with every other lock entry unchanged.",
       "attempts": [
         {
@@ -10702,10 +10745,94 @@
             "specs/evidence/rust-m0r2-legacy-plugin-behavior/shell-env-cli-failure-attempt14.json"
           ],
           "outcome": "Legacy runner parsed the pinned CLI loopback address, but the first PTY create request timed out before response headers. No shell.env assertion. SIGTERM reap, TCP refusal, mount and root cleanup observed."
+        },
+        {
+          "number": 15,
+          "status": "completed_stage",
+          "started_at": "2026-11-25T14:32:06.685676+00:00",
+          "scope": "Historical source waits for npm installation before loading even a file plugin. Run archived unchanged CLI/PTY marker test with npm offline, 70s request cap, private devpts and loopback; verify actual hook marker and cleanup.",
+          "ended_at": "2026-11-25T14:37:11.203857+00:00",
+          "evidence": [
+            "specs/evidence/rust-m0r2-legacy-plugin-behavior/shell-env-checkpoint-attempt15.json"
+          ],
+          "outcome": "The historical shell.env fixture produced the exact marker in a real local PTY, exited zero, cleaned up its PTY, disposed its host and removed the owned profile."
+        },
+        {
+          "number": 16,
+          "status": "unsuccessful",
+          "started_at": "2026-11-25T14:39:34.667605+00:00",
+          "scope": "Historical CLI command discovery from unchanged published AFT and Magic Context, owned profile with offline npm and synthetic account. Verify exact command names from legacy HTTP surface.",
+          "ended_at": "2026-11-25T14:45:09.982925+00:00",
+          "evidence": [
+            "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt16/result.json",
+            "specs/evidence/rust-m0r2-legacy-plugin-behavior/runtime-attempt16/dispatch.json"
+          ],
+          "outcome": "Both commands appeared. The runner was dispatched before its final edit, so its digest differs from the delivered script. Rerun the final script for a reproducible receipt."
+        },
+        {
+          "number": 17,
+          "status": "completed_stage",
+          "started_at": "2026-11-25T14:45:09.982925+00:00",
+          "scope": "Re-run final immutable legacy corpus test and bind exact runner digest, full process-group cleanup, scoped command discovery for AFT and Magic Context.",
+          "ended_at": "2026-11-25T14:47:36.998618+00:00",
+          "evidence": [
+            "specs/evidence/rust-m0r2-legacy-plugin-behavior/unchanged-corpus-checkpoint-attempt17.json"
+          ],
+          "outcome": "Unchanged AFT and Magic Context registered aft-status and ctx-status through the historical command list in one owned project."
+        },
+        {
+          "number": 18,
+          "status": "completed_stage",
+          "started_at": "2026-11-25T14:47:36.998618+00:00",
+          "scope": "Join all 35 accepted legacy coverage catalog leaves with exact prior observed assertions and source-only contracts. Isolate the remaining open behaviors.",
+          "ended_at": "2026-11-25T14:53:03.667051+00:00",
+          "outcome": "All 35 legacy leaf IDs mapped. Twenty-nine with selected actual observations and six with no scoped execution in the retained packets. Independent review verified references.",
+          "evidence": [
+            "specs/evidence/rust-m0r2-legacy-plugin-behavior/coverage-reconciliation/legacy-disposition.json"
+          ]
+        },
+        {
+          "number": 19,
+          "status": "unsuccessful",
+          "started_at": "2026-11-25T14:53:03.667051+00:00",
+          "scope": "Run three pinned historical loaded-plugin fixture cases for the remaining six catalog leaf behaviors with ordered callback success, synthetic errors, recovery, and owned-profile cleanup.",
+          "ended_at": "2026-11-25T14:56:07.922435+00:00",
+          "outcome": "Preflight found incorrect public hook key small_model and provider callback shape in the draft test. No Original run."
+        },
+        {
+          "number": 20,
+          "status": "unsuccessful",
+          "started_at": "2026-11-25T14:56:07.922435+00:00",
+          "scope": "Correct the six-leaf fixture to actual contracted hook and provider shapes before executing the pinned test.",
+          "ended_at": "2026-11-25T15:00:30.982325+00:00",
+          "outcome": "Public-contract check found small_model passed ProviderContext instead of {provider: ProviderV2}. Analyst rechecked pinned declaration and clarified exact controlled rejection discrimination. No runtime dispatch."
+        },
+        {
+          "number": 21,
+          "status": "accepted",
+          "started_at": "2026-11-25T15:00:30.982325+00:00",
+          "scope": "Apply reviewed LS02/03 contract clarification then execute and validate remaining-six fixture.",
+          "ended_at": "2026-11-25T15:04:02.006909+00:00",
+          "evidence": [
+            "specs/rust-m0r2-legacy-plugin-behavior-qualification.json"
+          ],
+          "outcome": "All 35 historical hook, option, tool and entry leaves have attributable fixture-level observations on the pinned historical-lock runtime. The two applicable unchanged user packages registered their own commands."
         }
       ],
       "partial_checkpoint": "specs/evidence/rust-m0r2-legacy-plugin-behavior/loader-order-partial-checkpoint-attempt11.json",
-      "last_failure": "specs/evidence/rust-m0r2-legacy-plugin-behavior/shell-env-marker-failure-attempt10.json"
+      "last_failure": "specs/evidence/rust-m0r2-legacy-plugin-behavior/shell-env-marker-failure-attempt10.json",
+      "budget_changes": [
+        {
+          "at": "2026-11-25T14:29:26.622088+00:00",
+          "old_limit": 14,
+          "new_limit": 28,
+          "attempts_used_unchanged": 14,
+          "authority": "Explicit user reply: Поднять до 28 для обеих (1-037 and 1-078)",
+          "budget_id_unchanged": "M0.54.r02"
+        }
+      ],
+      "accepted_attempt": 21,
+      "qualification": "specs/rust-m0r2-legacy-plugin-behavior-qualification.json"
     },
     "M0.43.r03": {
       "budget_id": "M0.43.r03",
@@ -11193,7 +11320,7 @@
     "M0.53.r04": {
       "budget_id": "M0.53.r04",
       "limit": 14,
-      "attempts_used": 6,
+      "attempts_used": 8,
       "active_attempt": null,
       "state": "in_progress",
       "accepted": false,
@@ -11262,6 +11389,25 @@
             "specs/evidence/rust-m0r4-plugin-effects/session-operations-v232/partial-checkpoint-attempt6.json"
           ],
           "outcome": "Eight unchanged tests passed on exact 2.3.2 fork and independent review cleared the observed scope: session subtree removal, queue/steer compaction admission, pagination and plugin creation. All four loopback profiles removed. Whole story remains open."
+        },
+        {
+          "number": 7,
+          "status": "unsuccessful",
+          "started_at": "2026-11-25T14:28:24.858477+00:00",
+          "scope": "Reconcile all frozen public plugin IDs with archived scoped evidence, keeping 2.3.2 and alias observations separate. Inventory of remaining method-level claims; no new Original execution.",
+          "ended_at": "2026-11-25T14:37:11.203857+00:00",
+          "outcome": "Review requested exact assertion/runtime pointers for two command transform observations in the shared matrix."
+        },
+        {
+          "number": 8,
+          "status": "completed_stage",
+          "started_at": "2026-11-25T14:37:11.203857+00:00",
+          "scope": "Correct shared offline reconciliation assertion provenance and verify artifact integrity.",
+          "ended_at": "2026-11-25T14:39:34.667605+00:00",
+          "outcome": "All 5151 frozen inventory IDs reconciled. Independent review cleared references and corpus snapshot. Conservative unresolved cells remain; whole story open.",
+          "evidence": [
+            "specs/evidence/rust-m0r3-plugin-rejections/coverage-reconciliation/overview.json"
+          ]
         }
       ],
       "partial_checkpoint": "specs/evidence/rust-m0r4-plugin-effects/tool-callbacks/partial-checkpoint-attempt3.json",
@@ -11309,7 +11455,7 @@
     "M0.53.r03": {
       "budget_id": "M0.53.r03",
       "limit": 14,
-      "attempts_used": 8,
+      "attempts_used": 10,
       "active_attempt": null,
       "state": "in_progress",
       "accepted": false,
@@ -11400,6 +11546,25 @@
             "specs/evidence/rust-m0r3-plugin-rejections/replacement-instructions-v232/partial-checkpoint-attempt8.json"
           ],
           "outcome": "Four unchanged 2.3.2 cases passed and independent review cleared the observed scope. Failed replacement retains the expected failure and does not restore its command. Effect and Promise instruction preparation and rejection matched the fixtures. Three loopback profiles removed. Whole story remains open."
+        },
+        {
+          "number": 9,
+          "status": "unsuccessful",
+          "started_at": "2026-11-25T14:28:24.858477+00:00",
+          "scope": "Reconcile all frozen public plugin IDs with archived scoped evidence, keeping 2.3.2 and alias observations separate. Inventory of remaining method-level claims; no new Original execution.",
+          "ended_at": "2026-11-25T14:37:11.203857+00:00",
+          "outcome": "Review requested exact assertion/runtime pointers for two command transform observations in the shared matrix."
+        },
+        {
+          "number": 10,
+          "status": "completed_stage",
+          "started_at": "2026-11-25T14:37:11.203857+00:00",
+          "scope": "Correct shared offline reconciliation assertion provenance and verify artifact integrity.",
+          "ended_at": "2026-11-25T14:39:34.667605+00:00",
+          "outcome": "All 5151 frozen inventory IDs reconciled. Independent review cleared references and corpus snapshot. Conservative unresolved cells remain; whole story open.",
+          "evidence": [
+            "specs/evidence/rust-m0r3-plugin-rejections/coverage-reconciliation/overview.json"
+          ]
         }
       ],
       "partial_checkpoint": "specs/evidence/rust-m0r3-plugin-rejections/tool-interruption-partial-checkpoint-attempt3.json",
@@ -12431,7 +12596,31 @@
           "evidence": "specs/rust-m0r4-notification-cleanup-qualification.json"
         }
       ]
+    },
+    "M0.54.r04": {
+      "budget_id": "M0.54.r04",
+      "limit": 14,
+      "attempts_used": 1,
+      "active_attempt": null,
+      "state": "accepted",
+      "accepted": true,
+      "history_basis": "No prior ledger entry or matching reconciliation qualification or artifact commit. The story was pending until accepted M0.54.r02 and r03.",
+      "attempts": [
+        {
+          "number": 1,
+          "status": "accepted",
+          "started_at": "2026-11-25T15:04:29.582439+00:00",
+          "scope": "Offline 35-leaf legacy error/order/disposal and unchanged corpus reconciliation against both accepted prerequisites.",
+          "ended_at": "2026-11-25T15:08:42.643114+00:00",
+          "evidence": [
+            "specs/rust-m0r4-legacy-reconciliation-qualification.json"
+          ],
+          "outcome": "Reconciled the 35 distinct historical legacy fixture IDs and all 105 error, ordering and disposal dispositions against their exact observed, source-derived or not-applicable evidence. Both required legacy packages and all four previously accepted flow lanes are linked."
+        }
+      ],
+      "accepted_attempt": 1,
+      "qualification": "specs/rust-m0r4-legacy-reconciliation-qualification.json"
     }
   },
-  "updated_at": "2026-11-25T09:45:34.371163+00:00"
+  "updated_at": "2026-11-25T15:08:42.643114+00:00"
 }

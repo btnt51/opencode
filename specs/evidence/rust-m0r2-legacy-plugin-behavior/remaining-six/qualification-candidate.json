@@ -1,0 +1,124 @@
+{
+  "task": "M0.54.r02",
+  "story": "1-078",
+  "status": "candidate",
+  "attempt": 21,
+  "baseline": "e51fc3232e41bfaa73e7d324f0d40112337b04a0",
+  "profile": "legacy-lock-authoritative-undici726",
+  "inventory": "specs/evidence/rust-m0r3-legacy-plugin/catalog.json#",
+  "previous29": {
+    "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/coverage-reconciliation/legacy-disposition.json",
+    "bytes": 161528,
+    "sha256": "464f2c70e02a20484ae7120428b38726120371d6077bc458d57251084526bd77"
+  },
+  "source": {
+    "path": "rust/e2e/tests/legacy-plugin-behavior/remaining-six/callbacks.test.ts",
+    "bytes": 13419,
+    "sha256": "1d82960c31eed3fc1e374e205010db027c95c2d623f3826e7fec60760baa817f"
+  },
+  "stage": {
+    "path": "rust/e2e/tests/legacy-plugin-behavior/remaining-six/stage.py",
+    "bytes": 888,
+    "sha256": "1826923458a1c6e318fcfe8c1ff14e8c4f14c93ae916dc860d2166e7e7f532a0"
+  },
+  "launcher": {
+    "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/remaining-six/launch.py",
+    "bytes": 8316,
+    "sha256": "7717de88f47e1a48ad8dd24b3eb7e9f9723651bfeffaa8569c289badf30e6b90"
+  },
+  "binding": {
+    "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/remaining-six/binding-attempt21.json",
+    "bytes": 19689,
+    "sha256": "d4908109e7faa101c3406d9e137cb43d79c150038a618ca5be327c9bfaaebf97"
+  },
+  "receipts": [
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/remaining-six/runtime-attempt21/child.json",
+      "bytes": 237,
+      "sha256": "da2c63072115fdf3d1cc9fd1624c1d5bf4d4b676945eb39d2f3cb84c157fadfb"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/remaining-six/runtime-attempt21/dispatch.json",
+      "bytes": 825,
+      "sha256": "2a32f506b46069a7bbc92301f60f8a1e785c670b67d41097b5fc0c13101f7f82"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/remaining-six/runtime-attempt21/launch-exit.json",
+      "bytes": 324,
+      "sha256": "52c73bd87b46563057fbbf771e243b736f54d177149b8aa8fa88533a2080d427"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/remaining-six/runtime-attempt21/launch-intent.json",
+      "bytes": 1092,
+      "sha256": "54cb29fa985178587eacabeda8149319d06ff8ecb7cfb1303f7b732f5d1341ed"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/remaining-six/runtime-attempt21/namespace-route-raw.json",
+      "bytes": 2791,
+      "sha256": "37fffeee9970c463a0a5d3a32692c67c59ee285b44a3e991636bd66da5e5e569"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/remaining-six/runtime-attempt21/namespace.json",
+      "bytes": 2854,
+      "sha256": "1e8c3608a464932af8d97aaae11a3db21805eef36a6cb40ba92c6927b25bb145"
+    },
+    {
+      "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/remaining-six/runtime-attempt21/result.json",
+      "bytes": 21491,
+      "sha256": "cff68ec9b03e0a2d417b57ca3eac153a7de6b98e0dcdecb28a6d035c7bafc54f"
+    }
+  ],
+  "additionalLeafWitnesses": [
+    {
+      "id": "legacy-plugin:hook:provider",
+      "resultPointer": "/summary/caseResults/1",
+      "case": "legacy plugin callbacks > calls models on an actually loaded legacy provider hook",
+      "observed": "Loaded provider models callback, no auth, exact return identity, controlled rejection and recovery."
+    },
+    {
+      "id": "legacy-plugin:hook:permission.ask",
+      "resultPointer": "/summary/caseResults/0",
+      "case": "legacy plugin callbacks > dispatches remaining legacy hooks with ordered mutations and fail-fast errors",
+      "observed": "Ordered A/B permission status mutation and failure skipping B, then recovery. Dispatcher-level fixture."
+    },
+    {
+      "id": "legacy-plugin:hook:experimental.provider.small_model",
+      "resultPointer": "/summary/caseResults/0",
+      "case": "legacy plugin callbacks > dispatches remaining legacy hooks with ordered mutations and fail-fast errors",
+      "observed": "Both callbacks receive the same synthetic provider, leave optional model absent, and propagate a controlled failure before recovery."
+    },
+    {
+      "id": "legacy-plugin:hook:experimental.compaction.autocontinue",
+      "resultPointer": "/summary/caseResults/0",
+      "case": "legacy plugin callbacks > dispatches remaining legacy hooks with ordered mutations and fail-fast errors",
+      "observed": "Ordered enabled flag mutations through two awaited callbacks, controlled failure and recovery."
+    },
+    {
+      "id": "legacy-plugin:entry:WorkspaceAdapter.remove",
+      "resultPointer": "/summary/caseResults/2",
+      "case": "legacy plugin callbacks > dispatches registered legacy workspace target and remove callbacks",
+      "observed": "Registered adapter received the supplied owned workspace info and wrote a matching marker, returned undefined and recovered from a controlled failure."
+    },
+    {
+      "id": "legacy-plugin:entry:WorkspaceAdapter.target",
+      "resultPointer": "/summary/caseResults/2",
+      "case": "legacy plugin callbacks > dispatches registered legacy workspace target and remove callbacks",
+      "observed": "Registered adapter returned the exact local target, propagated a controlled error and recovered."
+    }
+  ],
+  "observedFixtureLeaves": 35,
+  "totalLeaves": 35,
+  "unchangedCorpus": {
+    "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/unchanged-corpus-checkpoint-attempt17.json",
+    "bytes": 2235,
+    "sha256": "25d3c33c21592b7bed572f4209ebc1ace9b487492741e633a6a166797f0c59c3"
+  },
+  "historicalShellEnv": {
+    "path": "specs/evidence/rust-m0r2-legacy-plugin-behavior/shell-env-checkpoint-attempt15.json",
+    "bytes": 2240,
+    "sha256": "b6945d27abf5fc8af082a49f562a617561c13b8c7f52f2623b710d4c3bf60056"
+  },
+  "scope": "Per legacy hook/option/tool fixture behavior. New witnesses are loaded-plugin and registered-adapter operations. Natural integrations, error variants, and manifest-only dependency profile retain their previously recorded boundaries. Errors/order/disposal and corpus reconciliation are separately assigned to M0.54.r04.",
+  "wholeStoryAccepted": false,
+  "epicComplete": false
+}
