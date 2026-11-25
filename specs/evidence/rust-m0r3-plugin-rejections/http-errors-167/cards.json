@@ -1,0 +1,5605 @@
+{
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "boundaries": [
+    "SDK declarations supply names and input shape only; OpenAPI supplies all expected wire components.",
+    "Binary payload is a public Uint8Array argument represented by byte-array input; tester rehydrates it.",
+    "No network, server effects, actual fetch, alias duplicate or broad rejection credit."
+  ],
+  "bunVersion": "1.4.4",
+  "cases": [
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": null,
+      "inputType": null,
+      "operationId": "server.info",
+      "path": "/api/info",
+      "query": [],
+      "sdkPath": "server.info",
+      "signatureLine": 483,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": null,
+      "inputType": null,
+      "operationId": "server.pair",
+      "path": "/api/pair",
+      "query": [],
+      "sdkPath": "server.pair",
+      "signatureLine": 488,
+      "validatedComponents": [],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "code": "x"
+      },
+      "inputType": "ServerConnectInput",
+      "operationId": "server.connect",
+      "path": "/auth/connect/x",
+      "query": [],
+      "sdkPath": "server.connect",
+      "signatureLine": 493,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "code",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "LocationGetInput",
+      "operationId": "location.get",
+      "path": "/api/location",
+      "query": [],
+      "sdkPath": "location.get",
+      "signatureLine": 506,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": null,
+      "inputType": null,
+      "operationId": "location.reload",
+      "path": "/api/location/reload",
+      "query": [],
+      "sdkPath": "location.reload",
+      "signatureLine": 518,
+      "validatedComponents": [],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "AgentListInput",
+      "operationId": "agent.list",
+      "path": "/api/agent",
+      "query": [],
+      "sdkPath": "agent.list",
+      "signatureLine": 531,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "agentID": "x"
+      },
+      "inputType": "AgentGetInput",
+      "operationId": "agent.get",
+      "path": "/api/agent/x",
+      "query": [],
+      "sdkPath": "agent.get",
+      "signatureLine": 543,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "agentID",
+          "schema": {
+            "$ref": "#/components/schemas/Agent.ID"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "PluginListInput",
+      "operationId": "plugin.list",
+      "path": "/api/plugin",
+      "query": [],
+      "sdkPath": "plugin.list",
+      "signatureLine": 557,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "id": ""
+      },
+      "inputType": "PluginGuiInput",
+      "operationId": "plugin.gui",
+      "path": "/api/plugin/gui",
+      "query": [
+        [
+          "id",
+          ""
+        ]
+      ],
+      "sdkPath": "plugin.gui",
+      "signatureLine": 569,
+      "validatedComponents": [
+        {
+          "component": "query",
+          "name": "id",
+          "schema": {
+            "$ref": "#/components/schemas/Plugin.ID"
+          },
+          "value": ""
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {},
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {},
+      "inputType": "PluginCheckInput",
+      "operationId": "plugin.check",
+      "path": "/api/plugin/check",
+      "query": [],
+      "sdkPath": "plugin.check",
+      "signatureLine": 581,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "value": {}
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "targets": []
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "targets": []
+      },
+      "inputType": "PluginUpdateInput",
+      "operationId": "plugin.update",
+      "path": "/api/plugin/update",
+      "query": [],
+      "sdkPath": "plugin.update",
+      "signatureLine": 594,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "targets": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "targets"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "targets": []
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "SessionListInput",
+      "operationId": "session.list",
+      "path": "/api/session",
+      "query": [],
+      "sdkPath": "session.list",
+      "signatureLine": 609,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": {},
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {},
+      "inputType": "SessionCreateInput",
+      "operationId": "session.create",
+      "path": "/api/session",
+      "query": [],
+      "sdkPath": "session.create",
+      "signatureLine": 631,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "agent": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Agent.ID"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.ID"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "location": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Location.PublicRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "metadata": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.Metadata"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "model": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Model.Ref"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "parentID": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.ID"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Set parentID to create a subagent session at the parent's location; set agent to choose its agent (otherwise it uses the default) and start it with session.prompt. After each completed round, the child sends a `<subagent>` report to the parent's inbox and wakes the parent unless it has a staged revert."
+              },
+              "permissions": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Permission.Ruleset"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "title": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "value": {}
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": null,
+      "inputType": null,
+      "operationId": "session.active",
+      "path": "/api/session/active",
+      "query": [],
+      "sdkPath": "session.active",
+      "signatureLine": 652,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "SessionGetInput",
+      "operationId": "session.get",
+      "path": "/api/session/ses",
+      "query": [],
+      "sdkPath": "session.get",
+      "signatureLine": 663,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "SessionRemoveInput",
+      "operationId": "session.remove",
+      "path": "/api/session/ses",
+      "query": [],
+      "sdkPath": "session.remove",
+      "signatureLine": 674,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": {},
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "SessionForkInput",
+      "operationId": "session.fork",
+      "path": "/api/session/ses/fork",
+      "query": [],
+      "sdkPath": "session.fork",
+      "signatureLine": 685,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "before": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.Message.ID"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "value": {}
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "agent": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "agent": "",
+        "sessionID": "ses"
+      },
+      "inputType": "SessionSwitchAgentInput",
+      "operationId": "session.switchAgent",
+      "path": "/api/session/ses/agent",
+      "query": [],
+      "sdkPath": "session.switchAgent",
+      "signatureLine": 697,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "agent": {
+                "$ref": "#/components/schemas/Agent.ID"
+              }
+            },
+            "required": [
+              "agent"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "agent": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "model": {
+          "id": "",
+          "providerID": ""
+        }
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "model": {
+          "id": "",
+          "providerID": ""
+        },
+        "sessionID": "ses"
+      },
+      "inputType": "SessionSwitchModelInput",
+      "operationId": "session.switchModel",
+      "path": "/api/session/ses/model",
+      "query": [],
+      "sdkPath": "session.switchModel",
+      "signatureLine": 709,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "$ref": "#/components/schemas/Model.Ref"
+              }
+            },
+            "required": [
+              "model"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "model": {
+              "id": "",
+              "providerID": ""
+            }
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {},
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "SessionUpdateInput",
+      "operationId": "session.update",
+      "path": "/api/session/ses",
+      "query": [],
+      "sdkPath": "session.update",
+      "signatureLine": 721,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "archived": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Archive the session with true or restore it with false. Repeating the current state is a no-op."
+              },
+              "metadata": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.Metadata"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "permissions": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Permission.Ruleset"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "title": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "value": {}
+        }
+      ],
+      "verb": "PATCH"
+    },
+    {
+      "body": {
+        "directory": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "directory": "",
+        "sessionID": "ses"
+      },
+      "inputType": "SessionMoveInput",
+      "operationId": "session.move",
+      "path": "/api/session/ses/move",
+      "query": [],
+      "sdkPath": "session.move",
+      "signatureLine": 738,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "delivery": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.Inbox.Delivery"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "directory": {
+                "$ref": "#/components/schemas/AbsolutePath"
+              }
+            },
+            "required": [
+              "directory"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "directory": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "text": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "sessionID": "ses",
+        "text": ""
+      },
+      "inputType": "SessionPromptInput",
+      "operationId": "session.prompt",
+      "path": "/api/session/ses/prompt",
+      "query": [],
+      "sdkPath": "session.prompt",
+      "signatureLine": 750,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "agents": {
+                "items": {
+                  "$ref": "#/components/schemas/Prompt.AgentAttachment"
+                },
+                "type": "array"
+              },
+              "delivery": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.Inbox.Delivery"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "files": {
+                "items": {
+                  "$ref": "#/components/schemas/PromptInput.FileAttachment"
+                },
+                "type": "array"
+              },
+              "id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.Message.ID"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "metadata": {
+                "type": "object"
+              },
+              "resume": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "skills": {
+                "items": {
+                  "$ref": "#/components/schemas/PromptInput.SkillAttachment"
+                },
+                "type": "array"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "text": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "name": "",
+        "text": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "name": "",
+        "sessionID": "ses",
+        "text": ""
+      },
+      "inputType": "SessionCommandInput",
+      "operationId": "session.command",
+      "path": "/api/session/ses/command",
+      "query": [],
+      "sdkPath": "session.command",
+      "signatureLine": 771,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "agents": {
+                "items": {
+                  "$ref": "#/components/schemas/Prompt.AgentAttachment"
+                },
+                "type": "array"
+              },
+              "delivery": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.Inbox.Delivery"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "files": {
+                "items": {
+                  "$ref": "#/components/schemas/PromptInput.FileAttachment"
+                },
+                "type": "array"
+              },
+              "name": {
+                "type": "string"
+              },
+              "skills": {
+                "items": {
+                  "$ref": "#/components/schemas/PromptInput.SkillAttachment"
+                },
+                "type": "array"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "text"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "name": "",
+            "text": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "text": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "sessionID": "ses",
+        "text": ""
+      },
+      "inputType": "SessionSyntheticInput",
+      "operationId": "session.synthetic",
+      "path": "/api/session/ses/synthetic",
+      "query": [],
+      "sdkPath": "session.synthetic",
+      "signatureLine": 790,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "delivery": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.Inbox.Delivery"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.Message.ID"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "metadata": {
+                "type": "object"
+              },
+              "resume": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "text": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "command": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "command": "",
+        "sessionID": "ses"
+      },
+      "inputType": "SessionShellInput",
+      "operationId": "session.shell",
+      "path": "/api/session/ses/shell",
+      "query": [],
+      "sdkPath": "session.shell",
+      "signatureLine": 809,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.Message.ID"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "command"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "command": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {},
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "SessionCompactInput",
+      "operationId": "session.compact",
+      "path": "/api/session/ses/compact",
+      "query": [],
+      "sdkPath": "session.compact",
+      "signatureLine": 821,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "delivery": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.Inbox.Delivery"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Session.Message.ID"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "value": {}
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "messageID": "msg_"
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "messageID": "msg_",
+        "sessionID": "ses"
+      },
+      "inputType": "SessionRevertStageInput",
+      "operationId": "session.revert.stage",
+      "path": "/api/session/ses/revert/stage",
+      "query": [],
+      "sdkPath": "session.revert.stage",
+      "signatureLine": 834,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "files": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "messageID": {
+                "$ref": "#/components/schemas/Session.Message.ID"
+              }
+            },
+            "required": [
+              "messageID"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "messageID": "msg_"
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "SessionRevertClearInput",
+      "operationId": "session.revert.clear",
+      "path": "/api/session/ses/revert",
+      "query": [],
+      "sdkPath": "session.revert.clear",
+      "signatureLine": 846,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "SessionRevertCommitInput",
+      "operationId": "session.revert.commit",
+      "path": "/api/session/ses/revert/commit",
+      "query": [],
+      "sdkPath": "session.revert.commit",
+      "signatureLine": 857,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "SessionContextInput",
+      "operationId": "session.context",
+      "path": "/api/session/ses/context",
+      "query": [],
+      "sdkPath": "session.context",
+      "signatureLine": 869,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "SessionDiffInput",
+      "operationId": "session.diff",
+      "path": "/api/session/ses/diff",
+      "query": [],
+      "sdkPath": "session.diff",
+      "signatureLine": 880,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "SessionInboxListInput",
+      "operationId": "session.inbox.list",
+      "path": "/api/session/ses/inbox",
+      "query": [],
+      "sdkPath": "session.inbox.list",
+      "signatureLine": 893,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "inboxID": "msg_",
+        "sessionID": "ses"
+      },
+      "inputType": "SessionInboxCancelInput",
+      "operationId": "session.inbox.cancel",
+      "path": "/api/session/ses/inbox/msg_",
+      "query": [],
+      "sdkPath": "session.inbox.cancel",
+      "signatureLine": 904,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "path",
+          "name": "inboxID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.Message.ID"
+          },
+          "value": "msg_"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": {
+        "delivery": "steer"
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "delivery": "steer",
+        "inboxID": "msg_",
+        "sessionID": "ses"
+      },
+      "inputType": "SessionInboxUpdateInput",
+      "operationId": "session.inbox.update",
+      "path": "/api/session/ses/inbox/msg_",
+      "query": [],
+      "sdkPath": "session.inbox.update",
+      "signatureLine": 915,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "path",
+          "name": "inboxID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.Message.ID"
+          },
+          "value": "msg_"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "delivery": {
+                "$ref": "#/components/schemas/Session.Inbox.Delivery"
+              }
+            },
+            "required": [
+              "delivery"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "delivery": "steer"
+          }
+        }
+      ],
+      "verb": "PATCH"
+    },
+    {
+      "body": {
+        "prompt": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "prompt": "",
+        "sessionID": "ses"
+      },
+      "inputType": "SessionGenerateInput",
+      "operationId": "session.generate",
+      "path": "/api/session/ses/generate",
+      "query": [],
+      "sdkPath": "session.generate",
+      "signatureLine": 928,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "prompt": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "prompt"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "prompt": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "SessionInterruptInput",
+      "operationId": "session.interrupt",
+      "path": "/api/session/ses/interrupt",
+      "query": [],
+      "sdkPath": "session.interrupt",
+      "signatureLine": 940,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "SessionBackgroundInput",
+      "operationId": "session.background",
+      "path": "/api/session/ses/background",
+      "query": [],
+      "sdkPath": "session.background",
+      "signatureLine": 952,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "messageID": "msg_",
+        "sessionID": "ses"
+      },
+      "inputType": "SessionMessageGetInput",
+      "operationId": "session.message.get",
+      "path": "/api/session/ses/message/msg_",
+      "query": [],
+      "sdkPath": "session.message.get",
+      "signatureLine": 964,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "path",
+          "name": "messageID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.Message.ID"
+          },
+          "value": "msg_"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "x"
+      },
+      "inputType": "SessionFormListInput",
+      "operationId": "session.form.list",
+      "path": "/api/session/x/form",
+      "query": [],
+      "sdkPath": "session.form.list",
+      "signatureLine": 977,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "fields": [
+          {
+            "key": "",
+            "type": "string"
+          }
+        ],
+        "title": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "fields": [
+          {
+            "key": "",
+            "type": "string"
+          }
+        ],
+        "sessionID": "x",
+        "title": ""
+      },
+      "inputType": "SessionFormCreateInput",
+      "operationId": "session.form.create",
+      "path": "/api/session/x/form",
+      "query": [],
+      "sdkPath": "session.form.create",
+      "signatureLine": 988,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/Form.CreatePayload"
+          },
+          "value": {
+            "fields": [
+              {
+                "key": "",
+                "type": "string"
+              }
+            ],
+            "title": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "formID": "frm_",
+        "sessionID": "x"
+      },
+      "inputType": "SessionFormGetInput",
+      "operationId": "session.form.get",
+      "path": "/api/session/x/form/frm_",
+      "query": [],
+      "sdkPath": "session.form.get",
+      "signatureLine": 1000,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        },
+        {
+          "component": "path",
+          "name": "formID",
+          "schema": {
+            "$ref": "#/components/schemas/Form.ID"
+          },
+          "value": "frm_"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "answer": {}
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "answer": {},
+        "formID": "frm_",
+        "sessionID": "x"
+      },
+      "inputType": "SessionFormReplyInput",
+      "operationId": "session.form.reply",
+      "path": "/api/session/x/form/frm_/reply",
+      "query": [],
+      "sdkPath": "session.form.reply",
+      "signatureLine": 1011,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        },
+        {
+          "component": "path",
+          "name": "formID",
+          "schema": {
+            "$ref": "#/components/schemas/Form.ID"
+          },
+          "value": "frm_"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/Form.Reply"
+          },
+          "value": {
+            "answer": {}
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "formID": "frm_",
+        "sessionID": "x"
+      },
+      "inputType": "SessionFormCancelInput",
+      "operationId": "session.form.cancel",
+      "path": "/api/session/x/form/frm_",
+      "query": [],
+      "sdkPath": "session.form.cancel",
+      "signatureLine": 1023,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        },
+        {
+          "component": "path",
+          "name": "formID",
+          "schema": {
+            "$ref": "#/components/schemas/Form.ID"
+          },
+          "value": "frm_"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": {
+        "variables": {}
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "sessionID": "ses",
+        "variables": {}
+      },
+      "inputType": "SessionEnvironmentInput",
+      "operationId": "session.environment",
+      "path": "/api/session/ses/environment",
+      "query": [],
+      "sdkPath": "session.environment",
+      "signatureLine": 1036,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "variables": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "variables"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "variables": {}
+          }
+        }
+      ],
+      "verb": "PUT"
+    },
+    {
+      "body": {
+        "idle": 0
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "idle": 0,
+        "sessionID": "ses"
+      },
+      "inputType": "SessionViewInput",
+      "operationId": "session.view",
+      "path": "/api/session/ses/view",
+      "query": [],
+      "sdkPath": "session.view",
+      "signatureLine": 1048,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "idle": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "idle"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "idle": 0
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "ExperimentalSessionStatsInput",
+      "operationId": "experimental.session.stats",
+      "path": "/api/experimental/session/stats",
+      "query": [],
+      "sdkPath": "experimental.session.stats",
+      "signatureLine": 1063,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "info": {
+          "cost": 0,
+          "id": "ses",
+          "location": {
+            "directory": ""
+          },
+          "projectID": "",
+          "time": {
+            "created": 0,
+            "updated": 0
+          },
+          "tokens": {
+            "cache": {
+              "read": 0,
+              "write": 0
+            },
+            "input": 0,
+            "output": 0,
+            "reasoning": 0
+          }
+        },
+        "messages": []
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "info": {
+          "cost": 0,
+          "id": "ses",
+          "location": {
+            "directory": ""
+          },
+          "projectID": "",
+          "time": {
+            "created": 0,
+            "updated": 0
+          },
+          "tokens": {
+            "cache": {
+              "read": 0,
+              "write": 0
+            },
+            "input": 0,
+            "output": 0,
+            "reasoning": 0
+          }
+        },
+        "messages": []
+      },
+      "inputType": "ExperimentalSessionImportInput",
+      "operationId": "experimental.session.import",
+      "path": "/api/experimental/session/import",
+      "query": [],
+      "sdkPath": "experimental.session.import",
+      "signatureLine": 1081,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "info": {
+                "$ref": "#/components/schemas/Session.Info"
+              },
+              "location": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Location.PublicRef"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "messages": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "info",
+              "messages"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "info": {
+              "cost": 0,
+              "id": "ses",
+              "location": {
+                "directory": ""
+              },
+              "projectID": "",
+              "time": {
+                "created": 0,
+                "updated": 0
+              },
+              "tokens": {
+                "cache": {
+                  "read": 0,
+                  "write": 0
+                },
+                "input": 0,
+                "output": 0,
+                "reasoning": 0
+              }
+            },
+            "messages": []
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "ExperimentalSessionExportInput",
+      "operationId": "experimental.session.export",
+      "path": "/api/experimental/session/ses/export",
+      "query": [],
+      "sdkPath": "experimental.session.export",
+      "signatureLine": 1093,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "id": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "id": "",
+        "sessionID": "ses"
+      },
+      "inputType": "ExperimentalSessionSkillInput",
+      "operationId": "experimental.session.skill",
+      "path": "/api/experimental/session/ses/skill",
+      "query": [],
+      "sdkPath": "experimental.session.skill",
+      "signatureLine": 1105,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/Skill.ID"
+              },
+              "resume": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "id": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "ExperimentalSessionWaitInput",
+      "operationId": "experimental.session.wait",
+      "path": "/api/experimental/session/ses/wait",
+      "query": [],
+      "sdkPath": "experimental.session.wait",
+      "signatureLine": 1117,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "ExperimentalSessionInstructionsEntryListInput",
+      "operationId": "experimental.session.instructions.entry.list",
+      "path": "/api/experimental/session/ses/instructions/entries",
+      "query": [],
+      "sdkPath": "experimental.session.instructions.entry.list",
+      "signatureLine": 1130,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "value": null
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "key": "x",
+        "sessionID": "ses",
+        "value": null
+      },
+      "inputType": "ExperimentalSessionInstructionsEntryPutInput",
+      "operationId": "experimental.session.instructions.entry.put",
+      "path": "/api/experimental/session/ses/instructions/entries/x",
+      "query": [],
+      "sdkPath": "experimental.session.instructions.entry.put",
+      "signatureLine": 1141,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "path",
+          "name": "key",
+          "schema": {
+            "$ref": "#/components/schemas/InstructionEntry.Key"
+          },
+          "value": "x"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "value": {}
+            },
+            "required": [
+              "value"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "value": null
+          }
+        }
+      ],
+      "verb": "PUT"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "key": "x",
+        "sessionID": "ses"
+      },
+      "inputType": "ExperimentalSessionInstructionsEntryRemoveInput",
+      "operationId": "experimental.session.instructions.entry.remove",
+      "path": "/api/experimental/session/ses/instructions/entries/x",
+      "query": [],
+      "sdkPath": "experimental.session.instructions.entry.remove",
+      "signatureLine": 1153,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "path",
+          "name": "key",
+          "schema": {
+            "$ref": "#/components/schemas/InstructionEntry.Key"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": {
+        "prompt": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "prompt": ""
+      },
+      "inputType": "ExperimentalGenerateTextInput",
+      "operationId": "experimental.generate.text",
+      "path": "/api/experimental/generate/text",
+      "query": [],
+      "sdkPath": "experimental.generate.text",
+      "signatureLine": 1183,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Model.Ref"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "prompt": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "prompt"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "prompt": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "model": {
+          "id": "",
+          "providerID": ""
+        },
+        "prompt": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "model": {
+          "id": "",
+          "providerID": ""
+        },
+        "prompt": ""
+      },
+      "inputType": "ExperimentalGenerateImageInput",
+      "operationId": "experimental.generate.image",
+      "path": "/api/experimental/generate/image",
+      "query": [],
+      "sdkPath": "experimental.generate.image",
+      "signatureLine": 1195,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/Generate.ImageRequest"
+          },
+          "value": {
+            "model": {
+              "id": "",
+              "providerID": ""
+            },
+            "prompt": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "model": {
+          "id": "",
+          "providerID": ""
+        },
+        "prompt": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "model": {
+          "id": "",
+          "providerID": ""
+        },
+        "prompt": ""
+      },
+      "inputType": "ExperimentalGenerateVideoCreateInput",
+      "operationId": "experimental.generate.video.create",
+      "path": "/api/experimental/generate/video",
+      "query": [],
+      "sdkPath": "experimental.generate.video.create",
+      "signatureLine": 1215,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/Generate.VideoRequest"
+          },
+          "value": {
+            "model": {
+              "id": "",
+              "providerID": ""
+            },
+            "prompt": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "id": "video_00000000000000000000000000"
+      },
+      "inputType": "ExperimentalGenerateVideoGetInput",
+      "operationId": "experimental.generate.video.get",
+      "path": "/api/experimental/generate/video/video_00000000000000000000000000",
+      "query": [],
+      "sdkPath": "experimental.generate.video.get",
+      "signatureLine": 1237,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "id",
+          "schema": {
+            "$ref": "#/components/schemas/Generate.VideoID"
+          },
+          "value": "video_00000000000000000000000000"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "input": [],
+        "model": {
+          "id": "",
+          "providerID": ""
+        },
+        "questions": [
+          {
+            "instructions": "",
+            "name": "",
+            "type": "predicate"
+          }
+        ]
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "input": [],
+        "model": {
+          "id": "",
+          "providerID": ""
+        },
+        "questions": [
+          {
+            "instructions": "",
+            "name": "",
+            "type": "predicate"
+          }
+        ]
+      },
+      "inputType": "ExperimentalGenerateDecisionsInput",
+      "operationId": "experimental.generate.decisions",
+      "path": "/api/experimental/generate/decisions",
+      "query": [],
+      "sdkPath": "experimental.generate.decisions",
+      "signatureLine": 1249,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/Generate.DecisionRequest"
+          },
+          "value": {
+            "input": [],
+            "model": {
+              "id": "",
+              "providerID": ""
+            },
+            "questions": [
+              {
+                "instructions": "",
+                "name": "",
+                "type": "predicate"
+              }
+            ]
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": null,
+      "inputType": null,
+      "operationId": "experimental.voice.models",
+      "path": "/api/experimental/voice/models",
+      "query": [],
+      "sdkPath": "experimental.voice.models",
+      "signatureLine": 1263,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "model": "",
+        "transport": {
+          "sdp": "",
+          "type": "webrtc"
+        }
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "model": "",
+        "transport": {
+          "sdp": "",
+          "type": "webrtc"
+        }
+      },
+      "inputType": "ExperimentalVoiceSessionInput",
+      "operationId": "experimental.voice.session",
+      "path": "/api/experimental/voice/session",
+      "query": [],
+      "sdkPath": "experimental.voice.session",
+      "signatureLine": 1274,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "type": "string"
+              },
+              "session": {
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "transport": {
+                "$ref": "#/components/schemas/VoiceTransportInput"
+              }
+            },
+            "required": [
+              "model",
+              "transport"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "model": "",
+            "transport": {
+              "sdp": "",
+              "type": "webrtc"
+            }
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "url": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "url": ""
+      },
+      "inputType": "ExperimentalIntegrationWellknownAddInput",
+      "operationId": "experimental.integration.wellknown.add",
+      "path": "/api/experimental/integration/wellknown",
+      "query": [],
+      "sdkPath": "experimental.integration.wellknown.add",
+      "signatureLine": 1289,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "url": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "config": {
+          "command": [],
+          "type": "local"
+        }
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "config": {
+          "command": [],
+          "type": "local"
+        },
+        "server": "x"
+      },
+      "inputType": "ExperimentalMcpAddInput",
+      "operationId": "experimental.mcp.add",
+      "path": "/api/experimental/mcp/x",
+      "query": [],
+      "sdkPath": "experimental.mcp.add",
+      "signatureLine": 1305,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "server",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "config": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Mcp.LocalConfigEncoded"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Mcp.RemoteConfigEncoded"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "config"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "config": {
+              "command": [],
+              "type": "local"
+            }
+          }
+        }
+      ],
+      "verb": "PUT"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "server": "x"
+      },
+      "inputType": "ExperimentalMcpRemoveInput",
+      "operationId": "experimental.mcp.remove",
+      "path": "/api/experimental/mcp/x",
+      "query": [],
+      "sdkPath": "experimental.mcp.remove",
+      "signatureLine": 1318,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "server",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "server": "x"
+      },
+      "inputType": "ExperimentalMcpConnectInput",
+      "operationId": "experimental.mcp.connect",
+      "path": "/api/experimental/mcp/x/connect",
+      "query": [],
+      "sdkPath": "experimental.mcp.connect",
+      "signatureLine": 1330,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "server",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "server": "x"
+      },
+      "inputType": "ExperimentalMcpDisconnectInput",
+      "operationId": "experimental.mcp.disconnect",
+      "path": "/api/experimental/mcp/x/disconnect",
+      "query": [],
+      "sdkPath": "experimental.mcp.disconnect",
+      "signatureLine": 1342,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "server",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "name": ""
+      },
+      "inputType": "ExperimentalMcpClientTokenInput",
+      "operationId": "experimental.mcp.client.token",
+      "path": "/api/experimental/client-mcp/token",
+      "query": [
+        [
+          "name",
+          ""
+        ]
+      ],
+      "sdkPath": "experimental.mcp.client.token",
+      "signatureLine": 1355,
+      "validatedComponents": [
+        {
+          "component": "query",
+          "name": "name",
+          "schema": {
+            "type": "string"
+          },
+          "value": ""
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": [],
+      "bodyKind": "binary",
+      "headers": {
+        "content-type": "application/octet-stream"
+      },
+      "input": {
+        "path": "",
+        "payload": []
+      },
+      "inputType": "ExperimentalFileWriteInput",
+      "operationId": "experimental.fs.write",
+      "path": "/api/experimental/fs/write",
+      "query": [
+        [
+          "path",
+          ""
+        ]
+      ],
+      "sdkPath": "experimental.file.write",
+      "signatureLine": 1371,
+      "validatedComponents": [
+        {
+          "component": "query",
+          "name": "path",
+          "schema": {
+            "description": "An absolute path or a path relative to the requested location. Missing parent directories are created.",
+            "type": "string"
+          },
+          "value": ""
+        },
+        {
+          "component": "body",
+          "schema": {
+            "format": "binary",
+            "type": "string"
+          },
+          "value": ""
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "path": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "path": ""
+      },
+      "inputType": "ExperimentalFileWatchInput",
+      "operationId": "experimental.fs.watch",
+      "path": "/api/experimental/fs/watch",
+      "query": [],
+      "sdkPath": "experimental.file.watch",
+      "signatureLine": 1385,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "description": "A file path relative to the requested location.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "path": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "path": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "path": ""
+      },
+      "inputType": "ExperimentalFileUnwatchInput",
+      "operationId": "experimental.fs.unwatch",
+      "path": "/api/experimental/fs/watch",
+      "query": [],
+      "sdkPath": "experimental.file.unwatch",
+      "signatureLine": 1398,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "description": "A file path relative to the requested location.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "path": ""
+          }
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "ExperimentalPersistentPtyReadInput",
+      "operationId": "experimental.persistentPty.read",
+      "path": "/api/experimental/session/ses/terminal/read",
+      "query": [],
+      "sdkPath": "experimental.persistentPty.read",
+      "signatureLine": 1413,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "ExperimentalPersistentPtyListInput",
+      "operationId": "experimental.persistentPty.list",
+      "path": "/api/experimental/session/ses/terminal",
+      "query": [],
+      "sdkPath": "experimental.persistentPty.list",
+      "signatureLine": 1425,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "args": [],
+        "env": {},
+        "title": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "args": [],
+        "env": {},
+        "sessionID": "ses",
+        "title": ""
+      },
+      "inputType": "ExperimentalPersistentPtyCreateInput",
+      "operationId": "experimental.persistentPty.create",
+      "path": "/api/experimental/session/ses/terminal",
+      "query": [],
+      "sdkPath": "experimental.persistentPty.create",
+      "signatureLine": 1436,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/PersistentPty.CreateInput"
+          },
+          "value": {
+            "args": [],
+            "env": {},
+            "title": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": null,
+      "inputType": null,
+      "operationId": "experimental.persistentPty.shutdown",
+      "path": "/api/experimental/persistent-pty/shutdown",
+      "query": [],
+      "sdkPath": "experimental.persistentPty.shutdown",
+      "signatureLine": 1455,
+      "validatedComponents": [],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": null,
+      "inputType": null,
+      "operationId": "experimental.persistentPty.handoff",
+      "path": "/api/experimental/persistent-pty/handoff",
+      "query": [],
+      "sdkPath": "experimental.persistentPty.handoff",
+      "signatureLine": 1466,
+      "validatedComponents": [],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "ptyID": "pty"
+      },
+      "inputType": "ExperimentalPersistentPtyGetInput",
+      "operationId": "experimental.persistentPty.get",
+      "path": "/api/experimental/persistent-pty/pty",
+      "query": [],
+      "sdkPath": "experimental.persistentPty.get",
+      "signatureLine": 1477,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "ptyID",
+          "schema": {
+            "$ref": "#/components/schemas/Pty.ID"
+          },
+          "value": "pty"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {},
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "ptyID": "pty"
+      },
+      "inputType": "ExperimentalPersistentPtyUpdateInput",
+      "operationId": "experimental.persistentPty.update",
+      "path": "/api/experimental/persistent-pty/pty",
+      "query": [],
+      "sdkPath": "experimental.persistentPty.update",
+      "signatureLine": 1488,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "ptyID",
+          "schema": {
+            "$ref": "#/components/schemas/Pty.ID"
+          },
+          "value": "pty"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/PersistentPty.UpdateInput"
+          },
+          "value": {}
+        }
+      ],
+      "verb": "PUT"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "ptyID": "pty"
+      },
+      "inputType": "ExperimentalPersistentPtySnapshotInput",
+      "operationId": "experimental.persistentPty.snapshot",
+      "path": "/api/experimental/persistent-pty/pty/snapshot",
+      "query": [],
+      "sdkPath": "experimental.persistentPty.snapshot",
+      "signatureLine": 1500,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "ptyID",
+          "schema": {
+            "$ref": "#/components/schemas/Pty.ID"
+          },
+          "value": "pty"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "ptyID": "pty"
+      },
+      "inputType": "ExperimentalPersistentPtyRemoveInput",
+      "operationId": "experimental.persistentPty.remove",
+      "path": "/api/experimental/persistent-pty/pty",
+      "query": [],
+      "sdkPath": "experimental.persistentPty.remove",
+      "signatureLine": 1511,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "ptyID",
+          "schema": {
+            "$ref": "#/components/schemas/Pty.ID"
+          },
+          "value": "pty"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "ptyID": "pty"
+      },
+      "inputType": "ExperimentalPersistentPtyConnectTokenInput",
+      "operationId": "experimental.persistentPty.connectToken",
+      "path": "/api/experimental/persistent-pty/pty/connect-token",
+      "query": [],
+      "sdkPath": "experimental.persistentPty.connectToken",
+      "signatureLine": 1522,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "ptyID",
+          "schema": {
+            "$ref": "#/components/schemas/Pty.ID"
+          },
+          "value": "pty"
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "inputType": "ExperimentalMediaGetInput",
+      "operationId": "experimental.media.get",
+      "path": "/api/experimental/media/0000000000000000000000000000000000000000000000000000000000000000",
+      "query": [],
+      "sdkPath": "experimental.media.get",
+      "signatureLine": 1536,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "hash",
+          "schema": {
+            "$ref": "#/components/schemas/MediaHash"
+          },
+          "value": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "id": "video_00000000000000000000000000_0"
+      },
+      "inputType": "ExperimentalBlobGetInput",
+      "operationId": "experimental.blob.get",
+      "path": "/api/experimental/blob/video_00000000000000000000000000_0",
+      "query": [],
+      "sdkPath": "experimental.blob.get",
+      "signatureLine": 1550,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "id",
+          "schema": {
+            "$ref": "#/components/schemas/Blob.ID"
+          },
+          "value": "video_00000000000000000000000000_0"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "action": {
+          "prompt": "x",
+          "type": "prompt"
+        },
+        "name": "x",
+        "trigger": {
+          "at": "",
+          "type": "at"
+        }
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "action": {
+          "prompt": "x",
+          "type": "prompt"
+        },
+        "name": "x",
+        "trigger": {
+          "at": "",
+          "type": "at"
+        }
+      },
+      "inputType": "ExperimentalAutomationCreateInput",
+      "operationId": "experimental.automation.create",
+      "path": "/api/experimental/automation",
+      "query": [],
+      "sdkPath": "experimental.automation.create",
+      "signatureLine": 1564,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/Automation.CreatePayload"
+          },
+          "value": {
+            "action": {
+              "prompt": "x",
+              "type": "prompt"
+            },
+            "name": "x",
+            "trigger": {
+              "at": "",
+              "type": "at"
+            }
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "ExperimentalAutomationListInput",
+      "operationId": "experimental.automation.list",
+      "path": "/api/experimental/automation",
+      "query": [],
+      "sdkPath": "experimental.automation.list",
+      "signatureLine": 1583,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "automationID": "aut_"
+      },
+      "inputType": "ExperimentalAutomationGetInput",
+      "operationId": "experimental.automation.get",
+      "path": "/api/experimental/automation/aut_",
+      "query": [],
+      "sdkPath": "experimental.automation.get",
+      "signatureLine": 1595,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "automationID",
+          "schema": {
+            "$ref": "#/components/schemas/Automation.ID"
+          },
+          "value": "aut_"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "automationID": "aut_"
+      },
+      "inputType": "ExperimentalAutomationPauseInput",
+      "operationId": "experimental.automation.pause",
+      "path": "/api/experimental/automation/aut_/pause",
+      "query": [],
+      "sdkPath": "experimental.automation.pause",
+      "signatureLine": 1606,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "automationID",
+          "schema": {
+            "$ref": "#/components/schemas/Automation.ID"
+          },
+          "value": "aut_"
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "automationID": "aut_"
+      },
+      "inputType": "ExperimentalAutomationResumeInput",
+      "operationId": "experimental.automation.resume",
+      "path": "/api/experimental/automation/aut_/resume",
+      "query": [],
+      "sdkPath": "experimental.automation.resume",
+      "signatureLine": 1617,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "automationID",
+          "schema": {
+            "$ref": "#/components/schemas/Automation.ID"
+          },
+          "value": "aut_"
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "automationID": "aut_"
+      },
+      "inputType": "ExperimentalAutomationDeleteInput",
+      "operationId": "experimental.automation.delete",
+      "path": "/api/experimental/automation/aut_",
+      "query": [],
+      "sdkPath": "experimental.automation.delete",
+      "signatureLine": 1628,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "automationID",
+          "schema": {
+            "$ref": "#/components/schemas/Automation.ID"
+          },
+          "value": "aut_"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "ExperimentalArtifactsProvidersInput",
+      "operationId": "experimental.artifacts.providers",
+      "path": "/api/experimental/artifacts/providers",
+      "query": [],
+      "sdkPath": "experimental.artifacts.providers",
+      "signatureLine": 1641,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "ExperimentalArtifactsListInput",
+      "operationId": "experimental.artifacts.list",
+      "path": "/api/experimental/artifacts",
+      "query": [],
+      "sdkPath": "experimental.artifacts.list",
+      "signatureLine": 1653,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "files": {},
+        "title": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "files": {},
+        "title": ""
+      },
+      "inputType": "ExperimentalArtifactsCreateInput",
+      "operationId": "experimental.artifacts.create",
+      "path": "/api/experimental/artifacts",
+      "query": [],
+      "sdkPath": "experimental.artifacts.create",
+      "signatureLine": 1665,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/Artifact.CreateInput"
+          },
+          "value": {
+            "files": {},
+            "title": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "artifactID": "art_"
+      },
+      "inputType": "ExperimentalArtifactsGetInput",
+      "operationId": "experimental.artifacts.get",
+      "path": "/api/experimental/artifacts/art_",
+      "query": [],
+      "sdkPath": "experimental.artifacts.get",
+      "signatureLine": 1684,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "artifactID",
+          "schema": {
+            "$ref": "#/components/schemas/Artifact.ID"
+          },
+          "value": "art_"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "files": {}
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "artifactID": "art_",
+        "files": {}
+      },
+      "inputType": "ExperimentalArtifactsUpdateInput",
+      "operationId": "experimental.artifacts.update",
+      "path": "/api/experimental/artifacts/art_",
+      "query": [],
+      "sdkPath": "experimental.artifacts.update",
+      "signatureLine": 1696,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "artifactID",
+          "schema": {
+            "$ref": "#/components/schemas/Artifact.ID"
+          },
+          "value": "art_"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/Artifact.UpdateInput"
+          },
+          "value": {
+            "files": {}
+          }
+        }
+      ],
+      "verb": "PATCH"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "artifactID": "art_"
+      },
+      "inputType": "ExperimentalArtifactsDeleteInput",
+      "operationId": "experimental.artifacts.delete",
+      "path": "/api/experimental/artifacts/art_",
+      "query": [],
+      "sdkPath": "experimental.artifacts.delete",
+      "signatureLine": 1714,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "artifactID",
+          "schema": {
+            "$ref": "#/components/schemas/Artifact.ID"
+          },
+          "value": "art_"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "artifactID": "art_",
+        "path": "x"
+      },
+      "inputType": "ExperimentalArtifactsViewInput",
+      "operationId": "experimental.artifacts.view",
+      "path": "/api/experimental/artifacts/art_/view/x",
+      "query": [],
+      "sdkPath": "experimental.artifacts.view",
+      "signatureLine": 1726,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "artifactID",
+          "schema": {
+            "$ref": "#/components/schemas/Artifact.ID"
+          },
+          "value": "art_"
+        },
+        {
+          "component": "path",
+          "name": "path",
+          "provenance": "Public SDK Input.path:string plus OpenAPI terminal wildcard; OpenAPI omits an explicit Parameter Object.",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "ExperimentalJobListInput",
+      "operationId": "experimental.job.list",
+      "path": "/api/experimental/job",
+      "query": [],
+      "sdkPath": "experimental.job.list",
+      "signatureLine": 1741,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": null,
+      "inputType": null,
+      "operationId": "experimental.migration.v1.status",
+      "path": "/api/experimental/migration/v1",
+      "query": [],
+      "sdkPath": "experimental.migration.v1.status",
+      "signatureLine": 1761,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "ExperimentalUsageLimitsInput",
+      "operationId": "experimental.usage.limits",
+      "path": "/api/experimental/usage/limits",
+      "query": [],
+      "sdkPath": "experimental.usage.limits",
+      "signatureLine": 1775,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "shell": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "shell": ""
+      },
+      "inputType": "ExperimentalConfigUpdateInput",
+      "operationId": "experimental.config.update",
+      "path": "/api/experimental/config",
+      "query": [],
+      "sdkPath": "experimental.config.update",
+      "signatureLine": 1789,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/Config.Patch"
+          },
+          "value": {
+            "shell": ""
+          }
+        }
+      ],
+      "verb": "PATCH"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "MessageListInput",
+      "operationId": "session.message.list",
+      "path": "/api/session/ses/message",
+      "query": [],
+      "sdkPath": "message.list",
+      "signatureLine": 1804,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "ModelListInput",
+      "operationId": "model.list",
+      "path": "/api/model",
+      "query": [],
+      "sdkPath": "model.list",
+      "signatureLine": 1818,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "ModelDefaultInput",
+      "operationId": "model.default",
+      "path": "/api/model/default",
+      "query": [],
+      "sdkPath": "model.default",
+      "signatureLine": 1830,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "ProviderListInput",
+      "operationId": "provider.list",
+      "path": "/api/provider",
+      "query": [],
+      "sdkPath": "provider.list",
+      "signatureLine": 1844,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "providerID": "x"
+      },
+      "inputType": "ProviderGetInput",
+      "operationId": "provider.get",
+      "path": "/api/provider/x",
+      "query": [],
+      "sdkPath": "provider.get",
+      "signatureLine": 1856,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "providerID",
+          "schema": {
+            "$ref": "#/components/schemas/Provider.ID"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "IntegrationListInput",
+      "operationId": "integration.list",
+      "path": "/api/integration",
+      "query": [],
+      "sdkPath": "integration.list",
+      "signatureLine": 1870,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "integrationID": "x"
+      },
+      "inputType": "IntegrationGetInput",
+      "operationId": "integration.get",
+      "path": "/api/integration/x",
+      "query": [],
+      "sdkPath": "integration.get",
+      "signatureLine": 1882,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "integrationID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.ID"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "key": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "integrationID": "x",
+        "key": ""
+      },
+      "inputType": "IntegrationConnectKeyInput",
+      "operationId": "integration.connect.key",
+      "path": "/api/integration/x/connect/key",
+      "query": [],
+      "sdkPath": "integration.connect.key",
+      "signatureLine": 1895,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "integrationID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.ID"
+          },
+          "value": "x"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "answer": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Form.Answer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "key"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "key": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "methodID": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "integrationID": "x",
+        "methodID": ""
+      },
+      "inputType": "IntegrationConnectExternalInput",
+      "operationId": "integration.connect.external",
+      "path": "/api/integration/x/connect/external",
+      "query": [],
+      "sdkPath": "integration.connect.external",
+      "signatureLine": 1908,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "integrationID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.ID"
+          },
+          "value": "x"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "answer": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Form.Answer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "label": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "methodID": {
+                "$ref": "#/components/schemas/Integration.MethodID"
+              }
+            },
+            "required": [
+              "methodID"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "methodID": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "methodID": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "integrationID": "x",
+        "methodID": ""
+      },
+      "inputType": "IntegrationOauthConnectInput",
+      "operationId": "integration.oauth.connect",
+      "path": "/api/integration/x/connect/oauth",
+      "query": [],
+      "sdkPath": "integration.oauth.connect",
+      "signatureLine": 1923,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "integrationID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.ID"
+          },
+          "value": "x"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "answer": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Form.Answer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "label": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "methodID": {
+                "$ref": "#/components/schemas/Integration.MethodID"
+              }
+            },
+            "required": [
+              "methodID"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "methodID": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "attemptID": "x",
+        "integrationID": "x"
+      },
+      "inputType": "IntegrationOauthStatusInput",
+      "operationId": "integration.oauth.status",
+      "path": "/api/integration/x/connect/oauth/x",
+      "query": [],
+      "sdkPath": "integration.oauth.status",
+      "signatureLine": 1936,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "integrationID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.ID"
+          },
+          "value": "x"
+        },
+        {
+          "component": "path",
+          "name": "attemptID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.AttemptID"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {},
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "attemptID": "x",
+        "integrationID": "x"
+      },
+      "inputType": "IntegrationOauthCompleteInput",
+      "operationId": "integration.oauth.complete",
+      "path": "/api/integration/x/connect/oauth/x/complete",
+      "query": [],
+      "sdkPath": "integration.oauth.complete",
+      "signatureLine": 1948,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "integrationID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.ID"
+          },
+          "value": "x"
+        },
+        {
+          "component": "path",
+          "name": "attemptID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.AttemptID"
+          },
+          "value": "x"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "value": {}
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "attemptID": "x",
+        "integrationID": "x"
+      },
+      "inputType": "IntegrationOauthCancelInput",
+      "operationId": "integration.oauth.cancel",
+      "path": "/api/integration/x/connect/oauth/x",
+      "query": [],
+      "sdkPath": "integration.oauth.cancel",
+      "signatureLine": 1961,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "integrationID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.ID"
+          },
+          "value": "x"
+        },
+        {
+          "component": "path",
+          "name": "attemptID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.AttemptID"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": {
+        "methodID": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "integrationID": "x",
+        "methodID": ""
+      },
+      "inputType": "IntegrationCommandConnectInput",
+      "operationId": "integration.command.connect",
+      "path": "/api/integration/x/connect/command",
+      "query": [],
+      "sdkPath": "integration.command.connect",
+      "signatureLine": 1975,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "integrationID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.ID"
+          },
+          "value": "x"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "methodID": {
+                "$ref": "#/components/schemas/Integration.MethodID"
+              }
+            },
+            "required": [
+              "methodID"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "methodID": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "attemptID": "x",
+        "integrationID": "x"
+      },
+      "inputType": "IntegrationCommandStatusInput",
+      "operationId": "integration.command.status",
+      "path": "/api/integration/x/connect/command/x",
+      "query": [],
+      "sdkPath": "integration.command.status",
+      "signatureLine": 1988,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "integrationID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.ID"
+          },
+          "value": "x"
+        },
+        {
+          "component": "path",
+          "name": "attemptID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.AttemptID"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "attemptID": "x",
+        "integrationID": "x"
+      },
+      "inputType": "IntegrationCommandCancelInput",
+      "operationId": "integration.command.cancel",
+      "path": "/api/integration/x/connect/command/x",
+      "query": [],
+      "sdkPath": "integration.command.cancel",
+      "signatureLine": 2000,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "integrationID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.ID"
+          },
+          "value": "x"
+        },
+        {
+          "component": "path",
+          "name": "attemptID",
+          "schema": {
+            "$ref": "#/components/schemas/Integration.AttemptID"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "McpListInput",
+      "operationId": "mcp.list",
+      "path": "/api/mcp",
+      "query": [],
+      "sdkPath": "mcp.list",
+      "signatureLine": 2015,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "McpResourceCatalogInput",
+      "operationId": "mcp.resource.catalog",
+      "path": "/api/mcp/resource",
+      "query": [],
+      "sdkPath": "mcp.resource.catalog",
+      "signatureLine": 2028,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": null,
+      "inputType": null,
+      "operationId": "credential.list",
+      "path": "/api/credential",
+      "query": [],
+      "sdkPath": "credential.list",
+      "signatureLine": 2043,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "integrationID": "",
+        "value": {
+          "access": "",
+          "expires": 0,
+          "methodID": "",
+          "refresh": "",
+          "type": "oauth"
+        }
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "integrationID": "",
+        "value": {
+          "access": "",
+          "expires": 0,
+          "methodID": "",
+          "refresh": "",
+          "type": "oauth"
+        }
+      },
+      "inputType": "CredentialCreateInput",
+      "operationId": "credential.create",
+      "path": "/api/credential",
+      "query": [],
+      "sdkPath": "credential.create",
+      "signatureLine": 2048,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/Credential.CreateInput"
+          },
+          "value": {
+            "integrationID": "",
+            "value": {
+              "access": "",
+              "expires": 0,
+              "methodID": "",
+              "refresh": "",
+              "type": "oauth"
+            }
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "label": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "credentialID": "x",
+        "label": ""
+      },
+      "inputType": "CredentialUpdateInput",
+      "operationId": "credential.update",
+      "path": "/api/credential/x",
+      "query": [],
+      "sdkPath": "credential.update",
+      "signatureLine": 2066,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "credentialID",
+          "schema": {
+            "$ref": "#/components/schemas/Credential.ID"
+          },
+          "value": "x"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "label": ""
+          }
+        }
+      ],
+      "verb": "PATCH"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "credentialID": "x"
+      },
+      "inputType": "CredentialActivateInput",
+      "operationId": "credential.activate",
+      "path": "/api/credential/x/activate",
+      "query": [],
+      "sdkPath": "credential.activate",
+      "signatureLine": 2078,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "credentialID",
+          "schema": {
+            "$ref": "#/components/schemas/Credential.ID"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "credentialID": "x"
+      },
+      "inputType": "CredentialRemoveInput",
+      "operationId": "credential.remove",
+      "path": "/api/credential/x",
+      "query": [],
+      "sdkPath": "credential.remove",
+      "signatureLine": 2089,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "credentialID",
+          "schema": {
+            "$ref": "#/components/schemas/Credential.ID"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "ProjectListInput",
+      "operationId": "project.list",
+      "path": "/api/project",
+      "query": [],
+      "sdkPath": "project.list",
+      "signatureLine": 2102,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": {},
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "projectID": "x"
+      },
+      "inputType": "ProjectUpdateInput",
+      "operationId": "project.update",
+      "path": "/api/project/x",
+      "query": [],
+      "sdkPath": "project.update",
+      "signatureLine": 2114,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "projectID",
+          "schema": {
+            "$ref": "#/components/schemas/Project.ID"
+          },
+          "value": "x"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "canonical": {
+                "$ref": "#/components/schemas/AbsolutePath"
+              },
+              "commands": {
+                "$ref": "#/components/schemas/Project.Commands"
+              },
+              "icon": {
+                "$ref": "#/components/schemas/Project.Icon"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "value": {}
+        }
+      ],
+      "verb": "PATCH"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "FormListInput",
+      "operationId": "form.list",
+      "path": "/api/form",
+      "query": [],
+      "sdkPath": "form.list",
+      "signatureLine": 2133,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "PermissionRequestListInput",
+      "operationId": "permission.request.list",
+      "path": "/api/permission/request",
+      "query": [],
+      "sdkPath": "permission.request.list",
+      "signatureLine": 2148,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "PermissionSavedListInput",
+      "operationId": "permission.saved.list",
+      "path": "/api/permission/saved",
+      "query": [],
+      "sdkPath": "permission.saved.list",
+      "signatureLine": 2162,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": {},
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "id": "x"
+      },
+      "inputType": "PermissionSavedUpdateInput",
+      "operationId": "permission.saved.update",
+      "path": "/api/permission/saved/x",
+      "query": [],
+      "sdkPath": "permission.saved.update",
+      "signatureLine": 2174,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "id",
+          "schema": {
+            "$ref": "#/components/schemas/PermissionSaved.ID"
+          },
+          "value": "x"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "resource": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "value": {}
+        }
+      ],
+      "verb": "PATCH"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "id": "x"
+      },
+      "inputType": "PermissionSavedRemoveInput",
+      "operationId": "permission.saved.remove",
+      "path": "/api/permission/saved/x",
+      "query": [],
+      "sdkPath": "permission.saved.remove",
+      "signatureLine": 2186,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "id",
+          "schema": {
+            "$ref": "#/components/schemas/PermissionSaved.ID"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": {
+        "action": "",
+        "resources": []
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "action": "",
+        "resources": [],
+        "sessionID": "ses"
+      },
+      "inputType": "PermissionCreateInput",
+      "operationId": "session.permission.create",
+      "path": "/api/session/ses/permission",
+      "query": [],
+      "sdkPath": "permission.create",
+      "signatureLine": 2198,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "agent": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Agent.ID"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "id": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Permission.ID"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "metadata": {
+                "type": "object"
+              },
+              "resources": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "save": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "source": {
+                "$ref": "#/components/schemas/Permission.Source"
+              }
+            },
+            "required": [
+              "action",
+              "resources"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "action": "",
+            "resources": []
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "sessionID": "ses"
+      },
+      "inputType": "PermissionListInput",
+      "operationId": "session.permission.list",
+      "path": "/api/session/ses/permission",
+      "query": [],
+      "sdkPath": "permission.list",
+      "signatureLine": 2218,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "requestID": "per",
+        "sessionID": "ses"
+      },
+      "inputType": "PermissionGetInput",
+      "operationId": "session.permission.get",
+      "path": "/api/session/ses/permission/per",
+      "query": [],
+      "sdkPath": "permission.get",
+      "signatureLine": 2229,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "path",
+          "name": "requestID",
+          "schema": {
+            "$ref": "#/components/schemas/Permission.ID"
+          },
+          "value": "per"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "decision": "once"
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "decision": "once",
+        "requestID": "per",
+        "sessionID": "ses"
+      },
+      "inputType": "PermissionReplyInput",
+      "operationId": "session.permission.reply",
+      "path": "/api/session/ses/permission/per/reply",
+      "query": [],
+      "sdkPath": "permission.reply",
+      "signatureLine": 2240,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "sessionID",
+          "schema": {
+            "$ref": "#/components/schemas/Session.ID"
+          },
+          "value": "ses"
+        },
+        {
+          "component": "path",
+          "name": "requestID",
+          "schema": {
+            "$ref": "#/components/schemas/Permission.ID"
+          },
+          "value": "per"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "decision": {
+                "$ref": "#/components/schemas/Permission.Reply"
+              },
+              "message": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "decision": "once"
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "path": "x"
+      },
+      "inputType": "FileReadInput",
+      "operationId": "fs.read",
+      "path": "/api/fs/read/x",
+      "query": [],
+      "sdkPath": "file.read",
+      "signatureLine": 2254,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "path",
+          "provenance": "Public SDK Input.path:string plus OpenAPI terminal wildcard; OpenAPI omits an explicit Parameter Object.",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "FileListInput",
+      "operationId": "fs.list",
+      "path": "/api/fs/list",
+      "query": [],
+      "sdkPath": "file.list",
+      "signatureLine": 2267,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "query": ""
+      },
+      "inputType": "FileFindInput",
+      "operationId": "fs.find",
+      "path": "/api/fs/find",
+      "query": [
+        [
+          "query",
+          ""
+        ]
+      ],
+      "sdkPath": "file.find",
+      "signatureLine": 2279,
+      "validatedComponents": [
+        {
+          "component": "query",
+          "name": "query",
+          "schema": {
+            "type": "string"
+          },
+          "value": ""
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "CommandListInput",
+      "operationId": "command.list",
+      "path": "/api/command",
+      "query": [],
+      "sdkPath": "command.list",
+      "signatureLine": 2293,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "SkillListInput",
+      "operationId": "skill.list",
+      "path": "/api/skill",
+      "query": [],
+      "sdkPath": "skill.list",
+      "signatureLine": 2307,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": {},
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "method": "x",
+        "rpcID": "x"
+      },
+      "inputType": "RpcCallInput",
+      "operationId": "rpc.call",
+      "path": "/api/rpc/x/x",
+      "query": [],
+      "sdkPath": "rpc.call",
+      "signatureLine": 2321,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "rpcID",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        },
+        {
+          "component": "path",
+          "name": "method",
+          "schema": {
+            "type": "string"
+          },
+          "value": "x"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/Rpc.Input"
+          },
+          "value": {}
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "PtyListInput",
+      "operationId": "pty.list",
+      "path": "/api/pty",
+      "query": [],
+      "sdkPath": "pty.list",
+      "signatureLine": 2350,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": {},
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {},
+      "inputType": "PtyCreateInput",
+      "operationId": "pty.create",
+      "path": "/api/pty",
+      "query": [],
+      "sdkPath": "pty.create",
+      "signatureLine": 2362,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "args": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "command": {
+                "type": "string"
+              },
+              "cwd": {
+                "type": "string"
+              },
+              "env": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "value": {}
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "ptyID": "pty"
+      },
+      "inputType": "PtyGetInput",
+      "operationId": "pty.get",
+      "path": "/api/pty/pty",
+      "query": [],
+      "sdkPath": "pty.get",
+      "signatureLine": 2381,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "ptyID",
+          "schema": {
+            "$ref": "#/components/schemas/Pty.ID"
+          },
+          "value": "pty"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {},
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "ptyID": "pty"
+      },
+      "inputType": "PtyUpdateInput",
+      "operationId": "pty.update",
+      "path": "/api/pty/pty",
+      "query": [],
+      "sdkPath": "pty.update",
+      "signatureLine": 2393,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "ptyID",
+          "schema": {
+            "$ref": "#/components/schemas/Pty.ID"
+          },
+          "value": "pty"
+        },
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "additionalProperties": false,
+                "properties": {
+                  "cols": {
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991,
+                    "type": "integer"
+                  },
+                  "rows": {
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "rows",
+                  "cols"
+                ],
+                "type": "object"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "value": {}
+        }
+      ],
+      "verb": "PUT"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "ptyID": "pty"
+      },
+      "inputType": "PtyRemoveInput",
+      "operationId": "pty.remove",
+      "path": "/api/pty/pty",
+      "query": [],
+      "sdkPath": "pty.remove",
+      "signatureLine": 2406,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "ptyID",
+          "schema": {
+            "$ref": "#/components/schemas/Pty.ID"
+          },
+          "value": "pty"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "ptyID": "pty"
+      },
+      "inputType": "PtyConnectTokenInput",
+      "operationId": "pty.connect.token",
+      "path": "/api/pty/pty/connect-token",
+      "query": [],
+      "sdkPath": "pty.connect.token",
+      "signatureLine": 2419,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "ptyID",
+          "schema": {
+            "$ref": "#/components/schemas/Pty.ID"
+          },
+          "value": "pty"
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "ShellListInput",
+      "operationId": "shell.list",
+      "path": "/api/shell",
+      "query": [],
+      "sdkPath": "shell.list",
+      "signatureLine": 2435,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "command": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "command": ""
+      },
+      "inputType": "ShellCreateInput",
+      "operationId": "shell.create",
+      "path": "/api/shell",
+      "query": [],
+      "sdkPath": "shell.create",
+      "signatureLine": 2447,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "cwd": {
+                "type": "string"
+              },
+              "metadata": {
+                "type": "object"
+              },
+              "timeout": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "command"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "command": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "id": "sh_"
+      },
+      "inputType": "ShellGetInput",
+      "operationId": "shell.get",
+      "path": "/api/shell/sh_",
+      "query": [],
+      "sdkPath": "shell.get",
+      "signatureLine": 2465,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "id",
+          "schema": {
+            "$ref": "#/components/schemas/Shell.ID"
+          },
+          "value": "sh_"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "id": "sh_"
+      },
+      "inputType": "ShellOutputInput",
+      "operationId": "shell.output",
+      "path": "/api/shell/sh_/output",
+      "query": [],
+      "sdkPath": "shell.output",
+      "signatureLine": 2477,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "id",
+          "schema": {
+            "$ref": "#/components/schemas/Shell.ID"
+          },
+          "value": "sh_"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "id": "sh_"
+      },
+      "inputType": "ShellRemoveInput",
+      "operationId": "shell.remove",
+      "path": "/api/shell/sh_",
+      "query": [],
+      "sdkPath": "shell.remove",
+      "signatureLine": 2489,
+      "validatedComponents": [
+        {
+          "component": "path",
+          "name": "id",
+          "schema": {
+            "$ref": "#/components/schemas/Shell.ID"
+          },
+          "value": "sh_"
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "ReferenceListInput",
+      "operationId": "reference.list",
+      "path": "/api/reference",
+      "query": [],
+      "sdkPath": "reference.list",
+      "signatureLine": 2503,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "projectID": ""
+      },
+      "inputType": "WorktreeListInput",
+      "operationId": "worktree.list",
+      "path": "/api/worktree",
+      "query": [
+        [
+          "projectID",
+          ""
+        ]
+      ],
+      "sdkPath": "worktree.list",
+      "signatureLine": 2517,
+      "validatedComponents": [
+        {
+          "component": "query",
+          "name": "projectID",
+          "schema": {
+            "$ref": "#/components/schemas/Project.ID"
+          },
+          "value": ""
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "projectID": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "projectID": ""
+      },
+      "inputType": "WorktreeCreateInput",
+      "operationId": "worktree.create",
+      "path": "/api/worktree",
+      "query": [],
+      "sdkPath": "worktree.create",
+      "signatureLine": 2529,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/Worktree.CreateInput"
+          },
+          "value": {
+            "projectID": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": {
+        "directory": "",
+        "force": false,
+        "projectID": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "directory": "",
+        "force": false,
+        "projectID": ""
+      },
+      "inputType": "WorktreeRemoveInput",
+      "operationId": "worktree.remove",
+      "path": "/api/worktree",
+      "query": [],
+      "sdkPath": "worktree.remove",
+      "signatureLine": 2547,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "$ref": "#/components/schemas/Worktree.RemoveInput"
+          },
+          "value": {
+            "directory": "",
+            "force": false,
+            "projectID": ""
+          }
+        }
+      ],
+      "verb": "DELETE"
+    },
+    {
+      "body": {
+        "projectID": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "projectID": ""
+      },
+      "inputType": "WorktreeRefreshInput",
+      "operationId": "worktree.refresh",
+      "path": "/api/worktree/refresh",
+      "query": [],
+      "sdkPath": "worktree.refresh",
+      "signatureLine": 2559,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "projectID": {
+                "$ref": "#/components/schemas/Project.ID"
+              }
+            },
+            "required": [
+              "projectID"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "projectID": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "VcsInitInput",
+      "operationId": "vcs.init",
+      "path": "/api/vcs/init",
+      "query": [],
+      "sdkPath": "vcs.init",
+      "signatureLine": 2573,
+      "validatedComponents": [],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "VcsGetInput",
+      "operationId": "vcs.get",
+      "path": "/api/vcs",
+      "query": [],
+      "sdkPath": "vcs.get",
+      "signatureLine": 2585,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "VcsBaseInput",
+      "operationId": "vcs.base",
+      "path": "/api/vcs/base",
+      "query": [],
+      "sdkPath": "vcs.base",
+      "signatureLine": 2597,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "VcsStatusInput",
+      "operationId": "vcs.status",
+      "path": "/api/vcs/status",
+      "query": [],
+      "sdkPath": "vcs.status",
+      "signatureLine": 2609,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "VcsBranchListInput",
+      "operationId": "vcs.branch.list",
+      "path": "/api/vcs/branch",
+      "query": [],
+      "sdkPath": "vcs.branch.list",
+      "signatureLine": 2622,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {
+        "mode": "working"
+      },
+      "inputType": "VcsDiffInput",
+      "operationId": "vcs.diff",
+      "path": "/api/vcs/diff",
+      "query": [
+        [
+          "mode",
+          "working"
+        ]
+      ],
+      "sdkPath": "vcs.diff",
+      "signatureLine": 2635,
+      "validatedComponents": [
+        {
+          "component": "query",
+          "name": "mode",
+          "schema": {
+            "$ref": "#/components/schemas/Vcs.Mode"
+          },
+          "value": "working"
+        }
+      ],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "DebugHeapDumpInput",
+      "operationId": "debug.heapDump",
+      "path": "/api/debug/heap-dump",
+      "query": [],
+      "sdkPath": "debug.heapDump",
+      "signatureLine": 2655,
+      "validatedComponents": [],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": null,
+      "inputType": null,
+      "operationId": "debug.location.list",
+      "path": "/api/debug/location",
+      "query": [],
+      "sdkPath": "debug.location.list",
+      "signatureLine": 2668,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "DebugLocationEvictInput",
+      "operationId": "debug.location.evict",
+      "path": "/api/debug/location",
+      "query": [],
+      "sdkPath": "debug.location.evict",
+      "signatureLine": 2679,
+      "validatedComponents": [],
+      "verb": "DELETE"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "WebsearchProvidersInput",
+      "operationId": "websearch.providers",
+      "path": "/api/websearch/provider",
+      "query": [],
+      "sdkPath": "websearch.providers",
+      "signatureLine": 2694,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": {
+        "query": ""
+      },
+      "bodyKind": "json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "input": {
+        "query": ""
+      },
+      "inputType": "WebsearchQueryInput",
+      "operationId": "websearch.query",
+      "path": "/api/websearch",
+      "query": [],
+      "sdkPath": "websearch.query",
+      "signatureLine": 2706,
+      "validatedComponents": [
+        {
+          "component": "body",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "providerID": {
+                "$ref": "#/components/schemas/WebSearch.ID"
+              },
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          },
+          "value": {
+            "query": ""
+          }
+        }
+      ],
+      "verb": "POST"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": {},
+      "inputType": "ConfigGetInput",
+      "operationId": "config.get",
+      "path": "/api/config",
+      "query": [],
+      "sdkPath": "config.get",
+      "signatureLine": 2721,
+      "validatedComponents": [],
+      "verb": "GET"
+    },
+    {
+      "body": null,
+      "bodyKind": "none",
+      "headers": {},
+      "input": null,
+      "inputType": null,
+      "operationId": "config.shells",
+      "path": "/api/config/shell",
+      "query": [],
+      "sdkPath": "config.shells",
+      "signatureLine": 2733,
+      "validatedComponents": [],
+      "verb": "GET"
+    }
+  ],
+  "counts": {
+    "cards": 167,
+    "excluded": 2,
+    "issues": 0,
+    "signatures": 169
+  },
+  "excluded": [
+    {
+      "operationId": "experimental.session.log",
+      "reason": "SSE stream",
+      "sdkPath": "experimental.session.log"
+    },
+    {
+      "operationId": "event.subscribe",
+      "reason": "SSE stream",
+      "sdkPath": "event.subscribe"
+    }
+  ],
+  "issues": [],
+  "references": {
+    "packages/client/src/promise/generated/client.ts": {
+      "bytes": 107021,
+      "path": "packages/client/src/promise/generated/client.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "e7145b0a77d415b1ee0f82102f65b248d18b54510444e3016d4888c03b193528"
+    },
+    "packages/client/src/promise/generated/types.ts": {
+      "bytes": 158736,
+      "path": "packages/client/src/promise/generated/types.ts",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "ae9d9947527fb39c1dc78b83201e70d28e1400f2eed76a98d3c309853786f0b9"
+    },
+    "packages/protocol/openapi.json": {
+      "bytes": 901629,
+      "path": "packages/protocol/openapi.json",
+      "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+      "sha256": "bc152825b9b65224bfc56bddefcdd8f44b50e7f1d1541f741ae017aa791478ba"
+    }
+  },
+  "schemaVersion": 1,
+  "validation": "Offline jsonschema Draft202012Validator with local OpenAPI references and FormatChecker; every supplied component validated."
+}
