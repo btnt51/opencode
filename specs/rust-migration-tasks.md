@@ -394,7 +394,7 @@ M0.03 принят в конечном reference-профиле A–J. Девя�
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M0.53 | Частично | Собрать corpus текущих плагинов | Каждый публичный V2 domain/method связан с unchanged fixture, ошибками, ordering и side effects; пользовательские плагины включены при наличии, недоступные отмечены блокерами Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
+| M0.53 | [Принято на Linux ARM64](rust-m0r5-plugin-reconciliation-qualification.json) | Собрать corpus текущих плагинов | Каждый публичный V2 domain/method связан с unchanged fixture, ошибками, ordering и side effects; пользовательские плагины включены при наличии, недоступные отмечены блокерами Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
 | M0.54 | Частично | Собрать corpus legacy-плагинов | Старые package entrypoints/hooks/options/tools/auth/shell/SDK/TUI имеют неизменённые fixtures, отдельно от V2 Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
 | M0.55 | Частично | Зафиксировать instance/scope lifecycle | Setup, selected instances, reload, dispose/finalizers, reentrant SDK, storage и RPC наблюдаются вне ограниченного M1 proof Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
 | M0.56 | Частично | Зафиксировать embedding/Workerd baseline | Existing Promise/Effect embedded apps и Workerd entrypoints имеют повторяемые runtime-сценарии и явно перечисленные ограничения Эталон: [источники и условие запуска — Плагины и embedding](rust-original-evidence-policy.md#plugin). |
