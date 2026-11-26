@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "status": "failed",
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "gates": [
+    {
+      "index": 0,
+      "status": "failed",
+      "package": "tui",
+      "titles": [
+        "loaded plugin exposes empty tab and model state plus scoped attention and Markdown registration"
+      ],
+      "process": {
+        "pid": 32,
+        "exitCode": 1,
+        "reaped": true,
+        "timedOut": false,
+        "elapsedSeconds": 21.256891426979564
+      },
+      "diagnostics": {
+        "stdout": {
+          "bytes": 28,
+          "sha256": "bbe6a94c29cc8d3ff5a1792a5abae1f1122aed0642111b52036ab7e0b2b2ca47",
+          "tail": "bun test v1.4.4 (38afee6c8)\n",
+          "retainedBoundary": "Last 16000 bytes; hash covers complete log"
+        },
+        "stderr": {
+          "bytes": 936,
+          "sha256": "48358eac27b838b2e50ba9b44d1c2ccaa8a133f9929c8b6dcf83ee5ec5e26dd8",
+          "tail": "\n../../../../../../../../../tmp/opencode-loopback-case-458nyh8o/rust/e2e/tests/plugin-tui-display/display.test.ts:\n45 |   const failurePath = path.join(root, \"failure.json\")\n46 |   const deadline = Date.now() + 90_000\n47 |   while (Date.now() < deadline) {\n48 |     if (await Bun.file(failurePath).exists()) {\n49 |       const failure = await Bun.file(failurePath).json()\n50 |       throw new Error(`Plugin fixture failed during ${failure.stage}`)\n                     ^\nerror: Plugin fixture failed during markdown-registration\n      at waitForResult (/tmp/opencode-loopback-case-458nyh8o/rust/e2e/tests/plugin-tui-display/display.test.ts:50:17)\n      at async <anonymous> (/tmp/opencode-loopback-case-458nyh8o/rust/e2e/tests/plugin-tui-display/display.test.ts:27:9)\n(fail) loaded plugin exposes empty tab and model state plus scoped attention and Markdown registration [19025.48ms]\n\n 0 pass\n 1 fail\nRan 1 test across 1 file. [21.18s]\n",
+          "retainedBoundary": "Last 16000 bytes; hash covers complete log"
+        }
+      },
+      "stagedTest": {
+        "path": "/tmp/opencode-loopback-case-458nyh8o/rust/e2e/tests/plugin-tui-display/display.test.ts",
+        "bytes": 2144,
+        "sha256": "a1cd1b7997ceb0ccc75f0742071f38d154f0a41396d0ac5aa739563f2d0fb4b2"
+      },
+      "argv": [
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "test",
+        "--timeout",
+        "30000",
+        "--test-name-pattern",
+        "^(?:.* > )?(?:loaded\\ plugin\\ exposes\\ empty\\ tab\\ and\\ model\\ state\\ plus\\ scoped\\ attention\\ and\\ Markdown\\ registration)$",
+        "/tmp/opencode-loopback-case-458nyh8o/rust/e2e/tests/plugin-tui-display/display.test.ts"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui",
+      "file": "/tmp/opencode-loopback-case-458nyh8o/rust/e2e/tests/plugin-tui-display/display.test.ts",
+      "summary": {
+        "expected": 1,
+        "totals": {
+          "passed": [
+            0
+          ],
+          "failed": [
+            1
+          ]
+        },
+        "caseResults": [
+          {
+            "status": "fail",
+            "name": "loaded plugin exposes empty tab and model state plus scoped attention and Markdown registration"
+          }
+        ],
+        "matches": {
+          "loaded plugin exposes empty tab and model state plus scoped attention and Markdown registration": 0
+        }
+      },
+      "inputsUnchanged": true,
+      "failure": "Expected exact passing titles/counts, zero failures, clean exit and unchanged inputs"
+    }
+  ],
+  "inputIdentities": {
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-plugin-success/tui-display-v232/binding53.json": {
+      "bytes": 6171,
+      "sha256": "8b5567518bf064622e12363337362a1d99cfd15d1227749dc8c955f9dc233cb5"
+    },
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-plugin-success/sdk-tui-success-v232/launch.py": {
+      "bytes": 10380,
+      "sha256": "c38761bf59fd07ea3cd423bc067405dd93bbfd61642a5a95ce1a764fa4d3061f"
+    },
+    "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun": {
+      "bytes": 107339768,
+      "sha256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/bun.lock": {
+      "bytes": 596680,
+      "sha256": "e27743c54a4a773cecf0fe3bc9ffc6c1d043c08208cecc082d602aff73770edf"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/package.json": {
+      "bytes": 1774,
+      "sha256": "b94d5a783d0abe43dcdf34d26e0ed49c6889b5ff0b0b694033147b569038b63a"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/src/promise/client.ts": {
+      "bytes": 613,
+      "sha256": "c620e44cd671a0e9d92aa6c32f531c6f740dfb26e54285dca07f5f851c899f43"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/src/promise/generated/client.ts": {
+      "bytes": 107021,
+      "sha256": "e7145b0a77d415b1ee0f82102f65b248d18b54510444e3016d4888c03b193528"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/src/promise/generated/index.ts": {
+      "bytes": 139,
+      "sha256": "fa5c41f0c441e55063cf353a4789e5a30716a0fe1b96f39b39c0ee1cf8204dd9"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/src/promise/index.ts": {
+      "bytes": 744,
+      "sha256": "911618cb652faf03a7305a4047f9c18ca52ef2c930e5e81cbff3df06d66789f0"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/src/promise/rpc.ts": {
+      "bytes": 5903,
+      "sha256": "51ff52259d1416e9b0c2e02aa4ae04de3b587c391110eb3fab10b6758d2de339"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/client/test/promise.test.ts": {
+      "bytes": 47938,
+      "sha256": "7754af5de1c530da3281b6a955de64f27e9991cc7e400b1051a6a6da130f7eae"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/bunfig.toml": {
+      "bytes": 103,
+      "sha256": "3c27a01d4bf860e2b418e6c580bacf1bef0e62c1e831c0acdc0d316cfc2b761c"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/package.json": {
+      "bytes": 2663,
+      "sha256": "ceb5b722b55d73f7abef8bfc6ff30a5afc031f60bf60a0772cf275eb66d5686a"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/src/plugin/api.tsx": {
+      "bytes": 16829,
+      "sha256": "742d77cec23afb0b9c4ca37bfa10e9a494ea81e63496b0ca18742b25e8894bac"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/fixture/app.ts": {
+      "bytes": 3009,
+      "sha256": "66ce0d97112a8e12b03bf117f6a5a0abf6a4760355cd460e61cb454716ffcacd"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/fixture/fixture.ts": {
+      "bytes": 1128,
+      "sha256": "4f0484243b8fa3b9fcb05964654424f76e7ac5b8180e166041a0661283cad1b4"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/fixture/plugin/native-resources/tui.tsx": {
+      "bytes": 1017,
+      "sha256": "fba6519b1768640b6c339810eeffe5b6e5b2b12cb8ce112711e4575dc6d7960b"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/fixture/plugin/setup-keymap/tui.tsx": {
+      "bytes": 2106,
+      "sha256": "85bbbe69ba0d31f61a007cf5a0f99cea03d3317ca281644e58ecff9c44ddb644"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/fixture/tui-client.ts": {
+      "bytes": 7933,
+      "sha256": "ecc9600e57467dcddbe8866f0034156aa59e28a224a286a6619be61758170788"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/plugin-keymap.test.tsx": {
+      "bytes": 6566,
+      "sha256": "75a2c0824538e207103b23c633dfe257510e2c8ba04a21d2773147ccab2c0d1a"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/plugin-native-resources.test.tsx": {
+      "bytes": 623,
+      "sha256": "d50e9ec47e05443085bf5c3c90a60f31096bd8e2418e1e71c25b309bbfe410ca"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/tui/test/preload.ts": {
+      "bytes": 854,
+      "sha256": "bb711e4f2f46f191de1c6058ad2e38d43d0fdbba267ed0c747a7a1baf99ecf76"
+    },
+    "/home/btnt51/ai/opencode/rust/e2e/tests/plugin-tui-display/display.test.ts": {
+      "bytes": 2144,
+      "sha256": "a1cd1b7997ceb0ccc75f0742071f38d154f0a41396d0ac5aa739563f2d0fb4b2"
+    },
+    "/home/btnt51/ai/opencode/rust/e2e/tests/plugin-tui-display/stage.py": {
+      "bytes": 981,
+      "sha256": "777e7fda582791d5e15be9f98bf09be86a0d07dd845a1054e4fa8ad46a973919"
+    },
+    "/home/btnt51/ai/opencode/rust/e2e/tests/plugin-tui-display/plugin/tui.tsx": {
+      "bytes": 1725,
+      "sha256": "8d9d320300d75fe613fe51cadb44690d529343cd4c4b53dfbd84770a0047a0d0"
+    },
+    "/tmp/opencode-loopback-case-458nyh8o/rust/e2e/tests/plugin-tui-display/display.test.ts": {
+      "bytes": 2144,
+      "sha256": "a1cd1b7997ceb0ccc75f0742071f38d154f0a41396d0ac5aa739563f2d0fb4b2"
+    }
+  },
+  "setup": {
+    "status": "passed",
+    "checkout": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade",
+    "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "bunVersion": "1.4.4"
+  },
+  "cleanup": {
+    "owner": "outer isolated launcher",
+    "receipt": "launch-exit.json"
+  },
+  "task": "M0.53.r02",
+  "elapsedSeconds": 22.80500876205042
+}

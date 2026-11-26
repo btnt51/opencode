@@ -153,6 +153,106 @@ for facade, prefix in [('effect', 'Effect'), ('promise', 'Promise')]:
         line = next(i + 1 for i, content in enumerate(text.splitlines()) if full_title in content)
         for method in methods:
             stock_witnesses[facade + '.' + method] = dict(sourceTest={'file': testfile, 'line': line}, receipt=receipt('current-stock-v232/core-run.json', '/testResults/' + str(indexes[0])), assertionScope='positive real host context operation; negative cases in same test do not add method credit')
+reviewed = {}
+
+
+def record_server_tests(folder, attempt, suite, members, scope):
+    file = f'{folder}/runtime{attempt}/result.json'
+    run = load(file)
+    gate, = run['gates']
+    assert run['status'] == gate['status'] == 'passed' and run['baseline'] == REV
+    assert gate['inputsUnchanged'] and gate['process']['exitCode'] == 0 and gate['process']['reaped']
+    assert hashlib.sha256((ROOT / suite).read_bytes()).hexdigest() == gate['stagedTest']['sha256']
+    for facade in ['effect', 'promise']:
+        case, = [item['name'] for item in gate['summary']['caseResults']
+                 if item['status'] == 'pass' and facade in item['name'].lower().split()]
+        for member in members:
+            reviewed[f'{facade}.{member}'] = dict(mechanism='N-server-facade', scope=scope,
+                sourceTest=dict(file=suite), witnesses=[receipt(file, '/gates/0', title=case)])
+
+
+record_server_tests('server-forwarding-v232', 46, 'rust/e2e/tests/plugin-server-forwarding/forwarding.test.ts',
+    ['generate.text', 'experimental.generate.text', 'experimental.generate.image', 'experimental.generate.decisions',
+     'permission.list', 'permission.get', 'permission.reply', 'permission.assert'],
+    'Exact plugin input and output at controlled Generate and Permission service boundaries. No provider execution.')
+record_server_tests('command-auth-v232', 46, 'rust/e2e/tests/plugin-command-auth/command.test.ts',
+    ['integration.transform', 'integration.command.connect', 'integration.command.status', 'integration.command.cancel'],
+    'Owned command emits synthetic credential. Verified pending status, completion, credential readback and cancellation.')
+record_server_tests('server-registry-v232', 50, 'rust/e2e/tests/plugin-server-registry/registry.test.ts',
+    ['agent.get', 'agent.list', 'agent.transform', 'provider.get', 'provider.transform', 'model.default', 'model.transform',
+     'vcs.get', 'vcs.base', 'vcs.status', 'vcs.diff', 'vcs.transform', 'vcs.branch.list', 'websearch.query',
+     'websearch.transform', 'plugin.list', 'mcp.list', 'mcp.reload', 'mcp.transform', 'session.create', 'session.get', 'session.move'],
+    'Isolated registries with seeded agent, provider, default model, VCS/search callbacks. Empty MCP fixture, same-directory session move.')
+record_server_tests('server-callbacks-v232', 55, 'rust/e2e/tests/plugin-server-callbacks/callbacks.test.ts',
+    ['session.command', 'session.generate', 'experimental.terminal.read', 'session.hook', 'permission.hook', 'tool.hook', 'aisdk.hook'],
+    'Recorded command/generate calls use a controlled Session service. Real terminal read returns null for an unowned terminal. Real callbacks run, mutate and dispose.')
+bus_file = 'promise-event-v232/runtime55/result.json'
+bus_result = load(bus_file)
+bus_test = 'rust/e2e/tests/plugin-promise-event/events.test.ts'
+assert bus_result['baseline'] == REV and bus_result['status'] == 'passed' and bus_result['selected'] == 1
+assert hashlib.sha256((ROOT / bus_test).read_bytes()).hexdigest() == bus_result['fixtureSHA256']
+reviewed['promise.event.subscribe'] = dict(mechanism='N-real-Promise-bus', witnesses=[receipt(bus_file, '/title')],
+    sourceTest=dict(file=bus_test), scope='First warmup observed on real bus, unrelated RPC filtered, target type/data received, owned iterator cancelled.')
+display_file = 'tui-display-v232/runtime55/result.json'
+display_run = load(display_file)
+display_gate, = display_run['gates']
+assert display_run['baseline'] == REV and display_run['status'] == display_gate['status'] == 'passed' and display_gate['inputsUnchanged']
+for member, scope in [('ui.tabs.list', 'Empty tabs on home'), ('ui.model.current', 'No selected model'),
+                      ('attention.notify', 'Disabled notification result'), ('markdown.registerCodeBlockRenderer', 'Registration, disposal and re-registration after activation')]:
+    reviewed['tui.' + member] = dict(mechanism='N-loaded-TUI-display', witnesses=[receipt(display_file, '/gates/0')],
+        sourceTest=dict(file='rust/e2e/tests/plugin-tui-display/display.test.ts'), scope=scope)
+
+data_file = 'tui-remaining-v232/runtime52/result.json'
+data_run = load(data_file)
+data_gate, = data_run['gates']
+assert data_run['baseline'] == REV and data_run['status'] == data_gate['status'] == 'passed' and data_gate['inputsUnchanged']
+assert data_run['fixtureObservations']['form-calls-complete'] == {'cancelVoid': True, 'replyVoid': True}
+for member in ['location.default', 'location.invalidate', 'location.sync', 'project.permission.invalidate',
+               'project.permission.list', 'project.permission.sync', 'session.get', 'session.invalidate', 'session.list',
+               'session.sync', 'session.message.invalidate', 'session.message.sync', 'session.permission.invalidate',
+               'session.permission.sync', 'shell.invalidate', 'shell.sync', 'session.form.cancel', 'session.form.reply']:
+    reviewed['tui.data.' + member] = dict(mechanism='N-loaded-TUI-data', witnesses=[receipt(data_file, '/gates/0')],
+        sourceTest=dict(file='rust/e2e/tests/plugin-tui-remaining/data.test.ts'),
+        scope='Owned project permission and session readback, isolated per-route refresh counts; forms return void with exact DELETE/query and POST/body.')
+
+stream_file = 'gui-stream-v232/run52.json.gz'
+stream_run = load(stream_file)
+assert stream_run['revision'] == REV and stream_run['exitCode'] == 0 and stream_run['rootRemoved']
+assert stream_run['status'] == 'passed' and not stream_run['pageErrors']
+assert stream_run['fixture']['mounted'] and stream_run['fixture']['cleaned'] and not stream_run['fixture']['errors']
+for member in ['client.event.subscribe', 'client.experimental.session.log', 'client.rpc']:
+    reviewed['gui.' + member] = dict(mechanism='N-mounted-GUI-client', guiExecuted=True,
+        witnesses=[receipt(stream_file, '/fixture/observations')], sourceTest=dict(file='rust/e2e/tests/plugin-gui-stream/suite.ts'),
+        scope='Connected renderer plugin receives a finite SSE stream/log and calls the returned typed RPC echo; fixture server.')
+
+remaining_gui_file = 'gui-remaining-v232/run49.json.gz'
+remaining_gui = load(remaining_gui_file)
+assert remaining_gui['revision'] == REV and remaining_gui['exitCode'] == 0 and remaining_gui['rootRemoved']
+assert remaining_gui['status'] == 'passed' and not remaining_gui['pageErrors']
+assert remaining_gui['fixture']['mountCount'] == remaining_gui['fixture']['cleanupCount'] == 3
+gui_suite = 'rust/e2e/tests/plugin-gui-remaining/suite.ts'
+gui_suite_digest, = [value for name, value in remaining_gui['inputHashes'].items() if name.endswith('/' + gui_suite)]
+assert hashlib.sha256((ROOT / gui_suite).read_bytes()).hexdigest() == gui_suite_digest
+gui_cases = {'G01': ['desktop.installed'], 'G02': ['desktop.launch'], 'G03': ['desktop.pick'],
+    'G04': ['desktop.reveal'], 'G05': ['desktop.zoom'], 'G07': ['embeds.View'], 'G08': ['keybinds.keys'],
+    'G09': ['list', 'add'], 'G10': ['plural'], 'G11': ['storage.remove', 'storage.store'],
+    'G12': ['system.openExternal'], 'G13': ['t'], 'G14': ['workspaces.on']}
+for group, members in gui_cases.items():
+    matches = [(i, obs) for i, obs in enumerate(remaining_gui['fixture']['observations'])
+               if obs['key'].partition('.')[0] == group]
+    assert matches and all(obs['passed'] and obs['expected'] == obs['actual'] for i, obs in matches)
+    for member in members:
+        reviewed['gui.' + member] = dict(mechanism='N-mounted-GUI-fixture', guiExecuted=True,
+            scope='Mounted renderer; injected platform and storage callbacks, browser fallback, fresh mount and cleanup.',
+            sourceTest=dict(file=gui_suite), witnesses=[receipt(remaining_gui_file, f'/fixture/observations/{i}',
+                                                                key=obs['key']) for i, obs in matches])
+
+event_file = '../rust-m0r4-plugin-effects/event-delivery-v232/partial-candidate-attempt5.json'
+event_run = load(event_file)
+assert event_run['baseline'] == REV and event_run['observed']['firstCollected'] == [['rpc.test.ping', {'value': 1}]]
+reviewed['effect.event.subscribe'] = dict(mechanism='N-existing-Effect-event', scope=event_run['scopeNote'],
+    witnesses=[dict(file=str((BASE / event_file).resolve().relative_to(ROOT)), pointer='/observed')])
+
 rows = []
 for method in inventory['contexts']:
     identity = method['id']
@@ -218,6 +318,8 @@ for method in inventory['contexts']:
         row.update(qualification='qualified-at-boundary', mechanism='N-mounted-GUI-window-fixture', witnesses=[receipt('gui-window-v232/run43.json.gz', '/fixture/observations/' + str(item['observationIndex']), key=item['key']) for item in gw_methods[identity]], sourceTest={'file': str(gw_source.relative_to(ROOT)), 'calls': gw_methods[identity]}, guiExecuted=True, scope='mounted GUI renderer; exact matched default/stand-in/unhandled/browser results only; no missing callback counter or native desktop effect inferred')
         if member in ['system.copy', 'system.save']:
             row['scope'] = 'mounted GUI browser clipboard round-trip / download fixture; no native desktop effect claim'
+    if identity in reviewed:
+        row.update(reviewed[identity], qualification='qualified-at-boundary', executionAtExactPath=True, reusableSuccess=True)
     row.setdefault('executionAtExactPath', row['qualification'] == 'qualified-at-boundary')
     row.setdefault('reusableSuccess', row['qualification'] != 'unresolved')
     row['pendingDomainSuite'] = 'runtime36 joined; additional direct facade gaps remain' if surface in ('promise', 'effect') else None
@@ -248,6 +350,6 @@ payload = (json.dumps(data, indent=2, sort_keys=True) + '\n').encode()
 (HERE / 'success-map.json.gz').write_bytes(gzip.compress(payload, mtime=0))
 summary = dict(revision=REV, denominator=794, denominatorScope=data['denominatorScope'], counts=counts, uniqueCounts=dict(collections.Counter(row['qualification'] for row in rows)), stockRuns=stock, unresolvedMethods=data['gaps'], gapGroups=gap_groups, nextActionCounts={key:len(value) for key,value in actions.items()}, sha256=hashlib.sha256(payload).hexdigest(), caveat='Shared GUI SDK factory does not establish GUI execution; fixture forwarding does not establish backend effects; platform groups require actual integration effects, fixture checks can still proceed on current host.')
 summary['joinedDirectMethodKeys'] = data['joinedDirectMethodKeys']
-summary['caveat'] = 'Actual mounted GUI execution is established only for joined GUI38/component34/window43 direct witnesses. Aliases reuse source-identical canonical behavior without separate invocation. Missing/disabled/default and void-only results qualify only those exact fixture outcomes, not absent counters, native effects or full backend behavior.'
+summary['caveat'] = 'Each direct witness qualifies the exact returned result, event or recorded fixture callback. Identical aliases may share a canonical witness. Renderer tests use Chromium and controlled platform services. See per-method scopes for system effects.'
 (HERE / 'success-summary.json').write_text(json.dumps(summary, indent=2, sort_keys=True) + '\n')
 print(json.dumps({key: summary[key] for key in ['denominator', 'counts', 'uniqueCounts', 'sha256']}))

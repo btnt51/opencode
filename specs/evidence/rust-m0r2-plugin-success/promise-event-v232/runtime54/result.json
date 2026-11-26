@@ -1,0 +1,20 @@
+{
+  "task": "M0.53.r02",
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "status": "failed",
+  "title": "Promise event subscription receives its matching public RPC bus event",
+  "command": [
+    "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+    "test",
+    "--timeout",
+    "30000",
+    "--test-name-pattern",
+    "^Promise\\ event\\ subscription\\ receives\\ its\\ matching\\ public\\ RPC\\ bus\\ event$",
+    "/tmp/opencode-loopback-case-jh3b9ueb/workspace/rust/e2e/tests/plugin-promise-event/events.test.ts"
+  ],
+  "exitCode": 1,
+  "stderr": "\n../../../../../../../../../tmp/opencode-loopback-case-jh3b9ueb/workspace/rust/e2e/tests/plugin-promise-event/events.test.ts:\n56 |             const event = outcome.result.value\n57 |             expect(event.type).toBe(\"rpc.test.ping\")\n58 |             if (event.data.value === 1) received = event\n59 |             else next = iterator.next()\n60 |           }\n61 |           expect(received).toEqual({ type: \"rpc.test.ping\", data: { value: 1 } })\n     ^\nerror: expect(received).toEqual(expected)\n\n  {\n+   \"created\": 1795715516879,\n    \"data\": {\n      \"value\": 1,\n+   },\n+   \"id\": \"evt_218fc49cf001K8wapunFDTp7sV\",\n+   \"location\": {\n+     \"directory\": \"/tmp/opencode-loopback-case-jh3b9ueb/tmp/opencode-core-test-7Y6j1E\",\n    },\n    \"type\": \"rpc.test.ping\",\n  }\n\n- Expected  - 0\n+ Received  + 5\n\n      at toEqual (unknown:1:1)\n      at setup (/tmp/opencode-loopback-case-jh3b9ueb/workspace/rust/e2e/tests/plugin-promise-event/events.test.ts:61:28)\n(fail) Promise event subscription receives its matching public RPC bus event [732.83ms]\n\n 0 pass\n 1 fail\n 4 expect() calls\nRan 1 test across 1 file. [5.03s]\n",
+  "selected": 0,
+  "fixtureSHA256": "cf09cbf394e03052bf3da015bf6b7cd04fa0ff617d7396d2ca26082a46c6ccdc",
+  "failure": "Expected exactly the bound passing case"
+}

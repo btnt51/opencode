@@ -1,23 +1,19 @@
 {
-  "caveat": "Actual mounted GUI execution is established only for joined GUI38/component34/window43 direct witnesses. Aliases reuse source-identical canonical behavior without separate invocation. Missing/disabled/default and void-only results qualify only those exact fixture outcomes, not absent counters, native effects or full backend behavior.",
+  "caveat": "Each direct witness qualifies the exact returned result, event or recorded fixture callback. Identical aliases may share a canonical witness. Renderer tests use Chromium and controlled platform services. See per-method scopes for system effects.",
   "counts": {
     "effect": {
-      "qualified-at-boundary": 73,
-      "unresolved": 31
+      "qualified-at-boundary": 104
     },
     "gui": {
-      "qualified-at-boundary": 243,
-      "shared-behavior-only": 28,
-      "unresolved": 14
+      "qualified-at-boundary": 259,
+      "shared-behavior-only": 26
     },
     "promise": {
-      "qualified-at-boundary": 73,
-      "unresolved": 31
+      "qualified-at-boundary": 104
     },
     "tui": {
-      "qualified-at-boundary": 247,
-      "shared-behavior-only": 39,
-      "unresolved": 15
+      "qualified-at-boundary": 265,
+      "shared-behavior-only": 36
     }
   },
   "denominator": 794,
@@ -27,187 +23,7 @@
     "TUI Context",
     "GUI renderer Context"
   ],
-  "gapGroups": {
-    "effect.agent": [
-      "effect.agent.get"
-    ],
-    "effect.aisdk": [
-      "effect.aisdk.hook"
-    ],
-    "effect.event": [
-      "effect.event.subscribe"
-    ],
-    "effect.experimental": [
-      "effect.experimental.generate.decisions",
-      "effect.experimental.generate.image",
-      "effect.experimental.generate.text",
-      "effect.experimental.terminal.read"
-    ],
-    "effect.generate": [
-      "effect.generate.text"
-    ],
-    "effect.integration": [
-      "effect.integration.command.cancel",
-      "effect.integration.command.connect",
-      "effect.integration.command.status"
-    ],
-    "effect.mcp": [
-      "effect.mcp.list",
-      "effect.mcp.reload",
-      "effect.mcp.transform"
-    ],
-    "effect.model": [
-      "effect.model.default"
-    ],
-    "effect.permission": [
-      "effect.permission.get",
-      "effect.permission.hook",
-      "effect.permission.list",
-      "effect.permission.reply"
-    ],
-    "effect.plugin": [
-      "effect.plugin.list"
-    ],
-    "effect.provider": [
-      "effect.provider.get"
-    ],
-    "effect.session": [
-      "effect.session.command",
-      "effect.session.generate",
-      "effect.session.hook",
-      "effect.session.move"
-    ],
-    "effect.tool": [
-      "effect.tool.hook"
-    ],
-    "effect.vcs": [
-      "effect.vcs.base",
-      "effect.vcs.branch.list",
-      "effect.vcs.diff",
-      "effect.vcs.get"
-    ],
-    "effect.websearch": [
-      "effect.websearch.query"
-    ],
-    "gui.client": [
-      "gui.client.event.subscribe"
-    ],
-    "gui.desktop": [
-      "gui.desktop.installed",
-      "gui.desktop.launch",
-      "gui.desktop.pick",
-      "gui.desktop.reveal",
-      "gui.desktop.zoom"
-    ],
-    "gui.embeds": [
-      "gui.embeds.View"
-    ],
-    "gui.keybinds": [
-      "gui.keybinds.keys"
-    ],
-    "gui.list": [
-      "gui.list"
-    ],
-    "gui.plural": [
-      "gui.plural"
-    ],
-    "gui.storage": [
-      "gui.storage.remove"
-    ],
-    "gui.system": [
-      "gui.system.openExternal"
-    ],
-    "gui.t": [
-      "gui.t"
-    ],
-    "gui.workspaces": [
-      "gui.workspaces.on"
-    ],
-    "promise.agent": [
-      "promise.agent.get"
-    ],
-    "promise.aisdk": [
-      "promise.aisdk.hook"
-    ],
-    "promise.event": [
-      "promise.event.subscribe"
-    ],
-    "promise.experimental": [
-      "promise.experimental.generate.decisions",
-      "promise.experimental.generate.image",
-      "promise.experimental.generate.text",
-      "promise.experimental.terminal.read"
-    ],
-    "promise.generate": [
-      "promise.generate.text"
-    ],
-    "promise.integration": [
-      "promise.integration.command.cancel",
-      "promise.integration.command.connect",
-      "promise.integration.command.status"
-    ],
-    "promise.mcp": [
-      "promise.mcp.list",
-      "promise.mcp.reload",
-      "promise.mcp.transform"
-    ],
-    "promise.model": [
-      "promise.model.default"
-    ],
-    "promise.permission": [
-      "promise.permission.get",
-      "promise.permission.hook",
-      "promise.permission.list",
-      "promise.permission.reply"
-    ],
-    "promise.plugin": [
-      "promise.plugin.list"
-    ],
-    "promise.provider": [
-      "promise.provider.get"
-    ],
-    "promise.session": [
-      "promise.session.command",
-      "promise.session.generate",
-      "promise.session.hook",
-      "promise.session.move"
-    ],
-    "promise.tool": [
-      "promise.tool.hook"
-    ],
-    "promise.vcs": [
-      "promise.vcs.base",
-      "promise.vcs.branch.list",
-      "promise.vcs.diff",
-      "promise.vcs.get"
-    ],
-    "promise.websearch": [
-      "promise.websearch.query"
-    ],
-    "tui.attention": [
-      "tui.attention.notify"
-    ],
-    "tui.data": [
-      "tui.data.location.invalidate",
-      "tui.data.project.permission.invalidate",
-      "tui.data.project.permission.list",
-      "tui.data.project.permission.sync",
-      "tui.data.session.form.cancel",
-      "tui.data.session.form.reply",
-      "tui.data.session.invalidate",
-      "tui.data.session.list",
-      "tui.data.session.message.invalidate",
-      "tui.data.session.permission.invalidate",
-      "tui.data.shell.invalidate"
-    ],
-    "tui.markdown": [
-      "tui.markdown.registerCodeBlockRenderer"
-    ],
-    "tui.ui": [
-      "tui.ui.model.current",
-      "tui.ui.tabs.list"
-    ]
-  },
+  "gapGroups": {},
   "joinedDirectMethodKeys": {
     "guiWindow43": [
       "gui.appearance.font",
@@ -344,11 +160,11 @@
     ]
   },
   "nextActionCounts": {
-    "currentHostFixturesOrServiceActions": 85,
-    "realPlatformEffectQualification": 6
+    "currentHostFixturesOrServiceActions": 0,
+    "realPlatformEffectQualification": 0
   },
   "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
-  "sha256": "03b79cf6e638211e0298c5e957e59fb3b09e3c53b283385c6ecf8b429d463f57",
+  "sha256": "8adbfd2fa9b5e3b4ca79f05da624061ce099c67f64858f06a5b9856a85091e8f",
   "stockRuns": {
     "app": {
       "counts": {
@@ -398,101 +214,8 @@
     }
   },
   "uniqueCounts": {
-    "qualified-at-boundary": 636,
-    "shared-behavior-only": 67,
-    "unresolved": 91
+    "qualified-at-boundary": 732,
+    "shared-behavior-only": 62
   },
-  "unresolvedMethods": [
-    "effect.agent.get",
-    "effect.aisdk.hook",
-    "effect.event.subscribe",
-    "effect.experimental.generate.decisions",
-    "effect.experimental.generate.image",
-    "effect.experimental.generate.text",
-    "effect.experimental.terminal.read",
-    "effect.generate.text",
-    "effect.integration.command.cancel",
-    "effect.integration.command.connect",
-    "effect.integration.command.status",
-    "effect.mcp.list",
-    "effect.mcp.reload",
-    "effect.mcp.transform",
-    "effect.model.default",
-    "effect.permission.get",
-    "effect.permission.hook",
-    "effect.permission.list",
-    "effect.permission.reply",
-    "effect.plugin.list",
-    "effect.provider.get",
-    "effect.session.command",
-    "effect.session.generate",
-    "effect.session.hook",
-    "effect.session.move",
-    "effect.tool.hook",
-    "effect.vcs.base",
-    "effect.vcs.branch.list",
-    "effect.vcs.diff",
-    "effect.vcs.get",
-    "effect.websearch.query",
-    "gui.client.event.subscribe",
-    "gui.desktop.installed",
-    "gui.desktop.launch",
-    "gui.desktop.pick",
-    "gui.desktop.reveal",
-    "gui.desktop.zoom",
-    "gui.embeds.View",
-    "gui.keybinds.keys",
-    "gui.list",
-    "gui.plural",
-    "gui.storage.remove",
-    "gui.system.openExternal",
-    "gui.t",
-    "gui.workspaces.on",
-    "promise.agent.get",
-    "promise.aisdk.hook",
-    "promise.event.subscribe",
-    "promise.experimental.generate.decisions",
-    "promise.experimental.generate.image",
-    "promise.experimental.generate.text",
-    "promise.experimental.terminal.read",
-    "promise.generate.text",
-    "promise.integration.command.cancel",
-    "promise.integration.command.connect",
-    "promise.integration.command.status",
-    "promise.mcp.list",
-    "promise.mcp.reload",
-    "promise.mcp.transform",
-    "promise.model.default",
-    "promise.permission.get",
-    "promise.permission.hook",
-    "promise.permission.list",
-    "promise.permission.reply",
-    "promise.plugin.list",
-    "promise.provider.get",
-    "promise.session.command",
-    "promise.session.generate",
-    "promise.session.hook",
-    "promise.session.move",
-    "promise.tool.hook",
-    "promise.vcs.base",
-    "promise.vcs.branch.list",
-    "promise.vcs.diff",
-    "promise.vcs.get",
-    "promise.websearch.query",
-    "tui.attention.notify",
-    "tui.data.location.invalidate",
-    "tui.data.project.permission.invalidate",
-    "tui.data.project.permission.list",
-    "tui.data.project.permission.sync",
-    "tui.data.session.form.cancel",
-    "tui.data.session.form.reply",
-    "tui.data.session.invalidate",
-    "tui.data.session.list",
-    "tui.data.session.message.invalidate",
-    "tui.data.session.permission.invalidate",
-    "tui.data.shell.invalidate",
-    "tui.markdown.registerCodeBlockRenderer",
-    "tui.ui.model.current",
-    "tui.ui.tabs.list"
-  ]
+  "unresolvedMethods": []
 }

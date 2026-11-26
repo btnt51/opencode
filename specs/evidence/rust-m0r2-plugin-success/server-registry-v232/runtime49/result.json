@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "status": "failed",
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "gates": [
+    {
+      "index": 0,
+      "status": "failed",
+      "package": "core",
+      "titles": [
+        "Effect plugin host serves scoped server registry entries",
+        "Promise plugin host serves scoped server registry entries"
+      ],
+      "process": {
+        "pid": 32,
+        "exitCode": 1,
+        "reaped": true,
+        "naturalExit": false,
+        "timedOut": false,
+        "elapsedSeconds": 6.190636756946333
+      },
+      "diagnostics": {
+        "stdout": {
+          "bytes": 1339,
+          "sha256": "50f0245ba091c524341595277f2d546e8750580384a0c5f953119c91671923fe",
+          "tail": "bun test v1.4.4 (38afee6c8)\n[17:32:08.771] ERROR (#2): 103 |     }))\n104 |     expect((yield* ctx.websearch.query({ providerID: \"sc-search\", query: \"Fixture\" })).data).toEqual({\n105 |       providerID: \"sc-search\",\n106 |       results: [searchResult],\n107 |     })\n108 |     expect(searchCalls).toEqual([{ providerID: \"sc-search\", query: \"Fixture\" }])\n      ^\nerror: expect(received).toEqual(expected)\n\n  [\n    {\n-     \"providerID\": \"sc-search\",\n      \"query\": \"Fixture\",\n    },\n  ]\n\n- Expected  - 1\n+ Received  + 0\n\n      at toEqual (unknown:1:1)\n      at /tmp/opencode-loopback-case-cb5kc0pe/workspace/rust/e2e/tests/plugin-server-registry/registry.test.ts:108:25\n\n[17:32:09.333] ERROR (#415): 204 |         }))\n205 |         expect((await ctx.websearch.query({ providerID: \"sc-search\", query: \"Fixture\" })).data).toEqual({\n206 |           providerID: \"sc-search\",\n207 |           results: [searchResult],\n208 |         })\n209 |         expect(searchCalls).toEqual([{ providerID: \"sc-search\", query: \"Fixture\" }])\n      ^\nerror: expect(received).toEqual(expected)\n\n  [\n    {\n-     \"providerID\": \"sc-search\",\n      \"query\": \"Fixture\",\n    },\n  ]\n\n- Expected  - 1\n+ Received  + 0\n\n      at toEqual (unknown:1:1)\n      at setup (/tmp/opencode-loopback-case-cb5kc0pe/workspace/rust/e2e/tests/plugin-server-registry/registry.test.ts:209:29)\n\n",
+          "retainedBoundary": "Last 16000 bytes; hash covers complete log"
+        },
+        "stderr": {
+          "bytes": 2742,
+          "sha256": "7e8e10a6ed8ddeb2e9e2bf38e6f9f6c4d373460d820ac989f852faba6e87b148",
+          "tail": "\n../../../../../../../../../tmp/opencode-loopback-case-cb5kc0pe/workspace/rust/e2e/tests/plugin-server-registry/registry.test.ts:\n103 |     }))\n104 |     expect((yield* ctx.websearch.query({ providerID: \"sc-search\", query: \"Fixture\" })).data).toEqual({\n105 |       providerID: \"sc-search\",\n106 |       results: [searchResult],\n107 |     })\n108 |     expect(searchCalls).toEqual([{ providerID: \"sc-search\", query: \"Fixture\" }])\n      ^\nerror: expect(received).toEqual(expected)\n\n  [\n    {\n-     \"providerID\": \"sc-search\",\n      \"query\": \"Fixture\",\n    },\n  ]\n\n- Expected  - 1\n+ Received  + 0\n\n      at toEqual (unknown:1:1)\n      at /tmp/opencode-loopback-case-cb5kc0pe/workspace/rust/e2e/tests/plugin-server-registry/registry.test.ts:108:25\n      at ~effect/Effect/successCont (/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:1017:28)\n      at runLoop (/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:476:88)\n      at evaluate (/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:425:23)\n      at runInAsyncScope (node:async_hooks:207:23)\n      at evaluate (/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:414:29)\n      at /home/btnt51/ai/opencode/rust/target/v2-base-upgrade/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/internal/effect.js:756:13\n      at runTasks (/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Scheduler.js:181:15)\n      at afterScheduled (/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/node_modules/.bun/effect@4.1.0/node_modules/effect/dist/Scheduler.js:171:10)\n(fail) Effect plugin host serves scoped server registry entries [660.77ms]\n204 |         }))\n205 |         expect((await ctx.websearch.query({ providerID: \"sc-search\", query: \"Fixture\" })).data).toEqual({\n206 |           providerID: \"sc-search\",\n207 |           results: [searchResult],\n208 |         })\n209 |         expect(searchCalls).toEqual([{ providerID: \"sc-search\", query: \"Fixture\" }])\n      ^\nerror: expect(received).toEqual(expected)\n\n  [\n    {\n-     \"providerID\": \"sc-search\",\n      \"query\": \"Fixture\",\n    },\n  ]\n\n- Expected  - 1\n+ Received  + 0\n\n      at toEqual (unknown:1:1)\n      at setup (/tmp/opencode-loopback-case-cb5kc0pe/workspace/rust/e2e/tests/plugin-server-registry/registry.test.ts:209:29)\n(fail) Promise plugin host serves scoped server registry entries [561.56ms]\n\n 0 pass\n 2 fail\n 28 expect() calls\nRan 2 tests across 1 file. [6.10s]\n",
+          "retainedBoundary": "Last 16000 bytes; hash covers complete log"
+        }
+      },
+      "stagedTest": {
+        "path": "/tmp/opencode-loopback-case-cb5kc0pe/workspace/rust/e2e/tests/plugin-server-registry/registry.test.ts",
+        "bytes": 9435,
+        "sha256": "dac44eb82358cd1904781da02ff8c24355167c1936e015ab5ee43dd86634ed3f"
+      },
+      "argv": [
+        "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+        "test",
+        "--timeout",
+        "30000",
+        "/tmp/opencode-loopback-case-cb5kc0pe/workspace/rust/e2e/tests/plugin-server-registry/registry.test.ts"
+      ],
+      "cwd": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core",
+      "file": "/tmp/opencode-loopback-case-cb5kc0pe/workspace/rust/e2e/tests/plugin-server-registry/registry.test.ts",
+      "summary": {
+        "expected": 2,
+        "totals": {
+          "passed": [
+            0
+          ],
+          "failed": [
+            2
+          ]
+        },
+        "caseResults": [
+          {
+            "status": "fail",
+            "name": "Effect plugin host serves scoped server registry entries"
+          },
+          {
+            "status": "fail",
+            "name": "Promise plugin host serves scoped server registry entries"
+          }
+        ],
+        "matches": {
+          "Effect plugin host serves scoped server registry entries": 0,
+          "Promise plugin host serves scoped server registry entries": 0
+        }
+      },
+      "inputsUnchanged": true,
+      "failure": "Expected exact passing titles/counts, zero failures, clean exit and unchanged inputs"
+    }
+  ],
+  "inputIdentities": {
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-plugin-success/server-registry-v232/binding49.json": {
+      "bytes": 5325,
+      "sha256": "5c29965c80bf6d1f1b6555c73b2ff0b3d1d69c733e1d57741d10285d9f32fc8b"
+    },
+    "/home/btnt51/ai/opencode/specs/evidence/rust-m0r2-plugin-success/storage-worktree-v232/run-staged.py": {
+      "bytes": 11047,
+      "sha256": "7b5c7d7a59f0e6c4e8958958ca4c21f92ffe9f752fe6f0534ada4312a4a94181"
+    },
+    "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun": {
+      "bytes": 107339768,
+      "sha256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/bun.lock": {
+      "bytes": 596680,
+      "sha256": "e27743c54a4a773cecf0fe3bc9ffc6c1d043c08208cecc082d602aff73770edf"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core/package.json": {
+      "bytes": 5001,
+      "sha256": "9396979687163957e58c80e37f21f0e500ae3723dc4ad615a07e353478489ee5"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core/bunfig.toml": {
+      "bytes": 39,
+      "sha256": "e8acd4c297ca1faf0d865fbe79b18484c509930947cef119496c65e21a281491"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core/test/preload.ts": {
+      "bytes": 76,
+      "sha256": "05074cda00a45351bd0e2d41dfacbff52f1d868fe663ffe25ee031295d687790"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core/test/plugin/fixture.ts": {
+      "bytes": 5483,
+      "sha256": "489c32b58a30e07f1e185ee205c4bbeea87edded9be5876104611d9671d2bc1e"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core/test/fixture/location.ts": {
+      "bytes": 988,
+      "sha256": "31adb6bde97261f30f9dcd64c85a2a413b9982383564bec1543de59c2b27fcfc"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core/test/plugin/session-remove.test.ts": {
+      "bytes": 2679,
+      "sha256": "6ecc8ca0ac8d217e2826dd03a492246edaec1767ce3f7989d13b3d467c1bf74d"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core/test/lib/effect.ts": {
+      "bytes": 3764,
+      "sha256": "5a272d92359c45cc8e5398b586abac2ce2398aa7aab4e06b654fcf11e837a474"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core/test/worktree.test.ts": {
+      "bytes": 41972,
+      "sha256": "ea831bbf3324cf7e091dfde3fec506871d4fa7ca4ca97da8917f082da0bc6da6"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core/src/plugin/host.ts": {
+      "bytes": 29372,
+      "sha256": "09e1543a66456b64d48f3be06f7860abc174c9931968fd1830c9750532458705"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core/src/plugin/promise.ts": {
+      "bytes": 110,
+      "sha256": "d808be873308ccbc90ba50c31b929f9b895ca1a60851edf78053a121fea8cd5f"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core/src/kv.ts": {
+      "bytes": 3138,
+      "sha256": "40f41ca6c6d77cf42b64c1ec1e535a306b8355740f62a7b59d762068ad153e36"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core/src/worktree.ts": {
+      "bytes": 14815,
+      "sha256": "502a5ddb77ed6cbff4da98367a7cccd5a8705e47ae828dd6e070ced7ce77a255"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/core/src/worktree/strategies.ts": {
+      "bytes": 2525,
+      "sha256": "55b5ad3c06939566417b44ec0c0fbadda8313f2aa44ae01967ff841dcbae3cee"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/plugin/src/effect/worktree.ts": {
+      "bytes": 929,
+      "sha256": "1e45ffc17c308262d91d89151fc1ee15a19321ea01d02b9ad06d68862c1b67c4"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/plugin/src/promise/worktree.ts": {
+      "bytes": 975,
+      "sha256": "4d55e938eb5544edc7073cb1a91633a2db7480c09ca6b98fe68f956c17aceb38"
+    },
+    "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/plugin/src/worktree.ts": {
+      "bytes": 700,
+      "sha256": "df473018ce5271d9ff145327851337dbd1130feca8c3dd604f4fa661a127aa28"
+    },
+    "/home/btnt51/ai/opencode/rust/e2e/tests/plugin-server-registry/registry.test.ts": {
+      "bytes": 9435,
+      "sha256": "dac44eb82358cd1904781da02ff8c24355167c1936e015ab5ee43dd86634ed3f"
+    },
+    "/home/btnt51/ai/opencode/rust/e2e/tests/plugin-server-registry/stage.py": {
+      "bytes": 1286,
+      "sha256": "7e16c110e1d69ac7f84c30a8475792f6ab61f303ae5fe73461d54f1498f58138"
+    },
+    "/tmp/opencode-loopback-case-cb5kc0pe/workspace/rust/e2e/tests/plugin-server-registry/registry.test.ts": {
+      "bytes": 9435,
+      "sha256": "dac44eb82358cd1904781da02ff8c24355167c1936e015ab5ee43dd86634ed3f"
+    }
+  },
+  "setup": {
+    "status": "passed",
+    "checkout": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade",
+    "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+    "bunVersion": "1.4.4"
+  },
+  "cleanup": {
+    "owner": "outer isolated launcher",
+    "receipt": "launch-exit.json"
+  },
+  "task": "M0.53.r02",
+  "elapsedSeconds": 7.74267443199642
+}
