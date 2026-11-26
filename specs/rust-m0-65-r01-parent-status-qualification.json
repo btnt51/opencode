@@ -1,0 +1,58 @@
+{
+  "story": "1-171",
+  "task": "M0.65.r01",
+  "attempt": 2,
+  "status": "accepted",
+  "title": "Verify all M0.01–64 statuses/dependencies.",
+  "decision": "Verified parent statuses and dependencies. The status audit identified the M0.37 substantive enumeration requirement as pending at this checkpoint.",
+  "platform": "linux-arm64",
+  "evidence": {
+    "initialAudit": {
+      "path": "specs/evidence/rust-m0r1-parent-status/audit-initial.json.gz",
+      "bytes": 178364,
+      "sha256": "551a28d5e5dea4a036a5b36e38479b010be7ad02a1a3b55b31a672ac03f60fc0"
+    },
+    "program": {
+      "path": "specs/evidence/rust-m0r1-parent-status/reconcile.py",
+      "bytes": 18607,
+      "sha256": "ec69d0b6d70cd0c9d831313e754e2d555dff6194d773f72cb74413c411fbb190"
+    },
+    "auditAtInputCommit": {
+      "path": "specs/evidence/rust-m0r1-parent-status/audit.json.gz",
+      "sha256": "6d3968cbf2bc904af80bcf79d4de07185442054a4a5dc0dd78c215c9fea6c872",
+      "bytes": 178419
+    }
+  },
+  "counts": {
+    "parents": 64,
+    "precedingStories": 170,
+    "frozenParentActs": 29,
+    "childDependencyDeclarations": 973,
+    "parentDependencyDeclarations": 98
+  },
+  "scope": "Atomic acceptance and current scoped evidence are reported separately from unconditional parent acceptance. The immutable original and the repaired Workerd candidate retain distinct observations.",
+  "brief": {
+    "path": "_bmad-output/implementation-artifacts/spec-epic-1-final-audit.md",
+    "bytes": 4130,
+    "sha256": "721bb8fd47d153e5ad311b1a9fb9cb11385c42a05e61dd52ee00359aaa585bb7"
+  },
+  "initialPayloadSha256": "cb0dd3945ca1091d772b00362ea2d80f675e275e66f650bf7a866a3fbd85b229",
+  "remainingMandatoryAtCheckpoint": [
+    "M0.37 active enumeration"
+  ],
+  "inputCommit": "26050b1681c12884db5b47384d98b9c59fc0cfad",
+  "payloadSha256": "2316908158dd916e1639fecea8025aa94811796f3cebfa42d36d2c2b0cdaa5d3",
+  "accepted_at": "2026-11-26T21:42:50.586341+00:00",
+  "verification": {
+    "review": "GO for status audit only. 1,705 static references, 29 frozen acts and 1,020 semantic snapshot digests checked; the retained initial and re-runnable commit-bound snapshot differ only by subsequently documented current table/budget changes. Final M0.37 closure is separate.",
+    "canonical": {
+      "command": "bun run check",
+      "exitCode": 0,
+      "tasksPassed": 35,
+      "tasksTotal": 35,
+      "path": "specs/evidence/rust-m0r4-workerd-limits/candidate-canonical.log.gz",
+      "sha256": "7e7782cfebbd0e98e8d449a9f53c24e49b89e8ba2436f9e29dd465a45684abc2",
+      "scope": "Latest identical product source tree."
+    }
+  }
+}
