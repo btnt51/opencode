@@ -80,7 +80,7 @@ def plugin(feature, historical_entities, proof_index, source_index, current_face
     source_refs = [reference(SURFACE + 'extraction/proofs-private.json', '/proofs/' + str(i)) for i, _ in proofs]
     if feature['source']['path'] in source_index:
         source_refs.append(reference(SURFACE + 'extraction/source-index.json', '/sources/' + str(source_index[feature['source']['path']])))
-    callable_declaration = bool(feature['signatures']) or any(entity['kind'] in ['callable', 'editor-member', 'callable-object'] for _, entity in entities)
+    callable_declaration = bool(feature['signatures']) or any(entity['kind'] in ['callable', 'callable-object'] for _, entity in entities)
     status = 'source-only' if callable_declaration else 'non-callable declaration/container'
     why = ('Historical signature or callback contract is source evidence; Original behavioral facets remain unknown.' if callable_declaration else
            'Historical value/container/opaque declaration is not counted as an independently executed callable.')
@@ -117,6 +117,127 @@ def plugin(feature, historical_entities, proof_index, source_index, current_face
         current['why'] = 'Historical container or returned-control boundary is not a current top-level method identity; no runtime assertion from family/name resemblance.'
     return {'status': status, 'why': why, 'owner': 'M0.53 historical public-contract owner',
             'historicalInventory': declaration_refs, 'historicalElementSources': source_refs, 'currentAssessment': current}
+
+
+def scoped_facets(facet):
+    result = {}
+    for name, link in facet['facets'].items():
+        path = link['file']
+        target = resolve(load(path), link['pointer'])
+        scope_keys = ['qualification', 'status', 'kind', 'scope', 'mechanism',
+                      'executionAtExactPath', 'executionAtExactFacade', 'effectDisposition',
+                      'claim', 'limits', 'rejectionStatus', 'orderingStatus', 'applicability']
+        scopes = {key: target[key] for key in scope_keys if key in target}
+        if isinstance(target.get('sdk'), dict):
+            scopes['sdkExecution'] = target['sdk'].get('execution')
+        result[name] = {'evidence': reference(path, link['pointer']), 'scope': scopes}
+    return result
+
+
+def refine_current(rows, current_facets):
+    success_base = 'specs/evidence/rust-m0r2-plugin-success/'
+    success_controls = success_base + 'editor-public-v232/map.json.gz'
+    effect_path = 'specs/evidence/rust-m0r4-plugin-effects/current-public-v232/map.json.gz'
+    rejection_path = 'specs/evidence/rust-m0r3-plugin-rejections/current-public-v232/map.json.gz'
+    rpc = success_base + 'rpc-controls-v232/runtime67/result.json'
+    direct = 0
+    for row in rows:
+        current = row['currentAssessment']
+        if 'currentKey' in current:
+            _, facet = current_facets[current['currentKey']]
+            current['facets'] = scoped_facets(facet)
+            current['status'] = 'bounded-current-evidence'
+            current['why'] = 'Exact independent current success/rejection/effect dispositions are linked outward with their own scopes; this does not upgrade earlier-version behavioral unknowns.'
+            direct += 1
+        if row['family'] not in ['effect', 'promise', 'tui']:
+            continue
+        path = row['id'].split(':Context.', 1)[1]
+        if '.transform.callback.input.' in path and not row['kind'] == 'registration':
+            parent = row['family'] + '.' + path.replace('.transform.callback.input.', '.')
+            prefix = 'callback-editor:' + parent + '.'
+            children = [(index, facet) for key, (index, facet) in current_facets.items() if key.startswith(prefix)]
+            if children:
+                row['semanticCategory'] = 'editor-container'
+                row['status'] = 'non-callable declaration/container'
+                row['why'] = 'This historical callback input property is a structural editor namespace whose child methods have exact current identities; it is not removed.'
+                current['status'] = 'non-callable declaration/container'
+                current['why'] = 'Exact current editor children and their named success/error/effect scenarios are present.'
+                current['children'] = [{'key': facet['key'], 'reconciliation': reference(RECONCILIATION, '/facets/' + str(index)), 'facets': scoped_facets(facet)} for index, facet in children]
+        if '.return.' in path:
+            parent, member = path.split('.return.', 1)
+            row['semanticCategory'] = 'structural-returned-object' if member == 'events' else 'executable-returned-control'
+            row['executable'] = member != 'events'
+            row['callable'] = row['executable'] and not (row['family'] == 'effect' and member == 'dispose')
+            row['status'] = 'non-callable declaration/container' if member == 'events' else 'source-only'
+            row['why'] = ('Returned events object is structural; its emit child is separately classified.' if member == 'events' else
+                          'Promise dispose is callable; Effect dispose is an executable Effect value. Returned emit is a typed callable. Historical behavioral facets remain unresolved independently of current evidence.')
+            current['status'] = 'non-callable declaration/container' if member == 'events' else 'bounded-current-evidence'
+            current['returnedMember'] = member
+            current['executable'] = row['executable']
+            current['callable'] = row['callable']
+            current['why'] = 'Exact returned-control mechanism and matching current named observations are linked below; no historical runtime or per-domain execution is inferred beyond each receipt.'
+            parent_key = 'context:' + row['family'] + '.' + parent
+            if parent_key not in current_facets:
+                raise ValueError('Returned control parent absent: ' + row['id'])
+            parent_index, parent_facet = current_facets[parent_key]
+            current['parent'] = {'key': parent_key, 'reconciliation': reference(RECONCILIATION, '/facets/' + str(parent_index)), 'facets': scoped_facets(parent_facet)}
+            current['returnedControls'] = []
+            if parent == 'rpc.register':
+                case_index = 0 if row['family'] == 'effect' else 1
+                case = resolve(load(rpc), '/gates/0/summary/caseResults/' + str(case_index))
+                current['returnedControls'].append({'name': case['name'], 'evidence': reference(rpc, '/gates/0/summary/caseResults/' + str(case_index)),
+                                                   'scope': 'Typed event emission to a real stream and registration cleanup at the named facade; same-current-revision observation only.'})
+                if member == 'dispose':
+                    current['returnedControls'].append({'evidence': reference(success_controls, '/returnedControls/1'), 'scope': 'Earlier RPC registration receipt proves disposal completion only; events.emit uses the separate runtime67 witness.'})
+            elif member == 'dispose':
+                current['returnedControls'].append({'evidence': reference(rejection_path, '/returnedControls/0'),
+                                                   'scope': 'Actual shared registration dispose-once/rebuild and hook-removal mechanisms. This does not claim each domain was separately invoked by the shared-mechanism test.'})
+                domain = parent.split('.')[0]
+                control_index = (5 if domain == 'mcp' else 4 if domain == 'tool' and parent.endswith('.transform') else
+                                 3 if domain in ['agent', 'provider', 'model', 'skill', 'reference', 'integration'] else
+                                 0 if parent.endswith('.transform') and domain != 'worktree' else None)
+                if control_index is not None:
+                    current['returnedControls'].append({'evidence': reference(success_controls, '/returnedControls/' + str(control_index)),
+                                                       'scope': load(success_controls)['returnedControls'][control_index]['scope']})
+                current['returnedControls'].append({'evidence': reference(effect_path, '/returnedControls/0'),
+                                                   'scope': 'Effect dispose is an executable effect value; Promise dispose is a callable. Shared domain registration disposal is scoped to its retained named cases.'})
+        if row['id'] == 'tui:Context.client.rpc.call':
+            compound = load(RECONCILIATION)['compoundProperties']
+            number = next(i for i, item in enumerate(compound) if item['id'] == 'tui.client.rpc.call')
+            current['status'] = 'bounded-current-evidence'
+            current['semanticCategory'] = 'raw-compound-member'
+            current['evidence'] = reference(RECONCILIATION, '/compoundProperties/' + str(number))
+            current['why'] = 'Raw call is an own member of the callable client.rpc object, not Function.prototype.call. Shared SDK/source evidence is scoped; no positive raw TUI host invocation is invented.'
+            current['perHostRawInvocationObserved'] = False
+    for row in rows:
+        for control in row['currentAssessment'].get('returnedControls', []):
+            if 'name' in control:
+                continue
+            entry = resolve(load(control['evidence']['path']), control['evidence']['pointer'])
+            named = []
+            if isinstance(entry.get('evidence'), str):
+                relative, _, address = entry['evidence'].partition('#')
+                receipt = success_base + relative
+                gate = resolve(load(receipt), address)
+                for number, case in enumerate(gate['summary']['caseResults']):
+                    if case['name'].lower().startswith(row['family']):
+                        named.append({'name': case['name'], 'evidence': reference(receipt, address + '/summary/caseResults/' + str(number))})
+            elif isinstance(entry.get('evidence'), list):
+                for number, witness in enumerate(entry['evidence']):
+                    if witness.get('selectedTitle'):
+                        named.append({'name': witness['selectedTitle'],
+                                      'evidence': reference(control['evidence']['path'], control['evidence']['pointer'] + '/evidence/' + str(number))})
+            control['namedScenarios'] = named
+    if direct != 527:
+        raise ValueError('Exact original/current facet join count changed: ' + str(direct))
+    returned = [row for row in rows if '.return.' in row['id']]
+    if len(returned) != 40 or sum(row['executable'] for row in returned) != 38:
+        raise ValueError('Returned executable/structural control counts differ')
+    if sum(row.get('semanticCategory') == 'editor-container' for row in rows) != 12:
+        raise ValueError('Editor container count differs')
+    return {'directCurrentFacetMaps': direct, 'editorContainers': 12, 'returnedObjects': 40,
+            'executableReturnedControls': 38, 'disposeControls': 36, 'rpcEmitControls': 2, 'structuralEventsObjects': 2,
+            'rawTuiCompoundMember': 1}
 
 
 def cli(feature, catalog, frozen):
@@ -217,6 +338,7 @@ def main():
         rows.append({**row, **disposition})
     if len({row['id'] for row in rows}) != 818:
         raise ValueError('Duplicate classified feature')
+    semantic_counts = refine_current(rows, current_facets)
     current_gaps = [row for row in current_map['facets'] if not all(name in row['facets'] for name in ['success', 'rejection', 'effects'])]
     if current_gaps:
         raise ValueError('Accepted current map has incomplete mandatory facets')
@@ -226,11 +348,12 @@ def main():
             'historicalPublicInventory': reference(SURFACE + 'public/manifest.json'),
             'acceptedTraceability': reference('specs/evidence/rust-m0r1-epic-traceability/map.json.gz'),
             'rows': rows, 'counts': {'features': len(rows), 'families': expected, 'statuses': dict(collections.Counter(row['status'] for row in rows)),
-                                    'currentAssessments': dict(collections.Counter(row['currentAssessment']['status'] for row in rows))},
+                                    'currentAssessments': dict(collections.Counter(row['currentAssessment']['status'] for row in rows)), 'semantic': semantic_counts},
             'classificationJoinBlockers': [{'id': row['id'], 'owner': row['owner'], 'why': row['why']} for row in rows if row['status'] == 'scoped blocker'],
             'historicalUnknowns': {'featureCount': sum(bool(row['historicalUnknownFacets']) for row in rows),
                                   'facetCount': sum(len(row['historicalUnknownFacets']) for row in rows),
                                   'status': 'Original historical unresolved records preserved; not promoted to passing and not automatically current mandatory obligations.'},
+            'remainingUnresolvedCurrentIDs': [row['id'] for row in rows if row['currentAssessment']['status'] in ['scoped blocker', 'version-limited/removed']],
             'currentMandatoryGaps': [],
             'currentGapAudit': {'pluginFacets': reference(RECONCILIATION, '/facets'), 'checkedCurrentIdentities': 1144,
                                 'result': 'No specific current mandatory gap is identified by these historical unlinked declarations. Current accepted plugin facets are complete at their own boundaries; CLI tokens, package names and deferred targets do not create new runtime obligations.',

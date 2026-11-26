@@ -420,7 +420,7 @@ M0.03 принят в конечном reference-профиле A–J. Девя�
 
 | ID | Статус | Атомарный результат | Готово, когда |
 | --- | --- | --- | --- |
-| M0.64 | Частично | Связать capability → scenario → evidence | Дополнены текущие 314 mapped/34 unmapped claims и 136 linked/818 unlinked features; relation-only links не повышают статус возможности Эталон: [источники и условие запуска — Сверка покрытия](rust-original-evidence-policy.md#inventory). |
+| M0.64 | [Сверка принята](rust-m0-64-r03-epic-accounting-qualification.json) | Связать capability → scenario → evidence | Дополнены текущие 314 mapped/34 unmapped claims и 136 linked/818 unlinked features; relation-only links не повышают статус возможности Эталон: [источники и условие запуска — Сверка покрытия](rust-original-evidence-policy.md#inventory). |
 | M0.65 | Частично | Принять полный M0 | M0.01–64 закрыты, обязательный reference corpus воспроизводим, все R1–R8 и численные gates проверены, итоговый акт перечисляет доказательства без неизвестных обязательных границ Эталон: [источники и условие запуска — Сверка покрытия](rust-original-evidence-policy.md#inventory). |
 
 ## M1 — каркас и проверка совместимости
