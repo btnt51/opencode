@@ -1,0 +1,784 @@
+{
+  "caveat": "Shared GUI SDK factory does not establish GUI execution; fixture forwarding does not establish backend effects; platform groups require actual integration effects, fixture checks can still proceed on current host.",
+  "counts": {
+    "effect": {
+      "qualified-at-boundary": 49,
+      "unresolved": 55
+    },
+    "gui": {
+      "shared-behavior-only": 195,
+      "unresolved": 90
+    },
+    "promise": {
+      "qualified-at-boundary": 49,
+      "unresolved": 55
+    },
+    "tui": {
+      "qualified-at-boundary": 168,
+      "shared-behavior-only": 58,
+      "unresolved": 75
+    }
+  },
+  "denominator": 794,
+  "denominatorScope": [
+    "Promise Context",
+    "Effect Context",
+    "TUI Context",
+    "GUI renderer Context"
+  ],
+  "gapGroups": {
+    "effect.agent": [
+      "effect.agent.get"
+    ],
+    "effect.aisdk": [
+      "effect.aisdk.hook"
+    ],
+    "effect.credential": [
+      "effect.credential.activate"
+    ],
+    "effect.event": [
+      "effect.event.subscribe"
+    ],
+    "effect.experimental": [
+      "effect.experimental.generate.decisions",
+      "effect.experimental.generate.image",
+      "effect.experimental.generate.text",
+      "effect.experimental.terminal.read"
+    ],
+    "effect.generate": [
+      "effect.generate.text"
+    ],
+    "effect.integration": [
+      "effect.integration.command.cancel",
+      "effect.integration.command.connect",
+      "effect.integration.command.status",
+      "effect.integration.connect.external",
+      "effect.integration.connect.key",
+      "effect.integration.connection.active",
+      "effect.integration.connection.resolve",
+      "effect.integration.connection.status",
+      "effect.integration.get",
+      "effect.integration.oauth.cancel",
+      "effect.integration.oauth.complete",
+      "effect.integration.oauth.connect",
+      "effect.integration.oauth.status"
+    ],
+    "effect.mcp": [
+      "effect.mcp.list",
+      "effect.mcp.reload",
+      "effect.mcp.transform"
+    ],
+    "effect.model": [
+      "effect.model.default"
+    ],
+    "effect.permission": [
+      "effect.permission.assert",
+      "effect.permission.get",
+      "effect.permission.hook",
+      "effect.permission.list",
+      "effect.permission.reply"
+    ],
+    "effect.plugin": [
+      "effect.plugin.list"
+    ],
+    "effect.provider": [
+      "effect.provider.get"
+    ],
+    "effect.rpc": [
+      "effect.rpc",
+      "effect.rpc.register"
+    ],
+    "effect.session": [
+      "effect.session.command",
+      "effect.session.context",
+      "effect.session.create",
+      "effect.session.generate",
+      "effect.session.hook",
+      "effect.session.interrupt",
+      "effect.session.move",
+      "effect.session.prompt",
+      "effect.session.switchAgent",
+      "effect.session.switchModel",
+      "effect.session.synthetic",
+      "effect.session.update",
+      "effect.session.wait"
+    ],
+    "effect.shell": [
+      "effect.shell.hook"
+    ],
+    "effect.tool": [
+      "effect.tool.hook"
+    ],
+    "effect.vcs": [
+      "effect.vcs.base",
+      "effect.vcs.branch.list",
+      "effect.vcs.diff",
+      "effect.vcs.get"
+    ],
+    "effect.websearch": [
+      "effect.websearch.query"
+    ],
+    "gui.add": [
+      "gui.add"
+    ],
+    "gui.appearance": [
+      "gui.appearance.font",
+      "gui.appearance.mode"
+    ],
+    "gui.attention": [
+      "gui.attention.notify"
+    ],
+    "gui.client": [
+      "gui.client.event.subscribe"
+    ],
+    "gui.commands": [
+      "gui.commands.run"
+    ],
+    "gui.desktop": [
+      "gui.desktop.installed",
+      "gui.desktop.launch",
+      "gui.desktop.pick",
+      "gui.desktop.reveal",
+      "gui.desktop.zoom"
+    ],
+    "gui.dialogs": [
+      "gui.dialogs.active",
+      "gui.dialogs.alert",
+      "gui.dialogs.confirm",
+      "gui.dialogs.prompt",
+      "gui.dialogs.select"
+    ],
+    "gui.embeds": [
+      "gui.embeds.capture",
+      "gui.embeds.View"
+    ],
+    "gui.keybinds": [
+      "gui.keybinds.keybind",
+      "gui.keybinds.keys",
+      "gui.keybinds.matches"
+    ],
+    "gui.layout": [
+      "gui.layout.close",
+      "gui.layout.draft",
+      "gui.layout.hide",
+      "gui.layout.narrow",
+      "gui.layout.open",
+      "gui.layout.project",
+      "gui.layout.ready",
+      "gui.layout.scroll.get",
+      "gui.layout.scroll.set",
+      "gui.layout.settings",
+      "gui.layout.side.menu",
+      "gui.layout.side.opened",
+      "gui.layout.side.resize",
+      "gui.layout.side.toggle",
+      "gui.layout.side.width",
+      "gui.layout.sidebar.opened",
+      "gui.layout.state",
+      "gui.layout.stored",
+      "gui.layout.toggle"
+    ],
+    "gui.links": [
+      "gui.links.exists",
+      "gui.links.open"
+    ],
+    "gui.list": [
+      "gui.list"
+    ],
+    "gui.locale": [
+      "gui.locale.direction",
+      "gui.locale.locale"
+    ],
+    "gui.main": [
+      "gui.main"
+    ],
+    "gui.plural": [
+      "gui.plural"
+    ],
+    "gui.provide": [
+      "gui.provide"
+    ],
+    "gui.router": [
+      "gui.router.path",
+      "gui.router.routing"
+    ],
+    "gui.screen": [
+      "gui.screen.current"
+    ],
+    "gui.servers": [
+      "gui.servers.get",
+      "gui.servers.list"
+    ],
+    "gui.sessions": [
+      "gui.sessions.current",
+      "gui.sessions.list"
+    ],
+    "gui.storage": [
+      "gui.storage.memory",
+      "gui.storage.remove",
+      "gui.storage.store"
+    ],
+    "gui.system": [
+      "gui.system.copy",
+      "gui.system.openExternal",
+      "gui.system.save"
+    ],
+    "gui.t": [
+      "gui.t"
+    ],
+    "gui.tabs": [
+      "gui.tabs.close",
+      "gui.tabs.focus",
+      "gui.tabs.list",
+      "gui.tabs.move",
+      "gui.tabs.open"
+    ],
+    "gui.toast": [
+      "gui.toast.show"
+    ],
+    "gui.ui": [
+      "gui.ui.Button",
+      "gui.ui.Code",
+      "gui.ui.Dialog",
+      "gui.ui.Icon",
+      "gui.ui.IconButton",
+      "gui.ui.Keybind",
+      "gui.ui.Loader",
+      "gui.ui.Markdown",
+      "gui.ui.Menu",
+      "gui.ui.MenuGroup",
+      "gui.ui.MenuItem",
+      "gui.ui.MenuSeparator",
+      "gui.ui.MenuSub",
+      "gui.ui.Select",
+      "gui.ui.SettingsLayout",
+      "gui.ui.SettingsRow",
+      "gui.ui.SettingsSection",
+      "gui.ui.Switch",
+      "gui.ui.TextInput",
+      "gui.ui.Tooltip"
+    ],
+    "gui.use": [
+      "gui.use"
+    ],
+    "gui.workspaces": [
+      "gui.workspaces.on"
+    ],
+    "promise.agent": [
+      "promise.agent.get"
+    ],
+    "promise.aisdk": [
+      "promise.aisdk.hook"
+    ],
+    "promise.credential": [
+      "promise.credential.activate"
+    ],
+    "promise.event": [
+      "promise.event.subscribe"
+    ],
+    "promise.experimental": [
+      "promise.experimental.generate.decisions",
+      "promise.experimental.generate.image",
+      "promise.experimental.generate.text",
+      "promise.experimental.terminal.read"
+    ],
+    "promise.generate": [
+      "promise.generate.text"
+    ],
+    "promise.integration": [
+      "promise.integration.command.cancel",
+      "promise.integration.command.connect",
+      "promise.integration.command.status",
+      "promise.integration.connect.external",
+      "promise.integration.connect.key",
+      "promise.integration.connection.active",
+      "promise.integration.connection.resolve",
+      "promise.integration.connection.status",
+      "promise.integration.get",
+      "promise.integration.oauth.cancel",
+      "promise.integration.oauth.complete",
+      "promise.integration.oauth.connect",
+      "promise.integration.oauth.status"
+    ],
+    "promise.mcp": [
+      "promise.mcp.list",
+      "promise.mcp.reload",
+      "promise.mcp.transform"
+    ],
+    "promise.model": [
+      "promise.model.default"
+    ],
+    "promise.permission": [
+      "promise.permission.assert",
+      "promise.permission.get",
+      "promise.permission.hook",
+      "promise.permission.list",
+      "promise.permission.reply"
+    ],
+    "promise.plugin": [
+      "promise.plugin.list"
+    ],
+    "promise.provider": [
+      "promise.provider.get"
+    ],
+    "promise.rpc": [
+      "promise.rpc",
+      "promise.rpc.register"
+    ],
+    "promise.session": [
+      "promise.session.command",
+      "promise.session.context",
+      "promise.session.create",
+      "promise.session.generate",
+      "promise.session.hook",
+      "promise.session.interrupt",
+      "promise.session.move",
+      "promise.session.prompt",
+      "promise.session.switchAgent",
+      "promise.session.switchModel",
+      "promise.session.synthetic",
+      "promise.session.update",
+      "promise.session.wait"
+    ],
+    "promise.shell": [
+      "promise.shell.hook"
+    ],
+    "promise.tool": [
+      "promise.tool.hook"
+    ],
+    "promise.vcs": [
+      "promise.vcs.base",
+      "promise.vcs.branch.list",
+      "promise.vcs.diff",
+      "promise.vcs.get"
+    ],
+    "promise.websearch": [
+      "promise.websearch.query"
+    ],
+    "tui.attention": [
+      "tui.attention.notify"
+    ],
+    "tui.client": [
+      "tui.client.event.subscribe"
+    ],
+    "tui.data": [
+      "tui.data.listen",
+      "tui.data.location.agent.invalidate",
+      "tui.data.location.command.invalidate",
+      "tui.data.location.command.list",
+      "tui.data.location.command.sync",
+      "tui.data.location.integration.invalidate",
+      "tui.data.location.integration.sync",
+      "tui.data.location.invalidate",
+      "tui.data.location.mcp.resource.invalidate",
+      "tui.data.location.mcp.resource.sync",
+      "tui.data.location.mcp.server.invalidate",
+      "tui.data.location.mcp.server.sync",
+      "tui.data.location.model.invalidate",
+      "tui.data.location.model.sync",
+      "tui.data.location.provider.invalidate",
+      "tui.data.location.provider.list",
+      "tui.data.location.provider.sync",
+      "tui.data.location.reference.invalidate",
+      "tui.data.location.reference.sync",
+      "tui.data.location.skill.invalidate",
+      "tui.data.location.skill.list",
+      "tui.data.location.skill.sync",
+      "tui.data.location.sync",
+      "tui.data.location.vcs.invalidate",
+      "tui.data.location.vcs.sync",
+      "tui.data.on",
+      "tui.data.project.invalidate",
+      "tui.data.project.permission.invalidate",
+      "tui.data.project.permission.list",
+      "tui.data.project.permission.sync",
+      "tui.data.project.sync",
+      "tui.data.session.form.cancel",
+      "tui.data.session.form.reply",
+      "tui.data.session.invalidate",
+      "tui.data.session.list",
+      "tui.data.session.message.invalidate",
+      "tui.data.session.permission.invalidate",
+      "tui.data.shell.get",
+      "tui.data.shell.invalidate"
+    ],
+    "tui.keymap": [
+      "tui.keymap.active",
+      "tui.keymap.commands",
+      "tui.keymap.dispatch",
+      "tui.keymap.layer",
+      "tui.keymap.mode.current",
+      "tui.keymap.mode.push",
+      "tui.keymap.pending",
+      "tui.keymap.shortcuts"
+    ],
+    "tui.markdown": [
+      "tui.markdown.registerCodeBlockRenderer"
+    ],
+    "tui.storage": [
+      "tui.storage.memory",
+      "tui.storage.store"
+    ],
+    "tui.ui": [
+      "tui.ui.dialog.alert",
+      "tui.ui.dialog.clear",
+      "tui.ui.dialog.confirm",
+      "tui.ui.dialog.prompt",
+      "tui.ui.dialog.select",
+      "tui.ui.dialog.set",
+      "tui.ui.dialog.show",
+      "tui.ui.format.path",
+      "tui.ui.model.current",
+      "tui.ui.panel.close",
+      "tui.ui.panel.current",
+      "tui.ui.panel.open",
+      "tui.ui.router.current",
+      "tui.ui.router.navigate",
+      "tui.ui.router.register",
+      "tui.ui.slot",
+      "tui.ui.tabs.close",
+      "tui.ui.tabs.enabled",
+      "tui.ui.tabs.focus",
+      "tui.ui.tabs.list",
+      "tui.ui.tabs.move",
+      "tui.ui.tabs.open",
+      "tui.ui.toast.show"
+    ]
+  },
+  "nextActionCounts": {
+    "currentHostFixturesOrServiceActions": 263,
+    "realPlatformEffectQualification": 12
+  },
+  "revision": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "sha256": "c3e39f1a33e98aa942e3f5ae4697ffa7ed5827e73c3a8c2a207c3d41770ea5e2",
+  "stockRuns": {
+    "app": {
+      "counts": {
+        "pass": 182
+      },
+      "credit": 1,
+      "reason": "only explicit positive source:test:receipt witnesses count; aggregate passes and LCOV do not",
+      "receipt": "specs/evidence/rust-m0r2-plugin-success/current-stock-v232/app-run.json",
+      "status": "partially-joined"
+    },
+    "core": {
+      "counts": {
+        "pass": 522
+      },
+      "credit": 14,
+      "reason": "only explicit positive source:test:receipt witnesses count; aggregate passes and LCOV do not",
+      "receipt": "specs/evidence/rust-m0r2-plugin-success/current-stock-v232/core-run.json",
+      "status": "partially-joined"
+    },
+    "desktop": {
+      "counts": {
+        "pass": 80
+      },
+      "credit": 0,
+      "reason": "only explicit positive source:test:receipt witnesses count; aggregate passes and LCOV do not",
+      "receipt": "specs/evidence/rust-m0r2-plugin-success/current-stock-v232/desktop-run.json",
+      "status": "available-unjoined"
+    },
+    "plugin": {
+      "counts": {
+        "pass": 35
+      },
+      "credit": 0,
+      "reason": "only explicit positive source:test:receipt witnesses count; aggregate passes and LCOV do not",
+      "receipt": "specs/evidence/rust-m0r2-plugin-success/current-stock-v232/plugin-run.json",
+      "status": "available-unjoined"
+    },
+    "tui": {
+      "counts": {
+        "fail": 4,
+        "pass": 92
+      },
+      "credit": 0,
+      "reason": "only explicit positive source:test:receipt witnesses count; aggregate passes and LCOV do not",
+      "receipt": "specs/evidence/rust-m0r2-plugin-success/current-stock-v232/tui-run.json",
+      "status": "available-unjoined"
+    }
+  },
+  "uniqueCounts": {
+    "qualified-at-boundary": 266,
+    "shared-behavior-only": 253,
+    "unresolved": 275
+  },
+  "unresolvedMethods": [
+    "effect.agent.get",
+    "effect.aisdk.hook",
+    "effect.credential.activate",
+    "effect.event.subscribe",
+    "effect.experimental.generate.decisions",
+    "effect.experimental.generate.image",
+    "effect.experimental.generate.text",
+    "effect.experimental.terminal.read",
+    "effect.generate.text",
+    "effect.integration.command.cancel",
+    "effect.integration.command.connect",
+    "effect.integration.command.status",
+    "effect.integration.connect.external",
+    "effect.integration.connect.key",
+    "effect.integration.connection.active",
+    "effect.integration.connection.resolve",
+    "effect.integration.connection.status",
+    "effect.integration.get",
+    "effect.integration.oauth.cancel",
+    "effect.integration.oauth.complete",
+    "effect.integration.oauth.connect",
+    "effect.integration.oauth.status",
+    "effect.mcp.list",
+    "effect.mcp.reload",
+    "effect.mcp.transform",
+    "effect.model.default",
+    "effect.permission.assert",
+    "effect.permission.get",
+    "effect.permission.hook",
+    "effect.permission.list",
+    "effect.permission.reply",
+    "effect.plugin.list",
+    "effect.provider.get",
+    "effect.rpc",
+    "effect.rpc.register",
+    "effect.session.command",
+    "effect.session.context",
+    "effect.session.create",
+    "effect.session.generate",
+    "effect.session.hook",
+    "effect.session.interrupt",
+    "effect.session.move",
+    "effect.session.prompt",
+    "effect.session.switchAgent",
+    "effect.session.switchModel",
+    "effect.session.synthetic",
+    "effect.session.update",
+    "effect.session.wait",
+    "effect.shell.hook",
+    "effect.tool.hook",
+    "effect.vcs.base",
+    "effect.vcs.branch.list",
+    "effect.vcs.diff",
+    "effect.vcs.get",
+    "effect.websearch.query",
+    "gui.add",
+    "gui.appearance.font",
+    "gui.appearance.mode",
+    "gui.attention.notify",
+    "gui.client.event.subscribe",
+    "gui.commands.run",
+    "gui.desktop.installed",
+    "gui.desktop.launch",
+    "gui.desktop.pick",
+    "gui.desktop.reveal",
+    "gui.desktop.zoom",
+    "gui.dialogs.active",
+    "gui.dialogs.alert",
+    "gui.dialogs.confirm",
+    "gui.dialogs.prompt",
+    "gui.dialogs.select",
+    "gui.embeds.capture",
+    "gui.embeds.View",
+    "gui.keybinds.keybind",
+    "gui.keybinds.keys",
+    "gui.keybinds.matches",
+    "gui.layout.close",
+    "gui.layout.draft",
+    "gui.layout.hide",
+    "gui.layout.narrow",
+    "gui.layout.open",
+    "gui.layout.project",
+    "gui.layout.ready",
+    "gui.layout.scroll.get",
+    "gui.layout.scroll.set",
+    "gui.layout.settings",
+    "gui.layout.side.menu",
+    "gui.layout.side.opened",
+    "gui.layout.side.resize",
+    "gui.layout.side.toggle",
+    "gui.layout.side.width",
+    "gui.layout.sidebar.opened",
+    "gui.layout.state",
+    "gui.layout.stored",
+    "gui.layout.toggle",
+    "gui.links.exists",
+    "gui.links.open",
+    "gui.list",
+    "gui.locale.direction",
+    "gui.locale.locale",
+    "gui.main",
+    "gui.plural",
+    "gui.provide",
+    "gui.router.path",
+    "gui.router.routing",
+    "gui.screen.current",
+    "gui.servers.get",
+    "gui.servers.list",
+    "gui.sessions.current",
+    "gui.sessions.list",
+    "gui.storage.memory",
+    "gui.storage.remove",
+    "gui.storage.store",
+    "gui.system.copy",
+    "gui.system.openExternal",
+    "gui.system.save",
+    "gui.t",
+    "gui.tabs.close",
+    "gui.tabs.focus",
+    "gui.tabs.list",
+    "gui.tabs.move",
+    "gui.tabs.open",
+    "gui.toast.show",
+    "gui.ui.Button",
+    "gui.ui.Code",
+    "gui.ui.Dialog",
+    "gui.ui.Icon",
+    "gui.ui.IconButton",
+    "gui.ui.Keybind",
+    "gui.ui.Loader",
+    "gui.ui.Markdown",
+    "gui.ui.Menu",
+    "gui.ui.MenuGroup",
+    "gui.ui.MenuItem",
+    "gui.ui.MenuSeparator",
+    "gui.ui.MenuSub",
+    "gui.ui.Select",
+    "gui.ui.SettingsLayout",
+    "gui.ui.SettingsRow",
+    "gui.ui.SettingsSection",
+    "gui.ui.Switch",
+    "gui.ui.TextInput",
+    "gui.ui.Tooltip",
+    "gui.use",
+    "gui.workspaces.on",
+    "promise.agent.get",
+    "promise.aisdk.hook",
+    "promise.credential.activate",
+    "promise.event.subscribe",
+    "promise.experimental.generate.decisions",
+    "promise.experimental.generate.image",
+    "promise.experimental.generate.text",
+    "promise.experimental.terminal.read",
+    "promise.generate.text",
+    "promise.integration.command.cancel",
+    "promise.integration.command.connect",
+    "promise.integration.command.status",
+    "promise.integration.connect.external",
+    "promise.integration.connect.key",
+    "promise.integration.connection.active",
+    "promise.integration.connection.resolve",
+    "promise.integration.connection.status",
+    "promise.integration.get",
+    "promise.integration.oauth.cancel",
+    "promise.integration.oauth.complete",
+    "promise.integration.oauth.connect",
+    "promise.integration.oauth.status",
+    "promise.mcp.list",
+    "promise.mcp.reload",
+    "promise.mcp.transform",
+    "promise.model.default",
+    "promise.permission.assert",
+    "promise.permission.get",
+    "promise.permission.hook",
+    "promise.permission.list",
+    "promise.permission.reply",
+    "promise.plugin.list",
+    "promise.provider.get",
+    "promise.rpc",
+    "promise.rpc.register",
+    "promise.session.command",
+    "promise.session.context",
+    "promise.session.create",
+    "promise.session.generate",
+    "promise.session.hook",
+    "promise.session.interrupt",
+    "promise.session.move",
+    "promise.session.prompt",
+    "promise.session.switchAgent",
+    "promise.session.switchModel",
+    "promise.session.synthetic",
+    "promise.session.update",
+    "promise.session.wait",
+    "promise.shell.hook",
+    "promise.tool.hook",
+    "promise.vcs.base",
+    "promise.vcs.branch.list",
+    "promise.vcs.diff",
+    "promise.vcs.get",
+    "promise.websearch.query",
+    "tui.attention.notify",
+    "tui.client.event.subscribe",
+    "tui.data.listen",
+    "tui.data.location.agent.invalidate",
+    "tui.data.location.command.invalidate",
+    "tui.data.location.command.list",
+    "tui.data.location.command.sync",
+    "tui.data.location.integration.invalidate",
+    "tui.data.location.integration.sync",
+    "tui.data.location.invalidate",
+    "tui.data.location.mcp.resource.invalidate",
+    "tui.data.location.mcp.resource.sync",
+    "tui.data.location.mcp.server.invalidate",
+    "tui.data.location.mcp.server.sync",
+    "tui.data.location.model.invalidate",
+    "tui.data.location.model.sync",
+    "tui.data.location.provider.invalidate",
+    "tui.data.location.provider.list",
+    "tui.data.location.provider.sync",
+    "tui.data.location.reference.invalidate",
+    "tui.data.location.reference.sync",
+    "tui.data.location.skill.invalidate",
+    "tui.data.location.skill.list",
+    "tui.data.location.skill.sync",
+    "tui.data.location.sync",
+    "tui.data.location.vcs.invalidate",
+    "tui.data.location.vcs.sync",
+    "tui.data.on",
+    "tui.data.project.invalidate",
+    "tui.data.project.permission.invalidate",
+    "tui.data.project.permission.list",
+    "tui.data.project.permission.sync",
+    "tui.data.project.sync",
+    "tui.data.session.form.cancel",
+    "tui.data.session.form.reply",
+    "tui.data.session.invalidate",
+    "tui.data.session.list",
+    "tui.data.session.message.invalidate",
+    "tui.data.session.permission.invalidate",
+    "tui.data.shell.get",
+    "tui.data.shell.invalidate",
+    "tui.keymap.active",
+    "tui.keymap.commands",
+    "tui.keymap.dispatch",
+    "tui.keymap.layer",
+    "tui.keymap.mode.current",
+    "tui.keymap.mode.push",
+    "tui.keymap.pending",
+    "tui.keymap.shortcuts",
+    "tui.markdown.registerCodeBlockRenderer",
+    "tui.storage.memory",
+    "tui.storage.store",
+    "tui.ui.dialog.alert",
+    "tui.ui.dialog.clear",
+    "tui.ui.dialog.confirm",
+    "tui.ui.dialog.prompt",
+    "tui.ui.dialog.select",
+    "tui.ui.dialog.set",
+    "tui.ui.dialog.show",
+    "tui.ui.format.path",
+    "tui.ui.model.current",
+    "tui.ui.panel.close",
+    "tui.ui.panel.current",
+    "tui.ui.panel.open",
+    "tui.ui.router.current",
+    "tui.ui.router.navigate",
+    "tui.ui.router.register",
+    "tui.ui.slot",
+    "tui.ui.tabs.close",
+    "tui.ui.tabs.enabled",
+    "tui.ui.tabs.focus",
+    "tui.ui.tabs.list",
+    "tui.ui.tabs.move",
+    "tui.ui.tabs.open",
+    "tui.ui.toast.show"
+  ]
+}

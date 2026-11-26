@@ -1,0 +1,194 @@
+{
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "bunSHA256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6",
+  "argv": [
+    "/usr/bin/unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--kill-child=SIGTERM",
+    "--net",
+    "--mount-proc",
+    "/bin/sh",
+    "-c",
+    "ip link set lo up && ip -j link && exec \"$@\"",
+    "opencode-test",
+    "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+    "test",
+    "--timeout",
+    "30000",
+    "--coverage",
+    "--coverage-reporter=lcov",
+    "--coverage-dir=/tmp/oc-plugin-stock-pa_y9okr/cov",
+    "./test/gui-host.test.ts",
+    "./test/gui-scope.test.ts",
+    "./test/host.test.ts"
+  ],
+  "cwd": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/plugin",
+  "exitCode": 0,
+  "rootAbsent": true,
+  "seconds": 1.51,
+  "sources": [
+    {
+      "path": "packages/plugin/test/gui-host.test.ts",
+      "sha256": "8558462fa5e16b83357d5c7349b66beb97ce7ddbde936bff068cafe0452a4a3d"
+    },
+    {
+      "path": "packages/plugin/test/gui-scope.test.ts",
+      "sha256": "99d6fb33a86d4dfcf0d6275b01767e6402a0c58e0c2677454a466222bfd0ed51"
+    },
+    {
+      "path": "packages/plugin/test/host.test.ts",
+      "sha256": "164887d6a7cff21a2d9edd5afff12373038438010f90709aa8b034b397426c69"
+    }
+  ],
+  "counts": {
+    "pass": 35
+  },
+  "testResults": [
+    [
+      "pass",
+      "plugin GUI bundles > read the default export's declarations and setups"
+    ],
+    [
+      "pass",
+      "plugin GUI bundles > load in main when they import a window-only module, which main gets as a placeholder"
+    ],
+    [
+      "pass",
+      "plugin GUI bundles > accept a bundler's default mode, where the plugin is the module itself"
+    ],
+    [
+      "pass",
+      "plugin GUI bundles > reject a plugin with a store without a schema"
+    ],
+    [
+      "pass",
+      "plugin GUI bundles > reject a plugin with an unknown OS"
+    ],
+    [
+      "pass",
+      "plugin GUI bundles > reject a plugin with a lazy catalog"
+    ],
+    [
+      "pass",
+      "plugin GUI bundles > reject a plugin with a setup that is not a function"
+    ],
+    [
+      "pass",
+      "plugin GUI bundles > have at least one setup"
+    ],
+    [
+      "pass",
+      "inert modules > give module-scope code a placeholder that ignores writes and never poses as a promise or a class"
+    ],
+    [
+      "pass",
+      "a plugin GUI may take the id acme: %s"
+    ],
+    [
+      "pass",
+      "a plugin GUI may take the id file: %s"
+    ],
+    [
+      "pass",
+      "a plugin GUI may take the id file.extra: %s"
+    ],
+    [
+      "pass",
+      "a plugin GUI may take the id tools: %s"
+    ],
+    [
+      "pass",
+      "a plugin GUI may take the id opencode: %s"
+    ],
+    [
+      "pass",
+      "a plugin GUI may take the id opencode.acme: %s"
+    ],
+    [
+      "pass",
+      "a plugin GUI may take the id opencode-acme: %s"
+    ],
+    [
+      "pass",
+      "close aborts the signal at once and runs finalizers in reverse, past one that fails"
+    ],
+    [
+      "pass",
+      "a finalizer added after close runs at once, and closing again waits for it"
+    ],
+    [
+      "pass",
+      "a fork closes with its parent in reverse order like a finalizer, or earlier on its own"
+    ],
+    [
+      "pass",
+      "the deadline gives up on a hung finalizer, logs it, and runs the rest"
+    ],
+    [
+      "pass",
+      "Host.resolve > resolves conventional entrypoints without package.json"
+    ],
+    [
+      "pass",
+      "Host.resolve > resolves a TUI-only directory without an index or package.json"
+    ],
+    [
+      "pass",
+      "Host.resolve > resolves packages without exports using the default index"
+    ],
+    [
+      "pass",
+      "Host.resolve > resolves packages without exports using lib/backend.js"
+    ],
+    [
+      "pass",
+      "Host.resolve > resolves local conventional entrypoints with package.json but no exports"
+    ],
+    [
+      "pass",
+      "Host.resolve > honors exports and prefers the explicit server entrypoint over the root"
+    ],
+    [
+      "pass",
+      "Host.resolve > falls back to the root export and uses import rather than require conditions"
+    ],
+    [
+      "pass",
+      "Host.resolve > supports TUI-only exports without falling back to unexported files"
+    ],
+    [
+      "pass",
+      "Host.resolve > resolves the GUI entrypoint from exports beside the server and TUI entrypoints"
+    ],
+    [
+      "pass",
+      "Host.resolve > resolves a local directory through its package.json exports, as the published package"
+    ],
+    [
+      "pass",
+      "Host.resolve > names a plugin without a server part after its package, or its local directory"
+    ],
+    [
+      "pass",
+      "Host.resolve > treats a package.json that does not parse as missing, so resolution falls back to root files"
+    ],
+    [
+      "pass",
+      "Host.resolve > resolves the conventional GUI entrypoint in a local directory"
+    ],
+    [
+      "pass",
+      "Host.resolve > does not treat TypeScript or ES module GUI sources as the CommonJS bundle"
+    ],
+    [
+      "pass",
+      "Host.resolve > does not return an exported entrypoint whose file is missing"
+    ]
+  ],
+  "coveredFiles": 7,
+  "scope": "Unchanged stock tests including negative assertions. LCOV lines describe execution only. Witnesses for public successes require matching positive assertions."
+}

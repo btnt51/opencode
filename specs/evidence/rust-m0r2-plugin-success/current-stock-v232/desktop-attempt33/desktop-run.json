@@ -1,0 +1,330 @@
+{
+  "baseline": "ec718a9f9ea590753fd6c88721eff165a9c8a7b7",
+  "bunSHA256": "354c2b049c716aca07b2e5cddb887928ac58950675d1258bb6312083917793b6",
+  "argv": [
+    "/usr/bin/unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "--pid",
+    "--fork",
+    "--kill-child=SIGTERM",
+    "--net",
+    "--mount-proc",
+    "/bin/sh",
+    "-c",
+    "ip link set lo up && ip -j link && exec \"$@\"",
+    "opencode-test",
+    "/home/btnt51/ai/opencode/rust/target/opencode-231-tools/bun",
+    "test",
+    "--timeout",
+    "30000",
+    "--coverage",
+    "--coverage-reporter=lcov",
+    "--coverage-dir=/tmp/oc-plugin-stock-6nc0g2eh/cov",
+    "./src/main/plugin/host-machine.test.ts",
+    "./src/main/plugin/lifecycle-machine.test.ts",
+    "./src/main/plugin/lifecycle.test.ts",
+    "./src/main/plugin/machine.test.ts",
+    "./src/main/plugin/manager.test.ts",
+    "./src/main/plugin/module.test.ts",
+    "./src/main/plugin/storage.test.ts"
+  ],
+  "cwd": "/home/btnt51/ai/opencode/rust/target/v2-base-upgrade/packages/desktop",
+  "exitCode": 1,
+  "rootAbsent": true,
+  "seconds": 11.87,
+  "sources": [
+    {
+      "path": "packages/desktop/src/main/plugin/host-machine.test.ts",
+      "sha256": "c05b2412764ba7bbb9940e3c3e79a3baa39370a8e2e27a86eb27d26a40e4eeee"
+    },
+    {
+      "path": "packages/desktop/src/main/plugin/lifecycle-machine.test.ts",
+      "sha256": "8afa89865b29ab37a82c14e5d09987515c363b35f63e9e47babcb5781f865b35"
+    },
+    {
+      "path": "packages/desktop/src/main/plugin/lifecycle.test.ts",
+      "sha256": "ddaca3fe4a252330cd6f241ba752bbff2c7688087e76b0c008fd13bcbfa79cf7"
+    },
+    {
+      "path": "packages/desktop/src/main/plugin/machine.test.ts",
+      "sha256": "4e5a476f86891d75277c8ddf722db057458b8b73b4018bcd97aa751d9e376ee1"
+    },
+    {
+      "path": "packages/desktop/src/main/plugin/manager.test.ts",
+      "sha256": "0b6c4cfce4ca1de98efa1aad1c4ebb6b93bb3435640f38d2db04287834aa2be2"
+    },
+    {
+      "path": "packages/desktop/src/main/plugin/module.test.ts",
+      "sha256": "7b9579faa92f056e2808e71aa265ecfe4a2c79ef85791b5ba9aecb3efeda9c88"
+    },
+    {
+      "path": "packages/desktop/src/main/plugin/storage.test.ts",
+      "sha256": "72cca0211050d4ccfc780f66a75c2acbc5ce05cced5c1aa2195e905bff7422e4"
+    }
+  ],
+  "counts": {
+    "pass": 64
+  },
+  "testResults": [
+    [
+      "pass",
+      "plugin host follow > never applies a listing from an endpoint the server already left"
+    ],
+    [
+      "pass",
+      "plugin host follow > coalesces changes during a listing into one more listing"
+    ],
+    [
+      "pass",
+      "plugin host follow > retries an ended stream after a pause and ignores events from the old one"
+    ],
+    [
+      "pass",
+      "plugin host follow > a reconnect on the same endpoint follows anew and keeps the running listing"
+    ],
+    [
+      "pass",
+      "plugin host follow > stops following on stop and starts again on resume"
+    ],
+    [
+      "pass",
+      "plugin host menubar > publishes once per queued flush and keeps the menu while quitting"
+    ],
+    [
+      "pass",
+      "plugin host menubar > does not start following while the app quits, and drops a listing that lands during the quit"
+    ],
+    [
+      "pass",
+      "plugin host catalogs > keeps the locale the user switched to while a plugin's first locale still loads"
+    ],
+    [
+      "pass",
+      "plugin host catalogs > applies only the newest locale and publishes the menubar once it loaded"
+    ],
+    [
+      "pass",
+      "plugin host catalogs > ignores the first load when the locale switches away and back"
+    ],
+    [
+      "pass",
+      "plugin host catalogs > runs setup in English when a plugin's first locale fails"
+    ],
+    [
+      "pass",
+      "plugin host catalogs > runs setup in English when a plugin's first locale hangs"
+    ],
+    [
+      "pass",
+      "plugin host catalogs > keeps a running plugin's copy until its locale loads, and falls back to English when it fails"
+    ],
+    [
+      "pass",
+      "plugin host catalogs > lets setup go and drops a late load when the plugin stops while its locale loads"
+    ],
+    [
+      "pass",
+      "plugin host catalogs > keeps catalogs across a stop of the server follow"
+    ],
+    [
+      "pass",
+      "plugin instance lifecycle > a restart handoff cancels the reload of the instance it keeps, so a late load never replaces it"
+    ],
+    [
+      "pass",
+      "plugin instance lifecycle > a reload during the handoff leaves the kept preparing instance alone, and a real quit stops it"
+    ],
+    [
+      "pass",
+      "plugin instance lifecycle > a reload during the handoff leaves the kept setting-up instance alone, and a real quit stops it"
+    ],
+    [
+      "pass",
+      "plugin instance lifecycle > a reload during the handoff leaves the kept active instance alone, and a real quit stops it"
+    ],
+    [
+      "pass",
+      "plugin instance lifecycle > a fallback whose setup fails too leaves nothing for the next failed reload to bring back"
+    ],
+    [
+      "pass",
+      "plugin instance lifecycle > a failed reload returns to the last good revision and keeps the failure for Settings"
+    ],
+    [
+      "pass",
+      "plugin instance lifecycle > results of a step that was superseded change nothing, and an orphaned instance is disposed"
+    ],
+    [
+      "pass",
+      "plugin instance lifecycle > a deactivate runs its `after` once the instance is gone, before what waited behind it starts"
+    ],
+    [
+      "pass",
+      "plugin instance lifecycle > an activation cancelled at start settles stopped"
+    ],
+    [
+      "pass",
+      "plugin instance lifecycle > an activation cancelled after load settles stopped"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > reload during async setup stops the instance at once and starts the next after its late cleanup"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > disable then enable during async setup stops the instance at once and starts the next after its late cleanup"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > reinstall during async setup stops the instance at once and starts the next after its late cleanup"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > operations on one plugin run in call order, each after the previous one settled"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > a hung cleanup holds the queue only until the deadline"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > quitting while loading settles by the deadline and leaves nothing behind"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > quitting while preparing settles by the deadline and leaves nothing behind"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > quitting while setting up settles by the deadline and leaves nothing behind"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > quitting while an activation waits behind a hung setup settles by the deadline and leaves nothing behind"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > quitting while tearing down settles by the deadline and leaves nothing behind"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > a restart handoff keeps its scope's instance, and a failed one starts the others again"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > a restart handoff rejects a scope that is not an instance's"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > a restart handoff ends the reload of the instance it keeps, so a failed handoff leaves that instance running"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > a reload that fails to load leaves the last good revision running"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > a reload that fails to set up leaves the last good revision running"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > a reload that succeeds leaves the last good revision running"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > a failed reload with no good revision leaves the plugin stopped and failed"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > a reload that clears a failure tells the host, so Settings drops the error"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > a setup that hangs is logged once"
+    ],
+    [
+      "pass",
+      "plugin lifecycle contracts > a setup that finishes before the stall deadline is not logged"
+    ],
+    [
+      "pass",
+      "lifecycle invariants hold over 1000 random operation sequences"
+    ],
+    [
+      "pass",
+      "plugin host machine > drops a late result for load 1 when a newer load is in flight"
+    ],
+    [
+      "pass",
+      "plugin host machine > drops a late result for load 1 when a stop dropped the load"
+    ],
+    [
+      "pass",
+      "plugin host machine > drops a late result for load 1 when the app disposed the host"
+    ],
+    [
+      "pass",
+      "plugin host machine > a loaded host stays reachable through a stop, for the plugin a restart handoff keeps"
+    ],
+    [
+      "pass",
+      "plugin host machine > disposal hides the host and refuses later loads"
+    ],
+    [
+      "pass",
+      "plugin host driver > a boot start that failed to load activates main plugins once a later use loads the host"
+    ],
+    [
+      "pass",
+      "plugin host driver > a subscription made while the load failed activates its plugin once a later load succeeds"
+    ],
+    [
+      "pass",
+      "plugin host driver > a boot load that times out still activates main plugins when the CLI lookup finishes late"
+    ],
+    [
+      "pass",
+      "plugin host driver > a hung load times out, and the next use loads again without building the hung one"
+    ],
+    [
+      "pass",
+      "plugin host driver > a quit during the load never builds the host and does not wait for the load"
+    ],
+    [
+      "pass",
+      "plugin host driver > a quit before any load refuses later uses until the plugins resume, then starts what boot asked for"
+    ],
+    [
+      "pass",
+      "both hosts resolve no setting from real database rows, and a new setting wins"
+    ],
+    [
+      "pass",
+      "both hosts resolve a disabled setting from real database rows, and a new setting wins"
+    ],
+    [
+      "pass",
+      "both hosts resolve an enabled setting from real database rows, and a new setting wins"
+    ],
+    [
+      "pass",
+      "both hosts resolve another plugin's setting from real database rows, and a new setting wins"
+    ],
+    [
+      "pass",
+      "both hosts run a built-in whatever setting is saved under its id, and main saves none for it"
+    ],
+    [
+      "pass",
+      "main runs a plugin's main setup, with the window-only modules inert and Node built-ins real"
+    ],
+    [
+      "pass",
+      "main runs nothing for a plugin with only a window setup"
+    ]
+  ],
+  "coveredFiles": 23,
+  "scope": "Unchanged stock tests including negative assertions. LCOV lines describe execution only. Witnesses for public successes require matching positive assertions."
+}
